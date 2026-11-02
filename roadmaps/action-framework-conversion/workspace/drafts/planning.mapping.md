@@ -139,3 +139,12 @@ All nine were decided by the owner on 2026-10-25 (STATUS.md decision log) and ar
 - **Q7.** Decided: outcome applies to answered reports only. **`research › report` outcome for a supplied report** (4a handoff item 4). Drafted: `record-evidence` writes kind supplied and leaves outcome as the template says (what it shows and what it does not). The property's value list should either gain "supplied" or apply to answered reports only.
 - **Q8.** Decided: kept. **`conduct-where` produces the plan.** It is a deciding step whose answer selects a step, not a route; the schema has no "selects a step" case, so it satisfies invariant 1 by producing the plan (which records the choice per question). If the owner prefers, it can be text inside `plan-questions` and lose its Options.
 - **Q9.** Decided: the drafts' list (withdrawn; resumed is its own entry); the disposition template corrected (records never move). **Planning-ledger definition.** The framework listed dispositions as "parked, resumed, became, absorbed, realized"; the 4a draft and G78 have withdrawn instead of resumed, and resumed is its own entry. One of the two should change (4a handoff item 2). The disposition template still says "became" moves the records into the change's folder, which contradicts M2 (4a handoff item 3).
+
+## Held items from the checkpoint move (fdc4dc43 → 64424a6f)
+
+Added in sitting 4 of `openspec/changes/move-conversion-kit-checkpoint`, for
+audit AF-4. The draft text was not rewritten. Rows are frame-ledger rows.
+
+| Held item | Draft item | New rows (replaced rows) | What changed in the kit |
+| --- | --- | --- | --- |
+| KM-14 | `planner` | R2376a, R2376c (R325) | The planner role's workflows now include `osgk-improvement-capture` and `osgk-roadmap-develop`. That part (R2376b) is `routing-layer:owner-messages`, with frame KM-7. The tiers are unchanged. |

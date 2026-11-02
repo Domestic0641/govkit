@@ -595,6 +595,45 @@ that day on the compressed-pass trial and the trial's verdict, "keep, with
 named adjustments", `conversion/change/audit.md`; until then this section
 described only the separate passes.)
 
+### Checkpoint move
+
+When the kit moves on, the ledgers move to a new checkpoint `T` without being
+redone. This method was first used for `fdc4dc43` → `64424a6f` in roadmap
+item A0.
+
+1. **Hunks.** For each ledger, list
+   `git diff -U0 <old> T -- <paths in sources.txt>`, with `#heading` suffixes
+   stripped to their file. Give every hunk an id and record the list.
+2. **Align.** Extract each source's items at both commits. Pair them per
+   heading by exact text, then by word overlap. Class each item as same,
+   moved, modified, added or removed.
+3. **Rows.** Never delete or renumber a row. Each added, modified or moved
+   item gets a new row with the next number, its `T` locator and statement,
+   and a Note that begins `T=<sha> <hunk> (L<range>)`. A moved item cites the
+   hunks that renumbered it and keeps its old destination. The replaced row
+   keeps its destination, and its Note gains `superseded by R<n> (T=<sha>)`.
+   A changed split item gets a new parent and lettered pieces. Each piece runs
+   from its opening words to the next piece's, so together they cover the
+   statement. A row with no clear precedent goes to `review:`. Do not guess.
+4. **Cite every hunk.** Each hunk names its new rows or a carry-forward
+   reason, such as a code refactor under an unchanged usage line or a
+   scenario-only addition.
+5. **Drift register.** `conversion/drift/register.md` lists every change
+   archived in the range. Each gets one disposition: absorbed into a ledger;
+   held for A1a, A1b or A1c; held for A6; for the runtime roadmap; or no
+   agent-behaviour content, with the reason. Attribute hunks with
+   `git blame --first-parent T` and the change's delta-spec headings.
+6. **Drafts.** Do not rewrite draft text. Add a named held item to the
+   mapping file of each draft item whose rows were replaced or newly feed it.
+7. **Sittings.** The converter does steps 1 to 6 in one sitting at Opus 5.5
+   medium. A classifier sitting at Opus 5.5 high resolves the `review:` rows
+   and runs only if some remain. An auditor in a fresh session samples the
+   register and rows against the raw diffs and fixes nothing. A remediation
+   sitting runs only if the audit has findings.
+8. **Checks.** The checker returns to its counts from before the move, or
+   each difference is explained by a new row. Update the STATUS.md checkpoint
+   line and the `sources.txt` headers. Add a STATUS entry for the move.
+
 ## 10. Outputs
 
 All under `~/Dev/osgk-design`.

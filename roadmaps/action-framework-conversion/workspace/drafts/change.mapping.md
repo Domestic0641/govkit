@@ -124,3 +124,14 @@ From the framework's card (recommendations; the owner authors `framework.md`):
 - **Q4.** *Applied (remediation C, owner leave 2026-10-27).* `plan.progress` names `change.write` as a reader; the frame ledger's 17 rows take `plan-documentation`, R267 points at `change.propose/context` and R2132 at `write-plan` (the table above).
 - **Q5 (audit AU2).** *Closed (remediation C, owner 2026-10-27).* Re-entry runs the whole action from its first step and confirms what the items do not touch; there is no start step and no schema widening. Schema §6b's and M14's own sentences are the owner's to rewrite.
 - **Q6 (audit AU3).** *Closed (remediation C, owner 2026-10-27).* Unticked tasks are the writer's to revise or remove; ticked tasks are never edited and their delivered work is undone by a new task with its own proof; the `tick` write kind covers both writers. Nothing is left for the execute workflow to skip.
+
+## Held items from the checkpoint move (fdc4dc43 → 64424a6f)
+
+Added in A0 (`openspec/changes/move-conversion-kit-checkpoint`). The draft
+text was not rewritten. Rows are change-ledger rows unless marked.
+
+| Held item | Draft item | New rows (replaced rows) | What changed in the kit |
+| --- | --- | --- | --- |
+| KM-9 | `change.write` step `review-plan-fidelity` | R423a (R56a) | Update's "re-read affected plan coherence" piece, re-split after the whitespace check was added to that line. |
+| KM-10 | `change.write` (command) | R422 (R76), R423 (R56, R56a, R56b), planning R1220 (planning R75) | The write step's checkpoint now runs `git diff --check` against the base; that piece is `tool:one-commit` (R422b, R423c), and the readiness piece is `plan-readiness` (frame mapping KM-5). |
+| KM-11 | none yet (A1a, A1b, A1c) | R431, R435, R447 and frame R2326 (`command:integration-check`, new in the additions); R436, R438, R439b, R444 (`change.complete` route `archived`); R440, R441a, R441c, R442, R446 (`change.complete` route `blocked`; R441b, restoring a prepared roadmap file, is superseded:M4, audit AF-6); R437 (`openspec-archive-rehearsal`, frame mapping KM-4); R439a (`change.execute` route `tasks done`); R439c (`review.delivery` step `review-delivery`); R445 (`owner.authority`, rules mapping KM-13) | The project-declared pre-integration check (`testing-and-evidence.md`). It is held for the Complete (A1c), Execute (A1b) and Review (A1a) drafts, not drafted here. Open for A1c: whether a T-only invalid declaration is a blocked cause or an owner stop waits on A3's `blocked-route` conflict (`HANDOFF.md` §c item 18), and whether the archived-change recovery (R446) remains depends on where A1c places the archive relative to the rerun. |

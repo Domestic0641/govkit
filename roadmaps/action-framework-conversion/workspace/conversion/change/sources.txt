@@ -1,7 +1,7 @@
 # Source set for the change workflow (docs/mapping-brief.md §5): the one action `change.write`, which
 # writes the specs, the tasks and the drafted documents from the frozen proposal and design (M1), revises
 # them in place on re-entry (the task ledger only moves forward; owner 2026-10-26), and hands the plan to
-# `review.planning`. Kit at the commit named in STATUS.md (fdc4dc43). Written by the distiller (pass 0,
+# `review.planning`. Kit at the commit named in STATUS.md (64424a6f). Written by the distiller (pass 0,
 # 2026-10-27). Order: the two skills, the two specs, the two standards, the one upstream OpenSpec skill.
 # Format: <kit path> (whole file) | <kit path>#<exact heading> (one section with its subsections).
 # A row of this ledger may still be classified to another action (`review.planning`, `review.dispose`,

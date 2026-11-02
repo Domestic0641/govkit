@@ -1,0 +1,1 @@
+.agents/skills/osgk-change-initiate/SKILL.md#Writes, validation, and checkpoint ¶2	command:change.write	as R75; the route command validates what it commits (M4); git diff --check is now the checkpoint whitespace check (tool:one-commit, frame "Check staged whitespace" rows)	R75

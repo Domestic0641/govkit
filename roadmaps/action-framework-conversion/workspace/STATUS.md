@@ -1,7 +1,8 @@
 # Status
 
-Kit checkpoint all locators refer to: `main@fdc4dc43` (moved from `791b4317`
-on 2026-10-25, 343 commits; see "Checkpoint move" below). Earlier ledgers
+Kit checkpoint all locators refer to: `main@64424a6f` (moved from `fdc4dc43`
+on 2026-11-02, 298 commits, and before that from `791b4317` on 2026-10-25,
+343 commits; see the "Checkpoint move" entries below). Earlier ledgers
 (`conversion/change-initiate/`, `provenance/rules-ledger.md`) were read at
 `791b4317` and `25154c6b`; their rows are carried forward and rechecked by the
 mapping, not redone.
@@ -211,6 +212,25 @@ In parallel, the owner replaces the draft wording of 2026-10-26 in
 `framework.md` observations from the frame audit (AU17, in
 `conversion/frame/for-owner.md`), which the change and execute sittings
 will otherwise inherit as they stand.
+
+## Checkpoint move fdc4dc43 → 64424a6f (2026-11-02)
+
+Roadmap item A0, change `move-conversion-kit-checkpoint`. The diff has 101
+source hunks: planning 1, frame 97, change 3. The ledgers gained new rows that
+cite their hunks: planning R1220, frame R2298–R2375, change R422–R448. The rows
+they replace are marked superseded in their Notes. No row was deleted or
+renumbered, and no statement left the kit. The largest moves are frame
+sources: the layered model roles and owner-named pair; non-change session
+launches and direct-launch checks; the checkpoint whitespace check (now
+`tool:one-commit`); and the review helper's coverage refusal. The change ledger
+gained `testing-and-evidence.md`'s new pre-integration check, held for A1a–A1c.
+`conversion/drift/register.md` gives each of the 15 archived changes in the
+range its disposition. Held items KM-1 to KM-13 are in
+`drafts/{frame,change,rules}.mapping.md`. The classifier sitting resolved the
+28 rows left at `review:` with no owner-level conflict. Roadmap Develop and
+Improvement Capture launches are `routing-layer:owner-messages`, held for A6,
+and the pre-integration helper is the new `command:integration-check`. The
+method is in `docs/mapping-brief.md` §9 "Checkpoint move".
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
