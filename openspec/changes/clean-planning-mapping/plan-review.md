@@ -199,3 +199,52 @@ The presiding planner checked each finding against the workspace files at
 - Checkpoint: `253909ba` was relied on by the isolated reviewer and is
   preserved; the correction and this record go in one `update:` successor.
 - Return: Plan Review round 2, bounded, context-integrated.
+
+## Round 2 (automatic, from Change Update)
+
+### Preflight
+
+- **Entry provenance:** automatic, from the Change Update successor
+  `a3867b7f` (base `5ecaeea7`, predecessor `253909ba` preserved, branch
+  `change/clean-planning-mapping`, worktree clean).
+- **Readiness:** `isPlanningComplete: true`; strict validation passes;
+  `skip_specs: true` unchanged with no delta files; evidence labels unchanged
+  (Automated Evidence 1 to 6, Human Acceptance 1). Result: `ready`.
+- **Practice archive:** `passed` on `a3867b7f`; no paths, no whitespace
+  findings.
+- **Round count:** round 2 of the first count.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated in this
+  session. The correction replaced neither the result nor its framing.
+
+### Stage 1 (context-integrated)
+
+Each round 1 finding checked against the corrected plan at `a3867b7f`:
+
+- RF1: corrections C1 places G91 after G21 and G92, G93 after G26, inside
+  Part A; task 2.2 checks the headings order; the "Part A" wordings and
+  Automated Evidence 4 are now true. Realized.
+- RF2: C2 gives G86 and G87 separate notes quoting their own text; task 2.3
+  names them. Realized.
+- RF3: task 5.1's check now matches §7's Apply and Commit parts. Realized.
+- RF4: the proposal's Origin records the files beyond the roadmap sentence,
+  why each is needed, and the covering approval. Realized.
+- RF5: C3 (G28 before G34), C4 (Part F before "Awaiting the owner") and C5
+  (the Counts paragraph) settle the placements; tasks 2.2 and 2.3 reference
+  them. Realized.
+- Newly introduced defects: none found. C5's Counts paragraph states the
+  checker result that task 2.4 and 6.1 verify; if either fails, the executor
+  returns to the planner before the line can stand.
+
+### Stage 2
+
+No item needs disposition. Acceptance preview: Automated Evidence 1 (planning
+checker 0/0), 2 (frame and change unchanged from D3), 3 (framework and server
+checks), 4 (ten PA16 rows in Part A with conditions placed or dropped), 5
+(hygiene grep explained), 6 (boundaries, validation, whitespace); Human
+Acceptance 1 (owner reads the evidence and the new groups and clauses, decides
+satisfaction) after Change Review. The plan is **stable**.
+
+Execution authority: the owner's 2026-11-02 "Approve" (proposal Origin)
+covers Change Execute of this stable plan; Execute starts in a fresh worker
+session under the change overlay (Opus 5.5 medium), with
+`--approval-source plan-confirmation`.
