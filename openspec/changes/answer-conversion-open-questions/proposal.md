@@ -31,8 +31,7 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
   - How a disposition is carried to the other work, and routing for every
     overlap scenario, are roadmap item A6's; A3 writes no mechanics for
     them (owner, 2026-11-02, after Plan Review round 4).
-  - A sequence left with one item becomes a single change. A superseded
-    idea names what replaces it (SR §3).
+  - A sequence left with one item becomes a single change (SR §3).
 - **Conflicts settled.**
   - `blocked-route` keeps G55's reading: when only an owner decision
     remains, the action stops instead of taking the blocked route
@@ -174,12 +173,13 @@ not expected to change and no live check is planned.
 #### Automated Evidence 3: Every SR edit landed exactly once
 
 - **Check:** one-line NEW strings are checked with `grep -cF` in their
-  target file. Multi-line blocks (SR §9.1, §11.3, §12, §13.1) are checked by
+  target file. Multi-line blocks (SR §9.1, §11.3, §12, §12b, §13.1) are checked by
   their heading or first line plus a heading count:
   - `grep -c "^## integrate-paths"` and `"^## command:integrate-paths"`;
   - `grep -cE "^## (findings-route|how-to-work|how-to-read-a-step) "`;
   - `grep -c "^\*\*Summary:\*\*"` in `frame.md` (6: three existing topics and three new) and `change.md` (1);
-  - the first line of the §12 and §13.1 blocks.
+  - the six `**Summary:**` lines in `frame.md` all lie between `# Preamble` and `# Rules`;
+  - the first line of the §12, §12b and §13.1 blocks.
   Each REPLACEd OLD string returns 0. `grep -rn "subject: meaning\|sequence | meaning)" K/templates`
   returns nothing. `## Verification` appears once in the evidence template
   and once in the evidence example. Strings SR repeats on purpose (the
@@ -189,7 +189,8 @@ not expected to change and no live check is planned.
 
 #### Automated Evidence 4: Agent-read text hygiene
 
-- **Check:** grep the NEW agent-read strings of SR §1, §3, §5 to §8, §10.1
+- **Check:** grep the NEW agent-read strings of SR §1 to §3, §4's Write rule
+  line, §5 to §8, §9.1's Definition, §9.3's Write-rule sentence, §10.1
   and §11.2 to §11.3 (steps, Asks, Statements, Summaries, Definitions and
   Write rules, not Notes, Kit source, mapping rows or the §11.1 file intro
   line) for `2026-`, `owner,`, `A3`, `PA[0-9]` and `H[0-9]`.

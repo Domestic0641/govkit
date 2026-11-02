@@ -47,7 +47,7 @@ exactly once in its file.
 | Answer | Lands in | SR |
 | --- | --- | --- |
 | Objective decision boundary (#1, H1) | `idea.intent` steps 2 and 4 | §1.1 |
-| Overlap at objective and proposal; one-item sequence; superseded idea (#4, HANDOFF #12) | `idea.intent` step 4, `change.propose` step 5, `idea` and `idea-ledger` Write rules | §3 |
+| Overlap at objective and proposal; one-item sequence (#4, HANDOFF #12) | `idea.intent` step 4, `change.propose` step 5, `idea` Write rules, the examples | §3 |
 | Review `subject` (#13) | `idea-ledger` Write rules, template, two examples | §4 |
 | `project.context` (#19) | its Definition and Kit source | §5 |
 | `blocked-route` (#18) | its Statement, Kit source, mapping row | §6 |

@@ -91,7 +91,7 @@ catalogued record.
 REPLACE
 `Relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24);`
 with
-`Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner disposes an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): a withdrawal drops the idea and records nothing, and a split's planning operations are approved there; how a split is stated and carried to the other idea, the withdraw escape's route, and routing for every overlap scenario are roadmap item A6's to design;`
+`Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner disposes an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): a withdrawal drops the idea and records nothing, and a split's planning operations are approved there; how a split is stated and carried to the other idea, and routing for every overlap scenario, are roadmap item A6's to design;`
 
 Then, provenance:
 
@@ -172,12 +172,6 @@ At the end of `idea.propose-sequence`'s Notes, add a new last line:
   `the ledger records that, this entry does not change on its own (what becomes of a superseded sequence entry is an open question for the owner).`
   with
   `the ledger records that, and this entry was then replaced, since the artifact carries no sequence entry for a single change; the commits keep it, and it is shown here as approved.`
-
-### 3.4 A superseded idea (`idea-ledger` item, Write rules)
-
-APPEND after `the change links back to the idea; the records never move.`:
-
-> A withdrawn idea that standalone ideas or changes supersede names each of them in its disposition.
 
 ## 4. The idea-ledger review `subject` (walkthrough #5, HANDOFF #13)
 
@@ -405,7 +399,7 @@ confirmed the recommendation. Edits:
 
 ### 11.2 Summary fields
 
-Insert after each topic's `**Status:**` value line, as a blank line then:
+In `# Preamble` only (not the `## record-header` command under `# Commands`, which shares the heading), insert after each topic's `**Status:**` value line, as a blank line then:
 
 - `blocked-route`: `**Summary:**` / `Every action's one default route to review.dispose, taken when a concrete blocker stops progress.`
 - `context-rules`: `**Summary:**` / `Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.`
@@ -532,13 +526,16 @@ All three were answered on 2026-11-02 (owner, conversion roadmap item A3):
   - Q3, REPLACE `  The kit has no explorer role.` with
     `  The kit has no explorer role. *Answered (owner, 2026-11-02, A3): no explorer profile; research and discovery go to the cheap delegated worker (research.execute on the worker profile), and its model is a model-role choice.*`
 
+- K/docs/infrastructure-requirements.md line 25: REPLACE
+  `reviewer, explorer, worker` with `reviewer, worker`.
+
 ## 12a. Mapping files (W/drafts/planning.mapping.md, W/drafts/change.mapping.md)
 
 - `planning.mapping.md`: after the line
   `A2 (clean-planning-mapping, 2026-11): PA16 rows moved to Part A (G91–G93), the review steps and review records traced, Part F cites the AU12 rows.`,
   add a blank line and:
 
-  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence flagged for the owner's disposition), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (overlap flagged for the owner's disposition). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design; superseding names). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
+  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence flagged for the owner's disposition), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (overlap flagged for the owner's disposition). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
 
 - `change.mapping.md`: immediately before the `## change.write` heading, add:
 
@@ -632,7 +629,7 @@ Also in HANDOFF.md:
 - §c, after item 40 (the last numbered item before `## d.`), add:
 
   ```
-  41. **Overlap routing for every scenario (owner, 2026-11-02, A3).** The owner disposes overlap with sequenced work at the objective (withdraw the new idea, nothing recorded; or split) and at the proposal (split, both updated; or the sequenced idea withdrawn and superseded). How a disposition is stated and carried to the other work, and routing that accounts for every scenario, including a change already written that a new idea then affects, are not drafted. Recorded: STATUS decision log 2026-11-02 (4). Takes it: A6.
+  41. **Overlap routing for every scenario (owner, 2026-11-02, A3).** The owner disposes overlap with sequenced work at the objective (withdraw the new idea, nothing recorded; or split) and at the proposal (split, both updated; or the sequenced idea withdrawn and superseded). How a disposition is stated and carried to the other work, and routing that accounts for every scenario, including a change already written that a new idea then affects, are not drafted, nor what a superseded idea's withdrawn disposition records about what supersedes it. Recorded: STATUS decision log 2026-11-02 (4). Takes it: A6.
   ```
 
 ### 13.3 For-owner sheets

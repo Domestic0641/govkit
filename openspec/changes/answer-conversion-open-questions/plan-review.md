@@ -633,3 +633,114 @@ points.
 - Point 5 needs no edit.
 - Return: Plan Review round 5, isolated, Fable 5.1 at medium over the whole
   plan, as the owner approved.
+
+## Round 5 (owner decision)
+
+### Preflight
+
+- **Entry provenance:** after round 4's timeout and the owner's decisions,
+  the owner said "Ok proceed w fable medium review" (2026-11-02).
+  Checkpoint `de2a67ba`, clean. Strict validation passes, and the practice
+  archive returned `passed`.
+- **Coverage / rigor:** `effectively-new`, whole plan / Focused. The model
+  was `claude-bridge/claude-fable-5-1` at medium, the owner's choice. The
+  focus file carried the owner's round 4 decisions and asked for a compact
+  write-up.
+- **Isolated Stage 1:** session `bbbfb557-b73c-43c1-8a4f-be4c0826c4ac`.
+  Requested and observed model matched, cleanup and the post-check
+  completed, validation found no problems (7433 bytes), and the result is
+  usable.
+
+### Stage 1 (isolated, verbatim)
+
+> # Plan Review Stage 1 (isolated, round 5): answer-conversion-open-questions @ de2a67ba
+>
+> **Target:** `openspec/changes/answer-conversion-open-questions/` (proposal, design, tasks, SR, plan-review.md). Checked against the current worktree files SR edits in W and K.
+>
+> **Overall:** the plan is sound and mechanically applicable. Every SR OLD anchor I checked occurs once where SR says, the Boundaries cover every SR target path, DP-4's eight files match, and the Automated Evidence 3 counts hold (`**Summary:**` occurs nowhere in `frame.md` or `change.md` today; `## Verification` nowhere under `K/templates`). The owner's round 4 dispositions are carried: the overlap text states dispositions only, withdrawal at the objective records nothing, and A6 is named for carrying and routing. Five residual items follow, none blocking.
+>
+> ## Review Finding 1: `record-header` anchor is not unique in `frame.md` (mechanics)
+>
+> - **Source/target:** Stage 1; SR §11.2, task 3.3, Automated Evidence 3.
+> - **Claim:** `## record-header · Record header` occurs twice in `W/drafts/frame.md`: the Preamble topic (line 34) and the Command (line 345). Both have a `**Status:**` value line. SR §11.2 says "insert after each topic's `**Status:**` value line" without saying "in `# Preamble`". If the executor inserts the Summary in the command, AE3's count (6 in `frame.md`) still passes, and task 3.3's heading check does not count Summaries.
+> - **Confidence:** high on the duplicate heading; medium on executor risk (the §11.2 heading says "topic", which hints the Preamble).
+> - **Remedy:** SR §11.2 states "the Preamble topic, not the command"; task 3.3 verifies that the six `**Summary:**` lines lie between `# Preamble` and `# Rules`.
+> - **Permission:** none needed (proof and placement wording).
+>
+> ## Review Finding 2: §1.4 calls withdrawal an "escape" with a route for A6, against the owner's "record nothing" (fidelity)
+>
+> - **Source/target:** Stage 1; SR §1.4 Notes replacement.
+> - **Claim:** the new Notes sentence lists "the withdraw escape's route" among the things A6 must design. The owner decided (round 4, point 1) that withdrawal at the objective drops the idea and records nothing, and the same Notes paragraph keeps "Abandoning an idea before anything is written needs no route." After execution the paragraph says both that withdrawal needs no route and that its route is A6's.
+> - **Confidence:** medium-high.
+> - **Remedy:** delete "the withdraw escape's route," from the §1.4 NEW string (the split and every-scenario routing stay A6's).
+> - **Permission:** the owner's round 4 decision 1.
+>
+> ## Review Finding 3: §3.4 adds record content the owner's words do not contain (design beyond the answer)
+>
+> - **Source/target:** Stage 1; SR §3.4 (`idea-ledger` Write rules), proposal "A superseded idea names what replaces it".
+> - **Claim:** the owner said the sequenced idea is "marked withdrawn and superseded by two standalone ideas/changes". §3.4 adds that its disposition "names each of them". That is a write to the sequenced (other) idea's ledger, which SR §2's Notes and design D4 assign to A6 ("every write to another idea's records ... routing layer's"). The five plan-confirmation points in the proposal's Origin do not list it.
+> - **Confidence:** medium. It is a small, natural reading, and the owner may consider it within "superseded by".
+> - **Remedy:** either the owner confirms it as part of #4, or §3.4 is dropped and HANDOFF item 41 carries it for A6.
+> - **Permission:** owner confirmation, or none if dropped.
+>
+> ## Review Finding 4: one kit-doc line still lists an explorer role (residue, low)
+>
+> - **Source/target:** Stage 1; SR §12b.
+> - **Claim:** `K/docs/infrastructure-requirements.md` line 25, a "(decided)" bullet, says "The model is chosen by role (planner, executor, reviewer, explorer, worker)". After A3 there is no explorer profile; research goes to the worker. §12b fixes `context-transitions.md` but not this line. Other "explorer" hits (`W/drafts.md`, `K/docs/principles.md`, `framework-history.md`, STATUS dated entries) are reference or history.
+> - **Confidence:** high on the text; low on materiality.
+> - **Remedy:** SR §12b REPLACE "reviewer, explorer, worker" with "reviewer, worker", or name it as left.
+>
+> ## Review Finding 5: two small gaps in the proof design (low)
+>
+> - **Source/target:** Stage 1; Automated Evidence 3 and 4.
+> - **Claim:**
+>   1. AE3 names the multi-line blocks (§9.1, §11.3, §12, §13.1) checked by first line, but the §12b infrastructure bullet is also multi-line, so a plain `grep -cF` on it misbehaves as round 1 RF6 described.
+>   2. AE4's agent-read list omits §2 (the `change.propose` step 5 text and Ask), §4's Write rule line, §9.1's Definition and §9.3's Write-rule sentence. I read them; none contains a date, attribution or id, so the gap is in the check, not the text.
+> - **Remedy:** add §12b to AE3's first-line list and the four sections to AE4's list.
+>
+> ## Checked with no finding
+>
+> - **Anchors:** every OLD string in SR §1 to §13 that I checked occurs once: `planning.md` (lines 22, 24, 33, 37, 38, 41, 42, 70, 71, 72, 274, 278, 326, 355, 418, 419, 483, 492), `frame.md` (7, 17, 21, 226/243, 443), `change.md` (7, 104, 110, 111), `rules.md` (166, 279), `frame.mapping.md` (13, 14, 34, 57, 89, 116), `catalogue-additions.md` (`## command:integrate` at 39, next item at 47), change ledger R44, `planning.mapping.md` line 3, `change.mapping.md` `## change.write` (unique), STATUS (1331, 1338, 235), HANDOFF (items 10 to 21, 28, 40 before `## d.`, §b line 30), the three for-owner sheets, all eight template files at the stated lines, the infrastructure doc (open questions 1 to 3; the "(decided)" overlap bullet) and `context-transitions.md` row 3 and Q3.
+> - **Owner dispositions:** §3.1, §3.2, §2 Notes, D4, decision log (4), the §12b bullet and HANDOFF 41 all state dispositions only and name A6 for carrying and every-scenario routing. "as much conversation as it needs" is gone. "The protected meaning is its shape" is kept as the owner chose.
+> - **Residue:** the retained Notes sentences in `idea.intent` ("one escape ... route the idea to an existing target") and `change.propose` ("Two escapes") stay true after the edits. `framework.md` 1453, `timeline.md` entry 11 and the run example are A1b's or A4a's by recorded decision. No other "kept as text", "open question for the owner", "one exact owner decision", "subject: meaning" or "other three topics" text remains outside dated entries and conversion sources.
+> - **Ordering and counts:** task 4.4 follows 4.3; the `integrate-paths` insertion point and its `Kind: helper` match the Commands layout; DP-4's eight files match Boundaries; `sequence | meaning)` matches only the template's comment, not the reach list.
+>
+> ## Limitations
+>
+> - I ran nothing. Design D3's before-counts, `framework.mjs check()`, `check-server`, `openspec validate` and the whitespace check are unverified.
+> - I could not read the walkthrough or plan-confirmation sessions. Authority is checked only against the quotes in SR and the proposal. In particular, decision log items (10) and (11) ("always-on rules stay on the card (H3)") have no quoted source in the change folder.
+> - Long lines in `HANDOFF.md` line 30 and `frame/for-owner.md` line 133 were truncated in my output; I confirmed their anchor substrings by grep, not by full read.
+> - Anchors were confirmed by literal or regex grep once each, not by an exact `grep -cF` count for every string.
+### Stage 2
+
+- **Review Finding 1 (`record-header` heading duplicated): accepted.**
+  - **Correction C19:** SR §11.2 now restricts the insertion to `# Preamble`.
+  - Automated Evidence 3 and task 3.3 now check that the six Summaries lie
+    between `# Preamble` and `# Rules`.
+- **Review Finding 2 ("the withdraw escape's route"): accepted.**
+  - **Correction C20:** the phrase is removed from the §1.4 Notes, following
+    the owner's decision 1.
+- **Review Finding 3 (§3.4 "names each of them"): accepted, and the text is
+  dropped.** It is a write to another idea's records, which the owner's
+  round 4 decisions leave to A6.
+  - **Correction C21:** §3.4, the proposal line, the design row, task 2.2's
+    reference and the mapping note's "superseding names" are removed.
+  - HANDOFF item 41 now carries what a superseded idea's withdrawn
+    disposition records, for A6. No owner decision is needed, since nothing
+    is added.
+- **Review Finding 4 (infrastructure line 25 lists an explorer role):
+  accepted.**
+  - **Correction C22:** SR §12b replaces it with `reviewer, worker`.
+- **Review Finding 5 (proof gaps): accepted.**
+  - **Correction C23:** Automated Evidence 3 now includes the first line of
+    §12b, and Automated Evidence 4 covers §2, §4's Write rule, §9.1's
+    Definition and §9.3's sentence.
+- **Limitation (sources for decision log items 10 and 11):** the walkthrough
+  extract has H3 at line 557, and items 10 and 11 come from the same batch.
+  No action.
+
+Each correction is bounded. No correction adds meaning: C20 and C21 remove
+text, and the others are placement, residue or proof fixes.
+
+Return: Plan Review round 6, bounded, context-integrated in this session.
+That round is above the limit and needs the owner's decision.
