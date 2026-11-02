@@ -19,10 +19,11 @@ cannot affect. Measured on 2026-11-02: full run 173–181 s, all passing.
   the real repository, plus the generated-catalog check, which always runs.
 - Any other changed path runs the full suite exactly as today.
 - Any uncertainty runs the full suite: the default branch can't be resolved, a
-  git command fails, the diff is empty, or the change touches the script, the
-  declaration `.osgk/integration-check.yaml`, or `tests/`.
+  git command fails, the diff is empty, the change touches the script, the
+  declaration `.osgk/integration-check.yaml` or `tests/`, or it changes any
+  `model-roles.yaml` overlay.
 - The script prints which mode it chose and why, including the changed paths
-  when it skips.
+  when it skips, and ends with a summary line giving the mode and base.
 - `docs/testing.md` gets a short note describing the selection.
 
 ## Origin
@@ -39,10 +40,14 @@ cannot affect. Measured on 2026-11-02: full run 173–181 s, all passing.
 - **Routed elsewhere:** test areas, a test catalog, reuse of results by tree,
   concurrency and changing how often the kit runs the check. The owner asked for
   these to be captured separately as an OSGK improvement after this plan.
-- **Discovery evidence:** only the two organization tests read the four
+- **Discovery evidence (method: pattern search of `tests/` for the four
+  folder names and for real-checkout roots such as `resolve('.')` and
+  `process.cwd()`, then reading each hit):** only the two organization tests read the four
   folders in the real repository; every other mention is a fixture in a
   temporary directory. `agent-action-runtime.test.mjs` reads the real repository
-  but only kit files and `AGENTS.md`, which are not on the skip list.
+  but only kit files and `AGENTS.md`, which are not on the skip list. Residual risk: tests that reach the real
+  checkout through kit modules may have been missed; changed `model-roles.yaml`
+  overlays therefore run the full suite.
 
 ## Capabilities
 
