@@ -151,3 +151,41 @@ Execute as implementation tasks. That delivery returns here for Change
 Review round 2 (bounded, context-integrated). Execution authority is the
 owner's "Proceed" (2026-11-02). No item needs an owner decision.
 Human Acceptance 1 to 4 stay pending until Stage 2 is stable.
+
+## Round 2 (correction return, bounded)
+
+### Preflight
+
+- **Provenance:** automatic. The correction executor (session `03ac4100`)
+  returned at `13cbd070` (parent `97fdc586`) under the owner's "Proceed"
+  (2026-11-02).
+- **Placement:** branch `change/answer-conversion-open-questions`, HEAD
+  `13cbd070`, clean.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated. Round 2 of
+  the current count.
+
+### Stage 1 (context-integrated)
+
+- **Changed paths:** `W/drafts/frame.mapping.md`,
+  `W/drafts/planning.mapping.md`, `W/STATUS.md`, and change-folder records
+  and scripts only. All are within Boundaries. `.osgk/integration-check.yaml`
+  is unchanged.
+- **SR §15 landing:** each NEW string occurs once. "Conflict, for the
+  owner" and "Departure D3 A3" return 0.
+- **Checkers:** planning and frame, normal and strict, are byte-identical to
+  the round 1 after runs (rerun by the planner).
+- **Review Finding 4:** evidence task 3.2 now reads lines 318, 231 and 522,
+  matching the checkpoint.
+- **CR-1:** the new pre-integration record passes on tree `bc6a8642`.
+  `matchesCheckpoint(bc6a8642, 13cbd070, {change})` returns `true`. The
+  round 1 record is kept and marked superseded.
+- **Validation:** strict validation passes.
+- **Preserved proof:** round 1's AE1 to AE4 are reused. Round 2 changes no
+  agent-read text and does not touch `frame.md`, the change ledger or the
+  templates.
+
+### Stage 2
+
+No item needs disposition. Review Findings 1 to 4 and CR-1 are resolved.
+Delivery is **stable and acceptance-ready**. Human Acceptance 1 to 4 are
+pending the owner.
