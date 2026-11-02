@@ -95,7 +95,7 @@ two templates). Next, in order:
    pointers; three mapping files record the merge; two conflicts left for the
    owner in Kit source (`blocked-route`, `project.context`); checker
    unchanged; `framework.md` 0 problems). **R2+R4 done.**
-2. **R3: deferred to the kit roadmap (see closing sitting).**
+2. **R3: done 2026-11 as roadmap item A2, change `clean-planning-mapping`** (PA16, PA17 and R1220, PA18, PA29; prompt `conversion/propagation/launch-prompt-remediation-r3.md`; checker planning 0 problems, 0 warnings, normal and strict).
 
 Then, as planned under item 6 below: the owner review of the change drafts,
 and the review, execute and complete workflows in the compressed shape. The
@@ -231,6 +231,17 @@ range its disposition. Held items KM-1 to KM-13 are in
 Improvement Capture launches are `routing-layer:owner-messages`, held for A6,
 and the pre-integration helper is the new `command:integration-check`. The
 method is in `docs/mapping-brief.md` §9 "Checkpoint move".
+
+## Remediation R3 (2026-11, roadmap item A2)
+
+Change `clean-planning-mapping`. Moved to Part A: the nine review-sequence
+rows (G91) and R601c, re-pointed to `review-solution` (G92); R1221 is
+`review-meaning`'s row (G93); R140b, R944, R983 point at `rule:review.isolation`.
+Absorbed into `drafts/planning.md`: four clauses (readability and links,
+later items, spec conflicts, planning only); the explore stance probes hidden
+coupling and reversibility. Dropped: the kit's roadmap-review isolation and
+R480's frozen packet (the self-check is never isolated, owner 2026-10-26).
+Part F cites the AU12 rows; Part B names current destinations; `record-header` is declared.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

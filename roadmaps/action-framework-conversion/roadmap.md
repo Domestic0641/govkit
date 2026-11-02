@@ -233,7 +233,7 @@ where the two meet.
 
 ### A2. Planning hygiene (R3) and the AU12 rows
 
-- **Status:** Proposed.
+- **Status:** Done; [clean-planning-mapping](../../openspec/changes/archive/2026-11-02-clean-planning-mapping/).
 - **Outcome:** The planning mapping is clean:
   - PA16, PA17 (the 26 AU12 rows), PA18 and PA29 are resolved;
   - `check-mapping planning` shows 0 warnings;

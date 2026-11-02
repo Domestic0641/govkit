@@ -171,3 +171,11 @@ How the kit's two large helpers were split. `session-handoff.mjs` (144 rows) doe
 **Definition.** The kit's `./osgk integration-check run` helper for the check a project may declare in `.osgk/integration-check.yaml`. It runs the declared command in the current checkout, which must have no unstaged change or untracked non-ignored file, or in a temporary worktree of `--ref`, optionally with the declaration read from another commit. It returns one result record: status (`pass`, `fail`, `invalid-declaration` or `none-declared`), checked tree id, declaration digest, command, exit code, duration, a sanitized output tail, and a reason when the status is not `pass`. Only exit `0` within the timeout passes; a dirty checkout runs nothing and fails. The action records the result; `none-declared` changes nothing about integration. The declaration format, run modes and limits are `left-to:kit-mechanics`, and the project's command is `left-to:project`.
 
 **Rows.** R2326; change ledger R431, R435, R447.
+
+## command:record-header
+
+**Kind:** helper (run by every action command and route command that writes an entry, before the agent writes the body). Declared by A2 (clean-planning-mapping, 2026-11) under audit PA29.
+
+**Definition.** Writes the record header the `record-header` preamble topic describes, from the structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block; numbers ledger entries chronologically within their ledger. The agent never composes the header by hand. Writes the block in the working tree; the route commits the entry.
+
+**Rows.** R336, R622, R1814a (planning: R45d, R50c, R51–R58, R113–R121, R133c, R506b, R1216).
