@@ -3,8 +3,10 @@
 ## Why
 
 The conversion roadmap's item A3 holds the owner's open questions: HANDOFF
-§c items 10 and 12 to 21 and 28, the B1 card questions, and audit-rerun
-PA20, PA32 and PA33. A1b, A4a and C1 draft or adopt text that depends on
+§c items 10, 12, 13 and 15 to 19, the B1 card questions, and audit-rerun
+PA20, PA32 and PA33. It also takes the owner's three pending readings,
+HANDOFF items 20, 21 and 28, as its Human Acceptance. Item 14 stays with A1
+and A4. A1b, A4a and C1 draft or adopt text that depends on
 these answers. The owner answered them in a walkthrough on 2026-11-02 and
 confirmed the plan with one amendment. This change records the answers and
 writes them into the drafts, templates and records. It adds no new design.
@@ -112,7 +114,8 @@ preserved. No delta files are created.
   - W/conversion/{planning,frame,change}/for-owner.md;
   - W/STATUS.md and W/HANDOFF.md;
   - K/templates/idea-ledger/review.md and K/templates/change-ledger/evidence.md;
-  - K/templates/examples/idea-ledger-run.md and K/templates/examples/idea-ledger/review.md;
+  - K/templates/examples/idea-ledger-run.md, K/templates/examples/idea-ledger/review.md
+    and K/templates/examples/change-ledger/evidence.md;
   - K/docs/infrastructure-requirements.md;
   - this change folder.
 - Do not touch:
@@ -125,7 +128,11 @@ preserved. No delta files are created.
 - No new design. Any edit SR cannot place exactly goes back to the planner
   through Change Update. The executor does not decide it.
 - HANDOFF #11 and #14 are out of scope, and so is A1b's application of the
-  fold to `change.execute`.
+  fold to `change.execute` and its run example.
+- The procedure fields that carry a split or a supersession to the other
+  idea, the single change route's effect on the sequence entry, and which
+  steps may stop for a lone owner decision are named for A4a, not drafted
+  here (design D4).
 
 ## Impact
 
@@ -158,18 +165,26 @@ not expected to change and no live check is planned.
 
 #### Automated Evidence 3: Every SR edit landed exactly once
 
-- **Check:** for each NEW string in SR §1 to §13, `grep -cF` returns 1 in its
-  target file. Each REPLACEd OLD string returns 0. The `subject: meaning`
-  count in the two examples is 0. `## Verification` appears once in the
-  evidence template.
+- **Check:** one-line NEW strings are checked with `grep -cF` in their
+  target file. Multi-line blocks (SR §9.1, §11.3, §12, §13.1) are checked by
+  their heading or first line plus a heading count:
+  - `grep -c "^## integrate-paths"` and `"^## command:integrate-paths"`;
+  - `grep -cE "^## (findings-route|how-to-work|how-to-read-a-step) "`;
+  - `grep -c "^\*\*Summary:\*\*"` in `frame.md` (6: three existing topics and three new) and `change.md` (1);
+  - the first line of the §12 and §13.1 blocks.
+  Each REPLACEd OLD string returns 0. `grep -rn "subject: meaning\|sequence | meaning)" K/templates`
+  returns nothing. `## Verification` appears once in the evidence template
+  and once in the evidence example. Strings SR repeats on purpose (the
+  Summary label, the provenance tag) are not counted alone.
 - **Expected result:** every count is as stated. Each exception is named in
   `evidence.md` and returned to the planner.
 
 #### Automated Evidence 4: Agent-read text hygiene
 
 - **Check:** grep the NEW agent-read strings of SR §1, §3, §5 to §8, §10.1
-  and §11 (Statements, steps, Definitions and Write rules, not Notes or Kit
-  source) for `2026-`, `owner,`, `A3`, `PA[0-9]` and `H[0-9]`.
+  and §11.2 to §11.3 (steps, Asks, Statements, Summaries, Definitions and
+  Write rules, not Notes, Kit source, mapping rows or the §11.1 file intro
+  line) for `2026-`, `owner,`, `A3`, `PA[0-9]` and `H[0-9]`.
 - **Expected result:** no hits.
 
 #### Automated Evidence 5: Boundaries held and validation passes

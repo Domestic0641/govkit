@@ -30,11 +30,24 @@ In step 2 `develop-objective`, APPEND after
 
 > Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. A request that is still unclear gets as much conversation as it needs; once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
 
-In step 4 `approve-and-pursue-now`, APPEND after
-`the existing target takes the substance through its own governed update.`
-the §3.1 text and then:
+In step 4 `approve-and-pursue-now`:
 
-> After approval, correct anything inside the approved intent without a stop; stop again only for a change to the objective's shape.
+- REPLACE `and a materially different entry needs a new approval` with
+  `and an entry whose outcome, boundaries, done items or measures differ needs a new approval`.
+- APPEND after
+  `the existing target takes the substance through its own governed update.`
+  the §3.1 text and then:
+
+  > After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop; stop again only for a change to one of them.
+
+- REPLACE `or route the idea to an existing target instead of writing. Recommend one.`
+  with
+  `or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work. Recommend one.`
+
+In step 5 `write-intent`, REPLACE
+`` repair it only where the existing approval already covers that exact safe correction, otherwise return to `approve-and-pursue-now` for a new decision ``
+with
+`` repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision ``.
 
 ### 1.2 Proportional spec reading (B1 card question; B1b report §6)
 
@@ -56,7 +69,14 @@ The Context field itself is unchanged: `framework.mjs`'s `check()` runs on
 the drafts and accepts only `` by `<record>` › entry.property → … `` with one
 catalogued record.
 
-### 1.4 Notes provenance
+### 1.4 Notes
+
+REPLACE
+`Relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24);`
+with
+`Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner decides an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): "route elsewhere" is the withdraw disposition, and a split is approved there, stated in the intent and carried to the other idea by the routing layer, whose route for it is A4a's to state;`
+
+Then, provenance:
 
 At the end of the Notes' last paragraph (after
 `The research report's conditional record on the Records line follows schema §11.`
@@ -72,7 +92,16 @@ last line of `idea.intent`'s Notes instead.
 ## 2. `change.propose` (W/drafts/planning.md)
 
 In step 5 `approve-meaning`, APPEND after
-`The owner confirms exactly or revises.` the §3.2 text.
+`The owner confirms exactly or revises.` the §3.2 text, and in its Ask
+REPLACE
+`or withdraw it because the objective or its solutions are unwise or unjustified. Recommend one.`
+with
+`or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap with another idea's sequence or an active change, route, split or supersede as above. Recommend one.`
+
+In the Notes, REPLACE
+`Overlap introduced by the solution, and routing to an existing target, are the routing layer's (owner, 2026-10-21/24).`
+with
+`` The owner disposes overlap introduced by the solution at `approve-meaning` (owner, 2026-11-02, A3); routing to an existing target and every write to another idea's records are the routing layer's (owner, 2026-10-21/24), and the route that carries them is A4a's to state. ``
 
 At the end of `change.propose`'s Notes, add a new last line:
 
@@ -92,17 +121,25 @@ and would approve the sequence of planning operations to achieve that."
 
 ### 3.1 At the objective (`idea.intent` step 4, inserted by §1.1)
 
-> When the overlap is with an item of another idea's sequence, present it with two dispositions: withdraw this idea, because the work is already sequenced there (route elsewhere; nothing is written); or split the work between them, which the owner approves here as the planning operations that achieve it: this idea pursued with the boundary between the two stated in its intent, and a correction reaching the other idea's objective that narrows or removes the item, which the routing layer carries to that idea so both are updated through their governed paths.
+> When the overlap is with an item of another idea's sequence, present it with two dispositions. Withdraw this idea, because the work is already sequenced there: this is "route elsewhere", and nothing is written. Or split the work between them: this is "approve and pursue now", and the owner approves here the planning operations that achieve the split. The intent entry then states the boundary between the two ideas and the correction that narrows or removes the other idea's item, and the routing layer carries that correction to the other idea, so both are updated through their governed paths.
 
 ### 3.2 At the proposal (`change.propose` step 5)
 
-> When `review-solution` found that the solution overlaps an item of another idea's sequence or an active change, present the overlap with its dispositions: route this idea to that target; split, so that both are updated through their governed paths (this meaning bounded against the other target, and a correction reaching the other idea's objective that narrows or removes the item); or withdraw the sequenced idea as superseded by standalone ideas or changes. The owner approves the disposition here, and the routing layer carries what reaches the other target.
+> When `review-solution` found that the solution overlaps an item of another idea's sequence or an active change, present the overlap with its dispositions. Route this idea to that target: this is "route elsewhere". Split, so that both are updated through their governed paths: this is "approve and start now", with this meaning bounded against the other target and the design naming the correction that narrows or removes the other item. Or withdraw the sequenced idea as superseded by standalone ideas or changes: this is "approve and start now" for this idea, with the design naming the supersession. The owner approves the disposition here; the routing layer carries what reaches the other target, including the other idea's withdrawn disposition.
 
 ### 3.3 A sequence left with one item (`idea` item, Write rules, sequence entry)
 
 APPEND after `so an item can be read as an observation.`:
 
-> A sequence that a correction leaves with one item is no longer a sequence: idea.propose-sequence, re-entered on that correction, takes its single change route, the sequence entry is removed from the artifact (the commits keep it), and the ledger's sequencing decision entry records the single change and why.
+> A sequence that a correction leaves with one item is no longer a sequence: idea.propose-sequence, re-entered on that correction, takes its single change route, the sequence entry is replaced (the artifact carries no sequence entry for a single change; the commits keep the earlier one), and the ledger's sequencing decision entry records the single change and why.
+
+Authority: the owner's confirmation of the plan's point 1 ("A one-item
+sequence stops being a sequence: its entry is replaced, git keeps the
+history, and the ledger records a 'single change' decision").
+
+At the end of `idea.propose-sequence`'s Notes, add a new last line:
+
+> A3 (owner, 2026-11-02): on a correction that leaves one item, the single change route also replaces the sequence entry (`idea` Write rules); that route's Mutates and Records for it are A4a's to state.
 
 ### 3.4 A superseded idea (`idea-ledger` item, Write rules)
 
@@ -117,7 +154,10 @@ APPEND after `the change links back to the idea; the records never move.`:
   `(intent, research, sequence, proposal and design)`.
 - K/templates/idea-ledger/review.md line 16: REPLACE
   `subject: intent | research | sequence | meaning` with
-  `subject: intent | research | sequence | proposal and design`.
+  `subject: intent | research | sequence | proposal and design`; and in its
+  leading comment (line 1) REPLACE
+  `Properties: subject (intent | research | sequence | meaning)` with
+  `Properties: subject (intent | research | sequence | proposal and design)`.
 - K/templates/examples/idea-ledger-run.md line 204 and
   K/templates/examples/idea-ledger/review.md line 18: REPLACE
   `subject: meaning` with `subject: proposal and design`.
@@ -153,10 +193,15 @@ In its Kit source, REPLACE the sentence pair beginning
 `Conflict, for the owner: G80 returns through the blocked route` and ending
 `is the owner's to settle.` with:
 
-> Conflict settled (owner, 2026-11-02, A3): G55's reading. G80's "one exact owner decision" is not carried; a lone remaining owner decision is a stop in the action, not the blocked route.
+> Conflict settled (owner, 2026-11-02, A3): G55's reading. G80's "one exact owner decision" is not carried; a lone remaining owner decision is a stop in the action, not the blocked route. Which steps may stop for it, beyond those with a Stop field, is schema wording for A4a.
 
-In W/drafts/frame.mapping.md, append to the last cell of the `blocked-route`
-Statement row (line 13): `; A3 (owner, 2026-11-02): G55's reading, G80's "one exact owner decision" not carried`.
+In W/drafts/frame.mapping.md:
+
+- append to the last cell of the `blocked-route` Statement row (line 13):
+  `; A3 (owner, 2026-11-02): G55's reading, G80's "one exact owner decision" not carried`;
+- in the PA14 `blocked-route` row (line 89), REPLACE
+  `the return condition (G80)` with
+  `the return condition (G80, narrowed at A3 to one concrete blocker)`.
 
 ## 7. `worker` profile (W/drafts/frame.md; walkthrough #7, HANDOFF #16)
 
@@ -184,10 +229,20 @@ In its Kit source, append: ` Explorer question (STATUS Q6 of 2026-10-18): no new
 
   and in the file's leading comment, before `Replace each instruction line with the content.`, add:
   `Verification section added 2026-11-02 (A3, owner: the verify-units result folds into the evidence entry).`
+- K/templates/examples/change-ledger/evidence.md (the one-entry example):
+  after its `## Limitation` section (the file's end), add a blank line and:
+
+  ```
+  ## Verification
+  Pass. The result was checked against task 2 and its proof after the second run at `d8e4f21`: the claim holds within the tested conditions, and the failed first run is preserved as recorded under Result.
+  ```
+
+  The run example `K/templates/examples/change-ledger-run.md` is left to
+  A1b with the action.
 - W/drafts/frame.mapping.md, the `change-ledger` Write rules row for evidence
   (line 34, "Write rules: evidence, acceptance, completion entries"): append
   to its last cell `A3 (owner, 2026-11-02): the verify-units result is the evidence entry's Verification section`.
-- Not changed: `framework.md`'s `change.execute` and the example runs. A1b's
+- Not changed: `framework.md`'s `change.execute` and the run example. A1b's
   execute drafting applies the fold to the action.
 
 ## 9. Unconfirmed defaults (HANDOFF #15)
@@ -232,9 +287,11 @@ In its Kit source, append: ` Explorer question (STATUS Q6 of 2026-10-18): no new
 - W/drafts/frame.mapping.md: add a Commands table row after the `integrate`
   row, in that table's column layout:
   `` `integrate-paths` `` | Definition, Effects | G39 | R398, R497, R499 | Declared at A3 (owner, 2026-11-02); the rows stay at `command:integrate`.
-  Then rewrite Q2 under the open questions to begin
-  `- **Q2. `integrate-paths` (decided 2026-11-02, A3: callable on its own).**`
-  and append: ` The owner chose callable: today's Change Complete calls it separately.`
+  In the `integrate` row (line 57), REPLACE
+  `` `integrate-paths` kept as text (confirmed, see open questions) `` with
+  `` `integrate-paths` declared as its own command at A3 (see open questions) ``.
+  Replace the whole Q2 bullet (line 116) with:
+  `` - **Q2. `integrate-paths` (decided 2026-11-02, A3: callable on its own).** The read-only report `integrate` takes its paths from (G39: R398, R497, R499, R530) was first kept as text in `integrate`'s Definition. The owner chose to make it callable on its own, because today's Change Complete calls it separately; it is declared as the command `integrate-paths`, and the rows stay at `command:integrate`. ``
 - No ledger row is re-pointed.
 
 ### 9.2 Confirmed as drafted
@@ -297,6 +354,9 @@ confirmed the recommendation. Edits:
 
 ### 11.1 Layout lines
 
+- W/drafts/frame.mapping.md, the `blocked-route` layout row (line 14):
+  REPLACE `Layout: Status, Statement, Kit source (assumption A10)` with
+  `Layout: Status, Summary, Statement, Kit source (assumption A10; Summary added at A3)`.
 - W/drafts/frame.md `# Preamble` intro: REPLACE
   `Stated once for every action and never per action: the default `blocked` route, the context rules, the batching rule for owner asks and the record header.`
   with
@@ -423,14 +483,19 @@ Append one entry at the end of `## Decision log` (after the entry beginning
   `01a19d47`, plan confirmed in the A3 planner session): **the A3 answers.**
   (1) Objectives: the owner approves the shape (outcome, boundaries, done
   items, measures); the agent decides the rest with recommended defaults;
-  one stop after `review-objective`; again only for a shape change (B1b H1).
-  (2) `blocked-route`: G55's reading; a lone owner decision is a stop.
+  one stop after `review-objective`; again only for a shape change (B1b H1);
+  `write-intent` repairs inside the shape without a stop.
+  (2) `blocked-route`: G55's reading; a lone owner decision is a stop
+  (which steps may stop is A4a's schema wording).
   (3) `project.context`: one rule with the owner's-request exception.
   (4) Overlap is flagged at the objective and at the proposal; at the
   objective, withdraw the new idea or split with the planning operations
   approved there; at the proposal, route, split (both updated) or withdraw
   the sequenced idea as superseded by standalone ideas or changes; a
-  sequence left with one item becomes a single change. (5) The idea-ledger
+  sequence left with one item becomes a single change and its sequence
+  entry is replaced. Each disposition maps to an existing option; the
+  routes that carry a split or a supersession to the other idea are A4a's
+  to state. (5) The idea-ledger
   review `subject` is `proposal and design`, as on the change ledger. (6)
   The `verify-units` result is the evidence entry's Verification section,
   same run and commit (for A1b). (7) Explorer: no new profile; research and
@@ -485,7 +550,7 @@ Append ` *Decided (owner, 2026-11-02, A3): <result>.*` to:
   "Proposed" item status bullets under "Drops": result `left out`.
 - W/conversion/frame/for-owner.md, item A1: result `confirmed, install-time`;
   the "Pending you" paragraph (line 133): result
-  `support material confirmed as drafted; superseded sequence entry per the A3 overlap decision; subject is proposal and design`.
+  `support material confirmed as drafted; the intent summary keeps idea.summary's existing definition; superseded sequence entry per the A3 overlap decision; subject is proposal and design`.
   Leave the `proposal.md` front matter clause as it is: A3 does not answer it.
 - W/conversion/change/for-owner.md, the three "Light" sub-bullets: R44's
   result `restored in the change item's specs paragraph`; R183's and R198's
@@ -496,4 +561,5 @@ Append ` *Decided (owner, 2026-11-02, A3): <result>.*` to:
 
 `openspec-kit2/framework.md`, the schema, `bin/`, the roadmap files, the
 audit files, every ledger row except R44's note, the example runs except the
-two `subject` lines, and every item §1 to §13 does not name.
+two `subject` lines and the one-entry evidence example, and every item §1 to
+§13 does not name.

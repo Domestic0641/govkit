@@ -82,6 +82,17 @@ The `framework.md` check reports 0 problems, and `check-server` reports 0.
   rows R398, R497 and R499 keep their destination, `command:integrate`.
 - **The new preamble topics take their text from B1b's accepted baseline**
   and the schema. Card-layout pointers are left out.
+- **The overlap dispositions use the existing Options.** At `idea.intent`,
+  withdraw is "route elsewhere" and split is "approve and pursue now". At
+  `change.propose`, split and supersede are "approve and start now", with the
+  design naming the other target's correction. The Asks and Notes say so.
+  The routes that carry a split or a supersession to the other idea, the
+  single change route's Mutates and Records for a replaced sequence entry,
+  and which steps may stop for a lone owner decision are A4a's to state. The
+  Notes and the decision log name each one (Plan Review round 1, findings 1,
+  4 and 7).
+- **`write-intent` repairs inside the shape without a stop**, consistent with
+  the owner's decision boundary (finding 3).
 - **What the executor returns rather than decides:** an OLD anchor that does
   not match once, a checker difference not explained by an SR item, and any
   wording SR does not give. These go back through Change Update.
@@ -122,7 +133,7 @@ policy's checkpoints.
 | DP-1 | `W/drafts/planning.md` | `idea.intent`, `change.propose`, `idea`, `idea-ledger`, `project.context`, `research` edits | SR §1 to §5, §10.2 |
 | DP-2 | `W/drafts/frame.md`, `W/drafts/frame.mapping.md`, `W/conversion/frame/catalogue-additions.md` | `blocked-route`, `worker`, `change-ledger`, `integrate-paths`, preamble topics, mapping rows | SR §6 to §9.1, §11 |
 | DP-3 | `W/drafts/change.md`, `W/drafts/rules.md`, `W/conversion/change/ledger.md` | R44, PA33, PA32, `open-items` Summary | SR §9.3, §10, §11 |
-| DP-4 | `K/templates/...` (four files) | `subject` value; Verification section | SR §4, §8 |
+| DP-4 | `K/templates/...` (five files) | `subject` value; Verification section and its example | SR §4, §8 |
 | DP-5 | `K/docs/infrastructure-requirements.md` | Open questions answered | SR §12 |
 | DP-6 | `W/STATUS.md`, `W/HANDOFF.md`, three for-owner sheets | Decision log, A3 section, item marks, results | SR §13 |
 | DP-7 | `openspec/changes/answer-conversion-open-questions/evidence.md` | Results for Automated Evidence 1 to 5 and Human Acceptance 1 to 4 | proposal, Evidence and Acceptance Plan |
