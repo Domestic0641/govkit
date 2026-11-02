@@ -199,7 +199,7 @@ where the two meet.
 
 ### A0. Move the kit checkpoint to current `main`
 
-- **Status:** Proposed.
+- **Status:** Done; [move-conversion-kit-checkpoint](../../openspec/changes/archive/2026-11-02-move-conversion-kit-checkpoint/).
 - **Outcome:**
   - The planning, frame and change ledgers point at the item's base commit.
     Every source diff since `fdc4dc43` has rows and a disposition.

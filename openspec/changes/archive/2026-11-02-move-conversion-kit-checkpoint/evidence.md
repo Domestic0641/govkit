@@ -194,7 +194,7 @@ standard and spec rows named.
 
 ## 1.3 Drift register (AE-3)
 
-[`workspace/conversion/drift/register.md`](../../../roadmaps/action-framework-conversion/workspace/conversion/drift/register.md)
+[`workspace/conversion/drift/register.md`](../../../../roadmaps/action-framework-conversion/workspace/conversion/drift/register.md)
 lists the 15 archived changes in the range. `diff` against
 `ls openspec/changes/archive` filtered to the range shows no difference.
 Every disposition is one of the five allowed values:
@@ -366,7 +366,7 @@ destinations:
 The audit sitting is an owner-approved work session (`launch-statement-yes`,
 Opus 5.5 high), started from checkpoint `80a194e5`. It audited sittings 1 and
 2 against the raw diffs and fixed nothing. The report is
-[`workspace/conversion/drift/audit.md`](../../../roadmaps/action-framework-conversion/workspace/conversion/drift/audit.md).
+[`workspace/conversion/drift/audit.md`](../../../../roadmaps/action-framework-conversion/workspace/conversion/drift/audit.md).
 
 - **Method and sample sizes.**
   - All 15 register entries, checked against each merge's touched files and
@@ -539,3 +539,42 @@ ok 495 - root creation front door returns clear/collision/incomplete without cre
 # duration_ms 172567.525367
 
 ```
+
+## Change Complete
+
+### Completion guard and practice archive
+
+- **A:** `9f0cfb2a` (accepted delivery `da8a1fe6`; later commits change only
+  `findings.md`). **T:** `origin/main` = `64424a6f`, the planning base.
+- **Origin item:** A0 in `roadmaps/action-framework-conversion/roadmap.md`.
+  The file's bytes at entry matched **T** (sha256 `2624c58d…`). The edit
+  replaces only the Status list item with a Done entry linking the archive.
+- **Links:** two outbound links in this file (`drift/register.md`,
+  `drift/audit.md`) gain one `../` for the archive depth. The `evidence/`
+  links are unchanged. Incoming mentions of the active path in the workspace
+  (`audit.md`, `register.md`, four drafts) are code-span history, not links,
+  and stay unchanged.
+- **Practice archive:**
+  `openspec-archive-rehearsal.mjs --target-ref 64424a6f --run-integration-check --roadmap-file roadmaps/action-framework-conversion/roadmap.md`
+  returned `passed`. Whitespace: no findings (synchronized-specs and
+  prospective-integration checks exit 0). Spec combination: `passed`, no
+  comparisons (`skip_specs: true`).
+- **Integration check:** `pass` on tree `90c6b048f741892a3d796dc6945db00cedcf992a`,
+  T commit `64424a6f`, one run (declaration from **T**, digest `8064a6c3…`;
+  the change branch's declaration is the same).
+
+### Archive and validation
+
+- **Archive:** `openspec-native.mjs archive move-conversion-kit-checkpoint --json --yes`
+  succeeded with no warnings: archived as
+  `openspec/changes/archive/2026-11-02-move-conversion-kit-checkpoint`,
+  `specsUpdated: false`. No active change folder remains.
+- **Compare-synced** against the saved practice-archive result: `passed`, no
+  paths.
+- **Links:** the two outbound drift links were rewritten for the archive
+  depth. Every internal link in this file resolves from the archived
+  location. The roadmap's A0 Done link resolves to the archive.
+- **Roadmap reconciliation:** the A0 Done Status entry is the only roadmap
+  write. The delivery matches the A0 outcome; priority, sequence,
+  dependencies, boundaries and the objective are unchanged, and other items
+  remain Proposed. There is no material strategic follow-up.
