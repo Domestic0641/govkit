@@ -323,3 +323,14 @@ command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
 duration: 177806ms
 ```
+
+## Change Review
+
+- **Round 1** at delivery `047662f4`: isolated Stage 1 (claude-bridge/claude-fable-5-1,
+  high); findings CR-1 to CR-4, all routed and remediated (`findings.md`).
+- **Round 2** at `172bd4d4`: context-integrated; all four resolved; no new
+  finding; delivery stable and acceptance-ready. Automated Evidence 1, 2 and
+  6 re-verified by the planner at `172bd4d4`; 3 to 5 unaffected and reused
+  from round 1.
+- **Human Acceptance 1:** pending the owner's decision, presented after round
+  2. Result to be recorded here when given.

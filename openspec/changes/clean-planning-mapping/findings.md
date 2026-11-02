@@ -154,3 +154,47 @@ Each finding was checked by the presiding planner against the files at
   the bounded round 2 confirms the corrections.
 
 Correction packet: see `plan-review.md` round 3.
+
+## Round 2 (automatic, from Change Execute remediation)
+
+### Preflight
+
+- **Entry provenance:** automatic, the Execute return at `172bd4d4`
+  (`execute:` successor to `047662f4`; base `5ecaeea7`; worktree clean).
+- **Diagnostics:** `openspec instructions apply --json` reports 20 tasks, 0
+  remaining; strict validation passes; `skip_specs: true` unchanged.
+- **Pre-integration record:** `evidence.md` records the final run `pass` on
+  tree `3b4c6cf2`; `matchesCheckpoint("3b4c6cf2", "172bd4d4", { change })`
+  returns **true** (the trees differ only in `evidence.md`). The first run's
+  record and capture remain, labelled as superseded. CR-4 resolved.
+  `.osgk/integration-check.yaml` unchanged between base and tip.
+- **Round count:** round 2 of the first count. Coverage `bounded`, Stage 1
+  context-integrated in this planner. Scope: the changed surfaces (two
+  distillation Rows lines, the R3 record, `evidence.md`, `tasks.md`) plus
+  dependent proof.
+
+### Stage 1 (context-integrated)
+
+- CR-1: G38's Rows line now labels R602b and R697
+  `action:review.delivery/step:review-delivery` and R1017
+  `action:change.complete/step:owner-acceptance`; G39's labels R690b
+  `rule:roadmap.relationship` and R565b
+  `action:change.complete/step:owner-acceptance`. Row ids unchanged; matches
+  C6 and the ledger. Resolved.
+- CR-2: `evidence.md` rerun dispositions record PA35's planning part as
+  absorbed; the design and proposal were corrected at `02d1fdd9`. Resolved.
+- CR-3: the R3 record's head note and prompt block carry C7's wording;
+  `grep -c "has uncommitted changes"` returns 0. Resolved.
+- CR-4: see Preflight. Resolved.
+- Dependent proof re-run by the planner at `172bd4d4`: planning checker 0
+  problems and no warnings, normal and strict (Automated Evidence 1); frame
+  strict still 1 problem (R475b) (Automated Evidence 2); validation passes
+  (Automated Evidence 6). Automated Evidence 3 to 5 are unaffected by the
+  remediation and stand on the round 1 evidence.
+- No newly introduced defect.
+
+### Stage 2
+
+No item needs disposition. The delivery at `172bd4d4` is stable and achieves
+the confirmed outcome. Acceptance readiness: ready. Human Acceptance 1 is
+presented to the owner by this planner; it is not inferred.
