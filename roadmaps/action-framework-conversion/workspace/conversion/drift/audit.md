@@ -137,6 +137,7 @@ Observations, not findings:
   entry names it. It is the only new row missing from the register.
 - **Recommended fix:** add R2323 to that entry's rows: helper first for
   non-change launches, `command:session-launch`.
+- **Remediated (sitting 4, task 4.1):** R2323 added to the launch-non-change-governed-sessions entry (helper first for non-change launches, `command:session-launch`).
 
 ### AF-2: the check-integration-before-archive entry misses six of its rows
 
@@ -154,6 +155,7 @@ Observations, not findings:
   A1c, so no disposition changes.
 - **Recommended fix:** add R439b, R439c and R440–R443 to the
   check-integration-before-archive entry. Note that R439a is mixed.
+- **Remediated (sitting 4, task 4.1):** R439b, R439c and R440–R443 added to the check-integration-before-archive entry, with R441 as R441a–R441c after AF-6. R439a is noted as mixed.
 
 ### AF-3: register file lists and reasons are incomplete
 
@@ -198,6 +200,7 @@ Observations, not findings:
     and A1b's pass 0;
   - name the carried rows on each change that touched them, or the
     superseding rows once AF-4 and AF-5 are fixed.
+- **Remediated (sitting 4, task 4.1):** File lists completed for cross-platform-line-endings, recoverable-session-handoff-interruption, project-declared-pre-integration-check and check-integration-before-archive. The M7 note was added to enforce-whitespace-at-checkpoint. The archived own-branch entry for Execute and Review (`agent-action-runtime` spec, `targets.mjs`) is registered for A1a's and A1b's pass 0. The superseding rows are named where the carried rows were: R2378 under project-declared-pre-integration-check; R2379 under guide-review-dispatch-refusals, launch-non-change-governed-sessions and recoverable-session-handoff-interruption; R2376 under launch-non-change-governed-sessions; R2377 under host-model-role-defaults.
 
 ### AF-4: model-roles.yaml carry-forwards leave R325 and R329 stale
 
@@ -225,6 +228,7 @@ Observations, not findings:
     destinations, with the layers part as in R2299–R2305.
   - Update the AE-2 cells for F51 and F52 and the register entries for
     host-model-role-defaults and launch-non-change-governed-sessions.
+- **Remediated (sitting 4, task 4.1):** R2376 (F52) supersedes R325 and is split: R2376a and R2376c are `profile:planner`, and R2376b (the two workflows) is `routing-layer:owner-messages`. R2377 (F51) supersedes R329 and is split: R2377a is `left-to:kit-mechanics` as R329, R2377b is `profile:user-selected` as R2300, and R2377c is `left-to:kit-mechanics` as R2299 and R2301–R2305. The AE-2 cells for F51 and F52 are updated, and the register is too (AF-3). The new held item KM-14 (`planner`, planning mapping) and KM-8 name the pieces.
 
 ### AF-5: osgk.mjs and session-handoff.mjs carry-forwards leave R405 and R408 incomplete
 
@@ -249,6 +253,7 @@ Observations, not findings:
   - **R408:** supersede it with a row citing F42–F44 and F50 that adds the
     non-change form. Split off the non-change part to go with R2311b.
   - Update the AE-2 cells.
+- **Remediated (sitting 4, task 4.1):** R2378 (F38–F39) supersedes R405 and adds `integration-check`. R2379 (F42–F44, F50) supersedes R408 and is split: R2379a is `command:session-launch` as R408, R2379b (the non-change form) is `routing-layer:owner-messages` with R2311b, and R2379c (the time limit) is `left-to:kit-mechanics` as R2312 and R2350. The AE-2 cells are updated: F38, F39, F42–F44 and F50 cite the new rows, and F40, F41 and F45–F49 carry R2379.
 
 ### AF-6: three rows hold parts with different destinations but are not split
 
@@ -286,3 +291,4 @@ Observations, not findings:
     `superseded:M4`).
   - Mark each parent `out-of-scope:split`, update KM-7 and KM-11 and the
     AE-2 cells, and rerun AE-1.
+- **Remediated (sitting 4, task 4.1):** R2344 is split into R2344a (lifecycle, `command:session-launch`), R2344b (`routing-layer:owner-messages`), R2344c (`superseded:M2`) and R2344d. R2344d is a fourth piece for the closing sentence, which limits the lifecycle handoff and goes to `command:session-launch`, so the pieces cover the statement in order. R2352 is split into R2352a (lifecycle) and R2352b (`routing-layer:owner-messages`). R441 is split into R441a, R441b (`superseded:M4`) and R441c. The restore clause sits mid-sentence, so "records and stops" is its own piece, R441c, with R441a's destination. Each parent is `out-of-scope:split`. KM-7, KM-11 and the AE-2 cells for F73, F82–F84 and C3 are updated.

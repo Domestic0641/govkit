@@ -128,21 +128,21 @@ standard and spec rows named.
 | F35 | `osgk-updater.mjs` | 819-822 | R2328 |
 | F36 | `osgk-updater.mjs` | 825-826 | R2328 |
 | F37 | `osgk-updater.mjs` | 846-846 | R2328 |
-| F38 | `osgk.mjs` | 12-12 | carry R405: dispatches the new `integration-check` subcommand (its row is R2326) |
-| F39 | `osgk.mjs` | 19-20 | carry R405: as F38 |
-| F40 | `session-handoff.mjs` | 6-6 | carry R408: usage line unchanged; coverage refusal comes first (R2346) |
-| F41 | `session-handoff.mjs` | 9-9 | carry R408: usage text says a bounded round is not dispatched (R2348, R2349) |
-| F42 | `session-handoff.mjs` | 11-11 | carry R408: non-change `start` usage (R2311b, R2311h, R2359, R2360, R2362) |
-| F43 | `session-handoff.mjs` | 15-16 | carry R408: usage states the time limit (R2350) |
-| F44 | `session-handoff.mjs` | 21-21 | carry R408: `--target` option (R2311h) |
-| F45 | `session-handoff.mjs` | 35-35 | carry R408: implementation label refactor |
-| F46 | `session-handoff.mjs` | 40-41 | carry R408: lenient option parsing (R2349) |
-| F47 | `session-handoff.mjs` | 44-46 | carry R408: as F46 |
-| F48 | `session-handoff.mjs` | 49-57 | carry R408: coverage refusal before option errors (R2346, R2349) |
-| F49 | `session-handoff.mjs` | del@60 | carry R408: as F45 |
-| F50 | `session-handoff.mjs` | 66-66 | carry R408: passes `target` (R2311h) |
-| F51 | `model-roles.yaml` | 2-5 | carry R325–R328: header comment lists the layers (R2299–R2305); role ids unchanged |
-| F52 | `model-roles.yaml` | 17-18 | carry R325: planner gains `osgk-improvement-capture` and `osgk-roadmap-develop` (the non-change question, R2311b) |
+| F38 | `osgk.mjs` | 12-12 | R2378 |
+| F39 | `osgk.mjs` | 19-20 | R2378 |
+| F40 | `session-handoff.mjs` | 6-6 | carry R2379 (supersedes R408; audit AF-5): usage line unchanged; coverage refusal comes first (R2346) |
+| F41 | `session-handoff.mjs` | 9-9 | carry R2379 (supersedes R408; audit AF-5): usage text says a bounded round is not dispatched (R2348, R2349) |
+| F42 | `session-handoff.mjs` | 11-11 | R2379, R2379a, R2379b, R2379c |
+| F43 | `session-handoff.mjs` | 15-16 | R2379, R2379a, R2379b, R2379c |
+| F44 | `session-handoff.mjs` | 21-21 | R2379, R2379a, R2379b, R2379c |
+| F45 | `session-handoff.mjs` | 35-35 | carry R2379 (supersedes R408; audit AF-5): implementation label refactor |
+| F46 | `session-handoff.mjs` | 40-41 | carry R2379 (supersedes R408; audit AF-5): lenient option parsing (R2349) |
+| F47 | `session-handoff.mjs` | 44-46 | carry R2379 (supersedes R408; audit AF-5): as F46 |
+| F48 | `session-handoff.mjs` | 49-57 | carry R2379 (supersedes R408; audit AF-5): coverage refusal before option errors (R2346, R2349) |
+| F49 | `session-handoff.mjs` | del@60 | carry R2379 (supersedes R408; audit AF-5): as F45 |
+| F50 | `session-handoff.mjs` | 66-66 | R2379, R2379a, R2379b, R2379c |
+| F51 | `model-roles.yaml` | 2-5 | R2377, R2377a, R2377b, R2377c |
+| F52 | `model-roles.yaml` | 17-18 | R2376, R2376a, R2376b, R2376c |
 | F53 | `harness-workspaces.md` | 221-225 | R2298 |
 | F54 | `harness-workspaces.md` | 229-266 | R2299, R2300, R2301, R2302, R2303, R2304, R2305, R2306, R2307, R2308, R2366, R2367, R2368, R2369, R2370 |
 | F55 | `harness-workspaces.md` | 278-281 | R2309, R2366, R2367, R2368, R2369, R2370 |
@@ -163,7 +163,7 @@ standard and spec rows named.
 | F70 | `operations-and-handoffs.md` | 916-920 | R2332, R2333 |
 | F71 | `operations-and-handoffs.md` | 946-946 | R2334 |
 | F72 | `operations-and-handoffs.md` | 974-1008 | R2335, R2336, R2337, R2338, R2339, R2340, R2341, R2342, R2343 |
-| F73 | `operations-and-handoffs.md` | 1020-1022 | R2344 |
+| F73 | `operations-and-handoffs.md` | 1020-1022 | R2344, R2344a, R2344b, R2344c, R2344d |
 | F74 | `spec.md` | 943-943 | R2345, R2345a, R2345b |
 | F75 | `spec.md` | 950-950 | R2345, R2345a, R2345b |
 | F76 | `spec.md` | 2303-2306 | carry R1864: new scenario only; ledger statements keep requirement text, not scenarios |
@@ -172,9 +172,9 @@ standard and spec rows named.
 | F79 | `spec.md` | 2386-2427 | R2347, R2348, R2349, R2350 |
 | F80 | `spec.md` | 2722-2726 | R2351 |
 | F81 | `spec.md` | 2733-2750 | R2351 |
-| F82 | `spec.md` | 6228-6228 | R2352 |
-| F83 | `spec.md` | 6232-6232 | R2352 |
-| F84 | `spec.md` | 6235-6236 | R2352 |
+| F82 | `spec.md` | 6228-6228 | R2352, R2352a, R2352b |
+| F83 | `spec.md` | 6232-6232 | R2352, R2352a, R2352b |
+| F84 | `spec.md` | 6235-6236 | R2352, R2352a, R2352b |
 | F85 | `spec.md` | 6383-6383 | R2353 |
 | F86 | `spec.md` | 6393-6396 | R2353 |
 | F87 | `spec.md` | 6416-6416 | R2354 |
@@ -190,7 +190,7 @@ standard and spec rows named.
 | F97 | `spec.md` | 7097-7192 | R2358, R2359, R2360, R2361, R2362, R2363, R2364, R2365 |
 | C1 | `SKILL.md` | 483-485 | R422, R422a, R422b |
 | C2 | `SKILL.md` | 237-239 | R423, R423a, R423b, R423c |
-| C3 | `testing-and-evidence.md` | 132-246 | R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436, R437, R438, R439, R439a, R439b, R439c, R440, R441, R442, R443, R444, R445, R446, R447, R448 |
+| C3 | `testing-and-evidence.md` | 132-246 | R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436, R437, R438, R439, R439a, R439b, R439c, R440, R441, R441a, R441b, R441c, R442, R443, R444, R445, R446, R447, R448 |
 
 ## 1.3 Drift register (AE-3)
 
@@ -405,3 +405,69 @@ Opus 5.5 high), started from checkpoint `80a194e5`. It audited sittings 1 and
 - **AE-4.** The audit report exists. Its findings are open until task 4.1.
 - **Boundary.** This sitting changed only `audit.md`, this entry and the 3.1
   tick in `tasks.md`.
+
+## 4.1 Remediation (audit AF-1 to AF-6)
+
+Owner-approved sitting 4, worker at Opus 5.5 medium, from the audit commit
+`1988dc94`. Each finding was fixed as its "Recommended fix" says and is
+marked remediated in `workspace/conversion/drift/audit.md`. No disposition or
+decided destination changed, and no A3 item was added.
+
+- **AF-1 to AF-3 (register):**
+  - R2323 is added to launch-non-change-governed-sessions;
+  - R439b, R439c and R440–R443 are added to check-integration-before-archive,
+    with R439a noted as mixed;
+  - four file lists are completed;
+  - the M7 note is added for `osgk-manage-documentation`;
+  - the archived own-branch entry for Execute and Review is registered for
+    A1a's and A1b's pass 0;
+  - the superseding rows are named where the carried rows were.
+- **AF-4 and AF-5 (new frame rows):**
+  - R2376–R2376c (F52) supersede R325;
+  - R2377–R2377c (F51) supersede R329;
+  - R2378 (F38–F39) supersedes R405;
+  - R2379–R2379c (F42–F44, F50) supersede R408.
+
+  Each non-change piece (R2376b, R2379b) goes to
+  `routing-layer:owner-messages` with R2311b. The time-limit piece (R2379c)
+  goes to `left-to:kit-mechanics`, as R2350 does. The four replaced rows carry
+  `superseded by` marks.
+- **AF-6 (splits):**
+  - R2344 becomes R2344a–R2344d;
+  - R2352 becomes R2352a–R2352b;
+  - change R441 becomes R441a–R441c.
+
+  Each parent is now `out-of-scope:split`. Each split needed one more piece
+  than the audit proposed, so that the pieces cover the statement in order:
+  R2344d (the closing limit sentence) and R441c ("records … and stops").
+- **AE-2 cells:**
+  - F38, F39, F42–F44, F50, F51, F52, F73, F82–F84 and C3 now name the new
+    rows;
+  - F40, F41 and F45–F49 carry R2379.
+
+  A script compared all 101 cells with the hunks each ledger row's Note
+  cites, and found no mismatch.
+- **Held items:**
+  - KM-7 (lifecycle pieces R2344a, R2344d, R2352a, R2379a; non-change pieces
+    named);
+  - KM-8 (R2377b);
+  - KM-11 (R441a and R441c; R441b superseded:M4);
+  - new KM-14 in `drafts/planning.mapping.md`, because `planner` was merged
+    into `drafts/planning.md` (R2376a, R2376c).
+
+  Every new row that feeds a drafted item is named in a held item.
+
+**AE-1 rerun.** `node bin/check-mapping.mjs planning|frame|change`:
+
+| Ledger | Rows (audit → now) | Problems | Warnings (audit → now) |
+| --- | --- | --- | --- |
+| planning | 1531 → 1531 | 0 | 27 → 27 |
+| frame | 2637 → 2656 | 0 | 31 → 36 |
+| change | 717 → 720 | 0 | 18 → 19 |
+
+The warnings were diffed against the `1988dc94` ledgers in a copy of the
+workspace. In the frame ledger, R2344 and R2352 dropped out as split parents.
+Seven new pieces were added: R2344a, R2344d, R2352a, R2376a, R2376c, R2377b
+and R2379a. In the change ledger, R441 dropped out and R441a and R441c were
+added. Every warning names a new row of this move. Every one of them is
+"no distillation group lists it" and is named in a held item.

@@ -17,7 +17,7 @@
 
 ## 4. Sitting 4: remediation (only if audit findings)
 
-- [ ] 4.1 If the audit has no findings, record "not needed". Otherwise, fix each finding at Opus 5.5 medium (Execute worker), mark it remediated in `audit.md` and rerun AE-1. One commit.
+- [x] 4.1 If the audit has no findings, record "not needed". Otherwise, fix each finding at Opus 5.5 medium (Execute worker), mark it remediated in `audit.md` and rerun AE-1. One commit.
 
 ## 5. Verification
 
