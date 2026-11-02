@@ -1,0 +1,9 @@
+diff --git a/.agents/skills/osgk-change-initiate/SKILL.md b/.agents/skills/osgk-change-initiate/SKILL.md
+index fe892a19..3c6cdc4e 100644
+--- a/.agents/skills/osgk-change-initiate/SKILL.md
++++ b/.agents/skills/osgk-change-initiate/SKILL.md
+@@ -483 +483,3 @@ with these exact values:
+-  `git diff --check`.
++  the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
++  (staged paths compared with the work's base: on a change branch,
++  `git merge-base HEAD <default branch>`; never the run's starting commit).

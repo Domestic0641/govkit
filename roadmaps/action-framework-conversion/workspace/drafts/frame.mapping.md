@@ -117,3 +117,22 @@ From the framework's current shape (recommendations for the owner, who authors `
 - **Q4. `user-selected`'s Model (confirmed).** "The model and reasoning pair the owner names" is G61's first sentence (R1757b); no group gives another Model line, and the profile has no role of its own in `model-roles`.
 - **Q5.** *Settled by the PA14 catalogue merge: the whole item in `drafts/planning.md` carries `project-context`.* **`project.context`'s Observed by stays empty** until the fact check in `bin/lib/framework.mjs` loads every drafts file's commands (T4); the value is `project-context` (`drafts/planning.md`).
 - **Q6. Applies for `build.coding`** is drafted `pasted`; the owner may prefer `linked` if the executor's rendered text grows too long. The other Applies values are the planning drafts' (Q5 there, decided: as drafted).
+
+## Held items from the checkpoint move (fdc4dc43 → 64424a6f)
+
+Added in A0 (`openspec/changes/move-conversion-kit-checkpoint`). The draft
+text was not rewritten. Each item names the frame rows (unless marked) that
+now feed a drafted item, and the rows they replace. A row marked `review:` is
+waiting for the classifier sitting. The drift register
+(`conversion/drift/register.md`) names the archived change behind each one.
+
+| Held item | Draft item | New rows (replaced rows) | What changed in the kit |
+| --- | --- | --- | --- |
+| KM-1 | `blocked-route` | R2345b (R1755b) | The split of "Automatic Change Review isolates only the first delivery" was redone. This piece says `Unbounded` coverage stops for requalification, and missing or untrusted baseline facts fail closed. |
+| KM-2 | `context-rules` | R2369 (R226), R2371 (R248) | Paragraphs renumbered only; update the Kit source citations. |
+| KM-3 | `model-roles` | R2298 (R217), R2310, R2365, R2370 (R227) | Layered role profiles (host file and change overlay), and the profile preview names the layer that supplied each tier. |
+| KM-4 | `openspec-archive-rehearsal` | R2327 (R399), R2329 (R543), R2330 (R546), R2331 (R547), R2343 | The rehearsal checks staged whitespace against the base and takes `--run-integration-check`. |
+| KM-5 | `plan-readiness` | change R422a (change R76), change R423b (change R56b) | The validation pieces of the Initiate and Update write steps, re-split after the whitespace check was added to them. |
+| KM-6 | `reviewer-dispatch` | R2346 (R1866) | The coverage refusal comes before any option error. |
+| KM-7 | `session-launch` | R2311a, R2311d, R2311f (R238a), R2323 (R273), R2354 (R2256), R2357 (R2282), R2372 (R249), R2374 (R252), R2375 (R272); at `review:` R2311b, R2311h, R2313, R2314, R2316, R2317, R2319, R2320, R2344 (R621), R2352 (R2236), R2359, R2360, R2362 | The `launch-approval` policy applies first; direct-launch checks; `start` blocks with a time limit and is never rerun once returned; launches for Roadmap Develop and Improvement Capture. Whether those launches belong here is the classifier's question, and the owner's through A3 if it conflicts with M2. |
+| KM-8 | `user-selected` | R2300, R2356 (R2269) | The owner-named pair needs both model and reasoning level, and is the highest profile layer for one launch. |

@@ -87,3 +87,12 @@ Seven change groups add nothing (C-G25 `docs.one-owner`, C-G26 `owner.authority`
 3. No further paragraph splitting.
 4. Intent versus Statement is left to the next 5a audit.
 5. Held-workflow sentences stay in the rules with their application named in Kit source.
+
+## Held items from the checkpoint move (fdc4dc43 → 64424a6f)
+
+Added in A0 (`openspec/changes/move-conversion-kit-checkpoint`). The draft
+text was not rewritten.
+
+| Held item | Draft item | New rows (replaced rows) | What changed in the kit |
+| --- | --- | --- | --- |
+| KM-12 | `review.isolation` | frame R2345a (frame R1755a), frame R2347, frame R2348 | `effectively new` coverage needs an explicit owner question, and a review-helper refusal never changes coverage. |

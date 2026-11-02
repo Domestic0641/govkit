@@ -1,0 +1,834 @@
+diff --git a/.openspec-kit/bin/generate-agent-action-catalog.mjs b/.openspec-kit/bin/generate-agent-action-catalog.mjs
+index 83cc4055..532962a4 100644
+--- a/.openspec-kit/bin/generate-agent-action-catalog.mjs
++++ b/.openspec-kit/bin/generate-agent-action-catalog.mjs
+@@ -5,0 +6 @@ import { parseReadableYaml } from '../lib/agent-action-runtime/yaml.mjs';
++import { toLf } from '../lib/line-endings.mjs';
+@@ -216 +217 @@ export async function managedEntryOutputs(root) {
+-  if (process.argv.includes('--check') && agents.block.replaceAll('\r\n', '\n') !== template.block.replaceAll('\r\n', '\n')) {
++  if (process.argv.includes('--check') && toLf(agents.block) !== toLf(template.block)) {
+@@ -235 +236 @@ async function main() {
+-    if(actual.replaceAll('\r\n','\n')!==expected.replaceAll('\r\n','\n')){process.stderr.write(path+' drift\n');process.exitCode=1;}
++    if(toLf(actual)!==toLf(expected)){process.stderr.write(path+' drift\n');process.exitCode=1;}
+diff --git a/.openspec-kit/bin/integration-check.mjs b/.openspec-kit/bin/integration-check.mjs
+new file mode 100644
+index 00000000..5359651b
+--- /dev/null
++++ b/.openspec-kit/bin/integration-check.mjs
+@@ -0,0 +1,61 @@
++#!/usr/bin/env node
++import {resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {exitCodeForStatus, runCheck} from '../lib/integration-check.mjs';
++
++export const INTEGRATION_CHECK_USAGE = 'Usage: ./osgk integration-check run [--ref <commit>] [--declaration-from <commit>] [--json]';
++
++export function parseRunArgs(args) {
++  const options = {ref: undefined, declarationFrom: undefined, json: false};
++  for (let index = 0; index < args.length; index += 1) {
++    const arg = args[index];
++    if (arg === '--json') options.json = true;
++    else if (arg === '--ref' || arg === '--declaration-from') {
++      const value = args[index + 1];
++      if (value === undefined || value.startsWith('--')) throw new Error(`missing-value:${arg}`);
++      if (arg === '--ref') options.ref = value; else options.declarationFrom = value;
++      index += 1;
++    } else throw new Error(`unknown-argument:${arg}`);
++  }
++  if (options.declarationFrom !== undefined && options.ref === undefined) throw new Error('declaration-from-requires-ref');
++  return options;
++}
++
++function printRecord(record, json) {
++  if (json) {
++    process.stdout.write(`${JSON.stringify(record, null, 2)}\n`);
++    return;
++  }
++  process.stdout.write(`pre-integration check: ${record.status}\n`);
++  if (record.treeId) process.stdout.write(`tree: ${record.treeId}\n`);
++  if (record.declarationDigest) process.stdout.write(`declaration: ${record.declarationDigest}\n`);
++  if (record.command.length) process.stdout.write(`command: ${JSON.stringify(record.command)}\n`);
++  if (record.exitCode !== null) process.stdout.write(`exit: ${record.exitCode}\n`);
++  if (record.durationMs !== null) process.stdout.write(`duration: ${record.durationMs}ms\n`);
++  if (record.reason) process.stdout.write(`reason: ${record.reason}\n`);
++  if (record.outputTail) process.stdout.write(`output tail:\n${record.outputTail}\n`);
++}
++
++export async function runIntegrationCheckCli(args, root) {
++  if (args.length === 1 && args[0] === '--help') {
++    process.stdout.write(`${INTEGRATION_CHECK_USAGE}\n`);
++    return null;
++  }
++  const [operation, ...rest] = args;
++  if (operation !== 'run') throw new Error(`unknown-operation:${operation ?? '(none)'}`);
++  const options = parseRunArgs(rest);
++  const record = await runCheck({root, ref: options.ref, declarationFrom: options.declarationFrom});
++  printRecord(record, options.json);
++  process.exitCode = exitCodeForStatus(record.status);
++  return record;
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const root = resolve(fileURLToPath(import.meta.url), '../../..');
++  try {
++    await runIntegrationCheckCli(process.argv.slice(2), root);
++  } catch (error) {
++    process.stderr.write(`integration-check-unavailable: ${error.message}. Run ./osgk integration-check run --help.\n`);
++    process.exitCode = 1;
++  }
++}
+diff --git a/.openspec-kit/bin/openspec-archive-rehearsal.mjs b/.openspec-kit/bin/openspec-archive-rehearsal.mjs
+index bd5eef4f..e15bc949 100644
+--- a/.openspec-kit/bin/openspec-archive-rehearsal.mjs
++++ b/.openspec-kit/bin/openspec-archive-rehearsal.mjs
+@@ -9,0 +10,2 @@ import { resolveRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
++import { lineEndingKind } from '../lib/line-endings.mjs';
++import { runCheck } from '../lib/integration-check.mjs';
+@@ -131,0 +134,6 @@ export function checkTree(repo, commit, targetRef, env = process.env, options =
++        } else if (!proof && options.archivePath && options.change && path.startsWith(`${options.archivePath}/`) && path.endsWith('.md') && message === 'new blank line at EOF.') {
++          const blob = git(repo, ['show', `${tree}:${path}`], env);
++          if (!blob.error && blob.status === 0 && !blob.stdout.includes('\ufffd')) {
++            const lines = blob.stdout.split('\n'), cleanLines = eligibleWhitespace(blob.stdout, path).split('\n');
++            if (lineNumber > cleanLines.length && lines.slice(lineNumber - 1).every(line => /^\r?$/.test(line))) hint = { kind: 'completion-correctable', sourcePath: `openspec/changes/${options.change}/${path.slice(options.archivePath.length + 1)}` };
++          }
+@@ -166,0 +175,20 @@ async function files(root, prefix = '') {
++// Read-only check: a file that mixes LF and CR LF fails OpenSpec validation or
++// archive in ways that do not name the cause. Rewriting stays byte-faithful.
++const MIXED_ENDINGS_FIX = "Convert each listed file to LF line endings (this repository's .gitattributes uses eol=lf), then rerun the rehearsal.";
++async function mixedEndingPaths(root, prefix, extensions) {
++  const mixed = [];
++  for (const path of await files(root)) {
++    if (extensions.some(extension => path.endsWith(extension)) && lineEndingKind(await readFile(join(root, path), 'utf8')) === 'mixed') mixed.push(`${prefix}/${path}`);
++  }
++  return mixed.sort();
++}
++const mixedEndings = (status, paths) => result(status, paths, { reason: 'mixed-line-endings', fix: MIXED_ENDINGS_FIX });
++async function mixedArtifactResult(changeRoot, change) {
++  const paths = await mixedEndingPaths(changeRoot, `openspec/changes/${change}`, ['.md', '.yaml', '.yml']);
++  return paths.length ? mixedEndings('archive-blocked', paths) : null;
++}
++async function mixedSpecResult(specRoot) {
++  const paths = await mixedEndingPaths(specRoot, 'openspec/specs', ['.md']);
++  return paths.length ? mixedEndings('specs-invalid', paths) : null;
++}
++
+@@ -228,0 +257,2 @@ export async function rehearseFromRef(repo, change, rev, outDir) {
++    const mixedArtifacts = await mixedArtifactResult(join(temp, 'openspec/changes', change), change);
++    if (mixedArtifacts) return mixedArtifacts;
+@@ -234,0 +265,2 @@ export async function rehearseFromRef(repo, change, rev, outDir) {
++    const mixedSpecs = await mixedSpecResult(join(temp, 'openspec/specs'));
++    if (mixedSpecs) return mixedSpecs;
+@@ -261 +293 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
+-    checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`]);
++    const targetCommit = checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`]);
+@@ -287,0 +320,2 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
++    const mixedArtifacts = await mixedArtifactResult(join(openspec, 'changes', change), change);
++    if (mixedArtifacts) return mixedArtifacts;
+@@ -293,0 +328,2 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
++    const mixedSpecs = await mixedSpecResult(join(openspec, 'specs'));
++    if (mixedSpecs) return mixedSpecs;
+@@ -413,0 +450,30 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
++    // Opt-in pre-archive gate: the tree the real archive would integrate is
++    // checked before any archive effect. No commit is created and nothing is
++    // given a ref: the checked worktree sits on the real T commit with the
++    // merged tree read into its index and files.
++    if (options.runIntegrationCheck && output.status === 'passed') {
++      const treeId = output.whitespace.tree;
++      const storeEnv = { GIT_OBJECT_DIRECTORY: env.GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES: env.GIT_ALTERNATE_OBJECT_DIRECTORIES };
++      const declarationAt = ref => {
++        const row = git(repo, ['rev-parse', '--verify', '--quiet', `${ref}:.osgk/integration-check.yaml`], env);
++        return row.status === 0 ? row.stdout.trim() : null;
++      };
++      const targetDeclaration = declarationAt(targetCommit);
++      const branchDeclaration = declarationAt('HEAD');
++      const runs = [];
++      const attempt = async from => {
++        const record = await runCheck({ root: repo, ref: targetCommit, tree: treeId, declarationFrom: from, storeEnv });
++        runs.push({ declarationFrom: record.declarationFrom ?? from, declarationDigest: record.declarationDigest, status: record.status, record });
++      };
++      await attempt(targetCommit);
++      if (branchDeclaration !== targetDeclaration) await attempt('HEAD');
++      const decided = runs.map(run => run.status).filter(status => status !== 'none-declared');
++      const status = decided.length === 0 ? 'none-declared'
++        : decided.every(entry => entry === 'pass') ? 'pass' : decided.find(entry => entry !== 'pass');
++      output.integrationCheck = { status, treeId, targetCommit, runs };
++      if (status !== 'pass' && status !== 'none-declared') {
++        output.status = 'integration-check-failed';
++        output.paths = [];
++        output.detail = { integrationCheck: output.integrationCheck };
++      }
++    }
+@@ -426 +492 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
+-const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--json]
++const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--run-integration-check] [--json]
+@@ -450 +516,2 @@ completion-correctable identifies supported spec formatting for Completion to
+-correct in its own output. Hints change no status or disposition and qualify
++correct in its own output; it also covers surplus terminal blank lines in the
++completing change's Markdown outside evidence/, with sourcePath. Hints change no status or disposition and qualify
+@@ -454,0 +522,9 @@ lines from disposable synchronized Markdown specs; real files remain unchanged.
++--run-integration-check is opt-in and runs only after every other practice check
++passes. It checks the merged tree on top of the real T commit: the temporary
++worktree's HEAD stays T while its index and files hold the merged tree, so no
++commit is created and nothing gets a ref. The declared check runs there, first
++from T's declaration and then, when different, the change branch's.
++Output adds integrationCheck: {status, treeId, targetCommit, runs}; a non-passing
++check makes the status integration-check-failed with paths [] and the runs in
++detail. Nothing is written to the real repository; the worktree and its
++metadata are removed before the helper returns.
+@@ -457 +533,2 @@ Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-fa
+-merge-conflict, archive-divergence, spec-combination-mismatch, setup-failed.
++merge-conflict, archive-divergence, spec-combination-mismatch, integration-check-failed,
++setup-failed.
+@@ -468 +545 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
+-    let normalizeSpecEof = false, comparePath, sourceRef, writeSpecs;
++    let normalizeSpecEof = false, runIntegrationCheck = false, comparePath, sourceRef, writeSpecs;
+@@ -486,0 +564 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
++      else if (args[i] === '--run-integration-check') runIntegrationCheck = true;
+@@ -496 +574 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
+-      ? targetRef || roadmapFile || normalizeSpecEof || preservedEvidence.length || (comparePath ? sourceRef || writeSpecs : !sourceRef || !writeSpecs)
++      ? targetRef || roadmapFile || normalizeSpecEof || runIntegrationCheck || preservedEvidence.length || (comparePath ? sourceRef || writeSpecs : !sourceRef || !writeSpecs)
+@@ -502,2 +580,2 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
+-    else output = await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof });
+-    process.stdout.write(json || output.status !== 'passed' || output.whitespace?.findings.length ? `${JSON.stringify(output, null, 2)}\n` : 'Archive rehearsal passed.\n');
++    else output = await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof, runIntegrationCheck });
++    process.stdout.write(json || output.status !== 'passed' || output.whitespace?.findings.length ? `${JSON.stringify(output, null, 2)}\n` : output.integrationCheck ? `Archive rehearsal passed. Pre-integration check: ${output.integrationCheck.status}.\n` : 'Archive rehearsal passed.\n');
+diff --git a/.openspec-kit/bin/openspec-preflight.mjs b/.openspec-kit/bin/openspec-preflight.mjs
+index ed0ef020..93a7baeb 100755
+--- a/.openspec-kit/bin/openspec-preflight.mjs
++++ b/.openspec-kit/bin/openspec-preflight.mjs
+@@ -188,0 +189 @@ export function serializeWindowsCommand(command, commandArgs) {
++  // Deliberate CR/LF rejection (safety check, not line-ending normalization).
+diff --git a/.openspec-kit/bin/osgk-updater.mjs b/.openspec-kit/bin/osgk-updater.mjs
+index 0d0f48e3..5c5841cc 100755
+--- a/.openspec-kit/bin/osgk-updater.mjs
++++ b/.openspec-kit/bin/osgk-updater.mjs
+@@ -13,0 +14,2 @@ import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibilit
++import { hostProfilePath, seedHostProfile } from '../lib/session-handoff/profiles.mjs';
++import { splitLines, toLf } from '../lib/line-endings.mjs';
+@@ -165,0 +168 @@ function committedTreeReader(targetRoot, base) {
++    exactBytes: true,
+@@ -174,0 +178,11 @@ function committedTreeReader(targetRoot, base) {
++// Working-tree text may have been converted between LF and CR LF by Git; the
++// recorded digest matches either form of the same text. Binary or non-UTF-8
++// bytes are never converted.
++function matchesIgnoringLineEndings(bytes, digest) {
++  if (bytes.includes(0)) return false;
++  const text = Buffer.from(bytes).toString('utf8');
++  if (!Buffer.from(text, 'utf8').equals(bytes)) return false;
++  const lf = toLf(text);
++  return sha256(Buffer.from(lf, 'utf8')) === digest || sha256(Buffer.from(lf.replaceAll('\n', '\r\n'), 'utf8')) === digest;
++}
++
+@@ -177 +191 @@ export async function recognizeCurrentState(targetRoot, stateInput, readers = {
+-  readAgents: () => readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8'),
++  readAgents: async () => toLf(await readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8')),
+@@ -184 +198 @@ export async function recognizeCurrentState(targetRoot, stateInput, readers = {
+-    else if (sha256(actual.bytes) !== entry.sha256) drift.push({ path: entry.path, reason: 'content' });
++    else if (sha256(actual.bytes) !== entry.sha256 && (readers.exactBytes || !matchesIgnoringLineEndings(actual.bytes, entry.sha256))) drift.push({ path: entry.path, reason: 'content' });
+@@ -349 +363 @@ export function resolveGitHubTopology(targetRoot) {
+-  const remotes = git(targetRoot, ['remote']).stdout.trim().split(/\r?\n/u).filter(Boolean);
++  const remotes = splitLines(git(targetRoot, ['remote']).stdout.trim()).filter(Boolean);
+@@ -352,2 +366,2 @@ export function resolveGitHubTopology(targetRoot) {
+-  const fetchUrls = git(targetRoot, ['remote', 'get-url', '--all', remote]).stdout.trim().split(/\r?\n/u).filter(Boolean);
+-  const pushUrls = git(targetRoot, ['remote', 'get-url', '--push', '--all', remote]).stdout.trim().split(/\r?\n/u).filter(Boolean);
++  const fetchUrls = splitLines(git(targetRoot, ['remote', 'get-url', '--all', remote]).stdout.trim()).filter(Boolean);
++  const pushUrls = splitLines(git(targetRoot, ['remote', 'get-url', '--push', '--all', remote]).stdout.trim()).filter(Boolean);
+@@ -575,2 +589,2 @@ export async function extractBundle(archive, root, attempt) {
+-  const listing = runTarAttempt(['-tzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
+-  const verbose = runTarAttempt(['-tvzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
++  const listing = splitLines(runTarAttempt(['-tzf', archive], 'bundle-list-failed', attempt).stdout).filter(Boolean);
++  const verbose = splitLines(runTarAttempt(['-tvzf', archive], 'bundle-list-failed', attempt).stdout).filter(Boolean);
+@@ -722 +736,8 @@ export function validateUpgradeSpecs(worktree, installedVersion, incomingRuntime
+-export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
++/** Whether a completed updater result seeds the host model-roles file (design D4). */
++export function seedsHostProfile(result, { prepareOnly = false } = {}) {
++  if (prepareOnly || !result || typeof result !== 'object') return false;
++  if (result.status === 'integrated' || result.status === 'already-current') return true;
++  return result.status === 'prepared' && result.localOnly === true && !result.topology;
++}
++
++export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility, env = process.env, platform = process.platform } = {}) {
+@@ -769,0 +791,3 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
++    const hostPath = prepareOnly ? undefined : hostProfilePath({ env, platform });
++    // Seed the host model-roles file once after a completed run; it never overwrites and never decides the run.
++    const seed = () => seedHostProfile({ kitDefaultsPath: resolve(incomingRoot, '.openspec-kit/config/model-roles.yaml'), env, platform });
+@@ -773,0 +798 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
++      hostProfile:hostPath??null,
+@@ -789 +814,4 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
+-    if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
++    if (prepared.status === 'already-current') {
++      const current = await attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
++      return seedsHostProfile(current, { prepareOnly }) ? { ...current, hostProfile: await seed() } : current;
++    }
+@@ -791 +819,4 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
+-    if (prepareOnly || !prepared.topology) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
++    if (prepareOnly || !prepared.topology) {
++      const local = await attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
++      return seedsHostProfile(local, { prepareOnly }) ? { ...local, hostProfile: await seed() } : local;
++    }
+@@ -794 +825,2 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
+-    return {...await publishPrepared(prepared),...diagnostic};
++    const published = await publishPrepared(prepared);
++    return {...published,...diagnostic,...(seedsHostProfile(published, { prepareOnly }) ? { hostProfile: await seed() } : {})};
+@@ -814 +846 @@ export async function main() {
+-      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nRemovals: ${preview.removePaths.join(', ')||'none'}\nGenerated: ${preview.generatedPaths.join(', ')||'none'}\nLimits: ${preview.boundaries}\n`);
++      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nRemovals: ${preview.removePaths.join(', ')||'none'}\nGenerated: ${preview.generatedPaths.join(', ')||'none'}\nLimits: ${preview.boundaries}\n${preview.hostProfile ? `Host profile: ${preview.hostProfile} (created only if absent; never overwritten)\n` : ''}`);
+diff --git a/.openspec-kit/bin/osgk.mjs b/.openspec-kit/bin/osgk.mjs
+index a0759c5a..c06c13f5 100755
+--- a/.openspec-kit/bin/osgk.mjs
++++ b/.openspec-kit/bin/osgk.mjs
+@@ -11,0 +12 @@ import {runIntegrationCli, runIntegrationPathsCli} from './integrate.mjs';
++import {runIntegrationCheckCli} from './integration-check.mjs';
+@@ -17,0 +19,2 @@ if (process.argv[2] === 'branch-cleanup') {
++} else if (process.argv[2] === 'integration-check') {
++  try { await runIntegrationCheckCli(process.argv.slice(3), root); } catch (error) { process.stderr.write(`integration-check-unavailable: ${error.message}. Run ./osgk integration-check run --help.\n`); process.exitCode = 1; }
+diff --git a/.openspec-kit/bin/session-handoff.mjs b/.openspec-kit/bin/session-handoff.mjs
+index 849ef761..7c73c1e9 100644
+--- a/.openspec-kit/bin/session-handoff.mjs
++++ b/.openspec-kit/bin/session-handoff.mjs
+@@ -5,0 +6 @@ import { sessionHandoff, handoffResult } from '../lib/session-handoff/index.mjs'
++import { coverageRefusal } from '../lib/session-handoff/review.mjs';
+@@ -8 +9 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
+-  + ' | start --kind plan|change --coverage new|effectively-new --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
++  + ' | start --kind plan|change --coverage new|effectively-new (a bounded round is reviewed in the presiding session and is not dispatched) --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
+@@ -9,0 +11 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
++  + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h>'
+@@ -13 +15,2 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
+-  + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>';
++  + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>'
++  + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.';
+@@ -18 +21 @@ const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision'
+-  '--fresh-planner': 'freshPlanner' };
++  '--fresh-planner': 'freshPlanner', '--target': 'target' };
+@@ -31,0 +35 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
++  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
+@@ -35,0 +40,2 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
++    // Parse leniently: keep the first problem so the coverage refusal can still come first.
++    let problem = null;
+@@ -38,2 +44,3 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
+-      if (!key || !rest[i + 1]) throw new Error(USAGE);
+-      if (Object.hasOwn(flags, key)) throw new Error(`duplicate-option: ${rest[i]}`);
++      if (!key) { problem ??= ['unknown-option', rest[i]]; if (Object.hasOwn(FLAGS, rest[i + 1])) i -= 1; continue; }
++      if (!rest[i + 1] || Object.hasOwn(FLAGS, rest[i + 1])) { problem ??= ['option-missing-value', rest[i]]; i -= 1; continue; }
++      if (Object.hasOwn(flags, key)) { problem ??= ['duplicate-option', rest[i]]; continue; }
+@@ -41,0 +49,9 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
++    implementation = labelOf(flags.implementation, flags.reviewKind, flags.entry, work);
++    if (operation === 'start' && implementation === 'paseo-review') {
++      const refusal = coverageRefusal({ ...(flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {}), ...flags });
++      if (refusal) return refusal;
++    }
++    if (problem) {
++      return handoffResult(implementation, 'refused', problem[0], packet, { option: problem[1], usage: USAGE,
++        recovery: `Fix or remove ${problem[1]}; supported options are in usage. Do not change --coverage or any recorded review value to get past this.` });
++    }
+@@ -45 +60,0 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
+-    implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
+@@ -51 +66 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
+-    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner']
++    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target']
+diff --git a/.openspec-kit/config/model-roles.yaml b/.openspec-kit/config/model-roles.yaml
+index b5ea67ae..8a369909 100644
+--- a/.openspec-kit/config/model-roles.yaml
++++ b/.openspec-kit/config/model-roles.yaml
+@@ -2 +2,4 @@
+-# Project overrides: .osgk/model-roles.yaml; replace each named role tier, not its fields.
++# Layers, highest priority first: a model you name in chat, a change overlay
++# (openspec/changes/<name>/model-roles.yaml), a project overlay
++# (.osgk/model-roles.yaml), the host file (*nix: ~/.config/osgk/model-roles.yaml),
++# then these Kit defaults. Each layer replaces each named role tier whole, not its fields.
+@@ -13,0 +17,2 @@ roles:
++      - osgk-improvement-capture
++      - osgk-roadmap-develop
+diff --git a/.openspec-kit/standards/harness-workspaces.md b/.openspec-kit/standards/harness-workspaces.md
+index 0363a943..f5f57965 100644
+--- a/.openspec-kit/standards/harness-workspaces.md
++++ b/.openspec-kit/standards/harness-workspaces.md
+@@ -221,2 +221,5 @@ Use a configured role when no explicit owner, controlling-plan or Direction
+-choice applies. An explicit model/reasoning pair or external choice wins over
+-the setting below. Never use a provider default or substitute another pair.
++choice applies. An explicit owner-named model/reasoning pair or external choice
++wins over the setting below. An owner-named pair needs both a model and a
++reasoning level: if the owner names only a model, ask for the level instead of
++taking it from a profile. Never use a provider default or substitute another
++pair.
+@@ -226,13 +229,38 @@ the setting below. Never use a provider default or substitute another pair.
+-The managed `.openspec-kit/config/model-roles.yaml` supplies Kit defaults.
+-Put project overrides in committed `.osgk/model-roles.yaml`; upgrades leave it
+-alone. This is the only `.osgk/` file read for selection. It carries no frame
+-or session authority; retired `governed-frame.yaml` is not an input.
+-
+-Both files use `version: 1`, block maps/lists and a `roles` map. Each role names
+-its `workflows` and a `default` tier. Optional `first-line` and `extraordinary`
+-tiers hold a complete `model`/`thinking` pair or `role: <name>` reference.
+-References resolve the same tier in the named role; cycles or unknown roles
+-make that tier unusable. An absent higher tier, including through a reference,
+-requires an owner-named pair. Model IDs must match the live inventory exactly.
+-
+-Merge and validate as follows:
++Resolve the pair from these layers, highest priority first:
++
++1. A model and reasoning level the owner names in chat, such as "execute with X
++   at low". It covers that launch only.
++2. A change overlay, `openspec/changes/<change>/model-roles.yaml`. It is read
++   only for launches about that change and is archived with it.
++3. The project overlay, committed `.osgk/model-roles.yaml`. It is the only
++   `.osgk/` file read for selection, and upgrades leave it alone.
++4. The host file, `$XDG_CONFIG_HOME/osgk/model-roles.yaml`, or
++   `~/.config/osgk/model-roles.yaml` when `XDG_CONFIG_HOME` is unset. It
++   applies to every project on that host. The OSGK updater creates it from
++   the Kit defaults after a completed install or upgrade, including a
++   local-only one, if nothing exists there, and never overwrites it. Windows
++   has no host layer. macOS uses the same path, but its file waits for future
++   launch support there.
++5. The managed Kit defaults, `.openspec-kit/config/model-roles.yaml`.
++
++The three overlay files carry no frame or session authority; retired
++`governed-frame.yaml` is not an input.
++
++Every layer file uses `version: 1`, block maps/lists and a `roles` map. Each
++role names its `workflows` and a `default` tier. Optional `first-line` and
++`extraordinary` tiers hold a complete `model`/`thinking` pair or `role: <name>`
++reference. References resolve the same tier in the named role; cycles or
++unknown roles make that tier unusable. An absent higher tier, including
++through a reference, requires an owner-named pair. Model IDs must match the
++live inventory exactly.
++
++A seeded host file holds each role's tiers and the Kit's `launch-approval`,
++but no `workflows` lists, so a later Kit release that adds a mapping is not
++hidden by a stale copy. You may add `workflows` there. Once the host file
++exists, it stops later Kit releases from changing that host's models or
++`launch-approval`. To pick up new Kit defaults, compare the host file with
++`.openspec-kit/config/model-roles.yaml` and edit it, or delete it and rerun
++the updater to seed it again.
++
++Merge and validate as follows, applying each rule to every overlay layer in
++order:
+@@ -250,3 +278,4 @@ Merge and validate as follows:
+-- A missing or malformed default, malformed overlay, incomplete pair, unknown
+-  tier or wrong version leaves no usable profile. Report
+-  `profile-invalid:<reason>` and ask for a pair; never ignore a malformed overlay.
++- A missing or malformed default, malformed file at any layer, incomplete
++  pair, unknown tier or wrong version leaves no usable profile. Report
++  `profile-invalid:<reason>` and ask for a pair; never ignore a malformed
++  overlay.
+@@ -292,0 +322,3 @@ node .openspec-kit/bin/session-handoff.mjs profile --kind plan
++The preview lists the layers it read and the layer that supplied each tier and
++`launch-approval`. An owner-named pair reports `owner-named` and no layer.
++
+@@ -321 +353,6 @@ Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
+-change-lifecycle handoffs into the verified workspace. Apply the configured
++change-lifecycle handoffs into the verified change workspace, and for
++Roadmap Develop and Improvement Capture launches into the project's default
++workspace. When the helper cannot start a needed session, an approved
++direct `paseo run` always passes `--workspace <id>` and is checked afterwards
++with `paseo inspect <id> --json` (the *Offered direct launch* paragraph below has the rule).
++Apply the configured
+@@ -332 +369,12 @@ dispatches one isolated reviewer under
+-Roadmap Develop and Improvement Capture remain manual.
++A Roadmap Develop or Improvement Capture launch is a side launch through the
++helper's non-change form (step 4). Its approval is an explicit owner request
++for that target's session or a yes to one launch offer, recorded with the
++owner's words; a plan confirmation or lifecycle transition never approves it.
++Under `launch-approval: ask-on-escalation` that request or yes is the whole
++approval. Under `always-ask` the agent first states the launch and pair, then
++records the owner's yes as `--approval-source launch-statement-yes`, as for
++lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while
++that checkout is on the `origin/HEAD` branch, whatever checkout the caller is
++in; otherwise the helper returns the manual handoff. It sets no role labels,
++closes no session and never returns to a planner. The source session reports
++the launch (session, workspace, status) and continues its own workflow.
+@@ -398,0 +447,4 @@ fresh Execute session resumes delivery.
++   `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
++
++   Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying.
++
+@@ -419,0 +472,32 @@ fresh Execute session resumes delivery.
++   For a roadmap or improvement session, run the non-change form from any
++   checkout of the project; the target is named, not derived from the branch:
++
++   ```sh
++   node .openspec-kit/bin/session-handoff.mjs start \
++     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \
++     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \
++     --owner-words <words> --handoff <handoff>
++   ```
++
++   Use `owner-request` or `offer-yes` under `ask-on-escalation`; under
++   `always-ask` use `launch-statement-yes` with the owner's yes to your stated
++   launch.
++
++   To open such a session in another OSGK-governed project (for example OSGK
++   itself from a hosted project), run that project's own helper from that
++   project's primary checkout:
++
++   ```sh
++   cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
++     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
++   ```
++
++   The helper derives everything from that checkout, so the session lands in
++   that project's default workspace and its packet names the calling session as
++   its source. Never fall back to a direct `paseo run` when that helper fits.
++
++   Its packet is the same routing header with `for <improvement|roadmap> <name>`
++   in place of the change (`for <improvement|roadmap> <name>` instead of
++   `for change <name>`), the primary checkout's branch and commit, and the
++   source-session reference when readable.
++
+@@ -433,2 +517,3 @@ fresh Execute session resumes delivery.
+-   status), not a copyable continuation. Never rename a workspace to pass the
+-   identity check; provisioning titles it with the branch.
++   status), not a copyable continuation; after a non-change launch, report it
++   briefly and continue the source session's own workflow instead. Never
++   rename a workspace to pass the identity check; provisioning titles it with the branch.
+@@ -539,0 +625,2 @@ node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
++`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
++
+@@ -546,2 +633,3 @@ launch; reuse an earlier pair only when the owner says so. Both `--model` and
+-Always use the helper for governed work and handoffs when a lifecycle or work
+-launch fits, and never use direct Paseo commands to get around it.
++Always use the helper for governed work and handoffs when a lifecycle,
++non-change or work launch fits, and never use direct Paseo commands to get
++around it.
+@@ -553 +641 @@ offer it without waiting to be asked. State exactly what the session will do
+-(working directory or workspace, workflow and target), the full prompt it will
++(workspace, workflow and target), the full prompt it will
+@@ -556,0 +645,6 @@ several sessions. Run only the approved launches, each exactly as described.
++Take the intended workspace's identity from `paseo workspace ls --json` and
++always pass `--workspace <id>`; Paseo otherwise uses the caller's own
++workspace and ignores `--cwd`. Before sending anything, run
++`paseo inspect <id> --json` and compare its `Cwd` with the intended
++workspace's cwd. On a mismatch, run `paseo stop <id>`, send it nothing and
++report the mismatch to the owner.
+@@ -563 +657 @@ The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
+-`mark-planner` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
++`mark-planner` and read-only `profile`; a non-change `start` takes `--target <name>`. `manual` returns the complete packet without Paseo effects. Paseo
+diff --git a/.openspec-kit/standards/operations-and-handoffs.md b/.openspec-kit/standards/operations-and-handoffs.md
+index 1be54f2b..d7bcbf8a 100644
+--- a/.openspec-kit/standards/operations-and-handoffs.md
++++ b/.openspec-kit/standards/operations-and-handoffs.md
+@@ -623 +623,2 @@ Use this policy only for qualified pre-archive and final integration checks.
+-Ordinary workflow-owned edits still require clean `git diff --check` results.
++Ordinary workflow-owned edits still require a clean
++[checkpoint whitespace check](#check-staged-whitespace-against-the-base).
+@@ -646 +647 @@ returned zero. Never ignore whitespace globally or add broad attribute exclusion
+-   Completion alone corrects its own eligible output under the steps below.
++   Only Completion corrects, and only the eligible output named in step 4.
+@@ -649 +650,5 @@ returned zero. Never ignore whitespace globally or add broad attribute exclusion
+-   without another routine formatting decision. Preserve the original failure,
++   without another routine formatting decision. Markdown files of the completing
++   change outside `evidence/` are also eligible, for surplus terminal blank lines
++   only. The helper labels them `completion-correctable` with the active
++   `sourcePath`; trim that file before the real archive, or the finding's
++   archived path after it. Preserve the original failure,
+@@ -911,3 +916,5 @@ After selecting the action, use these ordinary, inspectable Git commands:
+-4. Review every owned file and relevant diff. Run focused validation and
+-   `git diff --check`.
+-5. Stage only exact qualified paths; inspect staged names and diff.
++4. Review every owned file and relevant diff. Run focused validation.
++5. Stage only exact qualified paths; inspect staged names and diff. Then run
++   the [checkpoint whitespace
++   check](#check-staged-whitespace-against-the-base); correct, restage and
++   rerun until it passes.
+@@ -939 +946 @@ After selecting the action, use these ordinary, inspectable Git commands:
+-   - focused validation and `git diff --check` pass.
++   - focused validation and the checkpoint whitespace check pass.
+@@ -966,0 +974,35 @@ evidence-only recovery record.
++### Check staged whitespace against the base
++
++Bare `git diff --check` compares only unstaged edits to tracked files. It
++misses new files and anything already staged, so it can't serve as this
++check. Run this one after staging, before every commit or amendment:
++
++1. Use the run's immutable base recorded under step 3 of the [Git
++   procedure](#use-the-ordinary-inspectable-git-procedure). On a governed
++   branch, take it from `git merge-base HEAD <local default branch>` when the
++   run starts; this is where the branch left the default branch, or the last
++   default commit merged into it. For work committed directly on the default
++   branch it is `HEAD` when the run starts. Amending the run's working commit
++   keeps the same base.
++2. List this run's staged paths with `git diff --cached --name-only`.
++3. Name any captured raw outputs among them: files under
++   `openspec/changes/<name>/evidence/` whose exact bytes are the evidence,
++   such as a log, transcript or tool output, recorded as captured output in
++   the change's evidence. Editable fixtures, scripts and planning documents
++   are not captured outputs.
++4. Run `git diff --cached --check <base> -- <staged paths>`, adding
++   `':(exclude)<path>'` for each captured output. It must exit 0. If it
++   reports a finding, correct that file, stage it again and rerun. A finding
++   introduced by an earlier run in a file this run stages is this run's to
++   fix. Never trim a captured output to pass.
++5. Run `git diff --cached --check <base> -- . ':(exclude)<path>'`, excluding
++   every staged path and captured output. These findings are in files this
++   run didn't stage. Do not edit those files for this reason and do not block
++   on them.
++6. In the checkpoint report, list each captured output excluded in step 4 and
++   each finding from step 5, with its path and Git message.
++
++Completion's [bounded policy](#apply-bounded-completion-whitespace-checks)
++covers the full integration tree separately. It does not replace this check
++for completion's own edits.
++
+@@ -978 +1020,3 @@ silence, unsupported placement or launch failure keeps the complete manual
+-handoff. New-session roadmap and improvement handoffs stay manual; Change
++handoff. An owner-approved new Roadmap Develop or Improvement Capture session
++launches through the helper into the default workspace (see [Owner-approved
++session launch](harness-workspaces.md#owner-approved-session-launch)); Change
+diff --git a/openspec/specs/governed-review/spec.md b/openspec/specs/governed-review/spec.md
+index 4937c5d4..472fee3d 100644
+--- a/openspec/specs/governed-review/spec.md
++++ b/openspec/specs/governed-review/spec.md
+@@ -943 +943 @@ rigor above Verification.
+-Automatic Change Review SHALL use one isolated read-only Stage 1 for the first complete delivery of a change and SHALL review every later delivery correction or revision context-integrated. An `effectively new` later delivery SHALL use isolated Stage 1 only after the owner's yes to the agent's stated reason. `Unbounded` coverage SHALL stop for requalification, and missing or untrusted baseline facts SHALL fail closed.
++Automatic Change Review SHALL use one isolated read-only Stage 1 for the first complete delivery of a change and SHALL review every later bounded round context-integrated. An `effectively new` later delivery SHALL use isolated Stage 1 only after the owner's yes to an explicit question naming that coverage and what the correction replaces. `Unbounded` coverage SHALL stop for requalification, and missing or untrusted baseline facts SHALL fail closed.
+@@ -950 +950 @@ Automatic Change Review SHALL use one isolated read-only Stage 1 for the first c
+-- **WHEN** a delivery correction or revision returns automatically
++- **WHEN** a bounded delivery correction returns automatically
+@@ -2302,0 +2303,4 @@ A correction SHALL be `bounded` unless it replaces the result or its framing; si
++#### Scenario: Bounded correction later found to replace the plan's framing
++- **WHEN** Stage 2 routed a correction as bounded, the presiding session made it, and the next Preflight finds it replaced the plan's framing
++- **THEN** Preflight records that the expected coverage was wrong and stops for the owner before Stage 1, and does not raise coverage on its own
++
+@@ -2315 +2319 @@ Each Plan and Change Review round SHALL add one section to its record (`plan-rev
+-The review helper SHALL refuse to start any isolated reviewer, local or external, unless the request states coverage `new` or `effectively-new`. A missing, `bounded` or `unbounded` coverage SHALL be refused with `review-coverage-not-isolated` before any other review check, and no session SHALL start. A guard refusal SHALL carry no reviewer packet and no external-reviewer fallback, and SHALL state the value received, the accepted values and the recovery step.
++The review helper SHALL refuse to start any isolated reviewer, local or external, unless the request states coverage `new` or `effectively-new`. A missing, `bounded` or `unbounded` coverage SHALL be refused with `review-coverage-not-isolated` before any other review check or option error, and no session SHALL start. A guard refusal SHALL carry no reviewer packet and no external-reviewer fallback, and SHALL state the value received, the accepted values and the recovery step.
+@@ -2332,0 +2337,4 @@ The review helper SHALL refuse to start any isolated reviewer, local or external
++#### Scenario: Unsupported coverage with another malformed option
++- **WHEN** `start --kind plan` is given `--coverage revision` together with an unknown option or an option missing its value, and no owner request
++- **THEN** it refuses with `review-coverage-not-isolated` and its recovery step, not a usage error, and starts no session
++
+@@ -2377,0 +2386,42 @@ After review returns control to the owner, owner direction on the review SHALL s
++
++### Requirement: Effectively new coverage needs an explicit owner question
++The agent SHALL propose `effectively new` only as an explicit owner question that names that coverage and what the correction replaces and, in Plan Review, the fresh planner that makes the Change Update. A yes to corrections, findings or other decisions that does not answer that question SHALL NOT approve `effectively new`.
++
++#### Scenario: General owner yes
++- **WHEN** the owner answers "Yeah" to a message presenting corrections that did not ask about `effectively new` coverage
++- **THEN** the agent records approval of the corrections only, and the next round stays `bounded`
++
++#### Scenario: Explicit question approved
++- **WHEN** Stage 2 asks whether a correction that replaces the plan's framing is effectively new, with a fresh planner, and the owner says yes
++- **THEN** the agent records `effectively new` and cites that yes as the owner decision
++
++### Requirement: Review-helper refusals never change coverage
++A review-helper refusal, limitation or usage text, or an owner yes that did not answer an explicit `effectively new` question, SHALL NOT change recorded or proposed coverage. Coverage SHALL be recorded only as `new`, `bounded`, `effectively new` or `unbounded`. A bounded round SHALL be reviewed in the presiding session without a helper call.
++
++#### Scenario: Helper refuses a bounded round
++- **WHEN** the review helper refuses to start a reviewer for a bounded round
++- **THEN** the agent keeps `bounded`, runs Stage 1 in the presiding session, and neither records nor proposes `effectively new` because of the refusal
++
++#### Scenario: Unrecognised coverage word
++- **WHEN** an agent considers recording a correction round as `revision`
++- **THEN** it records `bounded` instead
++
++### Requirement: The review helper names malformed options
++When an option is unknown or has no value, and no coverage refusal applies, the helper SHALL refuse with `unknown-option` or `option-missing-value`, naming the option, with a recovery step, the usage text in its own field and the selected implementation. An option name SHALL NOT be read as another option's value. The usage text SHALL say a bounded round is reviewed in the presiding session.
++
++#### Scenario: Unknown option on a valid review request
++- **WHEN** `start --kind plan --coverage new --round 1` also carries `--reason x`
++- **THEN** the helper refuses with `unknown-option` naming `--reason`, with a recovery step, the usage text and implementation `paseo-review`, and starts no session
++
++#### Scenario: Option followed by another option
++- **WHEN** a request contains `--round --owner-decision x`
++- **THEN** the helper refuses with `option-missing-value` naming `--round`
++
++### Requirement: Session-handoff start instructions state its time limit
++Instructions that tell an agent to run `session-handoff.mjs start` SHALL state
++that it blocks until it finishes (a review waits up to 600 seconds), and that
++it needs a Bash time limit of at least 660 seconds.
++
++#### Scenario: Agent dispatches a review or handoff
++- **WHEN** an agent follows the review dispatch or a lifecycle handoff instruction
++- **THEN** the instruction gives the 660-second minimum time limit
+diff --git a/openspec/specs/governed-work/spec.md b/openspec/specs/governed-work/spec.md
+index eae05bc4..21490736 100644
+--- a/openspec/specs/governed-work/spec.md
++++ b/openspec/specs/governed-work/spec.md
+@@ -2722 +2722,5 @@ At action finish, the skill SHALL list and review every action-owned changed
+-path and relevant diff; run focused validation and `git diff --check`.
++path and relevant diff and run focused validation. After staging, it SHALL run
++Git's whitespace check on staged content against the work's base, limited to
++the staged paths, and SHALL NOT commit until that check is clean. Findings in
++paths it did not stage SHALL be reported without blocking. Captured raw
++outputs SHALL be excluded only by exact path, recorded and never trimmed.
+@@ -2728,0 +2733,18 @@ path and relevant diff; run focused validation and `git diff --check`.
++#### Scenario: A staged file ends with a surplus blank line
++- **WHEN** a staged file, new or already tracked, has a whitespace error
++  compared with the work's base, including one introduced by an earlier run
++- **THEN** the check reports it, the agent corrects the file, stages it again
++  and commits only after the check is clean
++
++#### Scenario: A file the run did not stage has a whitespace error
++- **WHEN** the check against the work's base finds a whitespace error only in
++  a path the run did not stage
++- **THEN** the run lists the finding in its checkpoint report, does not edit
++  that path, and is not blocked by it
++
++#### Scenario: A captured raw output contains whitespace errors
++- **WHEN** a staged file under the change's `evidence/` is a captured raw
++  output whose role is recorded in the change's evidence
++- **THEN** the agent excludes that exact path from the check, records the
++  exclusion, and commits the file byte-for-byte
++
+@@ -6206 +6228 @@ A recovery standard SHALL own the recovery rule for all authorized work; the sha
+-At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be change-lifecycle handoffs into the change workspace whose receiver starts fresh: the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete. Roadmap Develop and Improvement Capture handoffs SHALL remain manual.
++At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be fresh-receiver change-lifecycle handoffs into the change workspace (the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete) and Roadmap Develop and Improvement Capture sessions in the default workspace.
+@@ -6210 +6232 @@ At a covered handoff the operating agent SHALL launch a new Paseo session when t
+-- **THEN** that launch is a covered handoff, while a fresh Roadmap Develop review session is not
++- **THEN** that launch is a covered handoff
+@@ -6213,2 +6235,2 @@ At a covered handoff the operating agent SHALL launch a new Paseo session when t
+-- **WHEN** the owner asks the agent to start a session for roadmap or improvement work
+-- **THEN** the agent returns the existing manual handoff and launches nothing
++- **WHEN** the owner asks the agent to start a session for roadmap or improvement work on a named target
++- **THEN** the agent launches it through the helper into the project's default workspace, or returns the manual handoff when the helper refuses
+@@ -6361 +6383 @@ When more than one project or more than one workspace matches, OSGK SHALL create
+-After a successful launch the source session SHALL end with a short launch report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched.
++After a successful launch the source session SHALL end with a short launch report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched. After a non-change launch the source SHALL report it briefly and continue its own workflow.
+@@ -6370,0 +6393,4 @@ After a successful launch the source session SHALL end with a short launch repor
++#### Scenario: Side launch from a working session
++- **WHEN** a planner mid-change launches an Improvement Capture session
++- **THEN** it reports session, workspace and status and continues its own workflow without ending or closing itself
++
+@@ -6390 +6416 @@ Within a lifecycle stage, the owner MAY have the agent start a session for the s
+-An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL NOT use direct Paseo commands to get around it. When a needed session cannot be started by the helper, the agent SHALL proactively offer an owner-approved direct `paseo run`, run only approved launches, and otherwise return the prompt. `paseo send` to an existing session remains prohibited.
++An agent SHALL use the helper whenever a lifecycle, non-change or work launch fits and SHALL NOT use direct Paseo commands to get around it. When a needed session cannot be started by the helper, the agent SHALL proactively offer an owner-approved direct `paseo run`, run only approved launches, and otherwise return the prompt. `paseo send` to an existing session remains prohibited.
+@@ -6393 +6419 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
+-- **WHEN** a lifecycle or work launch covers the needed session
++- **WHEN** a lifecycle, non-change or work launch covers the needed session
+@@ -6398 +6424 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
+-- **THEN** the agent offers the session without waiting to be asked, stating exactly what it will do, the full prompt it will receive, and its provider, model and thinking level, and asks for approval
++- **THEN** the agent offers the session without waiting to be asked, stating exactly what it will do, its workspace, the full prompt it will receive, and its provider, model and thinking level, and asks for approval
+@@ -6478 +6504 @@ Workflows SHALL bind release to canonical repository/common-directory and exact
+-The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/model-roles.yaml` and the optional project-owned overlay `.osgk/model-roles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic. A role only in the overlay SHALL need a `default` tier.
++The session-handoff helper SHALL read role profiles from these layers, lowest priority first: the managed Kit default `.openspec-kit/config/model-roles.yaml`; the host file `$XDG_CONFIG_HOME/osgk/model-roles.yaml` (default `~/.config/osgk/`); the project overlay `.osgk/model-roles.yaml`; and, for a launch concerning a named change, `openspec/changes/<change>/model-roles.yaml`. Each higher layer SHALL replace the lower result per role and per tier, with no other merge logic.
+@@ -6483,0 +6510,12 @@ The session-handoff helper SHALL read role profiles from the managed Kit default
++#### Scenario: Host file applies to a project without an overlay
++- **WHEN** the host file gives the worker default tier a pair and the project has no `.osgk/model-roles.yaml`
++- **THEN** the worker default tier uses the host file's pair
++
++#### Scenario: Layers apply in order
++- **WHEN** the host file, the project overlay and the change overlay each give the worker default tier a different pair, and the launch concerns that change
++- **THEN** the change overlay's pair is used
++
++#### Scenario: Another change's overlay is ignored
++- **WHEN** a checkout holds a change overlay for change A, and a launch from that checkout concerns change B, which has no overlay
++- **THEN** change A's overlay is not read, and the project overlay's pair is used
++
+@@ -6547 +6585 @@ The agent MAY recommend a tier above default from its situational judgment, citi
+-A model and reasoning level the owner names SHALL override the profile and the `launch-approval` route, and count as model and launch approval for that launch.
++A model and reasoning level the owner names, for example "execute with X at low", SHALL be the highest-priority layer. It SHALL override every profile layer and the `launch-approval` route, apply only to that launch, and count as model and launch approval for that launch. It SHALL still be validated against the live inventory. When the owner names a model without a reasoning level, the source session SHALL ask for the level rather than take it from a profile.
+@@ -6551 +6589,5 @@ A model and reasoning level the owner names SHALL override the profile and the `
+-- **THEN** that pair is used whatever the profile says and the selection is recorded as owner-named
++- **THEN** that pair is used whatever any profile layer says and the selection is recorded as owner-named
++
++#### Scenario: Owner names only a model
++- **WHEN** the owner says to execute with a model but names no reasoning level
++- **THEN** the source session asks for the reasoning level before launch
+@@ -6686 +6728 @@ Each role SHALL name the workflows it covers and the tiers `default`, `first-lin
+-The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be set in the managed `.openspec-kit/config/model-roles.yaml`. A missing or unknown value SHALL mean `always-ask`.
++The Kit default, the host file, the project overlay `.osgk/model-roles.yaml` and the change overlay MAY each carry one `launch-approval` setting. The value from the highest-priority layer that carries one SHALL apply, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be set in the managed `.openspec-kit/config/model-roles.yaml`. A missing or unknown value SHALL mean `always-ask`.
+@@ -6689 +6731 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry
+-- **WHEN** no overlay replaces `launch-approval`
++- **WHEN** no host file or overlay replaces `launch-approval`
+@@ -6691,0 +6734,4 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry
++#### Scenario: Host setting applies across projects
++- **WHEN** the host file sets `launch-approval` and a project overlay doesn't
++- **THEN** that project's launches use the host file's setting
++
+@@ -7050,0 +7097,96 @@ A planner that receives a packet through the return route SHALL treat it as an a
++
++### Requirement: The helper keeps Paseo stderr off its output
++The session-handoff helper SHALL capture the stderr of every Paseo CLI call it makes, so Paseo's diagnostic output never appears in the helper's standard output.
++
++#### Scenario: Paseo prints a workspace notice
++- **WHEN** Paseo writes `Using workspace ...` to stderr during a helper call and the caller runs the helper with `2>&1`
++- **THEN** the combined output contains no Paseo stderr text and parses as the helper's single JSON result
++
++### Requirement: Non-change governed entries launch into the default workspace
++With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `osgk-roadmap-develop` session for one kebab-case target into the project's default workspace: its one `local` Paseo workspace at the primary checkout, which must be on the default branch. Otherwise it SHALL refuse before any launch. A caller in a change worktree SHALL still get the default workspace.
++
++#### Scenario: Agent in a change worktree launches an improvement session
++- **WHEN** an agent-scoped caller in a change worktree runs `start --entry osgk-improvement-capture --target <name>` with recorded approval
++- **THEN** the helper runs `paseo run` with `--workspace` set to the default workspace's identity, the observed cwd is the primary checkout, and the packet is delivered
++
++#### Scenario: Launch from another governed project
++- **WHEN** an agent working in another OSGK-governed project needs a Roadmap Develop or Improvement Capture session for this project
++- **THEN** it runs this project's own helper from this project's primary checkout, the session lands in this project's default workspace, and the agent does not fall back to a direct `paseo run`
++
++#### Scenario: Missing or invalid target
++- **WHEN** a non-change entry is started without `--target` or with an invalid name
++- **THEN** no Paseo command runs and the helper refuses with `manualHandoff`
++
++#### Scenario: Primary checkout not on the default branch
++- **WHEN** the primary checkout is detached, `origin/HEAD` does not resolve, or the primary checkout is not on the `origin/HEAD` branch
++- **THEN** no session starts and the helper refuses with `manualHandoff`
++
++### Requirement: Non-change launches reuse the lifecycle launch safeguards
++A non-change launch packet SHALL carry the approval header, target, entry, primary checkout branch and commit, workspace identity, the entry-skill instruction and the readable source-session reference. The launch SHALL reuse memory admission, pair selection and validation, bounded recovery, the post-launch identity and cwd check, and `manualHandoff` on failure. It SHALL set no role labels, close no session and never return to a planner.
++
++#### Scenario: Packet content
++- **WHEN** a non-change launch delivers its packet
++- **THEN** the packet names the approval source, owner words, handoff point, target, entry, branch and commit, workspace identity, `Invoke the <entry> skill … for target <name>`, and the source session when readable
++
++#### Scenario: Observed cwd differs
++- **WHEN** the launched session's observed cwd is not the default workspace's cwd
++- **THEN** the helper refuses, sends no packet and returns `manualHandoff`
++
++#### Scenario: Model selection
++- **WHEN** no owner pair is named
++- **THEN** the helper selects the `planner` role's pair, because both entries are mapped to that role
++
++### Requirement: Direct launches name the workspace and verify the cwd
++Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`. After launch and before sending anything, the agent SHALL check the new session's cwd with `paseo inspect <id> --json`; when it differs from the intended workspace's cwd, the agent SHALL stop that session, send it nothing and report the mismatch.
++
++#### Scenario: Direct launch names the workspace
++- **WHEN** an agent runs an approved direct `paseo run`, including from inside an agent-scoped session in a change worktree
++- **THEN** the command passes `--workspace <id>` for the intended workspace and does not rely on `--cwd` or the caller's workspace
++
++#### Scenario: Direct launch lands in the wrong place
++- **WHEN** `paseo inspect` shows the new session's cwd differs from the intended workspace's cwd
++- **THEN** the agent stops the session, sends it nothing, and reports the mismatch to the owner
++
++### Requirement: Non-change launches need an explicit owner request or offer yes
++A Roadmap Develop or Improvement Capture launch SHALL be approved only by an explicit owner request for that target's session or a yes to one launch offer, recorded with the owner's words. Plan confirmation and lifecycle-transition approval SHALL NOT approve it. `always-ask` SHALL apply unchanged.
++
++#### Scenario: Owner asks for an improvement session from a change session
++- **WHEN** the owner, in a change session, asks for a new Improvement Capture session for a named target
++- **THEN** that request is the approval source, recorded with the owner's words, and no plan confirmation or lifecycle approval substitutes for it
++
++### Requirement: Optional profile layers are skipped when absent and fail closed when malformed
++A role first supplied by an overlay SHALL need a `default` tier. A missing host file, project overlay or change overlay SHALL be skipped. A malformed file at any layer SHALL make the merged profile unusable with `profile-invalid:<reason>`. On Windows the host layer SHALL be neither read nor seeded.
++
++#### Scenario: Malformed host file
++- **WHEN** the host file is malformed
++- **THEN** the merged profile is unusable with `profile-invalid:<reason>` in every project on the host, and the owner is asked for a pair
++
++#### Scenario: Missing optional layers
++- **WHEN** no host file, project overlay or change overlay exists
++- **THEN** the Kit default alone supplies the profile
++
++### Requirement: The updater seeds the host file and never overwrites it
++On Linux and macOS, after a completed install or upgrade, including a local-only one, or a run that finds the project already current, the updater SHALL create the host file from the incoming Kit defaults if nothing exists there. The created file SHALL hold `version: 1`, the Kit's `launch-approval` and every role's tiers, but no `workflows` lists. It SHALL never rewrite an existing host file, and SHALL report the path and seeding status in its result.
++
++#### Scenario: First install creates the host file
++- **WHEN** an install succeeds on a host with no host file
++- **THEN** the host file is created from the Kit defaults without `workflows`, and the result reports `created`
++
++#### Scenario: Local-only first install creates the host file
++- **WHEN** an install completes into a new project with no GitHub remote on a host with no host file
++- **THEN** the host file is created and the result reports `created`
++
++#### Scenario: Edited host file survives an upgrade
++- **WHEN** an upgrade succeeds on a host whose host file the owner has edited
++- **THEN** the host file is unchanged byte for byte, and the result reports `exists`
++
++#### Scenario: Seeding never decides the run
++- **WHEN** a run is prepare-only, declined or failed, or seeding itself fails after a completed run
++- **THEN** a prepare-only, declined or failed run seeds nothing, and a seeding failure is reported without failing the install or upgrade
++
++### Requirement: The profile preview names the supplying layer
++The `profile` preview SHALL list the layers read and, for each tier it resolves, the layer that supplied the pair. It SHALL also name the layer that supplied `launch-approval`. Owner-named selections SHALL report `owner-named` with no layer.
++
++#### Scenario: Preview shows a host-supplied tier
++- **WHEN** the host file supplies the worker default tier and nothing overrides it
++- **THEN** the preview reports that tier's layer as `host`

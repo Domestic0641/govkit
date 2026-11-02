@@ -1,7 +1,7 @@
 # Source set for the frame workflow (docs/mapping-brief.md §5): the cross-cutting sources that
 # feed the preamble, the catalogues (Rules, Information, Facts, Commands) and the Profiles.
 # No action is drafted here; a row that belongs to one action's step goes to that action and is
-# held for its workflow. Kit at the commit named in STATUS.md (fdc4dc43). Written by the distiller
+# held for its workflow. Kit at the commit named in STATUS.md (64424a6f). Written by the distiller
 # (pass 0, 2026-10-25). Order: what every session reads first, then the catalogues' sources, then
 # the standards, the upstream OpenSpec skills (M12), and the two governed specs last (largest).
 # Format: <kit path> (whole file) | <kit path>#<exact heading> | <path>.yaml (ids or role keys) | <dir>/ (one row per file)
