@@ -396,3 +396,24 @@ or A4a" are PA20, PA32, PA33, PA35's frame G62 heading and the
 them. A2's realized write set also went beyond its boundary sentence, with
 owner approval. These go to Roadmap Develop as a separate step after
 integration. Completion writes no strategy.
+
+### Pre-integration check on the integrated tree (step 11)
+
+**X** (rehearsal tree) `2423541119346061bc3c7926cd7c8004f6971e1b`; **C**
+`2b7f367d`; **T** `cb2d876f`. **T** is not an ancestor of **C**, so **I** =
+`git merge-tree --write-tree T C`. Run through `./osgk integration-check run`
+on a throwaway commit `c15beff4` (parents **T**, **C**; no ref). One run: the
+declaration is the same at **T** and **C**.
+
+```
+pre-integration check: pass
+tree: b44a6503c6aa9a93534dab31baaebdf60decfd21
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0 (mode=full; 527 tests, 525 pass, 0 fail, 2 skipped)
+duration: 201625ms
+```
+
+The used-packet drift check does not apply: the plan used no packets
+(proposal Packet scan). **T** did not move after the rehearsal, so the spec
+paths are unchanged.
