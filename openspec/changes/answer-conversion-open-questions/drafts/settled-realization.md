@@ -661,3 +661,38 @@ two `subject` lines, the one-entry evidence example and the three sequence
 passages in §3.3a, and every item §1 to §13 does not name. A3 drafts no
 route, Option or record for carrying an overlap disposition to other work:
 that is roadmap item A6's.
+
+## 15. Change Review round 1 corrections
+
+Each OLD string occurs once at `48d3d7fd`. Agent-read text is unchanged:
+all four edits are in mapping cells or records.
+
+### 15.1 W/drafts/frame.mapping.md, `blocked-route` duplicates-cut row, last cell
+
+REPLACE:
+
+> **Conflict, for the owner:** G80 "Return through it only when one exact owner decision or one concrete blocker remains" against G55 "distinct from a stop, where one named owner permission or material decision is the remaining condition"; both kept, recorded in the Kit source
+
+WITH:
+
+> **Conflict settled (owner, 2026-11-02, A3):** G80 "Return through it only when one exact owner decision or one concrete blocker remains" against G55 "distinct from a stop, where one named owner permission or material decision is the remaining condition"; G55's reading is kept and G80's "one exact owner decision" is not carried, recorded in the Kit source
+
+### 15.2 W/drafts/planning.mapping.md, `project.context` duplicates-cut row, last cell
+
+REPLACE:
+
+> **Conflict, for the owner:** G71 "do not copy them … into any entry" (no exception) against frame G35 "Nothing … is copied verbatim into an artifact, an implementation file, a spec or a summary unless the owner separately asks for that content"; both kept as the Definition's last paragraph, recorded in the Kit source
+
+WITH:
+
+> **Conflict settled (owner, 2026-11-02, A3):** G71 "do not copy them … into any entry" (no exception) against frame G35 "Nothing … is copied verbatim into an artifact, an implementation file, a spec or a summary unless the owner separately asks for that content"; one rule with frame G35's exception, the Definition's last paragraph, recorded in the Kit source
+
+### 15.3 W/drafts/frame.mapping.md, `change-ledger` row, last cell
+
+REPLACE `Departure D3 A3 (owner, 2026-11-02):` WITH `Departure D3; A3 (owner, 2026-11-02):`.
+
+### 15.4 W/STATUS.md, A3 decision-log entry item (6)
+
+REPLACE `same run and commit (for A1b).` WITH:
+
+> same run and commit (for A1b, which also brings the task 2 evidence entry in `openspec-kit2/templates/examples/change-ledger-run.md` and entry 11 of `openspec-kit2/templates/examples/timeline.md` into line with it).

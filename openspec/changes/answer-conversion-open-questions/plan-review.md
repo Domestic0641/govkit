@@ -784,3 +784,40 @@ No item needs disposition. The plan is **stable**.
 launching Change Execute in a fresh worker session on Opus 5.5 at medium
 (the change overlay), on Linux only, followed by Change Review with Stage 1
 on Opus 5.5 at high.
+
+## Round 7 (from Change Review round 1, bounded)
+
+### Entry and Stage 2
+
+- **Entry provenance:** Change Review round 1 (`findings.md`, checkpoint
+  `53aa8a9a`) passed Review Findings 1 to 3 here as possible plan changes.
+  This is the first Plan Review round after that review, so a new count
+  starts.
+- **Review Finding 1:** accepted. **Correction C24:** SR §15.1 and §15.2
+  mark the `blocked-route` and `project.context` conflict cells as settled,
+  in the words of the Kit sources (SR §5, §6).
+- **Review Finding 2:** accepted. **Correction C25:** SR §15.3 adds the
+  separator.
+- **Review Finding 3:** accepted. **Correction C26:** SR §15.4 names the two
+  example passages in decision-log item (6), where A1b reads the fold
+  answer.
+- **Implementation items (Finding 4, CR-1):** **Correction C27** adds
+  tasks 8.2 and 8.3. Task 8.3 orders the task ticks before the
+  pre-integration check.
+- The proposal's Automated Evidence 3 now also lists SR §15.1 and §15.2.
+
+None of the corrections changes protected meaning. C24 and C26 record
+answers the owner has already settled, and C25 and C27 are mechanics.
+
+### Stage 1 (context-integrated, bounded)
+
+- Each §15 OLD string occurs once in its target at `48d3d7fd`, and each
+  NEW string occurs 0 times there (script-checked).
+- No §15 edit touches agent-read text, so Automated Evidence 4 is
+  unaffected.
+- Every §15 path is already in Boundaries.
+- Strict validation passes.
+
+No new finding. The plan is **stable**. Change Execute resumes in a fresh
+session for tasks 8.1 to 8.3 under the owner's "Proceed" (2026-11-02). Its
+delivery returns to this planner for Change Review round 2.

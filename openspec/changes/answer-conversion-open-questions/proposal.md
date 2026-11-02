@@ -173,7 +173,7 @@ not expected to change and no live check is planned.
 #### Automated Evidence 3: Every SR edit landed exactly once
 
 - **Check:** one-line NEW strings are checked with `grep -cF` in their
-  target file. Multi-line blocks (SR §9.1, §11.3, §12, §12b, §13.1) are checked by
+  target file. Multi-line blocks (SR §9.1, §11.3, §12, §12b, §13.1, §15.1, §15.2) are checked by
   their heading or first line plus a heading count:
   - `grep -c "^## integrate-paths"` and `"^## command:integrate-paths"`;
   - `grep -cE "^## (findings-route|how-to-work|how-to-read-a-step) "`;

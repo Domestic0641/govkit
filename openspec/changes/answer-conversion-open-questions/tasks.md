@@ -42,3 +42,9 @@ planner (design D4). Run the checkers from W unless stated otherwise.
 - [x] 7.1 Run Automated Evidence 1 to 4: save the after checker runs under `evidence/`, run the `framework.md` check and `node bin/check-server.mjs` from `openspec-kit2/`, run the landing checks as Automated Evidence 3 defines them (one-line strings by `grep -cF`; multi-line blocks by heading or first line plus heading counts), and run the hygiene grep.
 - [x] 7.2 Run Automated Evidence 5: check the boundary diff, run `openspec validate answer-conversion-open-questions --strict`, and run the staged whitespace check against the base.
 - [x] 7.3 Write `evidence.md` with Automated Evidence 1 to 5 (commands, counts and limitations) and Human Acceptance 1 to 4 marked pending. Checkpoint with an `execute:` commit and hand to Change Review.
+
+## 8. Change Review round 1 corrections
+
+- [ ] 8.1 Apply SR §15.1 to §15.4. Verify that each NEW string occurs once and each OLD string returns 0, then run the planning and frame checkers, normal and strict, from W. Expected: output byte-identical to the round 1 after runs under `evidence/`.
+- [ ] 8.2 In `evidence.md`, correct task 3.2's line numbers to the final checkpoint (`# Commands`, `## integrate-paths`, `# Profiles`), and add the §15 landing, hygiene (no new agent-read text) and checker results.
+- [ ] 8.3 Run Automated Evidence 5 again (boundaries, strict validation, staged whitespace check). Tick 8.1 to 8.3 before the pre-integration check, so that the recorded tree differs from the checkpoint only in `evidence.md`. Then record the check result, checkpoint with an `execute:` commit and hand to Change Review.
