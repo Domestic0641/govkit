@@ -40,6 +40,16 @@ episodes are in the [review history](review-history/README.md).
   `optimize-harness-context-compaction` are unrelated. No packets are used.
 - **Unchanged:** the objective, the cutover line, the other items' outcomes,
   dependencies (other than A2's) and proofs.
+- **Review:** automatic entry, bounded coverage, Focused rigor in the same
+  context.
+  - **Stage 1:** (1) The concurrency table's "After A5: A2 and A3" row
+    contradicted A2's new dependency on A0: a finding. (2) A4a still waits
+    on A0 through A2. (3) A6 takes the frame drift through A0's register, so
+    its inputs need no edit. (4) A1b and A1c inherit A1a's pass-0 rule
+    through "As A1a". (5) The new links resolve.
+  - **Stage 2:** finding (1) accepted and corrected in Authoring: the row
+    now reads "After A0: A2 (A3 can start with A0), then A4a". The bounded
+    recheck found no new defect. Stable.
 
 ## B1 design inputs (2026-10-29)
 

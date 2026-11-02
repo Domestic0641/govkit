@@ -153,7 +153,7 @@ exist.
 | Phase | This roadmap | Runtime roadmap, in parallel |
 |---|---|---|
 | Start | A5, then A0 | — |
-| After A5 | A2 and A3, then A4a | B1, then B1b; B3 |
+| After A0 | A2 (A3 can start with A0), then A4a | B1, then B1b; B3 |
 | Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
 | Late | A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
 
