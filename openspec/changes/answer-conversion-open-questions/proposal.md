@@ -109,6 +109,7 @@ preserved. No delta files are created.
 
 - Write only:
   - W/drafts/{planning.md,frame.md,frame.mapping.md,change.md,rules.md};
+  - W/drafts/planning.mapping.md and W/drafts/change.mapping.md (one A3 note each);
   - W/conversion/frame/catalogue-additions.md;
   - W/conversion/change/ledger.md (row R44's note only);
   - W/conversion/{planning,frame,change}/for-owner.md;
@@ -116,6 +117,8 @@ preserved. No delta files are created.
   - K/templates/idea-ledger/review.md and K/templates/change-ledger/evidence.md;
   - K/templates/examples/idea-ledger-run.md, K/templates/examples/idea-ledger/review.md
     and K/templates/examples/change-ledger/evidence.md;
+  - K/templates/examples/idea-run.md, K/templates/examples/timeline.md and
+    K/templates/examples/idea/sequence.md (the sequence passages only);
   - K/docs/infrastructure-requirements.md;
   - this change folder.
 - Do not touch:
@@ -209,10 +212,12 @@ not expected to change and no live check is planned.
 #### Human Acceptance 2: Spot-read of the planning drafts (HANDOFF #20)
 
 - **Observation or decision:** spot-read `W/drafts/planning.md` as it now
-  stands.
-- **Expected result:** the owner is satisfied, or names corrections. A
-  correction is new work, not a defect of this change, unless it concerns
-  an SR edit.
+  stands, and decide whether it is consistent with the A3 answers.
+- **Expected result:** the owner finds it consistent with the A3 answers. An
+  inconsistency in an SR edit is a defect of this change and is corrected
+  before completion. Any other correction the owner names is new work: the
+  planner records it as a new HANDOFF §c item before Change Complete, and
+  `evidence.md` names that item.
 - **Timing:** Last, after Human Acceptance 1.
 
 #### Human Acceptance 3: Review of the change drafts (HANDOFF #21)

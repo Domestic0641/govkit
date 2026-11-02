@@ -323,3 +323,220 @@ owner's plan confirmation ("Everything else ok", 2026-11-02) approved the
 plan, but this record does not show that it covered starting Change
 Execute. Execute therefore waits for the owner's explicit yes to launch a
 fresh worker session under the change overlay (Opus 5.5, medium).
+
+## Round 3 (owner-requested)
+
+### Preflight
+
+- **Entry provenance:** the owner asked for one more review after the plan
+  was recorded stable: "Okay, let's do one more review, plan review with Opus
+  High." (2026-11-02). Checkpoint `6c371917`; worktree clean.
+- **Readiness:** unchanged from round 2. Result: `ready`.
+- **Practice archive:** `passed` on `6c371917`, with no paths and no
+  whitespace findings.
+- **Round count:** round 3 of the first count.
+- **Coverage / rigor:** `bounded` / Focused, with an isolated read-only
+  Stage 1 at the owner's choice of Opus 5.5 at high. The owner asked for
+  independent eyes on the round 1 corrections, which round 2 checked only in
+  this session.
+- **Isolated Stage 1 configuration:** local route, a `pi-reviewer` session
+  started through `session-handoff.mjs start --kind plan --coverage bounded
+  --round 3`.
+  - Requested and observed model: `claude-bridge/claude-opus-5-5` at high.
+  - Session `ecb1109b-7635-41d6-bf5b-271ff5ad1ae5`. Cleanup succeeded and the
+    post-check completed.
+  - Validation: markers and a Limitations section found, 15514 bytes, no
+    problems. The result is usable.
+
+### Stage 1 (isolated, verbatim)
+
+> # Plan Review Stage 1 (isolated): answer-conversion-open-questions @ 6c37191
+>
+> **Target:** `openspec/changes/answer-conversion-open-questions/` at `6c37191` (HEAD of `change/answer-conversion-open-questions`; commit "review: Plan Review round 2 …; plan stable"). The folder holds the proposal, design, tasks, `drafts/settled-realization.md` (SR), `model-roles.yaml`, `.openspec.yaml` and `plan-review.md` (rounds 1 and 2).
+>
+> **Checked against:** the files at the worktree:
+> - `W/drafts/{planning,frame,change,rules}.md` and `frame.mapping.md`, plus `planning.mapping.md` for comparison
+> - `W/conversion/frame/{for-owner,catalogue-additions}.md`, `W/conversion/{planning,change}/for-owner.md` and change ledger row R44
+> - `W/STATUS.md`, `W/HANDOFF.md` and `W/bin/check-mapping.mjs`
+> - the `K/templates/` and `K/templates/examples/` files, `K/docs/infrastructure-requirements.md` and `K/schema/action-schema.md` (§3, §6, invariant 14)
+> - the archived B1b cards (`baseline-v2.md`, `h1.md`), the roadmap's A3 and A4a items and the roadmap review's B1 entry
+> - `.openspec-kit/standards/review-and-response.md` (review isolation rules)
+>
+> **Overall:** the plan is close to sound.
+> - Every SR anchor I checked exists as SR describes, including both `change.propose` Notes sentences, the `project.context` paragraph, the `blocked-route` Statement and Kit source, the mapping rows at lines 13, 14, 34, 57, 89 and 116, the template lines, the infrastructure open questions and the STATUS and HANDOFF anchors.
+> - The round 1 corrections (C1 to C8) are in the text.
+> - Round 2 being context-integrated follows `review-and-response.md` (a later correction return is reviewed context-integrated).
+>
+> The findings below are what the edits would still leave inconsistent, or what SR carries less exactly than its own sources.
+>
+> ## Review Finding 1: kit examples would still say the superseded sequence entry is an open owner question and is left as it was
+>
+> - **Source and target:** Stage 1. SR §3.3 (the answer to HANDOFF #12), §13.2, §13.3 and §14; proposal Boundaries.
+> - **Claim:** A3 answers #12: the sequence entry is replaced and the artifact carries no sequence entry for a single change. Three kit example files say the opposite and still call it open:
+>   - `K/templates/examples/idea-run.md:107`: "The sequence entry of version 2 is left as it was … (what becomes of a superseded sequence entry is an open question for the owner)".
+>   - `K/templates/examples/timeline.md:20`: "The sequence entry is not rewritten (… an open question for the owner)".
+>   - `K/templates/examples/idea/sequence.md:3` (leading comment): "this entry does not change on its own (what becomes of a superseded sequence entry is an open quest…".
+>
+>   SR §14 leaves every example unchanged except the two `subject` lines and the one-entry evidence example, and none of these three files is in Boundaries. HANDOFF #12 would be marked answered while the examples still call it open.
+> - **Related leftovers in `W/conversion/frame/for-owner.md`:** HANDOFF #12 and #13 cite "Templates question 2" (line 102: "The example leaves it as approved…") and "Propagation item 7" (line 127: "The idea-ledger review's `subject` keeps intent, research, sequence, meaning…"). SR §13.3 marks only the "Pending you" paragraph (line 133), so these two stay unmarked and stale.
+> - **Affected surface:** the three example files and the two for-owner passages. The examples are what the templates teach agents and what C1 cards are built from.
+> - **Evidence:** the grep hits above; SR §3.3 and §14; the HANDOFF #12 and #13 "Recorded:" locators.
+> - **Confidence:** high.
+> - **Suggested remedy:** either SR rewrites the three example passages to the replaced-entry answer and marks the two for-owner passages, or SR names each one as deliberately left (for example, to the item that rewrites the examples) with its reason, and the decision log says so.
+> - **Permission:** the edits are within the owner's #12 answer. The three example paths would need adding to Boundaries (a bounded correction).
+>
+> ## Review Finding 2: the new `how-to-read-a-step` preamble topic leaves out the `delegate` step type and its fields
+>
+> - **Source and target:** Stage 1. SR §11.3 (`how-to-read-a-step`); design D4 ("text from B1b's accepted baseline and the schema").
+> - **Claim:**
+>   - B1b's text was the idea.intent card's "**Step types used here**": observe, judge, review and act, which are all that action uses.
+>   - SR turns it into a preamble topic "Stated once for every action" and calls it "the glossary for agents". It still lists only those four types, and its Fields list has no `Invokes`, `Passes`, `Expects` or `Then`.
+>   - The schema defines a `delegate` step type with those fields (`action-schema.md:28`, `:120–127`, invariant 7). `idea.research`'s `delegate-research` step uses it (`planning.mapping.md`, idea.research table).
+>   - Once the text says it covers every action, it is incomplete for the actions that delegate.
+> - **Affected surface:** `W/drafts/frame.md`, the new preamble topic, which A4a adopts and C1 renders.
+> - **Evidence:** `cards/baseline-v2.md:37` ("Step types used here"); SR §11.3; schema §3 (`delegate`).
+> - **Confidence:** high on the omission. Medium on whether B1's card question meant the generic topic. SR's Summary ("What each step type and step field means") says it does.
+> - **Suggested remedy:** add `delegate` and its four fields in schema wording (quoted, not new design), or scope the topic's Summary and Statement to the types it lists and name the rest for A4a.
+> - **Permission:** within the B1 card answer (a glossary of step types and fields). No new owner decision is needed if schema text is quoted.
+>
+> ## Review Finding 3: the objective decision boundary (H1) conflicts with `review-intent` and `planning.protected-meaning`
+>
+> - **Source and target:** Stage 1. SR §1.1 (C3 from round 1).
+> - **Claim:** After the round 1 rewording, steps 4 and 5 use the four shape elements, and SR adds "After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop." Two texts SR leaves alone still require exact fidelity or confirmation for content outside the shape:
+>   - **Step 6 `review-intent`:** "the written entry says exactly what the owner approved, no more and no less: content, boundaries, effects, every done item and measure, the open questions and which are deferred". A permitted correction of open questions or evidence after approval would fail this review line.
+>   - **`planning.protected-meaning`** (cited in step 4's Ref; `rules.md` 133ff): "Before writing anything that establishes or materially corrects protected meaning … stop for that confirmation". Its protected list includes assumptions, constraints, evidence, rationale and rejected alternatives, all of which sit inside the shape.
+>
+>   The roadmap's B1 input (roadmap.md A3, roadmap review "B1 design inputs") says A3 *applies* the existing protected-meaning rule and adds no new principle. As written, `idea.intent` and the rule give different answers to "may the agent correct an assumption after approval without a stop?". The `write-intent` "Blocked if" line ("a covered correction") also keeps the old wording.
+> - **Affected surface:** `idea.intent` steps 5 and 6 and the rule `planning.protected-meaning`, all of which A4a adopts together.
+> - **Evidence:** `planning.md:37`, `:39`, `:43–47`; `rules.md:133–152`; `cards/h1.md:97`. B1b's H1 card also left `review-intent` unchanged, so the H1 test did not resolve this either.
+> - **Confidence:** medium. The intended reading may be "inside the shape = covered", but no text says so.
+> - **Suggested remedy:**
+>   - State, in `idea.intent` or the rule's Kit source, how the objective's shape relates to protected meaning (for an objective, the shape is what needs a new confirmation).
+>   - Align `review-intent`'s fidelity line and the Blocked if wording.
+>   - Alternatively, name the residual wording for A4a in the Notes and the decision log, as C1 and C7 did.
+> - **Permission:** the owner's H1 decision boundary. Reconciling it is fidelity to that answer.
+>
+> ## Review Finding 4: the change drafts' preamble intro would be wrong after the three new frame topics
+>
+> - **Source and target:** Stage 1. SR §11.1 (W/drafts/change.md).
+> - **Claim:** `change.md:7` says "The frame drafted the other three topics (`blocked-route`, `context-rules`, `record-header`) in `drafts/frame.md`; this topic is the fourth…". SR replaces only the layout sentence in that paragraph. After §11.3 the frame has six topics, so "other three" and "the fourth" become false.
+> - **Affected surface:** the `drafts/change.md` Preamble intro.
+> - **Confidence:** high.
+> - **Suggested remedy:** a SR REPLACE for that sentence, for example "the frame's six topics … this topic is the seventh".
+> - **Permission:** within scope (the same file and paragraph).
+>
+> ## Review Finding 5: owner-decision text enters `planning.md` and `change.md` with no note in their mapping files, unlike the frame
+>
+> - **Source and target:** Stage 1. SR §1 to §5 and §9.3 to §10; proposal Boundaries; design DP-1 and DP-3.
+> - **Claim:**
+>   - `planning.md`'s intro says its actions "trace element by element to their groups and rows in `drafts/planning.mapping.md`". That file records earlier owner decisions in its step rows: R1219 "overlap checked at two layers", A2's "later-item clause (A2)".
+>   - A3 changes `read-context`, `develop-objective`, `approve-and-pursue-now`, `write-intent`, `approve-meaning`, the `idea` and `idea-ledger` Write rules and `project.context`. It also changes the `change` Write rules (R44, PA33).
+>   - SR gives `frame.mapping.md` A3 notes, but `planning.mapping.md` and `change.mapping.md` get none and are outside Boundaries. A3's provenance for those edits would sit only in the action Notes and the STATUS decision log, which breaks the element-by-element trace convention that A2 followed.
+> - **Affected surface:** `W/drafts/planning.mapping.md` and `W/drafts/change.mapping.md`.
+> - **Evidence:** `planning.md:3`; `planning.mapping.md:3`, `:20`, `:72`, `:87`; SR §6, §8, §9.1 and §11.4 (frame mapping only).
+> - **Confidence:** medium. `check-mapping.mjs` does not parse the mapping tables, so no checker will flag this.
+> - **Suggested remedy:** add A3 notes to the affected rows of the two mapping files and add them to Boundaries, or state in the design why the frame gets mapping notes and these two do not.
+> - **Permission:** a bounded Boundaries addition. Records only.
+>
+> ## Review Finding 6 (low): wording SR carries less exactly than its sources
+>
+> - **Source and target:** Stage 1. SR §9.1, §10.1, §2 and §3.2.
+> - **Claim:**
+>   1. **R530 dropped.** SR's new mapping Q2 bullet cites "G39: R398, R497, R499, R530" (as the current bullet does). The new `integrate-paths` command's Kit source, its catalogue entry and its Commands mapping row cite only R398, R497 and R499.
+>   2. **A kit-era route in agent-read text.** The PA33 Tasks sentence ends "an answer that would change the meaning returns to the planner". The drafts express that as an open line reaching the meaning through `review.dispose` (compare the specs paragraph: "is an open line reaching the meaning"). "Returns to the planner" is not a route in the drafts' vocabulary.
+>   3. **Supersession widened.** The new `change.propose` Ask says "for an overlap with another idea's sequence or an active change, route, split or supersede". The owner's words and §3.2's body confine supersession to the *sequenced idea*, so applying it to an active change goes beyond the answer.
+> - **Confidence:** high for 1 and 3; medium for 2.
+> - **Suggested remedy:** cite R530 consistently or say why it is left out; use the drafts' open-line wording; tie "supersede" to a sequenced idea in the Ask.
+> - **Permission:** within scope.
+>
+> ## Review Finding 7 (low): Human Acceptance 2 to 4 cannot fail, and where corrections go is unnamed
+>
+> - **Source and target:** Stage 1. Proposal Human Acceptance 2 to 4; design Risks.
+> - **Claim:**
+>   - The expected result "the owner is satisfied, or names corrections" holds whatever the outcome. Corrections are "new work through the roadmap", but the plan names no record that captures them.
+>   - The roadmap's A3 primary proof is that the owner "reads the planning and change drafts and finds them consistent with their answers". Human Acceptance 1 checks the answers against `evidence.md` and the decision log, not against the drafts as read. Human Acceptance 2 and 3 do not ask the consistency question.
+> - **Confidence:** medium.
+> - **Suggested remedy:** make Human Acceptance 2 and 3's expected result include "consistent with the A3 answers", and name where any correction the owner names is recorded (for example, a HANDOFF §c item or a roadmap entry) before A3 completes.
+> - **Permission:** proof design. No owner decision needed.
+>
+> ## Checked with no finding
+>
+> - **Anchors:** each OLD anchor I checked exists once where SR says, across `planning.md`, `frame.md`, `change.md`, `rules.md`, `frame.mapping.md`, the frame catalogue additions, the templates, the infrastructure doc, STATUS, HANDOFF and the for-owner sheets. `**Summary:**` occurs nowhere in the drafts today, so Automated Evidence 3's counts (6 in `frame.md`, 1 in `change.md`) hold.
+> - **Old `subject` values:** `subject: meaning` and "intent | research | sequence | meaning" occur in the kit only at the places SR edits and at `framework.md:1453`, which is A4a's. The archived cards are history.
+> - **New preamble topics against the source text:** the `findings-route` Statement matches schema §3 "Batches and interruption", §6 and invariant 14. `how-to-work` matches B1b's text, without the card pointers. The H1 wording matches `cards/h1.md:80`.
+> - **Mapping checker:** `check-mapping.mjs` does not parse the mapping tables or require rows for catalogue items, so the new topics, the `integrate-paths` command and the mapping rows should not change problem counts.
+> - **R183 and R198:** both are carried as SR says ("universal tier" at `rules.md:591`; "Check the scored route").
+> - **HANDOFF #14:** it is already assigned to A1 and A4 in HANDOFF, which matches the plan.
+> - **Governance:** the scope boundaries cover every path SR names, apart from the gaps in Findings 1 and 5. The models in D1, the overlay in D5, the effect envelope and `skip_specs` fit a records-only change. Round 2 being context-integrated follows the kit rule. Execution waits for an explicit owner yes, as `plan-review.md` says.
+>
+> ## Limitations
+>
+> - I ran nothing; my tools are read-only. I did not run the checkers, `openspec validate`, the whitespace check or `git status`. I assumed the worktree matches `6c37191` (HEAD and the branch ref both point to it) but did not verify that it is clean.
+> - I did not verify design D3's before-counts at `81a1ffe6` or at HEAD.
+> - I could not inspect the walkthrough (planner session `01a19d47`) or the plan-confirmation session. Owner authority is checked only against the quotes in SR, the proposal and the roadmap.
+> - I confirmed anchors by regex or literal grep, not by an exact `grep -cF` count for each one. Some long lines were truncated in the output.
+> - I did not read STATUS, HANDOFF, `change.mapping.md`, the full schema or the A1b, A4a and C1 roadmap items in full. I did not judge whether those items expect the residuals in Findings 3 and 5 to be left to them.
+> - I did not check `check-server.mjs`, or whether `framework.mjs` `check()` treats a preamble topic's list-formatted Statement as free text. The round 1 reviewer reported that it does.
+### Stage 2
+
+The presiding planner checked each finding against the files at `81a1ffe6`
+and confirmed each new OLD anchor once with `grep -cF`.
+
+- **Review Finding 1 (the examples still call #12 open): accepted.**
+  - **Correction C9:** SR §3.3a replaces the three example passages
+    (`idea-run.md`, `timeline.md`, `idea/sequence.md`) with the replaced
+    entry. SR §13.3 marks frame templates question 2 and propagation item 7.
+  - The three paths join Boundaries, and DP-4 now covers eight files.
+- **Review Finding 2 (`how-to-read-a-step` leaves out `delegate`):
+  accepted.**
+  - **Correction C10:** the topic adds `delegate` and its `Invokes`,
+    `Passes`, `Expects` and `Then` fields, taken from schema §3. Its Kit
+    source says so.
+- **Review Finding 3 (H1 against `review-intent` and the rule): accepted.**
+  The owner's walkthrough answer was "Apply the existing
+  `planning.protected-meaning` rule to `idea.intent`. Your approval covers
+  the objective's shape", so the action and the rule must give one answer.
+  - **Correction C11:** the following now say that, for an objective, the
+    meaning the rule protects is the shape:
+    - a sentence in step 4;
+    - `write-intent`'s Blocked if line;
+    - a sentence in `review-intent` (a correction after approval is checked
+      against the shape);
+    - the rule's Kit source;
+    - the decision log.
+  - The rule's Statement is unchanged; this is fidelity to the answer.
+- **Review Finding 4 (the change Preamble intro says "other three"):
+  accepted.**
+  - **Correction C12:** SR §11.1 replaces the sentence with the frame's six
+    topics, which makes this topic the seventh.
+- **Review Finding 5 (no A3 note in the planning and change mapping):
+  accepted.**
+  - **Correction C13:** SR §12a adds one A3 note to each file, listing the
+    edited elements. Both paths join Boundaries, DP-1 and DP-3, and new
+    task 4.4.
+- **Review Finding 6 (wording less exact than its sources): accepted, all
+  three.**
+  - **Correction C14:** the new command cites R530 everywhere. The frame
+    ledger's R530 is "Integrate accepted change checkpoints". The PA33
+    sentence uses the drafts' open-line wording. The `change.propose` Ask
+    ties supersession to the sequenced idea.
+- **Review Finding 7 (Human Acceptance cannot fail): accepted.**
+  - **Correction C15:** Human Acceptance 2 now asks whether the drafts are
+    consistent with the A3 answers, and Human Acceptance 3 and 4 follow it.
+    An inconsistency in an SR edit is a defect. Any other correction is
+    recorded as a new HANDOFF §c item before Change Complete.
+- **Also corrected:** the round 2 note, so SR §1.4 now says "its one
+  occurrence".
+
+No correction changes protected meaning. Nothing needs the owner's decision
+before the update.
+
+**Correction packet for Change Update (bounded):**
+
+- Paths: `drafts/settled-realization.md`, `proposal.md`, `design.md`,
+  `tasks.md`, and this record.
+- Validation: strict `openspec validate`, and the whitespace check against
+  `81a1ffe6`.
+- Checkpoint: `6c371917` is preserved, and the update is one successor.
+- Return: Plan Review round 4, bounded and context-integrated. The count is
+  now above three, so this needs the owner's decision.

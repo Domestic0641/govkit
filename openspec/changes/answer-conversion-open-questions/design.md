@@ -91,6 +91,17 @@ The `framework.md` check reports 0 problems, and `check-server` reports 0.
   and which steps may stop for a lone owner decision are A4a's to state. The
   Notes and the decision log name each one (Plan Review round 1, findings 1,
   4 and 7).
+- **For an objective, the protected meaning is its shape.** The owner's
+  answer applies the existing `planning.protected-meaning` rule to
+  `idea.intent`; it adds no principle. `approve-and-pursue-now`,
+  `write-intent`'s Blocked if, `review-intent` and the rule's Kit source say
+  so, so the action and the rule give one answer (Plan Review round 3,
+  finding 3).
+- **The examples follow the #12 answer.** The three example passages that
+  called the superseded sequence entry an open question now show it
+  replaced (round 3, finding 1).
+- **`how-to-read-a-step` includes `delegate`** and its four fields, quoted
+  from the schema, since the topic covers every action (round 3, finding 2).
 - **`write-intent` repairs inside the shape without a stop**, consistent with
   the owner's decision boundary (finding 3).
 - **What the executor returns rather than decides:** an OLD anchor that does
@@ -130,10 +141,10 @@ policy's checkpoints.
 
 | ID | Target | Change | Draft locator |
 | --- | --- | --- | --- |
-| DP-1 | `W/drafts/planning.md` | `idea.intent`, `change.propose`, `idea`, `idea-ledger`, `project.context`, `research` edits | SR §1 to §5, §10.2 |
+| DP-1 | `W/drafts/planning.md`, `W/drafts/planning.mapping.md` | `idea.intent`, `change.propose`, `idea`, `idea-ledger`, `project.context`, `research` edits | SR §1 to §5, §10.2 |
 | DP-2 | `W/drafts/frame.md`, `W/drafts/frame.mapping.md`, `W/conversion/frame/catalogue-additions.md` | `blocked-route`, `worker`, `change-ledger`, `integrate-paths`, preamble topics, mapping rows | SR §6 to §9.1, §11 |
-| DP-3 | `W/drafts/change.md`, `W/drafts/rules.md`, `W/conversion/change/ledger.md` | R44, PA33, PA32, `open-items` Summary | SR §9.3, §10, §11 |
-| DP-4 | `K/templates/...` (five files) | `subject` value; Verification section and its example | SR §4, §8 |
+| DP-3 | `W/drafts/change.md`, `W/drafts/change.mapping.md`, `W/drafts/rules.md`, `W/conversion/change/ledger.md` | R44, PA33, PA32, `open-items` Summary | SR §9.3, §10, §11 |
+| DP-4 | `K/templates/...` (eight files) | `subject` value; Verification section and its example; the replaced sequence entry in three examples | SR §3.3a, §4, §8 |
 | DP-5 | `K/docs/infrastructure-requirements.md` | Open questions answered | SR §12 |
 | DP-6 | `W/STATUS.md`, `W/HANDOFF.md`, three for-owner sheets | Decision log, A3 section, item marks, results | SR §13 |
 | DP-7 | `openspec/changes/answer-conversion-open-questions/evidence.md` | Results for Automated Evidence 1 to 5 and Human Acceptance 1 to 4 | proposal, Evidence and Acceptance Plan |

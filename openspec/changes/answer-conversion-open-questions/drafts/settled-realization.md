@@ -44,10 +44,27 @@ In step 4 `approve-and-pursue-now`:
   with
   `or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work. Recommend one.`
 
+Also in step 4, APPEND after the "After approval" sentence above:
+
+> For an objective, the meaning `planning.protected-meaning` protects is this shape; its wording and the other details are the agent's under the approval, and the rule's new approval is needed for a change to the shape.
+
 In step 5 `write-intent`, REPLACE
 `` repair it only where the existing approval already covers that exact safe correction, otherwise return to `approve-and-pursue-now` for a new decision ``
 with
-`` repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision ``.
+`` repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision ``,
+and in its Blocked if line REPLACE
+`cannot be reconciled by a covered correction or a new owner decision`
+with
+`cannot be reconciled by a correction inside the approved shape or a new owner decision`.
+
+In step 6 `review-intent`, APPEND after
+`No later review covers the intent, so this line is its fidelity proof.`:
+
+> A correction made after the approval is checked against the approved outcome, boundaries, done items and measures, not against the earlier wording.
+
+In W/drafts/rules.md, `planning.protected-meaning` Kit source (the line
+after its `**Kit source:**`, line 166 at the base), append:
+` Applied to idea.intent (owner, 2026-11-02, A3: B1 input, B1b H1): for an objective, the protected meaning is its shape (outcome, boundaries, done items, measures).`
 
 ### 1.2 Proportional spec reading (B1 card question; B1b report §6)
 
@@ -80,7 +97,7 @@ Then, provenance:
 
 At the end of the Notes' last paragraph (after
 `The research report's conditional record on the Records line follows schema §11.`
-— the first of its two occurrences, the one in `idea.intent`'s Notes;
+— its one occurrence, in `idea.intent`'s Notes;
 verify by position: it precedes `## idea.research`), APPEND:
 
 > A3 (owner, 2026-11-02): the decision boundary in `develop-objective` and `approve-and-pursue-now` (B1 input, tested as B1b's H1, which kept it); proportional spec reading in `read-context` (B1b report §6); the objective-layer overlap dispositions at `approve-and-pursue-now` (walkthrough #4 as amended at A3's plan confirmation); PA20 above.
@@ -96,7 +113,7 @@ In step 5 `approve-meaning`, APPEND after
 REPLACE
 `or withdraw it because the objective or its solutions are unwise or unjustified. Recommend one.`
 with
-`or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap with another idea's sequence or an active change, route, split or supersede as above. Recommend one.`
+`or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap with another idea's sequence or an active change, route or split as above, or supersede the sequenced idea. Recommend one.`
 
 In the Notes, REPLACE
 `Overlap introduced by the solution, and routing to an existing target, are the routing layer's (owner, 2026-10-21/24).`
@@ -140,6 +157,21 @@ history, and the ledger records a 'single change' decision").
 At the end of `idea.propose-sequence`'s Notes, add a new last line:
 
 > A3 (owner, 2026-11-02): on a correction that leaves one item, the single change route also replaces the sequence entry (`idea` Write rules); that route's Mutates and Records for it are A4a's to state.
+
+### 3.3a The examples (K/templates/examples/)
+
+- `idea-run.md` line 107: REPLACE
+  `The sequence entry of version 2 is left as it was; the sequencing decision of the same day in the ledger says the work is now a single change (what becomes of a superseded sequence entry is an open question for the owner).`
+  with
+  `The sequence entry of version 2 is replaced: the artifact carries no sequence entry for a single change, the commits keep version 2, and the sequencing decision of the same day in the ledger says the work is now a single change and why.`
+- `timeline.md` line 20: REPLACE
+  `The sequence entry is not rewritten (what becomes of a superseded sequence entry is an open question for the owner).`
+  with
+  `The sequence entry is replaced: the artifact carries none for a single change, and the commits keep the earlier one.`
+- `idea/sequence.md` leading comment: REPLACE
+  `the ledger records that, this entry does not change on its own (what becomes of a superseded sequence entry is an open question for the owner).`
+  with
+  `the ledger records that, and this entry was then replaced, since the artifact carries no sequence entry for a single change; the commits keep it, and it is shown here as approved.`
 
 ### 3.4 A superseded idea (`idea-ledger` item, Write rules)
 
@@ -268,7 +300,7 @@ In its Kit source, append: ` Explorer question (STATUS Q6 of 2026-10-18): no new
   Read-only; none.
 
   **Kit source:**
-  `conversion/frame/distillation.md` G39 (R398, R497, R499); `conversion/frame/catalogue-additions.md` `command:integrate-paths`. Callable on its own (owner, 2026-11-02, A3; reverses mapping Q2's "kept as text").
+  `conversion/frame/distillation.md` G39 (R398, R497, R499, R530); `conversion/frame/catalogue-additions.md` `command:integrate-paths`. Callable on its own (owner, 2026-11-02, A3; reverses mapping Q2's "kept as text").
   ```
 
 - W/conversion/frame/catalogue-additions.md: after the `## command:integrate`
@@ -281,12 +313,12 @@ In its Kit source, append: ` Explorer question (STATUS Q6 of 2026-10-18): no new
 
   **Definition.** The kit's `./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json`: reports the literal paths integration checks, both sides of renames and deletions; the caller passes every path unchanged.
 
-  **Rows.** R398, R497, R499 (their destination stays `command:integrate`; this item names the report they describe).
+  **Rows.** R398, R497, R499, R530 (their destination stays `command:integrate`; this item names the report they describe).
   ```
 
 - W/drafts/frame.mapping.md: add a Commands table row after the `integrate`
   row, in that table's column layout:
-  `` `integrate-paths` `` | Definition, Effects | G39 | R398, R497, R499 | Declared at A3 (owner, 2026-11-02); the rows stay at `command:integrate`.
+  `` `integrate-paths` `` | Definition, Effects | G39 | R398, R497, R499, R530 | Declared at A3 (owner, 2026-11-02); the rows stay at `command:integrate`.
   In the `integrate` row (line 57), REPLACE
   `` `integrate-paths` kept as text (confirmed, see open questions) `` with
   `` `integrate-paths` declared as its own command at A3 (see open questions) ``.
@@ -328,7 +360,7 @@ A1); `build.coding` Applies `pasted` (frame mapping Q6).
 - Tasks entry: APPEND after
   `It never encodes review, finding decisions, owner acceptance, completion, archive or sequence transitions as incomplete tasks.`:
 
-  > A task that depends on a deferred design open question names it and answers it within the approved meaning, recording the answer in its evidence; an answer that would change the meaning returns to the planner.
+  > A task that depends on a deferred design open question names it and answers it within the approved meaning, recording the answer in its evidence; an answer that would change the meaning is an open line reaching the meaning.
 
 - In the `change` Kit source, append: ` PA33 (owner, 2026-11-02, A3; STATUS decision of 2026-10-25: "A deferrable design open question is answered on the task that depends on it").`
 
@@ -366,7 +398,9 @@ confirmed the recommendation. Edits:
   that paragraph: ` The Summary line (A3, owner 2026-11-02) is the topic in one line, like a rule's Intent, so a card can list topics briefly.`
 - W/drafts/change.md `# Preamble` intro: REPLACE
   `Layout as the frame's: Status, Statement, Kit source.` with
-  `Layout as the frame's: Status, Summary, Statement, Kit source.`
+  `Layout as the frame's: Status, Summary, Statement, Kit source.`, and REPLACE
+  ``The frame drafted the other three topics (`blocked-route`, `context-rules`, `record-header`) in `drafts/frame.md`; this topic is the fourth,`` with
+  ``The frame drafted the other six topics (`blocked-route`, `context-rules`, `record-header`, `findings-route`, `how-to-work`, `how-to-read-a-step`) in `drafts/frame.md`; this topic is the seventh,``.
 
 ### 11.2 Summary fields
 
@@ -428,6 +462,7 @@ Step types:
 - **judge** applies rules to facts and settles something. Without `Options` it develops content, usually with the owner; with `Options` it chooses among them.
 - **review** checks the output of earlier steps and adds its line to the action's review entry. It has no Options and no Stop: it reports, and `review.dispose` decides.
 - **act** changes the working tree as the action's work (writing an artifact in place, implementation). It never commits.
+- **delegate** hands a bounded task to another session and waits for its return.
 Fields:
 - `Ref`: the facts, rules and helpers the step uses, by id; a `Ref` of `steps` names an earlier step. A helper is a command the step may run to read a fact.
 - `Of`: the earlier steps whose output a review checks.
@@ -438,10 +473,14 @@ Fields:
 - `Stop`: `always`, or `only if <condition>`.
 - `Ask`: what the owner is asked: approve an entry or thing, choose among options, or answer a question.
 - `Blocked if`: a condition that takes the blocked route.
+- `Invokes`: the worker action a delegate step starts; each unit it opens starts the worker with the worker's own Context.
+- `Passes`: the information handed to the worker.
+- `Expects`: the drafts the worker leaves.
+- `Then`: what the action does with the worker's result.
 An action's Notes and every Kit source are provenance for maintainers; they are not part of what the agent runs and are not rendered for it.
 
 **Kit source:**
-The "How to read a step" text B1b accepted (`cards/baseline-v2.md` in the archived runtime-card-efficiency change), which quotes schema §3 and §4; the last sentence answers the B1 card question whether Notes are for the agent. Added at A3 (owner, 2026-11-02; B1 card questions: a design source for card-only text, and a glossary of step types and fields).
+The "How to read a step" text B1b accepted (`cards/baseline-v2.md` in the archived runtime-card-efficiency change), which quotes schema §3 and §4; the `delegate` type and its four fields are added from schema §3 (`delegate`), since this topic covers every action; the last sentence answers the B1 card question whether Notes are for the agent. Added at A3 (owner, 2026-11-02; B1 card questions: a design source for card-only text, and a glossary of step types and fields).
 ```
 
 ### 11.4 Mapping rows
@@ -469,6 +508,20 @@ All three were answered on 2026-11-02 (owner, conversion roadmap item A3):
    ledger.
 ```
 
+## 12a. Mapping files (W/drafts/planning.mapping.md, W/drafts/change.mapping.md)
+
+- `planning.mapping.md`: after the line
+  `A2 (clean-planning-mapping, 2026-11): PA16 rows moved to Part A (G91–G93), the review steps and review records traced, Part F cites the AU12 rows.`,
+  add a blank line and:
+
+  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence: withdraw or split), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (route, split, supersede). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design; superseding names). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
+
+- `change.mapping.md`: immediately before the `## change.write` heading, add:
+
+  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `change` Write rules: the specs paragraph restores R44's authority condition and recorded classification; PA33 adds the deferred design question to the proposal and design and tasks rules. The `open-items` preamble topic gains a Summary, and the Preamble intro names the frame's six topics. The STATUS decision log of 2026-11-02 is the source.
+
+  followed by a blank line.
+
 ## 13. Records (W)
 
 ### 13.1 STATUS.md decision log
@@ -484,7 +537,8 @@ Append one entry at the end of `## Decision log` (after the entry beginning
   (1) Objectives: the owner approves the shape (outcome, boundaries, done
   items, measures); the agent decides the rest with recommended defaults;
   one stop after `review-objective`; again only for a shape change (B1b H1);
-  `write-intent` repairs inside the shape without a stop.
+  `write-intent` repairs inside the shape without a stop; for an objective,
+  the meaning `planning.protected-meaning` protects is its shape.
   (2) `blocked-route`: G55's reading; a lone owner decision is a stop
   (which steps may stop is A4a's schema wording).
   (3) `project.context`: one rule with the owner's-request exception.
@@ -548,6 +602,12 @@ Append ` *Decided (owner, 2026-11-02, A3): <result>.*` to:
 
 - W/conversion/planning/for-owner.md, the "Feature/bug kind" and the
   "Proposed" item status bullets under "Drops": result `left out`.
+- W/conversion/frame/for-owner.md, templates question 2 (line 102, after
+  `The example leaves it as approved and lets the ledger say it is superseded.`):
+  result `replaced; the artifact carries no sequence entry for a single change, and the examples now show it`;
+  propagation item 7 (line 127, after
+  ``say if `proposal and design` should replace `meaning` there too).``):
+  result `proposal and design replaces meaning`.
 - W/conversion/frame/for-owner.md, item A1: result `confirmed, install-time`;
   the "Pending you" paragraph (line 133): result
   `support material confirmed as drafted; the intent summary keeps idea.summary's existing definition; superseded sequence entry per the A3 overlap decision; subject is proposal and design`.
@@ -560,6 +620,6 @@ Append ` *Decided (owner, 2026-11-02, A3): <result>.*` to:
 ## 14. What does not change
 
 `openspec-kit2/framework.md`, the schema, `bin/`, the roadmap files, the
-audit files, every ledger row except R44's note, the example runs except the
-two `subject` lines and the one-entry evidence example, and every item §1 to
-§13 does not name.
+audit files, every ledger row except R44's note, the examples except the
+two `subject` lines, the one-entry evidence example and the three sequence
+passages in §3.3a, and every item §1 to §13 does not name.
