@@ -1,0 +1,13 @@
+# Change overlay for clean-planning-mapping (owner-confirmed 2026-11-02, design D1).
+# Planner and plan-reviewer stay at host defaults. Change Review Stage 1 is
+# named in design D1 (claude-bridge/claude-fable-5-1, thinking high) as the
+# controlling plan for isolated review.
+version: 1
+roles:
+  worker:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
