@@ -241,3 +241,24 @@ C5. §2 addition, Counts. Append one paragraph to `## Counts`, after the last
 existing paragraph (before `#### G89`):
 
     A2 (clean-planning-mapping, 2026-11): 1 decision row added (R1221; G93); R140b, R944, R983 re-pointed to `rule:review.isolation` and R601c to `action:change.propose/step:review-solution`; the nine review-sequence rows and R601c moved from Part B (G34, G36) to Part A (G91, G92); R1220 cited by G31; Part F cites the 26 AU12 rows other ledgers hold. Checker: 0 problems, 0 warnings, normal and strict.
+
+## Corrections settled at Change Review round 1 (planner, 2026-11-02)
+
+C6. §2.3, G38 and G39 Rows lines. "Keep the Rows lines" keeps the row ids;
+the sub-labels are relabelled by each row's current ledger destination, as G37
+was. Replace the two Rows lines with:
+
+    **Rows.** `action:review.delivery/step:review-delivery`: R602b, R697. `action:change.complete/step:owner-acceptance`: R1017. (The kit's list of material sequence consequences becomes the delivery review's sequence check; realization is the owner's disposition at the last item; C2 decided.)
+
+    **Rows.** `rule:roadmap.relationship`: R690b. `action:change.complete/step:owner-acceptance`: R565b. (Completion writes only the origin item's delivered status; it conveys the review's finding and reassesses nothing.)
+
+C7. §7, the working-tree warning. In
+`conversion/propagation/launch-prompt-remediation-r3.md`, replace the head
+note's sentences "The working-tree copy of that file has uncommitted changes
+that are not part of this work. Do not read it, edit it or commit it." with:
+"The R2+R4 prompts warned that the working-tree copy of that file carried
+uncommitted changes; at R3 (2026-11) the working tree was clean, and the
+warning is kept only as the pattern's history." In the prompt block, replace
+"That file has uncommitted changes that are not yours; leave it as it is and
+keep it out of your commit." with "Read it as committed, as the earlier
+sittings did." The model line stays as written.

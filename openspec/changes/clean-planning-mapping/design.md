@@ -24,9 +24,11 @@
   has `## record-header · Record header` under `# Preamble` (line 34), and
   the new command of the same heading goes under `# Commands` between
   `plan-readiness` and `reviewer-dispatch`.
-- **The audit items:** `W/conversion/propagation/audit-rerun.md` rows PA16,
-  PA17, PA18, PA29 (and PA20, PA32, PA33, PA35, which stay open). The file
-  is read, not edited.
+- **The audit items:** PA16, PA17, PA18 and PA29 are
+  `W/conversion/propagation/audit.md` Part 5 items (lines 298 to 302).
+  `audit-rerun.md` reuses those numbers for other items; its item for this
+  work is PA35 (planning part) and its Part 2 bullet, and PA20, PA32 and
+  PA33 stay open there. Both files are read, not edited.
 
 ## Goals and non-goals
 

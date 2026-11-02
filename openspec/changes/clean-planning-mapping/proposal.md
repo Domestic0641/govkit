@@ -4,8 +4,8 @@
 
 The action-framework conversion keeps, for the planning workflow, a ledger of
 kit statements, a distillation that groups those rows, and the drafts the
-groups feed. The propagation audit's rerun left four items open on that
-mapping: PA16 (ten rows that point at review steps planning now owns but
+groups feed. The propagation audit (`audit.md` Part 5) left four items open on
+that mapping, which its rerun carries as PA35: PA16 (ten rows that point at review steps planning now owns but
 still sit in Part B, "held for review"), PA17 (the 26 AU12 rows other ledgers
 hold for planning's actions, which the checker reports as warnings), PA18
 (Part B headings that name retired destinations) and PA29 (the
@@ -88,11 +88,13 @@ sections.
   edited.
 - **Noted for A4a, outside this change:** Part A groups G17 and G21 still
   say `review.sequence` in their surviving statements (Plan Review round 1).
-- **Rerun dispositions (audit-rerun.md, not edited):** absorbed: the R267a
+- **Rerun dispositions (audit-rerun.md, not edited):** absorbed: PA35's
+  planning part (the three re-points and the held headings), the R267a
   citation (Part F) and the G86/G87 notes. Left for A3 or A4a: PA20
   (idea.intent contingency wording), PA32 and PA33 (support-material and
   deferrable-question homes, which need new text) and PA35's frame G62
-  heading.
+  heading. The settled realization's "Corrections settled at Change Review
+  round 1" (C6, C7) are applied by the remediation tasks in group 7.
 - **Packet scan:** `improvements/features/` holds five packets
   (`add-bounded-cheap-classifier`, `area-based-test-selection`,
   `cross-platform-line-endings`, `domain-packs`,

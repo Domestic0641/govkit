@@ -37,3 +37,9 @@ Checker runs are from W unless stated.
 - [x] 6.2 Run Automated Evidence 4 and 5: the ten-row Part A grep and the SR §9 hygiene grep over the edited drafts. Record every hit with its reason in `evidence.md`; a hit that is a retired term in agent-read text and that SR does not explain returns to the planner.
 - [x] 6.3 Run Automated Evidence 6: `git diff --name-only $(git merge-base HEAD main)` shows only the Boundaries paths; `openspec validate clean-planning-mapping --strict` passes; the staged whitespace check against the merge-base exits 0.
 - [x] 6.4 Write `evidence.md` with every stable label (Automated Evidence 1 to 6, Human Acceptance 1 as pending), the commands, observed counts, limitations, and the rerun dispositions from the proposal's Origin. Checkpoint per Operations with an `execute:` commit and hand to Change Review.
+
+## 7. Remediation after Change Review round 1 (CR-1 to CR-4)
+
+- [ ] 7.1 Apply SR correction C6: replace the G38 and G39 `**Rows.**` lines in `W/conversion/planning/distillation.md` with C6's two lines (row ids unchanged). Verify the row-id set on each line is unchanged and `node bin/check-mapping.mjs planning` and `--strict` still report 0 problems, 0 warnings.
+- [ ] 7.2 Apply SR correction C7 to `W/conversion/propagation/launch-prompt-remediation-r3.md` (head note and prompt block). Verify `grep -c "has uncommitted changes"` on the file returns 0.
+- [ ] 7.3 Record the CR-2 attribution in `evidence.md` (Rerun dispositions: "absorbed: PA35's planning part"). Then, as the last step before the checkpoint and after staging everything else, run `./osgk integration-check run` and record its result block in `evidence.md` only; do not add or update a capture file. Verify, after committing, that `git diff --name-only <recorded tree> HEAD` lists only `openspec/changes/clean-planning-mapping/evidence.md`. Checkpoint with an `execute:` successor to `047662f4` and hand to Change Review.

@@ -248,3 +248,45 @@ Execution authority: the owner's 2026-11-02 "Approve" (proposal Origin)
 covers Change Execute of this stable plan; Execute starts in a fresh worker
 session under the change overlay (Opus 5.5 medium), with
 `--approval-source plan-confirmation`.
+
+## Round 3 (from Change Review round 1, CR-1 to CR-4)
+
+### Stage 2
+
+Entered from `findings.md` round 1 in this planner. Findings CR-1 to CR-4 are
+dispositioned there; this section records the plan correction and its
+coverage.
+
+- **Protected meaning:** unchanged. Outcome, boundaries, effect envelope,
+  evidence labels and models as confirmed on 2026-11-02. The corrections
+  settle two more placement and wording points of the settled text (C6, C7),
+  fix record attribution in the design and proposal, and add the remediation
+  tasks.
+- **Correction packet (bounded, this session):**
+  - `drafts/settled-realization.md`: append C6 (G38 and G39 Rows sub-labels
+    relabelled by current destination, row ids unchanged) and C7 (the R3
+    record's working-tree sentence reworded to the truth);
+  - `design.md` Context: the four items are `audit.md` Part 5; the rerun's
+    item is `audit-rerun.md` PA35 and its Part 2 bullet;
+  - `proposal.md` Why and Origin: same attribution; rerun dispositions gain
+    "absorbed: PA35's planning part";
+  - `tasks.md`: new group 7 with the three remediation tasks (C6, C7, the
+    final pre-integration run recorded in `evidence.md` only).
+- **Coverage:** bounded. Return: Plan Review round 4 in this session, then
+  Change Execute remediation, then Change Review round 2.
+
+## Round 4 (automatic, from Change Update)
+
+- **Preflight:** bounded, context-integrated; base `5ecaeea7`; predecessor
+  `047662f4` preserved (the isolated Change Review relied on it); strict
+  validation passes; `skip_specs: true` unchanged; task ledger 20 tasks, 3
+  remaining (group 7). Round 4 of the first count (round 3 was the Stage 2
+  routing section, not a review of a correction).
+- **Stage 1:** C6 and C7 appended to the settled realization with exact
+  replacement text; design Context and proposal Why and Origin corrected per
+  CR-2; group 7 tasks name their target, check and proof, including the
+  final pre-integration run recorded in `evidence.md` only (CR-4). No new
+  defect.
+- **Stage 2:** no item. The plan is **stable**. Execution authority: the
+  owner's 2026-11-02 "Approve" covers Change Execute remediation of this
+  stable plan.
