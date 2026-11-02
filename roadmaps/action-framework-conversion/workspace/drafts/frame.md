@@ -4,26 +4,32 @@ Drafts for the frame workflow, in `framework.md`'s format: catalogue items (pass
 
 # Preamble
 
-Stated once for every action and never per action: the default `blocked` route, the context rules, the batching rule for owner asks and the record header. The batching rule is schema §4's text and `owner.requests` (planning G79) and has no frame item. Each topic carries Status, Statement and Kit source, the rule layout without Applies (assumption A10). The two topics planning also fed (G80, G81) carry the planning groups' statements merged with the frame's, so each topic's Statement is its whole text.
+Stated once for every action and never per action: the default `blocked` and `findings` routes, the context rules, the batching rule for owner asks, the record header, how to work an action and how to read a step. The batching rule is schema §4's text and `owner.requests` (planning G79) and has no frame item. Each topic carries Status, Summary, Statement and Kit source, the rule layout without Applies (assumption A10). The two topics planning also fed (G80, G81) carry the planning groups' statements merged with the frame's, so each topic's Statement is its whole text. The Summary line (A3, owner 2026-11-02) is the topic in one line, like a rule's Intent, so a card can list topics briefly.
 
 ## blocked-route · Default blocked route
 
 **Status:**
 draft
 
+**Summary:**
+Every action's one default route to review.dispose, taken when a concrete blocker stops progress.
+
 **Statement:**
 Every action has one default `blocked` route to `review.dispose`, stated here once. Blocked means that a concrete safety, access, external-state or inseparable-work condition prevents progress and no safe action within the action's current authority can resolve it; it is distinct from a stop, where one named owner permission or material decision is the remaining condition, and a blocker is not made valid by calling it approved.
 Take it when required input is missing, truncated, inaccessible or inconsistent, rather than reconstructing or summarizing it; a prerequisite artifact the action reads that is missing is such a cause, and the action asks nothing and reconstructs nothing. Take it also when the target or the authorized entry contradicts the records; when git, identity, validation or the commit fails; when an overlap cannot be separated; when a written entry cannot be reconciled with its approval; when an interrupted write left an artifact partly written (on re-entry the procedure runs from its first step and writes only what is missing); when the command finds an incomplete correction packet at step 0; and on unbounded review coverage or missing or untrusted baseline facts, which fail closed. An isolated review that fails is not a blocked cause: `reviewer-dispatch` says what the presiding agent does by failure mode.
-Return through it only when one exact owner decision or one concrete blocker remains; otherwise finish the action.
+Return through it only when one concrete blocker remains; when one owner decision or permission is all that remains, the action stops at its step, asks the owner and continues with the answer. Otherwise finish the action.
 The route writes the blocker entry (what stopped, at which step, what would unblock it); a material planning correction found on the way is analysed into an exact proposal before the route, when possible, so `review.dispose` receives a decision to make and not a symptom.
 
 **Kit source:**
-`conversion/frame/distillation.md` G55 (R109, R995, R998a, R1447c, R1755b, R1817a, R1967); owner decision 2026-10-26 (Q1: an isolated review's failure is handled in `reviewer-dispatch`, not by the blocked route). `conversion/planning/distillation.md` G80 (R2d, R61d, R78a, R155a, R239): the five input, contradiction, failure, overlap and reconciliation causes and the return condition, merged from the planning group's statement, which no drafts file carried (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `drafts/frame.mapping.md`). G80's target "the routing layer" is not carried: the target is `review.dispose` (schema §6, owner 2026-10-26; frame departure F3). Re-entry from the first step: schema §6b. Conflict, for the owner: G80 returns through the blocked route "when one exact owner decision or one concrete blocker remains", and G55 says blocked "is distinct from a stop, where one named owner permission or material decision is the remaining condition". Both are kept (the third and first paragraphs); whether a lone remaining owner decision takes the blocked route or is a stop in the action is the owner's to settle.
+`conversion/frame/distillation.md` G55 (R109, R995, R998a, R1447c, R1755b, R1817a, R1967); owner decision 2026-10-26 (Q1: an isolated review's failure is handled in `reviewer-dispatch`, not by the blocked route). `conversion/planning/distillation.md` G80 (R2d, R61d, R78a, R155a, R239): the five input, contradiction, failure, overlap and reconciliation causes and the return condition, merged from the planning group's statement, which no drafts file carried (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `drafts/frame.mapping.md`). G80's target "the routing layer" is not carried: the target is `review.dispose` (schema §6, owner 2026-10-26; frame departure F3). Re-entry from the first step: schema §6b. Conflict settled (owner, 2026-11-02, A3): G55's reading. G80's "one exact owner decision" is not carried; a lone remaining owner decision is a stop in the action, not the blocked route. Which steps may stop for it, beyond those with a Stop field, is schema wording for A4a.
 
 ## context-rules · Context rules
 
 **Status:**
 draft
+
+**Summary:**
+Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.
 
 **Statement:**
 Context rules that hold for every action, stated once. Read every artifact and record from the repository at the commit the command observed, never from conversation memory: a dependency artifact seen earlier in the session is re-read from disk before it is used, because it may have changed. A route passes only what its Information names: the owner's actual words where the receiver needs them, the handoff point and, where the receiving action accepts them, specific questions, issues or initial ideas; it carries none of the sending action's limits, gates or disclaimers, and no scope, files, tasks, procedure or plan content, which the receiver takes from the repository. The receiving action takes its authority and restrictions from its own definition, the recorded approvals and the records, never from the route. An isolated reviewer receives no presiding-agent summary, claim map, risk list or conversation; it reads the products, the diff from the baseline and the evidence itself. Whether a review is isolated is decided by `review.isolation`, named by the `Isolation` field of the two gate review actions, `review.planning` and `review.delivery`, and never by a review step; the profile's model and reasoning are chosen by `model-roles` and never change that decision, and no agent decides its own session.
@@ -36,6 +42,9 @@ Context rules that hold for every action, stated once. Read every artifact and r
 **Status:**
 draft
 
+**Summary:**
+The key: value header the record-header helper writes at the top of every entry.
+
 **Statement:**
 Every entry starts with the record header, which the command writes through the `record-header` helper; the agent writes the body under the template's headings. The header is a block of `key: value` lines, one record with the entry's declared properties. Its lines, in order: `entry` (ledger entries, numbered chronologically within their ledger) or `version` (artifact entries); `kind`; `record`; `idea` or `change`; `action`; `route`; `date`; `session`; `source` (what the action read or worked on); `purpose` (what it set out to do and why); `authority` (the owner's words it rests on, or none needed); `base` (the commit observed at entry); `summary` (the result in one line); then the entry's declared properties in the same block, so the whole block is one queryable record. The heading names the number, the kind, the action and the route; the date is a field, not the heading. Sequence items carry their fields as `key: value` lines under the item heading, so ideas, sequences and their items, and changes are all observable from their front matter.
 The base commit every entry carries is the commit the command observed at entry, distinct from the trusted checkpoint the route committed. The approval an entry rests on is preserved in the entry itself, as the owner's words and the sequence they authorized, and no separate confirmation artifact exists; an earlier owner message is reused as the approval only when it covers the exact explanation and sequence. What an action declares before it writes (the authorized entry, the authority evidence, the workflow and gate, the approved scope, the branch and the checkpoint) is this header plus the route's commit and trailers; the working mode and the target are the routing layer's.
@@ -43,6 +52,72 @@ An owner direction about what must happen at a later boundary is carried as the 
 
 **Kit source:**
 `conversion/frame/distillation.md` G57 (R336, R622, R1814a). `conversion/planning/distillation.md` G81 (R45d, R50c, R51–R58, R113–R121, R133c, R506b, R1216): "the header the command writes", the reuse of an earlier owner message as the approval, and the pre-write declaration (the kit's declaration of working mode, target, authorized entry, authority evidence, workflow and gate, approved scope, branch and checkpoint) as the header plus the route's commit and trailers, merged from the planning group's statement, which no drafts file carried (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `drafts/frame.mapping.md`). The header's shape: owner decision of 2026-10-27 (STATUS decision log; planning decision row R1216), which both statements already carried.
+
+## findings-route · Default findings route
+
+**Status:**
+draft
+
+**Summary:**
+Every action's one default route to review.dispose, taken when its review entry has an open line.
+
+**Statement:**
+Every action has one default `findings` route, a re-route to `review.dispose`, stated here once. Consecutive review steps run as one batch. An `open` line stops the procedure at the first non-review step after it, and the findings route leaves there; the agent does not carry a known prior finding into an approval or a write. No terminal route is taken while a line is open. Local findings never interrupt: they are corrected in place and the line is marked `corrected`. `review.dispose` receives the whole review entry, so a batch's open lines are disposed together.
+
+**Kit source:**
+Schema §3 (review: batches and interruption), §3a, §6 (the default `findings` route) and invariant 14. Added as a preamble topic at A3 (owner, 2026-11-02; B1 card question: the default route and the open-line stop had no topic).
+
+## how-to-work · How to work an action
+
+**Status:**
+draft
+
+**Summary:**
+The order of work for any action: rules, procedure, entries, route.
+
+**Statement:**
+1. Read the always-on rules first.
+2. Follow the procedure step by step. At each step, check the rules and facts it references.
+3. Write each entry under its template, with the header the `record-header` topic describes.
+4. Finish by taking the route the procedure selects.
+
+**Kit source:**
+The "How to work this action" text B1b accepted (`openspec/changes/archive/2026-10-29-runtime-card-efficiency/cards/baseline-v2.md`), without its card-layout pointers, which are C1's. Added at A3 (owner, 2026-11-02; B1 card question: text written only for the card needs a design source).
+
+## how-to-read-a-step · How to read a step
+
+**Status:**
+draft
+
+**Summary:**
+What each step type and step field means; the glossary for agents.
+
+**Statement:**
+Each step in a procedure has a type, a label, a sentence and fields.
+Step types:
+- **observe** reads something and changes nothing.
+- **judge** applies rules to facts and settles something. Without `Options` it develops content, usually with the owner; with `Options` it chooses among them.
+- **review** checks the output of earlier steps and adds its line to the action's review entry. It has no Options and no Stop: it reports, and `review.dispose` decides.
+- **act** changes the working tree as the action's work (writing an artifact in place, implementation). It never commits.
+- **delegate** hands a bounded task to another session and waits for its return.
+Fields:
+- `Ref`: the facts, rules and helpers the step uses, by id; a `Ref` of `steps` names an earlier step. A helper is a command the step may run to read a fact.
+- `Of`: the earlier steps whose output a review checks.
+- `Against`: the catalogue entries the product is checked against.
+- `Produces`: the record entry the step drafts or writes.
+- `Mutates`: what changes, as a class.
+- `Options`: the possible answers.
+- `Stop`: `always`, or `only if <condition>`.
+- `Ask`: what the owner is asked: approve an entry or thing, choose among options, or answer a question.
+- `Blocked if`: a condition that takes the blocked route.
+- `Invokes`: the worker action a delegate step starts; each unit it opens starts the worker with the worker's own Context.
+- `Passes`: the information handed to the worker.
+- `Expects`: the drafts the worker leaves.
+- `Then`: what the action does with the worker's result.
+An action's Notes and every Kit source are provenance for maintainers; they are not part of what the agent runs and are not rendered for it.
+
+**Kit source:**
+The "How to read a step" text B1b accepted (`cards/baseline-v2.md` in the archived runtime-card-efficiency change), which quotes schema §3 and §4; the `delegate` type and its four fields are added from schema §3 (`delegate`), since this topic covers every action; the last sentence answers the B1 card question whether Notes are for the agent. Added at A3 (owner, 2026-11-02; B1 card questions: a design source for card-only text, and a glossary of step types and fields).
 
 # Rules
 
@@ -71,7 +146,7 @@ default branch, `openspec/changes/<name>/ledger.md`
 Append only, newest last; entries are never edited. The canonical meaning lives in the change artifacts; the ledger records how it was reviewed, delivered, accepted and completed.
 Every number given to a done item, a task's proof or a review line stays unchanged from its first durable record through tasks, evidence, review, acceptance, completion and archive. Each material item is a readable section with headings and lists, never a Markdown table.
 Review entry. One `review` entry per action run, drafted as the procedure runs and committed in its final state by the terminal route. Its `subject` property names the records reviewed, one or more of intent, research, proposal and design, specs and tasks, implementation: the independent review before implementation (`review.planning`) names the whole chain, a self-check names what its action wrote. Its `rigor` is Verification, Focused, Deep or Adversarial, as `review.rigor` defines them; its `result` pass, corrected or open; `execution-approved` yes or held, set by `review.planning`'s execution approval only. Its first section records, before any check, the reviewed commit and baseline, the coverage and rigor with their evidence, the round number within the current count, whether the action's review steps were isolated (only `review.planning` and `review.delivery` can be; a self-check entry says none) and, when they were, the reviewer's selection: the owner's selection source (an owner-named pair, or the role and tier through `model-roles`), the selected pair after validation, the requested pair sent to the harness, and the actual pair the harness independently reported or observed, left unknown when no independent source exposes it, since neither the selection nor matching selected and requested values establish the actual value; overrides, frozen-condition conflicts, unsupported choices, request mismatches, the returned validation report and, for a flagged result, the usable-or-unusable decision and its reason; and the containment limits disclosed. Then one line per reviewed step and per incoming item, in step order, as the template says, each a readable section and never a Markdown table: the product and commit checked, the reference, the result (pass; corrected with what was found, what changed and the attempt count; open with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface) and, for open lines once `review.dispose` has decided, the class, the reach, the disposition with its reason and the resolution or remaining condition. When several open lines reach several layers, `review.dispose` disposes every line and takes one route, to the earliest action any line reaches; the other lines wait in the committed entry, and each later action receives its own when the ordinary routes reach it. The action a line is addressed to records its resolution: applied, or overtaken with the reason when the upstream revision made the correction moot, so a stale correction is never applied. Owner feedback and the review's own findings are kept apart by source. The entry never transcribes the conversation, copies tasks or evidence, or becomes a parallel task system; a round that follows a correction is a new entry, and a reset by owner direction removes or renumbers nothing.
-Evidence entries. Record actual automated checks and real-use observations per task proof: command or observation, result, path or commit, limitation.
+Evidence entries. Record actual automated checks and real-use observations per task proof: command or observation, result, path or commit, limitation. The verification of a task's result against its task and proof (`verify-units`) is the Verification section of that task's evidence entry, written in the same run and the same commit as the evidence.
 Acceptance entry. Records what the owner accepted, the delivery commit and the approval; no separate acceptance artifact exists.
 Completion entry. Records the initial binding, the relied-upon checkpoints, the consequential publication, integration and cleanup results, the archive and synchronization outcome, and the facts needed to recover from an abnormal stop (for dirty, untracked, failed, unmerged, occupied, missing or ambiguous state: repository, worktree, branch, tip, cleanliness, publication, failed operation and recovery owner).
 Every entry starts with the record header (preamble `record-header`): a block of `key: value` lines, one record carrying the entry number (chronological within this ledger), kind, record, change, action, route, date, session, source, purpose, authority (the owner's words, or none needed), base commit and summary, followed by the entry's declared properties; the heading names the number, the kind, the action and the route.
@@ -239,6 +314,23 @@ Merges into the qualified default and pushes once without force; no extra eviden
 
 **Kit source:**
 `conversion/frame/distillation.md` G39 (R398, R475a, R489, R491, R492, R497, R499, R503, R504, R505, R527, R528, R530, R532, R1908, R2116, R2120, R2121, R2124, R2226, R2257, R2258, R2259); `conversion/frame/catalogue-additions.md` `command:integrate`.
+
+## integrate-paths · Integrate paths
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+`conversion/frame/distillation.md` G39 (R398, R497, R499, R530); `conversion/frame/catalogue-additions.md` `command:integrate-paths`. Callable on its own (owner, 2026-11-02, A3; reverses mapping Q2's "kept as text").
 
 ## model-roles · Model roles
 
@@ -440,10 +532,10 @@ draft
 From the kit's worker role through `model-roles`: default `claude-bridge/claude-sonnet-5-5` thinking medium; first-line `claude-bridge/claude-opus-5-5` thinking low; extraordinary resolves to the planner role's same tier.
 
 **Definition:**
-Runs in a fresh session on one delegated packet, such as a research question; returns results to the planner and never talks with the owner. `execute.worker` and `research.execute` render for it; `change.execute` and `change.complete`, which the kit's role covered, are the planner's or the owner's call in their own Profile fields.
+Runs in a fresh session on one delegated packet, such as a research question; returns results to the planner and never talks with the owner. `execute.worker` and `research.execute` render for it; `change.execute` and `change.complete`, which the kit's role covered, are the planner's or the owner's call in their own Profile fields. It is the cheap delegated worker for research and discovery: work handed to it keeps search output out of the planner's context, and it runs at the worker role's model.
 
 **Kit source:**
-`conversion/frame/distillation.md` G59 (R327). First Definition sentence: `framework.md`.
+`conversion/frame/distillation.md` G59 (R327). First Definition sentence: `framework.md`. Explorer question (STATUS Q6 of 2026-10-18): no new profile; research.execute on this profile is the explorer, and its model is a model-role choice (owner, 2026-11-02, A3).
 
 ## reviewer · Reviewer
 

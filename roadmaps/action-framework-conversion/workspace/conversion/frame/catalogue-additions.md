@@ -44,6 +44,14 @@ How the kit's two large helpers were split. `session-handoff.mjs` (144 rows) doe
 
 **Rows.** R398, R475a, R489, R491, R492, R497, R499, R503, R504, R505, R527, R528, R530, R532, R1908, R2116, R2120, R2121, R2124, R2226, R2257, R2258, R2259.
 
+## command:integrate-paths
+
+**Kind:** helper (read-only; run by `change.complete`'s completion and by `integrate`, and callable on its own). Declared 2026-11-02 (A3, owner: callable on its own; mapping Q2).
+
+**Definition.** The kit's `./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json`: reports the literal paths integration checks, both sides of renames and deletions; the caller passes every path unchanged.
+
+**Rows.** R398, R497, R499, R530 (their destination stays `command:integrate`; this item names the report they describe).
+
 ## command:branch-cleanup
 
 **Kind:** helper (run by `integrate` after verified publication, or by `change.complete`'s local-only route).

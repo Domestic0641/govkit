@@ -2,6 +2,8 @@
 
 A2 (clean-planning-mapping, 2026-11): PA16 rows moved to Part A (G91–G93), the review steps and review records traced, Part F cites the AU12 rows.
 
+A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence flagged for the owner's disposition), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (overlap flagged for the owner's disposition). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
+
 Pass 4b (distiller, Claude Fable 5.1, 2026-10-25). For each action in `drafts/planning.md`: every step, field, record and route, the distillation groups it carries (`conversion/planning/distillation.md`) and the ledger rows behind them (`conversion/planning/ledger.md`). Then the departures from the kit and from the framework's current shape, with reasons, and the open questions for the owner. Rows R1174–R1199 have source `decision:M<n>`: elements that come from the register, the framework's routes or the schema rather than from kit text (distillation Part E).
 
 Rules cited by the steps were drafted under `# Rules` from G40–G70 and live in `drafts/rules.md` since 2026-10-26 (see "Rules drafted"); their rows are in each item's Kit source. Facts, helpers, information and the planner profile are pass 4a's (G71–G82).

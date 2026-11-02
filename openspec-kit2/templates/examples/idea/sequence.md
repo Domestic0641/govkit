@@ -1,6 +1,6 @@
 # version 2 · sequence · idea.propose-sequence / sequence written
 
-<!-- Example (templates sitting, 2026-10-26; comment revised 2026-10-27): the sequence of the idea export-footnotes as approved on 2026-11-04. The idea then rested, with no record saying so; when the owner returned on 2026-12-01, item 2 had been delivered by the change export-check, the intent was rewritten to item 1 alone, and a sequencing decision replaced this sequence; the ledger records that, this entry does not change on its own (what becomes of a superseded sequence entry is an open question for the owner). -->
+<!-- Example (templates sitting, 2026-10-26; comment revised 2026-10-27): the sequence of the idea export-footnotes as approved on 2026-11-04. The idea then rested, with no record saying so; when the owner returned on 2026-12-01, item 2 had been delivered by the change export-check, the intent was rewritten to item 1 alone, and a sequencing decision replaced this sequence; the ledger records that, and this entry was then replaced, since the artifact carries no sequence entry for a single change; the commits keep it, and it is shown here as approved. -->
 
 version: 2
 kind: sequence

@@ -15,7 +15,7 @@ purpose: check the solution before approval and the written proposal and design 
 authority: owner, 2026-12-02, "Approve the meaning as presented. Start now."
 base: e5f3a02
 summary: review-meaning corrected once (file list); pass after the correction
-subject: meaning
+subject: proposal and design
 coverage: new
 rigor: Focused
 result: corrected

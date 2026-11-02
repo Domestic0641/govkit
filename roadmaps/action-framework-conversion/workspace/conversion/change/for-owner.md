@@ -51,9 +51,9 @@ The audit adds two design gaps of the same kind:
 
   *Leave given and applied (owner, 2026-10-27; remediation B):* one sentence each in `plan-readiness` and `openspec-archive-rehearsal` (`drafts/frame.md`) and `admission` (`drafts/planning.md`), each Kit source naming the change group.
 - **Light:**
-  - R44: no authority condition on removing a delta, and the prior classification is not recorded;
-  - R183: "universal tier" is missing;
-  - R198: setup checks are not marked as unscored.
+  - R44: no authority condition on removing a delta, and the prior classification is not recorded; *Decided (owner, 2026-11-02, A3): restored in the change item's specs paragraph.*
+  - R183: "universal tier" is missing; *Decided (owner, 2026-11-02, A3): already carried (verification.proportionate-tests; evidence.experiments).*
+  - R198: setup checks are not marked as unscored. *Decided (owner, 2026-11-02, A3): already carried (verification.proportionate-tests; evidence.experiments).*
 - **Superseded rows you might want back:**
   - The kit's **one shared working commit amended until reliance** (R121, R133). Re-pointed to `superseded:M4` on your word (2026-10-27, remediation B). Nothing to do unless you reconsider one commit per transition.
   - The **Documentation Plan and packet** dissolved under M4.
