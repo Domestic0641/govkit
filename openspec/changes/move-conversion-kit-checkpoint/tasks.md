@@ -13,7 +13,7 @@
 
 ## 3. Sitting 3: auditor (fresh session, fixes nothing)
 
-- [ ] 3.1 Ask the owner, then launch a fresh work session through `session-handoff.mjs` with the explicit pair `claude-bridge/claude-opus-5-5` at high. It samples register entries and rows against the raw diffs, writes findings to `workspace/conversion/drift/audit.md`, and edits nothing else. One commit. Verify AE-4's report exists.
+- [x] 3.1 Ask the owner, then launch a fresh work session through `session-handoff.mjs` with the explicit pair `claude-bridge/claude-opus-5-5` at high. It samples register entries and rows against the raw diffs, writes findings to `workspace/conversion/drift/audit.md`, and edits nothing else. One commit. Verify AE-4's report exists.
 
 ## 4. Sitting 4: remediation (only if audit findings)
 

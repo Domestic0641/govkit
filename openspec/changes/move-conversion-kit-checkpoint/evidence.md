@@ -360,3 +360,48 @@ destinations:
     `git merge-base HEAD main`, report nothing (exit 0).
 - **Boundary.** Every staged path is under
   `roadmaps/action-framework-conversion/workspace/` or this change folder.
+
+## 3.1 Audit (AE-4)
+
+The audit sitting is an owner-approved work session (`launch-statement-yes`,
+Opus 5.5 high), started from checkpoint `80a194e5`. It audited sittings 1 and
+2 against the raw diffs and fixed nothing. The report is
+[`workspace/conversion/drift/audit.md`](../../../roadmaps/action-framework-conversion/workspace/conversion/drift/audit.md).
+
+- **Method and sample sizes.**
+  - All 15 register entries, checked against each merge's touched files and
+    `git blame --first-parent 64424a6f` of every hunk.
+  - All 101 AE-2 hunks and the 124 rows citing `T`, checked by script. Every
+    carry-forward reason was read against its diff.
+  - 49 of the 124 new rows (40%) checked by hand against the source text at
+    `T` and against brief §6 and §7. The sample covers all ten destinations
+    that sitting 2 set, including the Roadmap Develop and Improvement Capture
+    launch rows.
+  - Scripted searches for missed statements and stale rows, every
+    `superseded by` mark, and every held item KM-1 to KM-13.
+- **Findings.** There are six, AF-1 to AF-6. None needs an owner decision,
+  so none is marked for A3.
+  - **AF-1:** frame R2323 is in no register entry.
+  - **AF-2:** change R439b, R439c and R440–R443 are missing from the
+    check-integration-before-archive entry.
+  - **AF-3:** register file lists and reasons are incomplete.
+  - **AF-4:** the model-roles.yaml carry-forwards leave R325 and R329 stale.
+  - **AF-5:** the `osgk.mjs` and `session-handoff.mjs` carry-forwards leave
+    R405 and R408 incomplete.
+  - **AF-6:** R2344, R2352 and change R441 hold parts with different
+    destinations but are not split.
+
+  No disposition or decided destination changes. Task 4.1 (remediation) is
+  needed.
+- **AE-1 rerun.** `node bin/check-mapping.mjs <ledger>` exits 0 for each
+  ledger. The counts are unchanged from 2.1:
+
+  | Ledger | Rows | Problems | Warnings |
+  | --- | --- | --- | --- |
+  | planning | 1531 | 0 | 27 |
+  | frame | 2637 | 0 | 31 |
+  | change | 717 | 0 | 18 |
+
+- **AE-4.** The audit report exists. Its findings are open until task 4.1.
+- **Boundary.** This sitting changed only `audit.md`, this entry and the 3.1
+  tick in `tasks.md`.
