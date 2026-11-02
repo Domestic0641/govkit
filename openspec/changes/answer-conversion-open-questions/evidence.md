@@ -418,3 +418,12 @@ exit: 0
 duration: 171907ms
 summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23507214d5fe4050ea268df140
 ```
+
+## Human Acceptance: new work raised at acceptance
+
+- **HANDOFF §c item 42** (owner, 2026-11-02): stops only where a step's
+  `Stop` field permits one. Any other owner decision is re-routed to
+  `review.dispose` for disposition, with upstream corrections when it bears
+  on protected meaning. The owner kept A3's landed `blocked-route` text ("we
+  can leave it"), and A4a reconciles the two. Recorded under Human
+  Acceptance 2 to 4's new-work rule. It is not an A3 defect.
