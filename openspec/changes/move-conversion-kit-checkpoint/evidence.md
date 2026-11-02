@@ -471,3 +471,71 @@ Seven new pieces were added: R2344a, R2344d, R2352a, R2376a, R2376c, R2377b
 and R2379a. In the change ledger, R441 dropped out and R441a and R441c were
 added. Every warning names a new row of this move. Every one of them is
 "no distillation group lists it" and is named in a held item.
+
+## 5.1 Final verification
+
+Run at `875f31ef` with a clean tree.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| AE-1 | `node bin/check-mapping.mjs planning\|frame\|change` | 0 problems in each ledger. Rows and warnings: planning 1531 and 27, frame 2656 and 36, change 720 and 19. Each warning names a new row of this move, as 1.6 and 4.1 explain. No row is left at `review:` (0, 0, 0). |
+| AE-2 | the 4.1 script over all 101 hunk cells | Every cell matches the rows whose Notes cite that hunk; carry-forward cells have none (4.1). |
+| AE-3 | register names against the archive | 15 names, each with one allowed disposition (1.3); unchanged by sittings 2 and 4. |
+| AE-4 | `workspace/conversion/drift/audit.md` | Six findings, AF-1 to AF-6, all marked remediated and rechecked (4.1). |
+| AE-5 | `git diff --name-only 64424a6f` | 21 paths under this change folder and 15 under `roadmaps/action-framework-conversion/workspace/`. No other path, and no roadmap file (`roadmap.md` and `conversion-process.md` untouched). |
+| AE-6 | `openspec validate move-conversion-kit-checkpoint --strict`; `git diff --check 64424a6f` | Valid; no whitespace errors. |
+| BE-1 | n/a | No behaviour change expected: the workspace is non-normative and no installed agent reads it. AE-5 confirms that no kit, skill, spec or payload path changed. |
+
+## Pre-integration check (Execute step 11)
+
+`./osgk integration-check run` on the staged delivery, before this record was added. Full result record:
+
+```text
+pre-integration check: pass
+tree: 295196b355efcb5cd42e0ff42278989699d8d2d5
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 177001ms
+output tail:
+# Subtest: truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+ok 491 - truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+  ---
+  duration_ms: 4.701585
+  type: 'test'
+  ...
+# Subtest: a changed branch or PR membership/head invalidates retained creation evidence
+ok 492 - a changed branch or PR membership/head invalidates retained creation evidence
+  ---
+  duration_ms: 2.188932
+  type: 'test'
+  ...
+# Subtest: normal gh authentication is used only for bounded GET calls and safe errors
+ok 493 - normal gh authentication is used only for bounded GET calls and safe errors
+  ---
+  duration_ms: 1.847489
+  type: 'test'
+  ...
+# Subtest: cached equal-head classification still obeys time and retained-evidence bounds
+ok 494 - cached equal-head classification still obeys time and retained-evidence bounds
+  ---
+  duration_ms: 81.390476
+  type: 'test'
+  ...
+# Subtest: root creation front door returns clear/collision/incomplete without credential or Git effects
+ok 495 - root creation front door returns clear/collision/incomplete without credential or Git effects
+  ---
+  duration_ms: 955.148201
+  type: 'test'
+  ...
+1..495
+# tests 519
+# suites 0
+# pass 517
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 172567.525367
+
+```

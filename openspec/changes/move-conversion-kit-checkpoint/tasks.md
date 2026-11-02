@@ -21,4 +21,4 @@
 
 ## 5. Verification
 
-- [ ] 5.1 Run AE-1, AE-5 and AE-6. Record the results and BE-1 ("no behaviour change expected") in `evidence.md`.
+- [x] 5.1 Run AE-1, AE-5 and AE-6. Record the results and BE-1 ("no behaviour change expected") in `evidence.md`.
