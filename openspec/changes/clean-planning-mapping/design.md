@@ -12,9 +12,10 @@
   distillation `W/conversion/planning/distillation.md`, the drafts under
   `W/drafts/`, the checker `W/bin/check-mapping.mjs`.
 - **The settled text:** `drafts/settled-realization.md` in this change holds
-  every edit verbatim, with OLD and NEW strings where a line is replaced. The
-  planner verified at initiation that each OLD anchor occurs where the text
-  says: `planning.md` lines 186 and 250 both read "Nothing here starts
+  every edit verbatim, with OLD and NEW strings where a line is replaced, and
+  ends with "Corrections settled at Plan Review round 1" (C1 to C5), which
+  override the placement and note lines they name. The planner verified at
+  initiation that each OLD anchor occurs where the text says: `planning.md` lines 186 and 250 both read "Nothing here starts
   implementation." and only the `change.propose` Purpose (line 250) changes;
   "the inventory is only an overview." occurs at line 259 (`what-solution`,
   the one to edit) and at line 498 (a fact Definition, untouched);
@@ -160,7 +161,7 @@ required checkpoints.
 | ID | Target | Change | Draft locator |
 | --- | --- | --- | --- |
 | DP-1 | `W/conversion/planning/ledger.md` | Four re-points, nine notes, one appended decision row R1221 | settled realization §1 (full text) |
-| DP-2 | `W/conversion/planning/distillation.md` | G31 fix; new G91 to G93; Part B heading rewrites and intro sentence; new Part F | settled realization §2 (full text of every new or replaced line) |
+| DP-2 | `W/conversion/planning/distillation.md` | G31 fix; new G91 to G93 inside Part A; Part B heading rewrites, G28 move and intro sentence; new Part F before "Awaiting the owner"; one Counts paragraph | settled realization §2 (full text of every new or replaced line) as overridden by corrections C1 to C5 |
 | DP-3 | `W/drafts/planning.md` | Four clause edits and two Notes lines | settled realization §3 (OLD and NEW strings) |
 | DP-4 | `W/drafts/rules.md`, `W/drafts/rules.mapping.md`, `W/drafts/frame.md` (profile `reviewer`) | One rule edit, one Kit source replacement, one dated mapping line, one Kit source append | settled realization §4 |
 | DP-5 | `W/drafts/planning.mapping.md` | Trace rows for the review steps and review records; dated head paragraph | settled realization §5 |

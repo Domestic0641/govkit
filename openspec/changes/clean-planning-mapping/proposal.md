@@ -64,14 +64,30 @@ sections.
   protected meaning below, the model file, the effect envelope, and Change
   Execute once Plan Review returns the plan stable.
 - **Settled realization:** the owner-approved text is preserved verbatim in
-  `drafts/settled-realization.md`. The executor applies it mechanically and
-  returns to the planner any row whose condition it cannot place.
+  `drafts/settled-realization.md`, followed by a "Corrections settled at Plan
+  Review round 1" section (C1 to C5: group placement, the G86 and G87 notes,
+  G28 and Part F placement, a Counts line) that overrides the lines it names.
+  The executor applies both mechanically and returns to the planner any row
+  whose condition it cannot place.
 - **Planner adjustment at initiation:** the settled text's §9 expected the
   frame and change checkers to report 0 problems in strict mode. At the base
   they report 1 (frame, R475b) and 23 (change, R225 to R248), all "step
   placeholder `*` must be a label", in ledgers this change does not write.
   The acceptance criterion therefore reads "unchanged from the recorded
   before-run"; the approved meaning (frame and change unchanged) is the same.
+- **Write set beyond the roadmap's boundary sentence:** item A2 says "Only
+  the planning workflow's ledger, distillation and drafts." This plan also
+  writes `drafts/rules.md`, `rules.mapping.md`, `frame.md` and
+  `frame.mapping.md` (the provenance lines for the moved G34 rows and the
+  `reviewer` profile, and the `record-header` command that PA29 names in the
+  frame files), `conversion/frame/catalogue-additions.md` (where frame
+  commands are declared), `STATUS.md` and a new
+  `conversion/propagation/launch-prompt-remediation-r3.md` (the R3 record,
+  following the R1 and R2+R4 pattern). The owner's "Approve" of 2026-11-02
+  covered these boundaries as listed in the preview. The roadmap is not
+  edited.
+- **Noted for A4a, outside this change:** Part A groups G17 and G21 still
+  say `review.sequence` in their surviving statements (Plan Review round 1).
 - **Rerun dispositions (audit-rerun.md, not edited):** absorbed: the R267a
   citation (Part F) and the G86/G87 notes. Left for A3 or A4a: PA20
   (idea.intent contingency wording), PA32 and PA33 (support-material and

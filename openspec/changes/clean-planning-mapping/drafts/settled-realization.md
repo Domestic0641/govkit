@@ -203,3 +203,41 @@ Write only: W/conversion/planning/{ledger,distillation,progress}.md; W/drafts/{p
 ## 11. Models (design D-models; change overlay)
 
 openspec/changes/clean-planning-mapping/model-roles.yaml: version 1; roles.worker.default = claude-bridge/claude-opus-5-5, thinking medium; roles.worker.first-line = claude-bridge/claude-opus-5-5, thinking high (escalation only with owner approval). The plan names, as the controlling plan for isolated review: Plan Review Stage 1 = host default (plan-reviewer role); Change Review Stage 1 = claude-bridge/claude-fable-5-1, thinking high. Planner and presiding Stage 2: this change's planner session (Fable 5.1, medium). Complete: worker default (Opus 5.5 medium). No work sittings. Sonnet 5.5 never.
+
+## Corrections settled at Plan Review round 1 (planner, 2026-11-02)
+
+The text above is the owner-approved realization, unchanged. The five points
+below override the lines they name; where they conflict with the text above,
+these win. They settle placement and wording only; the approved meaning is
+unchanged.
+
+C1. §2.2 placement. G91, G92 and G93 are Part A groups and go inside
+`## Part A. Planning actions`, not after G90 (which is in Part E):
+  - G91 at the end of `### idea.propose-sequence`, after G21's Cut paragraph;
+  - G92 and G93, in that order, at the end of `### change.propose`, after
+    G26's Cut paragraph.
+  Group numbers are out of order there; that is accepted (G89 and G90 already
+  are). All "Part A G91" and "moved to Part A" wordings in §1.4 and §2.3 stay
+  as written.
+
+C2. §2.3, G86 and G87 notes. Replace the shared parenthetical with one per
+group:
+  - G86, append this text:
+
+        (A2, 2026-11: "goes to review.sequence" names a retired action; the sequence review is the `review-sequence` step, owner 2026-10-26.)
+
+  - G87, append this text:
+
+        (A2, 2026-11: "until a review routes a meaning correction back" is the `review-meaning` step (G93), owner 2026-10-26; the park route is already marked superseded in this heading.)
+
+C3. §2.3, G28. Move the whole G28 group (heading, Rows line, rewritten
+parenthetical) to immediately before `#### G34` under `### Held for review`.
+The numbering gap left in "Held for change" (G27, G29 to G33) stays.
+
+C4. §2.4 placement. Insert Part F immediately before `## Awaiting the owner`
+(after G90), not at the end of the file. G89 stays where it is.
+
+C5. §2 addition, Counts. Append one paragraph to `## Counts`, after the last
+existing paragraph (before `#### G89`):
+
+    A2 (clean-planning-mapping, 2026-11): 1 decision row added (R1221; G93); R140b, R944, R983 re-pointed to `rule:review.isolation` and R601c to `action:change.propose/step:review-solution`; the nine review-sequence rows and R601c moved from Part B (G34, G36) to Part A (G91, G92); R1220 cited by G31; Part F cites the 26 AU12 rows other ledgers hold. Checker: 0 problems, 0 warnings, normal and strict.
