@@ -338,3 +338,61 @@ duration: 177806ms
   evidence as presented; the branch content was not yet visible in the
   owner's main checkout, which the planner explained. Completion approved by
   the same words.
+
+## Change Complete
+
+### Completion guard (2026-11-02)
+
+- **A** `59eb7ff5` (accepted; later than Review's `172bd4d4` only in
+  `evidence.md` and `findings.md`). **T** `cb2d876f` (`main` = `origin/main`).
+  **B** `5ecaeea7`. Policy: balanced.
+- `openspec status`: planning complete; apply: 20 of 20 tasks; strict
+  validation passes; `skip_specs: true`, no delta files, so no spec sync.
+- Links: the change folder has no Markdown links, so there is nothing to
+  rewrite. The one incoming reference is the code-span path
+  `openspec/changes/clean-planning-mapping/drafts/settled-realization.md` in
+  `W/conversion/propagation/launch-prompt-remediation-r3.md` (line 8). It is
+  delivered text, not a link, and Completion does not edit it. After archive
+  the file is under `openspec/changes/archive/2026-11-02-clean-planning-mapping/`.
+- Origin item: roadmap `action-framework-conversion` A2. Read at **T** with
+  `git show`. The preparation-entry file equalled **T**'s bytes (sha256
+  `3efe2c6b…6b58`, tracked, clean). Edit unit: the one-line Status item
+  "Proposed." → "Done; [clean-planning-mapping](../../openspec/changes/archive/2026-11-02-clean-planning-mapping/)."
+  No other roadmap text changed.
+
+### Practice archive and pre-integration check
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change clean-planning-mapping --target-ref cb2d876f… --run-integration-check --roadmap-file roadmaps/action-framework-conversion/roadmap.md --json`:
+status `passed`; whitespace findings none; `specCombination` passed (no
+comparisons, no touched specs). One run: the declaration is the same at
+**T** and on the branch.
+
+```
+pre-integration check: pass
+tree: 2423541119346061bc3c7926cd7c8004f6971e1b
+target: cb2d876ff085deff60b735d28cbbe5ab6515af3b
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d (from T)
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0 (mode=full; 527 tests, 525 pass, 0 fail, 2 skipped)
+duration: 197060ms
+```
+
+### Archive
+
+- `node .openspec-kit/bin/openspec-native.mjs archive clean-planning-mapping --json --yes`
+  (OpenSpec 1.14.1): archived as `2026-11-02-clean-planning-mapping`,
+  `specsUpdated: false`, no warnings. The active folder is gone, and the
+  change is only at the archive path.
+- `--compare-synced` against the saved rehearsal JSON: `passed`, no paths.
+- `openspec validate --specs --strict`: 27 passed, 0 failed.
+- Links: none to rewrite (see the completion guard).
+
+### Roadmap reconciliation (once)
+
+The A2 Status change to Done is the only roadmap write in this commit.
+Material for Roadmap Develop: the rerun items this delivery left "for A3
+or A4a" are PA20, PA32, PA33, PA35's frame G62 heading and the
+`review.sequence` wording in Part A G17 and G21. No roadmap item names
+them. A2's realized write set also went beyond its boundary sentence, with
+owner approval. These go to Roadmap Develop as a separate step after
+integration. Completion writes no strategy.
