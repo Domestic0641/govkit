@@ -592,3 +592,44 @@ before the update.
 
 Disposition waits for the owner's decision on the five interpretation
 points.
+
+### Owner decisions and correction (after the round 4 attempt)
+
+- **Owner decisions (2026-11-02), on the planner's interpretation points:**
+  1. "withdrawn in this context drop it and record nothing".
+  2. The planner's text for how a split is stated "presupposes the design of
+     the routing layer that disposes related idea issues. That is a future
+     item right?" The planner confirmed that roadmap item A6 owns it.
+  3. Overlap with active changes: "again this presuppose[s] design of
+     routing layer to manage overlaps ... a change could be written and
+     then is impacted by a new idea. Routing has to account for each
+     possible scenario."
+  4. and 5., and the review choice: the planner restated the reshaped
+     overlap text and recommended dropping "as much conversation as it
+     needs", keeping "the protected meaning is its shape", and running
+     Fable 5.1 at medium on the whole plan. The owner replied "Ok proceed
+     w fable medium review".
+- **Correction C16 (overlap, points 1 to 3):** SR §1.4, §2, §3.1 and §3.2,
+  the decision log (4), the proposal, design D4, and the two mapping notes
+  now state the owner's dispositions and no mechanics.
+  - Withdrawing at the objective drops the idea and records nothing.
+  - Round 1's mapping onto existing Options, "the design names the
+    correction" and the active-change wording are removed.
+  - How a disposition is carried, and routing for every scenario
+    (including a written change that a new idea then affects), are named
+    as A6's: in the Notes, the decision log, a new bullet in the
+    infrastructure doc (SR §12b), and new HANDOFF §c item 41.
+- **Correction C17 (point 4):** "A request that is still unclear gets as
+  much conversation as it needs" is removed from §1.1.
+- **Correction C18 (round 4 leads, checked by the planner):**
+  - `context-transitions.md` row 3 and Q3 are answered (SR §12b), and the
+    file joins Boundaries and DP-5.
+  - HANDOFF §b's Frame line gains the three topics and `integrate-paths`.
+  - `timeline.md` entry 11 is left to A1b with the run example (SR §8).
+  - Task 4.4 now follows 4.3.
+  - The "as above" and "withdraw disposition" wordings are gone with C16.
+  - Infrastructure §3's "merging, splitting or folding ideas, are the
+    routing layer's" still holds and is unchanged.
+- Point 5 needs no edit.
+- Return: Plan Review round 5, isolated, Fable 5.1 at medium over the whole
+  plan, as the owner approved.

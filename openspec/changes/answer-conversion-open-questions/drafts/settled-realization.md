@@ -28,7 +28,7 @@ Conventions:
 In step 2 `develop-objective`, APPEND after
 `alternatives and a recommendation wait for change.propose.`:
 
-> Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. A request that is still unclear gets as much conversation as it needs; once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
+> Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. Once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
 
 In step 4 `approve-and-pursue-now`:
 
@@ -91,7 +91,7 @@ catalogued record.
 REPLACE
 `Relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24);`
 with
-`Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner decides an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): "route elsewhere" is the withdraw disposition, and a split is approved there, stated in the intent and carried to the other idea by the routing layer, whose route for it is A4a's to state;`
+`Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner disposes an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): a withdrawal drops the idea and records nothing, and a split's planning operations are approved there; how a split is stated and carried to the other idea, the withdraw escape's route, and routing for every overlap scenario are roadmap item A6's to design;`
 
 Then, provenance:
 
@@ -113,12 +113,12 @@ In step 5 `approve-meaning`, APPEND after
 REPLACE
 `or withdraw it because the objective or its solutions are unwise or unjustified. Recommend one.`
 with
-`or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap with another idea's sequence or an active change, route or split as above, or supersede the sequenced idea. Recommend one.`
+`or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap the solution review found, the owner's disposition of it. Recommend one.`
 
 In the Notes, REPLACE
 `Overlap introduced by the solution, and routing to an existing target, are the routing layer's (owner, 2026-10-21/24).`
 with
-`` The owner disposes overlap introduced by the solution at `approve-meaning` (owner, 2026-11-02, A3); routing to an existing target and every write to another idea's records are the routing layer's (owner, 2026-10-21/24), and the route that carries them is A4a's to state. ``
+`` The owner disposes overlap introduced by the solution at `approve-meaning` (owner, 2026-11-02, A3); routing to an existing target, every write to another idea's records, and routing for every overlap scenario, including a change already written that a new idea then affects, are the routing layer's (owner, 2026-10-21/24; roadmap item A6). ``
 
 At the end of `change.propose`'s Notes, add a new last line:
 
@@ -138,11 +138,11 @@ and would approve the sequence of planning operations to achieve that."
 
 ### 3.1 At the objective (`idea.intent` step 4, inserted by §1.1)
 
-> When the overlap is with an item of another idea's sequence, present it with two dispositions. Withdraw this idea, because the work is already sequenced there: this is "route elsewhere", and nothing is written. Or split the work between them: this is "approve and pursue now", and the owner approves here the planning operations that achieve the split. The intent entry then states the boundary between the two ideas and the correction that narrows or removes the other idea's item, and the routing layer carries that correction to the other idea, so both are updated through their governed paths.
+> When the overlap is with an item of another idea's sequence, present it for the owner's disposition. Withdraw this idea, because the work is already sequenced there: the idea is dropped and nothing is recorded. Or split the work between them: the owner approves here the planning operations that achieve the split. How a split is stated and carried to the other idea is the routing layer's.
 
 ### 3.2 At the proposal (`change.propose` step 5)
 
-> When `review-solution` found that the solution overlaps an item of another idea's sequence or an active change, present the overlap with its dispositions. Route this idea to that target: this is "route elsewhere". Split, so that both are updated through their governed paths: this is "approve and start now", with this meaning bounded against the other target and the design naming the correction that narrows or removes the other item. Or withdraw the sequenced idea as superseded by standalone ideas or changes: this is "approve and start now" for this idea, with the design naming the supersession. The owner approves the disposition here; the routing layer carries what reaches the other target, including the other idea's withdrawn disposition.
+> When `review-solution` found that the solution overlaps other work, present the overlap for the owner's disposition. For an overlap with an item of another idea's sequence, the dispositions are a split, so that both are updated, or withdrawal of the sequenced idea as superseded by standalone ideas or changes. How a disposition reaches the other work, and every other overlap scenario, are the routing layer's.
 
 ### 3.3 A sequence left with one item (`idea` item, Write rules, sequence entry)
 
@@ -270,7 +270,8 @@ In its Kit source, append: ` Explorer question (STATUS Q6 of 2026-10-18): no new
   ```
 
   The run example `K/templates/examples/change-ledger-run.md` is left to
-  A1b with the action.
+  A1b with the action, and so is `K/templates/examples/timeline.md` entry
+  11 (line 28), which describes that run's review entry.
 - W/drafts/frame.mapping.md, the `change-ledger` Write rules row for evidence
   (line 34, "Write rules: evidence, acceptance, completion entries"): append
   to its last cell `A3 (owner, 2026-11-02): the verify-units result is the evidence entry's Verification section`.
@@ -508,13 +509,36 @@ All three were answered on 2026-11-02 (owner, conversion roadmap item A3):
    ledger.
 ```
 
+## 12b. Overlap and the explorer in the kit docs
+
+- K/docs/infrastructure-requirements.md: after the bullet "Overlap is
+  checked at two layers", whose last line ends
+  `target and writes the absorbed disposition. (decided)`, add a new bullet:
+
+  ```
+  - **Overlap with sequenced work is the owner's to dispose** at the
+    approval stop of either layer: at the objective, withdraw the new idea
+    (nothing is recorded) or split the work; at the proposal, split so that
+    both are updated, or withdraw the sequenced idea as superseded by
+    standalone ideas or changes. How a disposition reaches the other work,
+    and routing for every overlap scenario, including a change already
+    written that a new idea then affects, are the routing layer's.
+    (owner, 2026-11-02)
+  ```
+
+- K/docs/context-transitions.md:
+  - row 3, REPLACE `explorer: open (Q3)` with
+    `explorer: the worker profile; its model is a model-role choice`;
+  - Q3, REPLACE `  The kit has no explorer role.` with
+    `  The kit has no explorer role. *Answered (owner, 2026-11-02, A3): no explorer profile; research and discovery go to the cheap delegated worker (research.execute on the worker profile), and its model is a model-role choice.*`
+
 ## 12a. Mapping files (W/drafts/planning.mapping.md, W/drafts/change.mapping.md)
 
 - `planning.mapping.md`: after the line
   `A2 (clean-planning-mapping, 2026-11): PA16 rows moved to Part A (G91–G93), the review steps and review records traced, Part F cites the AU12 rows.`,
   add a blank line and:
 
-  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence: withdraw or split), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (route, split, supersede). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design; superseding names). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
+  > A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `idea.intent`: `read-context` (proportional spec reading), `develop-objective` and `approve-and-pursue-now` (the decision boundary, B1b H1; overlap with another idea's sequence flagged for the owner's disposition), `write-intent` and `review-intent` (repairs inside the shape), Notes (PA20, routing). `idea.propose-sequence` Notes (a one-item sequence). `change.propose` `approve-meaning` and Notes (overlap flagged for the owner's disposition). Write rules: `idea` (sequence entry replaced), `idea-ledger` (`subject` proposal and design; superseding names). `project.context` (one rule). `research` Kit source (PA32 confirmed). The STATUS decision log of 2026-11-02 is the source.
 
 - `change.mapping.md`: immediately before the `## change.write` heading, add:
 
@@ -542,14 +566,16 @@ Append one entry at the end of `## Decision log` (after the entry beginning
   (2) `blocked-route`: G55's reading; a lone owner decision is a stop
   (which steps may stop is A4a's schema wording).
   (3) `project.context`: one rule with the owner's-request exception.
-  (4) Overlap is flagged at the objective and at the proposal; at the
-  objective, withdraw the new idea or split with the planning operations
-  approved there; at the proposal, route, split (both updated) or withdraw
-  the sequenced idea as superseded by standalone ideas or changes; a
-  sequence left with one item becomes a single change and its sequence
-  entry is replaced. Each disposition maps to an existing option; the
-  routes that carry a split or a supersession to the other idea are A4a's
-  to state. (5) The idea-ledger
+  (4) Overlap is flagged for the owner's disposition at the objective and
+  at the proposal; at the objective, withdraw the new idea (it is dropped
+  and nothing is recorded) or split, with the planning operations approved
+  there; at the proposal, split (both updated) or withdraw the sequenced
+  idea as superseded by standalone ideas or changes; a sequence left with
+  one item becomes a single change and its sequence entry is replaced. How
+  a disposition is stated and carried to the other work, and routing that
+  accounts for every overlap scenario (including a change already written
+  that a new idea then affects), are roadmap item A6's to design; A3 writes
+  no mechanics for them. (5) The idea-ledger
   review `subject` is `proposal and design`, as on the change ledger. (6)
   The `verify-units` result is the evidence entry's Verification section,
   same run and commit (for A1b). (7) Explorer: no new profile; research and
@@ -585,7 +611,7 @@ paragraph:
 
 Change `answer-conversion-open-questions`. Answered HANDOFF §c items 10,
 12, 13 and 15 to 19, the B1 card questions and audit-rerun PA20, PA32 and
-PA33 (decision log, 2026-11-02); the drafts, templates and
+PA33 (decision log, 2026-11-02), and raised item 41 for A6; the drafts, templates and
 infrastructure open questions carry the answers. Items 20, 21 and 28 are the
 owner's readings at A3's acceptance. Item 14 stays with A1 and A4.
 ```
@@ -595,6 +621,19 @@ owner's readings at A3's acceptance. Item 14 stays with A1 and A4.
 At the end of items 10, 12, 13, 15, 16, 17, 18 and 19, append
 ` *Answered 2026-11-02 (A3; STATUS decision log).*`. At the end of items 20,
 21 and 28, append ` *A3's Human Acceptance readings.*`. Item 14 is unchanged.
+
+Also in HANDOFF.md:
+
+- §b, the Frame line: REPLACE
+  ``the preamble topics `blocked-route`, `context-rules`, `record-header`;`` with
+  ``the preamble topics `blocked-route`, `context-rules`, `record-header`, `findings-route`, `how-to-work`, `how-to-read-a-step`;``
+  and REPLACE `` `integrate`, `model-roles` `` with
+  `` `integrate`, `integrate-paths`, `model-roles` ``.
+- §c, after item 40 (the last numbered item before `## d.`), add:
+
+  ```
+  41. **Overlap routing for every scenario (owner, 2026-11-02, A3).** The owner disposes overlap with sequenced work at the objective (withdraw the new idea, nothing recorded; or split) and at the proposal (split, both updated; or the sequenced idea withdrawn and superseded). How a disposition is stated and carried to the other work, and routing that accounts for every scenario, including a change already written that a new idea then affects, are not drafted. Recorded: STATUS decision log 2026-11-02 (4). Takes it: A6.
+  ```
 
 ### 13.3 For-owner sheets
 
@@ -622,4 +661,6 @@ Append ` *Decided (owner, 2026-11-02, A3): <result>.*` to:
 `openspec-kit2/framework.md`, the schema, `bin/`, the roadmap files, the
 audit files, every ledger row except R44's note, the examples except the
 two `subject` lines, the one-entry evidence example and the three sequence
-passages in §3.3a, and every item §1 to §13 does not name.
+passages in §3.3a, and every item §1 to §13 does not name. A3 drafts no
+route, Option or record for carrying an overlap disposition to other work:
+that is roadmap item A6's.

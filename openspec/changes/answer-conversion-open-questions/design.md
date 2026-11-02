@@ -82,15 +82,17 @@ The `framework.md` check reports 0 problems, and `check-server` reports 0.
   rows R398, R497 and R499 keep their destination, `command:integrate`.
 - **The new preamble topics take their text from B1b's accepted baseline**
   and the schema. Card-layout pointers are left out.
-- **The overlap dispositions use the existing Options.** At `idea.intent`,
-  withdraw is "route elsewhere" and split is "approve and pursue now". At
-  `change.propose`, split and supersede are "approve and start now", with the
-  design naming the other target's correction. The Asks and Notes say so.
-  The routes that carry a split or a supersession to the other idea, the
-  single change route's Mutates and Records for a replaced sequence entry,
-  and which steps may stop for a lone owner decision are A4a's to state. The
-  Notes and the decision log name each one (Plan Review round 1, findings 1,
-  4 and 7).
+- **The overlap text states the owner's dispositions and no mechanics.**
+  The steps flag overlap for the owner's disposition and name the
+  dispositions in the owner's words; a withdrawal at the objective drops the
+  idea with nothing recorded. How a disposition is stated and carried to the
+  other work, and routing for every overlap scenario (including a change
+  already written that a new idea then affects), are roadmap item A6's; the
+  Notes, the decision log, the infrastructure doc and HANDOFF item 41 say so
+  (owner, 2026-11-02, after Plan Review round 4, replacing round 1's mapping
+  onto existing Options). The single change route's Mutates and Records for
+  a replaced sequence entry, and which steps may stop for a lone owner
+  decision, are A4a's (round 1, findings 4 and 7).
 - **For an objective, the protected meaning is its shape.** The owner's
   answer applies the existing `planning.protected-meaning` rule to
   `idea.intent`; it adds no principle. `approve-and-pursue-now`,
@@ -145,6 +147,6 @@ policy's checkpoints.
 | DP-2 | `W/drafts/frame.md`, `W/drafts/frame.mapping.md`, `W/conversion/frame/catalogue-additions.md` | `blocked-route`, `worker`, `change-ledger`, `integrate-paths`, preamble topics, mapping rows | SR §6 to §9.1, §11 |
 | DP-3 | `W/drafts/change.md`, `W/drafts/change.mapping.md`, `W/drafts/rules.md`, `W/conversion/change/ledger.md` | R44, PA33, PA32, `open-items` Summary | SR §9.3, §10, §11 |
 | DP-4 | `K/templates/...` (eight files) | `subject` value; Verification section and its example; the replaced sequence entry in three examples | SR §3.3a, §4, §8 |
-| DP-5 | `K/docs/infrastructure-requirements.md` | Open questions answered | SR §12 |
+| DP-5 | `K/docs/infrastructure-requirements.md`, `K/docs/context-transitions.md` | Open questions answered; the overlap bullet; the explorer row and Q3 | SR §12 |
 | DP-6 | `W/STATUS.md`, `W/HANDOFF.md`, three for-owner sheets | Decision log, A3 section, item marks, results | SR §13 |
 | DP-7 | `openspec/changes/answer-conversion-open-questions/evidence.md` | Results for Automated Evidence 1 to 5 and Human Acceptance 1 to 4 | proposal, Evidence and Acceptance Plan |

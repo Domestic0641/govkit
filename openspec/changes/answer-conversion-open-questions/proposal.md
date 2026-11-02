@@ -23,10 +23,14 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
   (SR §1.1).
 - **Overlap (#4 as amended; HANDOFF #12).** Overlap with sequenced work is
   flagged at the objective and again at the proposal.
-  - At the objective, the owner withdraws the new idea, or splits the work
-    and approves the planning operations that achieve the split.
-  - At the proposal, the owner routes the idea, splits it (both targets
-    updated), or withdraws the sequenced idea as superseded.
+  - At the objective, the owner withdraws the new idea (it is dropped and
+    nothing is recorded), or splits the work and approves the planning
+    operations that achieve the split.
+  - At the proposal, the owner splits the work (both updated), or withdraws
+    the sequenced idea as superseded.
+  - How a disposition is carried to the other work, and routing for every
+    overlap scenario, are roadmap item A6's; A3 writes no mechanics for
+    them (owner, 2026-11-02, after Plan Review round 4).
   - A sequence left with one item becomes a single change. A superseded
     idea names what replaces it (SR §3).
 - **Conflicts settled.**
@@ -119,6 +123,7 @@ preserved. No delta files are created.
     and K/templates/examples/change-ledger/evidence.md;
   - K/templates/examples/idea-run.md, K/templates/examples/timeline.md and
     K/templates/examples/idea/sequence.md (the sequence passages only);
+  - K/docs/context-transitions.md (row 3 and Q3 only);
   - K/docs/infrastructure-requirements.md;
   - this change folder.
 - Do not touch:
@@ -132,10 +137,10 @@ preserved. No delta files are created.
   through Change Update. The executor does not decide it.
 - HANDOFF #11 and #14 are out of scope, and so is A1b's application of the
   fold to `change.execute` and its run example.
-- The procedure fields that carry a split or a supersession to the other
-  idea, the single change route's effect on the sequence entry, and which
-  steps may stop for a lone owner decision are named for A4a, not drafted
-  here (design D4).
+- The routes, Options and records that carry an overlap disposition to
+  other work, and routing for every overlap scenario, are A6's; the single
+  change route's effect on the sequence entry and which steps may stop for
+  a lone owner decision are A4a's. None is drafted here (design D4).
 
 ## Impact
 
