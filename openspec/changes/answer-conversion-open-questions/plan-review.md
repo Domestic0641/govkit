@@ -540,3 +540,55 @@ before the update.
 - Checkpoint: `6c371917` is preserved, and the update is one successor.
 - Return: Plan Review round 4, bounded and context-integrated. The count is
   now above three, so this needs the owner's decision.
+
+## Round 4 (owner decision, above the round limit)
+
+### Preflight
+
+- **Entry provenance:** the owner asked "Shoud we do a. Fable review .
+  Worried there are so many findings". The planner recommended two steps: a
+  leftover-text search, then an isolated round 4 on Fable 5.1 at high over
+  the whole corrected plan. The owner replied "Appprve" (2026-11-02). That
+  reply is the owner decision the round limit requires.
+- **Checkpoint:** `ed423f09`, clean. Readiness and the practice archive are
+  as in round 3.
+- **Planner's leftover-text search (before dispatch):** no new residue. One
+  candidate was passed to the reviewer: `openspec-kit2/docs/context-transitions.md`
+  Q3.
+- **Coverage / rigor:** `effectively-new`, whole plan / Focused. The model
+  was `claude-bridge/claude-fable-5-1` at high, named by the owner. The
+  focus file asked for two things: the fidelity of C1 to C15 to the owner's
+  words, and residue the plan does not edit.
+
+### Stage 1 attempt: no usable result
+
+- Session `262deeac-d34e-403b-85b8-0999f09518fa` ("Review #1 [600f5360]").
+  The helper returned `ambiguous` / `review-timeout` after 600 s, with
+  cleanup and post-check completed. The worktree and HEAD are unchanged.
+- The session log shows that the reviewer finished its inspection and was
+  writing its result when the time limit ended it. No result was
+  delivered, so there is no Stage 1 result to record.
+- The planner read the log only as leads, not as findings, and checked them:
+  - **Owner's wording exceeded.** In five places the corrections go beyond
+    the owner's words, and the owner should confirm them:
+    - withdraw is mapped to "route elsewhere";
+    - where the split is stated;
+    - route and split are applied to an active change;
+    - "as much conversation as it needs", which is in neither H1 nor the
+      owner's answers;
+    - "the protected meaning is the shape".
+  - **A wrong roadmap item.** The routes that carry a split and a
+    supersession are roadmap A6's ("Design routing, idea relationships and
+    route launches"), not A4a's.
+  - **Residue:**
+    - `context-transitions.md` Q3 and row 3;
+    - the overlap sentences in `infrastructure-requirements.md` §3;
+    - the `verify-units` review mention in `timeline.md` line 28;
+    - HANDOFF §b's topic and command lists.
+  - **Mechanics:**
+    - task 4.4 is placed before the 4.3 count it depends on;
+    - "as above" in `change.propose`'s Ask has no antecedent;
+    - "the withdraw disposition" is worded unlike the Options.
+
+Disposition waits for the owner's decision on the five interpretation
+points.
