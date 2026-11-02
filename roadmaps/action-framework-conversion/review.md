@@ -5,6 +5,52 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Kit drift rule and A0 (2026-11-02)
+
+- **Owner direction and approval:** the owner asked how to bring kit commits
+  made since the conversion started into scope safely, then said "Ok please
+  proceed" on the recommendation and "Approve" on the exact strategy text,
+  including publishing and cleanup. For models, the owner prefers the lowest
+  viable model, starting from the host defaults.
+- **Base:** `main` at `37586baa`.
+- **Evidence:** 295 commits and 15 archived changes since `fdc4dc43`. The
+  planning sources changed in two files (4 lines each). The frame sources
+  changed most: `governed-work` (170 lines), `harness-workspaces` (146),
+  `operations-and-handoffs` (60), `governed-review` (56), helpers (29) and
+  `model-roles.yaml` (7). The review, execute and complete skills and specs
+  also changed but have no ledgers yet.
+- **Changes:**
+  - **Source direction:** the owner's 2026-11-02 direction is recorded.
+  - **Principles:** a new principle, "Track the kit as it moves".
+  - **A0:** a new first item that moves the checkpoint to current `main`,
+    with a drift register for every archived change in the range.
+  - **A2:** depends on A0 instead of A5.
+  - **A1a to A1c:** pass 0 reads the sources at the item's base and takes
+    A0's held entries.
+  - **A4b:** a final drift sweep before adoption.
+  - **Concurrency table:** "Start" becomes A5, then A0.
+  - **Conversion process:** a "Kit drift" section, plus A0 and the A4b
+    sweep in the open-item table.
+- **Models:** A0 uses Opus 5.5 at medium for the converter and Opus 5.5 at
+  high for the audit. These are the lowest the model table allows (item 36
+  rules out the `worker` tier for conversion sittings). The host `planner`
+  default, Opus 5.5 at low, ran this roadmap edit.
+- **Improvement scan:** the active packets `add-bounded-cheap-classifier`,
+  `cross-platform-line-endings`, `domain-packs` and
+  `optimize-harness-context-compaction` are unrelated. No packets are used.
+- **Unchanged:** the objective, the cutover line, the other items' outcomes,
+  dependencies (other than A2's) and proofs.
+- **Review:** automatic entry, bounded coverage, Focused rigor in the same
+  context.
+  - **Stage 1:** (1) The concurrency table's "After A5: A2 and A3" row
+    contradicted A2's new dependency on A0: a finding. (2) A4a still waits
+    on A0 through A2. (3) A6 takes the frame drift through A0's register, so
+    its inputs need no edit. (4) A1b and A1c inherit A1a's pass-0 rule
+    through "As A1a". (5) The new links resolve.
+  - **Stage 2:** finding (1) accepted and corrected in Authoring: the row
+    now reads "After A0: A2 (A3 can start with A0), then A4a". The bounded
+    recheck found no new defect. Stable.
+
 ## B1 design inputs (2026-10-29)
 
 - **Source:** the runtime's B1 run

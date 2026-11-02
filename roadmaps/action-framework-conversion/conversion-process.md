@@ -99,6 +99,23 @@ item 36, settled on 27 October 2026).
 
 **When to simplify:** only when an audit shows that a step added nothing.
 
+## Kit drift
+
+The kit in use keeps changing while the conversion runs. Between the
+conversion's checkpoint `fdc4dc43` (2026-10-24) and 2026-11-02, 295 commits
+landed, including 15 archived changes. The planning sources barely moved;
+the frame sources and the not-yet-mapped review, execute and complete
+sources moved a lot.
+
+A ledger read at an old commit can miss a duty the kit has since added, or
+keep one it has since removed. Coverage and fidelity hold only against the
+commit the ledger names. So every ledger names its commit, and every item
+diffs its sources from that commit before it starts (see the roadmap's
+principle). The method is the one used for the 2026-10-25 move from
+`791b4317`: unchanged locators carry forward, and only changed text is
+read again. A0 makes the first move and writes the method into the mapping
+brief.
+
 ## Models for each operation
 
 The kit's default roles in `.openspec-kit/config/model-roles.yaml` are tuned
@@ -124,6 +141,7 @@ Numbers refer to `HANDOFF.md` §c.
 | Item | Open items |
 |---|---|
 | A5 | 37, 40 (the front end keeps working) |
+| A0 | kit drift since `fdc4dc43` |
 | A2 | 1 to 6 |
 | A3 | 10, 12 to 21, 28 |
 | A4a | 23, 24, 26 and 27 for the finished workflows |
@@ -131,7 +149,7 @@ Numbers refer to `HANDOFF.md` §c.
 | A1b | 8, 9, 31 |
 | A1c | 32, 34 (the `sequence-status` condition, in the draft) |
 | A6 | the held `routing-layer:<topic>` rows; 17 if A3 hands it on |
-| A4b | 26 for the remaining workflows |
+| A4b | 26 for the remaining workflows; the final drift sweep |
 | Runtime roadmap | 22, 25 (tooling, C1); 33 (C4); 34 (the helper, C2); 35 (B2); 38 (B3, B6); 40 (C9) |
 | This Roadmap Develop run | 36 (settled), 39 (standards check) |
 

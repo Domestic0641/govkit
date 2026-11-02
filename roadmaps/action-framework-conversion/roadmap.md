@@ -49,6 +49,12 @@ Roadmap Develop run.
   - Today's Paseo interaction, session management and Governance routing keep
     working; rebuilding them is not part of the minimum for cutover.
 
+- **Owner, 2026-11-02.** The kit has moved on since the conversion's
+  checkpoint (`fdc4dc43`, 2026-10-24). Bring the later commits into scope or
+  disposition them safely: add a standing drift rule and a first item, A0,
+  that moves the checkpoint to current `main`. A0's sittings use the lowest
+  viable models, starting from the host defaults.
+
 The draft and handoff were local-only until A5 imported them; they are now
 at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
@@ -106,6 +112,18 @@ exist.
   one destination. Each workflow runs in three sittings with an independent
   audit. A step is simplified only where an audit shows it added nothing.
   [Why](conversion-process.md#why-each-step-exists).
+- **Track the kit as it moves.** v1 keeps changing during the conversion;
+  the conversion follows it rather than freezing it.
+  - Every ledger records the kit commit its locators were read at.
+  - Each conversion item's Change Initiate diffs that ledger's sources from
+    the recorded commit to the item's base, lists every change archived in
+    that range, and records the drift in the plan.
+  - The drift is handled by the checkpoint-move method in the mapping brief.
+    Unchanged locators carry forward. Changed or new statements get new rows,
+    and the rows they replace are marked `superseded`. Removed statements get
+    a "removed from kit" disposition.
+  - Pass 5a audits the drift coverage.
+  [Why](conversion-process.md#kit-drift).
 - **Models set per operation.** Each conversion change's plan names the agent
   for each sitting from the
   [model table](conversion-process.md#models-for-each-operation), overriding
@@ -134,15 +152,15 @@ exist.
 
 | Phase | This roadmap | Runtime roadmap, in parallel |
 |---|---|---|
-| Start | A5 | — |
-| After A5 | A2 and A3, then A4a | B1, then B1b; B3 |
+| Start | A5, then A0 | — |
+| After A0 | A2 (A3 can start with A0), then A4a | B1, then B1b; B3 |
 | Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
 | Late | A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
 
 The runtime roadmap owns its own items and dependencies. This table only shows
 where the two meet.
 
-## Current sequence (2026-10-28)
+## Current sequence (2026-11-02)
 
 ### A5. Bootstrap `openspec-kit2/`
 
@@ -179,6 +197,40 @@ where the two meet.
   - `node bin/check-server.mjs` reports 0 problems.
   - The payload check shows no change.
 
+### A0. Move the kit checkpoint to current `main`
+
+- **Status:** Proposed.
+- **Outcome:**
+  - The planning, frame and change ledgers point at the item's base commit.
+    Every source diff since `fdc4dc43` has rows and a disposition.
+  - A drift register lists every change archived since `fdc4dc43`, each
+    with one disposition:
+    - absorbed into a ledger;
+    - held for A1a, A1b or A1c;
+    - held for A6;
+    - for the runtime roadmap;
+    - no agent-behaviour content, with the reason.
+  - The checkpoint-move method is written into the mapping brief.
+  - The checker is back at its pre-move counts, or each difference is
+    explained by a new row.
+  - Any affected draft is updated or carries a named held item.
+- **Why first:** A2 and A4a adopt drafts whose sources have moved. The
+  frame sources moved the most (`governed-work`, `harness-workspaces`,
+  `operations-and-handoffs`, `governed-review`, the helpers and the model
+  roles), and A6 must match today's launch and handoff behaviour.
+- **Dependencies:** A5. A3 can run alongside it.
+- **Boundaries:**
+  - No new design. A conflict that needs an owner decision goes to A3.
+  - The review, execute and complete workflows have no ledgers yet. Their
+    changes are only registered, for A1a to A1c's pass 0.
+  - Models: converter at Opus 5.5 medium, then an independent audit at
+    Opus 5.5 high in a fresh session. These are the lowest the
+    [model table](conversion-process.md#models-for-each-operation) allows.
+- **Primary real-use proof:**
+  - Every changed source hunk maps to rows.
+  - Every archived change in the range has a disposition.
+  - The audit samples the register against the diffs and finds no miss.
+
 ### A2. Planning hygiene (R3) and the AU12 rows
 
 - **Status:** Proposed.
@@ -189,7 +241,7 @@ where the two meet.
   This covers items 1 to 6, starting with the launch prompt that was never
   written.
 - **Why here:** The planning drafts must be clean before A4a adopts them.
-- **Dependencies:** A5. It can run alongside A3.
+- **Dependencies:** A0. It can run alongside A3.
 - **Boundaries:** Only the planning workflow's ledger, distillation and
   drafts. No new design.
 - **Primary real-use proof:** The checker reports 0 warnings. The ten PA16
@@ -272,7 +324,8 @@ where the two meet.
   runtime ledger's shape (C2).
 - **Dependencies:** A3. It can run alongside A6.
 - **Boundaries:** Three sittings in the compressed shape plus remediation.
-  It does not adopt into `framework.md`.
+  Pass 0 reads the sources at the item's base and takes A0's held entries
+  for the workflow. It does not adopt into `framework.md`.
 - **Primary real-use proof:** The checker is at zero for the workflow, in
   normal and strict modes. The independent audit replays a real request
   through the drafted chain and finds no unrecorded difference from the kit.
@@ -396,9 +449,12 @@ where the two meet.
   All drafts are retired to history. `framework.md` is the one design text.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6.
-- **Boundaries:** Adoption only, with no new design. The front end shows every
-  view, and `/drafts` is either reworked or deliberately retired, never left
-  broken.
+- **Boundaries:**
+  - Adoption only, with no new design.
+  - A final drift sweep runs from the last checkpoint to A4b's base, so the
+    adopted text matches the kit at cutover.
+  - The front end shows every view, and `/drafts` is either reworked or
+    deliberately retired, never left broken.
 - **Primary real-use proof:** Every `routing-layer:<topic>` row in every
   ledger has a destination. The runtime's C4 to C6 and the idea-relationship
   build start from this text without needing any draft. `framework.md`'s
