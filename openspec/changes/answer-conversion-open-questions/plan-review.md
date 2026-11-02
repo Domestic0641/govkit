@@ -242,3 +242,84 @@ before the update.
 - Checkpoint: the reviewer relied on `55682469`, which is preserved. The
   correction and this record go in one `update:` successor.
 - Return: Plan Review round 2, bounded, context-integrated.
+
+## Round 2 (automatic, from Change Update)
+
+### Preflight
+
+- **Entry provenance:** automatic, from the Change Update successor
+  `47ee3389`.
+  - Base `81a1ffe6`.
+  - Predecessor `55682469` preserved.
+  - Branch `change/answer-conversion-open-questions`; worktree clean.
+- **Readiness:** the plan is complete and strict validation passes.
+  `skip_specs: true` is unchanged, with no delta files. The evidence labels
+  are unchanged: Automated Evidence 1 to 5 and Human Acceptance 1 to 4.
+  Result: `ready`.
+- **Practice archive:** `passed` on `47ee3389`, with no paths and no
+  whitespace findings.
+- **Round count:** round 2 of the first count.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated in this
+  session. The correction replaced neither the result nor its framing.
+
+### Stage 1 (context-integrated)
+
+Each round 1 finding was checked against the corrected plan at `47ee3389`,
+and each new OLD anchor was confirmed once at the base with `grep -cF`:
+
+- the step 4 approval sentence and Ask;
+- the step 5 repair clause;
+- both Notes sentences;
+- `change.propose`'s Ask;
+- the template's Properties line;
+- the `integrate` row note;
+- the PA14 and layout rows;
+- the "Pending you" clause.
+
+Findings:
+
+- **RF1:** C1 maps each disposition to an existing Option, and the Asks say
+  so. The carrying routes are named for A4a in the Notes, design D4, the
+  proposal's non-goals and the decision log. Realized.
+- **RF2:** C2 replaces both Notes sentences, and neither now contradicts the
+  steps. Realized.
+- **RF3:** C3 states step 4, step 5 and the appended sentence in the same
+  four shape elements. Realized.
+- **RF4:** C4 uses "replaced", quotes the owner's confirmation, and adds the
+  A4a line to `idea.propose-sequence`'s Notes. Realized.
+- **RF5:** C5 places all six items. Task 5.1 checks the Properties line and
+  both Verification sections. Realized.
+- **RF6:** C6 is written into Automated Evidence 3 and 4 and task 7.1. The
+  Summary count is six in `frame.md` (three topics plus three new) and one
+  in `change.md`. Realized.
+- **RF7:** C7 extends the `blocked-route` Kit source and the decision log.
+  Realized.
+- **RF8:** C8 corrects the proposal's Why. Realized.
+- **Newly found:** SR §1.4 calls its provenance anchor "the first of its two
+  occurrences", but the anchor occurs once. SR's check-then-fallback
+  instruction still places the edit correctly in `idea.intent`'s Notes, so
+  the inaccuracy does not block. Recorded here for the executor.
+
+### Stage 2
+
+No item needs disposition.
+
+**Acceptance preview:**
+
+- Automated Evidence 1: checker problem counts equal design D3, and changed
+  warning counts are explained.
+- Automated Evidence 2: the framework and server checks report 0 problems.
+- Automated Evidence 3: the landing checks pass.
+- Automated Evidence 4: the hygiene grep has no hits.
+- Automated Evidence 5: the boundaries hold, validation passes, and the
+  whitespace check passes.
+- Human Acceptance 1 to 4: after Change Review, the owner judges fidelity,
+  then does the three readings.
+
+The plan is **stable**.
+
+**Execution authority:** Plan Review does not authorize execution. The
+owner's plan confirmation ("Everything else ok", 2026-11-02) approved the
+plan, but this record does not show that it covered starting Change
+Execute. Execute therefore waits for the owner's explicit yes to launch a
+fresh worker session under the change overlay (Opus 5.5, medium).
