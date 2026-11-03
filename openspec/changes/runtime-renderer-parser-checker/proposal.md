@@ -55,6 +55,11 @@ and a card maker before they can start.
   - `idea.intent`'s intent record states its condition,
     `when: the intent is approved`, which its `route elsewhere` route
     already follows (owner decision 5).
+- **One wording addition to `framework.md`** (owner decision 7, design
+  D11): the `project.spec-text` fact's Definition gains B1b's full-text
+  guardrail, so the card renders it from its source.
+- **A template's named rules reach the card** (owner decision 6, design
+  D5): a rule that a rendered template names is rendered in full.
 - **Leftover fixes handed to C1:**
   - the stale `tick` comment (HANDOFF item 22);
   - the remaining tooling notes, each checked against the code and fixed or
@@ -82,7 +87,8 @@ No accepted requirement governs it, so `.openspec.yaml` sets
 
 - **Changed:**
   - `openspec-kit2/bin/lib/framework.mjs`;
-  - `openspec-kit2/framework.md`: format conformance only (design D3);
+  - `openspec-kit2/framework.md`: format conformance (design D3) and the one
+    wording addition of design D11;
   - `openspec-kit2/templates/change-ledger/origin.md`,
     `templates/research/plan.md` and `templates/research/report.md`;
   - `openspec-kit2/README.md`;
@@ -99,7 +105,8 @@ No accepted requirement governs it, so `.openspec.yaml` sets
   - `.openspec-kit/`, `.agents/`, the release payload and v1's tests;
   - `schema/action-schema.md` and `runtime.md`;
   - every roadmap file except the three workspace tooling files above;
-  - what `framework.md` means, and every action's Notes.
+  - what `framework.md` means, except D11's addition, and every action's
+    Notes.
 
 ## Origin and roadmap trace
 
@@ -200,7 +207,8 @@ No accepted requirement governs it, so `.openspec.yaml` sets
   (C3).
 - The ledger reader and writer (C2).
 - A byte-exact round trip.
-- Any edit that changes what `framework.md` means, any edit to Notes, and
+- Any edit that changes what `framework.md` means other than D11's, any
+  edit to Notes, and
   any edit to `schema/action-schema.md` or `runtime.md`.
 - Changing `.openspec-kit/`, `.agents/` or the release payload.
 - Any Windows host action, paid model run or live agent run.
@@ -283,6 +291,14 @@ Evidence goes in `evidence.md` in this change folder, and bulky output in
   line that already states it, and a suggested destination (owner
   decision 4). Every Notes paragraph of the 11 actions is accounted for, as
   behaviour or as provenance.
+- **Automated Evidence 14: A template's named rules are on the card.** The
+  render checks fail when a rule id that a rendered template's text names
+  (outside comments) has no `# Rules in full` heading on that card. The
+  `idea.intent` card shows `review.isolation` once.
+- **Automated Evidence 15: The full-text guardrail renders from its
+  source.** The `idea.intent` card's `project.spec-text` section shows the
+  D11 sentence, and `framework.md` checks at 0 problems with the round trip
+  passing.
 - **Human Acceptance 1: The owner accepts the rendered card.** The owner
   reads `evidence/idea-intent-card.md` beside B1b's card and the comparison,
   and accepts it or names what to change.

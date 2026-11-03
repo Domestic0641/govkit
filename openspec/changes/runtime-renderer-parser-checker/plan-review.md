@@ -178,3 +178,36 @@ Each correction was checked against its finding and the source:
   decision 5 ("A") confirmed a correction within that authority.
 - **Next:** Change Execute in a fresh session, `worker` role, default tier
   (`claude-bridge/claude-sonnet-5-5`, medium).
+
+## Round 3 (from Change Review round 1)
+
+### Stage 2: possible plan changes P1 and P2
+
+- **Source:** `findings.md`, Change Review round 1. Provenance: `human`.
+- **P1, accepted:** a rule that a rendered template names is rendered on the card. Owner: "question a - yes".
+- **P2, accepted:** the full-text guardrail from B1b is added to `project.spec-text`'s Definition. Owner: "ok B2". This is the only edit in C1 that changes what `framework.md` says; it was owner-chosen and is recorded as decision 7 (D11).
+- **Change Update** applies both, plus the Change Review fixes, as follows:
+  - **proposal:** What Changes, Impact, non-goals, AE14 and AE15.
+  - **design:** D5 row and paragraph, D11, decisions 6 and 7, and a risk.
+  - **tasks:** group 7, tasks 7.1 to 7.5.
+
+### Stage 1, bounded, context-integrated
+
+- Coverage is `bounded`. Rigor is Verification. Stage 1 ran in this session.
+- Checked:
+  - each new claim has a task and a proof;
+  - the D11 sentence is taken from `h6.md` lines 342–343;
+  - the scope lines name D11 as the one exception;
+  - `openspec validate --strict` passes;
+  - the effect envelope is unchanged: local Linux only.
+- No new finding.
+
+### Result
+
+- **Result:** stable.
+- **Execution authority:** owner "approve", given to the proposed route (Plan Review → Change Update → Plan Review → Change Execute → this Change Review). It covers group 7 only.
+- **Follow-up review:** the owner approved an isolated follow-up Change Review with Opus 5.5 high. It covers:
+  - group 7;
+  - `notes-inventory.md` (AE13);
+  - the task 5.1 adopted-draft logic;
+  - the 5.3 README sentences.

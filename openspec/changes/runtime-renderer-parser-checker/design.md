@@ -228,7 +228,7 @@ library only reads; it has no state.
 | `# Routes` | The action's routes, plus the default `blocked` and `findings` routes from the preamble |
 | *(no Notes)* | Never rendered (decision 3) |
 | `# Facts` | Each cited fact: its Definition, its helper beside it (B1 requirement 7) and a value slot `<!-- slot: fact <id> -->` |
-| `# Rules in full` | Each cited rule and each always-on topic or rule, once, with its Statement (requirements 6 and 10) |
+| `# Rules in full` | Each cited rule, each always-on topic or rule, and each rule a rendered template names (owner decision 6), once, with its Statement (requirements 6 and 10) |
 
 **Every card text comes from a source** (owner decision 2). Text in B1b's
 card with no source in `framework.md` or a template is left out, and the
@@ -378,6 +378,28 @@ The evidence records each result for the strategy reconciliation.
 one of them; it applies the same rule only by choice. The specification
 result therefore leaves the accepted specs unchanged.
 
+**A template's named rules** (owner decision 6). After the templates are
+rendered without comments, each catalogue rule id that appears in their
+text as a whole token, with or without "rule" before it and with or
+without backticks, joins the card's rules. Comment text never counts. On
+the `idea.intent` card this adds `review.isolation`, named by the
+`idea-ledger` review template's `## Isolation` line.
+
+### D11. The full-text guardrail (owner decision 7)
+
+B1b's accepted card told the agent how to read a spec's full text, but
+`framework.md` holds no such wording, so the C1 card lost it. One
+sentence is appended to the `project.spec-text` fact's Definition, worded
+from B1b's `cards/h6.md` lines 342–343:
+
+> Read a spec's full text only through its command, and read all of the
+> output, every requirement and scenario; do not cut it with `head`,
+> `grep` or `sed` or read part of a saved copy, since an excerpt or a line
+> range is not the full text.
+
+This is the only C1 edit that changes what `framework.md` says. The
+owner chose it (option B2). No Notes change.
+
 ## Decisions taken at planning
 
 Found while writing the plan and answered by the owner in this session.
@@ -412,6 +434,10 @@ Found while writing the plan and answered by the owner in this session.
 5. **`idea.intent`'s intent record gains `· when: the intent is approved`**
    (D3 item 4), found by the invariant 4 rule at Plan Review round 1. Owner:
    "A". Like decision 2, it states what the routes already do.
+6. **A rule named by a rendered template is on the card** (D5). Found at
+   Change Review round 1. Owner: "question a - yes".
+7. **The full-text guardrail is added to `project.spec-text`** (D11).
+   Found at Change Review round 1. Owner: "ok B2".
 
 ## Effect envelope
 
@@ -455,5 +481,8 @@ actions, paid model calls, live agent runs, publication or remote effects.
 - **Cards lack the rules that live only in Notes** until the follow-up
   change moves them (decision 4). *Mitigation:* no agent runs a rendered
   card before C3, and the inventory lists every such sentence.
+- **D11 changes agent-read meaning.** *Mitigation:* one sentence, taken
+  from B1b's accepted card, chosen by the owner; the card comparison
+  records it as adopted.
 - **The mapping checker's warning counts rise** (D7). *Mitigation:* the
   rise is exactly the `preamble:batching` rows, listed in the evidence.
