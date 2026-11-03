@@ -51,7 +51,10 @@ and a card maker before they can start.
   - `idea.intent`'s Context names both ledgers, as schema §6a already says;
   - `change.complete`'s completion record states its condition,
     `when: completion is approved`, which its routes already follow (owner
-    decision 2).
+    decision 2);
+  - `idea.intent`'s intent record states its condition,
+    `when: the intent is approved`, which its `route elsewhere` route
+    already follows (owner decision 5).
 - **Leftover fixes handed to C1:**
   - the stale `tick` comment (HANDOFF item 22);
   - the remaining tooling notes, each checked against the code and fixed or
@@ -135,6 +138,8 @@ No accepted requirement governs it, so `.openspec.yaml` sets
   found while writing the plan, answered in the design's "Decisions taken at
   planning": "1 and 2 - agree"; Notes are never agent text and their rules
   move to the right place; "A", in a separate change before C3.
+- **Owner decision at Plan Review round 1:** "A", the `when:` condition on
+  `idea.intent`'s intent record (design decision 5; `plan-review.md`).
 - **Improvement scan:** five active packets were checked:
   - `cross-platform-line-endings`: its rule B, one tolerant reader that
     normalizes CR LF before parsing, is applied as a constraint, as the packet
@@ -170,9 +175,13 @@ No accepted requirement governs it, so `.openspec.yaml` sets
   - **The `--json` output.** H7's data path for tools costs one
     serialization of the existing parse.
 - **Work routed elsewhere:**
-  - change.complete's completion condition, the tasks template and the
-    card's Notes: owner decisions at planning (design, "Decisions taken at
-    planning");
+  - change.complete's and idea.intent's record conditions, the tasks
+    template and the card's Notes: owner decisions at planning (design,
+    "Decisions taken at planning");
+  - the schema's wording that `linked` rules and selective facts appear as
+    references (schema §2 and §8), which the card does not follow because
+    `runtime.md` renders rules in full: the conversion roadmap (A4b),
+    recorded with the HANDOFF results;
   - moving the rules now kept in Notes to steps, rules or catalogues: a
     separate change before C3 (owner decision 4). C1 supplies the inventory;
   - the `change-ledger/evidence.md` template line (result vocabulary): A1b,
@@ -221,7 +230,11 @@ Evidence goes in `evidence.md` in this change folder, and bulky output in
   - no Profile, Context, Notes or Kit source text (requirement 11 and owner
     decision 3);
   - every rule a step cites appears once in full (requirement 6);
-  - the run block and each fact value are marked slots.
+  - the run block and each fact value are marked slots;
+  - each record's template follows its `Template` field: a `templates/…`
+    file in a closed fence, an `openspec:` value as its field text with no
+    fence, and nothing for an entry with no Template, as `change.propose`'s
+    and `change.write`'s cards show.
 - **Automated Evidence 6: `--json` gives the parse as data.** The output
   parses as JSON and carries the same action as `parse()`.
 - **Automated Evidence 7: The front end still works.**
@@ -233,8 +246,12 @@ Evidence goes in `evidence.md` in this change folder, and bulky output in
     planning 0/0, frame 0/1, change 0/23.
   - In a scratch copy of `framework.md`, an added unrecorded step is
     reported.
-  - The `preamble:batching` rows raise the new warning, and the warning
-    counts rise by exactly those rows.
+  - Warning counts are recorded at base, after the tracing is restored and
+    after the new warning is added. Any rise from restoring the tracing is
+    explained per check.
+  - The `preamble:batching` rows raise the new warning. Measured from the
+    count after the tracing is restored, the warning counts rise by exactly
+    those rows.
 - **Automated Evidence 9: The rendered `idea.intent` card matches B1b's
   accepted card.** `evidence/idea-intent-card.md` is the card.
   `evidence/card-comparison.md` compares it with `cards/baseline-v2.md`
@@ -249,7 +266,8 @@ Evidence goes in `evidence.md` in this change folder, and bulky output in
   Any other difference is a defect, fixed before handoff.
 - **Automated Evidence 10: The format edits change no meaning.** A
   before/after table for each edited line: the 9 Records conditions, the
-  `change.complete` completion condition and `idea.intent`'s Context line.
+  `change.complete` completion condition, `idea.intent`'s intent condition
+  and `idea.intent`'s Context line.
   Each shows the same words, apart from the dropped "conditional record"
   labels.
 - **Automated Evidence 11: Each template line traces to its source.** Each

@@ -104,7 +104,7 @@ edits, which is not in scope.
 
 ### D3. Format conformance in `framework.md`
 
-Three edits. Each changes form only, keeping the words and the meaning.
+Four edits. Each changes form only, keeping the words and the meaning.
 
 1. **The 9 bracketed Records conditions become `· when: <condition>`.** The
    condition keeps its words. The label "a conditional record" and
@@ -126,6 +126,13 @@ Three edits. Each changes form only, keeping the words and the meaning.
    before `record-completion` runs, so the entry is already conditional; the
    line now says so.
 
+4. **`idea.intent`'s Records line** ``- `idea` › intent —
+   `develop-objective`, `write-intent` `` gains `· when: the intent is
+   approved` (owner decision 5). On `route elsewhere` the owner routes the
+   idea at `approve-and-pursue-now`, before `write-intent` runs, so the
+   intent is not written. Schema §5 says so: "an owner escape at the
+   approval stop … commits nothing for that record".
+
 `change.propose`'s Context stays as it is (item 43 (c)). Giving it the
 two-record form would change which entry it reads, and that is a design
 decision for the conversion roadmap.
@@ -140,12 +147,35 @@ style of one message per problem:
 
 | Invariant | New check |
 |---|---|
-| 4 | For each terminal route, a record whose producing steps can all be skipped on that route carries `when:`. A step can be skipped when it comes after the route's last deciding step, unless it is a review step whose `Of` steps all run. |
+| 4 | For each terminal route, a record with no writing step on that route carries `when:` (rule below). |
 | 8 | A step with `Blocked if` is in an action with a `blocked` route, or the preamble's `blocked-route` topic exists. |
 | 10 | Each `always` fact a step cites appears in the action command's Definition or Effects, either by its id or by its `Observed by` command. This applies to an action whose command is in the Commands catalogue. Only `change.write` has one today; C3 catalogues the rest. |
 | 12 | A contingency over a property that declares values maps each value exactly once and no other. A two-record contingency names records that both declare the entry and the property. A property with no declared values is checked as today. |
-| 16 | An action with `Isolation` has a review step, and `review.worker` lists it as a caller. The caller check exists for return routes; it is extended to Isolation. |
+| 16 | Already covered: `check()` reports an `Isolation` value outside the allowed set, and Isolation on an action with no review step (`framework.mjs:295–297`), and counts each such action as a caller of `review.worker` (`:292`). No new code; only its failing example is added. |
 | 17 | A route's `Command` names a Commands entry of `Kind: route`. A route has no `Effects` field. |
+
+**The invariant 4 rule.** It follows schema §5 (M1) and §6. For each
+terminal route (`next`, `re-route`, `end`):
+
+- **Where the route leaves.** If the last step the route's `Decided by`
+  names carries an answer and is not a review step, the route leaves at
+  that step. Otherwise it runs the procedure to the end ("a re-route may
+  leave mid-procedure; its `Decided by` says from where").
+- **Which producers write.** A producing step writes on the route when it
+  comes no later than the point where the route leaves. A judge step counts
+  as writing only when no act or other non-judge step later in the
+  procedure produces the same record: content a judge step develops in
+  conversation is written by the act step after the approval (M1).
+- **The finding.** A record with no writing step on some terminal route
+  must carry `when:`.
+
+The check cannot tell whether an act step is skipped by its own sentence
+("skip when nothing was supplied"). That condition stays the author's to
+state, and the check enforces only the route-shaped part of invariant 4.
+
+A simpler rule, "any producer up to the exit point", was tried and
+rejected: it misses `change.propose`'s proposal and design, so it would
+not catch the removal of their `when:`.
 
 **Left to C2 and C3:**
 
@@ -159,14 +189,23 @@ These need a commit or a run.
 invariant: 1, 2, 3, 4, 5, 5a, 6, 7, 8, 9, 10, 12, 13, 14 (fixed part), 16
 and 17. Each mutation is applied to a deep copy of the parsed document, so
 no file is written. The script fails if `check()` does not report the
-expected invariant. Example for 4: delete the `when` of `idea.intent`'s
-`research` › report record.
+expected invariant. Examples for 4: delete the `when` of `idea.intent`'s
+`research` › report record, and of `change.propose`'s `change` › proposal
+record.
 
-**Present finding.** On base, the invariant 4 rule finds one record that
-lacks `when:`. `change.complete`'s `not accepted` route leaves at
-`owner-acceptance`, before `record-completion`, so the `completion` entry is
-not written on that route. D3's third edit adds the condition (owner
-decision 2).
+**Present finding.** The rule was prototyped on all 13 actions at base,
+with today's bracketed conditions read as `when:`. It finds two records
+that lack one:
+
+- `change.complete`'s `completion` on `not accepted`, which leaves at
+  `owner-acceptance` before `record-completion`. D3's third edit adds the
+  condition (owner decision 2).
+- `idea.intent`'s `idea` › intent on `route elsewhere`, which leaves at
+  `approve-and-pursue-now` before `write-intent`. D3's fourth edit adds the
+  condition (owner decision 5).
+
+Every other record the rule flags already carries a condition today. After
+the four edits, `framework.md` checks at 0 problems.
 
 ### D5. The card renderer
 
@@ -185,7 +224,7 @@ library only reads; it has no state.
 | *(no "How to read a step")* | Dropped by H5 |
 | `# Always-on rules` | One line per preamble topic except `how-to-work` and `how-to-read-a-step`, and per rule with `Applies: always`. Each line is `**<id>** (<title>): <text>`: a topic's Summary, or a rule's Intent (rules carry no Summary), as B1b's card shows. |
 | `# Procedure` | Each step: number, type, label, sentence, then its parts. `Ref` names, and the text is given later. |
-| `# Records and templates` | The Records lines with `when:`, then each record's template file, without comment lines (H6), in a closed fence |
+| `# Records and templates` | The Records lines with `when:`, then each record's template, found through the entry's `Template` field. A `templates/…` file is shown without comment lines (H6), in a closed fence. An `openspec:` value is shown as its field text, with no fence. An entry with no Template shows nothing. |
 | `# Routes` | The action's routes, plus the default `blocked` and `findings` routes from the preamble |
 | *(no Notes)* | Never rendered (decision 3) |
 | `# Facts` | Each cited fact: its Definition, its helper beside it (B1 requirement 7) and a value slot `<!-- slot: fact <id> -->` |
@@ -201,6 +240,16 @@ comparison lists it. Known items:
   So no agent-facing rule is lost; only the duplicate schema wording goes;
 - B1b's hand-written lines inside the run block and the "Read these before
   step 1" lead-in.
+
+**Rules in full, and the schema's `linked`.** The card shows every cited
+rule in full, including the 14 rules with `Applies: linked`, as `runtime.md`
+says ("rules rendered in full (not links)") and B1b settled (requirement
+12). Schema §2 and §8 still say a `linked` rule is "referenced by id and
+location", and §2 says selective facts are "linked by the helper that
+observes them", while the card gives every cited fact a value slot. The
+schema is outside C1's scope, so the evidence routes this wording to the
+conversion roadmap (A4b) with the HANDOFF results. Until then, `Applies:
+linked` and `pasted` render the same on a card.
 
 **What H1 and the row 3 rule need.** Both are already in the adopted text,
 `idea.intent`'s `develop-objective` and `approve-and-pursue-now` steps and
@@ -265,14 +314,19 @@ In `workspace/bin/check-mapping.mjs`, when `drafts/<workflow>.md` is absent:
 - its `drafts` document is `framework.md` restricted to those ids.
 
 So the strict step and route resolution, the tracing to ledger rows and the
-cross-ledger citations run against the current adopted text. Later edits to
+cross-ledger citations run against the current adopted text. Restoring them
+also brings back their warnings, such as "purpose has no row", "record has
+no row" and the cross-ledger warnings. The warning counts are recorded at
+base, after the tracing is restored and after the new warning is added,
+with each rise explained. Later edits to
 those items are traced again. This was prototyped at base and reverted: the
 counts are unchanged at planning 0/0, frame 0/1 and change 0/23.
 
 It also adds a warning for a `preamble:<topic>` destination that names no
 preamble topic (frame T11). Today the 4 `preamble:batching` rows (planning
-3, change 1) raise it, so planning's and change's warning counts rise by
-those rows, and no problem count rises. Whether those rows should name
+3, change 1) raise it. Measured from the count after the tracing is
+restored, planning's and change's warning counts rise by exactly those rows,
+and no problem count rises. Whether those rows should name
 `rule:owner.requests` is a ledger decision for the strategy reconciliation;
 C1 does not edit ledgers.
 
@@ -355,6 +409,9 @@ Found while writing the plan and answered by the owner in this session.
    field takes that form once the parser reads it (roadmap item C1)") is out
    of date after D3. Adding the follow-up change to a roadmap belongs to
    roadmap development, outside this change.
+5. **`idea.intent`'s intent record gains `· when: the intent is approved`**
+   (D3 item 4), found by the invariant 4 rule at Plan Review round 1. Owner:
+   "A". Like decision 2, it states what the routes already do.
 
 ## Effect envelope
 
@@ -390,7 +447,7 @@ actions, paid model calls, live agent runs, publication or remote effects.
 
 - **No live agent uses the rendered card until C3.** *Mitigation:* the
   comparison with B1b's accepted card, and the owner's read.
-- **D3 edits 11 agent-read lines** (10 Records lines and one Context line).
+- **D3 edits 12 agent-read lines** (11 Records lines and one Context line).
   *Mitigation:* the words are kept, the round trip proves no loss, and the
   per-line table shows each edit.
 - **The front end reads `properties` and `parseContingent().id`.**

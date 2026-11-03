@@ -110,4 +110,9 @@ Review round 2, context-integrated.
 **Minimum sufficiency.** Every correction adds precision or a record. None
 adds a component, task group or effect. Finding 4 removes planned code.
 
-**Status:** not stable. Waiting for the owner's choice on Finding 1.
+**Owner decision (Finding 1):** "A". `idea.intent`'s intent line gains
+`· when: the intent is approved` as D3's fourth edit. Recorded in the
+design as decision 5.
+
+**Status:** not stable. Corrections go to Change Update in this session
+(`bounded`), then Plan Review round 2, context-integrated.

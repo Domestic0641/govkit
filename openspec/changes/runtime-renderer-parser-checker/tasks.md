@@ -16,14 +16,17 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   - **Proof:** run it at base. It must fail, naming exactly the 6 units
     listed in design Context.
 - [ ] 1.2 In `openspec-kit2/bin/lib/framework.mjs`, parse and serialize the
-  Records `· when: <text>` part as `record.when` (D1). Then make the three
-  `framework.md` Records edits of D3 items 1 and 3, keeping each
+  Records `· when: <text>` part as `record.when` (D1). Then make the
+  `framework.md` Records edits of D3 items 1, 3 and 4, keeping each
   condition's words.
-  - **The edits:** the 9 lines 203, 269, 366, 367, 440, 441, 521, 873 and
-    874, and `change.complete`'s completion line.
+  - **The edits:**
+    - the 9 lines 203, 269, 366, 367, 440, 441, 521, 873 and 874;
+    - `change.complete`'s completion line gains
+      `· when: completion is approved`;
+    - `idea.intent`'s intent line gains `· when: the intent is approved`.
   - **Proof:**
     - the round-trip check passes with 0 units differing (AE1);
-    - the before/after table for these 10 lines is written (AE10).
+    - the before/after table for these 11 lines is written (AE10).
 - [ ] 1.3 Parse and serialize a route's ``- Command: `<name>` `` as
   `route.command`, placed after `Decided by` and before `Information` (D1).
   - **Proof:** a scratch text with one route carrying `Command` round-trips
@@ -69,11 +72,17 @@ Acceptance Plan). Record each task's result in `evidence.md`.
 
 ## 2. The checker enforces every invariant checkable at edit time
 
-- [ ] 2.1 Add the invariant 4 check (D4): on each terminal route, a record
-  whose producing steps can all be skipped carries `when:`.
-  - **Proof:** `check(parse(framework.md))` reports 0 problems with 1.2's
-    edits in place. Removing the `when` of `idea.intent`'s research report
-    record reports invariant 4.
+- [ ] 2.1 Add the invariant 4 check, implementing the rule in D4 exactly:
+  where each terminal route leaves, which producers write (the judge-step
+  exception), and the finding for a record with no writing step.
+  - **Proof:**
+    - on a parsed copy with the `when` of D3 items 3 and 4 removed, the
+      check reports exactly the two records D4 names under "Present
+      finding", and nothing else; the output is recorded in `evidence.md`;
+    - `check(parse(framework.md))` reports 0 problems with 1.2's edits in
+      place;
+    - removing the `when` of `idea.intent`'s research report record, and
+      of `change.propose`'s proposal record, each reports invariant 4.
 - [ ] 2.2 Add the invariant 8 check: a step with `Blocked if` needs a
   `blocked` route or the preamble `blocked-route` topic.
   - **Proof:** a mutation that removes the topic from `doc.topics` and adds a
@@ -91,10 +100,10 @@ Acceptance Plan). Record each task's result in `evidence.md`.
     the property.
   - **Proof:** two mutations are reported: an unknown second record, and a
     mapping missing a declared value on a property given values in a copy.
-- [ ] 2.5 Extend the invariant 16 check: an action with `Isolation` is a
-  caller of `review.worker`.
-  - **Proof:** an Isolation added to an action with no review step is
-    reported.
+- [ ] 2.5 Record invariant 16 as already covered (D4): `framework.mjs`
+  lines 292 and 295–297. No new check code.
+  - **Proof:** its failing example in 2.7 (an Isolation added to an action
+    with no review step) is reported.
 - [ ] 2.6 Add the invariant 17 check: a route's `command` names a Commands
   entry of `Kind: route`, and a route carries no Effects.
   - **Proof:** a route given `command: plan-readiness`, which is a helper,
@@ -114,8 +123,10 @@ Acceptance Plan). Record each task's result in `evidence.md`.
 - [ ] 3.1 Create `openspec-kit2/bin/lib/render.mjs` with
   `renderCard(doc, actionId, templatesDir)` (D5):
   - the sections in D5's layout table, in order, from their stated sources;
-  - templates read from `openspec-kit2/templates/<record>/<entry>.md`,
-    without comment lines, in closed fences;
+  - each record's template found through its entry's `Template` field: a
+    `templates/…` file without comment lines, in a closed fence; an
+    `openspec:` value as its field text, with no fence; nothing for an
+    entry with no Template;
   - slots marked `<!-- slot: run block -->` and
     `<!-- slot: fact <id> -->`;
   - nothing from Profile, Context, Notes or Kit source;
@@ -135,7 +146,10 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   - no `Profile:`, `Context:` or `Kit source`, and no text from any
     action's Notes;
   - each cited rule's heading exactly once;
-  - the run block and fact slots present.
+  - the run block and fact slots present;
+  - the template cases: `change.propose`'s card shows `openspec: proposal`
+    and `openspec: design` as text with no fence, and `change.write`'s card
+    shows no template for `drafts`.
   - **Proof:** the script passes (AE5).
 - [ ] 3.4 Render `idea.intent` to
   `openspec/changes/runtime-renderer-parser-checker/evidence/idea-intent-card.md`.
@@ -187,14 +201,15 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   - **Proof:** from `W`, `node bin/check-mapping.mjs planning|frame|change`
     with and without `--strict` gives problems planning 0/0, frame 0/1 and
     change 0/23. The strict, tracing and cross-ledger checks run, as the
-    output states. A scratch copy of `framework.md` with one added
+    output states. The warning counts at base and after this task are
+    recorded in `evidence.md`, with each rise explained per check. A scratch copy of `framework.md` with one added
     unrecorded step in a planning action reports it (AE8). The scratch copy
     is deleted.
 - [ ] 5.2 Add the warning for a `preamble:<topic>` destination that names no
   topic in `doc.topics`.
   - **Proof:** the 4 `preamble:batching` rows (planning 3, change 1) are
-    warned. The warning counts rise by exactly those rows and no problem
-    count rises, recorded before and after (AE8).
+    warned. Compared with the counts after 5.1, the warning counts rise by
+    exactly those rows and no problem count rises (AE8).
 - [ ] 5.3 Update `W/history/adopted-drafts/README.md`'s second paragraph and
   `W/README.md`'s `check-mapping` lines. They should say that the checker
   resolves the adopted items' current text in `framework.md` and that its
@@ -212,7 +227,10 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   and 43 (b), (c) and (e). Include:
   - that `change-ledger/evidence.md` stays with A1b;
   - that no tasks template is added (owner decision 1);
-  - that `change.propose`'s Context is unchanged (item 43 (c)).
+  - that `change.propose`'s Context is unchanged (item 43 (c));
+  - for the conversion roadmap (A4b): the card renders `linked` rules in
+    full and gives every cited fact a value slot, while schema §2 and §8
+    still describe them as references (D5).
   - **Proof:** each item has one line naming its task or reason (AE12).
 - [ ] 6.3 Write `evidence/notes-inventory.md` (owner decision 4). For every
   Notes paragraph of the 11 actions that have Notes, record each sentence
@@ -223,8 +241,17 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   - a suggested destination: a step, rule, catalogue entry or route
     `Command`.
 
-  Mark the rest as provenance. Include `idea.intent` Notes paragraph 2,
-  which is out of date after task 1.4.
+  Mark the rest as provenance. Also record, for the follow-up change:
+  - the Notes sentences C1 makes out of date: `idea.intent` paragraph 2
+    (after task 1.4) and `change.write`'s "the parser has no Command field
+    on routes yet" (after task 1.3);
+  - the `plan-readiness` conflict: the `change.write` command's Definition
+    and Notes call it the `plan written` route's route command, but the
+    Commands catalogue gives it `Kind: helper`, which invariant 17 rejects
+    on a route;
+  - `idea.intent`'s "the route commits nothing" for `route elsewhere`,
+    while by invariant 4 that re-route commits the review entry
+    `review-objective` wrote.
   - **Proof:** every paragraph is accounted for (AE13).
 - [ ] 6.4 Run the full set once more: `check-framework.mjs`,
   `check-server.mjs` and the six `check-mapping.mjs` runs. Check that
