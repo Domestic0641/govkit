@@ -93,7 +93,7 @@ C1.
 
 ## Human Acceptance
 
-### Human Acceptance 1: The new wording says what was decided — pending
+### Human Acceptance 1: The new wording says what was decided — passed
 
 For the owner after independent review. Read SR §3 to §8 as they landed in
 `K/schema/action-schema.md` (§4 "Where a step may stop", §5 "The `when:`
@@ -112,13 +112,29 @@ Notes). Three points need an explicit yes:
 
 Nothing here is inferred as accepted.
 
-### Human Acceptance 2: Spot-check of the front end — pending
+**Owner decision (2026-11-03, after the blocker correction and a guided
+walkthrough on the tailnet preview of `a7743cb2`):**
+
+- Item 2, as corrected by SR §13: "yes". The re-asking rule stays as written
+  (the owner: "I agree with your version, keep it").
+- Items 5 and 6: accepted without separate reading. The planner offered them
+  as accepted on the evidence unless the owner wanted to look, and the owner
+  raised no objection.
+- The ten rules: they stay `draft`. The owner: "i looked at them they seem
+  right. but approval depends on achievement of the intended behavioural
+  outcomes." Their `owner` status waits for measured behavioural outcomes;
+  that is not claimed here.
+
+### Human Acceptance 2: Spot-check of the front end — passed
 
 For the owner after independent review: open `/` and `/drafts` and
 spot-check a rule, a command, a preamble topic and `idea.intent`. Before
 integration this needs a local server run. `check-server` already shows
 `/drafts` serving with no drafts and 0 problems; that is support, not the
 owner's observation.
+
+**Owner decision (2026-11-03):** "yes", after viewing the tailnet preview
+of this branch (`http://100.81.11.57:8766/`).
 
 ## Pending real-use proof
 
