@@ -97,3 +97,16 @@ The correction round stays inside C1's approved paths. The next return is `bound
   - **S1:** C2 decides whether a helper pre-fills an entry's header and headings, so the agent writes only the bodies. The recommendation is yes.
   - **S2:** C3's first live run tests whether an agent understands step types, review steps, properties and routes without the step legend that H5 removed.
   - **S3:** C3's command fills the fact and open-items slots in the pasted card.
+
+## Change Review: layout fixes (after Human Acceptance 1)
+
+- **Delivery checkpoint:** `28fe9a0f` (47/47). Baseline `1752db33`. Coverage `bounded`. Stage 1 ran context-integrated in this session.
+- **Observed:**
+  - `check-framework.mjs`: 41 ok, 0 FAIL.
+  - `check-server.mjs`: 0 problems.
+  - Only `render.mjs` and `check-framework.mjs` changed outside the change folder.
+  - The card shows the lead-in line once.
+  - The always-on lines read title, then id once.
+  - `## Open items`, with its slot, sits under "How to work this action" and nowhere else.
+  - `matchesCheckpoint('9b246076…', 28fe9a0f, {change})` returned `true`.
+- **Result:** L1 and L2 are resolved. No new finding. Human Acceptance 1 is pending the owner's second read.
