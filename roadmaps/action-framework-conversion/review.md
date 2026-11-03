@@ -5,6 +5,35 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A3 completion reconciliation (2026-11-03)
+
+- **Source:** Change Complete for `answer-conversion-open-questions`
+  (archived at
+  `openspec/changes/archive/2026-11-03-answer-conversion-open-questions/`,
+  merged as `main@4d8df8f0`) found three differences between the accepted
+  delivery and the roadmap. The owner said "Ok approve" to the
+  recommendation: the full update, item 14 split across A1a, A1b and A4a,
+  and a roadmap workspace through publication. The runtime roadmap's B1b
+  and C1 H7 text is left for a later, separate update.
+- **Base:** `main` at `4d8df8f0`.
+- **Changes:**
+  - **A3:** a "Moved at delivery" line. H7 went to the runtime's C1, and
+    HANDOFF §c item 14 went to A1a, A1b and A4a.
+  - **A4a:** takes HANDOFF §c item 42 (stops only where a step's `Stop`
+    field permits) and item 14's shared-rule part.
+  - **A1a and A1b:** take item 14's review and execute parts.
+- **A3 status:** marked Done by Change Complete in the merged commit.
+- **Improvement scan:** four active packets mention the action framework
+  (`cross-platform-line-endings`, `domain-packs`,
+  `optimize-harness-context-compaction`, `add-bounded-cheap-classifier`).
+  None covers items 14 or 42 or H7. No packets are used.
+- **Review:** bounded, context-integrated, of `dcc61bbd`. Checked each moved
+  item against its source: HANDOFF §c item 42 ("Takes it: A4a"), item 14
+  ("Takes it: A1 (review, execute) and A4") and STATUS decision log
+  2026-11-02 (11) ("H7 (structured serving) moves to C1"). Checked that no
+  Status, Dependencies, heading or link changed and that no other strategy
+  text changed. No findings. Stable.
+
 ## A2 completion reconciliation and review models (2026-11-02)
 
 - **Source:** Change Complete for `clean-planning-mapping` (archived at
