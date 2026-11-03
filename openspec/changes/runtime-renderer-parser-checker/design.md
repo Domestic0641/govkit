@@ -300,8 +300,9 @@ and each line reads `- **<title>** (\`<id>\`): <text>`. The id is shown
 once, and the title no longer repeats it in parentheses. The `open-items`
 topic is not in that list. Instead, `# How to work this action` ends with
 `## Open items`, which holds the `<!-- slot: open items -->` slot for the
-action command's pasted block, followed by the topic's Statement. Its
-heading under `# Rules in full` is not repeated. The fixed lead-in is
+action command's pasted block, followed by the topic's Summary and a
+reference to its full rule below. The full Statement stays under
+`# Rules in full` (owner, second read). The fixed lead-in is
 renderer layout, like a section heading.
 
 **Default route lines.** The `See: \`blocked-route\`` and

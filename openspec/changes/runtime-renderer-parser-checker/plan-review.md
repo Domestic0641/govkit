@@ -253,3 +253,13 @@ Each correction was checked against its finding and the source:
   - No new finding.
 - **Result:** stable.
 - **Execution authority:** owner "make layout fixes". It covers group 9 only.
+
+## Round 6 (from Human Acceptance 1, second read)
+
+- **Source:** the owner's second read, recorded in `findings.md`. Provenance: `human`.
+- **Stage 2:**
+  - L3 is accepted as layout (D5, tasks 10.1–10.2).
+  - T5 is owner-routed to the Notes-move change.
+- **Stage 1, bounded, context-integrated:** L3 has a task and a proof. No `framework.md` edit. `openspec validate --strict` passes. No new finding.
+- **Result:** stable.
+- **Execution authority:** owner "yes". It covers group 10 only.

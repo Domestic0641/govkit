@@ -349,6 +349,23 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   result, run after the final commit.
   - **Proof:** the recorded call returns `true`.
 
+## 10. Human Acceptance 1 second-read layout fix
+
+- [ ] 10.1 In `lib/render.mjs`, `## Open items` shows the slot, then the
+  `open-items` topic's Summary and "(full rule: `open-items`, under Rules
+  in full)". The topic's Statement renders under `# Rules in full` again.
+  Update the render checks to match: the slot appears once under
+  `## Open items`, and the topic's heading appears once under Rules in
+  full.
+  - **Proof:** `check-framework.mjs` passes for all 13 actions. Moving
+    the Statement back to the top makes it fail.
+- [ ] 10.2 Rerender `evidence/idea-intent-card.md`, update
+  `evidence/card-comparison.md` (layout), rerun group 6.4's full set and
+  `./osgk integration-check run`, and record the observed
+  `matchesCheckpoint` result after the final commit.
+  - **Proof:** no unclassified difference; the recorded call returns
+    `true`.
+
 ## Workflow follow-up
 
 - Human Acceptance 1 (the owner's read of the card) and completion approval

@@ -110,3 +110,15 @@ The correction round stays inside C1's approved paths. The next return is `bound
   - `## Open items`, with its slot, sits under "How to work this action" and nowhere else.
   - `matchesCheckpoint('9b246076…', 28fe9a0f, {change})` returned `true`.
 - **Result:** L1 and L2 are resolved. No new finding. Human Acceptance 1 is pending the owner's second read.
+
+## Human Acceptance 1, second read
+
+- **Result:** changes requested (owner: "yes").
+- **L3, layout, corrected in this change:** the full `open-items` Statement goes back under "Rules in full". `## Open items` at the end of "How to work this action" keeps the slot and the topic's one-line Summary, with a reference to the full rule below.
+- **T5, recorded for the Notes-move change:** rewrite the `open-items` topic in plain, step-by-step form, with a short "how to proceed" Summary. The agent has the right rules, but they are buried. The owner found this plain form clear:
+  - it is a normal run with a list of decided fixes;
+  - run every step from the start;
+  - keep each record no item touches, and remake the ones they touch exactly as each item says;
+  - do not re-judge an item, and act only on items addressed here;
+  - do not re-ask an unchanged approval unless an item is a question for it;
+  - commit everything together, recording that it was a correction and its authority.
