@@ -176,7 +176,7 @@ Item letters follow the draft. R is new.
   - Experiment only: reruns on cards in a scratch clone, as in B1. Nothing
     is built.
   - H7 (serving the action as structured data) is excluded; it needs its own
-    design and goes to conversion A3 and A4a.
+    design and goes to C1 (conversion A3 moved it there).
 - **Primary real-use proof:** The reruns on a real idea, each with its
   compliance table.
 
@@ -216,6 +216,8 @@ Item letters follow the draft. R is new.
   `Command` on routes. The renderer produces the card an action command
   pastes. The checker enforces the schema's invariants. The stale `tick`
   comment and the tooling notes are fixed on the way (open items 22 and 25).
+  C1 also decides whether to serve an action as structured data or as a
+  schema excerpt (H7), which needs its own design.
 - **Why here:** Every action command renders through it.
 - **Dependencies:** B1, B1b; conversion A4a.
 - **Input from B1:** renderer requirements 1 to 12 in report section 2.

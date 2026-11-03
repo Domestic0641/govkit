@@ -5,6 +5,26 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## H7 moved to C1 (2026-11-03)
+
+- **Source:** conversion A3 (`answer-conversion-open-questions`, archived
+  at `openspec/changes/archive/2026-11-03-answer-conversion-open-questions/`)
+  moved H7 to C1 (conversion STATUS decision log 2026-11-02 (11): "H7
+  (structured serving) moves to C1"). This roadmap still sent H7 to
+  conversion A3 and A4a.
+- **Owner confirmation:** "Approved" (2026-11-03) of the B1b and C1 edits,
+  with authoring, review, publication and cleanup.
+- **Base:** `main` at `3efb4a55`.
+- **Changes:** B1b's boundary sends H7 to C1. C1's outcome includes the H7
+  decision. No item, order or dependency changes. `b1-design-inputs.md` is
+  a dated input snapshot and is left unchanged.
+- **Improvement scan:** no active packet covers H7. No packets are used.
+- **Review:** bounded, context-integrated, of `4a39ffb0`. The H7 move matches
+  the conversion STATUS decision. C1's "tooling only" boundary still holds,
+  because deciding H7 is design, not an action command. B1b is Done, so only
+  its H7 pointer changed, with the reason. No Status, Dependencies or link
+  changed. No findings. Stable.
+
 ## B1b inputs (2026-10-29)
 
 - **Source:** Change Complete for
