@@ -1,7 +1,7 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
 // examples, and the card renderer. Writes nothing. Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
@@ -125,7 +125,11 @@ perAction('every action renders', () => []);
 perAction('no comment outside a slot', (a, c) => noSlots(c).includes('<!--') ? ['a `<!--` is left outside the slots'] : []);
 perAction('code fences are balanced', (a, c) => fencesBalanced(c) ? [] : ['a code fence is not closed']);
 perAction('no Profile, Context or Kit source', (a, c) => /^\*\*(Profile|Context|Kit source):\*\*|^(Profile|Context):/m.test(c) || /Kit source/.test(c) ? ['Profile, Context or Kit source text is on the card'] : []);
-perAction('no Notes text', (a, c) => String(a.fields.Notes ?? '').split('\n').map(l => l.trim()).filter(l => l.length >= 30 && c.includes(l)).map(l => `Notes text is on the card: "${l.slice(0, 50)}…"`));
+const sentences = t => t.split('\n').flatMap(l => l.replace(/^\s*(?:[-*]|\d+\.)\s+/, '').split(/(?<=[.;!?])\s+/)).map(x => x.replace(/\s+/g, ' ').trim()).filter(x => x.length >= 30);
+const templateText = d => readdirSync(d, {withFileTypes: true}).map(e => e.isDirectory() ? templateText(join(d, e.name)) : readFileSync(join(d, e.name), 'utf8')).join('\n');
+const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) delete a.fields.Notes; return (serialize(d) + '\n' + templateText(templatesDir)).replace(/\s+/g, ' '); })();
+const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
+perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
 perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
   const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
   return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });

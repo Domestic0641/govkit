@@ -1,5 +1,5 @@
 1532 rows
-drafts: framework.md restricted to the 5 actions and the catalogue items adopted in history/adopted-drafts/planning.md; the strict, tracing and cross-ledger checks run
+drafts: framework.md restricted to the 5 actions adopted in history/adopted-drafts/planning.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
   action:change.complete: 2
   action:change.execute: 1
   action:change.propose: 35

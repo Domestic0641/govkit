@@ -148,7 +148,7 @@ Proof: `renderCard` returns a card for `idea.intent` without error (and, run for
 
 ## 3.4 Card comparison (AE9)
 
-`evidence/idea-intent-card.md` is the rendered `idea.intent` card; `evidence/card-comparison.md` lists all 51 hunks against B1b's accepted card (`h6.md` with H1 and H5 shown), each in one AE9 class, with the three confirmations (H1 boundary: `framework.md` 172, 180, 186; proportional row 3 rule: 170; row 15 fix: report template). No difference is unclassified. Two findings are recorded in the comparison as owner decisions: a rule a rendered template names is rendered (task 7.1), and the full-text guardrail is kept (task 7.2).
+`evidence/idea-intent-card.md` is the rendered `idea.intent` card; `evidence/card-comparison.md` lists all 50 hunks against B1b's accepted card (`h6.md` with H1 and H5 shown), each in one AE9 class, with the three confirmations (H1 boundary: `framework.md` 172, 180, 186; proportional row 3 rule: 170; row 15 fix: report template). No difference is unclassified. Two findings are recorded in the comparison as owner decisions: a rule a rendered template names is rendered (task 7.1), and the full-text guardrail was added (task 7.2) and then withdrawn by decision 7 (task 8.1).
 
 ## 5.1 Mapping checker traces the adopted text (AE8)
 
@@ -165,7 +165,9 @@ Counts, from `workspace/`, `node bin/check-mapping.mjs <workflow> [--strict]` (o
 | change | 0 | 0 | 19 | 19 |
 | change `--strict` | 23 | 23 | 19 | 19 |
 
-The problem counts are the expected planning 0/0, frame 0/1 and change 0/23. The warning counts do not rise: with the tracing restored, every purpose, record, step and route in the three adopted workflows already has its ledger row and the other ledgers' rows are already cited, so none of the restored checks adds a warning. The outputs differ from before only in the new second line (`diff` after removing it: empty). The strict, tracing and cross-ledger checks do run: a scratch copy of `framework.md` with one added step `scratch-step` in `idea.intent` made `check-mapping.mjs planning` and `planning --strict` report "drafts: idea.intent step `scratch-step` has no ledger row" (AE8). The scratch edit was made in place, reported, and reverted (`cmp` against the backup: identical).
+The problem counts are the expected planning 0/0, frame 0/1 and change 0/23. The warning counts do not rise: with the tracing restored, every purpose, record, step and route in the three adopted workflows already has its ledger row and the other ledgers' rows are already cited, so none of the restored checks adds a warning. The outputs differ from before only in the new second line (`diff` after removing it: empty). **Limitation (task 8.3, D7).** The tracing covers only the adopted *actions* (planning 5, change 1; frame adopts none, so its tracing has nothing to check). Catalogue items and preamble topics are resolved but not traced, and an edit to a catalogue item is never traced. The second output line now says so: "framework.md restricted to the N actions adopted in history/adopted-drafts/<workflow>.md (their catalogue and preamble items are resolved, not traced)". **Side effect:** with `drafts` set, `--strict` now also resolves each ledger row's cited step and route against the restricted text (`check-mapping.mjs` lines 102 and 106); that was skipped when `drafts` was null. It adds no problem: the strict problem counts are unchanged (frame 1, change 23, both `*` placeholders).
+
+The strict, tracing and cross-ledger checks do run: a scratch copy of `framework.md` with one added step `scratch-step` in `idea.intent` made `check-mapping.mjs planning` and `planning --strict` report "drafts: idea.intent step `scratch-step` has no ledger row" (AE8). The scratch edit was made in place, reported, and reverted (`cmp` against the backup: identical).
 
 ## 5.2 Warning for an unknown `preamble:` topic (AE8)
 
@@ -181,7 +183,7 @@ The rise is exactly the 4 `preamble:batching` rows: planning R4a, R6a and R84a; 
 
 ## 5.3 Documentation of the checker
 
-`history/adopted-drafts/README.md`'s second paragraph and `workspace/README.md` (a paragraph after the `check-mapping` commands) now say that the checker resolves the adopted items' current text in `framework.md` from `history/adopted-drafts/<workflow>.md` when `drafts/<workflow>.md` is absent; that its strict, tracing and citation checks run; that the traceability proof of the text as adopted is the last run with the drafts in `drafts/`; that it warns on an unknown `preamble:<topic>`; and that its second output line names the source. Each sentence matches 5.1 and 5.2 as run above.
+`history/adopted-drafts/README.md`'s second paragraph and `workspace/README.md` (a paragraph after the `check-mapping` commands) now say that the checker resolves the adopted items' current text in `framework.md` from `history/adopted-drafts/<workflow>.md` when `drafts/<workflow>.md` is absent; that its strict, tracing and citation checks run; that the traceability proof of the text as adopted is the last run with the drafts in `drafts/`; that it warns on an unknown `preamble:<topic>`; and that its second output line names the source. Task 8.3 qualified the matching sentences to D7: the two READMEs now say the checks run against the adopted actions' purpose, steps, routes and records, that catalogue items and preamble topics are resolved but not traced, and that `frame` adopts no action. The checker's output line says the same. The six runs (with and without `--strict`) keep their counts: planning 0 problems and 3 warnings, frame 0 (strict 1) and 36, change 0 (strict 23) and 20. Each sentence matches the code.
 
 ## 6.1 Item 25 dispositions (AE12)
 
@@ -249,17 +251,17 @@ The six `check-mapping.mjs` runs repeat the earlier counts, byte for byte (`evid
 
 `lib/render.mjs` now adds every catalogue rule id that a rendered template's text (comments removed) names as a whole token to the card's rules (`namedRules`). `check-framework.mjs` gained two checks: each such rule has its `# Rules in full` heading exactly once, in every action; and the `idea.intent` card shows `review.isolation`.
 
-- With the change: `check-framework.mjs` passes. The `idea.intent` card carries `## Rule \`review.isolation\``; it also adds `evidence.exploratory-vs-confirmatory`, which the `idea-ledger` review template names.
+- With the change: `check-framework.mjs` passes. The `idea.intent` card carries `## Rule \`review.isolation\``; it also adds `evidence.exploratory-vs-confirmatory`, which the research report template (`templates/research/report.md`, `## Answers`) names; `review.isolation` is the one the `idea-ledger` review template names.
 - With the `namedRules` call removed from `renderCard` (restored afterwards): 2 checks fail, 7 problems, including `idea.intent: rule review.isolation: named by a template, heading is not there exactly once`.
 - Limitation: the check reuses `namedRules` to find the names, so it proves each named rule is rendered once, not that the token rule is right. The `idea.intent` check names one rule independently.
 
-## 7.2 Full-text guardrail (AE15)
+## 7.2 Full-text guardrail (AE15) — withdrawn
 
-Appended D11's sentence, unchanged, to the Definition of `project.spec-text` in `openspec-kit2/framework.md`. Same-context rewrite: the sentence is the owner-chosen wording from D11 and was not reworded, so no meaning changed. The `idea.intent` card shows it (one match for "Read a spec's full text only"), and `check-framework.mjs` passes with no failing check.
+Task 7.2 appended D11's sentence to the Definition of `project.spec-text`. The owner then withdrew D11 ("ok f1c", decision 7): the sentence conflicted with `read-context`'s allowance for a very large spec, and A3's proportional rule replaced B1b's guardrail. Task 8.1 removed the sentence, so the delivered `framework.md` carries no D11 text and the card shows no guardrail paragraph. Task 7.2's original claims (the card shows the sentence; "no meaning changed") no longer hold and are superseded by §8.1: removing the sentence restored the base wording, and `framework.md` now differs from base only by the D3 lines.
 
 ## 7.3 Rerendered card and comparison (AE9)
 
-`evidence/idea-intent-card.md` was rerendered (492 lines). The diff against `h6.md` is 51 hunks. Against the earlier card, the card gains the guardrail sentence in the `project.spec-text` Definition and the two rule sections `evidence.exploratory-vs-confirmatory` and `review.isolation`. `evidence/card-comparison.md` classifies each: `review.isolation` and the row 3 sentence are now adopted, the new `evidence.exploratory-vs-confirmatory` row is added, the findings section records owner decisions 6 and 7, and "(task 1.7)" now reads "(task 1.2)". No difference is unclassified.
+`evidence/idea-intent-card.md` was rerendered (492 lines). The diff against `h6.md` was 51 hunks then (50 after task 8.1 removed the guardrail). Against the earlier card, the card gains the two rule sections `evidence.exploratory-vs-confirmatory` and `review.isolation`. `evidence/card-comparison.md` classifies each: `review.isolation` is now adopted, the row 3 guardrail paragraph is card-only (withdrawn by task 8.1), the new `evidence.exploratory-vs-confirmatory` row is added, the findings section records owner decisions 6 and 7 (7 as withdrawn), and "(task 1.7)" now reads "(task 1.2)". No difference is unclassified.
 
 ## 7.4 Reference corrections
 
@@ -267,3 +269,43 @@ Appended D11's sentence, unchanged, to the Definition of `project.spec-text` in 
 - `framework.mjs`'s head comment now says a route `- Effects:` line is read only so the checker can report it (invariant 17). §1.8 states the same exception to "reads no form the comment omits". The `evidence/card-comparison.md` "(task 1.7)" was corrected in 7.3.
 - §3.4 now describes the findings as owner decisions, to match the comparison.
 - After the comment edit, `check-framework.mjs` has no failing check and `check-server.mjs` reports 0 problems.
+
+## 8.1 D11 withdrawn (AE15)
+
+Removed D11's sentence from `project.spec-text`'s Definition in `openspec-kit2/framework.md` (owner decision 7, "ok f1c"). `git diff 382ef2e1 -- openspec-kit2/framework.md` now shows 12 insertions and 12 deletions, all in the D3 `when:` and Context lines; no `project.spec-text` hunk. `check-framework.mjs`: 0 FAIL.
+
+## 8.2 Notes inventory corrected (AE13)
+
+Edited `evidence/notes-inventory.md`: the "already stated" cells that cited route `Effects` now name the route's `Information` (idea.research, research.execute); the proposed destinations that were route `Effects` are now the route's `Information` or a route `Command` and that command's Effects; "task 2.8" is now 2.6. `grep` finds no cell naming a route's `Effects` (the remaining "Effects" are a command's). Rows unchanged (the 28 paragraphs stay accounted for; no row added or removed).
+
+## 8.4 Notes render check at sentence level (AE5, D6)
+
+`check-framework.mjs` "render: no Notes text" now splits every action's Notes into sentences (on line breaks and after `.`, `;`, `!`, `?`; at least 30 characters, whitespace normalized), drops each sentence that also appears outside Notes (the serialized `framework.md` with every Notes removed, plus every file under `templates/`), and fails when any remaining sentence is on any action's card.
+
+Negative proof, in a scratch copy of `openspec-kit2/` in `/tmp` (deleted after): the renderer patched to add `idea.propose-sequence`'s Notes to the `idea.intent` card made the check fail ("FAIL render: no Notes text (14)", script exit 1). The unpatched tree passes (`ok`, exit 0). Limitation found on the way: a leaked sentence that the scratch edit also wrote into `framework.md` outside Notes is, by D6's exception, not a leak, so the proof mutates the renderer, not the text.
+
+## 8.5 Evidence corrected (AE9)
+
+- §7.1 now names the research report template for `evidence.exploratory-vs-confirmatory` (the `idea-ledger` review template names `review.isolation`).
+- §7.2, §7.3 and the §3.4 summary record the D11 withdrawal; no D11 claim is left standing as current.
+- `evidence/idea-intent-card.md` was rerendered after task 8.1 (492 lines; one line shorter in text, the Definition without the sentence). The diff against `h6.md` is 50 hunks.
+- `evidence/card-comparison.md`: the two default-route `See:` lines are classed as layout (the renderer writes them); the guardrail paragraph is card-only (owner decision 7); both template-named rules (`review.isolation`, `evidence.exploratory-vs-confirmatory`) are listed as adopted; finding 2 records the withdrawal. No difference is unclassified: every hunk's reference line starts a table row.
+
+## 8.6 Full set and pre-integration check on the final tree
+
+Final run after tasks 8.1 to 8.5 (`evidence/final-check-framework.txt`, `evidence/check-mapping/final-*.txt`): `check-framework.mjs` exits 0 with 39 `ok` lines and 0 FAIL; `check-server.mjs` reports `0 problems`; the six `check-mapping.mjs` runs keep their counts (planning 0 problems, 3 warnings, with and without `--strict`; frame 0 (strict 1) and 36; change 0 (strict 23) and 20). `git diff` on `.openspec-kit/`, `.agents/`, `openspec-kit2/schema/action-schema.md` and `runtime.md` is empty; the changed paths are all in the proposal's Impact paths or this change folder. `openspec validate --strict` passes. The staged whitespace check against the base `382ef2e1` is clean.
+
+`./osgk integration-check run --json` on the staged delivery:
+
+```
+pre-integration check: pass
+tree: cafde3ae7ee9c7c8b8bd811877b5b97107ac885a
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 553ms
+```
+
+`.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
+
+Observed after the delivery commit: `matchesCheckpoint('cafde3ae7ee9c7c8b8bd811877b5b97107ac885a', '13c40ace2a0657bf8e0ea466c0ea7432a7aafd4b', {change: 'runtime-renderer-parser-checker'})` returned `true`. The only path that differs between that tree and the commit is this `evidence.md`, so the result holds for the final commit that adds this paragraph (re-observed at 76f6e0ba: true).

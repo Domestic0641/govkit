@@ -14,7 +14,10 @@ the action and catalogue ids from the workflow's file here and checks
 `framework.md` restricted to those ids. Its strict, tracing and citation
 checks (strict resolution of steps and routes, step and route tracing to
 ledger rows, and the cross-ledger citation warnings) therefore run against the
-current adopted text, and a later edit to an adopted item is traced again. The
+adopted actions' current purpose, steps, routes and records, and a later edit
+to one of them is traced again. Catalogue items and preamble topics are
+resolved but not traced, and `frame` adopts no action, so its tracing has
+nothing to check. The
 traceability proof of the text as adopted is the last run with these files in
 `drafts/`, in the change's evidence.
 

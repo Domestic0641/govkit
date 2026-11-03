@@ -1,7 +1,7 @@
 # Rendered `idea.intent` card against B1b's accepted card
 
 **Rendered:** `evidence/idea-intent-card.md`, from `node openspec-kit2/bin/render.mjs idea.intent` (492 lines).
-**Reference:** archive `2026-10-29-runtime-card-efficiency`, `cards/baseline-v2.md` with H1's, H5's and H6's edits, as `cards/h1.md`, `h5.md` and `h6.md` show them. `h6.md` already carries H6's template edits; the H1 and H5 edits are checked below. Every hunk of `diff cards/h6.md idea-intent-card.md` (51 hunks) is listed once, by the line it starts on in the reference (R) and in the card (C). Classes are AE9's: **slot**, **adopted** (wording changed since B1b, with its `framework.md` line), **card-only** (text with no source, left out, owner decision 2), **notes** (owner decision 3), **layout**.
+**Reference:** archive `2026-10-29-runtime-card-efficiency`, `cards/baseline-v2.md` with H1's, H5's and H6's edits, as `cards/h1.md`, `h5.md` and `h6.md` show them. `h6.md` already carries H6's template edits; the H1 and H5 edits are checked below. Every hunk of `diff cards/h6.md idea-intent-card.md` (50 hunks) is listed once, by the line it starts on in the reference (R) and in the card (C). Classes are AE9's: **slot**, **adopted** (wording changed since B1b, with its `framework.md` line), **card-only** (text with no source, left out, owner decision 2), **notes** (owner decision 3), **layout**.
 
 ## The three confirmations
 
@@ -38,13 +38,13 @@
 | 114, 157, 196 | 67, 109, 147 | Blank line at the top of a fenced template, and before the next heading | layout | `templateBody` trims the leading blank line |
 | 171 | 123 | Ledger template `subject:` "…\| proposal and design" for "…\| meaning" | adopted | `templates/idea-ledger/review.md` 16 |
 | 214 | 165 | Report template `## Answers`: the source date or version, and the exploratory or confirmatory label | adopted | `templates/research/report.md`, task 4.3 (AE11) |
-| 234 | 185 | Blocked route: "See: `blocked-route`" for "Decided by: any `Blocked if` condition…" | adopted | `framework.md` 24 (the default routes are named by rule) |
-| 237–242 | 188 | Findings route: "See: `findings-route`" for its "Decided by" line | adopted | `framework.md` 71 |
+| 234 | 185 | Blocked route: "See: `blocked-route`" for "Decided by: any `Blocked if` condition…" | layout | the renderer writes the default route's `See:` line, naming the preamble topic that states it (design D5); `framework.md` 24 states the route |
+| 237–242 | 188 | Findings route: "See: `findings-route`" for its "Decided by" line | layout | the renderer writes the default route's `See:` line (design D5); `framework.md` 71 states the route |
 | 239–242 | – | `# Notes` section | notes | owner decision 3; never rendered |
 | 246–319 | 192–203 | Fact values: `idea.summary`'s value and stand-in list; `project.inventory`'s two parts and command output; `project.context`'s value; the spec-text command block | slot | `<!-- slot: fact <id> -->`; the command fills them |
 | 246, 275, 277, 323, 327 | 192–214 | Fact headings, titles and Definition wording: "Project inventory", "Project context", "Spec text", "Idea summary"; Definition paragraphs; the helper `project-context` shown beside both facts it observes | adopted | `framework.md` 2298–2310 and the Facts catalogue |
 | 275 | – | "Value, in two parts…" | card-only | B1b's per-run text with no source in `framework.md`; the helper line carries the content |
-| 343–344 | 216 | "Read a spec's full text only through this command, and read all of its output…" | adopted | the guardrail sentence appended to the `project.spec-text` Definition (`framework.md` 2303, design D11, owner decision 7) |
+| 343–344 | – | "Read a spec's full text only through this command, and read all of its output…" | card-only | B1b's guardrail paragraph. Owner decision 7 ("ok f1c") withdrew D11: A3's proportional rule in step 1 replaced it, so the adopted `project.spec-text` Definition does not carry it |
 | 348–349 | – | "Each rule is given once. Order: …" | card-only | no source |
 | 352, 354 | 236, 238 | `blocked-route` Statement: an owner decision, permission or direction is asked only at a step whose `Stop` permits it; otherwise a blocker | adopted | `framework.md` 24 |
 | 363 | 247 | `record-header` Statement: "through the `record-header` helper" | adopted | `framework.md` 55 |
@@ -63,4 +63,4 @@ No difference is unclassified.
 ## Findings for the planner (owner decisions)
 
 1. **`review.isolation` is named but not given.** Owner decision 6 (yes): a rule that a rendered template names is rendered in full. Delivered by task 7.1. The card now carries `review.isolation`, and also `evidence.exploratory-vs-confirmatory`, which the report template names.
-2. **The row 3 sentences are gone.** Owner decision 7 (option B2): keep the full-text guardrail. Delivered by task 7.2 as one sentence in the `project.spec-text` Definition (design D11). The adopted step 1 text (C29) still carries the proportional rule.
+2. **The row 3 sentences are gone.** Owner decision 7 ("ok f1c"): the full-text guardrail (B2, design D11) is withdrawn. A3's proportional rule in step 1 (C29) replaced B1b's guardrail, citing B1b report §4 and §6; the card carries no guardrail paragraph. Delivered by task 8.1; AE15 now checks that `framework.md` differs from base only by the D3 lines.

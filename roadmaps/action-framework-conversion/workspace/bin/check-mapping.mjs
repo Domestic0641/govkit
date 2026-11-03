@@ -173,7 +173,7 @@ if (drafts) {
 }
 // ---- summary
 console.log(`${rows.length} rows`);
-console.log(drafts ? `drafts: ${existsSync(draftsPath) ? `drafts/${workflow}.md` : `framework.md restricted to the ${drafts.actions.length} actions and the catalogue items adopted in history/adopted-drafts/${workflow}.md`}; the strict, tracing and cross-ledger checks run` : 'drafts: none; the strict, tracing and cross-ledger checks are skipped');
+console.log(drafts ? `drafts: ${existsSync(draftsPath) ? `drafts/${workflow}.md` : `framework.md restricted to the ${drafts.actions.length} actions adopted in history/adopted-drafts/${workflow}.md (their catalogue and preamble items are resolved, not traced)`}; the strict, tracing and cross-ledger checks run` : 'drafts: none; the strict, tracing and cross-ledger checks are skipped');
 for (const [k, v] of Object.entries(counts).sort()) console.log(`  ${k}: ${v}`);
 if (warnings.length) console.log(`${warnings.length} warnings:\n` + warnings.map(p => ' - ' + p).join('\n'));
 if (problems.length) { console.error(`${problems.length} problems:\n` + problems.map(p => ' - ' + p).join('\n')); process.exitCode = 1; } else console.log('0 problems');

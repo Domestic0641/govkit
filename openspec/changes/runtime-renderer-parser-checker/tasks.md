@@ -288,18 +288,18 @@ Acceptance Plan). Record each task's result in `evidence.md`.
 
 ## 8. Change Review round 2 corrections
 
-- [ ] 8.1 Withdraw D11 (owner decision 7, "ok f1c"): restore
+- [x] 8.1 Withdraw D11 (owner decision 7, "ok f1c"): restore
   `project.spec-text`'s Definition in `openspec-kit2/framework.md` to its
   text at base `382ef2e1`.
   - **Proof:** AE15. `git diff 382ef2e1 -- openspec-kit2/framework.md`
     shows only the 12 D3 lines; `check-framework.mjs` passes.
-- [ ] 8.2 Correct `evidence/notes-inventory.md`: "already stated" cells that
+- [x] 8.2 Correct `evidence/notes-inventory.md`: "already stated" cells that
   cite route `Effects` name the route's `Information` (or "none"); proposed
   route `Effects` destinations become a route `Command` and that command's
   Effects, or the route's `Information`; "task 2.8" becomes 2.6.
   - **Proof:** no cell names route `Effects`; the 28 paragraphs stay
     accounted for (AE13).
-- [ ] 8.3 State the tracing scope in `workspace/bin/check-mapping.mjs`'s
+- [x] 8.3 State the tracing scope in `workspace/bin/check-mapping.mjs`'s
   source line (the action count; catalogue and preamble items resolved,
   not traced), and qualify the matching sentences in `workspace/README.md`
   and `history/adopted-drafts/README.md` to D7. Record the limitation and
@@ -307,19 +307,19 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   §5.3.
   - **Proof:** the six runs keep their problem and warning counts; each
     sentence matches the code.
-- [ ] 8.4 Strengthen the render check "no Notes text" to D6: no sentence of
+- [x] 8.4 Strengthen the render check "no Notes text" to D6: no sentence of
   any action's Notes appears on any card, except a sentence that also
   appears outside Notes in `framework.md` or the templates.
   - **Proof:** inserting one Notes sentence of another action into a card
     makes the script fail; restored, it passes.
-- [ ] 8.5 Correct the evidence: §7.1 names the research report template
+- [x] 8.5 Correct the evidence: §7.1 names the research report template
   for `evidence.exploratory-vs-confirmatory`; §7.2 and every D11 claim
   record the withdrawal; `card-comparison.md` classes the `See:` default
   route lines as layout, the guardrail paragraph as card-only (owner
   decision 7), and lists both template-named rules.
   - **Proof:** rerendered `idea-intent-card.md`; no unclassified
     difference (AE9).
-- [ ] 8.6 Rerun group 6.4's full set and `./osgk integration-check run` on
+- [x] 8.6 Rerun group 6.4's full set and `./osgk integration-check run` on
   the final tree. Record in `evidence.md` the observed
   `matchesCheckpoint(<recorded tree>, <delivery commit>, {change})` result,
   run after the final commit.

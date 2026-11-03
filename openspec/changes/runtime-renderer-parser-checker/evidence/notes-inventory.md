@@ -23,7 +23,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | 3 | The owner disposes an overlap with another idea's sequence at the approval stop: a withdrawal drops the idea and records nothing; a split's planning operations are approved there | Stated: step `approve-and-pursue-now` text and `Ask` (line 180, A3) | none |
 | 3 | How a split is stated and carried to the other idea, and routing for every overlap scenario, are roadmap item A6's | Provenance (a design pointer) | none |
 | 3 | At the approval stop the owner may route the idea to an existing target it overlaps, before the intent is written | Stated: route `route elsewhere` (line 211) and the `Options` | none |
-| 3 | The `route elsewhere` route "commits nothing" | Contradicted by invariant 4: that re-route commits the review entry `review-objective` wrote; see "For the follow-up" | route `Effects`; fix the sentence |
+| 3 | The `route elsewhere` route "commits nothing" | Contradicted by invariant 4: that re-route commits the review entry `review-objective` wrote; see "For the follow-up" | a route `Command` and that command's Effects, or the route's `Information`; fix the sentence |
 | 3 | Abandoning an idea before anything is written needs no route | None | step `approve-and-pursue-now`, or the routing rules |
 | 4 | Drafting history, decision rows, the A3 list of what was added | Provenance | none |
 
@@ -32,7 +32,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | P | Sentence | Already stated | Suggested destination |
 | --- | --- | --- | --- |
 | 1 | The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what reopens them | Stated: the Records line and the plan template (`templates/research/plan.md`) | none |
-| 1 | The plan is drafted before any delegation and committed by the terminal route, with the reports and the review entry | Stated in part: steps `plan-questions`, `delegate-research`, and the routes' `Effects` | route `Effects` |
+| 1 | The plan is drafted before any delegation and committed by the terminal route, with the reports and the review entry | Stated in part: steps `plan-questions`, `delegate-research`, and the routes' `Information` (the `research complete` route writes the report entries; none names the plan) | the routes' `Information` |
 | 1 | A corrected line at `review-research` returns to `plan-questions` for the next round, within the round limit; it is not a route | Stated in part: step `review-research` text and the round limit in step text (line 261) | step `review-research` |
 | 1 | The `conduct` and `another round` routes to `research.execute` are carried as the delegate step | Stated: step `delegate-research` (line 255) | none |
 | 1 | The research assessment is the lines of `review-research`, one per question | Stated: `idea-ledger` Definition and the review template | none |
@@ -44,7 +44,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 
 | P | Sentence | Already stated | Suggested destination |
 | --- | --- | --- | --- |
-| 1 | A returning action has no Records: its drafts are committed by `idea.research`'s next route | Stated: the action has no `Records` and `idea.research`'s route `Effects` | none |
+| 1 | A returning action has no Records: its drafts are committed by `idea.research`'s next route | Stated: the action has no `Records`; its `return` route's `Information` drafts the report entries, and the caller's routes name what they write | none |
 | 1 | Drafting provenance | Provenance | none |
 
 ## idea.propose-sequence
@@ -59,14 +59,14 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | 1 | Feedback on the sequence, the research or the objective goes to `review.dispose` (one Stage 2) | Stated in part: `review.dispose` Purpose (line 851) | none |
 | 2 | Drafting provenance; the sequence's conditional record follows schema §11 | Provenance | none |
 | 3 | A2 (2026-11): `review-sequence` gained a clause and Refs | Provenance (the steps carry the result) | none |
-| 4 | On a correction that leaves one item, the single change route also replaces the sequence entry; it commits the sequencing decision entry and the rewritten artifact and no sequence record, since `what-sequence` and `write-sequence` did not run; no step carries a `Mutates` for it | Stated in part: the route's `Information` and schema §5 and invariant 5a | the route's `Effects` |
+| 4 | On a correction that leaves one item, the single change route also replaces the sequence entry; it commits the sequencing decision entry and the rewritten artifact and no sequence record, since `what-sequence` and `write-sequence` did not run; no step carries a `Mutates` for it | Stated in part: the route's `Information` and schema §5 and invariant 5a | the route's `Information` |
 
 ## change.propose
 
 | P | Sentence | Already stated | Suggested destination |
 | --- | --- | --- | --- |
 | 1 | "route elsewhere" at `approve-meaning`: the route passes the intent and research as evidence; the routing layer qualifies the target and writes the absorbed disposition | Stated in part: route `route elsewhere` (line 461), `idea-ledger` Write rules ("became" and "absorbed"); the sentence naming the routing layer is in Notes only | the route's `Information` |
-| 1 | "withdraw": the withdrawn disposition records why and what was learned | Stated in part: `idea-ledger` Write rules (disposition entries) | the route's `Effects` |
+| 1 | "withdraw": the withdrawn disposition records why and what was learned | Stated in part: `idea-ledger` Write rules (disposition entries) | the route's `Information` |
 | 1 | Review comes after the proposal is written and cannot prevent the write; these escapes can | None (rationale) | provenance, or step `approve-meaning` |
 | 1 | "revise" at `approve-meaning` returns to `what-solution`; it is not a route | None | step `approve-meaning` |
 | 1 | A correction from `review.dispose` re-enters with the open items and the procedure runs whole; a fidelity line is a rewrite under the existing approval, which `approve-meaning` does not re-ask when what was approved is unchanged; a meaning line is developed and approved again | Stated in part: preamble `open-items`; step `approve-meaning` text; schema §6b | step `approve-meaning` |
@@ -76,7 +76,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | 1 | A written sequence alone supplies no approval and proves no prerequisite met; the origin entry is attribution | Stated: step `what-sequence`'s text (line 351), rules `owner.authority`, `roadmap.relationship` | none |
 | 1 | The effect envelope's fields are in the design (Information `change`, Write rules); the `Ask` names what the owner must weigh | Stated: `change` Write rules (line 2065) | none |
 | 1 | "several after all" leaves mid-procedure, before anything is written | Stated: route (line 457) | none |
-| 1 | No park: the owner either approves and the proposal and design are written, or nothing is written; no approved meaning is carried outside the change folder; when the owner returns the solution is developed and approved again | None | route `Effects`, or the `change` Write rules |
+| 1 | No park: the owner either approves and the proposal and design are written, or nothing is written; no approved meaning is carried outside the change folder; when the owner returns the solution is developed and approved again | None | the `withdraw` route's `Information`, or the `change` Write rules |
 | 1 | A research line that put the objective in question has already reached `idea.intent` through `review.dispose`, so this action does not raise it | Stated in part: `review.correction-routing` | none |
 | 1 | The owner disposes overlap introduced by the solution at `approve-meaning`; routing to an existing target, writes to another idea's records, and every overlap scenario are the routing layer's | Stated in part: step `approve-meaning` text (A3); `routing.*` rules | none |
 | 2 | Drafting provenance, remediation and decision rows | Provenance | none |
@@ -89,7 +89,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | --- | --- | --- | --- |
 | 1 | Every complete plan and every plan revision takes the `plan written` route and no other: first to the independent review, never to execution | Stated: the route (line 525) and `change.write` Purpose | none |
 | 1 | The writer neither assesses nor disposes anything, including a sequence consequence | Stated in part: Purpose | the Purpose |
-| 1 | The route commits the specs, the tasks, the drafts and the review entry, with the run base and the commit in the header and trailers; no scope packet, claim list or limitations are handed on, since `review.planning` settles coverage and rigor from the records | None | route `Effects` and `Information` |
+| 1 | The route commits the specs, the tasks, the drafts and the review entry, with the run base and the commit in the header and trailers; no scope packet, claim list or limitations are handed on, since `review.planning` settles coverage and rigor from the records | None | the route's `Information`, or a route `Command` and that command's Effects |
 | 1 | The route's command is `plan-readiness`: it validates the plan and records readiness before the plan is committed; a failure keeps the route from being taken and returns the agent to `write-plan` with the exact failure | None on the route (it has no `Command` line); the command's Definition states it (line 2429) | route `Command` (see "For the follow-up": the Kind conflict) |
 | 1 | "the parser has no Command field on routes yet" | Out of date after task 1.3 | remove at the follow-up |
 | 2 | Context is `same`: the plan is written, and every correction made, in the planner's session; a correction classified effectively new reaches the meaning or the objective, never the plan alone | Stated: the `Context` field (`same`) and `change.write`'s command Definition (line 2429, "the action's Context is `same`") | none |
@@ -143,7 +143,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 | P | Sentence | Already stated | Suggested destination |
 | --- | --- | --- | --- |
 | 1 | The target action's command pastes the accepted lines as open items addressed to it; the action runs its whole procedure from the first step | Stated: preamble `open-items` | none |
-| 1 | The route's command stops a live execution and closes its worker sessions when the correction reaches the plan or earlier (M5) | None | route `Command` and `Effects` |
+| 1 | The route's command stops a live execution and closes its worker sessions when the correction reaches the plan or earlier (M5) | None | a route `Command` and that command's Effects |
 | 1 | This action routes directly and `feedback.routing` serves owner messages only | None | rule `routing.owner-messages` |
 | 1 | This action carries no Review of its own: its output is dispositions, not protected content | None | Purpose |
 | 2 | The round limit: two correction rounds run unattended; on the third this action stops for the owner, who continues another round or decides the open findings | Stated in part: Purpose (line 851), step text (lines 865, 868) | none |
@@ -157,7 +157,7 @@ Key: **Stated** means a step, route, rule or catalogue line (outside Notes) stat
 
 ## The `plan-readiness` conflict
 
-The `change.write` command's Definition (line 2429: "the plan-written route names `plan-readiness` as its route command") and the Notes (line 537: "The route's command is `plan-readiness`") name it as the route command of `plan written`. The Commands catalogue gives `plan-readiness` `Kind: helper` (line 2590). Invariant 17 (task 2.8) rejects a route command that is not a `Kind: route` command. So adding `Command: plan-readiness` to the `plan written` route would fail the check. The strategy reconciliation must either change the Kind or keep it a helper that a step runs. This change adds no `Command` line to any route, so no check fails today.
+The `change.write` command's Definition (line 2429: "the plan-written route names `plan-readiness` as its route command") and the Notes (line 537: "The route's command is `plan-readiness`") name it as the route command of `plan written`. The Commands catalogue gives `plan-readiness` `Kind: helper` (line 2590). Invariant 17 (task 2.6) rejects a route command that is not a `Kind: route` command. So adding `Command: plan-readiness` to the `plan written` route would fail the check. The strategy reconciliation must either change the Kind or keep it a helper that a step runs. This change adds no `Command` line to any route, so no check fails today.
 
 ## `idea.intent`'s "the route commits nothing" for `route elsewhere`
 

@@ -45,7 +45,10 @@ node bin/check-ledger.mjs <workflow> <card-id>
 `check-mapping.mjs` checks a workflow's ledger against `framework.md`. When
 `drafts/<workflow>.md` is absent, it resolves the adopted items' current text
 in `framework.md`, taking the ids from `history/adopted-drafts/<workflow>.md`,
-and runs its strict, tracing and citation checks against that text. It warns
+and runs its strict, tracing and citation checks against the adopted actions'
+purpose, steps, routes and records. Catalogue items and preamble topics are
+resolved, not traced, and `frame` adopts no action, so it has nothing to trace.
+It warns
 when a ledger row's `preamble:<topic>` names no topic in `framework.md`. Its
 second output line says which source it used.
 
