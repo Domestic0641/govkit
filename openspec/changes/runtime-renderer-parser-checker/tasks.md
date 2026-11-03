@@ -1,0 +1,242 @@
+# Tasks
+
+Paths are relative to the repository root unless stated otherwise. `W` is
+`roadmaps/action-framework-conversion/workspace`. Design decisions are cited
+as D1 to D10; evidence claims as AE1 to AE13 (proposal, Evidence and
+Acceptance Plan). Record each task's result in `evidence.md`.
+
+## 1. The reader reads every decided form and writes it back whole
+
+- [ ] 1.1 Create `openspec-kit2/bin/check-framework.mjs` with the
+  round-trip check and the CR LF check (D2, D6).
+  - **Round trip:** per `#` and `##` heading unit, the word multisets of
+    `framework.md` and `serialize(parse(framework.md))` are equal, and
+    reparsing is deep-equal.
+  - **Output:** one line per check; exit 1 on failure.
+  - **Proof:** run it at base. It must fail, naming exactly the 6 units
+    listed in design Context.
+- [ ] 1.2 In `openspec-kit2/bin/lib/framework.mjs`, parse and serialize the
+  Records `· when: <text>` part as `record.when` (D1). Then make the three
+  `framework.md` Records edits of D3 items 1 and 3, keeping each
+  condition's words.
+  - **The edits:** the 9 lines 203, 269, 366, 367, 440, 441, 521, 873 and
+    874, and `change.complete`'s completion line.
+  - **Proof:**
+    - the round-trip check passes with 0 units differing (AE1);
+    - the before/after table for these 10 lines is written (AE10).
+- [ ] 1.3 Parse and serialize a route's ``- Command: `<name>` `` as
+  `route.command`, placed after `Decided by` and before `Information` (D1).
+  - **Proof:** a scratch text with one route carrying `Command` round-trips
+    with the field in place. The check script asserts this.
+- [ ] 1.4 Make `parseContingent` read the two-record form, returning
+  `ids: [a, b]` with `id` the first. Then change `idea.intent`'s Context in
+  `framework.md` to ``by `idea-ledger` or `change-ledger` ›
+  review.coverage → effectively new: fresh | new: same | bounded: same |
+  unbounded: same`` (D1, D3 item 2).
+  - **Not changed:** `change.propose`'s Context, and any Notes.
+  - **Proof:**
+    - the round trip passes;
+    - `parseContingent` on both forms returns the expected ids, asserted in
+      the script;
+    - the line is added to the AE10 table.
+- [ ] 1.5 Split `Properties:` on commas outside brackets into
+  `{name, values, note}` (D1). Keep `entry.properties` as the list of names,
+  add `entry.propValues`, and keep the written text for serialize.
+  - **Proof:** the research report entry yields `kind` with values
+    `answered`, `supplied` and `outcome` with three values and the note
+    `answered reports only`, asserted in the script. The round trip passes.
+- [ ] 1.6 Parse the preamble topics into `doc.topics`, each with `id`,
+  `title` and the fields Status, Summary, Statement and Kit source. Keep
+  `doc.preamble` whole for serialize (D1).
+  - **Proof:** the script asserts the seven topic ids: `blocked-route`,
+    `context-rules`, `record-header`, `findings-route`, `how-to-work`,
+    `how-to-read-a-step` and `open-items`. Each has a non-empty Summary and
+    Statement.
+- [ ] 1.7 Normalize CR LF to LF at the start of `parse` (D1, packet rule B).
+  - **Proof:** the CR LF check passes (AE2).
+- [ ] 1.8 Update the format reference comment at the head of
+  `framework.mjs`:
+  - document the `when:` part, the route `Command`, the two-record
+    contingency and the property value syntax;
+  - correct the `WRITE_MODES` `tick` comment as D1 states (HANDOFF item 22).
+
+  Reader: maintainers of the parser. Source: schema §5, §6, §6a and D1.
+  - **Proof:** each form named in the comment is one the parser reads, and
+    the parser reads no undocumented form. Checked by review against the
+    code.
+- [ ] 1.9 Run `node openspec-kit2/bin/check-server.mjs`.
+  - **Proof:** it reports 13 actions and `0 problems` (AE7).
+
+## 2. The checker enforces every invariant checkable at edit time
+
+- [ ] 2.1 Add the invariant 4 check (D4): on each terminal route, a record
+  whose producing steps can all be skipped carries `when:`.
+  - **Proof:** `check(parse(framework.md))` reports 0 problems with 1.2's
+    edits in place. Removing the `when` of `idea.intent`'s research report
+    record reports invariant 4.
+- [ ] 2.2 Add the invariant 8 check: a step with `Blocked if` needs a
+  `blocked` route or the preamble `blocked-route` topic.
+  - **Proof:** a mutation that removes the topic from `doc.topics` and adds a
+    `Blocked if` step is reported.
+- [ ] 2.3 Add the invariant 10 check, for actions with a Commands entry of
+  `Kind: action` (D4).
+  - **Proof:** in a copy, removing `project.context` from the `change.write`
+    command's Definition and Effects is reported. The action cites
+    `project.context` and `plan.progress`, both `always`, and the command
+    names both. `framework.md` stays at 0.
+- [ ] 2.4 Extend the invariant 12 check (D4):
+  - a contingency over a property with declared values maps each value
+    exactly once and no other;
+  - a two-record contingency names records that both declare the entry and
+    the property.
+  - **Proof:** two mutations are reported: an unknown second record, and a
+    mapping missing a declared value on a property given values in a copy.
+- [ ] 2.5 Extend the invariant 16 check: an action with `Isolation` is a
+  caller of `review.worker`.
+  - **Proof:** an Isolation added to an action with no review step is
+    reported.
+- [ ] 2.6 Add the invariant 17 check: a route's `command` names a Commands
+  entry of `Kind: route`, and a route carries no Effects.
+  - **Proof:** a route given `command: plan-readiness`, which is a helper,
+    is reported. A route given `command: integrate`, which is a route
+    command, is not.
+- [ ] 2.7 In `check-framework.mjs`, add `check()` at 0 problems (AE3) and
+  the failing-example table: one mutation each for invariants 1, 2, 3, 4,
+  5, 5a, 6, 7, 8, 9, 10, 12, 13, 14 (fixed part), 16 and 17, applied to deep
+  copies.
+  - **Proof:** the script passes, and fails when any one check in `check()`
+    is disabled. Show this by disabling one, then restore it (AE4).
+- [ ] 2.8 Run `check-server.mjs`.
+  - **Proof:** `0 problems` (AE7).
+
+## 3. The renderer produces the accepted card
+
+- [ ] 3.1 Create `openspec-kit2/bin/lib/render.mjs` with
+  `renderCard(doc, actionId, templatesDir)` (D5):
+  - the sections in D5's layout table, in order, from their stated sources;
+  - templates read from `openspec-kit2/templates/<record>/<entry>.md`,
+    without comment lines, in closed fences;
+  - slots marked `<!-- slot: run block -->` and
+    `<!-- slot: fact <id> -->`;
+  - nothing from Profile, Context, Notes or Kit source;
+  - each cited rule and each always-on topic or rule given once in "Rules in
+    full";
+  - no "How to read a step".
+  - **Proof:** `renderCard` returns a card for `idea.intent` without error.
+- [ ] 3.2 Create `openspec-kit2/bin/render.mjs <action> [--json]
+  [--framework <path>]`. It prints the card, or, with `--json`, the
+  `{action, records, routes, facts, rules}` data from `parse()` (D5, H7).
+  - **Proof:** `node openspec-kit2/bin/render.mjs idea.intent --json` parses
+    as JSON, and its `action.id` is `idea.intent` (AE6).
+- [ ] 3.3 Add the render checks of D6 item 5 to `check-framework.mjs`, run
+  over all 13 actions:
+  - no `<!--` outside slots;
+  - balanced fences;
+  - no `Profile:`, `Context:` or `Kit source`, and no text from any
+    action's Notes;
+  - each cited rule's heading exactly once;
+  - the run block and fact slots present.
+  - **Proof:** the script passes (AE5).
+- [ ] 3.4 Render `idea.intent` to
+  `openspec/changes/runtime-renderer-parser-checker/evidence/idea-intent-card.md`.
+  Write `evidence/card-comparison.md` against B1b's accepted card: archive
+  `2026-10-29-runtime-card-efficiency`, `cards/baseline-v2.md` with the H1,
+  H5 and H6 edits as `cards/h1.md`, `h5.md` and `h6.md` show them.
+  - **Classes:** each difference is one of the five in AE9.
+  - **Confirm:** the H1 decision boundary, the proportional row 3 rule and
+    the row 15 fix (after task 4.3) each render, with their `framework.md`
+    or template line.
+  - **Proof:** no unclassified difference remains (AE9).
+- [ ] 3.5 Update `openspec-kit2/README.md`. Reader: someone opening the
+  folder. Source: D5 and D6.
+  - add `bin/render.mjs` and `bin/check-framework.mjs` to "What is here";
+  - add a short "Render a card" section with
+    `node bin/render.mjs <action>`, `--json` and
+    `node bin/check-framework.mjs`.
+  - **Proof:** each command as written runs from `openspec-kit2/`.
+
+## 4. The templates carry their declared lines
+
+- [ ] 4.1 In `openspec-kit2/templates/change-ledger/origin.md`, under
+  `## Roadmap item`, add the planning-only exception line (D8). Word it from
+  the origin entry's Definition, `framework.md` line 2214, and rule
+  `roadmap.relationship`.
+  - **Proof:** the AE11 entry quotes the source sentence beside the line.
+    The comment line is unchanged.
+- [ ] 4.2 In `templates/research/plan.md`, under `## Questions`, add the
+  experiment gate record line. Word it from rule `evidence.experiments` and
+  the research plan entry's write rules in `framework.md`.
+  - **Proof:** the AE11 entry quotes the source sentences. If they state no
+    gate record for the plan, the line is not added and the evidence says
+    so.
+- [ ] 4.3 In `templates/research/report.md`:
+  - in `## Answers`, add the source date or version for external sources
+    (rule `evidence.validate-relative-to-claim`) and the exploratory or
+    confirmatory label (rule `evidence.exploratory-vs-confirmatory`);
+  - apply B1's row 15 fix to the `outcome` header line, as B1b's cards carry
+    it.
+  - **Proof:** each AE11 entry cites its source. The rendered `idea.intent`
+    card shows the fixed `outcome` line. `check-framework.mjs` passes.
+
+## 5. The mapping checker traces the adopted text again
+
+- [ ] 5.1 In `W/bin/check-mapping.mjs`, when `drafts/<workflow>.md` is
+  absent, read the action and catalogue ids from
+  `history/adopted-drafts/<workflow>.md` and build `drafts` as
+  `framework.md` restricted to those ids (D7).
+  - **Proof:** from `W`, `node bin/check-mapping.mjs planning|frame|change`
+    with and without `--strict` gives problems planning 0/0, frame 0/1 and
+    change 0/23. The strict, tracing and cross-ledger checks run, as the
+    output states. A scratch copy of `framework.md` with one added
+    unrecorded step in a planning action reports it (AE8). The scratch copy
+    is deleted.
+- [ ] 5.2 Add the warning for a `preamble:<topic>` destination that names no
+  topic in `doc.topics`.
+  - **Proof:** the 4 `preamble:batching` rows (planning 3, change 1) are
+    warned. The warning counts rise by exactly those rows and no problem
+    count rises, recorded before and after (AE8).
+- [ ] 5.3 Update `W/history/adopted-drafts/README.md`'s second paragraph and
+  `W/README.md`'s `check-mapping` lines. They should say that the checker
+  resolves the adopted items' current text in `framework.md` and that its
+  strict, tracing and citation checks run. Reader: whoever runs the mapping
+  checker. Source: 5.1.
+  - **Proof:** each sentence matches 5.1's behaviour.
+
+## 6. The handed-over items and the Notes inventory are recorded
+
+- [ ] 6.1 Check planning T7 and change T2 against `check-mapping.mjs`, then
+  fix each, or close it with the reason (D9).
+  - **Proof:** AE12 records the result for every item 25 note in D9's table,
+    with the code line or reason.
+- [ ] 6.2 Write the HANDOFF results in `evidence.md`: items 22, 23, 24, 25
+  and 43 (b), (c) and (e). Include:
+  - that `change-ledger/evidence.md` stays with A1b;
+  - that no tasks template is added (owner decision 1);
+  - that `change.propose`'s Context is unchanged (item 43 (c)).
+  - **Proof:** each item has one line naming its task or reason (AE12).
+- [ ] 6.3 Write `evidence/notes-inventory.md` (owner decision 4). For every
+  Notes paragraph of the 11 actions that have Notes, record each sentence
+  that states behaviour, with:
+  - its action;
+  - the step, route, rule or catalogue line that already states it, or
+    "none";
+  - a suggested destination: a step, rule, catalogue entry or route
+    `Command`.
+
+  Mark the rest as provenance. Include `idea.intent` Notes paragraph 2,
+  which is out of date after task 1.4.
+  - **Proof:** every paragraph is accounted for (AE13).
+- [ ] 6.4 Run the full set once more: `check-framework.mjs`,
+  `check-server.mjs` and the six `check-mapping.mjs` runs. Check that
+  `git status` shows changes only in the proposal's Impact paths and this
+  change folder, and that `git diff` on `.openspec-kit/`, `.agents/`,
+  `schema/action-schema.md` and `runtime.md` is empty.
+  - **Proof:** all pass. The results are in `evidence.md`.
+
+## Workflow follow-up
+
+- Human Acceptance 1 (the owner's read of the card) and completion approval
+  happen in Change Review and Change Complete, outside this ledger.
+- After completion, the strategy reconciliation uses the AE12 and AE13
+  records. They cover the HANDOFF items, the separate change that moves the
+  rules in Notes before C3, and the `preamble:batching` rows.
