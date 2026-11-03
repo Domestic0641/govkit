@@ -263,6 +263,9 @@ Item letters follow the draft. R is new.
   writes only the body; a duplicate `kind` key is a hazard. Also settle the
   derived status of ideas, sequences and changes, and whether a helper
   pre-fills an entry with its template's headings.
+- **Input from C1:** decide whether the record writer pre-fills an entry's
+  front-matter header and its template's headings, so the agent writes only
+  the bodies. C1's review recommends yes.
 - **Boundaries:** Records only; no action commands.
 - **Primary real-use proof:**
   - Every template's entries can be written and read back mechanically.
@@ -277,6 +280,8 @@ Item letters follow the draft. R is new.
   - reads the records;
   - pastes the rendered card with its open-items block (header line, lines,
     diffs against the base commit, downstream list);
+  - fills the fact slots in the pasted card, as it does the open-items
+    block;
   - makes one commit per route transition, carrying that route's writes and
     trailers;
   - hands off to the next action as the route says: it continues in the same
@@ -298,7 +303,10 @@ Item letters follow the draft. R is new.
   `idea.intent` to `change.propose` with no manual handoff step. Each
   transition makes one commit and writes correct records. A second real
   idea starts from a vague request, and `idea.intent` stops as often as
-  clarifying its objective needs (B1b's H1 limitation).
+  clarifying its objective needs (B1b's H1 limitation). The first live run
+  also tests whether an agent understands step types, review steps,
+  properties and routes without the step legend that H5 removed (C1's
+  review). If it does not, the legend or an equivalent is restored.
 
 ### C4. `change.write` and `review.planning` with the execution approval
 
