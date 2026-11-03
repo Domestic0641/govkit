@@ -14,3 +14,9 @@ resolution of steps and routes, step and route tracing to ledger rows, and
 the cross-ledger citation warnings) then do not run. The last run with
 these files in `drafts/` is the traceability proof of the adopted text; it
 is in the change's evidence.
+
+After adoption, the same change corrected three passages in the adopted
+text (its Change Review round 1): the rule `owner.continue-or-stop`, the
+origin-entry line of `change.propose`'s `meaning written` route, and the
+schema's §4 paragraph on where a step may stop. These files keep the
+wording as it was adopted.

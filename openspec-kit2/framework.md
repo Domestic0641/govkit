@@ -450,7 +450,7 @@ planner
     - `approve-meaning` → approve and start now
     - `write-meaning`
   - Information:
-    - writes `change-ledger`: origin entry: the idea and, for a sequence item, the item at the sequence commit it was read at, with the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded
+    - writes `change-ledger`: origin entry: the idea and, for a sequence item, the item at the sequence commit it was read at, with the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded; and any planning-only exception, or none
     - writes `idea-ledger`: disposition entry (outcome became: the new change and the commit that created it; the records stay on the `ideas` branch and the change links back)
     - passes `idea`: intent
     - passes `research`: report
@@ -1892,14 +1892,14 @@ Encourage: authorized work runs to completion or to a boundary that needs more a
 
 **An owner stop applies at once.** Apply an explicit owner stop, interruption, restriction or withdrawn permission at once, and apply changed owner intent and missing evidence at once; a stop is honoured in the current session without a record.
 
-**Why control returns.** Otherwise stop only when a required decision or permission is missing (a stop), when an unmet prerequisite or genuine blocker cannot be resolved within existing authority (the blocked route), or when proportionate recovery requires escalation; explain the concrete boundary and what is needed to proceed. Control returns for three reasons: complete (the whole authorized action is finished); approval required (one named owner permission or material decision is the remaining condition, or the owner stopped the work and progress needs renewed direction); blocked (the default blocked route).
+**Why control returns.** Otherwise stop for the owner only at a step whose `Stop` permits it, when a decision or permission is missing there (a stop); a need at any other step becomes an open line that the findings route carries (schema §4). Return control when an unmet prerequisite or genuine blocker cannot be resolved within existing authority (the blocked route), or when proportionate recovery requires escalation; explain the concrete boundary and what is needed to proceed. Control returns for three reasons: complete (the whole authorized action is finished); approval required (at such a stop, one named owner permission or material decision is the remaining condition, or the owner stopped the work and progress needs renewed direction); blocked (the default blocked route).
 
 **Permission to act is not permission to continue.** Permission to act is recorded separately from permission to continue immediately in the same session; a plan that has passed review stops before execution when continuation was not explicitly authorized, even if execution permission remains available for a later invocation.
 
 **A fresh session is a transition.** A move to a fresh session through the route command is a governed transition, not a control return. Where the launch setting asks a question, that question is part of the transition and not a stop of the work, and a declined or unavailable launch returns the manual handoff. Every receiving action keeps its own gates and expands no authority.
 
 **Kit source:**
-`conversion/planning/distillation.md` G67 (R839); the first sentence is the owner's wording, kept, with the frame's additions folded in; the permission-to-continue paragraph is applied at the execution approval (now `review.planning`'s `execute-now-or-hold`, a held workflow). `conversion/frame/distillation.md` G16 (R10a, R100, R102, R103a, R106–R108, R355b, R364b, R391b, R1200, R1877a, R1931, R1947, R2279); the kit's footer categories cut (M4). Merged 2026-10-26 (rules merge).
+`conversion/planning/distillation.md` G67 (R839); the first sentence is the owner's wording, kept, with the frame's additions folded in; the permission-to-continue paragraph is applied at the execution approval (now `review.planning`'s `execute-now-or-hold`, a held workflow). `conversion/frame/distillation.md` G16 (R10a, R100, R102, R103a, R106–R108, R355b, R364b, R391b, R1200, R1877a, R1931, R1947, R2279); the kit's footer categories cut (M4). Merged 2026-10-26 (rules merge). "Why control returns" reconciled with schema §4, where a step may stop (A4a, 2026-11).
 
 ## owner.clear-communication · Clear communication
 

@@ -77,10 +77,19 @@ want(HO, "- **Rules:** `framework.md`'s Rules, adopted from `drafts/rules.md` (n
 want(HO, 'Adopted into `framework.md` by A4a (2026-11). The files named below are now in `history/adopted-drafts/`, each with its mapping file:')
 want(HO, 'Numbered for reference; 43 items.'); want(HO, first('### 11.2a'))
 want(ST, '## Adoption into framework.md (2026-11, roadmap item A4a)')
+# Change Review round 1 corrections (SR §12): NEW once, replaced OLD 0; the frozen copies keep the adopted wording.
+for n in (1, 3, 5): want(FW, first('### 12.1', n), label='SR §12.1')
+for s in ['Otherwise stop only when a required decision or permission is missing (a stop)', 'approval required (one named owner permission']:
+    want(FW, s, 0, 'SR §12.1 OLD'); want(H + 'rules.md', s, 1, 'SR §12.1 frozen')
+want(SC, first('### 12.2'), label='SR §12.2'); want(SC, 'governed path; it is not a stop', label='SR §12.2')
+want(SC, 'stops there, asks, and continues with the answer. A step whose own', label='SR §12.2')
+want(FW, first('### 12.3', 1), label='SR §12.3'); want(FW, first('### 12.3', 0) + '\n', 0, 'SR §12.3 OLD')
+want(H + 'planning.md', first('### 12.3', 0) + '\n', 1, 'SR §12.3 frozen')
+want(H + 'README.md', first('### 12.4'), label='SR §12.4')
 fails = 0
 for p, s, n, label in rows:
     c = text(p).count(s); ok = c == n; fails += not ok
-    print(f"{'ok ' if ok else 'BAD'} {c}/{n} {p} :: {(label + ' ') if label else ''}{s.strip()[:70]}")
+    print(f"{'ok ' if ok else 'BAD'} {c}/{n} {p} :: {(label + ' ') if label else ''}{s.strip()[:70].rstrip()}")
 # HANDOFF §c marks: each once on its own item's line.
 marks = {'14': 'Shared-rule part done 2026-11 (A4a)', '23': 'Schema wording done 2026-11 (A4a); the parser stays with C1.',
          '24': 'Schema wording and invariant done 2026-11 (A4a)', '26': '*Done 2026-11 (A4a).*', '27': '*Done 2026-11 (A4a).*',

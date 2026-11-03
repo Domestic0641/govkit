@@ -188,16 +188,19 @@ the open findings themselves (owner, 2026-10-27, remediation R1+R5).
 **Where a step may stop.** An action stops for the owner only at a step
 whose `Stop` permits it, and asks what its `Ask` states: an approval,
 feedback, a clarification or any other reason the step names. The action
-stops there, asks, and continues with the answer. At any other step the
-action does not stop to ask. An owner decision, permission or direction
-needed there is outside the action's current scope. The action records the
-need as an `open` line in its review entry (§3a: what is needed, why, and
-the surface it affects); the line opens the entry even on a path where no
-review step has run. Like any open line, it stops the procedure at that
-step, and the default `findings` route leaves there for `review.dispose`
-(§3a, §6), which disposes of it and reroutes it, upstream when it bears on
-protected meaning. A worker keeps no review entry: it returns the need with
-its result, and its caller records the line in its own entry. A genuine
+stops there, asks, and continues with the answer. A step whose own
+instruction develops content with the owner in conversation asks within
+that work, and that is not a stop; the rest of this paragraph governs a
+need outside that work. At any other step the action does not stop to ask.
+An owner decision, permission or direction needed there is outside the
+action's current scope. The action records the need as an `open` line in
+its review entry (§3a: what is needed, why, and the surface it affects);
+the line opens the entry even on a path where no review step has run. Like
+any open line, it stops the procedure at that step, and the default
+`findings` route leaves there for `review.dispose` (§3a, §6), which
+disposes of it and reroutes it, upstream when it bears on protected
+meaning. A worker keeps no review entry: it returns the need with its
+result, and its caller records the line in its own entry. A genuine
 blocker, which no owner answer alone resolves, takes the `blocked` route
 instead (§6).
 
@@ -210,9 +213,8 @@ and the effect envelope. That action runs from its first step with the line
 as an open item (§6b), and its approval stop asks the owner even when what
 was approved is otherwise unchanged: an owner question routed to the stop
 is the one exception to the rule that an unchanged approval is not re-asked
-(§6b). A
-need that no stop can ask is a gap in the action set, corrected through the
-governed path; it is not a stop in disposition.
+(§6b). A need that no stop can ask is a gap in the action set, corrected
+through the governed path; it is not a stop in disposition.
 
 ## 5. Records
 

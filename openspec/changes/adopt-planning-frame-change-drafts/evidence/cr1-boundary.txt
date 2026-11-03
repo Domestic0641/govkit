@@ -1,0 +1,75 @@
+$ git diff --cached --name-only f5900359a5a0efad07d8187614f684e71910d296
+openspec-kit2/README.md
+openspec-kit2/docs/infrastructure-requirements.md
+openspec-kit2/framework.md
+openspec-kit2/schema/action-schema.md
+openspec/changes/adopt-planning-frame-change-drafts/.openspec.yaml
+openspec/changes/adopt-planning-frame-change-drafts/design.md
+openspec/changes/adopt-planning-frame-change-drafts/drafts/settled-realization.md
+openspec/changes/adopt-planning-frame-change-drafts/evidence.md
+openspec/changes/adopt-planning-frame-change-drafts/evidence/adoption-map.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/ae2.mjs
+openspec/changes/adopt-planning-frame-change-drafts/evidence/ae4.py
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-boundary.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-change-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-change.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-check-server.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-frame-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-frame.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-framework-check.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-landing.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-planning-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/after-planning.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/assembly-check.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/assembly.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-change-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-change.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-check-server.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-frame-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-frame.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-planning-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/before-planning.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-adoption-map.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-change-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-change.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-check-server.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-frame-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-frame.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-framework-check.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-planning-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/cr1-planning.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-change-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-change.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-frame-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-frame.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-planning-strict.txt
+openspec/changes/adopt-planning-frame-change-drafts/evidence/drafts-planning.txt
+openspec/changes/adopt-planning-frame-change-drafts/findings.md
+openspec/changes/adopt-planning-frame-change-drafts/model-roles.yaml
+openspec/changes/adopt-planning-frame-change-drafts/plan-review.md
+openspec/changes/adopt-planning-frame-change-drafts/proposal.md
+openspec/changes/adopt-planning-frame-change-drafts/tasks.md
+openspec/changes/adopt-planning-frame-change-drafts/tools/assemble.mjs
+openspec/changes/adopt-planning-frame-change-drafts/wording-sitting.md
+roadmaps/action-framework-conversion/workspace/HANDOFF.md
+roadmaps/action-framework-conversion/workspace/README.md
+roadmaps/action-framework-conversion/workspace/STATUS.md
+roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md
+roadmaps/action-framework-conversion/workspace/conversion/planning/distillation.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/README.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.mapping.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.mapping.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.mapping.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.mapping.md
+roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md
+
+$ openspec validate adopt-planning-frame-change-drafts --strict
+Change 'adopt-planning-frame-change-drafts' is valid
+ℹ [INFO] file: skip_specs is set in .openspec.yaml: change declares no spec-level behavior changes, zero deltas accepted
+exit 0
+
+$ git diff --cached --check f5900359a5a0efad07d8187614f684e71910d296   (all staged paths, captured outputs included)
+exit 0

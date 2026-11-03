@@ -379,3 +379,144 @@ ok 503 - root creation front door returns clear/collision/incomplete without cre
 # duration_ms 196832.07133
 pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (openspec/changes/adopt-planning-frame-change-drafts/model-roles.yaml changes kit behaviour)
 ```
+
+## Change Review round 1 corrections
+
+Change Review round 1 found CR1 to CR3 and a cosmetic line break
+(`findings.md`), and the practice archive found CR4 (`plan-review.md`).
+Change Update put them in SR §12 and tasks 8.1 to 8.4. This section records
+the corrective execution from plan checkpoint `102e090b`. The delivery's
+results above stay valid except where this section replaces them (design
+D5a).
+
+### 8.1 SR §12.1 to §12.4
+
+- **Method:** a scratch script took each OLD and NEW string from SR §12's
+  fenced blocks, after removing the list indentation, and asserted that each
+  OLD anchor occurred once before replacing it. §12.1's Kit source APPEND
+  follows SR's convention (same line, one space). §12.2 replaced the span
+  from `**Where a step may stop.**` through `governed path; it is not a stop
+  in disposition.` with the SR block. §12.4 appended the paragraph to the
+  history README after one blank line.
+- **Result:** each NEW string occurs once in its target. The replaced OLD
+  strings (`Otherwise stop only when a required decision or permission is
+  missing (a stop)`, `approval required (one named owner permission`) return
+  0. `grep -c "governed path; it is not a stop"` and `grep -c "stops there,
+  asks, and continues with the answer. A step whose own"` on
+  `K/schema/action-schema.md` each return 1. A word-level diff of schema §4
+  shows only the new sentence pair, and the dangling "A" line break is gone.
+
+### 8.2 Checks on the corrected text
+
+- **Commands:** from K, `parse()` and `check()` on `framework.md` (as in
+  4.3) and `node bin/check-server.mjs`; from W, `node bin/check-mapping.mjs
+  <ledger>` and `--strict` for planning, frame and change.
+- **Result:** `check()` reports 13 actions and 0 problems, identical to
+  `E/after-framework-check.txt`. `check-server` reports 0 problems and its
+  output is identical to `E/after-check-server.txt`. All six mapping outputs
+  are byte-identical to `E/after-*`, so the counts are unchanged (strict:
+  frame 1 problem, change 23 problems, as in D6).
+- **Outputs:** `evidence/cr1-framework-check.txt`,
+  `evidence/cr1-check-server.txt`, `evidence/cr1-<ledger>[-strict].txt`.
+
+### 8.3 Automated Evidence 2, 4 and 5 rerun
+
+- **Automated Evidence 2:** a scratch folder outside the worktree held the
+  four frozen drafts from `W/history/adopted-drafts/`, byte-identical to the
+  delivery's pre-assembly scratch, with SR §12.1 applied to `rules.md` and
+  §12.3 to `planning.md` (where `change.propose` is drafted), and
+  `framework.before.md` from base `f5900359`. `node evidence/ae2.mjs
+  <scratch> openspec-kit2/framework.md` reports 82 draft items, 82 found
+  once and 0 not. The ten status changes are the same as at delivery. An
+  item-by-item comparison of the frozen and corrected drafts finds exactly
+  two changed items, `change.propose` and `owner.continue-or-stop`, as the
+  proposal expects. Output: `evidence/cr1-adoption-map.txt`.
+- **CR4, `ae4.py`:** line 83 now ends the printed snippet with
+  `s.strip()[:70].rstrip()`, so a 70-character cut no longer leaves a
+  trailing space.
+- **Automated Evidence 4:** `ae4.py` gains the SR §12 rows: each §12 NEW
+  string once in its target; the replaced §12.1 and §12.3 OLD strings 0 in
+  `framework.md`; the same OLD strings still once in the frozen `rules.md`
+  and `planning.md` (design D5a); and the §12.4 paragraph once in the
+  history README. `python3 -I evidence/ae4.py` reports 126 checks, 0 failed,
+  and no output line ends in whitespace. Output: `evidence/after-landing.txt`,
+  replacing the delivery's run.
+- **Automated Evidence 5:** the boundary since base `f5900359` lists the
+  same paths as at delivery, and the round adds none. `openspec validate
+  adopt-planning-frame-change-drafts --strict` passes. `git diff --cached
+  --check <base>` over every staged path, the captured `evidence/*.txt`
+  included, exits 0. No `evidence/cr1-*.txt` line ends in whitespace.
+  Output: `evidence/cr1-boundary.txt`.
+
+### 8.4 Record, checkpoint and practice archive
+
+- **Human Acceptance 1 and 2:** still pending. Human Acceptance 1 now also
+  covers the SR §12.2 reading under item 2.
+- **Pre-integration check:** run on the staged correction; the result
+  follows.
+
+#### Pre-integration check (Change Review round 1 corrections)
+
+Run on the staged correction before this record was added (`./osgk integration-check run`). It ran the full suite, as at delivery.
+
+```text
+pre-integration check: pass
+tree: c099819643bb2ecb07406972d2b03a1a89287577
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 181756ms
+output tail:
+ok 499 - truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+  ---
+  duration_ms: 4.672946
+  type: 'test'
+  ...
+# Subtest: a changed branch or PR membership/head invalidates retained creation evidence
+ok 500 - a changed branch or PR membership/head invalidates retained creation evidence
+  ---
+  duration_ms: 2.076771
+  type: 'test'
+  ...
+# Subtest: normal gh authentication is used only for bounded GET calls and safe errors
+ok 501 - normal gh authentication is used only for bounded GET calls and safe errors
+  ---
+  duration_ms: 1.874011
+  type: 'test'
+  ...
+# Subtest: cached equal-head classification still obeys time and retained-evidence bounds
+ok 502 - cached equal-head classification still obeys time and retained-evidence bounds
+  ---
+  duration_ms: 125.59349
+  type: 'test'
+  ...
+# Subtest: root creation front door returns clear/collision/incomplete without credential or Git effects
+ok 503 - root creation front door returns clear/collision/incomplete without credential or Git effects
+  ---
+  duration_ms: 1043.628575
+  type: 'test'
+  ...
+1..503
+# tests 527
+# suites 0
+# pass 525
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 181454.240665
+pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (openspec/changes/adopt-planning-frame-change-drafts/model-roles.yaml changes kit behaviour)
+```
+
+#### Practice archive (CR4)
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change adopt-planning-frame-change-drafts --target-ref main --json`, on
+  checkpoint `b0f739de`, without `--preserved-evidence`.
+- **Result:** `passed`; `paths` empty; whitespace source `b0f739de`,
+  target `f5900359`, `synchronized-specs` and `prospective-integration`
+  checks both exit 0, with no findings. The CR4 finding on
+  `evidence/after-landing.txt` is gone.
+- **Checkpoint:** this record was then amended into that `execute:`
+  commit. The amended commit differs from `b0f739de` only in this
+  `evidence.md` record.
