@@ -5,6 +5,24 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C1 reconciliation (2026-11-03)
+
+- **Source:** Change Complete for
+  [runtime-renderer-parser-checker](../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/)
+  (published at `8c84121b`) continued its material consequences here. The
+  input was Human Acceptance 1 in its `findings.md`: S1, S2 and S3.
+- **Owner confirmation:** "yes" (2026-11-03) of the C2 and C3 edits below,
+  with authoring, review, publication and cleanup. The simpler alternative,
+  recording S1–S3 only in the C1 archive, was shown and not chosen.
+- **Base:** `main` at `8c84121b`.
+- **Changes:** C2 gets an input on pre-filling headers and headings (S1). C3's
+  outcome fills the fact slots (S3), and its proof tests the missing step
+  legend (S2). C1's Done status came with the change. No item, order,
+  dependency or boundary changes. T1–T5 belong to the Notes-move change, which
+  is not a roadmap item, and are not recorded here.
+- **Improvement scan:** no active packet covers S1–S3. No packets are used.
+- **Review:** pending.
+
 ## H7 moved to C1 (2026-11-03)
 
 - **Source:** conversion A3 (`answer-conversion-open-questions`, archived
