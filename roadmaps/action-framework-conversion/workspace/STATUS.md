@@ -243,6 +243,14 @@ coupling and reversibility. Dropped: the kit's roadmap-review isolation and
 R480's frozen packet (the self-check is never isolated, owner 2026-10-26).
 Part F cites the AU12 rows; Part B names current destinations; `record-header` is declared.
 
+## Owner's open questions (2026-11, roadmap item A3)
+
+Change `answer-conversion-open-questions`. Answered HANDOFF §c items 10,
+12, 13 and 15 to 19, the B1 card questions and audit-rerun PA20, PA32 and
+PA33 (decision log, 2026-11-02), and raised item 41 for A6; the drafts, templates and
+infrastructure open questions carry the answers. Items 20, 21 and 28 are the
+owner's readings at A3's acceptance. Item 14 stays with A1 and A4.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the
@@ -1335,10 +1343,52 @@ arrive.
   roadmap draft makes it a standing check on every item, has A5 repoint the
   running service, and adds C9 (governed saves, payload, vendored libraries);
   `HANDOFF.md` item 40.
+- 2026-11-02 (owner; conversion roadmap item A3, change
+  `answer-conversion-open-questions`; walkthrough in planner session
+  `01a19d47`, plan confirmed in the A3 planner session): **the A3 answers.**
+  (1) Objectives: the owner approves the shape (outcome, boundaries, done
+  items, measures); the agent decides the rest with recommended defaults;
+  one stop after `review-objective`; again only for a shape change (B1b H1);
+  `write-intent` repairs inside the shape without a stop; for an objective,
+  the meaning `planning.protected-meaning` protects is its shape.
+  (2) `blocked-route`: G55's reading; a lone owner decision is a stop
+  (which steps may stop is A4a's schema wording).
+  (3) `project.context`: one rule with the owner's-request exception.
+  (4) Overlap is flagged for the owner's disposition at the objective and
+  at the proposal; at the objective, withdraw the new idea (it is dropped
+  and nothing is recorded) or split, with the planning operations approved
+  there; at the proposal, split (both updated) or withdraw the sequenced
+  idea as superseded by standalone ideas or changes; a sequence left with
+  one item becomes a single change and its sequence entry is replaced. How
+  a disposition is stated and carried to the other work, and routing that
+  accounts for every overlap scenario (including a change already written
+  that a new idea then affects), are roadmap item A6's to design; A3 writes
+  no mechanics for them. (5) The idea-ledger
+  review `subject` is `proposal and design`, as on the change ledger. (6)
+  The `verify-units` result is the evidence entry's Verification section,
+  same run and commit (for A1b, which also brings the task 2 evidence entry in `openspec-kit2/templates/examples/change-ledger-run.md` and entry 11 of `openspec-kit2/templates/examples/timeline.md` into line with it). (7) Explorer: no new profile; research and
+  discovery go to the cheap delegated worker (`research.execute`, `worker`);
+  the model is a model-role choice. (8) Defaults: kind and likely owner and
+  the "proposed" status left out; launch setting install-time; `build.coding`
+  pasted; `integrate-paths` callable on its own; R44 restored (R183, R198
+  were already carried). (9) Infrastructure questions closed: research
+  freshness only; integration at objective approval; roadmaps are ideas with
+  a sequence, one ledger per idea. (10) Research is proportional at both
+  ends and its reports are verified against the plan, as drafted; plan
+  writing needs no separate route back to research, because a blocking gap
+  already routes there. (11) Card questions: a Summary field on preamble
+  topics; topics for the findings route, how to work an action and how to
+  read a step (the glossary); Notes are provenance, not rendered; always-on
+  rules stay on the card (H3); `idea.intent` reads specs proportionally;
+  `idea.summary`'s existing definition kept; H7 (structured serving) moves
+  to C1. (12) PA20: the routed review entry in either ledger (the field's
+  one-record form is A4a's schema wording); PA32 confirmed as drafted; PA33
+  written into the design and tasks rules. (13) The three readings (#20,
+  #21, #28) are A3's Human Acceptance. HANDOFF #14 stays with A1 and A4.
 ## Open questions (asked 2026-10-18)
 
 Q1–Q10 below are answered in the decision log (2026-10-18 and
-2026-10-19 entries) except Q6 (explorer profile), still open; kept for
+2026-10-19 entries) and Q6 (explorer profile) on 2026-11-02 (A3: no new profile); kept for
 reference.
 
 ## Clarifying questions

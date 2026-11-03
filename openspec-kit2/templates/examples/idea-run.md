@@ -104,7 +104,7 @@ A change of renderer; the owner exporting to text for readers who need the sourc
 
 ---
 
-*The intent is rewritten whole: the objective, boundaries, done item 4 and success measure 3 that concerned the pre-export check are gone, since change `export-check` delivered it on 2026-11-27. No dated section is appended. The sequence entry of version 2 is left as it was; the sequencing decision of the same day in the ledger says the work is now a single change (what becomes of a superseded sequence entry is an open question for the owner).*
+*The intent is rewritten whole: the objective, boundaries, done item 4 and success measure 3 that concerned the pre-export check are gone, since change `export-check` delivered it on 2026-11-27. No dated section is appended. The sequence entry of version 2 is replaced: the artifact carries no sequence entry for a single change, the commits keep version 2, and the sequencing decision of the same day in the ledger says the work is now a single change and why.*
 
 # version 3 · intent · idea.intent / pursue now
 

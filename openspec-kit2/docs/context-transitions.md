@@ -23,7 +23,7 @@ Each row says where its answer comes from:
 |---|---|---|---|---|---|
 | 1 | Owner's request → frame objective | Current session when the conversation that led here holds the intent; otherwise a fresh planner session | planner | The owner's intent is the input; don't lose it, don't carry unrelated context | kit (fresh offered on entry), owner |
 | 2 | Frame objective → research plan | Same session | planner | Same role, same context | owner |
-| 3 | Research plan → research run | Same session when small; fresh explorer when large. The explorer gets the approved objective and the plan only | explorer: open (Q3) | Efficiency: keep the planner's context for judgment | owner |
+| 3 | Research plan → research run | Same session when small; fresh explorer when large. The explorer gets the approved objective and the plan only | explorer: the worker profile; its model is a model-role choice | Efficiency: keep the planner's context for judgment | owner |
 | 4 | Research run (fresh) → propose meaning | Back to the planner's context: the planner session, or a fork of it, receives the findings | planner | The planner owns the decision; findings are input to it | owner; mechanism open (Q2) |
 | 5 | Propose meaning → author | Same session | planner | Same role; writing records what was just approved | owner |
 | 6 | Author → Plan Review preflight | Same (producing) session | planner | Preflight needs to know exactly what was produced | kit, owner |
@@ -55,7 +55,7 @@ actions. Today the kit leaves both manual.
   the result later? Pi supports `pi --fork <session>`; the kit doesn't use it
   yet.
 - **Q3. Explorer intelligence.** Planner level, or lower for bounded reading?
-  The kit has no explorer role.
+  The kit has no explorer role. *Answered (owner, 2026-11-02, A3): no explorer profile; research and discovery go to the cheap delegated worker (research.execute on the worker profile), and its model is a model-role choice.*
 - **Q4. Is Stage 2 more effective in the planner's context?** For: the
   planner knows the owner's intent, the rationale and the rejected
   alternatives, so it can tell a real defect from a settled choice, and the

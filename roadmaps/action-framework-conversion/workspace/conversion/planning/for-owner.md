@@ -11,8 +11,8 @@ Distiller, pass 5b, 2026-10-25. Read with `drafts/planning.md` (the five actions
 
 ## Drops and superseded rows you might want back
 
-- **Feature/bug kind and likely owner of an idea** (R706, R1039, R1042, dropped). Served the kit's packet directory. Restore as an intent property if you want portfolio views by kind; otherwise leave out.
-- **"Proposed" item status.** The kit's snapshot label has no derived counterpart (an item with a change is underway, otherwise not started). Recommend leaving it out: the sequencing rationale and dependencies say what "proposed" meant.
+- **Feature/bug kind and likely owner of an idea** (R706, R1039, R1042, dropped). Served the kit's packet directory. Restore as an intent property if you want portfolio views by kind; otherwise leave out. *Decided (owner, 2026-11-02, A3): left out.*
+- **"Proposed" item status.** The kit's snapshot label has no derived counterpart (an item with a change is underway, otherwise not started). Recommend leaving it out: the sequencing rationale and dependencies say what "proposed" meant. *Decided (owner, 2026-11-02, A3): left out.*
 - **Recommendation and alternatives for a parked idea** (R196, partial). A parked idea carries objective, evidence, limits, value, boundaries and open points; the recommendation is developed at `change.propose` when pursued (M2). Recommend keeping the drop; a parked recommendation goes stale.
 - **Automatic Execute after a stable plan review** (R518, R525c, superseded by C1). You chose the separate stop; the kit's single confirmation would save one stop per change. Nothing to do unless you reconsider C1.
 - **Same-context rewrite before confirmation and External Advisory** (76 rows, M7). Dropped by your 2026-10-18 and 10-22 decisions; listed for completeness only.

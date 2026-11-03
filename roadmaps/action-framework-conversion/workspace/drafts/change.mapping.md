@@ -4,6 +4,8 @@ Pass 4b (distiller, Claude Fable 5.1, 2026-10-27, compressed-pass trial: sitting
 
 PA14 catalogue merge (remediation R2+R4 part 2 of the propagation audit, distiller, Claude Opus 5.5, 2026-10-27; owner decision of 2026-10-26: whole items, no addenda; audit PA14). The `change` item in `drafts/change.md` is now the one whole item: the planning item's proposal and design entries and its general write rules (planning G77), and the frame item's last condition not already here (frame G49), are merged in, with `framework.md`'s support-material paragraph; the copies in `drafts/planning.md` and `drafts/frame.md` are one-line pointers. The merge is traced in the Information table below (rows marked PA14), with the duplicates cut under "PA14 catalogue merge". In the edits table, the rows that named `drafts/planning.md`'s `change` and `admission` now name the file that holds each item; no ledger row, group or destination id changed.
 
+A3 (answer-conversion-open-questions, owner 2026-11-02): owner answers, not new rows. `change` Write rules: the specs paragraph restores R44's authority condition and recorded classification; PA33 adds the deferred design question to the proposal and design and tasks rules. The `open-items` preamble topic gains a Summary, and the Preamble intro names the frame's six topics. The STATUS decision log of 2026-11-02 is the source.
+
 ## change.write
 
 | Element | Groups | Rows | Note |

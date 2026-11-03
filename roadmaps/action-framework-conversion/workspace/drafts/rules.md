@@ -163,7 +163,7 @@ Encourage: the owner understands and confirms every write that establishes or ch
 **Wording corrections.** Meaning-preserving wording and organization corrections to documentation follow the owning action's authority; a possible change to protected meaning, behaviour, permission, architecture, safety or another governed boundary uses the confirmation or correction route.
 
 **Kit source:**
-`conversion/planning/distillation.md` G45 (R226, R262b, R331, R392b, R392c, R467b, R487–R489, R491–R493, R495, R505a, R505c, R507a, R520b, R527, R528a, R529a, R529c, R1076); the first paragraph and the no-confirmation clause are the owner's wording, kept. `conversion/frame/distillation.md` G23 (R740a, R1733, R1762b, R1809, R1810, R1813a, R1817b, R1894, R2016). Merged 2026-10-26 (rules merge).
+`conversion/planning/distillation.md` G45 (R226, R262b, R331, R392b, R392c, R467b, R487–R489, R491–R493, R495, R505a, R505c, R507a, R520b, R527, R528a, R529a, R529c, R1076); the first paragraph and the no-confirmation clause are the owner's wording, kept. `conversion/frame/distillation.md` G23 (R740a, R1733, R1762b, R1809, R1810, R1813a, R1817b, R1894, R2016). Merged 2026-10-26 (rules merge). Applied to idea.intent (owner, 2026-11-02, A3: B1 input, B1b H1): for an objective, the protected meaning is its shape (outcome, boundaries, done items, measures).
 
 ## planning.change-boundaries · Change boundaries
 
@@ -276,7 +276,7 @@ Encourage: every record and report keeps what locates a cause and nothing that e
 **Support material too.** Files kept beside a report or an evidence entry as support material (under `ideas/<slug>/evidence/`, or the change folder's `evidence/`) are sanitized like the entry that cites them before they are committed.
 
 **Kit source:**
-`conversion/planning/distillation.md` G49 (R736a, R1028b, R1123, R1137); declared in `conversion/planning/catalogue-additions.md`. No frame group. Restyled 2026-10-26 (rules merge). Support-material paragraph added 2026-10-27 (remediation R1+R5, owner decision of 2026-10-27 on support material; agent wording, draft).
+`conversion/planning/distillation.md` G49 (R736a, R1028b, R1123, R1137); declared in `conversion/planning/catalogue-additions.md`. No frame group. Restyled 2026-10-26 (rules merge). Support-material paragraph added 2026-10-27 (remediation R1+R5, owner decision of 2026-10-27 on support material; wording confirmed by the owner, 2026-11-02, A3: audit-rerun PA32).
 
 ## roadmap.relationship · Roadmap relationship
 

@@ -22,7 +22,7 @@ makes that decision possible and traceable.
 - The action that hands on can start the next action in one of three ways:
   continue here, continue from an earlier session, or start fresh with stated
   reading. (decided)
-- The model is chosen by role (planner, executor, reviewer, explorer, worker),
+- The model is chosen by role (planner, executor, reviewer, worker),
   not by model name, and the owner can change which model fills each role
   without changing any action. (decided)
 - The owner can see, for any session, why it got the context and model it
@@ -388,6 +388,14 @@ Each needs governed work in the kit before it is adopted:
   `review-solution` step, from the proposed surface. Either may route the
   idea elsewhere before anything is written; the routing layer qualifies the
   target and writes the absorbed disposition. (decided)
+- **Overlap with sequenced work is the owner's to dispose** at the
+  approval stop of either layer: at the objective, withdraw the new idea
+  (nothing is recorded) or split the work; at the proposal, split so that
+  both are updated, or withdraw the sequenced idea as superseded by
+  standalone ideas or changes. How a disposition reaches the other work,
+  and routing for every overlap scenario, including a change already
+  written that a new idea then affects, are the routing layer's.
+  (owner, 2026-11-02)
 - **A sequence item's status is derived, never written.** (owner,
   2026-10-25, after the planning 5a audit) The sequence entry has no status
   field. An item is *not started* when no change names it; *underway* when a
@@ -579,9 +587,13 @@ daemon, so the spike needs the owner's approval before it is installed.
 
 ## Open questions
 
-1. Does research need the same revalidation rule as approved meaning, or only
-   a freshness check, since it is evidence rather than protected meaning?
-2. Does an idea need its own approval to be integrated (as packets do
-   today), or is that covered by the objective approval?
-3. Roadmap ledger: separate file beside the roadmap, or entries inside the
-   roadmap's own history section?
+All three were answered on 2026-11-02 (owner, conversion roadmap item A3):
+
+1. Research gets a freshness check only. It is evidence, not approved
+   meaning: every action re-reads it on entry and revalidates it as input
+   (`idea.research`, `change.propose`'s `what-solution`).
+2. No separate approval. An idea is integrated by the owner's approval of
+   its objective at `idea.intent`.
+3. Overtaken. A roadmap is an idea with a sequence entry, and each idea has
+   one ledger (`ideas/<slug>/ledger.md`); there is no separate roadmap
+   ledger.

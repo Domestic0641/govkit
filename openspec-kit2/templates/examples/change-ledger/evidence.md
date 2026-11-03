@@ -33,3 +33,6 @@ First run, at `c3b7e90`: failed. The comparison reported a difference on every l
 
 ## Limitation
 One fixture note; it does not exercise every Markdown construct the export supports. The construct list is `export-check`'s, and this test does not read it.
+
+## Verification
+Pass. The result was checked against task 2 and its proof after the second run at `d8e4f21`: the claim holds within the tested conditions, and the failed first run is preserved as recorded under Result.
