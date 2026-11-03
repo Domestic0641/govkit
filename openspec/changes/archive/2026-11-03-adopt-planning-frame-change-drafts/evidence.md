@@ -761,3 +761,26 @@ input for a separate Roadmap Develop run:
   A1a, A1b, C1 and A4b.
 
 Strategy is not changed here.
+
+### Pre-integration check on the integrated tree (step 11)
+
+**X** (rehearsal tree) `dce763747230ad70776a850f5b51c3b3472248f1`; **C**
+`8d7cc2aa`; **T** `f5900359`, unchanged since the rehearsal and equal to
+`origin/main`. **T** is an ancestor of **C**, so **I** is **C**'s tree. The
+check ran through `./osgk integration-check run` on a throwaway commit
+`a8be4041` (parents **T** and **C**, no ref). There was one run, because the
+declaration is the same at **T** and **C**.
+
+```text
+pre-integration check: pass
+tree: 10bb0bb26639cb9449f32584f808a5761eea59bd
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0 (mode=full; 527 tests, 525 pass, 0 fail, 2 skipped)
+duration: about 181s
+```
+
+The used-packet drift check passes. The plan used one packet, the archived
+`documentation-family-authoring-in-planning` disposition, and `improvements/`
+is unchanged between the planning base and **T**, which are the same commit.
+**T** has not moved since the rehearsal, so no touched spec path changed.
