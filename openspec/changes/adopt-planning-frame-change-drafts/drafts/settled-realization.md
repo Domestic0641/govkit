@@ -559,3 +559,121 @@ follows `when:` and the two-record form in C1. The review, execute and
 complete actions keep their earlier cards until A4b. The renderer proof is
 C1's. Open points: HANDOFF item 43.
 ```
+
+## 12. Corrections after adoption (Change Review round 1)
+
+Change Review round 1 found three places where SR §4 and §5 left the adopted
+text short of the decided meaning (`findings.md` CR1 to CR3; Plan Review
+dispositions in `plan-review.md`). The drafts are retired by then, so these
+edits apply to `K/framework.md` and `K/schema/action-schema.md` directly;
+the frozen copies in `W/history/adopted-drafts/` keep the wording as adopted.
+Each OLD anchor occurs exactly once at delivery checkpoint `eb8a50c9`.
+
+### 12.1 `owner.continue-or-stop` (CR1)
+
+In `K/framework.md`, rule `owner.continue-or-stop`:
+
+- "Why control returns.": REPLACE
+
+  ```
+  Otherwise stop only when a required decision or permission is missing (a stop), when an unmet prerequisite
+  ```
+
+  with
+
+  ```
+  Otherwise stop for the owner only at a step whose `Stop` permits it, when a decision or permission is missing there (a stop); a need at any other step becomes an open line that the findings route carries (schema §4). Return control when an unmet prerequisite
+  ```
+
+- In the same paragraph: REPLACE
+
+  ```
+  approval required (one named owner permission or material decision is the remaining condition, or the owner stopped
+  ```
+
+  with
+
+  ```
+  approval required (at such a stop, one named owner permission or material decision is the remaining condition, or the owner stopped
+  ```
+
+- Kit source: APPEND after
+
+  ```
+  the kit's footer categories cut (M4). Merged 2026-10-26 (rules merge).
+  ```
+
+  the NEW text
+
+  ```
+  "Why control returns" reconciled with schema §4, where a step may stop (A4a, 2026-11).
+  ```
+
+### 12.2 Schema §4, "Where a step may stop" (CR2 and the line break)
+
+In `K/schema/action-schema.md`, REPLACE the two paragraphs from
+`**Where a step may stop.**` through
+`governed path; it is not a stop in disposition.` with:
+
+```
+**Where a step may stop.** An action stops for the owner only at a step
+whose `Stop` permits it, and asks what its `Ask` states: an approval,
+feedback, a clarification or any other reason the step names. The action
+stops there, asks, and continues with the answer. A step whose own
+instruction develops content with the owner in conversation asks within
+that work, and that is not a stop; the rest of this paragraph governs a
+need outside that work. At any other step the action does not stop to ask.
+An owner decision, permission or direction needed there is outside the
+action's current scope. The action records the need as an `open` line in
+its review entry (§3a: what is needed, why, and the surface it affects);
+the line opens the entry even on a path where no review step has run. Like
+any open line, it stops the procedure at that step, and the default
+`findings` route leaves there for `review.dispose` (§3a, §6), which
+disposes of it and reroutes it, upstream when it bears on protected
+meaning. A worker keeps no review entry: it returns the need with its
+result, and its caller records the line in its own entry. A genuine
+blocker, which no owner answer alone resolves, takes the `blocked` route
+instead (§6).
+
+`review.dispose` stops only at the round limit, so it never asks the owner
+about one item itself. It routes the need, like any accepted line, to the
+earliest action whose stop can ask it: the approval stop of the layer the
+need bears on, for example `idea.intent` for the objective,
+`idea.propose-sequence` for the sequence, `change.propose` for the meaning
+and the effect envelope. That action runs from its first step with the line
+as an open item (§6b), and its approval stop asks the owner even when what
+was approved is otherwise unchanged: an owner question routed to the stop
+is the one exception to the rule that an unchanged approval is not re-asked
+(§6b). A need that no stop can ask is a gap in the action set, corrected
+through the governed path; it is not a stop in disposition.
+```
+
+Only the second sentence pair of the first paragraph is new; the rest is
+the adopted text, reflowed.
+
+### 12.3 `change.propose`, the origin entry (CR3)
+
+In `K/framework.md`, `change.propose`'s `meaning written` route: REPLACE
+the whole line
+
+```
+    - writes `change-ledger`: origin entry: the idea and, for a sequence item, the item at the sequence commit it was read at, with the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded
+```
+
+with
+
+```
+    - writes `change-ledger`: origin entry: the idea and, for a sequence item, the item at the sequence commit it was read at, with the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded; and any planning-only exception, or none
+```
+
+### 12.4 `W/history/adopted-drafts/README.md`
+
+APPEND, after the last paragraph and separated by one blank line:
+
+```
+After adoption, the same change corrected three passages in the adopted
+text (its Change Review round 1): the rule `owner.continue-or-stop`, the
+origin-entry line of `change.propose`'s `meaning written` route, and the
+schema's §4 paragraph on where a step may stop. These files keep the
+wording as it was adopted.
+```

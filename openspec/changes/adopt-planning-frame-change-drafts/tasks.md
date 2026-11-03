@@ -43,3 +43,10 @@ checkers from W, and the framework checks from K.
 - [x] 7.1 Run Automated Evidence 4 (landing and residue greps) and save the output to `E/after-landing.txt`.
 - [x] 7.2 Run Automated Evidence 5 (boundary diff, `openspec validate adopt-planning-frame-change-drafts --strict`, staged whitespace check against the base).
 - [x] 7.3 Write `evidence.md` with Automated Evidence 1 to 5 (commands, counts, limitations, and that task 2.4's run is the traceability proof), Human Acceptance 1 and 2 marked pending, and the renderer proof recorded as C1's. Checkpoint with an `execute:` commit and hand to Change Review.
+
+## 8. Change Review round 1 corrections
+
+- [ ] 8.1 Apply SR §12.1 to §12.4, in that order. Verify that each NEW string occurs once and each replaced OLD string returns 0 (for §12.2, `grep -c "governed path; it is not a stop" K/schema/action-schema.md` is 1 and `grep -c "stops there, asks, and continues with the answer. A step whose own" K/schema/action-schema.md` is 1).
+- [ ] 8.2 From K, run `check()` and `node bin/check-server.mjs`, and save the output to `E/cr1-framework-check.txt` and `E/cr1-check-server.txt`. Expected: 0 problems, as in `E/after-*`. Run the mapping checkers from W, normal and strict, and save the output to `E/cr1-<ledger>[-strict].txt`. Expected: the same counts as `E/after-*`.
+- [ ] 8.3 Rerun Automated Evidence 2 as the proposal states for SR §12, and save the output to `E/cr1-adoption-map.txt`. Rerun Automated Evidence 4 with the §12 NEW strings added, and save the output to `E/cr1-landing.txt`. Rerun Automated Evidence 5.
+- [ ] 8.4 Add a "Change Review round 1 corrections" section to `evidence.md` with these results; Human Acceptance 1 and 2 stay pending. Checkpoint with an `execute:` commit and hand to Change Review.

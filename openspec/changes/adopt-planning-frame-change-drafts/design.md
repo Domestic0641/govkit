@@ -130,6 +130,16 @@ optional.
   match once; a T error; a checker difference not explained by an SR item;
   any wording SR does not give. These go back through Change Update.
 
+### D5a. Corrections after adoption
+
+Change Review can find a gap in the settled wording after the drafts are
+retired. Such a correction goes through Change Update into SR §12. It edits
+`K/framework.md` and the schema directly and leaves the frozen copies in
+`W/history/adopted-drafts/` unchanged, and the history README records the
+difference. Automated Evidence 2 and 4 are rerun for the corrected items
+only. Evidence that does not depend on the corrected text, including the
+traceability run of task 2.4, stays valid.
+
 ### D6. Recorded before-counts (base `f5900359`)
 
 | Ledger | Normal | Strict |

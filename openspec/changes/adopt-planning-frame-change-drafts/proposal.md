@@ -171,6 +171,11 @@ behaviour is expected and no live check is planned.
   rewrite of SR §9).
 - **Expected result:** every item is found once; T reported no errors; the
   report lists which `framework.md` item each draft item went to.
+- **After the SR §12 corrections:** the check runs again with SR §12.1 and
+  §12.3 applied to a scratch copy of the drafts in
+  `W/history/adopted-drafts/`. The same result is expected, and the only
+  items whose text changed are `owner.continue-or-stop` and
+  `change.propose`.
 
 #### Automated Evidence 3: The mapping checkers are no worse
 
@@ -228,7 +233,9 @@ behaviour is expected and no live check is planned.
     stop that can ask it and gets no stop of its own for it
     (`wording-sitting.md` gives the reasoning), and that stop asks even
     when the approval is otherwise unchanged, a narrowing of AU2 ("not
-    re-asked when unchanged");
+    re-asked when unchanged"). Also under item 2: a step that develops
+    content with the owner in conversation asks within that work, which is
+    not a stop (SR §12.2);
   - items 5 and 6, written on the authority named in Origin;
   - the ten rules that change from `owner` to `draft` (What Changes): accept
     the merged wording as it is, or name the rules to restore as `owner`

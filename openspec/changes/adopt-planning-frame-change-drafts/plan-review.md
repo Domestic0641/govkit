@@ -87,3 +87,25 @@ Each finding was checked against the files before it was disposed.
   - Human Acceptance 1 (the owner's reading of the new wording, including RF1's narrowing of AU2, items 5 and 6, and the ten status changes) and Human Acceptance 2 (front-end spot-check) stay pending for the owner after Change Review.
   - Nothing is inferred as accepted.
 - **Execution authority:** the owner's "Approve" of the plan meaning, given together with the approval of the unattended run through the sessions (Pi session `01a19f53`, 2026-11-03). Route: Change Execute in a fresh session (Opus 5.5 medium, overlay role `worker`).
+
+## Round 1 (new count: originating Change Review round 1, `findings.md`)
+
+### Preflight
+
+- **Entry:** automatic. Change Review round 1 Stage 2 passed CR1, CR2 and CR3 and the cosmetic item here as possible plan changes. Authority is the plan's recorded execution authority; no owner question is needed.
+- **Placement:** same branch; delivery checkpoint `eb8a50c9`; worktree carries only the review records.
+- **Practice archive:** to run on the correction checkpoint.
+- **Coverage:** `bounded`. These corrections reconcile wording and replace neither the result nor its framing.
+- **Stage 1:** the Change Review Stage 1 result, isolated, in `findings.md`.
+
+### Stage 2
+
+| Item | Disposition | Correction (Change Update, SR §12) |
+|---|---|---|
+| CR1 | Accepted, within protected meaning (item 2 fidelity) | `owner.continue-or-stop` "Why control returns": a stop happens only at a step whose `Stop` permits it; a need elsewhere becomes an open line for the findings route; "approval required" is tied to such a stop; Kit source provenance. The "the owner withdrew" blocked cause is left as it stands (see `findings.md`). |
+| CR2 | Accepted, within protected meaning (it matches the owner's "requires or allows user input") | Schema §4 adds one sentence: a step whose own instruction develops content with the owner in conversation asks within that work, which is not a stop; the paragraph governs a need outside that work. `blocked-route` and `findings-route` already cite schema §4 and are unchanged. Human Acceptance 1 names the reading. |
+| CR3 | Accepted | `change.propose` `meaning written` origin-entry line: add "and any planning-only exception, or none". |
+| Cosmetic | Accepted | Reflow the dangling "A" in schema §4. |
+
+- **Placement of the correction:** the drafts are retired, so SR §12 edits `K/framework.md` and `K/schema/action-schema.md` directly. The frozen copies in `W/history/adopted-drafts/` are not edited. The history README records that these three edits followed adoption.
+- **New judgment items:** 2 (CR1 and CR2 wording). Under the threshold.
