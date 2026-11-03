@@ -134,3 +134,9 @@ The correction round stays inside C1's approved paths. The next return is `bound
   - The full rule appears once under "Rules in full".
   - `matchesCheckpoint('e8f418f6…', f57ce391, {change})` returned `true`.
 - **Result:** L3 is resolved. No new finding. Human Acceptance 1 is pending the owner's read.
+
+## Acceptance
+
+- **Human Acceptance 1:** passed. The owner read the rendered `idea.intent` card at `f57ce391` and said "ok approve". The text problems T1–T5 are known and are routed to the Notes-move change. They are not part of this acceptance.
+- **Automated Evidence 1–15:** supported within the tested conditions (the Change Review rounds above).
+- **Status:** acceptance ready. Completion is not yet approved.
