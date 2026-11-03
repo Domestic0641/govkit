@@ -19,6 +19,10 @@ Conventions:
   exactly once in its file at base `f5900359` unless a section says
   otherwise; an anchor that does not match once returns to the planner
   (design D5).
+- Inside a single-backtick OLD or NEW string, `\`` stands for one literal
+  backtick: write the backtick without the backslash. A fenced block or a
+  double-backtick span is copied exactly as it stands. No target file
+  gains a backslash before a backtick.
 - Agent-read text (Purpose, steps, Asks, Definitions, Write rules,
   Statements, Summaries, schema sections other than §11 and dated
   paragraph labels) carries no new dates, attributions or decision ids.

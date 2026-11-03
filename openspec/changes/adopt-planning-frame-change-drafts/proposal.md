@@ -200,8 +200,11 @@ behaviour is expected and no live check is planned.
     is 0;
   - `grep -c "drafts/change.md\|drafts/frame.md" K/docs/infrastructure-requirements.md`
     is 0;
-  - `grep -c '\\`' K/schema/action-schema.md` is no higher than at base
-    (no escaped backtick was inserted).
+  - no escaped backtick was inserted: `grep -c '\\`'` is 1 on
+    `K/schema/action-schema.md` (as at base) and 0 on `K/framework.md`, the
+    two distillations, `W/HANDOFF.md`, `W/STATUS.md`, both READMEs,
+    `K/docs/infrastructure-requirements.md` and the moved files in
+    `W/history/adopted-drafts/`.
 - **Expected result:** every count as stated; each exception returned to
   the planner.
 

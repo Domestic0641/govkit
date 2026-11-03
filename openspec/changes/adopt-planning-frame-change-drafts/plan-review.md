@@ -56,3 +56,34 @@ Each finding was checked against the files before it was disposed.
 - **Base:** `f5900359`. **Reviewed checkpoint:** `640a2af2` (preserved).
 - **Changed paths:** this change's `proposal.md`, `design.md`, `tasks.md`, `drafts/settled-realization.md` and `plan-review.md`.
 - **Preserved:** the outcome; the six wording items; Boundaries, apart from adding one K doc for RF7; the effect envelope; Automated Evidence 1 to 5 (AE4 gains greps); `skip_specs: true`; the model strategy.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, a Change Update return (`b80eaa7d`, `update: correct … from Plan Review round 1 (RF1-RF9)`). The reviewed checkpoint `640a2af2` is preserved.
+- **Placement:** same branch, base `f5900359`, tip `b80eaa7d`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; `openspec validate --strict` passes; `skip_specs: true` kept, since the corrections change no accepted behaviour.
+- **Practice archive:** `passed`; no paths; no whitespace findings; spec combination passed.
+- **Count:** round 2 of the current count.
+- **Coverage:** `bounded`. The corrections apply the round 1 dispositions and replace neither the result nor its framing. Stage 1 is context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+- **Checked:** each RF1 to RF9 correction against its disposition.
+- **Anchors:** every new OLD anchor (SR §4.4, §4.5, §10.1's two new mapping lines, §10.5) occurs once at base.
+- **Scratch run:** on the assembled scratch copy, with the new edits to `framework.md`, the schema and `infrastructure-requirements.md`: `check()` 0 problems, `check-server` 0 problems, residue greps 0.
+- **R2-1 (new, low):** SR writes `` \` `` inside single-backtick spans in about 30 places, and its Conventions do not say that the backslash is not literal. RF8 was one instance of this. A mechanical executor could insert backslashes into `framework.md`.
+
+### Stage 2
+
+- **R2-1:** accepted, and corrected in this round as a fidelity correction within protected meaning.
+  - One SR Conventions line says that `` \` `` stands for one literal backtick.
+  - Automated Evidence 4's grep now covers every target. Base counts: the schema has 1, every other target has 0.
+  - This is the one newly exposed defect batch the round allows.
+- **Result:** no other item. The plan is **stable** at the commit that records this round.
+- **Acceptance preview:**
+  - Automated Evidence 1 to 5 are planned with exact commands and expected counts.
+  - Human Acceptance 1 (the owner's reading of the new wording, including RF1's narrowing of AU2, items 5 and 6, and the ten status changes) and Human Acceptance 2 (front-end spot-check) stay pending for the owner after Change Review.
+  - Nothing is inferred as accepted.
+- **Execution authority:** the owner's "Approve" of the plan meaning, given together with the approval of the unattended run through the sessions (Pi session `01a19f53`, 2026-11-03). Route: Change Execute in a fresh session (Opus 5.5 medium, overlay role `worker`).
