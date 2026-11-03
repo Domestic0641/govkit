@@ -131,20 +131,21 @@ const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) 
 const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
 perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
 perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
-  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step', 'open-items'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
+  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
   return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });
 perAction('each rule a rendered template names has its heading once', (a, c) => {
   const fences = [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n');
   return namedRules(doc, fences).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`); });
 run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
 const openItems = doc.topics.find(t => t.id === 'open-items');
-perAction('open items sit under How to work this action: the slot, then the Statement, once, and not under Rules in full', (a, c) => {
+perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement sits under Rules in full', (a, c) => {
   const head = c.split('\n# Always-on rules')[0], p = [];
-  if (!/\n# How to work this action\n[\s\S]*\n## Open items\n\n<!-- slot: open items -->\n\n/.test(head)) p.push('## Open items with its slot does not end How to work this action');
+  if (!head.includes('\n## Open items\n\n<!-- slot: open items -->\n\n' + openItems.fields.Summary + '\n\n(full rule: `open-items`, under Rules in full)\n')) p.push('## Open items does not show the slot, the Summary and the pointer');
   if (count(c, '<!-- slot: open items -->') !== 1) p.push('open items slot is not there exactly once');
   if (count(c, '\n## Open items\n') !== 1) p.push('## Open items heading is not there exactly once');
-  if (count(c, openItems.fields.Statement) !== 1) p.push('the open-items Statement is not there exactly once');
-  if (c.includes('\n## Rule `open-items` · ')) p.push('open-items is repeated under Rules in full');
+  if (count(c, '\n## Rule `open-items` · ') !== 1) p.push('the open-items heading under Rules in full is not there exactly once');
+  const full = c.split('\n# Rules in full\n')[1] ?? '';
+  if (count(full, openItems.fields.Statement) !== 1 || count(c, openItems.fields.Statement) !== 1) p.push('the open-items Statement is not there exactly once, under Rules in full');
   if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
   return p; });
 perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {

@@ -351,7 +351,7 @@ Acceptance Plan). Record each task's result in `evidence.md`.
 
 ## 10. Human Acceptance 1 second-read layout fix
 
-- [ ] 10.1 In `lib/render.mjs`, `## Open items` shows the slot, then the
+- [x] 10.1 In `lib/render.mjs`, `## Open items` shows the slot, then the
   `open-items` topic's Summary and "(full rule: `open-items`, under Rules
   in full)". The topic's Statement renders under `# Rules in full` again.
   Update the render checks to match: the slot appears once under
@@ -359,7 +359,7 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   full.
   - **Proof:** `check-framework.mjs` passes for all 13 actions. Moving
     the Statement back to the top makes it fail.
-- [ ] 10.2 Rerender `evidence/idea-intent-card.md`, update
+- [x] 10.2 Rerender `evidence/idea-intent-card.md`, update
   `evidence/card-comparison.md` (layout), rerun group 6.4's full set and
   `./osgk integration-check run`, and record the observed
   `matchesCheckpoint` result after the final commit.

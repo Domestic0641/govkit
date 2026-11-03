@@ -340,3 +340,28 @@ duration: 462ms
 `.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
 
 Observed after the delivery commit: `matchesCheckpoint('9b246076826786449b963f26128e1df44635958d', '7393b7871f1715dee8835054ac822ea98f5a5122', {change: 'runtime-renderer-parser-checker'})` returned `true`. The only path that differs between that tree and the commit is this `evidence.md`, so the result holds for the final commit that adds this paragraph.
+
+## 10.1 Open items shows the Summary (second read)
+
+`lib/render.mjs` now ends `# How to work this action` with `## Open items`: the slot, the `open-items` Summary, then "(full rule: `open-items`, under Rules in full)". The Statement is back under `# Rules in full` as `## Rule \`open-items\` · …`; the topic stays out of the always-on list. `check-framework.mjs`'s per-action open-items check now expects the slot, Summary and pointer once under `## Open items`, and the topic heading and Statement once under Rules in full; the "each cited rule has its heading once" check counts `open-items` again.
+
+Result: `check-framework.mjs` exits 0 with 41 `ok` lines and 0 FAIL, for all 13 actions. Negative proof: with the renderer patched to put the Statement back under `## Open items` (restored afterwards), the script exits 1 with a FAIL.
+
+## 10.2 Rerendered card, comparison and full set (second read)
+
+`evidence/idea-intent-card.md` was rerendered (501 lines; six slots, as before). `diff cards/h6.md idea-intent-card.md` now has 50 hunks (one fewer: the `open-items` rule section is back where B1b's card had it, so two earlier hunks merge). `evidence/card-comparison.md` is updated: the line counts, the `## Open items` row (slot, Summary and pointer), the `open-items` row (Statement under Rules in full, adopted), and the card line numbers after line 262, which moved by six. No difference is unclassified (AE9). Limitation: the line numbers were remapped from a line diff of the old and new card, and the changed rows were set by hand.
+
+Final run after tasks 10.1 and 10.2 (`evidence/final-check-framework.txt`, `evidence/check-mapping/final-*.txt`): `check-framework.mjs` exits 0 with 41 `ok` lines and 0 FAIL; `check-server.mjs` reports `0 problems`; the six `check-mapping.mjs` runs are byte-identical to group 9's (planning 0 problems, 3 warnings, with and without `--strict`; frame 0 (strict 1) and 36; change 0 (strict 23) and 20). `git diff` on `.openspec-kit/`, `.agents/`, `openspec-kit2/schema/action-schema.md` and `runtime.md` is empty; the changed paths are `openspec-kit2/bin/lib/render.mjs`, `openspec-kit2/bin/check-framework.mjs` and this change folder. `openspec validate --strict` passes.
+
+`./osgk integration-check run --json` on the staged delivery:
+
+```
+pre-integration check: pass
+tree: e8f418f64ef5e8f48cdff94c5e016ea4ffcea74c
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 462ms
+```
+
+`.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.

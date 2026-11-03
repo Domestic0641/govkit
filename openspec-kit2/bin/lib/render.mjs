@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, factsOf, helpersOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 
 const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // the first is its own section; the second is not on a card
-const LISTED_HIDDEN = [...HIDDEN_TOPICS, 'open-items'];       // not in the always-on list; open-items has its own slot under How to work this action
+const LISTED_HIDDEN = [...HIDDEN_TOPICS, 'open-items'];       // not in the always-on list; open-items has its slot and Summary under How to work this action, and its Statement under Rules in full
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 // A template as the agent sees it: the file without its comment lines (H6).
 const templateBody = file => readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\n/, '').replace(/^(?:[ \t]*\n)+/, '').trimEnd();
@@ -34,7 +34,7 @@ export function renderCard(doc, actionId, templatesDir) {
   const how = topic('how-to-work');
   const open = topic('open-items');
   if (how) out.push('# How to work this action', '', how.fields.Statement, '');
-  if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Statement, '');
+  if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Summary, '', '(full rule: `open-items`, under Rules in full)', '');
 
   out.push('# Always-on rules', '', 'Each rule is given in full under Rules in full below.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Intent || firstSentence(r.fields.Statement)}`), '');
 
@@ -65,7 +65,7 @@ export function renderCard(doc, actionId, templatesDir) {
   }
   for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) out.push(`## Helper \`${c.id}\` · ${c.title}`, '', c.fields.Definition, ''); }
 
-  const ids = [...onTopics.filter(t => t.id !== 'open-items').map(t => t.id), ...onRules.map(r => r.id), ...rulesOf(a), ...namedRules(doc, shownText.join('\n'))];
+  const ids = [...onTopics.map(t => t.id), ...onRules.map(r => r.id), ...rulesOf(a), ...namedRules(doc, shownText.join('\n'))];
   out.push('# Rules in full', '');
   for (const id of [...new Set(ids)]) { const t = topic(id), r = doc.rules.find(x => x.id === id), x = t ?? r; if (!x) continue;
     out.push(`## Rule \`${id}\` · ${x.title}`, '', t ? t.fields.Statement : r.fields.Statement, ''); }

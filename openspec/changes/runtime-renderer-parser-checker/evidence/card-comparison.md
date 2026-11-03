@@ -1,7 +1,7 @@
 # Rendered `idea.intent` card against B1b's accepted card
 
-**Rendered:** `evidence/idea-intent-card.md`, from `node openspec-kit2/bin/render.mjs idea.intent` (495 lines).
-**Reference:** archive `2026-10-29-runtime-card-efficiency`, `cards/baseline-v2.md` with H1's, H5's and H6's edits, as `cards/h1.md`, `h5.md` and `h6.md` show them. `h6.md` already carries H6's template edits; the H1 and H5 edits are checked below. Every hunk of `diff cards/h6.md idea-intent-card.md` (51 hunks) is listed once, by the line it starts on in the reference (R) and in the card (C). Classes are AE9's: **slot**, **adopted** (wording changed since B1b, with its `framework.md` line), **card-only** (text with no source, left out, owner decision 2), **notes** (owner decision 3), **layout**.
+**Rendered:** `evidence/idea-intent-card.md`, from `node openspec-kit2/bin/render.mjs idea.intent` (501 lines).
+**Reference:** archive `2026-10-29-runtime-card-efficiency`, `cards/baseline-v2.md` with H1's, H5's and H6's edits, as `cards/h1.md`, `h5.md` and `h6.md` show them. `h6.md` already carries H6's template edits; the H1 and H5 edits are checked below. Every hunk of `diff cards/h6.md idea-intent-card.md` (50 hunks) is listed once, by the line it starts on in the reference (R) and in the card (C). Classes are AE9's: **slot**, **adopted** (wording changed since B1b, with its `framework.md` line), **card-only** (text with no source, left out, owner decision 2), **notes** (owner decision 3), **layout**.
 
 ## The three confirmations
 
@@ -20,7 +20,7 @@
 | --- | --- | --- | --- | --- |
 | 1–18 | 1 | The opening sentence and the whole Run block: target, evidence, base, date, session, entry paths, header, open items, no-commit | slot | `<!-- slot: run block -->`; the action command fills it |
 | 28–31 | 11–14 | The four How-to-work lines are the topic's own wording | adopted | `framework.md` 85 (`how-to-work`) |
-| – | 16–22 | New `## Open items` section ending How to work this action: the `<!-- slot: open items -->` slot, then the `open-items` topic's Statement (owner decision 8, finding L2). B1b's card had the topic as a line of the always-on list and a section under its rules | slot; layout | `framework.md` 137 (`open-items`); the slot is filled by the action command (S3) |
+| – | 16–22 | New `## Open items` section ending How to work this action: the `<!-- slot: open items -->` slot, then the `open-items` topic's Summary and "(full rule: `open-items`, under Rules in full)" (owner decision 8, second read, finding L2). B1b's card had the topic as a line of the always-on list and a section under its rules | slot; layout | `framework.md` 137 (`open-items`); the slot is filled by the action command (S3) |
 | 32–55 | – | "How to read a step": step types and fields legend | card-only | H5 removed it; topic `how-to-read-a-step` (`framework.md` 102) is not on a card (design D5) |
 | 59 | – | Lead-in "Read these before step 1…" | card-only | no source |
 | 59 | 26 | The fixed line "Each rule is given in full under Rules in full below." opens the always-on list | layout | renderer text, like a section heading (design D5, owner decision 8, finding L1) |
@@ -51,14 +51,14 @@
 | 352, 354 | 245, 247 | `blocked-route` Statement: an owner decision, permission or direction is asked only at a step whose `Stop` permits it; otherwise a blocker | adopted | `framework.md` 24 |
 | 363 | 256 | `record-header` Statement: "through the `record-header` helper" | adopted | `framework.md` 55 |
 | – | 260–263 | New `findings-route` rule section | adopted | `framework.md` 71 |
-| 371 | 22 | `open-items` Statement (now under `## Open items`, not under Rules in full): "unless an open item routed to it is an owner question for that stop; then the stop asks it (schema §4)" | adopted | `framework.md` 137 |
+| 371 | 266–268 | `open-items` Statement, back under `# Rules in full` under the rule heading for `open-items`, with the topic text unchanged (the earlier "(now under `## Open items`, not under Rules in full)" move is undone): "unless an open item routed to it is an owner question for that stop; then the stop asks it (schema §4)" | adopted | `framework.md` 137 |
 | 373–384, 386–391, 393–395 | – | The three "schema text" rule sections | card-only | as for lines 67 and 69 above |
-| 373 | 264–266 | `routing.owner-messages` section | adopted | `framework.md` 925 |
-| 397 | 276 | `owner.requests` heading drops "(always applies)"; text equal | layout | the heading is the catalogue title |
-| 409–416 | 268–274 | `records.privacy` moved earlier | layout | see above |
-| 435 | 306 | `planning.explore-stance` "In a review": "…, hidden coupling and reversibility" | adopted | `framework.md` 1014 |
-| 604–616 | 485–495 | `review.isolation` rule | adopted | named by the `idea-ledger` review template's `## Isolation` text, so the renderer adds it (design D5, owner decision 6); not a difference from B1b |
-| – | 477–484 | New `evidence.exploratory-vs-confirmatory` rule section | adopted | named by the `research/report.md` template's `## Answers` text (task 4.3), so the renderer adds it (design D5, owner decision 6) |
+| 373 | 270–272 | `routing.owner-messages` section | adopted | `framework.md` 925 |
+| 397 | 282 | `owner.requests` heading drops "(always applies)"; text equal | layout | the heading is the catalogue title |
+| 409–416 | 274–280 | `records.privacy` moved earlier | layout | see above |
+| 435 | 312 | `planning.explore-stance` "In a review": "…, hidden coupling and reversibility" | adopted | `framework.md` 1014 |
+| 604–616 | 491–501 | `review.isolation` rule | adopted | named by the `idea-ledger` review template's `## Isolation` text, so the renderer adds it (design D5, owner decision 6); not a difference from B1b |
+| – | 483–490 | New `evidence.exploratory-vs-confirmatory` rule section | adopted | named by the `research/report.md` template's `## Answers` text (task 4.3), so the renderer adds it (design D5, owner decision 6) |
 
 No difference is unclassified.
 
