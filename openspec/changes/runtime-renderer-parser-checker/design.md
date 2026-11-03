@@ -284,6 +284,19 @@ nothing is added that `parse()` lacks. No agent-facing surface uses it.
   controls;
 - an `AGENTS.md` split (H3), which is C3's.
 
+**A template's named rules** (owner decision 6). After the templates are
+rendered without comments, each catalogue rule id that appears in their
+text as a whole token, with or without "rule" before it and with or
+without backticks, joins the card's rules. Comment text never counts. On
+the `idea.intent` card this adds `review.isolation`, named by the
+`idea-ledger` review template's `## Isolation` line, and
+`evidence.exploratory-vs-confirmatory`, named by the research report
+template's line from D8.
+
+**Default route lines.** The `See: \`blocked-route\`` and
+`See: \`findings-route\`` lines are renderer layout: the renderer writes
+them to name the preamble topic that states each default route.
+
 ### D6. One check script
 
 `bin/check-framework.mjs` runs, in order:
@@ -318,8 +331,11 @@ cross-ledger citations run against the current adopted text. Restoring them
 also brings back their warnings, such as "purpose has no row", "record has
 no row" and the cross-ledger warnings. The warning counts are recorded at
 base, after the tracing is restored and after the new warning is added,
-with each rise explained. Later edits to
-those items are traced again. This was prototyped at base and reverted: the
+with each rise explained. Later edits to the adopted actions' purpose,
+steps, routes and records are traced again. Catalogue items and preamble
+topics are resolved but not traced, and frame adopts no action, so its
+tracing has nothing to check; the checker's output line and both READMEs
+say so. This was prototyped at base and reverted: the
 counts are unchanged at planning 0/0, frame 0/1 and change 0/23.
 
 It also adds a warning for a `preamble:<topic>` destination that names no
@@ -378,28 +394,6 @@ The evidence records each result for the strategy reconciliation.
 one of them; it applies the same rule only by choice. The specification
 result therefore leaves the accepted specs unchanged.
 
-**A template's named rules** (owner decision 6). After the templates are
-rendered without comments, each catalogue rule id that appears in their
-text as a whole token, with or without "rule" before it and with or
-without backticks, joins the card's rules. Comment text never counts. On
-the `idea.intent` card this adds `review.isolation`, named by the
-`idea-ledger` review template's `## Isolation` line.
-
-### D11. The full-text guardrail (owner decision 7)
-
-B1b's accepted card told the agent how to read a spec's full text, but
-`framework.md` holds no such wording, so the C1 card lost it. One
-sentence is appended to the `project.spec-text` fact's Definition, worded
-from B1b's `cards/h6.md` lines 342–343:
-
-> Read a spec's full text only through its command, and read all of the
-> output, every requirement and scenario; do not cut it with `head`,
-> `grep` or `sed` or read part of a saved copy, since an excerpt or a line
-> range is not the full text.
-
-This is the only C1 edit that changes what `framework.md` says. The
-owner chose it (option B2). No Notes change.
-
 ## Decisions taken at planning
 
 Found while writing the plan and answered by the owner in this session.
@@ -436,8 +430,12 @@ Found while writing the plan and answered by the owner in this session.
    "A". Like decision 2, it states what the routes already do.
 6. **A rule named by a rendered template is on the card** (D5). Found at
    Change Review round 1. Owner: "question a - yes".
-7. **The full-text guardrail is added to `project.spec-text`** (D11).
-   Found at Change Review round 1. Owner: "ok B2".
+7. **No full-text guardrail on `project.spec-text`.** At Change Review
+   round 1 the owner chose to add B1b's guardrail ("ok B2"). Round 2 found
+   it contradicts `read-context`'s proportional rule, which A3 adopted to
+   replace that sentence (B1b report §4 and §6: it held in 2 of 6 runs and
+   raised reading cost about tenfold). Owner: "ok f1c": withdrawn. The
+   proportional rule in step 1 is the only spec-reading instruction.
 
 ## Effect envelope
 
@@ -481,8 +479,5 @@ actions, paid model calls, live agent runs, publication or remote effects.
 - **Cards lack the rules that live only in Notes** until the follow-up
   change moves them (decision 4). *Mitigation:* no agent runs a rendered
   card before C3, and the inventory lists every such sentence.
-- **D11 changes agent-read meaning.** *Mitigation:* one sentence, taken
-  from B1b's accepted card, chosen by the owner; the card comparison
-  records it as adopted.
 - **The mapping checker's warning counts rise** (D7). *Mitigation:* the
   rise is exactly the `preamble:batching` rows, listed in the evidence.

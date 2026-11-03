@@ -211,3 +211,29 @@ Each correction was checked against its finding and the source:
   - `notes-inventory.md` (AE13);
   - the task 5.1 adopted-draft logic;
   - the 5.3 README sentences.
+
+## Round 4 (from Change Review round 2)
+
+### Stage 2
+
+- **Source:** `findings.md`, Change Review round 2.
+- **Finding 1:** resolved by the owner's "ok f1c". D11 is withdrawn, and decision 7 records why: A3's proportional rule replaced B1b's guardrail, citing B1b report §4 and §6. AE15 now checks that the sentence is absent.
+- **Findings 3 and 6(c):** the D7 tracing scope and the D5 paragraph placement are corrected in the design.
+- **Finding 7:** falls away with D11.
+- **Findings 2, 5, 6(a), 6(b) and 6(d):** in tasks 8.2–8.5.
+
+### Stage 1, bounded, context-integrated
+
+- Coverage is `bounded`. Rigor is Verification.
+- Checked:
+  - each round 2 finding maps to a task or a design edit;
+  - no D11 claim remains in the proposal or the design except decision 7's record of the withdrawal;
+  - `openspec validate --strict` passes;
+  - the effect envelope is unchanged.
+- No new finding.
+
+### Result
+
+- **Result:** stable.
+- **Execution authority:** owner "approve" for this route, and "ok f1c" for this correction round. It covers group 8 only.
+- **Next:** the Change Review that follows is bounded and runs in the planner session. It is round 3 of the current count, so any new defect batch stops for the owner.
