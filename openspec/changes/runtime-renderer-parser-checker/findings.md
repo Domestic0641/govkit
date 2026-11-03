@@ -61,3 +61,22 @@ Neither change is dispositioned here. The review fixes 1, 2 and 4 above are carr
 | 7 | D11 has no Kit source provenance in `framework.md`. | Accepted. Add a Kit source clause (never rendered). The Documentation Plan gains it. | Change Update, then Execute |
 
 The correction round stays inside C1's approved paths. The next return is `bounded`.
+
+## Change Review round 3
+
+- **Delivery checkpoint:** `406802e6` (43/43 tasks). Review baseline `3beb6cc5`. Coverage `bounded`, rigor Verification. Stage 1 ran context-integrated in this session. Round 3 of the current count.
+- **Observed by the presiding reviewer at `406802e6`:**
+  - `check-framework.mjs`: 39 ok, 0 FAIL.
+  - `check-server.mjs`: 0 problems.
+  - The six `check-mapping.mjs` runs give 0/0, 0/1 and 0/23. The frame source line states the tracing scope.
+  - `framework.md` differs from base `382ef2e1` only by the 12 D3 lines, so D11 is withdrawn.
+  - The card carries no guardrail sentence. It shows `review.isolation` and `evidence.exploratory-vs-confirmatory` once each.
+  - `notes-inventory.md` has no route `Effects` cell and no "task 2.8".
+  - The sentence-level Notes check covers every action's Notes, with the outside-Notes exception.
+  - Both README sentences match the code.
+  - `matchesCheckpoint('cafde3ae…', 406802e6, {change})` returned `true`.
+  - `openspec validate --strict` passes.
+  - The changed paths are inside the approved scope.
+- **Result:** every round 2 finding is resolved. No new finding.
+- **Nonblocking:** the Notes check ignores sentences under 30 characters, as the evidence records.
+- **Acceptance readiness:** Automated Evidence 1–15 are supported within the tested conditions. AE15 now checks that the guardrail is absent. Human Acceptance 1 is pending the owner's read of the card.
