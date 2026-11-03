@@ -95,3 +95,18 @@ Scope: the changed surfaces since `102e090b`, plus the proof that depends on the
 
   The planner offered these as later items. The owner has not yet directed them into this change.
 - **Human Acceptance:** still pending. The walkthrough runs on the corrected text.
+
+## Round 1 (new count, bounded): owner blocker correction
+
+- **Entry:** Change Execute return at `a7743cb2` (tasks 9.1 to 9.4, SR §13), from plan checkpoint `b772ba02`.
+- **Coverage:** `bounded`. The correction is fully specified by SR §13. Stage 1 is context-integrated.
+- **Stage 1:**
+  - **Matches the scratch application:** `framework.md`, `W/STATUS.md` and `W/HANDOFF.md` are byte-identical to SR §13 applied to a scratch copy of `1d51fbb3` (`/tmp/a4a-of1`).
+  - **Differs only in indentation:** the schema and the history README.
+    - My scratch run dropped the list-continuation indent in §6 `Kind: blocked` and kept a stray indent on the README paragraph. The delivered forms are correct.
+  - **Mapping:** the six `of1-*` mapping outputs are identical to `after-*`, and `check()` and `check-server` report 0 problems.
+  - **Adoption map:** 82 of 82 items found once. Text changed in four items only: `change.propose`, `blocked-route`, `findings-route` and `owner.continue-or-stop`.
+  - **Landing checks:** `after-landing.txt` shows 155 checks, 0 failed, and no trailing whitespace.
+  - **Practice archive and pre-integration:** the raw practice archive passed with no paths, and the pre-integration check exited 0.
+  - **Cosmetic, not changed:** a short line break after "`blocker` entry" in schema §6. It comes from the SR wording, and Markdown renders it as one paragraph.
+- **Stage 2:** no findings. Ready for Human Acceptance 1 and 2, which the owner is taking as a walkthrough.
