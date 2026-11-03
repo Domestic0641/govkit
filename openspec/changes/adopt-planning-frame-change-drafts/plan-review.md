@@ -115,3 +115,21 @@ Each finding was checked against the files before it was disposed.
 - **Raw run:** `whitespace-failed`. The one path is `openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/evidence/after-landing.txt`, with trailing whitespace on 17 lines. `E/ae4.py` line 83 cuts each snippet to 70 characters, and the cut can end in a space. This was not caught at delivery: the staged whitespace check excludes captured outputs, but the practice archive's full-tree check does not.
 - **Run with `--preserved-evidence` for that path:** `passed`; spec combination passed; no other path. This only locates the finding; it is not a clean result and not a waiver.
 - **Stage 2:** CR4, accepted as a plan defect from the practice archive and the one newly exposed batch of this count. The correction is in tasks 8.3 and 8.4: `ae4.py` trims the snippet, AE4 is rerun into `E/after-landing.txt`, and a raw practice archive must pass before the executor's checkpoint. Change Review round 2 checks the raw result.
+
+## Round 2 (bounded)
+
+### Preflight
+
+- **Entry:** Change Update returns `e5e7e216` (CR1 to CR3) and `8c2405c2` (CR4). Coverage `bounded`; Stage 1 runs in this session.
+- **Practice archive:** as recorded for round 1. The raw finding is the CR4 path only, and the corrected tasks remove it in Execute.
+
+### Stage 1 (context-integrated)
+
+- **SR §12:** applied on a full scratch copy (`git archive`). Each OLD anchor occurs once, and each NEW string occurs once. In schema §4, a word-level diff shows only the new sentence pair. `check()` reports 0 problems, `check-server` is clean, and the strict mapping summaries for planning, frame and change are the same as `E/after-*`.
+- **Proposal, design and tasks:** AE2's rerun scope, the new Human Acceptance 1 point under item 2, D5a, and tasks 8.1 to 8.4 agree with SR §12 and the dispositions.
+- **Wording:** one fix in this round, task 8.4's archive step reworded to run on the checkpoint commit. No other item.
+
+### Stage 2
+
+- **Result:** stable at the commit that records this round. No new item.
+- **Execution authority:** the owner's plan confirmation and approval of the unattended run (Pi session `01a19f53`, 2026-11-03). Route: a new Change Execute (Opus 5.5 medium); its delivery returns here for Change Review round 2.
