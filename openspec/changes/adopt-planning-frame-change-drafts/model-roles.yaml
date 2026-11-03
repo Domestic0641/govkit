@@ -1,0 +1,20 @@
+# Change overlay for adopt-planning-frame-change-drafts (owner-approved model
+# strategy, 2026-11-03; design D1). The one Fable 5.1 sitting
+# (claude-bridge/claude-fable-5-1, thinking medium) is a work launch, and
+# Change Review Stage 1 (claude-bridge/claude-opus-5-5, thinking high) is
+# named in design D1 as the controlling plan for isolated review, since the
+# overlay has no role for either.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
