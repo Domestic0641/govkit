@@ -20,3 +20,8 @@ text (its Change Review round 1): the rule `owner.continue-or-stop`, the
 origin-entry line of `change.propose`'s `meaning written` route, and the
 schema's §4 paragraph on where a step may stop. These files keep the
 wording as it was adopted.
+
+A second correction followed the owner's direction at the same review:
+an owner need at a step that cannot stop is a blocker on the `blocked`
+route. It changed the `blocked-route` and `findings-route` topics,
+`owner.continue-or-stop`, and the schema's §4 and §6.

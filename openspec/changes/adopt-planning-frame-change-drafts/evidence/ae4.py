@@ -42,7 +42,9 @@ drafts = [
  ('planning', '    - writes `idea`: on a correction that left the sequence with one item, the artifact rewritten without the sequence it carried (write: update);'),
  ('planning', "A4a (2026-11): the replacement is that route's own write on `idea`,"),
 ]
-for f, s in drafts: want(H + f + '.md', s); want(FW, s)
+# SR §13.3 and §13.4 replaced these in framework.md; the frozen drafts keep them.
+superseded = {s for f, s in drafts if f == 'frame' and any(s in o or o in s for o in [first('### 13.3', k) for k in (0, 2, 4)] + [first('### 13.4', k) for k in (0, 2)])}
+for f, s in drafts: want(H + f + '.md', s); want(FW, s, 0 if s in superseded else 1, 'SR §13 OLD' if s in superseded else '')
 want(FW, 'The preamble topics below are stated once for every action and never per action. Each carries Status, Summary, Statement and Kit source.', label='SR §9 intro')
 want(FW, "the target document's own form", 0, 'SR §2'); want(H + 'change.md', "the target document's own form", 0, 'SR §2')
 # Schema (SR §3, §4.1, §4.4, §6, §8.1).
@@ -78,7 +80,8 @@ want(HO, 'Adopted into `framework.md` by A4a (2026-11). The files named below ar
 want(HO, 'Numbered for reference; 43 items.'); want(HO, first('### 11.2a'))
 want(ST, '## Adoption into framework.md (2026-11, roadmap item A4a)')
 # Change Review round 1 corrections (SR §12): NEW once, replaced OLD 0; the frozen copies keep the adopted wording.
-for n in (1, 3, 5): want(FW, first('### 12.1', n), label='SR §12.1')
+for n in (3, 5): want(FW, first('### 12.1', n), label='SR §12.1')
+want(FW, first('### 12.1', 1), 0, 'SR §12.1, replaced by §13.5')
 for s in ['Otherwise stop only when a required decision or permission is missing (a stop)', 'approval required (one named owner permission']:
     want(FW, s, 0, 'SR §12.1 OLD'); want(H + 'rules.md', s, 1, 'SR §12.1 frozen')
 want(SC, first('### 12.2'), label='SR §12.2'); want(SC, 'governed path; it is not a stop', label='SR §12.2')
@@ -86,6 +89,17 @@ want(SC, 'stops there, asks, and continues with the answer. A step whose own', l
 want(FW, first('### 12.3', 1), label='SR §12.3'); want(FW, first('### 12.3', 0) + '\n', 0, 'SR §12.3 OLD')
 want(H + 'planning.md', first('### 12.3', 0) + '\n', 1, 'SR §12.3 frozen')
 want(H + 'README.md', first('### 12.4'), label='SR §12.4')
+# The owner's blocker correction (SR §13): NEW once, replaced OLD 0; the frozen drafts keep the adopted wording.
+want(SC, first('### 13.1'), label='SR §13.1'); want(SC, first('### 13.2', 1), label='SR §13.2'); want(SC, first('### 13.2', 0), 0, 'SR §13.2 OLD')
+# §13.5's OLD is §12.1's post-adoption text, so only §13.3 and §13.4 have a frozen copy to keep.
+for h, ks, fr in [('### 13.3', (0, 2, 4), 'frame'), ('### 13.4', (0, 2), 'frame'), ('### 13.5', (0,), None)]:
+    for k in ks:
+        sr = 'SR §' + h[4:]; want(FW, first(h, k + 1), label=sr); want(FW, first(h, k), 0, sr + ' OLD')
+        if fr: want(H + fr + '.md', first(h, k), 1, sr + ' frozen')
+for path in (SC, FW):
+    for s in ('records the need as an', 'recorded as an open line', 'becomes an open line'): want(path, s, 0, 'SR §13 open-line')
+want(ST, 'the need is a blocker that `review.dispose` routes to the earliest', label='SR §13.6'); want(ST, 'the need is an open line that', 0, 'SR §13.6 OLD')
+want(H + 'README.md', first('### 13.6'), label='SR §13.6')
 fails = 0
 for p, s, n, label in rows:
     c = text(p).count(s); ok = c == n; fails += not ok
@@ -93,7 +107,7 @@ for p, s, n, label in rows:
 # HANDOFF §c marks: each once on its own item's line.
 marks = {'14': 'Shared-rule part done 2026-11 (A4a)', '23': 'Schema wording done 2026-11 (A4a); the parser stays with C1.',
          '24': 'Schema wording and invariant done 2026-11 (A4a)', '26': '*Done 2026-11 (A4a).*', '27': '*Done 2026-11 (A4a).*',
-         '42': '*Done 2026-11 (A4a): schema §4, `blocked-route` and `findings-route`.*'}
+         '42': '*Done 2026-11 (A4a): schema §4 and §6, `blocked-route`, `findings-route` and `owner.continue-or-stop`; at any other step the need is a blocker (owner, 2026-11-03).*'}
 lines = text(HO).split('\n')
 for k, m in marks.items():
     on = [l for l in lines if l.startswith(k + '. ')]; ok = len(on) == 1 and on[0].endswith(m) or (len(on) == 1 and m in on[0])

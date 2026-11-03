@@ -1,19 +1,19 @@
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: An owner decision or permission that remains is not a blocker: the act
-ok  1/1 openspec-kit2/framework.md :: An owner decision or permission that remains is not a blocker: the act
+ok  0/0 openspec-kit2/framework.md :: SR §13 OLD An owner decision or permission that remains is not a blocker: the act
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Which steps may stop for it: only a step whose `Stop` permits (schema
 ok  1/1 openspec-kit2/framework.md :: Which steps may stop for it: only a step whose `Stop` permits (schema
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: An owner decision, permission or direction needed at a step whose `Sto
-ok  1/1 openspec-kit2/framework.md :: An owner decision, permission or direction needed at a step whose `Sto
+ok  0/0 openspec-kit2/framework.md :: SR §13 OLD An owner decision, permission or direction needed at a step whose `Sto
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Schema §4, where a step may stop (A4a, 2026-11).
-ok  1/1 openspec-kit2/framework.md :: Schema §4, where a step may stop (A4a, 2026-11).
+ok  0/0 openspec-kit2/framework.md :: SR §13 OLD Schema §4, where a step may stop (A4a, 2026-11).
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md :: unless an open item routed to it is an owner question for that stop; t
 ok  1/1 openspec-kit2/framework.md :: unless an open item routed to it is an owner question for that stop; t
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md :: the approval stop is not re-asked when unchanged (owner, AU2), except
 ok  1/1 openspec-kit2/framework.md :: the approval stop is not re-asked when unchanged (owner, AU2), except
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: it is distinct from an owner decision or permission that remains, whic
-ok  1/1 openspec-kit2/framework.md :: it is distinct from an owner decision or permission that remains, whic
+ok  0/0 openspec-kit2/framework.md :: SR §13 OLD it is distinct from an owner decision or permission that remains, whic
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: a lone remaining owner decision is not the blocked route: it is asked
-ok  1/1 openspec-kit2/framework.md :: a lone remaining owner decision is not the blocked route: it is asked
+ok  0/0 openspec-kit2/framework.md :: SR §13 OLD a lone remaining owner decision is not the blocked route: it is asked
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md :: (`blocked` to `review.dispose`; a worker returns the blocker to its ca
 ok  1/1 openspec-kit2/framework.md :: (`blocked` to `review.dispose`; a worker returns the blocker to its ca
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Origin entry. Written by change.propose's meaning written route, once
@@ -80,9 +80,9 @@ ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: Adopted int
 ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: Numbered for reference; 43 items.
 ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: 43. **Left by A4a (2026-11).** Recorded: `wording-sitting.md`, "Open p
 ok  1/1 roadmaps/action-framework-conversion/workspace/STATUS.md :: ## Adoption into framework.md (2026-11, roadmap item A4a)
-ok  1/1 openspec-kit2/framework.md :: SR §12.1 Otherwise stop for the owner only at a step whose `Stop` permits it, w
 ok  1/1 openspec-kit2/framework.md :: SR §12.1 approval required (at such a stop, one named owner permission or mater
 ok  1/1 openspec-kit2/framework.md :: SR §12.1 "Why control returns" reconciled with schema §4, where a step may stop
+ok  0/0 openspec-kit2/framework.md :: SR §12.1, replaced by §13.5 Otherwise stop for the owner only at a step whose `Stop` permits it, w
 ok  0/0 openspec-kit2/framework.md :: SR §12.1 OLD Otherwise stop only when a required decision or permission is missing
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md :: SR §12.1 frozen Otherwise stop only when a required decision or permission is missing
 ok  0/0 openspec-kit2/framework.md :: SR §12.1 OLD approval required (one named owner permission
@@ -94,6 +94,35 @@ ok  1/1 openspec-kit2/framework.md :: SR §12.3 - writes `change-ledger`: origin
 ok  0/0 openspec-kit2/framework.md :: SR §12.3 OLD - writes `change-ledger`: origin entry: the idea and, for a sequence i
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: SR §12.3 frozen - writes `change-ledger`: origin entry: the idea and, for a sequence i
 ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/README.md :: SR §12.4 After adoption, the same change corrected three passages in the adopte
+ok  1/1 openspec-kit2/schema/action-schema.md :: SR §13.1 **Where a step may stop.** An action stops for the owner only at a ste
+ok  1/1 openspec-kit2/schema/action-schema.md :: SR §13.2 worker returned nothing usable, the owner withdrew, an owner decision,
+ok  0/0 openspec-kit2/schema/action-schema.md :: SR §13.2 OLD worker returned nothing usable, the owner withdrew. Writes a `blocker`
+ok  1/1 openspec-kit2/framework.md :: SR §13.3 and no safe action within the action's current authority can resolve i
+ok  0/0 openspec-kit2/framework.md :: SR §13.3 OLD and no safe action within the action's current authority can resolve i
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: SR §13.3 frozen and no safe action within the action's current authority can resolve i
+ok  1/1 openspec-kit2/framework.md :: SR §13.3 An owner decision, permission or direction that remains is asked only
+ok  0/0 openspec-kit2/framework.md :: SR §13.3 OLD An owner decision or permission that remains is not a blocker: the act
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: SR §13.3 frozen An owner decision or permission that remains is not a blocker: the act
+ok  1/1 openspec-kit2/framework.md :: SR §13.3 a lone remaining owner decision is asked at a step whose `Stop` permit
+ok  0/0 openspec-kit2/framework.md :: SR §13.3 OLD a lone remaining owner decision is not the blocked route: it is asked
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: SR §13.3 frozen a lone remaining owner decision is not the blocked route: it is asked
+ok  1/1 openspec-kit2/framework.md :: SR §13.4 An owner decision, permission or direction needed at a step whose `Sto
+ok  0/0 openspec-kit2/framework.md :: SR §13.4 OLD An owner decision, permission or direction needed at a step whose `Sto
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: SR §13.4 frozen An owner decision, permission or direction needed at a step whose `Sto
+ok  1/1 openspec-kit2/framework.md :: SR §13.4 Schema §4, where a step may stop (A4a, 2026-11; owner, 2026-11-03: an
+ok  0/0 openspec-kit2/framework.md :: SR §13.4 OLD Schema §4, where a step may stop (A4a, 2026-11).
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: SR §13.4 frozen Schema §4, where a step may stop (A4a, 2026-11).
+ok  1/1 openspec-kit2/framework.md :: SR §13.5 (a stop); a need at any other step is a blocker, which the blocked rou
+ok  0/0 openspec-kit2/framework.md :: SR §13.5 OLD (a stop); a need at any other step becomes an open line that the findi
+ok  0/0 openspec-kit2/schema/action-schema.md :: SR §13 open-line records the need as an
+ok  0/0 openspec-kit2/schema/action-schema.md :: SR §13 open-line recorded as an open line
+ok  0/0 openspec-kit2/schema/action-schema.md :: SR §13 open-line becomes an open line
+ok  0/0 openspec-kit2/framework.md :: SR §13 open-line records the need as an
+ok  0/0 openspec-kit2/framework.md :: SR §13 open-line recorded as an open line
+ok  0/0 openspec-kit2/framework.md :: SR §13 open-line becomes an open line
+ok  1/1 roadmaps/action-framework-conversion/workspace/STATUS.md :: SR §13.6 the need is a blocker that `review.dispose` routes to the earliest
+ok  0/0 roadmaps/action-framework-conversion/workspace/STATUS.md :: SR §13.6 OLD the need is an open line that
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/README.md :: SR §13.6 A second correction followed the owner's direction at the same review:
 ok  HANDOFF item 14 mark
 ok  HANDOFF item 23 mark
 ok  HANDOFF item 24 mark
@@ -125,4 +154,4 @@ ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/hist
 ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.mapping.md
 ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md
 
-126 checks; 0 failed
+155 checks; 0 failed

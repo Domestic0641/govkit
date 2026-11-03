@@ -259,7 +259,7 @@ preamble topics, the five planning actions and `change.write`. The drafts
 and their mapping files moved to `history/adopted-drafts/`. The schema took
 the route `Command` invariant (17), the `when:` part on Records, the rule
 that a step stops only where its `Stop` permits (HANDOFF item 42: elsewhere
-the need is an open line that `review.dispose` routes to the earliest
+the need is a blocker that `review.dispose` routes to the earliest
 approval stop that can ask it, and that stop asks it even when the approval
 is otherwise unchanged), the Context form that names the routed
 entry in either ledger, and the single change route's write that removes a

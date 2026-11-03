@@ -520,3 +520,145 @@ pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (
 - **Checkpoint:** this record was then amended into that `execute:`
   commit. The amended commit differs from `b0f739de` only in this
   `evidence.md` record.
+
+## Owner blocker correction
+
+The owner directed, at Change Review round 2, that an owner need at a step
+that cannot stop is a blocker on the `blocked` route (`findings.md` OF1,
+"Yes, to all three"). Change Update put it in SR §13 and tasks 9.1 to 9.4.
+This section records the corrective execution from plan checkpoint
+`b772ba02`. Earlier results stay valid except where this section replaces
+them (design D5a).
+
+### 9.1 SR §13.1 to §13.6
+
+- **Method:** a scratch script took each OLD and NEW string from SR §13's
+  fenced blocks and asserted that each OLD anchor occurred once before
+  replacing it. §13.1 replaced the span from `**Where a step may stop.**`
+  through `governed path; it is not a stop in disposition.` with the SR
+  block. §13.6 appended the README paragraph after one blank line.
+- **Result:** 20 checks, 0 failed: each NEW string occurs once in its
+  target, and each replaced OLD string returns 0. `grep -c "records the
+  need as an\|recorded as an open line\|becomes an open line"` returns 0 on
+  `K/schema/action-schema.md` and on `K/framework.md`. A word-level diff of
+  schema §4 shows only the open-line text giving way to the blocker text.
+
+### 9.2 Checks on the corrected text
+
+- **Commands:** as in 8.2.
+- **Result:** `check()` reports 13 actions and 0 problems. `check-server`
+  exits 0 with 0 problems. Both outputs are byte-identical to `E/cr1-*`.
+  All six mapping outputs are byte-identical to `E/after-*`, so the counts
+  are unchanged.
+- **Outputs:** `evidence/of1-framework-check.txt`,
+  `evidence/of1-check-server.txt`, `evidence/of1-<ledger>[-strict].txt`.
+
+### 9.3 Automated Evidence 2, 4 and 5 rerun
+
+- **Automated Evidence 2:** a scratch folder outside the worktree held the
+  four frozen drafts from `W/history/adopted-drafts/` and
+  `framework.before.md` from base `f5900359`. SR §12.1 and §13.5 were
+  applied to `rules.md`, §12.3 to `planning.md`, and §13.3 and §13.4 to
+  `frame.md`, each OLD anchor asserted once. `node evidence/ae2.mjs
+  <scratch> openspec-kit2/framework.md` reports 82 draft items, 82 found
+  once and 0 not. The ten status changes are the same as at delivery. An
+  item-by-item comparison of the frozen and corrected drafts finds exactly
+  four changed items: `change.propose`, `owner.continue-or-stop`,
+  `blocked-route` and `findings-route`, as the plan expects. Output:
+  `evidence/of1-adoption-map.txt`.
+- **Automated Evidence 4:** `ae4.py` gains the SR §13 rows:
+  - the §13.1 and §13.2 NEW strings occur once in the schema, and the §13.2
+    OLD string returns 0;
+  - each §13.3 to §13.5 NEW string occurs once in `framework.md`, and each
+    OLD string returns 0;
+  - the §13.3 and §13.4 OLD strings still occur once in the frozen
+    `frame.md` (design D5a);
+  - the three open-line greps return 0 on the schema and on `framework.md`;
+  - the STATUS line and the README paragraph from §13.6 occur once each.
+
+  The rows that §13 supersedes now expect 0 in `framework.md`: the five
+  `frame` draft strings, and §12.1's "Why control returns" NEW text, which
+  §13.5 replaces. The item 42 mark takes its §13.6 text. §13.5's OLD string
+  is §12.1's post-adoption text, so it has no frozen-copy row: the frozen
+  `rules.md` keeps the adopted wording, which the §12.1 frozen rows already
+  check. `python3 -I evidence/ae4.py` reports 155 checks, 0 failed, and no
+  output line ends in whitespace. Output: `evidence/after-landing.txt`,
+  replacing round 1's run.
+- **Automated Evidence 5:** since base `f5900359`, the boundary lists round
+  1's paths plus only this change's own evidence files (`cr1-boundary.txt`
+  and the `of1-*` outputs). `openspec validate
+  adopt-planning-frame-change-drafts --strict` passes. `git diff --cached
+  --check <base>` over every staged path, the captured outputs included,
+  exits 0. Output: `evidence/of1-boundary.txt`.
+
+### 9.4 Record, checkpoint and practice archive
+
+- **Human Acceptance 1 and 2:** still pending. The walkthrough runs on the
+  corrected text, including the blocker reading of SR §13 under item 2.
+- **Pre-integration check:** run on the staged correction; the result
+  follows.
+
+#### Pre-integration check (owner blocker correction)
+
+Run on the staged correction before this record was added (`./osgk integration-check run`). It ran the full suite, as before.
+
+```text
+pre-integration check: pass
+tree: 720b0544a7ff98f80d995beaf32d54495ff4bc0b
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 169509ms
+output tail:
+ok 499 - truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+  ---
+  duration_ms: 4.698026
+  type: 'test'
+  ...
+# Subtest: a changed branch or PR membership/head invalidates retained creation evidence
+ok 500 - a changed branch or PR membership/head invalidates retained creation evidence
+  ---
+  duration_ms: 2.170332
+  type: 'test'
+  ...
+# Subtest: normal gh authentication is used only for bounded GET calls and safe errors
+ok 501 - normal gh authentication is used only for bounded GET calls and safe errors
+  ---
+  duration_ms: 1.79701
+  type: 'test'
+  ...
+# Subtest: cached equal-head classification still obeys time and retained-evidence bounds
+ok 502 - cached equal-head classification still obeys time and retained-evidence bounds
+  ---
+  duration_ms: 91.3003
+  type: 'test'
+  ...
+# Subtest: root creation front door returns clear/collision/incomplete without credential or Git effects
+ok 503 - root creation front door returns clear/collision/incomplete without credential or Git effects
+  ---
+  duration_ms: 947.811199
+  type: 'test'
+  ...
+1..503
+# tests 527
+# suites 0
+# pass 525
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 169243.869455
+pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (openspec/changes/adopt-planning-frame-change-drafts/model-roles.yaml changes kit behaviour)
+```
+
+#### Practice archive (owner blocker correction)
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change adopt-planning-frame-change-drafts --target-ref main --json`, on
+  checkpoint `133d3847`, without `--preserved-evidence`.
+- **Result:** `passed`; `paths` empty; whitespace source `133d3847`,
+  target `f5900359`; the `synchronized-specs` and `prospective-integration`
+  checks both exit 0, with no findings.
+- **Checkpoint:** this record was then amended into that `execute:`
+  commit. The amended commit differs from `133d3847` only in this
+  `evidence.md` record.
