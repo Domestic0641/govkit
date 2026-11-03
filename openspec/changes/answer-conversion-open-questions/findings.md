@@ -189,3 +189,26 @@ Human Acceptance 1 to 4 stay pending until Stage 2 is stable.
 No item needs disposition. Review Findings 1 to 4 and CR-1 are resolved.
 Delivery is **stable and acceptance-ready**. Human Acceptance 1 to 4 are
 pending the owner.
+
+## Human Acceptance (authoritative entry)
+
+The owner answered "Accept and complete" (2026-11-03). They read the files
+listed at the acceptance request and took up one point (stops).
+
+- **Human Acceptance 1 (answers carried as given): passed.** The owner
+  accepted the seven quoted carrying sentences: shape approval, overlap at
+  the objective, overlap at the proposal, `blocked-route`,
+  `project.context`, the `verify-units` fold and `worker`.
+- **Human Acceptance 2 (planning drafts, HANDOFF #20): passed.**
+- **Human Acceptance 3 (change drafts, HANDOFF #21): passed.**
+- **Human Acceptance 4 (infrastructure §3, HANDOFF #28): passed.**
+- **New work raised at acceptance:** HANDOFF §c item 42 (stops only where a
+  step permits one), for A4a, committed at `34f04f5e`. The owner kept A3's
+  landed `blocked-route` text. It is not an A3 defect.
+- **Limitation:** `34f04f5e` changes records only (`W/HANDOFF.md` and
+  `evidence.md`) after Change Review round 2, so review coverage stands.
+  The round 2 pre-integration record (tree `bc6a8642`) no longer matches
+  the tip, because `HANDOFF.md` changed. Change Complete's gate reruns the
+  check.
+
+Completion approved: the owner's "Accept and complete" (2026-11-03).
