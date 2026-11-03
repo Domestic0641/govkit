@@ -42,3 +42,41 @@
 
 - **Route:** Plan Review Stage 2 in this planner (`plan-review.md`, a new count for Change Review round 1), then Change Update, then Plan Review, then a new Change Execute, then Change Review round 2 here.
 - **Not affected:** the delivery's other results. Automated Evidence 1, 3 and 5 and the boundary check stay valid. Automated Evidence 2 and 4 are rerun only for the corrected items.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic. Change Execute delivered tasks 8.1 to 8.4 under plan-confirmation and returned to the planner session.
+- **Placement:** branch `change/adopt-planning-frame-change-drafts`, base `f5900359`; plan baseline `102e090b` (Plan Review round 2 after Change Review round 1, stable); delivery checkpoint `6b8296f8`; worktree clean.
+- **Diagnostics:** `all_done`, 22 of 22; `openspec validate --strict` passes.
+- **Pre-integration record:** `pass`, tree `c0998196`. `matchesCheckpoint(…, 6b8296f8, {change})` returns `true`. `.osgk/integration-check.yaml` is unchanged since the base.
+- **Count:** round 2 of the count that began at round 1 (no owner direction since). Within the limit.
+- **Coverage:** `bounded`, a delivery returned after a review correction. Rigor Focused. Stage 1 is context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Scope: the changed surfaces since `102e090b`, plus the proof that depends on them.
+
+- **SR §12.1 to §12.3:** `K/framework.md` and `K/schema/action-schema.md` at `6b8296f8` are byte-identical to my own independent application of SR §12 to `eb8a50c9` (a `git archive` scratch copy). That covers CR1, CR2, CR3 and the line break.
+- **SR §12.4:** the history README gains exactly the §12.4 paragraph. No frozen draft or mapping file changed since `eb8a50c9`.
+- **Checks:**
+  - `check()`: 0 problems.
+  - `check-server`: 0 problems.
+  - The six mapping outputs and the check-server and framework-check outputs are byte-identical to `E/after-*`.
+  - `E/cr1-adoption-map.txt` shows 82 of 82 items, with exactly two whose text changed: `change.propose` and `owner.continue-or-stop`.
+- **CR4:**
+  - `E/after-landing.txt`: 126 checks, 0 failed, and no line ends in whitespace.
+  - A raw practice archive on `6b8296f8` (no `--preserved-evidence`) returned `passed`, with no paths and spec combination passed.
+- **Evidence:** the `evidence.md` "Change Review round 1 corrections" section reports these results. The earlier evidence stays valid under D5a: the corrected text is the only thing it depended on that changed, and the reruns cover it.
+- **Findings:** none.
+
+### Stage 2
+
+- **Result:** no item to dispose of. The delivery is stable and ready for acceptance at `6b8296f8`.
+- **Outcome:**
+  - The planning, frame and change drafts are adopted into `framework.md`, with the settled wording of items 1 to 6 and the Change Review corrections.
+  - The drafts are retired to history.
+  - The framework checks report 0 problems, and the mapping checkers are no worse than at base.
+  - No work is shifted to the owner beyond the planned Human Acceptance.
+- **Human Acceptance:** 1 and 2 are pending for the owner. Nothing is inferred as accepted.
