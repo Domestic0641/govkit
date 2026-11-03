@@ -481,3 +481,24 @@ summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23
   after integration. HANDOFF #14 stays with A1 and A4, though the A3 outcome
   lists items 12 to 21. H7 moves to C1. HANDOFF §c item 42 is new input for
   A4a. None of these is written here.
+
+### Pre-integration check on the integrated tree (step 11)
+
+**X** (rehearsal tree) `7c571f78ecdb62d061b38105f982b573d858db58`; **C**
+`608e7f7f`; **T** `81a1ffe6`. **T** is an ancestor of **C**, so **I** is
+**C**'s tree. The check ran through `./osgk integration-check run` on a
+throwaway commit `42eaa0ac` (parents **T** and **C**, no ref). There was one
+run, because the declaration is the same at **T** and **C**.
+
+```text
+pre-integration check: pass
+tree: 17a8460df83ada88f85cad6a13ac7ee32ab899d2
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0 (mode=full; 527 tests, 525 pass, 0 fail, 2 skipped)
+duration: about 171s
+```
+
+The used-packet drift check does not apply, because the plan used no
+improvement packets. **T** did not move after the rehearsal, so the spec
+paths are unchanged.
