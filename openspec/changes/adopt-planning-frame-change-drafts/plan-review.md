@@ -109,3 +109,9 @@ Each finding was checked against the files before it was disposed.
 
 - **Placement of the correction:** the drafts are retired, so SR §12 edits `K/framework.md` and `K/schema/action-schema.md` directly. The frozen copies in `W/history/adopted-drafts/` are not edited. The history README records that these three edits followed adoption.
 - **New judgment items:** 2 (CR1 and CR2 wording). Under the threshold.
+
+### Practice archive (round 1, on `e5e7e216`)
+
+- **Raw run:** `whitespace-failed`. The one path is `openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/evidence/after-landing.txt`, with trailing whitespace on 17 lines. `E/ae4.py` line 83 cuts each snippet to 70 characters, and the cut can end in a space. This was not caught at delivery: the staged whitespace check excludes captured outputs, but the practice archive's full-tree check does not.
+- **Run with `--preserved-evidence` for that path:** `passed`; spec combination passed; no other path. This only locates the finding; it is not a clean result and not a waiver.
+- **Stage 2:** CR4, accepted as a plan defect from the practice archive and the one newly exposed batch of this count. The correction is in tasks 8.3 and 8.4: `ae4.py` trims the snippet, AE4 is rerun into `E/after-landing.txt`, and a raw practice archive must pass before the executor's checkpoint. Change Review round 2 checks the raw result.
