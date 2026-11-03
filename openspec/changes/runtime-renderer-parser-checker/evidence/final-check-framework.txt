@@ -33,6 +33,8 @@ ok   render: no Notes text
 ok   render: each cited rule and always-on topic or rule has its heading once
 ok   render: each rule a rendered template names has its heading once
 ok   render: the idea.intent card shows review.isolation, named by a template
+ok   render: open items sit under How to work this action: the slot, then the Statement, once, and not under Rules in full
+ok   render: the always-on list opens with its lead-in and names each id once, after the title
 ok   render: the run block slot and each fact slot are present
 ok   render: each Template field shows as the entry says
 ok   render: change.propose shows its openspec templates as text; change.write shows none for drafts

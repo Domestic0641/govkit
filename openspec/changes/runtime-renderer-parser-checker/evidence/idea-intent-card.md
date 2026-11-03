@@ -13,16 +13,25 @@ Explore and define with the owner, in conversation, their concrete practical obj
 3. Write each entry under its template, with the header the `record-header` topic describes.
 4. Finish by taking the route the procedure selects.
 
+## Open items
+
+<!-- slot: open items -->
+
+Every action command observes one always-used fact, stated here once: the open items addressed to this action. It holds the lines `review.dispose` accepted and routed here, each with the entry it corrects, its class (fidelity or substance), its reach and the exact realization the disposition accepted where there is one; any blocker that stopped this action; and the lines the command derives itself by comparing each entry this action reads, at the base commit recorded on the action's own latest Record, with that entry now, together with the diff (for example a proposal and design newer than the specs and tasks). The command pastes them with the action, so a fresh session reads them exactly as the continuing session does, and nothing is taken from the conversation or briefed again.
+The pasted block opens with a header line naming the case: a first run; a correction routed to this action; or inputs changed since this action's last records. It ends with a one-line list of the other open lines on the same change and the action each is addressed to, so an intermediate action sees what is coming without acting on it.
+The agent treats each item as a finding of this action. It applies only the lines routed here and never assesses, disposes or confirms them again. The open items are the action's input, not a start marker: on every entry, first run or not, the action runs its procedure from the first step, and each step confirms the record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context and the unaffected meaning, decisions, documentation entries and evidence are preserved. An approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop; then the stop asks it (schema §4). The items are applied together, as one batch, in the one commit the route makes. The record header on everything written says the action was entered from `review.dispose` and names the authority the correction rests on.
+
 # Always-on rules
 
-- **blocked-route** (Default blocked route): Every action's one default route to review.dispose, taken when a concrete blocker stops progress.
-- **context-rules** (Context rules): Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.
-- **record-header** (Record header): The key: value header the record-header helper writes at the top of every entry.
-- **findings-route** (Default findings route): Every action's one default route to review.dispose, taken when its review entry has an open line.
-- **open-items** (Open items addressed to this action): The open lines routed to this action, pasted with it and applied as its own findings.
-- **routing.owner-messages** (Owner messages): Every owner message passes through the routing layer and is classified once: an answer to a pending owner stop (approve, choose) continues the current action; a question or discussion is answered in the current action and records nothing; feedback on drafted or approved work goes to feedback.routing; a new request or a switch of target goes to governance.routing.
-- **records.privacy** (Privacy of records): Encourage: every record and report keeps what locates a cause and nothing that exposes a secret, a person or private material. Prevent: credentials, personal data or raw transcripts in records, or a privacy limit worked around by invention.
-- **owner.requests** (Minimize owner interaction): Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.
+Each rule is given in full under Rules in full below.
+
+- **Default blocked route** (`blocked-route`): Every action's one default route to review.dispose, taken when a concrete blocker stops progress.
+- **Context rules** (`context-rules`): Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.
+- **Record header** (`record-header`): The key: value header the record-header helper writes at the top of every entry.
+- **Default findings route** (`findings-route`): Every action's one default route to review.dispose, taken when its review entry has an open line.
+- **Owner messages** (`routing.owner-messages`): Every owner message passes through the routing layer and is classified once: an answer to a pending owner stop (approve, choose) continues the current action; a question or discussion is answered in the current action and records nothing; feedback on drafted or approved work goes to feedback.routing; a new request or a switch of target goes to governance.routing.
+- **Privacy of records** (`records.privacy`): Encourage: every record and report keeps what locates a cause and nothing that exposes a secret, a person or private material. Prevent: credentials, personal data or raw transcripts in records, or a privacy limit worked around by invention.
+- **Minimize owner interaction** (`owner.requests`): Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.
 
 # Procedure
 
@@ -251,12 +260,6 @@ An owner direction about what must happen at a later boundary is carried as the 
 ## Rule `findings-route` · Default findings route
 
 Every action has one default `findings` route, a re-route to `review.dispose`, stated here once. Consecutive review steps run as one batch. An `open` line stops the procedure at the first non-review step after it, and the findings route leaves there; the agent does not carry a known prior finding into an approval or a write. No terminal route is taken while a line is open. Local findings never interrupt: they are corrected in place and the line is marked `corrected`. `review.dispose` receives the whole review entry, so a batch's open lines are disposed together. An owner decision, permission or direction needed at a step whose `Stop` does not permit a stop is not a finding: it is a blocker and takes the `blocked` route.
-
-## Rule `open-items` · Open items addressed to this action
-
-Every action command observes one always-used fact, stated here once: the open items addressed to this action. It holds the lines `review.dispose` accepted and routed here, each with the entry it corrects, its class (fidelity or substance), its reach and the exact realization the disposition accepted where there is one; any blocker that stopped this action; and the lines the command derives itself by comparing each entry this action reads, at the base commit recorded on the action's own latest Record, with that entry now, together with the diff (for example a proposal and design newer than the specs and tasks). The command pastes them with the action, so a fresh session reads them exactly as the continuing session does, and nothing is taken from the conversation or briefed again.
-The pasted block opens with a header line naming the case: a first run; a correction routed to this action; or inputs changed since this action's last records. It ends with a one-line list of the other open lines on the same change and the action each is addressed to, so an intermediate action sees what is coming without acting on it.
-The agent treats each item as a finding of this action. It applies only the lines routed here and never assesses, disposes or confirms them again. The open items are the action's input, not a start marker: on every entry, first run or not, the action runs its procedure from the first step, and each step confirms the record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context and the unaffected meaning, decisions, documentation entries and evidence are preserved. An approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop; then the stop asks it (schema §4). The items are applied together, as one batch, in the one commit the route makes. The record header on everything written says the action was entered from `review.dispose` and names the authority the correction rests on.
 
 ## Rule `routing.owner-messages` · Owner messages
 

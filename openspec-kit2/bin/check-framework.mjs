@@ -114,7 +114,7 @@ run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); 
 const templatesDir = join(dirname(frameworkPath), 'templates');
 const cards = new Map();
 const cardOf = id => { if (!cards.has(id)) cards.set(id, renderCard(doc, id, templatesDir)); return cards.get(id); };
-const noSlots = card => card.replace(/<!-- slot: (?:run block|fact [^ ]+) -->/g, '');
+const noSlots = card => card.replace(/<!-- slot: (?:run block|open items|fact [^ ]+) -->/g, '');
 const count = (card, needle) => card.split(needle).length - 1;
 const fencesBalanced = card => { let open = null; for (const line of card.split('\n')) { const m = line.match(/^(`{3,})(.*)$/);
     if (!m) continue; if (!open) open = m[1].length; else if (m[2].trim() === '' && m[1].length >= open) open = null; }
@@ -131,12 +131,28 @@ const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) 
 const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
 perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
 perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
-  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
+  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step', 'open-items'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
   return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });
 perAction('each rule a rendered template names has its heading once', (a, c) => {
   const fences = [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n');
   return namedRules(doc, fences).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`); });
 run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
+const openItems = doc.topics.find(t => t.id === 'open-items');
+perAction('open items sit under How to work this action: the slot, then the Statement, once, and not under Rules in full', (a, c) => {
+  const head = c.split('\n# Always-on rules')[0], p = [];
+  if (!/\n# How to work this action\n[\s\S]*\n## Open items\n\n<!-- slot: open items -->\n\n/.test(head)) p.push('## Open items with its slot does not end How to work this action');
+  if (count(c, '<!-- slot: open items -->') !== 1) p.push('open items slot is not there exactly once');
+  if (count(c, '\n## Open items\n') !== 1) p.push('## Open items heading is not there exactly once');
+  if (count(c, openItems.fields.Statement) !== 1) p.push('the open-items Statement is not there exactly once');
+  if (c.includes('\n## Rule `open-items` · ')) p.push('open-items is repeated under Rules in full');
+  if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
+  return p; });
+perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {
+  const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
+  const items = sec.split('\n').filter(l => l.startsWith('- ')), p = [];
+  if (!sec.startsWith('Each rule is given in full under Rules in full below.\n\n')) p.push('the lead-in line is missing');
+  if (items.some(l => !/^- \*\*[^*]+\*\* \(`[^`]+`\): \S/.test(l))) p.push('a line is not `**<title>** (`<id>`): <text>`');
+  return p; });
 perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
 perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];

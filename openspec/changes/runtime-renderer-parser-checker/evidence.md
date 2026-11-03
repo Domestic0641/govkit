@@ -309,3 +309,32 @@ duration: 553ms
 `.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
 
 Observed after the delivery commit: `matchesCheckpoint('cafde3ae7ee9c7c8b8bd811877b5b97107ac885a', '13c40ace2a0657bf8e0ea466c0ea7432a7aafd4b', {change: 'runtime-renderer-parser-checker'})` returned `true`. The only path that differs between that tree and the commit is this `evidence.md`, so the result holds for the final commit that adds this paragraph (re-observed at 76f6e0ba: true).
+
+## 9.1 Always-on list layout (owner decision 8)
+
+`lib/render.mjs` now writes `# Always-on rules` as the fixed line "Each rule is given in full under Rules in full below." followed by `- **<title>** (\`<id>\`): <text>` for each preamble topic and `Applies: always` rule, leaving out `how-to-work`, `how-to-read-a-step` and `open-items`. In the rerendered `idea.intent` card the lead-in appears once and no title repeats its id (for example `**Context rules** (\`context-rules\`)`). Check added in `check-framework.mjs`: the section opens with the lead-in and every line matches that form; with the lead-in removed from the renderer (restored afterwards) the script exits 1.
+
+## 9.2 Open items under How to work this action (owner decision 8)
+
+`# How to work this action` now ends with `## Open items`: the `<!-- slot: open items -->` slot, then the `open-items` topic's Statement. The topic is not in the always-on list and has no `## Rule \`open-items\`` heading under `# Rules in full`. `check-framework.mjs` gained a per-action check (slot then Statement under How to work, slot, heading and Statement each exactly once, no rules-in-full heading, not in the list); its slot stripper and the always-on heading check now treat the open-items slot and topic accordingly. Result: passes for all 13 actions. With the slot removed from the renderer (restored afterwards) the script exits 1 ("## Open items with its slot does not end How to work this action"; "open items slot is not there exactly once").
+
+## 9.3 Rerendered card and comparison (AE9)
+
+`evidence/idea-intent-card.md` was rerendered (495 lines; six slots: run block, open items, four facts). `diff cards/h6.md idea-intent-card.md` now has 51 hunks. `evidence/card-comparison.md` updated: header counts, the slot count, the C line numbers (shifted by the new section and list lines), and three rows for the layout changes: the new `## Open items` section (slot; layout), the fixed always-on lead-in (layout), and the always-on lines' `**<title>** (\`<id>\`)` form with `open-items` out of the list (the row's text); the `open-items` Statement row now points at its new place. No difference is unclassified. Limitation: line numbers inside rows were remapped by a line diff of the old and new card and the changed rows were set by hand.
+
+## 9.4 Full set and pre-integration check on the final tree
+
+Final run after tasks 9.1 to 9.3 (`evidence/final-check-framework.txt`, `evidence/check-mapping/final-*.txt`): `check-framework.mjs` exits 0 with 41 `ok` lines and 0 FAIL; `check-server.mjs` reports `0 problems`; the six `check-mapping.mjs` runs keep their counts (planning 0 problems, 3 warnings, with and without `--strict`; frame 0 (strict 1) and 36; change 0 (strict 23) and 20). `git diff` on `.openspec-kit/`, `.agents/`, `openspec-kit2/schema/action-schema.md` and `runtime.md` is empty; the changed paths are `openspec-kit2/bin/lib/render.mjs`, `openspec-kit2/bin/check-framework.mjs` and this change folder. `openspec validate --strict` passes.
+
+`./osgk integration-check run --json` on the staged delivery:
+
+```
+pre-integration check: pass
+tree: 9b246076826786449b963f26128e1df44635958d
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 462ms
+```
+
+`.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
