@@ -96,7 +96,7 @@ Information catalogue)
   entry. On entry, each action's command compares the entries the action
   reads, at the base commit of the action's own latest Record, with those
   entries now, and pastes the differences with the open items (schema §6b;
-  preamble `open-items` in `drafts/change.md`). Revalidation therefore covers
+  preamble `open-items` in `framework.md`). Revalidation therefore covers
   what the action reads, not every change to the repository. (decided; the
   comparison mechanism proposed)
 
@@ -152,7 +152,7 @@ Information catalogue)
   on `ideas`.
 - **The branch and worktree come at execution.** `change.execute` creates
   or resolves the change's branch and worktree (helper `worktree`,
-  `drafts/frame.md`); planning writes only its own folder on `ideas` and the
+  `framework.md`); planning writes only its own folder on `ideas` and the
   change folder on the default branch (brief M10).
 
 **How an idea moves through git** (proposed).
@@ -219,7 +219,7 @@ Information catalogue)
   the owner's words without escaping. Each entry opens with the record header
   as a block of `key: value` lines, followed by the entry's declared
   properties and then the body under the template's headings (schema §8a;
-  preamble `record-header` in `drafts/frame.md`). (decided)
+  preamble `record-header` in `framework.md`). (decided)
 - **A template per entry kind** under `templates/` says which properties the
   entry declares and what the body must contain; `templates/examples/` holds
   a populated example of each and end-to-end runs of the idea, research,

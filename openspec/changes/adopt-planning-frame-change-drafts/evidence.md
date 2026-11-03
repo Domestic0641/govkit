@@ -1,0 +1,381 @@
+# Evidence: adopt-planning-frame-change-drafts
+
+W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`;
+T is `tools/assemble.mjs`; SR is `drafts/settled-realization.md`. Command
+outputs are under `evidence/`. Execution started from the stable plan at
+`6e97f8c2` (base `f5900359`).
+
+## Summary
+
+Every task is done. All five Automated Evidence checks passed with the
+expected counts, and nothing returned to the planner. Human Acceptance 1
+and 2 wait for the owner after Change Review. The renderer proof belongs to
+C1.
+
+## Automated Evidence
+
+### Automated Evidence 1: The framework text checks clean — passed
+
+- **Claim:** the assembled `framework.md` and the framework server report
+  no problems.
+- **Check:** from K, `check()` on `framework.md` (task 4.3) and
+  `node bin/check-server.mjs` (task 5.3).
+- **Result:** `check()` 0 problems (13 actions); `check-server` 0 problems;
+  `/api/data` 0 problems; `/api/drafts` 0 actions and 0 problems (base: 6
+  actions, 1 problem, the Template value SR §2 removed).
+- **Paths:** `evidence/after-framework-check.txt`,
+  `evidence/after-check-server.txt`.
+- **Limitation:** `check()` checks structure and references, not meaning.
+  It reads the forms the current parser knows, so `when:` and the
+  two-record Context form are not parsed until C1.
+
+### Automated Evidence 2: Every draft item was adopted, verbatim — passed
+
+- **Claim:** every `##` item of the four drafts, as they stood just before
+  assembly, is in `framework.md` exactly once, unchanged apart from SR §9's
+  pointer rewrite.
+- **Check:** T's report (task 4.2) and `evidence/ae2.mjs` against the
+  scratch copy of the drafts (task 4.4).
+- **Result:** T reported no errors; 82 of 82 items were found once. The
+  status changes are exactly the ten rules the proposal names, each
+  `owner` -> `draft`. The 12 items no draft carries are byte-identical to
+  base.
+- **Paths:** `evidence/assembly.txt`, `evidence/adoption-map.txt`.
+- **Reproducible:** the scratch copy in `/tmp/a4a-scratch/` is not kept,
+  but the four moved drafts in `W/history/adopted-drafts/` are
+  byte-identical to it (`cmp`). The check can be rerun against them, with
+  `framework.before.md` taken from `git show 6e97f8c2:openspec-kit2/framework.md`.
+
+### Automated Evidence 3: The mapping checkers are no worse — passed
+
+- **Claim:** problem counts are no higher than design D6, and no warning
+  count changed without an SR reason.
+- **Check:** from W, `node bin/check-mapping.mjs <ledger>` and `--strict`
+  for planning, frame and change: before any edit (1.1), with the edited
+  drafts still in place (2.4), and after the move (5.3).
+- **Result:** all 18 outputs are byte-identical across the three runs, so
+  every count equals D6 and no warning changed.
+- **Traceability proof:** the task 2.4 run, made after every SR edit with
+  the drafts still in `drafts/`, is the traceability proof of the adopted
+  text. The after run reads `framework.md` and skips the checker's
+  drafts-only checks (strict step and route resolution, tracing to ledger
+  rows, cross-ledger citation warnings), as design D3 states.
+- **Paths:** `evidence/before-*.txt`, `evidence/drafts-*.txt`,
+  `evidence/after-{planning,frame,change}*.txt`.
+- **Limitation:** later edits to adopted items are not traced by any tool
+  until C1 or the mapping tool's next owner takes it up (HANDOFF item 43
+  (e)).
+
+### Automated Evidence 4: The settled text landed — passed
+
+- **Claim:** each SR NEW string is in its target, each replaced OLD string
+  is gone, and no escaped backtick was inserted.
+- **Check:** `python3 -I openspec/changes/adopt-planning-frame-change-drafts/evidence/ae4.py`
+  (task 7.1).
+- **Result:** 112 checks, 0 failed, covering every grep the proposal lists.
+- **Path:** `evidence/after-landing.txt`.
+- **Limitation:** the greps prove placement and absence, not that the
+  wording says what the owner decided; that is Human Acceptance 1.
+
+### Automated Evidence 5: Boundaries held and validation passes — passed
+
+- **Claim:** only the proposal's Boundaries paths changed, the change
+  validates strictly, and the staged tree is whitespace-clean against the
+  base.
+- **Check:** boundary diff against `git merge-base HEAD main`
+  (`f5900359`), `openspec validate adopt-planning-frame-change-drafts --strict`,
+  and the staged whitespace check (task 7.2, rerun before the checkpoint).
+- **Result:** paths within Boundaries only; valid; whitespace check exit 0.
+  The captured outputs `evidence/*.txt` are excluded from the whitespace
+  check as the standard directs, and there were no findings in unstaged
+  paths.
+- **Path:** `evidence/after-boundary.txt`.
+
+## Human Acceptance
+
+### Human Acceptance 1: The new wording says what was decided — pending
+
+For the owner after independent review. Read SR §3 to §8 as they landed in
+`K/schema/action-schema.md` (§4 "Where a step may stop", §5 "The `when:`
+part", §6a's two-record form, §6b, invariants 4, 5a, 12 and 17, §11) and in
+`K/framework.md` (`blocked-route`, `findings-route`, `open-items`,
+`recovery.bounded`, the `change-ledger` and `research` Write rules,
+`idea.intent` Notes, and `idea.propose-sequence`'s single change route and
+Notes). Three points need an explicit yes:
+
+- `review.dispose` routes an owner need to the earliest approval stop that
+  can ask it and has no stop of its own for it, and that stop asks even when
+  the approval is otherwise unchanged, which narrows AU2;
+- items 5 and 6, written on the authority the proposal's Origin names;
+- the ten rules that changed from `owner` to `draft`: accept the merged
+  wording, or name the rules to restore as `owner` in a later change.
+
+Nothing here is inferred as accepted.
+
+### Human Acceptance 2: Spot-check of the front end — pending
+
+For the owner after independent review: open `/` and `/drafts` and
+spot-check a rule, a command, a preamble topic and `idea.intent`. Before
+integration this needs a local server run. `check-server` already shows
+`/drafts` serving with no drafts and 0 problems; that is support, not the
+owner's observation.
+
+## Pending real-use proof
+
+C1's renderer rendering `idea.intent` from the adopted text and
+reproducing B1's card is C1's proof. It is pending and not claimed here.
+
+## Execution notes
+
+- **Writing:** the adopted and record text is SR's reviewed wording,
+  applied verbatim and kept verbatim because the plan requires it and AE2
+  and AE4 prove it. The rewrite attempt therefore retained it; rewording
+  would change owner-confirmed text. This summary was written plainly and
+  checked against the task log below.
+- **Method:** edits were made by an exact-match helper that refused any
+  anchor not found exactly once. SR's fenced NEW blocks were extracted
+  programmatically rather than retyped. No anchor failed, and no T error or
+  checker difference occurred, so nothing returned to the planner
+  (design D5).
+- **Out of SR's scope, left as written:** G86's surviving statement in the
+  planning distillation still says "goes to review.sequence", with A2's
+  note that the name is retired.
+
+## Task log
+
+### 1.1 Baseline
+
+- **Command:** from W, `node bin/check-mapping.mjs <ledger>` and `--strict`
+  for planning, frame and change; from K, `node bin/check-server.mjs`.
+- **Result:** equal to design D6. planning 0 problems, 0 warnings (normal
+  and strict); frame 0 problems, 36 warnings, and strict 1 problem (R475b),
+  36 warnings; change 0 problems, 19 warnings, and strict 23 problems, 19
+  warnings. `check-server`: 0 problems; `/api/data` 13 actions, 0 problems;
+  `/api/drafts` 6 actions, 1 problem.
+- **Outputs:** `evidence/before-*.txt`.
+
+### 2.1 SR §1, retired names in the distillations
+
+- **Result:** each of the four NEW strings occurs once and each OLD string
+  returns 0 (exact-match helper; it refuses any anchor not found exactly
+  once). The G17 and G21 surviving statements no longer name
+  `review.sequence`.
+- **Limitation:** G86's surviving statement still says "goes to
+  review.sequence". SR §1 does not cover it, and the statement already
+  carries A2's note that the name is retired. It is left as written.
+
+### 2.2 SR §2, the `change › drafts` Template line
+
+- **Result:** `grep -c "the target document's own form" W/drafts/change.md`
+  is 0, and the entry keeps `  - Write: rewrite`. Only that one line was
+  deleted.
+
+### 2.3 SR §4.2 to §4.5, §5, §7, §8.2, §8.3 on the drafts
+
+- **Result:** 17 edits applied in SR order to `W/drafts/frame.md`,
+  `change.md`, `planning.md` and `rules.md`. Each NEW string occurs once
+  and each REPLACEd OLD string returns 0. `grep -c '\\`'` is 0 on every
+  draft and mapping file, so no backslash was inserted.
+
+### 2.4 Mapping checkers with the drafts in place (traceability proof)
+
+- **Command:** from W, `node bin/check-mapping.mjs <ledger>` and `--strict`
+  for planning, frame and change, after every SR edit to the drafts and
+  before assembly.
+- **Result:** every output is byte-identical to its 1.1 baseline: problems
+  equal design D6, and no warning count changed. This run is the
+  traceability proof of the adopted text (design D3). It is the last run
+  with the drafts present, so the strict step and route resolution, the
+  tracing to ledger rows and the cross-ledger citation warnings all ran.
+- **Outputs:** `evidence/drafts-*.txt`.
+
+### 3.1 Schema wording in `K/schema/action-schema.md`
+
+- **Method:** SR §3.1, §3.2, §4.1, §4.4 (§6b), §6.1 to §6.4 and §8.1, in
+  order. The multi-line NEW blocks were extracted programmatically from
+  SR's fenced blocks, so they are copied exactly. Inline strings were
+  transcribed with SR's `` \` `` read as one literal backtick.
+- **Result:** each NEW occurs once and each OLD returns 0;
+  `grep -c "draft wording"` is 0; invariants 4, 5a and 12 carry their
+  appended sentences, and invariant 17 follows 15; §11 is replaced whole;
+  `grep -n "A4a's\|for A4a"` returns nothing; `grep -c '\\`'` is 1, as at
+  base.
+
+### 4.1 Assembly dry run
+
+- **Command:** from the repository root, `node openspec/changes/adopt-planning-frame-change-drafts/tools/assemble.mjs --check`.
+- **Result:** exit 0, no `ERROR` line. 6 actions replaced; 32 rules
+  placed (30 replaced, 2 added) after the four `routing.*` rules, with
+  `work.delegation` kept; 5 Information, 1 Fact and 4 Profiles replaced and
+  7 Facts added; 20 commands; 7 preamble topics; 8 draft-file pointers
+  rewritten.
+- **Output:** `evidence/assembly-check.txt`.
+
+### 4.2 Assembly
+
+- **Scratch copy:** the four drafts as they stood just before assembly,
+  and the pre-assembly `framework.md`, were copied to `/tmp/a4a-scratch/`
+  (outside the worktree) for Automated Evidence 2.
+- **Command:** T without `--check`.
+- **Result:** exit 0. The report is identical to the 4.1 dry run, and
+  `K/framework.md` was written (1722 insertions, 514 deletions).
+- **Output:** `evidence/assembly.txt`.
+
+### 4.3 `check()` on the assembled `framework.md`
+
+- **Command:** from K, `parse()` then `check()` from `bin/lib/framework.mjs`
+  on `framework.md` (inline Node module).
+- **Result:** 13 actions, 0 problems.
+- **Output:** `evidence/after-framework-check.txt`.
+
+### 4.4 Automated Evidence 2, verbatim adoption
+
+- **Command:** `node evidence/ae2.mjs /tmp/a4a-scratch openspec-kit2/framework.md`.
+  It splits each pre-assembly draft into `##` items as T does, applies SR
+  §9's pointer rewrite, and requires each item's text to occur exactly once
+  in `framework.md` as a whole item.
+- **Result:** 82 draft items; 82 found once; 0 not. The status changes are
+  exactly the ten rules the proposal names, each `owner` -> `draft`:
+  `planning.protected-meaning`, `planning.minimum-sufficiency`,
+  `planning.unique-meaning`, `planning.compose-existing`,
+  `research.sources-and-depth`, `recovery.bounded`, `owner.requests`,
+  `docs.one-owner`, `docs.quality`, `docs.agent-instructions`.
+- **Additional check:** the 12 `framework.md` items that no draft carries
+  (the review, execute and complete cards, the four `routing.*` rules and
+  `work.delegation`) are byte-identical to base.
+- **Output:** `evidence/adoption-map.txt` (one line per item with the
+  `framework.md` section and id it went to).
+
+### 5.1 Mapping notes, move and history README
+
+- **Result:** one A4a line in each of the four mapping files, inserted at
+  SR §10.1's anchors (each block taken from SR's fenced block; each occurs
+  once). `git mv` moved the eight files to `W/history/adopted-drafts/`;
+  `W/drafts/` holds no file (the empty directory was removed, as git does
+  not track it); `W/history/adopted-drafts/` holds nine files, the eight
+  plus the SR §10.3 `README.md`, whose `framework.md` link resolves.
+  `W/drafts.md` stays.
+
+### 5.2 Pointers to the drafts folder
+
+- **Result:** SR §10.4 applied to `W/README.md` (row replaced; the
+  `history/adopted-drafts/` row inserted after it) and `K/README.md` (the
+  `/drafts` bullet). SR §10.5 applied to the three lines of
+  `K/docs/infrastructure-requirements.md`. Each NEW occurs once, and
+  `grep -c "drafts/change.md\|drafts/frame.md"` on that file is 0.
+
+### 5.3 Checks after the move
+
+- **Command:** as in 1.1, with the drafts retired and `W/drafts/` absent.
+- **Result:** every mapping-checker output is byte-identical to its 1.1
+  baseline. Problems equal D6 and no warning count changed, so no SR item
+  needs to explain a difference. `check-server` reports 0 problems: `/` and
+  `/drafts` return 200; `/api/data` 13 actions, 0 problems; `/api/drafts`
+  0 actions, 0 problems.
+- **Outputs:** `evidence/after-*.txt`.
+
+### 6.1 `W/HANDOFF.md`
+
+- **Result:** SR §11.1's three replacements are in place, with each OLD
+  returning 0. The six §c marks are appended, each once, on its own item's
+  line; items 26 and 27 carry the same text, `*Done 2026-11 (A4a).*`, so
+  that string occurs twice in the file, once per item. The count reads
+  "43 items", and item 43 (from SR §11.2a's fenced block) follows item 42.
+
+### 6.2 `W/STATUS.md`
+
+- **Result:** SR §11.3's section (from its fenced block) inserted once,
+  between the A3 section and `## Checkpoint move 791b4317 → fdc4dc43`.
+
+### 7.1 Automated Evidence 4, landing and residue
+
+- **Command:** `python3 -I openspec/changes/adopt-planning-frame-change-drafts/evidence/ae4.py`.
+- **Result:** 112 checks, 0 failed. Each SR NEW string occurs once in its
+  final target: the draft edits once in the moved draft and once in
+  `framework.md`, and multi-line blocks by their first line. Each OLD
+  string returns 0; the HANDOFF marks are on their items' lines, with item
+  43 after item 42. The residue greps return their expected counts: G17
+  and G21 surviving statements 0, `review-chain`'s and `review-plan` leave
+  0, `A4a's|for A4a` nothing, the old stop wording 0, the infrastructure
+  draft pointers 0. Escaped backticks: 1 in the schema (as at base) and 0
+  in every other target, including the nine files in
+  `history/adopted-drafts/`.
+- **Output:** `evidence/after-landing.txt`.
+
+### 7.2 Automated Evidence 5, boundaries and validation
+
+- **Boundary:** `git diff --cached --name-only $(git merge-base HEAD main)`
+  (base `f5900359`, everything staged) lists only paths under the
+  proposal's Boundaries: `K/framework.md`, `K/schema/action-schema.md`,
+  `K/README.md` and `K/docs/infrastructure-requirements.md`; the two
+  distillations; `W/README.md`, `W/HANDOFF.md` and `W/STATUS.md`;
+  `W/history/adopted-drafts/` (the eight moved files and the README); and
+  this change folder. No `bin/`, template, roadmap-file, `.openspec-kit/`
+  or `.agents/` path appears.
+- **Validation:** `openspec validate adopt-planning-frame-change-drafts --strict`
+  reports the change valid, exit 0 (`skip_specs`, zero deltas).
+- **Whitespace:** `git diff --cached --check <base>` over the staged paths,
+  excluding the captured outputs `evidence/*.txt`, exits 0. The check over
+  paths this run did not stage also exits 0, with no findings. It is
+  rerun on the final staged tree before the checkpoint.
+- **Output:** `evidence/after-boundary.txt`.
+
+### 7.3 Evidence and checkpoint
+
+- **Result:** the summary, Automated Evidence 1 to 5, Human Acceptance 1
+  and 2 (pending) and the pending real-use proof (C1's) are written above.
+  The pre-integration check result follows; the `execute:` commit and the
+  handoff to Change Review complete the task.
+
+## Pre-integration check
+
+Run on the staged delivery before this record was added (`./osgk integration-check run`). The first attempt was cut off by the Bash tool's default 120 s limit, before the check reported; no process or output remained. The rerun, with a 1000 s limit, is the result below. It ran the full suite, because the change's `model-roles.yaml` counts as kit-behaviour input.
+
+```text
+pre-integration check: pass
+tree: f10954032d0693e91c686a9bf360cc7eb10165e0
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 197114ms
+output tail:
+ok 499 - truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+  ---
+  duration_ms: 4.694747
+  type: 'test'
+  ...
+# Subtest: a changed branch or PR membership/head invalidates retained creation evidence
+ok 500 - a changed branch or PR membership/head invalidates retained creation evidence
+  ---
+  duration_ms: 2.437534
+  type: 'test'
+  ...
+# Subtest: normal gh authentication is used only for bounded GET calls and safe errors
+ok 501 - normal gh authentication is used only for bounded GET calls and safe errors
+  ---
+  duration_ms: 1.83465
+  type: 'test'
+  ...
+# Subtest: cached equal-head classification still obeys time and retained-evidence bounds
+ok 502 - cached equal-head classification still obeys time and retained-evidence bounds
+  ---
+  duration_ms: 82.407738
+  type: 'test'
+  ...
+# Subtest: root creation front door returns clear/collision/incomplete without credential or Git effects
+ok 503 - root creation front door returns clear/collision/incomplete without credential or Git effects
+  ---
+  duration_ms: 920.499433
+  type: 'test'
+  ...
+1..503
+# tests 527
+# suites 0
+# pass 525
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 196832.07133
+pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (openspec/changes/adopt-planning-frame-change-drafts/model-roles.yaml changes kit behaviour)
+```

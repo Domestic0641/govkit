@@ -251,6 +251,25 @@ PA33 (decision log, 2026-11-02), and raised item 41 for A6; the drafts, template
 infrastructure open questions carry the answers. Items 20, 21 and 28 are the
 owner's readings at A3's acceptance. Item 14 stays with A1 and A4.
 
+## Adoption into framework.md (2026-11, roadmap item A4a)
+
+Change `adopt-planning-frame-change-drafts`. `framework.md` now holds the
+planning, frame and change drafts: the rules, Facts, Commands, profiles,
+preamble topics, the five planning actions and `change.write`. The drafts
+and their mapping files moved to `history/adopted-drafts/`. The schema took
+the route `Command` invariant (17), the `when:` part on Records, the rule
+that a step stops only where its `Stop` permits (HANDOFF item 42: elsewhere
+the need is an open line that `review.dispose` routes to the earliest
+approval stop that can ask it, and that stop asks it even when the approval
+is otherwise unchanged), the Context form that names the routed
+entry in either ledger, and the single change route's write that removes a
+replaced sequence entry; its draft wording is adopted and §11 rewritten.
+The `change-ledger` and `research` Write rules now declare what the adopted
+rules named and nothing declared (item 14's shared-rule part). The parser
+follows `when:` and the two-record form in C1. The review, execute and
+complete actions keep their earlier cards until A4b. The renderer proof is
+C1's. Open points: HANDOFF item 43.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the

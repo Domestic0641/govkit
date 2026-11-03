@@ -1,0 +1,114 @@
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: An owner decision or permission that remains is not a blocker: the act
+ok  1/1 openspec-kit2/framework.md :: An owner decision or permission that remains is not a blocker: the act
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Which steps may stop for it: only a step whose `Stop` permits (schema 
+ok  1/1 openspec-kit2/framework.md :: Which steps may stop for it: only a step whose `Stop` permits (schema 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: An owner decision, permission or direction needed at a step whose `Sto
+ok  1/1 openspec-kit2/framework.md :: An owner decision, permission or direction needed at a step whose `Sto
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Schema §4, where a step may stop (A4a, 2026-11).
+ok  1/1 openspec-kit2/framework.md :: Schema §4, where a step may stop (A4a, 2026-11).
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md :: unless an open item routed to it is an owner question for that stop; t
+ok  1/1 openspec-kit2/framework.md :: unless an open item routed to it is an owner question for that stop; t
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md :: the approval stop is not re-asked when unchanged (owner, AU2), except 
+ok  1/1 openspec-kit2/framework.md :: the approval stop is not re-asked when unchanged (owner, AU2), except 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: it is distinct from an owner decision or permission that remains, whic
+ok  1/1 openspec-kit2/framework.md :: it is distinct from an owner decision or permission that remains, whic
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: a lone remaining owner decision is not the blocked route: it is asked 
+ok  1/1 openspec-kit2/framework.md :: a lone remaining owner decision is not the blocked route: it is asked 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md :: (`blocked` to `review.dispose`; a worker returns the blocker to its ca
+ok  1/1 openspec-kit2/framework.md :: (`blocked` to `review.dispose`; a worker returns the blocker to its ca
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Origin entry. Written by change.propose's meaning written route, once 
+ok  1/1 openspec-kit2/framework.md :: Origin entry. Written by change.propose's meaning written route, once 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md :: Each proof's result is one terminal result: passed; delegated, naming 
+ok  1/1 openspec-kit2/framework.md :: Each proof's result is one terminal result: passed; delegated, naming 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: Plan entry. Each question carries the decision it serves, its course, 
+ok  1/1 openspec-kit2/framework.md :: Plan entry. Each question carries the decision it serves, its course, 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: none for stable local evidence), each source's date or version, applic
+ok  1/1 openspec-kit2/framework.md :: none for stable local evidence), each source's date or version, applic
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: and labels each observation exploratory or confirmatory: confirmatory 
+ok  1/1 openspec-kit2/framework.md :: and labels each observation exploratory or confirmatory: confirmatory 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: The Context field names `idea-ledger` only because the parser reads on
+ok  1/1 openspec-kit2/framework.md :: The Context field names `idea-ledger` only because the parser reads on
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: - writes `idea-ledger`: sequencing decision entry (single change, and 
+ok  1/1 openspec-kit2/framework.md :: - writes `idea-ledger`: sequencing decision entry (single change, and 
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: - writes `idea`: on a correction that left the sequence with one item,
+ok  1/1 openspec-kit2/framework.md :: - writes `idea`: on a correction that left the sequence with one item,
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md :: A4a (2026-11): the replacement is that route's own write on `idea`,
+ok  1/1 openspec-kit2/framework.md :: A4a (2026-11): the replacement is that route's own write on `idea`,
+ok  1/1 openspec-kit2/framework.md :: SR §9 intro The preamble topics below are stated once for every action and never p
+ok  0/0 openspec-kit2/framework.md :: SR §2 the target document's own form
+ok  0/0 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md :: SR §2 the target document's own form
+ok  1/1 openspec-kit2/schema/action-schema.md :: **The `when:` part.** A conditional record carries its condition as a
+ok  1/1 openspec-kit2/schema/action-schema.md :: A record that a terminal route may leave unwritten carries a `when:` p
+ok  1/1 openspec-kit2/schema/action-schema.md :: 17. A route's `Command` names a catalogued command of kind `route`; a 
+ok  1/1 openspec-kit2/schema/action-schema.md :: **Where a step may stop.** An action stops for the owner only at a ste
+ok  1/1 openspec-kit2/schema/action-schema.md :: unless an open item routed to it is an owner question for that stop (§
+ok  1/1 openspec-kit2/schema/action-schema.md :: ### review (owner, 2026-10-26; a field on steps earlier that day, a st
+ok  1/1 openspec-kit2/schema/action-schema.md :: ### 3a. Findings and the review entry (owner, 2026-10-26)
+ok  1/1 openspec-kit2/schema/action-schema.md :: **Route commands (owner, 2026-10-26).**
+ok  1/1 openspec-kit2/schema/action-schema.md :: ## 6b. Corrections re-enter as findings (owner, 2026-10-26)
+ok  1/1 openspec-kit2/schema/action-schema.md :: **Intent (owner, 2026-10-26).**
+ok  1/1 openspec-kit2/schema/action-schema.md :: **Statement style (owner, 2026-10-26).**
+ok  1/1 openspec-kit2/schema/action-schema.md :: When the entry a contingency reads can be in either of two records, th
+ok  1/1 openspec-kit2/schema/action-schema.md :: A contingency that names two records names the same entry and property
+ok  1/1 openspec-kit2/schema/action-schema.md :: ## 11. Open points for the owner
+ok  1/1 openspec-kit2/schema/action-schema.md :: - Where a step may stop: settled 2026-11-02
+ok  1/1 openspec-kit2/schema/action-schema.md :: - Two-record contingencies:
+ok  1/1 openspec-kit2/schema/action-schema.md :: - A conditional record's earlier version:
+ok  1/1 openspec-kit2/schema/action-schema.md :: So is the removal of an earlier version of a conditional record when t
+ok  1/1 openspec-kit2/schema/action-schema.md :: Removing an earlier version of a conditional record whose condition di
+ok  0/0 openspec-kit2/schema/action-schema.md :: draft wording
+ok  1/1 roadmaps/action-framework-conversion/workspace/conversion/planning/distillation.md :: which the action's `review-sequence` step then reviews
+ok  1/1 roadmaps/action-framework-conversion/workspace/conversion/planning/distillation.md :: is reviewed by the action's `review-sequence` step before the sequence
+ok  1/1 roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md :: after the six judgment steps leave no open line
+ok  1/1 roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md :: the proposal's and design's share of that artifact check is `solution-
+ok  0/0 roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md :: review-chain`'s
+ok  0/0 roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md :: `review-plan` leave
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.mapping.md :: A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, no
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.mapping.md :: A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, no
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.mapping.md :: A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, no
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.mapping.md :: A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, no
+ok  1/1 roadmaps/action-framework-conversion/workspace/history/adopted-drafts/README.md :: # Adopted drafts
+ok  1/1 roadmaps/action-framework-conversion/workspace/README.md :: | `drafts/`, `drafts.md` | The drafts not yet adopted into `framework.
+ok  1/1 roadmaps/action-framework-conversion/workspace/README.md :: | `history/adopted-drafts/` | The planning, frame, change and rules dr
+ok  1/1 openspec-kit2/README.md :: - `/drafts` shows any conversion drafts not yet adopted, from
+ok  1/1 openspec-kit2/docs/infrastructure-requirements.md :: preamble `open-items` in `framework.md`)
+ok  1/1 openspec-kit2/docs/infrastructure-requirements.md :: `framework.md`); planning writes
+ok  1/1 openspec-kit2/docs/infrastructure-requirements.md :: preamble `record-header` in `framework.md`)
+ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: Since A4a (2026-11) it holds the adopted rules, Facts, Commands, profi
+ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: - **Rules:** `framework.md`'s Rules, adopted from `drafts/rules.md` (n
+ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: Adopted into `framework.md` by A4a (2026-11). The files named below ar
+ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: Numbered for reference; 43 items.
+ok  1/1 roadmaps/action-framework-conversion/workspace/HANDOFF.md :: 43. **Left by A4a (2026-11).** Recorded: `wording-sitting.md`, "Open p
+ok  1/1 roadmaps/action-framework-conversion/workspace/STATUS.md :: ## Adoption into framework.md (2026-11, roadmap item A4a)
+ok  HANDOFF item 14 mark
+ok  HANDOFF item 23 mark
+ok  HANDOFF item 24 mark
+ok  HANDOFF item 26 mark
+ok  HANDOFF item 27 mark
+ok  HANDOFF item 42 mark
+ok  HANDOFF item 43 follows item 42
+ok  0/0 G17 surviving statement names review.sequence
+ok  0/0 G21 surviving statement names review.sequence
+ok  grep -n "A4a's|for A4a" framework.md schema: nothing
+ok  0/0 old stop wording in framework.md
+ok  0/0 draft pointers in infrastructure-requirements.md
+ok  1/1 escaped backticks in openspec-kit2/schema/action-schema.md
+ok  0/0 escaped backticks in openspec-kit2/framework.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/conversion/planning/distillation.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/conversion/frame/distillation.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/HANDOFF.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/STATUS.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/README.md
+ok  0/0 escaped backticks in openspec-kit2/README.md
+ok  0/0 escaped backticks in openspec-kit2/docs/infrastructure-requirements.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/README.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.mapping.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/change.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.mapping.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/frame.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.mapping.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/planning.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.mapping.md
+ok  0/0 escaped backticks in roadmaps/action-framework-conversion/workspace/history/adopted-drafts/rules.md
+
+112 checks; 0 failed
