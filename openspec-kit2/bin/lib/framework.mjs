@@ -3,11 +3,12 @@
 //
 // Format:
 //   # Title                         (first level-1 heading; text before `# Actions` is the preamble)
+//   ## topic-id · Title             (preamble topic: **Status:** / **Summary:** / **Statement:** / **Kit source:**; read into doc.topics, the preamble text is kept whole)
 //   # Actions
 //   ## id · Title                   (an action)
 //   **Workflow:** Planning          (free-text fields, until the next field or heading; see FIELDS)
 //   **Purpose:** ...
-//   **Context:** same | fresh | fork | by `record` › entry.property → value: context | ...
+//   **Context:** same | fresh | fork | by `record` › entry.property → value: context | ...   (two records: by `a` or `b` › entry.property → ...; schema §6a)
 //   **Profile:** planner | by `record` › entry.property → value: profile | ...
 //   **Procedure:**
 //   1. judge `label` · Sentence     (type: observe | judge | act | delegate; label: slug, unique in the action)
@@ -22,12 +23,13 @@
 //      - Invokes: `action-id`       (delegate) · Passes: `info`: detail · Expects: `info`: detail · Then: ...
 //        (field continuation lines indented 5 spaces)
 //   **Records:**
-//   - `record` › entry — `label`, `label`      (the action's required output and the steps that produce it)
+//   - `record` › entry — `label`, `label` · when: <text>   (the action's required output and the steps that produce it; the optional `· when:` part states the condition under which the record is committed, kept as written and never evaluated, schema §5)
 //   **Routes:**
 //   - **name** → target
 //     - Kind: next | re-route | end | return | blocked
 //     - Decided by:
 //       - `label` → answer         (the question is not copied; the label is the reference)
+//     - Command: `name`            (optional: the route command, a Kind: route command; between Decided by and Information, schema §6; a route has no Effects)
 //     - Information:
 //       - writes `record`: detail  (route writes: this route only; action Records are committed by every terminal route)
 //       - sets `record`: entry: property = value   (marks a property on one of the action's Records)
@@ -38,6 +40,8 @@
 //   ## item-id · Name
 //   **Field:** ...
 //   Information items also have **Entries:** - **name** / - Write: / - Template: / - Properties: a, b
+//   A property may declare its values: `kind (answered | supplied)`, with an optional note after `;` inside the brackets (`name (v1 | v2; note)`).
+//   Line endings: CR LF is read as LF.
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -58,7 +62,7 @@ export const CONTEXTS = ['same', 'fresh', 'fork'];
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];
 export const TERMINAL = ['next', 're-route', 'end'];
 export const MODES = ['writes', 'sets', 'passes', 'drafts'];   // sets: a property value on one of the action's Records (schema §6)
-export const WRITE_MODES = ['append', 'update', 'rewrite', 'tick'];   // tick: the body is protected; only completion marks change (tasks, research questions), the one artifact part act steps mutate
+export const WRITE_MODES = ['append', 'update', 'rewrite', 'tick'];   // tick: unticked tasks are the writer's; a tick marks a task or question complete (tasks, research questions), the one artifact part act steps mutate
 export const CATEGORIES = ['artifact', 'record', 'payload'];
 // optional: fields serialized only when they hold text, so a file that never had them round-trips unchanged.
 // Intent: one sentence before the Statement, "Encourage: … Prevent: …" (schema §8, owner 2026-10-26). Kit source on facts,
@@ -81,6 +85,13 @@ export const newStep = (type = 'judge', label = '') => ({type, label, text: '', 
 export const newAction = (id, title) => ({id, title, fields: Object.fromEntries(FIELDS.map(f => [f, ''])), steps: [], records: [], routes: []});
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').split('-').filter(Boolean).slice(0, 4).join('-');
 
+// `name`, or `name (v1 | v2 | …; note)`: the commas that separate properties are the ones outside brackets.
+const parseProps = t => { const parts = []; let depth = 0, cur = '';
+  for (const ch of String(t)) { if (ch === '(') depth++; else if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ',' && !depth) { parts.push(cur); cur = ''; } else cur += ch; }
+  parts.push(cur);
+  return parts.map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^([^\s(]+)\s*(?:\((.*)\))?$/s); if (!m || m[2] === undefined) return {name: x, values: [], note: ''};
+    const [vals, ...note] = m[2].split(';'); return {name: m[1], values: vals.split('|').map(v => v.trim()).filter(Boolean), note: note.join(';').trim()}; }); };
 const parseEntries = t => [...String(t).matchAll(/`([^`]+)`\s*›\s*([^;]+)/g)].map(x => ({id: x[1].trim(), entry: x[2].trim()}));
 const parseInfoList = t => String(t).split(';').map(s => s.trim()).filter(Boolean).map(s => { const m = s.match(/^`([^`]+)`:?\s*(.*)$/); return m ? {id: m[1], detail: m[2]} : {id: s, detail: ''}; });
 const parseRef = t => { const ref = Object.fromEntries(REF_KINDS.map(k => [k, []]));
@@ -89,15 +100,20 @@ const parseRef = t => { const ref = Object.fromEntries(REF_KINDS.map(k => [k, []
   return ref; };
 
 export function parse(text) {
-  const doc = {title: 'Action framework', preamble: '', actions: [], ...Object.fromEntries(CATALOGUES.map(c => [c.key, []]))};
-  let section = null, cat = null, item = null, field = null, step = null, sfield = null, route = null, rfield = null, ent = null;
+  const doc = {title: 'Action framework', preamble: '', topics: [], actions: [], ...Object.fromEntries(CATALOGUES.map(c => [c.key, []]))};
+  let section = null, cat = null, item = null, field = null, step = null, sfield = null, route = null, rfield = null, ent = null, topic = null, tfield = null;
   const pre = [];
-  for (const line of text.split('\n')) {
+  for (const line of String(text).replace(/\r\n/g, '\n').split('\n')) {
     const h1 = line.match(/^# (.+)$/);
     if (h1) { const name = h1[1].trim();
       if (name === 'Actions') { section = 'actions'; cat = null; } else if (catOf(name)) { section = 'catalogue'; cat = catOf(name); } else if (!section) doc.title = name;
       item = field = step = route = null; continue; }
-    if (!section) { pre.push(line); continue; }
+    if (!section) { pre.push(line);
+      const t2 = line.match(/^## ([^\s·]+)\s*(?:·\s*(.*))?$/), tf = line.match(/^\*\*(.+?):\*\*\s*(.*)$/);
+      if (t2) { topic = {id: t2[1], title: (t2[2] ?? '').trim() || t2[1], fields: {Status: [], Summary: [], Statement: [], 'Kit source': []}}; doc.topics.push(topic); tfield = null; }
+      else if (topic && tf && tf[1] in topic.fields) { tfield = tf[1]; if (tf[2].trim()) topic.fields[tfield].push(tf[2]); }
+      else if (topic && tfield) topic.fields[tfield].push(line);
+      continue; }
     const h2 = line.match(/^## ([^\s·]+)\s*(?:·\s*(.*))?$/);
     if (h2) { const id = h2[1], title = (h2[2] ?? '').trim() || h2[1];
       if (section === 'actions') { item = {...newAction(id, title), fields: Object.fromEntries(FIELDS.map(f => [f, []]))}; doc.actions.push(item); }
@@ -109,10 +125,10 @@ export function parse(text) {
     if (f && names.includes(f[1])) { field = f[1]; step = route = ent = null; if (f[2].trim() && item.fields[field]) item.fields[field].push(f[2]); continue; }
     if (section === 'catalogue' && field === 'Entries') {
       const e = line.match(/^- \*\*(.+?)\*\*\s*$/);
-      if (e) { ent = {name: e[1].trim(), write: '', template: '', properties: []}; item.entries.push(ent); continue; }
+      if (e) { ent = {name: e[1].trim(), write: '', template: '', properties: [], propValues: [], propText: ''}; item.entries.push(ent); continue; }
       const k = line.match(/^ {2}- (Write|Template|Properties):\s*(.*)$/);
       if (k && ent) { const v = k[2].trim();
-        if (k[1] === 'Write') ent.write = WRITE_MODES.includes(v) ? v : ''; else if (k[1] === 'Template') ent.template = v.replace(/^`|`$/g, ''); else ent.properties = v.split(',').map(x => x.trim()).filter(Boolean); }
+        if (k[1] === 'Write') ent.write = WRITE_MODES.includes(v) ? v : ''; else if (k[1] === 'Template') ent.template = v.replace(/^`|`$/g, ''); else { ent.propText = v; ent.propValues = parseProps(v); ent.properties = ent.propValues.map(x => x.name); } }
       continue; }
     if (field === 'Procedure') {
       const s = line.match(new RegExp("^\\d+\\.\\s+(" + STEP_TYPES.join("|") + ")\\s+`([^`]+)`\\s*(?:·\\s*(.*))?$"));
@@ -126,7 +142,8 @@ export function parse(text) {
       continue; }
     if (field === 'Records') {
       const r = line.match(/^- `([^`]+)`\s*›\s*([^—]+?)\s*(?:—\s*(.*))?$/);
-      if (r) item.records.push({id: r[1], entry: r[2].trim(), steps: [...(r[3] ?? '').matchAll(/`([^`]+)`/g)].map(x => x[1])});
+      if (r) { const [steps, when] = (r[3] ?? '').split(/\s+·\s+when:\s*/), w = (when ?? '').trim();
+        const rec = {id: r[1], entry: r[2].trim(), steps: [...steps.matchAll(/`([^`]+)`/g)].map(x => x[1])}; if (w) rec.when = w; item.records.push(rec); }
       continue; }
     if (field === 'Routes') {
       const r = line.match(/^- \*\*(.+?)\*\*\s*(?:→|->)\s*(.*)$/);
@@ -138,12 +155,17 @@ export function parse(text) {
       if (rfield === 'decided' && dl) { route.decided.push({label: dl[1], answer: (dl[2] ?? '').trim()}); continue; }
       const ri = line.match(/^ {4}- (?:(writes|sets|passes|drafts) )?`([^`]+)`:?\s*(.*)$/);
       if (rfield === 'info' && ri) { route.info.push({mode: ri[1] ?? 'passes', id: ri[2], detail: ri[3]}); continue; }
+      const cm = line.match(/^ {2}- Command:\s*`([^`]+)`\s*$/);
+      if (cm) { rfield = null; route.command = cm[1]; continue; }
+      const ef = line.match(/^ {2}- Effects:\s*(.*)$/);   // not a route field (invariant 17): kept so the checker can report it and serialize keeps it
+      if (ef) { rfield = null; route.effects = ef[1]; continue; }
       const k = line.match(/^ {2}- Kind:\s*(.*)$/);
       if (k) { rfield = null; route.kind = KINDS.includes(k[1].trim()) ? k[1].trim() : 'next'; continue; }
       continue; }
     if (field && item.fields[field]) item.fields[field].push(unesc(line));
   }
   doc.preamble = pre.join('\n').trim();
+  for (const t of doc.topics) for (const k of Object.keys(t.fields)) t.fields[k] = t.fields[k].join('\n').trim();
   for (const x of [doc.actions, ...CATALOGUES.map(c => doc[c.key])].flat()) for (const k of Object.keys(x.fields)) x.fields[k] = x.fields[k].join('\n').trim();
   return doc;
 }
@@ -154,29 +176,38 @@ const refText = ref => REF_KINDS.filter(k => ref?.[k]?.length).map(k => `${k} ${
 const entriesText = xs => (xs ?? []).map(x => '`' + x.id + '` › ' + x.entry).join('; ');
 const infoText = xs => (xs ?? []).map(x => '`' + x.id + '`' + (x.detail ? ': ' + one(x.detail) : '')).join('; ');
 
+// One step as the lines serialize writes (also used by the card renderer).
+export function stepLines(s, i) {
+  const out = [], [first, ...rest] = String(s.text ?? '').trim().split('\n');
+  out.push(`${i + 1}. ${STEP_TYPES.includes(s.type) ? s.type : 'judge'} \`${s.label || 'step-' + (i + 1)}\`${first ? ' · ' + first : ''}`, ...rest.map(l => '   ' + l));
+  for (const [k, name] of STEP_PARTS) {
+    let v = k === 'ref' ? refText(s.ref) : k === 'produces' || k === 'against' ? entriesText(s[k]) : k === 'of' ? (s.of ?? []).map(x => '`' + x + '`').join(', ') : k === 'passes' || k === 'expects' ? infoText(s[k]) : k === 'invokes' ? (s.invokes ? '`' + s.invokes + '`' : '') : String(s[k] ?? '').trim();
+    if (!v) continue;
+    const [f1, ...fr] = v.split('\n'); out.push(`   - ${name}: ${f1}`.trimEnd(), ...fr.map(l => '     ' + l));
+  }
+  return out;
+}
+export const recordLine = r => `- \`${r.id}\` › ${r.entry}${r.steps?.length ? ' — ' + r.steps.map(x => '`' + x + '`').join(', ') : ''}${r.when ? ' · when: ' + one(r.when) : ''}`;
+export function routeLines(r) {
+  const out = [`- **${r.name.trim() || 'unnamed'}** → ${r.to.trim()}`, `  - Kind: ${KINDS.includes(r.kind) ? r.kind : 'next'}`];
+  if (r.decided?.length) out.push('  - Decided by:', ...r.decided.map(x => `    - \`${x.label}\`${x.answer ? ' → ' + one(x.answer) : ''}`));
+  if (r.command) out.push(`  - Command: \`${r.command}\``);
+  if (r.effects) out.push(`  - Effects: ${one(r.effects)}`);
+  if (r.info?.length) out.push('  - Information:', ...r.info.map(x => `    - ${MODES.includes(x.mode) ? x.mode : 'passes'} \`${x.id}\`: ${one(x.detail)}`.trimEnd()));
+  return out;
+}
+
 export function serialize(doc) {
   const out = [`# ${doc.title}`, '', doc.preamble, '', '# Actions', ''];
   for (const a of doc.actions) {
     out.push(`## ${a.id} · ${a.title}`, '');
     for (const f of FIELDS) if (!BOTTOM.includes(f) && (f !== 'Isolation' || String(a.fields[f] ?? '').trim())) out.push(...block(f, a.fields[f]));
     out.push('**Procedure:**');
-    (a.steps ?? []).forEach((s, i) => {
-      const [first, ...rest] = String(s.text ?? '').trim().split('\n');
-      out.push(`${i + 1}. ${STEP_TYPES.includes(s.type) ? s.type : 'judge'} \`${s.label || 'step-' + (i + 1)}\`${first ? ' · ' + first : ''}`, ...rest.map(l => '   ' + l));
-      for (const [k, name] of STEP_PARTS) {
-        let v = k === 'ref' ? refText(s.ref) : k === 'produces' || k === 'against' ? entriesText(s[k]) : k === 'of' ? (s.of ?? []).map(x => '`' + x + '`').join(', ') : k === 'passes' || k === 'expects' ? infoText(s[k]) : k === 'invokes' ? (s.invokes ? '`' + s.invokes + '`' : '') : String(s[k] ?? '').trim();
-        if (!v) continue;
-        const [f1, ...fr] = v.split('\n'); out.push(`   - ${name}: ${f1}`.trimEnd(), ...fr.map(l => '     ' + l));
-      }
-    });
+    (a.steps ?? []).forEach((s, i) => out.push(...stepLines(s, i)));
     out.push('', '**Records:**');
-    for (const r of a.records ?? []) out.push(`- \`${r.id}\` › ${r.entry}${r.steps?.length ? ' — ' + r.steps.map(x => '`' + x + '`').join(', ') : ''}`);
+    for (const r of a.records ?? []) out.push(recordLine(r));
     out.push('', '**Routes:**');
-    for (const r of a.routes) {
-      out.push(`- **${r.name.trim() || 'unnamed'}** → ${r.to.trim()}`, `  - Kind: ${KINDS.includes(r.kind) ? r.kind : 'next'}`);
-      if (r.decided?.length) out.push('  - Decided by:', ...r.decided.map(x => `    - \`${x.label}\`${x.answer ? ' → ' + one(x.answer) : ''}`));
-      if (r.info?.length) out.push('  - Information:', ...r.info.map(x => `    - ${MODES.includes(x.mode) ? x.mode : 'passes'} \`${x.id}\`: ${one(x.detail)}`.trimEnd()));
-    }
+    for (const r of a.routes) out.push(...routeLines(r));
     out.push('');
     for (const f of BOTTOM) out.push(...block(f, a.fields[f]));
   }
@@ -193,7 +224,7 @@ export function serialize(doc) {
             out.push(`- **${String(e.name).trim() || 'unnamed'}**`);
             if (WRITE_MODES.includes(e.write)) out.push(`  - Write: ${e.write}`);
             if (String(e.template ?? '').trim()) out.push(`  - Template: \`${String(e.template).trim()}\``);
-            if (e.properties?.length) out.push(`  - Properties: ${e.properties.join(', ')}`);
+            if (e.properties?.length) out.push(`  - Properties: ${e.propText && JSON.stringify(parseProps(e.propText).map(x => x.name)) === JSON.stringify(e.properties) ? e.propText : e.properties.join(', ')}`);
           }
           out.push('');
         }
@@ -226,8 +257,8 @@ export const writersOf = (doc, infoId, entry) => doc.actions.flatMap(a => [
   ...(a.records ?? []).filter(r => r.id === infoId && r.entry === entry).map(() => ({action: a.id, route: '(record: every terminal route)'})),
   ...a.routes.filter(r => (r.info ?? []).some(x => x.id === infoId && (x.mode === 'writes' || x.mode === 'drafts') && String(x.detail ?? '').toLowerCase().includes(String(entry).toLowerCase() + ' entr'))).map(r => ({action: a.id, route: r.name}))]);
 // Contingent Context/Profile: "by `record` › entry.property → v: x | v: x"
-export const parseContingent = t => { const m = String(t ?? '').trim().match(/^by\s+`([^`]+)`\s*›\s*([^.\s]+)\.([^\s]+)\s*→\s*(.*)$/); if (!m) return null;
-  return {id: m[1], entry: m[2], property: m[3], map: m[4].split('|').map(p => p.split(':').map(x => x.trim())).filter(p => p.length === 2)}; };
+export const parseContingent = t => { const m = String(t ?? '').trim().match(/^by\s+`([^`]+)`(?:\s+or\s+`([^`]+)`)?\s*›\s*([^.\s]+)\.([^\s]+)\s*→\s*(.*)$/); if (!m) return null;
+  return {id: m[1], ids: [m[1], m[2]].filter(Boolean), entry: m[3], property: m[4], map: m[5].split('|').map(p => p.split(':').map(x => x.trim())).filter(p => p.length === 2)}; };
 
 // ---- checks (schema §9)
 export function check(doc) {
@@ -272,7 +303,30 @@ export function check(doc) {
       if (!producers.length) out.push(`${a.id}: record \`${r.id}\` › ${r.entry} has no producing step`);
       for (const x of r.steps ?? []) if (!byLabel[x]) out.push(`${a.id}: record \`${r.id}\` › ${r.entry} names step \`${x}\`, which is not one of its steps`); else if (!producers.includes(x)) out.push(`${a.id}: record \`${r.id}\` › ${r.entry} names step \`${x}\`, which does not produce it`);
     }
+    // Invariant 4 (schema §5, §6): a record no step writes on some terminal route must say so with `when:`. A route that a
+    // deciding answer ends leaves at that step; any other terminal route runs to the end. A judge step writes only when no later
+    // non-judge step produces the same record: what a judge develops in conversation is written by the act step after approval.
+    for (const r of a.records ?? []) if (!r.when) {
+      const steps = a.steps ?? [], prod = steps.map((s, i) => ({s, i})).filter(x => (x.s.produces ?? []).some(p => p.id === r.id && p.entry === r.entry));
+      const writers = prod.filter(x => x.s.type !== 'judge' || !prod.some(y => y.i > x.i && y.s.type !== 'judge'));
+      for (const t of a.routes.filter(t => TERMINAL.includes(t.kind))) {
+        const named = (t.decided ?? []).map(d => ({d, i: steps.findIndex(s => s.label === d.label)})).filter(x => x.i >= 0).sort((x, y) => y.i - x.i)[0];
+        const leaves = named && named.d.answer && steps[named.i].type !== 'review' ? named.i : steps.length - 1;
+        if (!writers.some(x => x.i <= leaves)) { out.push(`${a.id}: record \`${r.id}\` › ${r.entry} is written by no step on route "${t.name}", which leaves at step \`${steps[leaves]?.label}\`: add \`· when: <condition>\` to the record`); break; }
+      }
+    }
+    // Invariant 8: a step that can be blocked needs a blocked route, the action's own or the preamble's default.
+    for (const s of a.steps ?? []) if (String(s.blocked ?? '').trim() && !a.routes.some(r => r.kind === 'blocked') && !(doc.topics ?? []).some(t => t.id === 'blocked-route')) out.push(`${a.id}: step \`${s.label}\` has Blocked if, but the action has no blocked route and the preamble has no \`blocked-route\` topic`);
+    // Invariant 10: the action's command observes every always fact the action's steps cite. Checked for an action with a
+    // `Kind: action` command of its own id in the catalogue (only change.write has one until C3).
+    { const cmd = doc.commands.find(c => c.id === a.id && String(c.fields.Kind).trim() === 'action'), said = cmd ? `${cmd.fields.Definition}\n${cmd.fields.Effects}` : '';
+      if (cmd) for (const id of factsOf(a)) { const f = doc.facts.find(c => c.id === id);
+        if (f && String(f.fields.Use).trim() === 'always' && !said.includes(id) && !(f.fields['Observed by'] && said.includes(f.fields['Observed by']))) out.push(`${a.id}: the action cites always fact \`${id}\`, but its command's Definition and Effects name neither it nor \`${f.fields['Observed by']}\`, which observes it`); } }
     for (const r of a.routes) {
+      if (r.command) { const c = doc.commands.find(x => x.id === r.command);
+        if (!c) out.push(`${a.id}: route "${r.name}" names command \`${r.command}\`, which is not in the Commands catalogue`);
+        else if (String(c.fields.Kind).trim() !== 'route') out.push(`${a.id}: route "${r.name}" names command \`${r.command}\`, whose Kind is ${String(c.fields.Kind).trim() || 'unset'}; a route command is Kind: route`); }
+      if (r.effects) out.push(`${a.id}: route "${r.name}" carries Effects; a route has none, its command does`);
       if (!r.to) out.push(`${a.id}: route "${r.name}" has no target`);
       for (const x of r.decided ?? []) { const s = byLabel[x.label];
         if (!s) out.push(`${a.id}: route "${r.name}" is decided by \`${x.label}\`, which is not one of its steps`);
@@ -297,10 +351,15 @@ export function check(doc) {
       if (iso === 'by review.isolation' && !(a.steps ?? []).some(s => s.type === 'review')) out.push(`${a.id}: has Isolation but no review step to isolate`); }
     for (const f of ['Context', 'Profile']) { const v = String(a.fields[f] ?? '').trim(), cont = parseContingent(v);
       if (!v) out.push(`${a.id}: no ${f}`);
-      else if (cont) { const e = entryOf(cont.id, cont.entry);
-        if (!e) out.push(`${a.id}: ${f} reads \`${cont.id}\` › ${cont.entry}, which is not an entry in the catalogue`);
-        else if (!(e.properties ?? []).includes(cont.property)) out.push(`${a.id}: ${f} reads property ${cont.property} of \`${cont.id}\` › ${cont.entry}, which that entry does not declare`);
-        else if (!writersOf(doc, cont.id, cont.entry).some(w => upstream(a.id).has(w.action))) out.push(`${a.id}: ${f} reads \`${cont.id}\` › ${cont.entry}, which no action before it writes`);
+      else if (cont) { const ids = cont.ids ?? [cont.id], named = ids.map(id => `\`${id}\``).join(' or '), es = ids.map(id => entryOf(id, cont.entry));
+        ids.forEach((id, i) => { if (!es[i]) out.push(`${a.id}: ${f} reads \`${id}\` › ${cont.entry}, which is not an entry in the catalogue`);
+          else if (!(es[i].properties ?? []).includes(cont.property)) out.push(`${a.id}: ${f} reads property ${cont.property} of \`${id}\` › ${cont.entry}, which that entry does not declare`); });
+        if (es.every(Boolean) && !ids.some(id => writersOf(doc, id, cont.entry).some(w => upstream(a.id).has(w.action)))) out.push(`${a.id}: ${f} reads ${named} › ${cont.entry}, which no action before it writes`);
+        // A property that declares values is mapped value by value: each once, and no other.
+        const declared = es.map(e => e?.propValues?.find(x => x.name === cont.property)?.values ?? []).find(v => v.length);
+        if (declared) { const keys = cont.map.map(([k]) => k);
+          for (const v of declared) { const n = keys.filter(k => k === v).length; if (n !== 1) out.push(`${a.id}: ${f} maps ${cont.property} value "${v}" ${n} times; each declared value is mapped exactly once`); }
+          for (const k of keys) if (!declared.includes(k)) out.push(`${a.id}: ${f} maps "${k}", which is not a declared value of ${cont.property} (${declared.join(' | ')})`); }
         for (const [, target] of cont.map) if (f === 'Context' ? !CONTEXTS.includes(target) : !doc.profiles.some(p => p.id === target)) out.push(`${a.id}: ${f} maps to ${target}, which is not a ${f === 'Context' ? 'context' : 'catalogued profile'}`); }
       else if (f === 'Context' && !CONTEXTS.includes(v) && !/^to settle/.test(v)) out.push(`${a.id}: Context "${v}" is not one of ${CONTEXTS.join(', ')} or contingent (by \`record\` › entry.property → …)`);
       else if (f === 'Profile' && !doc.profiles.some(p => p.id === v)) out.push(`${a.id}: Profile \`${v}\` is not in the catalogue`); }

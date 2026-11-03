@@ -1,0 +1,149 @@
+// Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
+// examples, and the card renderer. Writes nothing. Needs Node only.
+// Usage: node bin/check-framework.mjs [--framework <path>]
+import {readFileSync} from 'node:fs';
+import {join, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {deepStrictEqual} from 'node:assert';
+import {execFileSync} from 'node:child_process';
+import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
+import {renderCard, actionData} from './lib/render.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const fi = process.argv.indexOf('--framework');
+const frameworkPath = fi > 0 ? process.argv[fi + 1] : join(root, 'framework.md');
+const text = readFileSync(frameworkPath, 'utf8');
+
+const results = [];
+const run = (name, fn) => {
+  let problems;
+  try { problems = fn() ?? []; } catch (e) { problems = [`threw: ${e.message}`]; }
+  results.push({name, problems});
+  console.log(`${problems.length ? 'FAIL' : 'ok  '} ${name}${problems.length ? ` (${problems.length})` : ''}`);
+  for (const p of problems) console.log(`       ${p}`);
+};
+
+// Words per heading unit (`#` and `##`), so a lost word is named by the unit it left.
+const unitsOf = t => { const units = new Map(); let key = '(start)';
+  for (const line of t.split('\n')) { const h = line.match(/^#{1,2} (.+)$/); if (h) key = `${line.startsWith('##') ? '##' : '#'} ${h[1].trim()}`; if (!units.has(key)) units.set(key, []); units.get(key).push(line); }
+  return units; };
+const wordCounts = lines => { const m = new Map(); for (const w of lines.join(' ').split(/\s+/).filter(Boolean)) m.set(w, (m.get(w) ?? 0) + 1); return m; };
+
+run('round trip keeps every word in every unit', () => {
+  const a = unitsOf(text), b = unitsOf(serialize(parse(text))), out = [];
+  for (const [key, lines] of a) { const x = wordCounts(lines), y = wordCounts(b.get(key) ?? []), diff = [];
+    for (const w of new Set([...x.keys(), ...y.keys()])) if ((x.get(w) ?? 0) !== (y.get(w) ?? 0)) diff.push(w);
+    if (diff.length) out.push(`${key}: words differ: ${diff.slice(0, 8).join(' ')}`); }
+  for (const key of b.keys()) if (!a.has(key)) out.push(`${key}: unit added by serialize`);
+  return out; });
+
+run('reparsing the serialized text gives the same parse', () => {
+  try { deepStrictEqual(parse(serialize(parse(text))), parse(text)); return []; } catch (e) { return ['parse(serialize(parse(x))) differs from parse(x)']; } });
+
+run('CR LF text parses like LF text', () => {
+  try { deepStrictEqual(parse(text.replace(/\n/g, '\r\n')), parse(text)); return []; } catch (e) { return ['the CR LF copy parses differently']; } });
+
+const clone = x => structuredClone(x);
+const doc = parse(text);
+
+run('parser forms: route Command round-trips between Decided by and Information', () => {
+  const d = clone(doc), r = d.actions.flatMap(a => a.routes).find(r => r.decided.length && r.info.length); r.command = 'integrate';
+  const lines = serialize(d).split('\n'), i = lines.findIndex(l => l === '  - Command: `integrate`'), p = [];
+  if (i < 0) return ['serialize dropped the route Command'];
+  if (!/^ {4}- `/.test(lines[i - 1])) p.push('Command does not follow the Decided by items');
+  if (lines[i + 1] !== '  - Information:') p.push('Information does not follow Command');
+  try { deepStrictEqual(parse(lines.join('\n')), d); } catch { p.push('reparse differs'); }
+  return p; });
+
+run('parser forms: two-record contingency', () => {
+  const one = parseContingent('by `a` › e.p → x: fresh | y: same'), two = parseContingent('by `a` or `b` › e.p → x: fresh | y: same'), p = [];
+  if (one?.id !== 'a' || JSON.stringify(one.ids) !== '["a"]') p.push('single form: ids wrong');
+  if (two?.id !== 'a' || JSON.stringify(two.ids) !== '["a","b"]' || two.entry !== 'e' || two.property !== 'p' || two.map.length !== 2) p.push('two-record form: not read');
+  const ctx = doc.actions.find(a => a.id === 'idea.intent').fields.Context;
+  if (JSON.stringify(parseContingent(ctx)?.ids) !== '["idea-ledger","change-ledger"]') p.push("idea.intent's Context does not read as the two-record form");
+  return p; });
+
+run('parser forms: property values', () => {
+  const e = doc.information.find(i => i.id === 'research')?.entries.find(x => x.name === 'report'), v = e?.propValues ?? [], p = [];
+  const kind = v.find(x => x.name === 'kind'), outcome = v.find(x => x.name === 'outcome');
+  if (JSON.stringify(kind?.values) !== '["answered","supplied"]') p.push('kind: values not read');
+  if (JSON.stringify(outcome?.values) !== '["answered","stopped at the budget","blocked"]' || outcome?.note !== 'answered reports only') p.push('outcome: values or note not read');
+  if (JSON.stringify(e?.properties) !== '["kind","outcome"]') p.push('properties is no longer the list of names');
+  return p; });
+
+run('parser forms: preamble topics', () => {
+  const want = ['blocked-route', 'context-rules', 'record-header', 'findings-route', 'how-to-work', 'how-to-read-a-step', 'open-items'], p = [];
+  if (JSON.stringify(doc.topics.map(t => t.id)) !== JSON.stringify(want)) p.push(`topic ids are ${doc.topics.map(t => t.id).join(', ')}`);
+  for (const t of doc.topics) { if (!t.title) p.push(`${t.id}: no title`); for (const f of ['Summary', 'Statement']) if (!t.fields[f]) p.push(`${t.id}: empty ${f}`); }
+  if (!doc.preamble.includes('## blocked-route')) p.push('doc.preamble is not kept whole');
+  return p; });
+
+run('check() reports no problem on framework.md', () => check(doc));
+
+// One mutation per covered invariant, applied to a deep copy; check() must report the expected message.
+// Invariants 11, 15 and the runtime part of 14 are checked at commit time and by a run (C2, C3), not here.
+const act = (d, id) => d.actions.find(a => a.id === id) ?? (() => { throw new Error(`no action ${id}`); })();
+const rec = (d, a, id, entry) => act(d, a).records.find(r => r.id === id && r.entry === entry) ?? (() => { throw new Error(`no record ${id} › ${entry} in ${a}`); })();
+const examples = [
+  [1, /has Options but decides no route/, d => act(d, 'idea.intent').steps.push({...newStep('judge', 'stray-question'), options: 'yes / no'})],
+  [2, /is used twice/, d => { const s = act(d, 'idea.intent').steps; s.push({...newStep('observe', s[0].label)}); }],
+  [3, /has no producing step/, d => act(d, 'idea.intent').records.push({id: 'research', entry: 'plan', steps: []})],
+  [4, /written by no step on route/, d => { delete rec(d, 'idea.intent', 'research', 'report').when; }],
+  [4, /written by no step on route/, d => { delete rec(d, 'change.propose', 'change', 'proposal').when; }],
+  [5, /is decided by `no-such-step`, which is not one of its steps/, d => act(d, 'idea.intent').routes[0].decided.push({label: 'no-such-step', answer: ''})],
+  ['5a', /sets `change`.*not one of the action's Records/, d => act(d, 'idea.intent').routes[0].info.push({mode: 'sets', id: 'change', detail: 'proposal: x = y'})],
+  [6, /an action that returns has exactly one route/, d => act(d, 'research.execute').routes.push({name: 'extra', to: 'idea.intent', kind: 'next', decided: [], info: []})],
+  [7, /invokes .* which has no return route/, d => { act(d, 'idea.research').steps.find(s => s.type === 'delegate').invokes = 'idea.intent'; }],
+  [8, /has Blocked if, but the action has no blocked route/, d => { d.topics = d.topics.filter(t => t.id !== 'blocked-route'); }],
+  [9, /cites rule `no.such.rule`, which is not in the catalogue/, d => { act(d, 'idea.intent').steps[0].ref.rules.push('no.such.rule'); }],
+  [10, /cites always fact `project.context`, but its command's Definition and Effects name neither/, d => { const c = d.commands.find(c => c.id === 'change.write'); for (const f of ['Definition', 'Effects']) c.fields[f] = c.fields[f].replaceAll('project.context', 'the context'); }],
+  [12, /maps coverage value "effectively new" 0 times/, d => { d.information.find(i => i.id === 'idea-ledger').entries.find(e => e.name === 'review').propValues = [{name: 'coverage', values: ['new', 'bounded', 'unbounded', 'effectively new'], note: ''}]; act(d, 'idea.intent').fields.Context = 'by `idea-ledger` › review.coverage → new: same | bounded: same | unbounded: same'; }],
+  [12, /reads `no-such-ledger` › review, which is not an entry in the catalogue/, d => { act(d, 'idea.intent').fields.Context = 'by `idea-ledger` or `no-such-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same'; }],
+  [13, /no Context/, d => { act(d, 'idea.intent').fields.Context = ''; }],
+  [14, /produces no `review` entry line \(schema invariant 14\)/, d => { const s = act(d, 'review.planning').steps.find(s => s.type === 'review'); s.produces = []; }],
+  [16, /has Isolation but no review step to isolate/, d => { act(d, 'research.execute').fields.Isolation = 'by review.isolation'; }],
+  [17, /whose Kind is helper; a route command is Kind: route/, d => { act(d, 'change.write').routes[0].command = 'plan-readiness'; }],
+];
+for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {
+  const d = clone(doc); mutate(d);
+  return check(d).some(m => expect.test(m)) ? [] : ['check() did not report the mutation']; });
+// A route command on a Kind: route command is not a problem.
+run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
+
+// ---- the card renderer (design D5, D6 item 5)
+const templatesDir = join(dirname(frameworkPath), 'templates');
+const cards = new Map();
+const cardOf = id => { if (!cards.has(id)) cards.set(id, renderCard(doc, id, templatesDir)); return cards.get(id); };
+const noSlots = card => card.replace(/<!-- slot: (?:run block|fact [^ ]+) -->/g, '');
+const count = (card, needle) => card.split(needle).length - 1;
+const fencesBalanced = card => { let open = null; for (const line of card.split('\n')) { const m = line.match(/^(`{3,})(.*)$/);
+    if (!m) continue; if (!open) open = m[1].length; else if (m[2].trim() === '' && m[1].length >= open) open = null; }
+  return open === null; };
+const perAction = (name, test) => run(`render: ${name}`, () => doc.actions.flatMap(a => { let card; try { card = cardOf(a.id); } catch (e) { return [`${a.id}: ${e.message}`]; } return test(a, card).map(m => `${a.id}: ${m}`); }));
+
+perAction('every action renders', () => []);
+perAction('no comment outside a slot', (a, c) => noSlots(c).includes('<!--') ? ['a `<!--` is left outside the slots'] : []);
+perAction('code fences are balanced', (a, c) => fencesBalanced(c) ? [] : ['a code fence is not closed']);
+perAction('no Profile, Context or Kit source', (a, c) => /^\*\*(Profile|Context|Kit source):\*\*|^(Profile|Context):/m.test(c) || /Kit source/.test(c) ? ['Profile, Context or Kit source text is on the card'] : []);
+perAction('no Notes text', (a, c) => String(a.fields.Notes ?? '').split('\n').map(l => l.trim()).filter(l => l.length >= 30 && c.includes(l)).map(l => `Notes text is on the card: "${l.slice(0, 50)}…"`));
+perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
+  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
+  return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });
+perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
+perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
+  if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];
+  if (!c.includes(head)) return [`${r.id} › ${r.entry}: no template section`];
+  const body = c.split(head)[1].split(/\n#{1,2} /)[0];
+  return t.startsWith('openspec:') ? (body.includes(`Template: \`${t}\``) && !/^`{3,}/m.test(body) ? [] : [`${r.id} › ${r.entry}: ${t} is not shown as text with no fence`]) : (/^`{4,}markdown$/m.test(body) ? [] : [`${r.id} › ${r.entry}: ${t} is not in a fence`]); }));
+run('render: change.propose shows its openspec templates as text; change.write shows none for drafts', () => {
+  const p = cardOf('change.propose'), w = cardOf('change.write'), out = [];
+  for (const t of ['openspec: proposal', 'openspec: design']) if (!p.includes(`Template: \`${t}\``)) out.push(`change.propose: ${t} is not on the card`);
+  if (w.includes('## Template: `change` › drafts')) out.push('change.write shows a template for drafts');
+  return out; });
+run('render: --json parses and carries the same action as parse()', () => {
+  const j = JSON.parse(execFileSync(process.execPath, [join(root, 'bin', 'render.mjs'), 'idea.intent', '--json', '--framework', frameworkPath], {encoding: 'utf8'})), p = [];
+  if (j.action?.id !== 'idea.intent') p.push('action.id is not idea.intent');
+  try { deepStrictEqual(j, JSON.parse(JSON.stringify(actionData(doc, 'idea.intent')))); } catch { p.push('the JSON differs from parse()'); }
+  return p; });
+
+process.exit(results.some(r => r.problems.length) ? 1 : 0);

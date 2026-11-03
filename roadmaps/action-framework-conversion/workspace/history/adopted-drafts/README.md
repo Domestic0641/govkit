@@ -8,12 +8,15 @@ text now; these files are history. Each mapping file traces its draft's
 elements to the distillation groups and ledger rows, so it still traces the
 adopted items of the same id.
 
-The mapping checker (`bin/check-mapping.mjs`) reads `framework.md` when
-`drafts/<workflow>.md` is absent. Its checks that need a draft (strict
-resolution of steps and routes, step and route tracing to ledger rows, and
-the cross-ledger citation warnings) then do not run. The last run with
-these files in `drafts/` is the traceability proof of the adopted text; it
-is in the change's evidence.
+The mapping checker (`bin/check-mapping.mjs`) resolves the adopted items'
+current text in `framework.md` when `drafts/<workflow>.md` is absent: it reads
+the action and catalogue ids from the workflow's file here and checks
+`framework.md` restricted to those ids. Its strict, tracing and citation
+checks (strict resolution of steps and routes, step and route tracing to
+ledger rows, and the cross-ledger citation warnings) therefore run against the
+current adopted text, and a later edit to an adopted item is traced again. The
+traceability proof of the text as adopted is the last run with these files in
+`drafts/`, in the change's evidence.
 
 After adoption, the same change corrected three passages in the adopted
 text (its Change Review round 1): the rule `owner.continue-or-stop`, the

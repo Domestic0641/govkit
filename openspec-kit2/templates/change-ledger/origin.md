@@ -21,3 +21,4 @@ The idea (its slug on the `ideas` branch) and the commit of its records this cha
 
 ## Roadmap item
 The origin item at the sequence commit it was read at, or none (a single change: name the sequencing decision entry). For an item: the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded.
+Planning-only exception: the owner's planning-only authority under which the change was planned ahead of an unmet prerequisite, naming the prerequisite, the reason, the planning-only effect and the later condition for going further, or none.

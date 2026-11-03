@@ -42,6 +42,13 @@ node bin/skeleton.mjs <workflow>
 node bin/check-ledger.mjs <workflow> <card-id>
 ```
 
+`check-mapping.mjs` checks a workflow's ledger against `framework.md`. When
+`drafts/<workflow>.md` is absent, it resolves the adopted items' current text
+in `framework.md`, taking the ids from `history/adopted-drafts/<workflow>.md`,
+and runs its strict, tracing and citation checks against that text. It warns
+when a ledger row's `preamble:<topic>` names no topic in `framework.md`. Its
+second output line says which source it used.
+
 `check-ledger.mjs` is a tool from the earlier card stage. It reads the converted
 card from `actions/<card-id>.md`, and those cards were moved to history with the
 rest of the superseded files. Copy or link the `actions/` folder from the
