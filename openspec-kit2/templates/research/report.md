@@ -14,10 +14,10 @@ authority: <the owner's words it rests on, or none needed>
 base: <commit observed at entry>
 summary: <the result, in one line>
 kind: answered | supplied
-outcome: answered | stopped at the budget | blocked
+outcome: answered | stopped at the budget | blocked  (answered reports only; leave this line out when kind is supplied)
 
 ## Answers
-For each question answered, or for the supplied observation: the answer or the observation; where and when it was observed; sources and provenance cited, with locator and access date for external sources; what was observed versus inferred; confidence and limits, and what remains open. For an outcome of stopped at the budget or blocked: what was tried and what is needed. A supplied report: what the evidence shows and what it does not. Sanitized: no credentials, personal data, private paths or unnecessary detail.
+For each question answered, or for the supplied observation: the answer or the observation; where and when it was observed; sources and provenance cited, with locator and access date, and the date or version of each source, for external sources; what was observed versus inferred; each observation labelled exploratory, or confirmatory only when its claim, conditions and criteria were frozen before the result was known (rule `evidence.exploratory-vs-confirmatory`); confidence and limits, and what remains open. For an outcome of stopped at the budget or blocked: what was tried and what is needed. A supplied report: what the evidence shows and what it does not. Sanitized: no credentials, personal data, private paths or unnecessary detail.
 Support files kept beside this report under `ideas/<slug>/evidence/`: each named here with what it shows, or none.
 
 ## Supersedes

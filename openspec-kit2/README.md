@@ -21,6 +21,8 @@ read-only.
 | `templates/` | The record templates the framework names, with examples. |
 | `bin/framework-server.mjs` | The read-only front end (see below). |
 | `bin/check-server.mjs` | A smoke test for the front end. |
+| `bin/render.mjs` | Prints one action as the card an agent works from, or its parse as JSON (see below). |
+| `bin/check-framework.mjs` | Checks `framework.md`: the round trip, the invariants, the failing examples and the rendered cards. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -45,6 +47,20 @@ in vps-infra as `openspec-governance-kit/framework`.
 
 To check the server, run `node openspec-kit2/bin/check-server.mjs`. It should
 report `0 problems`.
+
+## Render a card
+
+Run these from `openspec-kit2/`:
+
+```
+node bin/render.mjs idea.intent            # the card, as Markdown
+node bin/render.mjs idea.intent --json     # the same action as parsed data
+node bin/check-framework.mjs               # every check; exit 1 on any FAIL
+```
+
+The card has a slot for the run block and one for each fact's value; the
+command that runs the action fills them. `render.mjs` reads `framework.md` and
+`templates/` only and never writes.
 
 ## Where the rest went
 

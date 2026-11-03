@@ -207,7 +207,7 @@ Item letters follow the draft. R is new.
 
 ### C1. Renderer, parser and invariant checker
 
-- **Status:** Proposed.
+- **Status:** Done; [runtime-renderer-parser-checker](../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/).
 - **Outcome:** The workspace's tooling becomes kit tooling:
   - `lib/framework.mjs` parses, serializes and checks;
   - `render.mjs` renders;

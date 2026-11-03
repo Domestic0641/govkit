@@ -3,7 +3,8 @@
 // Usage: node bin/check-mapping.mjs <workflow> [--kit <kit>] [--strict]   (kit: --kit, then OSGK_KIT, then bin/lib/kit.mjs's default)
 //   reads conversion/<workflow>/{sources.txt,ledger.md,catalogue-additions.md,distillation.md,for-owner.md}
 //         framework.md (actions and catalogues), docs/mapping-brief.md (decision register M<n>),
-//         drafts/<workflow>.md (action drafts in framework.md format), if it exists
+//         drafts/<workflow>.md (action drafts in framework.md format), if it exists; otherwise framework.md restricted to the ids in
+//         history/adopted-drafts/<workflow>.md
 //   --strict: after pass 4. No `review:` rows, no `*` placeholders, every action element resolves in the drafts.
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
@@ -45,7 +46,17 @@ for (const r of rows) {
 // ---- framework, drafts, additions
 const fw = parse(readFileSync(join(kit, 'openspec-kit2', 'framework.md'), 'utf8'));
 const draftsPath = join(root, 'drafts', `${workflow}.md`);
-const drafts = existsSync(draftsPath) ? parse(readFileSync(draftsPath, 'utf8')) : null;
+// When no draft is waiting, the workflow's adopted draft (history/adopted-drafts/<workflow>.md) names the actions and catalogue
+// items it adopted, and `drafts` is framework.md restricted to those ids, so the strict, tracing and cross-ledger checks
+// run against the current adopted text (C1, D7).
+const adoptedPath = join(root, 'history', 'adopted-drafts', `${workflow}.md`);
+const adoptedDraft = () => {
+  const adopted = parse(readFileSync(adoptedPath, 'utf8')), doc = {...fw};
+  doc.actions = fw.actions.filter(a => adopted.actions.some(x => x.id === a.id));
+  for (const c of CATALOGUES) doc[c.key] = fw[c.key].filter(x => adopted[c.key].some(y => y.id === x.id));
+  return doc;
+};
+const drafts = existsSync(draftsPath) ? parse(readFileSync(draftsPath, 'utf8')) : existsSync(adoptedPath) ? adoptedDraft() : null;
 // Every workflow's drafts resolve ids (T1, 2026-10-26): a frame row may cite a fact drafted by planning. Only this workflow's drafts are checked.
 const allDrafts = existsSync(join(root, 'drafts')) ? readdirSync(join(root, 'drafts')).filter(f => /^[a-z-]+\.md$/.test(f) && !f.endsWith('.mapping.md')).map(f => parse(readFileSync(join(root, 'drafts', f), 'utf8'))) : [];
 const additions = read(join(dir, 'catalogue-additions.md')) ?? '';
@@ -101,6 +112,7 @@ for (const r of rows) {
     if (!ok) problems.push(`${r.row}: ${g.kind} \`${g.cid}\` is neither in the catalogue nor under "## ${g.kind}:${g.cid}" in catalogue-additions.md`);
     if (g.kind === 'information' && g.centry && !entryOf(g.cid, g.centry) && !new RegExp(`^## information:${g.cid}[\\s\\S]*?\\b${g.centry}\\b`, 'm').test(additions)) problems.push(`${r.row}: information \`${g.cid}\` has no entry "${g.centry}"`);
   }
+  if (g.pre && ![...fw.topics, ...allDrafts.flatMap(d => d.topics)].some(t => t.id === g.pre)) warnings.push(`${r.row}: preamble topic \`${g.pre}\` is not a topic of framework.md`);
   if (g.m && !register.has(g.m)) problems.push(`${r.row}: ${g.m} is not in the decision register of docs/mapping-brief.md`);
   if (g.c && !new RegExp(`\\b${g.c}\\b`).test(owner)) problems.push(`${r.row}: ${g.c} is not described in for-owner.md`);
   if (review && (g.oos || g.drop)) warnings.push(`${r.row}: review: with out-of-scope/dropped; say what the alternative is in the Note`);
@@ -161,6 +173,7 @@ if (drafts) {
 }
 // ---- summary
 console.log(`${rows.length} rows`);
+console.log(drafts ? `drafts: ${existsSync(draftsPath) ? `drafts/${workflow}.md` : `framework.md restricted to the ${drafts.actions.length} actions adopted in history/adopted-drafts/${workflow}.md (their catalogue and preamble items are resolved, not traced)`}; the strict, tracing and cross-ledger checks run` : 'drafts: none; the strict, tracing and cross-ledger checks are skipped');
 for (const [k, v] of Object.entries(counts).sort()) console.log(`  ${k}: ${v}`);
 if (warnings.length) console.log(`${warnings.length} warnings:\n` + warnings.map(p => ' - ' + p).join('\n'));
 if (problems.length) { console.error(`${problems.length} problems:\n` + problems.map(p => ' - ' + p).join('\n')); process.exitCode = 1; } else console.log('0 problems');

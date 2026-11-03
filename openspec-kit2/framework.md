@@ -161,7 +161,7 @@ Planning
 Explore and define with the owner, in conversation, their concrete practical objective: the problem or opportunity, the owner-visible outcome and who it is for, the numbered definition of done and the measures of success. Approve it, write it as the intent entry, and send it to research. The same action takes in a defect, a documentation or usability finding, an enhancement or a capability idea, with whatever evidence arrived with it, and leaves it approved and recorded: no change created, no implementation authorized, no external effect.
 
 **Context:**
-by `idea-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+by `idea-ledger` or `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 
 **Profile:**
 planner
@@ -198,9 +198,9 @@ planner
    - Produces: `research` › report
 
 **Records:**
-- `idea` › intent — `develop-objective`, `write-intent`
+- `idea` › intent — `develop-objective`, `write-intent` · when: the intent is approved
 - `idea-ledger` › review — `review-objective`, `review-intent`
-- `research` › report — `record-evidence` (only when evidence was supplied; a conditional record)
+- `research` › report — `record-evidence` · when: evidence was supplied
 
 **Routes:**
 - **pursue now** → idea.research
@@ -266,7 +266,7 @@ planner
 
 **Records:**
 - `research` › plan — `research-needed`, `plan-questions`, `conduct-where`
-- `idea-ledger` › review — `review-research` (only when research was conducted; the no-research route leaves before it)
+- `idea-ledger` › review — `review-research` · when: research was conducted; the no-research route leaves before it
 
 **Routes:**
 - **no research** → idea.propose-sequence
@@ -363,8 +363,8 @@ planner
    - Produces: `idea-ledger` › review
 
 **Records:**
-- `idea` › sequence — `what-sequence`, `write-sequence` (only when the work is a sequence; a conditional record)
-- `idea-ledger` › review — `review-sequence` (only when the work is a sequence)
+- `idea` › sequence — `what-sequence`, `write-sequence` · when: the work is a sequence
+- `idea-ledger` › review — `review-sequence` · when: the work is a sequence
 
 **Routes:**
 - **sequence written** → change.propose
@@ -437,8 +437,8 @@ planner
    - Produces: `idea-ledger` › review
 
 **Records:**
-- `change` › proposal — `what-solution`, `write-meaning` (only once the meaning is approved; the escapes commit nothing; a conditional record)
-- `change` › design — `what-solution`, `write-meaning` (only once the meaning is approved; conditional, as above)
+- `change` › proposal — `what-solution`, `write-meaning` · when: the meaning is approved; the escapes commit nothing
+- `change` › design — `what-solution`, `write-meaning` · when: the meaning is approved
 - `idea-ledger` › review — `review-solution`, `review-meaning`
 
 **Routes:**
@@ -518,7 +518,7 @@ planner
 **Records:**
 - `change` › specs — `write-plan`
 - `change` › tasks — `write-plan`
-- `change` › drafts — `plan-documentation` (only when the documentation decision names a document to draft; a conditional record)
+- `change` › drafts — `plan-documentation` · when: the documentation decision names a document to draft
 - `change-ledger` › review — `review-plan-fidelity`, `meaning-still-holds`
 
 **Routes:**
@@ -655,7 +655,7 @@ planner
 
 **Records:**
 - `change-ledger` › acceptance — `owner-acceptance`
-- `change-ledger` › completion — `record-completion`
+- `change-ledger` › completion — `record-completion` · when: completion is approved
 
 **Routes:**
 - **archived** → archived
@@ -870,8 +870,8 @@ planner
    - Produces: `change-ledger` › review; `idea-ledger` › review
 
 **Records:**
-- `change-ledger` › review — `verify-each-finding`, `correction-reach` (when the items belong to a change)
-- `idea-ledger` › review — `verify-each-finding`, `correction-reach` (when the items belong to an idea)
+- `change-ledger` › review — `verify-each-finding`, `correction-reach` · when: the items belong to a change
+- `idea-ledger` › review — `verify-each-finding`, `correction-reach` · when: the items belong to an idea
 
 **Routes:**
 - **revise objective** → idea.intent
