@@ -116,3 +116,65 @@ design as decision 5.
 
 **Status:** not stable. Corrections go to Change Update in this session
 (`bounded`), then Plan Review round 2, context-integrated.
+
+## Round 2 (Change Update return from round 1)
+
+### Preflight
+
+- **Entry provenance:** `automatic`; Change Update return at `f97b2727`.
+- **Placement:** same branch and worktree; base `382ef2e1` (equal to
+  `origin/main`); clean.
+- **Review baseline:** `9f82012c` (round 1's record) → `f97b2727`.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md` and this
+  record. Labels implemented: round 1 Findings 1–6 and owner decision 5.
+- **Complete-plan readiness: `ready`.** `isPlanningComplete: true`;
+  `skip_specs: true` kept (no accepted behaviour changes; no delta files).
+  Labels unchanged: Automated Evidence 1–13, Human Acceptance 1. Task
+  ledger: 32 tasks, six groups. `openspec validate --strict` passes;
+  staged whitespace clean.
+- **Practice archive:** `passed`; no paths, no findings.
+- **Round count:** 2 of the current count.
+- **Coverage:** `bounded`. The correction replaces neither the result nor
+  its framing.
+- **Rigor:** Verification. Stage 1 is context-integrated.
+
+### Stage 1 (context-integrated)
+
+Each correction was checked against its finding and the source:
+
+- **Finding 1:** D4 states the rule, its limit (an act step's own "skip
+  when" stays the author's to state) and the rejected simpler rule. Its
+  "Present finding" matches the prototype's output: two records, and every
+  other flagged record already has a condition. D3 item 4, decision 5,
+  task 1.2 (11 lines), task 2.1 (both failing examples, with the
+  base-finding proof on a parsed copy), AE10 and the Risks count (12 lines)
+  agree.
+- **Finding 2:** D5's paragraph cites `runtime.md` and schema §2 and §8.
+  Task 6.2 and the proposal's routed work carry it to A4b.
+- **Finding 3:** D5's table, task 3.1, task 3.3 and AE5 agree.
+  `change.propose` records proposal and design (`openspec:`), and
+  `change.write` records `drafts` (no Template), as the parse shows.
+- **Finding 4:** D4's row 16 and task 2.5 cite `framework.mjs:292` and
+  `:295–297`, which match the code.
+- **Finding 5:** task 6.3 lists the two stale sentences, the
+  `plan-readiness` conflict and the "commits nothing" conflict.
+- **Finding 6:** D7, tasks 5.1 and 5.2, and AE8 record the warning counts
+  at three points and measure the rise from the count after 5.1.
+- **Unchanged:** the effect envelope (local Linux only), the Documentation
+  Plan, the non-goals and the scope paths. No new finding.
+
+### Stage 2
+
+- **Result: stable** at `f97b2727` plus this record.
+- **Acceptance preview:**
+  - Automated Evidence 1–13: planned, each with its task and proof in
+    `tasks.md`.
+  - Human Acceptance 1 (the owner's read of the rendered card): planned
+    for Change Review. Not inferred.
+- **Execution authority:** the owner's Change Initiate confirmation ("ok
+  approve", `initiate-planning-meaning-confirmation`), which also
+  authorizes Change Execute once Plan Review returns the plan stable. It
+  covers the plan's effect envelope. Execution was not withheld. Owner
+  decision 5 ("A") confirmed a correction within that authority.
+- **Next:** Change Execute in a fresh session, `worker` role, default tier
+  (`claude-bridge/claude-sonnet-5-5`, medium).
