@@ -365,3 +365,5 @@ duration: 462ms
 ```
 
 `.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
+
+Observed after the delivery commit: `matchesCheckpoint('e8f418f64ef5e8f48cdff94c5e016ea4ffcea74c', '47b691d603b3e82493136c4c451e959a7ebd83f2', {change: 'runtime-renderer-parser-checker'})` returned `true`. The only path that differs between that tree and the commit is this `evidence.md`, so the result holds for the final commit that adds this paragraph.
