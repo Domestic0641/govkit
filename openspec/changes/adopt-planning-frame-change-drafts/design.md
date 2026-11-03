@@ -65,8 +65,13 @@ here" pointers) and are not adopted. The one intro statement that holds for
 the adopted text, that preamble topics are stated once for every action,
 becomes the preamble's opening sentence (SR §9).
 
-Item `Status` values are kept. `draft` marks wording the agent wrote for the
-owner to replace; adoption does not change who wrote it.
+Item `Status` values are kept as the drafts give them. `draft` marks
+wording the agent wrote for the owner to replace. Ten `framework.md` rules
+marked `owner` are replaced by drafts marked `draft`, because the agent
+merged kit text into the owner's wording; marking the merged text `owner`
+would claim wording the owner did not write. The proposal lists the ten,
+the adoption map records each status change, and Human Acceptance 1 asks
+the owner to accept the merged wording or name rules to restore.
 
 ### D3. Drafts retire to `W/history/adopted-drafts/`
 
@@ -82,7 +87,11 @@ Effects verified at base on a scratch copy:
 
 - `check-mapping.mjs` reads `drafts/<workflow>.md` when present and
   `framework.md` otherwise; after the move its counts equal the before
-  counts for all three ledgers, normal and strict;
+  counts for all three ledgers, normal and strict. Its drafts-only checks
+  (strict step and route resolution, tracing to ledger rows, cross-ledger
+  citation warnings) do not run after the move, so the drafts-present run
+  after every SR edit (task 2.4) is the traceability proof, and the lapse
+  is recorded for C1 (HANDOFF item 43 (e));
 - the framework server tolerates an empty `drafts/`: `/drafts` serves, and
   `/api/drafts` reports 0 actions.
 
@@ -174,9 +183,9 @@ does, at Complete.
 | ID | Target | Change | Draft locator |
 | --- | --- | --- | --- |
 | DP-1 | `K/framework.md` | Adopted rules, facts, commands, profiles, preamble, actions, Information | SR §9 (via the drafts, after SR §2 to §8) |
-| DP-2 | `K/schema/action-schema.md` | Route `Command` invariant, `when:`, stops, two-record Context form, route write removing a replaced record, draft wording adopted, §11 | SR §3, §4.1, §6, §8.1 |
-| DP-3 | `W/drafts/*.md` before assembly | Template line; `blocked-route`, `findings-route`; `change-ledger` and `research` Write rules; `idea.intent` Notes; single change route and Notes; two mapping-file lines | SR §2, §4.2, §4.3, §5, §7, §8.2, §8.3, §10.1 |
+| DP-2 | `K/schema/action-schema.md` | Route `Command` invariant, `when:`, stops and the §6b exception, two-record Context form, route write removing a replaced record, draft wording adopted, §11 | SR §3, §4.1, §6, §8.1 |
+| DP-3 | `W/drafts/*.md` before assembly | Template line; `blocked-route`, `findings-route`, `open-items`, `recovery.bounded`; `change-ledger` and `research` Write rules; `idea.intent` Notes; single change route and Notes; four mapping-file lines | SR §2, §4.2 to §4.5, §5, §7, §8.2, §8.3, §10.1 |
 | DP-4 | `W/conversion/{planning,frame}/distillation.md` | Retired names | SR §1 |
-| DP-5 | `W/history/adopted-drafts/README.md`, `W/README.md`, `K/README.md` | Where the drafts went; `/drafts` view | SR §10 |
+| DP-5 | `W/history/adopted-drafts/README.md`, `W/README.md`, `K/README.md`, `K/docs/infrastructure-requirements.md` | Where the drafts went; `/drafts` view; three preamble-topic pointers | SR §10 |
 | DP-6 | `W/HANDOFF.md`, `W/STATUS.md` | §a, §b, §c marks, item 43; A4a section | SR §11 |
 | DP-7 | this change's `evidence.md` | Automated Evidence 1 to 5, Human Acceptance 1 and 2 | proposal, Evidence and Acceptance Plan |

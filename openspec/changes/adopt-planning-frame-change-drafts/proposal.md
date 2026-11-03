@@ -23,7 +23,13 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
   - the `idea`, `research`, `idea-ledger`, `change-ledger` and `change`
     Information items.
   The `routing.*` rules and `work.delegation` stay as they are (A6 and A1
-  own them). The review, execute and complete actions keep their current
+  own them). Ten rules whose `framework.md` text is marked `owner` are
+  replaced by merged drafts marked `draft`, because the agent merged kit
+  text into them: `planning.protected-meaning`,
+  `planning.minimum-sufficiency`, `planning.unique-meaning`,
+  `planning.compose-existing`, `research.sources-and-depth`,
+  `recovery.bounded`, `owner.requests`, `docs.one-owner`, `docs.quality`
+  and `docs.agent-instructions` (design D2). The review, execute and complete actions keep their current
   cards (A1, A4b).
 - **Retired names fixed first (SR §1).** Frame G62 and planning Part A G17
   and G21 stop naming retired steps and actions (audit-rerun PA35).
@@ -35,8 +41,12 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
      open line. The findings route carries it to `review.dispose`, which
      does not stop for it but routes it to the earliest action whose
      approval stop can ask it, upstream when it bears on protected meaning.
+     That stop asks it even when the approval is otherwise unchanged, the
+     one exception to "an approval stop is not re-asked when unchanged"
+     (schema §6b, `open-items`). A worker returns the need to its caller.
      A genuine blocker still takes the `blocked` route. Schema §4 states
-     the rule; `blocked-route` and `findings-route` point to it;
+     the rule; `blocked-route`, `findings-route` and `recovery.bounded`
+     are reconciled with it;
   3. declarations for what the adopted rules name and nothing declares, as
      Write rules on the `change-ledger` and `research` items: the evidence
      result vocabulary, the origin entry's planning-only exception, the
@@ -55,9 +65,11 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
   value that names no template, so the framework server reports 0 problems.
 - **Drafts retired (SR §10).** The four drafts and their mapping files move
   to `W/history/adopted-drafts/`. The workspace and `openspec-kit2` READMEs
-  say so.
-- **Records (SR §10.1, §11).** One A4a line in each of the planning and
-  frame mapping files; HANDOFF §a, §b and §c marks and a STATUS section
+  say so, and three requirement lines in
+  `K/docs/infrastructure-requirements.md` that name a draft as a preamble
+  topic's home point to `framework.md` instead.
+- **Records (SR §10.1, §11).** One A4a line in each of the four mapping
+  files; HANDOFF §a, §b and §c marks and a STATUS section
   record the adoption. The sitting's open points become HANDOFF §c item 43,
   each with the roadmap item that takes it (A1a, A1b, C1, A4b).
 
@@ -76,14 +88,20 @@ The adopted improvement
 [documentation family authoring in planning](../../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md)
 lands here through the drafts: its rules (`docs.one-owner`, `docs.quality`,
 `docs.agent-instructions`) and `change.write`'s `plan-documentation` step
-with the `change › drafts` entry. Its enforcement criteria are A1a's and
-A1b's.
+with the `change › drafts` entry. Its tasks-template part lands as the
+documentation duties of `change.write`'s `plan-documentation` and
+`write-specs-and-tasks` steps; no tasks template exists under
+`K/templates/`, so one is recorded for C1's template work (HANDOFF item 43).
+Its enforcement criteria are A1a's and A1b's.
 
-Items 5 and 6 above are not in the confirmed list of four wording items.
-A3's accepted design (D4) assigned both to A4a, and the adopted Notes
-point to A4a for them, so leaving them would adopt stale pointers. They are
-within the owner's threshold ("more than about five new judgment items"
-stops the run) and are named here for the owner's acceptance.
+Items 5 and 6 above were not among the four wording items the owner
+confirmed with "Approve". Their authority is the roadmap's A4a outcome
+("the schema wording that decided items still lack") and A3's accepted
+design D4, which assigned both to A4a; item 6 realizes the owner's A3
+decision on a correction that leaves one item. The Fable threshold is a
+stop rule for model use, not authority. Leaving them out would adopt Notes
+that point to A4a for wording it never wrote. Human Acceptance 1 names them
+for the owner's acceptance.
 
 ## Capabilities
 
@@ -101,7 +119,8 @@ preserved. No delta files are created.
 
 - Write only:
   - `K/framework.md` and `K/schema/action-schema.md`;
-  - `K/README.md` (the `/drafts` bullet);
+  - `K/README.md` (the `/drafts` bullet) and
+    `K/docs/infrastructure-requirements.md` (three pointers, SR §10.5);
   - `W/drafts/` (SR §2 to §8 edits before assembly, then the move);
   - `W/history/adopted-drafts/` (the moved files and a README);
   - `W/conversion/planning/distillation.md` and
@@ -160,7 +179,10 @@ behaviour is expected and no live check is planned.
   (drafts retired, so the checker reads `framework.md`).
 - **Expected result:** each after problem count is no higher than design
   D6's before count; every changed warning count is named and explained by
-  an SR item in `evidence.md`.
+  an SR item in `evidence.md`. The after run skips the checker's
+  drafts-only checks (design D3), so the run with the drafts still in place
+  (task 2.4), after every SR edit, is the traceability proof of the adopted
+  text; `evidence.md` says so.
 
 #### Automated Evidence 4: The settled text landed
 
@@ -173,7 +195,13 @@ behaviour is expected and no live check is planned.
   - `grep -c "review-chain\`'s\|\`review-plan\` leave"` on
     `W/conversion/frame/distillation.md` is 0;
   - `grep -n "A4a's\|for A4a" K/framework.md K/schema/action-schema.md`
-    returns nothing.
+    returns nothing;
+  - `grep -c "an action without a route asks the owner\|is a stop in the action, not the blocked route\|distinct from a stop, where one named" K/framework.md`
+    is 0;
+  - `grep -c "drafts/change.md\|drafts/frame.md" K/docs/infrastructure-requirements.md`
+    is 0;
+  - `grep -c '\\`' K/schema/action-schema.md` is no higher than at base
+    (no escaped backtick was inserted).
 - **Expected result:** every count as stated; each exception returned to
   the planner.
 
@@ -191,10 +219,17 @@ behaviour is expected and no live check is planned.
 
 - **Observation or decision:** read SR §3 to §8 as landed in
   `action-schema.md` and `framework.md`, including items 5 and 6, and
-  decide that each says what the owner decided, no more and no less. For
-  item 2, confirm the sitting's choice: `review.dispose` routes an owner
-  need to the earliest approval stop that can ask it, and gets no stop of
-  its own for it (`wording-sitting.md` gives the reasoning). This
+  decide that each says what the owner decided, no more and no less. Three
+  points need the owner's explicit yes:
+  - item 2: `review.dispose` routes an owner need to the earliest approval
+    stop that can ask it and gets no stop of its own for it
+    (`wording-sitting.md` gives the reasoning), and that stop asks even
+    when the approval is otherwise unchanged, a narrowing of AU2 ("not
+    re-asked when unchanged");
+  - items 5 and 6, written on the authority named in Origin;
+  - the ten rules that change from `owner` to `draft` (What Changes): accept
+    the merged wording as it is, or name the rules to restore as `owner`
+    in a later change. This
   is the owner's approval of the Fable wording (audit PA10: the owner, or
   Fable with the owner's leave, writes it).
 - **Expected result:** the owner accepts, or names corrections.
@@ -205,8 +240,8 @@ behaviour is expected and no live check is planned.
 - **Observation or decision:** open the framework site's `/` and `/drafts`
   views and spot-check a few adopted items (a rule, a command, a preamble
   topic, `idea.intent`).
-- **Expected result:** the adopted items show; `/drafts` is empty and
-  works.
+- **Expected result:** the adopted items show; `/drafts` works and lists
+  no conversion drafts, only the templates.
 - **Timing:** After independent review; the public site shows the change
   only after integration, so a local server run serves before then.
 

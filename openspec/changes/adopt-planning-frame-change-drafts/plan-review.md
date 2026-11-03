@@ -1,0 +1,58 @@
+# Plan Review: adopt-planning-frame-change-drafts
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate (checkpoint `640a2af2`,
+  `initiate: plan adopt-planning-frame-change-drafts (roadmap A4a)`).
+- **Placement:** branch `change/adopt-planning-frame-change-drafts`, base
+  `f5900359` (merge base with `main`), tip `640a2af2`, worktree clean.
+- **Readiness:** `openspec status` reports `isPlanningComplete: true`;
+  proposal, design and tasks exist; `skip_specs: true` with no delta files.
+  `openspec validate --strict` passes.
+- **Practice archive:** `passed`; no paths; whitespace checks
+  (synchronized-specs, prospective-integration) exit 0, no findings;
+  spec combination passed.
+- **Count:** round 1 of the current count.
+- **Coverage and rigor:** `new`; Focused. The change adopts non-normative
+  design text and writes schema wording; no runtime, permission or
+  distributed-kit effect.
+- **Stage 1:** isolated, read-only, plan-reviewer role from the change
+  overlay (`claude-bridge/claude-opus-5-5`, thinking `high`; design D1,
+  owner-approved model strategy).
+
+### Stage 1 (isolated)
+
+- **Session:** `paseo-session: contained (pi-reviewer)`, `70431057-a681-4eff-9892-460ce65a3114`.
+- **Requested and observed:** `pi-reviewer`, `claude-bridge/claude-opus-5-5`, thinking `high`.
+- **Helper result:** `completed` (`review-collected`); validation found markers and Limitations, 15973 bytes, no problems; cleanup done; repository post-check completed. The post-check cannot detect pushes, writes outside the worktree, or changes to other branches, worktrees or the stash.
+- **Usability:** usable; the result is unflagged.
+- **Result:** nine Review Findings (RF1 to RF9). The full text is the helper output, kept at `/tmp/a4a-scripts/pr1.json` for this session only. The summaries below are the record.
+- **Reviewer limitations:** it ran no commands, only sampled anchors, did not compare all draft text, had no access to the owner's words, and did no browser check.
+
+### Stage 2 (presiding planner)
+
+Each finding was checked against the files before it was disposed.
+
+| Label | Finding | Planner check | Disposition | Class |
+|---|---|---|---|---|
+| RF1 | SR §4.1's "asks even when unchanged" contradicts schema §6b and `open-items` ("an approval stop is not re-asked when what was approved is unchanged"). | Confirmed: `drafts/change.md:20`, schema §6b. | Accept. Add the exception to §6b and the `open-items` Statement, and point §4.1 to it. Name the AU2 narrowing in Human Acceptance 1. This realises the confirmed item 2 meaning ("route it to an action whose step allows input", source session), so it is not new meaning. | correction within protected meaning |
+| RF2 | Item 2 is not fully reconciled: (1) `blocked-route` paragraph 1 and Kit source; (2) `recovery.bounded`'s "an action without a route asks the owner"; (3) actions or paths with no review entry; (4) when the route leaves. | Confirmed: `frame.md:19,24`, `rules.md:816`. Every action has the default findings route (schema §6). Only the worker `research.execute` has no review step. §3a already says an open line stops the procedure at the first non-review step, where the findings route leaves. | Accept. (1) Replace both phrases. (2) Reword the clause for workers. (3) A worker returns the need to its caller, which records it; on a path where no review step ran, the line still opens the action's review entry. (4) The line stops the procedure at the step that raised it, and the findings route leaves there (§3a). | correction within protected meaning |
+| RF3 | Ten `owner`-status rules become `draft`, and the plan does not disclose it. | Confirmed: `planning.protected-meaning`, `planning.minimum-sufficiency`, `planning.unique-meaning`, `planning.compose-existing`, `research.sources-and-depth`, `recovery.bounded`, `owner.requests`, `docs.one-owner`, `docs.quality`, `docs.agent-instructions`. | Accept. Keep D2: the merged wording is agent-written, so `draft` is truthful. Disclose in the proposal and D2. T's report lists each item whose status changes. Human Acceptance 1 asks the owner to accept the merged wording, or to name the rules to mark `owner` (by a later change). | disclosure |
+| RF4 | The §11 text claims owner acceptance before Human Acceptance happens. | Confirmed: SR §6.4. | Accept. Reword to "adopted by change … subject to the owner's Human Acceptance". Removing the labels stays in Execute; an owner correction at acceptance goes through the correction route. | wording |
+| RF5 | After the move, the mapping checker silently skips its drafts-only checks. | Confirmed by the reviewer's line citations. | Accept. Correct D3 and the history README wording. `evidence.md` states that the drafts-present run (task 2.4) is the traceability proof. Add HANDOFF item 43 (e) for C1. | wording and record |
+| RF6 | Items 5 and 6 rest on the threshold, not on explicit approval. | Confirmed: the meaning confirmed with "Approve" named four wording items. However, roadmap A4a's outcome includes "the schema wording that decided items still lack". A3's accepted design D4, which the owner accepted, assigns both items to A4a. Item 6 realises an owner decision (A3, 2026-11-02). | Accept as an authority record, not a scope change. The authority is the roadmap outcome plus A3's accepted assignment; the threshold is not the authority. The proposal's Origin is rewritten to say so. Human Acceptance 1 keeps naming both items. No owner stop. | record |
+| RF7 | Stale pointers in `K/docs/infrastructure-requirements.md`; the README's "empty" claim; Human Acceptance 2's "empty". | Confirmed: lines 99, 155, 222; the server still lists the templates. | Accept. Repoint the three lines to `framework.md` and add the file to Boundaries. Reword the README text and Human Acceptance 2. | correction |
+| RF8 | SR §3.1's example line has escaped backticks inside a fence. | Confirmed. | Accept. Use a double-backtick code span. | correction |
+| RF9 | The improvement's tasks-template part has no stated landing. | Confirmed: no tasks template under `K/templates/`. The documentation duties land in `change.write`'s `plan-documentation` and `write-specs-and-tasks` steps. | Accept. One sentence in the proposal's Origin, and HANDOFF item 43 (b) records the template for C1's template work. | record |
+
+- **Judgment count:** RF1, RF2 (3) and RF2 (4) need new wording. That is three items, under the threshold of about five, so the planner writes them and no second Fable sitting is needed.
+- **Roadmap:** no roadmap consequence.
+- **Owner:** no owner decision is required. Human Acceptance 1 now also names RF1's exception and RF3's status changes.
+- **Route:** Change Update in this session. Expected coverage is `bounded`, so round 2 is a context-integrated Stage 1.
+
+**Correction packet.**
+- **Base:** `f5900359`. **Reviewed checkpoint:** `640a2af2` (preserved).
+- **Changed paths:** this change's `proposal.md`, `design.md`, `tasks.md`, `drafts/settled-realization.md` and `plan-review.md`.
+- **Preserved:** the outcome; the six wording items; Boundaries, apart from adding one K doc for RF7; the effect envelope; Automated Evidence 1 to 5 (AE4 gains greps); `skip_specs: true`; the model strategy.

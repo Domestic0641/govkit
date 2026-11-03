@@ -81,7 +81,7 @@ INSERT after the line `` `design` at `change.propose`. `` (the end of the
 ```
 **The `when:` part.** A conditional record carries its condition as a
 `when:` part at the end of its Records line, after the producing steps:
-`- \`research\` › report — \`record-evidence\` · when: evidence was supplied`.
+``- `research` › report — `record-evidence` · when: evidence was supplied``.
 The part holds the condition text itself, the sentence the line names for
 the agent; the agent reads it as before, and the text is what the condition
 means. The tool reads the part only to know that the record is conditional:
@@ -117,12 +117,16 @@ whose `Stop` permits it, and asks what its `Ask` states: an approval,
 feedback, a clarification or any other reason the step names. The action
 stops there, asks, and continues with the answer. At any other step the
 action does not stop to ask. An owner decision, permission or direction
-needed there is outside the action's current scope: the action records the
+needed there is outside the action's current scope. The action records the
 need as an `open` line in its review entry (§3a: what is needed, why, and
-the surface it affects), and the default `findings` route carries the line
-to `review.dispose` (§6), which disposes of it and reroutes it, upstream
-when it bears on protected meaning. A genuine blocker, which no owner answer
-alone resolves, takes the `blocked` route instead (§6).
+the surface it affects); the line opens the entry even on a path where no
+review step has run. Like any open line, it stops the procedure at that
+step, and the default `findings` route leaves there for `review.dispose`
+(§3a, §6), which disposes of it and reroutes it, upstream when it bears on
+protected meaning. A worker keeps no review entry: it returns the need with
+its result, and its caller records the line in its own entry. A genuine
+blocker, which no owner answer alone resolves, takes the `blocked` route
+instead (§6).
 
 `review.dispose` stops only at the round limit, so it never asks the owner
 about one item itself. It routes the need, like any accepted line, to the
@@ -130,8 +134,10 @@ earliest action whose stop can ask it: the approval stop of the layer the
 need bears on, for example `idea.intent` for the objective,
 `idea.propose-sequence` for the sequence, `change.propose` for the meaning
 and the effect envelope. That action runs from its first step with the line
-as an open item (§6b), and its stop asks the owner even when what was
-approved is otherwise unchanged, because the open item is the question. A
+as an open item (§6b), and its approval stop asks the owner even when what
+was approved is otherwise unchanged: an owner question routed to the stop
+is the one exception to the rule that an unchanged approval is not re-asked
+(§6b). A
 need that no stop can ask is a gap in the action set, corrected through the
 governed path; it is not a stop in disposition.
 ```
@@ -156,7 +162,43 @@ governed path; it is not a stop in disposition.
   `Schema §3 (review: batches and interruption), §3a, §6 (the default `findings` route) and invariant 14.`:
   `Schema §4, where a step may stop (A4a, 2026-11).`
 
-### 4.4 Not written here
+### 4.4 The exception in schema §6b and `open-items`
+
+An approval stop is not re-asked when what was approved is unchanged (owner,
+AU2). §4.1 relies on one exception, stated in both places the agent reads
+the rule:
+
+- `K/schema/action-schema.md` §6b: REPLACE
+  `an approval stop is not re-asked when what was approved is unchanged.`
+  with
+  `an approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop (§4, where a step may stop).`
+- `W/drafts/change.md`, preamble topic `open-items`:
+  - Statement: REPLACE
+    `An approval stop is not re-asked when what was approved is unchanged.`
+    with
+    `An approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop; then the stop asks it (schema §4).`
+  - Kit source: REPLACE
+    `the approval stop is not re-asked when unchanged (owner, AU2);`
+    with
+    `the approval stop is not re-asked when unchanged (owner, AU2), except for an owner question routed to it (schema §4; A4a, 2026-11);`
+
+### 4.5 The rest of `blocked-route`, and `recovery.bounded`
+
+- `W/drafts/frame.md`, `blocked-route`:
+  - Statement: REPLACE
+    `it is distinct from a stop, where one named owner permission or material decision is the remaining condition, and a blocker`
+    with
+    `it is distinct from an owner decision or permission that remains, which is not a blocker (below), and a blocker`
+  - Kit source: REPLACE
+    `a lone remaining owner decision is a stop in the action, not the blocked route.`
+    with
+    `a lone remaining owner decision is not the blocked route: it is asked at a step whose \`Stop\` permits it, or recorded as an open line (schema §4; A4a, 2026-11).`
+- `W/drafts/rules.md`, `recovery.bounded`, "How to escalate.": REPLACE
+  `` (`blocked` to `review.dispose`; an action without a route asks the owner) ``
+  with
+  `` (`blocked` to `review.dispose`; a worker returns the blocker to its caller with its result) ``
+
+### 4.6 Not written here
 
 `review.dispose`'s card (`K/framework.md`) is A1a's. Its steps treat every
 line as a finding to accept, narrow or reject and route by reach; a routed
@@ -270,7 +312,7 @@ to the end of the file, with:
 
 - Route commands on any route: decided 2026-10-26 (owner; STATUS decision log); written 2026-10-27 in §6 (the `Command` field and its paragraph) and §8 (the Commands row), remediation R1+R5; the invariant (§9, 17) written 2026-11 (A4a, change `adopt-planning-frame-change-drafts`). Parser and checker support, and the tool's view of each arrow's derived effects (commit, writes and sets, route command, target action command), are roadmap item C1's. First use: `execution-stop` on `review.dispose`'s routes that reach the plan or earlier (A1a).
 
-- Review as a step type (first drafted as a step field the same day): settled 2026-10-26 (owner; `docs/review-design.md`): §3a, the review entry in §5, the default findings route and the blocked target in §6, re-entry in §6b, invariants 14 and 15. The eight review actions are retired; `review.worker` and `review.dispose` remain. The agent wording of 2026-10-26 (§3 review, §3a, §6 route commands, §6b, §8 Intent and Statement style) was adopted 2026-11 (A4a) with the owner's acceptance of change `adopt-planning-frame-change-drafts`; the labels keep the decision date. The review, execute and complete cards in `framework.md` keep their own draft marks until A1 and A4b.
+- Review as a step type (first drafted as a step field the same day): settled 2026-10-26 (owner; `docs/review-design.md`): §3a, the review entry in §5, the default findings route and the blocked target in §6, re-entry in §6b, invariants 14 and 15. The eight review actions are retired; `review.worker` and `review.dispose` remain. The agent wording of 2026-10-26 (§3 review, §3a, §6 route commands, §6b, §8 Intent and Statement style) was adopted 2026-11 by change `adopt-planning-frame-change-drafts` (A4a), subject to the owner's Human Acceptance of that change; the labels keep the decision date. The review, execute and complete cards in `framework.md` keep their own draft marks until A1 and A4b.
 
 - Conditional records: settled 2026-10-25 (owner, planning Q4): a terminal route commits the records whose producing step ran, and the Records line names the condition in text (§5). The `when:` part is the form since 2026-11 (A4a; §5, invariant 4). Until the parser reads it (C1), `framework.md`'s Records lines carry the condition in parentheses after the producing steps and are edited by hand only (STATUS decision C, 2026-10-27). `change › proposal` and `design` became conditional on 2026-10-25 (Q3: the change folder is created only on "start now").
 
@@ -377,7 +419,21 @@ edited, as A3's line does (A3 findings, mapping notes).
   paragraph):
 
   ```
-  A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, not new rows. `blocked-route` Statement and Kit source and `findings-route` Statement and Kit source (a step stops only where its `Stop` permits, schema §4); `change-ledger` Write rules (origin entry with the planning-only exception; evidence result vocabulary). Adopted into `framework.md` with the other items of `drafts/frame.md`.
+  A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, not new rows. `blocked-route` Statement and Kit source (both paragraphs) and `findings-route` Statement and Kit source (a step stops only where its `Stop` permits, schema §4); `change-ledger` Write rules (origin entry with the planning-only exception; evidence result vocabulary). Adopted into `framework.md` with the other items of `drafts/frame.md`.
+  ```
+
+- `W/drafts/rules.mapping.md`: INSERT after the line
+  `# Mapping: rules drafts → groups → rows`, separated by one blank line:
+
+  ```
+  A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, not new rows. `recovery.bounded` "How to escalate." (a worker returns the blocker to its caller; schema §4). Adopted into `framework.md` with the other items of `drafts/rules.md`.
+  ```
+
+- `W/drafts/change.mapping.md`: INSERT after the line
+  `# Mapping: change drafts → groups → rows`, separated by one blank line:
+
+  ```
+  A4a (adopt-planning-frame-change-drafts, 2026-11): settled wording, not new rows. `open-items` Statement and Kit source (an owner question routed to an approval stop is asked, schema §4 and §6b); `change › drafts` without a Template. Adopted into `framework.md` with the other items of `drafts/change.md`.
   ```
 
 ### 10.2 Move
@@ -400,9 +456,12 @@ text now; these files are history. Each mapping file traces its draft's
 elements to the distillation groups and ledger rows, so it still traces the
 adopted items of the same id.
 
-The mapping checker (`bin/check-mapping.mjs`) reads `drafts/<workflow>.md`
-when it exists and `framework.md` otherwise, so it now checks the ledgers
-against the adopted text.
+The mapping checker (`bin/check-mapping.mjs`) reads `framework.md` when
+`drafts/<workflow>.md` is absent. Its checks that need a draft (strict
+resolution of steps and routes, step and route tracing to ledger rows, and
+the cross-ledger citation warnings) then do not run. The last run with
+these files in `drafts/` is the traceability proof of the adopted text; it
+is in the change's evidence.
 ```
 
 ### 10.4 Pointers to the drafts folder
@@ -423,9 +482,20 @@ against the adopted text.
   ```
   - `/drafts` shows any conversion drafts not yet adopted, from
     `roadmaps/action-framework-conversion/workspace/drafts/`, beside the
-    framework items of the same id, plus the templates. The view is empty
-    while no draft is waiting.
+    framework items of the same id, plus the templates. While no draft is
+    waiting it lists only the templates.
   ```
+
+### 10.5 Live pointers in `K/docs/infrastructure-requirements.md`
+
+Three requirement lines name the drafts as the home of a preamble topic.
+REPLACE each OLD with its NEW (each OLD occurs once):
+
+| OLD | NEW |
+| --- | --- |
+| ``preamble `open-items` in `drafts/change.md`)`` | ``preamble `open-items` in `framework.md`)`` |
+| `` `drafts/frame.md`); planning writes`` | `` `framework.md`); planning writes`` |
+| ``preamble `record-header` in `drafts/frame.md`)`` | ``preamble `record-header` in `framework.md`)`` |
 
 ## 11. Records
 
@@ -457,7 +527,7 @@ Also REPLACE `Numbered for reference; 40 items.` with
 INSERT after the line that begins `42. `, as its own line:
 
 ```
-43. **Left by A4a's wording sitting (2026-11).** Recorded: `wording-sitting.md`, "Open points", in change `adopt-planning-frame-change-drafts` (archived with it). (a) `review.dispose`'s card may say in one sentence that it routes an owner need to the earliest action whose stop can ask it (schema §4), and where the resolution of a line routed to `idea.propose-sequence`'s single change path is recorded, since no review step runs there. Takes it: A1a (A6 for the routing side). (b) Template lines for the declarations item 14's shared-rule part added: `change-ledger/evidence.md` (result vocabulary; A1b), `change-ledger/origin.md` (planning-only exception), `research/plan.md` (experiment gate record), `research/report.md` (source date or version, exploratory or confirmatory label). Takes it: A1b and C1's template work. (c) `change.propose`'s Context reads `change-ledger` only; the §6a two-record form could serve a solution-layer line raised before the change exists. Takes it: C1, with the parser. (d) Schema §5's list of conditional records ("The three today") misses `change › drafts` and the `idea-ledger` review conditions, and the schema's opening paragraph still calls it a draft for the owner's review. Takes it: A4b, with the last adoption.
+43. **Left by A4a (2026-11).** Recorded: `wording-sitting.md`, "Open points", and `plan-review.md`, round 1, in change `adopt-planning-frame-change-drafts` (archived with it). (a) `review.dispose`'s card may say in one sentence that it routes an owner need to the earliest action whose stop can ask it (schema §4), and where the resolution of a line routed to `idea.propose-sequence`'s single change path is recorded, since no review step runs there. Takes it: A1a (A6 for the routing side). (b) Template lines for the declarations item 14's shared-rule part added: `change-ledger/evidence.md` (result vocabulary; A1b), `change-ledger/origin.md` (planning-only exception), `research/plan.md` (experiment gate record), `research/report.md` (source date or version, exploratory or confirmatory label). A tasks template with a Documentation section, which the documentation-family improvement named, does not exist either; the documentation duties are in `change.write`'s `plan-documentation` and `write-specs-and-tasks` steps. Takes it: A1b and C1's template work. (c) `change.propose`'s Context reads `change-ledger` only; the §6a two-record form could serve a solution-layer line raised before the change exists. Takes it: C1, with the parser. (d) Schema §5's list of conditional records ("The three today") misses `change › drafts` and the `idea-ledger` review conditions, and the schema's opening paragraph still calls it a draft for the owner's review. Takes it: A4b, with the last adoption. (e) With the drafts retired, `bin/check-mapping.mjs` reads `framework.md` and skips its drafts-only checks (strict step and route resolution, tracing to ledger rows, cross-ledger citation warnings), so later edits to adopted items are not traced by any tool. Takes it: C1, or whoever next owns the mapping tool.
 ```
 
 ### 11.3 `W/STATUS.md`
@@ -475,7 +545,8 @@ and their mapping files moved to `history/adopted-drafts/`. The schema took
 the route `Command` invariant (17), the `when:` part on Records, the rule
 that a step stops only where its `Stop` permits (HANDOFF item 42: elsewhere
 the need is an open line that `review.dispose` routes to the earliest
-approval stop that can ask it), the Context form that names the routed
+approval stop that can ask it, and that stop asks it even when the approval
+is otherwise unchanged), the Context form that names the routed
 entry in either ledger, and the single change route's write that removes a
 replaced sequence entry; its draft wording is adopted and §11 rewritten.
 The `change-ledger` and `research` Write rules now declare what the adopted
