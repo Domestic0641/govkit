@@ -133,3 +133,27 @@ Each finding was checked against the files before it was disposed.
 
 - **Result:** stable at the commit that records this round. No new item.
 - **Execution authority:** the owner's plan confirmation and approval of the unattended run (Pi session `01a19f53`, 2026-11-03). Route: a new Change Execute (Opus 5.5 medium); its delivery returns here for Change Review round 2.
+
+## Round 1 (new count: owner direction recorded in `findings.md`, "Yes, to all three")
+
+### Preflight
+
+- **Entry:** owner feedback OF1, from Change Review Stage 2.
+- **Authority:** the owner's yes to the planner's stated correction: an owner need at a step that cannot stop is a blocker on the `blocked` route, and its entry names the owner question as what would unblock it.
+- **Placement:** checkpoint `1d51fbb3`; worktree clean.
+- **Coverage:** `bounded`. The correction changes how item 2's need is carried, and keeps the result and its framing. Stage 1 is context-integrated.
+
+### Stage 2
+
+- **OF1:** accepted. It changes protected meaning with the owner's approval.
+- **Correction:** SR §13 replaces the open-line realization with the blocked route:
+  - schema §4 and §6 `Kind: blocked`;
+  - `blocked-route` (Statement and Kit source);
+  - `findings-route` (Statement and Kit source);
+  - `owner.continue-or-stop`;
+  - `W/STATUS.md`, the HANDOFF item 42 mark and the history README.
+- **What stays the same:**
+  - `review.dispose` routes the need to the earliest approval stop that can ask it.
+  - That stop asks it even when the approval is unchanged (§6b and `open-items`).
+  - A worker returns the need to its caller.
+- **Route:** Change Update in this session, then a bounded Plan Review round.

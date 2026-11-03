@@ -138,7 +138,8 @@ retired. Such a correction goes through Change Update into SR §12. It edits
 `W/history/adopted-drafts/` unchanged, and the history README records the
 difference. Automated Evidence 2 and 4 are rerun for the corrected items
 only. Evidence that does not depend on the corrected text, including the
-traceability run of task 2.4, stays valid.
+traceability run of task 2.4, stays valid. SR §13, the owner's correction
+after Change Review round 2, follows the same rule.
 
 ### D6. Recorded before-counts (base `f5900359`)
 

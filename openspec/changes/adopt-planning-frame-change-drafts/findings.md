@@ -80,3 +80,18 @@ Scope: the changed surfaces since `102e090b`, plus the proof that depends on the
   - The framework checks report 0 problems, and the mapping checkers are no worse than at base.
   - No work is shifted to the owner beyond the planned Human Acceptance.
 - **Human Acceptance:** 1 and 2 are pending for the owner. Nothing is inferred as accepted.
+
+## Owner feedback after round 2 (new count)
+
+- **Source:** the owner, 2026-11-03, after round 2 returned control. They asked, among other questions: "I'm not understanding the distinction you're making between a genuine blocker versus the scenario where the agent needs to go via review not dispose because it doesn't have enough information to do its work … that feels to me like a genuine blocker."
+- **The planner's answer:** the line between the two is thin. The planner recommended that an owner need at a step that cannot stop be taken as a blocker on the `blocked` route, whose entry names the owner question as what would unblock it, and asked whether to make that correction in this change.
+- **Owner direction:** "Yes, to all three." This answered three questions: the tailnet preview, the blocker correction in this change, and the walkthrough. It starts a new count in both review records.
+- **Stage 2:** OF1 (owner feedback, accepted). It changes protected meaning, the realization of item 2, and the owner approved the change. It is a possible plan change, so it goes to Plan Review Stage 2 and then Change Update, Plan Review, Change Execute and the next round here.
+- **Not part of this correction:**
+  - per-step review isolation;
+  - an explicit "a local finding may return to an earlier step of the same action" sentence;
+  - a catalogue that measures behaviour norms against the surfaces that implement them;
+  - mechanical enforcement of the round limit.
+
+  The planner offered these as later items. The owner has not yet directed them into this change.
+- **Human Acceptance:** still pending. The walkthrough runs on the corrected text.

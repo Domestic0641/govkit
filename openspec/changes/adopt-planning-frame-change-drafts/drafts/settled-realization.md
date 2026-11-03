@@ -677,3 +677,165 @@ origin-entry line of `change.propose`'s `meaning written` route, and the
 schema's §4 paragraph on where a step may stop. These files keep the
 wording as it was adopted.
 ```
+
+## 13. An owner need at a step that cannot stop is a blocker (owner, after Change Review round 2)
+
+The owner's direction ("Yes, to all three", `findings.md`, OF1): an owner
+decision, permission or direction needed at a step whose `Stop` does not
+permit a stop means the action cannot complete within its scope, so it is
+a blocker on the `blocked` route, and the blocker entry names the owner
+question as what would unblock it. It replaces the open-line realization of
+§4.1 and §12.1. Edits apply to the delivered text at `1d51fbb3`; each OLD
+anchor occurs exactly once there.
+
+### 13.1 Schema §4, "Where a step may stop"
+
+In `K/schema/action-schema.md`, REPLACE the two paragraphs from
+`**Where a step may stop.**` through
+`governed path; it is not a stop in disposition.` with:
+
+```
+**Where a step may stop.** An action stops for the owner only at a step
+whose `Stop` permits it, and asks what its `Ask` states: an approval,
+feedback, a clarification or any other reason the step names. The action
+stops there, asks, and continues with the answer. A step whose own
+instruction develops content with the owner in conversation asks within
+that work, and that is not a stop; the rest of this paragraph governs a
+need outside that work. At any other step the action does not stop to ask.
+An owner decision, permission or direction needed there is outside the
+action's current scope, so the action cannot complete within it: the need
+is a blocker. The action takes the `blocked` route (§6), and its `blocker`
+entry names the owner question as what would unblock it. A worker has only
+its return route: it returns the need with its result, and its caller
+handles it as its own.
+
+`review.dispose` stops only at the round limit, so it never asks the owner
+about one item itself. It routes the blocker, like any accepted item, to
+the earliest action whose stop can ask it: the approval stop of the layer
+the need bears on, for example `idea.intent` for the objective,
+`idea.propose-sequence` for the sequence, `change.propose` for the meaning
+and the effect envelope. That action runs from its first step with the
+blocker as an open item (§6b), and its approval stop asks the owner even
+when what was approved is otherwise unchanged: an owner question routed to
+the stop is the one exception to the rule that an unchanged approval is not
+re-asked (§6b). A need that no stop can ask is a gap in the action set,
+corrected through the governed path; it is not a stop in disposition.
+```
+
+### 13.2 Schema §6, `Kind: blocked`
+
+In `K/schema/action-schema.md`, REPLACE
+
+```
+  worker returned nothing usable, the owner withdrew. Writes a `blocker` entry
+```
+
+with
+
+```
+  worker returned nothing usable, the owner withdrew, an owner decision,
+  permission or direction is needed at a step that cannot stop (§4). Writes a
+  `blocker` entry
+```
+
+### 13.3 `blocked-route`
+
+In `K/framework.md`, preamble topic `blocked-route`:
+
+- Statement, first paragraph: REPLACE
+
+  ```
+  and no safe action within the action's current authority can resolve it; it is distinct from an owner decision or permission that remains, which is not a blocker (below), and a blocker is not made valid by calling it approved.
+  ```
+
+  with
+
+  ```
+  and no safe action within the action's current authority can resolve it, or that an owner decision, permission or direction is needed at a step whose `Stop` does not permit a stop (below); a blocker is not made valid by calling it approved.
+  ```
+
+- Statement, third paragraph: REPLACE
+
+  ```
+  An owner decision or permission that remains is not a blocker: the action stops for it only at a step whose `Stop` permits it; at any other step it records the need as an open line, and the findings route carries it to `review.dispose` (schema §4, where a step may stop).
+  ```
+
+  with
+
+  ```
+  An owner decision, permission or direction that remains is asked only at a step whose `Stop` permits it; at any other step it is a blocker, and the blocker entry names the owner question as what would unblock it (schema §4, where a step may stop).
+  ```
+
+- Kit source: REPLACE
+
+  ```
+  a lone remaining owner decision is not the blocked route: it is asked at a step whose `Stop` permits it, or recorded as an open line (schema §4; A4a, 2026-11).
+  ```
+
+  with
+
+  ```
+  a lone remaining owner decision is asked at a step whose `Stop` permits it, and elsewhere is a blocker on this route (schema §4; A4a, 2026-11; owner, 2026-11-03, at Change Review: a need the action cannot meet within its scope is a genuine blocker).
+  ```
+
+### 13.4 `findings-route`
+
+In `K/framework.md`, preamble topic `findings-route`:
+
+- Statement: REPLACE
+
+  ```
+   An owner decision, permission or direction needed at a step whose `Stop` does not permit a stop is recorded as an open line too, and leaves by this route.
+  ```
+
+  (note the leading space) with
+
+  ```
+   An owner decision, permission or direction needed at a step whose `Stop` does not permit a stop is not a finding: it is a blocker and takes the `blocked` route.
+  ```
+
+- Kit source: REPLACE
+
+  ```
+  Schema §4, where a step may stop (A4a, 2026-11).
+  ```
+
+  with
+
+  ```
+  Schema §4, where a step may stop (A4a, 2026-11; owner, 2026-11-03: an owner need at a step that cannot stop takes the blocked route).
+  ```
+
+### 13.5 `owner.continue-or-stop`
+
+In `K/framework.md`, "Why control returns.": REPLACE
+
+```
+(a stop); a need at any other step becomes an open line that the findings route carries (schema §4).
+```
+
+with
+
+```
+(a stop); a need at any other step is a blocker, which the blocked route carries (schema §4).
+```
+
+### 13.6 Records
+
+- `W/STATUS.md`, the A4a section: REPLACE
+  `the need is an open line that \`review.dispose\` routes to the earliest`
+  with
+  `the need is a blocker that \`review.dispose\` routes to the earliest`.
+- `W/HANDOFF.md`, item 42: REPLACE
+  ``*Done 2026-11 (A4a): schema §4, `blocked-route` and `findings-route`.*``
+  with
+  ``*Done 2026-11 (A4a): schema §4 and §6, `blocked-route`, `findings-route` and `owner.continue-or-stop`; at any other step the need is a blocker (owner, 2026-11-03).*``
+- `W/history/adopted-drafts/README.md`: APPEND, after the last paragraph
+  and separated by one blank line:
+
+  ```
+  A second correction followed the owner's direction at the same review:
+  an owner need at a step that cannot stop is a blocker on the `blocked`
+  route. It changed the `blocked-route` and `findings-route` topics,
+  `owner.continue-or-stop`, and the schema's §4 and §6.
+  ```

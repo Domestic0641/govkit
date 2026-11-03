@@ -37,16 +37,17 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is `openspec-kit2/`.
   1. an invariant that a route's `Command` names a catalogued route command,
      and what `when:` on Records is (HANDOFF §c items 23, 24, 27; audit PA10);
   2. a step stops for the owner only where its `Stop` field permits
-     (item 42). Elsewhere, a needed owner decision or direction becomes an
-     open line. The findings route carries it to `review.dispose`, which
+     (item 42). Elsewhere, a needed owner decision or direction is a
+     blocker (owner, after Change Review; SR §13). The `blocked` route
+     carries it to `review.dispose`, which
      does not stop for it but routes it to the earliest action whose
      approval stop can ask it, upstream when it bears on protected meaning.
      That stop asks it even when the approval is otherwise unchanged, the
      one exception to "an approval stop is not re-asked when unchanged"
      (schema §6b, `open-items`). A worker returns the need to its caller.
-     A genuine blocker still takes the `blocked` route. Schema §4 states
-     the rule; `blocked-route`, `findings-route` and `recovery.bounded`
-     are reconciled with it;
+     Schema §4 states the rule; `blocked-route`, `findings-route`,
+     `owner.continue-or-stop` and `recovery.bounded` are reconciled with
+     it;
   3. declarations for what the adopted rules name and nothing declares, as
      Write rules on the `change-ledger` and `research` items: the evidence
      result vocabulary, the origin entry's planning-only exception, the
@@ -233,7 +234,9 @@ behaviour is expected and no live check is planned.
     stop that can ask it and gets no stop of its own for it
     (`wording-sitting.md` gives the reasoning), and that stop asks even
     when the approval is otherwise unchanged, a narrowing of AU2 ("not
-    re-asked when unchanged"). Also under item 2: a step that develops
+    re-asked when unchanged"). Also under item 2: the need is a blocker on
+    the `blocked` route (SR §13, the owner's direction after Change Review
+    round 2); and a step that develops
     content with the owner in conversation asks within that work, which is
     not a stop (SR §12.2);
   - items 5 and 6, written on the authority named in Origin;
