@@ -383,3 +383,10 @@ Observed after the delivery commit: `matchesCheckpoint('e8f418f64ef5e8f48cdff94c
 - **Links:** the archived change has no repository-relative links that move with the archive. Nothing outside the archive links to the active path. No link rewrite was needed.
 - **Roadmap effect:** only the C1 `Status:` line changed, to Done with the archive link.
 - **Strategy reconciliation:** the Done edit does not by itself need Roadmap Develop. Human Acceptance routes S1–S3 to roadmap items C2 and C3. Those are material input and go to Roadmap Develop as a separate step, with no strategy written in this checkpoint. T1–T5 are recorded for the Notes-move change.
+
+## Completion: pre-integration check (step 11)
+
+- **T:** `382ef2e1`, unchanged since the practice archive (fetched again before integration). T is an ancestor of C, so the integrated tree I is C's tree.
+- **Step 5 checked tree X:** `28311c26e773…` (`pass`).
+- **Run on I:** `./osgk integration-check run` on a throwaway two-parent commit (T, C) returned exit 0. The output reads "mode=skip base=382ef2e1 (only untested paths changed)", and the six tests it ran pass. This is a pass by skip: the check ran on I and found only untested paths changed.
+- **Declaration:** `.osgk/integration-check.yaml` is the same in T and C.
