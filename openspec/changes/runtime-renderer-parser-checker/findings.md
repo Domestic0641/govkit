@@ -30,3 +30,10 @@ All four accepted items are implementation-only corrections inside the approved 
 - **HA1 (owner reads the `idea.intent` card):** pending.
 - **Owner question A:** the `idea-ledger` review template names rule `review.isolation`, but the rule is not on the card. Should a template's naming of a rule pull that rule onto the card?
 - **Owner question B:** B1b's per-run row 3 sentences are no longer rendered. The adopted step 1 text carries the rule.
+
+### Possible plan changes (owner answers, for Plan Review Stage 2)
+
+- **P1 (owner question A: "yes"):** when a template a card renders names a rule, the card also renders that rule in full. This changes the card content rule in design D5 and needs a renderer change and a render check.
+- **P2 (owner question B: "B2"):** keep the full-text guardrail from B1b. Add to `project.spec-text` in `framework.md`, as Use or Definition text, that a spec's full text is read only through its command and in full, with no `head`, `grep` or `sed`, and that a part is not the full text. This is new agent-read wording, so it goes beyond C1's form-only limit on `framework.md` and needs a plan amendment.
+
+Neither change is dispositioned here. The review fixes 1, 2 and 4 above are carried into the same execute round as P1 and P2.
