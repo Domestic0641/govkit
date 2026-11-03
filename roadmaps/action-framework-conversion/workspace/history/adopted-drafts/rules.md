@@ -813,7 +813,7 @@ Encourage: a failing attempt is corrected for a known cause, within scope, with 
 
 **The recovery envelope.** A recovery envelope in a plan is optional. When the owner approves one, it names its maximum successors, the checks repeated, the cumulative limits, the decisions that stay unchanged and the conditions that stop for new approval; it may name expected failures and their repairs, and a known-cause repair that leaves every fixed decision unchanged needs no advance pairing. A plan that makes failure terminal says that no successor is authorized.
 
-**How to escalate.** The escalation route is the action's own (`blocked` to `review.dispose`; an action without a route asks the owner). When escalating, report what failed, each correction tried and its result, the best current explanation, the options and a recommendation. A command that fails again without new evidence is not re-run; the blocker is reported.
+**How to escalate.** The escalation route is the action's own (`blocked` to `review.dispose`; a worker returns the blocker to its caller with its result). When escalating, report what failed, each correction tried and its result, the best current explanation, the options and a recommendation. A command that fails again without new evidence is not re-run; the blocker is reported.
 
 **Failed writes and publications.** A failed synchronization, a failed check or a confirmed draft that no longer holds stops the write with nothing moved, never replacing existing content or choosing another path. A partial remote failure keeps the safe publication, retains and reports the exact remote ref and recovery condition, and performs no force, retry or rollback.
 

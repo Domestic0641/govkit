@@ -33,9 +33,10 @@ node openspec-kit2/bin/framework-server.mjs --host 127.0.0.1 --port 8765
 ```
 
 - `/` shows `framework.md`.
-- `/drafts` shows the conversion drafts from
-  `roadmaps/action-framework-conversion/workspace/drafts/` beside the framework
-  items of the same id, plus the templates.
+- `/drafts` shows any conversion drafts not yet adopted, from
+  `roadmaps/action-framework-conversion/workspace/drafts/`, beside the
+  framework items of the same id, plus the templates. While no draft is
+  waiting it lists only the templates.
 - The scripts find the kit through `--kit`, then `OSGK_KIT`, then the nearest
   parent folder that holds `.openspec-kit`.
 

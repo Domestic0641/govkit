@@ -150,7 +150,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 #### G17 · `action:idea.propose-sequence/purpose`
 
-**Surviving statement.** Decide, from the approved objective and the research, whether the work is one change or a sequence of changes. For a sequence, develop with the owner the evidence-led sequence that reaches one tangible multi-change objective, have it approved, and write it as the sequence entry, which review.sequence then reviews. Nothing here starts implementation.
+**Surviving statement.** Decide, from the approved objective and the research, whether the work is one change or a sequence of changes. For a sequence, develop with the owner the evidence-led sequence that reaches one tangible multi-change objective, have it approved, and write it as the sequence entry, which the action's `review-sequence` step then reviews. Nothing here starts implementation.
 
 **Rows.** R935, R1142.
 
@@ -182,7 +182,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 #### G21 · `action:idea.propose-sequence/route:sequence-written`
 
-**Surviving statement.** Every write of the sequence entry rests on the owner's approval at `approve-sequence`, and the written entry goes to `review.sequence` automatically before the sequence is treated as stable.
+**Surviving statement.** Every write of the sequence entry rests on the owner's approval at `approve-sequence`, and the written entry is reviewed by the action's `review-sequence` step before the sequence is treated as stable.
 
 **Rows.** R112b, R136.
 

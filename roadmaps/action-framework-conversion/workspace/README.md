@@ -23,7 +23,8 @@ through `imported/migration-manifest.tsv`.
 | Path | What it is |
 | --- | --- |
 | `conversion/<workflow>/` | One folder per workflow: its sources, ledger, candidates and the sheet for the owner. |
-| `drafts/`, `drafts.md` | The action and catalogue drafts and their mapping files. |
+| `drafts/`, `drafts.md` | The drafts not yet adopted into `framework.md` and their mapping files (none since A4a), and the 2026-10-19 reference drafts. |
+| `history/adopted-drafts/` | The planning, frame, change and rules drafts and their mapping files, as A4a adopted them into `framework.md`. |
 | `docs/` | The mapping brief and method, the conversion brief, and the roadmap, task, routing and rule drafts. Handoffs are in `docs/handoffs/` and review prompts in `docs/review-prompts/`. |
 | `STATUS.md`, `HANDOFF.md` | The former workspace's status log and numbered handoff decisions. They are history and context; the roadmap ([`../roadmap.md`](../roadmap.md)) is the plan of record. |
 | `bin/` | The mapping scripts (below). |
