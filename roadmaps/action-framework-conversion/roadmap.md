@@ -275,6 +275,8 @@ where the two meet.
     this as H1);
   - the other questions listed there for A3 and A4a, including H7 (serving
     an action as structured data).
+- **Moved at delivery:** H7 went to the runtime's C1, not A3 or A4a.
+  HANDOFF §c item 14 stayed out of A3; A1a, A1b and A4a take it.
 - **Why here:** A4a adopts the drafts these answers change, and A1b needs the
   fold answer before execute drafting.
 - **Dependencies:** A5.
@@ -298,6 +300,11 @@ where the two meet.
   Before adoption, the prose that A2 left naming retired destinations is
   fixed: frame G62's heading (audit-rerun PA35) and planning Part A G17 and
   G21, which still say `review.sequence`.
+  It also takes two HANDOFF §c items:
+  - item 42: a step stops only where its `Stop` field permits, reconciled
+    with the `blocked-route` sentence A3 kept;
+  - item 14's shared-rule part: an Information item for each kind of
+    information the rules name but nothing declares.
 - **Why here:** It lets the runtime start C1 and C3 while the remaining
   workflows are still being drafted.
 - **Dependencies:** A2, A3.
@@ -325,7 +332,9 @@ where the two meet.
   - `of:` on review lines and the review template sentence (items 7 and 11);
   - `review.dispose`'s one route to the earliest reach, `overtaken`, the
     round limit, the disposition entry and `execution-stop` (item 30);
-  - a decision on the `change.write` weak point (item 29).
+  - a decision on the `change.write` weak point (item 29);
+  - item 14's review part, such as declaring `review.dispose`'s disposition
+    entry, which has no template.
 - **Why here:** The review actions gate every later workflow. `of:` sets the
   runtime ledger's shape (C2).
 - **Dependencies:** A3. It can run alongside A6.
@@ -343,7 +352,8 @@ where the two meet.
 - **Outcome:** Drafts of `change.execute` and `execute.worker`. They include:
   - the 24 held rows;
   - `task` on evidence and verify-not-redo on re-entry (items 8 and 9);
-  - re-entry with a revised plan (item 31).
+  - re-entry with a revised plan (item 31);
+  - item 14's execute part.
 - **Why here:** It needs the review drafts it routes to, and the fold answer.
 - **Dependencies:** A1a; A3's verify-units fold answer.
 - **Boundaries:** As A1a.
