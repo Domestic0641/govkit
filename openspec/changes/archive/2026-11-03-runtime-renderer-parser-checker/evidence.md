@@ -367,3 +367,19 @@ duration: 462ms
 `.osgk/integration-check.yaml` is unchanged. The recorded tree is the staged delivery before this entry; the `execute:` commit differs from it only in this `evidence.md`.
 
 Observed after the delivery commit: `matchesCheckpoint('e8f418f64ef5e8f48cdff94c5e016ea4ffcea74c', '47b691d603b3e82493136c4c451e959a7ebd83f2', {change: 'runtime-renderer-parser-checker'})` returned `true`. The only path that differs between that tree and the commit is this `evidence.md`, so the result holds for the final commit that adds this paragraph.
+
+## Completion: pre-archive rehearsal
+
+- **Accepted checkpoint A:** `d1d737e9`. **Target T:** `382ef2e1` (`origin/main`, an ancestor of A).
+- **Roadmap Status edit:** `roadmaps/action-framework/roadmap.md`, item "C1. Renderer, parser and invariant checker". The entry state was clean and the line read `- **Status:** Proposed.` It now reads `- **Status:** Done; [runtime-renderer-parser-checker](../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/).`
+- **Practice archive** (`--target-ref 382ef2e1 --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md`): `passed`. The whitespace findings are empty, and `specCombination` is `passed` with no comparisons (`skip_specs: true`).
+- **Pre-integration check (step 5):** `pass` on checked tree `28311c26e7739248706cda37d3f42b831de80216`, run from T's declaration (digest `8064a6c3…24d41d`, exit 0).
+- **Paseo workspace** `wks_11d1742a1d04fe10` and its worktree and branch are retained.
+
+## Completion: archive and integration
+
+- **Archive:** `node .openspec-kit/bin/openspec-native.mjs archive runtime-renderer-parser-checker --json --yes` archived the change as `openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker` with `specsUpdated: false` (`skip_specs: true`). It returned no warnings.
+- **Comparison with the saved rehearsal:** `--compare-synced` returned `passed` with no differing paths.
+- **Links:** the archived change has no repository-relative links that move with the archive. Nothing outside the archive links to the active path. No link rewrite was needed.
+- **Roadmap effect:** only the C1 `Status:` line changed, to Done with the archive link.
+- **Strategy reconciliation:** the Done edit does not by itself need Roadmap Develop. Human Acceptance routes S1–S3 to roadmap items C2 and C3. Those are material input and go to Roadmap Develop as a separate step, with no strategy written in this checkpoint. T1–T5 are recorded for the Notes-move change.
