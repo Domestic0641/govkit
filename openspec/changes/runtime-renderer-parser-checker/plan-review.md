@@ -237,3 +237,19 @@ Each correction was checked against its finding and the source:
 - **Result:** stable.
 - **Execution authority:** owner "approve" for this route, and "ok f1c" for this correction round. It covers group 8 only.
 - **Next:** the Change Review that follows is bounded and runs in the planner session. It is round 3 of the current count, so any new defect batch stops for the owner.
+
+## Round 5 (from Human Acceptance 1)
+
+- **Source:** the owner's read of the card, recorded in `findings.md` (Human Acceptance 1). Provenance: `human`. Owner direction starts a new count, so this is round 1 of that count.
+- **Stage 2:**
+  - L1 and L2 are accepted as renderer layout (D5, decision 8, tasks 9.1–9.4).
+  - T1–T4 are owner-routed to the Notes-move change. They are not dispositioned here.
+  - S1–S3 go to the strategy reconciliation.
+- **Stage 1, bounded, context-integrated:**
+  - Each layout item has a task and a proof.
+  - No `framework.md` edit is added.
+  - `openspec validate --strict` passes.
+  - The effect envelope is unchanged.
+  - No new finding.
+- **Result:** stable.
+- **Execution authority:** owner "make layout fixes". It covers group 9 only.

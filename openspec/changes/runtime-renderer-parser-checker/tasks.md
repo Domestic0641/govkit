@@ -325,10 +325,36 @@ Acceptance Plan). Record each task's result in `evidence.md`.
   run after the final commit.
   - **Proof:** the recorded call returns `true`.
 
+## 9. Human Acceptance 1 layout fixes
+
+- [ ] 9.1 In `lib/render.mjs`, lay out the always-on list as D5 states
+  (owner decision 8): the fixed lead-in line, then `**<title>**
+  (\`<id>\`): <text>` for each item. Leave `open-items` out of the list.
+  - **Proof:** the rendered `idea.intent` card shows the lead-in once, and
+    no title repeats its id.
+- [ ] 9.2 In `lib/render.mjs`, end `# How to work this action` with
+  `## Open items`: the `<!-- slot: open items -->` slot, then the
+  `open-items` topic's Statement. Do not render that topic again under
+  `# Rules in full`. Update the render checks in `check-framework.mjs` so
+  that both slot kinds and the moved topic are expected, and each heading
+  still appears exactly once.
+  - **Proof:** `check-framework.mjs` passes for all 13 actions. Removing
+    the open-items slot makes it fail.
+- [ ] 9.3 Rerender `evidence/idea-intent-card.md` and update
+  `evidence/card-comparison.md` for the two layout changes, classed as
+  layout.
+  - **Proof:** no difference is unclassified (AE9).
+- [ ] 9.4 Rerun group 6.4's full set and `./osgk integration-check run` on
+  the final tree. Record in `evidence.md` the observed `matchesCheckpoint`
+  result, run after the final commit.
+  - **Proof:** the recorded call returns `true`.
+
 ## Workflow follow-up
 
 - Human Acceptance 1 (the owner's read of the card) and completion approval
   happen in Change Review and Change Complete, outside this ledger.
 - After completion, the strategy reconciliation uses the AE12 and AE13
   records. They cover the HANDOFF items, the separate change that moves the
-  rules in Notes before C3, and the `preamble:batching` rows.
+  rules in Notes before C3, and the `preamble:batching` rows. They also
+  use `findings.md` Human Acceptance 1: text problems T1 to T4 go to the
+  Notes-move change, and S1 to S3 go to C2 and C3.

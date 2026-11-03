@@ -80,3 +80,20 @@ The correction round stays inside C1's approved paths. The next return is `bound
 - **Result:** every round 2 finding is resolved. No new finding.
 - **Nonblocking:** the Notes check ignores sentences under 30 characters, as the evidence records.
 - **Acceptance readiness:** Automated Evidence 1–15 are supported within the tested conditions. AE15 now checks that the guardrail is absent. Human Acceptance 1 is pending the owner's read of the card.
+
+## Human Acceptance 1: owner read of the card
+
+- **Result:** changes requested. The owner read `evidence/idea-intent-card.md` at `406802e6`.
+- **Layout, corrected in this change** (owner: "make layout fixes"):
+  - **L1:** the always-on list repeats each rule's name. Show the plain title, give the id once as a reference, and add one line saying the full rules follow under "Rules in full".
+  - **L2:** open items are the action's input, not a general rule. Move the `open-items` topic out of the always-on list into "How to work this action", next to a `<!-- slot: open items -->` slot.
+- **Text problems, recorded for the change that moves the rules out of Notes before C3** (owner: "yes record the text problems for future change"). This change does not edit them, because its `framework.md` edits are form-only:
+  - **T1:** `routing.owner-messages` is `Applies: always`, but it describes the routing layer. An action's own steps already govern its owner interaction, so it should not be on action cards.
+  - **T2:** `idea.intent` step 4 (`approve-and-pursue-now`) handles the withdraw-or-split overlap disposition itself. It should only flag a new overlap the owner has not already rejected, and route it to the routing layer for disposition.
+  - **T3:** `idea.intent` step 5 says "No review covers the intent, so this step carries the fidelity check…". This is wrong, because step 6 `review-intent` reviews the intent.
+  - **T4:** the preamble topics are plain prose, while the catalogue rules use keyword-led paragraphs. Rewrite them in the same style.
+  - **The owner's recommendation for that change:** an isolated higher-model review (Opus 5.5 high or Fable) of every action's text.
+- **For the strategy reconciliation (C2 and C3; no change here):**
+  - **S1:** C2 decides whether a helper pre-fills an entry's header and headings, so the agent writes only the bodies. The recommendation is yes.
+  - **S2:** C3's first live run tests whether an agent understands step types, review steps, properties and routes without the step legend that H5 removed.
+  - **S3:** C3's command fills the fact and open-items slots in the pasted card.

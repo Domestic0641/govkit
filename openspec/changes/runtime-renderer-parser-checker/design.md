@@ -293,6 +293,17 @@ the `idea.intent` card this adds `review.isolation`, named by the
 `evidence.exploratory-vs-confirmatory`, named by the research report
 template's line from D8.
 
+**Always-on list and open items** (owner decision 8, from the owner's
+read of the card). The `# Always-on rules` section opens with one fixed
+renderer line, "Each rule is given in full under Rules in full below.",
+and each line reads `- **<title>** (\`<id>\`): <text>`. The id is shown
+once, and the title no longer repeats it in parentheses. The `open-items`
+topic is not in that list. Instead, `# How to work this action` ends with
+`## Open items`, which holds the `<!-- slot: open items -->` slot for the
+action command's pasted block, followed by the topic's Statement. Its
+heading under `# Rules in full` is not repeated. The fixed lead-in is
+renderer layout, like a section heading.
+
 **Default route lines.** The `See: \`blocked-route\`` and
 `See: \`findings-route\`` lines are renderer layout: the renderer writes
 them to name the preamble topic that states each default route.
@@ -436,6 +447,12 @@ Found while writing the plan and answered by the owner in this session.
    replace that sentence (B1b report §4 and §6: it held in 2 of 6 runs and
    raised reading cost about tenfold). Owner: "ok f1c": withdrawn. The
    proportional rule in step 1 is the only spec-reading instruction.
+
+8. **The card's always-on list and its open items are laid out as the
+   owner asked** (D5). Found at Human Acceptance 1. Owner: "make layout
+   fixes". The owner's text problems with `framework.md` are recorded in
+   `findings.md` for the change that moves the rules out of Notes. This
+   change does not edit them.
 
 ## Effect envelope
 
