@@ -427,3 +427,57 @@ summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23
   on protected meaning. The owner kept A3's landed `blocked-route` text ("we
   can leave it"), and A4a reconciles the two. Recorded under Human
   Acceptance 2 to 4's new-work rule. It is not an A3 defect.
+
+## Change Complete
+
+- **Acceptance:** the authoritative Human Acceptance entry is
+  `findings.md` § "Human Acceptance (authoritative entry)": Human
+  Acceptance 1 to 4 passed, and completion was approved with the owner's
+  "Accept and complete" (2026-11-03). It supersedes the "Human Acceptance
+  (pending)" section above, which is kept as written.
+- **Checkpoints:** accepted **A** `6b5cb8f232122a5e949fe6c4b24ef31734d7f25f`;
+  target **T** `main` = `origin/main` =
+  `81a1ffe6e9c7af23507214d5fe4050ea268df140`, the change's base.
+- **Specs:** `skip_specs: true`, no delta files. Nothing to synchronize.
+- **Links:** the change folder has no Markdown links or images, and nothing
+  outside it refers to the active path. No rewrites. The scripts under
+  `evidence/scripts/` name the active path. They are preserved delivery
+  evidence and are not rerun after archive, so they are left unchanged.
+- **Roadmap:** origin `roadmaps/action-framework-conversion/roadmap.md` item
+  "A3. The owner's open questions", read at **T**. The edit unit is its
+  one-line `- **Status:** Proposed.`, replaced with the Done entry that links
+  the archive. Entry state: the file existed with bytes equal to **T**
+  (sha256 `697511aa59bb48d265a55bf18208307436e47c548cd55ea92227cd2cdcfb8ff1`).
+- **Rehearsal:** `openspec-archive-rehearsal.mjs --target-ref <T>
+  --run-integration-check --roadmap-file <roadmap>`: `passed`. Whitespace
+  checks `synchronized-specs` and `prospective-integration` exit 0 with no
+  findings. `specCombination` passed with no comparisons.
+
+```text
+pre-integration check: pass
+tree: 7c571f78ecdb62d061b38105f982b573d858db58
+target: 81a1ffe6e9c7af23507214d5fe4050ea268df140
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d (from T; the change branch's declaration is identical)
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 175218ms
+summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23507214d5fe4050ea268df140
+```
+
+### Archive and validation
+
+- **Archive:** `openspec-native.mjs archive answer-conversion-open-questions
+  --json --yes`: exit 0, archived as
+  `2026-11-03-answer-conversion-open-questions`, `specsUpdated: false`, no
+  warnings. The active path no longer exists.
+- **Comparison:** `--compare-synced` against the saved passing rehearsal:
+  `passed`, no divergent paths.
+- **Specs:** `openspec/specs/` is unchanged from **T**, and `validate --specs
+  --strict` passes.
+- **Roadmap link:** the A3 Done entry's link resolves to the archive
+  directory.
+- **Strategy:** the accepted delivery differs from the A3 item in three
+  places, so the roadmap gets a separate Roadmap Develop reconciliation
+  after integration. HANDOFF #14 stays with A1 and A4, though the A3 outcome
+  lists items 12 to 21. H7 moves to C1. HANDOFF §c item 42 is new input for
+  A4a. None of these is written here.

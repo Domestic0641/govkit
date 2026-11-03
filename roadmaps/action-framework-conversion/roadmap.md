@@ -250,7 +250,7 @@ where the two meet.
 
 ### A3. The owner's open questions
 
-- **Status:** Proposed.
+- **Status:** Done; [answer-conversion-open-questions](../../openspec/changes/archive/2026-11-03-answer-conversion-open-questions/).
 - **Outcome:** Every open question in `HANDOFF.md` §c (items 10, 12 to 21
   and 28) has a dated answer in the decision record, and the drafts carry it.
   The questions include:
