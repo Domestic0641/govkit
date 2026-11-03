@@ -157,3 +157,17 @@ Each finding was checked against the files before it was disposed.
   - That stop asks it even when the approval is unchanged (§6b and `open-items`).
   - A worker returns the need to its caller.
 - **Route:** Change Update in this session, then a bounded Plan Review round.
+
+## Round 2 (bounded)
+
+- **Entry:** Change Update return `29a7bec9` (OF1, SR §13).
+- **Practice archive (raw):** `passed`; no paths; spec combination passed.
+- **Stage 1 (context-integrated):**
+  - SR §13 was applied to a `git archive` scratch copy of `1d51fbb3`. Each OLD anchor occurs once, and each NEW string occurs once.
+  - The three open-line greps return 0 in the schema and in `framework.md`.
+  - The schema word diff shows only the open-line text giving way to the blocker text.
+  - `check()` and `check-server` report 0 problems. The six mapping outputs are byte-identical to `E/after-*`.
+  - The `blocker` entry's fields (what stopped, at which step, what would unblock it) already hold an owner question, so no Information change is needed.
+  - Proposal item 2, Human Acceptance 1, D5a and tasks 9.1 to 9.4 agree with SR §13.
+- **Stage 2:** no item; stable.
+- **Execution authority:** the plan confirmation, and the owner's yes to this correction. Route: a new Change Execute (Opus 5.5 medium), returning here for Change Review.
