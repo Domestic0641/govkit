@@ -122,3 +122,15 @@ The correction round stays inside C1's approved paths. The next return is `bound
   - do not re-judge an item, and act only on items addressed here;
   - do not re-ask an unchanged approval unless an item is a question for it;
   - commit everything together, recording that it was a correction and its authority.
+
+## Change Review: open-items layout fix
+
+- **Delivery checkpoint:** `f57ce391` (49/49). Baseline `18a0b54f`. Coverage `bounded`. Stage 1 ran context-integrated.
+- **Observed:**
+  - `check-framework.mjs`: 41 ok, 0 FAIL.
+  - `check-server.mjs`: 0 problems.
+  - Only `render.mjs` and `check-framework.mjs` changed outside the change folder.
+  - `## Open items` shows the slot, the Summary and the pointer.
+  - The full rule appears once under "Rules in full".
+  - `matchesCheckpoint('e8f418f6…', f57ce391, {change})` returned `true`.
+- **Result:** L3 is resolved. No new finding. Human Acceptance 1 is pending the owner's read.
