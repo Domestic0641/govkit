@@ -19,6 +19,11 @@ episodes are in the [review history](review-history/README.md).
   decision. No item, order or dependency changes. `b1-design-inputs.md` is
   a dated input snapshot and is left unchanged.
 - **Improvement scan:** no active packet covers H7. No packets are used.
+- **Review:** bounded, context-integrated, of `4a39ffb0`. The H7 move matches
+  the conversion STATUS decision. C1's "tooling only" boundary still holds,
+  because deciding H7 is design, not an action command. B1b is Done, so only
+  its H7 pointer changed, with the reason. No Status, Dependencies or link
+  changed. No findings. Stable.
 
 ## B1b inputs (2026-10-29)
 
