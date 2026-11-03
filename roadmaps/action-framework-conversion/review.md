@@ -5,6 +5,39 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A4a completion reconciliation (2026-11-03)
+
+- **Source:** Change Complete for `adopt-planning-frame-change-drafts`
+  (archived at
+  `openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/`,
+  merged as `main@50a12a98`) found three differences between the accepted
+  delivery and the roadmap. The owner said "approve" to the recommendation:
+  the A4a corrections, item 43 named on A1a, A1b and A4b, and a roadmap
+  workspace through publication. The runtime roadmap's C1 share of item 43
+  ((b), (c) and (e)) is left for a later, separate update.
+- **Base:** `main` at `50a12a98`.
+- **Changes:**
+  - **A4a:** the "Adopted improvement" line says the tasks-template part
+    landed as `change.write`'s documentation duties and the template file is
+    left to A1b and C1 (item 43 (b)). A new line records that the ten merged
+    rules stay `draft` until the intended behavioural outcomes are achieved
+    (owner, Human Acceptance 1).
+  - **A1a:** takes item 43 (a).
+  - **A1b:** takes item 43 (b).
+  - **A4b:** takes item 43 (d).
+- **A4a status:** marked Done by Change Complete in the merged commit.
+- **Improvement scan:** four active packets mention the action framework
+  (`cross-platform-line-endings`, `domain-packs`,
+  `optimize-harness-context-compaction`, `add-bounded-cheap-classifier`).
+  None covers item 43, the tasks template or the merged rules' status. No
+  packets are used.
+- **Review (Verification, context-integrated):** checked each added line
+  against its source: HANDOFF §c item 43 (a), (b) and (d) with their "Takes
+  it" lines, the change's proposal Origin on the tasks template, and Human
+  Acceptance 1 in its `evidence.md` for the ten rules. Checked that no
+  Status, Dependencies, heading or link changed and that no other strategy
+  text changed. No findings. Stable.
+
 ## A3 completion reconciliation (2026-11-03)
 
 - **Source:** Change Complete for `answer-conversion-open-questions`

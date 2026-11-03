@@ -314,8 +314,14 @@ where the two meet.
     that remain.
 - **Adopted improvement:** [documentation family authoring in
   planning](../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md).
-  Its rules, documentation step and tasks template land here; its
-  enforcement criteria land in A1a and A1b.
+  Its rules and documentation step land here. Its tasks-template part
+  landed as the documentation duties of `change.write`'s
+  `plan-documentation` and `write-specs-and-tasks` steps; the template file
+  is left to A1b and the runtime's C1 template work (HANDOFF §c item 43
+  (b)). Its enforcement criteria land in A1a and A1b.
+- **Delivered status of merged rules:** The ten rules whose kit text was
+  merged in stay `draft`. Their `owner` status waits until the intended
+  behavioural outcomes are achieved (owner, at A4a's acceptance).
 - **Primary real-use proof:** The runtime's renderer (C1) renders
   `idea.intent` from the text adopted here and reproduces the card that B1
   ran on the draft. This wording may need to change to "the card the
@@ -334,7 +340,10 @@ where the two meet.
     round limit, the disposition entry and `execution-stop` (item 30);
   - a decision on the `change.write` weak point (item 29);
   - item 14's review part, such as declaring `review.dispose`'s disposition
-    entry, which has no template.
+    entry, which has no template;
+  - item 43 (a): the `review.dispose` card's sentence on routing an owner
+    need, and where a line resolved on `idea.propose-sequence`'s single
+    change path is recorded (A6 takes the routing side).
 - **Why here:** The review actions gate every later workflow. `of:` sets the
   runtime ledger's shape (C2).
 - **Dependencies:** A3. It can run alongside A6.
@@ -353,7 +362,10 @@ where the two meet.
   - the 24 held rows;
   - `task` on evidence and verify-not-redo on re-entry (items 8 and 9);
   - re-entry with a revised plan (item 31);
-  - item 14's execute part.
+  - item 14's execute part;
+  - item 43 (b): template lines for the declarations A4a added, such as the
+    evidence result vocabulary, and the tasks template's Documentation
+    section, shared with the runtime's C1 template work.
 - **Why here:** It needs the review drafts it routes to, and the fold answer.
 - **Dependencies:** A1a; A3's verify-units fold answer.
 - **Boundaries:** As A1a.
@@ -463,6 +475,8 @@ where the two meet.
 - **Status:** Proposed.
 - **Outcome:** `framework.md` holds all thirteen actions and the A6 design.
   All drafts are retired to history. `framework.md` is the one design text.
+  It also takes item 43 (d): schema §5's list of conditional records, and
+  the schema's opening paragraph that still calls it a draft.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6.
 - **Boundaries:**
