@@ -62,7 +62,7 @@ Same mapping; only the second ledger is added, as schema §6a and the action's N
 
 ## 1.8 Format reference comment
 
-The head comment of `framework.mjs` now documents the preamble topics, the `· when:` part, the route `Command` line (between `Decided by` and `Information`), the two-record Context, the property value syntax and CR LF; the `WRITE_MODES` `tick` comment now reads "unticked tasks are the writer's; a tick marks a task or question complete" (HANDOFF item 22, D1). Checked against the code: each documented form is read by `parse` and written by `serialize` (tasks 1.2 to 1.7), and the parser reads no form the comment omits (Records, Routes, Procedure parts, Entries and catalogue fields were already documented).
+The head comment of `framework.mjs` now documents the preamble topics, the `· when:` part, the route `Command` line (between `Decided by` and `Information`), the two-record Context, the property value syntax and CR LF; the `WRITE_MODES` `tick` comment now reads "unticked tasks are the writer's; a tick marks a task or question complete" (HANDOFF item 22, D1). Checked against the code: each documented form is read by `parse` and written by `serialize` (tasks 1.2 to 1.7), and the parser reads no form the comment omits, apart from a route `- Effects:` line, which it reads only so the checker can report it (invariant 17; the comment now says so) (Records, Routes, Procedure parts, Entries and catalogue fields were already documented).
 
 ## 1.9 Front end (AE7)
 
@@ -148,7 +148,7 @@ Proof: `renderCard` returns a card for `idea.intent` without error (and, run for
 
 ## 3.4 Card comparison (AE9)
 
-`evidence/idea-intent-card.md` is the rendered `idea.intent` card; `evidence/card-comparison.md` lists all 50 hunks against B1b's accepted card (`h6.md` with H1 and H5 shown), each in one AE9 class, with the three confirmations (H1 boundary: `framework.md` 172, 180, 186; proportional row 3 rule: 170; row 15 fix: report template). No difference is unclassified. Two findings for the planner are recorded in the comparison: the `review.isolation` rule is named by the ledger template but not on the card, and B1b's row 3 per-run sentences are not rendered (the adopted step 1 text carries the rule).
+`evidence/idea-intent-card.md` is the rendered `idea.intent` card; `evidence/card-comparison.md` lists all 51 hunks against B1b's accepted card (`h6.md` with H1 and H5 shown), each in one AE9 class, with the three confirmations (H1 boundary: `framework.md` 172, 180, 186; proportional row 3 rule: 170; row 15 fix: report template). No difference is unclassified. Two findings are recorded in the comparison as owner decisions: a rule a rendered template names is rendered (task 7.1), and the full-text guardrail is kept (task 7.2).
 
 ## 5.1 Mapping checker traces the adopted text (AE8)
 
@@ -194,15 +194,15 @@ Each note of HANDOFF item 25, with the result against the code as it stands afte
 | Group rows read from distillations, not Kit source (planning T7) | Checked. The checker reads the groups from `distillation.md` (lines 75, 133–135) and does not read any item's `Kit source`. A fix would need each adopted item's `Kit source` to name its groups. Measured on `framework.md`: of 87 items (the actions and the five catalogues), 19 have no `G<n>` in `Kit source`: all 13 actions (which have no `Kit source` field; frame T7), `rule:routing.owner-messages`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `work.delegation`, and `fact:idea.summary`. Closed with that reason; the checker keeps reading the distillations. |
 | Actions have no Status or Kit source field (frame T7) | Closed. Schema §2 defines the action's fields; adding them is a schema change for the conversion roadmap. |
 | Round trip not byte-exact (frame T9) | Closed by owner choice A (D2): the round trip is checked as a parse and a CR LF normalization, as task 1.7 states. |
-| `Properties:` split on commas, no value syntax (frame T10, planning T4) | Fixed (D1, task 1.5): `entry.propValues`, with the value-syntax check of invariant 12 (task 2.5). |
+| `Properties:` split on commas, no value syntax (frame T10, planning T4) | Fixed (D1, task 1.5): `entry.propValues`, with the value-syntax check of invariant 12 (task 2.4). |
 | `preamble:` resolved only through group rows (frame T11) | Fixed (D7, task 5.2): the checker warns on a `preamble:<topic>` that names no topic of `framework.md` (line 115). |
 | Purpose rows cited by number (change T2) | Checked against the restored cross-ledger check (line 170, running again since task 5.1). A citation names a row by number, not by destination, and the check does not verify that a cited number points at a row with the right destination. What it does check: every row of another ledger that goes to an action this workflow drafts is cited by number or span in this workflow's distillation, and rows are never renumbered (the contiguity check, lines 33–36). With the check running, planning and change report no "does not cite it" warning, so every such row, the purpose rows (such as change R413) included, is cited. Closed with this reason: a number is a stable identifier here, and uncited rows are reported. |
 
 ## 6.2 HANDOFF results (AE12)
 
 - **Item 22** (stale `tick` comment, `framework.mjs`): fixed in task 1.8. The `WRITE_MODES` `tick` comment now says that unticked tasks and questions are the writer's and a tick marks one complete.
-- **Item 23** (structured `when:` for Records conditions): the parser reads and writes `record.when` (tasks 1.2, 1.7), the 11 Records lines carry `· when:`, and invariants 4 and 12 use it (tasks 2.1, 2.5). The schema wording was A4a's.
-- **Item 24** (a `Command` field on routes): the parser reads and writes `route.command` (task 1.3), and the checker enforces invariant 17: a route command must be a `Kind: route` command, and its Effects are reported (task 2.8). The schema wording was A4a's. `plan-readiness` and `execution-stop` still wait for the strategy reconciliation, which decides their Kind (see the `plan-readiness` conflict in `evidence/notes-inventory.md`, task 6.3).
+- **Item 23** (structured `when:` for Records conditions): the parser reads and writes `record.when` (task 1.2), the 11 Records lines carry `· when:`, and invariant 4 uses it (task 2.1). The schema wording was A4a's.
+- **Item 24** (a `Command` field on routes): the parser reads and writes `route.command` (task 1.3), and the checker enforces invariant 17: a route command must be a `Kind: route` command, and its Effects are reported (task 2.6). The schema wording was A4a's. `plan-readiness` and `execution-stop` still wait for the strategy reconciliation, which decides their Kind (see the `plan-readiness` conflict in `evidence/notes-inventory.md`, task 6.3).
 - **Item 25** (remaining tooling notes): the eight results above (6.1).
 - **Item 43 (b)** (template lines): `change-ledger/origin.md`, `research/plan.md` and `research/report.md` carry their lines (tasks 4.1 to 4.3); `change-ledger/evidence.md` stays with A1b; **no tasks template is added** (owner decision 1: `framework.md` line 2054 puts the tasks in the OpenSpec artifacts, and `change.write`'s `plan-documentation` and `write-plan` steps carry the documentation duties).
 - **Item 43 (c)**: `change.propose`'s Context is unchanged; it still reads `change-ledger` only. The two-record form is parsed and checked (task 1.4), so a later change can use it.
@@ -230,4 +230,40 @@ The problem counts are the planned 0/0, 0/1 and 0/23. The warnings are those aft
 
 ## Pre-integration check (step 11)
 
-`./osgk integration-check run` on the staged delivery: `pre-integration check: mode=skip base=382ef2e167187e360d727041f460fcb602ce8e95 (only untested paths changed)`. Full output in `evidence/integration-check.txt`. `openspec validate runtime-renderer-parser-checker --strict` reports the change valid; `git diff --cached --check` against the base is clean.
+Final run, after tasks 7.1 to 7.5, on the staged delivery (`./osgk integration-check run --json`):
+
+```
+pre-integration check: pass
+tree: 322184b517315eb00e3919ac754e2d48537d53bf
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 430ms
+```
+
+The status is `pass`. The "mode=skip base=382ef2e1 (only untested paths changed)" line, which the earlier record wrongly gave as the check's result, is the project script's own last output line, printed inside the passing run. It does not describe the check's status. The recorded tree is the staged delivery; the `execute:` checkpoint differs from it at most in this `evidence.md`, so `matchesCheckpoint` holds. The earlier `evidence/integration-check.txt` described a tree that no longer exists and was removed; this entry replaces it. `.osgk/integration-check.yaml` is unchanged.
+
+The six `check-mapping.mjs` runs repeat the earlier counts, byte for byte (`evidence/check-mapping/final-*.txt`): problems 0/0, 0/1 and 0/23. `check-framework.mjs` exits 0 with 39 `ok` lines (`evidence/final-check-framework.txt`), and `check-server.mjs` reports `0 problems`. `git status` shows only `openspec-kit2/` (the two scripts, the renderer, `framework.md`) and this change's folder; `git diff` on `.openspec-kit/`, `.agents/`, the schema and `runtime.md` is empty.
+
+## 7.1 Rules named by rendered templates (AE14)
+
+`lib/render.mjs` now adds every catalogue rule id that a rendered template's text (comments removed) names as a whole token to the card's rules (`namedRules`). `check-framework.mjs` gained two checks: each such rule has its `# Rules in full` heading exactly once, in every action; and the `idea.intent` card shows `review.isolation`.
+
+- With the change: `check-framework.mjs` passes. The `idea.intent` card carries `## Rule \`review.isolation\``; it also adds `evidence.exploratory-vs-confirmatory`, which the `idea-ledger` review template names.
+- With the `namedRules` call removed from `renderCard` (restored afterwards): 2 checks fail, 7 problems, including `idea.intent: rule review.isolation: named by a template, heading is not there exactly once`.
+- Limitation: the check reuses `namedRules` to find the names, so it proves each named rule is rendered once, not that the token rule is right. The `idea.intent` check names one rule independently.
+
+## 7.2 Full-text guardrail (AE15)
+
+Appended D11's sentence, unchanged, to the Definition of `project.spec-text` in `openspec-kit2/framework.md`. Same-context rewrite: the sentence is the owner-chosen wording from D11 and was not reworded, so no meaning changed. The `idea.intent` card shows it (one match for "Read a spec's full text only"), and `check-framework.mjs` passes with no failing check.
+
+## 7.3 Rerendered card and comparison (AE9)
+
+`evidence/idea-intent-card.md` was rerendered (492 lines). The diff against `h6.md` is 51 hunks. Against the earlier card, the card gains the guardrail sentence in the `project.spec-text` Definition and the two rule sections `evidence.exploratory-vs-confirmatory` and `review.isolation`. `evidence/card-comparison.md` classifies each: `review.isolation` and the row 3 sentence are now adopted, the new `evidence.exploratory-vs-confirmatory` row is added, the findings section records owner decisions 6 and 7, and "(task 1.7)" now reads "(task 1.2)". No difference is unclassified.
+
+## 7.4 Reference corrections
+
+- §6.1 invariant 12 now cites task 2.4. §6.2 item 23 says invariant 4 uses `when` (task 2.1) and the parser reads `record.when` in task 1.2. §6.2 item 24 cites task 2.6. The remaining "task 1.7" references are the CR LF task, which is correct. Each reference matches `tasks.md`.
+- `framework.mjs`'s head comment now says a route `- Effects:` line is read only so the checker can report it (invariant 17). §1.8 states the same exception to "reads no form the comment omits". The `evidence/card-comparison.md` "(task 1.7)" was corrected in 7.3.
+- §3.4 now describes the findings as owner decisions, to match the comparison.
+- After the comment edit, `check-framework.mjs` has no failing check and `check-server.mjs` reports 0 problems.

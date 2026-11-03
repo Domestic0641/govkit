@@ -2301,7 +2301,7 @@ always
 draft
 
 **Definition:**
-The full text of one spec, with its scenarios, or the artifacts of one existing change. Read before deciding what is already covered or what should change; the inventory is only an overview. Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective.
+The full text of one spec, with its scenarios, or the artifacts of one existing change. Read before deciding what is already covered or what should change; the inventory is only an overview. Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective. Read a spec's full text only through its command, and read all of the output, every requirement and scenario; do not cut it with `head`, `grep` or `sed` or read part of a saved copy, since an excerpt or a line range is not the full text.
 
 **Observed by:**
 openspec-show

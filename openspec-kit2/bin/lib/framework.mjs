@@ -29,7 +29,7 @@
 //     - Kind: next | re-route | end | return | blocked
 //     - Decided by:
 //       - `label` → answer         (the question is not copied; the label is the reference)
-//     - Command: `name`            (optional: the route command, a Kind: route command; between Decided by and Information, schema §6; a route has no Effects)
+//     - Command: `name`            (optional: the route command, a Kind: route command; between Decided by and Information, schema §6; a route has no Effects; a route `- Effects:` line is read only so the checker can report it, invariant 17)
 //     - Information:
 //       - writes `record`: detail  (route writes: this route only; action Records are committed by every terminal route)
 //       - sets `record`: entry: property = value   (marks a property on one of the action's Records)

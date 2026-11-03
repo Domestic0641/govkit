@@ -213,7 +213,7 @@ Do not copy the context, its rules or its guidance into the conversation, an ent
 
 ## `project.spec-text` · Spec text
 
-**Definition:** The full text of one spec, with its scenarios, or the artifacts of one existing change. Read before deciding what is already covered or what should change; the inventory is only an overview. Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective.
+**Definition:** The full text of one spec, with its scenarios, or the artifacts of one existing change. Read before deciding what is already covered or what should change; the inventory is only an overview. Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective. Read a spec's full text only through its command, and read all of the output, every requirement and scenario; do not cut it with `head`, `grep` or `sed` or read part of a saved copy, since an excerpt or a line range is not the full text.
 
 **Use:** selective
 
@@ -470,3 +470,23 @@ Every owner message passes through the routing layer and is classified once: an 
 **Check only what the evidence supports.** Mark the rest not verified with the specific reason: unreadable artifacts or tracking files; task tracking configured but no readable task, the reason taken from the tool's state; no usable requirements, scenarios or design decisions; an unlocatable baseline; unidentifiable implementation changes. When the tasks are the only usable artifact, only task completion is verified. A partially checked input set is not a fully verified check, nonzero totals alone establish no evaluable items, and an unchecked rename never counts as passing.
 
 **A skipped check never passes.** Treat every not-verified or partially verified check as skipped in the final assessment, report removals and renames separately from the implemented requirements, and when any check was skipped claim no readiness: say what was found in the checks that ran and which checks were not verified and why.
+
+## Rule `evidence.exploratory-vs-confirmatory` · Exploratory vs confirmatory
+
+**Developing is not testing.** Distinguish developing a claim from testing it: say which observations helped generate a claim and disclose when reusing that evidence weakens its confirmatory meaning.
+
+**Freeze before results.** Before representing later work as confirmatory, freeze, proportionately and before results are known: the decision-relevant claim, its audience or context and the predicted observation; the material conditions and any comparison or baseline; the support, contradiction and inconclusive criteria; the reused development evidence and its limitation; the decision the result can change and the reconsideration or stop conditions; and the authority the observation needs.
+
+**Otherwise it is exploratory.** Without that pre-result basis, label the observation exploratory and never reconstruct a prediction after seeing the result.
+
+## Rule `review.isolation` · Isolation
+
+**Where isolation applies.** When a gate review action's review steps are isolated, they run in `review.worker`. Only `review.planning` and `review.delivery` carry isolation; the self-check review steps of the producing actions are never isolated.
+
+**By rigor, once each.** A change whose review rigor is Focused, Deep or Adversarial gets one isolated read-only review at its first plan review and one at its first delivery review. At Verification rigor nothing is isolated, the first delivery review included: simple changes skip the ceremony. Every correction round is reviewed in context by the presiding agent.
+
+**Effectively new.** A further isolated review happens only when `review.dispose` classifies a plan correction as effectively new (the class as `review.rigor` defines it, which the agent may only propose with its reason) and the owner approves that plan; the isolated plan review and the first delivery review of that plan then follow under that same yes, without a second question. Effectively new is a property of the approved plan and carries forward to its delivery. A delivery is never effectively new on its own, and a rebuilt delivery under an unchanged plan is a correction.
+
+**When the owner asks.** An owner-requested review is one isolated review, always given, dispatched from the planning session, unless the owner asks for an in-context review; the request need not say isolated, fresh or sub-agent.
+
+**Decided from facts.** Otherwise isolation is decided from these facts, never by asking the owner, and the model chosen never decides it. Unbounded coverage or untrusted baseline facts fail closed (a blocked cause).

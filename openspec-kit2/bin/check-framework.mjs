@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
 import {execFileSync} from 'node:child_process';
 import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
-import {renderCard, actionData} from './lib/render.mjs';
+import {renderCard, actionData, namedRules} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fi = process.argv.indexOf('--framework');
@@ -129,6 +129,10 @@ perAction('no Notes text', (a, c) => String(a.fields.Notes ?? '').split('\n').ma
 perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
   const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
   return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });
+perAction('each rule a rendered template names has its heading once', (a, c) => {
+  const fences = [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n');
+  return namedRules(doc, fences).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`); });
+run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
 perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
 perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];

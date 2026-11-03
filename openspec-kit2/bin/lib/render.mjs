@@ -14,6 +14,9 @@ const templateBody = file => readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->
 // A rule with no Intent line is summarized by its Statement's first sentence.
 const firstSentence = t => String(t).trim().split(/(?<=\.)\s/)[0];
 
+// Catalogue rule ids that a rendered template's text names as a whole token (D5, owner decision 6). Comments are already gone.
+export const namedRules = (doc, text) => doc.rules.map(r => r.id).filter(id => new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-]|\\.\\w)`).test(text));
+
 export function actionData(doc, actionId) {
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
@@ -35,11 +38,12 @@ export function renderCard(doc, actionId, templatesDir) {
   out.push('# Procedure', '', ...(a.steps ?? []).flatMap((s, i) => stepLines(s, i)), '');
 
   out.push('# Records and templates', '', ...(a.records ?? []).map(recordLine), '');
+  const shownText = [];
   for (const r of a.records ?? []) {
     const e = doc.information.find(i => i.id === r.id)?.entries?.find(x => x.name === r.entry), t = String(e?.template ?? '').trim();
     if (!t) continue;
     out.push(`## Template: \`${r.id}\` › ${r.entry}`, '');
-    if (t.startsWith('templates/')) { const file = join(templatesDir, t.replace(/^templates\//, '')); if (!existsSync(file)) throw new Error(`${a.id}: template ${t} not found at ${file}`); out.push(...fence(templateBody(file)), ''); }
+    if (t.startsWith('templates/')) { const file = join(templatesDir, t.replace(/^templates\//, '')); if (!existsSync(file)) throw new Error(`${a.id}: template ${t} not found at ${file}`); const body = templateBody(file); shownText.push(body); out.push(...fence(body), ''); }
     else out.push(`Template: \`${t}\``, '');
   }
 
@@ -58,7 +62,7 @@ export function renderCard(doc, actionId, templatesDir) {
   }
   for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) out.push(`## Helper \`${c.id}\` · ${c.title}`, '', c.fields.Definition, ''); }
 
-  const ids = [...onTopics.map(t => t.id), ...onRules.map(r => r.id), ...rulesOf(a)];
+  const ids = [...onTopics.map(t => t.id), ...onRules.map(r => r.id), ...rulesOf(a), ...namedRules(doc, shownText.join('\n'))];
   out.push('# Rules in full', '');
   for (const id of [...new Set(ids)]) { const t = topic(id), r = doc.rules.find(x => x.id === id), x = t ?? r; if (!x) continue;
     out.push(`## Rule \`${id}\` · ${x.title}`, '', t ? t.fields.Statement : r.fields.Statement, ''); }

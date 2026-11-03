@@ -262,26 +262,26 @@ Acceptance Plan). Record each task's result in `evidence.md`.
 
 ## 7. Change Review round 1 corrections
 
-- [ ] 7.1 In `lib/render.mjs`, add to the card's rules each catalogue rule
+- [x] 7.1 In `lib/render.mjs`, add to the card's rules each catalogue rule
   that a rendered template's text names (design D5, owner decision 6).
   Add a render check to `check-framework.mjs`: a rule id named in a
   rendered template has its `# Rules in full` heading exactly once.
   - **Proof:** AE14. The `idea.intent` card shows `review.isolation`, and
     removing the new code makes the script fail.
-- [ ] 7.2 Append D11's sentence to `project.spec-text`'s Definition in
+- [x] 7.2 Append D11's sentence to `project.spec-text`'s Definition in
   `openspec-kit2/framework.md`.
   - **Proof:** AE15. The card shows it; `check-framework.mjs` passes.
-- [ ] 7.3 Rerender `evidence/idea-intent-card.md` and update
+- [x] 7.3 Rerender `evidence/idea-intent-card.md` and update
   `evidence/card-comparison.md`: the `review.isolation` and row 3 rows
   become adopted, and its findings section records the owner decisions.
   Correct its "(task 1.7)" to "(task 1.2)".
   - **Proof:** no unclassified difference remains (AE9).
-- [ ] 7.4 Correct `evidence.md`: §6.1 invariant 12 is task 2.4; §6.2
+- [x] 7.4 Correct `evidence.md`: §6.1 invariant 12 is task 2.4; §6.2
   item 23 says invariant 4 uses `when` (task 2.1); §6.2 item 24 cites task
   2.6. Add to `framework.mjs`'s head comment that a route `- Effects:`
   line is read only so the checker can report it, and correct §1.8.
   - **Proof:** each reference matches `tasks.md`'s numbering.
-- [ ] 7.5 Rerun group 6.4's full set, then run `./osgk integration-check
+- [x] 7.5 Rerun group 6.4's full set, then run `./osgk integration-check
   run` on the final tree. Record its actual result in `evidence.md`,
   replacing the contradictory "mode=skip" statement.
   - **Proof:** `matchesCheckpoint` holds for the delivery checkpoint.
