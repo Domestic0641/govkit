@@ -86,7 +86,7 @@ when the action itself requires or allows user input"), and confirmed the
 plan meaning with "Approve" (2026-11-03).
 
 The adopted improvement
-[documentation family authoring in planning](../../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md)
+[documentation family authoring in planning](../../../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md)
 lands here through the drafts: its rules (`docs.one-owner`, `docs.quality`,
 `docs.agent-instructions`) and `change.write`'s `plan-documentation` step
 with the `change › drafts` entry. Its tasks-template part lands as the

@@ -288,7 +288,7 @@ where the two meet.
 
 ### A4a. Adopt the planning, frame and change drafts
 
-- **Status:** Proposed.
+- **Status:** Done; [adopt-planning-frame-change-drafts](../../openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/).
 - **Outcome:** `framework.md` is the one normative design text for the
   finished workflows:
   - the rules (Intent, Statement style, rigor labels), Facts, Commands,

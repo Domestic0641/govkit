@@ -678,3 +678,86 @@ pre-integration check: mode=full base=f5900359a5a0efad07d8187614f684e71910d296 (
 - **Checkpoint:** this record was then amended into that `execute:`
   commit. The amended commit differs from `133d3847` only in this
   `evidence.md` record.
+
+## Change Complete
+
+The owner approved completion ("complete and yes"): archive and integrate
+into `main`. Accepted checkpoint A is `0809df46`; integration target T is
+`main` at `f5900359` (equal to `origin/main`); publication policy is
+`balanced`.
+
+### Guards
+
+- **Tasks and validation:** `openspec instructions apply` reports 26 of 26
+  tasks complete; `openspec validate adopt-planning-frame-change-drafts
+  --strict` passes; status `isPlanningComplete: true`.
+- **Specs:** `skip_specs: true`, and the change has no delta files. Delivery
+  touches only non-normative `openspec-kit2/` and workspace files, so the
+  reviewed conclusion still holds. No accepted specification changes.
+- **Review coverage:** `findings.md` round 1 (new count, bounded) reviewed
+  delivery `a7743cb2` with no findings. `97cf3d56` and `0809df46` change only
+  `evidence.md` and `findings.md`.
+- **Acceptance:** Human Acceptance 1 and 2 are `passed` above, with the owner's
+  words. Automated Evidence 1 to 5 are `passed`.
+- **Links:** one repository-relative link in the change, `proposal.md`'s link to
+  the archived improvement disposition, gains one `../` for the archived
+  location. The `openspec-kit2/framework.md` link in
+  `drafts/settled-realization.md` §10.3 sits inside a fenced block of text
+  for another file and stays unchanged. No path outside the change links to
+  or depends on the active change path.
+
+### Roadmap status
+
+- **Item:** `action-framework-conversion` A4a, read at T with `git show`. It
+  has exactly one Status line, `- **Status:** Proposed.`, and the branch's file
+  matches T's.
+- **Entry state:** the file existed, sha256
+  `1abb9ce561f96c0882b8d4e82f34e03ff98caee6b9516650ec09d9fe5fc47705`.
+- **Edit:** that line became `Done;` followed by a link named
+  `adopt-planning-frame-change-drafts` to this archived change, relative to the
+  roadmap file. Nothing else in the file changed.
+
+### Practice archive and pre-integration check
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+  adopt-planning-frame-change-drafts --target-ref f5900359
+  --run-integration-check --roadmap-file
+  roadmaps/action-framework-conversion/roadmap.md --json`, run with the Status
+  edit uncommitted on top of A.
+- **Result:** `passed`; `paths` empty; whitespace source `0809df46`, target
+  `f5900359`, `synchronized-specs` and `prospective-integration` exit 0, no
+  findings; `specCombination` passed with no comparisons.
+- **Pre-integration check:** `pass` on merged tree X =
+  `dce763747230ad70776a850f5b51c3b3472248f1`, target `f5900359`. One run,
+  declaration from `f5900359` (digest `8064a6c3…d41d`), because the branch's
+  declaration is the same.
+
+### Archive
+
+- **Command:** `node .openspec-kit/bin/openspec-native.mjs archive
+  adopt-planning-frame-change-drafts --json --yes`, run once.
+- **Result:** archived as `2026-11-03-adopt-planning-frame-change-drafts`,
+  `specsUpdated: false` (as `skip_specs` requires), no warnings. The active
+  path no longer exists.
+- **Comparison:** `--compare-synced` against the saved practice JSON returned
+  `passed` with no paths.
+- **Links:** `proposal.md`'s improvement link now resolves from the archive.
+  The roadmap's A4a link resolves to this folder. `validate --specs --strict`
+  and `validate --all --strict` pass with 27 of 27 items.
+- **Paseo workspace:** `wks_cbdcff7185b61aab` and its worktree are retained.
+
+### Roadmap reconciliation
+
+The A4a Done Status is the only roadmap write in this completion. Compared
+with the roadmap at T, the delivery differs in ways that are material roadmap
+input for a separate Roadmap Develop run:
+
+- **Tasks template:** A4a's "Adopted improvement" line says the tasks template
+  lands here. The delivery lands that part as `change.write`'s documentation
+  duties and records a template for C1's template work (HANDOFF §c item 43).
+- **Ten merged rules:** they stay `draft`. The owner made their `owner` status
+  depend on achieving the intended behavioural outcomes (Human Acceptance 1).
+- **Open points:** HANDOFF §c item 43 assigns the sitting's open points to
+  A1a, A1b, C1 and A4b.
+
+Strategy is not changed here.
