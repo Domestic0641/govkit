@@ -65,3 +65,19 @@ mode=full base=75ca3492bbbee332d4df5c6a578e306ad6f2a468
 - **Human Acceptance:** not applicable. The plan has no Human Acceptance
   obligation.
 - **Result:** stable; ready for completion approval.
+
+## Change Complete: archive rehearsal
+
+- **Roadmap origin:** standalone; Done Status edit is a no-op, no roadmap file written.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --run-integration-check` against T = `main` at `75ca3492`: `passed`, no paths, `specCombination` passed (`openspec/specs/default-branch-integration/spec.md`, digest `c94050518f7e3f8a58a1304f2f17398eaaccaeed8713aa2d594088b00ab9663c`).
+- **integrationCheck:** `pass`, tree `b16e05ff886d533a74a04f0ed01cb501c3ec6b29`, T commit `75ca3492bbbee332d4df5c6a578e306ad6f2a468`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; 528 tests, 526 pass, 0 fail, 2 skipped.
+- **Links:** the change contains no repository-relative Markdown links needing rewrite.
+
+## Change Complete: archive result
+
+- **Archive:** `openspec-native.mjs archive --json --yes` archived as `openspec/changes/archive/2026-11-05-allow-bracket-paths-in-integrate`; `specsUpdated: true`, added 1 requirement, modified/removed/renamed 0. No warnings.
+- **Synced spec:** `openspec/specs/default-branch-integration/spec.md` gained "Integration compares paths literally and accepts brackets".
+- **Compare-synced:** `--compare-synced` against the saved pre-archive rehearsal: `passed`, no paths.
+- **Strict specs validation:** `openspec validate --specs --strict`: 27 passed, 0 failed.
+- **Links:** none to rewrite. Active change path no longer exists.
+- **Paseo workspace:** retained (`wks_5a3da6f452811c26`).
