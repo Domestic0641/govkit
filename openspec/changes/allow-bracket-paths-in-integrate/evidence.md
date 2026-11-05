@@ -37,3 +37,31 @@ duration: 187825ms
 mode=full base=75ca3492bbbee332d4df5c6a578e306ad6f2a468
 ```
 - The recorded tree is the staged delivery before this record was added. The full suite ran with dependencies installed (528 tests, 526 pass, 0 fail, 2 skipped), which closes the 3.1 limitation: `tests/agent-action-runtime.test.mjs` ran and passed there.
+
+## Change Review round 1
+
+- **Provenance / coverage:** automatic return from Change Execute; `new`;
+  delivery checkpoint `fc1ab313`, baseline `75ca3492`.
+- **Stage 1:** isolated read-only reviewer (session-handoff `start --kind
+  change --coverage new --round 1`), result `review-collected`. No material
+  findings. One minor note: the `integrate --path` part of the bracket scenario
+  is proved at argument parsing only. Accepted, because both commands share the
+  validator and compare paths only as strings.
+- **Stage 2 closure of Stage 1 limitations:**
+  - Reran `node --test tests/default-branch-integration.test.mjs`: 10 pass,
+    0 fail. `openspec validate allow-bracket-paths-in-integrate --strict`:
+    valid. Archive rehearsal against `main`: `passed`, no paths.
+  - Kit-wide search: `integrate-paths` / `integrationPaths` appear only in
+    `.openspec-kit/bin/osgk.mjs`, `.openspec-kit/bin/integrate.mjs`,
+    `.openspec-kit/lib/integrate.mjs`, the operations standard and the
+    Change Complete skill. In `integrate.mjs`, `options.paths` is used only by
+    `verifyTopicHistory` and `verifyScope` (string comparisons). No path
+    reaches Git as a pathspec.
+- **Outcome:** `integrate-paths` and `integrate --path` accept bracket paths
+  while still refusing `*`, `?`, backslash and control characters. That
+  removes the stop that blocked dagster-etl `add-unified-change-controller`,
+  which takes effect once the kit is released and installed there (separate
+  owner approval).
+- **Human Acceptance:** not applicable. The plan has no Human Acceptance
+  obligation.
+- **Result:** stable; ready for completion approval.
