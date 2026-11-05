@@ -81,3 +81,8 @@ mode=full base=75ca3492bbbee332d4df5c6a578e306ad6f2a468
 - **Strict specs validation:** `openspec validate --specs --strict`: 27 passed, 0 failed.
 - **Links:** none to rewrite. Active change path no longer exists.
 - **Paseo workspace:** retained (`wks_5a3da6f452811c26`).
+
+## Change Complete: pre-integration check on integrated tree
+
+- **Result:** `pre-integration check: pass` on throwaway two-parent commit `705b9bec4e05e5b5a94769563bebbcd32b6ce780` (parents T `75ca3492bbbee332d4df5c6a578e306ad6f2a468`, C `202325b237b035a90dcf136e63382bee0ef819d8`); T is an ancestor of C, so the integrated tree equals C's tree `7526d46426cbbfb2dd806f1dedd8c97620f55945`. Declaration from T; 528 tests, 526 pass, 0 fail, 2 skipped.
+- **Limitation:** the tree checked is the archive checkpoint before this evidence record; this record is the only later change.
