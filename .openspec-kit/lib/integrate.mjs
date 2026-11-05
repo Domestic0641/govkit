@@ -18,7 +18,7 @@ Report the paths integration checks, using exact commit IDs. Read-only: no fetch
 Any stopped result prevents integration; qualify authority and the lineage before using the reported paths.
 `;
 function validateIntegrationPath(value) {
-  if (value.startsWith('-') || value.includes('\\') || /[\x00-\x1f*?\[\]]/u.test(value) || value.startsWith('/') || /^[A-Za-z]:/u.test(value) || value.split('/').some(p => !p || p === '.' || p === '..') || posix.normalize(value) !== value) throw Error('unsafe integration path');
+  if (value.startsWith('-') || value.includes('\\') || /[\x00-\x1f*?]/u.test(value) || value.startsWith('/') || /^[A-Za-z]:/u.test(value) || value.split('/').some(p => !p || p === '.' || p === '..') || posix.normalize(value) !== value) throw Error('unsafe integration path');
 }
 export function integrationPaths(args, root) {
   const result = {schema: 'osgk-integrate-paths/v1', status: 'stopped', paths: [], reason: null};
