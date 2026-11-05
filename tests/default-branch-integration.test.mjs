@@ -10,9 +10,10 @@ const sha = 'a'.repeat(40);
 const args = ['--branch','improvement/example','--tip',sha,'--base',sha,'--expected-default',sha,'--path','improvements/example/improvement.md'];
 test('integration accepts exact facts and rejects unsafe inputs before effects', () => {
   assert.equal(parseIntegrationArgs(args, process.cwd()).expectedDefault, sha);
-  for (const path of ['/absolute','../escape','x/../escape','x/*','-option','C:/escape','x\\escape','x//y']) {
+  for (const path of ['/absolute','../escape','x/../escape','x/*','x?y','x\ny','-option','C:/escape','x\\escape','x//y']) {
     assert.throws(() => parseIntegrationArgs([...args.slice(0,-1),path], process.cwd()));
   }
+  assert.deepEqual(parseIntegrationArgs([...args.slice(0,-1),'a/Table[Column].json'], process.cwd()).paths, ['a/Table[Column].json']);
   for (const branch of ['-option','x..y','x@{y','x.lock','x/../y']) assert.throws(() => parseIntegrationArgs(['--branch',branch,...args.slice(2)],process.cwd()));
   assert.throws(() => parseIntegrationArgs(args.filter((_,i) => i !== 6 && i !== 7),process.cwd()));
 });
@@ -351,5 +352,29 @@ test('completion path report: ambiguous ancestry is read-only', () => {
     assert.equal(result.status, 'stopped'); assert.deepEqual(result.paths, []);
     assert.match(result.reason, /ambiguous/u);
     assert.deepEqual(snapshot(), before);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('completion path report: bracket file names are reported as literal paths', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-bracket-paths-'));
+  const run = (args, cwd = join(dir, 'work')) => {
+    const output = spawnSync('git', args, { cwd, encoding: 'utf8' });
+    assert.equal(output.status, 0, output.stderr);
+    return output.stdout.trim();
+  };
+  try {
+    run(['init', '-q', '--bare', '-b', 'main', 'remote.git'], dir);
+    run(['clone', '-q', 'remote.git', 'work'], dir);
+    run(['checkout', '-qb', 'main']);
+    writeFileSync(join(dir, 'work', 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
+    const B = run(['rev-parse', 'HEAD']);
+    run(['push', '-q', 'origin', 'main']);
+    run(['checkout', '-qb', 'change/bracket-fixture']);
+    mkdirSync(join(dir, 'work', 'jobs'));
+    writeFileSync(join(dir, 'work', 'jobs', 'Table[Column].json'), '{}'); run(['add', '.']); run(['commit', '-qm', 'bracket']);
+    const C = run(['rev-parse', 'HEAD']);
+    const output = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', B, '--json'], { cwd: join(dir, 'work'), encoding: 'utf8' });
+    const result = JSON.parse(output.stdout);
+    assert.equal(result.status, 'ok', output.stdout);
+    assert.deepEqual(result.paths, ['jobs/Table[Column].json']);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
