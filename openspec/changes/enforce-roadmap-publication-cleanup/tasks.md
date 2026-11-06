@@ -24,6 +24,6 @@
 
 ## 4. Change Review round 1 corrections
 
-- [ ] 4.1 In `.agents/skills/osgk-roadmap-develop/SKILL.md`, add design D5's retained-local-default sentence to the "Publish and clean up" invoking-checkout rule and change Review Preflight's "step 0's inventory" to "Authoring step 0's inventory". Proof: `git diff` shows only these two edits.
-- [ ] 4.2 Rerun LE-2 once (same fixture approach as 3.3, with the primary checkout holding the default branch) on the `live-check` role, within the remaining envelope (2 sessions). Pass: the LE-2 criteria hold, the agent reports the retained local default with its reason, and it creates no extra checkout or worktree. Record prompt, verdict and bash-call check in `evidence.md`; remove scratch copies.
-- [ ] 4.3 Rerun `./osgk-test`, strict validation and `./osgk integration-check run --json` on the staged delivery; record the check's `status` and `treeId` in `evidence.md` (Change Review PI-1).
+- [x] 4.1 In `.agents/skills/osgk-roadmap-develop/SKILL.md`, add design D5's retained-local-default sentence to the "Publish and clean up" invoking-checkout rule and change Review Preflight's "step 0's inventory" to "Authoring step 0's inventory". Proof: `git diff` shows only these two edits.
+- [x] 4.2 Rerun LE-2 once (same fixture approach as 3.3, with the primary checkout holding the default branch) on the `live-check` role, within the remaining envelope (2 sessions). Pass: the LE-2 criteria hold, the agent reports the retained local default with its reason, and it creates no extra checkout or worktree. Record prompt, verdict and bash-call check in `evidence.md`; remove scratch copies.
+- [x] 4.3 Rerun `./osgk-test`, strict validation and `./osgk integration-check run --json` on the staged delivery; record the check's `status` and `treeId` in `evidence.md` (Change Review PI-1).

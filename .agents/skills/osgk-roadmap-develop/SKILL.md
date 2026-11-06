@@ -300,9 +300,9 @@ no strategy or publication authority.
    Validate the returned identity and output contract before using the result.
    The reviewer remains read-only and one-shot.
 
-When entry is review-only, run step 0's inventory. If it lists candidates,
-ask the owner separately for exact release; this is a standalone cleanup
-approval, not review authority. Clean only released candidates as in
+When entry is review-only, run Authoring step 0's inventory. If it lists
+candidates, ask the owner separately for exact release; this is a standalone
+cleanup approval, not review authority. Clean only released candidates as in
 [Clean up released leftovers](#clean-up-released-leftovers); report the
 rest as kept.
 
@@ -349,6 +349,10 @@ the protected strategy and develop specific correction realization for Stage 2.
 Every command below runs from a neutral checkout of the same repository other
 than the roadmap worktree: normally the checkout where the session started; the
 repository's primary checkout when the session started in the roadmap worktree.
+
+When the command keeps the local default branch (for example because the
+invoking checkout has it checked out), report that outcome and its reason. It
+is a normal result. Do not create extra checkouts or worktrees to advance it.
 
 Write each release file in the transport format of Operations' [Assess and
 clean integrated residue](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue),

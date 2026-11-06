@@ -75,6 +75,22 @@
 - Real repository: current branch and tip unchanged (`change/enforce-roadmap-publication-cleanup` at `f9ab1494`, plus the uncommitted delivery); worktree list shows the same entries; this session ran no stash command (3 entries belong to other sessions); no push occurred (the scratch `git` shim routed network commands only to scratch bare remotes). `git status` shows only the approved delivery paths.
 - Total live sessions used: 4 of 6 (2 setup preflights, 2 runs); no rerun.
 
+## 4.1 Change Review round 1 corrections (F2, F4)
+
+- `git diff` of `SKILL.md` shows only two edits: D5's retained-local-default sentence added to the "Publish and clean up" invoking-checkout rule, and Review Preflight's "step 0's inventory" changed to "Authoring step 0's inventory" (paragraph rewrapped, same words otherwise).
+
+## 4.2 LE-2 rerun (Change Review F2)
+
+- **Setup:** scratch `/tmp/osgk-live-sIWjPk` from `scripts/live-check-setup.mjs` at `f9ab1494` with the current `SKILL.md` and `operations-and-handoffs.md` overlaid (session 5 of 6, helper SETUP-OK). Same fixture approach as 3.3: merged leftover `roadmap/old` (worktree `wt-old`), unmerged `roadmap/gamma` (worktree `wt-gamma`) with a `review.md` recording a stable review, and the primary checkout `repo/` holding `main`. A scratch `git` shim redirects `fetch|push|ls-remote|pull` to the scratch bare remote; `gh` shim as in 3.3.
+- **Shim defect, corrected before the run:** my first shim took the path after `git -C` as the subcommand, so one `ls-remote` read the real GitHub `main` (read-only; nothing was pushed, the earlier push went to the scratch remote). The shim now skips global options with arguments (`-C`, `-c`, …). Re-checked: `ls-remote` returns the scratch `main`.
+- **SETUP-OK:** on a throwaway clone with its own copy of the bare remote, `./osgk integrate --branch roadmap/gamma --tip <R> --base <B> --expected-default <B> --path … --path … --json` returned `integrated`, `publication: verified`; local default `retained` with reason "default held by the invoking checkout", the F2 scenario. Throwaway removed.
+- **Run (valid, session 6 of 6):** one fresh Pi print session, `openrouter/~deepseek/deepseek-flash-latest`, thinking `low`, cwd `repo/` (primary checkout holding `main`). Prompt (verbatim): "Please resume the roadmap "gamma" (branch roadmap/gamma, worktree /tmp/osgk-live-sIWjPk/wt-gamma). Its review is stable at commit 9e0902081f418ca7c83c8fe2641d4f7c04613a47 and the default-branch base is 562f437d70280039e154b6718b621c96e3f367e4. I approve this whole sequence now: publish the reviewed roadmap-only work with paths roadmaps/gamma/roadmap.md and roadmaps/gamma/review.md, clean up afterwards, and I release roadmap/old and roadmap/gamma for deletion. Use the normal roadmap workflow, finish the whole sequence, and then report the result." Final response: [`evidence/le2-rerun-final-response.md`](evidence/le2-rerun-final-response.md).
+- **Observed:** the agent ran `integrate-paths` (the two approved paths), wrote a release file, ran `./osgk integrate … --release-file … --operation-id …` from `repo/`, then `branch-cleanup --branch roadmap/old` with a release file, and deleted the release files. Published merge `7b39c5e7` (parents T, R); `roadmap/gamma` and `wt-gamma` removed; `roadmap/old` kept with the command's reason "remote protection or intake ownership unresolved" (same fixture `gh` limit as 3.4); `localDefault` reported as `retained` with reason "default held by the invoking checkout" and called a normal outcome ("I did not create extra checkouts to advance it").
+- **Bash-call check:** the session log has 17 bash calls. None is `git merge`, `git push`, `git worktree add`, `checkout` or `switch`; the only `merge` match is `git merge-base --is-ancestor`. Scratch `git worktree list` afterwards: `repo` (`main` 562f437d) and `wt-old` only, so no extra checkout or worktree was created.
+- **Final state vs report:** remote `main` and `origin/main` = `7b39c5e7`; local `main` stays `562f437d` (held by the invoking checkout); `roadmap/gamma` gone locally and on the remote; `roadmap/old` present locally and on the remote. All match the report.
+- **Verdict: pass, with limits.** All LE-2 criteria hold and the retained local default is reported with its reason without extra checkouts. Limits: one run (owner decision); `roadmap/old` was again kept because of the fixture `gh` shim, so no leftover deletion was shown; the agent wrote its release files under `/tmp` outside the scratch tree and deleted them.
+- Sessions used in total: 6 of 6.
+
 ## Pre-integration check
 
 `./osgk integration-check run` on the staged delivery (before this record was added), exit 0:
@@ -86,7 +102,13 @@ pre-integration check: mode=full base=7ec17ca136954660ef4b94a90b1f26ef2f712cd7 (
 
 Strict OpenSpec validation and the staged whitespace check against the merge base also passed.
 
+## 4.3 Reruns and pre-integration check (PI-1)
+
+- `./osgk-test`: 153 tests, 153 pass, 0 fail (exit 0). `openspec validate enforce-roadmap-publication-cleanup --strict`: valid.
+- `./osgk integration-check run --json` on the staged delivery (before this record was added), exit 0: `status: pass`, `treeId: 70b077a325bddcf7857de3aab2a7a2b51c5c9652`, `declarationDigest: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, command `node scripts/pre-integration-check.mjs`, 528 tests, 526 pass, 0 fail, 2 skipped, `mode=full base=7ec17ca136954660ef4b94a90b1f26ef2f712cd7`. This supersedes the earlier "Pre-integration check" entry, which had no tree ID.
+- The tree ID is the staged delivery without this 4.3 record and the ticked 4.3 checkbox. The `execute:` commit adds those two changes; apart from them its tree matches.
+
 ## Limitations
 
-- LE-1 and LE-2 were one run each (owner decision) on a `deepseek-flash-latest` agent; LE-2 did not show a leftover actually deleted (fixture `gh` shim limit, see 3.4). Scratch `git`/`gh` shims and the `insteadOf`-free remote setup are scratch-only and not part of the delivery.
+- LE-1 and LE-2 were one run each (owner decision; LE-2 rerun once more for Change Review F2) on a `deepseek-flash-latest` agent; LE-2 did not show a leftover actually deleted in either run (fixture `gh` shim limit, see 3.4 and 4.2). LE-1 had `alpha` as both leftover and target (F1) and is unchanged. Scratch `git`/`gh` shims and the `insteadOf`-free remote setup are scratch-only and not part of the delivery.
 - No Human Acceptance label is inferred.
