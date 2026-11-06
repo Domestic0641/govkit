@@ -119,3 +119,12 @@ Change Review round 2 ran at delivery checkpoint `b6d6feec`; see
 `findings.md` "Change Review round 2". No implementation finding remains. The
 pre-integration record mismatch (checkbox-only) awaits an owner waiver or
 re-record.
+
+## Change Complete
+
+- **A** (accepted checkpoint): `eb4db2b6b4d83aa947c9554fd2d9355a977b2471`. **T** (default tip at rehearsal): `c23ca0ea02eb4785370dcad66d145261f2a29c8a`. Policy `balanced`; roadmap relationship standalone, so no roadmap write (no-op).
+- **Practice archive** (`--target-ref c23ca0ea --run-integration-check`): `passed`; `specCombination` passed (`openspec/specs/roadmap-development/spec.md`, digest `2eddc77d39c0823b883686ba706fc0601191721e0987bf81d7733f13517aec84` merged and expected); whitespace findings none.
+- **pre-integration check** on the prospective merged tree: `pass`, tree id `55f4167f8b5fc2b64d6c1eb9f78709171d5d3190`, T `c23ca0ea`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, 532 tests, 530 pass, 0 fail, 2 skipped. This is the Complete-gate run that Change Review round 2 said would stand in for the checkbox-only mismatch; PI-1 itself stays **waived** by the owner, not passed.
+- **Real archive:** `openspec-native archive --json --yes` succeeded; archived as `2026-11-06-enforce-roadmap-publication-cleanup`; `roadmap-development` spec updated (+4 requirements, no modified, removed or renamed). `--compare-synced` against the saved rehearsal: `passed`, no divergence.
+- **Links:** no incoming links to the active path; internal relative links move with the change unchanged.
+- Paseo workspace retained by default.
