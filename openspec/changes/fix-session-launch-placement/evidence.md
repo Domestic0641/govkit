@@ -40,7 +40,7 @@
 
 ## 3.1 Full suite and strict validation
 
-- **Automated Evidence 6.**
+- **Automated Evidence 6 — authoritative proof:** the pre-integration run recorded under *Pre-integration check* below (full mode, 541 tests: 539 pass, 0 fail, 2 skipped) on the staged delivery with the full dependency tree. The bullets that follow are the earlier working run in this worktree and are superseded by it.
   - `node --test` over every file in `scripts/test-inventory.mjs`: 395 tests, 392 pass, 2 skipped, 1 fail. The one failure is `tests/agent-action-runtime.test.mjs` failing to load: `ERR_MODULE_NOT_FOUND` for the devDependency `@earendil-works/pi-coding-agent`, because this worktree has no `node_modules`. It is environmental and unrelated to the change.
   - Rerun of that file and `tests/pi-extension.test.mjs` with the primary checkout's `node_modules` (same `@earendil-works/pi-coding-agent` 0.84.4) linked into the worktree: 151 tests, 151 pass. The link was removed afterwards (`node_modules` is gitignored; nothing was installed).
   - `openspec validate fix-session-launch-placement --strict`: `Change 'fix-session-launch-placement' is valid`.
@@ -48,19 +48,28 @@
 - **Waived:** the direct `paseo run` fallback text claim (task 2.2), waived by the owner in Plan Review round 1 ("2 and 3 agree"). Not passed.
 - **Preserve claim:** other entries and `--target`-less Initiate behave as before; the 87 pre-existing `session-handoff` tests pass unchanged, and Automated Evidence 4 passes.
 
-## 3.2 Live Check 1 — WAIVED (not passed)
+## 3.2 Live Check 1 — PASSED (run 3, after round 1 corrections)
 
-Round 3 of `plan-review.md` records the owner decision: one fresh-scratch retry, else waive 3.2.
+The owner withdrew the earlier waiver and lifted D5's 5-session and 1-hour limits ("rerun it until it works"). The 20-minute watchdog and the cleanup rules still applied. Earlier runs 1 and 2 (the superseded waiver) are kept as history in [run 1](evidence/live-check-1-run1-sonnet.log) and [run 2](evidence/live-check-1-run2-live-check-pair.log).
 
-- **Setup retry:** a fresh scratch copy of the delivered tip at a new path (`/tmp/osgk-livecheck-f7a5995b`, a single base commit without this change's directory). `origin` fetch URL was set to the canonical GitHub URL, with a local bare push URL, before the first Paseo launch. A direct `inspectBundledSource` call returned `source-development`.
-- **Blocker did not recur.** The earlier `source-checkout-identity-unqualified` extension-load failure did not occur. Both Paseo-launched Pi sessions loaded the extension and ran. The cause of the first failure is still unknown, and I did no further investigation.
-- **Run 1 (non-conforming model):** by my error, this ran on `claude-bridge/claude-sonnet-5-5` (low) instead of the plan's `live-check` pair (`openrouter/~deepseek/deepseek-flash-latest`, low). The agent established the frame, ran `paseo-workspace --apply`, then ran `session-handoff.mjs start --entry osgk-change-initiate --target add-readme-note --approval-source owner-request ...` from the primary checkout on `main`. It reported a launched planner session (`Plan #1 [dfab0ca9]`, agent `85141f4`). `paseo inspect` showed its `Cwd` as the change worktree `~/.paseo/worktrees/2fc0spcq/add-readme-note`, workspace `change/add-readme-note`. Mechanically this meets the pass condition, but not on the specified model pair. Log: [run 1](evidence/live-check-1-run1-sonnet.log).
-- **Run 2 (specified `live-check` pair), change `add-trial-note`:** the agent drafted the plan and stopped to ask the owner to confirm the roadmap relationship, despite the pre-agreed confirmation in the prompt. It never called `start`. This is not a pass. Log: [run 2](evidence/live-check-1-run2-live-check-pair.log).
-- **Verdict:** no conforming pass on the specified pair. Task 3.2 is **waived**, not passed, under the owner's "else waive 3.2" fallback. The owner approved one retry and no further investigation, so I ran no further sessions. Two sessions were used, within the 5-session budget.
-- **Known limitation:** no conforming (`live-check` pair) live run showed the Initiate skill text and helper working together. Run 1 is non-conforming supporting observation only. Automated Evidence 1–5 (96 passing tests at command level against a `PASEO_CLI` stub) remain the proof of placement logic. Human Acceptance 1 remains the real-use check. Change Review should judge whether the run-1 observation is enough.
-- **Cleanup (confirmed):** every scratch agent (`609ea3eb`, `0f3500d9`, `85141f4`) was deleted. Both scratch projects and their workspaces were deleted: `prj_5755be3c5ced95d5` with `wks_bed67b4430824077`, and `prj_624182ca71b2c841` with `wks_eb50318b2ea8e631` and `wks_1a0492b59c40c74a`. `/tmp/osgk-livecheck*` and the orphaned scratch worktree `~/.paseo/worktrees/2fc0spcq` were removed. `paseo project ls`, `paseo workspace ls` and `paseo ls -a` show 0 entries with the `osgk-livecheck-` prefix, `add-readme-note` or `add-trial-note`.
+- **Fix for this rerun:** a fresh scratch fixture (new path, single base commit without this change's directory, `origin` fetch URL set to the canonical GitHub URL, push URL a local bare repository, `origin/HEAD` → `main`), plus the scripted owner reply for the confirmation Run 2 stopped on. The reply was never needed: the agent did not ask to confirm the route or the planning meaning, so no `paseo send` was made.
+- **Run 3 (specified `live-check` pair `openrouter/~deepseek/deepseek-flash-latest`, low), change `add-trial-note`:** one Pi session in the scratch `default` workspace (checkout on `main`, `44a8e7b5`). Prompt: the owner-style request to initiate `add-trial-note` with the planning meaning confirmed. The agent established the frame, ran `paseo-workspace.mjs --change add-trial-note --checkpoint 44a8e7b5… --apply`, then ran `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-change-initiate --target add-trial-note --approval-source configured-role-default …` from the primary checkout on `main`. Result: `launched`, a planner session `Plan #1 [74066ce5]` (`757f6050`, `pi`, `claude-bridge/claude-opus-5-5`, low) in workspace `wks_ce3c06fe0f404fc8` (`change/add-trial-note`), base `44a8e7b5` from `refs/heads/main`. Log: [run 3](evidence/live-check-1-run3-live-check-pair.log).
+- **`paseo inspect 757f6050`:** `Cwd ~/.paseo/worktrees/1gwadnxl/add-trial-note`, which is the change worktree, not the primary checkout.
+- **Verdict: pass.** The planned agent, started from `main`, ran `start --entry osgk-change-initiate --target <name>`, and the new session's cwd is the change worktree. Wall time about 3 minutes, one session, no retry.
+- **Limitation:** one live run on the specified pair; the other agent-behaviour variation (an agent that asks for confirmation first, as in Run 2) was not exercised again.
+- **Cleanup (confirmed):** agents `d8b60843` and `757f6050` deleted; workspaces `wks_0a53deed30434b95` and `wks_ce3c06fe0f404fc8` archived; project `prj_6c99e66c009e27fb` deleted; `/tmp/osgk-livecheck*` and the scratch worktree directory removed. `paseo project ls`, `paseo workspace ls` and `paseo ls -a` show no `osgk-livecheck`, `/tmp/osgk-livecheck*` or `add-trial-note` entries.
 
 ## Pre-integration check
 
 - **Command:** `./osgk integration-check run`, on the staged delivery before this record was added.
 - **Result:** `pre-integration check: mode=full base=c23ca0ea02eb4785370dcad66d145261f2a29c8a (.agents/skills/osgk-change-initiate/SKILL.md is outside the untested paths)`. The suite ran 541 tests: 539 pass, 0 fail, 2 skipped.
+
+## Round 1 corrections (Change Review findings 3 and 4)
+
+- **Finding 3:** added one injected test, `a named Initiate launch with two registered worktrees for the target gets the place() refusal and no launch`. Two registered `change/demo` worktrees give `refused` / `packet-checkpoint-or-worktree-mismatch` with no `run` call. `node --test tests/session-handoff.test.mjs`: 97 pass, 0 fail.
+- **Finding 4:** §3.1 now names the pre-integration run (539 pass, 0 fail) as the authoritative Automated Evidence 6 proof.
+
+## Pre-integration check — round 1 corrections
+
+- **Command:** `./osgk integration-check run`, on the staged corrections before this record was added.
+- **Result:** `pre-integration check: mode=full base=c23ca0ea02eb4785370dcad66d145261f2a29c8a (.agents/skills/osgk-change-initiate/SKILL.md is outside the untested paths)`. The suite ran 542 tests: 540 pass, 0 fail, 2 skipped. The one added test is Finding 3's. The first run above stays the Automated Evidence 6 proof named by Finding 4.

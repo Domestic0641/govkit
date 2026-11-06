@@ -1914,6 +1914,15 @@ test('a named Initiate launch refuses before any Paseo command when its guards f
   }
 });
 
+test('a named Initiate launch with two registered worktrees for the target gets the place() refusal and no launch', async () => {
+  const c = await initiateCase({ worktrees: [
+    { branch: 'change/demo', checkpoint: 'abc123', cwd: '/stub/tree-a' },
+    { branch: 'change/demo', checkpoint: 'abc123', cwd: '/stub/tree-b' }] });
+  assert.equal(c.result.status, 'refused', JSON.stringify(c.result));
+  assert.equal(c.result.reason, 'packet-checkpoint-or-worktree-mismatch');
+  assert(!c.calls.some(a => a[0] === 'run'), 'no session launched');
+});
+
 test('a named Initiate launch without a readable source session returns the manual fallback on both routes', async () => {
   for (const worktrees of [undefined, []]) {
     const c = await initiateCase({ worktrees, readSource: () => null });
