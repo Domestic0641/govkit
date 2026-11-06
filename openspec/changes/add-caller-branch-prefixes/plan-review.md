@@ -51,3 +51,13 @@ There were seven findings: four material (RF1–RF4) and three of lower severity
 **Route:** all accepted corrections go to Change Update in this session. Expected coverage is `bounded`, because no correction replaces the result or its framing. The RF1 owner decision comes first.
 
 **Plan stability:** not stable. Waiting for the owner's decision on RF1.
+
+### Owner decision and Change Update
+
+- **Owner decision on RF1:** "A". Keep item 3 with the corrected reason.
+- **Change Update (bounded, this session):** RF1–RF7 and the fixture observation are applied as recorded above.
+  - proposal.md: What Changes, Impact, Automated Evidence 3, 5 and 6, and Origin (including the RF1 record and return items).
+  - design.md: D1–D4 and the Documentation Plan, which adds `harness-workspaces.md`.
+  - Both spec deltas.
+  - tasks.md: 1.1, 1.2, 2.1, 2.2, 3.2 and 4.2.
+- No correction replaces the result or its framing. Return to Plan Review Preflight as round 2, coverage `bounded`.

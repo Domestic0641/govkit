@@ -32,14 +32,16 @@ record or remember a caller's prefixes.
 ### D1. `--branch-prefix` is one validated segment, threaded as a parameter
 
 - `paseo-workspace.mjs` reads `--branch-prefix` (default `change`) and
-  validates it before resolving the launcher or calling Git.
+  validates it before resolving the launcher and before any Git or Paseo
+  effect. The read-only module-load `inspectGitCheckout` stays where it is.
 - It derives the default branch as `${prefix}/${change}`. The `--title` rule
   and the slug default stay as they are.
 - `prepareCanonicalBranch` and `inspectPaseoCreationState` take
   `branchPrefix = 'change'`. They compare against `${branchPrefix}/${change}`,
   and their mismatch errors name that expected branch.
-- `--verify-session` uses the same derived branch, so its placement check
-  binds to `job/<change>` when the prefix is `job`.
+- `--verify-session` takes only its default `--branch` from the prefix, so its
+  placement check binds to `job/<change>` when the prefix is `job`. It gains
+  no new mismatch check; an explicit `--branch` behaves as today.
 - Validation lives in one exported function, `validateBranchPrefix`, in
   `governed-workspace.mjs`. It refuses:
   - an empty value;
@@ -48,7 +50,8 @@ record or remember a caller's prefixes.
   - a leading `-` or `.`;
   - a trailing `.lock` or `.`.
 
-  This is the same set `integrate` already refuses for a branch component.
+  This is the same set `integrate` already refuses for a branch component
+  (`integrate.mjs:63`). The proposal, spec and test table use this exact set.
 - *Alternative rejected:* an allowed-prefix list. One call provisions one
   branch, so a list adds nothing.
 
@@ -65,9 +68,11 @@ record or remember a caller's prefixes.
   stays single-use. Repeated identical values are de-duplicated.
 - One exported `validateEligiblePrefix` in `branch-cleanup.mjs` refuses a
   value unless it ends in exactly one `/`. The part before the slash must be
-  non-empty, must pass the existing `--branch` unsafe-character check, and
-  must not equal `archive`. Multi-segment values such as `team/job/` are
-  allowed when each segment is safe.
+  non-empty and must pass the existing `--branch` unsafe-character check. Its
+  first segment must not be `archive`, so `archive/` and `archive/x/` are both
+  refused. Multi-segment values such as `team/job/` are allowed when each
+  segment is safe. As a second guard, `eligibleBranch` never returns true for
+  a branch under `archive/`, whatever prefixes are declared.
 - `CLEANUP_HELP` adds the option to Usage and a line saying declared prefixes
   only add eligibility.
 - *Alternative rejected:* letting the prefix also waive release evidence for
@@ -82,7 +87,9 @@ record or remember a caller's prefixes.
   `eligiblePrefixes: options.eligiblePrefixes`. No other code reads it.
 - `INTEGRATE_HELP` documents the option.
 - This departs from the request's "no change" for integrate. The reason is
-  in proposal.md (What Changes).
+  in proposal.md (What Changes). Integrate's status logic is unchanged: an
+  excluded branch leaves cleanup `assessed`, so integrate reports
+  `integrated` with or without the option.
 
 ### D4. Tests extend the existing files
 
@@ -102,14 +109,16 @@ record or remember a caller's prefixes.
     that `job/x` is retained without the option, and removed with
     `--eligible-prefix job/` under both `--branch` and `--sweep`, while
     `project/y` stays excluded. Also show that an unmerged `job/z` is still
-    retained.
+    retained. Reuse the fixture's existing release-file and `PASEO_CLI` stub
+    setup so that removal guards can pass.
 - `tests/default-branch-integration.test.mjs`:
   - parse cases for the option (accepted, repeated, unsafe);
   - one fixture run modelled on "real root command integrates a scoped tip
-    without disturbing caller checkout" with a `job/x` source. Without the
-    option, cleanup retains `job/x` and the status is `partial`. With
-    `--eligible-prefix job/`, `job/x` is removed. This may be two runs or one
-    run per branch.
+    without disturbing caller checkout" with a `job/x` source, reusing its
+    release and stub setup. Without the option, status is `integrated` and
+    cleanup retains `job/x` as "excluded branch". With
+    `--eligible-prefix job/`, status is `integrated` and `job/x` is removed.
+    This may be two runs or one run per branch.
 - No new test group, so `docs/testing.md` needs no change. Its
   `governed-workspace` group rationale already covers helper changes.
 
@@ -148,8 +157,14 @@ daemon, paid model or Windows effects.
     passed only to post-publication cleanup.
   - In the `branch-cleanup` step (around line 410), add one sentence: a
     caller may declare extra families with repeatable
-    `--eligible-prefix <prefix/>`; `archive/` and default are refused, and
-    every retention guard still applies.
+    `--eligible-prefix <prefix/>`; `archive` prefixes and default are refused,
+    and every retention guard, including exact release evidence and
+    Paseo-held retention, still applies.
+- `.openspec-kit/standards/harness-workspaces.md`, in the Paseo workspace
+  provisioning section (around lines 132–150): add one sentence saying a
+  non-governed caller may pass `--branch-prefix <segment>` to provision
+  `<segment>/<change>`, governed workflows never pass it, and `change/`
+  remains the default.
 - Help strings: `CLEANUP_HELP`, `INTEGRATE_HELP`, and the
   `paseo-workspace.mjs` usage error gain the new options.
 - Agent-behaviour classification: these are reference additions for new

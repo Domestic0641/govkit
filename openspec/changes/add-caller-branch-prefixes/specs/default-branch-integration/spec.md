@@ -34,7 +34,7 @@ removal.
 - **THEN** cleanup retains it with the same reason it would give a default-family branch
 
 #### Scenario: Unsafe or forbidden prefix is refused
-- **WHEN** an `--eligible-prefix` value does not end in exactly one `/`, contains characters refused for `--branch`, or is `archive/`
+- **WHEN** an `--eligible-prefix` value does not end in exactly one `/`, contains characters refused for `--branch`, or has `archive` as its first segment
 - **THEN** cleanup stops before any effect and reports the refusal
 
 ## ADDED Requirements
@@ -47,11 +47,11 @@ scope, merge, policy or publication checks.
 
 #### Scenario: Integrate cleans a declared family after publication
 - **WHEN** integrate publishes a merged `job/x` with `--eligible-prefix job/` and every cleanup guard passes
-- **THEN** its cleanup removes `job/x` and integration reports full cleanup
+- **THEN** its cleanup removes `job/x` and integration reports `integrated`
 
 #### Scenario: Integrate without the prefix keeps the branch
 - **WHEN** integrate publishes a merged `job/x` without `--eligible-prefix`
-- **THEN** the published result is preserved and cleanup retains `job/x` as excluded, as it does now
+- **THEN** integration reports `integrated` and cleanup retains `job/x` as excluded, as it does now
 
 #### Scenario: Integrate refuses an unsafe prefix
 - **WHEN** an `--eligible-prefix` value given to integrate fails validation
