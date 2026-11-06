@@ -103,3 +103,30 @@ after the owner decides RF1, RF3 and RF5.
   One wording defect: a comma splice in the ADDED requirement. It was
   corrected without changing meaning.
 - **Stage 2:** no open findings. **The plan is stable.**
+
+## Round 3 — Change Execute escalation (Live Check 1 blocked)
+
+- **Entry:** return from executor `ff78f513` at `07870e09`. The owner said
+  "route this to the planner for review". This is an execute escalation, so
+  it is not counted toward the round limit.
+- **Facts checked here:**
+  - The refusal is `pi-bundled-source.mjs:59`: the `origin` URL check in the
+    kit's own Pi extension loader. It is not in the delivered helper code.
+  - The scratch repository's `origin` fetch URL is the canonical GitHub URL.
+    The scratch project and workspace resolve to `/tmp/osgk-livecheck-5e0e5679`.
+  - So the daemon-launched Pi sees a different checkout state from a direct
+    run. The cause is still unknown.
+- **Assessment:**
+  - The blocker is in the live-check environment, not in this change.
+  - Automated Evidence 1–5 already prove the placement logic.
+  - What only the live check can prove is that a real Paseo-launched Pi
+    agent, started from `main`, follows the skill text and lands in the
+    worktree.
+  - Option 2 drops the Paseo launch from the check. Since this change fixes
+    the Paseo launch, option 2 loses most of the check's value.
+- **Recommendation:** option 1, time-boxed to the remaining D5 budget (at most
+  1 hour and 2 setup retries, each with a new specific fix). If it is still
+  unresolved, option 3 (waive 3.2), with the blocker recorded as a known
+  live-check limitation. Option 2 isn't recommended.
+- **Owner decision required.** Narrowing or waiving the owner-chosen live
+  check changes the Evidence and Acceptance Plan.
