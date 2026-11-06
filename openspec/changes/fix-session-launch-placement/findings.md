@@ -36,3 +36,13 @@
   pre-integration run (539 pass, 0 fail) as the AE6 proof.
 - **Route:** Findings 3 and 4 go to a new executor. Task 3.2 waits for the
   owner.
+- **Owner decision:** "Yes, you're gonna have to rerun it until it works,
+  please."
+  - Approved option (a) and the Finding 3 and 4 fixes.
+  - Task 3.2 now needs a conforming pass on the `live-check` pair. The
+    earlier waiver is withdrawn.
+  - The owner lifted D5's 5-session and 1-hour limits. The 20-minute
+    watchdog per session and the cleanup rules still apply.
+  - Each new run must change something specific in response to the previous
+    failure. A repeat of the same failure with no new fix stops and goes back
+    to the owner.
