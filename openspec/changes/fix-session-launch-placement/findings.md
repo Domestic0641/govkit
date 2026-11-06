@@ -46,3 +46,25 @@
   - Each new run must change something specific in response to the previous
     failure. A repeat of the same failure with no new fix stops and goes back
     to the owner.
+
+## Round 2
+
+- **Entry:** automatic return from executor `d45148ae` at `249d0735`.
+  Coverage `bounded` (a delivery returned after review corrections). Stage 1
+  ran in this session.
+- **Checked here:**
+  - `session-handoff` tests: 97 pass, 0 fail.
+  - Strict validation passed.
+  - The tasks diff: 3.2 is now a pass, not a waiver.
+  - The new two-worktree test.
+  - The Run 3 log and `evidence.md` §3.2.
+  - No `osgk-livecheck` or `add-trial-note` Paseo projects or workspaces
+    remain, and no `/tmp/osgk-livecheck*` files.
+- **Findings 1–4:** resolved. Live Check 1 passed on the specified pair:
+  started from `main`, the session landed in the change worktree.
+- **Note (not a finding):** Run 3 used `--approval-source
+  configured-role-default`. This is a free-text label that the helper doesn't
+  check, and it was not changed by this change. The planning meaning was
+  confirmed in the prompt, and the profile setting `ask-on-escalation` needed
+  no extra yes.
+- **Stage 2:** no open findings. **The delivery is ready for acceptance.**
