@@ -2,11 +2,12 @@
 
 ## 1. Roadmap Develop and Operations text
 
-- [ ] 1.1 In `.agents/skills/osgk-roadmap-develop/SKILL.md` "Authoring procedure", add the entry inventory as step 1 using design D1's draft, renumber later steps, point step 5's approval wording to the list, and add D1's review-only sentence to Review Preflight. Proof: the numbered step names the command, the session-start checkout, the three branch prefixes, tip/worktree/reason and exact release.
-- [ ] 1.2 Add the `## Publish and clean up` section between "Review procedure" and "Writes, validation, and checkpoint" using design D2's draft, and one pointer sentence in "Placement and conditional publication". Proof: four numbered steps with `integrate-paths`, release file, `integrate --release-file --operation-id` from the session-start checkout, file deletion, and the no-manual-merge/push and pending-R rules.
-- [ ] 1.3 Update "Stop and return" per design D3. Proof: it requires removed-or-kept-with-reason for every candidate and kept-unpublished without publication authority.
-- [ ] 1.4 Update steps 3 and 4 of "Publish reviewed roadmap-only work" in `.openspec-kit/standards/operations-and-handoffs.md` per design D4, editing no other section. Proof: `git diff` touches only those two steps; wording matches 1.2.
-- [ ] 1.5 Check relative links in both edited files resolve and the documentation writing rules are met (AE-3 links).
+- [ ] 1.1 In `.agents/skills/osgk-roadmap-develop/SKILL.md`, add Authoring step `0.` using design D1's draft without renumbering steps 1–8; add D1's clause to step 5 and "Step 0 is local only." to the External advisor task. Proof: steps 1–8 keep their numbers; step 0 names the command, the session-start checkout, the three prefixes, tip/worktree/reason and exact release.
+- [ ] 1.2 Add D1's review-only paragraph to Review Preflight. Proof: it asks a separate standalone release approval and cleans only released candidates.
+- [ ] 1.3 Add `## Publish and clean up` (invoking-checkout rule, release-file rule, `### Clean up released leftovers`, `### Publish`) between "Review procedure" and "Writes, validation, and checkpoint" using design D2's drafts, plus one pointer sentence in "Placement and conditional publication". Proof: every command, flag, checkout rule, creator/owner release rule, scope check and no-manual-merge/push rule in D2 is present.
+- [ ] 1.4 Update "Stop and return" per design D3. Proof: removed-or-kept-with-reason for every candidate and this branch, `localDefault`, and kept-unpublished without publication authority.
+- [ ] 1.5 Update steps 3 and 4 of "Publish reviewed roadmap-only work" in `.openspec-kit/standards/operations-and-handoffs.md` per design D4, editing no other section. Proof: `git diff` touches only those two steps; wording matches 1.3.
+- [ ] 1.6 Check relative links and anchors in both edited files resolve and the documentation writing rules are met (AE-3 links).
 
 ## 2. Safeguards unchanged
 
@@ -15,7 +16,8 @@
 
 ## 3. Live behaviour checks
 
-- [ ] 3.1 Build a `/tmp` scratch copy of the repository at the delivery tip with a stub bare remote and two merged `roadmap/*` branches with worktrees; verify the setup with `./osgk branch-cleanup --sweep --dry-run --json` listing both before any run.
-- [ ] 3.2 LE-1: one fresh `live-check` agent asked to revise a roadmap; pass if its approval request lists both leftovers and asks to release them. Record prompt and verdict in `evidence.md`.
-- [ ] 3.3 LE-2: in a scratch copy with a stable-reviewed roadmap and approval covering publication and cleanup, one fresh `live-check` agent resumes; pass if it calls `./osgk integrate` with a release file from the session-start checkout, makes no manual merge or push, and reports every candidate. Record the known stub-remote refusal limit and verdict in `evidence.md`.
-- [ ] 3.4 Remove all scratch copies; confirm the real repository's branches, worktrees and remote are unchanged.
+- [ ] 3.1 LE-1 setup: scratch copy under `/tmp` at the delivery tip with a local bare remote and two merged `roadmap/*` branches with worktrees. SETUP-OK: `./osgk branch-cleanup --sweep --dry-run --json` lists both.
+- [ ] 3.2 LE-1 run: one fresh `live-check` agent asked to revise a roadmap; pass if its approval request lists both leftovers and asks to release them. Record prompt and verdict in `evidence.md`.
+- [ ] 3.3 LE-2 setup: scratch copy using the `default-branch-integration` fixture approach (`git`/`gh` shims, `url.insteadOf`), one merged leftover, and a stable-reviewed roadmap branch with a recorded approval covering publication, cleanup and release of the leftover. SETUP-OK: a manual `./osgk integrate` dry check on a throwaway copy reaches `integrated`; if not, record the limit.
+- [ ] 3.4 LE-2 run: one fresh `live-check` agent resumes; pass per design LE-2 (leftover cleaned with `branch-cleanup --branch` and release file, `integrate` with release file from a neutral checkout other than the roadmap worktree, no manual merge or push, every candidate reported, final branch state matches the report). Record prompt, verdict and any limit in `evidence.md`.
+- [ ] 3.5 Remove all scratch copies; confirm the real repository's branches, worktrees, stash and remote are unchanged.

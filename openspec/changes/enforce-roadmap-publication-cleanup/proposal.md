@@ -29,7 +29,8 @@ started, not from the roadmap worktree it would clean up.
   1. run `./osgk integrate-paths`;
   2. write the release file;
   3. run `./osgk integrate … --release-file … --operation-id …` from the
-     checkout where the session started, never from the roadmap worktree;
+     checkout where the session started (the primary checkout if that is the
+     roadmap worktree), never from the roadmap worktree;
   4. delete the release file.
   Manual `git merge` or `git push` is never a substitute. When `integrate`
   stops, R stays pending and the agent reports the reason.
@@ -62,11 +63,13 @@ None.
 
 ### Modified Capabilities
 
-- `roadmap-development`: adds requirements that entry inventory is a numbered
-  step listed in the initial approval, that publication runs through a
-  numbered procedure using `integrate` with a release file from the
-  session-start checkout and never a manual merge or push, and that the return
-  reports every cleanup candidate.
+- `roadmap-development`: adds four requirements: numbered entry inventory
+  with exact release (refining "Roadmap entry and integration invoke safe
+  cleanup"), exact-branch cleanup of released leftovers, a numbered
+  publication procedure using `integrate` with a release file from a neutral
+  checkout other than the roadmap worktree and never a manual merge or push
+  (refining "Roadmap publication composes the shared direct integration
+  command"), and reporting of every cleanup candidate.
 
 ## Impact
 
