@@ -73,3 +73,12 @@ The owner withdrew the earlier waiver and lifted D5's 5-session and 1-hour limit
 
 - **Command:** `./osgk integration-check run`, on the staged corrections before this record was added.
 - **Result:** `pre-integration check: mode=full base=c23ca0ea02eb4785370dcad66d145261f2a29c8a (.agents/skills/osgk-change-initiate/SKILL.md is outside the untested paths)`. The suite ran 542 tests: 540 pass, 0 fail, 2 skipped. The one added test is Finding 3's. The first run above stays the Automated Evidence 6 proof named by Finding 4.
+
+## Completion
+
+- **Accepted delivery A:** `3fae1930`. The owner said "Approve and complete".
+- **Target T:** `origin/main` at `9972d709`. `main` and this change have
+  changed no files in common since base `c23ca0ea`.
+- **Roadmap status:** no-op, because the change is standalone.
+- **Links:** the three relative `evidence/*.log` links move with the change
+  directory unchanged. No incoming links point to the active-change path.

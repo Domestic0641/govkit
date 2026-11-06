@@ -68,3 +68,5 @@
   confirmed in the prompt, and the profile setting `ask-on-escalation` needed
   no extra yes.
 - **Stage 2:** no open findings. **The delivery is ready for acceptance.**
+- **Owner acceptance:** "Approve and complete" (Human Acceptance of the
+  delivery at `3fae1930`, and the instruction to run Change Complete).
