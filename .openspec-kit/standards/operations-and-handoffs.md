@@ -483,14 +483,21 @@ or push of R is not publication to default or change acceptance.
    authorizes no effect.
 3. Invoke [shared direct integration](#integrate-approved-work-directly) with
    source base B, stable tip R, exact approved strategy/link/packet paths and
-   caller-qualified `--expected-default T`. That command owns merge/push/read-back
+   caller-qualified `--expected-default T`. Take the paths from
+   `./osgk integrate-paths` and require each to be inside the approved roadmap
+   scope. Run the call from a neutral checkout of the same repository other
+   than the roadmap worktree, with `--release-file` and `--operation-id` so the
+   command can remove the roadmap branch, and delete the release file
+   afterwards. That command owns merge/push/read-back
    and cleanup mechanics. Preserve B/R/T/P: P must have parents T then R and only
    approved reviewed changes. Inspect the resulting packet tree and, as
    applicable, intact bytes, source absence, reconciled remainder and reference
    closure. A conflict or unexpected content stops
    with recoverable state, not automatic overwrite.
-4. Required-PR, incompatible or unresolved policy stops publication; retain R
-   pending with no PR fallback, bypass, squash, rebase or force substitution.
+4. Required-PR, incompatible or unresolved policy, or a `stopped` or `partial`
+   integration result, stops publication; retain R pending with no PR fallback,
+   bypass, squash, rebase or force substitution, and never substitute a manual
+   merge or push.
    Reuse the initial approval only if it disclosed this conditional sequence
    and remains sufficient. Report verified publication separately from retained
    cleanup; a still-needed or Paseo-held roadmap branch remains untouched.
