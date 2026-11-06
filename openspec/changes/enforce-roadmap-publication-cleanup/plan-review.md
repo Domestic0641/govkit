@@ -123,3 +123,15 @@ Coverage of the Change Update return: `bounded`. The execution authority from
 round 2 still applies. After stability, Change Execute does tasks 4.1–4.3
 together with Change Review's PI-1, and delivery returns to Change Review
 round 2.
+
+## Round 4 (Change Update return)
+
+- **Entry:** `automatic`, Update return at `63c209f9`. Placement and cleanliness
+  re-verified. Coverage `bounded`, context-integrated; round 2 of the current
+  count.
+- **Checks:** strict validation passed; archive rehearsal `passed`, no paths.
+- **Stage 1:** D5 and tasks 4.1–4.3 realize CR F2, CR F4 and PI-1 with exact
+  wording and proof. The LE-2 rerun fits the remaining envelope (4 of 6
+  sessions used). No new defect.
+- **Stage 2:** no item requires correction. **Plan stable at `63c209f9`.**
+  The round 2 execution authority applies unchanged.
