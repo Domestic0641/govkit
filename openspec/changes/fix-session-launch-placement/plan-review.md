@@ -130,3 +130,17 @@ after the owner decides RF1, RF3 and RF5.
   live-check limitation. Option 2 isn't recommended.
 - **Owner decision required.** Narrowing or waiving the owner-chosen live
   check changes the Evidence and Acceptance Plan.
+- **Owner decision:** approved ("Proof.", read as "Approved" from voice input)
+  after asking for a single recommendation:
+  1. One setup retry for Live Check 1, in a fresh scratch copy at a new path,
+     with `origin` set to the canonical URL before the first Paseo launch.
+  2. If it fails the same way, waive task 3.2 (recorded as waived, with the
+     blocker as a known limitation). No further investigation.
+  3. Remove all scratch items afterwards, old and new.
+- **Extension finding (reported to the owner):** the extension has no defect.
+  The check works as designed. The likely cause is that the first failure
+  (local bare `origin`) was cached for that path. A follow-up improvement
+  candidate: the error doesn't name the observed `origin`. This is outside
+  this change.
+- **Plan effect:** task 3.2 keeps its proof and gains the waive-on-repeat
+  fallback above. Nothing else changes.
