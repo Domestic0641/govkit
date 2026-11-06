@@ -50,3 +50,8 @@
 
 - **Human Acceptance 1:** pending. It has been requested from the owner and is not inferred.
 - **Status:** delivery verified. Acceptance waits only on Human Acceptance 1.
+
+### Human Acceptance
+
+- **Human Acceptance 1: passed.** Owner words: "Ha pass. Approve and complete". These cover the option names, the help text and the item 3 departure, as presented at `391d0338`.
+- **Acceptance:** the delivery is accepted. The owner directed Change Complete.
