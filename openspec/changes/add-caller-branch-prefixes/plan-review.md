@@ -61,3 +61,27 @@ There were seven findings: four material (RF1–RF4) and three of lower severity
   - Both spec deltas.
   - tasks.md: 1.1, 1.2, 2.1, 2.2, 3.2 and 4.2.
 - No correction replaces the result or its framing. Return to Plan Review Preflight as round 2, coverage `bounded`.
+
+## Round 2 (current count: 2)
+
+- **Preflight:** entry is `automatic` from Change Update, checkpoint `c400ae1d`. The branch, worktree and clean state are unchanged, and the merge base is `7ec17ca1`.
+  - Ordinary preflight `ready`, `isPlanningComplete: true`, and strict validation is valid.
+  - Practice archive `passed`, with no paths and no whitespace findings.
+- **Coverage / rigor:** `bounded` / Focused. Stage 1 ran context-integrated, with no reviewer dispatch.
+- **Readiness result:** `ready`. The required sections and labels (Automated Evidence 1–7, Human Acceptance 1) are unchanged in place and order.
+- **Stage 1 (bounded) result:** every round 1 correction is applied consistently across the proposal, design, specs and tasks:
+  - RF1: no live `partial` claim remains. The only mention is the historical RF1 note in Origin.
+  - RF2: `archive` first segment refused, plus the `eligibleBranch` guard and tests.
+  - RF3: `harness-workspaces.md` added to the Documentation Plan and task 1.2.
+  - RF4: release-evidence note added to the return items and the doc sentence.
+  - RF5: one unsafe set used everywhere.
+  - RF6: "Git or Paseo effect" wording.
+  - RF7: verify-session gets the default only.
+
+  The MODIFIED block still keeps every accepted scenario. No new defects were found.
+- **Stage 2:** no item needs disposition. **Plan stable.**
+- **Acceptance preview:**
+  - Automated Evidence 1–6 come from the planned tests in tasks 1.1–3.2.
+  - Automated Evidence 7 comes from task 4.1.
+  - Human Acceptance 1 is the owner's confirmation of option names, help text and the item 3 departure after delivery. It is not inferred.
+- **Execution authority:** the owner's protected-meaning confirmation, including the "A" decision, covers Change Execute of this stable plan. The effect envelope is local delivery only.
