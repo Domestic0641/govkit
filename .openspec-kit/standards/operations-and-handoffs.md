@@ -331,8 +331,12 @@ Commands enforce Git mechanics, not owner authority.
 
    ```sh
    ./osgk integrate --branch <branch> --tip <H> --base <B> \
-     --expected-default <T> --path <file> [--path <file> ...] --json
+     --expected-default <T> --path <file> [--path <file> ...] \
+     [--eligible-prefix <prefix/> ...] --json
    ```
+
+   The optional `--eligible-prefix` is passed only to post-publication branch
+   cleanup, as for `branch-cleanup`, and changes no integration check.
 
    The command fetches and compares T before worktree/merge creation, verifies
    source/history scope excluding only proven default imports, builds a detached
@@ -415,6 +419,10 @@ affected operation; command arguments and policy facts grant no permission.
    still-needed and Paseo-held state. Missing/unknown provider evidence retains.
    Only improvement/*, roadmap/*, change/*, osgk/upgrade-* and osgk/install-*
    qualify; default/archive/other branches never do. Prefixes alone prove nothing.
+   A caller may add branch families for one run with repeatable
+   `--eligible-prefix <prefix/>`. `archive` prefixes are refused and the default
+   branch is never selected. Every retention guard still applies, including
+   exact release evidence and Paseo-held retention.
 4. Inspect every candidate in `osgk-branch-cleanup/v1`: local/remote disposition,
    observed tips, worktree removal and verification. Ordinary retained state is
    not an operation error; partial/uncertain effects are. Never force, prune,

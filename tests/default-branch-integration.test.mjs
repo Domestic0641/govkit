@@ -16,6 +16,11 @@ test('integration accepts exact facts and rejects unsafe inputs before effects',
   assert.deepEqual(parseIntegrationArgs([...args.slice(0,-1),'a/Table[Column].json'], process.cwd()).paths, ['a/Table[Column].json']);
   for (const branch of ['-option','x..y','x@{y','x.lock','x/../y']) assert.throws(() => parseIntegrationArgs(['--branch',branch,...args.slice(2)],process.cwd()));
   assert.throws(() => parseIntegrationArgs(args.filter((_,i) => i !== 6 && i !== 7),process.cwd()));
+  assert.equal(parseIntegrationArgs(args, process.cwd()).eligiblePrefixes, undefined);
+  assert.deepEqual(parseIntegrationArgs([...args,'--eligible-prefix','job/'], process.cwd()).eligiblePrefixes, ['job/']);
+  assert.deepEqual(parseIntegrationArgs([...args,'--eligible-prefix','job/','--eligible-prefix','team/job/','--eligible-prefix','job/'], process.cwd()).eligiblePrefixes, ['job/','team/job/']);
+  for (const bad of ['job','job//','archive/','archive/x/','a b/','a..b/','-a/']) assert.throws(() => parseIntegrationArgs([...args,'--eligible-prefix',bad], process.cwd()), undefined, bad);
+  assert.throws(() => parseIntegrationArgs([...args,'--eligible-prefix'], process.cwd()));
 });
 test('root dispatcher supplies help and versioned refusal, not updater fallback', () => {
   const help = spawnSync('./osgk',['integrate','--help'],{encoding:'utf8'});
@@ -169,6 +174,43 @@ else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});if(
 
 
 
+});
+
+test('integrate cleans a declared branch family only when --eligible-prefix names it', () => {
+  const dir = mkdtempSync(join(tmpdir(),'osgk-integration-prefix-'));
+  const remote = join(dir,'remote.git'), caller = join(dir,'caller'), tools = join(dir,'tools');
+  mkdirSync(tools);
+  const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
+  run(dir,['init','--bare','--initial-branch=main',remote]);
+  run(dir,['clone',remote,caller]);
+  writeFileSync(join(caller,'base'),'base\n'); run(caller,['add','.']); run(caller,['commit','-m','base']);
+  let T=run(caller,['rev-parse','HEAD']); run(caller,['push','origin','main']);
+  run(caller,['remote','set-url','origin','https://github.com/example/fixture.git']);
+  run(caller,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+  const gitBinary=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
+  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
+if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
+else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
+`);chmodSync(join(tools,'git'),0o700);
+  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
+const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
+`);chmodSync(join(tools,'gh'),0o700);
+  writeFileSync(join(tools,'paseo'),'#!/usr/bin/env node\nconsole.log("[]");\n');chmodSync(join(tools,'paseo'),0o700);
+  const releaseFile=join(dir,'release.json'),env={...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH};
+  const integrate=(branch,extra)=>{
+    const source=join(dir,branch.replace('/','-'));run(caller,['worktree','add','-b',branch,source,T]);writeFileSync(join(source,branch.replace('/','-')),'content');run(source,['add','.']);run(source,['commit','-m',branch]);const tip=run(source,['rev-parse','HEAD']);
+    writeFileSync(releaseFile,JSON.stringify({repository:realpathSync(caller),commonDirectory:realpathSync(join(caller,'.git')),operationId:'prefix-fixture',candidates:[{branch,worktreePath:realpathSync(source),expectedLocalTip:tip,expectedRemoteTip:null,sourceKind:'owner-release',provenance:'fixture owner releases exact candidate',operationId:'prefix-fixture'}]}));
+    const result=JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch',branch,'--tip',tip,'--base',T,'--expected-default',T,'--path',branch.replace('/','-'),'--release-file',releaseFile,'--operation-id','prefix-fixture','--json',...extra],{encoding:'utf8',env}).stdout).result;
+    T=result.mergeTip??T;return {result,source};
+  };
+  const plain=integrate('job/x',[]);
+  assert.equal(plain.result.status,'integrated',JSON.stringify(plain.result));assert.equal(plain.result.cleanup.candidates[0].local,'retained');assert.equal(plain.result.cleanup.candidates[0].reason,'excluded branch');assert.equal(existsSync(plain.source),true);
+  const declared=integrate('job/y',['--eligible-prefix','job/']);
+  assert.equal(declared.result.status,'integrated',JSON.stringify(declared.result));assert.equal(declared.result.cleanup.candidates[0].local,'removed');assert.equal(existsSync(declared.source),false);
+  const refused=JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','job/z','--tip',T,'--base',T,'--expected-default',T,'--path','x','--eligible-prefix','archive/','--json'],{encoding:'utf8',env}).stdout).result;
+  assert.equal(refused.status,'stopped');assert.equal(refused.publication,'not-attempted');
+  rmSync(dir,{recursive:true,force:true});
 });
 
 test('command-local verifier refuses a different advertised old tip', () => {

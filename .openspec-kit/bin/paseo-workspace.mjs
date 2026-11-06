@@ -4,7 +4,7 @@ import { realpathSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import {
   evaluateGitPlacement, inspectGitCheckout, inspectRegisteredWorktrees, parseWorkspaceInventory,
-  inspectPaseoComparison, inspectPaseoCreationState, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject,
+  inspectPaseoComparison, inspectPaseoCreationState, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject, validateBranchPrefix,
 } from '../lib/governed-workspace.mjs';
 import { piTrustCoverage } from '../lib/pi-trust.mjs';
 
@@ -12,12 +12,15 @@ const value = name => { const index = process.argv.indexOf(name); return index <
 const change = value('--change');
 const currentCheckout = inspectGitCheckout(process.cwd());
 const repository = resolve(value('--repository') ?? currentCheckout?.repositoryRoot ?? process.cwd());
-const branch = value('--branch') ?? (change ? `change/${change}` : null);
+let branchPrefix = 'change';
+let prefixError = null;
+try { if (process.argv.includes('--branch-prefix')) branchPrefix = validateBranchPrefix(value('--branch-prefix')); } catch (error) { prefixError = error; }
+const branch = value('--branch') ?? (change ? `${branchPrefix}/${change}` : null);
 const checkpoint = value('--checkpoint');
 const title = value('--title') ?? branch;
 const slug = value('--worktree-slug') ?? (change ?? (branch ? basename(branch) : null));
 const verifySession = process.argv.includes('--verify-session');
-const launcher = verifySession ? { executable: null, source: 'not-consulted', invocation: null } : resolvePaseoLauncher();
+const launcher = verifySession || prefixError ? { executable: null, source: 'not-consulted', invocation: null } : resolvePaseoLauncher();
 
 const run = args => {
   if (!launcher.executable) return { status: null, error: launcher.error };
@@ -29,7 +32,8 @@ const run = args => {
 
 let creationState;
 try {
-  if (!change || !branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
+  if (prefixError) throw prefixError;
+  if (!change || !branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>] [--branch-prefix <segment>]');
   if (title !== branch) throw new Error(`--title must equal the branch ${branch}; the launch identity check requires it`);
   const apply = process.argv.includes('--apply');
   if (verifySession) {
@@ -45,7 +49,7 @@ try {
     process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', mode: 'verify-session', branch, checkpoint, result }, null, 2)}\n`);
     process.exitCode = result.status === 'ready-for-scaffold' ? 0 : 1;
   } else {
-  creationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint });
+  creationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint, branchPrefix });
   if (creationState.branchCheckpoint && creationState.branchCheckpoint !== checkpoint) throw new Error(`Canonical branch checkpoint mismatch: expected ${checkpoint}, found ${creationState.branchCheckpoint}`);
   const initialWorktrees = inspectRegisteredWorktrees(repository);
   const branchTrees = initialWorktrees.filter(item => item.branch === branch);
@@ -79,7 +83,7 @@ try {
     if (listed.status !== 0) throw new Error(listed.error ?? listed.stderr?.trim() ?? 'Paseo workspace inventory failed');
     const inventory = parseWorkspaceInventory(listed.stdout);
     const worktrees = inspectRegisteredWorktrees(repository);
-    const freshCreationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint });
+    const freshCreationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint, branchPrefix });
     const branchTree = worktrees.find(item => item.branch === branch);
     const resolved = resolveProjectWorkspace({ projects: parseProjectInventory(await readProjects()), inventory,
       repositoryRoot: repository, worktreeRoot: branchTree?.cwd });
