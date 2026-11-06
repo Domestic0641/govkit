@@ -44,7 +44,7 @@ structure, sequence, dependencies, boundaries, next usable states,
 support/evidence, proposal disposition, and significant drafts. For **Review**,
 perform only `### Stage 1 — inspect and challenge` and triggered read-only
 methods. Local Preflight, Stage 2, confirmation, writes, checkpoint, and effects
-remain local.
+remain local. Step 0 is local only.
 
 ### Outbound assignment
 
@@ -173,6 +173,8 @@ The initial protected-meaning approval may cover authoring, checkpoint, review,
 conditional publication and safe cleanup as one disclosed sequence. Inventory
 eligible residue at entry and batch exact historical release/deletion into that
 approval; missing release retains candidates. Local-only approval stays local.
+Run cleanup and publication only through
+[Publish and clean up](#publish-and-clean-up).
 After stable Review, use sufficient unchanged publication authority under
 [Operations' roadmap-only contract](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work):
 verified B, reviewed R, fresh T and result P with parents T then R, scoped tree,
@@ -204,6 +206,15 @@ checks. Preserve the source session and destination qualification rules. Existin
 roadmap work does not require this scan and may continue offline; the scan grants
 no strategy or publication authority.
 
+0. From the checkout where the session started, run `./osgk branch-cleanup
+   --sweep --dry-run --json`. In the step 5 approval request, list each
+   merged `roadmap/*`, `improvement/*` and `change/*` candidate with its tip,
+   worktree and the reason the command would keep it. Ask the owner to
+   release them by exact branch, and include this roadmap's branch for
+   removal once publication succeeds. After approval, clean each released
+   leftover as in [Clean up released leftovers](#clean-up-released-leftovers).
+   Keep and report any candidate the owner does not release. Unrelated kept
+   residue does not block strategy work.
 1. Verify one owner-visible functional outcome and audience, its functional
    component results, sequence, dependencies, strategic boundaries, important
    architecture, primary real-use proof, current evidence, and active work.
@@ -253,6 +264,7 @@ no strategy or publication authority.
    record and frozen scope packet. Reuse prior approval only when it covers the
    exact explanation and sequence; include conditional stable-review publication
    and cleanup when requested, without granting implementation authority.
+   Include the step 0 candidate list and release request.
 6. Apply only authorized mutations. Immediately before the existing owner
    confirmation, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)
    over the protected-meaning explanation. Before sending a new or materially
@@ -287,6 +299,12 @@ no strategy or publication authority.
    the profile standard immediately before packet freeze, then returns the frozen packet for manual or External Advisory review.
    Validate the returned identity and output contract before using the result.
    The reviewer remains read-only and one-shot.
+
+When entry is review-only, run step 0's inventory. If it lists candidates,
+ask the owner separately for exact release; this is a standalone cleanup
+approval, not review authority. Clean only released candidates as in
+[Clean up released leftovers](#clean-up-released-leftovers); report the
+rest as kept.
 
 ### Stage 1 — inspect and challenge
 
@@ -326,6 +344,50 @@ the protected strategy and develop specific correction realization for Stage 2.
    standard's complete intact-collection archive procedure. Do not restate or
    replace that procedure here.
 
+## Publish and clean up
+
+Every command below runs from a neutral checkout of the same repository other
+than the roadmap worktree: normally the checkout where the session started; the
+repository's primary checkout when the session started in the roadmap worktree.
+
+Write each release file in the transport format of Operations' [Assess and
+clean integrated residue](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue),
+with a new operation ID. Leftovers from earlier sessions use owner release
+(`sourceKind: owner-release`) with the owner's exact approval as provenance.
+This roadmap's branch uses creator release (`same-operation`, with
+`creationIdentity` and `endOfUse: true`) when this session created it, and
+owner release otherwise. Delete the file when the operation ends.
+
+### Clean up released leftovers
+
+1. Write the release file listing only leftovers the owner released.
+2. For each, run `./osgk branch-cleanup --branch <name> --release-file <file>
+   --operation-id <id> --json`.
+3. Delete the release file. Record each result for the return.
+
+This runs after approval whether or not publication happens. It never cleans
+this roadmap's branch.
+
+### Publish
+
+Use only after Review returns stable and the initial approval covers
+publication. Otherwise skip to Stop and return and report this roadmap's branch
+as kept and unpublished.
+
+1. Complete steps 1–2 of Operations' [Publish reviewed roadmap-only
+   work](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work).
+2. Run `./osgk integrate-paths --tip <R> --base <B> --expected-default <T>
+   --json`. Require `ok` and confirm every reported path is inside the
+   approved roadmap scope; otherwise stop, keep R pending and report the path.
+3. Write the release file for this roadmap's branch.
+4. Run `./osgk integrate --branch <roadmap branch> --tip <R> --base <B>
+   --expected-default <T> --path <file> [--path <file> …] --release-file
+   <file> --operation-id <id> --json`, with one `--path` per approved path.
+5. Delete the release file.
+
+Never substitute a manual `git merge` or `git push`. When `integrate` returns
+`stopped` or `partial`, R stays pending; report the command's reason.
+
 ## Writes, validation, and checkpoint
 
 - Authoring writes only qualified paths inside the selected roadmap collection
@@ -345,5 +407,8 @@ the protected strategy and develop specific correction realization for Stage 2.
 ## Stop and return
 
 Return only stable roadmap strategy, one exact correction/decision, or concrete
-blocker. Recommend one next governed action without starting it. End with the
+blocker. Report each cleanup candidate and this roadmap's branch as removed, or
+kept with the command's own reason, and the command's `localDefault` outcome.
+Without publication authority, report this roadmap's branch as kept and
+unpublished. Recommend one next governed action without starting it. End with the
 Governance footer.
