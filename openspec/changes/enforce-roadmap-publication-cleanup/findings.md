@@ -66,3 +66,15 @@ Delivery is not acceptance ready until F2/F4 and PI-1 return.
 - **Proof limits kept:** F1 (LE-1 fixture overlap) and F3 (no live leftover
   deletion; fixture `gh` limit, seen again in the rerun). One run per check
   by owner decision.
+
+### Owner decision (after round 2)
+
+Owner, 2026-11-06: "Yes, I wave it. A please complete."
+
+- **PI-1 pre-integration record:** **waived** by the owner, not passed. The
+  checkbox-only mismatch is the risk accepted. Change Complete's gate still
+  runs the check.
+- **Human Acceptance:** delivery accepted by the owner, with the stated proof
+  limits (F1, F3, one run per check) and observation O-1.
+- **Completion:** approved; Change Complete started through the session
+  helper.
