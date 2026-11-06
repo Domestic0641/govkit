@@ -94,3 +94,11 @@ No possible meaning change was found, so nothing returns to Change Update.
 - reason: null
 
 The staged tree has since changed only by the rewritten `branch-cleanup` documentation sentence above and this record, neither of which is exercised by tests; strict validation and the whitespace check below are re-run after them.
+
+## Completion: practice archive (step 5)
+
+- Standalone change, no recorded roadmap origin: roadmap Done Status edit is a no-op; no roadmap file written.
+- A = `1385159ebd39ccb995f8a9776587a4a21a0e0f22`; T = `7ec17ca136954660ef4b94a90b1f26ef2f712cd7` (main = origin/main).
+- Command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change add-caller-branch-prefixes --target-ref 7ec17ca1 --run-integration-check --json`. Result: `passed`; whitespace checks clean, no findings.
+- specCombination: passed for `openspec/specs/default-branch-integration/spec.md` (`bdb2bba60e44d78d49c661c6c6a05f113a36f59f1b9339a5a5ef3a26e6e176ec`) and `openspec/specs/governed-work/spec.md` (`dedae244944c165ac185580f76ea2086679bc65c0a3cb72bf58d4a38876352c2`).
+- integrationCheck: `pass`, checked treeId `97571ef1297b55562f6d786828ab0ecaa14393bf`, T commit `7ec17ca1`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `node scripts/pre-integration-check.mjs` mode=full, 532 tests, 530 pass, 0 fail, 2 skipped.
