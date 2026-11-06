@@ -128,3 +128,4 @@ re-record.
 - **Real archive:** `openspec-native archive --json --yes` succeeded; archived as `2026-11-06-enforce-roadmap-publication-cleanup`; `roadmap-development` spec updated (+4 requirements, no modified, removed or renamed). `--compare-synced` against the saved rehearsal: `passed`, no divergence.
 - **Links:** no incoming links to the active path; internal relative links move with the change unchanged.
 - Paseo workspace retained by default.
+- **Pre-integration check on the integrated tree (step 11):** X (rehearsal tree) `55f4167f8b5fc2b64d6c1eb9f78709171d5d3190`; I `425767c5f7f61629dc4bd819dfba47575a8ecbd9` = `git merge-tree --write-tree c23ca0ea 79e56130` (T unchanged since rehearsal; throwaway two-parent commit, no ref); declaration from T and C identical (digest `8064a6c3…d41`); status `pass`, exit 0. This record was added after the run, so the final tip differs from I by this `evidence.md` text only.
