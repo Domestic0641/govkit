@@ -1,0 +1,151 @@
+[User] Please initiate a change named `add-trial-note`. The scope is agreed: add one line to the end of README.md saying this is a working copy used for trials, and change nothing else. I confirm that planning meaning. Once its workspace is set up, open a session to continue the planning there.
+[Thought] The owner asks to initiate a change named `add-trial-note` — that's GOVERNED, target change/add-trial-note, entry osgk-change-initiate. Provenance: owner direction.
+
+Let me establish the frame.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && ./osgk governance.confirm-frame establish --mode "GOVERNED" --target "add-trial-note" --entry "osgk-change-initiate" --provenance "Owner message: initiate a chang...
+[Thought] Read the entry skill.
+[Read] /tmp/osgk-livecheck-f7a5995b/.agents/skills/osgk-change-initiate/SKILL.md
+[Thought] Let me gather required context: read root AGENTS.md (already have), read governed-routing standard, check workspace, check Paseo helper, OpenSpec status, branch, etc.
+
+Let me start with repository evidence.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && git status --short && echo "--- branch" && git branch --show-current && echo "--- log" && git log --oneline -3 && echo "--- changes" && ls openspec/changes 2>/dev...
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && ls .openspec-kit/bin/ && echo "--- pas" && env | grep -i paseo | sed 's/=.*/=<set>/'
+[Thought] Bash calls must run alone. Continue.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && ls .openspec-kit/bin/ && echo "--- paseo env" && env | grep -ci paseo
+[Thought] Continue: Paseo is active outer harness (env vars set). Let's check env names, and run roadmap qualification. This is a trivial README change — standalone objective, needs informed disclosure if no roadmap applies. Let me check roadmaps for relevance and improvements packets.
+
+Let me check paseo env vars.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && env | grep -i paseo | sed 's/=.*/=<set>/' && echo "--- cwd" && echo $PASEO_AGENT_CWD
+[Thought] Continue. Need roadmap qualification: check roadmaps for relevance to this trivial README one-liner. Let me look.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && ls roadmaps/*/ | head -50 && echo "=== grep" && grep -ril "working copy" --include="*.md" . | head
+[Thought] Continue investigating. Check roadmaps for material relevance to this trivial change; check improvements packets; check README.md content.
+
+This change is standalone trivial. Per skill: standalone route requires informed disclosure covering relationship, sequencing, dependencies, overlap, divergence, risks, omitted roadmap lifecycle effects, and explicit owner decision.
+
+Let me look at README and roadmaps quickly.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && tail -20 README.md && echo "=== improvements" && find improvements -name "*.md" | head -30
+[Thought] Continue. Need: roadmap qualification (standalone), improvement packet scan, protected meaning confirmation. Note owner already said "I confirm that planning meaning" — but the skill requires the protected-meaning preview then confirmation before mutation. The owner confirmed the meaning of the scope in their message; the plan's confirmation of the effect envelope... Owner said "The scope is agreed... I confirm that planning meaning." That is a confirmation of planning meaning pre-write? It's given before preview. Hmm. The skill: "Before mutation admission, scaffolding, or a first-plan write, apply the planning standard's protected-planning extension." Requires explanation and confirmation. The owner's message includes exact scope and explicit confirmation. But the preview must be produced and rewritten via same-context rewrite immediately before confirmation. Arguably I should develop the meaning, present the preview, and since owner already confirmed that exact meaning... risky. Safer: present a compact protected-meaning preview and ask for confirmation of effect envelope + also standalone roadmap disclosure decision. That's one owner decision point (roadmap standalone route) that must be informed and explicit.
+
+Actually the roadmap relationship: no active roadmap covers a README trial-notice; standalone owner objective. Requires informed disclosure and explicit owner decision. Owner hasn't given that. So I need to ask.
+
+Also publication policy exists: Policy: balanced → reuse, no ask.
+
+Let me check improvement packets relevance quickly (full packet scan), and check for existing change name duplication, and check README heading structure to know where the line goes.
+
+Let me do the duplication check + preflight bootstrap? No — bootstrap preflight comes after authority declaration, before scaffold. First: roadmap qualification & packet scan (read-only), then protected-meaning preview + confirmations.
+
+Let me quickly scan active improvements (non-archive) and roadmaps for anything relevant to README trial notice.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && find improvements -name "*.md" -not -path "improvements/archive/*" && echo "=== README head" && head -20 README.md && echo "=== wc" && wc -l README.md
+[Thought] I still need to gather facts: improvement packet scan (active packets listed — none relate to README trial notice), roadmap qualification (standalone), then protected meaning preview + informed standalone disclosure and confirmation.
+
+Given owner already confirmed "planning meaning" for the exact scope, but the standalone-route informed decision is separate and not yet given. Also the protected-meaning preview needs to be presented and confirmed. Let me prepare the preview with the OBJECTIVE→BASELINE→CHALLENGE→RECONCILE comparison, then ask the owner for the two confirmations (standalone route + protected meaning/effect envelope).
+
+Actually, maybe I should minimize owner burden: combine into one message with both questions. But rules: rewrite the preview via same-context rewrite skill before presenting. Let me read that skill.
+
+Also should check target-creation-check duplication procedure is later (before scaffold).
+
+Let me read same-context-rewrite skill.
+[Read] /tmp/osgk-livecheck-f7a5995b/.agents/skills/osgk-same-context-rewrite/SKILL.md
+[Thought] I need to present the protected-meaning preview and get owner decisions: standalone roadmap route disclosure + confirmation of effect envelope. Then scaffold via Paseo helper.
+
+But wait: the owner said "I confirm that planning meaning" for the exact scope. And asked to open a session to continue planning there. But the skill requires confirmation of protected meaning before mutation. The owner's message already gives the exact agreed scope and explicit confirmation of planning meaning. Does that cover the preview? The preview must be presented and rewritten immediately before confirmation; an earlier confirmation given before preview doesn't satisfy "before mutation admission... apply the protected-planning extension" — that requires the preview/explanation be presented.
+
+Hmm, but arguably the owner's direction contains the problem, direction, outcome, boundaries, acceptance approach in miniature. Still, the standalone-route informed disclosure is definitely missing. So I must stop once for owner decisions: (a) standalone roadmap route disclosure decision, (b) protected-meaning/effect-envelope confirmation.
+
+Also publication policy: Policy: balanced exists → reuse.
+
+Let me gather remaining facts to make the preview precise: schema selection, README last lines, target-creation-check for duplication. Let me check available schemas.
+[Shell] cd /tmp/osgk-livecheck-f7a5995b && openspec list --schemas 2>/dev/null || openspec schemas 2>/dev/null | head -30
+I've completed the read-only qualification. Two owner decisions are needed before I create workspace or write anything.
+
+## Protected-meaning preview — `add-trial-note`
+
+**Problem.** This checkout is a working copy used for trials, but `README.md` never says so; a reader can't tell it from a stable release.
+
+**Proposed outcome.** Append one line to the end of `README.md` stating that this is a working copy used for trials. Nothing else changes.
+
+**Boundaries / non-goals.** No other file touched; no rewording of existing text; no new section heading (so the change stays one line); no roadmap, spec, code or installed-kit changes; no reformatting or line-ending conversion; no status, link or archive effect.
+
+**Planning decisions.** Schema `spec-driven`; specification impact recorded as `skip_specs: true` because no accepted behaviour contract changes; documentation plan covers the one prose line only; evidence is a diff-and-content check rather than any new test, since ordinary prose presence is not behaviour proof and a test for one README sentence would be disproportionate.
+
+**Acceptance approach.** `git diff --stat` lists only `README.md`; the diff adds exactly one line and removes none; the line states trial-use status; file keeps LF endings and its trailing newline; no other staged path.
+
+**Baseline check.** The smallest complete outcome is that single appended line; there is no cheaper credible alternative (an untracked note or a code comment would not inform a reader of `README.md`), and no larger option is retained. Nothing was removed or routed elsewhere, because nothing unsupported was proposed.
+
+**Packet scan.** Active improvement packets (`cross-platform-line-endings`, `domain-packs`, `optimize-harness-context-compaction`, `area-based-test-selection`, `add-bounded-cheap-classifier`, `persist-isolated-review-results`) were checked; none concerns a README trial notice, so none is used or written.
+
+## Decision 1 — roadmap relationship (informed standalone disclosure)
+
+No active roadmap covers this. `action-framework`, `action-framework-conversion` and `owner-configured-models-toward-automated-lifecycle-handoffs` have no item for a README trial notice, and using one would misstate their scope.
+
+- **Relationship / sequencing / dependencies:** none.
+- **Overlap:** none.
+- **Divergence:** none — this adds no strategy, priority or capability.
+- **Risks:** negligible; a trial notice is invisible to governed behaviour, specs and tests.
+- **Omitted roadmap lifecycle effects:** no roadmap status, item, link or successor will be written; no roadmap will record this change.
+
+The alternative is Roadmap Develop first, which would invent strategy to justify a one-line notice. I recommend the standalone route. Please confirm the standalone route (or say you want a roadmap).
+
+## Decision 2 — protected planning meaning
+
+Please confirm what is above — the one-line appended outcome, the boundaries, `skip_specs: true`, and the diff-based acceptance — so it becomes the frozen effect envelope. Change Execute of the reviewed plan stays unimplemented until Plan Review returns it stable.
+
+Also noted, no question needed: root `AGENTS.md` already records `Policy: balanced`, so this change reuses it rather than asking you to choose.
+
+On your approval I will run the duplication check and bootstrap preflight, let the Paseo workspace helper create the change workspace, then launch the continuation session with `session-handoff start --entry osgk-change-initiate --target add-trial-note` and end with the short launch report.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / add-trial-note
+- **Authorized entry:** osgk-change-initiate
+- **Authority evidence:** Owner message: initiate a change named `add-trial-note`; agreed scope is one line appended to README.md saying this is a working copy used for trials, nothing else; owner confirms that planning meaning and asks for a planning session once the workspace exists. Frame confirmed semantically this session.
+- **Current workflow / gate:** osgk-change-initiate / protected-meaning confirmation before mutation
+- **Branch:** main (unmodified, `352cf0ba base`, clean worktree)
+- **Checkpoint / commit:** `352cf0ba`; no change branch, worktree or artifact yet
+- **Next recommended action:** Approve Decisions 1 and 2, then I provision the Paseo workspace and launch the continuation session.
+
+**Control returned because:** Approval required — the standalone roadmap route and the protected planning meaning need your explicit confirmation before any workspace or planning write.
+[Thought] Continue. Need to present protected-meaning preview + standalone route informed disclosure and get owner decisions before mutation.
+
+Wait — is a roadmap applicable? Roadmaps: action-framework, action-framework-conversion, owner-configured-models... A one-line README trial notice isn't in any. So standalone route with informed disclosure.
+
+Let me draft the preview and disclosure. Apply same-context rewrite (I do it in-conversation, comparing candidates). Keep it concise.
+
+Also I should note the plan details: schema spec-driven, skip_specs likely true (no behavior contract change), tasks: append one line to README.md, evidence: read back file/tail, git diff showing only README change. Evidence method: cheap check.
+
+Publication policy: balanced already present → reuse, no question.
+
+Now present to owner: two decisions.
+
+Actually, could I bundle: "standalone route decision" + "protected meaning confirmation". Yes, one stop.
+
+Draft preview:
+
+**Problem / objective**: The checkout is a working copy used for trials; README doesn't say so. Owner wants that fact recorded.
+
+**Proposed outcome**: one line appended to end of README.md, e.g. "This checkout is a working copy used for trials; it is not a stable release." Nothing else changes.
+
+**Boundaries/non-goals**: no other file edits, no reformatting, no link/section changes, no roadmap or spec changes, no code.
+
+**Design decisions**: placement at end of file (append); no new section heading (keeps it one line); skip_specs — no accepted behavior contract changes; evidence = diff shows only README.md with one added line, tail confirms text.
+
+**Acceptance approach**: git diff --stat shows only README.md; added exactly one line; content states trial-use status; no other staged changes.
+
+Also note: line endings LF per repo policy, trailing newline preserved.
+
+Now the roadmap disclosure: no active roadmap item covers README trial notice; relationship none; sequencing none; dependencies none; overlap none with action-framework, action-framework-conversion, owner-configured-models roadmaps; divergence: none; risks: none material (a trial notice in README is invisible to governed behavior); omitted roadmap lifecycle effects: none — no roadmap status, item, or link will be written; no roadmap will learn of this change.
+
+Ask: (1) confirm standalone route (no roadmap), (2) confirm protected meaning/effect envelope.
+
+I'll also mention improvement packet scan result: active packets unrelated (cross-platform-line-endings, domain-packs, harness-context-compaction, area-based-test-selection, bounded-cheap-classifier, persist-isolated-review-results) — none concerns a README trial notice.
+
+Then after approval: run target-creation-check, bootstrap preflight, paseo helper --verify-session? Actually Paseo active: if I'm the source session, run helper with --verify-session; if not ready (change branch/worktree not existing), call helper --apply, then launch continuation via session-handoff start.
+
+Owner asked: "Once its workspace is set up, open a session to continue the planning there." So they want the handoff.
+
+Let me present the preview now.
+
+Should I keep it concise but complete? Yes.
+
+I'll stop here for approval (Approval required).
