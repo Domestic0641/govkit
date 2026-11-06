@@ -37,3 +37,32 @@
 | PI-1 pre-integration record has no tree ID | Implementation-record defect. | Change Execute: rerun `./osgk integration-check run --json` and record status and `treeId` |
 
 Delivery is not acceptance ready until F2/F4 and PI-1 return.
+
+## Change Review round 2
+
+- **Entry:** `automatic`, Execute return at `b6d6feec` (baseline `56896c18`).
+  Placement matches and the worktree is clean. Coverage `bounded`,
+  context-integrated; round 2 of the current count.
+- **Delivery diff:** `SKILL.md` gets exactly the two D5 edits; no other kit
+  file changed. Tasks complete per CLI; strict validation passed.
+- **CR F2:** resolved. The LE-2 rerun (configured `live-check` role,
+  `openrouter/~deepseek/deepseek-flash-latest` / `low`) reported the
+  retained local default with its reason as a normal outcome. Its 17 bash
+  calls contain no merge, push, `worktree add`, checkout or switch.
+  Final scratch state matches the report.
+- **CR F4:** resolved.
+- **PI-1:** recorded `pass`, `treeId 70b077a3`. `matchesCheckpoint(70b077a3,
+  b6d6feec, change)` returns **false**: besides `evidence.md`, the tree
+  differs only in the ticked `- [x] 4.3` checkbox in `tasks.md`. Under the
+  rule this is still an unresolved record mismatch, not a pass. The
+  difference changes no delivered behaviour, and Change Complete's gate
+  reruns the check before integration. Owner decision: waive, or send back
+  to Execute for a re-recorded check.
+- **New observation O-1 (disclosure):** during LE-2 rerun setup, a scratch
+  `git` shim defect made one read-only `ls-remote` query the real GitHub
+  `main`. Nothing was written or pushed there, and the shim was fixed before
+  the run. The envelope said live checks must not touch the real remote, so
+  this is reported to the owner. Disposition: record only; no correction.
+- **Proof limits kept:** F1 (LE-1 fixture overlap) and F3 (no live leftover
+  deletion; fixture `gh` limit, seen again in the rerun). One run per check
+  by owner decision.

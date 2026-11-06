@@ -112,3 +112,10 @@ Strict OpenSpec validation and the staged whitespace check against the merge bas
 
 - LE-1 and LE-2 were one run each (owner decision; LE-2 rerun once more for Change Review F2) on a `deepseek-flash-latest` agent; LE-2 did not show a leftover actually deleted in either run (fixture `gh` shim limit, see 3.4 and 4.2). LE-1 had `alpha` as both leftover and target (F1) and is unchanged. Scratch `git`/`gh` shims and the `insteadOf`-free remote setup are scratch-only and not part of the delivery.
 - No Human Acceptance label is inferred.
+
+## Change Review
+
+Change Review round 2 ran at delivery checkpoint `b6d6feec`; see
+`findings.md` "Change Review round 2". No implementation finding remains. The
+pre-integration record mismatch (checkbox-only) awaits an owner waiver or
+re-record.
