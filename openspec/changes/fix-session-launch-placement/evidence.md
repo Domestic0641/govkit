@@ -82,3 +82,11 @@ The owner withdrew the earlier waiver and lifted D5's 5-session and 1-hour limit
 - **Roadmap status:** no-op, because the change is standalone.
 - **Links:** the three relative `evidence/*.log` links move with the change
   directory unchanged. No incoming links point to the active-change path.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change
+  fix-session-launch-placement --target-ref origin/main
+  --run-integration-check --json` returned `passed`.
+  - **Spec combination:** `passed`. For
+    `openspec/specs/governed-work/spec.md` the merged and expected digests are
+    both `977e1f4c…44834`.
+  - **Pre-integration check:** `pass` on checked tree X `4636f1b1`, with T
+    `9972d709` and a single run from T's declaration.
