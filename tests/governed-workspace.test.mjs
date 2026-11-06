@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
   classifyPrimaryWorkspaces, evaluateGitPlacement, inspectGitCheckout, inspectPaseoComparison, inspectPaseoCreationState, inspectRegisteredWorktrees, parseWorkspaceInventory, prepareCanonicalBranch, provisionWorkspace, reconcileProvisioning,
-  renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject,
+  renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject, validateBranchPrefix,
 } from '../.openspec-kit/lib/governed-workspace.mjs';
 
 test('launcher resolution honors validated PASEO_CLI before PATH', () => {
@@ -154,6 +154,55 @@ test('canonical branch preparation rejects wrong identity, tip, and checkpoint o
   assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn: invalidObject }), /exact commit object/u);
   const wrongTip = (_command, args) => args.includes('abc^{commit}') ? { status: 0, stdout: 'abc\n' } : { status: 0, stdout: 'def\n' };
   assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn: wrongTip }), /checkpoint mismatch/u);
+});
+
+test('caller branch prefix is accepted, mismatched or defaulted by both library functions', () => {
+  const spawn = (_command, args) => {
+    const gitArgs = args.slice(2);
+    if (gitArgs.at(-1) === 'abc^{commit}') return { status: 0, stdout: 'abc\n' };
+    if (gitArgs[0] === 'symbolic-ref') return { status: 0, stdout: 'trunk\n' };
+    if (gitArgs.at(-1) === 'refs/heads/trunk') return { status: 0, stdout: 'abc\n' };
+    return { status: 1, stdout: '' };
+  };
+  const request = { repositoryRoot: '/repo', change: 'x', checkpoint: 'abc', spawn };
+  assert.equal(prepareCanonicalBranch({ ...request, branch: 'job/x', branchPrefix: 'job' }).ref, 'refs/heads/job/x');
+  assert.equal(inspectPaseoCreationState({ ...request, branch: 'job/x', branchPrefix: 'job' }).branchRef, 'refs/heads/job/x');
+  for (const fn of [prepareCanonicalBranch, inspectPaseoCreationState]) {
+    assert.throws(() => fn({ ...request, branch: 'change/x', branchPrefix: 'job' }), /Canonical branch mismatch: expected job\/x/u);
+    assert.throws(() => fn({ ...request, branch: 'job/x' }), /Canonical branch mismatch: expected change\/x/u);
+  }
+});
+
+test('branch prefix validation refuses unsafe segments', () => {
+  assert.equal(validateBranchPrefix('job'), 'job');
+  for (const bad of ['', 'a/b', 'a..b', 'a@{b', 'a b', 'a\tb', 'a~', 'a^', 'a:', 'a?', 'a*', 'a[', 'a]', 'a\\b', '-a', '.a', 'a.lock', 'a.', undefined]) {
+    assert.throws(() => validateBranchPrefix(bad), /Unsafe --branch-prefix/u, JSON.stringify(bad));
+  }
+});
+
+test('CLI --branch-prefix verifies a prefixed checkout and refuses unsafe prefixes before any effect', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-branch-prefix-'));
+  const repository = join(directory, 'repository');
+  const workspace = join(directory, 'workspace');
+  try {
+    execFileSync('git', ['init', '-b', 'default', repository]);
+    execFileSync('git', ['-C', repository, 'commit', '--allow-empty', '-m', 'fixture']);
+    const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    execFileSync('git', ['-C', repository, 'worktree', 'add', '-b', 'job/x', workspace]);
+    const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
+    const env = { ...process.env, PI_CODING_AGENT_DIR: join(directory, 'pi-agent'), PASEO_CLI: '/must-not-run', PASEO_AGENT_CWD: workspace };
+    const args = [helper, '--repository', repository, '--change', 'x', '--checkpoint', checkpoint];
+    const verified = JSON.parse(execFileSync(process.execPath, [...args, '--verify-session', '--branch-prefix', 'job'], { cwd: workspace, encoding: 'utf8', env }));
+    assert.equal(verified.branch, 'job/x');
+    assert.equal(verified.result.status, 'ready-for-scaffold');
+    const before = execFileSync('git', ['-C', repository, 'for-each-ref'], { encoding: 'utf8' });
+    const unsafe = spawnSync(process.execPath, [...args, '--apply', '--branch-prefix', 'a/b'], { cwd: workspace, encoding: 'utf8', env });
+    assert.equal(unsafe.status, 1);
+    assert.match(unsafe.stderr, /Unsafe --branch-prefix/u);
+    assert.equal(execFileSync('git', ['-C', repository, 'for-each-ref'], { encoding: 'utf8' }), before);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('native Git preparation and placement require no Paseo launcher', () => {

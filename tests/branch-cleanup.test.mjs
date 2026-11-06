@@ -5,13 +5,20 @@ import {mkdtempSync,mkdirSync,writeFileSync,chmodSync,existsSync,realpathSync,rm
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {eligibleBranch,parseCleanupArgs} from '../.openspec-kit/lib/branch-cleanup.mjs';
+import {eligibleBranch,parseCleanupArgs,validateEligiblePrefix} from '../.openspec-kit/lib/branch-cleanup.mjs';
 test('cleanup bounds selectors, families and local-only mode',()=>{
   for(const b of ['improvement/a','roadmap/a','change/a','osgk/upgrade-a','osgk/install-a'])assert.equal(eligibleBranch(b),true);
   for(const b of ['main','archive/a','feature/a','osgk/other-a'])assert.equal(eligibleBranch(b),false);
   assert.throws(()=>parseCleanupArgs([],process.cwd()));assert.throws(()=>parseCleanupArgs(['--sweep','--branch','change/a'],process.cwd()));
   assert.throws(()=>parseCleanupArgs(['--sweep','--local-only'],process.cwd()));
   assert.equal(parseCleanupArgs(['--sweep','--local-only','--integration-tip','a'.repeat(40),'--default-branch','main'],process.cwd()).localOnly,true);
+  assert.throws(()=>validateEligiblePrefix('-a/'));assert.equal(validateEligiblePrefix('job/'),'job/');
+  assert.equal(eligibleBranch('job/x',['job/']),true);assert.equal(eligibleBranch('job/x'),false);assert.equal(eligibleBranch('job/',['job/']),false);
+  assert.equal(eligibleBranch('project/y',['job/']),false);assert.equal(eligibleBranch('archive/a',['archive/']),false);
+  assert.deepEqual(parseCleanupArgs(['--sweep','--eligible-prefix','job/','--eligible-prefix','team/job/','--eligible-prefix','job/'],process.cwd()).eligiblePrefixes,['job/','team/job/']);
+  assert.equal(parseCleanupArgs(['--sweep'],process.cwd()).eligiblePrefixes,undefined);
+  for(const bad of ['job','job//','//','/','a//b/','archive/','archive/x/','a b/','a..b/','a~/','.a/','a.lock/','a@{b/'])assert.throws(()=>parseCleanupArgs(['--sweep','--eligible-prefix',bad],process.cwd()),/unsafe eligible prefix/u,bad);
+  assert.throws(()=>parseCleanupArgs(['--sweep','--eligible-prefix','-a/'],process.cwd()));assert.throws(()=>parseCleanupArgs(['--sweep','--eligible-prefix'],process.cwd()));assert.throws(()=>parseCleanupArgs(['--sweep','--sweep'],process.cwd()));
 });
 test('root cleanup help and refusal use the command contract',()=>{
   const help=spawnSync('./osgk',['branch-cleanup','--help'],{encoding:'utf8'});assert.equal(help.status,0);assert.match(help.stdout,/--release-file/u);
@@ -104,6 +111,19 @@ const {spawnSync}=require('node:child_process');const a=process.argv.slice(2);if
   const remotePartial=invoke(['--branch',remoteRaceBranch,...releaseArgs]);assert.equal(remotePartial.status,'partial',JSON.stringify(remotePartial));assert.equal(remotePartial.candidates[0].local,'removed');assert.equal(remotePartial.candidates[0].remote,'retained');assert.equal(remotePartial.candidates[0].observedRemoteTip,remoteMoved);assert.equal(run(remote,['rev-parse',remoteRaceBranch]),remoteMoved);writeFileSync(join(tools,'git'),normalGit);
   const absent=invoke(['--branch','improvement/a']);assert.equal(absent.candidates[0].local,'absent');assert.equal(absent.candidates[0].remote,'absent');
   for(const branch of ['main','archive/a','feature/a'])assert.equal(invoke(['--branch',branch]).candidates[0].reason,'excluded branch');
+  // A caller-declared family adds eligibility only; every other guard still decides removal.
+  const familyEntry=(branch,tip)=>{const path=join(dir,'family-'+branch.replace('/','-'));run(root,['worktree','add','-b',branch,path,T]);if(tip==='unmerged')run(path,['-c','user.name=T','-c','user.email=t@e','commit','--allow-empty','-m','unmerged']);return {branch,worktreePath:realpathSync(path),expectedLocalTip:run(path,['rev-parse','HEAD']),expectedRemoteTip:null,sourceKind:'owner-release',provenance:'fixture owner releases exact family candidate',operationId:'fixture-operation'};};
+  const familyEntries=[familyEntry('job/x'),familyEntry('job/x2'),familyEntry('project/y'),familyEntry('job/z','unmerged')];
+  writeFileSync(file,JSON.stringify({...full,candidates:familyEntries}));
+  const prefixArgs=['--eligible-prefix','job/',...releaseArgs];
+  const refExists=branch=>spawnSync('git',['-C',root,'rev-parse','--verify','--quiet','refs/heads/'+branch]).status===0;
+  assert.equal(invoke(['--branch','job/x',...releaseArgs]).candidates[0].reason,'excluded branch');assert.equal(refExists('job/x'),true);
+  assert.equal(invoke(['--branch','project/y',...prefixArgs]).candidates[0].reason,'excluded branch');assert.equal(refExists('project/y'),true);
+  assert.match(invoke(['--branch','job/z',...prefixArgs]).candidates[0].reason,/not contained/u);assert.equal(refExists('job/z'),true);
+  const familyOne=invoke(['--branch','job/x',...prefixArgs]);assert.equal(familyOne.code,0,JSON.stringify(familyOne));assert.equal(familyOne.candidates[0].local,'removed');assert.equal(refExists('job/x'),false);
+  const familySweep=invoke(['--sweep',...prefixArgs]);assert.equal(familySweep.code,0,JSON.stringify(familySweep));
+  assert.equal(familySweep.candidates.find(c=>c.branch==='job/x2').local,'removed');assert.equal(refExists('job/x2'),false);
+  assert.match(familySweep.candidates.find(c=>c.branch==='job/z').reason,/not contained/u);assert.equal(familySweep.candidates.some(c=>c.branch==='project/y'),false);assert.equal(refExists('project/y'),true);
   // Completion keeps its own no-ff merge; local-only cleanup never publishes it.
   const completeBranch='change/completion',completePath=join(dir,'completion');run(root,['worktree','add','-b',completeBranch,completePath,T]);run(completePath,['-c','user.name=T','-c','user.email=t@e','commit','--allow-empty','-m','accepted/completed']);const C=run(completePath,['rev-parse','HEAD']);
   run(root,['-c','user.name=T','-c','user.email=t@e','merge','--no-ff','--no-edit',C]);const M=run(root,['rev-parse','HEAD']);assert.equal(run(root,['show','-s','--format=%P',M]),T+' '+C);

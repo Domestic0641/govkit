@@ -4,13 +4,15 @@ import {mkdtempSync, writeFileSync, chmodSync, existsSync, realpathSync, unlinkS
 import {tmpdir} from 'node:os';
 import {inspectGitHubRepositoryPolicy, createGhApiReader} from './github-repository-policy.mjs';
 import {resolve, posix, join} from 'node:path';
+import {validateEligiblePrefix} from './branch-cleanup.mjs';
 
 export const INTEGRATE_SCHEMA = 'osgk-integrate/v1';
-export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--release-file <file> --operation-id <id>] [--json]
+export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--release-file <file> --operation-id <id>] [--eligible-prefix <prefix/> ...] [--json]
 Integrate an approved exact tip; calling workflows must qualify authority first.
 Paths are literal repository-relative files, including both sides of renames.
 Completion obtains its checked lineage paths from ./osgk integrate-paths; other callers retain their independent approved scope.
 Example: ./osgk integrate --branch improvement/example --tip <H> --base <B> --expected-default <T> --path improvements/example/improvement.md --json
+--eligible-prefix (repeatable) is passed only to the post-publication branch cleanup; it changes no integration check.
 Stops retain recovery state; never force, retry blindly or fall back to a PR.
 `;
 export const INTEGRATE_PATHS_HELP = `Usage: ./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json
@@ -48,8 +50,8 @@ export function parseIntegrationArgs(args, root) {
   const options = {target: resolve(root), paths: []}, seen = new Set();
   for (let i = 0; i < args.length; i++) {
     const key = args[i];
-    if (!['--branch','--tip','--base','--expected-default','--path','--target','--release-file','--operation-id','--json'].includes(key)) throw Error('unknown integration option');
-    if (seen.has(key) && key !== '--path') throw Error('duplicate integration option');
+    if (!['--branch','--tip','--base','--expected-default','--path','--target','--release-file','--operation-id','--eligible-prefix','--json'].includes(key)) throw Error('unknown integration option');
+    if (seen.has(key) && key !== '--path' && key !== '--eligible-prefix') throw Error('duplicate integration option');
     seen.add(key);
     if (key === '--json') continue;
     const value = args[++i];
@@ -57,6 +59,9 @@ export function parseIntegrationArgs(args, root) {
     if (key === '--path') {
       validateIntegrationPath(value);
       options.paths.push(value);
+    } else if (key === '--eligible-prefix') {
+      const prefix = validateEligiblePrefix(value);
+      if (!(options.eligiblePrefixes ??= []).includes(prefix)) options.eligiblePrefixes.push(prefix);
     } else options[key.slice(2).replace(/-([a-z])/gu, (_, c) => c.toUpperCase())] = value;
   }
   for (const key of ['tip','base','expectedDefault']) if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u.test(options[key] ?? '')) throw Error(`exact ${key} commit required`);
@@ -186,7 +191,7 @@ export async function integrate(options) {
     await policy(topology);
     if (ancestor(root,options.tip,T)) { result.status='already-integrated'; result.publication='verified'; result.reason='approved tip contained in verified default';
       const {cleanupBranches}=await import('./branch-cleanup.mjs');
-      result.cleanup=await cleanupBranches({target:root,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,protectedPaths:[root]});
+      result.cleanup=await cleanupBranches({target:root,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,eligiblePrefixes:options.eligiblePrefixes,protectedPaths:[root]});
       if(['stopped','partial'].includes(result.cleanup.status))result.status='partial';
       if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');
       return result; }
@@ -208,7 +213,7 @@ export async function integrate(options) {
     if (output(root,['rev-parse','FETCH_HEAD']) !== M || output(root,['show','-s','--format=%P',M]) !== `${T} ${options.tip}`) throw Error('published merge verification failed');
     result.publication='verified'; result.status='integrated'; result.reason='merge independently verified';
     const {cleanupBranches}=await import('./branch-cleanup.mjs');
-    result.cleanup=await cleanupBranches({target:worktree,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,assessmentRepository:root,protectedPaths:[root]});
+    result.cleanup=await cleanupBranches({target:worktree,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,assessmentRepository:root,eligiblePrefixes:options.eligiblePrefixes,protectedPaths:[root]});
     if(['stopped','partial'].includes(result.cleanup.status)){result.status='partial';result.reason='publication verified; cleanup incomplete';}
     git(root,['worktree','remove',worktree]); rmdirSync(temporary); result.recoverableWorktree=null;
     if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');

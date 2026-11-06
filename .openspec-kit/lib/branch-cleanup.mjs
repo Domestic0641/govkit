@@ -5,19 +5,29 @@ import {git,resolveIntegrationTopology,fetchDefault,remoteTip,guardedPush} from 
 import {resolvePaseoLauncher,parseWorkspaceInventory} from './governed-workspace.mjs';
 import {inspectGitHubRepositoryPolicy,createGhApiReader} from './github-repository-policy.mjs';
 export const CLEANUP_SCHEMA='osgk-branch-cleanup/v1';
-export const CLEANUP_HELP=`Usage: ./osgk branch-cleanup (--branch <name> | --sweep) [--target <repository>] [--dry-run] [--release-file <file> --operation-id <id>] [--json]
+export const CLEANUP_HELP=`Usage: ./osgk branch-cleanup (--branch <name> | --sweep) [--target <repository>] [--dry-run] [--release-file <file> --operation-id <id>] [--eligible-prefix <prefix/> ...] [--json]
 Completion only: --local-only --integration-tip <M> --default-branch <name> (no remote mutation).
 Eligible: improvement/*, roadmap/*, change/*, osgk/upgrade-*, osgk/install-*.
+--eligible-prefix (repeatable, e.g. job/) only adds an eligible family for this run; every retention guard still applies, and archive/ is refused.
 Inventory first. Missing current exact release evidence retains candidates.
 Published mode also fast-forwards the local default when safe (see localDefault; never blocks).
 Example: ./osgk branch-cleanup --sweep --dry-run --json
 Paseo-held, current, primary, unsafe and unknown state is retained.
 `;
-export function eligibleBranch(branch) { return /^(?:(?:improvement|roadmap|change)\/.+|osgk\/(?:upgrade|install)-.+)$/u.test(branch); }
+export function validateEligiblePrefix(prefix) {
+  const segments=typeof prefix==='string'&&prefix.endsWith('/')?prefix.slice(0,-1).split('/'):[];
+  if(!segments.length||segments[0]==='archive'||prefix.includes('..')||prefix.includes('@{')||/[\x00-\x20~^:?*\[\]\\]/u.test(prefix)||segments.some(p=>!p||p.startsWith('-')||p.startsWith('.')||p.endsWith('.lock')))throw Error('unsafe eligible prefix');
+  return prefix;
+}
+export function eligibleBranch(branch,extraPrefixes=[]) { return !branch.startsWith('archive/')&&(/^(?:(?:improvement|roadmap|change)\/.+|osgk\/(?:upgrade|install)-.+)$/u.test(branch)||extraPrefixes.some(p=>branch.length>p.length&&branch.startsWith(p))); }
 export function parseCleanupArgs(args,root) {
   const options={target:resolve(root)}, seen=new Set();
   for(let i=0;i<args.length;i++) {
     const key=args[i];
+    if(key==='--eligible-prefix'){
+      if(!args[i+1]||args[i+1].startsWith('-'))throw Error('missing cleanup value');
+      const prefix=validateEligiblePrefix(args[++i]);(options.eligiblePrefixes??=[]).includes(prefix)||options.eligiblePrefixes.push(prefix);continue;
+    }
     if(seen.has(key)||!['--branch','--sweep','--target','--dry-run','--release-file','--local-only','--integration-tip','--default-branch','--operation-id','--json'].includes(key))throw Error('invalid or duplicate cleanup option');
     seen.add(key);const name=key.slice(2).replace(/-([a-z])/gu,(_,c)=>c.toUpperCase());
     if(['--sweep','--dry-run','--local-only','--json'].includes(key)){options[name]=true;continue;}
@@ -85,7 +95,7 @@ function qualify({root,common,primary,protectedPaths,branch,defaultBranch,target
   const held=trees.filter(t=>t.branch===branch);
   const candidate={branch,localTip,remoteTip:remoteOid,worktreePaths:held.map(t=>t.path),local:localTip?'retained':'absent',remote:remoteOid?'retained':'absent',reason:null,verification:'not-attempted'};
   const retain=reason=>({...candidate,reason});
-  if(branch===defaultBranch||!eligibleBranch(branch))return retain('excluded branch');
+  if(branch===defaultBranch||!eligibleBranch(branch,options.eligiblePrefixes))return retain('excluded branch');
   if(!localTip&&!remoteOid)return {...candidate,reason:'verified absent',verification:'verified'};
   if(held.length>1)return retain('ambiguous worktree ownership');
   if(localTip&&remoteOid&&localTip!==remoteOid)return retain('divergent local and remote tips');
@@ -174,7 +184,7 @@ export async function cleanupBranches(options){
     const localRefs=()=>new Map(out(root,['for-each-ref','--format=%(refname:short) %(objectname)','refs/heads']).split('\n').filter(Boolean).map(line=>line.split(' ')));
     const remoteRefs=()=>options.localOnly?new Map():new Map(out(root,['ls-remote','--heads',topology.remote]).split('\n').filter(Boolean).map(line=>{const [oid,ref]=line.split('\t');return [ref.replace(/^refs\/heads\//u,''),oid];}));
     const locals=localRefs(),remotes=remoteRefs();
-    const branches=options.branch?[options.branch]:[...new Set([...locals.keys(),...remotes.keys()])].filter(b=>b!==defaultBranch&&eligibleBranch(b)).sort();
+    const branches=options.branch?[options.branch]:[...new Set([...locals.keys(),...remotes.keys()])].filter(b=>b!==defaultBranch&&eligibleBranch(b,options.eligiblePrefixes)).sort();
     for(const branch of branches){
       const assess=()=>qualify({root,common,primary,protectedPaths,branch,defaultBranch,target,release,membership:paseoMembership(root,worktrees(root),release,branch),trees:worktrees(root),localTip:localRefs().get(branch)??null,remoteOid:remoteRefs().get(branch)??null,options});
       let c=assess();result.candidates.push(c);

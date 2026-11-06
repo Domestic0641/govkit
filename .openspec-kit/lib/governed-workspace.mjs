@@ -83,8 +83,13 @@ export function inspectRegisteredWorktrees(repositoryRoot, { spawn = spawnSync }
   });
 }
 
-export function prepareCanonicalBranch({ repositoryRoot, change, branch, checkpoint, apply = false, spawn = spawnSync } = {}) {
-  const expectedBranch = change ? `change/${change}` : null;
+export function validateBranchPrefix(prefix) {
+  if (typeof prefix !== 'string' || !prefix || /[/~^:?*[\]\\\x00-\x20]|\.\.|@\{|^[-.]|\.lock$|\.$/u.test(prefix)) throw new Error(`Unsafe --branch-prefix: ${JSON.stringify(prefix)}`);
+  return prefix;
+}
+
+export function prepareCanonicalBranch({ repositoryRoot, change, branch, checkpoint, apply = false, branchPrefix = 'change', spawn = spawnSync } = {}) {
+  const expectedBranch = change ? `${branchPrefix}/${change}` : null;
   if (!repositoryRoot || !change || !branch || !checkpoint) throw new Error('Branch preparation requires repository, change, branch, and checkpoint');
   if (branch !== expectedBranch) throw new Error(`Canonical branch mismatch: expected ${expectedBranch}`);
   const git = args => spawn('git', ['-C', repositoryRoot, ...args], { encoding: 'utf8' });
@@ -105,9 +110,9 @@ export function prepareCanonicalBranch({ repositoryRoot, change, branch, checkpo
   return { status: 'created', ref, checkpoint, mutated: true };
 }
 
-export function inspectPaseoCreationState({ repositoryRoot, change, branch, checkpoint, spawn = spawnSync } = {}) {
+export function inspectPaseoCreationState({ repositoryRoot, change, branch, checkpoint, branchPrefix = 'change', spawn = spawnSync } = {}) {
   if (!repositoryRoot || !change || !branch || !checkpoint) throw new Error('Creation inspection requires repository, change, branch, and checkpoint');
-  if (branch !== `change/${change}`) throw new Error(`Canonical branch mismatch: expected change/${change}`);
+  if (branch !== `${branchPrefix}/${change}`) throw new Error(`Canonical branch mismatch: expected ${branchPrefix}/${change}`);
   const git = args => spawn('git', ['-C', repositoryRoot, ...args], { encoding: 'utf8' });
   const object = git(['rev-parse', '--verify', `${checkpoint}^{commit}`]);
   if (object.status !== 0 || object.stdout.trim() !== checkpoint) throw new Error('Checkpoint is not an exact commit object');

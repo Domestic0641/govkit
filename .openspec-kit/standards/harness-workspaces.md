@@ -152,6 +152,10 @@ transition. Provisioning ends with the exact copyable continuation, one eligible
 manual command, or a stop; a separate approved launch may deliver the continuation
 under [Owner-approved session launch](#owner-approved-session-launch).
 
+A non-governed caller may pass `--branch-prefix <segment>` to provision
+`<segment>/<change>`; governed workflows never pass it, and `change/` remains
+the default.
+
 The helper reports read-only Pi trust coverage as `result.piTrust` after
 `--apply` has resolved the worktree and on every destination
 `--verify-session`; trust never changes placement status. Handle that result as
