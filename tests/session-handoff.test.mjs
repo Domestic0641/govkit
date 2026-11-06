@@ -1840,3 +1840,223 @@ test('the CLI accepts --target and forwards it for a non-change entry', async ()
   assert.equal(result.reason, 'non-change-target-required');
   assert(result.manualHandoff.includes('osgk-improvement-capture'));
 });
+
+// A named Initiate launch (--target) works from any checkout: a fresh change worktree, or the default workspace.
+async function initiateCase(extra = {}) {
+  const calls = []; let sent;
+  const primary = await mkdtemp(join(tmpdir(), 'osgk-primary-'));
+  const tree = await mkdtemp(join(tmpdir(), 'osgk-tree-'));
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': 'ask-on-escalation', roles: { planner: {
+    workflows: ['osgk-change-initiate'], default: { model: 'exact/model', thinking: 'low' } } } });
+  const { worktrees = [{ branch: 'change/demo', checkpoint: 'abc123', cwd: tree }], callerBranch = 'main', lookup, ...rest } = extra;
+  const result = await sessionHandoff('start', {
+    implementation: 'paseo', repository: primary, platform: 'linux', checkAdmission: admit, profiles,
+    env: { PASEO_AGENT_ID: 'caller' }, branch: callerBranch, change: callerBranch.startsWith('change/') ? callerBranch.slice(7) : null, checkpoint: 'abc123',
+    entry: 'osgk-change-initiate', target: 'demo',
+    approval: { source: 'owner-request', ownerWords: 'initiate demo; the planning meaning is confirmed', handoff: 'initiate provisioning' },
+    launcher: { executable: '/stub' },
+    readSource: () => ({ paseoAgentId: 'caller', piSessionId: 's1', sessionFile: '/stub/s1.jsonl' }),
+    inspectCheckout: () => ({ repositoryRoot: primary, branch: 'main', checkpoint: 'abc123' }),
+    inspectWorktrees: lookup ?? (() => worktrees),
+    inspectDefault: () => 'main',
+    run: async args => {
+      calls.push(args);
+      if (args[0] === 'project') return JSON.stringify([{ projectId: 'p', name: basename(primary), path: primary }]);
+      if (args[0] === 'workspace') return JSON.stringify([
+        { workspaceId: 'wks_default', cwd: primary, project: basename(primary), name: 'default', isolation: 'local' },
+        { workspaceId: 'wks_demo', cwd: tree, project: basename(primary), name: 'change/demo', isolation: 'worktree' }]);
+      if (args[0] === 'provider') return inventoryRun(args);
+      if (args[0] === 'run') return '{"agentId":"new"}';
+      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new', Archived: false, Cwd: calls.find(a => a[0] === 'run')?.includes('wks_demo') ? tree : primary, Provider: 'pi', Model: 'exact/model', Thinking: 'low' });
+      if (args[0] === 'send') sent = await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      return '{}';
+    }, ...rest,
+  });
+  await rm(primary, { recursive: true, force: true }); await rm(tree, { recursive: true, force: true });
+  return { result, calls, sent };
+}
+
+test('a named Initiate launch from the default branch binds the fresh change worktree', async () => {
+  const c = await initiateCase();
+  assert.equal(c.result.status, 'launched', JSON.stringify(c.result));
+  const run = c.calls.find(a => a[0] === 'run');
+  assert.equal(run[run.indexOf('--workspace') + 1], 'wks_demo');
+  assert(run.includes('osgk-change=demo') && run.includes('osgk-role=planner'), 'planner labels applied');
+  assert(c.sent.includes('for change demo (submit --target demo) / osgk-change-initiate at change/demo@abc123 in workspace wks_demo.'));
+  assert(c.sent.includes('The owner\'s confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.'));
+});
+
+test('a named Initiate launch with no worktree lands in the default workspace with Initiate wording', async () => {
+  const c = await initiateCase({ worktrees: [] });
+  assert.equal(c.result.status, 'launched', JSON.stringify(c.result));
+  const run = c.calls.find(a => a[0] === 'run');
+  assert.equal(run[run.indexOf('--workspace') + 1], 'wks_default');
+  assert(!run.includes('--label'), 'no role labels on the default route');
+  assert(!c.calls.some(a => ['stop', 'archive', 'agent'].includes(a[0])), 'no close or label call');
+  assert(c.sent.startsWith('Launch approval: owner-request ("initiate demo; the planning meaning is confirmed") at initiate provisioning, for change demo (submit --target demo) / osgk-change-initiate at main@abc123 in workspace wks_default.'));
+  assert(c.sent.includes('Invoke the osgk-change-initiate skill (.agents/skills/osgk-change-initiate/SKILL.md) for target demo.'));
+  assert(c.sent.includes('The owner\'s confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.'));
+  assert(!c.sent.includes('The owner\'s request and the discovery'));
+});
+
+test('a named Initiate launch refuses before any Paseo command when its guards fail', async () => {
+  for (const [extra, reason] of [
+    [{ target: 'Demo_1' }, 'initiate-target-invalid'],
+    [{ callerBranch: 'change/other' }, 'initiate-target-branch-mismatch'],
+    [{ lookup: () => { throw new Error('git failed'); } }, 'initiate-target-lookup-failed'],
+    [{ lookup: () => null }, 'initiate-target-lookup-failed'],
+    [{ inspectCheckout: () => { throw new Error('not a repository'); } }, 'initiate-target-lookup-failed'],
+    [{ worktrees: [{ branch: 'change/demo', checkpoint: 'ahead', cwd: '/stub/tree' }] }, 'initiate-target-checkpoint-mismatch'],
+  ]) {
+    const c = await initiateCase(extra);
+    assert.equal(c.result.status, 'refused', reason); assert.equal(c.result.reason, reason);
+    assert.equal(c.calls.length, 0, reason); assert.equal(typeof c.result.manualHandoff, 'string');
+  }
+});
+
+test('a named Initiate launch with two registered worktrees for the target gets the place() refusal and no launch', async () => {
+  const c = await initiateCase({ worktrees: [
+    { branch: 'change/demo', checkpoint: 'abc123', cwd: '/stub/tree-a' },
+    { branch: 'change/demo', checkpoint: 'abc123', cwd: '/stub/tree-b' }] });
+  assert.equal(c.result.status, 'refused', JSON.stringify(c.result));
+  assert.equal(c.result.reason, 'packet-checkpoint-or-worktree-mismatch');
+  assert(!c.calls.some(a => a[0] === 'run'), 'no session launched');
+});
+
+test('a named Initiate launch without a readable source session returns the manual fallback on both routes', async () => {
+  for (const worktrees of [undefined, []]) {
+    const c = await initiateCase({ worktrees, readSource: () => null });
+    assert.equal(c.result.status, 'fallback'); assert.equal(c.result.reason, 'source-session-unavailable'); assert.equal(c.calls.length, 0);
+  }
+});
+
+test('Initiate without a target still derives the change from the caller branch', async () => {
+  const c = await initiateCase({ target: undefined });
+  assert.equal(c.result.reason, 'handoff-authority-or-identity-missing'); assert.equal(c.calls.length, 0);
+});
+
+// Command-level: the real main() against a fixture Git repository and a PASEO_CLI stub (no daemon).
+const STUB = `#!/usr/bin/env node
+const { readFileSync, appendFileSync } = require('node:fs');
+const args = process.argv.slice(2);
+const state = JSON.parse(readFileSync(process.env.STUB_STATE, 'utf8'));
+const log = entry => appendFileSync(process.env.STUB_LOG, JSON.stringify(entry) + '\\n');
+const runs = () => readFileSync(process.env.STUB_LOG, 'utf8').split('\\n').filter(Boolean).map(line => JSON.parse(line)).filter(entry => entry.args[0] === 'run');
+log({ args, prompt: args[0] === 'send' ? readFileSync(args[args.indexOf('--prompt-file') + 1], 'utf8') : undefined });
+const out = value => process.stdout.write(JSON.stringify(value));
+if (args[0] === 'project') out(state.projects);
+else if (args[0] === 'workspace') out(state.workspaces);
+else if (args[0] === 'provider' && args[1] === 'ls') out([{ provider: 'pi', status: 'available' }]);
+else if (args[0] === 'provider') out([{ id: 'claude-bridge/claude-opus-5-5', thinkingOptionIds: ['low', 'medium'] }]);
+else if (args[0] === 'ls') out([]);
+else if (args[0] === 'run') out({ agentId: 'new' });
+else if (args[0] === 'inspect') {
+  const last = runs().at(-1).args;
+  out({ Id: 'new', Archived: false, Cwd: state.workspaces.find(w => w.workspaceId === last[last.indexOf('--workspace') + 1]).cwd, Provider: 'pi', Model: 'claude-bridge/claude-opus-5-5', Thinking: 'low' });
+} else out({});
+`;
+
+async function commandFixture({ worktree = true } = {}) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-cmd-'));
+  const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();
+  const primary = join(root, 'project'); const remote = join(root, 'remote.git');
+  git(root, 'init', '--bare', '-b', 'main', remote);
+  git(root, 'clone', remote, primary);
+  git(primary, 'checkout', '-b', 'main');
+  await mkdir(join(primary, '.openspec-kit/config'), { recursive: true });
+  for (const file of ['model-roles.yaml', 'session-admission.yaml']) {
+    await writeFile(join(primary, '.openspec-kit/config', file), await readFile(join('.openspec-kit/config', file), 'utf8'));
+  }
+  git(primary, 'add', '.'); git(primary, 'commit', '-m', 'fixture');
+  git(primary, 'push', '-u', 'origin', 'main'); git(primary, 'remote', 'set-head', 'origin', 'main');
+  const trees = {};
+  for (const name of worktree ? ['demo', 'other'] : ['other']) {
+    trees[name] = join(root, `wt-${name}`); git(primary, 'worktree', 'add', '-b', `change/${name}`, trees[name], 'main');
+  }
+  const project = basename(primary);
+  const workspaces = [{ workspaceId: 'wks_default', cwd: primary, project, name: 'default', isolation: 'local' },
+    ...Object.entries(trees).map(([name, cwd]) => ({ workspaceId: `wks_${name}`, cwd, project, name: `change/${name}`, isolation: 'worktree' }))];
+  await writeFile(join(root, 'state.json'), JSON.stringify({ projects: [{ projectId: 'p', name: project, path: primary }], workspaces }));
+  await writeFile(join(root, 'session.jsonl'), '');
+  const stub = join(root, 'paseo'); await writeFile(stub, STUB, { mode: 0o755 });
+  const log = join(root, 'log.jsonl'); await writeFile(log, '');
+  return { root, primary, trees, git, log, stub,
+    calls: async () => (await readFile(log, 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line)) };
+}
+
+/** Run main() with the stub and fixture settings in process.env, then restore it. */
+async function withCommandEnv(fixture, action) {
+  const saved = { ...process.env };
+  Object.assign(process.env, { PASEO_CLI: fixture.stub, STUB_STATE: join(fixture.root, 'state.json'), STUB_LOG: fixture.log, HOME: fixture.root,
+    OSGK_PI_ACTION_CONTEXT: JSON.stringify({ sessionFile: join(fixture.root, 'session.jsonl'), sessionId: 's1' }),
+    OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0', OSGK_SESSION_PRESSURE_LIMIT: '100' });
+  for (const name of ['PASEO_AGENT_ID', 'PASEO_HOST', 'XDG_CONFIG_HOME']) delete process.env[name];
+  try { return await action(); } finally {
+    for (const name of Object.keys(process.env)) if (!(name in saved)) delete process.env[name];
+    Object.assign(process.env, saved);
+  }
+}
+
+const initiateArgs = (...extra) => ['start', '--entry', 'osgk-change-initiate', ...extra, '--approval-source', 'owner-request',
+  '--owner-words', 'initiate demo; the planning meaning is confirmed', '--handoff', 'initiate provisioning'];
+
+test('from the default branch, a named Initiate launch reaches the fresh change worktree', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const result = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    const calls = await f.calls();
+    const run = calls.find(c => c.args[0] === 'run').args;
+    assert.equal(run[run.indexOf('--workspace') + 1], 'wks_demo');
+    const head = f.git(f.trees.demo, 'rev-parse', 'HEAD');
+    assert(calls.find(c => c.args[0] === 'send').prompt.includes(`/ osgk-change-initiate at change/demo@${head} in workspace wks_demo.`));
+    // The same run, once the worktree has moved ahead of the default branch, is refused before any Paseo command.
+    f.git(f.trees.demo, 'commit', '--allow-empty', '-m', 'ahead');
+    await writeFile(f.log, '');
+    const ahead = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(ahead.reason, 'initiate-target-checkpoint-mismatch'); assert.equal((await f.calls()).length, 0);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('from the default branch, a named Initiate launch without a worktree reaches the default workspace', async () => {
+  const f = await commandFixture({ worktree: false });
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const result = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    const calls = await f.calls();
+    const run = calls.find(c => c.args[0] === 'run').args;
+    assert.equal(run[run.indexOf('--workspace') + 1], 'wks_default');
+    const head = f.git(f.primary, 'rev-parse', 'HEAD');
+    const sent = calls.find(c => c.args[0] === 'send').prompt;
+    assert(sent.includes(`for change demo (submit --target demo) / osgk-change-initiate at main@${head} in workspace wks_default.`));
+    assert(sent.includes('The owner\'s confirmed planning meaning'));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('a named Initiate launch is refused before any Paseo command from another change or with a bad name', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const other = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.trees.other));
+    assert.equal(other.reason, 'initiate-target-branch-mismatch');
+    const bad = await withCommandEnv(f, () => main(initiateArgs('--target', 'Demo_1'), f.primary));
+    assert.equal(bad.reason, 'initiate-target-invalid');
+    assert.equal((await f.calls()).length, 0);
+    assert(other.manualHandoff.includes('osgk-change-initiate'));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('without --target, Initiate derives the change from the caller branch as before', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const fromMain = await withCommandEnv(f, () => main(initiateArgs(), f.primary));
+    assert.equal(fromMain.reason, 'handoff-authority-or-identity-missing'); assert.equal((await f.calls()).length, 0);
+    const fromChange = await withCommandEnv(f, () => main(initiateArgs(), f.trees.demo));
+    assert.equal(fromChange.status, 'launched', JSON.stringify(fromChange));
+    const run = (await f.calls()).find(c => c.args[0] === 'run').args;
+    assert.equal(run[run.indexOf('--workspace') + 1], 'wks_demo');
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});

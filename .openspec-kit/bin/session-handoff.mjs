@@ -8,6 +8,7 @@ import { coverageRefusal } from '../lib/session-handoff/review.mjs';
 const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
   + ' | start --kind plan|change --coverage new|effectively-new (a bounded round is reviewed in the presiding session and is not dispatched) --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
   + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
+  + ' | start --entry osgk-change-initiate --target <name> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> (from any checkout; launches in the change worktree, or the default workspace when none exists)'
   + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | close-source --agent <id>'

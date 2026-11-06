@@ -487,13 +487,22 @@ fresh Execute session resumes delivery.
    `always-ask` use `launch-statement-yes` with the owner's yes to your stated
    launch.
 
+   Change Initiate takes the same `--target <name>` from any checkout, including
+   the default branch, where no change branch exists to derive it from. With one
+   registered `change/<name>` worktree at the default-branch commit (the state
+   straight after provisioning), the helper binds the change, branch and
+   checkpoint from it and launches there. With none, it launches into the default
+   workspace and the receiving Initiate provisions the branch and worktree. The
+   approval is Initiate's usual approval of the confirmed planning meaning, and
+   the source-session reference stays required.
+
    To open such a session in another OSGK-governed project (for example OSGK
    itself from a hosted project), run that project's own helper from that
    project's primary checkout:
 
    ```sh
    cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
-     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
+     --entry osgk-improvement-capture|osgk-roadmap-develop|osgk-change-initiate --target <name> …
    ```
 
    The helper derives everything from that checkout, so the session lands in
@@ -648,10 +657,11 @@ Then ask for approval. The raw command need not be shown. One offer may list
 several sessions. Run only the approved launches, each exactly as described.
 Take the intended workspace's identity from `paseo workspace ls --json` and
 always pass `--workspace <id>`; Paseo otherwise uses the caller's own
-workspace and ignores `--cwd`. Before sending anything, run
-`paseo inspect <id> --json` and compare its `Cwd` with the intended
-workspace's cwd. On a mismatch, run `paseo stop <id>`, send it nothing and
-report the mismatch to the owner.
+workspace and ignores `--cwd`. Start the session with a one-line hold message
+only, never the prompt. Then run `paseo inspect <id> --json` and compare its
+`Cwd` with the intended workspace's cwd. On a mismatch, run `paseo stop <id>`,
+send it nothing and report the mismatch to the owner. On a match, give the owner
+the prompt to send; do not run `paseo send`.
 If the owner declines or does not answer, return the prompt for the owner to
 start. The launched session establishes its own Governance and admission and
 inherits no authority. `paseo send` to an existing session remains prohibited,
