@@ -33,7 +33,7 @@ The helper SHALL refuse a named Initiate launch before any Paseo command when th
 ## MODIFIED Requirements
 
 ### Requirement: Direct launches name the workspace and verify the cwd
-Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`. The launch SHALL NOT carry the intended prompt: it SHALL start the session with a short hold message only. After launch and before sending anything, the agent SHALL check the new session's cwd with `paseo inspect <id> --json`; when it differs from the intended workspace's cwd, the agent SHALL stop that session, send it nothing and report the mismatch. Only on a match SHALL the agent send the prompt.
+Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`, and SHALL start the session with a short hold message only, never the intended prompt. Before sending anything, the agent SHALL compare the new session's cwd from `paseo inspect <id> --json` with the intended workspace's cwd. On a mismatch it SHALL stop that session, send it nothing and report the mismatch; only on a match SHALL it send the prompt.
 
 #### Scenario: Direct launch names the workspace
 - **WHEN** an agent runs an approved direct `paseo run`, including from inside an agent-scoped session in a change worktree
