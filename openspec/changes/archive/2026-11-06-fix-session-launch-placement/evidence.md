@@ -101,3 +101,9 @@ The owner withdrew the earlier waiver and lifted D5's 5-session and 1-hour limit
   archive path.
 - **Workspace:** Paseo workspace `wks_f057132249c4e0b5` and its worktree are
   retained.
+- **Pre-integration check on the integrated tree:** I `71fec7e6` is the
+  conflict-free `git merge-tree` of T `9972d709` and C `bd518103`, wrapped in
+  a throwaway two-parent commit with no ref. `./osgk integration-check run
+  --ref <throwaway>` used T's declaration (the same on C). It exited 0: 542
+  tests, 540 pass, 0 fail, 2 skipped. Step 5's checked tree X is `4636f1b1`.
+  This record is the only addition after I.
