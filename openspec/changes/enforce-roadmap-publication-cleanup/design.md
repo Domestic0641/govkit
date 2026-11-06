@@ -150,6 +150,18 @@ In "Publish reviewed roadmap-only work":
 Change no other section (keeps overlap with `add-caller-branch-prefixes`
 low).
 
+### D5. Retained local default and step reference (Change Review round 1)
+
+Add to the D2 invoking-checkout rule:
+
+> When the command keeps the local default branch (for example because the
+> invoking checkout has it checked out), report that outcome and its reason.
+> It is a normal result. Do not create extra checkouts or worktrees to advance
+> it.
+
+In D1's Review Preflight paragraph, change "step 0's inventory" to
+"Authoring step 0's inventory".
+
 ## Effect envelope
 
 - **Local edits:** `.agents/skills/osgk-roadmap-develop/SKILL.md`,
@@ -174,8 +186,8 @@ low).
 
 ## Documentation Plan
 
-- **DP-1** `.agents/skills/osgk-roadmap-develop/SKILL.md`: D1, D2, D3. Tasks
-  1.1–1.4.
+- **DP-1** `.agents/skills/osgk-roadmap-develop/SKILL.md`: D1, D2, D3, D5.
+  Tasks 1.1–1.4 and 4.1.
 - **DP-2** `.openspec-kit/standards/operations-and-handoffs.md`: D4. Task 1.5.
 
 Both are durable kit documents; apply the documentation writing rules. The

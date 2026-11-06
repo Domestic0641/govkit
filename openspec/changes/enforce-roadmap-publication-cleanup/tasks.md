@@ -21,3 +21,9 @@
 - [x] 3.3 LE-2 setup: scratch copy using the `default-branch-integration` fixture approach (`git`/`gh` shims, `url.insteadOf`), one merged leftover, and a stable-reviewed roadmap branch with a recorded approval covering publication, cleanup and release of the leftover. SETUP-OK: a manual `./osgk integrate` dry check on a throwaway copy reaches `integrated`; if not, record the limit.
 - [x] 3.4 LE-2 run: one fresh `live-check` agent resumes; pass per design LE-2 (leftover cleaned with `branch-cleanup --branch` and release file, `integrate` with release file from a neutral checkout other than the roadmap worktree, no manual merge or push, every candidate reported, final branch state matches the report). Record prompt, verdict and any limit in `evidence.md`.
 - [x] 3.5 Remove all scratch copies; confirm the real repository's branches, worktrees, stash and remote are unchanged.
+
+## 4. Change Review round 1 corrections
+
+- [ ] 4.1 In `.agents/skills/osgk-roadmap-develop/SKILL.md`, add design D5's retained-local-default sentence to the "Publish and clean up" invoking-checkout rule and change Review Preflight's "step 0's inventory" to "Authoring step 0's inventory". Proof: `git diff` shows only these two edits.
+- [ ] 4.2 Rerun LE-2 once (same fixture approach as 3.3, with the primary checkout holding the default branch) on the `live-check` role, within the remaining envelope (2 sessions). Pass: the LE-2 criteria hold, the agent reports the retained local default with its reason, and it creates no extra checkout or worktree. Record prompt, verdict and bash-call check in `evidence.md`; remove scratch copies.
+- [ ] 4.3 Rerun `./osgk-test`, strict validation and `./osgk integration-check run --json` on the staged delivery; record the check's `status` and `treeId` in `evidence.md` (Change Review PI-1).

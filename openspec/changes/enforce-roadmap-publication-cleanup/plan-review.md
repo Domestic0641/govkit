@@ -106,3 +106,20 @@ automatic Change Execute once Plan Review returns stable. Execute may edit
 `.openspec-kit/standards/operations-and-handoffs.md` and this change's files,
 run the tests and run the live checks in `/tmp` scratch copies. It may not
 publish or release anything.
+
+## Round 3 (from Change Review round 1)
+
+Starts a new count (originating Change Review round). Entry: Change Review
+round 1 in this planner session, delivery `9b38943e`. See `findings.md`.
+
+### Stage 2
+
+| Item | Disposition | Correction |
+| --- | --- | --- |
+| CR F2 agent improvised a temporary worktree for a retained local default | Accepted, within protected meaning: it adds no effect and stops an unrequested one | Design D5 sentence; task 4.1; LE-2 rerun once (task 4.2) inside the remaining envelope |
+| CR F4 "step 0's inventory" ambiguous | Accepted, editorial | Design D5; task 4.1 |
+
+Coverage of the Change Update return: `bounded`. The execution authority from
+round 2 still applies. After stability, Change Execute does tasks 4.1–4.3
+together with Change Review's PI-1, and delivery returns to Change Review
+round 2.
