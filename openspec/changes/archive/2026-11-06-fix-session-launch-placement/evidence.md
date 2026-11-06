@@ -90,3 +90,14 @@ The owner withdrew the earlier waiver and lifted D5's 5-session and 1-hour limit
     both `977e1f4c…44834`.
   - **Pre-integration check:** `pass` on checked tree X `4636f1b1`, with T
     `9972d709` and a single run from T's declaration.
+- **Archive:** `openspec-native.mjs archive fix-session-launch-placement
+  --json --yes` archived the change as
+  `2026-11-06-fix-session-launch-placement` and updated the specs: 2 added,
+  1 modified, 0 removed.
+- **Synced comparison:** `--compare-synced` against the saved rehearsal
+  returned `passed`.
+- **Validation:** `openspec validate --specs --strict` passed 27 of 27.
+- **Active path:** the active change is gone. It now exists only under the
+  archive path.
+- **Workspace:** Paseo workspace `wks_f057132249c4e0b5` and its worktree are
+  retained.
