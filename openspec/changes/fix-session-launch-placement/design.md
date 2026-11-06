@@ -43,15 +43,23 @@ workspace-resolution changes.
    branch starts with `change/` and isn't `change/<target>`.
 3. Find the registered worktrees for `change/<target>` with the existing
    `inspectCheckout` and `inspectWorktrees` hooks.
-   - **Exactly one:** set `change = target`, `branch = change/<target>`, and
-     `checkpoint` = that worktree's HEAD. Then continue on the ordinary
-     lifecycle path, where `place()` re-checks everything.
+   - **Exactly one:** require its HEAD to equal the primary checkout's
+     default-branch HEAD (`placeDefault()`'s existing primary and
+     `origin/HEAD` checks). This is exactly the state straight after
+     `paseo-workspace --apply`. Then set `change = target`,
+     `branch = change/<target>`, and `checkpoint` = that HEAD, and continue on
+     the ordinary lifecycle path. Without this comparison `place()`'s
+     checkpoint check would compare the worktree with itself (RF3). A
+     different HEAD refuses with `initiate-target-checkpoint-mismatch`.
    - **None:** treat the launch as non-change. Use `placeDefault()` and
      `composeNonChangePacket` with kind `change`, and set no role labels.
    - **More than one:** `place()` refuses as it does today
      (`packet-checkpoint-or-worktree-mismatch`).
 
-These checks run before the identity guard at lines 145-147, so a
+4. A thrown or `null` checkout or worktree inspection refuses with
+   `initiate-target-lookup-failed` (RF6).
+
+All of these refuse with `manualHandoff`. These checks run before the identity guard at lines 145-147, so a
 default-branch caller no longer reaches the null-change refusal. They also
 run before admission, profile loading and any Paseo call.
 
@@ -69,30 +77,39 @@ The default-workspace route reuses `composeNonChangePacket`. Its header reads
 `<default branch>@<head>`". The receiving session's Initiate admission then
 provisions the branch and worktree.
 
-The Initiate source-session reference is already composed for both packet
-kinds (`sourceSession` is read for Initiate and for non-change entries). The
-`source-session-unavailable` fallback also stays before any placement.
+The source-session section on this route uses Initiate's wording ("The
+owner's confirmed planning meaning, the discovery behind it and any External
+Governed Work Packet are in that session"), not the non-change wording (RF4).
+`composeNonChangePacket` takes that wording when the entry is
+`osgk-change-initiate`. The `source-session-unavailable` fallback stays before
+any placement.
+
+**Approval (RF2).** Both routes are Initiate continuations. The approval is
+Initiate's existing source: approval of the confirmed planning meaning, plus
+the `always-ask` statement yes when it applies. This holds for a cross-project
+caller too. The non-change request-or-offer rule doesn't apply.
 
 Model selection uses Initiate's existing `planner` role mapping. The
 default-workspace route sets no role labels, as non-change launches do today.
 The planner label is applied later, by `mark-planner` in the change worktree.
 
-### D3. Hold-then-send for direct `paseo run`
+### D3. Direct `paseo run` holds the prompt for the owner
 
-This is documentation only. In `harness-workspaces.md`, the "Offered direct
-launch" paragraph changes as follows:
+This is documentation only. The owner chose the minimum (RF1, option b): keep
+session management in the helper and leave the `paseo send` ban unchanged. In
+`harness-workspaces.md`, the "Offered direct launch" paragraph changes as
+follows:
 
 - `paseo run` starts the session with a one-line hold message. It never
   carries the prompt.
-- The agent checks the `Cwd` with `paseo inspect <id> --json`.
-- On a match, the agent sends the prompt with `paseo send <id> --prompt-file`.
-  `paseo send` is allowed here because it targets the session the agent has
-  just started. The ban in the managed block covers sending to other sessions,
-  so this needs no wording change there.
+- The agent checks the `Cwd` with `paseo inspect <id> --json`. On a mismatch
+  it stops the session and reports the mismatch, as today.
+- On a match, the agent gives the owner the prompt to send. It never runs
+  `paseo send`.
 
-If Plan Review judges that `paseo send` conflicts with the managed block's
-"Never use `paseo send`", the alternative is: start with the hold message,
-verify the `Cwd`, and give the owner the prompt to paste.
+The managed block, its template and "Agents use the helper first…" stay as
+they are. Extending `--work` placement to the default branch was considered
+and rejected, because no observed failure needs it.
 
 ### D4. Command-level tests
 
@@ -157,8 +174,11 @@ shows the change worktree `Cwd`.
 
 - **Risk:** a stale registered worktree for `change/<name>` at an old HEAD
   sends the session to old state.
-  **Mitigation:** the launch binds the worktree's actual HEAD and reports it
-  in the packet. The receiver's `--verify-session` checks placement.
+  **Mitigation:** the helper refuses unless the worktree HEAD equals the
+  default-branch HEAD (D1).
+- **Trade-off:** once the default branch moves after provisioning, a named
+  launch refuses and the owner gets the manual handoff. This is rare, and it
+  is safe.
 - **Risk:** `process.env` mutation in tests leaks between tests.
   **Mitigation:** save and restore in `try/finally`. The file's tests already
   run sequentially.
@@ -184,6 +204,11 @@ shows the change worktree `Cwd`.
     entries are unaffected, and the Initiate default route reuses its
     safeguards.
   - "The Paseo implementation verifies placement before delivering a packet":
-    `place()` is unchanged.
+    `place()` is unchanged. On the named route its checkpoint check is backed by
+    the default-branch comparison in D1.
+  - "Non-change launches need an explicit owner request or offer yes": it
+    doesn't apply to Initiate's default-workspace route (D2).
+  - "Agents use the helper first and offer approved direct launches": the
+    `paseo send` ban is unchanged. D3 is consistent with it.
   - `change-initiation`: Initiate's provisioning and continuation rules are
     unchanged. Only the launch command gains `--target`.

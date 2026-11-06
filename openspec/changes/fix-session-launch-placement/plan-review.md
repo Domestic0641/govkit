@@ -64,3 +64,21 @@ RF6–RF7 low.
 
 **Round result:** not stable. Accepted corrections go through Change Update
 after the owner decides RF1, RF3 and RF5.
+
+### Owner decisions and correction
+
+- **RF3 and RF5:** the owner agreed ("2 and 3 agree"). RF3 adds the
+  default-branch HEAD check. RF5 records the direct-launch text claim as
+  waived.
+- **RF1:** the owner asked why the `paseo send` ban exists, and was told that
+  no record states its reason. The owner described its purpose: keep session
+  management in the helper so that it follows predictable patterns. They then
+  asked about enhancing the helper further. The agent proposed extending
+  `--work` placement and retiring direct `paseo run`. The owner approved only
+  "as long as this is the minimum sufficient solution and it's not over
+  engineered". The extension failed that test, because no observed failure
+  needs it. Applied option (b): hold, inspect, then give the owner the prompt.
+  The ban is unchanged.
+- **Change Update (bounded, this session):** RF1–RF7 applied to
+  `proposal.md`, `design.md`, `tasks.md` and `specs/governed-work/spec.md`.
+  Strict validation passed and the archive rehearsal passed.

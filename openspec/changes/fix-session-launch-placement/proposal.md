@@ -33,9 +33,11 @@ improvised workarounds have started sessions in the wrong place.
 - `session-handoff.mjs start --entry osgk-change-initiate` accepts
   `--target <name>`. With it, the helper works from any checkout of the
   project:
-  - **The change has a registered worktree:** the helper binds the change,
-    branch and checkpoint from that worktree and launches there. Every
-    existing placement check still applies.
+  - **The change has a registered worktree:** if the worktree's HEAD equals
+    the default branch's HEAD (the state straight after provisioning), the
+    helper binds the change, branch and checkpoint from that worktree and
+    launches there. Every existing placement check still applies. Otherwise
+    it refuses.
   - **No worktree exists:** the helper launches into the project's default
     workspace through the existing non-change route, with a packet naming the
     target and `osgk-change-initiate`. The receiving session provisions the
@@ -43,6 +45,8 @@ improvised workarounds have started sessions in the wrong place.
 - **Guards:**
   - `--target` must be a kebab-case name.
   - A caller on a `change/*` branch must name that same change.
+  - A failed worktree lookup refuses before any Paseo command.
+  - Both routes use Initiate's existing approval.
   - Without `--target`, every entry behaves exactly as it does now.
   - The Initiate source-session reference stays required.
 - **Documentation:**
@@ -50,8 +54,9 @@ improvised workarounds have started sessions in the wrong place.
   - `harness-workspaces.md` describes the Initiate `--target` form in the
     owner-approved and cross-project sections.
   - The direct `paseo run` fallback never passes the prompt at launch. It
-    starts the session with a hold message and sends the prompt only after
-    `paseo inspect` confirms the `Cwd`.
+    starts the session with a hold message, confirms the `Cwd` with
+    `paseo inspect`, then gives the owner the prompt to send. The `paseo
+    send` ban is unchanged.
   - The helper's usage text gains the new form.
 
 No breaking changes.
@@ -65,7 +70,7 @@ None.
 ### Modified Capabilities
 
 - `governed-work`: the helper launches a named Initiate target from any
-  checkout. The direct-launch rule gains the hold-then-send requirement.
+  checkout. A direct launch holds its prompt for the owner.
 
 ## Impact
 
@@ -74,7 +79,7 @@ None.
 - Tests: `tests/session-handoff.test.mjs`.
 - Docs: `.agents/skills/osgk-change-initiate/SKILL.md`,
   `.openspec-kit/standards/harness-workspaces.md`, `docs/testing.md` (the
-  `session-handoff` row, only if its trigger or setup changes).
+  `session-handoff` row's setup).
 - Overlap: `action-framework` item R (Proposed) will replace this helper with
   one launch interface. R must keep this behaviour.
 
@@ -94,13 +99,18 @@ None.
   has a registered `change/demo` worktree. Paseo is a stub executable through
   `PASEO_CLI`. `start --entry osgk-change-initiate --target demo` returns
   `launched`. The stub's `run` received the change workspace's
-  `--workspace`, and the packet names `change/demo@<worktree HEAD>`.
+  `--workspace`, and the packet names `change/demo@<worktree HEAD>`. If
+  the worktree HEAD is moved ahead of `main`, the helper refuses with zero
+  Paseo calls.
 - **Automated Evidence 2:** the same fixture without a `change/demo` worktree
   launches into the default workspace. The packet names target `demo` and
-  `osgk-change-initiate` at the primary checkout's branch and commit.
+  `osgk-change-initiate` at the primary checkout's branch and commit, with
+  Initiate's source-session wording.
 - **Automated Evidence 3:** from a `change/other` worktree, `--target demo`
-  is refused before any Paseo command. An invalid name (`Demo_1`) is also
-  refused before any Paseo command.
+  is refused before any Paseo command. An invalid name (`Demo_1`) and a failing
+  worktree lookup are also refused before any Paseo command. An Initiate
+  approval source (`owner-request` with the confirmed-meaning words) is
+  accepted on the default-workspace route.
 - **Automated Evidence 4:** without `--target`, an Initiate start from `main`
   still refuses with `handoff-authority-or-identity-missing`. Start from
   `change/demo` still launches into that worktree as before. The existing
@@ -126,10 +136,10 @@ None.
 - **Mechanical proof (change claim):** the cross-project route in
   `harness-workspaces.md` is the documented command form. Automated Evidence 2
   proves it.
-- **Mechanical proof (change claim):** the direct `paseo run` fallback text is
-  an agent-behaviour surface. A live check would need a failing helper, so the
-  plan uses review against the observed Pi session `01a1ae94` record instead.
-  Plan Review may ask for a live check or record an owner waiver.
+- **Direct `paseo run` fallback text (change claim): waived by the owner** in
+  Plan Review round 1 ("2 and 3 agree"). The text adds a hold and a check
+  before an existing step and removes no safeguard. Record it as waived, not
+  passed.
 - **Preserve claim:** other entries and `--target`-less Initiate behave as
   before. Automated Evidence 4 proves this.
 - **Human Acceptance 1:** the owner confirms that the next real Initiate from
@@ -161,6 +171,7 @@ None.
   - **Kept addition:** the default-workspace route when no worktree exists.
     It is the only helper route for the observed cross-project failure, and it
     reuses the existing non-change path.
-  - **Rejected:** a separate `--change` option, model pre-validation, and
-    `job/*` prefix support.
+  - **Rejected:** a separate `--change` option, model pre-validation,
+    `job/*` prefix support, extending `--work` placement, and amending the
+    `paseo send` ban. The owner asked for the minimum sufficient fix.
 - **Publication policy:** `balanced`, reused from root `AGENTS.md`.
