@@ -48,3 +48,61 @@ spec.md:1205, testing-and-evidence.md:350-372).
 All corrections preserve the confirmed outcome, scope, edited files and
 effect kinds; none adds publication or deletion authority. Expected coverage
 of the Change Update return: `bounded`.
+
+## Round 2 (Change Update return)
+
+### Preflight
+
+- **Entry:** `automatic`, Change Update return at `98fecd8c` (predecessor
+  `c950d604`, preserved). Placement re-verified: same branch and base, clean.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed.
+- **Archive rehearsal:** `passed` against `main`, no paths. (An uncommitted
+  intermediate MODIFIED draft returned `specs-invalid` for over-length
+  descriptions; it was replaced before checkpoint, see F7.)
+- **Coverage / rigor:** `bounded` / Focused. Context-integrated Stage 1 in
+  this session; round 2 of the current count.
+
+### Stage 1
+
+Re-read proposal, design, delta and tasks against each Round 1 disposition:
+
+- F1: D2 "Clean up released leftovers", spec "Released leftovers are cleaned
+  by exact branch", tasks 1.3 and 3.4.
+- F2: D2 invoking-checkout rule, primary-checkout fallback scenario, D3
+  `localDefault`.
+- F3: step `0.`, steps 1–8 unchanged, External Advisory note (task 1.1).
+- F4: review-only standalone release route (D1, task 1.2, scenario).
+- F5: D2 Publish step 1 (Ops steps 1–2) and step 2 scope check; no code.
+- F6: D2 release-file rule (creator vs owner release).
+- F7: ADDED requirements naming the accepted ones they refine.
+- F8: fixture approach, SETUP-OK, batch envelope, baseline and run-count
+  records in the Evidence and Acceptance Plan.
+
+No new defect found. Effect envelope kinds are unchanged from the confirmed
+plan (local edits, local tests, `/tmp` scratch copies with paid `live-check`
+sessions, one run per check, one rerun). The session and time bounds are
+newly stated, not widened.
+
+### Stage 2
+
+No item requires correction. **Plan stable at `98fecd8c`.**
+
+### Acceptance preview
+
+- AE-1 existing branch-cleanup and default-branch-integration tests pass
+  unchanged; AE-2 `./osgk-test`; AE-3 strict validation and links.
+- LE-1 approval request lists both leftovers and asks for release.
+- LE-2 leftover cleaned, `integrate` called with a release file from a
+  neutral checkout, no manual merge or push, every candidate reported, branch
+  state matches the report (or the recorded fixture limit).
+- No Human Acceptance label is inferred. Owner acceptance happens at Change
+  Review.
+
+### Execution authority
+
+The owner's 2026-11-06 plan confirmation ("Approve") also approved an
+automatic Change Execute once Plan Review returns stable. Execute may edit
+`.agents/skills/osgk-roadmap-develop/SKILL.md`,
+`.openspec-kit/standards/operations-and-handoffs.md` and this change's files,
+run the tests and run the live checks in `/tmp` scratch copies. It may not
+publish or release anything.
