@@ -102,3 +102,12 @@ The staged tree has since changed only by the rewritten `branch-cleanup` documen
 - Command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change add-caller-branch-prefixes --target-ref 7ec17ca1 --run-integration-check --json`. Result: `passed`; whitespace checks clean, no findings.
 - specCombination: passed for `openspec/specs/default-branch-integration/spec.md` (`bdb2bba60e44d78d49c661c6c6a05f113a36f59f1b9339a5a5ef3a26e6e176ec`) and `openspec/specs/governed-work/spec.md` (`dedae244944c165ac185580f76ea2086679bc65c0a3cb72bf58d4a38876352c2`).
 - integrationCheck: `pass`, checked treeId `97571ef1297b55562f6d786828ab0ecaa14393bf`, T commit `7ec17ca1`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `node scripts/pre-integration-check.mjs` mode=full, 532 tests, 530 pass, 0 fail, 2 skipped.
+
+## Completion: archive and validation (steps 6-9)
+
+- Command: `node .openspec-kit/bin/openspec-native.mjs archive add-caller-branch-prefixes --json --yes`. Result: archived as `openspec/changes/archive/2026-11-06-add-caller-branch-prefixes`; specs updated: added 2, modified 1, removed 0, renamed 0; no warnings.
+- `--compare-synced` against the saved passing rehearsal: `passed`, no divergent paths.
+- Accepted specs changed: `openspec/specs/default-branch-integration/spec.md` and `openspec/specs/governed-work/spec.md`. The active change no longer exists; it is present only at the archive path.
+- Links: the change held no repository-relative Markdown links that the move affected, and no outside file linked to the active path. No rewrites were needed.
+- Roadmap: standalone change, no roadmap write and no material strategic follow-up. No Roadmap Develop handoff.
+- Paseo workspace: retained by default (not archived here).
