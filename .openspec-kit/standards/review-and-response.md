@@ -324,7 +324,7 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
   [--tier first-line|extraordinary] [--escalation-approval <words>]
 ```
 
-Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying.
+Once `start` has returned, never run it again for the same work, except once after `handoff-authority-or-identity-missing` or `model-choice-required`: those refusals launch nothing, so supply the missing arguments from the same approval and run it once more. If its output cannot be read, inspect it or ask the owner instead of retrying.
 
 `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 

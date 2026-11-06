@@ -450,7 +450,7 @@ fresh Execute session resumes delivery.
 
    `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 
-   Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying.
+   Once `start` has returned, never run it again for the same work, except once after `handoff-authority-or-identity-missing` or `model-choice-required`: those refusals launch nothing, so supply the missing arguments from the same approval and run it once more. If its output cannot be read, inspect it or ask the owner instead of retrying.
 
    Supply only what the receiving workflow needs: the owner's actual words,
    the handoff point and, where the receiver accepts them, specific
