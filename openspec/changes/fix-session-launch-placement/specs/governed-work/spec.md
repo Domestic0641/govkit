@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Change Initiate launches name their target from any checkout
-With owner approval, `start --entry osgk-change-initiate --target <name>` SHALL launch the Initiate continuation from any checkout of the project, With one registered `change/<name>` worktree at the default-branch HEAD, the helper SHALL bind the change, branch and checkpoint from it and launch there under the existing placement checks. With none, it SHALL launch into the default workspace under the non-change safeguards. Approval is Initiate's existing approval on both routes.
+With owner approval, `start --entry osgk-change-initiate --target <name>` SHALL launch the Initiate continuation from any checkout of the project. With one registered `change/<name>` worktree at the default-branch HEAD, the helper SHALL bind the change, branch and checkpoint from it and launch there under the existing placement checks. With none, it SHALL launch into the default workspace under the non-change safeguards. Approval is Initiate's existing approval on both routes.
 
 #### Scenario: Default-branch caller with a registered worktree
 - **WHEN** an agent in the primary checkout on the default branch runs `start --entry osgk-change-initiate --target <name>` with recorded approval and `change/<name>` has one registered worktree whose workspace is titled `change/<name>` with `worktree` isolation

@@ -82,3 +82,24 @@ after the owner decides RF1, RF3 and RF5.
 - **Change Update (bounded, this session):** RF1–RF7 applied to
   `proposal.md`, `design.md`, `tasks.md` and `specs/governed-work/spec.md`.
   Strict validation passed and the archive rehearsal passed.
+
+## Round 2
+
+- **Entry:** automatic return from bounded Change Update at `71ed0f96`.
+  Coverage `bounded`, rigor Focused, Stage 1 in this session.
+- **Readiness:** passed. Strict validation passed. Archive rehearsal `passed`.
+- **Stage 1:** checked each of RF1–RF7 against the corrected proposal, design
+  D1–D3, the tasks and the spec delta.
+  - **RF1:** D3 and the MODIFIED requirement now forbid the agent's
+    `paseo send`.
+  - **RF2:** approval is stated in D2, in the requirement, and in a scenario.
+  - **RF3:** the default-branch HEAD check is in D1, the requirement and a
+    scenario.
+  - **RF4:** the Initiate wording is in D2 and Automated Evidence 2.
+  - **RF5:** the waiver is recorded as waived.
+  - **RF6:** the lookup refusal is in D1, a scenario and task 1.1.
+  - **RF7:** task 2.3 is unconditional.
+
+  One wording defect: a comma splice in the ADDED requirement. It was
+  corrected without changing meaning.
+- **Stage 2:** no open findings. **The plan is stable.**
