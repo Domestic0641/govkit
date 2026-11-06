@@ -111,3 +111,9 @@ The staged tree has since changed only by the rewritten `branch-cleanup` documen
 - Links: the change held no repository-relative Markdown links that the move affected, and no outside file linked to the active path. No rewrites were needed.
 - Roadmap: standalone change, no roadmap write and no material strategic follow-up. No Roadmap Develop handoff.
 - Paseo workspace: retained by default (not archived here).
+
+## Completion: pre-integration check on integrated tree (step 11)
+
+- T `7ec17ca1` is an ancestor of C `6649ec2e`, so the integrated tree I equals C's tree. Step 5's checked tree X was `97571ef1297b55562f6d786828ab0ecaa14393bf`.
+- `./osgk integration-check run --ref <throwaway two-parent commit of T and C>` on I `804293efb9167a935aa7369b3d250fdabdd18cb9`: status `pass`. T and C declare the same check.
+- Later evidence appends (this section) change only this record.
