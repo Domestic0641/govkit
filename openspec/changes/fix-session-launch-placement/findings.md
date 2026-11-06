@@ -13,3 +13,26 @@
   agent-behaviour surface, and a waived live check (3.2) with one
   non-conforming observation.
 - **Stage 1:** isolated and read-only, through the helper.
+- **Stage 1 result:** isolated reviewer session `c55a4996`
+  (`claude-bridge/claude-opus-5-5`, low), `review-collected`, validation clean,
+  cleanup done. It reviewed `2104147e`, which is `c4d0f9d6` plus this
+  preflight record only, so its note about the unconfirmed tip is resolved.
+
+### Stage 2
+
+- **Finding 1 (waiver went beyond the owner's condition): accepted.** The
+  owner's waiver applied only "if it fails the same way". The blocker did not
+  recur, so the waiver doesn't apply. Task 3.2 is unresolved and needs an owner
+  decision.
+- **Finding 2 (Run 2 stopped): accepted as a fixture issue, not a skill
+  defect.** The Run 2 log (lines 108–139) shows the agent correctly asking
+  the owner to confirm the standalone route and the planning meaning. Initiate
+  requires that confirmation to come from the owner. A pre-agreement written
+  into the prompt doesn't satisfy it. The check needs a scripted owner reply
+  ("yes") in the same session, which is what Run 1 effectively had.
+- **Finding 3 (no multi-worktree test): accepted.** Implementation
+  correction: add one injected test expecting the existing `place()` refusal.
+- **Finding 4 (AE6 record): accepted.** Implementation correction: name the
+  pre-integration run (539 pass, 0 fail) as the AE6 proof.
+- **Route:** Findings 3 and 4 go to a new executor. Task 3.2 waits for the
+  owner.
