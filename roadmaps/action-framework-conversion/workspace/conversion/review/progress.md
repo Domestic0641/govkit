@@ -15,6 +15,14 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 5b for-owner | distiller | not started | |
 | owner review | owner | not started | |
 
+## Pass 1-2a log
+
+Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review:` counts every row marked for the distiller. Checker problems are on this file's rows.
+
+| # | File | Rows | Split rows | Appended | `review:` | Checker problems on these rows |
+|---|---|---|---|---|---|---|
+| 1 | `.agents/skills/osgk-plan-review/SKILL.md` | 188 | 105 | 0 | 19 | 0 (ledger: 0 problems, all "no destination" on later files; 0 warnings) |
+
 ## Handoff notes
 
 (what the next sitting must know that the files above do not say; keep short, newest last)
