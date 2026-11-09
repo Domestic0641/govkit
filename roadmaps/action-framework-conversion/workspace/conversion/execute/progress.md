@@ -7,7 +7,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 0 sources and skeleton | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | `sources.txt`: 5 whole files (brief §5's execute row) and 2 `agent-action-runtime` requirement headings named by the drift register (design D3); skeleton 435 rows (execute skill 103, change-execution spec 87, `testing-and-evidence.md` 200, `recovery.md` 29, `coding.md` 14, `agent-action-runtime` 2); 30 heading rows carry `carry:` pointers. Skeleton generated against the worktree tip `03486874`; its kit sources are identical to `d4fadebb` (`git diff --quiet d4fadebb HEAD -- .agents .openspec-kit openspec/specs`, exit 0). Drift since `64424a6f` in the five files: none |
 | 1 inventory | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | skeleton: 435 rows (140 headings/items, 295 prefilled paragraphs); 223 split rows, 0 appended; per-file log below |
 | 2a classify (plain) | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | 658 rows, 0 problems, 0 warnings; 77 `review:`; one commit per file (`b60a9adf`, `0037d9fc`, `61c69aa1`, `be68b0e0`, `7ea53a20`, `a784818f`) |
-| 2b classify (rest) | distiller | not started | |
+| 2b classify (rest) | distiller | done (distiller, Claude Fable 5.1 high, S2, 2026-11-09) | 77 `review:` rows resolved (0 remain), each Note suffixed `2b:`; the five `step:*` rows labelled with existing steps (`are-the-tasks-done`, `next-tasks`), no new step; `catalogue-additions.md`: `rule:evidence.live-behaviour-check` (new, 12 rows) and `command:integration-check` (redeclared, 3 rows added). `for-owner.md`: 0 conflicts, Q1, assumptions A1–A3, tooling T1. Sample below (22 read, 0 corrections). Checker 0 problems, 0 warnings (strict 0) |
 | 3 distill | distiller | not started | |
 | 4a catalogue drafts | converter | not started | |
 | 4b action drafts | distiller | not started | |
@@ -27,6 +27,16 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 | 4 | `.openspec-kit/standards/recovery.md` | 33 | 4 | 0 | 0 | 0 (ledger: 16 problems, 0 warnings); every row carries the frame ledger's reading |
 | 5 | `.openspec-kit/standards/coding.md` | 14 | 0 | 0 | 0 | 0 (ledger: 2 problems, 0 warnings); every row carries the frame ledger's reading |
 | 6 | `openspec/specs/agent-action-runtime/spec.md` (2 headings) | 2 | 0 | 0 | 1 | 0 (ledger: 0 problems, 0 warnings); both carry the review ledger's reading |
+
+## Pass 2b sample (distiller, Claude Fable 5.1 high, 2026-11-09)
+
+Seeded random sample of the converter's unmarked rows: eligible rows are every row except the 77 `review:` rows, `out-of-scope:split` parents, section-heading rows (`§ …`) and frontmatter rows (445 of 658); seed `20261110` with a mulberry32 generator and a Fisher–Yates shuffle over the eligible ids in ledger order, first `round(445/20) = 22`. Each was read against the kit source at `d4fadebb`.
+
+| Rows | Result |
+|---|---|
+| R6d, R40b, R72a, R103b, R112, R115c, R118b, R132, R141b, R174a, R226, R250b, R268a, R320, R326, R353, R381a, R383, R390, R415, R423, R434 | 22 read, **0 destination corrections**. Light notes, no change: R381a (`information:idea`, carried from change R267a: the kit's Evidence and Acceptance Plan dissolves under M4 into the intent's done items and each task's proof; the carried reading names the intent, which is where the human part went); R132 (`tool:one-commit`: the delivery commit precedes the tasks done route; the transfer checkpoint itself is `worktree`'s, already carried by R466b-type rows in the frame). |
+
+Judgment calls the converter named in the S1 → S2 note, checked separately and confirmed: the experiment run, the runtime facts and the per-claim report placed on `evidence.experiments`, `evidence.validate-relative-to-claim` and `records.privacy` (R339–R362: the judgment is the rule's, the running is the worker's; the change ledger's 24 held copies are labelled in pass 4b); R268b and R269a on `evidence.least-elaborate-method` and `verification.observable-completion`; R435b's "Change Execute escalates" read as `plan-executable/blocked` with the frame's `review.plan.dispose` now `review.dispose`; R110c on `plan-executable` (the observe step classifies a discovery before any route); the 21 `plan-executable/blocked` rows (every "Plan Review Stage 2 → Change Update → Plan Review" sentence is the blocked route to `review.dispose`).
 
 ## Handoff notes
 
