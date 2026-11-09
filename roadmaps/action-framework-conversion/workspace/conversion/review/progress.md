@@ -7,7 +7,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 0 sources and skeleton | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | `sources.txt`: 6 whole files (brief §5's review row) and 2 `agent-action-runtime` requirement headings named by the drift register (design D3); skeleton 774 rows (plan-review skill 83, change-review skill 96, plan-review spec 112, change-review spec 105, governed-review spec 155, `review-and-response.md` 221, `agent-action-runtime` 2); 165 rows carry `carry:` pointers. Skeleton generated against the worktree tip `59875002`; its kit sources are identical to `9fd9aedd` (`git diff --quiet 9fd9aedd HEAD -- .agents .openspec-kit openspec/specs`, exit 0). Drift since `64424a6f`: one hunk, `review-and-response.md` line 327 |
 | 1 inventory | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | 774 skeleton rows; 505 split rows added, 0 appended; 1,279 rows. Log below |
 | 2a classify (plain) | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | every row has a destination; checker 0 problems, 1 warning (R211); 91 `review:` rows. Handoff note below |
-| 2b classify (rest) | distiller | not started | |
+| 2b classify (rest) | distiller | done (distiller, Claude Fable 5.1 high, S2, 2026-11-09) | 91 `review:` rows resolved (0 remain) and 10 rows re-pointed (the sample's R273; the converter's placement questions R58b, R201, R71, R234a, R355b, R742b, R312, R83a, R214b, R179a), each Note prefixed `2b:`. `catalogue-additions.md`: `command:execution-stop` (route command, item 30), `command:integration-check` (redeclared for KM-11), `information:change-ledger` and `information:idea-ledger` (the `review disposition` entry and the review entry's `of` property). `for-owner.md`: 0 conflicts, Q1–Q3, assumptions A1–A3, tooling T1–T2. Sample below. Checker 0 problems, 0 warnings |
 | 3 distill | distiller | not started | |
 | 4a catalogue drafts | converter | not started | |
 | 4b action drafts | distiller | not started | |
@@ -28,6 +28,16 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 | 5 | `openspec/specs/governed-review/spec.md` | 224 | 69 | 0 | 4 | 0 (ledger: 199 problems, 1 warnings) |
 | 6 | `.openspec-kit/standards/review-and-response.md` | 333 | 112 | 0 | 10 | 0 (ledger: 2 problems, 1 warnings) |
 | 7 | `openspec/specs/agent-action-runtime/spec.md` | 2 | 0 | 0 | 1 | 0 (ledger: 0 problems, 1 warnings) |
+
+## Pass 2b sample (distiller, Claude Fable 5.1 high, 2026-11-09)
+
+Seeded random sample of the converter's unmarked rows: eligible rows are every row except `review:` rows, `out-of-scope:split` parents, section-heading rows (`§ …`) and frontmatter rows (934 of 1,279); seed `20261109` with a mulberry32 generator and a Fisher–Yates shuffle over the eligible ids in ledger order, first `round(934/20) = 47`. Each was read against the kit source at `9fd9aedd`.
+
+| Rows | Result |
+|---|---|
+| R9a, R29a, R51a, R57, R66a, R72d, R83a, R83c, R137, R146n, R149b, R175a, R175b, R179c, R186c, R209a, R219, R254, R257a, R273, R333, R339b, R346b, R373, R374, R381, R382, R419b, R440a, R443a, R451, R468, R486, R487, R490a, R495a, R515c, R554a, R566, R587b, R634b, R651a, R712, R744a, R747d, R761a, R773 | 47 read, **1 destination correction**: R273 (`superseded:M10` → `command:admission`; verifying the destination session's placement before mutation is admission mechanics, not the branch-and-worktree timing M10 decides; its change-review twin R377, a `review:` row, resolved the same way). Light notes, no change: R57 (the review's check of a missing behaviour claim sits on the rule `evidence.least-elaborate-method`, which `done-items-reached` cites, as the converter placed all four such rows); R339b (`tool:role-separation` for "grants no mutation authority", where `owner.authority` "A request to review" also states it; kept as the frame read R135b). R83a, a `route:*` placeholder in the sample, is resolved to `action:review.planning/notes`. |
+
+Judgment calls the converter named, checked separately: R644–R646 and R58b, R201 placed once on `rule:planning.outcome-fidelity` ("What a review checks"; R58b and R201 re-pointed from `planning.change-boundaries`, whose "A finding creates no scope" keeps R271 and R516); the acceptance preview placed once on `execute-now-or-hold` (R71, R234a, R355b, R742b re-pointed from `done-items-reached`, which keeps the assessment of the planned proof: a review step cannot address the owner, the execution stop can); R495b (`superseded:M14`) and R727 (`rule:review.correction-routing`) confirmed: the meaning briefing is the proposing action's ("The proposing action asks"), never Stage 2's or Update's.
 
 ## Handoff notes
 
