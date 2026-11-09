@@ -12,16 +12,17 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | start --entry <osgk-skill> --approval "<owner words>" [--note <text>] [--model <m> --thinking <t>] [--feedback-file <f>]'
   + ' | start --entry osgk-change-initiate --target <name> --approval "<owner words>" (from any checkout; launches in the change worktree, or the default workspace when none exists)'
   + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> --approval "<owner words>"'
-  + ' | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent]'
+  + ' | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent] [--work-id <id>]'
   + ' | close-source --agent <id>'
-  + ' | mark-planner'
+  + ' | mark-planner [--work-id <id>]'
+  + ' | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity\'s planner)'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>; --help prints this text'
   + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.';
 const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--owner-request': 'ownerRequest', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval': 'approval', '--note': 'note', '--role': 'role',
   '--workspace': 'workspace', '--task-source': 'taskSource', '--task-file': 'taskFile', '--tier': 'tier', '--agent': 'agent',
-  '--escalation-approval': 'escalationApproval', '--fresh-planner': 'freshPlanner', '--target': 'target' };
+  '--escalation-approval': 'escalationApproval', '--fresh-planner': 'freshPlanner', '--target': 'target', '--work-id': 'workId' };
 const RETIRED = new Set(['--approval-source', '--owner-words', '--handoff']);
 const REVIEW_VALUES = new Set(['--coverage', '--round', '--owner-decision', '--owner-request']);
 
@@ -87,7 +88,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
   if (args.some((arg, i) => (arg === '--help' || arg === '-h') && !(i > 0 && (Object.hasOwn(FLAGS, args[i - 1]) || RETIRED.has(args[i - 1]))))) return { status: 'help', usage: USAGE };
   const [operation, ...rest] = args;
   let packet = '';
-  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
+  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner', 'return'].includes(operation) ? 'paseo' : 'manual');
   let implementation = 'manual';
   try {
     const work = rest.includes('--work');
@@ -105,6 +106,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     if (operation === 'start' && ['paseo', 'paseo-review'].includes(implementation)) {
       const add = (field, code, fix) => problems.push({ field, code, fix });
       if (flags.role !== undefined && (!work || flags.entry || flags.reviewKind)) add('--role', 'option-outside-work', '--role applies only to start --work without --entry; remove it.');
+      if (flags.workId !== undefined && (!work || flags.entry || flags.reviewKind)) add('--work-id', 'option-outside-work', '--work-id applies only to start --work without --entry; remove it.');
       for (const [flag, field] of [['--workspace', 'workspace'], ['--task-source', 'taskSource']]) {
         if (!work && flags[field] !== undefined) add(flag, 'option-outside-work', `${flag} applies only to start --work; remove it.`);
       }
@@ -124,7 +126,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
         if (work && flags.taskFile && task === null) add('--task-file', 'task-file-unreadable', 'Give --task-file the path of a readable file.');
         const setting = flags.approval ? undefined : (await loadProfiles({ root: derived.repository ?? cwd, change: derived.change, env: process.env })).launchApproval;
         problems.push(...startProblems({ work, entry: flags.entry, target: flags.target, freshPlanner: flags.freshPlanner, approval: flags.approval ? { ownerWords: flags.approval } : undefined,
-          model: flags.model, thinking: flags.thinking, role: flags.role, task: task ?? '', change: derived.change, branch: derived.branch,
+          model: flags.model, thinking: flags.thinking, role: flags.role, workId: flags.workId, task: task ?? '', change: derived.change, branch: derived.branch,
           checkpoint: derived.checkpoint, setting, identityExempt: Boolean(flags.workspace || (flags.entry === 'osgk-change-initiate' && flags.target !== undefined)) }));
       }
     }
@@ -134,13 +136,24 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     }
     // Paseo packets are composed from fields; only manual takes a free packet.
     if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
-    if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
+    if (flags.packetFile) {
+      try { packet = await readFile(flags.packetFile, 'utf8'); }
+      catch (error) {
+        if (operation !== 'return') throw error;
+        return await refuse([{ field: '--packet-file', code: 'return-packet-unreadable', fix: 'Pass --packet-file with the path of a readable, non-empty result file.' }]);
+      }
+    }
+    // `return` composes its own packet around the file text; the helper never sends free text as-is.
+    const returnText = operation === 'return' && implementation === 'paseo' ? packet : undefined;
+    if (returnText !== undefined) packet = '';
     const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
-    const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
-    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target', 'role', 'workspace', 'taskSource']
+    const workForm = ['mark-planner', 'return'].includes(operation) && flags.workId !== undefined;
+    const derived = implementation === 'manual' ? {} : workForm ? { ...(() => { try { return deriveTarget(cwd); } catch { return {}; } })() } : deriveTarget(cwd);
+    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target', 'role', 'workspace', 'taskSource', 'workId']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
+    if (returnText !== undefined) fields.packetText = returnText;
     if (flags.approval) fields.approval = { ownerWords: flags.approval, ...(flags.note ? { note: flags.note } : {}) };
     if (implementation === 'paseo-review' && !fields.choice && !request.choice) fields.choice = 'local';
     const result = await sessionHandoff(operation, { ...request, ...derived, ...fields, implementation, packet });

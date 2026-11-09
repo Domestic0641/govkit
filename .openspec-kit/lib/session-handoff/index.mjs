@@ -1,4 +1,4 @@
-const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach', 'close-source', 'mark-planner']);
+const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach', 'close-source', 'mark-planner', 'return']);
 
 /** Every unsuccessful operation preserves the caller's complete fallback packet. */
 export function handoffResult(implementation, status, reason, packet, details = {}) {
@@ -21,7 +21,7 @@ export async function sessionHandoff(operation, options = {}) {
     return handoffResult(implementation, 'refused', 'unknown-operation', packet);
   }
   if (operation === 'profile') return (await import('./profiles.mjs')).inspectProfiles(options);
-  if (implementation === 'manual' && ['close-source', 'mark-planner'].includes(operation)) {
+  if (implementation === 'manual' && ['close-source', 'mark-planner', 'return'].includes(operation)) {
     return handoffResult(implementation, 'fallback', 'manual-unsupported', packet);
   }
   if (implementation === 'manual') {
@@ -29,6 +29,9 @@ export async function sessionHandoff(operation, options = {}) {
   }
   if (implementation === 'paseo' && operation === 'close-source') {
     return (await import('./paseo.mjs')).closeSource(options);
+  }
+  if (implementation === 'paseo' && operation === 'return') {
+    return (await import('./paseo.mjs')).returnToWorkPlanner(options);
   }
   if (implementation === 'paseo' && operation === 'mark-planner') {
     return (await import('./paseo.mjs')).markPlanner(options);

@@ -22,6 +22,9 @@ const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'pla
 /** `"<words>"` plus the optional note, the one approval form every packet header uses. */
 const approvalText = approval => `${JSON.stringify(approval?.ownerWords)}${approval?.note ? ` (${approval.note})` : ''}`;
 const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
+const WORK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+/** Labels of a project-chosen work identity; never `osgk-change`, so change routes cannot see these sessions. */
+export const workLabels = (id, role) => [`osgk-work=${id}`, `osgk-role=${role}`];
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
 export function readSourceSession(env = process.env) {
@@ -76,21 +79,44 @@ const SET_HEAD_FIX = 'git remote set-head origin --auto';
 const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
 const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
 
-/** Label-filtered listing: the IDs of agents carrying this change's role label. Membership is proven only here, since inspect shows no labels. */
-async function labelledIds(run, change, role) {
-  const listed = JSON.parse(await run(['ls', '--all', '--json', ...roleLabels(change, role).flatMap(pair => ['--label', pair])]));
+/** Label-filtered listing: the IDs of agents carrying every label in the list. Membership is proven only here, since inspect shows no labels. */
+async function listLabelled(run, labels) {
+  const listed = JSON.parse(await run(['ls', '--all', '--json', ...labels.flatMap(pair => ['--label', pair])]));
   if (!Array.isArray(listed)) throw new Error('invalid-session-inventory');
   return listed.map(entry => entry?.id).filter(id => typeof id === 'string' && id);
 }
+const labelledIds = (run, change, role) => listLabelled(run, roleLabels(change, role));
 
-/** Every non-archived agent with this change's role label, as inspected. Callers classify its cwd. */
-export async function findRoleAgents(run, change, role) {
+/** Every non-archived agent carrying all these labels, as inspected. Callers classify its cwd. */
+export async function findLabelledAgents(run, labels) {
   const found = [];
-  for (const id of await labelledIds(run, change, role)) {
+  for (const id of await listLabelled(run, labels)) {
     const observed = JSON.parse(await run(['inspect', id, '--json']));
     if (observed?.Id === id && observed.Archived === false) found.push({ id, cwd: observed.Cwd, provider: observed.Provider, status: observed.Status });
   }
   return found;
+}
+
+/** Every non-archived agent with this change's role label, as inspected. */
+export const findRoleAgents = (run, change, role) => findLabelledAgents(run, roleLabels(change, role));
+
+/** Send the packet to the one idle `pi` planner carrying these labels in this worktree; otherwise `{ fallback: <reason> }`. Sends once, never retries. */
+export async function deliverToPlanner({ run, labels, cwd, approval, launchApproval, packet }) {
+  let planners;
+  try { planners = await findLabelledAgents(run, labels); }
+  catch { return { fallback: 'planner-lookup-failed' }; }
+  if (planners.length === 0) return { fallback: 'planner-not-found' };
+  if (planners.length > 1) return { fallback: 'planner-ambiguous' };
+  const [planner] = planners;
+  if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
+  if (!await sameDirectory(planner.cwd, cwd)) return { fallback: 'planner-wrong-worktree' };
+  if (planner.status !== 'idle') return { fallback: 'planner-busy' };
+  if ((await launchApproval()) === 'always-ask' && !approval?.ownerWords) {
+    return { status: 'refused', reason: 'launch-confirmation-required', plannerId: planner.id };
+  }
+  try { await sendPacket(run, planner.id, packet); }
+  catch { return { status: 'ambiguous', reason: 'return-send-failed-no-retry', sessionId: planner.id }; }
+  return { status: 'returned', reason: 'packet-delivered-to-planner', sessionId: planner.id };
 }
 
 /** A closable agent is a live labelled executor or planner of this change running in this change's worktree; returns its role. Any doubt is null. */
@@ -127,9 +153,11 @@ async function sendPacket(run, id, packet) {
 const OPTION_FIXES = { work: 'Use --work with --task-file and without --entry.' };
 
 /** Every form-level problem of a start call, as { field, code, fix }, in the order a caller should fix them. Pure: no Paseo or Git effect. */
-export function startProblems({ work, entry, target, freshPlanner, approval, model, thinking, role, roleUnknown, workspace, task, change, branch, checkpoint, setting, identityExempt }) {
+export function startProblems({ work, entry, target, freshPlanner, approval, model, thinking, role, roleUnknown, workId, workspace, task, change, branch, checkpoint, setting, identityExempt }) {
   const list = []; const add = (field, code, fix) => list.push({ field, code, fix });
   const nonChange = Object.hasOwn(NON_CHANGE_ENTRIES, entry);
+  if (workId !== undefined && !work) add('--work-id', 'option-outside-work', '--work-id applies only to start --work; remove it.');
+  else if (workId !== undefined && !WORK_ID.test(workId)) add('--work-id', 'work-id-invalid', 'Use 1-64 characters: letters, digits, dot, underscore or hyphen, starting with a letter or digit.');
   if (work && (entry || typeof task !== 'string' || !task.trim())) add(entry ? '--entry' : '--task-file', 'work-task-required-without-entry', OPTION_FIXES.work);
   if (!work && !nonChange && !ENTRIES.has(entry)) add('--entry', 'lifecycle-entry-unknown', 'Use --entry with one lifecycle or non-change entry, or --work.');
   if (nonChange && !TARGET_NAME.test(target ?? '')) add('--target', 'non-change-target-required', 'Pass --target <name> as a lowercase hyphenated name.');
@@ -162,7 +190,7 @@ export async function startLifecycle(options) {
   let admission = null; let closeAgents = []; let plannerFallback = null;
   const sourceSession = work || nonChange || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
   let placed = null;
-  const compose = extra => (work ? composeWorkPacket : nonChange ? composeNonChangePacket : composeLifecyclePacket)(
+  const compose = extra => options.rawPacket ?? (work ? composeWorkPacket : nonChange ? composeNonChangePacket : composeLifecyclePacket)(
     { ...options, change, branch, checkpoint, workspaceTarget: placed?.target, ...(nonChange ? { kind: nonChange, branch: placed?.branch, checkpoint: placed?.checkpoint, workspaceId: placed?.workspace?.workspaceId } : {}),
       provider, model, thinking, sourceSession, selection, closeAgents, ...extra });
   let packet = compose({});
@@ -286,22 +314,13 @@ export async function startLifecycle(options) {
   };
   /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
   const returnToPlanner = async () => {
-    let planners;
-    try { planners = await findRoleAgents(run, change, 'planner'); }
-    catch { return { fallback: 'planner-lookup-failed' }; }
-    if (planners.length === 0) return { fallback: 'planner-not-found' };
-    if (planners.length > 1) return { fallback: 'planner-ambiguous' };
-    const [planner] = planners;
-    if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
-    if (!await sameDirectory(planner.cwd, placed.cwd)) return { fallback: 'planner-wrong-worktree' };
-    if (planner.status !== 'idle') return { fallback: 'planner-busy' };
-    packet = compose({ returning: true });
-    if ((await profilesOf()).launchApproval === 'always-ask' && !approval.ownerWords) {
-      return { finished: result('refused', 'launch-confirmation-required', { plannerId: planner.id }) };
-    }
-    try { await sendPacket(run, planner.id, packet); }
-    catch { return { finished: result('ambiguous', 'return-send-failed-no-retry', { sessionId: planner.id }) }; }
-    return { finished: result('returned', 'packet-delivered-to-planner', { sessionId: planner.id }) };
+    const returnPacket = compose({ returning: true });
+    const outcome = await deliverToPlanner({ run, labels: roleLabels(change, 'planner'), cwd: placed.cwd, approval,
+      launchApproval: async () => (await profilesOf()).launchApproval, packet: returnPacket });
+    if (outcome.fallback) return outcome;
+    packet = returnPacket;
+    const { status, reason, ...details } = outcome;
+    return { finished: result(status, reason, details) };
   };
   let id;
   try {
@@ -353,7 +372,7 @@ export async function startLifecycle(options) {
     }
     packet = compose({});
     const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
-      cwd: workspace.cwd, kind: work ? 'Work' : kindForEntry(entry), change, paseoLabels: !nonChange && ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
+      cwd: workspace.cwd, kind: work ? 'Work' : kindForEntry(entry), change, paseoLabels: work && options.workId ? workLabels(options.workId, options.role ?? 'worker') : !nonChange && ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
     attempts = launched.attempts; id = launched.sessionId;
     if (launched.status !== 'launched') return result(launched.status, launched.reason, { sessionId: id, observed: launched.observed, marker: launched.marker, validIds: launched.validIds,
       thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions, requested: { provider, model, thinking } });
@@ -386,7 +405,7 @@ function operation(options, name) {
   const guard = () => {
     if (platform !== 'linux') return result('fallback', 'linux-local-only');
     if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
-    if (!change || !repository) return result('refused', `${name}-identity-missing`);
+    if (!repository || !(options.workId ? WORK_ID.test(options.workId) : change)) return result('refused', `${name}-identity-missing`);
     return null;
   };
   return { result, run, launcher, guard, env };
@@ -428,7 +447,7 @@ export async function closeSource(options) {
 
 /** Label the calling agent as this change's planner, when it runs in this change's worktree. Idempotent. */
 export async function markPlanner(options) {
-  const { change, repository } = options;
+  const { change, repository, workId } = options;
   const { result: base, run, launcher, guard, env } = operation(options, 'mark-planner');
   const agent = env.PASEO_AGENT_ID ?? null;
   const result = (status, reason, details = {}) => base(status, reason, { agent, ...details });
@@ -441,9 +460,50 @@ export async function markPlanner(options) {
   catch { return result('refused', 'mark-planner-unknown'); }
   if (observed?.Id !== agent || observed.Archived !== false) return result('refused', 'mark-planner-unknown');
   if (typeof observed.Cwd !== 'string' || !await sameDirectory(observed.Cwd, repository)) return result('refused', 'mark-planner-wrong-worktree');
+  // One osgk-role label cannot hold two roles, and work and change sessions stay disjoint.
+  if (workId && change && await closableRole(observed, change, repository, run)) return result('refused', 'mark-planner-role-conflict');
+  const labels = workId ? workLabels(workId, 'planner') : roleLabels(change, 'planner');
   try {
-    await run(['agent', 'update', agent, '--json', ...roleLabels(change, 'planner').flatMap(pair => ['--label', pair])]);
-    if (!(await labelledIds(run, change, 'planner')).includes(agent)) return result('ambiguous', 'mark-planner-not-confirmed');
+    await run(['agent', 'update', agent, '--json', ...labels.flatMap(pair => ['--label', pair])]);
+    if (!(await listLabelled(run, labels)).includes(agent)) return result('ambiguous', 'mark-planner-not-confirmed');
   } catch { return result('ambiguous', 'mark-planner-outcome-unknown'); }
   return result('marked', 'planner-marked');
+}
+
+/** The work-return packet: fields composed here, the returning session's text verbatim, and its source session. */
+export function composeWorkReturnPacket({ workId, approval, setting, cwd, agent, text, sourceSession }) {
+  const why = approval?.ownerWords ? approvalText(approval) : `no launch approval needed under ${setting}`;
+  const parts = [`Work return for ${workId}: ${why}, from ${cwd}${agent ? ` (returning agent ${agent})` : ''}.\nThis is a work return to this work identity's planner, not a lifecycle handoff. Verify your placement, then continue under your own Governance frame; this return grants no new authority.`,
+    `## Returned result (written by the returning session)\n\n${text}`];
+  if (sourceSession) parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}.`);
+  return parts.join('\n\n');
+}
+
+/** Return a packet to the work identity's planner; only a missing planner with owner approval starts a fresh one. Never waits, polls or retries. */
+export async function returnToWorkPlanner(options) {
+  const { workId, repository, approval, packetText, platform = process.platform, env = process.env } = options;
+  const { result: base, run, launcher, guard } = operation(options, 'return');
+  let packet = '';
+  const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet, { ...base(status, reason, details) });
+  const problems = [];
+  if (!WORK_ID.test(workId ?? '')) problems.push({ field: '--work-id', code: 'work-id-invalid', fix: 'Pass --work-id with 1-64 letters, digits, dots, underscores or hyphens.' });
+  if (typeof packetText !== 'string' || !packetText.trim()) problems.push({ field: '--packet-file', code: 'return-packet-empty', fix: 'Pass --packet-file with a readable, non-empty result file.' });
+  if (problems.length) return result('refused', problems[0].code, { problems, attempts: [] });
+  const refusal = guard();
+  if (refusal) return handoffResult('paseo', refusal.status, refusal.reason, packet, refusal);
+  if (!launcher.executable && !options.run) return result('fallback', launcher.error ?? 'launcher-unavailable');
+  const cwd = repository; // the current Git top-level, set by the CLI
+  let profiles;
+  try { profiles = options.profiles ?? await loadProfiles({ root: repository, env, platform }); } catch { return result('refused', 'profile-unusable'); }
+  const setting = profiles.launchApproval;
+  packet = composeWorkReturnPacket({ workId, approval, setting, cwd, agent: env.PASEO_AGENT_ID, text: packetText, sourceSession: (options.readSource ?? readSourceSession)(env) });
+  if (setting === 'always-external') return result('fallback', 'launch-approval-always-external');
+  const outcome = await deliverToPlanner({ run, labels: workLabels(workId, 'planner'), cwd, approval,
+    launchApproval: async () => setting, packet });
+  if (!outcome.fallback) { const { status, reason, ...details } = outcome; return result(status, reason, details); }
+  if (outcome.fallback !== 'planner-not-found' || !approval?.ownerWords) return result('fallback', outcome.fallback);
+  const fresh = `${packet}\n\nNo planner could take this return (planner-not-found); you are a fresh planner for work ${workId}.`;
+  const launched = await startLifecycle({ ...options, work: true, workId, role: 'planner', workspace: cwd, task: fresh, rawPacket: fresh,
+    model: undefined, thinking: undefined, change: undefined, branch: undefined, checkpoint: undefined, entry: undefined });
+  return { ...launched, plannerFallback: 'planner-not-found' };
 }

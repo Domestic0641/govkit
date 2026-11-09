@@ -2310,3 +2310,155 @@ test('an unset origin/HEAD is recorded once with set-head --auto, and a remote w
     assert.equal((await runsOf(f)).length, 0);
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
+
+import { returnToWorkPlanner } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+
+const workPlanner = (extra = {}) => ({ labels: ['osgk-work=job-1', 'osgk-role=planner'], Name: 'work planner', ...extra });
+const workStart = (w, more = {}) => w.start({ entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high', ...more });
+
+test('work launches with --work-id carry osgk-work labels and never osgk-change', async () => {
+  const w = await world({});
+  try {
+    assert.equal((await workStart(w, { workId: 'job-1' })).status, 'launched');
+    assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-work=job-1', 'osgk-role=worker']);
+    const w2 = await world({});
+    try {
+      const reviewer = await workStart(w2, { workId: 'job-1', role: 'reviewer', model: undefined, thinking: undefined,
+        profiles: await profilesFrom({ ...profileBase, roles: { reviewer: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } }) });
+      assert.equal(reviewer.status, 'launched', JSON.stringify(reviewer));
+      assert.deepEqual(labelsOf(w2.calls.find(args => args[0] === 'run')), ['osgk-work=job-1', 'osgk-role=reviewer']);
+    } finally { await w2.clean(); }
+    const w3 = await world({});
+    try {
+      await workStart(w3);
+      assert.deepEqual(labelsOf(w3.calls.find(args => args[0] === 'run')), []);
+      for (const [more, code] of [[{ workId: 'bad id!' }, 'work-id-invalid'], [{ work: false, workId: 'job-1', entry: 'osgk-plan-review' }, 'option-outside-work']]) {
+        const before = w3.calls.length;
+        const refused = await workStart(w3, more);
+        assert.equal(refused.status, 'refused'); assert.equal(refused.problems[0].code, code);
+        assert.equal(w3.calls.length, before);
+      }
+    } finally { await w3.clean(); }
+  } finally { await w.clean(); }
+});
+
+test('mark-planner --work-id labels the caller off a change branch and refuses change-role sessions', async () => {
+  const w = await world(({ elsewhere }) => ({ me: {}, away: { Cwd: elsewhere }, exec: executor(), plan: planner() }));
+  const mark = (id, more = {}) => markPlanner({ workId: 'job-1', repository: w.workspace, platform: 'linux', env: { PASEO_AGENT_ID: id },
+    launcher: { executable: '/stub' }, run: w.options.run, ...more });
+  try {
+    const marked = await mark('me');
+    assert.equal(marked.status, 'marked', JSON.stringify(marked));
+    assert.deepEqual(w.agents.get('me').labels, ['osgk-work=job-1', 'osgk-role=planner']);
+    assert.equal((await mark('away')).reason, 'mark-planner-wrong-worktree');
+    for (const id of ['exec', 'plan']) {
+      const refused = await mark(id, { change: 'x' });
+      assert.equal(refused.reason, 'mark-planner-role-conflict', id);
+      assert(!w.agents.get(id).labels.includes('osgk-work=job-1'), id);
+    }
+  } finally { await w.clean(); }
+});
+
+const returnOptions = (w, more = {}) => ({ workId: 'job-1', packetText: 'Result: blocked on X.', repository: w.workspace, platform: 'linux',
+  env: { PASEO_AGENT_ID: 'worker' }, launcher: { executable: '/stub' }, run: w.options.run, profiles: w.options.profiles,
+  inspectCheckout: () => ({ repositoryRoot: w.workspace }), readSource: w.options.readSource, checkAdmission: admit, inspectWorktrees: w.options.inspectWorktrees, ...more });
+
+test('return sends once to the idle labelled planner and starts nothing', async () => {
+  const w = await world({ worker: {}, wp: workPlanner(), other: executor() });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(w));
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.sessionId, 'wp');
+    assert.equal(w.sends.length, 1); assert.equal(w.sends[0].id, 'wp');
+    assert(!w.calls.some(args => args[0] === 'run'));
+    const text = w.sends[0].text;
+    assert(text.includes('Work return for job-1') && text.includes('## Returned result (written by the returning session)\n\nResult: blocked on X.'));
+    assert.equal(text.split('## Source session').length, 2);
+  } finally { await w.clean(); }
+});
+
+test('return delivers from a linked worktree whose path differs from the primary checkout', async () => {
+  const w = await world({ worker: {}, wp: workPlanner() });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(w, { inspectCheckout: () => ({ repositoryRoot: '/primary/checkout' }) }));
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.sessionId, 'wp');
+  } finally { await w.clean(); }
+});
+
+test('return CLI refuses an unreadable --packet-file before any Paseo command', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const result = await main(['return', '--work-id', 'job-1', '--packet-file', '/nonexistent/packet.md'], process.cwd());
+  assert.equal(result.status, 'refused'); assert.equal(result.problems[0].code, 'return-packet-unreadable');
+});
+
+test('return fallbacks: only planner-not-found with approval starts one fresh planner', async () => {
+  const cases = [
+    ['planner-not-found', () => ({ worker: {} })],
+    ['planner-ambiguous', () => ({ worker: {}, a: workPlanner(), b: workPlanner() })],
+    ['planner-busy', () => ({ worker: {}, a: workPlanner({ Status: 'running' }) })],
+    ['planner-provider-mismatch', () => ({ worker: {}, a: workPlanner({ Provider: 'claude' }) })],
+    ['planner-wrong-worktree', ({ elsewhere }) => ({ worker: {}, a: workPlanner({ Cwd: elsewhere }) })],
+  ];
+  const profiles = await profilesFrom({ ...profileBase, roles: { planner: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } });
+  for (const [reason, seed] of cases) {
+    for (const approved of [false, true]) {
+      const w = await world(seed);
+      try {
+        const result = await returnToWorkPlanner(returnOptions(w, { profiles, ...(approved ? { approval: { ownerWords: 'yes' } } : {}) }));
+        const label = `${reason} approved=${approved} ${JSON.stringify(result)}`;
+        if (reason === 'planner-not-found' && approved) {
+          assert.equal(result.status, 'launched', label); assert.equal(result.plannerFallback, reason);
+          assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-work=job-1', 'osgk-role=planner']);
+          const text = w.sends.find(sent => sent.id === 'new-session').text;
+          assert(text.includes('you are a fresh planner for work job-1') && text.includes('Result: blocked on X.'));
+          assert.equal(text.split('Work return for').length, 2); assert.equal(text.split('## Source session').length, 2);
+          assert(!text.includes('Task (written by the agent'));
+        } else {
+          assert.equal(result.status, 'fallback', label); assert.equal(result.reason, reason, label); assert(result.manualHandoff, label);
+          assert(!w.calls.some(args => args[0] === 'run'), label); assert.equal(w.sends.length, 0, label);
+        }
+      } finally { await w.clean(); }
+    }
+  }
+  const lookup = await world({ worker: {} });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(lookup, { approval: { ownerWords: 'yes' },
+      run: async args => { if (args[0] === 'ls') throw Error('daemon down'); return lookup.options.run(args); } }));
+    assert.equal(result.reason, 'planner-lookup-failed'); assert.equal(result.status, 'fallback');
+  } finally { await lookup.clean(); }
+});
+
+test('return honours launch-approval, never retries a failed send, and refuses bad input before Paseo', async () => {
+  const external = await world({ worker: {}, wp: workPlanner() });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(external, { profiles: { ...external.options.profiles, launchApproval: 'always-external' } }));
+    assert.equal(result.reason, 'launch-approval-always-external'); assert.equal(external.sends.length, 0);
+  } finally { await external.clean(); }
+  const ask = await world({ worker: {}, wp: workPlanner() });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(ask, { profiles: { ...ask.options.profiles, launchApproval: 'always-ask' } }));
+    assert.equal(result.status, 'refused'); assert.equal(result.reason, 'launch-confirmation-required'); assert.equal(ask.sends.length, 0);
+  } finally { await ask.clean(); }
+  const failing = await world({ worker: {}, wp: workPlanner() }, { sendFails: true });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(failing));
+    assert.equal(result.status, 'ambiguous'); assert.equal(result.reason, 'return-send-failed-no-retry');
+    assert.equal(failing.calls.filter(args => args[0] === 'send').length, 1);
+  } finally { await failing.clean(); }
+  const bad = await world({ worker: {} });
+  try {
+    for (const [more, code] of [[{ workId: '-no' }, 'work-id-invalid'], [{ packetText: '  ' }, 'return-packet-empty']]) {
+      const refused = await returnToWorkPlanner(returnOptions(bad, more));
+      assert.equal(refused.status, 'refused'); assert.equal(refused.reason, code);
+    }
+    assert.equal(bad.calls.length, 0);
+  } finally { await bad.clean(); }
+  const manual = await sessionHandoff('return', { implementation: 'manual', packet: 'p', run: () => { throw Error('must not run'); } });
+  assert.equal(manual.reason, 'manual-unsupported');
+});
+
+test('a project overlay with planner, reviewer and worker roles and no workflows resolves through --role', async () => {
+  const roles = Object.fromEntries(['planner', 'reviewer', 'worker'].map(r => [r, { workflows: [], default: { model: 'provider/model', thinking: 'high' } }]));
+  const profiles = await profilesFrom({ ...profileBase, roles });
+  const { rolePair } = await import('../.openspec-kit/lib/session-handoff/profiles.mjs');
+  for (const role of Object.keys(roles)) assert.deepEqual(rolePair(profiles, role), { model: 'provider/model', thinking: 'high' });
+});
