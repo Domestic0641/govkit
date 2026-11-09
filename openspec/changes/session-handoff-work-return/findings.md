@@ -15,3 +15,15 @@
 | CR5 (Preflight) | The pre-integration record has no checked tree id, so `matchesCheckpoint` cannot confirm it | yes | Evidence correction: rerun `./osgk integration-check run` on the corrected delivery and record its status line and tree id |
 
 Not plan changes; no protected meaning affected. Routed to Change Execute under the plan's existing execution authority. The corrected delivery returns here as a `bounded` round 2.
+
+## Round 2 — delivery `32d3ad6f` (bounded, context-integrated)
+
+- **Provenance:** automatic return from executor `cc7a1004`; corrections CR1–CR5 only, no plan change.
+- **Checks (this session):** diff `a5344894..32d3ad6f` touches only the bin read guard, the standard sentence, one test file and `evidence.md`; session-handoff tests 119 pass, 0 fail; strict validation valid; `matchesCheckpoint(c9d603fd…, tree of 32d3ad6f)` → `true` (pre-integration record `pass`); `.osgk/integration-check.yaml` unchanged.
+- **CR1–CR5:** each resolved as dispositioned. No new findings. **Stable.**
+
+### Acceptance readiness
+
+- Automated Evidence: E1 passed, E2 passed (no existing assertion changed), E3 passed, E4 passed for the preserve claim with the change-claim live check **waived** by the owner, and E5 live integration passed (one defect found and fixed, now guarded by the CR1 test).
+- Outcome: a work-labelled worker can return a packet to its originating planner. The planner is keyed by work id, with the change route's safeguards, and an approved fresh planner starts only when none exists.
+- Human Acceptance: owner completion approval, pending.
