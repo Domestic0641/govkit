@@ -5,6 +5,52 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## S2 model comparison and distiller row (2026-11-09)
+
+- **Source:** the owner asked to record the blind S2 model comparison as
+  roadmap support and for advice on structuring A1b and later items
+  (2026-11-09, "Please record the evidence in the roadmap as support. Also,
+  advise on what the findings mean for how to structure the
+  draft-execute-workflow and future items in the roadmap…"). The owner
+  approved the explained content, sequence, publication and cleanup:
+  "approve and remotve the branches."
+- **Base:** `main` at `d4fadebb`.
+- **Changes:**
+  - new support:
+    [`evidence/2026-11-09-s2-model-comparison.md`](evidence/2026-11-09-s2-model-comparison.md),
+    with both assessors' reports copied unedited;
+  - `conversion-process.md`: the distiller row names Fable 5.1 at high,
+    with Opus 5.5 at high only when Fable is unavailable; an evidence
+    paragraph with its consequences (compaction limits kept, no routine
+    second assessor, advice for A6); adjustment 5, the consistency check in
+    the distiller sitting and the audit.
+- **Roadmap items:** `roadmap.md` is unchanged. Change plans take their
+  models and sitting rules from `conversion-process.md`. A1b
+  (`draft-execute-workflow`, in delivery) needs no change: its S2 ran on
+  Fable high and its S3 prompt already repeats the consistency check.
+- **Improvement scan:** `optimize-harness-context-compaction` is related
+  (host compaction) but kit-wide. It is unused here and unchanged. No other
+  active packet concerns distiller models or the S2 sitting.
+- **Review:** automatic entry from Authoring commit `22f2ffb3`; bounded
+  coverage; Verification rigor, context-integrated. Stage 1 checked each
+  claim in the evidence file against the two reports: the verdicts and
+  confidence, R255, R154a, the `reviewer-dispatch` held item, the
+  `change.write` route, `reach: none`, the self-contradicting example and
+  the round-count disagreement all match. One finding: the record left out
+  where the assessors judged the Opus output better. Stage 2 accepted it
+  (fairness of the evidence) and Authoring added that paragraph. Recheck:
+  the added text matches the reports (assessor 2 §4, assessor 1 §3 item 4).
+  Result: stable.
+- **Cleanup:** the owner released the 56 merged branches the step 0
+  inventory listed without worktrees. All 56 were removed. Kept by the
+  command: `change/draft-execute-workflow` (not merged),
+  `change/draft-review-workflow` (current worktree),
+  `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`
+  (worktree, another roadmap), and
+  `change/proportional-fresh-context-review-routing` and
+  `change/require-live-agent-behaviour-checks` (divergent local and remote
+  tips).
+
 ## A4a completion reconciliation (2026-11-03)
 
 - **Source:** Change Complete for `adopt-planning-frame-change-drafts`

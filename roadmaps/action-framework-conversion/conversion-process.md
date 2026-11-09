@@ -86,7 +86,7 @@ The verdict was "keep, with named adjustments". The owner rejected a cheaper
 path that would drop the per-statement rows or the independent audit (open
 item 36, settled on 27 October 2026).
 
-**The four adjustments, all from the trial's findings:**
+**The adjustments.** The first four come from the trial's findings:
 
 1. The prompt for passes 2b to 4b lists every group that earlier
    distillations hold for this workflow. Pass 3 cites or absorbs each one.
@@ -96,6 +96,12 @@ item 36, settled on 27 October 2026).
    item. Each goes in as an addendum where the owner has given leave, or as a
    named held item. Notes alone never carry it.
 4. The audit keeps the cross-ledger check.
+5. The distiller sitting ends with a consistency check: templates, examples,
+   actions and Write rules agree with each other. The audit repeats it
+   independently. Added 2026-11-09: A1a's audit missed contradictions in a
+   template and an example (Change Review CR3), and both assessors of the
+   [S2 model comparison](evidence/2026-11-09-s2-model-comparison.md) caught
+   them.
 
 **When to simplify:** only when an audit shows that a step added nothing.
 
@@ -125,7 +131,7 @@ each sitting from this table. This was settled as open item 36.
 
 | Operation | Role | Model and thinking |
 |---|---|---|
-| Distillation, drafting, classifying the rest, conflicts and recommendations (2b, 3, 4b, 5b) | distiller | Claude Fable 5.1, or Claude Opus 5.5 at high |
+| Distillation, drafting, classifying the rest, conflicts and recommendations (2b, 3, 4b, 5b) | distiller | Claude Fable 5.1 at high. Claude Opus 5.5 at high only when Fable is unavailable |
 | Independent audits (5a) and the A6 design review | auditor (converter role, fresh session) | Claude Opus 5.5 at high |
 | Inventory, plain classification, catalogue drafts, propagation and hygiene (1, 2a, 4a, A2) | converter | Claude Opus 5.5 at medium |
 | Adoption into `framework.md` (A4a, A4b) | converter, with a distiller review of the schema wording | Opus 5.5 at medium, and Fable 5.1 or Opus 5.5 at high for the wording |
@@ -135,6 +141,24 @@ each sitting from this table. This was settled as open item 36.
 Spend review effort at Plan Review, before execution. In A2
 (clean-planning-mapping), Plan Review Stage 1 caught the costly defects,
 while a premium Change Review of pre-settled text found only small residues.
+
+**Evidence for the distiller row (2026-11-09).** A blind comparison replayed
+A1a's S2 on Opus 5.5 high and judged it against Fable 5.1 high's original
+output. Both assessors, one of each model, preferred Fable's output. The token
+cost was the same: Opus took twice the turns with a smaller context, so cost
+follows turns × context size, not the model. One run per model suggests rather
+than proves the quality difference. See the
+[S2 model comparison](evidence/2026-11-09-s2-model-comparison.md).
+
+What follows from it:
+- Keep both compaction limits on the host: Opus at about 190k context, Fable at
+  about 400k. Recheck the Fable limit against A1b's audit and costs.
+- Do not add a routine blind second assessor: it cost about 16% of an item and
+  was shallower than the audit.
+- The comparison tested only the distiller sitting. For A6, drafting the
+  design is distiller-type judgment, so Fable 5.1 at high is advised for it,
+  with the design review kept on Opus 5.5 at high so that a different model
+  checks it. This is advice, not tested.
 
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends, and the owner decides.
