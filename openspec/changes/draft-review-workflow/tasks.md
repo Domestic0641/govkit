@@ -6,8 +6,8 @@
 
 ## 2. S1: review source set and classified ledger
 
-- [ ] 2.1 Launch S1 once per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Record the exact command, the helper result, the session id and the observed model in `evidence.md`. Expected: `launched`, and the observed pair equals the requested one.
-- [ ] 2.2 Wait and check per D2 step 5. Expected:
+- [x] 2.1 Launch S1 once per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Record the exact command, the helper result, the session id and the observed model in `evidence.md`. Expected: `launched`, and the observed pair equals the requested one.
+- [x] 2.2 Wait and check per D2 step 5. Expected:
   - commits `S1 pass 0`, `S1 pass 1-2a` (one per source file) and `S1 done`;
   - `W/conversion/review/sources.txt`, `ledger.md` and `progress.md` with S1's handoff note;
   - seven register Notes;

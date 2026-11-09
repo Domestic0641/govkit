@@ -79,3 +79,87 @@ which are the ones `check-server.mjs` starts.
   owner's words: "If I pre-approve it in the plan, I shouldn't have to
   approve it again." (proposal, Origin; design D2). Recorded as waived, not
   passed. The orchestrator asks no further yes and never edits a task file.
+
+## 2.1 S1 launch
+
+- **B:** `59875002` (worktree clean on `change/draft-review-workflow`; start
+  state as 1.2, since only this change folder changed after it).
+- **Command** (from the worktree root, 2026-11-09T01:28:01Z):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-review-workflow/sittings/s1-converter.md \
+    --model claude-bridge/claude-opus-5-5 --thinking medium \
+    --approval-source plan-confirmation \
+    --owner-words "Approve, approving the task files at d3692844; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again." \
+    --handoff "openspec/changes/draft-review-workflow/design.md#d2-dispatch-launch-wait-check"
+  ```
+
+- **Helper result:** exit 0, `status: launched`, `reason: packet-delivered`,
+  `implementation: paseo`, one attempt (`classification: started`), title
+  `Work #1 [9ad92ebf]`, workspace `wks_c6d5a99f8afa9c27`, selection
+  `owner-named`, tier `default`.
+- **Session id:** `f3b4ee4b-5ad8-4a91-8682-440e57b359de`.
+- **Requested pair:** `pi`, `claude-bridge/claude-opus-5-5`, `medium` (D1).
+- **Observed** (`paseo inspect … --json`): Provider `pi`, Model
+  `claude-bridge/claude-opus-5-5`, Thinking `medium`, Cwd this worktree.
+  Equals the requested pair and D1.
+- This record was written after S1 went idle, since the orchestrator does
+  not edit the worktree while a sitting runs (D2 step 4).
+
+## 2.2 S1 check
+
+S1 went idle at 01:57Z (about 30 minutes). Checked after idle, per D2
+step 5; outputs in `evidence/s1/`.
+
+- **Commits after B `59875002`** (9, in order):
+  - `8d46c355` draft-review-workflow: S1 pass 0, review source set and skeleton
+  - `52f11f92` draft-review-workflow: S1 pass 1-2a, .agents/skills/osgk-plan-review/SKILL.md
+  - `b229b6bc` draft-review-workflow: S1 pass 1-2a, .agents/skills/osgk-change-review/SKILL.md
+  - `6d120b9d` draft-review-workflow: S1 pass 1-2a, openspec/specs/plan-review/spec.md
+  - `cbe94c39` draft-review-workflow: S1 pass 1-2a, openspec/specs/change-review/spec.md
+  - `1f03d816` draft-review-workflow: S1 pass 1-2a, openspec/specs/governed-review/spec.md
+  - `7a149756` draft-review-workflow: S1 pass 1-2a, .openspec-kit/standards/review-and-response.md
+  - `39ca5b3a` draft-review-workflow: S1 pass 1-2a, openspec/specs/agent-action-runtime/spec.md
+  - `1dda7b9d` draft-review-workflow: S1 done, passes 0-2a
+  The final commit `1dda7b9d` has the task's message.
+- **Files:** `W/conversion/review/sources.txt`, `ledger.md` (1,279 rows)
+  and `progress.md`, with passes 0, 1 and 2a done and the S1 → S2 handoff
+  note.
+- **Register:** seven Notes added, one to each A1a entry. For each changed
+  row, every column but the last is unchanged, and the old Note text is
+  kept as a prefix.
+- **D3 headings:** both `agent-action-runtime` requirement headings are in
+  `sources.txt` with comments naming their entries
+  (`2026-10-29-recoverable-session-handoff-interruption` → R773;
+  `2026-10-31-check-integration-before-archive` → R774).
+- **Worktree:** clean apart from the orchestrator's two record files.
+- **Paths** (`git diff --name-only 59875002 1dda7b9d`): `W/STATUS.md`,
+  `W/conversion/drift/register.md`, `W/conversion/review/{ledger.md,
+  progress.md, sources.txt}`. All are within S1's permission. The
+  `STATUS.md` diff is the checkpoint sentence, the review row (split out
+  of the old "review, execute, complete" row) and the next step.
+- **Checkers:**
+
+  | Check | Normal | Strict |
+  | --- | --- | --- |
+  | review | 0 problems, 1 warning (R211) | 94 problems (91 `review:` rows, 3 route placeholders) |
+  | planning | 7 problems, 3 warnings | 7 problems, 3 warnings |
+  | frame | 3 problems, 36 warnings | 4 problems, 36 warnings |
+  | change | 0 problems, 25 warnings | 23 problems, 25 warnings |
+
+  Review normal is at 0 as S1's task requires. Strict at 0 is S2's
+  expectation (task 3.2), once pass 2b settles the `review:` rows, so the
+  94 strict problems are the expected S1 state. The other ledgers' problem
+  counts equal D6. Change's warnings rose from 20 to 25. All five new ones
+  are cross-ledger warnings from review rows R4e, R186a, R187a, R584 and
+  R585 (`action:change.write/route:plan-written`, not cited by change's
+  distillation). S1 names this as tooling note 5, and Automated
+  Evidence 2 takes it up after the last sitting.
+- **K checks:** `git diff --quiet 9fd9aedd -- openspec-kit2/` exit 0;
+  `check-framework.mjs` exit 0 with 41 `ok`; `check-server.mjs` 0 problems
+  (`/api/drafts` 0 actions). No loopback server left running.
+- **Result: S1 passed.** The session is left idle.
+- **Observation for Automated Evidence 6:** `progress.md` records S1's
+  passes and a log row per file, matching the commit messages, but no
+  commit hashes. The hashes are above. Task 7.2 assesses this.
