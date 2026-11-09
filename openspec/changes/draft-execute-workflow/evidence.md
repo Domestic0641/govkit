@@ -619,3 +619,43 @@ design D5 stop: no count, model or D2 step 5 check differs.
   that includes these records: exit 0.
 
 Result: **Automated Evidence 7 passes.**
+
+## 7.7 Pre-integration check
+
+Run with `./osgk integration-check run` on the staged delivery (tree
+below: `HEAD` `76565e2e` plus the 7.7 tick) before this record was added.
+The log is at `/tmp/draft-execute-workflow-pre-integration.log`, outside
+the repository (design D2), and is not copied into `evidence/`, so the
+delivery checkpoint's tree differs from the checked tree only by this
+record.
+
+```text
+pre-integration check: pass
+tree: 9af173ea0ff94b5d72527b0d0b01d83e42ad8a2d
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 196295ms
+summary: tests 556, pass 554, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (openspec/changes/draft-execute-workflow/model-roles.yaml changes kit behaviour)
+```
+
+Result: **pass**, exit 0, 196 s. The checkpoint commit that carries this
+record contains the checked tree plus this section only.
+
+## Delivery summary
+
+- **Tasks:** 19 of 19 ticked.
+- **Sittings:** S1, S2, S3, R1 and R2 ran with the models in design D1.
+  Each passed its design D2 step 5 check. The owner's D5 stop (6.1) was
+  answered, and R2 applied the answers.
+- **Automated Evidence:** 1 to 8 pass (7.1 to 7.6). For 6, `progress.md`
+  does not name every commit; see 7.5. Number 9, the cost record, belongs
+  to Change Complete (tasks.md, Workflow follow-up).
+- **Points for Change Review:**
+  - the for-owner introduction's "answered Q3 with your own wording" and
+    the open assumption A3 (7.2);
+  - the two Q3/Q4 labels in the mapping's open questions (7.2);
+  - the `progress.md` commit gaps (7.5).
+- **Not done here:** Human Acceptance 1, the owner's read of the drafts,
+  comes after Change Review.

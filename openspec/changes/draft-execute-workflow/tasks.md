@@ -80,7 +80,7 @@ Each task records its result, with outputs under `evidence/`, in
 - [x] 7.4 Run Automated Evidence 3: the K checks. Expected: no change under `openspec-kit2/`, `check-framework.mjs` exit 0 with 41 `ok` lines, and `check-server.mjs` with 0 problems and 6 actions under `/api/drafts`.
 - [x] 7.5 Check Automated Evidence 4 and 6 against `W/conversion/execute/audit.md` and the sitting records in `evidence.md`. Expected: the replay covers design D7's three points, the item-31 case is labelled constructed, and every sitting has its command, result, observed model, commits, counts and wait calls.
 - [x] 7.6 Run Automated Evidence 7: the changed paths against the merge base with `main`, `openspec validate draft-execute-workflow --strict` and the staged whitespace check against the merge base. Expected: only permitted paths changed, validation passes, and the whitespace check is clean.
-- [ ] 7.7 Run the project's declared pre-integration check on the staged delivery, writing its log under the system temporary directory, not the repository (design D2). Record the status, the tree checked, the command, the exit code and the duration. Expected: `pass`, on the tree of the delivery checkpoint.
+- [x] 7.7 Run the project's declared pre-integration check on the staged delivery, writing its log under the system temporary directory, not the repository (design D2). Record the status, the tree checked, the command, the exit code and the duration. Expected: `pass`, on the tree of the delivery checkpoint.
 
 ## Workflow follow-up
 
