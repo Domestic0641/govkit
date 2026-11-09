@@ -416,3 +416,34 @@ Outputs in `evidence/s3/`.
     0, 41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions. No
     loopback server left running.
   - **Result: R1 passed.** The session is left idle.
+
+## 6.1 Owner stop (D5)
+
+- **Presented:** for-owner questions 1 to 4 (item 29 first, then the
+  round count, AF-3), each with the sheet's recommendation, after R1.
+- **Answers:** recorded verbatim under **Owner answers** in
+  `W/conversion/review/for-owner.md`, commit `894d23e0`
+  "draft-review-workflow: owner answers".
+  - Q1 (item 29): the owner rejected (a). In two questions they widened it
+    to task granularity for delegation. The orchestrator answered that
+    no draft step or kit skill considers or reviews granularity (only
+    `change.execute` › `next-tasks` decides delegation, at run time). It
+    proposed the wording for `plan-faithful` and held items for A4b
+    (`change.write` `write-plan`, `review-plan-fidelity`, one sizing rule
+    beside `work.delegation`). The owner said "Approve".
+  - Q2 "approve a", Q3 "approve a", Q4 "approve".
+- **Item 29 answered;** no question deferred.
+- The commit also removed S3's blank line at the end of the file (3.2's
+  whitespace note); `git diff --check` against the merge base is now clean
+  for the whole branch.
+
+## 6.2 R2: owner answers
+
+- **Needed:** yes. Q1 replaces a drafted sentence with new owner-approved
+  wording and adds held items; Q2 (a) needs H-R1's sentence, which the
+  drafts do not yet carry. Q3 and Q4 accept recommendations the drafts
+  already carry.
+- **Pair chosen by D1:** `claude-bridge/claude-fable-5-1`, `high`. Reason:
+  Q1's answer gives new wording rather than one of the sheet's listed
+  options.
+- **B:** the record commit below.
