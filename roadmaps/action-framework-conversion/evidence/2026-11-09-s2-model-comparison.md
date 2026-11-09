@@ -65,6 +65,11 @@ did not decide the result.
 assessors caught the self-contradicting disposition example. A1a's Change
 Review later found it as CR3. A1a's S3 audit had missed it.
 
+**Where the Opus output was judged better:** the Opus assessor found it the
+more faithful replay of the real round, with cleaner template naming and
+idea-ledger wording. The Fable assessor found its item 43 (a) went further,
+with a sequencing-decision template drafted.
+
 **The one direct disagreement: the round count.** Opus followed the old kit:
 a plan review entered for a delivery finding starts its own count. Fable
 counted it within the delivery's count. The owner later chose Fable's reading

@@ -31,6 +31,16 @@ episodes are in the [review history](review-history/README.md).
 - **Improvement scan:** `optimize-harness-context-compaction` is related
   (host compaction) but kit-wide. It is unused here and unchanged. No other
   active packet concerns distiller models or the S2 sitting.
+- **Review:** automatic entry from Authoring commit `22f2ffb3`; bounded
+  coverage; Verification rigor, context-integrated. Stage 1 checked each
+  claim in the evidence file against the two reports: the verdicts and
+  confidence, R255, R154a, the `reviewer-dispatch` held item, the
+  `change.write` route, `reach: none`, the self-contradicting example and
+  the round-count disagreement all match. One finding: the record left out
+  where the assessors judged the Opus output better. Stage 2 accepted it
+  (fairness of the evidence) and Authoring added that paragraph. Recheck:
+  the added text matches the reports (assessor 2 §4, assessor 1 §3 item 4).
+  Result: stable.
 - **Cleanup:** the owner released the 56 merged branches the step 0
   inventory listed without worktrees. All 56 were removed. Kept by the
   command: `change/draft-execute-workflow` (not merged),
