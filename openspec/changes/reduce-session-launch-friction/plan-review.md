@@ -177,3 +177,16 @@ corrections.
 - **Coverage note:** owner-directed; it follows a recorded owner decision,
   so the round count restarts.
 - **Verdict:** stable. Execution authority: the owner's approval above.
+
+## Round 5 — Stage 2 from Change Review CR4-2 (owner-approved)
+
+- **Entry:** plan defect from Change Review round 4; owner approved option 1
+  ("Approve"): rerun S1–S3 with the prompt as the first owner message of a
+  plain Pi session.
+- **Disposition:** accepted. *Live checks* now starts test agents through the
+  Pi CLI in the scratch instead of `start --work`; task 6.4 added. No
+  requirement change.
+- **Review (bounded, presiding):** the shim on `PATH` comes from the
+  scratch's `.pi/settings.json` `shellPath`, so it still applies to a
+  CLI-started session. Hiding, model and before/after rules are unchanged.
+- **Verdict:** stable.

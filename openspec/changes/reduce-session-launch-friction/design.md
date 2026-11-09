@@ -325,8 +325,13 @@ off-standard evidence and support no claim by themselves.
 
 - **Model:** the merged `live-check` role, `openrouter/~deepseek/deepseek-flash-latest`
   at `low`. Record the alias and that its underlying build is unknown. A test
-  agent is started through the helper:
-  `start --work --workspace <scratch> --model openrouter/~deepseek/deepseek-flash-latest --thinking low --task-source owner --task-file <prompt> --approval "<owner words>"`.
+  agent is a plain Pi session started at the real owner entry point, the Pi
+  CLI in the scratch checkout, on that model, with the scenario prompt as its
+  first owner message. It is not started as a helper work session, because a
+  work packet turns the prompt into an approved task and the agent then does
+  the work itself instead of launching (Change Review round 4, CR4-2). This
+  is test apparatus that stands in for the owner opening a session; it is not
+  an agent launching a Paseo session.
 - **Scratch copy:** one fresh clone per scenario and code version (base
   `9fd9aedd` for *before*, delivery tip for *after*), outside this worktree,
   with `openspec/changes/reduce-session-launch-friction/`, `findings.md`-type
