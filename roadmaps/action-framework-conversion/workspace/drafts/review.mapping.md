@@ -181,8 +181,8 @@ From the kit's text, recorded per group in the distillation (`departure:`): the 
 
 ## Open questions
 
-- **Q1 (owner).** The disposition entry's name, `review disposition` in both ledgers (for-owner Q1; recommendation drafted).
-- **Q2 (owner).** The effectively-new question asked at the proposing action's stop (for-owner Q2; drafted; knock-on H-K1).
+- **Q1 (owner).** The disposition entry's name, `review disposition` in both ledgers. Decided by the owner on 2026-11-09 as drafted (for-owner question 3, option (a)); A4b adds the Template fields.
+- **Q2 (owner).** The effectively-new question asked at the proposing action's stop. Decided by the owner on 2026-11-09 as drafted (for-owner question 4; knock-on H-K1 stands).
 - **Q3 (owner).** Item 29. Decided by the owner on 2026-11-09 (for-owner question 1): not the recommendation; the owner's task standard is drafted at `plan-faithful` (G8) and the writer's side is held as H-K6, H-K7 and H-K8. Nothing pending.
 - **Q4.** Whether `review.dispose` should `Ref` the `open-items` fact by id: the preamble declares it as a fact every command observes, but no Facts item carries it, so no step can cite it (tooling, for the frame or C1).
 - **Q5.** Whether the `resume` route's target can be expressed for the tool (D4; C1).
