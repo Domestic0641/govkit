@@ -456,9 +456,15 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Already stated** by the item (and `fact:plan.progress`): the nested task progress read through the CLI, store discovery used only when supported, the local-root result and limitation recorded otherwise (R94b, R302, R347, R348).
 
-#### G66 · `command:openspec-archive-rehearsal` (adds nothing)
+#### G66 · `command:openspec-archive-rehearsal` (adds: held item H-K4)
 
-**Already stated** by the item: the rehearsal on every round against the qualified default ref with the whitespace policy, merge conflicts report-only, setup failure a block, the archive-applicability check of changed deltas a plan defect when it fails (R52a, R52d, R59, R153, R283a, R283c, R349). `review.delivery` reads the rehearsal result its route command records, as `review.planning` reads readiness.
+**Already stated** by the item and its callers: the rehearsal against the qualified default ref on every readiness run (`plan-readiness`) and at the delivery review, merge conflicts report-only, setup failure a block, the archive-applicability check of changed deltas a plan defect when it fails (R52d, R59, R153, R349; the "every round" of R52a and R283a). `review.delivery` reads the rehearsal result its route command records, as `review.planning` reads readiness.
+
+**Surviving statement (H-K4, adds to the Definition's whitespace sentence).** Every run, at readiness before the plan commit, at the delivery review and at completion, applies the full-tree whitespace policy to the prospective tree against the qualified default ref, not only the completion run. A finding on captured evidence proven byte-identical to its reviewed source is recorded as non-blocking with its raw diagnostics and byte proof, never as a clean result or a waiver; a finding without that proof, or without a helper label, blocks: a plan defect at readiness, a finding at the delivery review. The completion-owned formatting corrections stay completion's.
+
+**Rows.** R52a, R283a, R283c (the policy on every round; the preserved-evidence finding non-blocking and never clean; missing proof blocking). Change row 141a states the same duty for `plan-readiness`'s runs and was read as already stated by change G35; it is cited here, not edited.
+
+**Cut.** The helper's flags and the qualification of captured-output roles (mechanics, as the frame's G41 cut them; the evidence entries record the preserved paths, M4). R1 (AF-1, 2026-11-09): the earlier "Already stated" claimed the whitespace policy on every round, which the item runs only at completion and in its bounded form.
 
 #### G67 · `command:openspec-preflight` (adds nothing)
 
