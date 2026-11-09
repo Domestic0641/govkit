@@ -150,3 +150,17 @@ Model `openrouter/~deepseek/deepseek-flash-latest` / `low` (alias; underlying bu
 **Cleanup.** The scratch workspaces were archived and the clones under `/tmp/lcs/` removed. No Paseo session was started by any run: the shim refused every `run`. Paseo project records for the scratch names remain on the host.
 
 - **Pre-integration check (staged records, task 6.4):** `./osgk integration-check run --json` — `status: pass`, `treeId: 9f931f60e2862132ce4bc964c716ebae9451ea2e`, full mode, 554 pass, 0 fail, 2 skipped (records-only change over the tip code). Strict validation valid; staged whitespace check against `9fd9aedd` clean.
+
+## Change Complete: practice archive and pre-integration gate
+
+- Practice archive (`openspec-archive-rehearsal.mjs --target-ref 9fd9aedd --run-integration-check`): `passed`; whitespace checks clean; standalone change, no roadmap file.
+- `integrationCheck`: `status: pass`, `treeId: fe6de67363f4efafecca018471bbd43ed237784c`, T `9fd9aedde127598b79e6b495d8b586e932d7dfa9`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`.
+- Accepted checkpoint A `abf1bac8` differs from the accepted `e8fecb5d` only by the Human Acceptance record in `findings.md`.
+
+## Change Complete: archive result
+
+- Archive: `openspec-native.mjs archive reduce-session-launch-friction --json --yes` succeeded, no warnings; archived as `openspec/changes/archive/2026-11-09-reduce-session-launch-friction`; specs updated (6 added, 12 modified, 3 removed, 0 renamed). The active change no longer exists.
+- `--compare-synced` against the saved practice-archive JSON: `passed`, no divergent paths.
+- `openspec validate --specs --strict`: 27 passed, 0 failed. `git diff --check` against the merge base: clean.
+- No incoming links to the active path remain outside the archive. Standalone change: no roadmap write, no strategy reconciliation input.
+- Paseo workspace retained (human-managed).
