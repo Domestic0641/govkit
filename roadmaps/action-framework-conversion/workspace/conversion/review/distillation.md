@@ -124,7 +124,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 **Surviving statement.** Read the delivery at its commit against the review baseline (the plan commit, or the last reviewed delivery commit for a correction): the diff, the tasks with their completion marks as the CLI reports them and their evidence entries, the specs with each delta section, the design, the drafted documents and the documentation decision, the intent's done items, the accepted requirements, the reviewed corrections, the pre-integration check record, and the earlier review and disposition entries (the open items addressed here, the retained findings, coverage, round). Establish from them the approved result the delivery is held to, documentation included. Settle coverage (first complete delivery: new; a later correction: bounded, unless the owner approved the plan it delivers as effectively new, which carries forward) and rigor, and record them as the review entry's first line; security, permission or other high-rigor factors raise rigor, not coverage. Scope the review to the whole delivery at new or effectively new coverage, and to the changed surfaces and the proof that depends on them at bounded. When the change is archived and the open item is an execution correction after a pre-integration check stop, the scope is that correction since the recovery checkpoint only: nothing archived is reopened and acceptance is not re-asked. Blocked if: a correction classified bounded has replaced the result or its framing.
 
-**Rows.** R96, R99, R108, R146k, R159, R295b, R300b, R396, R513a, R671, R672, R673, R674, R675. Frame G63 rows 1299, 1306, 1307, 1323, 1350, 1351 and G63+G61 row 1835a are the same reading and are cited (Part H). The Blocked if shares G3's rows R69e and R608c.
+**Rows.** R96, R99, R108, R146k, R159, R295b, R300b, R396, R513a, R671, R672, R673, R674, R675. Frame G63 rows 1299, 1306, 1307, 1323, 1350, 1351 and G63+G61 row 1835a are the same reading and are cited (Part H). Blocked if: also cited, R69e and R608c (G3's rows; R1, AF-7).
 
 **Cut.** "roadmap trace, overlap, delivery scope packet, Git scope, review-owned paths" (the origin entry, `routing-layer:related-targets`, M4, admission); "select isolated or bounded Stage 1 from the verified contained packet" (`review.isolation`, the Isolation field); "`openspec status` and `openspec instructions apply` do not apply to an archived change" (the command's).
 
@@ -312,7 +312,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Surviving statement (H-R2, adds a paragraph "What coverage means" after "Record rigor and coverage first").** The review baseline is the last independently reviewed commit and the claims that review covered. New: the target has no baseline. Bounded: every changed surface and direct effect is known, protected meaning is stable, and earlier review and proof are rechecked only where their evidence or assumptions changed. Effectively new: replacement-level reframing, extensive interacting changes or cumulative effects make the target equivalent to a first review. Unbounded: scope, authority, effects or evidence dependencies cannot be established reliably, a blocked cause. A review in context is still complete and proportionate: bounded names what is rechecked, never a smaller scope or rigor. A helper's refusal, limitation or usage text never changes coverage, and `revision` is not a coverage value. Where documentation is material, two sources exist, the documentation decision and the actual surfaces; review them separately, neither proving the other.
 
-**Rows.** R577, R594, R604, R605, R606, R614, R653 (and R607, R613 for `unbounded`, grouped in G58 as the blocked cause); R549 and R608d (in G38) and the step rows R53d, R146k (G3, G14) for the helper-refusal sentence.
+**Rows.** R577, R594, R604, R605, R606, R614, R653 (and R607, R613 for `unbounded`, grouped in G58 as the blocked cause); R549 and R608d (in G38); also cited, R53d and R146k (G3's and G14's step rows) for the helper-refusal sentence (R1, AF-7).
 
 **Cut.** "for a human first or effectively-new target it expands to every necessary surface" (restated as "complete and proportionate"); "Context-integrated Stage 1" (vocabulary).
 
@@ -414,7 +414,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Surviving statement (H-I2, the `review disposition` entry).** As `catalogue-additions.md` declares it (G31 states what it records); Write: append; Properties: of, reach, coverage, round, route; Template added by A4b.
 
-**Rows.** R165b (the `of` line); R66c, R67c, R285b (the entry; G31); the template rows in `drafts/templates/`.
+**Rows.** R165b (the `of` line); also cited, R66c, R67c, R285b (the entry: G31's rows; R1, AF-7); the template rows in `drafts/templates/`.
 
 **Cut.** "`Feedback Item <number>`, `Review Finding <number>`" (the numbered lines with their source); "packet transport details" (M4).
 
@@ -422,7 +422,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Surviving statement.** The same `of` property on the review entry and the same `review disposition` entry, for lines raised against the idea (R779, assumption A1); the entry is not `disposition`, which records the idea's outcome.
 
-**Rows.** R779 (decision row); the entry and property rows of G56 apply to both ledgers.
+**Rows.** Also cited, R779 (G31's decision row; R1, AF-7); the entry and property rows of G56 apply to both ledgers.
 
 #### G58 · `preamble:blocked-route` (adds nothing)
 
@@ -450,7 +450,9 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 #### G64 · `command:model-roles` (adds nothing)
 
-**Already stated** by the item: the pair resolved only after isolation is selected, from the controlling plan, current direction or the role's default tier, a tier above default needing the owner's approval, rigor informing the recommendation and selecting no pair (R61b, R227, R434, R435a, R436, R518, R528b, R539, R540, R624).
+**Already stated** by the item: the pair resolved only after isolation is selected, from the role configuration and project overlay or an owner-named pair; a tier above default a situational recommendation with reasons that needs the owner's recorded approval; roles choosing no isolation and rigor selecting no pair; an in-context review asking no reviewer question (R61b, R227, R434, R435a, R436, R528b, R540, R624; R518 and R539 for the role's default tier and the one owner question). "Rigor informing the recommendation" (R227) is the item's "situational recommendation with reasons".
+
+**Cut.** The controlling-plan step of the precedence in R518 and R539 ("the controlling plan, then current owner Direction, then the role"): `superseded:M3`, as frame rows 1841 and 1842 are; the plan holds no reviewer choice (for-owner, R519 and R520). R1 (AF-5, 2026-11-09): the earlier "Already stated" named a controlling-plan precedence the item does not have.
 
 #### G65 · `command:openspec-apply-instructions` (adds: held item H-K5)
 
