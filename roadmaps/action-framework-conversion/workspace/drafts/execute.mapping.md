@@ -18,7 +18,7 @@ Pass 4a (held items and templates) and pass 4b (actions, departures, scenarios, 
 | record `change-ledger › review` · when | G6 | R439 | Conditional (D9): an open line only |
 | route `tasks done` → review.delivery | G7, G45, G39 | R29, R30, R67a, R90a, R90b, R90e, R95a, R101, R116, R129a, R143b, R149, R170a, R186, R187a, R190, R250a; review rows 93a, 295a, 300a, 586; change row 439a; frame rows 1171, 1192, 1205 | Decided by and the first Information line are the card's; the second Information line is the route command's pre-integration check entry (KM-11, R439a) and the evidence Records' content; "writes `change-ledger`: evidence entries" of the card moved to Records (the tool: a terminal route commits the action's Records and lists only its own writes) |
 | route `blocked` → review.dispose (explicit) | G8, G48 (H-I2) | R70d, R76b, R77a, R81, R82a, R102a, R103a, R130, R134b, R177a, R181b, R184b, R288; frame rows 1196, 1197, 1198, 1206, 1234, 1235, 1238, 1239, 2011b | The preamble's default repeated (D8, tooling); its Information carries the blocker entry's content (H-I2, H-T2) and the kit's pause and control-return lines (Q1) |
-| Notes | — | — | The card's two dated Notes kept word for word (the first sentence of the 2026-10-26 Note shortened by nothing; the open re-entry step sentence replaced by D3); the drafting note is agent wording |
+| Notes | — | — | The card's two dated Notes kept word for word and whole, the 2026-10-26 Note's "Open for the execute workflow's pass 0 …" sentence included (R1, AF-1: S2 had dropped it and added a C3 sentence; S2 had also dropped the 2026-10-27 Note's PA20 sentence); the drafting note is agent wording and carries D3 (the open re-entry step is not added) and the C3 tick sentence |
 
 ## execute.worker
 
