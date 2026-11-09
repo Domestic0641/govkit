@@ -64,7 +64,7 @@ check, never while the sitting runs (D2 step 3).
 ## 6. Owner answers applied
 
 - [x] 6.1 Apply D5's owner stop. If `for-owner.md` has questions for the owner, stop and present them with their recommendations. Then append the owner's answers verbatim under **Owner answers** and commit `draft-execute-workflow: owner answers`. Expected: every question answered, or deferred by the owner in their own words. If there are no questions, record "no owner stop needed" with the sheet's locator.
-- [ ] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise launch, wait for and check R2 per D2 (`sittings/r2-owner-answers.md`, `claude-bridge/claude-fable-5-1`, medium). Expected:
+- [x] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise launch, wait for and check R2 per D2 (`sittings/r2-owner-answers.md`, `claude-bridge/claude-fable-5-1`, medium). Expected:
   - every question marked `Applied:`;
   - `for-owner.md` brought up to date, with no pre-answer position left as current;
   - the checkers as in 5.1.

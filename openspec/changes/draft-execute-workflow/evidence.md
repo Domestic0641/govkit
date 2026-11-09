@@ -351,3 +351,56 @@ material findings wait for the owner's answers (task 6.1).
   commit `ad82d440` ("draft-execute-workflow: owner answers"). Q1, Q2 and
   Q4 accept the recommendations; Q3 gives new wording (the approved record,
   option (a)). No question was deferred.
+
+## 6.2 R2: the owner's answers applied
+
+- **Needed:** yes. Q3 gives new wording and Q4's recommendation was not
+  yet in the drafts.
+- **B:** `ca0bf131` (after the orchestrator's record commit for 6.1;
+  worktree clean).
+- **Launch command** (2026-11-09T19:40:52Z, Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-execute-workflow/sittings/r2-owner-answers.md \
+    --model claude-bridge/claude-fable-5-1 --thinking medium --task-source owner \
+    --approval "execute, approving the task files at 9657d093; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."
+  ```
+
+- **Helper result** (`evidence/r2/helper-result.json`): exit 0,
+  `status: launched`, `reason: packet-delivered`, one attempt (`started`),
+  selection `owner-named`, requested `pi` /
+  `claude-bridge/claude-fable-5-1` / `medium`, session
+  `c5afc18d-8561-4e6c-96d0-506297091e1e`.
+- **Observed model** (`paseo inspect`, after launch and when idle): `pi`,
+  `claude-bridge/claude-fable-5-1`, `medium`. Equal to D1.
+- **Wait calls:** 1; nothing between waits; 2 `inspect` calls.
+- **Commits after B** (5): `0caad728` question 1; `ba8d5cf7` question 2;
+  `b9f520cb` question 3; `bdf4db00` question 4; `f886ba44` R2 done.
+- **Paths:** `W/STATUS.md` (only the execute row and the Next step),
+  `W/conversion/execute/` (`audit.md`, `distillation.md`, `for-owner.md`,
+  `ledger.md`, `progress.md`), `W/drafts/execute.md`,
+  `W/drafts/execute.mapping.md` and
+  `W/drafts/templates/change-ledger/evidence.md`. All are in R2's
+  permission. No change to the change or frame ledgers since B. Worktree
+  clean.
+- **Answers:** each question has an `Applied:` line. Q1 and Q2: no draft
+  change, the decision recorded in the Notes. Q3: the approved record,
+  items 1 to 3, is in `change.execute` › `delegate-tasks` word for word
+  (each item's text found once in `drafts/execute.md` and once in the
+  mapping), and is held for `work.delegation` as H-R4 for A4b; departure
+  D11. Q4: one agent-wording sentence in `are-the-tasks-done`, the
+  evidence template's Result line, and H-K13 for `execution-stop` (held
+  for A4b; `drafts/review.md` untouched); departure D12.
+- **Owner sheet:** the **Owner answers** section is byte-identical to
+  `ad82d440`. No pre-answer position remains outside the questions. One
+  imprecision, for Change Review: the sheet's introduction says the owner
+  "answered Q3 with your own wording". The Q3 record is the orchestrator's
+  wording, approved by the owner as written, as **Owner answers** states.
+- **Checks** (outputs in `evidence/r2/`): execute 0 and 0 (no warnings);
+  planning 7 and 7; frame 11 and 11; change 0 and 0 (32 warnings); review
+  0 and 0 (9 warnings), equal to D6 after S2. K: `openspec-kit2/`
+  unchanged, `check-framework.mjs` exit 0 with 41 `ok` lines,
+  `check-server.mjs` 0 problems (`/api/drafts` 6 actions).
+
+Result: **R2 passed design D2 step 5.** The session is left idle.
