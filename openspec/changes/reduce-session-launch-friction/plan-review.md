@@ -158,3 +158,22 @@ corrections.
   corrections, applied in this round. No new findings, and protected meaning
   is unchanged.
 - **Verdict:** stable. The plan is ready for Change Execute.
+
+## Round 4 — Stage 2 from Change Review CR3-1 (owner-approved)
+
+- **Entry:** possible plan change from Change Review round 3, with owner
+  approval "All right. Please make the change and then run it."
+- **Disposition:** accepted. Change Update in this planner replaces the
+  design's live-launch plan with standard live checks (*Live checks*:
+  `live-check` role, scratch clones, `paseo` shim, before/after on `9fd9aedd`,
+  scenarios S1–S6, claims C7–C8 added) and adds tasks 6.1–6.3. No
+  requirement or delta-spec change.
+- **Review (bounded, presiding):** checked the new section against the
+  testing standard (model, realistic design, stubs, hiding, before/after,
+  proportionality). One gap fixed: the verdict counts from the first logged
+  `run`, because the shim's refusal may prompt agent retries. Residual
+  disclosed: the Windows guard relies on interrupting the run and on the
+  host's owner approval prompt.
+- **Coverage note:** owner-directed; it follows a recorded owner decision,
+  so the round count restarts.
+- **Verdict:** stable. Execution authority: the owner's approval above.

@@ -23,6 +23,10 @@ a session the owner asked for always starts unless a documented limit applies.
   plan in the source session (Pi session `01a1bd9b-f12f-7534-acbb-73528482caa6`).
   It covers this plan, the standalone route, the four live launches and
   Change Execute once Plan Review finds the plan stable.
+- **Live-check correction:** after Change Review round 2 the owner approved
+  replacing the Opus live launches with standard live checks on the
+  `live-check` role ("All right. Please make the change and then run it.",
+  2026-11-09).
 - **Roadmap relationship:** standalone. The closest strategy,
   `owner-configured-models-toward-automated-lifecycle-handoffs`, and the
   action-framework roadmaps put launch automation after the cutover. The owner

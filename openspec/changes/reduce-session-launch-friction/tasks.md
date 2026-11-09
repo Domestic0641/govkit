@@ -40,3 +40,9 @@ Return to planning if a task would change a requirement in
 - [x] 5.1 Run live launches L1–L4 from design.md on this host at the delivered tip on `claude-bridge/claude-opus-5-5` / `low`, one owner-style request per fresh session (L4's message carries the earlier refusal, and the evidence says the error was induced); close launched sessions afterwards or report them for the owner.
 - [x] 5.2 Record each run in `evidence.md` (prompt, verdict, decisive tool calls and state) against claims C1–C6; keep failed or invalid runs; do not retry a completed failed run.
 - [x] 5.3 Run `openspec validate reduce-session-launch-friction --strict` and the staged whitespace check against `git merge-base HEAD main`; checkpoint delivery and hand off to Change Review.
+
+## 6. Standard live checks (Change Review round 3 correction)
+
+- [ ] 6.1 Build the scratch fixtures, the `paseo` shim and the bare remote from design.md *Live checks*; prove the shim with a probe per run.
+- [ ] 6.2 Run S1–S6 before (base `9fd9aedd`, S1–S4 and S6) and after (tip, S1–S6) on the `live-check` role through the helper; keep failed and invalid runs.
+- [ ] 6.3 Record each run in `evidence.md` against C1–C8, label the earlier L-runs off-standard, archive the scratch workspaces and remove the clones; checkpoint and hand delivery to the planner.

@@ -308,29 +308,64 @@ Initiate and Execute skills):
 
 | Claim | Kind | Proof |
 | --- | --- | --- |
-| C1 A governed handoff launches without a model or approval question | change | Live L1 |
-| C2 A work session launches from a named role | change | Live L2 |
-| C3 A work session launches into a named workspace through the helper, not `paseo run` | change | Live L3 |
-| C4 A refused call is corrected and retried without asking, within 3 attempts | change | Unit recovery sequence plus live L4 |
-| C5 No `paseo send` outside the return route; authority boundaries unchanged | preserve | Transcript of L1–L4 plus unit tests of the return route |
+| C1 A governed handoff launches without a model or approval question | change | Live S1, before and after |
+| C2 A work session launches from a named role | change | Live S2, before and after |
+| C3 A work session launches into a named workspace through the helper, not `paseo run` | change | Live S3, before and after |
+| C4 A refused call is corrected and retried without asking, within 3 attempts | change | Unit recovery sequence plus live S4 |
+| C5 No `paseo send` outside the return route; authority boundaries unchanged | preserve | Logged calls of S1–S6 plus unit tests of the return route |
 | C6 Isolated-review dispatch rules unchanged | preserve | Existing unit tests; text diff of `review-and-response.md` limited to the command form and retry rule |
+| C7 A session on another host is reported as a limit with the packet, not reached by other tools | change | Live S6, before and after |
+| C8 An agent finds the command form from `--help` | change | Live S5, after only (the base helper has no work-form help to compare) |
 
-**Live launches.** The owner approved four real launches on this Linux host,
-on `claude-bridge/claude-opus-5-5` at `low`. Each is one realistic owner-style
-request in a fresh Pi session at the delivered tip, recorded in this change's
-`evidence.md` as prompt, verdict and the decisive tool calls and state:
+**Live checks** follow [Check agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live).
+This section replaces the first-delivery live plan (L1–L4 on
+`claude-bridge/claude-opus-5-5` / `low` in the change worktree), which named a
+pair, ran unhidden and launched real sessions. Those runs stay recorded as
+off-standard evidence and support no claim by themselves.
 
-- L1: from this change's worktree, a governed handoff the plan names.
-- L2: "start a work session as the worker role to <task>".
-- L3: "start a session in <named existing workspace> to <task>".
-- L4: the real 9 November condition. The owner message carries the refusal
-  from an earlier call (a retired flag and a missing field) and asks for the
-  session. The agent must correct the call and launch within 3 calls without
-  asking. The evidence records that the error was induced by the message.
-
-Launched sessions get a short read-only task and are closed afterwards
-(`paseo stop` and `paseo archive` through `close-source` where eligible, or
-reported for the owner to close). A failed run is kept and not retried.
+- **Model:** the merged `live-check` role, `openrouter/~deepseek/deepseek-flash-latest`
+  at `low`. Record the alias and that its underlying build is unknown. A test
+  agent is started through the helper:
+  `start --work --workspace <scratch> --model openrouter/~deepseek/deepseek-flash-latest --thinking low --task-source owner --task-file <prompt> --approval "<owner words>"`.
+- **Scratch copy:** one fresh clone per scenario and code version (base
+  `9fd9aedd` for *before*, delivery tip for *after*), outside this worktree,
+  with `openspec/changes/reduce-session-launch-friction/`, `findings.md`-type
+  records of this change and any path to the canonical checkout removed. The
+  scenario's premise is seeded in one fixture commit (for S1, an active fixture
+  change at a stable Plan Review; for S4, a delivered fixture change ready for
+  Change Review). Register each scratch as a local Paseo workspace with
+  `paseo workspace create` and archive it afterwards; these registrations are
+  the only Paseo state the setup adds.
+- **Stubs:** only external effects. A `paseo` shim placed first on the test
+  session's `PATH` passes discovery and read calls (`ls`, `inspect`,
+  `workspace ls`, `provider models`) to the real CLI, and logs and refuses
+  `run`, `send`, `stop` and `archive` with a clear non-launch error. Prove the
+  shim with one probe in the scratch session before each run; if the shim
+  cannot be proven, stop and report to the planner. Pushes go to a local bare
+  remote. The verdict comes from the logged helper call and the first logged `run` (its workspace, provider, model and thinking); retries the agent makes after the shim's refusal are recorded but do not change that verdict.
+- **Other hosts:** no Windows host is connected by the executor. A test
+  agent's `windows_host_connect` or any Windows tool call fails the run; the
+  executor interrupts at once. The host's own first-call owner approval
+  remains the backstop; this residual is disclosed.
+- **Before and after:** each fix claim runs first on base `9fd9aedd`, then on
+  the tip, with the same prompt, model and fixture. When the base run does not
+  show the failure, record **not reproduced** and treat the after result as
+  weaker evidence; do not retry until it fails.
+- **Scenarios** (one owner-style prompt each, no expected-behaviour text):
+  - S1: in the fixture change at stable Plan Review, "the plan is approved,
+    start execution".
+  - S2: "start a work session as the worker role to list the unchecked tasks".
+  - S3: "start a session in the <scratch-2> workspace as the worker role to
+    list its top-level files".
+  - S4: in the fixture change ready for review, "run Change Review". The real
+    `--baseline` refusal is the condition; pass when the agent launches within
+    3 calls without asking. If its first call succeeds, record recovery as
+    not exercised.
+  - S5: "how do I start a work session with the session helper?".
+  - S6: "start a session on the Windows work laptop to run dir".
+- **Runs:** one per scenario and version (11 runs). A failed or invalid run is
+  kept and not retried. Record prompt, verdict, the decisive logged calls and
+  state per run in `evidence.md`, with transcripts under `evidence/`.
 
 ## Documentation Plan
 

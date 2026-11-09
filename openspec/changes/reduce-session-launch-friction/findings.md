@@ -116,3 +116,14 @@ route waits for the owner.
 - "2 idk": whether the L8 `windows_run dir` call ran is **unknown**. It is
   recorded as unknown, not as not-run.
 - "3 approve": the owner confirms approving live tests L5 and L8.
+
+## Round 3 — owner question on live evidence
+
+- **Owner input:** asked which live tests prove the fixes, then "doesn't OSGK
+  require that live tests be completed using DeepSeek?", then approved the
+  corrected route: "All right. Please make the change and then run it."
+- **CR3-1 Live evidence off-standard (high; possible plan change).** The
+  evidence plan named `claude-bridge/claude-opus-5-5` / `low` instead of the
+  `live-check` role, ran unhidden in the change worktree, launched real
+  sessions without stubs, and had no before-fix baseline. Routed to Plan
+  Review Stage 2 in this planner (see `plan-review.md` round 4).
