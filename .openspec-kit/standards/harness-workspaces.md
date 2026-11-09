@@ -373,7 +373,7 @@ change-lifecycle handoffs into the verified change workspace, and for
 Roadmap Develop and Improvement Capture launches into the project's default
 workspace. Start every session through the helper. When a limit in
 [Helper limits](#helper-limits) stops it, report the limit and give the owner the
-packet; never use `paseo send` or a direct `paseo run`.
+packet; never use `paseo send` (except through the helper's return routes) or a direct `paseo run`.
 Apply the configured
 `launch-approval` policy in [Model roles](#model-roles) first. A fresh session
 is used on entry into Change Initiate, Change Execute, and Change Complete from
@@ -601,7 +601,8 @@ When this change's labelled executor starts `--entry osgk-plan-review` or
 checkpoint, worktree and workspace checks. If exactly one live, idle `pi`
 planner of this change runs in this worktree, the helper sends it the packet
 once with `paseo send` and reports `returned`. It starts no session, runs no
-memory admission and keeps the planner's model pair. This is the only
+memory admission and keeps the planner's model pair. These two return routes
+(to a change's planner, and `return` to a work identity's planner) are the only
 `paseo send` to an existing session that an agent may cause.
 
 The `launch-approval` setting applies as for a launch. `always-external` never
@@ -631,6 +632,25 @@ role stays open. The Kit does not measure planner context: context
 size and compaction are managed by the host harness settings, which the owner
 configures.
 
+#### Work sessions
+
+A project that orchestrates its own work sessions can use the same route under a
+work identity it chooses. `start --work --work-id <id>` labels the session it
+starts `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never
+`osgk-change`, so change routes and `close-source` never see it. The planner
+labels itself with `mark-planner --work-id <id>` (any branch; it refuses a
+session that already carries a change role label with
+`mark-planner-role-conflict`). A worker then runs
+`node .openspec-kit/bin/session-handoff.mjs return --work-id <id> --packet-file <f> [--approval "<owner words>"]`.
+The helper composes a work-return packet around the file text and delivers it
+through the same planner checks, `launch-approval` rules and single send as the
+change route. Only `planner-not-found` with `--approval` starts one fresh
+`planner` session (`plannerFallback: planner-not-found`); every other reason
+starts nothing and returns `manualHandoff`, so an identity never gets a second
+planner while one exists. Consumer contract: the planner must end its turn after
+launching work and wait for the return without polling, because a busy planner
+is a reported fallback, never a wait.
+
 ### Work transitions inside a stage
 
 To continue or split work on the same change without changing the lifecycle
@@ -640,7 +660,7 @@ the owner wrote. After the owner approves it verbatim, launch with:
 ```sh
 node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
   (--role <role> | --model <model> --thinking <level>) --approval "<owner words>" \
-  [--task-source owner|agent] [--workspace <registered workspace cwd>]
+  [--task-source owner|agent] [--workspace <registered workspace cwd>] [--work-id <id>]
 ```
 
 `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
@@ -653,15 +673,17 @@ when the owner did not ask for that session. Model: pass `--role <role>` (the
 role's default tier) or `--model` with `--thinking`; when neither is clear from
 the request, ask once. `--workspace` takes the cwd of any existing registered
 Paseo workspace, including another project's; the helper starts the session
-there, inspects its identity and only then sends the packet.
+there, inspects its identity and only then sends the packet. `--role` also
+resolves project roles (such as `planner`, `reviewer`, `worker`) defined in the
+project's `.osgk/model-roles.yaml`.
 
 The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
-`mark-planner` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
-supports `start`, `close-source`, `mark-planner` and `profile`: review start waits,
+`mark-planner`, `return` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
+supports `start`, `close-source`, `mark-planner`, `return` and `profile`: review start waits,
 collects and ends; lifecycle start detaches; `close-source` stops and archives only
 a labelled executor or planner of this change, and never sends to the agent or
-deletes it; `mark-planner` labels only the calling agent. `manual` reports
-`manual-unsupported` for both. Recovery adopts only a session created by this attempt.
+deletes it; `mark-planner` labels only the calling agent; `return` sends to one work identity's planner. `manual` reports
+`manual-unsupported` for all three. Recovery adopts only a session created by this attempt.
 Other separate session operations are refused. Every unsuccessful start includes
 `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
 service: only one qualified title retry, no persistent session registry,
