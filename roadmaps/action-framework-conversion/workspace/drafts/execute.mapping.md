@@ -81,6 +81,7 @@ Each names an existing step or route of `framework.md` or `drafts/review.md`, so
 | R250c | `review.delivery` › `review-delivery` | A1a (drafted) | the pre-integration record matched, declaration edits flagged, the check not rerun |
 | R76c, R114, R142 | `review.dispose` › `verify-each-finding` | A1a (drafted) | a safety escalation's disposition; owner feedback after delivery as open lines; routing by effect |
 | R99c; R133c | `review.dispose` › `rework`; `revise-sequence` | A1a (drafted) | the routes |
+| R17, R20a, R21, R22, R23, R24, R188a, R435 | `command:admission` (unchanged; the command, not a step) | A1c (KM-11) | the archived own-branch admission and its three state conditions (the archived-only destination on `change/<name>`, the committed recovery checkpoint, the recorded `pre-integration-check` stop), refusing with the exact state and no effect; G39 (R1, AF-8) |
 | R247, R249, R250b, R255 | `change.complete` › `archived` | A1c (KM-11) | the gate position, the rerun on the integrated tree, every run must pass |
 | R251, R252a, R252c, R253, R257 | `change.complete` › `blocked` | A1c (KM-11) | a failing result makes no effect; the change stays active; the recovery of an already-archived change |
 | R4a, R4d, R32b, R5, R64b, R115a, R147, R16b | `routing-layer:*` | A6 | the target, the frame, owner messages during unfinished execution, the entry action |
