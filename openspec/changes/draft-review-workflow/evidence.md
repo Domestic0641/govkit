@@ -381,3 +381,38 @@ Outputs in `evidence/s3/`.
   EOF`, from S3's commit. The orchestrator does not edit it while a
   sitting owns it. The owner-answers append in 6.1 rewrites the file's end,
   and Automated Evidence 7 checks it at 7.2.
+- **Command** (2026-11-09T12:12:42Z): as in 2.1, with
+  `--task-file openspec/changes/draft-review-workflow/sittings/r1-audit-remediation.md`
+  and `--model claude-bridge/claude-fable-5-1 --thinking high`.
+- **Helper result:** exit 0, `status: launched`, `reason: packet-delivered`,
+  one attempt (`started`), title `Work #4 [07c68243]`, workspace
+  `wks_c6d5a99f8afa9c27`, selection `owner-named`.
+- **Session id:** `2874f862-cc7d-4400-9c2c-1c24ab356ef8`.
+- **Observed:** Provider `pi`, Model `claude-bridge/claude-fable-5-1`,
+  Thinking `high`, Cwd this worktree. Equals the request and D1.
+- **Completion (D2 step 5; idle at 12:20Z; outputs in `evidence/r1/`).**
+  Commits after B `e19d5e61`:
+  - `636936e7` draft-review-workflow: R1 AF-1
+  - `925fb8a3` draft-review-workflow: R1 AF-2
+  - `080e69d0` draft-review-workflow: R1 AF-2 (row citation form)
+  - `8942a610` draft-review-workflow: R1 AF-4
+  - `0fc64fd3` draft-review-workflow: R1 AF-5 AF-7
+  - `b280c126` draft-review-workflow: R1 AF-6
+  - `bd494ec3` draft-review-workflow: R1 done
+  - **Paths:** `W/STATUS.md` (the review row and next step),
+    `W/conversion/review/` (audit, distillation, for-owner, progress),
+    `W/drafts/review.mapping.md` and
+    `W/drafts/templates/examples/idea-ledger/review.md`. All are within
+    R1's permission. `audit.md` gained only the 10 remediation lines.
+  - **Findings:** AF-1 remediated (held item H-K4 for A4b). AF-2
+    remediated (R1 judged stores inside the design and recorded it, as
+    held item H-K5). AF-4 remediated (departure D10). AF-5, AF-6 and AF-7
+    remediated mechanically. **AF-3 left: material, needs the owner's
+    answer to for-owner question 2.** It is carried to 6.1.
+  - **Checkers:** review 0 problems and 0 warnings in both modes;
+    planning 7/7, frame 3/4, change 0/23 problems (D6); change warnings
+    25, as before.
+  - **K checks:** `openspec-kit2/` diff exit 0; `check-framework.mjs` exit
+    0, 41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions. No
+    loopback server left running.
+  - **Result: R1 passed.** The session is left idle.

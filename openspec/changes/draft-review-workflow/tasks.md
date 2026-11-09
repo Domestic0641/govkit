@@ -47,7 +47,7 @@
 
 ## 5. Material audit findings remediated
 
-- [ ] 5.1 If the audit's list has no material finding, record "R1 not needed" in `evidence.md`. Otherwise, choose R1's pair by D1 from the audit's kind labels, record the choice and its reason, and launch and check R1 per D2 (`sittings/r1-audit-remediation.md`). Expected:
+- [x] 5.1 If the audit's list has no material finding, record "R1 not needed" in `evidence.md`. Otherwise, choose R1's pair by D1 from the audit's kind labels, record the choice and its reason, and launch and check R1 per D2 (`sittings/r1-audit-remediation.md`). Expected:
   - every material finding marked `Remediated:`, or left with an owner-decision reason that is carried to the owner stop in 6.1;
   - review normal and strict at 0 problems;
   - the other ledgers equal to D6.
