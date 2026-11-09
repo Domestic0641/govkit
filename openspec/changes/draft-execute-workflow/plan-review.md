@@ -102,3 +102,65 @@ Each finding was checked against the files before it was disposed.
   labels are preserved.
 - **Validation:** `openspec validate draft-execute-workflow --strict`
   passes.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this session (checkpoint
+  `9657d093`, `update: draft-execute-workflow plan review round 1
+  corrections (RF1-RF3)`; predecessor `9fc6684a`, preserved).
+- **Placement:** branch `change/draft-execute-workflow`, base `d4fadebb`
+  (merge base with `main`), tip `9657d093`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; 19 tasks; strict validation
+  passes; labels unchanged and in order. Result: `ready`.
+- **Practice archive:** `passed`; no paths; no whitespace findings
+  (source `9657d093`).
+- **Count:** round 2 of the current count.
+- **Coverage and rigor:** `bounded`; Focused. The corrections change the
+  order of the orchestrator's records, one check, and two task sentences.
+  None replaces the result or its framing.
+- **Stage 1:** context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Read the diff `9fc6684a..9657d093` and the parts of the plan it touches:
+D2 steps 1 to 6 and "Interrupted sittings", the Effect envelope, Automated
+Evidence 6, tasks 1.1 to 7.7, and R1's and R2's Finish and permission
+lists.
+
+- RF1: R2 now names the execute row. No task file names another
+  workflow's row (`grep "review row"` over `sittings/` is empty). The
+  row-level check in D2 step 5 and Automated Evidence 6 names the four
+  files whose tasks permit only some rows.
+- RF2: the sequence holds. Step 1 commits the records and takes `B`; the
+  launch record stays outside the repository until step 5; step 5's path
+  check leaves out only record commits under `C/tasks.md`, `C/evidence.md`
+  and `C/evidence/`. A stop's records, committed while the sitting is idle
+  or in error, are covered on resume. The task introduction, 2.1 and 2.2
+  say the same, and the other launch tasks follow 2.1 and 2.2.
+- RF3: R1 adds left findings to **Questions for the owner**, and task 5.1
+  and 6.1 route them to the owner stop. D5's stop for "a finding needs an
+  owner decision outside the stop below" still covers anything else.
+- No new finding.
+
+### Stage 2 (presiding planner)
+
+- **Findings:** none to disposition. Round 1's three are corrected as
+  dispositioned.
+- **Nonblocking note:** S2 may also add a §13 erratum to
+  `W/docs/mapping-brief.md`. Its task text limits that to the erratum
+  section; S3's audit and Automated Evidence 7 check it.
+- **Acceptance preview:**
+  - Automated Evidence 1 to 8 are run in Execute (tasks 1.2, 2.2 to 6.2
+    and 7.1 to 7.7).
+  - Automated Evidence 9, the cost record, is recorded by Change Complete
+    before the real archive. Change Review reads it as planned, not
+    missing.
+  - Human Acceptance 1 (the owner reads the drafts, with three named
+    points) comes after independent review. It is not requested,
+    inferred or recorded before then.
+- **Roadmap:** no roadmap consequence.
+- **Result:** stable at `9657d093`. Execution needs the owner's yes, which
+  approves the five task files at `9657d093` verbatim, with their model
+  pairs (design D1, D2).
