@@ -144,3 +144,34 @@ All match design D6 except T3.
 
 ## Owner answers
 
+Recorded by the Execute orchestrator on 2026-11-09 at design D5's stop. The
+owner's words are quoted verbatim; question 1 was settled over three
+messages, quoted in order, and the wording the owner approved is quoted
+after them.
+
+1. **Item 29 (and task granularity).**
+   - Owner, first reply: "I don’t review the tasks . Could we simply add this to the review step in change.write and to plan.review ? Shoukd this be a later chnage ?"
+   - Owner, second reply: "So one of the things about the tasks is we want to make sure that we've decomposed not only that the tasks are faithful to the design, but that we've decomposed them into the right level of granularity so that they can be Worked on and delegated by the execution agent as appropriate. Where is that considered and reviewed?"
+   - Owner, third reply: "Approve", to the orchestrator's proposal below.
+   - **Approved proposal.** Do it in this change, not a later one:
+     - **`review.planning` › `plan-faithful` (draft now).** Replace the
+       sentence that rests on the owner reading the preview with: "Each
+       task is a bounded unit that one worker can carry out and prove
+       alone from repository-local sources, sized for one worker session,
+       with its inputs, dependencies and proof stated. Tasks that can run
+       independently are marked so, and dependent ones are in order. Small
+       related tasks may be grouped. Where a task settles something the
+       design leaves open (the split, the order, the proof), the choice
+       follows the design and the research and changes no meaning."
+     - **Held items for A4b** (in `openspec-kit2/framework.md`, which this
+       change does not edit): `change.write`'s `write-plan` writes the
+       tasks to that standard, and its purpose line stops handing
+       decomposition to the executor; its self-check
+       `review-plan-fidelity` checks the same; the sizing criterion is
+       stated once beside `work.delegation`, so `change.write`,
+       `review.planning` and `change.execute` › `next-tasks` cite one rule
+       rather than repeat it.
+   - The owner rejected the sheet's recommendation (a) for this question.
+2. **Round count (AF-3).** Owner: "approve a"
+3. **Disposition entry's name.** Owner: "approve a"
+4. **Where "effectively new" is asked.** Owner: "approve"
