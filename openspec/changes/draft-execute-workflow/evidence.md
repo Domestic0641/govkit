@@ -436,3 +436,101 @@ settle" with its locator (W-relative; line numbers at this commit):
 | Drift register | S1's Notes on the five entries naming A1b (`evidence/s1/`, section 2.1 and 2.2 above) | pass |
 
 Result: **Automated Evidence 5 passes.**
+
+## 7.2 Owner wording, consistency and the sheet (Automated Evidence 8)
+
+- **Card wording, by exact match** (`evidence/final/owner-wording.txt`;
+  script `/tmp/dew-orch/owner-wording2.mjs`). Every prose sentence of the
+  `change.execute` and `execute.worker` cards in `framework.md` at
+  `d4fadebb` was tested as a substring of `W/drafts/execute.md`: 29
+  sentences. The purposes, step texts, `recovery.bounded` and
+  `work.delegation` paragraphs, Options, Blocked if, the first tasks done
+  Information line, the return Information and both dated Notes match
+  exactly: 27. The 2 not carried are recorded departures, not wording
+  changes:
+  - the delegate route's Information ("passes `change`: the tasks handed
+    over, with the plan they come from"): the route is gone under D1, and
+    `delegate-tasks`' `Passes` line states its content in schema form;
+  - the tasks done route's "writes `change-ledger`: evidence entries":
+    moved to Records under D2 and held item H-K11.
+- **The owner's Q3 record:** items 1 to 3 are in `delegate-tasks` with the
+  words exact. The record's `**` bold markers are not carried (formatting,
+  not words). The agent wording beside them is marked as draft agent
+  wording in the mapping (`delegate-tasks` row) and departure D11. Q1, Q2
+  and Q4 accept recommendations whose text is agent wording, and the drafts
+  carry it.
+- **Consistency:** S2's cross-check in `progress.md` reports consistent,
+  with no correction. S3's re-check (`audit.md` §8) found the wording
+  differences AF-1, AF-2 and AF-9, all marked `Remediated:` by R1. The Q4
+  text agrees across `are-the-tasks-done` (`drafts/execute.md:23`), the
+  evidence template's Result (`drafts/templates/change-ledger/evidence.md:29`),
+  H-I3, H-K13 and the stop table (`drafts/execute.mapping.md:124`).
+  `W/drafts/review.md` and `review.mapping.md` are unchanged since
+  `9657d093`.
+- **`for-owner.md`:** no pre-answer position is stated as current. Every
+  question has an `Applied:` line; departures D11 and D12 and the counts
+  read as after R2. Points for Change Review (none is a D5 stop):
+  - the introduction says "Nothing on this sheet waits for a decision",
+    and assumption A3 says it is "still awaiting your word". A3 (no
+    re-entry step, so the 2026-10-26 Note's "Open for the execute
+    workflow's pass 0" sentence stays) was never asked as a question; it
+    reaches the owner at Human Acceptance 1;
+  - the introduction says the owner "answered Q3 with your own wording".
+    The record is the orchestrator's wording, approved as written;
+  - `drafts/execute.mapping.md`'s open questions use Q3 and Q4 twice
+    (owner questions and C1 tooling questions);
+  - `conversion/execute/distillation.md`'s "Awaiting the owner" still
+    reads as S2 left it (Q1 and A1 to A3 only). That file is evidence, not
+    the sheet.
+
+Result: **Automated Evidence 8 passes**: no unrecorded wording difference,
+no unrecorded contradiction, and no pre-answer position left as current.
+
+## 7.3 Mapping checks and the 24 rows (Automated Evidence 1 and 2)
+
+Run on the tree at `9c68c76a` plus the uncommitted 7.2 records, which
+touch only `C/` (outputs in `evidence/final/`).
+
+| Ledger | Normal | Strict | Expected (D6 after S2) |
+| --- | --- | --- | --- |
+| execute | 0 problems, 0 warnings | 0 problems, 0 warnings | 0 and 0 |
+| planning | 7 problems, 3 warnings | 7, 3 warnings | 7 and 7 |
+| frame | 11 problems, 42 warnings | 11, 42 warnings | 11 and 11 (strict 12 at base) |
+| change | 0 problems, 32 warnings | 0, 32 warnings | 0 and 0 (strict 23 at base) |
+| review | 0 problems, 9 warnings | 0, 9 warnings | 0 and 0 |
+
+- **Warnings, each named:** the execute checker reports none. Change
+  rose from 25 at base to 32. The 7 new warnings are execute rows R209b,
+  R210 to R214 and R268a on `change.write` › `write-plan`, which the
+  change distillation does not cite; they are held for A4b (mapping, rows
+  held for other workflows). Review rose from 0 to 9. All 9 are execute
+  rows on review steps (R76c, R114, R142 on `review.dispose` ›
+  `verify-each-finding`; R99c `rework`; R133c `revise-sequence`; R95b,
+  R143c, R148a `review.delivery` › `read-delivery`; R250c
+  `review-delivery`), cited by the execute distillation's Part C as
+  held for those actions. Planning and frame warnings are unchanged from
+  base.
+- **The 24 rows:** `git diff --numstat d4fadebb HEAD` gives the change
+  ledger 23 lines and the frame ledger 1. By table cell
+  (`evidence/final/ledger-cells-since-d4fadebb.txt`): non-row lines
+  identical, row counts unchanged (720 and 2,656), and exactly 24 rows
+  changed, in Destination and Note only: change R225 to R235 and R237 to
+  R248, frame R475b.
+
+Result: **Automated Evidence 1 and 2 pass.**
+
+## 7.4 K checks (Automated Evidence 3)
+
+- `git diff --quiet d4fadebb -- openspec-kit2/`: exit 0.
+- `check-framework.mjs`: exit 0, 41 lines, all `ok`.
+- `check-server.mjs`: 0 problems; `/api/drafts` 200, 6 actions (the
+  four review actions and the two execute actions), 0 problems;
+  `/api/data` 13 actions, 0 problems; `PUT /api/data` 405 (read-only).
+- **Servers:** none left running by these checks. The only
+  `framework-server.mjs` process (port 8765 on the tailnet address) is a
+  systemd user service started 2026-10-28 from the main checkout
+  (`~/Dev/openspec-governance-kit/openspec-kit2`), not from this
+  worktree. The loopback `node` listener on 8770 is the unrelated
+  `gateway.mjs` recorded at 1.2.
+
+Result: **Automated Evidence 3 passes.**
