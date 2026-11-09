@@ -1,0 +1,50 @@
+# Source set for the review workflow (docs/mapping-brief.md §5): the four review actions `review.planning`
+# (the independent review of the whole planning chain, then the execution approval), `review.delivery`
+# (the independent review of the delivery), `review.worker` (the isolated reviewer) and `review.dispose`
+# (the one Stage 2: classifies and routes every open line, blocker and piece of owner feedback), and the
+# self-check review steps of the producing actions (`review-plan-fidelity` on `change.write`,
+# `verify-units` on `change.execute`, the planning actions' own reviews), whose duties stay on those
+# actions' steps. Kit at this change's base `9fd9aedd` (design D3 of change `draft-review-workflow`; the
+# other ledgers stay at `64424a6f`). Written by the converter (pass 0, S1, 2026-11-09).
+# Drift since 64424a6f in these six files: one hunk only, `review-and-response.md` line 327 (the `start`
+# never-rerun rule gains one corrected retry after `handoff-authority-or-identity-missing` or
+# `model-choice-required`, which launch nothing; commit 9fd9aedd). Every `carry:` reading of that
+# paragraph from a ledger read at 64424a6f is checked against the hunk.
+# Order: the two skills, the three specs, the one standard (brief §5's review row), then the two
+# register-named requirement headings.
+# Format: <kit path> (whole file) | <kit path>#<exact heading> (one section with its subsections).
+#
+# The two review skills: whole files. Their frame, authority, workspace and dispatch sections were read by
+# the frame ledger through the standards they cite; the skeleton's carry pointers show any earlier reading.
+.agents/skills/osgk-plan-review/SKILL.md
+.agents/skills/osgk-change-review/SKILL.md
+# The plan-review spec: whole file. The change set took eleven of its requirements (planner side: the
+# hand-on, readiness return, correction checkpoints, repeated scenario names, archive rehearsal); they stay
+# in, and their carry pointers show the change ledger's reading. Its comment left every judgment of the
+# review, coverage and rigor, isolation and dispatch, Stage 2 dispositions, correction routing, round
+# limits, the execution permission, the acceptance preview, external and human entry, escalations from
+# Execute and "Missed eligibility defects..." to this set.
+openspec/specs/plan-review/spec.md
+openspec/specs/change-review/spec.md
+# The governed-review spec: whole file. The frame set holds it whole (frame sources.txt, "The two governed
+# specs"); its rows stay in here, and the carry pointers show the frame reading.
+openspec/specs/governed-review/spec.md
+# The review standard: whole file.
+.openspec-kit/standards/review-and-response.md
+# Register-named sources outside the six files (design D3). Both are `agent-action-runtime` requirements
+# (a mechanics spec, out of every source set by brief §5), added for the one requirement each register
+# entry names. Neither is plainly another workflow's alone: the timeout rule holds for every Bash call,
+# the review dispatch's long `start` included; the archived-change admission names Change Review beside
+# Change Execute and Change Complete.
+# Register entry `2026-10-29-recoverable-session-handoff-interruption`: the Pi extension's rule that a
+# native Bash timeout is not an owner interruption.
+openspec/specs/agent-action-runtime/spec.md#Requirement: A native Bash timeout is not reported as an owner interruption
+# Register entry `2026-10-31-check-integration-before-archive`: Change Review and Change Execute may enter
+# an archived change on its own branch (scenario "Archived change on its own branch is corrected").
+openspec/specs/agent-action-runtime/spec.md#Requirement: Local archive restrictions preserve independent receiving admission
+# No other kit file is added: no earlier set's comment leaves a section of another file to review (the
+# change set's comment names only plan-review spec requirements, all in this set), and the other register
+# entries naming A1a's pass 0 point at the review skills, the governed-review spec and
+# `review-and-response.md`, all in this set.
+# Out of this set by decision (brief §5): the other mechanics specs, external-advisory, the
+# manage-documentation and same-context-rewrite skills and specs (M7).

@@ -1,0 +1,24 @@
+1279 rows
+drafts: none; the strict, tracing and cross-ledger checks are skipped
+  action:change.complete: 16
+  action:change.execute: 4
+  action:change.write: 5
+  action:review.delivery: 81
+  action:review.dispose: 73
+  action:review.planning: 79
+  action:review.worker: 5
+  command: 90
+  fact: 3
+  information: 17
+  left-to: 14
+  out-of-scope: 291
+  preamble: 36
+  profile: 7
+  review: 91
+  routing-layer: 24
+  rule: 319
+  superseded: 173
+  tool: 42
+1 warnings:
+ - R211: review: with out-of-scope/dropped; say what the alternative is in the Note
+0 problems
