@@ -92,3 +92,22 @@ Result: consistent; no correction made by the cross-check.
 **Tooling.**
 - `information:change-ledger.evidence` does not parse as an id (the checker reads `change-ledger.evidence` as the item). The evidence entry is written `information:change-ledger` with the entry named in the Note, as the review ledger does.
 - The checker reads only this workflow's `catalogue-additions.md`, so `command:integration-check` is redeclared there with a pointer to the frame, change and review declarations. The distiller owns that file from S2.
+
+### S2 → S3 (distiller, Claude Fable 5.1 high, 2026-11-09)
+
+**Where things are.** Passes 2b, 3, 4a and 4b are done, one commit each: `fa5e5b52`, `9e9fa4a3`, `a0008c14`, `113723f7`. Ledger 662 rows (658 plus R436–R439), 0 problems, 0 warnings, strict 0. The other four ledgers are at D6 (planning 7/7, frame 11/11, change 0/0 with 32 warnings of the pre-existing `change.write` cross-ledger kind, review 0/0). K unchanged from `d4fadebb`.
+
+**What to audit (pass 5a, a fresh converter).** The brief's pass 5a as written, over `drafts/execute.md`, `drafts/execute.mapping.md`, `conversion/execute/distillation.md`, `catalogue-additions.md`, `for-owner.md` and the six files under `drafts/templates/` named in the 4a row. The places this sitting judged, where an auditor's second reading is worth most:
+
+- the 77 `review:` resolutions (`2b:` Notes) and the 10 pass 3 re-pointings (`3:` Notes), especially the M6 rows read as "the executor never changes the plan" (for-owner, apparent conflicts) and the 17 task-progress-line rows read as step text (Q1);
+- departures D1–D9 in the mapping, each against the schema rule it names; D9 (the conditional review entry) is the one this sitting was least sure of (Q2);
+- `plan-executable`'s Blocked if: a list of causes gathered from 23 rows in G3; check that none widens or narrows a row;
+- the new rule `evidence.live-behaviour-check` against the kit's "Check agent behaviour live" section (G22's rows): the rule compresses nine paragraphs; check that no condition was lost, in particular the budget defaults and the regression-recreation rule;
+- the held rows (Part C, the mapping's table): each named an existing step of an adopted or drafted action; check the choice for the seven `change.write` rows (R209b–R214, R268a), which the change checker still warns on, and the KM-11 rows for A1c;
+- the 24 re-labelled change and frame rows: Notes only, destination labels as Part F lists them; nothing else in those ledgers changed (`git diff 9657d093 --stat` on the two files shows 24 lines);
+- the templates: the evidence template's result vocabulary against items 14 and 43 (b); the blocker template's sections against H-I2; the tasks template's Documentation section against the packet's design task D2; the run example's entry 7 (now the pre-integration check entry) against KM-11.
+
+**Not done here, on purpose.** No `tasks.md` tick, no `evidence.md` entry, no handoff launch: the change's own lifecycle is the planner's. Nothing in `openspec-kit2/`, `bin/`, A1a's drafts and templates, or `history/` was edited. The scratch scripts in `/tmp/a1b/` are one-offs (the sample, the pass 2b and 3 relabelling, the held-row relabelling, the cross-check); their results are in the files, and the sample's seed and method are in the section above, so nothing depends on them.
+
+**Open for the owner (pass 5b).** `for-owner.md`: Q1, Q2 (added in 4b: the conditional review entry, D9), assumptions A1 (the new rule), A2 (the archived correction as a scope condition), A3 (no re-entry step), tooling T1; the mapping's Q3–Q6 are C1's and A1c's.
+
