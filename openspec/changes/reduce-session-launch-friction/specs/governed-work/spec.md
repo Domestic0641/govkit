@@ -39,7 +39,7 @@ The owner MAY have the agent start a work session, for the same change or for ot
 - **THEN** no session starts and the refusal names each missing field
 
 ### Requirement: The agent states the launch before it starts
-Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Otherwise a missing required `--approval` SHALL be refused as `approval-missing`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement without a question.
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Otherwise a missing required `--approval` SHALL be refused as `approval-missing`. Higher-tier escalation approval SHALL also confirm that launch.
 
 #### Scenario: Forms that need approval
 - **WHEN** a start has no `--approval`
