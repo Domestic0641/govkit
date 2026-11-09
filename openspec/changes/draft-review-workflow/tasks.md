@@ -55,7 +55,7 @@
 ## 6. Owner answers applied
 
 - [x] 6.1 Apply D5's owner stop. If `for-owner.md` has questions for the owner, stop and present them with their recommendations, then append the owner's answers verbatim under **Owner answers** and commit `draft-review-workflow: owner answers`. Expected: item 29 answered, with every other question either answered or deferred by the owner in their own words.
-- [ ] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise, choose R2's pair by D1, record the choice and its reason, and launch and check R2 per D2 (`sittings/r2-owner-answers.md`). Expected: every question marked `Applied:`, item 29's decision recorded in the mapping, and the checkers as in 5.1.
+- [x] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise, choose R2's pair by D1, record the choice and its reason, and launch and check R2 per D2 (`sittings/r2-owner-answers.md`). Expected: every question marked `Applied:`, item 29's decision recorded in the mapping, and the checkers as in 5.1.
 
 ## 7. Records and verification
 

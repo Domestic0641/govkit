@@ -447,3 +447,46 @@ Outputs in `evidence/s3/`.
   Q1's answer gives new wording rather than one of the sheet's listed
   options.
 - **B:** the record commit below.
+- **Command** (2026-11-09T12:41:06Z): as in 2.1, with
+  `--task-file openspec/changes/draft-review-workflow/sittings/r2-owner-answers.md`
+  and `--model claude-bridge/claude-fable-5-1 --thinking high`.
+- **Helper result:** exit 0, `status: launched`, `reason: packet-delivered`,
+  one attempt (`started`), title `Work #5 [bbdb9ec2]`, workspace
+  `wks_c6d5a99f8afa9c27`, selection `owner-named`.
+- **Session id:** `86827cac-2887-4654-a373-8f85e500e6b2`.
+- **Observed:** Provider `pi`, Model `claude-bridge/claude-fable-5-1`,
+  Thinking `high`, Cwd this worktree. Equals the request and D1.
+- **Completion (D2 step 5; idle at 12:48Z; outputs in `evidence/r2/`).**
+  Commits after B `dd0a140b`:
+  - `e6f65317` draft-review-workflow: R2 question 1
+  - `af27343f` draft-review-workflow: R2 question 2
+  - `ecea0efe` draft-review-workflow: R2 questions 3 and 4
+  - `50a267ed` draft-review-workflow: R2 done
+  - **Paths:** `W/conversion/review/` (audit, distillation, for-owner,
+    ledger, progress), `W/drafts/review.md`, `W/drafts/review.mapping.md`,
+    `W/drafts/templates/change-ledger/{review,review-disposition}.md`,
+    `W/drafts/templates/examples/change-ledger/review-disposition.md`, and
+    `W/STATUS.md`. All are within R2's permission.
+  - **Every question has an `Applied:` line** (for-owner lines 175, 177,
+    179 and 181). Nothing was left.
+  - **Q1 (item 29):** the four approved sentences are in
+    `review.planning` › `plan-faithful` word for word (each grep matched
+    once), replacing the "writer's choices" sentence. The step now also
+    cites `work.delegation`. The mapping records the decision (row G8,
+    Notes, and Q3 "Decided by the owner on 2026-11-09 … Nothing
+    pending"). There is no "pending" mark left for item 29. Held items
+    H-K6 (`change.write` purpose and `write-plan`), H-K7
+    (`review-plan-fidelity`) and H-K8 (the sizing paragraph in
+    `work.delegation`) are added for A4b, as approved.
+  - **Q2 (a):** H-R1 carries the new count at the first review of a
+    complete delivery, and the change-ledger templates and the
+    disposition example name it. Audit AF-3 is marked remediated; all
+    seven audit findings are now remediated.
+  - **Q3, Q4:** no draft change; decisions noted on the ledger rows.
+  - **Checkers:** review 0 problems and 0 warnings in both modes;
+    planning 7/7, frame 3/4, change 0/23 problems (D6); change warnings
+    25.
+  - **K checks:** `openspec-kit2/` diff exit 0; `check-framework.mjs` exit
+    0, 41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions. No
+    loopback server left running.
+  - **Result: R2 passed.** The session is left idle.
