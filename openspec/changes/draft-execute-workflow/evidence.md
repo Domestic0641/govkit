@@ -334,3 +334,20 @@ Result: **S3 passed design D2 step 5.** The session is left idle.
 
 Result: **R1 passed design D2 step 5.** The session is left idle. Two
 material findings wait for the owner's answers (task 6.1).
+
+## 6.1 Owner stop (design D5)
+
+- **Stop:** after R1, `W/conversion/execute/for-owner.md` held four
+  questions for the owner (Q1 to Q4) and no conflict. The orchestrator
+  stopped at `28ca9461` and presented each question with its
+  recommendation.
+- **Exchange:** the owner asked for the practical consequences of Q1, Q2
+  and Q4, which were given. They asked how the action framework handles
+  the footer and the task progress lines, which was answered from
+  `openspec-kit2/docs/rule-mechanics.md` and the drafts. They widened Q3
+  into a general rule for every worker session, and approved the
+  orchestrator's written record of it.
+- **Answers:** recorded verbatim under **Owner answers** in `for-owner.md`,
+  commit `ad82d440` ("draft-execute-workflow: owner answers"). Q1, Q2 and
+  Q4 accept the recommendations; Q3 gives new wording (the approved record,
+  option (a)). No question was deferred.
