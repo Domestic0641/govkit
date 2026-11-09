@@ -240,9 +240,13 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 ## Part E. Facts, commands, information, preamble
 
-#### G38 · `fact:plan.progress` (adds nothing)
+#### G38 · `fact:plan.progress` (adds: held item H-F1)
 
-**Already stated** by `framework.md`'s item (C3): the counts of total, complete and remaining tasks, every nested checkbox counted, the next task's location and the CLI's state, observed by `change.execute`'s command through `openspec-apply-instructions`; use always. R11a (the counts the lines post).
+**Already stated** by `framework.md`'s item (C3): the counts of total, complete and remaining tasks, the next task's location and the CLI's state with its completion criteria, observed by `change.execute`'s command through `openspec-apply-instructions`; use always. R11a (the counts the lines post).
+
+**Surviving statement (H-F1, every nested checkbox).** The counts include every nested checkbox, as the CLI reports them; the agent never parses a top-level task file itself. (R1, AF-7: pass 3 had claimed the item says "every nested checkbox counted"; it names the CLI's criteria without saying so.)
+
+**Rows (held).** H-F1: R11a, R78a (G42's row, the CLI's report).
 
 #### G39 · `command:admission` (adds nothing)
 
@@ -262,7 +266,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 #### G42 · `command:openspec-apply-instructions` (adds nothing)
 
-**Already stated** by `framework.md`'s item (C3, owner decision T4): `openspec instructions apply --json` run by `change.execute`'s action command, pasting `plan.progress` with every nested checkbox, the schema-reported artifact paths and the action context preserved; status is OpenSpec's (R18a, R33a, R78a).
+**Already stated** by `framework.md`'s item (C3, owner decision T4): `openspec instructions apply --json` run by `change.execute`'s action command, pasting `plan.progress`, the schema-reported artifact paths and the action context preserved; status is OpenSpec's (R18a, R33a, R78a; R78a's "every nested checkbox" is H-F1's, on the fact, G38).
 
 #### G43 · `command:openspec-preflight` (adds nothing)
 
