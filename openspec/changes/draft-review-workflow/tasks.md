@@ -1,8 +1,8 @@
 ## 1. Start state recorded
 
-- [ ] 1.1 Confirm the two D1 slugs (`claude-bridge/claude-opus-5-5`, `claude-bridge/claude-fable-5-1`) appear in `paseo provider models pi`, and that the worktree is clean on `change/draft-review-workflow`. Record both in `evidence.md`. A missing slug stops the run (design D5).
-- [ ] 1.2 From W, run `node bin/check-mapping.mjs <ledger>` and `--strict` for planning, frame and change. From K, run `node bin/check-framework.mjs` and `node bin/check-server.mjs`. Record the outputs under `evidence/base/`, and in `evidence.md` either "equal to design D6" or each difference. A difference stops the run.
-- [ ] 1.3 Record in `evidence.md` the task approval from `plan-review.md`: the owner's execution words, the reviewed commit and the five task files, as passed (design D2); and the separate ask before each launch as waived, with the owner's words.
+- [x] 1.1 Confirm the two D1 slugs (`claude-bridge/claude-opus-5-5`, `claude-bridge/claude-fable-5-1`) appear in `paseo provider models pi`, and that the worktree is clean on `change/draft-review-workflow`. Record both in `evidence.md`. A missing slug stops the run (design D5).
+- [x] 1.2 From W, run `node bin/check-mapping.mjs <ledger>` and `--strict` for planning, frame and change. From K, run `node bin/check-framework.mjs` and `node bin/check-server.mjs`. Record the outputs under `evidence/base/`, and in `evidence.md` either "equal to design D6" or each difference. A difference stops the run.
+- [x] 1.3 Record in `evidence.md` the task approval from `plan-review.md`: the owner's execution words, the reviewed commit and the five task files, as passed (design D2); and the separate ask before each launch as waived, with the owner's words.
 
 ## 2. S1: review source set and classified ledger
 
