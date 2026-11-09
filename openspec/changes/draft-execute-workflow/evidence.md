@@ -659,3 +659,60 @@ record contains the checked tree plus this section only.
   - the `progress.md` commit gaps (7.5).
 - **Not done here:** Human Acceptance 1, the owner's read of the drafts,
   comes after Change Review.
+
+## Change Review round 1 corrections
+
+Change Execute (worker role, `claude-bridge/claude-opus-5-5` high), a new
+session started from `60fd04f3` under the owner's approval of Change Review
+round 1 (`findings.md`, Owner decision and Correction handoff). The work was
+text corrections only. It launched no sitting, edited nothing under
+`openspec-kit2/` and changed no plan, task file, design or proposal. Every
+path it wrote is a Boundaries "Write only" path. W is
+`roadmaps/action-framework-conversion/workspace/`.
+
+| Item | What changed | Files |
+| --- | --- | --- |
+| CR1 | `execution-stop` (H-K13) now discards only the stopped units' own uncommitted edits. The delivered work, the ticks and the evidence entries, including the stopped units' drafted entries, stay for the transition commit, as A1a's definition already says. A stopped unit's drafted entry is kept, superseded where its task changed or went, and never verified. Drafted work that survived the stop is verified only against an unchanged task. The same meaning now appears in `are-the-tasks-done`, D12, the R151/R132 stop row, H-I3, the evidence template's stopped-unit line, for-owner D12, Q4 Applied and summary 4 (the quoted owner messages and the bracketed record are unchanged), HANDOFF items 9 and 31, and STATUS's Q4 line and execute row. G2's surviving statement and D12 in `distillation.md`, and the decision Notes of R64d and R151 in `ledger.md`, repeated the same sentence, so they were corrected too. The four remaining "worktree at its last commit" lines are historical records of what was proposed or done and are left as they stand: R1's recommendation as put to the owner (for-owner Q4), `progress.md`'s R1 "Left" paragraph, the audit's AF-6 remediation line, and R2's progress line, which now carries a CR1 pointer. | `W/drafts/execute.md`, `W/drafts/execute.mapping.md`, `W/drafts/templates/change-ledger/evidence.md`, `W/conversion/execute/{for-owner,distillation,ledger,progress}.md`, `W/HANDOFF.md`, `W/STATUS.md` |
+| CR2, A3 | The for-owner introduction now says Q3 was answered by approving the orchestrator's record as written and that A3 was confirmed on 2026-11-09, so "Nothing on this sheet waits for a decision" is now true. A3 is marked confirmed. A new "Change Review round 1" block under Owner answers quotes the owner's words and records A3 and OA1. Only the drafted 2026-10-26 Note's "Open for the execute workflow's pass 0 …" sentence is removed; the drafting note records the confirmation, and the K card keeps the sentence until A4b. The mapping's Notes row and D3 are updated to match. HANDOFF item 31, STATUS's execute row, its Next step, and `progress.md`'s owner-answers and owner-review rows record the confirmation and the "approved as written" wording. | `W/conversion/execute/for-owner.md`, `W/drafts/execute.md`, `W/drafts/execute.mapping.md`, `W/HANDOFF.md`, `W/STATUS.md`, `W/conversion/execute/progress.md` |
+| CR3 | S1's pass 0 commit `2b8b0b5a` is added to `progress.md`'s pass 0 row. As Stage 2 noted, the closing commits stay listed only here (a file cannot name the commit that contains it). | `W/conversion/execute/progress.md` |
+| CR4 | The mapping introduction now reads R436–R439. The mapping's two C1 tooling questions are relabelled T1 and T2, matching the sheet's tooling T1 and T2; the two references in `progress.md` are updated, and no other file in W or C named them. STATUS's 59 held rows are named by ledger (planning 1, frame 27, change 27, review 4). `distillation.md`'s "Awaiting the owner" has a line saying the owner stop and the Owner answers supersede it. `delegate-tasks` is unchanged (the owner's approved Q3 record). | `W/drafts/execute.mapping.md`, `W/conversion/execute/progress.md`, `W/STATUS.md`, `W/conversion/execute/distillation.md` |
+| OA1 | H-R4's placement column says the rule also applies when a route starts another action in a fresh session and that session stops or is lost without returning; the planner starting `change.execute` is the named case. H-R4's held text gains item 4: the owner's sentence verbatim and attributed, plus that it covers the planner starting `change.execute` as well as `execute.worker` and the research workers. D11 notes that A4b places this part for route-started sessions, possibly outside `work.delegation`. | `W/drafts/execute.mapping.md` |
+
+Checks, run on the staged corrections:
+
+- `W/bin/check-mapping.mjs`, normal and strict: planning 7 and 7, frame 11
+  and 11, change 0 and 0, review 0 and 0, execute 0 and 0 problems (design
+  D6).
+- `git diff --quiet d4fadebb -- openspec-kit2/`: exit 0.
+- `check-framework.mjs`: exit 0, 41 lines, all `ok`.
+- `check-server.mjs`: exit 0, 0 problems; `/api/drafts` 6 actions,
+  `/api/data` 13 actions, `PUT /api/data` 405. No server was left running.
+  The listeners on 8770 (`gateway.mjs`) and 8765 (the systemd service)
+  predate this run, as recorded at 7.4.
+- `openspec validate draft-execute-workflow --strict`: valid (`skip_specs`).
+- Whitespace: `git diff --cached --check d4fadebb` (the merge base): exit 0.
+- Grep for "worktree at its last commit" in W: only the four historical
+  lines listed under CR1 remain. No current-meaning carrier still says it.
+- Pre-integration check: below.
+
+### Pre-integration check (Change Review round 1 corrections)
+
+I ran `./osgk integration-check run` on the staged corrections (tree
+`279e8393`, before this record was added). The log is at
+`/tmp/draft-execute-workflow-cr1-pre-integration.log`, outside the
+repository (design D2). The correction checkpoint's tree differs from the
+checked tree only by this record.
+
+```text
+pre-integration check: pass
+tree: 279e8393c0fd2d188406db91560422b998430b0c
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 192089ms
+summary: tests 556, pass 554, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (openspec/changes/draft-execute-workflow/model-roles.yaml changes kit behaviour)
+```
+
+Result: **pass**, exit 0, 192 s. `.osgk/integration-check.yaml` is
+unchanged.
