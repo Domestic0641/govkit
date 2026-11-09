@@ -1,6 +1,6 @@
 # 6 · review · change.propose / meaning written
 
-<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Otherwise the templates sitting's example, unchanged. -->
+<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow; comment corrected in R1, audit AF-6): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7). This entry is change.propose's self-check review of the idea export-footnotes, with its two lines (review-solution, review-meaning); no delivery review is involved. Otherwise the templates sitting's example, unchanged. -->
 <!-- Example (templates sitting, 2026-10-26; renumbered and reworded 2026-10-27): the review entry of change.propose's run for the idea export-footnotes, after the owner returned and narrowed the idea. Its two lines are the self-check before the approval (review-solution, which includes the solution-layer overlap check) and the fidelity check after the write (review-meaning). The research review's entry, with one line per question, is in the idea-ledger run (entry 2). -->
 
 entry: 6
