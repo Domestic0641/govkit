@@ -206,3 +206,17 @@ Then the owner's answers go under "Owner answers", and R2 follows, applying AF-3
 **For the owner's read of the drafts** (Human Acceptance 1, after Change Review). Read in this order: `drafts/review.md`, `review.planning` step 6 (`plan-faithful`), where the task standard now sits; `review.dispose` (`correction-reach`, the routes, the round-limit stop); `review.delivery`'s three review steps; `review.worker`. Then `drafts/review.mapping.md`: the held items (H-R1's new sentence; H-K6 to H-K8) and departures D1–D10. The templates under `drafts/templates/` and the disposition example show the entry shape. H-K6 to H-K8 are proposals for A4b, not adopted text.
 
 **Counts after R2.** Review 1,284 rows, 0 problems, 0 warnings, normal and `--strict`. Planning 7 / 7, frame 3 / 4, change 0 / 23 problems (design D6); change 25 warnings (T3). `git diff --quiet 9fd9aedd -- openspec-kit2/` exits 0. Held items for A4b: H-R1, H-R2, H-R3, H-R5, H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K8. Departures D1–D10.
+
+## Sitting commits (added by the Execute orchestrator, 2026-11-09)
+
+No sitting task asked for commit hashes, and a commit cannot name itself, so
+the Execute orchestrator lists each sitting's commits here from `git log`
+(Automated Evidence 6 of change `draft-review-workflow`).
+
+| Sitting | Commits |
+| --- | --- |
+| S1 | `8d46c355` S1 pass 0, review source set and skeleton; `52f11f92` S1 pass 1-2a, .agents/skills/osgk-plan-review/SKILL.md; `b229b6bc` S1 pass 1-2a, .agents/skills/osgk-change-review/SKILL.md; `6d120b9d` S1 pass 1-2a, openspec/specs/plan-review/spec.md; `cbe94c39` S1 pass 1-2a, openspec/specs/change-review/spec.md; `1f03d816` S1 pass 1-2a, openspec/specs/governed-review/spec.md; `7a149756` S1 pass 1-2a, .openspec-kit/standards/review-and-response.md; `39ca5b3a` S1 pass 1-2a, openspec/specs/agent-action-runtime/spec.md; `1dda7b9d` S1 done, passes 0-2a |
+| S2 | `9bb33e6e` S2 pass 2b; `a55d6282` S2 pass 3; `9935d08e` S2 pass 4a; `05328d69` S2 pass 4b; `3210ae0c` S2 done, passes 2b-4b |
+| S3 | `368c3b2e` S3 audit and owner sheet |
+| R1 | `636936e7` R1 AF-1; `925fb8a3` R1 AF-2; `080e69d0` R1 AF-2 (row citation form); `8942a610` R1 AF-4; `0fc64fd3` R1 AF-5 AF-7; `b280c126` R1 AF-6; `bd494ec3` R1 done |
+| R2 | `e6f65317` R2 question 1; `af27343f` R2 question 2; `ecea0efe` R2 questions 3 and 4; `50a267ed` R2 done |

@@ -516,3 +516,199 @@ Outputs in `evidence/s3/`.
   - the four scenario rows;
   - item 29: the owner's decision at mapping line 186, with no "pending"
     mark left.
+
+## 7.2 Automated Evidence and acceptance records
+
+All runs were made after R2, with outputs in `evidence/final/`. Every
+check passes.
+
+### Automated Evidence 1: the review mapping checks clean — passed
+
+- **Claim:** `check-mapping review` reports 0 problems, normal and strict.
+- **Command:** from W, `node bin/check-mapping.mjs review` and `--strict`
+  (`evidence/final/check-mapping-review*.txt`).
+- **Result:** 0 problems and 0 warnings in both modes. There are no
+  warnings to name.
+
+### Automated Evidence 2: the other mappings are no worse — passed
+
+- **Claim:** planning, frame and change problem counts equal D6, and each
+  changed warning count is explained.
+- **Command:** from W, `check-mapping.mjs planning|frame|change`, normal
+  and `--strict` (`evidence/final/check-mapping-*.txt`).
+- **Result:**
+  - Problems: planning 7/7, frame 3/4, change 0/23, equal to D6.
+  - Warnings: planning 3 and frame 36, unchanged.
+  - Change warnings went from 20 to 25. The five added lines are review
+    rows R4e, R186a, R187a, R584 and R585: "goes to
+    action:change.write/route:plan-written, an action change drafts, and
+    change's distillation does not cite it". These are review rows held
+    for the adopted `change.write`. They are explained by the review draft
+    element `drafts/review.mapping.md` line 150 (rows held for other
+    workflows, G33, "the five cross-ledger warnings on the change checker")
+    and by for-owner tooling note T3.
+- **Limitation:** the warnings stay until the change ledger cites those
+  rows. That is not this change's write scope.
+
+### Automated Evidence 3: the framework and front end check clean — passed
+
+- **Commands:** `git diff --quiet 9fd9aedd -- openspec-kit2/`; from K,
+  `node bin/check-framework.mjs` and `node bin/check-server.mjs`
+  (`evidence/final/check-framework.txt`, `check-server.txt`).
+- **Result:**
+  - The diff exits 0.
+  - `check-framework` exits 0, with 41 `ok` lines and 0 lines that are
+    not `ok`.
+  - `check-server` reports 0 problems. `/api/drafts` lists 4 actions
+    with 0 problems; at base it listed 0.
+  - No loopback server was left running. The owner's site, pid 4167626 on
+    100.81.11.57:8765, was already running and was left untouched.
+- The same checks passed after every sitting (2.2, 3.2, 4.2, 5.1 and 6.2).
+
+### Automated Evidence 4: the audit replays a real request — passed
+
+- **Source:** `W/conversion/review/audit.md` part 7 (from S3, a fresh
+  sitting). It replays `2026-11-03-adopt-planning-frame-change-drafts`:
+  - Plan Review rounds 1 and 2;
+  - the execution ask;
+  - Change Review round 1;
+  - the correction routed back to the plan, with its new count;
+  - the owner's feedback after round 2;
+  - the owner's blocker correction.
+
+  Parts 1 to 4 cover the coverage sample, drafts-to-rows, dedup and the
+  cross-ledger check.
+- **Result:**
+  - The replay counts 3 differences with no departure or decision:
+    AF-1, AF-3 and AF-4. All the others are covered by D6, D7, decision
+    B, the one-disposer rule, H-R1 and `framework.md`'s execution-approval
+    rules.
+  - After remediation, the remediation list has a `Remediated:` line for
+    each of AF-1 to AF-7 (AF-3 by R2, after owner question 2), and no
+    minor finding is left.
+  - The review checker is still at 0.
+- **Limitation:** the replay is S3's reading of the archived records, as
+  S2 noted for its imagined entry numbers. It is not a run of the drafts,
+  which nothing can execute before A4b and C1.
+
+### Automated Evidence 5: the A1a items landed — passed
+
+Recorded in 7.1 (`evidence/final/ae5-items-landed.txt`).
+
+### Automated Evidence 6: each sitting is recorded — passed after a record fix
+
+- **`evidence.md`:** each of the five sittings records:
+  - the exact launch command (the 2.1 form, with each task file and
+    pair);
+  - the requested pair;
+  - the helper's result (`launched`, `packet-delivered`, one `started`
+    attempt);
+  - the session id;
+  - the observed model and thinking.
+
+  The records are 2.1, 3.1, 4.1, 5.1 and 6.2.
+- **Every pair matches D1:**
+  - S1: Opus 5.5 medium.
+  - S2: Fable 5.1 high.
+  - S3: Opus 5.5 high.
+  - R1: Fable 5.1 high, because its material findings are labelled
+    judgment.
+  - R2: Fable 5.1 high, because Q1 gives new wording.
+- **Paths:** at each completion check, `git diff --name-only` from the
+  sitting's B listed only paths its task permits (2.2, 3.2, 4.2, 5.1 and
+  6.2).
+- **`progress.md` and commits:** the check as first run did not hold.
+  - S1 and S3 named none of their commits in `progress.md`. S2, R1 and R2
+    named all their commits except the closing one, which a commit cannot
+    contain.
+  - No sitting task asked for hashes, so this is a plan gap, not a sitting
+    defect. It was noted at 2.2.
+  - **Correction:** the orchestrator appended "Sitting commits (added by
+    the Execute orchestrator, 2026-11-09)" to `W/conversion/review/
+    progress.md`. It lists every sitting's commits from `git log` and
+    changes nothing else. That path is inside the change's Boundaries.
+  - After the fix, all 26 sitting commits are named.
+- **Limitation:** the commit list is the orchestrator's, not each
+  sitting's own row. Change Review may judge whether this meets AE6's
+  intent.
+
+### Automated Evidence 7: boundaries held and validation passes — passed
+
+- **Commands:**
+  - `git diff --name-only $(git merge-base HEAD main)`, staged, in
+    `evidence/final/ae7-boundaries.txt`;
+  - `openspec validate draft-review-workflow --strict`, in
+    `ae7-validate.txt`;
+  - `git diff --cached --check $(git merge-base HEAD main)`.
+- **Result:**
+  - The paths are only:
+    - `C/`;
+    - `W/conversion/review/`;
+    - `W/drafts/review.md` and `W/drafts/review.mapping.md`;
+    - `W/drafts/templates/`;
+    - `W/conversion/drift/register.md`, where only the Notes cell of the
+      seven A1a rows changed (43 lines before and after, 7 changed);
+    - `W/STATUS.md` and `W/HANDOFF.md`.
+  - Nothing changed under `openspec-kit2/`, `W/bin/`, `W/docs/` or
+    `W/history/`.
+  - Validation exits 0: "Change 'draft-review-workflow' is valid", with
+    `skip_specs` and zero deltas.
+  - The whitespace check exits 0. S3's blank line at the end of a file was
+    removed in `894d23e0`.
+
+### Task approval
+
+As recorded in 1.3 (design D2):
+- The plan's execution approval at Plan Review ("Approve", stable at
+  `d3692844`, recorded at `098fc54e`) approves the five task files
+  word for word, with the blob ids listed in 1.3. That approval passed.
+- The separate ask before each launch was **waived** by the owner: "If I
+  pre-approve it in the plan, I shouldn't have to approve it again." It is
+  recorded as waived, not passed.
+- No task file was edited:
+  `git diff --quiet d3692844 -- openspec/changes/draft-review-workflow/sittings/`
+  exits 0.
+
+### Human Acceptance 1: the owner reads the drafts — pending
+
+Pending after independent review (Change Review). R2's handoff note in
+`progress.md` gives the reading order. The three named points are:
+- item 11's fix in the idea-ledger review template;
+- the `review disposition` entry's name and place in each ledger;
+- `documents-match-plan` in `review.delivery`.
+
+### Pending real-use proof
+
+The drafts are first used when A4b adopts them and C1's renderer and C2's
+grouped view read them. That use is still pending.
+
+## Deviations and run events (for Change Review)
+
+1. S2 and S3 each stopped on the account's five-hour rate limit. Messages
+   saying "Continue", sent from outside this run and presumably by the
+   owner, resumed them. No sitting was relaunched or sent anything by the
+   orchestrator (3.1, 4.2).
+2. Record commit `302992ec` landed during S3's one-minute resumed run,
+   against D2 step 4. It touched only `C/`, and nothing was mixed (4.2).
+3. S3 was recorded as blocked and escalated (4.2). The escalation was never
+   sent, because the blocker cleared first.
+4. For AE6, the orchestrator added the sitting commit list to
+   `progress.md` (above).
+5. Owner question 1 widened item 29 to task granularity for delegation.
+   The owner approved the wording, which R2 drafted at `plan-faithful`,
+   with held items H-K6 to H-K8 for A4b (6.1, 6.2).
+
+## Pre-integration check
+
+Run on the staged delivery (tree below) before this record was added.
+
+```text
+pre-integration check: pass
+tree: d97321a4450ef8bc84dda36a951aa45e5fa85686
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 208403ms
+summary: tests 542, pass 540, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (openspec/changes/draft-review-workflow/model-roles.yaml changes kit behaviour)
+```
