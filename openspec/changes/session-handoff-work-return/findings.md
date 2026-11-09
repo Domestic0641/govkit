@@ -26,4 +26,4 @@ Not plan changes; no protected meaning affected. Routed to Change Execute under 
 
 - Automated Evidence: E1 passed, E2 passed (no existing assertion changed), E3 passed, E4 passed for the preserve claim with the change-claim live check **waived** by the owner, and E5 live integration passed (one defect found and fixed, now guarded by the CR1 test).
 - Outcome: a work-labelled worker can return a packet to its originating planner. The planner is keyed by work id, with the change route's safeguards, and an approved fresh planner starts only when none exists.
-- Human Acceptance: owner completion approval, pending.
+- Human Acceptance: **passed**. The owner accepted the delivery and approved completion on 2026-11-09 ("Approve and complete").
