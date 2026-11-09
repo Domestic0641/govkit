@@ -200,3 +200,11 @@ The design, S2 and S3 agree on the exception and its audit. No findings.
   that commit are the texts the owner's execution yes approves.
 - **Execution approval:** pending the owner, recorded on receipt with the
   owner's words as `plan-confirmation`.
+
+### Execution approval
+
+- **Owner's words:** "Approve" (2026-11-09), in answer to the stable return
+  asking for Change Execute on the five task files at `d3692844`.
+- **Covers:** execution of this plan, and the five task files in
+  `C/sittings/` verbatim at `d3692844` with their model pairs (design D1,
+  D2). Recorded as `plan-confirmation`.
