@@ -1,6 +1,6 @@
 # 9 · review disposition · review.dispose / correct plan
 
-<!-- Example drafted by the review workflow (S2, change draft-review-workflow, 2026-11-09) for the new `review disposition` entry. Imagined continuation of the change export-footnotes after the templates sitting's run: a second delivery review (entry 8 of a later round, not the run's entry 8) found that the drafted documentation named a configuration option the delivered code does not expose, a plan defect, so review.dispose routed one correction to change.write. Shows the one route, the coverage set, the execution stop and the lines that wait. -->
+<!-- Example drafted by the review workflow (S2, change draft-review-workflow, 2026-11-09) for the new `review disposition` entry. Imagined continuation of the change export-footnotes after the templates sitting's run: the first review of the complete delivery (entry 8, not the run's entry 8) found that the drafted documentation named a configuration option the delivered code does not expose, a plan defect, so review.dispose routed one correction to change.write. Shows the one route, the coverage set, the execution-stop line and the lines that wait. -->
 
 entry: 9
 kind: review disposition
@@ -14,7 +14,7 @@ source: review entry 8 (review.delivery, round 1), its open line documents-match
 purpose: decide the one open line of the delivery review and route the correction as far back as it reaches
 authority: none needed (the correction stays within the approved meaning; the execution approval of 2026-12-02 stands for the corrected plan)
 base: 0b7a6e3
-summary: one line accepted as a plan defect (substance, reach plan); routed to change.write, coverage bounded; execution stopped at d8e4f21
+summary: one line accepted as a plan defect (substance, reach plan); routed to change.write, coverage bounded; no execution was live, so none was stopped
 of: review 8 line 2
 reach: plan
 coverage: bounded

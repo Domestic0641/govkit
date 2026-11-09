@@ -719,3 +719,115 @@ pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (
   "Continue" messages that resumed S2 (3.1) and S3 (4.2, both
   resumptions) were the owner's. Review finding CR2 is resolved
   (`findings.md`, Change Review round 1).
+
+## Change Review round 1: corrections CR1, CR3 and CR4
+
+Made by a new Change Execute session (Claude Opus 5.5, high) on
+2026-11-09. It follows the handoff in `findings.md`, Change Review round 1,
+"Correction handoff to Change Execute", which the owner approved ("Approve .
+I sent the continue messages"). The session made the corrections itself,
+launched no sitting and edited no task file. W is
+`roadmaps/action-framework-conversion/workspace/`. Check outputs are in
+`evidence/cr1/`.
+
+### CR1: the task standard as approved
+
+- **H-K8** (`W/drafts/review.mapping.md`): "Independent tasks are marked so
+  and run in parallel; dependent tasks are in order; small related tasks
+  are grouped into one. The writer sizes the tasks; the executor chooses
+  the sessions and does not re-split them." is replaced by the approved
+  sentences: "Tasks that can run independently are marked so, and
+  dependent ones are in order. Small related tasks may be grouped." The
+  first two sentences and the parenthesis are kept.
+- **G8's summary:** "small related tasks grouped" now reads "small related
+  tasks may be grouped". The same summary appears in two more places with
+  the same dropped "may", so they were corrected the same way:
+  - `W/drafts/review.md`, `review.planning`'s notes (line 102);
+  - `W/conversion/review/distillation.md`, G8's departure (line 77).
+
+  The handoff named only G8's row. The two copies were changed because
+  they carry the same defect, and CR1's remedy is to align the summary
+  with the approved sentences.
+- **H-K6:** checked against `for-owner.md`, Owner answers, question 1. Not
+  changed. Its `write-plan` clauses repeat the approved sentences. Its
+  Purpose replacement ("the decomposition being the writer's") restates
+  "its purpose line stops handing decomposition to the executor".
+- **H-K7:** checked the same way. Not changed: it adds nothing beyond the
+  approved proposal. It leaves out "Small related tasks may be grouped",
+  which gives a permission with nothing to check, and "and changes no
+  meaning". The second is an omission, not an addition, so it is outside
+  what CR1 asked this session to correct. It is noted here for round 2.
+- With these changes, the "as approved" claims in 6.2, `W/HANDOFF.md` and
+  `W/STATUS.md` hold. No other file states the removed clauses ("run in
+  parallel", "re-split", "grouped into one").
+
+### CR3: the reach lists and the example
+
+- `W/drafts/templates/idea-ledger/review-disposition.md`: the reach list in
+  the comment is now `objective | research | sequence | meaning | none`,
+  as in the header.
+- `W/drafts/review.md`: both "Review disposition entry." Write rules (the
+  change ledger's and the idea ledger's) now say "the entry's `reach` is
+  the earliest layer any accepted line reaches, or `none` when every line
+  was rejected or overtaken". H-I2 and H-I4 give their text as "as
+  `drafts/review.md`", so they carry the sentence without an edit.
+- `W/drafts/templates/examples/change-ledger/review-disposition.md`:
+  - The summary now reads "no execution was live, so none was stopped",
+    which agrees with the Route section.
+  - The comment calls entry 8 "the first review of the complete delivery",
+    as the Round section does.
+  - The comment's "the execution stop" now reads "the execution-stop line",
+    since no stop happens in the example.
+
+### CR4: the owner sheet
+
+`W/conversion/review/for-owner.md`: one line was added after the paragraph
+that says "a yes changes nothing": "The questions below are kept as you saw
+them. Your answers, under Owner answers at the end, take precedence; in
+particular, question 1 was not drafted as (a)." The handoff gave that
+paragraph's location as line 16. In the file it is line 12, at both
+`7bc6081a` and `0fbdcd1d`. The line was placed by the quoted text.
+
+### Checks after the corrections
+
+- **Review checker** (from W, `node bin/check-mapping.mjs review`, normal
+  and `--strict`): 0 problems and 0 warnings in both modes.
+- **Other checkers:**
+  - planning 7/7, frame 3/4, change 0/23 problems (normal/strict), equal
+    to D6;
+  - warnings: planning 3, frame 36, change 25;
+  - every output matches `evidence/final/` line for line, apart from the
+    header line.
+- **Framework untouched:** `git diff --quiet 9fd9aedd -- openspec-kit2/`
+  exits 0.
+- **`check-framework.mjs`:** exits 0, with 41 `ok` lines and no other
+  lines.
+- **`check-server.mjs`:** exits 0, with 0 problems; `/api/drafts` lists 4
+  actions. No check server was left running. The owner's site (pid 4167626)
+  was left untouched.
+- **Validation:** `openspec validate draft-review-workflow --strict`
+  reports "Change 'draft-review-workflow' is valid", with `skip_specs` and
+  zero deltas.
+- **Whitespace:** `git diff --cached --check 9fd9aedd`, run on the staged
+  correction, exits 0.
+- **Boundaries:** the staged paths are the six W files named above, this
+  change's `evidence.md` and `evidence/cr1/`. All are inside the change's
+  Boundaries.
+- **Not rerun:** the AE4 to AE6 records. Their sources (the audit, the
+  sittings' launches and `progress.md`) did not change.
+
+### Pre-integration check (correction)
+
+Run on the staged correction (tree below) before this record was added. The
+full output is in `evidence/cr1/pre-integration-check.txt`.
+
+```text
+pre-integration check: pass
+tree: 703bf9c3acf431450697593589c3c07cdfd4b7bb
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 272314ms
+summary: tests 542, pass 540, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (openspec/changes/draft-review-workflow/model-roles.yaml changes kit behaviour)
+```

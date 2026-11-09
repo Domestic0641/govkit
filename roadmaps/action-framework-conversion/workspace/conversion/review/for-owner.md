@@ -11,6 +11,8 @@ Read it with:
 
 Decide from this sheet; the ledger is evidence. Each question below has a recommendation, and the drafts already follow it, so a yes changes nothing.
 
+The questions below are kept as you saw them. Your answers, under Owner answers at the end, take precedence; in particular, question 1 was not drafted as (a).
+
 **Remediation needed first: done.** R1 (Claude Fable 5.1 high, 2026-11-09, commits `636936e7` to `b280c126`) fixed AF-1, AF-2 and the four minor findings; R2 (Claude Fable 5.1 high, 2026-11-09, `af27343f`) fixed AF-3 with your answer to question 2; `audit.md`'s remediation list records each. Of the three material findings:
 - **AF-1 and AF-2:** two kit conditions were recorded as "already stated" in `framework.md` but are not there. Fixed as held items H-K4 and H-K5 for A4b; neither needed you.
 - **AF-3:** fixed in R2 by your answer to question 2, option (a).
