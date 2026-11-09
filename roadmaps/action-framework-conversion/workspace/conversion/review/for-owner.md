@@ -1,51 +1,145 @@
 # For the owner: review
 
-Started in pass 2b (distiller, Claude Fable 5.1 high, S2 of change `draft-review-workflow`, 2026-11-09) and extended by passes 3, 4a and 4b of the same sitting. The S3 audit sitting rewrites it as the one-page sheet (brief §9, pass 5b) and adds its remediation list. Items marked **(you)** need your decision; each comes with a recommendation, and the drafts carry the recommendation so that a yes changes nothing.
+Pass 5b, written by the converter (Claude Opus 5.5, high, fresh) on 2026-11-09 in S3 of change `draft-review-workflow`. It builds on two sources:
+- the distiller's sheet from passes 2b–4b (Claude Fable 5.1 high, S2);
+- the audit, `audit.md`, with findings AF-1 to AF-7.
 
-Read it with `drafts/review.md`, `drafts/review.mapping.md`, the drafted templates under `drafts/templates/` and `conversion/review/distillation.md`.
+Read it with:
+- `drafts/review.md`: the four review actions, the two ledger items and `execution-stop`;
+- `drafts/review.mapping.md`;
+- the drafted templates under `drafts/templates/`.
+
+Decide from this sheet; the ledger is evidence. Each question below has a recommendation, and the drafts already follow it, so a yes changes nothing.
+
+**Remediation comes first.** Three findings are material:
+- **AF-1 and AF-2:** two kit conditions were recorded as "already stated" in `framework.md` but are not there. Neither needs you.
+- **AF-3:** needs your answer to question 2.
 
 ## Conflicts
 
-None raised. Two apparent conflicts between kit statements were already decided by you and are classified, not raised:
+The distiller raised none. Two apparent conflicts were already decided by you and are classified:
+- **Owner-requested isolation** (R238, R358, R239, R359, R301b). The kit spec tells you to open a fresh session, and only automatic entry may isolate; the skills say the opposite. You decided frame C1 on 2026-10-25: one isolated review, dispatched from the planning session, unless you ask for it in context. The spec rows are `superseded:M3`.
+- **The round count** (R53a, R65c, R289, R390, R770–R772c). The kit counts Execute escalations per blocker, apart from review rounds. You decided one count per change, with two unattended rounds (decision B, 2026-10-27). The audit found what that leaves open: see question 2.
 
-- **Owner-requested isolation** (R238, R358: the spec tells the owner to open a fresh session; R239, R359: only automatic entry may isolate; R301b: an owner-requested review runs in context). The skills say the opposite, and you decided it on 2026-10-25 (frame C1): one isolated review, dispatched from the planning session, unless you ask for in-context. The five spec rows are `superseded:M3`.
-- **The round count** (R53a, R65c, R289, R390 and the standard's R770–R772c): the kit counts Execute escalations per blocker apart from review rounds and lets a bounded cycle run after the initial inspection; you decided one count per change with two unattended rounds (decision B, 2026-10-27). The rows go to `review.dispose › correction-reach`; what the shared rule does not yet say is a held item (Q2 below).
+R717's "pending owner decision" disposition is replaced, not lost. The owner need is routed to the earliest action whose stop can ask it (HANDOFF §c item 43 a).
 
-No kit duty was found without a home in the design. The nearest was the kit's "pending owner decision" disposition value (R717), which the design replaces by routing the owner need to the earliest action whose stop can ask it (HANDOFF §c item 43 a); it is drafted that way.
+## Material drops and rows you might want back
 
-## Questions
+- **AF-1. The practice archive's full-tree whitespace check on every round** (R52a, R283a, R283c).
+  - **What G66 claimed:** that `openspec-archive-rehearsal` already states the check.
+  - **What the item says:** it runs only the bounded policy, and only at completion.
+  - **Consequence:** replayed on the archived change `adopt-planning-frame-change-drafts`, its CR4 (trailing whitespace in captured evidence) would surface only after your acceptance, not at the plan review that caught it.
+  - **Fix:** a held item for A4b.
+- **AF-2. OpenSpec store handling** (R94b, R347, R348).
+  - **What G65 claimed:** that `openspec-apply-instructions` states it.
+  - **What `framework.md` says:** nothing; "store" appears nowhere in it.
+  - **What is lost:** a review can silently read the nearest local root.
+  - **Fix:** a held item for A4b, or `superseded:` with a reason if stores are outside the design.
+- **Superseded rows you might want back.** There are 180 superseded rows. Almost all are structural:
 
-- **Q1 (you). The disposition entry's name.** `review.dispose` writes its decisions in its own entry (item 11: the committed review line is never edited). Each ledger needs an entry kind for it, and the idea ledger already has `disposition` for an idea's outcome (withdrawn, became, absorbed, realized). Options: (a) `review disposition` in both ledgers; (b) `finding disposition`; (c) `disposition` in the change ledger only and another name in the idea ledger. **Recommendation: (a).** One name in both ledgers, because `review.dispose` writes to either depending on where the line was raised; "review disposition" says what it disposes (a review entry's lines, and a blocker treated like one) and cannot be read as the idea's outcome. The drafts and templates use it. Decided here, A4b adds the Template fields.
-- **Q2 (you). Where the owner's effectively-new question is asked.** The kit asks it at Stage 2 (R53c, R146j, R608b). In the design `review.dispose` has no stop except the round limit, so it *proposes* effectively new by setting the routed line's coverage with its reason, and the proposing action's approval stop (`change.propose` for the meaning, `idea.intent` for the objective) asks it with the re-approval. **Recommendation: keep it so**; it follows `review.isolation` ("the agent may only propose effectively new ... it takes effect after the owner's yes") and adds no stop. Drafted that way. Knock-on: the Context contingencies of `change.propose` and `idea.intent` read `review.coverage` today; with the coverage of the correction on the disposition entry they should read `review disposition.coverage` (held item H6 in the mapping; A4b or A6).
-- **Q3 (you). Item 29, `change.write`'s unapproved choices.** Task decomposition, order and each task's proof are the writer's choices; no owner approves them. Options: (a) leave them to `review.planning`'s judgments as they stand (`plan-faithful` checks each task is observable, names its proof and carries decision-bearing detail; `done-items-reached` checks every done item has its proof), with one sentence naming decomposition, order and proof as the choices judged against the design and the tasks entry's rules; (b) a named judgment added to `review.planning` (for example `tasks-well-chosen`) with its own entry line; (c) the design fixes them in advance at `change.propose`, approved with the meaning. **Recommendation: (a).** The owner approves the meaning before the plan and approves execution of the reviewed plan after it; that second yes is the owner's acceptance of the plan including its task choices, after independent review, and `review.planning` presents the task shape and proofs in the acceptance preview at that stop. A separate judgment (b) would add a line that the two existing judgments already make, and (c) would put execution detail into the meaning the design freezes, which `change.write` exists to keep out of it. The `plan-faithful` sentence is drafted as (a) and marked pending your decision in the mapping.
+  | Decision | Rows | What it removed |
+  |---|---|---|
+  | M7 | 66 | dropped workflows |
+  | M4 | 44 | records |
+  | M14 | 32 | later workflows |
+  | M2 | 11 | one planning workflow for every kind of work |
+  | M3 | 8 | Context and Profile as the action's own settings |
+  | M6 | 7 | separate roles |
+  | M12 | 7 | OpenSpec's workflow skills |
+  | M10 | 3 | isolation only where work can collide |
+  | M1 | 2 | meaning made in conversation, then written |
+
+  Two are real choices:
+  - **R75b and R222b.** "The owner's confirmation of the correction also confirms execution unless the owner withholds it." Under the design, your meaning approval does not carry execution by default; an explicit direction does (`framework.md:66`). **Recommendation: leave them superseded.**
+  - **R519 and R520.** A reviewer model pair chosen by the plan, overriding the role default. M3 removed plan-held reviewer choices. **Recommendation: leave them superseded.**
 
 ## Departures
 
-Recorded per group in `distillation.md` (Part "Departures recorded in this pass") and, with the schema rules each touches, in `drafts/review.mapping.md`.
+Each departure is recorded with the schema rule it touches in `drafts/review.mapping.md`.
+- **D1.** `review.delivery` reviews in three steps (`review-delivery`, `documents-match-plan`, `outcome-evidenced`), not one.
+- **D2.** The kit's Preflight owner stop becomes a Blocked if on `read-plan` and `read-delivery`.
+- **D3.** The acceptance preview is shown at `execute-now-or-hold`.
+- **D4.** `review.dispose` has a `resume` route and a `none` reach, for a run whose lines are all rejected or overtaken.
+- **D5.** The archived-correction review (KM-11) is a scope condition, pending A1c.
+- **D6.** `review.dispose` proposes "effectively new"; the proposing action's stop asks it (question 4).
+- **D7.** `review.dispose` writes its own `review disposition` entry; the line it disposes is never edited (item 11).
+- **D8.** The worker's packet check is text (tooling T4).
+- **D9.** An explicit `blocked` route on `review.planning` and `review.delivery`, dropped at adoption (H-C1).
 
-- **D1.** `review.delivery` reviews in three steps (`review-delivery`, `documents-match-plan`, `outcome-evidenced`) instead of the kit's one, so the documentation-family criterion and the evidence per done item each have one line and one `Against` set; `review-delivery` and `read-delivery` keep their labels, which the frame ledger cites.
-- **D2.** The kit's Preflight stop for the owner (a bounded correction that proved effectively new) is a Blocked if on `read-plan` and `read-delivery`; `review.dispose` routes the need to the proposing action's stop.
-- **D3.** The acceptance preview is presented at `execute-now-or-hold`; a review step cannot address the owner.
-- **D4.** `review.dispose` gains a `resume` route to the raising action (reach `none`), so a run whose lines are all rejected or overtaken lets the raising action take its ordinary route.
-- **D5.** The archived-correction review (KM-11) is a scope condition of `review.delivery`'s read and review steps, pending A1c.
-- **D6.** `review.dispose` proposes effectively new on its disposition entry; the proposing action's stop asks (Q2).
-- **D7.** `review.dispose` writes its own `review disposition` entry; the review line it disposes is never edited (item 11).
+**Missing departure (AF-4).** The kit could correct one newly exposed defect inside the same plan review round (archived R2-1). Under the drafts, a review step only records, so the defect goes through `review.dispose` and costs a round. This needs a D10.
 
 ## Assumptions
 
-- **A1.** A line raised against the idea (an idea-ledger review entry) is disposed in the idea ledger's `review disposition` entry; a line raised against the change in the change ledger's. `framework.md`'s `review.dispose` already conditions its Records this way.
-- **A2.** The blocker entry the preamble's blocked route writes is not declared on either ledger item in `framework.md`. The drafts name "the blocker" as the open-items fact pastes it; declaring the entry is the frame's (A4b), listed as a held item.
-- **A3.** The archived own-branch correction review (KM-11: R96–R104, R396, R774) is carried on `review.delivery` as a scope condition at `read-delivery`, pending A1c's decision on whether the archived-change recovery remains.
+- **A1.** A line raised against the idea is disposed in the idea ledger, and one raised against the change in the change ledger.
+- **A2.** The blocker entry the blocked route writes is declared by neither ledger; declaring it is A4b's (H-K3).
+- **A3.** The archived own-branch correction review (R96–R104, R396, R774) waits for A1c.
+
+## Questions for the owner
+
+1. **Item 29: who checks `change.write`'s own choices.**
+   - **The choices:** task decomposition, order and proof. No owner approves them.
+   - **The weak point:** `plan-faithful` judges them "against the design and the tasks entry's rules". That catches a task that contradicts the design, but not a task that settles something the design leaves open. That case rests on you reading the task shape in the acceptance preview at `execute-now-or-hold`.
+   - **Options:**
+     - (a) keep that sentence and the existing judgments;
+     - (b) add a named `review.planning` judgment (for example `tasks-well-chosen`);
+     - (c) fix the choices in the design at `change.propose`.
+   - **Recommendation: (a).** Your execution yes, after independent review and with the preview, is the approval of the task choices. Option (b) repeats `plan-faithful` and `done-items-reached`. Option (c) puts execution detail into the meaning.
+   - Drafted as (a), marked pending.
+2. **One round count across plan and delivery reviews (AF-3).**
+   - **The rule:** H-R1 runs one count across every review entry of the change, and only your direction resets it.
+   - **The problem:** your execution approval is often given in advance, and then no stop asks. In that case the planning rounds use up the delivery's rounds. In the replay, the first delivery review is round 4: `reviewer-dispatch` refuses the isolated review it requires, and the run stops for you where the kit ran unattended.
+   - **Options:**
+     - (a) the first review of a complete delivery starts a new count at 1, and a plan review entered for a delivery finding carries that delivery count;
+     - (b) keep one count and accept the extra stop, recorded as a departure.
+   - **Recommendation: (a).** It keeps decision B's limit of two unattended correction rounds for each product, and matches what the kit did.
+3. **The disposition entry's name.**
+   - **Options:** (a) `review disposition` in both ledgers; (b) `finding disposition`; (c) `disposition` in the change ledger only.
+   - **Recommendation: (a).** `review.dispose` writes to either ledger, and `idea-ledger` › `disposition` already means an idea's outcome.
+   - Drafted as (a); A4b adds the Template fields.
+4. **Where "effectively new" is asked** (R53c, R146j, R608b).
+   - **The kit:** asks it at Stage 2.
+   - **The drafts:** `review.dispose` sets the routed line's coverage with its reason, and the proposing action's stop (`change.propose` or `idea.intent`) asks it with the re-approval.
+   - **Recommendation: keep this.** It follows `review.isolation` and adds no stop.
+   - Knock-on: those actions' Context contingencies read `review disposition.coverage` (H-K1, A4b or A6).
 
 ## Tooling
 
-- **T1.** R211's warning ("review: with out-of-scope") stays although the alternative is named in the Note; check-mapping line 118 reads the destination, not the Note. The row is resolved to `out-of-scope:other workflow`, so the warning is gone from this ledger.
-- **T2.** The checker loads only this workflow's `catalogue-additions.md`, so `command:integration-check` is declared a third time here (frame, change, review). One shared additions file would remove the repetition (C1 or the mapping tool's owner).
-- **T3.** With a review ledger present, the change checker reports five more warnings (25, not D6's 20): review rows R4e, R186a, R187a, R584 and R585 go to `change.write`'s plan written route, which the change distillation does not cite. They are held items here (mapping, "Rows held for other workflows"); the warnings are the cross-ledger check working as built. Problem counts are unchanged.
-- **T4.** Neither the mapping checker nor the server's `/api/drafts` merges the preamble topics of `framework.md` into the drafts check, so a drafted step with `Blocked if` fails invariant 8 unless its action names a `blocked` route of its own. `review.planning` and `review.delivery` therefore carry an explicit `blocked` route that repeats the default (departure D9, held item H-C1: A4b drops them); `review.worker` cannot (a returning action has one route), so its packet check is text (departure D8). The fix is C1's: merge `framework.md`'s topics as the catalogues are merged.
-- **T5.** The `resume` route's target is "the raising action", which varies; the parser accepts the text and resolves it to no action id. C1 decides how a route to the raising action is expressed.
-- **T6.** `catalogue-additions.md` has no `## information:` form for a property added to an existing entry; the `of` property is declared in prose under the item's heading and carried by the whole-drafted item (design D4), which is what the checker resolves.
+- **T1.** The R211 warning is resolved.
+- **T2.** `command:integration-check` is declared three times, once per workflow's additions file. `review.delivery` reads its record, so it depends on A4b adopting it.
+- **T3.** The change checker shows 5 more warnings (25 rather than D6's 20): review rows R4e, R186a, R187a, R584 and R585, held for `change.write`. This is expected.
+- **T4.** The checker does not merge `framework.md`'s preamble topics, so the drafts carry D8 and D9 (C1).
+- **T5.** The `resume` route's variable target resolves to no action id (C1).
+- **T6.** There is no `## information:` form for one added property (C1).
+- **New:** the checker reads `drafts/review.md` but not `drafts/review.mapping.md`. The audit checked the mapping's citations with its own script.
 
 ## Counts
 
-After pass 4b: 1,284 rows (1,279 plus R775–R779), 0 `review:`, 0 problems and 0 warnings, normal and strict; planning 7 and 7, frame 3 and 4, change 0 and 23 (D6), change warnings 25 (T3). `drafts/review.md`: four actions, two whole-drafted Information items, one command; `drafts/templates/`: four templates and five examples; held items H-R1, H-R2, H-R3, H-R5, H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K3. After pass 2b: 1,279 rows, 0 `review:`, 0 problems, 0 warnings. Sample: seed 20261109, 47 of 934 eligible rows, 1 correction (R273). Judgment calls the converter named: R644–R646 with R58b and R201 placed once on `planning.outcome-fidelity`; the acceptance preview placed once on `execute-now-or-hold` (R71, R234a, R355b, R742b); R495b (`superseded:M14`) and R727 (`rule:review.correction-routing`) confirmed: the meaning briefing is the proposing action's ("The proposing action asks"), never Stage 2's or Update's.
+**Ledger:** 1,284 rows, 734 in scope, 0 `review:`.
+
+**Checker** (before and after the audit, unchanged):
+
+| Ledger | Normal | `--strict` |
+|---|---|---|
+| review | 0 problems, 0 warnings | 0 problems, 0 warnings |
+| planning | 7 problems | 7 problems |
+| frame | 3 problems | 4 problems |
+| change | 0 problems, 25 warnings | 23 problems, 25 warnings |
+
+All match design D6 except T3.
+
+**Audit:**
+
+| Measure | Count |
+|---|---|
+| Sample | 74 rows, seed 20261109 |
+| Misses | 2: R94b, condition lost (material); R518, record error (minor) |
+| Drafted elements checked | 73 |
+| Elements without support | 0 |
+| Conditions lost | 2, both material |
+| Replay differences with no departure | 3 |
+| Findings | 7 (3 material, 4 minor), 1 needing you |
+
+**Compared with the earlier audits:** planning had 1 miss in 75, with 5 conditions lost. The review's material losses both sit in "adds nothing" catalogue groups.
+
+## Owner answers
+

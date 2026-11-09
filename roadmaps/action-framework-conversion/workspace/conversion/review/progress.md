@@ -11,8 +11,8 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 3 distill | distiller | done (distiller, Claude Fable 5.1 high, S2, 2026-11-09; after the pass 2b commit) | `distillation.md`: 753 rows in 72 groups (G1–G72; G19 points at G2) plus 24 `routing-layer:` rows held in G35 and 5 appended decision rows (R775–R779: `objective-sound`, the `resume`, `revise objective` and `more research` routes, the idea ledger's disposition record). 40 rows re-pointed for the delivery split (`documents-match-plan`, `outcome-evidenced`), the worker's `read-product`, `return` and purpose, and the `revise meaning` route, each Note prefixed `3:`. Held items for A4b: H-R1, H-R2, H-R3, H-R5, H-R7 (five shared rules), H-I1–H-I4 (the two ledger items). Part H cites or absorbs every held group of the planning (18 rows), frame (81) and change (36) distillations. Departures D1–D7. Checker 0 problems, 0 warnings; planning 7 / frame 3 / change 0 unchanged |
 | 4a catalogue drafts | converter | done (distiller in the converter's place, Claude Fable 5.1 high, S2, 2026-11-09; after the pass 3 commit) | `drafts/review.md`: Information `change-ledger` and `idea-ledger` copied whole from `framework.md` with the `of` property on the review entry, the `review disposition` entry (no Template field) and the write-rules sentences merged in (G31, G56, G57; design D4); Command `execution-stop` (Kind route; G30). Templates drafted whole under `drafts/templates/`: `change-ledger/review.md` and `idea-ledger/review.md` (item 7's `of:` lines, item 11's sentence replaced), `change-ledger/review-disposition.md` and `idea-ledger/review-disposition.md` (new). Replacement examples under `drafts/templates/examples/`: `change-ledger/review.md`, `idea-ledger/review.md`, `change-ledger-run.md`, `idea-ledger-run.md` (the `of` lines; the delivery review's three lines) and a new `change-ledger/review-disposition.md`. No fact and no profile to draft. Checker 0 problems, 0 warnings (strict 36, the undrafted actions, until 4b); planning 7 / frame 3 (strict 4) / change 0 (strict 23) unchanged; `git diff --quiet 9fd9aedd -- openspec-kit2/` exits 0 |
 | 4b action drafts | distiller | done (distiller, Claude Fable 5.1 high, S2, 2026-11-09; after the pass 4a commit) | `drafts/review.md`: `review.planning` (eight steps as the card, the preview at `execute-now-or-hold`, a Blocked if on `read-plan`, routes plan passed, hold and an explicit blocked), `review.delivery` (`read-delivery` with a Blocked if; three review steps: `review-delivery`, `documents-match-plan`, `outcome-evidenced`; delivery passed and an explicit blocked), `review.worker` (the card, the packet check as text), `review.dispose` (three steps; Records the two `review disposition` entries; seven routes: five with `execution-stop`, rework, and `resume` to the raising action; the round-limit Stop at `correction-reach`). `drafts/review.mapping.md`: element tables, the four regression scenarios, held items H-R1–H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K3, the item 7 pairs, departures D1–D9 with their schema rules, the rows held for A1b, A1c, A6 and `change.write`, Q1–Q6. Ledger: R52e, R97 re-pointed to the explicit blocked routes (`4b:`). Checker: review 0 problems, 0 warnings, normal and strict; planning 7 / 7, frame 3 / 4, change 0 / 23 (D6; 25 warnings, T3); the server's `/api/drafts` computation replayed offline, 0 problems on 4 actions; `git diff --quiet 9fd9aedd -- openspec-kit2/` exits 0 |
-| 5a audit | converter (fresh) | not started | |
-| 5b for-owner | distiller | not started | |
+| 5a audit | converter (fresh) | done (converter, Claude Opus 5.5 high, fresh, S3, 2026-11-09) | `audit.md`: seed 20261109, 74 of 734 in-scope rows, 2 misses (R94b condition lost, material; R518 record error, minor); 73 drafted elements checked, 0 unsupported; 2 conditions lost (G65 store handling, G66 per-round whitespace policy); 8 rows in two groups' Rows lines; cross-ledger check clean (135 held rows cited or absorbed; 134 `review.*` rows elsewhere, 0 uncited, 0 bad labels); A1a items 7, 11, 14, 29, 30 and 43(a) located and judged; the 4 regression scenarios pass; replay of `2026-11-03-adopt-planning-frame-change-drafts`: 7 points, 3 differences with no departure. Remediation list AF-1 to AF-7: 3 material, 4 minor; 3 judgment, 4 mechanical; 1 needs the owner (AF-3). Checker unchanged: review 0 / 0; planning 7 / 7, frame 3 / 4, change 0 / 23 (25 warnings, T3); `openspec-kit2/` unchanged |
+| 5b for-owner | converter (in the distiller's place, as the S3 task assigns) | done (converter, Claude Opus 5.5 high, fresh, S3, 2026-11-09) | `for-owner.md` rewritten as the one-page sheet: the distiller's two classified conflicts and R717, material drops AF-1 and AF-2, superseded rows to reconsider (R75b, R222b, R519, R520), D1–D9 plus the missing D10, A1–A3, questions for the owner 1–4 (item 29 first; the round count, AF-3; the disposition name; where effectively new is asked), T1–T6 and one new tooling note, counts, remediation first; empty "Owner answers" |
 | owner review | owner | not started | |
 
 ## Pass 1-2a log
@@ -123,3 +123,50 @@ Judgment calls the converter named, checked separately: R644–R646 and R58b, R2
 **Shortened or for another sitting.** (1) The `review disposition` example (`drafts/templates/examples/change-ledger/review-disposition.md`) is one imagined run; a second example for the idea ledger and a run showing a round-limit stop were not written. (2) `templates/examples/timeline.md` was not replaced; its entry 12 phrase is listed under H-T5. (3) The G63 absorption into `review-delivery` compresses 40 skill lines into one delta-section sentence; the auditor should check the removed, renamed and removal-only cases survive. (4) The `of` values in the replacement runs are my reading of the imagined change's entry numbers (research entries 1–4, idea versions 1–3); the auditor may find one off by one. (5) `review.dispose › read-open-items` cites `review.rigor` only for the round and coverage read; whether it should cite the open-items fact by id is mapping Q4. (6) I did not re-read `framework.md`'s six `review.planning` judgments word by word against the planning ledger's rows that fed them (planning G92, G93 and the review-objective rows): the card's sentences were taken as the owner's and extended only where review rows add a condition. (7) KM-11: the pre-integration record check and the archived-correction scope are drafted on `review.delivery` as text conditioned on A1c; if A1c retires the archived-change recovery, the sentences at `read-delivery` and `review-delivery` and the Note go.
 
 **Tooling.** T1–T6 in `for-owner.md`. The checker and the server merge no preamble topics for the drafts check (T4) and resolve no "raising action" target (T5); both are C1's. The sample's generator is recorded above (seed 20261109); the auditor's second sample should exclude those 47 rows.
+
+### S3 → R1 (converter, Claude Opus 5.5 high, fresh, 2026-11-09)
+
+**What S3 did.** S3 wrote `audit.md` (pass 5a) and rewrote `for-owner.md` (pass 5b). It changed no ledger, distillation, draft, mapping, template or catalogue file. The review checker gives the same result before and after: 0 problems, 0 warnings, normal and `--strict`. Planning 7 / 7, frame 3 / 4 and change 0 / 23 match D6; change has 25 warnings, not D6's 20 (T3). `git diff --quiet 9fd9aedd -- openspec-kit2/` exits 0.
+
+**The sample.**
+- Seed 20261109; mulberry32 with a Fisher–Yates shuffle over the in-scope ids in ledger order.
+- 74 of 734 in-scope rows; the overlap with the 2b sample is R146n only.
+- 2 misses: R94b (condition lost, material) and R518 (record error, minor).
+
+**Other counts.**
+- 73 drafted elements checked, 0 without support.
+- 2 conditions lost, both material.
+- 3 replay differences with no departure.
+
+**Remediation list: 7 findings.**
+- 3 material: AF-1, AF-2, AF-3.
+- 4 minor: AF-4 to AF-7.
+- 3 judgment (AF-1 to AF-3) and 4 mechanical.
+- 1 needs the owner: AF-3.
+
+Design D1 therefore puts R1 on Claude Fable 5.1 high.
+
+**For R1, in order.**
+1. **AF-1.** Add held item H-K4 (`openspec-archive-rehearsal`: the full-tree whitespace policy on every run; preserved-evidence findings are non-blocking, never clean; missing proof blocks). Correct G66's "Already stated".
+2. **AF-2.** Add held item H-K5 (`openspec-apply-instructions`: store support check, `--store` propagation, fail closed for a required store, the local-root limitation recorded). Correct G65. Re-point R94b, R347 and R348 only if you judge stores outside the design, with the reason.
+3. **AF-3. Leave open:** it needs the owner's answer to sheet question 2, recommended (a), a new count at the first delivery review. Do not draft H-R1's sentence before the answer.
+4. **Minor findings, mechanical, touching no other finding:**
+   - **AF-4:** D10, the in-round correction departure. Its knock-on names AF-3.
+   - **AF-5:** G64's "Already stated", cut by M3.
+   - **AF-6:** the comment in the idea-ledger review example.
+   - **AF-7:** the 8 rows in two groups' Rows lines.
+
+**Where to start reading.** `audit.md` parts 3 and 7 carry the evidence for AF-1 and AF-3:
+- `framework.md:2548` (the rehearsal runs the whitespace policy only at completion);
+- `framework.md:1750–1752` and `:2641` (the count, the limit, the dispatch guard);
+- the archived `plan-review.md:115–117` (CR4).
+
+**Withdrawn during the audit.** The suspected G10 loss (advance execution approval) is not a finding. `framework.md:66` carries it as `execution-approved`.
+
+**After R1.** Under design D5, the orchestrator stops for the owner. The sheet holds four questions:
+1. item 29;
+2. the round count (AF-3);
+3. the disposition entry's name;
+4. where "effectively new" is asked.
+
+Then the owner's answers go under "Owner answers", and R2 follows, applying AF-3 if the owner chooses (a).
