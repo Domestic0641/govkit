@@ -1,0 +1,45 @@
+{
+  "selection": {
+    "source": "owner-named",
+    "pair": {
+      "model": "claude-bridge/claude-fable-5-1",
+      "thinking": "high"
+    },
+    "tier": "default"
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "title": "Work #2 [1ac13e72]",
+      "args": [
+        "run",
+        "--background",
+        "--json",
+        "--workspace",
+        "wks_c3bd197af09b9146",
+        "--title",
+        "Work #2 [1ac13e72]",
+        "--provider",
+        "pi",
+        "--model",
+        "claude-bridge/claude-fable-5-1",
+        "--thinking",
+        "high"
+      ],
+      "error": null,
+      "classification": "started",
+      "correction": null,
+      "adoptedSessionId": null
+    }
+  ],
+  "sessionId": "68c1e398-3eb3-448c-bc69-cdeedce7c8e3",
+  "workspaceId": "wks_c3bd197af09b9146",
+  "requested": {
+    "provider": "pi",
+    "model": "claude-bridge/claude-fable-5-1",
+    "thinking": "high"
+  },
+  "implementation": "paseo",
+  "status": "launched",
+  "reason": "packet-delivered"
+}

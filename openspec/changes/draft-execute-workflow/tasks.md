@@ -29,8 +29,8 @@ check, never while the sitting runs (D2 step 3).
 
 ## 3. S2: drafts, templates, held rows and mapping
 
-- [ ] 3.1 Launch S2 per D2 (`sittings/s2-distiller.md`, `claude-bridge/claude-fable-5-1`, high). Record as in 2.1.
-- [ ] 3.2 Wait and check per D2. Expected:
+- [x] 3.1 Launch S2 per D2 (`sittings/s2-distiller.md`, `claude-bridge/claude-fable-5-1`, high). Record as in 2.1.
+- [x] 3.2 Wait and check per D2. Expected:
   - commits `S2 pass 2b`, `pass 3`, `pass 4a`, `pass 4b` and `S2 done`, in that order;
   - `W/drafts/execute.md` with the two actions and any new catalogue items, and `W/drafts/execute.mapping.md` with held items, departures and the regression-scenario table;
   - the drafted templates and examples of design D4 under `W/drafts/templates/`, each a held item in the mapping;

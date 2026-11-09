@@ -149,3 +149,81 @@ Result: **equal to design D6.**
   problems (`/api/drafts` 4 actions). No framework server left running.
 
 Result: **S1 passed design D2 step 5.** The session is left idle.
+
+## 3.1 and 3.2 S2: distiller, passes 2b, 3, 4a and 4b
+
+- **B:** `1d3aba46` (after the orchestrator's record commit for S1;
+  worktree clean). Start state: the S1 check counts (`evidence/s1/`).
+- **Launch command** (2026-11-09T17:33Z, Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-execute-workflow/sittings/s2-distiller.md \
+    --model claude-bridge/claude-fable-5-1 --thinking high --task-source owner \
+    --approval "execute, approving the task files at 9657d093; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."
+  ```
+
+- **Helper result** (`evidence/s2/helper-result.json`): exit 0,
+  `status: launched`, `reason: packet-delivered`, one attempt (`started`),
+  selection `owner-named`, requested `pi` /
+  `claude-bridge/claude-fable-5-1` / `high`, session
+  `68c1e398-3eb3-448c-bc69-cdeedce7c8e3`.
+- **Observed model** (`paseo inspect`, after launch and when idle): `pi`,
+  `claude-bridge/claude-fable-5-1`, `high`. Equal to D1.
+- **Wait calls:** 1; nothing between waits; 2 `inspect` calls.
+- **Commits after B** (5, in order): `fa5e5b52` S2 pass 2b; `9e9fa4a3`
+  S2 pass 3; `a0008c14` S2 pass 4a; `113723f7` S2 pass 4b; `89442075` S2
+  done, passes 2b-4b.
+- **Files:** `W/drafts/execute.md` (actions `change.execute` and
+  `execute.worker`, and the rule `evidence.live-behaviour-check` drafted
+  whole; no new fact, command, information or profile item);
+  `W/drafts/execute.mapping.md` (element tables, held items H-R1 to H-R3,
+  H-I1 to H-I3, H-T1 to H-T6 and H-K9 to H-K11, item 7's pair, the four
+  documentation-family regression scenarios, the stop rows against
+  `execution-stop`, departures D1 to D9, questions Q1 to Q6);
+  `W/conversion/execute/distillation.md` (52 groups; Part F cites or absorbs
+  the 59 held rows: planning 1, frame 27, change 27, review 4);
+  `catalogue-additions.md`, `for-owner.md` (0 conflicts, Q1, Q2,
+  assumptions A1 to A3, tooling T1), `ledger.md` (662 rows) and
+  `progress.md` (the sample, the cross-check and the S2 → S3 note).
+  Templates under `W/drafts/templates/`: new `change-ledger/evidence.md`,
+  `change-ledger/blocker.md`, `change/tasks.md`,
+  `examples/change-ledger/evidence.md` and `examples/timeline.md`;
+  modified A1a-drafted `examples/change-ledger-run.md`.
+- **Paths:** `git diff --name-only B HEAD` lists 16 files, all in S2's
+  permission. No change to `W/drafts/review.md`, `W/drafts/review.mapping.md`,
+  A1a's review templates, `W/bin/`, `W/docs/`, `W/history/` or
+  `openspec-kit2/`. Worktree clean.
+- **Row and cell checks:**
+  - `W/STATUS.md`: only the execute row and the Next step changed.
+  - Change and frame ledgers, compared with `d4fadebb` by table cell
+    (`evidence/s2/ledger-cells-since-d4fadebb.txt`; script
+    `/tmp/dew-orch/ledger-cells.mjs`): non-row lines identical, row counts
+    unchanged (720 and 2,656), and only R225 to R235, R237 to R248
+    (change) and R475b (frame) changed, each in Destination and Note only.
+  - Each of the 24 names a step drafted in `W/drafts/execute.md`: change
+    R225 and R226 `execute.worker` › `do-task`; R227 to R235 and R237 to
+    R248 `execute.worker` › `is-each-task-done`; frame R475b
+    `change.execute` › `are-the-tasks-done`. No row was left.
+- **Sample and cross-check** (from `progress.md`): pass 2b sample seed
+  `20261110`, 22 of 445 eligible rows, 0 corrections; the converter's named
+  judgment calls confirmed. Consistency cross-check: consistent, no
+  correction.
+- **Checks** (outputs in `evidence/s2/`):
+
+  | Ledger | Normal | Strict | Expected (D6 after S2) |
+  | --- | --- | --- | --- |
+  | execute | 0 problems, 0 warnings | 0 problems | 0 and 0 |
+  | planning | 7 problems, 3 warnings | 7, 3 warnings | 7 and 7 |
+  | frame | 11 problems, 42 warnings | 11, 42 warnings | 11 and 11 |
+  | change | 0 problems, 32 warnings | 0, 32 warnings | 0 and 0 |
+  | review | 0 problems, 9 warnings | 0, 9 warnings | 0 and 0 |
+
+  The warning counts are unchanged since S1: the same 7 change and 9 review
+  cross-ledger warnings recorded there.
+- **K:** `git diff --quiet d4fadebb -- openspec-kit2/` exit 0;
+  `check-framework.mjs` exit 0, 41 `ok` lines; `check-server.mjs` 0
+  problems, `/api/drafts` 6 actions, 0 problems. No framework server left
+  running.
+
+Result: **S2 passed design D2 step 5.** The session is left idle.
