@@ -23,7 +23,8 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 |---|---|---|---|---|---|---|
 | 1 | `.agents/skills/osgk-plan-review/SKILL.md` | 188 | 105 | 0 | 19 | 0 (ledger: 644 problems, 0 warnings) |
 | 2 | `.agents/skills/osgk-change-review/SKILL.md` | 193 | 97 | 0 | 23 | 0 (ledger: 565 problems, 0 warnings) |
-| 3 | `openspec/specs/plan-review/spec.md` | 185 | 73 | 0 | 18 | 1 (ledger: 455 problems, 1 warnings) |
+| 3 | `openspec/specs/plan-review/spec.md` | 185 | 73 | 0 | 18 | 0; 1 warning (R211, `review:` with out-of-scope) (ledger: 455 problems, 1 warnings) |
+| 4 | `openspec/specs/change-review/spec.md` | 154 | 49 | 0 | 16 | 0 (ledger: 352 problems, 1 warnings) |
 
 ## Handoff notes
 
