@@ -2167,6 +2167,26 @@ test('--baseline expands a short commit ID and refuses an unknown one with the o
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
+test('-h and --help count only in flag positions, not as an option value', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const result = await main(['start', '--work', '--note', '-h']);
+  assert.equal(result.status, 'refused'); assert.notEqual(result.status, 'help');
+  assert.equal((await main(['start', '--work', '--note', 'x', '-h'])).status, 'help');
+});
+
+test('a library refusal carries problems, a corrected command and usage', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-identity-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
+    const result = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1'], directory);
+    assert.equal(result.reason, 'review-identity-missing'); assert.deepEqual(result.attempts, []);
+    assert.equal(result.problems[0].code, 'review-identity-missing');
+    assert(result.correctedCommand.includes('--baseline') && result.correctedCommand.includes('--coverage new') && result.usage);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
 test('--role resolves the default tier, including through a role reference, and every other form is refused first', async () => {
   const f = await commandFixture();
   try {

@@ -76,13 +76,15 @@ function correctedCommand({ operation, work, order, problems }) {
     else if (has('--thinking') && !has('--model')) parts.push('--model', '"<model>"');
     else if (!has('--model') && !has('--role')) parts.push(...(work ? ['--role', '"<role>"'] : ['--model', '"<model>"', '--thinking', '"<thinking>"']));
   }
+  if (codes.has('review-identity-missing') && !seen.has('--baseline')) parts.push('--baseline', '"<commit>"');
   if (codes.has('work-task-required-without-entry') && !seen.has('--task-file')) parts.push('--task-file', '"<file>"');
   if (codes.has('non-change-target-required') || codes.has('initiate-target-invalid')) parts.push('--target', '"<name>"');
   return `node .openspec-kit/bin/session-handoff.mjs ${parts.join(' ')}`;
 }
 
 export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
-  if (args.includes('--help') || args.includes('-h')) return { status: 'help', usage: USAGE };
+  // --help/-h count only where a flag could stand, not as the value of the option before it.
+  if (args.some((arg, i) => (arg === '--help' || arg === '-h') && !(i > 0 && (Object.hasOwn(FLAGS, args[i - 1]) || RETIRED.has(args[i - 1]))))) return { status: 'help', usage: USAGE };
   const [operation, ...rest] = args;
   let packet = '';
   const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
@@ -144,7 +146,9 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     const result = await sessionHandoff(operation, { ...request, ...derived, ...fields, implementation, packet });
     if (result.status === 'refused' && operation === 'start') {
       const list = result.problems ?? (result.reason === 'launch-confirmation-required'
-        ? [{ field: '--approval', code: result.reason, fix: 'State the launch to the owner and pass their yes as --approval "<owner words>".' }] : null);
+        ? [{ field: '--approval', code: result.reason, fix: 'State the launch to the owner and pass their yes as --approval "<owner words>".' }]
+        : [{ field: result.option ?? '--kind', code: result.reason, fix: result.reason === 'review-identity-missing'
+          ? 'Run from the change worktree on its change branch; a change review also needs --baseline <commit>.' : (result.recovery ?? `Resolve ${result.reason} and retry.`) }]);
       if (list) return { ...result, problems: list, correctedCommand: correctedCommand({ operation, work, order, problems: list }), usage: USAGE, attempts: result.attempts ?? [] };
     }
     return result;

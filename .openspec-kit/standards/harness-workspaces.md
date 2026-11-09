@@ -670,7 +670,7 @@ orchestration loop or Paseo MCP agent tools.
 ### Helper limits
 
 The helper stops a launch only for these limits, each returning the complete
-packet: Linux and the local Paseo host only; existing workspaces only; host
+packet: Linux and the local Paseo host only (a session on another host is this limit: report it with the packet and never reach that host through other tools, such as a Windows host connection or remote command); existing workspaces only; host
 memory admission (close your own finished sessions first); a provider or model
 that is not installed; bounded-review and round-4 rules; owner approval for
 higher tiers; Paseo unavailable.

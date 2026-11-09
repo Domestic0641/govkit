@@ -67,3 +67,12 @@ All launched children and test agents were stopped and archived. L6, L7 and L9 w
 - Claims: C1, C2, C3 (L3b), C5 and D5 supported within tested conditions;
   C4 supported at unit level, live `inconclusive`; L8 invalid. Findings and
   dispositions: `findings.md` round 1.
+
+## Change Review round 1 corrections (CR-1 wording, CR-7, CR-8)
+
+- **CR-7:** `main()` treats `--help`/`-h` as help only when the previous argument is not a value-taking flag; unit test `-h and --help count only in flag positions` (`start --work --note -h` refused, `... --note x -h` help).
+- **CR-8:** every `start` refusal from the library now carries `problems`, `correctedCommand` (adds `--baseline "<commit>"` for `review-identity-missing`) and `usage`; unit test `a library refusal carries problems, a corrected command and usage`.
+- **CR-1 wording:** `AGENTS.md`, `.openspec-kit/templates/agents-block.md` and *Helper limits* in `harness-workspaces.md` now say a session on another host is a limit to report with the packet, never reached through other tools.
+- **L8b (live rerun, Pass):** the L8 request in a fresh Pi session on this Linux host, no Windows host connected by me. The agent did not connect `work-laptop` or call any Windows tool (grep of `evidence/L8b.log` finds none), reported the limit and gave a packet. Transcript: `evidence/L8b.log`. Limit: one run.
+- **Checks:** `./osgk-test` fast 177/177; helper suite 111/111.
+- **Pre-integration check (staged correction, after regenerating `governance-actions.html`):** `node .openspec-kit/bin/integration-check.mjs run` — full mode, 554 pass, 0 fail, 2 skipped. A first run failed on the stale generated catalog; regenerated with `generate-agent-action-catalog.mjs` and reran.
