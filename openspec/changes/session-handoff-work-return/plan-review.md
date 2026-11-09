@@ -84,3 +84,32 @@ rename, four modified with accepted clauses verbatim, three added); proposal
 What Changes, Impact, packet scan and readiness; tasks 2.1, 2.2, 3.4, 4.3.
 Practice archive on the corrected tree: `passed`. Strict validation: valid.
 Next: Plan Review round 2, coverage `bounded`, context-integrated Stage 1.
+
+## Round 2
+
+- **Entry:** Change Update return (`update:` `5ff9ef30`).
+- **Preflight:** clean at `5ff9ef30`; `isPlanningComplete: true`; strict
+  validation valid; practice archive (`--target-ref main`) `passed`.
+  Complete-plan readiness: passed.
+- **Coverage / rigor / route:** `bounded`, Focused, context-integrated Stage 1
+  in this session (no helper call). Round 2 of the current count.
+- **Stage 1:** checked each RF correction against the plan and code:
+  D4 step 5 matches decision 1b and the spec scenarios; RF7 packet layout is
+  specified and tested; RF4 clauses are verbatim in the MODIFIED blocks and the
+  rename is declared; RF3 targets and exact sentences are in D6, the
+  Documentation Plan and task 3.4; E5 has quoted approval, `live-check` role,
+  SETUP-OK preflight, containment, RF8 label check, a launching fallback step
+  and an envelope (≤ 6 sessions, 45 min). The returning caller's own labels do
+  not affect `return`; an archived planner is excluded, so E5 step 3 yields
+  `planner-not-found`. No new findings.
+- **Stage 2:** no item requires disposition. **Plan stable.**
+
+### Acceptance preview
+
+- Automated Evidence: E1 (new unit tests), E2 (existing tests unchanged), E3
+  (full suite, strict validation), E4 (documentation diff and preserve-claim
+  proof; change-claim live check **waived**), E5 (live integration on local
+  Paseo).
+- Human Acceptance: owner acceptance at Change Review; none inferred.
+- Execution authority: the owner's protected-meaning confirmation (source
+  session) plus round 1 decisions cover Change Execute of this stable plan.
