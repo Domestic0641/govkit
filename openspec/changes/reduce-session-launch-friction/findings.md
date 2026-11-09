@@ -177,3 +177,11 @@ route waits for the owner.
   because the fixture had nothing to list. C5 holds.
 - **No new findings.** The residual gaps go to Human Acceptance: C2 live,
   C4 live inconclusive, one run per cell, an alias model.
+
+## Human Acceptance
+
+- **Owner decision (2026-11-09):** "Okay, accept and complete." Accepted at
+  `e8fecb5d` with the disclosed gaps: C2 and C4 rest on unit proof only;
+  one run per cell; the uncertain-start, default-branch and duplicate-record
+  paths are not tested live; the L8 `dir` call outcome is unknown; the
+  integration suite was not run.
