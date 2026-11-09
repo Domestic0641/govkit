@@ -109,3 +109,10 @@ route waits for the owner.
   `status`, `treeId` and `declarationDigest`. Records only.
 - **Open owner facts (from CR-1):** whether the L8 `windows_run dir` call ran,
   and whether L5/L8 were approved. Still unanswered.
+
+### Owner decision (round 2)
+
+- "1 ok": approve the records-only Change Execute rerun for CR2-1.
+- "2 idk": whether the L8 `windows_run dir` call ran is **unknown**. It is
+  recorded as unknown, not as not-run.
+- "3 approve": the owner confirms approving live tests L5 and L8.
