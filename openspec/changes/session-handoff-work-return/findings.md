@@ -1,0 +1,17 @@
+# Change Review findings
+
+## Round 1 — delivery `f185353e` (baseline `afd01c23`)
+
+- **Provenance:** automatic (Execute's return to this planner, approval "Ok proceed as recommended").
+- **Coverage:** `new` (first complete delivery); isolated read-only Stage 1, session `abceea65-eb47-4ad7-a996-53ef3f288469` (pi-reviewer, Opus 5.5 low), `review-collected`, validation clean.
+- **Stage 2 checks (this session):** `node --test tests/session-handoff.test.mjs` 117 pass, 0 fail; `openspec validate --strict` valid; `.osgk/integration-check.yaml` unchanged since base.
+
+| ID | Finding | Verified | Disposition |
+| --- | --- | --- | --- |
+| CR1 | The cwd fix found by E5 (`paseo.mjs:495`) has no regression test | yes | Implementation correction (E1 scope): add a unit test where `return` runs in a linked worktree whose path differs from the primary root and delivers to the planner there |
+| CR2 | An unreadable `--packet-file` on `return` gives a raw `ENOENT` reason, not D4's `refused` + `problems` (`bin/session-handoff.mjs:139`) | yes | Implementation correction: a `return-packet-unreadable` problem, refused before any Paseo command, with a test |
+| CR3 | `harness-workspaces.md:649` "never gets a second planner" overstates the guarantee; concurrent approved returns are not serialized | yes | Documentation correction within D6: qualify the sentence (only `planner-not-found` with approval starts a planner; concurrent approved returns are not serialized) |
+| CR4 | Generated `governance-actions.html` is outside the Documentation Plan; the two test totals are unexplained | yes | Evidence correction: record the HTML as the expected consequence of 3.4, and state the scope of `./osgk-test` vs the integration check |
+| CR5 (Preflight) | The pre-integration record has no checked tree id, so `matchesCheckpoint` cannot confirm it | yes | Evidence correction: rerun `./osgk integration-check run` on the corrected delivery and record its status line and tree id |
+
+Not plan changes; no protected meaning affected. Routed to Change Execute under the plan's existing execution authority. The corrected delivery returns here as a `bounded` round 2.
