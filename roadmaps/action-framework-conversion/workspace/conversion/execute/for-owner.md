@@ -52,9 +52,10 @@ All of these are drafted. D10 is the audit's addition.
 
 1. **Should the task progress lines stay as step text?** These are the start line on `do-task`, the completion line on `verify-units`, and the pause and control-return lines on the blocked route and at `review.dispose`'s stop. You restored them on 2026-10-28.
    - **Recommendation:** keep them as step text. The drafts already do this.
-   - **Applied:** no change needed (the drafts already carry the recommendation; the decision is recorded on the 17 task-progress rows' Notes in `ledger.md`, in the mapping's Q1 and D6 and in the distillation's D6; commit R2 question 1).
+   - **Applied:** no change needed (the drafts already carry the recommendation; the decision is recorded on the 17 task-progress rows' Notes in `ledger.md`, in the mapping's Q1 and D6 and in the distillation's D6; `0caad728`).
 2. **May `verify-units` leave an open line?** Under the drafts, a defect in a delivered unit that bounded recovery could not clear gets a conditional review entry. A pass or a corrected result goes in the Verification section, and a plan defect takes the blocked route.
    - **Recommendation:** keep the conditional entry (D9). The drafts already do this. Without it, such a defect would have to take the blocked route, which AU17 reserves for plan problems.
+   - **Applied:** no change needed (the drafts already carry the recommendation; the decision is recorded on R439's Note in `ledger.md`, in the mapping's Q2 and D9 and in the distillation's D9; commit R2 question 2).
 3. **When a worker session stops without returning** (a rate limit or a crash, as S2 and S3 of A1a did; AF-5), what should `change.execute` do?
    - **Recommendation:** treat it as a `delegate-tasks` blocked cause. When the cause is known and temporary, such as a stated reset time, delegate the unit again once, to a fresh worker after the reset; step 1 verifies what the stopped worker left. Take the blocked route only if that also fails.
    - Under this recommendation you no longer need to type "Continue" into a worker. The alternative is to block at once and let you decide at `review.dispose`.

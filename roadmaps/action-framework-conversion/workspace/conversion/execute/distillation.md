@@ -362,7 +362,7 @@ Nothing. `for-owner.md` raises no conflict; its question Q1 (the task progress l
 - **D5.** `execute.worker` gains the act step `do-task` before its judge step, so the worker changes the working tree in a step of its own (schema §3: an act step changes the working tree); the start line sits on it. G10.
 - **D6.** The kit's task progress lines are step text (`do-task`, `verify-units`) and route information (the blocked route), not a sentence of `owner.clear-communication` (for-owner Q1; accepted by the owner on 2026-11-09, R2). G6, G8, G10.
 - **D7.** The live behaviour check's method is a new rule, `evidence.live-behaviour-check` (for-owner A1). G22.
-- **D9 (pass 4b).** `change.execute`'s review entry is conditional: written only when `verify-units` leaves a line open; a pass or corrected result is the evidence entry's Verification section (schema invariant 14 against A3 answer 6). G6, R439.
+- **D9 (pass 4b).** `change.execute`'s review entry is conditional: written only when `verify-units` leaves a line open; a pass or corrected result is the evidence entry's Verification section (schema invariant 14 against A3 answer 6). G6, R439. Accepted by the owner on 2026-11-09 (for-owner Q2, R2).
 - **D8 (tooling).** The draft states the blocked route explicitly, repeating the preamble's default so its Information can carry the blocker's content and the drafts render clean (as review D9, tooling T4); A4b drops the repetition at adoption. G8.
 
 ## Counts
