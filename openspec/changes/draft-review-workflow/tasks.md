@@ -59,5 +59,5 @@
 
 ## 7. Records and verification
 
-- [ ] 7.1 Mark items 7, 11, 14 (review part), 29, 30 and 43 (a) in `W/HANDOFF.md` §c with their locators, and note there the documentation-family criterion's locator. Add the A1a section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Verify with Automated Evidence 5.
+- [x] 7.1 Mark items 7, 11, 14 (review part), 29, 30 and 43 (a) in `W/HANDOFF.md` §c with their locators, and note there the documentation-family criterion's locator. Add the A1a section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Verify with Automated Evidence 5.
 - [ ] 7.2 Run Automated Evidence 1 to 4, 6 and 7 as the proposal states them. Record each result, with outputs under `evidence/`, in `evidence.md`. Record the task approval as task 1.3 recorded it (design D2), and Human Acceptance 1 as pending after independent review. Expected: every check passes. A failure stops the run.

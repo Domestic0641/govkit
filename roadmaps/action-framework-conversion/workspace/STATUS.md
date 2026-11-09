@@ -60,14 +60,11 @@ contradict a decision.
 
 ## Next step
 
-**A1a, change `draft-review-workflow`: design D5's owner stop.** R1
-(Claude Fable 5.1 high, 2026-11-09) fixed AF-1, AF-2 and AF-4 to AF-7 and
-left AF-3 for the owner; its handoff note is the last in
-`conversion/review/progress.md`. The orchestrator now stops for the owner's
-answers to questions 1–4 in `conversion/review/for-owner.md` (item 29
-first, then the round count, AF-3), appends them under "Owner answers",
-and runs R2 if an answer changes the drafts (question 2's (a) writes
-H-R1's sentence; every other recommendation is already drafted).
+**A1a, change `draft-review-workflow`: Change Review, then the owner's
+read.** The five sittings are done (section "Review workflow drafted"
+below). The planner's Change Review comes next; then the owner reads the
+drafts (Human Acceptance 1), in the order of R2's handoff note in
+`conversion/review/progress.md`.
 
 **Step 2 of the fold (owner).** The owner runs `osgk-roadmap-develop` in the
 kit, with `docs/kit-roadmap-draft.md` and `HANDOFF.md` as input. Step 1, the
@@ -282,6 +279,50 @@ rules named and nothing declared (item 14's shared-rule part). The parser
 follows `when:` and the two-record form in C1. The review, execute and
 complete actions keep their earlier cards until A4b. The renderer proof is
 C1's. Open points: HANDOFF item 43.
+
+## Review workflow drafted (2026-11, roadmap item A1a)
+
+Change `draft-review-workflow`, base `9fd9aedd` (design D3). The review
+sources (7 files) are mapped into `drafts/review.md`: `review.planning`,
+`review.delivery`, `review.worker` and `review.dispose`, the
+`change-ledger` and `idea-ledger` items drafted whole, and the command
+`execution-stop`. The drafted templates are under `drafts/templates/`.
+The mapping, held items for A4b and departures are in
+`drafts/review.mapping.md`. Nothing under `openspec-kit2/` changed;
+adoption is A4b's.
+
+| Sitting | Model | Work | Commits |
+| --- | --- | --- | --- |
+| S1 converter | Claude Opus 5.5 medium | passes 0, 1, 2a | `8d46c355` to `1dda7b9d` (9) |
+| S2 distiller | Claude Fable 5.1 high | passes 2b to 4b | `9bb33e6e` to `3210ae0c` (5) |
+| S3 audit | Claude Opus 5.5 high | pass 5a, the 5b sheet | `368c3b2e` |
+| R1 remediation | Claude Fable 5.1 high | AF-1, AF-2, AF-4 to AF-7 | `636936e7` to `bd494ec3` (7) |
+| R2 owner answers | Claude Fable 5.1 high | questions 1 to 4 | `e6f65317` to `50a267ed` (4) |
+
+The owner's answers (2026-11-09, `conversion/review/for-owner.md`) are:
+
+- Q1, item 29: a task standard at `plan-faithful`, with H-K6 to H-K8 for
+  the writer's side.
+- Q2: a new round count at the first delivery review (H-R1).
+- Q3: `review disposition` in both ledgers.
+- Q4: "effectively new" is asked at the proposing action's stop.
+
+Counts:
+
+- The review ledger has 1,284 rows.
+- `check-mapping review` reports 0 problems and 0 warnings, normal and
+  strict.
+- Planning, frame and change stay at design D6's problem counts: 7/7,
+  3/4 and 0/23.
+- Change warnings rose from 20 to 25. The increase is the cross-ledger
+  warnings of review rows R4e, R186a, R187a, R584 and R585.
+- The audit found AF-1 to AF-7, and all are remediated.
+- Held items: H-R1, H-R2, H-R3, H-R5, H-R7, H-I1 to H-I4, H-T1 to H-T6,
+  H-C1, and H-K1 to H-K8.
+- Departures: D1 to D10.
+
+HANDOFF items 7, 11, 14 (review part), 29, 30 and 43 (a) are marked with
+their locators.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

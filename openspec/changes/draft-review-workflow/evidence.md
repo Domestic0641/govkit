@@ -490,3 +490,29 @@ Outputs in `evidence/s3/`.
     0, 41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions. No
     loopback server left running.
   - **Result: R2 passed.** The session is left idle.
+
+## 7.1 HANDOFF marks and STATUS section
+
+- **`W/HANDOFF.md` §c:** items 7 (review part), 11, 14 (review part), 29,
+  30 and 43 (a) each carry an italic A1a mark with their locators. The
+  documentation-family criterion's locator is a note after item 43:
+  `documents-match-plan`, `drafts/review.md` line 131; the scenario
+  table, `drafts/review.mapping.md` lines 46 to 51.
+- **`W/STATUS.md`:** new section "Review workflow drafted (2026-11,
+  roadmap item A1a)", placed after the A4a section. It lists each
+  sitting with its model and commits, the owner's answers, the counts,
+  the held items and departures. "Next step" now names Change Review and
+  then the owner's read; R2 had left it at the owner stop.
+- **Automated Evidence 5** (`evidence/final/ae5-items-landed.txt`):
+  passed. Each item has a locator:
+  - item 7: the `of:` line in both review templates, at lines 21 and 20;
+  - item 11: the old sentence occurs 0 and 0 times;
+  - item 14: both `review-disposition.md` templates exist, and each has
+    an `of:` line naming the review entries and lines disposed;
+  - item 30: the four actions, the two ledger items and `execution-stop`,
+    with 5 route `Command: execution-stop` lines; `overtaken` at line 218;
+    the round limit at lines 203 and 221;
+  - item 43 (a): the sentence at line 218, and H-K2;
+  - the four scenario rows;
+  - item 29: the owner's decision at mapping line 186, with no "pending"
+    mark left.
