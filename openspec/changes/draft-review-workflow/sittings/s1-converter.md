@@ -15,13 +15,15 @@ Its Execute orchestrator launched you through the kit helper.
   authorized entry `osgk-change-execute`. Provenance: the owner approved this
   change's plan and its execution at Plan Review
   (`openspec/changes/draft-review-workflow/plan-review.md`). That approval
-  covers this task text and its model pair. The owner waived a separate
-  verbatim approval of the text.
+  covers this task text verbatim, as committed in this change at the
+  checkpoint Plan Review presented, and its model pair. The owner waived a
+  separate ask before each launch.
 - **Do only this task.** Do not run the Execute workflow's own lifecycle:
   do not tick `tasks.md`, write the change's `evidence.md` or hand off to
   Change Review.
 - **No other effects.** Never launch, message or stop another agent, start
-  a server, push or publish. Never modify the kit's normative text.
+  a server, push or publish. Never modify the kit's normative text, or
+  anything under `openspec-kit2/`.
 - **Owner decisions.** If anything needs one, write it in the handoff note
   and stop. Do not ask, and do not guess.
 - **Committing.** Commit only on branch `change/draft-review-workflow`. Do
@@ -48,7 +50,8 @@ Its Execute orchestrator launched you through the kit helper.
     rules, `rule:review.correction-routing`, the `change-ledger` and
     `idea-ledger` Information items, the `reviewer` profile and the
     `reviewer-dispatch` command;
-  - `K/templates/change-ledger/review.md`;
+  - `K/templates/change-ledger/review.md` and
+    `K/templates/idea-ledger/review.md`;
   - `W/HANDOFF.md` §c items 7, 11, 14, 29, 30 and 43;
   - the comments of `W/conversion/planning/sources.txt`,
     `W/conversion/frame/sources.txt` and `W/conversion/change/sources.txt`,
@@ -74,8 +77,23 @@ Write `W/conversion/review/sources.txt` in the format and comment style of
   Take whole files unless a heading is plainly another workflow's. A file
   or heading another set already holds stays in, and the skeleton's `carry:`
   pointers show the earlier reading. Add a section of any other kit file
-  only if an earlier set's comment left it for review, and give the reason
-  in a comment.
+  only if an earlier set's comment left it for review, or a drift register
+  entry names it for A1a's pass 0, and give the reason in a comment that
+  names the comment or the entry.
+- **Register-named sources outside the six files** (design D3). Two
+  register entries name sources that are in no source set:
+  - `2026-10-29-recoverable-session-handoff-interruption`: the
+    `agent-action-runtime` spec's rule that a native Bash timeout is not an
+    owner interruption;
+  - `2026-10-31-check-integration-before-archive`: the
+    `agent-action-runtime` spec's requirement that Change Review and Change
+    Execute may enter an archived change on its own branch (scenario
+    "Archived change on its own branch is corrected").
+
+  Add each requirement heading to `sources.txt` with a comment naming its
+  entry. If a heading is plainly another workflow's alone (for example
+  Execute's), leave it out instead, and name that workflow in the entry's
+  Note.
 - **The drift since `64424a6f`.** The only change to these six files is one
   hunk of `review-and-response.md` at line 327 (one corrected `start` retry
   after `handoff-authority-or-identity-missing` or `model-choice-required`).
@@ -149,7 +167,9 @@ to `progress.md` with the file done and the counts. Commit after each file:
   `planning`, `frame` and `change` must report what design D6 records.
 - **The register.** Add one Note to each of the seven register entries that
   name A1a's pass 0 (design D3), naming the review rows that took it, or
-  "nothing for review" with the reason. Edit nothing else in the register.
+  "nothing for review" with the reason. For the two entries above, the
+  Note names the rows of the added headings, or the workflow that takes a
+  heading left out. Edit nothing else in the register.
 - **STATUS.** Set the review row of `W/STATUS.md`'s workflow table, its
   "Next step" (S2, the distiller) and the checkpoint line (the review ledger
   reads `9fd9aedd`).

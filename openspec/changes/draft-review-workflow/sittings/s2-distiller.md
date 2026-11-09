@@ -15,13 +15,15 @@ Its Execute orchestrator launched you through the kit helper.
   authorized entry `osgk-change-execute`. Provenance: the owner approved this
   change's plan and its execution at Plan Review
   (`openspec/changes/draft-review-workflow/plan-review.md`). That approval
-  covers this task text and its model pair. The owner waived a separate
-  verbatim approval of the text.
+  covers this task text verbatim, as committed in this change at the
+  checkpoint Plan Review presented, and its model pair. The owner waived a
+  separate ask before each launch.
 - **Do only this task.** Do not run the Execute workflow's own lifecycle:
   do not tick `tasks.md`, write the change's `evidence.md` or hand off to
   Change Review.
 - **No other effects.** Never launch, message or stop another agent, start
-  a server, push or publish. Never modify the kit's normative text.
+  a server, push or publish. Never modify the kit's normative text, or
+  anything under `openspec-kit2/`.
 - **Owner decisions.** You recommend; the owner decides. Put every conflict
   and open question in `for-owner.md` with your recommendation, and go on
   with the rest. Do not ask.
@@ -48,8 +50,13 @@ Its Execute orchestrator launched you through the kit helper.
     self-check review steps, the shared `review.*` rules, the
     `change-ledger` and `idea-ledger` items, the `reviewer` profile and the
     `reviewer-dispatch` command;
-  - `K/templates/change-ledger/` and `K/templates/idea-ledger/disposition.md`;
+  - `K/templates/change-ledger/`, `K/templates/idea-ledger/` and the
+    matching files under `K/templates/examples/`;
   - `W/HANDOFF.md` §c items 7, 11, 14, 29, 30 and 43;
+  - `improvements/archive/2026-10-28-documentation-family-authoring-in-planning/`:
+    `disposition.md` Part 5, and the four regression scenarios in
+    `improvement.md`'s recommendation, part 5; and `W/docs/upcoming-tasks.md`
+    D5;
   - KM-11 in `W/history/adopted-drafts/change.mapping.md`.
 - **Models for format and depth:**
   - `W/history/adopted-drafts/change.md` and `change.mapping.md`;
@@ -136,23 +143,42 @@ Checker 0 problems. Commit `draft-review-workflow: S2 pass 3`.
   Agent-read fields (Purpose, steps, routes, definitions) carry no dates,
   attributions, draft tags, ids of rows or history; those go in Notes and
   Kit source.
-- **Templates.**
-  - **Item 11:** rewrite the one sentence at
-    `K/templates/change-ledger/review.md` line 33 so it no longer reads as
-    an edit to a committed line. The disposition is written in
-    `review.dispose`'s own entry.
-  - **Item 7:** add the `of:` line, which names what the review reviewed
-    (entry numbers, or the artifact entry and version).
-  - **Items 14 and 30:** write `K/templates/change-ledger/disposition.md`,
-    modelled on `K/templates/idea-ledger/disposition.md`, for
-    `review.dispose`'s disposition entry.
-  - **Examples:** change the matching files under
-    `K/templates/examples/change-ledger/` only where they would otherwise
-    contradict the templates.
-- **Held items.** The disposition entry itself is an entry of the adopted
-  `change-ledger` item. Write it as a named held item, with its exact text,
-  for A4b to adopt.
+- **Templates are drafted, never edited in K** (design D4). Write each
+  changed or new template whole under `W/drafts/templates/<record>/<entry>.md`,
+  starting from a copy of the K file where one exists. A4b adopts them.
+  - **Item 11:** in the drafted `change-ledger/review.md` and
+    `idea-ledger/review.md`, rewrite the "Class and reach (open lines,
+    filled by review.dispose)" sentence (line 33 and line 32 in K) so it
+    no longer reads as an edit to a committed line. The disposition is
+    written in `review.dispose`'s own record.
+  - **Item 7:** in both drafted review templates, add the `of:` line, which
+    names what the review reviewed (entry numbers, or the artifact entry
+    and version).
+  - **Items 14 and 30, the disposition record:** `review.dispose` writes to
+    `change-ledger` › review and `idea-ledger` › review. Decide, for each
+    layer, where its disposition is recorded and what the entry is called,
+    and draft its template. `idea-ledger` already has a `disposition`
+    entry for an idea's outcome (withdrawn, became, absorbed, realized):
+    do not model on it, and do not reuse its name for a different meaning
+    in the same ledger. Name the choice and the collision in the mapping.
+    If the choice needs the owner, put it in `for-owner.md` with your
+    recommendation and draft the recommendation.
+  - **Item 7, finding and disposition:** the disposition template names
+    what it disposes: the review entry numbers and the lines, and, for a
+    blocker `review.dispose` decides, the blocker. The mapping states the
+    other pairs of item 7 that this item leaves: the execute blocker and
+    its decision (A1b), acceptance reading evidence per done item (A1c),
+    and report supersession with the grouped view (C2).
+  - **Examples:** where an example under `K/templates/examples/` would
+    contradict a drafted template, draft its replacement under
+    `W/drafts/templates/examples/` at the same relative path.
+- **Held items.** Each drafted template, and each addition to the adopted
+  `change-ledger` and `idea-ledger` items that it needs (Properties such
+  as `of`, the Write rule's reading of open lines, a new entry in
+  Entries), is a named held item with its exact text, for A4b to adopt.
 
+Check that nothing under `openspec-kit2/` changed:
+`git diff --quiet 9fd9aedd -- openspec-kit2/` must exit 0.
 Commit `draft-review-workflow: S2 pass 4a`.
 
 ### Part 4. Pass 4b (action drafts and mapping)
@@ -168,10 +194,17 @@ Commit `draft-review-workflow: S2 pass 4a`.
   - the disposition entry;
   - `command:execution-stop` on the routes that reach the plan or earlier.
 
-  It must also carry item 43 (a): one sentence that it routes an owner
-  need to the earliest action whose stop can ask it, and where the
-  resolution of a line routed to `idea.propose-sequence`'s single change
-  path is recorded. Leave the routing side to A6.
+  `review.delivery` must carry the documentation-family enforcement
+  criterion the roadmap gives A1a: the review compares delivered documents
+  with the plan's documentation treatment, and a checked task, a present
+  link or a passing test is not taken as proof. Check the draft against the
+  packet's four regression scenarios, and record in the mapping which
+  step meets each, or why one belongs to another action.
+
+  `review.dispose` must also carry item 43 (a): one sentence that it
+  routes an owner need to the earliest action whose stop can ask it, and
+  where the resolution of a line routed to `idea.propose-sequence`'s
+  single change path is recorded. Leave the routing side to A6.
 - **Item 29.** Decide nothing. In `for-owner.md`, state the weak point:
   `change.write`'s task decomposition, order and proof are choices no
   owner approves. Give the options (covered by `review.planning`'s
@@ -185,7 +218,7 @@ Commit `draft-review-workflow: S2 pass 4a`.
 - **The mapping.** Write `W/drafts/review.mapping.md`:
   - for each action, a table from every step, field, record and route to
     its groups and rows;
-  - the same for each catalogue item and each template change;
+  - the same for each catalogue item and each drafted template;
   - **held items:** each addition to an adopted item, with the item, the
     exact text, where it goes, and its groups and rows;
   - **renames:** each rename of a step that another ledger's rows cite,
@@ -200,7 +233,8 @@ Commit `draft-review-workflow: S2 pass 4a`.
 - **Checker.** `node bin/check-mapping.mjs review --strict` and non-strict
   must both report 0 problems. Run `planning`, `frame` and `change`, normal and strict:
   each must report design D6's problem counts. If one does not, fix the
-  review draft, not the other ledger.
+  review draft, not the other ledger. `git diff --quiet 9fd9aedd --
+  openspec-kit2/` must exit 0.
 
 Commit `draft-review-workflow: S2 pass 4b`.
 
@@ -226,12 +260,11 @@ You may modify only:
 
 - `W/conversion/review/`;
 - `W/drafts/review.md` and `W/drafts/review.mapping.md` (new);
-- `K/templates/change-ledger/review.md`;
-- `K/templates/change-ledger/disposition.md` (new);
-- `K/templates/examples/change-ledger/` (as above);
+- `W/drafts/templates/` (new; the drafted templates and examples);
 - the review row and next step of `W/STATUS.md`;
 - a §13 erratum in `W/docs/mapping-brief.md`, only if the method itself
   needed a change, saying why.
 
-Do not modify `K/framework.md`, `K/schema/`, `K/bin/`, `W/bin/`, another
-workflow's folder or `W/history/`.
+Do not modify anything under `openspec-kit2/` (`K/framework.md`,
+`K/schema/`, `K/templates/`, `K/bin/`), `W/bin/`, another workflow's
+folder or `W/history/`.

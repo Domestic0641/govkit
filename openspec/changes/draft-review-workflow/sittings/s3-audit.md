@@ -15,13 +15,15 @@ Its Execute orchestrator launched you through the kit helper.
   authorized entry `osgk-change-execute`. Provenance: the owner approved this
   change's plan and its execution at Plan Review
   (`openspec/changes/draft-review-workflow/plan-review.md`). That approval
-  covers this task text and its model pair. The owner waived a separate
-  verbatim approval of the text.
+  covers this task text verbatim, as committed in this change at the
+  checkpoint Plan Review presented, and its model pair. The owner waived a
+  separate ask before each launch.
 - **Do only this task.** Do not run the Execute workflow's own lifecycle:
   do not tick `tasks.md`, write the change's `evidence.md` or hand off to
   Change Review.
 - **No other effects.** Never launch, message or stop another agent, start
-  a server, push or publish. Never modify the kit's normative text.
+  a server, push or publish. Never modify the kit's normative text, or
+  anything under `openspec-kit2/`.
 - **Owner decisions.** Record any you find in the sheet. Do not ask.
 - **Committing.** Commit only on branch `change/draft-review-workflow`. Do
   not amend, rebase or reset.
@@ -44,8 +46,12 @@ Its Execute orchestrator launched you through the kit helper.
   - `W/conversion/review/ledger.md`, `distillation.md`,
     `catalogue-additions.md` and `for-owner.md`;
   - `W/drafts/review.md` and `W/drafts/review.mapping.md`;
-  - the template changes in `K/templates/` (`git diff 9fd9aedd --
-    openspec-kit2/templates`).
+  - the drafted templates under `W/drafts/templates/`, against their K
+    originals where those exist (`diff -r openspec-kit2/templates
+    roadmaps/action-framework-conversion/workspace/drafts/templates`
+    reports them; files only in K are expected).
+- **Also read:** `improvements/archive/2026-10-28-documentation-family-authoring-in-planning/improvement.md`,
+  the recommendation's part 5 and its four regression scenarios.
 - **Use as models:** `W/conversion/change/audit.md` and
   `W/conversion/planning/audit.md`.
 - **Do not read** `drafts.md`, `sketch.md`, `actions/` or `reference.md`.
@@ -64,7 +70,7 @@ Write `W/conversion/review/audit.md`, in this order:
 
    Report each miss as: row, kit words, draft words, what is lost.
 2. **Coverage, drafts to rows.** For every step, field, record and route of
-   the four actions, and every catalogue item, template change and held
+   the four actions, and every catalogue item, drafted template and held
    item, judge:
    - does the mapping name groups and rows that exist and point at it;
    - does any text go beyond them.
@@ -83,7 +89,17 @@ Write `W/conversion/review/audit.md`, in this order:
    - this cross-ledger check.
 6. **The A1a items.** For items 7, 11, 14 (review part), 29, 30 and 43 (a),
    give the locator where each is settled or put to the owner, and judge
-   whether it is settled as HANDOFF §c states it.
+   whether it is settled as HANDOFF §c states it. Also judge:
+   - item 11's fix in both drafted review templates (change and idea
+     ledger);
+   - the disposition record for each layer `review.dispose` writes, and
+     that its name does not collide with `idea-ledger` › disposition;
+   - that the disposition template names what it disposes (item 7), and
+     the mapping names the item 7 pairs left to A1b, A1c and C2;
+   - the documentation-family criterion: walk each of the four regression
+     scenarios through the drafted `review.delivery` and say whether it
+     fails or passes as the scenario requires.
+   Check that `git diff --quiet 9fd9aedd -- openspec-kit2/` exits 0.
 7. **Replay a real request.** Walk the review history of the archived change
    `openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/`
    (`plan-review.md`, `findings.md`, and `tasks.md` where a finding reached
@@ -115,8 +131,8 @@ Then give a **remediation list**. For each finding give:
 - its weight: material or minor;
 - its kind: **judgment** (needs a drafting or classification decision) or
   **mechanical** (a rule-bound correction);
-- the fix and where it goes (ledger, distillation, draft, template,
-  mapping);
+- the fix and where it goes (ledger, distillation, draft, drafted
+  template, mapping);
 - whether it needs an owner decision.
 
 Do not write a launch prompt: remediation's task is fixed in `C/sittings/`.

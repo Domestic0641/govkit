@@ -2,6 +2,7 @@
 
 - [ ] 1.1 Confirm the two D1 slugs (`claude-bridge/claude-opus-5-5`, `claude-bridge/claude-fable-5-1`) appear in `paseo provider models pi`, and that the worktree is clean on `change/draft-review-workflow`. Record both in `evidence.md`. A missing slug stops the run (design D5).
 - [ ] 1.2 From W, run `node bin/check-mapping.mjs <ledger>` and `--strict` for planning, frame and change. From K, run `node bin/check-framework.mjs` and `node bin/check-server.mjs`. Record the outputs under `evidence/base/`, and in `evidence.md` either "equal to design D6" or each difference. A difference stops the run.
+- [ ] 1.3 Record in `evidence.md` the task approval from `plan-review.md`: the owner's execution words, the reviewed commit and the five task files, as passed (design D2); and the separate ask before each launch as waived, with the owner's words.
 
 ## 2. S1: review source set and classified ledger
 
@@ -10,7 +11,9 @@
   - commits `S1 pass 0`, `S1 pass 1-2a` (one per source file) and `S1 done`;
   - `W/conversion/review/sources.txt`, `ledger.md` and `progress.md` with S1's handoff note;
   - seven register Notes;
+  - the two register-named `agent-action-runtime` requirements in `sources.txt` with their entry comments, or named in their entries' Notes for another workflow (design D3);
   - review normal at 0 problems, and the other ledgers equal to D6;
+  - the K checks of D2 step 5 (no change under `openspec-kit2/`, `check-framework.mjs` 41 `ok`, `check-server.mjs` 0 problems);
   - `git diff --name-only` within S1's permitted paths.
 
   Record the commits and counts in `evidence.md`.
@@ -21,9 +24,11 @@
 - [ ] 3.2 Wait and check per D2 step 5. Expected:
   - commits `S2 pass 2b`, `pass 3`, `pass 4a`, `pass 4b` and `S2 done`, in that order;
   - `W/drafts/review.md` with the four actions and new catalogue items, and `W/drafts/review.mapping.md` with held items and the item 29 recommendation;
-  - the review template changes and `K/templates/change-ledger/disposition.md`;
+  - under `W/drafts/templates/`, both ledgers' drafted review templates (item 11 fixed, `of:` added) and the disposition template or templates, each a held item in the mapping (design D4);
+  - the mapping's rows for the four documentation-family regression scenarios;
   - review normal and strict at 0 problems;
   - the other ledgers equal to D6;
+  - the K checks of D2 step 5;
   - paths within S2's permission.
 
   Record as in 2.2.
@@ -54,5 +59,5 @@
 
 ## 7. Records and verification
 
-- [ ] 7.1 Mark items 7, 11, 14 (review part), 29, 30 and 43 (a) in `W/HANDOFF.md` §c with their locators. Add the A1a section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Verify with Automated Evidence 5.
-- [ ] 7.2 Run Automated Evidence 1 to 4, 6 and 7 as the proposal states them. Record each result, with outputs under `evidence/`, in `evidence.md`. Record the waived task approval as "waived" (design D2), and Human Acceptance 1 as pending after independent review. Expected: every check passes. A failure stops the run.
+- [ ] 7.1 Mark items 7, 11, 14 (review part), 29, 30 and 43 (a) in `W/HANDOFF.md` §c with their locators, and note there the documentation-family criterion's locator. Add the A1a section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Verify with Automated Evidence 5.
+- [ ] 7.2 Run Automated Evidence 1 to 4, 6 and 7 as the proposal states them. Record each result, with outputs under `evidence/`, in `evidence.md`. Record the task approval as task 1.3 recorded it (design D2), and Human Acceptance 1 as pending after independent review. Expected: every check passes. A failure stops the run.

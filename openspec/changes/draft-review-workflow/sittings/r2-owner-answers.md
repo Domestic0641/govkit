@@ -15,13 +15,15 @@ Its Execute orchestrator launched you through the kit helper.
   authorized entry `osgk-change-execute`. Provenance: the owner approved this
   change's plan and its execution at Plan Review
   (`openspec/changes/draft-review-workflow/plan-review.md`). That approval
-  covers this task text and its model pair. The owner waived a separate
-  verbatim approval of the text.
+  covers this task text verbatim, as committed in this change at the
+  checkpoint Plan Review presented, and its model pair. The owner waived a
+  separate ask before each launch.
 - **Do only this task.** Do not run the Execute workflow's own lifecycle:
   do not tick `tasks.md`, write the change's `evidence.md` or hand off to
   Change Review.
 - **No other effects.** Never launch, message or stop another agent, start
-  a server, push or publish. Never modify the kit's normative text.
+  a server, push or publish. Never modify the kit's normative text, or
+  anything under `openspec-kit2/`.
 - **Owner decisions.** If a fix needs one the owner has not given, leave
   the finding open, say why in the handoff note, and go on. Do not ask.
 - **Committing.** Commit only on branch `change/draft-review-workflow`. Do
@@ -53,7 +55,7 @@ For each question, in order:
 1. Read the owner's answer and apply it exactly. If it accepts a
    recommendation, make sure the drafts carry it. If it chooses another
    option or gives new wording, change the ledger, distillation, draft,
-   template and mapping to carry it. In the ledger, a row that a decision
+   drafted template and mapping to carry it. In the ledger, a row that a decision
    decides gets the decision recorded in its Note, as `decision: owner
    <date>, <question number>`.
 2. If an answer is unclear, or would need a decision it does not give,
@@ -86,9 +88,9 @@ You may modify only:
 
 - `W/conversion/review/`;
 - `W/drafts/review.md` and `W/drafts/review.mapping.md`;
-- `K/templates/change-ledger/review.md` and `disposition.md`;
-- `K/templates/examples/change-ledger/`;
+- `W/drafts/templates/`;
 - the review row and next step of `W/STATUS.md`.
 
-Do not modify `K/framework.md`, `K/schema/`, `K/bin/`, `W/bin/`, `W/docs/`,
-`W/history/` or another workflow's folder.
+Do not modify anything under `openspec-kit2/` (`K/framework.md`,
+`K/schema/`, `K/templates/`, `K/bin/`), `W/bin/`, `W/docs/`, `W/history/`
+or another workflow's folder.

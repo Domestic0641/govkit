@@ -15,13 +15,15 @@ Its Execute orchestrator launched you through the kit helper.
   authorized entry `osgk-change-execute`. Provenance: the owner approved this
   change's plan and its execution at Plan Review
   (`openspec/changes/draft-review-workflow/plan-review.md`). That approval
-  covers this task text and its model pair. The owner waived a separate
-  verbatim approval of the text.
+  covers this task text verbatim, as committed in this change at the
+  checkpoint Plan Review presented, and its model pair. The owner waived a
+  separate ask before each launch.
 - **Do only this task.** Do not run the Execute workflow's own lifecycle:
   do not tick `tasks.md`, write the change's `evidence.md` or hand off to
   Change Review.
 - **No other effects.** Never launch, message or stop another agent, start
-  a server, push or publish. Never modify the kit's normative text.
+  a server, push or publish. Never modify the kit's normative text, or
+  anything under `openspec-kit2/`.
 - **Owner decisions.** If a fix needs one the owner has not given, leave
   the finding open, say why in the handoff note, and go on. Do not ask.
 - **Committing.** Commit only on branch `change/draft-review-workflow`. Do
@@ -42,15 +44,15 @@ Its Execute orchestrator launched you through the kit helper.
 - **Do not read** `drafts.md`, `sketch.md`, `actions/` or `reference.md`.
 
 Then read `W/conversion/review/audit.md` in full, and the ledger,
-distillation, drafts, mapping and templates each finding names.
+distillation, drafts, mapping and drafted templates each finding names.
 
 ## The fixes
 
 For each **material** finding `AF-<n>` in the audit's remediation list, in
 order:
 
-1. Make the fix where the list says (ledger, distillation, draft, template
-   or mapping), following the brief's rules for that file. A ledger row is
+1. Make the fix where the list says (ledger, distillation, draft, drafted
+   template or mapping), following the brief's rules for that file. A ledger row is
    never deleted or renumbered, and a draft element keeps its row trace in
    the mapping.
 2. In `audit.md`, under the finding, add one line:
@@ -82,9 +84,9 @@ You may modify only:
 
 - `W/conversion/review/`;
 - `W/drafts/review.md` and `W/drafts/review.mapping.md`;
-- `K/templates/change-ledger/review.md` and `disposition.md`;
-- `K/templates/examples/change-ledger/`;
+- `W/drafts/templates/`;
 - the review row and next step of `W/STATUS.md`.
 
-Do not modify `K/framework.md`, `K/schema/`, `K/bin/`, `W/bin/`, `W/docs/`,
-`W/history/` or another workflow's folder.
+Do not modify anything under `openspec-kit2/` (`K/framework.md`,
+`K/schema/`, `K/templates/`, `K/bin/`), `W/bin/`, `W/docs/`, `W/history/`
+or another workflow's folder.

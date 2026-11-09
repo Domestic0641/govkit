@@ -17,11 +17,13 @@ W is `roadmaps/action-framework-conversion/workspace/`; K is
 - **Goals:**
   - drafts of the four review actions, with their catalogue items, rule
     citations, templates and mapping, that check clean;
-  - HANDOFF §c items 7, 11, 14 (review part), 29, 30 and 43 (a) settled;
+  - HANDOFF §c items 7, 11, 14 (review part), 29, 30 and 43 (a) settled,
+    and the documentation-family criterion roadmap A4a places in A1a;
   - every sitting launched, checked and recorded by the orchestrator, with
     no owner step except the stops in D5.
 - **Non-goals:**
-  - adoption into `framework.md` (A4b);
+  - adoption into `framework.md` or the K templates (A4b): nothing under
+    `openspec-kit2/` changes;
   - routing (A6), execute (A1b) and complete (A1c) drafting;
   - the other ledgers' drift since `64424a6f` (A4b);
   - parser, checker or renderer code (C1).
@@ -64,17 +66,22 @@ session on the same model.
 
 ### D2. Dispatch: launch, wait, check
 
-The approved plan approves the sittings. The owner's yes to execute at Plan
-Review approves the five task files in `C/sittings/` (`s1-converter.md`,
+The approved plan approves the sittings. Plan Review's stable return
+presents the five task files in `C/sittings/` (`s1-converter.md`,
 `s2-distiller.md`, `s3-audit.md`, `r1-audit-remediation.md`,
-`r2-owner-answers.md`) and the pairs in D1. After that approval, the
-orchestrator never edits a task file. A needed change goes back through
-Change Update and Plan Review.
+`r2-owner-answers.md`) at the reviewed commit, with the pairs in D1. The
+owner's yes to execute approves those files verbatim and those pairs; that
+yes and the commit are recorded in `plan-review.md`. After that approval,
+the orchestrator never edits a task file. A needed change goes back
+through Change Update and Plan Review.
 
-The owner waived the kit's separate word-for-word approval of each work
-task in favour of that plan approval: "If I pre-approve it in the plan, I
-shouldn't have to approve it again." `evidence.md` records this as waived,
-not passed. The orchestrator asks no further yes.
+The kit's rule that work-launch task text is approved verbatim before
+launch (`governed-work` spec, "Work transitions launch with owner-approved
+task text") is therefore met by that yes, and `evidence.md` records it as
+passed, citing the commit and the files. The owner waived the separate
+ask before each launch, model pair included: "If I pre-approve it in the
+plan, I shouldn't have to approve it again." `evidence.md` records that
+ask as waived, not passed. The orchestrator asks no further yes.
 
 Each task file is complete as written:
 
@@ -101,8 +108,8 @@ For each sitting, in order, the orchestrator does this:
    node .openspec-kit/bin/session-handoff.mjs start --work \
      --task-file openspec/changes/draft-review-workflow/sittings/<file> \
      --model <D1 model> --thinking <D1 level> \
-     --approval-source plan-approval \
-     --owner-words "<the execution approval words recorded in plan-review.md>; task approval waived: If I pre-approve it in the plan, I shouldn't have to approve it again." \
+     --approval-source plan-confirmation \
+     --owner-words "<the execution approval words recorded in plan-review.md>, approving the task files at <reviewed commit>; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again." \
      --handoff "openspec/changes/draft-review-workflow/design.md#d2-dispatch-launch-wait-check"
    ```
 
@@ -126,7 +133,10 @@ For each sitting, in order, the orchestrator does this:
    - the worktree is clean;
    - `git diff --name-only B HEAD` lists only paths its task permits;
    - the checkers its task names report their expected counts, normal and
-     strict, as the task says.
+     strict, as the task says;
+   - the K checks, run by the orchestrator from K: `git diff --quiet
+     9fd9aedd -- openspec-kit2/` exits 0, `check-framework.mjs` exits 0
+     with 41 `ok` lines, and `check-server.mjs` reports 0 problems.
 
    An idle session that fails any check has failed. Leave it as it is,
    send it nothing, and stop the run.
@@ -147,11 +157,22 @@ ledger read at `64424a6f`, S1 checks the reading against that hunk.
 Seven entries in A0's drift register (`W/conversion/drift/register.md`)
 name A1a's pass 0. Three are held for A1a, A1b or A1c; four are absorbed
 into a ledger and list edits to the review skills or specs in their reason.
-Every review source they touched is already in the review ledger at
-`9fd9aedd`. S1 adds one Note to each of the seven, naming the review rows
-that took it, or "nothing for review" with the reason (for example
-`2026-10-28-restore-execute-task-progress-reporting`, which is A1b's).
-That is the register's only edit.
+Most of what they touched is in the six review files. Two entries name
+sources that are in no source set:
+
+- `2026-10-29-recoverable-session-handoff-interruption`: the
+  `agent-action-runtime` spec's rule that a native Bash timeout is not an
+  owner interruption;
+- `2026-10-31-check-integration-before-archive`: the `agent-action-runtime`
+  spec's requirement that Change Review and Change Execute may enter an
+  archived change on its own branch.
+
+S1 adds each of these requirement headings to `sources.txt` with a comment
+naming its entry, or, where a heading is plainly another workflow's alone,
+names that workflow in the entry's Note. S1 adds one Note to each of the
+seven, naming the review rows that took it, or "nothing for review" with
+the reason (for example `2026-10-28-restore-execute-task-progress-reporting`,
+which is A1b's). That is the register's only edit.
 
 ### D4. Where each addition goes
 
@@ -173,15 +194,40 @@ That is the register's only edit.
   the item, the exact text, where it goes and its groups and rows, for A4b
   to adopt. This is conversion-process adjustment 3. No owner leave for
   addenda is recorded, and Notes alone never carry an addition.
-- **Templates** (items 7, 11, 14, 30) change in `K/templates/` itself:
-  - the review template's line 33 sentence (item 11) and an `of:` line
-    (item 7);
-  - the new `change-ledger/disposition.md`, modelled on
-    `idea-ledger/disposition.md`;
-  - the matching examples, only where they would otherwise contradict the
-    templates.
+- **Templates** (items 7, 11, 14, 30) are drafted, never edited in K.
+  Mapping brief §12 forbids sittings modifying the kit, and the adopted
+  `change-ledger` and `idea-ledger` items would contradict edited
+  templates until A4b. Each changed or new template is written whole under
+  `W/drafts/templates/<record>/<entry>.md`; the server reads only
+  top-level `drafts/*.md`, so these are not parsed as actions.
+  - Both review templates, `change-ledger/review.md` and
+    `idea-ledger/review.md`, get item 11's sentence fix and item 7's `of:`
+    line. `review.dispose` writes to both ledgers, and both carry the same
+    sentence.
+  - The disposition record (items 14 and 30) is decided per layer: where
+    `review.dispose`'s disposition is written in each ledger and what the
+    entry is called. `idea-ledger` already has a `disposition` entry for an
+    idea's outcome (withdrawn, became, absorbed, realized), so S2 does not
+    model on it or reuse its name for a different meaning in that ledger.
+    A choice that needs the owner goes to the for-owner sheet.
+  - The disposition template names what it disposes: the review entry
+    numbers and lines and, for a blocker `review.dispose` decides, the
+    blocker (item 7's finding-and-disposition pair). The mapping names
+    item 7's other pairs and who takes them: the execute blocker and its
+    decision (A1b), acceptance reading evidence per done item (A1c), and
+    report supersession with the grouped view (C2).
+  - Replacement examples go under `W/drafts/templates/examples/` only where
+    a K example would contradict a drafted template.
 
-  The mapping names each template change with its rows.
+  Each drafted template, and each Properties, Write-rule or Entries
+  addition the adopted ledger items need for it, is a named held item in
+  the mapping, with its rows, for A4b.
+- **The documentation-family criterion.** `review.delivery` carries the
+  review comparison of delivered documents with the plan's documentation
+  treatment, where a checked task, a present link or a passing test is not
+  proof. The mapping records which step meets each of the packet's four
+  regression scenarios (`improvements/archive/2026-10-28-documentation-family-authoring-in-planning/improvement.md`,
+  recommendation part 5); S3 walks each scenario through the draft.
 - **Rows held for another workflow** (`change.execute`, `change.complete`,
   `idea.*`) name an existing step of that action. Where none fits, the row
   is `out-of-scope:<workflow> set`, with the proposed action and step in its
@@ -204,7 +250,9 @@ and nothing retried, when any of these happens:
 - a sitting fails (D2 step 5) or the helper's result is not `launched`;
 - a checker differs from what its sitting expects: for `review`, any
   problem, normal or strict; for planning, frame and change, any problem
-  count other than D6's;
+  count other than D6's; for K, any change under `openspec-kit2/`, a
+  `check-framework.mjs` result other than exit 0 with 41 `ok`, or a
+  `check-server.mjs` problem;
 - a finding needs an owner decision outside the stop below;
 - remediation would need a third session.
 
@@ -224,7 +272,8 @@ The owner stops kept by the confirmed meaning:
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends and the owner decides. S3 fixes
 nothing. Sittings never launch agents, start services (the orchestrator
-runs `check-server.mjs`), publish, or modify the kit's normative text.
+runs `check-server.mjs`), publish, modify the kit's normative text, or
+write anything under `openspec-kit2/`.
 
 ### D6. Recorded base counts (`9fd9aedd`)
 
@@ -269,8 +318,10 @@ Change Review follows the `execute:` checkpoint.
   drafts.** The sittings record any such tooling limit under Tooling in
   `for-owner.md`, as the change workflow did. A limit that raises a
   problem count stops the run.
-- **Waived task approval.** The owner's plan approval covers fixed task
-  texts. Plan Review reads them as part of the plan.
+- **Task approval through the plan.** The owner's execution yes covers the
+  fixed task texts at the reviewed commit, which Plan Review presents and
+  reads as part of the plan. Only the separate ask before each launch is
+  waived.
 
 ## Effect envelope
 
@@ -295,7 +346,7 @@ names the next pass in `progress.md`.
 | --- | --- | --- | --- |
 | DP-1 | `W/drafts/review.md` (new) | The four review actions and new catalogue items | S2 pass 4a and 4b |
 | DP-2 | `W/drafts/review.mapping.md` (new) | Element tables, held items, departures, questions | S2 pass 4b |
-| DP-3 | `K/templates/change-ledger/review.md`, `disposition.md` (new), examples | Items 7, 11, 14, 30 | S2 pass 4a |
+| DP-3 | `W/drafts/templates/` (new): both ledgers' review templates, the disposition template or templates, replacement examples | Items 7, 11, 14, 30; held for A4b | S2 pass 4a |
 | DP-4 | `W/conversion/review/*` (new) | Source set, ledger, distillation, additions, progress, audit, for-owner sheet | S1 to S3, R1, R2 |
 | DP-5 | `W/STATUS.md`, `W/HANDOFF.md`, `W/conversion/drift/register.md` | Review row and next step, checkpoint line, A1a section; §c marks; register Notes | sittings (row, next step, checkpoint line, Notes); orchestrator (A1a section, §c marks) |
 | DP-6 | C `evidence.md` | Automated Evidence 1 to 7, Human Acceptance 1 | proposal, Evidence and Acceptance Plan |
