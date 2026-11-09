@@ -21,7 +21,15 @@ No kit duty was found without a home in the design. The nearest was the kit's "p
 
 ## Departures
 
-Recorded per group in `distillation.md` and in `drafts/review.mapping.md`; listed here after pass 4b.
+Recorded per group in `distillation.md` (Part "Departures recorded in this pass") and, with the schema rules each touches, in `drafts/review.mapping.md`.
+
+- **D1.** `review.delivery` reviews in three steps (`review-delivery`, `documents-match-plan`, `outcome-evidenced`) instead of the kit's one, so the documentation-family criterion and the evidence per done item each have one line and one `Against` set; `review-delivery` and `read-delivery` keep their labels, which the frame ledger cites.
+- **D2.** The kit's Preflight stop for the owner (a bounded correction that proved effectively new) is a Blocked if on `read-plan` and `read-delivery`; `review.dispose` routes the need to the proposing action's stop.
+- **D3.** The acceptance preview is presented at `execute-now-or-hold`; a review step cannot address the owner.
+- **D4.** `review.dispose` gains a `resume` route to the raising action (reach `none`), so a run whose lines are all rejected or overtaken lets the raising action take its ordinary route.
+- **D5.** The archived-correction review (KM-11) is a scope condition of `review.delivery`'s read and review steps, pending A1c.
+- **D6.** `review.dispose` proposes effectively new on its disposition entry; the proposing action's stop asks (Q2).
+- **D7.** `review.dispose` writes its own `review disposition` entry; the review line it disposes is never edited (item 11).
 
 ## Assumptions
 
@@ -36,4 +44,4 @@ Recorded per group in `distillation.md` and in `drafts/review.mapping.md`; liste
 
 ## Counts
 
-After pass 2b: 1,279 rows, 0 `review:`, 0 problems, 0 warnings. Sample: seed 20261109, 47 of 934 eligible rows, 1 correction (R273). Judgment calls the converter named: R644–R646 with R58b and R201 placed once on `planning.outcome-fidelity`; the acceptance preview placed once on `execute-now-or-hold` (R71, R234a, R355b, R742b); R495b and R727 confirmed on `review.correction-routing` ("The proposing action asks").
+After pass 2b: 1,279 rows, 0 `review:`, 0 problems, 0 warnings. Sample: seed 20261109, 47 of 934 eligible rows, 1 correction (R273). Judgment calls the converter named: R644–R646 with R58b and R201 placed once on `planning.outcome-fidelity`; the acceptance preview placed once on `execute-now-or-hold` (R71, R234a, R355b, R742b); R495b (`superseded:M14`) and R727 (`rule:review.correction-routing`) confirmed: the meaning briefing is the proposing action's ("The proposing action asks"), never Stage 2's or Update's.
