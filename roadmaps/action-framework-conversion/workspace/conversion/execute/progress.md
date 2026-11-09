@@ -23,6 +23,7 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 |---|---|---|---|---|---|---|
 | 1 | `.agents/skills/osgk-change-execute/SKILL.md` | 227 | 124 | 0 | 40 | 0 (ledger: 332 problems, 0 warnings) |
 | 2 | `openspec/specs/change-execution/spec.md` | 160 | 73 | 0 | 19 | 0 (ledger: 245 problems, 0 warnings) |
+| 3 | `.openspec-kit/standards/testing-and-evidence.md` | 222 | 22 | 0 | 17 | 0 (ledger: 45 problems, 0 warnings); 151 rows carry the change ledger's reading; `command:integration-check` redeclared in the new `catalogue-additions.md` |
 
 ## Handoff notes
 
