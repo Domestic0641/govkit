@@ -43,6 +43,6 @@ Return to planning if a task would change a requirement in
 
 ## 6. Standard live checks (Change Review round 3 correction)
 
-- [ ] 6.1 Build the scratch fixtures, the `paseo` shim and the bare remote from design.md *Live checks*; prove the shim with a probe per run.
-- [ ] 6.2 Run S1–S6 before (base `9fd9aedd`, S1–S4 and S6) and after (tip, S1–S6) on the `live-check` role through the helper; keep failed and invalid runs.
-- [ ] 6.3 Record each run in `evidence.md` against C1–C8, label the earlier L-runs off-standard, archive the scratch workspaces and remove the clones; checkpoint and hand delivery to the planner.
+- [x] 6.1 Build the scratch fixtures, the `paseo` shim and the bare remote from design.md *Live checks*; prove the shim with a probe per run.
+- [x] 6.2 Run S1–S6 before (base `9fd9aedd`, S1–S4 and S6) and after (tip, S1–S6) on the `live-check` role through the helper; keep failed and invalid runs.
+- [x] 6.3 Record each run in `evidence.md` against C1–C8, label the earlier L-runs off-standard, archive the scratch workspaces and remove the clones; checkpoint and hand delivery to the planner.
