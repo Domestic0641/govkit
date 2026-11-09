@@ -404,3 +404,35 @@ material findings wait for the owner's answers (task 6.1).
   `check-server.mjs` 0 problems (`/api/drafts` 6 actions).
 
 Result: **R2 passed design D2 step 5.** The session is left idle.
+
+## 7.1 HANDOFF and STATUS marks (Automated Evidence 5)
+
+- **HANDOFF §c** (`W/HANDOFF.md`): items 7 (execute pair), 8, 9 (execute
+  part), 14 (execute part), 31 and 43 (b) each gained an italic A1b
+  sentence with its locators, as A1a marked its items. A new italic line
+  after A1a's documentation-family line gives the execution part. No other
+  HANDOFF line changed.
+- **STATUS** (`W/STATUS.md`): a section "Execute workflow drafted (2026-11,
+  roadmap item A1b)", after A1a's, with the sittings, their models, the
+  commits, the owner's answers and the counts. The change and review
+  warnings it names were checked against `evidence/r2/`: change 7 (execute
+  R209b to R214 and R268a on `change.write` › `write-plan`), review 9.
+
+Automated Evidence 5, each item of the proposal's "What the drafts must
+settle" with its locator (W-relative; line numbers at this commit):
+
+| Item | Locator | Result |
+| --- | --- | --- |
+| The 24 held rows | change R225, R226 → `execute.worker` › `do-task` (`drafts/execute.md:91`); R227 to R235, R237 to R248 → `is-each-task-done` (`:94`); frame R475b → `change.execute` › `are-the-tasks-done` (`:22`). Cell diff since `d4fadebb`: `evidence/r2/ledger-cells-since-d4fadebb.txt` | each names a drafted step |
+| Item 8, `task` on evidence | `drafts/templates/change-ledger/evidence.md:17`; example `examples/change-ledger/evidence.md:18`; H-I1 | pass |
+| Item 9, verify not redo | `drafts/execute.md:23` (`are-the-tasks-done`) | pass |
+| Item 31 | `change.execute` (`:7`), `execute.worker` (`:76`); revised-plan re-entry `:23` (D3, D12, H-K13); stop rows against `execution-stop`: `drafts/execute.mapping.md:114` | pass |
+| A3 fold answer (6) | `verify-units` (`drafts/execute.md:45`) produces the Verification section; task 2 entry's Verification section `examples/change-ledger/evidence.md:39`; timeline entry 11 (`examples/timeline.md:29`) names each entry's Verification section; neither file, nor `examples/change-ledger-run.md`, has a separate `verify-units` review entry | pass |
+| Item 14, execute part | evidence template Result, `drafts/templates/change-ledger/evidence.md:27`–`29` (supported within tested conditions, contradicted, inconclusive, superseded; passed, delegated, not applicable, waived, not verified; a permitted correction's change and reason); H-I3 | pass |
+| Item 43 (b) | the same Result lines; tasks template `drafts/templates/change/tasks.md:16` (Documentation section; H-T3, path open as mapping Q5 for C1) | pass |
+| Item 7, execute pair | blocker template `of:` line `drafts/templates/change-ledger/blocker.md:18`; disposition's `of` in A1a's `review-disposition.md:16`; `drafts/execute.mapping.md:94` | pass |
+| Documentation-family criteria | `verify-units` (`drafts/execute.md:45`); the four scenarios, `drafts/execute.mapping.md:105`–`110`, each met by `verify-units` | pass |
+| The 59 held rows of other ledgers | `conversion/execute/distillation.md` Part F (`:331`): every row of design D4's table (planning 1, frame 27, change 27, review 4) is named as cited or absorbed; checked by script `/tmp/dew-orch/held59.mjs` and by reading Part F | pass |
+| Drift register | S1's Notes on the five entries naming A1b (`evidence/s1/`, section 2.1 and 2.2 above) | pass |
+
+Result: **Automated Evidence 5 passes.**

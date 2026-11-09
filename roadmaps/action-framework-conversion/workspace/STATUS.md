@@ -331,6 +331,57 @@ Counts:
 HANDOFF items 7, 11, 14 (review part), 29, 30 and 43 (a) are marked with
 their locators.
 
+## Execute workflow drafted (2026-11, roadmap item A1b)
+
+Change `draft-execute-workflow`, base `d4fadebb` (design D3). The execute
+sources are mapped into `drafts/execute.md`: `change.execute`,
+`execute.worker` and the new rule `evidence.live-behaviour-check`. The
+drafted templates and examples are under `drafts/templates/`. The mapping,
+held items for A4b and departures are in `drafts/execute.mapping.md`.
+Nothing under `openspec-kit2/` changed; adoption is A4b's.
+
+| Sitting | Model | Work | Commits |
+| --- | --- | --- | --- |
+| S1 converter | Claude Opus 5.5 medium | passes 0, 1, 2a | `2b8b0b5a` to `9324ed6f` (8) |
+| S2 distiller | Claude Fable 5.1 high | passes 2b to 4b | `fa5e5b52` to `89442075` (5) |
+| S3 audit | Claude Opus 5.5 high | pass 5a, the 5b sheet | `10f9cf6a` |
+| R1 remediation | Claude Fable 5.1 high | AF-1 to AF-4, AF-7 to AF-11 | `02adc30d` to `e3eabd6a` (11) |
+| R2 owner answers | Claude Fable 5.1 medium | questions 1 to 4 | `0caad728` to `f886ba44` (5) |
+
+The owner's answers (2026-11-09, `conversion/execute/for-owner.md`) are:
+
+- Q1: the task progress lines stay step text.
+- Q2: `verify-units` keeps its conditional review entry (D9).
+- Q3: whenever a worker session stops, the dispatching session inspects
+  its record and worktree before acting on the result. A worker that stops
+  without returning is a blocked return; after a temporary cause it is
+  delegated once more to a fresh worker (D11). The general rule is held
+  for `work.delegation` (H-R4).
+- Q4: on a mid-run plan correction, the stopped units' uncommitted edits
+  are discarded, their drafted entries are kept and marked superseded, and
+  drafted work is verified only against an unchanged task (D12, H-K13).
+
+Counts:
+
+- The execute ledger has 662 rows.
+- `check-mapping execute` reports 0 problems and 0 warnings, normal and
+  strict.
+- Planning, frame, change and review are at design D6's problem counts:
+  7/7, 11/11, 0/0 and 0/0. Change strict went from 23 to 0 and frame
+  strict from 12 to 11, as the 24 held rows were labelled.
+- Change warnings rose from 25 to 32 and review warnings from 0 to 9. The
+  increase is the cross-ledger warnings of execute rows on `change.write`
+  steps (R209b to R214, R268a, held for A4b) and on review steps.
+- The audit found AF-1 to AF-11 (6 material). R1 remediated nine; R2
+  closed AF-5 and AF-6 with the owner's answers.
+- Held items: H-R1 to H-R4, H-I1 to H-I4, H-F1, H-T1 to H-T6, and H-K9 to
+  H-K13.
+- Departures: D1 to D12.
+
+HANDOFF items 7 (execute pair), 8, 9 (execute part), 14 (execute part), 31
+and 43 (b), and the documentation-family criterion (execution part), are
+marked with their locators.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the

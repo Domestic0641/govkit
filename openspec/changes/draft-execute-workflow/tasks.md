@@ -74,7 +74,7 @@ check, never while the sitting runs (D2 step 3).
 Each task records its result, with outputs under `evidence/`, in
 `evidence.md`. A failed check stops the run (design D5).
 
-- [ ] 7.1 Mark the items the proposal lists in `W/HANDOFF.md` §c (items 7, 8, 9, 14, 31 and 43 (b), and the documentation-family criteria) with their locators. Add the A1b section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Check: Automated Evidence 5 passes.
+- [x] 7.1 Mark the items the proposal lists in `W/HANDOFF.md` §c (items 7, 8, 9, 14, 31 and 43 (b), and the documentation-family criteria) with their locators. Add the A1b section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Check: Automated Evidence 5 passes.
 - [ ] 7.2 Run Automated Evidence 8. Compare each owner-approved sentence the drafts carry with the owner's recorded words, by exact match. Then read the consistency cross-check and the current `for-owner.md`. Expected: no wording difference, no unrecorded contradiction, and no pre-answer position left as current.
 - [ ] 7.3 Run Automated Evidence 1 and 2: the execute checker in both modes, the other four ledgers in both modes, and the ledger diff of the 24 rows. Expected: the counts in design D6 after S2, and only the 24 rows' destination and Note cells changed.
 - [ ] 7.4 Run Automated Evidence 3: the K checks. Expected: no change under `openspec-kit2/`, `check-framework.mjs` exit 0 with 41 `ok` lines, and `check-server.mjs` with 0 problems and 6 actions under `/api/drafts`.
