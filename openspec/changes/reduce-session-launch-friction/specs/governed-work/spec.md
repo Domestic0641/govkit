@@ -20,7 +20,7 @@ Launch approval SHALL come from one owner act listed in the single approval tabl
 - **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace, asking only the `always-ask` confirmation when it applies, and terminates
 
 ### Requirement: Work transitions launch with owner-approved task text
-The owner MAY have the agent start a work session, for the same change or for other ad-hoc work. The helper SHALL launch it through the same admission, start, identity-inspection and report safeguards as any launch. The task text SHALL be written by the owner, approved verbatim, or written by the agent under an owner request or confirmed plan that covers the launch; the packet SHALL label agent-written text as such. The session SHALL land in the change worktree's workspace unless `--workspace <path>` names another existing registered Paseo workspace.
+The owner MAY have the agent start a work session, for the same change or for other ad-hoc work. The helper SHALL apply every launch safeguard. The task text SHALL be written by the owner, approved verbatim, or written by the agent under an owner request or confirmed plan that covers the launch; the packet SHALL label agent-written text as such. It SHALL land in the change workspace unless `--workspace` names another registered workspace.
 
 #### Scenario: Owner asks for a test session in the same stage
 - **WHEN** the owner approves the task for a new session on the same change
@@ -39,7 +39,11 @@ The owner MAY have the agent start a work session, for the same change or for ot
 - **THEN** no session starts and the refusal names each missing field
 
 ### Requirement: The agent states the launch before it starts
-Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Under any other setting a lifecycle, non-change or work start without `--approval` SHALL be refused as `approval-missing`; a review start SHALL need `--approval` only under `always-ask`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement without a question.
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Otherwise a missing required `--approval` SHALL be refused as `approval-missing`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement without a question.
+
+#### Scenario: Forms that need approval
+- **WHEN** a start has no `--approval`
+- **THEN** a lifecycle, non-change or work start is refused, and a review start is refused only under `always-ask`
 
 #### Scenario: Always-ask waits for yes
 - **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
@@ -123,14 +127,18 @@ A non-change launch packet SHALL carry the approval header, target, entry, prima
 
 
 ### Requirement: The recorded approval is owner direction for one handoff only
-The owner's `--approval` words, any `--note`, the requested provider, model and reasoning, the selection source, role and tier, and the handoff identity derived from entry, target, branch and checkpoint SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
+The owner's `--approval` words, any `--note`, the requested pair, the selection source, role and tier, and the derived handoff identity SHALL be recorded in the packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
+
+#### Scenario: Handoff identity is derived
+- **WHEN** the helper builds a lifecycle packet
+- **THEN** the handoff identity comes from the entry, target, branch and checkpoint, not from caller text
 
 #### Scenario: Receiving session uses the approval
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
 - **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
 
 ### Requirement: Duplicate placement records stop without repair
-When more than one project or more than one workspace matches during provisioning, OSGK SHALL create nothing, report the exact records and return the manual handoff. At launch, when several workspace records share the cwd, the helper SHALL use the one belonging to the change's project and otherwise refuse with every record. OSGK SHALL NOT merge, delete or archive records except under the existing workspace-title reconciliation and archive rules. Placement rules are enforced on the local Linux host only.
+When more than one project or more than one workspace matches during provisioning, OSGK SHALL create nothing, report the exact records and return the manual handoff. At launch, when several workspace records share the cwd, the helper SHALL use the one belonging to the change's project and otherwise refuse with every record. OSGK SHALL NOT merge, delete or archive records outside the existing reconciliation and archive rules.
 
 #### Scenario: Duplicate projects or workspaces stop placement
 - **WHEN** provisioning finds more than one project for the primary checkout or more than one workspace for the target cwd
@@ -151,7 +159,7 @@ The helper's own corrections SHALL be limited to shortening the title. An agent'
 - **THEN** no other model is tried and the source session follows the profile's approval rules
 
 ### Requirement: Uncertain launch outcomes are reconciled before any retry
-After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace, and SHALL inspect the unique candidate before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Mismatch, missing fields or several matches SHALL stop without retry or send. No match without proven rejection SHALL mean `ambiguous`; the helper SHALL NOT retry, and an agent rerun SHALL follow the delayed marker check of the retry requirement.
+After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace, and SHALL adopt a unique candidate only after inspection verifies it. Otherwise it SHALL stop without retry or send. No match without proven rejection SHALL mean `ambiguous`; the helper SHALL NOT retry, and an agent rerun SHALL follow the delayed marker check of the retry requirement.
 
 #### Scenario: Timed-out start created a session
 - **WHEN** a start times out and the session list shows one session with the attempt's marker
