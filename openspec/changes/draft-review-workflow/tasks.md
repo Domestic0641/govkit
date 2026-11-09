@@ -36,7 +36,7 @@
 ## 4. S3: independent audit and owner sheet
 
 - [x] 4.1 Launch S3 once per D2 (`sittings/s3-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
-- [ ] 4.2 Wait and check per D2 step 5. Expected:
+- [x] 4.2 Wait and check per D2 step 5. Expected:
   - one commit, `S3 audit and owner sheet`;
   - `W/conversion/review/audit.md` with all eight parts, including the replay of `2026-11-03-adopt-planning-frame-change-drafts` and a remediation list labelled by weight and kind;
   - `for-owner.md` with **Questions for the owner** and an empty **Owner answers**;

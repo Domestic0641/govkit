@@ -267,7 +267,9 @@ Checked per D2 step 5; outputs in `evidence/s2/`.
 - **Observed:** Provider `pi`, Model `claude-bridge/claude-opus-5-5`,
   Thinking `high`, Cwd this worktree. Equals the request and D1.
 
-## 4.2 S3 check: blocked, escalated
+## 4.2 S3 check
+
+### Blocked (11:44Z), recorded for escalation
 
 - **Blocker.** At 04:41:19Z S3 stopped with `status: error`: "Claude rate
   limit (five_hour) — resets 8:30:00 AM: You've hit your session limit"
@@ -317,3 +319,65 @@ Checked per D2 step 5; outputs in `evidence/s2/`.
 - **Remaining tasks:** 4.2 (blocked: S3 in `error` after the rate limit),
   5.1, 6.1, 6.2, 7.1 and 7.2, all dependent on S3. No independent safe work
   remains.
+
+### Resolution: blocker cleared, escalation not sent
+
+- **What happened next.** At 11:45:44Z S3's timeline shows `[User]
+  Continue`, again not sent by the orchestrator. The resumed prompt hit
+  `Pi RPC request timed out phase=prompt elapsedMs=60000` at 11:46:44Z,
+  right after a compaction. At 11:47:34Z the session was `running`
+  again, presumably after another owner message, and it finished with
+  commit `368c3b2e`. The escalation recorded above was never sent: the
+  Plan Review helper was not run, because the blocker cleared before the
+  handoff.
+- **Orchestrator slip (D2 step 4).** Record commit `302992ec` was made at
+  11:46:01Z, inside S3's resumed minute (11:45:44Z to 11:46:44Z). The
+  orchestrator had checked at 11:44:52Z that S3 was in `error`. D2 step 4
+  says the orchestrator never edits the worktree while a sitting runs.
+  Effect: the commit touched only `C/evidence.md` and `C/tasks.md`, which
+  S3 does not write. S3's commit `368c3b2e` sits on top of it with only its
+  own paths, and nothing was lost or mixed. From here on the orchestrator
+  checks the session's status just before each record commit.
+
+### Completion check (D2 step 5)
+
+Outputs in `evidence/s3/`.
+
+- **Commits after B `dfd68276`:** `302992ec` (the orchestrator's records,
+  `C/` only) and `368c3b2e` "draft-review-workflow: S3 audit and owner
+  sheet". S3 made one commit, with the task's message.
+- **Paths of `368c3b2e`:** `W/conversion/review/audit.md`, `for-owner.md`,
+  `progress.md` and `W/STATUS.md` (the review row and next step only).
+  This is exactly S3's permission.
+- **`audit.md`:** parts 1 to 8, in order, including part 7, the replay of
+  `2026-11-03-adopt-planning-frame-change-drafts`, and a remediation list
+  of AF-1 to AF-7, each with a weight (material or minor) and a kind
+  (judgment or mechanical). Totals: 3 material (AF-1, AF-2 and AF-3, all
+  judgment; AF-3 needs the owner) and 4 minor (AF-4 to AF-7, mechanical).
+- **`for-owner.md`:** **Questions for the owner** with four questions,
+  item 29 first; an empty **Owner answers** heading at the end.
+- **Checkers:** review 0 problems and 0 warnings in both modes, unchanged
+  from 3.2; planning 7/7, frame 3/4, change 0/23 problems (D6); change
+  warnings 25, as in 3.2.
+- **K checks:** `openspec-kit2/` diff exit 0; `check-framework.mjs` exit 0,
+  41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions. No
+  loopback server left running.
+- **Worktree:** clean before this record.
+- **Result: S3 passed.** The session is left idle.
+
+## 5.1 R1: audit remediation
+
+- **Needed:** yes. The audit lists material findings AF-1, AF-2 and AF-3.
+- **Pair chosen by D1:** `claude-bridge/claude-fable-5-1`, `high`. Reason:
+  all three material findings are labelled **judgment** by S3, and D1
+  gives Fable 5.1 high when any material finding is judgment.
+- **Expected owner carry-over:** AF-3 (the round count across plan and
+  delivery reviews) is marked as needing the owner (for-owner question 2).
+  R1 leaves it open, and it goes to the owner stop in 6.1.
+- **B:** the record commit below. S3 was idle (`paseo inspect`) just
+  before it.
+- **Whitespace note.** The checkpoint whitespace check against the merge
+  base reports `W/conversion/review/for-owner.md:145: new blank line at
+  EOF`, from S3's commit. The orchestrator does not edit it while a
+  sitting owns it. The owner-answers append in 6.1 rewrites the file's end,
+  and Automated Evidence 7 checks it at 7.2.
