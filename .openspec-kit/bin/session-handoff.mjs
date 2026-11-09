@@ -136,7 +136,13 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     }
     // Paseo packets are composed from fields; only manual takes a free packet.
     if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
-    if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
+    if (flags.packetFile) {
+      try { packet = await readFile(flags.packetFile, 'utf8'); }
+      catch (error) {
+        if (operation !== 'return') throw error;
+        return await refuse([{ field: '--packet-file', code: 'return-packet-unreadable', fix: 'Pass --packet-file with the path of a readable, non-empty result file.' }]);
+      }
+    }
     // `return` composes its own packet around the file text; the helper never sends free text as-is.
     const returnText = operation === 'return' && implementation === 'paseo' ? packet : undefined;
     if (returnText !== undefined) packet = '';

@@ -646,8 +646,9 @@ The helper composes a work-return packet around the file text and delivers it
 through the same planner checks, `launch-approval` rules and single send as the
 change route. Only `planner-not-found` with `--approval` starts one fresh
 `planner` session (`plannerFallback: planner-not-found`); every other reason
-starts nothing and returns `manualHandoff`, so an identity never gets a second
-planner while one exists. Consumer contract: the planner must end its turn after
+starts nothing and returns `manualHandoff`, so a return never starts a planner
+while one is found. Concurrent approved returns are not serialized: two that
+both find no planner can each start one. Consumer contract: the planner must end its turn after
 launching work and wait for the return without polling, because a busy planner
 is a reported fallback, never a wait.
 

@@ -67,3 +67,10 @@ Limitation: the unit tests do not exercise the real top-level derivation; the li
 
 ## Pre-integration check
 - `./osgk integration-check run` on the staged delivery (before this record): full suite 562 tests, 560 pass, 0 fail, 2 skipped; generated catalog `--check` clean. Result line: `pre-integration check: mode=full base=3fff00c547f311ac4b8758eb66e5bd5a59ed5709`. An earlier run failed (catalog drift and its test); fixed by regenerating, see above.
+
+## Change Review round 1 corrections (CR1-CR5)
+- **CR1:** new test "return delivers from a linked worktree whose path differs from the primary checkout" (`inspectCheckout` reports a different primary root; `return` still delivers to the planner in the current worktree). Guards the E5 cwd fix.
+- **CR2:** `return` with an unreadable `--packet-file` now refuses with `return-packet-unreadable` (in `problems`, via the normal refusal) before any Paseo command; test "return CLI refuses an unreadable --packet-file before any Paseo command". Other operations keep their prior behaviour.
+- **CR3:** `harness-workspaces.md` sentence qualified: a return never starts a planner while one is found; concurrent approved returns are not serialized, so two that both find none can each start one.
+- **CR4:** `governance-actions.html` change is the expected generated consequence of task 3.4 (managed-block sentence), not extra scope. Test totals: `node --test tests/session-handoff.test.mjs` covers one file (now 119 pass, 0 fail); `./osgk-test` is the fast inventory (now 185 pass, 0 fail; was 183); the integration check runs the full suite plus the catalog `--check` (564 tests, 562 pass, 0 fail, 2 skipped). The totals differ by scope.
+- **CR5:** `./osgk integration-check run` on the staged corrected delivery (before this record): `pre-integration check: mode=full base=3fff00c547f311ac4b8758eb66e5bd5a59ed5709`; 564 tests, 562 pass, 0 fail, 2 skipped; checked tree id `c9d603fd5734442c4edee8686d7e8f370d91c09a`. This supersedes the earlier pre-integration record.

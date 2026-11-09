@@ -2376,6 +2376,20 @@ test('return sends once to the idle labelled planner and starts nothing', async 
   } finally { await w.clean(); }
 });
 
+test('return delivers from a linked worktree whose path differs from the primary checkout', async () => {
+  const w = await world({ worker: {}, wp: workPlanner() });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(w, { inspectCheckout: () => ({ repositoryRoot: '/primary/checkout' }) }));
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.sessionId, 'wp');
+  } finally { await w.clean(); }
+});
+
+test('return CLI refuses an unreadable --packet-file before any Paseo command', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const result = await main(['return', '--work-id', 'job-1', '--packet-file', '/nonexistent/packet.md'], process.cwd());
+  assert.equal(result.status, 'refused'); assert.equal(result.problems[0].code, 'return-packet-unreadable');
+});
+
 test('return fallbacks: only planner-not-found with approval starts one fresh planner', async () => {
   const cases = [
     ['planner-not-found', () => ({ worker: {} })],
