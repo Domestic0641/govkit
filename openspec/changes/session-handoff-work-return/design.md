@@ -44,9 +44,11 @@ project-chosen work identity.
 - The work-id form needs no change branch. "Same worktree" means the agent's
   observed cwd equals the current Git top-level (`deriveTarget(cwd).repository`);
   otherwise `mark-planner-wrong-worktree`.
-- If the caller is a labelled executor of the current change, it refuses with
-  `mark-planner-role-conflict`, because one `osgk-role` label cannot hold both
-  roles. Executors return through the existing change route instead.
+- If the caller carries a change role label (it is a labelled executor or
+  planner of the current change), it refuses with
+  `mark-planner-role-conflict` and labels nothing. One `osgk-role` label
+  cannot hold two roles, and keeping work and change sessions disjoint is what
+  guarantees that neither route ever considers the other's sessions (RF4).
 - Plain `mark-planner` (no `--work-id`) is byte-for-byte unchanged in
   behaviour.
 - `operation()`'s guard keeps requiring `change` for the change forms only; the
@@ -99,20 +101,40 @@ A new Paseo operation, `returnToWorkPlanner`, routed from `index.mjs`.
    `launch-approval-always-external` with `manualHandoff`.
 4. Otherwise call `deliverToPlanner` with `workLabels(id, 'planner')` and
    `cwd` = current Git top-level. Return its finished result unchanged.
-5. On a `fallback` reason, start a fresh planner for this identity through the
-   existing work-launch path (`startLifecycle` with `work: true`,
-   `workId: id`, `role: 'planner'`, `workspace: <current top-level>`, the
-   packet body as the task, `taskSource: 'agent'`). This reuses memory
-   admission, pair resolution, placement (`placeNamed`), title, identity check
-   and detach. The result carries `plannerFallback: <reason>`.
-   - Without `--approval`, the fresh launch is not attempted: `fallback` /
-     the reason, with `manualHandoff`, because every work launch needs owner
-     words.
+5. On a fallback reason (RF2, owner decision 1b):
+   - **`planner-not-found` with `--approval`:** start one fresh planner for this
+     identity through the existing work-launch path (`startLifecycle` with
+     `work: true`, `workId: id`, `role: 'planner'`, `workspace: <current
+     top-level>`), reusing memory admission, pair resolution, placement
+     (`placeNamed`), title, identity check and detach. Its packet is the
+     return packet itself (step 2) with one added header line: "No planner
+     could take this return (planner-not-found); you are a fresh planner for
+     work `<id>`." It is not wrapped in `composeWorkPacket`, so there is one
+     header, no "Task (written by the agent…)" heading and one Source session
+     section (RF7). Result: the launch result plus `plannerFallback:
+     planner-not-found`.
+   - **`planner-not-found` without `--approval`:** no launch; `fallback` /
+     `planner-not-found` with `manualHandoff`.
+   - **Every other reason** (`planner-ambiguous`, `planner-busy`,
+     `planner-wrong-worktree`, `planner-provider-mismatch`,
+     `planner-lookup-failed`): no launch, even with `--approval`; `fallback` /
+     the reason with `manualHandoff`. The old planner may still exist, so a
+     second planner would make every later return ambiguous (RF2).
    - If role `planner` has no default tier in the merged profile, the launch
      is refused through the existing `model-choice-required` problem and the
      manual packet is returned.
 6. No waiting, polling, retry, queue or stored state. A busy planner is a
    fallback, not a wait.
+
+### D4a. Consumer contract (RF1)
+
+In the `award-bio-1` incident the planner ran a 60-second shell polling loop
+inside its turn, so it was busy, and every session ran in `~/Dev/dagster-etl`
+(one worktree). Under D3 that would report `planner-busy`. The route therefore
+works only when the consumer's planner ends its turn after launching a worker
+and waits for the return without polling; dagster-etl's planned fix does this.
+The standard states this contract (D6). A busy planner stays a reported
+fallback, never a wait.
 
 ### D5. Project roles
 
@@ -127,16 +149,28 @@ low, worker Sonnet low) belong in dagster-etl's overlay.
 
 In `.openspec-kit/standards/harness-workspaces.md`:
 
-- *Return to the planner*: add a paragraph "Work sessions" describing D1–D4:
-  the labels, `mark-planner --work-id`, `return`, the shared safeguards and
-  fallback reasons, and that the route is the same mechanism keyed by work
-  identity.
-- *Work transitions inside a stage*: add `--work-id <id>` to the command and
+- *Return to the planner*: add a paragraph "Work sessions" describing D1–D4a:
+  the labels, `mark-planner --work-id`, `return`, the shared safeguards, that
+  only `planner-not-found` with `--approval` starts a fresh planner, and the
+  consumer contract (the planner ends its turn and does not poll).
+- *Return to the planner*, line ~604 "This is the only `paseo send` to an
+  existing session that an agent may cause." becomes "These two return routes
+  (to a change's planner, and `return` to a work identity's planner) are the
+  only `paseo send` to an existing session that an agent may cause."
+- Line ~376 "never use `paseo send` or a direct `paseo run`" becomes "never
+  use `paseo send` (except through the helper's return routes) or a direct
+  `paseo run`".
+- *Work transitions inside a stage*: add `[--work-id <id>]` to the command and
   one sentence on project roles from `.osgk/model-roles.yaml`.
 - Operations paragraph: add `return` to the exposed Paseo operations and keep
   the not-a-scheduler sentence.
-- The `paseo send` sentence becomes "the helper's return routes (to a change's
-  planner, or to a work identity's planner)".
+
+In `.openspec-kit/templates/agents-block.md` line 12 and its managed copy in
+root `AGENTS.md` line 53 (regenerated or edited identically, per the kit's
+managed-block rule): "only the helper's return route may send to this
+change's planner" becomes "only the helper's return routes may send, to this
+change's planner or to a work identity's planner". No other managed-block
+text changes (RF3).
 
 In `.openspec-kit/bin/session-handoff.mjs`, extend `USAGE` with
 `start --work ... [--work-id <id>]`, `mark-planner [--work-id <id>]` and the
@@ -150,7 +184,7 @@ longer covers the new cases; add "work-identity labels and return" if needed.
 - Repository writes: the files in proposal § Impact, plus this change's
   `evidence.md`.
 - Local Paseo effects during E5 only: start, label, send to and archive
-  throwaway sessions created by E5 in this change's worktree. No other
+  sessions created by E5 (up to 6) in this change's worktree. No other
   session is addressed. No push, publication, or Windows host action.
 
 ## Evidence and Acceptance Plan
@@ -161,14 +195,17 @@ longer covers the new cases; add "work-identity labels and return" if needed.
     and `--role reviewer`); without `--work-id`, no labels; `--work-id` on a
     lifecycle start and an invalid id are refused before any Paseo command.
   - `mark-planner --work-id`: labels the caller; wrong worktree refused;
-    labelled change executor refused with `mark-planner-role-conflict`; works
+    labelled change executor or change planner refused with `mark-planner-role-conflict`; works
     off a change branch.
   - `return`: `returned` with one send and no launch; each fallback reason
     (`planner-not-found`, `planner-ambiguous`, `planner-busy`,
     `planner-wrong-worktree`, `planner-provider-mismatch`,
-    `planner-lookup-failed`) launches one fresh `planner`-labelled work session
-    with `plannerFallback`; fallback without `--approval` launches nothing and
-    returns `manualHandoff`; `always-external` sends nothing; `always-ask`
+    `planner-lookup-failed`) gives the right `fallback`; only
+    `planner-not-found` with `--approval` launches one fresh `planner`-labelled
+    session, and its packet has one header, the fresh-planner line and one
+    Source session section (RF7); every other reason launches nothing even with
+    `--approval`; repeated returns after a fallback never start a second
+    planner while one exists; `always-external` sends nothing; `always-ask`
     without approval is refused; a failed send is `ambiguous` with no retry;
     the packet carries the returned-result heading and the source session.
   - A project overlay with `planner`/`reviewer`/`worker` and `workflows: []`
@@ -178,31 +215,50 @@ longer covers the new cases; add "work-identity labels and return" if needed.
   assertion. Any changed assertion returns to planning.
 - **E3 — Full suite** (`npm test` or the repository's test command) and
   `openspec validate session-handoff-work-return --strict`.
-- **E4 — Documentation check:** the standard and `USAGE` name `--work-id`,
-  `mark-planner --work-id` and `return`; the `paseo send` restriction names
-  both routes; no other rule text changes. Classification: the standard is
-  agent-facing; the new paragraph adds a route and preserves existing claims.
-  E5 is the live behaviour check for the added route; E1/E2 are the
-  mechanical proof that the preserved claims still hold.
-- **E5 — Live check on this host's local Paseo (owner-approved, bounded):**
-  run from this change's worktree with the implemented helper, using a cheap
-  pair (for example `claude-bridge/claude-haiku-5-5`, low) and a work id
-  `osgk-live-<timestamp>`:
-  1. `start --work --work-id <id> --model <cheap> --thinking low` with a task
-     telling the session to run `mark-planner --work-id <id>` and then stop
-     (stay idle). `mark-planner` replaces its `osgk-role=worker` label with
-     `osgk-role=planner`. Confirm `planner-marked` and that `paseo ls --label
-     osgk-work=<id> --label osgk-role=planner` lists exactly it.
-  2. From the executor session, write a short packet file and run
-     `return --work-id <id> --packet-file <f>`. Expect `returned`; confirm the
-     packet text appears as a new turn in the planner session (inspect or
-     logs).
-  3. Fallback: archive the planner, then run the same `return` without
-     `--approval`. Expect `fallback`, `plannerFallback: planner-not-found`,
-     `manualHandoff` present, and no new session.
-  4. Archive every session E5 created; confirm none remain live.
-  Record commands, outputs and session ids in `evidence.md`. A failure is
-  recorded as such; it is not retried by changing the scenario.
+- **E4 — Documentation check and agent-facing claims:** each D6 target
+  contains the specified text and no other rule text changed (diff review).
+  Agent-facing claims:
+  - *Preserve:* `paseo send` stays forbidden outside the helper's return
+    routes; change-route behaviour is unchanged. Proof: mechanical (E1/E2
+    tests, diff of the D6 sentences).
+  - *Change:* an agent instructed to report to its planner uses `return`.
+    **Waived** by the owner (2026-11-09, Plan Review round 1 decision 2: "Ok
+    proceed as recommended"), because the consumer names the command
+    explicitly. Recorded as waived, not passed.
+- **E5 — Live integration check on this host's local Paseo** (the owner's
+  requested live test: "make sure to choose an appropriately scoped live test
+  to ensure that this works"). Not an agent-behaviour live check (E4).
+  - **Approval:** every launch passes `--approval "Okay, and make sure to
+    choose an appropriately scoped live test to ensure that this works."`.
+  - **Pairs:** throwaway sessions use the `live-check` role
+    (`--role live-check`); the fresh-planner launch uses role `planner` from
+    the merged profile (owner decision 1b).
+  - **Containment:** every task and returned-result text includes "This is a
+    bounded helper check: acknowledge receipt only and make no changes."
+  - **Work id:** `osgk-live-<UTC timestamp>`, run from this change's
+    worktree with the implemented helper.
+  - **SETUP-OK preflight:** `profile` resolves `live-check` and `planner` to
+    installed pairs; full test suite green; `paseo ls` works. A setup failure
+    is fixed and rerun (at most 2 retries, each with a specific fix).
+  1. `start --work --work-id <id> --role live-check` with a task telling the
+     session to run `node .openspec-kit/bin/session-handoff.mjs mark-planner
+     --work-id <id>` and then end its turn. Confirm `planner-marked`; confirm
+     `paseo ls --all --label osgk-work=<id> --label osgk-role=planner` lists
+     exactly it and `--label osgk-role=live-check` does not (RF8). If both list
+     it, record that and stop E5 for planning.
+  2. From the executor session, after the planner is idle, run `return
+     --work-id <id> --packet-file <f>`. Expect `returned`; confirm the packet
+     text appears as a new turn in the planner (`paseo logs`/inspect).
+  3. Archive the planner, then run `return` without `--approval`. Expect
+     `fallback`, `planner-not-found`, `manualHandoff`, and no new session.
+  4. Run the same `return` with `--approval`. Expect one fresh planner
+     launched with `plannerFallback: planner-not-found`, labelled
+     `osgk-work=<id>`/`osgk-role=planner`, whose first turn is the return
+     packet with the fresh-planner line.
+  5. Archive every session E5 created; confirm none remain live.
+  - **Envelope:** at most 6 sessions, 45 minutes, one counted run per step.
+  Record commands, outputs and session ids in `evidence.md`. A failed step is
+  recorded, not retried by changing the scenario.
 
 ## Risks / Trade-offs
 
@@ -220,6 +276,7 @@ longer covers the new cases; add "work-identity labels and return" if needed.
 | --- | --- | --- |
 | `.openspec-kit/standards/harness-workspaces.md` | D6 paragraphs | 3.1 |
 | `.openspec-kit/bin/session-handoff.mjs` `USAGE` | D6 forms | 3.2 |
+| `.openspec-kit/templates/agents-block.md` and `AGENTS.md` managed copy | D6 return-routes sentence | 3.4 |
 | `docs/testing.md` session-handoff row | only if scope wording no longer covers the cases | 3.3 |
 
 No skill text changes: `osgk-change-initiate` keeps plain `mark-planner`.

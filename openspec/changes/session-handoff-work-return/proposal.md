@@ -21,14 +21,19 @@ orchestrator from running `paseo send` itself.
 - A new operation, `return --work-id <id> --packet-file <f> [--approval "<owner
   words>"]`, sends a composed return packet to that identity's planner. It
   uses the same safeguards as the existing Return to the planner, through one
-  shared lookup-and-send function. When no planner can take the packet, it
-  starts a fresh planner for that identity with `--role planner` and reports
-  one `plannerFallback` reason.
+  shared lookup-and-send function. Only when no planner exists and
+  `--approval` is given does it start a fresh planner for that identity with
+  `--role planner` (`plannerFallback: planner-not-found`). For every other
+  fallback reason it starts nothing and returns the manual packet, so a work
+  identity never gets a second planner while one exists (owner decision, Plan
+  Review round 1).
+- The consumer's planner must end its turn after launching work and wait for
+  the return without polling; a busy planner is a reported fallback.
 - Project-defined roles (`planner`, `reviewer`, `worker`) already work through
   `--role` and a project overlay `.osgk/model-roles.yaml`. This change adds
   tests and documentation only; it adds no configuration surface.
-- `.openspec-kit/standards/harness-workspaces.md` documents the generalized
-  route under *Return to the planner* and *Work transitions inside a stage*.
+- `.openspec-kit/standards/harness-workspaces.md`, the managed AGENTS block
+  template and its copy in root `AGENTS.md` document the generalized route.
 
 Change-lifecycle labels, the change return route, `close-source`, the helper
 limits and the rule that `paseo send` happens only through the helper stay
@@ -52,8 +57,9 @@ None.
 - `.openspec-kit/lib/session-handoff/paseo.mjs` (labels, shared return
   function, `markPlanner`, new `returnToWorkPlanner`)
 - `tests/session-handoff.test.mjs`
-- `.openspec-kit/standards/harness-workspaces.md`, `docs/testing.md` row if its
-  scope wording changes
+- `.openspec-kit/standards/harness-workspaces.md`,
+  `.openspec-kit/templates/agents-block.md`, root `AGENTS.md` managed block,
+  `docs/testing.md` row if its scope wording changes
 
 First downstream consumer: dagster-etl change
 `fix-change-etl-session-orchestration` (workspace `wks_ce3d85ef2228056c`),
@@ -78,8 +84,10 @@ this change.
   roadmap item.
 - **Overlap:** no file overlap with the active `draft-execute-workflow` change.
 - **Improvement packet scan:** all active packets in `improvements/` were
-  checked. None applies; `persist-isolated-review-results` is unrelated. No
-  packet is used or dispositioned.
+  checked. `features/live-check-design-lessons` informed E5's setup (role,
+  quoted approval, SETUP-OK preflight, containment) as reference only; its
+  outcome is a standard change outside this change, so it stays active and
+  unchanged. `persist-isolated-review-results` and the rest are unrelated.
 
 ## Smallest sufficient change
 
@@ -108,13 +116,13 @@ See `design.md` § Evidence and Acceptance Plan (E1–E5).
 
 ## Specification impact and readiness
 
-- **Delta:** `governed-work` (four modified requirements, one added). Behaviour
-  changes, so `skip_specs` is not set.
-- **Unchanged-compatible owners:** `change-execution` (Execute's delivery
-  handoff through the change return route) and `plan-review` (escalations
-  entering Stage 2 through that route). Both routes keep their wording and
-  behaviour; the work route never considers change-labelled sessions, and the
-  change route never considers work-labelled ones.
-- **Complete-plan readiness:** proposal, design (D1–D6, E1–E5, Documentation
-  Plan), delta specification and tasks exist; `openspec status` reports
-  planning complete; strict validation passes.
+- **Delta:** `governed-work`: one rename, four modified requirements (accepted
+  clauses kept verbatim), three added. Behaviour changes, so `skip_specs` is
+  not set.
+- **Unchanged-compatible owners:** `change-execution` and `plan-review` (both
+  use the change return route, whose wording and behaviour stay unchanged;
+  work and change sessions are kept disjoint by `mark-planner-role-conflict`).
+- **Agent-behaviour live check** for the change claim is **waived** by the
+  owner (design E4); E5 is the owner's requested live integration test.
+- **Readiness:** re-run after the Plan Review round 1 correction; recorded in
+  `plan-review.md`.

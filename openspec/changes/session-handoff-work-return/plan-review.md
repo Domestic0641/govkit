@@ -62,3 +62,25 @@ Facts checked in Stage 2:
 
 **Round status:** not stable. Waiting for the owner on RF2 and RF6; all
 corrections then go to Change Update in this session (`bounded` coverage).
+
+### Owner decisions (2026-11-09)
+
+The owner restated the outcome ("returning a worker session to its
+originating planner … for other types of work like the dagster etl table
+change controller") and then answered: "Ok proceed as recommended".
+
+- **RF2 / decision 1 (b):** only `planner-not-found` with `--approval` starts a
+  fresh planner; every other reason starts nothing and returns the manual
+  packet. E5 exercises the launching fallback live. Protected-meaning
+  narrowing, owner-confirmed.
+- **RF6 / decision 2:** the agent-behaviour live check for the change claim is
+  **waived**; E5 stays as the owner's live integration test.
+
+### Change Update (bounded)
+
+All nine findings corrected in this session as dispositioned above: design
+D2/D4/D4a/D6, E4/E5 and Documentation Plan; delta spec rewritten (one
+rename, four modified with accepted clauses verbatim, three added); proposal
+What Changes, Impact, packet scan and readiness; tasks 2.1, 2.2, 3.4, 4.3.
+Practice archive on the corrected tree: `passed`. Strict validation: valid.
+Next: Plan Review round 2, coverage `bounded`, context-integrated Stage 1.
