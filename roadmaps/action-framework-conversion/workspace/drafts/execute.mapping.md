@@ -76,7 +76,7 @@ Each names an existing step or route of `framework.md` or `drafts/review.md`, so
 
 | Rows | Destination | Held for | What they say |
 |---|---|---|---|
-| R209b, R210, R211, R212, R213, R214, R268a | `change.write` › `write-plan` | the adopted change workflow (the seven cross-ledger warnings of the change checker) | the proof method gate recorded in the plan; each affected agent behaviour listed as a change or preserve claim |
+| R209b, R210, R211, R212, R213, R214, R268a | `change.write` › `write-plan` | A4b, the adopted change workflow (the seven cross-ledger warnings the change checker gained with this change; AF-11) | the proof method gate recorded in the plan; each affected agent behaviour listed as a change or preserve claim |
 | R95b, R143c, R148a | `review.delivery` › `read-delivery` | A1a (drafted) | the review's own verification of the delivery facts, coverage and isolation |
 | R250c | `review.delivery` › `review-delivery` | A1a (drafted) | the pre-integration record matched, declaration edits flagged, the check not rerun |
 | R76c, R114, R142 | `review.dispose` › `verify-each-finding` | A1a (drafted) | a safety escalation's disposition; owner feedback after delivery as open lines; routing by effect |

@@ -95,7 +95,7 @@ Result: consistent; no correction made by the cross-check.
 
 ### S2 → S3 (distiller, Claude Fable 5.1 high, 2026-11-09)
 
-**Where things are.** Passes 2b, 3, 4a and 4b are done, one commit each: `fa5e5b52`, `9e9fa4a3`, `a0008c14`, `113723f7`. Ledger 662 rows (658 plus R436–R439), 0 problems, 0 warnings, strict 0. The other four ledgers are at D6 (planning 7/7, frame 11/11, change 0/0 with 32 warnings of the pre-existing `change.write` cross-ledger kind, review 0/0). K unchanged from `d4fadebb`.
+**Where things are.** Passes 2b, 3, 4a and 4b are done, one commit each: `fa5e5b52`, `9e9fa4a3`, `a0008c14`, `113723f7`. Ledger 662 rows (658 plus R436–R439), 0 problems, 0 warnings, strict 0. The other four ledgers are at D6 for problems (planning 7/7, frame 11/11, change 0/0, review 0/0). Warnings, corrected in R1 (AF-11; S2 had called all 32 change warnings pre-existing and given review as 0/0): change 0 problems / 32 warnings, of which 7 are new with this change (R209b, R210, R211, R212, R213, R214, R268a, execute rows held at `change.write` › `write-plan`, for A4b: the mapping's held-rows table) and 25 pre-existing; review 0 problems / 9 warnings, all new with this change (R76c, R95b, R99c, R114, R133c, R142, R143c, R148a, R250c, execute rows held at A1a's `review.delivery` and `review.dispose` steps). K unchanged from `d4fadebb`.
 
 **What to audit (pass 5a, a fresh converter).** The brief's pass 5a as written, over `drafts/execute.md`, `drafts/execute.mapping.md`, `conversion/execute/distillation.md`, `catalogue-additions.md`, `for-owner.md` and the six files under `drafts/templates/` named in the 4a row. The places this sitting judged, where an auditor's second reading is worth most:
 
