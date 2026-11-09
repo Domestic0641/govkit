@@ -101,3 +101,68 @@ All of these are drafted. D10 is the audit's addition.
 **Compared with the earlier audits:** planning had 1 miss in 75; review had 2 in 74, one of them material. As in review, every material loss sits in an "adds nothing" catalogue group.
 
 ## Owner answers
+
+Recorded verbatim by the Execute orchestrator (task 6.1, 2026-11-09). The
+owner's messages are quoted in order; the orchestrator's questions between
+them are summarized in brackets. The last message approves the record
+quoted after it.
+
+[After the four questions were presented:]
+
+> So number one and two, I don't have a strong opinion. Tell me if there's
+> any practical consequences I should be concerned about. Otherwise, I'll
+> proceed with your recommendation. For number three, I'm fine treating it
+> as a blocked return from the worker, but the important thing is that the
+> dispatch the dispatching session should check the session record for the
+> worker to see if it's there, to see what it actually did. Okay. For
+> number four, I'm also fine with your recommendation, but I don't know what
+> the practical consequences are.
+
+[The orchestrator reported no practical concern for 1, 2 or 4, explained 4's
+consequences (every running worker's uncommitted work is discarded on a
+mid-run plan correction, not only the changed task's; ticked tasks are
+untouched; the drafted evidence entries stay, marked superseded), and asked
+(a) or (b) for question 3. The owner asked how the action framework handles
+the footer and the task progress lines, and was answered. Then:]
+
+> Actually, it's a general rule. Anytime that a worker stops, whether that's
+> an execution worker, an execution agent, review agent, whatever, the
+> session should be. Inspect it.
+
+[The orchestrator proposed the record below. Then:]
+
+> Okay, I approve that.
+
+The record the owner approved (the orchestrator's words, approved as
+written):
+
+> **Where it goes.** The general version belongs in the shared delegation
+> rule, `work.delegation` (`openspec-kit2/framework.md:1933`). This change may
+> not edit `framework.md`, so R2 records your rule word for word as a **held
+> item for A4b** in `drafts/execute.mapping.md`. Held items are additions to
+> adopted rules that wait for the A4b pass. When A4b adopts it, the rule
+> covers every workflow that delegates, including the review drafts already
+> finished. R2 also writes the execute case into `change.execute` directly.
+>
+> 1. **General rule:** whenever a worker session stops, the dispatching
+>    session inspects that session's record to see what it actually did,
+>    before acting on the result. Its worktree is also checked. This covers
+>    execution, review and any other delegated work. It includes a normal
+>    return, because a worker's reply can misstate what it did.
+> 2. **A worker that stops without returning** is treated as a blocked
+>    return. If its record can't be read, the evidence says so.
+> 3. **Next step after inspecting:** (a) if the cause is temporary, such as
+>    a rate-limit reset, give the task to a fresh worker once, and take the
+>    blocked route only if that also fails.
+>
+> For questions 1, 2 and 4, I'll record that you accept the recommendations.
+
+Summary, for each question:
+
+1. Accepts the recommendation (keep the task progress lines as step text).
+2. Accepts the recommendation (keep the conditional review entry, D9).
+3. Answered with new wording: the approved record above, option (a).
+4. Accepts the recommendation (discard the uncommitted edits, keep the
+   drafted entry marked superseded, verify drafted work only against an
+   unchanged task; `execution-stop` leaves the worktree at its last commit,
+   a held addition for A4b).
