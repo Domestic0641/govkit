@@ -97,3 +97,75 @@ Each finding was checked against the files before it was disposed.
   names three points for the owner.
 - **Validation:** `openspec validate draft-review-workflow --strict`
   passes.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return from round 1 (checkpoint
+  `263a2960`, `update: draft-review-workflow plan review round 1
+  corrections (RF1-RF7)`; predecessor `27ed7f14`, preserved).
+- **Placement:** branch `change/draft-review-workflow`, base `9fd9aedd`,
+  tip `263a2960`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; `openspec validate --strict`
+  passes.
+- **Practice archive:** `passed`; no paths; no whitespace findings.
+- **Count:** round 2 of the current count.
+- **Coverage and rigor:** `bounded` (the corrections replace neither the
+  result nor its framing); Focused, as in round 1.
+- **Stage 1:** context-integrated, in this session. No helper call.
+
+### Stage 1 (context-integrated)
+
+Inspected the corrected surfaces against the checker and server code at
+`9fd9aedd`: `W/bin/check-mapping.mjs` (lines 60-75, 140-155),
+`K/bin/lib/framework.mjs` `check()` (lines 264-360) and
+`K/bin/framework-server.mjs` (`readTemplates`, `/api/drafts`).
+
+- **PR2-1.** RF1 moved templates to `W/drafts/templates/`, and D4 says
+  adopted items are "not edited and not copied whole", with additions as
+  held text in the mapping. But `review.dispose`'s draft must record to,
+  or produce, the new disposition entry. `check-mapping` runs `check()`
+  over the drafts merged with `framework.md`, and `check()` reports
+  "record … is not an entry in the catalogue" (`framework.mjs:281,301`)
+  for an entry that exists only as held text. `/api/drafts` also reports a
+  drafted entry whose Template path is not inside `openspec-kit2/` as
+  "not found". Either way the review checker or `check-server` is
+  non-zero, which D5 makes a stop. The plan gives S2 no permitted way
+  through. Confidence high. Precedent: the change workflow's drafts
+  carried the whole `change` Information item beside planning's
+  (`W/history/adopted-drafts/change.md`), and the server shows a drafted
+  item beside the `framework.md` item of the same id. `check()` does not
+  require an entry to have a Template.
+- Nothing else found. The round 1 corrections are coherent across the
+  proposal, design, tasks and task files; no stale `plan-approval`,
+  K-template write or old waiver wording remains.
+
+### Stage 2 (presiding planner)
+
+| Label | Disposition | Class |
+|---|---|---|
+| PR2-1 | Accept. D4 and S2 gain one exception: an adopted Information item that a drafted step, record or route must resolve against (a new entry or property) is drafted whole in `W/drafts/review.md` under its own id, with the addition merged in place. Its new entry carries no Template field while its template is drafted under `W/drafts/templates/`. The mapping's held item names exactly what differs from `framework.md`, and the Template field A4b adds when it moves the template into K. Every other addition stays held text in the mapping. The audit (S3 part 2) checks each whole-drafted item against `framework.md` for differences the mapping does not name. | correction within protected meaning (method realization) |
+
+- **Roadmap:** none. **Owner:** no decision needed; the drafted item is
+  still a draft for A4b.
+- **Route:** Change Update in this session; expected coverage `bounded`;
+  round 3 context-integrated. This is the count's one exposed-defect
+  batch.
+
+**Correction packet.** Base `9fd9aedd`; reviewed checkpoint `263a2960`
+(preserved). Changed paths: `design.md` (D4), `sittings/s2-distiller.md`
+(pass 4a held items, permissions unchanged), `sittings/s3-audit.md` (part
+2), `plan-review.md`. Preserved: everything else from round 1.
+
+### Change Update (this session)
+
+- **Applied:** PR2-1 in `design.md` (D4's exception paragraph),
+  `sittings/s2-distiller.md` (pass 4a, "Whole-drafted items"),
+  `sittings/s3-audit.md` (part 2) and one sentence of `proposal.md`'s What
+  Changes.
+- **`skip_specs`:** kept (`true`); no accepted behaviour contract changes.
+- **Proof:** unchanged; S3's audit part 2 gains the whole-drafted item
+  check.
+- **Validation:** `openspec validate draft-review-workflow --strict`
+  passes.

@@ -194,6 +194,19 @@ which is A1b's). That is the register's only edit.
   the item, the exact text, where it goes and its groups and rows, for A4b
   to adopt. This is conversion-process adjustment 3. No owner leave for
   addenda is recorded, and Notes alone never carry an addition.
+
+  One exception: an adopted Information item that a drafted step, record
+  or route must resolve against (a new entry or property, such as the
+  disposition entry) is drafted whole in `W/drafts/review.md` under its
+  own id, with the addition merged in place. Without it, the checker's
+  `check()` reports the record as "not an entry in the catalogue". The
+  change workflow's drafts did the same with the `change` item, and the
+  server shows a drafted item beside the `framework.md` item of the same
+  id. Its new entry carries no Template field while the template is
+  drafted under `W/drafts/templates/`, since `/api/drafts` reports a
+  template path outside `openspec-kit2/` as not found. The mapping's held
+  item names exactly what differs from `framework.md`, and the Template
+  field A4b adds when it moves the template into K.
 - **Templates** (items 7, 11, 14, 30) are drafted, never edited in K.
   Mapping brief §12 forbids sittings modifying the kit, and the adopted
   `change-ledger` and `idea-ledger` items would contradict edited

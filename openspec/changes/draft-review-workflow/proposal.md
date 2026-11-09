@@ -79,7 +79,8 @@ compressed shape, with the four adjustments of
 
 No adoption into `framework.md` or the K templates: that is A4b. Additions
 to items already in `framework.md` are named held items with their exact
-text (design D4).
+text. An adopted Information item that a draft must resolve against is
+drafted whole beside it, its differences named as a held item (design D4).
 
 ## Origin
 

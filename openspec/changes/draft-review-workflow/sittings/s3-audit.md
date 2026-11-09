@@ -73,7 +73,9 @@ Write `W/conversion/review/audit.md`, in this order:
    the four actions, and every catalogue item, drafted template and held
    item, judge:
    - does the mapping name groups and rows that exist and point at it;
-   - does any text go beyond them.
+   - does any text go beyond them;
+   - for each Information item drafted whole (design D4), does it differ
+     from `K/framework.md` only where its held item says.
 3. **Dedup (brief §8 rule 4).** For each group, list the conditions,
    exceptions, limits and reasons in its rows that the draft drops. A cut
    recorded in the **Cut** line or the departures is not a loss unless you

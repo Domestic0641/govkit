@@ -176,6 +176,14 @@ Checker 0 problems. Commit `draft-review-workflow: S2 pass 3`.
   `change-ledger` and `idea-ledger` items that it needs (Properties such
   as `of`, the Write rule's reading of open lines, a new entry in
   Entries), is a named held item with its exact text, for A4b to adopt.
+- **Whole-drafted items** (design D4). Where a drafted step, record or
+  route must resolve against a new entry or property of an adopted
+  Information item, draft that item whole in `W/drafts/review.md` under
+  its own id, copied from `K/framework.md` with the addition merged in
+  place. Give its new entry no Template field: name in the held item the
+  Template field A4b adds when it moves the drafted template into K. The
+  held item names every difference from `K/framework.md`. Add nothing
+  else to the copy.
 
 Check that nothing under `openspec-kit2/` changed:
 `git diff --quiet 9fd9aedd -- openspec-kit2/` must exit 0.
