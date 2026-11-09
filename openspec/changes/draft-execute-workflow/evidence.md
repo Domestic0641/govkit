@@ -716,3 +716,65 @@ pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (
 
 Result: **pass**, exit 0, 192 s. `.osgk/integration-check.yaml` is
 unchanged.
+
+## Change Review count 2 round 1 correction
+
+Change Execute (worker role, `claude-bridge/claude-opus-5-5` high), a new
+session started from `740a2787` under the owner's direction OF1 ("It's a
+genrnal rule applies to isolated reviewers as well. It's part of
+recovery.") and the round 1 correction route ("That's ok sounds good"),
+both recorded in `findings.md` (Change Review count 2, round 1). The work
+was text corrections only. It launched no sitting, edited nothing under
+`openspec-kit2/` and changed no plan, task file, design or proposal.
+Every path it wrote is a Boundaries "Write only" path. W is
+`roadmaps/action-framework-conversion/workspace/`.
+
+| Item | What changed | Files |
+| --- | --- | --- |
+| OF1, H-R4 | The target is now rule `recovery.bounded` (draft), not `work.delegation`, attributed to the owner's "It's part of recovery." The placement is a paragraph "When a session stops or is lost." after "How to escalate", on a session that stops or is lost without returning. It applies to every session one action or step starts: delegated workers (`execute.worker`, the research workers, the review drafts' delegate steps), isolated reviewers (`review.worker`) and sessions a route starts (the planner starting `change.execute`). `work.delegation` gains nothing; A4b may link it. Items 1 to 4 are unchanged word for word, except that item 4's coverage sentence now reads "This covers the planner starting `change.execute`, `execute.worker`, the research workers and isolated reviewers." Item 5 adds the owner's words verbatim, attributed, with the typing slip marked `[sic]`. | `W/drafts/execute.mapping.md` |
+| OF1, D11 | The general rule is held for `recovery.bounded` (OF1). A4b applies it to every delegating and isolating action, the review drafts included. The note "possibly outside `work.delegation`" is replaced with the owner's placement of the whole rule, the route-started part included. | `W/drafts/execute.mapping.md` |
+| OF1, other current-state lines | Lines that named H-R4 as `work.delegation`'s addition now name `recovery.bounded`: STATUS's Q3 line (formerly line 359) and its execute row (two places), `drafts/execute.md`'s introduction and drafting note, `distillation.md`'s G5 statement and D11, R436's decision Note in `ledger.md`, and `progress.md`'s R2 Q3 line, which gains a retarget pointer. | `W/STATUS.md`, `W/drafts/execute.md`, `W/conversion/execute/{distillation,ledger,progress}.md` |
+| OF1, owner sheet | A "Change Review count 2, round 1" entry under Owner answers quotes the owner's words and says what was applied. D11's line (line 46) and Q3's Applied line (line 67) now name `recovery.bounded`. | `W/conversion/execute/for-owner.md` |
+
+Not changed, as the handoff says: `delegate-tasks`' text (the owner's
+approved Q3 record), `drafts/execute.md`'s `Ref: rules work.delegation`
+on `next-tasks` (the rule that step follows, not H-R4), and the historical
+records: the quoted Q3 record at `for-owner.md` line 149, the round 1 OA1
+block, the audit's AF-5 remediation line, `progress.md`'s R2 summary row,
+and this file's earlier entries (6.2 and OA1).
+
+Checks, run on the staged correction:
+
+- `W/bin/check-mapping.mjs`, normal and strict: planning 7 and 7, frame 11
+  and 11, change 0 and 0, review 0 and 0, execute 0 and 0 problems (design
+  D6; planning and frame exit 1 on their existing problems, unchanged).
+- `git diff --quiet d4fadebb -- openspec-kit2/`: exit 0 (K unchanged).
+- `check-framework.mjs`: exit 0, 41 lines, all `ok`.
+- `check-server.mjs`: exit 0, 0 problems; `/api/drafts` 6 actions,
+  `/api/data` 13 actions, `PUT /api/data` 405. No server was left running.
+  The listeners on 8770 and 8765 predate this run, as recorded at 7.4.
+- `openspec validate draft-execute-workflow --strict`: valid (`skip_specs`).
+- Whitespace: `git diff --cached --check d4fadebb` (the merge base): exit 0.
+- Pre-integration check: below.
+
+### Pre-integration check (Change Review count 2 round 1 correction)
+
+I ran `./osgk integration-check run` on the staged correction (tree
+`a9040cf9`, before this record was added). The log is at
+`/tmp/draft-execute-workflow-of1-pre-integration.log`, outside the
+repository (design D2). The correction checkpoint's tree differs from the
+checked tree only by this record.
+
+```text
+pre-integration check: pass
+tree: a9040cf91eabf2d7dfafae9c7af2cf42e5bca6c6
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 178238ms
+summary: tests 556, pass 554, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (openspec/changes/draft-execute-workflow/model-roles.yaml changes kit behaviour)
+```
+
+Result: **pass**, exit 0, 178 s. `.osgk/integration-check.yaml` is
+unchanged.

@@ -43,7 +43,7 @@ All of these are drafted. D10 is the audit's addition; D11 and D12 are your answ
 - **D8.** The drafts repeat the blocked route explicitly. This is a tooling workaround, dropped at A4b.
 - **D9.** The review entry is written only when a unit leaves a line open (Q2, accepted).
 - **D10 (AF-9; listed by R1).** `verify-units` moves from step 2 to step 6. The schema places a self-check after the step it checks, so the move is correct. R1 also restored the card's "A self-check: …" sentence exactly, which S2 had extended with a clause.
-- **D11 (your Q3 answer; applied by R2).** A stopped worker session: the dispatching session inspects its record and worktree before acting on the result, a normal return included; a worker that stops without returning is a blocked return; after a temporary cause the task goes to a fresh worker once, and the blocked route only if that also fails. Your record is in `delegate-tasks` word for word and, as the general rule for every delegating action, held for `work.delegation` (H-R4, for A4b).
+- **D11 (your Q3 answer; applied by R2).** A stopped worker session: the dispatching session inspects its record and worktree before acting on the result, a normal return included; a worker that stops without returning is a blocked return; after a temporary cause the task goes to a fresh worker once, and the blocked route only if that also fails. Your record is in `delegate-tasks` word for word and, as the general rule for every session an action or step starts (delegated workers, isolated reviewers and route-started sessions), held for `recovery.bounded` (H-R4, for A4b; your direction in Change Review count 2 round 1, OF1).
 - **D12 (your Q4 answer; applied by R2, corrected in Change Review round 1, CR1).** A unit stopped by a plan revision: only its own uncommitted edits are discarded by `execution-stop` (held for A1a's command as H-K13, for A4b); the delivered work, the ticks and the evidence entries stay as they stand and the transition commit records them. The stopped unit's drafted evidence entry is kept with the outcome it had, its Result saying the plan revision superseded it where the revision changed or removed its task, and is never verified, since its edits are gone; drafted work that survived the stop (a unit that returned before it) is verified only against an unchanged task. No new outcome value.
 
 ## Assumptions (A-list)
@@ -64,7 +64,7 @@ All of these are drafted. D10 is the audit's addition; D11 and D12 are your answ
    - **Recommendation:** treat it as a `delegate-tasks` blocked cause. When the cause is known and temporary, such as a stated reset time, delegate the unit again once, to a fresh worker after the reset; step 1 verifies what the stopped worker left. Take the blocked route only if that also fails.
    - Under this recommendation you no longer need to type "Continue" into a worker. The alternative is to block at once and let you decide at `review.dispose`.
    - **R1 (AF-5, left open for this answer).** R1 agrees with the recommendation, with one reading: the second delegation is not a new step but the ordinary loop, `are-the-tasks-done` verifying what the stopped worker left in the worktree and `next-tasks` handing the unit to a fresh worker once, after the stated reset; `recovery.bounded` already allows the one retry. The decision is yours because it adds a cause to `delegate-tasks`' Blocked if and a sentence of agent wording to the loop. If you answer yes, R2 drafts exactly that; if you prefer to block at once, R2 adds only the Blocked if cause.
-   - **Applied:** your record (items 1 to 3) is in `delegate-tasks` word for word, with the fresh delegation as the ordinary loop and a second Blocked if cause (`drafts/execute.md`); the general rule is held item H-R4 for `work.delegation` and departure D11 (`drafts/execute.mapping.md`); G5 and R436 carry it (`distillation.md`, `ledger.md`; `b9f520cb`).
+   - **Applied:** your record (items 1 to 3) is in `delegate-tasks` word for word, with the fresh delegation as the ordinary loop and a second Blocked if cause (`drafts/execute.md`); the general rule is held item H-R4 for `recovery.bounded` (your direction in Change Review count 2 round 1, OF1; it was first held for `work.delegation`) and departure D11 (`drafts/execute.mapping.md`); G5 and R436 carry it (`distillation.md`, `ledger.md`; `b9f520cb`).
 4. **When a plan is revised mid-run** (the constructed case below; AF-6), what happens to a stopped worker's uncommitted edits and drafted evidence for a task that the revision changed or removed?
    - **Recommendation:** discard the uncommitted edits, keep the drafted entry marked superseded, and verify drafted work only against an unchanged task. `execution-stop` names the stopped units on the disposition line.
    - **R1 (AF-6, left open for this answer).** R1 agrees with the recommendation and adds two notes for your decision. First, "superseded" needs no new outcome value: the evidence template's Result already lets a claim's evidence be superseded, so the stopped unit's drafted entry keeps its outcome (partly done or blocked) and its Result says the plan revision superseded it. Second, a judge step changes nothing, so `are-the-tasks-done` cannot itself discard the edits; R1 recommends that `execution-stop`, which already ends the worker sessions and leaves the delivered work as it stands, also leaves the worktree at its last commit, so a stopped unit's uncommitted edits are gone with its session and only its drafted entry (sanitized, committed by the next route) remains. That is a held addition to A1a's command for A4b, and `are-the-tasks-done` only reads what stays and what is reverted, as drafted. If you prefer the edits kept, R2 drafts the discard as the first act of the loop instead.
@@ -198,3 +198,20 @@ words, typing slips shown in brackets and the second sentence exact:
   delegate steps only; your direction extends it, recorded as item 4 of
   H-R4 in your words (`drafts/execute.mapping.md`), with a note on D11
   that A4b places this part for route-started sessions.
+
+### Change Review count 2, round 1 (2026-11-09)
+
+Recorded from the change's `findings.md` (Change Review count 2, round 1).
+The owner's words, exact (typing slip kept):
+
+> It's a genrnal rule applies to isolated reviewers as well. It's part of
+> recovery.
+
+- **OF1 (your direction):** the stopped-session rule (Q3's record and
+  OA1) also covers isolated reviewers (`review.worker`), and its home is
+  recovery. H-R4 is now held for `recovery.bounded`, as a paragraph after
+  "How to escalate" on a session that stops or is lost without returning.
+  It applies to every session an action or step starts: delegated workers,
+  isolated reviewers and sessions a route starts. Item 4 now names
+  isolated reviewers, and your words are item 5. D11 says the same.
+  `work.delegation` gains nothing, and `delegate-tasks` is unchanged.
