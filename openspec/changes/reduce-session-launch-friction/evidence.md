@@ -55,3 +55,15 @@ All launched children and test agents were stopped and archived. L6, L7 and L9 w
 ## Task 5.3: validation and checkpoint
 
 - `openspec validate reduce-session-launch-friction --strict`: see result below in the commit; whitespace check `git diff --check $(git merge-base HEAD main)` run on the staged delivery.
+
+## Change Review round 1 (planner, at `ec74214d`)
+
+- `node --test tests/session-handoff.test.mjs`: 109 pass, 0 fail.
+- `./osgk-test`: 175 pass, 0 fail.
+- `openspec validate reduce-session-launch-friction --strict`: valid.
+- `git diff --check $(git merge-base HEAD main) HEAD`: clean.
+- `git diff --stat b51db11d ec74214d`: evidence, logs and `tasks.md` only.
+- Integration suite: not run (missing devDependency); not passed.
+- Claims: C1, C2, C3 (L3b), C5 and D5 supported within tested conditions;
+  C4 supported at unit level, live `inconclusive`; L8 invalid. Findings and
+  dispositions: `findings.md` round 1.
