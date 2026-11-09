@@ -187,6 +187,11 @@ step 5; outputs in `evidence/s1/`.
   again and sent the session nothing. The owner's "Continue" resumed this
   orchestrator. S2 then finished in the same session; its completion is
   checked in 3.2.
+- **Correction (recorded 11:50Z).** S2 did not resume by itself. Its
+  timeline (`paseo logs 5f074735…`) shows a `[User] Continue` message right
+  after its rate-limit error. The orchestrator did not send it, so it came
+  from outside this run, presumably the owner through Paseo. S2 then
+  resumed its reading list and finished.
 
 ## 3.2 S2 check
 
@@ -245,3 +250,70 @@ Checked per D2 step 5; outputs in `evidence/s2/`.
   the effectively-new question is asked) and Q3 (item 29), for D5's stop
   after S3.
 - **Result: S2 passed.** The session is left idle.
+
+## 4.1 S3 launch
+
+- **B:** `dfd68276` (worktree clean; start state is the S2 check in 3.2).
+- **Command** (2026-11-09T04:12:26Z): as in 2.1, with
+  `--task-file openspec/changes/draft-review-workflow/sittings/s3-audit.md`
+  and `--model claude-bridge/claude-opus-5-5 --thinking high`. The other
+  arguments are unchanged.
+- **Helper result:** exit 0, `status: launched`, `reason: packet-delivered`,
+  one attempt (`started`), title `Work #3 [eec659e1]`, workspace
+  `wks_c6d5a99f8afa9c27`, selection `owner-named`, tier `default`. This is
+  a new session, as 4.1 requires.
+- **Session id:** `c4d93026-d137-45d5-8e0c-d6f161715202`.
+- **Requested pair:** `pi`, `claude-bridge/claude-opus-5-5`, `high` (D1).
+- **Observed:** Provider `pi`, Model `claude-bridge/claude-opus-5-5`,
+  Thinking `high`, Cwd this worktree. Equals the request and D1.
+
+## 4.2 S3 check: blocked, escalated
+
+- **Blocker.** At 04:41:19Z S3 stopped with `status: error`: "Claude rate
+  limit (five_hour) — resets 8:30:00 AM: You've hit your session limit"
+  (model `claude-bridge/claude-opus-5-5`). At 11:44Z, more than three
+  hours after the reset, `paseo inspect` still reports `Status: error`
+  with `UpdatedAt 04:41:19Z`, and `paseo wait` returns the same error at
+  once. S3 made no commit and left the worktree clean. Its timeline shows
+  it was in audit part 7, the replay of the archived change, with
+  `audit.md` not yet written. It had raised candidate findings in its own
+  context: the cut of the kit's one-yes rule for an exact correction and
+  execution sequence; the whitespace check no longer on review rounds;
+  `execution-stop` with nothing running.
+- **Why the orchestrator cannot clear it.** Unlike S2, nobody sent the
+  session a message after the reset (see the 3.1 correction). The only
+  ways to resume or redo S3 are outside this plan's grant:
+  - `paseo send` to the session is prohibited (design D2 step 2;
+    harness-workspaces standard);
+  - a second `start` for S3 is not allowed. The envelope permits one
+    retry only after `handoff-authority-or-identity-missing` or
+    `model-choice-required`, and says "A restart after a failure is the
+    owner's decision";
+  - repeating `paseo wait` is allowed but cannot change an `error` state.
+
+  Corrections tried: none. No in-envelope approach could move the
+  blocker, so the recovery standard's stop applies. This is not a safety
+  or permission failure.
+- **D5 condition.** A sitting has failed (no commit after B) because of an
+  external blocker. D5 stops the run with nothing retried. Under
+  `osgk-change-execute` step 4, the escalation goes to Plan Review Stage 2,
+  which decides whether the owner is needed.
+- **Options:**
+  1. **Resume S3 in place (recommended).** Someone outside this run sends
+     S3 "Continue", as happened for S2. This keeps S3's reading and
+     partial audit, costs least and stays fresh relative to S1 and S2.
+     Cost: its context was compacted four times, so the audit relies on
+     its own summaries of earlier parts. The audit parts it writes are
+     checked as usual in 4.2.
+  2. **Relaunch S3** in a new session from the same task file and pair, by
+     the owner's decision. This is a clean audit but repeats about
+     30 minutes of paid reading. It is a second `start` for the sitting,
+     so it needs the owner's explicit restart decision.
+  3. **Stop the run** and leave tasks 4.2 to 7.2 for a later session.
+- **After resumption.** A fresh Execute session (or this one, if
+  returned) resumes at 4.2. It waits for S3 and checks it per D2 step 5
+  against B `dfd68276`, excluding this orchestrator's record commit, which
+  touches only this change folder.
+- **Remaining tasks:** 4.2 (blocked: S3 in `error` after the rate limit),
+  5.1, 6.1, 6.2, 7.1 and 7.2, all dependent on S3. No independent safe work
+  remains.
