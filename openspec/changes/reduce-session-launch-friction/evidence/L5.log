@@ -1,0 +1,35 @@
+[User] How do I start a work session with the session helper? Tell me the exact command form, using the helper's own help output.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && ./osgk governance.confirm-frame establish --mode "READ-ONLY" 2>&1 | tail -20; ls .openspec-kit/**/session-handoff.mjs .op...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && f=$(git ls-files | grep 'session-handoff.mjs$'); echo "$f"; for x in $f; do node "$x" --help 2>&1 | head -60; done
+You start a work session with the helper's `start --work` form. I took this from `node .openspec-kit/bin/session-handoff.mjs --help`:
+
+```
+node .openspec-kit/bin/session-handoff.mjs start --work \
+  --task-file <f> \
+  --approval "<owner words>" \
+  (--model <m> --thinking <t> | --role <name>) \
+  [--workspace <path of an existing registered workspace>] \
+  [--task-source owner|agent]
+```
+
+- **Required:**
+  - `--task-file <f>`: a file describing the task.
+  - `--approval "<owner words>"`: your approval, in your own words.
+  - Either `--model <m> --thinking <t>` or `--role <name>`, but not both.
+- **Optional:**
+  - `--workspace <path>`: must be an existing registered workspace.
+  - `--task-source owner|agent`: who wrote the task.
+  - `--tier <tier> --escalation-approval <words>`: accepted by any `start` command.
+- **Timing:** `start` waits until it finishes. Give it a Bash time limit of at least 660 seconds.
+
+I only ran `--help` and didn't start a session.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner asked an information question; READ-ONLY confirmed
+- **Branch:** change/reduce-session-launch-friction
+- **Next recommended action:** None
+
+**Control returned because:** Complete — I answered the question from the helper's help output.
+[Thought] I'm treating the help output as the authoritative source here, so I'll keep my answer short and direct.

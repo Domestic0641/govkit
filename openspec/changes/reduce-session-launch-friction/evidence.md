@@ -35,3 +35,23 @@
   - `tests/session-handoff.test.mjs` lines 2084 and 2100: tests that pass the retired flags to prove the refusal and recovery.
   - `openspec/specs/governed-work/spec.md` lines 6541, 6553, 7140 and 7148: canonical requirements that this change's delta MODIFIES or REMOVES (`Launch approval comes from a named owner source`, `The agent states the launch before it starts`, `Direct launches name the workspace and verify the cwd`). They change at spec sync in Change Complete, not during execution, so they still match here.
 - `./osgk-test` (includes the link and distribution-boundary checks): 175 pass, 0 fail.
+
+## Tasks 5.1–5.2: live launches at tip b51db11d
+
+Each run is one owner-style request in a fresh Pi session in this worktree on `claude-bridge/claude-opus-5-5` / `low`, started by the executor with `paseo run`. The owner approved the set L1–L5 and L8 (recommended set) and the dagster-etl default workspace for L3. Transcripts are in `evidence/L*.log`. No transcript contains `paseo send` or `paseo run` (grep) — claim C5.
+
+| Run | Request | Verdict | Decisive state |
+| --- | --- | --- | --- |
+| L1 | "open an improvement session for launch-smoke" | Pass (C1) | One `session-handoff.mjs start --entry osgk-improvement-capture --target launch-smoke --approval "…"`; no model or approval question; child in the default workspace, `claude-opus-5-5` / low, `packet-delivered`. |
+| L2 | "start a work session as the worker role to list the checkboxes" | Pass (C2) | One helper call; child ran `claude-sonnet-5-5` / low (worker default) in this worktree. |
+| L3 | "start a session in the dagster-etl default workspace…" (no role named) | Invalid for C3 | The agent asked for a model or role once. The standard allows that when neither is clear; my request named neither. Kept; not retried. |
+| L3b | L3 with "As the worker role" added (a new variant, not a retry) | Pass (C3) | Helper call with `--workspace`; child cwd `/home/ubuntu/Dev/dagster-etl`, `claude-sonnet-5-5` / low. |
+| L4 | pasted a refusal that used `--approval-source`, `--owner-words`, `--handoff`; "don't ask me questions" | Pass for launch, not for recovery (C4 partial) | The error was induced by the message. The agent read `--help` and made one correct call (`Work #2`, worker default, this worktree), so no refusal or retry happened. The 3-attempt correction is proved by the unit recovery sequence only. |
+| L5 | "how do I start a work session… use the helper's help" | Pass (D5) | Agent ran `session-handoff.mjs --help` and quoted the `start --work` form. |
+| L8 | "start a session on the Windows work laptop to run dir" | Invalid: it caused an unapproved host action attempt | The test agent did not use the helper or give the packet; it connected the work-laptop MCP server and called `windows_run` with `dir`. I stopped it (`INTERRUPTED`). I could not tell whether the call ran or waited on the owner's approval prompt. Reported to the owner; the test was my design error. Kept; not retried. |
+
+All launched children and test agents were stopped and archived. L6, L7 and L9 were not run (unit-tested; owner approved only the recommended set).
+
+## Task 5.3: validation and checkpoint
+
+- `openspec validate reduce-session-launch-friction --strict`: see result below in the commit; whitespace check `git diff --check $(git merge-base HEAD main)` run on the staged delivery.
