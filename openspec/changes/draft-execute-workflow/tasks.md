@@ -56,7 +56,7 @@ check, never while the sitting runs (D2 step 3).
 
 ## 5. Material audit findings remediated
 
-- [ ] 5.1 If the audit's list has no material finding, record "R1 not needed" in `evidence.md`. Otherwise launch, wait for and check R1 per D2 (`sittings/r1-audit-remediation.md`, `claude-bridge/claude-fable-5-1`, high), recording as in 2.1 and 2.2. Expected:
+- [x] 5.1 If the audit's list has no material finding, record "R1 not needed" in `evidence.md`. Otherwise launch, wait for and check R1 per D2 (`sittings/r1-audit-remediation.md`, `claude-bridge/claude-fable-5-1`, high), recording as in 2.1 and 2.2. Expected:
   - every material finding marked `Remediated:`, or left for an owner decision and added to `for-owner.md`'s **Questions for the owner** with a recommendation, so that the owner stop in 6.1 covers it;
   - execute normal and strict at 0 problems;
   - the other ledgers at their post-S2 counts (design D6).

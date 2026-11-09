@@ -281,3 +281,56 @@ Result: **S2 passed design D2 step 5.** The session is left idle.
   last sitting, and records it.
 
 Result: **S3 passed design D2 step 5.** The session is left idle.
+
+## 5.1 R1: remediation of the audit's material findings
+
+- **Needed:** yes. The S3 audit lists 6 material findings (AF-1 to AF-6).
+- **B:** `8c1397f8` (after the orchestrator's record commit for S3;
+  worktree clean). Start state: the S3 check counts (`evidence/s3/`).
+- **Launch command** (2026-11-09T19:13:35Z, Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-execute-workflow/sittings/r1-audit-remediation.md \
+    --model claude-bridge/claude-fable-5-1 --thinking high --task-source owner \
+    --approval "execute, approving the task files at 9657d093; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."
+  ```
+
+- **Helper result** (`evidence/r1/helper-result.json`): exit 0,
+  `status: launched`, `reason: packet-delivered`, one attempt (`started`),
+  selection `owner-named`, requested `pi` /
+  `claude-bridge/claude-fable-5-1` / `high`, session
+  `b7d24d98-61be-4793-829c-f4932e615493`.
+- **Observed model** (`paseo inspect`, after launch and when idle): `pi`,
+  `claude-bridge/claude-fable-5-1`, `high`. Equal to D1.
+- **Wait calls:** 1; nothing between waits; 2 `inspect` calls.
+- **Commits after B** (11): `02adc30d` AF-1; `87e7f9bf` AF-2; `8644b922`
+  AF-3; `7e057c19` AF-4; `ad7e97f3` AF-7; `8fa591df` AF-8; `e2c43b5a` and
+  `c2d9eeb3` AF-9; `2f212ee0` AF-10; `ffb212c4` AF-11; `e3eabd6a` R1 done.
+- **Paths:** `git diff --name-only B HEAD` lists `W/STATUS.md` (only the
+  execute row and the Next step), `W/conversion/execute/` (`audit.md`,
+  `distillation.md`, `for-owner.md`, `progress.md`), `W/drafts/execute.md`,
+  `W/drafts/execute.mapping.md` and `W/drafts/templates/change-ledger/evidence.md`
+  (drafted by S2). All are in R1's permission. Worktree clean.
+- **Audit:** only added lines (0 removed), under the new heading
+  "Remediation R1": AF-1 to AF-4 and AF-7 to AF-11 `Remediated:` with file
+  and commit; AF-5 and AF-6 `Left: material`, needing the owner's answers
+  to Q3 and Q4.
+- **Owner sheet:** AF-5 and AF-6 are Questions for the owner 3 and 4, each
+  with its recommendation and R1's reading. Questions 1 and 2 are
+  unchanged. The "Remediation needed first" line reads done. Conflicts:
+  none (three apparent conflicts are classified as already decided).
+- **Change and frame ledgers**, compared with `d4fadebb` by table cell
+  (`evidence/r1/ledger-cells-since-d4fadebb.txt`): unchanged since S2. Only
+  the 24 held rows differ, in Destination and Note.
+- **Checks** (outputs in `evidence/r1/`): execute 0 and 0 (no warnings);
+  planning 7 and 7; frame 11 and 11; change 0 and 0 (32 warnings); review
+  0 and 0 (9 warnings), equal to D6 after S2. K: `openspec-kit2/`
+  unchanged, `check-framework.mjs` exit 0 with 41 `ok` lines,
+  `check-server.mjs` 0 problems (`/api/drafts` 6 actions).
+- **Whitespace, for task 7.6:** the trailing whitespace at `audit.md` lines
+  74 and 114 remains. R1 removed the blank line at the end of
+  `progress.md`.
+
+Result: **R1 passed design D2 step 5.** The session is left idle. Two
+material findings wait for the owner's answers (task 6.1).

@@ -1,0 +1,13 @@
+execute normal exit 0
+execute strict exit 0
+planning normal exit 1
+planning strict exit 1
+frame normal exit 1
+frame strict exit 1
+change normal exit 0
+change strict exit 0
+review normal exit 0
+review strict exit 0
+k-diff exit 0
+check-framework exit 0
+check-server exit 0
