@@ -98,7 +98,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 **Surviving statement.** Plan passed → `change.execute` (next), decided by every review step as a precondition and by `execute-now-or-hold` → execute now; it passes the change's proposal, design, specs and tasks at the reviewed commit and the intent for the done items, and is taken only when every line is pass or corrected and the plan's records are trustworthy. Hold → held (end), decided by the review steps and `execute-now-or-hold` → hold: a plan-only choice, an unmet recorded dependency or a declined launch returns the stable plan to the owner. The action leaves only by these two, the default findings route (an open line) or the default blocked route.
 
-**Rows.** R40a, R66e, R83b (plan passed); R83d (hold); R83a, R214b (notes: the route set). Planning G28 rows 68c, 72, 78b, 804, 834, 835, 837, 851 and change G16 rows 53d, 73b, 108c, 120b, 125 are cited (Part H).
+**Rows.** R40a, R66e, R83b (plan passed); R83d (hold); R83a, R214b (notes: the route set); R52e (the explicit blocked route, tooling T4). Planning G28 rows 68c, 72, 78b, 804, 834, 835, 837, 851 and change G16 rows 53d, 73b, 108c, 120b, 125 are cited (Part H).
 
 **Cut.** "launch Change Execute in a fresh session through the session-handoff helper ... end with its short launch report" (the route's command `session-launch` and `change.execute`'s own command create the branch, worktree and session, M5, M10); "target, roadmap trace, records, scope packet, overlap, checkpoint trustworthy" (admission and the records); "after the following Plan Review returns stable" (the route chain is the graph).
 
@@ -172,7 +172,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 **Surviving statement.** Delivery passed → `change.complete` (next), decided by the three review steps as preconditions: every line pass or corrected, so nothing blocks acceptance (no open finding, required correction, unresolved evidence that may invalidate the plan, unbounded return or stale affected claim), the evidence shows the confirmed outcome achieved and no system-owned work shifted to the user. It passes the review entry's evidence per done item for the acceptance ask and the intent for the done items. For an archived change's correction the passing review is what lets completion resume. The action leaves only by this route, the default findings route or the default blocked route.
 
-**Rows.** R85c, R103, R135a, R157b, R164b, R172b, R336b, R353; R179a (notes: the route set).
+**Rows.** R85c, R103, R135a, R157b, R164b, R172b, R336b, R353; R179a (notes: the route set); R97 (the explicit blocked route, tooling T4).
 
 **Cut.** "Start Change Complete through Owner-approved session launch with the worker role; ask a separate launch question only when the configured launch-approval policy requires one" (the route's command `session-launch` and the install-time launch setting, frame for-owner A1, M16); "record supplied nonblocking items, run scoped validation/evidence checks" (the entry; the command); "trustworthy target, scope packet, evidence dependencies, records, overlap, and checkpoint" (admission, M4).
 
@@ -188,7 +188,7 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 #### G22 · `action:review.worker/step:read-product` (observe)
 
-**Surviving statement.** Read the packet, then the named product, the references and the diff from the baseline at the checkpoint itself: the artifacts, the evidence, the accepted specs. Nothing else arrives and nothing else is read: no summary, claim map, risk list, evidence index, conversation or return format from the calling session; the reviewer has no git access beyond the checkout it reads. Blocked if: the packet lacks the product, a reference or the criteria.
+**Surviving statement.** Read the packet, then the named product, the references and the diff from the baseline at the checkpoint itself: the artifacts, the evidence, the accepted specs. Nothing else arrives and nothing else is read: no summary, claim map, risk list, evidence index, conversation or return format from the calling session; the reviewer has no git access beyond the checkout it reads. A packet that lacks the product, a reference or the criteria is returned unreviewed, as a failed result the dispatch handles by its mode: a worker has only its return route.
 
 **Rows.** R629.
 
@@ -426,7 +426,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 #### G58 · `preamble:blocked-route` (adds nothing)
 
-**Already stated** by the topic: a target or authority contradiction returned (R4c, R87c); a setup failure of a helper (R52e); unbounded coverage and missing or untrusted baseline facts fail closed (R433b, R601a, R601b, R607, R613); an incomplete correction packet at step 0 (R495a); an archived-correction condition failing with the exact state and no effect (R97).
+**Already stated** by the topic: a target or authority contradiction returned (R4c, R87c); unbounded coverage and missing or untrusted baseline facts fail closed (R433b, R601a, R601b, R607, R613); an incomplete correction packet at step 0 (R495a). Two blocked causes name the route on the drafted actions, because the drafts check merges no preamble topic (tooling T4): a readiness helper's setup failure (R52e, `review.planning`, G11) and an archived-correction condition failing with the exact state and no effect (R97, `review.delivery`, G20); the routes repeat the preamble's default and A4b drops them.
 
 #### G59 · `preamble:findings-route` (adds nothing)
 
@@ -514,6 +514,7 @@ Q1 (the disposition entry's name), Q2 (where the effectively-new question is ask
 - **D5.** The archived-correction review is a scope condition of `read-delivery` and `review-delivery`, pending A1c. G14, G15.
 - **D6.** The effectively-new question is asked at the proposing action's stop, proposed by `review.dispose` on the disposition entry. G29.
 - **D7.** `review.dispose` writes its own `review disposition` entry; no review line is edited. G31, G56, G57.
+- **D8.** `review.worker`'s card had a Blocked if on `read-product`; a worker has only its return route (schema §4, invariant 6), so a defective packet is a failed result the dispatch handles, stated in the step's text. G22.
 
 ## Counts
 
