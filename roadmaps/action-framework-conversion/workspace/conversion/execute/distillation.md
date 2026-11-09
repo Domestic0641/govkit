@@ -298,9 +298,13 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Cut.** "create or continue the change-local `evidence.md`" and "the approved result and scope, implementation checkpoint" (the record header and the entry's base commit, M4); "labelled Automated Evidence obligation" and "the proposal's Evidence and Acceptance Plan" (the task's proof, M4); "later completion, archive … events" (the completion entry, A1c).
 
-#### G49 · `information:change` (adds nothing)
+#### G49 · `information:change` (adds: held item H-I4)
 
-**Already stated** by `framework.md`'s item (the tasks entry's write rules): each task's proof names the planned check and its expected result, each owner done item is named by a task's proof or marked for the owner's observation with the required observation, expected result and timing (R381c); the task order checks a thin working path early through short build, check and fix loops with the cheapest useful checks, the slow or costly checks following (R298); an approved repository-wide verification cleanup is tasks: the shared rule first (task order), each family's reconciliation with its before-and-after result, affected evidence and limitations a task with its proof, the retention judgment `verification.proportionate-tests`, and not every family required to change (R86e, R165, R166; "What execution chooses": the plan settles the evidence strategy).
+**Already stated** by `framework.md`'s item (the tasks entry's write rules): each task's proof names the planned check and its expected result, each owner done item is named by a task's proof or marked for the owner's observation with the required observation, expected result and timing (R381c); the task order checks a thin working path early through short build, check and fix loops with the cheapest useful checks, the slow or costly checks following (R298); an approved repository-wide verification cleanup is plan content, its tasks carried out as written, the retention judgment `verification.proportionate-tests` (R86e, R165, R166; "What execution chooses": the plan settles the evidence strategy).
+
+**Surviving statement (H-I4, the cleanup's task order).** An approved repository-wide verification cleanup's tasks first make the shared rule and its thin lifecycle invocations usable, then reconcile every in-scope family with current source and accepted behaviour; each family's reconciliation is a task whose proof records the before-and-after result, the affected evidence and the limitations, applying the approved retention criteria and keeping risk-justified coverage; not every family need change. (R1, AF-3: pass 3 had claimed `framework.md`'s item states the order; it does not, and nothing in the drafts or the tasks template carried it.)
+
+**Rows (held).** H-I4: R86e, R165, R166.
 
 #### G50 · `information:idea` (adds nothing)
 
