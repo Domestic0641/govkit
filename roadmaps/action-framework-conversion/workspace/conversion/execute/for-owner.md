@@ -4,14 +4,16 @@ Pass 5b, written by the converter (Claude Opus 5.5, high, fresh) on 2026-11-09 i
 - the distiller's sheet from passes 2b–4b (Claude Fable 5.1 high, S2), whose content it replaces;
 - the audit, `audit.md`, with findings AF-1 to AF-11.
 
+Brought up to date by R2 (Claude Fable 5.1 medium, work session, 2026-11-09) after your answers to Q1–Q4 (under **Owner answers**): every position below reads as the drafts stand after those answers.
+
 Read it with:
 - `drafts/execute.md`: `change.execute`, `execute.worker` and the new rule `evidence.live-behaviour-check`;
 - `drafts/execute.mapping.md`;
 - the drafted templates and examples under `drafts/templates/`.
 
-Decide from this sheet; the ledger is evidence. Each question below has a recommendation. The drafts already follow the recommendations for Q1 and Q2, so a yes to either changes nothing. Q3 and Q4 come from the audit, and the drafts do not follow them yet; R2 applies your answers (AF-5 and AF-6).
+The ledger is evidence. Each question below has a recommendation and, since R2, an **Applied** line. You accepted the recommendations for Q1, Q2 and Q4 and answered Q3 with your own wording; the drafts now carry all four answers (Q1 and Q2 already did). Nothing on this sheet waits for a decision; what remains is your read of the drafts (Human Acceptance 1, after Change Review).
 
-**Remediation needed first:** done. R1 (Claude Fable 5.1 high, work session, 2026-11-09) applied AF-1 to AF-4 and AF-7 to AF-11 from the audit's list (nine commits, `02adc30d` to `ffb212c4`; each finding's line is under the audit's remediation list). AF-1, AF-2 and AF-9 restored your wording exactly. AF-5 and AF-6 wait for your answers to Q3 and Q4 and are applied by R2. Nothing else needs to run before you answer.
+**Remediation needed first:** done. R1 (Claude Fable 5.1 high, work session, 2026-11-09) applied AF-1 to AF-4 and AF-7 to AF-11 from the audit's list (nine commits, `02adc30d` to `ffb212c4`). AF-1, AF-2 and AF-9 restored your wording exactly. R2 (Claude Fable 5.1 medium, work session, the same day) applied AF-5 and AF-6 from your answers to Q3 and Q4 (four commits, `0caad728` to `bdf4db00`; each finding's line is under the audit's remediation list). Nothing needs to run before your read of the drafts.
 
 ## Conflicts
 
@@ -29,24 +31,26 @@ None. Three apparent conflicts are already decided by you and are classified, no
 
 ## Departures (D-list)
 
-All of these are drafted. D10 is the audit's addition.
+All of these are drafted. D10 is the audit's addition; D11 and D12 are your answers of 2026-11-09, applied by R2.
 
 - **D1.** The card's delegate route becomes a delegate step, `delegate-tasks`, with an act step, `do-here`, for work kept in the same context.
 - **D2.** `verify-units` writes the Verification section of each evidence entry (your A3 answer 6).
-- **D3.** No re-entry step. With a revised plan, `are-the-tasks-done` reads what stays and what is reverted (A3 below).
+- **D3.** No re-entry step. With a revised plan, `are-the-tasks-done` reads what stays and what is reverted (A3 below), and since D12 reads each stopped unit's drafted entry as kept and superseded where its task changed or went.
 - **D4.** The archived correction is a condition on scope, not a step. It is pending A1c (A2 below).
 - **D5.** `execute.worker` gains the act step `do-task`.
-- **D6.** The task progress lines are step text (Q1).
+- **D6.** The task progress lines are step text (Q1, accepted).
 - **D7.** A new rule, `evidence.live-behaviour-check` (A1 below).
 - **D8.** The drafts repeat the blocked route explicitly. This is a tooling workaround, dropped at A4b.
-- **D9.** The review entry is written only when a unit leaves a line open (Q2).
+- **D9.** The review entry is written only when a unit leaves a line open (Q2, accepted).
 - **D10 (AF-9; listed by R1).** `verify-units` moves from step 2 to step 6. The schema places a self-check after the step it checks, so the move is correct. R1 also restored the card's "A self-check: …" sentence exactly, which S2 had extended with a clause.
+- **D11 (your Q3 answer; applied by R2).** A stopped worker session: the dispatching session inspects its record and worktree before acting on the result, a normal return included; a worker that stops without returning is a blocked return; after a temporary cause the task goes to a fresh worker once, and the blocked route only if that also fails. Your record is in `delegate-tasks` word for word and, as the general rule for every delegating action, held for `work.delegation` (H-R4, for A4b).
+- **D12 (your Q4 answer; applied by R2).** A unit stopped by a plan revision: its uncommitted edits are discarded, since `execution-stop` leaves the worktree at its last commit (held for A1a's command as H-K13, for A4b); its drafted evidence entry is kept with the outcome it had, its Result saying the plan revision superseded it where the revision changed or removed its task; drafted work is verified only against an unchanged task. No new outcome value.
 
 ## Assumptions (A-list)
 
 - **A1.** The live-check method is one rule, linked from `change.write`, `execute.worker` and `verify-units`; it is not a paragraph in `evidence.least-elaborate-method`.
 - **A2.** For an archived change, the existing steps carry a condition (the plan frozen, the recorded check failure as the one unit of work, implementation files only). If A1c retires archived-change recovery, those sentences go.
-- **A3.** There is no `re-entry` step: every entry runs the whole procedure. Dropping the card's "Open for the execute workflow's pass 0" sentence rests on this assumption; R1 (AF-1) restored that sentence in your Note, where it stays until you confirm, and the drafting note says D3 replaces the step.
+- **A3.** There is no `re-entry` step: every entry runs the whole procedure. Dropping the card's "Open for the execute workflow's pass 0" sentence rests on this assumption; R1 (AF-1) restored that sentence in your Note, where it stays until you confirm, and the drafting note says D3 replaces the step. Your answers to Q1–Q4 did not touch this assumption; it is the one position on this sheet still awaiting your word.
 
 ## Questions for the owner
 
@@ -64,9 +68,9 @@ All of these are drafted. D10 is the audit's addition.
 4. **When a plan is revised mid-run** (the constructed case below; AF-6), what happens to a stopped worker's uncommitted edits and drafted evidence for a task that the revision changed or removed?
    - **Recommendation:** discard the uncommitted edits, keep the drafted entry marked superseded, and verify drafted work only against an unchanged task. `execution-stop` names the stopped units on the disposition line.
    - **R1 (AF-6, left open for this answer).** R1 agrees with the recommendation and adds two notes for your decision. First, "superseded" needs no new outcome value: the evidence template's Result already lets a claim's evidence be superseded, so the stopped unit's drafted entry keeps its outcome (partly done or blocked) and its Result says the plan revision superseded it. Second, a judge step changes nothing, so `are-the-tasks-done` cannot itself discard the edits; R1 recommends that `execution-stop`, which already ends the worker sessions and leaves the delivered work as it stands, also leaves the worktree at its last commit, so a stopped unit's uncommitted edits are gone with its session and only its drafted entry (sanitized, committed by the next route) remains. That is a held addition to A1a's command for A4b, and `are-the-tasks-done` only reads what stays and what is reverted, as drafted. If you prefer the edits kept, R2 drafts the discard as the first act of the loop instead.
-   - **Applied:** one sentence in `are-the-tasks-done` (the stopped units' edits discarded, each drafted entry kept and superseded where its task changed or went, drafted work verified only against an unchanged task; `drafts/execute.md`); the stopped unit's line in the evidence template's Result (`drafts/templates/change-ledger/evidence.md`) and in H-I3; `execution-stop` leaving the worktree at its last commit and keeping the drafted entries as held item H-K13, with departure D12 (`drafts/execute.mapping.md`); G2, R64d and R151 carry it (`distillation.md`, `ledger.md`; commit R2 question 4).
+   - **Applied:** one sentence in `are-the-tasks-done` (the stopped units' edits discarded, each drafted entry kept and superseded where its task changed or went, drafted work verified only against an unchanged task; `drafts/execute.md`); the stopped unit's line in the evidence template's Result (`drafts/templates/change-ledger/evidence.md`) and in H-I3; `execution-stop` leaving the worktree at its last commit and keeping the drafted entries as held item H-K13, with departure D12 (`drafts/execute.mapping.md`); G2, R64d and R151 carry it (`distillation.md`, `ledger.md`; `bdf4db00`).
 
-**Constructed case (not observed):** two workers are stopped mid-task by a `correct plan` route. Ticked tasks stay frozen, and `change.write` adds the unwind tasks. The drafts do not say what becomes of the stopped task's uncommitted work once its text changes (Q4).
+**Constructed case (not observed):** two workers are stopped mid-task by a `correct plan` route. Ticked tasks stay frozen, and `change.write` adds the unwind tasks. Before your Q4 answer the drafts did not say what becomes of the stopped task's uncommitted work once its text changes; they now do (D12).
 
 ## Tooling
 
@@ -78,7 +82,7 @@ All of these are drafted. D10 is the audit's addition.
 
 **Ledger:** 662 rows (658 plus R436–R439), 0 `review:`.
 
-**Checker** (identical at the start and end of S3 and after R1; `--strict` matches the normal run):
+**Checker** (identical at the start and end of S3, after R1 and after R2; `--strict` matches the normal run):
 
 | Ledger | Problems | Warnings |
 |---|---|---|
@@ -98,9 +102,10 @@ All of these are drafted. D10 is the audit's addition.
 | Elements without support | 0 |
 | Conditions lost | 3: R165 and R295 material; R11a/R78 minor |
 | Replay differences with no departure | 2 |
-| Findings | 11 (6 material, 5 minor), 2 needing you (Q3, Q4) |
-| Remediated by R1 | 9 (AF-1 to AF-4, AF-7 to AF-11); 2 left for Q3 and Q4 (AF-5, AF-6) |
-| Held items after R1 | H-R1–H-R3, H-I1–H-I4, H-F1, H-T1–H-T6, H-K9–H-K12 |
+| Findings | 11 (6 material, 5 minor), 2 answered by you (Q3, Q4) |
+| Remediated by R1 | 9 (AF-1 to AF-4, AF-7 to AF-11) |
+| Remediated by R2 | 2 (AF-5, AF-6), from your answers to Q3 and Q4 |
+| Held items after R2 | H-R1–H-R4, H-I1–H-I4, H-F1, H-T1–H-T6, H-K9–H-K13 |
 
 **Compared with the earlier audits:** planning had 1 miss in 75; review had 2 in 74, one of them material. As in review, every material loss sits in an "adds nothing" catalogue group.
 

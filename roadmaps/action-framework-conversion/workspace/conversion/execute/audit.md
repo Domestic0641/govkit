@@ -235,3 +235,10 @@ One line per finding, added by R1; nothing else in this audit was changed.
 - AF-9 — Remediated: departure D10 (the step's move, its `Of` and the loop as knock-on) listed; the `verify-units` row corrected; and the card's second sentence restored exactly, the added clause split into its own agent-wording sentence (`drafts/execute.mapping.md`, `drafts/execute.md`, `e2c43b5a`; D10 moved after D9 in `c2d9eeb3`)
 - AF-10 — Remediated: step 1's yes condition ends "and no open item addressed here remains"; the mapping row cites R33b, R64a and the preamble (`drafts/execute.md`, `drafts/execute.mapping.md`, `2f212ee0`)
 - AF-11 — Remediated: the S2 → S3 "Where things are" paragraph states change 0 / 32 (7 new: R209b–R214, R268a, held for A4b) and review 0 / 9 (all new), and the mapping's held-rows table names A4b for the seven (`conversion/execute/progress.md`, `drafts/execute.mapping.md`, `ffb212c4`)
+
+### Remediation R2 (Claude Fable 5.1 medium, work session, 2026-11-09)
+
+The two findings left by R1, applied from the owner's answers of 2026-11-09 (`for-owner.md`, Owner answers); nothing else in this audit was changed.
+
+- AF-5 — Remediated: the owner's record on a stopped worker session (Q3, items 1 to 3) in `delegate-tasks` word for word, the fresh delegation as the ordinary loop and a second Blocked if cause; the general rule held for `work.delegation` as H-R4; departure D11; R436's Note (`drafts/execute.md`, `drafts/execute.mapping.md`, `conversion/execute/distillation.md`, `conversion/execute/ledger.md`, `b9f520cb`)
+- AF-6 — Remediated: the accepted recommendation (Q4) as one sentence in `are-the-tasks-done`, the stopped unit's line in the evidence template and H-I3, `execution-stop` leaving the worktree at its last commit and keeping the drafted entries as held item H-K13; departure D12; R64d's and R151's Notes (`drafts/execute.md`, `drafts/templates/change-ledger/evidence.md`, `drafts/execute.mapping.md`, `conversion/execute/distillation.md`, `conversion/execute/ledger.md`, `bdf4db00`)
