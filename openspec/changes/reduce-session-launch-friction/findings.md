@@ -81,3 +81,31 @@ route waits for the owner.
 - Not answered: whether the L8 `windows_run dir` call ran, and whether L5/L8
   were approved. These remain open owner facts and are disclosed, not
   assumed.
+
+## Round 2 — bounded correction return
+
+- **Provenance:** automatic; Execute session `0c82567e` returned the
+  corrections at `ed3ebbd2` under the owner's "Appprve" route approval.
+- **Coverage:** `bounded` (CR-1 wording, CR-7, CR-8). Stage 1 ran in the
+  presiding planner; no helper dispatch.
+- **Stage 1:** the diff `0e1876d2..ed3ebbd2` matches the approved corrections.
+  - **CR-7:** help now triggers only in flag positions. Unit test added.
+  - **CR-8:** library refusals now carry `problems`, `correctedCommand` (with
+    `--baseline` for `review-identity-missing`) and `usage`. Unit test added.
+  - **CR-1:** the managed block, the template and *Helper limits* name
+    another host as a limit. The live L8b rerun passed: no Windows tool was
+    called, and the agent reported the limit with a packet.
+  - **Generated file:** `governance-actions.html` was regenerated, the
+    required consequence of the kit source change.
+- **Checks at `ed3ebbd2`:** helper suite 111/111; `./osgk-test` 177/177;
+  strict validation passes; whitespace check clean; practice archive
+  `passed`.
+- **CR2-1 Pre-integration record has no tree ID (medium).** `evidence.md`
+  records `integration-check.mjs run` as a full-mode pass (554 pass, 0 fail,
+  2 skipped) but not the result's `treeId`. `matchesCheckpoint` therefore
+  cannot confirm that it matches `ed3ebbd2`. Under the review rule this
+  stays an unresolved finding unless the owner waives it. Remedy: Execute
+  reruns `./osgk integration-check run --json` at the tip and records
+  `status`, `treeId` and `declarationDigest`. Records only.
+- **Open owner facts (from CR-1):** whether the L8 `windows_run dir` call ran,
+  and whether L5/L8 were approved. Still unanswered.
