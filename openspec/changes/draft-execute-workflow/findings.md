@@ -116,3 +116,105 @@ Each finding was checked against the files at `e813c413`.
      task file, through Change Update and Plan Review first.
 - **Acceptance:** not ready; Human Acceptance 1 stays pending. Automated
   Evidence 9 stays Change Complete's.
+
+### Owner decision (2026-11-09)
+
+- **Owner's words:** "That's ok sounds good. And can you [confirm] that
+  worker delegate rule applies to [change] execute itself being dispatched
+  by the planner in addition [to] execute worker and research worker? Any
+  session that is lost mid way and doesn't report back should be examined
+  so we don't lose work" (typing slips shown in brackets; the second
+  sentence is quoted exactly).
+- **A3:** confirmed, as recommended: `change.execute` has no `re-entry`
+  step; D3 resolves the 2026-10-26 Note's open sentence.
+- **Corrections:** approved as recommended. A new Change Execute session
+  (worker role, `claude-bridge/claude-opus-5-5` high) makes the CR1 to CR4
+  corrections itself, inside the change's Boundaries, launching no sitting.
+- **OA1 (owner addition).** Planner's answer: H-R4 reaches delegate steps
+  only (`delegate-tasks`, `idea.research`'s `delegate-research`, the
+  review drafts' delegate steps). The planner starting `change.execute` is
+  a route into another action in a fresh session, not a delegate step, so
+  the drafted rule does not cover it. The owner's direction extends the
+  held rule to that case; the correction records it in H-R4, using the
+  owner's words.
+
+### Correction handoff to Change Execute
+
+Delivery baseline `e813c413`; review record `2598df90` and this entry.
+Implementation-only; no plan, task file, design or proposal changes; no
+edit under `openspec-kit2/`.
+
+- **CR1.** Make the stop discard only what the owner accepted at Q4:
+  - `W/drafts/execute.mapping.md` H-K13 (line 73): the definition
+    sentence says `execution-stop` discards only the stopped units' own
+    uncommitted edits; the delivered work, the ticks and the evidence
+    entries stay as they stand and are recorded by the ordinary
+    transition commit, as A1a's definition already says ("a ticked task
+    is never undone here"). The Effects column agrees.
+  - `W/drafts/execute.md` › `are-the-tasks-done` (line 23): the same
+    meaning. "Drafted work is verified only against an unchanged task"
+    applies to drafted work that survives the stop (a unit that returned
+    before it); a stopped unit's drafted entry is kept, superseded, and
+    never verified, since its edits are gone.
+  - Bring into agreement: D12 (mapping line 144), the R151/R132 stop row
+    (line 124), H-I3, the evidence template's stopped-unit line
+    (`W/drafts/templates/change-ledger/evidence.md`), `for-owner.md` D12
+    (line 47), Q4's Applied line (line 71) and the Owner answers summary
+    4 (line 176; keep the quoted owner messages and the bracketed
+    record of what the owner was told unchanged), HANDOFF items 9 and 31,
+    and STATUS lines 361-362.
+- **CR2 and A3.** In `W/conversion/execute/for-owner.md`:
+  - the introduction (line 14): Q3 was answered by approving the
+    orchestrator's record as written, not in the owner's own wording;
+  - A3 (line 53): confirmed by the owner on 2026-11-09 in Change Review
+    round 1 (`C/findings.md`, Owner decision); then "Nothing on this
+    sheet waits for a decision" is true; keep it;
+  - add the Change Review round 1 answers (A3 and OA1) under **Owner
+    answers**, with the owner's words as quoted above.
+  - `W/drafts/execute.md` line 72, the drafted 2026-10-26 Note: remove
+    only the sentence "Open for the execute workflow's pass 0 (owner
+    2026-10-26, AU17): a re-entry step … the completion marks are this
+    action's)."; keep the rest of the Note. The drafting note (line 74)
+    says the owner confirmed A3 on 2026-11-09 and the sentence was
+    removed; the K card keeps it until A4b adopts the draft.
+  - HANDOFF item 31 and STATUS's execute row and Next step: A3 confirmed.
+- **CR3.** `W/conversion/execute/progress.md`: add S1's pass 0 commit
+  `2b8b0b5a` to the pass 0 row. The closing commits stay listed in
+  `evidence.md` only (Stage 2 limitation).
+- **CR4.**
+  - `W/drafts/execute.mapping.md` introduction: "R436–R438" becomes
+    "R436–R439".
+  - Mapping Open questions (lines 151, 153): give the two C1 tooling
+    questions labels not already used (for example `T1`, `T2`) and update
+    every reference to them in W and C.
+  - STATUS line 62: name the 59 held rows by ledger (planning 1, frame
+    27, change 27, review 4).
+  - `W/conversion/execute/distillation.md` under "Awaiting the owner"
+    (line 352): one line saying the owner stop and the Owner answers in
+    `for-owner.md` supersede this section.
+  - Not changed: `delegate-tasks`' text (the owner's approved Q3 record,
+    word for word).
+- **OA1.** `W/drafts/execute.mapping.md` H-R4 (line 62):
+  - in the placement column, add that the rule also applies when a route
+    starts another action in a fresh session and that session stops or
+    is lost without returning (the planner starting `change.execute` is
+    the named case), next to the delegate steps already listed;
+  - in the held text, add as item 4, verbatim and attributed (owner,
+    2026-11-09, Change Review round 1): "Any session that is lost mid way
+    and doesn't report back should be examined so we don't lose work".
+    State in the same item, without other new wording, that it covers
+    the planner starting `change.execute` as well as `execute.worker` and
+    the research workers;
+  - note on D11 that A4b places this part for route-started sessions,
+    possibly outside `work.delegation`.
+- **Preserved:** everything else in the delivery.
+- **Checks after:** `W/bin/check-mapping.mjs` normal and strict: planning
+  7/7, frame 11/11, change 0/0, review 0/0, execute 0/0; `git diff --quiet
+  d4fadebb -- openspec-kit2/` exit 0; `check-framework.mjs` 41 `ok`;
+  `check-server.mjs` 0 problems, 6 draft actions; `openspec validate
+  --strict`; whitespace against the merge base; a grep that no "worktree
+  at its last commit" sentence remains; a fresh pre-integration check
+  recorded in `evidence.md` (log outside the repository); a new
+  `evidence.md` section "Change Review round 1 corrections" listing each
+  item, its files and the checks. Commit with the `execute:` prefix and
+  return to this planner with `start --entry osgk-change-review`.
