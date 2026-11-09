@@ -164,7 +164,7 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Rows.** R271, R272, R273, R275, R277, R278, R280, R281, R286, R290, R292, R293.
 
-**Cut.** "Record project-specific runtime details in the project's testing guidance" (`left-to:project`; the testing guide is `verification.proportionate-tests`'); the links to risk selection and method selection (the rules `verification.by-risk`, `evidence.least-elaborate-method`); "Apply the recovery standard" (R287, G18); the verdicts and the per-run record (G49, the evidence entry); the model (R295, G48).
+**Cut.** "Record project-specific runtime details in the project's testing guidance" (`left-to:project`; the testing guide is `verification.proportionate-tests`'); the links to risk selection and method selection (the rules `verification.by-risk`, `evidence.least-elaborate-method`); "Apply the recovery standard" (R287, G18); the verdicts and the per-run record (G48, the evidence entry; the rule's Verdicts paragraph repeats them so it reads whole); the model (R295, G47; the rule's Verdicts paragraph carries the role, the shipped-model choice and the alias recorded with its build unknown, R1 AF-4).
 
 #### G23 · `rule:evidence.reuse-truthfully` (adds nothing)
 
@@ -280,9 +280,13 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Already stated** by `framework.md`'s item (frame row 489): the published comparison base verified to contain the qualified branch base before a remote view is presented as bounded; a verified sufficient base current under every policy; only an insufficient or unknown relationship reported as unable to establish that the diff belongs to the change (R72b, R160a, R161).
 
-#### G47 · `command:model-roles` (adds nothing)
+#### G47 · `command:model-roles` (adds: held item H-K12)
 
-**Already stated** by `framework.md`'s item: the live-check role, unless the plan or the owner names a pair; a project's own AI system tested on the model it ships with; the alias recorded with its build unknown (R295).
+**Already stated** by `framework.md`'s item: a role's pair resolved from the kit's role configuration and the project overlay; an owner-named pair overriding the role (R295's "unless the plan or owner names a pair").
+
+**Surviving statement (H-K12, the `live-check` role).** The `live-check` role serves a live behaviour check's agent, its pair resolved like any role's from the kit's role configuration and the project overlay unless the plan or the owner names a pair. The shipped-model choice and the duty to record the alias used and that its underlying build is unknown are the rule's (G22, Verdicts) and the entry's (G48, H-I3). (R1, AF-4: pass 3 had claimed `framework.md`'s item declares the role and the alias record; it does neither, and the rule's citation dangled.)
+
+**Rows (held).** H-K12: R295.
 
 #### G48 · `information:change-ledger` (adds: held items H-I1, H-I2, H-I3; drafted whole in pass 4a from `drafts/review.md`'s text)
 
@@ -292,9 +296,9 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Surviving statement (H-I2, the blocker entry's content; placement per H-K3).** The blocker entry the blocked route writes (schema §6) names the blocked task's number and its exact unmet condition, the step that stopped, what would unblock it, each correction tried and its result, the best explanation, the options and a recommendation; one consolidated request when new authority is needed; its `safety` mark when a privacy, permission, safety or containment failure stopped the work. `review.dispose`'s disposition entry names the blocker in its `of` (item 7's execute pair). Which ledger declares the entry is H-K3's question for A4b and is not redecided here.
 
-**Surviving statement (H-I3, the outcome and result values).** Each evidence entry drafted by a worker or the supervisor states its outcome, done, partly done or blocked; a live behaviour check's entry, one per run, states the prompt, the verdict (pass, fail, invalid (setup) or not reproduced) and the decisive state and tool-call observations quoted briefly, with failed and invalid runs kept; an experiment's entry states the generation's terminal state (complete, invalid, failed-safety), the requested, selected and observed runtime settings and the per-claim report; the pre-integration check's entry is the helper's result record, or "pre-integration check: none declared", written by the tasks done route's command, its checked tree the staged delivery before the entry. These values are item 14's execute part, carried by the template `change-ledger/evidence.md` (pass 4a).
+**Surviving statement (H-I3, the outcome and result values).** Each evidence entry drafted by a worker or the supervisor states its outcome, done, partly done or blocked; a live behaviour check's entry, one per run, states the prompt, the verdict (pass, fail, invalid (setup) or not reproduced), the decisive state and tool-call observations quoted briefly and the model alias used with its underlying build recorded as unknown (R295), with failed and invalid runs kept; an experiment's entry states the generation's terminal state (complete, invalid, failed-safety), the requested, selected and observed runtime settings and the per-claim report; the pre-integration check's entry is the helper's result record, or "pre-integration check: none declared", written by the tasks done route's command, its checked tree the staged delivery before the entry. These values are item 14's execute part, carried by the template `change-ledger/evidence.md` (pass 4a).
 
-**Rows (held).** H-I1: R86a, R88c, R136a, R175b. H-I2: R70c, R77b, R174b, R184a. H-I3: R283, R284 (and the route rows R90a, R186, R250a of G7 for the check's entry). The whole-item rows: R88a, R88b, R110b, R112, R139c, R175a, R382a.
+**Rows (held).** H-I1: R86a, R88c, R136a, R175b. H-I2: R70c, R77b, R174b, R184a. H-I3: R283, R284, R295 (the alias; and the route rows R90a, R186, R250a of G7 for the check's entry). The whole-item rows: R88a, R88b, R110b, R112, R139c, R175a, R382a.
 
 **Cut.** "create or continue the change-local `evidence.md`" and "the approved result and scope, implementation checkpoint" (the record header and the entry's base commit, M4); "labelled Automated Evidence obligation" and "the proposal's Evidence and Acceptance Plan" (the task's proof, M4); "later completion, archive … events" (the completion entry, A1c).
 
