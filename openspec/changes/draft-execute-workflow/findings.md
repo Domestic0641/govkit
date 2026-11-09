@@ -598,3 +598,26 @@ handoff.
 - **Outcome:** unchanged from count 1 round 2. Automated Evidence 1 to 8
   supported; Automated Evidence 9 stays Change Complete's.
 - **Result:** stable at `cdc4a23a`. Ready for Human Acceptance 1.
+
+## Human Acceptance 1 and completion approval (2026-11-09)
+
+- **Presented:** after count 3 round 2 (stable at `cdc4a23a`, record
+  `8776f50f`), at the owner's request ("Walk me through the exact times
+  you need my judgment on … excerpt the relevent information"), with the
+  drafts' exact text for the three named points: item 9's verify-not-redo
+  and item 31's revised-plan re-entry with the audit's labelled
+  constructed case (audit §10); the `verify-units` fold in the evidence
+  template and example; the documentation-family criteria in
+  `verify-units` and the mapping's four scenarios. The owner was told
+  that accepting also approves completion.
+- **Owner's words, exact:** "That all sounds good . I think the feedback
+  will come in actual live testing"
+- **Human Acceptance 1:** accepted by the owner on the excerpts presented
+  (not waived, not delegated). The owner's expectation that feedback will
+  come from live use matches the proposal's pending real-use proof (A4b's
+  adoption, C1's renderer and C2's grouped view); nothing is added to
+  this change.
+- **Completion:** approved by the same words, as presented. Change
+  Complete runs in a new session, role `completer` from the change
+  overlay (`claude-bridge/claude-opus-5-5` medium), and records Automated
+  Evidence 9 (the cost record) before the archive.
