@@ -80,3 +80,72 @@ Result: **equal to design D6.**
   owner's words: "If I pre-approve it in the plan, I shouldn't have to
   approve it again." (proposal, Origin; design D2). Recorded as waived, not
   passed. The orchestrator asks no further yes.
+
+## 2.1 and 2.2 S1: converter, passes 0, 1 and 2a
+
+- **B:** `03486874` (after the orchestrator's record commit; worktree
+  clean). Start state: the 1.2 base counts. Only `C/` records changed since
+  then, and no checker reads them.
+- **Launch command** (2026-11-09T17:13:21Z, Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-execute-workflow/sittings/s1-converter.md \
+    --model claude-bridge/claude-opus-5-5 --thinking medium --task-source owner \
+    --approval "execute, approving the task files at 9657d093; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."
+  ```
+
+- **Helper result** (`evidence/s1/helper-result.json`): exit 0,
+  `status: launched`, `reason: packet-delivered`, one attempt
+  (`started`), selection `owner-named`, requested
+  `pi` / `claude-bridge/claude-opus-5-5` / `medium`, workspace
+  `wks_c3bd197af09b9146`, session `61683a0e-0f2e-4404-a3b9-6ea29260341c`
+  ("Work #1 [181153c7]").
+- **Observed model** (`paseo inspect`, after launch and when idle):
+  `pi`, `claude-bridge/claude-opus-5-5`, `medium`, cwd this worktree. Equal
+  to D1.
+- **Wait calls:** 1 (`paseo wait <id> --timeout 3300 --json`); nothing
+  between waits; 2 `inspect` calls.
+- **Commits after B** (8): `2b8b0b5a` S1 pass 0; `b60a9adf`, `0037d9fc`,
+  `61c69aa1`, `be68b0e0`, `7ea53a20`, `a784818f` S1 pass 1-2a (one per
+  source file: the five files and the two `agent-action-runtime`
+  headings); `9324ed6f` S1 done, passes 0-2a.
+- **Files:** `W/conversion/execute/sources.txt` (5 whole files and the two
+  register-named `agent-action-runtime` headings, each with a comment
+  naming its register entry), `ledger.md` (658 rows: 435 skeleton, 223
+  split, 0 appended; 77 `review:`; 5 `step:*`), `progress.md` (passes 0 to
+  2a done, the S1 → S2 handoff note) and `catalogue-additions.md` (new; it
+  redeclares `command:integration-check` so the execute rows resolve, as
+  the handoff note records).
+- **Paths:** `git diff --name-only B HEAD` lists only `W/STATUS.md`,
+  `W/conversion/drift/register.md` and `W/conversion/execute/` (4 files):
+  within S1's permission. Worktree clean.
+- **Row-level check:** `W/STATUS.md` changes only the checkpoint line (the
+  execute ledger reads `d4fadebb`), the workflow table's execute row (split
+  from "execute, complete", as the task says; the complete row keeps its
+  text) and the Next step. The register's diff appends one A1b Note to each
+  of the five entries in design D3 and changes nothing else.
+- **Checks** (outputs in `evidence/s1/`):
+
+  | Ledger | Normal | Strict | D6 / expected |
+  | --- | --- | --- | --- |
+  | execute | 0 problems, 0 warnings | 82 problems | normal 0 expected; strict is S2's |
+  | planning | 7 problems, 3 warnings | 7, 3 warnings | equal |
+  | frame | 11 problems, 42 warnings | 12, 42 warnings | equal |
+  | change | 0 problems, 32 warnings | 23, 32 warnings | problems equal; warnings 25 → 32 |
+  | review | 0 problems, 9 warnings | 0, 9 warnings | problems equal; warnings 0 → 9 |
+
+  The changed warning counts are cross-ledger warnings that the new
+  execute ledger adds. Each names an execute row placed on another
+  workflow's existing step that that workflow's distillation does not cite:
+  change 7 (R209b, R210 to R214, R268a, to `change.write` › `write-plan`);
+  review 9 (R76c, R95b, R99c, R114, R133c, R142, R143c, R148a, R250c, to
+  `review.delivery` and `review.dispose` steps and routes). These are the
+  rows design D4 holds for another workflow. D5's stop is on problem
+  counts, which are unchanged. Automated Evidence 2 explains the final
+  warning counts.
+- **K:** `git diff --quiet d4fadebb -- openspec-kit2/` exit 0;
+  `check-framework.mjs` exit 0, 41 `ok` lines; `check-server.mjs` 0
+  problems (`/api/drafts` 4 actions). No framework server left running.
+
+Result: **S1 passed design D2 step 5.** The session is left idle.

@@ -15,8 +15,8 @@ check, never while the sitting runs (D2 step 3).
 
 ## 2. S1: execute source set and classified ledger
 
-- [ ] 2.1 Launch S1 per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Note the exact command, the helper result, the session id and the observed model outside the repository (D2 step 3). Expected: `launched`, and the observed pair equals the requested one.
-- [ ] 2.2 Wait per D2 step 4 and check per D2 step 5. Expected:
+- [x] 2.1 Launch S1 per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Note the exact command, the helper result, the session id and the observed model outside the repository (D2 step 3). Expected: `launched`, and the observed pair equals the requested one.
+- [x] 2.2 Wait per D2 step 4 and check per D2 step 5. Expected:
   - commits `S1 pass 0`, `S1 pass 1-2a` (one per source file) and `S1 done`;
   - `W/conversion/execute/sources.txt`, `ledger.md` and `progress.md`, with S1's handoff note;
   - five register Notes;
