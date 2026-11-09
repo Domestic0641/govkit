@@ -551,3 +551,50 @@ steps in `W/drafts/execute.md` or to `model-roles`.
   `evidence.md` section "Change Review count 3 round 1 correction".
   Commit with the `execute:` prefix and return with `start --entry
   osgk-change-review`.
+
+## Change Review count 3, round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Execute correction return (session
+  `b7c2a827`, checkpoint `cdc4a23a`, `execute:`, from `0640da37`).
+  Provenance: `automatic`.
+- **Placement:** branch `change/draft-execute-workflow`, merge base
+  `d4fadebb`, tip `cdc4a23a`, worktree clean; this planner session.
+- **Pre-integration record:** `pass`, tree `05f88586` (556 tests, 554
+  pass, 2 skipped; log outside the repository);
+  `matchesCheckpoint(05f88586…, cdc4a23a…, {change})` returns `true`.
+  `openspec-kit2/` and `.osgk/` unchanged from base; whitespace against
+  the merge base clean.
+- **Count and coverage:** round 2 of count 3; `bounded`; Stage 1
+  context-integrated, no helper call.
+
+### Stage 1 (context-integrated)
+
+Read the diff `0640da37..cdc4a23a` (4 files) against the count 3 round 1
+handoff.
+
+- `drafts/execute.mapping.md`: Q7 (owner; A4b and C1) holds the four
+  points and the Fable amendment as dispositioned, the approval verbatim
+  with `[sic]` marks, the pointer to this file for the full words, and
+  the owners (A4b points 1 to 3 and `idea.research`; C1 the schema rule,
+  the tasks template marks and the `model-roles` levels). D1's closing
+  sentence and the `change.execute` Context row note (K transitions row
+  11) are as briefed.
+- `for-owner.md`: the count 3 entry quotes the approval exactly, states
+  the four points plainly and what was applied. STATUS: one Q7 line after
+  the held-items line.
+- No drafted step, no K file, no `model-roles`, no plan, task, design or
+  proposal file changed.
+- Checks rerun here: `check-mapping.mjs` planning 7/7, frame 11/11,
+  change 0/0, review 0/0, execute 0/0; `check-framework.mjs` 41 `ok`;
+  `check-server.mjs` `/api/drafts` 6 actions, 0 problems; `openspec
+  validate --strict` valid.
+- No new finding.
+
+### Stage 2 (presiding planner)
+
+- **Findings:** OF2 resolved as dispositioned; no new item.
+- **Outcome:** unchanged from count 1 round 2. Automated Evidence 1 to 8
+  supported; Automated Evidence 9 stays Change Complete's.
+- **Result:** stable at `cdc4a23a`. Ready for Human Acceptance 1.
