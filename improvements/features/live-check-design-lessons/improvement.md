@@ -36,6 +36,7 @@ brief:
   variables led the agents to the real change and its plan, a scratch
   workspace was the wrong kind, project names collided with stale records, and
   two workspaces shared one title;
+- the scratch Paseo project records were left on the host after the runs;
 - one claim was not shown because the fixture had nothing for the prompt to
   act on;
 - a before-fix baseline did not reproduce, so its runs added little;
@@ -68,11 +69,18 @@ Add these rules to the existing subsections of "Check agent behaviour live":
    change did not touch is inconclusive; allow one confirming run.
 10. **Records.** Keep sanitized transcripts, or their durable location, with
     the change records.
+11. **Paseo cleanup.** After each scenario, remove every Paseo project,
+    workspace and agent it registered (for example `paseo project delete`,
+    which also deletes the project's workspaces). Give scratch names a
+    recognisable unique prefix so cleanup is safe and names never collide with
+    earlier runs. Before the batch ends, confirm with `paseo project ls` and
+    `paseo ls` that nothing remains, and list anything that could not be
+    removed in the change's `evidence.md`.
 
 ## Alternatives considered
 
 - **Tooling (a reusable shim and scratch builder).** It would enforce lessons
-  3-6 mechanically, but adds a maintained surface before the rules are shown to
+  3-6 and 11 mechanically, but adds a maintained surface before the rules are shown to
   be insufficient. Revisit if dry runs stay costly after the rules land.
 - **Leave the standard unchanged.** The general aims already exist, yet this
   change still lost two review rounds to the gaps.
