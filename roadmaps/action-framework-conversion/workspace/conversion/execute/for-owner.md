@@ -9,9 +9,9 @@ Read it with:
 - `drafts/execute.mapping.md`;
 - the drafted templates and examples under `drafts/templates/`.
 
-Decide from this sheet; the ledger is evidence. Each question below has a recommendation. The drafts already follow the recommendations for Q1 and Q2, so a yes to either changes nothing. Q3 and Q4 come from the audit, and the drafts do not follow them yet; remediation AF-5 and AF-6 would apply them.
+Decide from this sheet; the ledger is evidence. Each question below has a recommendation. The drafts already follow the recommendations for Q1 and Q2, so a yes to either changes nothing. Q3 and Q4 come from the audit, and the drafts do not follow them yet; R2 applies your answers (AF-5 and AF-6).
 
-**Remediation needed first:** yes. The audit has 6 material findings, so a remediation sitting runs before your answers are applied. AF-1 and AF-2 restore your wording, which the drafts changed while claiming to keep it word for word.
+**Remediation needed first:** done. R1 (Claude Fable 5.1 high, work session, 2026-11-09) applied AF-1 to AF-4 and AF-7 to AF-11 from the audit's list (nine commits, `02adc30d` to `ffb212c4`; each finding's line is under the audit's remediation list). AF-1, AF-2 and AF-9 restored your wording exactly. AF-5 and AF-6 wait for your answers to Q3 and Q4 and are applied by R2. Nothing else needs to run before you answer.
 
 ## Conflicts
 
@@ -23,9 +23,9 @@ None. Three apparent conflicts are already decided by you and are classified, no
 
 ## Material drops and rows you might want back
 
-- **The order for a repository-wide cleanup** (R165; AF-3). The rule is to make the shared rule and its thin lifecycle invocations usable first, then reconcile each family. The distillation says K already states this; K does not. Remediation brings it back as a held item on the tasks entry.
-- **The live-check model** (R295; AF-4). The rule names "the live-check role of `model-roles`", but K's `model-roles` declares no such role. The kit's duty to "record the alias used and that its underlying build is unknown" was also dropped. Remediation restores the sentence and holds the role for A4b.
-- **Every nested checkbox counted** (R11a, R78; AF-7, minor). The kit says this explicitly. K's `plan.progress` relies on the CLI's own criteria. Remediation adds the phrase or records that the CLI carries it.
+- **The order for a repository-wide cleanup** (R165; AF-3). The rule is to make the shared rule and its thin lifecycle invocations usable first, then reconcile each family. The distillation said K already states this; K does not. R1 brought it back as held item H-I4 on the `change` item's tasks entry (its "Task order" paragraph), with each family's reconciliation as a task whose proof records the before-and-after result.
+- **The live-check model** (R295; AF-4). The rule named "the live-check role of `model-roles`", but K's `model-roles` declares no such role. The kit's duty to "record the alias used and that its underlying build is unknown" was also dropped. R1 restored the sentence in the rule, put the alias on the evidence template's live-check line and the worker's entry fields, and holds the role's declaration for A4b as H-K12.
+- **Every nested checkbox counted** (R11a, R78; AF-7, minor). The kit says this explicitly. K's `plan.progress` relies on the CLI's own criteria. R1 added it as held item H-F1 on `plan.progress`.
 
 ## Departures (D-list)
 
@@ -40,13 +40,13 @@ All of these are drafted. D10 is the audit's addition.
 - **D7.** A new rule, `evidence.live-behaviour-check` (A1 below).
 - **D8.** The drafts repeat the blocked route explicitly. This is a tooling workaround, dropped at A4b.
 - **D9.** The review entry is written only when a unit leaves a line open (Q2).
-- **D10 (unlisted; AF-9).** `verify-units` moves from step 2 to step 6. The schema places a self-check after the step it checks, so the move is correct; it only needs listing.
+- **D10 (AF-9; listed by R1).** `verify-units` moves from step 2 to step 6. The schema places a self-check after the step it checks, so the move is correct. R1 also restored the card's "A self-check: …" sentence exactly, which S2 had extended with a clause.
 
 ## Assumptions (A-list)
 
 - **A1.** The live-check method is one rule, linked from `change.write`, `execute.worker` and `verify-units`; it is not a paragraph in `evidence.least-elaborate-method`.
 - **A2.** For an archived change, the existing steps carry a condition (the plan frozen, the recorded check failure as the one unit of work, implementation files only). If A1c retires archived-change recovery, those sentences go.
-- **A3.** There is no `re-entry` step: every entry runs the whole procedure. Dropping the card's "Open for the execute workflow's pass 0" sentence rests on this assumption, and AF-1 keeps that sentence in your Note until you confirm.
+- **A3.** There is no `re-entry` step: every entry runs the whole procedure. Dropping the card's "Open for the execute workflow's pass 0" sentence rests on this assumption; R1 (AF-1) restored that sentence in your Note, where it stays until you confirm, and the drafting note says D3 replaces the step.
 
 ## Questions for the owner
 
@@ -57,8 +57,10 @@ All of these are drafted. D10 is the audit's addition.
 3. **When a worker session stops without returning** (a rate limit or a crash, as S2 and S3 of A1a did; AF-5), what should `change.execute` do?
    - **Recommendation:** treat it as a `delegate-tasks` blocked cause. When the cause is known and temporary, such as a stated reset time, delegate the unit again once, to a fresh worker after the reset; step 1 verifies what the stopped worker left. Take the blocked route only if that also fails.
    - Under this recommendation you no longer need to type "Continue" into a worker. The alternative is to block at once and let you decide at `review.dispose`.
+   - **R1 (AF-5, left open for this answer).** R1 agrees with the recommendation, with one reading: the second delegation is not a new step but the ordinary loop, `are-the-tasks-done` verifying what the stopped worker left in the worktree and `next-tasks` handing the unit to a fresh worker once, after the stated reset; `recovery.bounded` already allows the one retry. The decision is yours because it adds a cause to `delegate-tasks`' Blocked if and a sentence of agent wording to the loop. If you answer yes, R2 drafts exactly that; if you prefer to block at once, R2 adds only the Blocked if cause.
 4. **When a plan is revised mid-run** (the constructed case below; AF-6), what happens to a stopped worker's uncommitted edits and drafted evidence for a task that the revision changed or removed?
    - **Recommendation:** discard the uncommitted edits, keep the drafted entry marked superseded, and verify drafted work only against an unchanged task. `execution-stop` names the stopped units on the disposition line.
+   - **R1 (AF-6, left open for this answer).** R1 agrees with the recommendation and adds two notes for your decision. First, "superseded" needs no new outcome value: the evidence template's Result already lets a claim's evidence be superseded, so the stopped unit's drafted entry keeps its outcome (partly done or blocked) and its Result says the plan revision superseded it. Second, a judge step changes nothing, so `are-the-tasks-done` cannot itself discard the edits; R1 recommends that `execution-stop`, which already ends the worker sessions and leaves the delivered work as it stands, also leaves the worktree at its last commit, so a stopped unit's uncommitted edits are gone with its session and only its drafted entry (sanitized, committed by the next route) remains. That is a held addition to A1a's command for A4b, and `are-the-tasks-done` only reads what stays and what is reverted, as drafted. If you prefer the edits kept, R2 drafts the discard as the first act of the loop instead.
 
 **Constructed case (not observed):** two workers are stopped mid-task by a `correct plan` route. Ticked tasks stay frozen, and `change.write` adds the unwind tasks. The drafts do not say what becomes of the stopped task's uncommitted work once its text changes (Q4).
 
@@ -66,13 +68,13 @@ All of these are drafted. D10 is the audit's addition.
 
 - **T1.** `information:<record>.<entry>` does not parse as a ledger destination, so the entry is named in the Note instead. This was carried forward from S1.
 - **T2.** The checker reads preamble topics only from `framework.md`, so the drafts repeat the blocked route (D8). Invariant 10 does not run for `change.execute`, because no `Kind: action` command item exists for it yet.
-- **T3.** Warnings rose with this change: review from 0 to 9, change from 25 to 32. The cause is execute rows cited into review and `change.write` steps, not errors. `progress.md` understated this (AF-11).
+- **T3.** Warnings rose with this change: review from 0 to 9, change from 25 to 32. The cause is execute rows cited into review and `change.write` steps, not errors. `progress.md` understated this (AF-11); R1 corrected it.
 
 ## Counts
 
 **Ledger:** 662 rows (658 plus R436–R439), 0 `review:`.
 
-**Checker** (identical at the start and end of S3; `--strict` matches the normal run):
+**Checker** (identical at the start and end of S3 and after R1; `--strict` matches the normal run):
 
 | Ledger | Problems | Warnings |
 |---|---|---|
@@ -93,6 +95,8 @@ All of these are drafted. D10 is the audit's addition.
 | Conditions lost | 3: R165 and R295 material; R11a/R78 minor |
 | Replay differences with no departure | 2 |
 | Findings | 11 (6 material, 5 minor), 2 needing you (Q3, Q4) |
+| Remediated by R1 | 9 (AF-1 to AF-4, AF-7 to AF-11); 2 left for Q3 and Q4 (AF-5, AF-6) |
+| Held items after R1 | H-R1–H-R3, H-I1–H-I4, H-F1, H-T1–H-T6, H-K9–H-K12 |
 
 **Compared with the earlier audits:** planning had 1 miss in 75; review had 2 in 74, one of them material. As in review, every material loss sits in an "adds nothing" catalogue group.
 
