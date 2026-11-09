@@ -16,3 +16,4 @@ Raw transcripts were host-local and are not cited.
 | 8 Apparatus-invalid reruns | `evidence.md` task 6.4 | Three passes of invalid runs were kept and recorded, outside the failed-run no-retry rule. |
 | 9 Unchanged-surface failure | `findings.md` round 4, CR4-3 | S4 after failed from a misreading of an unchanged standard; a single run was inconclusive. |
 | 10 Keep transcripts | `findings.md` round 4; `evidence.md` task 6.4 | Review relied on transcripts in `/tmp/lc/out/` and `/tmp/lc2/`, outside the records. |
+| 11 Paseo cleanup | `evidence.md` task 6.4, cleanup and apparatus defects pass 2 | "Paseo project records for the scratch names remain on the host"; stale `lc2-s1-*` records made the helper refuse `ambiguous-project-name`. |
