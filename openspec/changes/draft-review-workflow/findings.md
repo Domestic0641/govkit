@@ -140,3 +140,60 @@ Implementation-only; no plan, task file, design or proposal changes.
   base; a fresh pre-integration check recorded in `evidence.md`.
 - **Records:** the correction and its checks go in `evidence.md`; the
   delivery returns to this planner for Change Review round 2 (bounded).
+
+## Change Review round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Execute correction return (checkpoint
+  `911b5649`, `execute: … corrections CR1 CR3 CR4`). Provenance:
+  `automatic`.
+- **Placement:** branch `change/draft-review-workflow`, merge base
+  `9fd9aedd`, tip `911b5649`, worktree clean.
+- **Diagnostics:** `openspec instructions apply` `all_done`, 14 of 14;
+  `openspec validate --strict` valid; `git diff --check` against the merge
+  base clean; `.osgk/integration-check.yaml` unchanged.
+- **Count and coverage:** round 2 of the first count; `bounded` (a
+  correction that replaces neither the result nor its framing); Stage 1 in
+  this session, no helper call. Scope: the changed surfaces and dependent
+  proof.
+
+### Stage 1 (context-integrated)
+
+- **CR1:** H-K8 now carries the approved sentences; G8's row, the
+  `review.planning` notes (`drafts/review.md` line 102) and G8's departure
+  in `distillation.md` now say "may be grouped". The two extra places carry
+  the same dropped word and are within CR1's remedy. No file states "run
+  in parallel", "re-split" or "grouped into one". H-K6 unchanged, faithful.
+  H-K7 omits "and changes no meaning", as Execute noted: not a defect,
+  since the adopted `review-plan-fidelity` already requires the specs and
+  tasks to carry the proposal and design "no more and no less", which is
+  that condition.
+- **CR3:** the idea-ledger template comment's reach list equals its
+  header; both Write rules state the entry's `reach`, including `none`;
+  H-I2 and H-I4 take their text from `drafts/review.md`; the example's
+  summary and comment agree with its Route and Round sections. Resolved.
+- **CR4:** the superseding line is in `for-owner.md` after the opening
+  paragraph. Resolved.
+- **Checks:** Execute's recorded outputs in `evidence/cr1/` (review 0/0
+  both modes; others equal to D6; K checks; validation; whitespace) are
+  consistent with the diff, which touches no checker input beyond the six
+  W files.
+- **CR5 (new).** The recorded pre-integration `pass` (tree `703bf9c3`) does
+  not match the checkpoint: `matchesCheckpoint(703bf9c3, 911b5649,
+  {change})` returns `false`. `git diff --stat 703bf9c3 911b5649^{tree}`
+  shows `evidence.md` (excluded) and
+  `evidence/cr1/pre-integration-check.txt` (46 lines, the check's own
+  output log, added after the run). Nothing else differs.
+
+### Stage 2 (presiding planner)
+
+| Label | Disposition | Class and reach |
+|---|---|---|
+| CR1, CR3, CR4 | Resolved by `911b5649`. | — |
+| H-K7 note | No finding (reason above). | — |
+| CR5 | Accept. Under the review rule a mismatched record is unresolved unless the owner waives it. The only difference is the check's own output log, so the checked delivery is the delivered one. Options: (1) owner waiver, recorded as waived, not passed; Change Complete's gate runs the check again in any case. (2) A new Execute correction removes `evidence/cr1/pre-integration-check.txt` (its summary is already in `evidence.md`), then round 3. | record; delivery |
+
+- **Batch:** CR5 is this count's one introduced defect batch.
+- **Recommended:** option 1.
+- **Acceptance:** ready once CR5 is waived; Human Acceptance 1 pending.
