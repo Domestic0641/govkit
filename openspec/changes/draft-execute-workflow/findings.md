@@ -218,3 +218,74 @@ edit under `openspec-kit2/`.
   `evidence.md` section "Change Review round 1 corrections" listing each
   item, its files and the checks. Commit with the `execute:` prefix and
   return to this planner with `start --entry osgk-change-review`.
+
+## Change Review round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Execute correction return (checkpoint
+  `c727d0bf`, `execute:`, from `60fd04f3`). Provenance: `automatic`.
+- **Placement:** branch `change/draft-execute-workflow`, merge base
+  `d4fadebb`, tip `c727d0bf`, worktree clean; this planner session.
+- **Diagnostics:** `openspec instructions apply` 19 of 19; `openspec
+  validate --strict` valid; `git diff --check d4fadebb c727d0bf` clean.
+- **Pre-integration record:** `pass`, tree `279e8393`;
+  `matchesCheckpoint(279e8393…, c727d0bf…, {change})` returns `true`.
+  `openspec-kit2/` and `.osgk/` unchanged from base.
+- **Count and coverage:** round 2 of the first count; coverage `bounded`
+  (a returned review correction); rigor Focused. Stage 1 context-
+  integrated, in this session; no helper call.
+
+### Stage 1 (context-integrated)
+
+Read the diff `60fd04f3..c727d0bf` (10 files) against the round 1
+correction handoff.
+
+- **CR1.** H-K13, `are-the-tasks-done` (line 23), D12, H-I3, the R151/R132
+  stop row, the evidence template, `for-owner.md` D12 and Q4's Applied
+  line now say the stop discards only the stopped units' own uncommitted
+  edits; the delivered work, ticks and evidence entries stay for the
+  transition commit; a stopped unit's drafted entry is kept, superseded and
+  never verified; drafted work that survived the stop is verified only
+  against an unchanged task. This agrees with K's one-commit invariant,
+  A1a's `execution-stop` and what the owner was told at Q4. The same
+  sentence in the execute ledger's R64d and R151 Notes was corrected too
+  (inside the Boundaries). The remaining "at its last commit" wording is
+  in historical records of what R1, R2 and the audit did (`progress.md`
+  lines 134 and 147, `for-owner.md` line 70, `audit.md` line 244); the
+  first three point to CR1. Resolved.
+- **CR2 and A3.** The introduction attributes Q3 correctly and records A3
+  as confirmed; "Nothing on this sheet waits for a decision" is now true;
+  A3 is marked confirmed; the round 1 answers are under Owner answers; the
+  drafted Note drops only the open sentence and the drafting note says why.
+  Resolved.
+- **CR3.** `2b8b0b5a` is in `progress.md`'s pass 0 row. Resolved; the
+  closing-commit limitation stands as recorded in round 1.
+- **CR4.** R436–R439; tooling questions T1 and T2 matching `for-owner.md`;
+  STATUS's 59 rows by ledger; the superseded line in `distillation.md`;
+  `delegate-tasks` unchanged. Resolved.
+- **OA1.** H-R4's placement column adds route-started sessions with the
+  planner starting `change.execute` named; item 4 quotes the owner
+  verbatim and adds only the coverage sentence the handoff asked for; D11
+  notes that A4b places this part. Resolved.
+- **Checks rerun here:** `check-mapping.mjs` planning 7/7, frame 11/11,
+  change 0/0, review 0/0, execute 0/0; `check-framework.mjs` 41 `ok`;
+  `check-server.mjs` `/api/drafts` 6 actions, 0 problems.
+- No new finding.
+
+### Stage 2 (presiding planner)
+
+- **Findings:** CR1 to CR4 and OA1 resolved as dispositioned; no new
+  item.
+- **Nonblocking note:** `audit.md` line 244 (AF-6's remediation line)
+  keeps R2's reset wording without a CR1 pointer. It is S3's historical
+  audit record; `for-owner.md`, which Human Acceptance 1 reads, carries
+  the correction.
+- **Outcome:** the drafts of `change.execute` and `execute.worker`, their
+  mapping, the held items for A4b and the owner sheet deliver item A1b's
+  confirmed outcome: the execute workflow drafted from the kit and the
+  owner's decisions, every held row placed, and nothing under K changed.
+  Automated Evidence 1 to 8: supported (Execute's records, rechecked here
+  for the counts, K, validation, whitespace and the pre-integration
+  record). Automated Evidence 9 stays Change Complete's.
+- **Result:** stable at `c727d0bf`. Ready for Human Acceptance 1.
