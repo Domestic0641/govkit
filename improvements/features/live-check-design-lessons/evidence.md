@@ -17,3 +17,20 @@ Raw transcripts were host-local and are not cited.
 | 9 Unchanged-surface failure | `findings.md` round 4, CR4-3 | S4 after failed from a misreading of an unchanged standard; a single run was inconclusive. |
 | 10 Keep transcripts | `findings.md` round 4; `evidence.md` task 6.4 | Review relied on transcripts in `/tmp/lc/out/` and `/tmp/lc2/`, outside the records. |
 | 11 Paseo cleanup | `evidence.md` task 6.4, cleanup and apparatus defects pass 2 | "Paseo project records for the scratch names remain on the host"; stale `lc2-s1-*` records made the helper refuse `ambiguous-project-name`. |
+
+## Downstream change lessons
+
+Sources are in a downstream project's change `add-approved-job-runs-and-ledger`
+(`findings.md`, `evidence.md` and `plan-review.md`), cited by section label.
+Host paths and transcripts are not cited.
+
+| Lesson | Source | Observation |
+| --- | --- | --- |
+| 1 Child-session models | `findings.md` RF1; `plan-review.md` round 6 | A test reviewer ran on Opus medium, outside the approved roles; the run was kept with an owner-approved exception. |
+| 5 Gates accept pre-approval state | `evidence.md` 8.2 runs 3-4 | The plan reviewer failed a plan holding a unit for an owner decision; setup, not the behaviour, failed. |
+| 9 Environment noise | `evidence.md` 11.7, 11.8; `findings.md` N6 | A millisecond timing band failed on tiny synthetic tables and caused escalations. |
+| 12 Owner replies | `evidence.md` "Escalation to Plan Review (task 8.2)" | Scripted replies needed `paseo send`, which agents may not use; a split into two sessions was improvised. |
+| 13 Real launches | `evidence.md` 8.2, 11.7 cleanup notes | Launching was under test, so real sessions ran and had to be stopped by hand. |
+| 14 Proof point | `findings.md` CR-7; `evidence.md` 11.8 | The end-of-job criterion named a session that stopped at the briefing; an extra check was needed. |
+| 15 Fixes inside a budget | `evidence.md` 8.2 runs 3-4, 11.7, 11.7a | Skill fixes after failed runs used up two three-run budgets and led to escalations. |
+| 16 Run limits | `evidence.md` 11.7 run 2 | An agent polled in its own loop for 20 minutes after its review had failed. |

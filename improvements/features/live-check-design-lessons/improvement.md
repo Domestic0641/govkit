@@ -11,7 +11,9 @@ implementation, or other lifecycle authority.
 ## Observation and desired outcome
 
 The archived change `reduce-session-launch-friction` needed three Change Review
-rounds before its live checks were valid. Most of the lost runs came from how
+rounds before its live checks were valid. A downstream project's change,
+`add-approved-job-runs-and-ledger`, later hit further gaps: two run-budget
+escalations, an extra Change Review check and a model correction. Most of the lost runs came from how
 the checks were designed and run, not from the behaviour under test. The
 "Check agent behaviour live" section of
 `.openspec-kit/standards/testing-and-evidence.md` states the general aims
@@ -45,12 +47,28 @@ brief:
 - the raw transcripts stayed in host-local temporary storage, outside the
   change records.
 
+The downstream change added these lessons:
+
+- the behaviour needed an owner reply partway through, but agents may not use
+  `paseo send`; the plan had to improvise a split into two sessions;
+- launching was the behaviour under test, so launchers could not refuse;
+- one test reviewer ran on a model outside the approved roles;
+- an automated plan reviewer failed a legitimate pre-approval plan, and a
+  millisecond timing check failed on tiny tables, so runs failed on setup
+  rather than behaviour;
+- skill fixes made between runs clashed with the rule that a repair reacting to
+  an observed result needs a new owner decision, and two budgets ran out;
+- one agent polled in its own loop for 20 minutes after its review had failed;
+- one criterion named a session that stopped before the point it was meant to
+  prove.
+
 ## Recommendation
 
 Add these rules to the existing subsections of "Check agent behaviour live":
 
 1. **Model.** The plan names the `live-check` role, or quotes the owner's
-   override. Plan Review checks this.
+   override. Plan Review checks this. Sessions the test agent starts, such as
+   workers and reviewers, also use the project's real role models.
 2. **Prompting.** Deliver the prompt as the first owner message at the real
    entry point, never as a work-packet task.
 3. **Hiding.** Start the test agent in a clean environment (for example
@@ -59,14 +77,19 @@ Add these rules to the existing subsections of "Check agent behaviour live":
 4. **Apparatus dry run.** Before counted runs, dry-run each scenario's
    apparatus: the stubs refuse and log, names are unique, the workspace is the
    right kind, and nothing leaks.
-5. **Fixture premise.** Check that the object the prompt refers to exists.
+5. **Fixture premise.** Check that the object the prompt refers to exists, and
+   that every automated gate on the scenario's path accepts the scenario's
+   legitimate pre-approval state.
 6. **Verdict when stubs refuse.** Judge from the first logged launch call.
 7. **Regression recreation.** Check that the failure reproduces before
    budgeting before-fix runs; otherwise rely on the original record.
 8. **Budget.** Budget and disclose reruns caused by invalid apparatus. These
    are distinct from the rule never to retry a completed failed run.
 9. **Unchanged-surface failure.** A single failure caused by a surface the
-   change did not touch is inconclusive; allow one confirming run.
+   change did not touch is inconclusive; allow one confirming run. Treat
+   instability in the test environment, such as timing noise, as part of the
+   premise check: choose fixtures that avoid it, and record its failures apart
+   from behaviour failures.
 10. **Records.** Keep sanitized transcripts, or their durable location, with
     the change records.
 11. **Paseo cleanup.** After each scenario, remove every Paseo project,
@@ -76,12 +99,30 @@ Add these rules to the existing subsections of "Check agent behaviour live":
     earlier runs. Before the batch ends, confirm with `paseo project ls` and
     `paseo ls` that nothing remains, and list anything that could not be
     removed in the change's `evidence.md`.
+12. **Owner replies.** Provide a sanctioned way to give scripted owner replies
+    partway through a test without `paseo send`, such as a split resume: one
+    session stops, and a fresh session resumes from durable state with the
+    reply in its prompt. State the limit: a split cannot show the agent
+    waiting inside one conversation.
+13. **Real launches.** When launching is the behaviour under test, use a
+    bounded real-launch variant instead of refusing stubs: name the allowed
+    models, cap the number of sessions, and tear down every started session
+    under rule 11.
+14. **Proof point.** Each claim names the exact message or file that proves
+    it, and the scenario must reach that point.
+15. **Fixes inside a budget.** State when the instruction under test may be
+    corrected between runs (a known cause, with claims and criteria
+    unchanged), and when the correction needs a new owner decision.
+16. **Run limits.** Give each run a wall-clock limit. The test agent waits
+    through the project's status command, not its own polling loop.
 
 ## Alternatives considered
 
 - **Tooling (a reusable shim and scratch builder).** It would enforce lessons
   3-6 and 11 mechanically, but adds a maintained surface before the rules are shown to
-  be insufficient. Revisit if dry runs stay costly after the rules land.
+  be insufficient. Revisit if dry runs stay costly after the rules land, or
+  if split resumes prove too weak and a harness-owned scripted-reply route is
+  needed.
 - **Leave the standard unchanged.** The general aims already exist, yet this
   change still lost two review rounds to the gaps.
 
@@ -92,6 +133,9 @@ Add these rules to the existing subsections of "Check agent behaviour live":
   transcripts. The likely form is sanitized excerpts or a durable location,
   never raw streams.
 - Lesson 8 must fit the existing retry allowance for test defects.
+- Lesson 15 must be reconciled with the current rule that a repair reacting
+  to an observed result needs a new owner decision.
+- Lesson 13 needs a teardown check the runner can carry out.
 - The later change decides the exact wording and placement.
 
 ## Related proposals and roadmap fit
