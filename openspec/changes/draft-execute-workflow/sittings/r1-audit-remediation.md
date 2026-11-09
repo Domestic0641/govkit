@@ -84,7 +84,10 @@ file: `draft-execute-workflow: R1 <AF ids>`.
   `git diff --quiet d4fadebb -- openspec-kit2/` must exit 0.
 - **for-owner.md.** Update its counts and its "remediation needed first"
   line. Keep its questions as they are, unless a fix answered one; then
-  say so under that question.
+  say so under that question. Add each material finding you left for an
+  owner decision to **Questions for the owner**, numbered after the
+  existing questions, with the finding id, the decision needed and your
+  recommendation.
 - **progress.md.** Record R1 (model and level, findings fixed, findings
   left and why, commits) and a handoff note for the owner's answers.
 - **Commit** `draft-execute-workflow: R1 done`, and reply with the

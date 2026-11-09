@@ -3,7 +3,9 @@
 The Execute orchestrator does every task below. The sittings do the mapping
 work and never tick these tasks (design D2). Each launch task runs one
 sitting through design D2 steps 1 to 3, and each check task runs D2 steps 4
-to 6.
+to 6. Before each launch, the orchestrator commits its own records (D2 step
+1). It writes each launch record into `evidence.md` with that sitting's
+check, never while the sitting runs (D2 step 3).
 
 ## 1. Start state recorded
 
@@ -13,7 +15,7 @@ to 6.
 
 ## 2. S1: execute source set and classified ledger
 
-- [ ] 2.1 Launch S1 per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Record the exact command, the helper result, the session id and the observed model in `evidence.md`. Expected: `launched`, and the observed pair equals the requested one.
+- [ ] 2.1 Launch S1 per design D2 (`sittings/s1-converter.md`, `claude-bridge/claude-opus-5-5`, medium). Note the exact command, the helper result, the session id and the observed model outside the repository (D2 step 3). Expected: `launched`, and the observed pair equals the requested one.
 - [ ] 2.2 Wait per D2 step 4 and check per D2 step 5. Expected:
   - commits `S1 pass 0`, `S1 pass 1-2a` (one per source file) and `S1 done`;
   - `W/conversion/execute/sources.txt`, `ledger.md` and `progress.md`, with S1's handoff note;
@@ -23,7 +25,7 @@ to 6.
   - the K checks of D2 step 5;
   - `git diff --name-only` within S1's permitted paths.
 
-  Record the commits, the counts and the number of wait calls in `evidence.md`.
+  Record in `evidence.md` the launch record from 2.1, the commits, the counts and the number of wait calls.
 
 ## 3. S2: drafts, templates, held rows and mapping
 
@@ -55,7 +57,7 @@ to 6.
 ## 5. Material audit findings remediated
 
 - [ ] 5.1 If the audit's list has no material finding, record "R1 not needed" in `evidence.md`. Otherwise launch, wait for and check R1 per D2 (`sittings/r1-audit-remediation.md`, `claude-bridge/claude-fable-5-1`, high), recording as in 2.1 and 2.2. Expected:
-  - every material finding marked `Remediated:`, or left with an owner-decision reason that is carried to the owner stop in 6.1;
+  - every material finding marked `Remediated:`, or left for an owner decision and added to `for-owner.md`'s **Questions for the owner** with a recommendation, so that the owner stop in 6.1 covers it;
   - execute normal and strict at 0 problems;
   - the other ledgers at their post-S2 counts (design D6).
 

@@ -93,7 +93,7 @@ change: `draft-execute-workflow: R2 question <n>`.
 - **progress.md.** Record R2 (model and level, the answers applied, any
   left and why, commits) and a handoff note for the owner's read of the
   drafts.
-- **STATUS.** Update the review row and its next step.
+- **STATUS.** Update the execute row and its next step.
 - **Commit** `draft-execute-workflow: R2 done`, and reply with the answers
   applied, any left, the checker's counts and the handoff note, in one
   fenced block.

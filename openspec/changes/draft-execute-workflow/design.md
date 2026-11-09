@@ -117,9 +117,10 @@ Each task file is complete as written:
 
 For each sitting, in order, the orchestrator does this:
 
-1. **Before.** Confirm the worktree is clean on
-   `change/draft-execute-workflow` and record its tip `B`. Run the checkers
-   the sitting's task names as its start state.
+1. **Before.** Commit the orchestrator's own records so far
+   (`C/tasks.md`, `C/evidence.md` and `C/evidence/` only). Then confirm the
+   worktree is clean on `change/draft-execute-workflow`, and take its tip as
+   `B`. Run the checkers the sitting's task names as its start state.
 2. **Launch** with the kit helper's current work-launch form, with a Bash
    time limit of at least 660 s:
 
@@ -150,10 +151,13 @@ For each sitting, in order, the orchestrator does this:
 
    Never use `paseo send`, and never start a sitting by a direct
    `paseo run`.
-3. **Record** the exact command, the helper's JSON result (status, session
+3. **Note** the exact command, the helper's JSON result (status, session
    id, requested pair) and the observed model from one
-   `paseo inspect <id> --json` in `evidence.md`. A requested or observed
-   model that differs from D1 stops the run.
+   `paseo inspect <id> --json`, under the system temporary directory, not
+   in the repository. A requested or observed model that differs from D1
+   stops the run. The orchestrator writes this launch record into
+   `evidence.md` only after step 5, with the check's result, so the
+   worktree stays untouched while the sitting runs.
 4. **Wait** without polling, under the owner's rule:
    - **One blocking wait per Bash call:** `paseo wait <id> --timeout 3300
      --json`, with a Bash time limit of 3400 s. A normal sitting needs one
@@ -166,13 +170,20 @@ For each sitting, in order, the orchestrator does this:
    - A sitting not idle after 8 hours stops the run. The orchestrator
      reports it and leaves the session as it is. It never edits the
      worktree while a sitting runs.
-   - The number of wait calls per sitting is recorded in `evidence.md`.
+   - The number of wait calls per sitting is recorded in `evidence.md`
+     with step 5.
 5. **Check completion.** The sitting is done only when all of these hold:
    - its final commit, with the message its task names, is on the branch
      after `B`;
    - its `progress.md` row and handoff note are written;
    - the worktree is clean;
-   - `git diff --name-only B HEAD` lists only paths its task permits;
+   - `git diff --name-only B HEAD` lists only paths its task permits,
+     leaving out any orchestrator record commit that touches only
+     `C/tasks.md`, `C/evidence.md` or `C/evidence/` (as after a stop and
+     resume);
+   - where its task permits only some rows or cells of a file
+     (`W/STATUS.md`, `W/conversion/drift/register.md`, and the change and
+     frame ledgers), `git diff B HEAD` on that file touches only those;
    - the checkers its task names report their expected counts, normal and
      strict, as the task says;
    - the K checks, run by the orchestrator from K: `git diff --quiet

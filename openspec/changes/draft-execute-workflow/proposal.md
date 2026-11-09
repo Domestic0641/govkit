@@ -286,7 +286,9 @@ agent-behaviour check is planned.
     helper's result and session id, the observed model, and the number of
     wait calls;
   - every requested pair matches design D1;
-  - no sitting edited a path outside its permission.
+  - no sitting edited a path outside its permission, and where its task
+    permits only some rows or cells of a file (`W/STATUS.md`, the drift
+    register, the change and frame ledgers), it changed only those.
 
 #### Automated Evidence 7: Boundaries held and validation passes
 
