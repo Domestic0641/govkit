@@ -162,3 +162,18 @@ route waits for the owner.
   C8 supported. C1 supported only in the automatic-handoff form. C2 and C3
   not proved live. C4 unit-proven; live inconclusive (before passed,
   after failed for an unrelated reason).
+
+## Round 5 — S1–S3 rerun returned at `18118850`
+
+- **Provenance:** automatic return from Execute session `157ced18` under the
+  owner's "Approve" (option 1). Records only; 25/25 tasks. Bounded review
+  in this planner.
+- **Checks:** pre-integration pass, tree `9f931f60`; `matchesCheckpoint`
+  against `18118850` returns true. Four apparatus defects were found and
+  fixed during the rerun, with their runs kept as invalid.
+- **Result:** C1 is supported in the review-handoff form (executor-launch form
+  not exercised; base not reproduced). C3 is supported after, and the base
+  limit is shown. C2 is not shown live: in both versions the agent asked
+  because the fixture had nothing to list. C5 holds.
+- **No new findings.** The residual gaps go to Human Acceptance: C2 live,
+  C4 live inconclusive, one run per cell, an alias model.
