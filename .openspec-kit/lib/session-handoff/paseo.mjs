@@ -10,7 +10,7 @@ import { handoffResult } from './index.mjs';
 
 import { checkAdmission, reportsAdmission } from './admission.mjs';
 import { launchSession, kindForEntry } from './launch.mjs';
-import { loadProfiles, selectPair } from './profiles.mjs';
+import { loadProfiles, rolePair, selectPair } from './profiles.mjs';
 
 const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-execute', 'osgk-change-review',
   'osgk-change-complete']);
@@ -19,6 +19,8 @@ const NON_CHANGE_ENTRIES = { 'osgk-improvement-capture': 'improvement', 'osgk-ro
 const TARGET_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FRESH_PLANNER = new Set(['owner-request', 'effectively-new']);
 const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-review': 'planner', 'osgk-change-execute': 'executor' };
+/** `"<words>"` plus the optional note, the one approval form every packet header uses. */
+const approvalText = approval => `${JSON.stringify(approval?.ownerWords)}${approval?.note ? ` (${approval.note})` : ''}`;
 const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
@@ -35,8 +37,8 @@ export function composeLifecyclePacket({ approval, change, entry, branch, checkp
   sourceSession, feedback, selection, closeAgents = [], returning = false }) {
   const identity = `for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint}`;
   const parts = [returning
-    ? `Return approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
-    : `Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+    ? `Return approval: ${approvalText(approval)}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
+    : `Launch approval: ${approvalText(approval)}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) {
@@ -53,7 +55,7 @@ export function composeLifecyclePacket({ approval, change, entry, branch, checkp
 /** A non-change session: approval header, target and entry, the primary checkout it runs in, and the source session. */
 export function composeNonChangePacket({ approval, kind, target, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
   sourceSession, selection }) {
-  const parts = [`Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, for ${kind} ${target} (submit --target ${target}) / ${entry} at ${branch ?? 'the default branch'}@${checkpoint ?? 'the primary checkout head'} in workspace ${workspaceId ?? 'the default workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+  const parts = [`Launch approval: ${approvalText(approval)}, for ${kind} ${target} (submit --target ${target}) / ${entry} at ${branch ?? 'the default branch'}@${checkpoint ?? 'the primary checkout head'} in workspace ${workspaceId ?? 'the default workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${target}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}. ${entry === 'osgk-change-initiate'
@@ -62,11 +64,14 @@ export function composeNonChangePacket({ approval, kind, target, entry, branch, 
   return parts.join('\n\n');
 }
 
-/** The repository default branch, from origin/HEAD alone; null when it does not resolve. */
-function defaultBranchOf(root) {
-  try { return execFileSync('git', ['-C', root, 'symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], { encoding: 'utf8' }).trim().replace(/^origin\//u, '') || null; }
+/** The repository default branch from origin/HEAD; when unset, record it once with `git remote set-head origin --auto` and read it again. */
+export function defaultBranchOf(root) {
+  const read = () => execFileSync('git', ['-C', root, 'symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], { encoding: 'utf8' }).trim().replace(/^origin\//u, '') || null;
+  try { return read(); } catch { /* unset: ask the remote once */ }
+  try { execFileSync('git', ['-C', root, 'remote', 'set-head', 'origin', '--auto'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000 }); return read(); }
   catch { return null; }
 }
+const SET_HEAD_FIX = 'git remote set-head origin --auto';
 
 const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
 const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
@@ -97,10 +102,14 @@ async function closableRole(observed, change, cwd, run) {
   } catch { return null; }
 }
 
-/** A work session inside a stage: header, the owner-approved task verbatim, and the source session. */
-export function composeWorkPacket({ approval, change, branch, checkpoint, workspaceId, provider = 'pi', model, thinking, sourceSession, task }) {
-  const parts = [`Work session approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, for change ${change} at ${branch}@${checkpoint} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis is a work session, not a lifecycle handoff: it does not change the lifecycle stage. Verify your placement matches, establish your own Governance frame, and ask the owner if anything disagrees.`,
-    `## Owner-approved task\n\n${task}`];
+/** A work session: header, the task under its truthful heading, and the source session. A named workspace is described by its own identity. */
+export function composeWorkPacket({ approval, change, branch, checkpoint, workspaceId, provider = 'pi', model, thinking, sourceSession, task, taskSource = 'agent', workspaceTarget: target }) {
+  const where = target
+    ? `in workspace ${target.workspaceId ?? workspaceId} at ${target.cwd}${target.git ? `, repository ${target.git.repository} on ${target.git.branch}@${target.git.commit}` : ''}`
+    : `for change ${change} at ${branch}@${checkpoint} in workspace ${workspaceId ?? 'the change workspace'}`;
+  const heading = taskSource === 'owner' ? '## Owner-approved task' : "## Task (written by the agent from the owner's request)";
+  const parts = [`Work session approval: ${approvalText(approval)}, ${where}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis is a work session, not a lifecycle handoff: it does not change the lifecycle stage. Verify your placement matches, establish your own Governance frame, and ask the owner if anything disagrees.`,
+    `${heading}\n\n${task}`];
   if (sourceSession) parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}.`);
   return parts.join('\n\n');
 }
@@ -115,6 +124,33 @@ async function sendPacket(run, id, packet) {
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
+const OPTION_FIXES = { work: 'Use --work with --task-file and without --entry.' };
+
+/** Every form-level problem of a start call, as { field, code, fix }, in the order a caller should fix them. Pure: no Paseo or Git effect. */
+export function startProblems({ work, entry, target, freshPlanner, approval, model, thinking, role, roleUnknown, workspace, task, change, branch, checkpoint, setting, identityExempt }) {
+  const list = []; const add = (field, code, fix) => list.push({ field, code, fix });
+  const nonChange = Object.hasOwn(NON_CHANGE_ENTRIES, entry);
+  if (work && (entry || typeof task !== 'string' || !task.trim())) add(entry ? '--entry' : '--task-file', 'work-task-required-without-entry', OPTION_FIXES.work);
+  if (!work && !nonChange && !ENTRIES.has(entry)) add('--entry', 'lifecycle-entry-unknown', 'Use --entry with one lifecycle or non-change entry, or --work.');
+  if (nonChange && !TARGET_NAME.test(target ?? '')) add('--target', 'non-change-target-required', 'Pass --target <name> as a lowercase hyphenated name.');
+  if (entry === 'osgk-change-initiate' && target !== undefined && !TARGET_NAME.test(target)) add('--target', 'initiate-target-invalid', 'Pass --target <name> as a lowercase hyphenated name.');
+  if (freshPlanner !== undefined && !FRESH_PLANNER.has(freshPlanner)) add('--fresh-planner', 'fresh-planner-reason-unknown', 'Use --fresh-planner owner-request or effectively-new.');
+  if (entry === 'osgk-change-update' && freshPlanner !== 'effectively-new') add('--fresh-planner', 'change-update-fresh-planner-required', 'Pass --fresh-planner effectively-new.');
+  const pair = Boolean(model && thinking);
+  if (Boolean(model) !== Boolean(thinking)) add('--model', 'model-choice-required', 'Pass --model and --thinking together.');
+  else if (work && !pair && !role) add('--role', 'model-choice-required', 'Pass --model <m> --thinking <t>, or --role <name> for the role the owner named; ask the owner once if they gave neither.');
+  else if (work && pair && role) add('--role', 'model-choice-required', 'Pass either --model with --thinking or --role, not both.');
+  else if (roleUnknown) add('--role', 'model-choice-required', `--role ${role} is not a role with a default tier in the merged profile; use a configured role or pass --model and --thinking.`);
+  if (!approval?.ownerWords) {
+    add('--approval', setting === 'always-ask' ? 'launch-confirmation-required' : 'approval-missing',
+      setting === 'always-ask' ? 'State the launch to the owner and pass their yes as --approval "<owner words>".' : 'Pass --approval "<the owner\'s words that approved this launch>".');
+  }
+  if (!identityExempt && (!change || branch !== `change/${change}` || !checkpoint)) {
+    add('cwd', 'handoff-authority-or-identity-missing', 'Run from the change worktree on its change/<name> branch with a checkpoint, or use --workspace for a work session elsewhere.');
+  }
+  return list;
+}
+
 /** Lifecycle or work launch, after host memory admission; a Plan Review or Change Review from this change's executor first tries the change's planner. */
 export async function startLifecycle(options) {
   const { repository, entry, approval, freshPlanner,
@@ -127,16 +163,14 @@ export async function startLifecycle(options) {
   const sourceSession = work || nonChange || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
   let placed = null;
   const compose = extra => (work ? composeWorkPacket : nonChange ? composeNonChangePacket : composeLifecyclePacket)(
-    { ...options, change, branch, checkpoint, ...(nonChange ? { kind: nonChange, branch: placed?.branch, checkpoint: placed?.checkpoint, workspaceId: placed?.workspace?.workspaceId } : {}),
+    { ...options, change, branch, checkpoint, workspaceTarget: placed?.target, ...(nonChange ? { kind: nonChange, branch: placed?.branch, checkpoint: placed?.checkpoint, workspaceId: placed?.workspace?.workspaceId } : {}),
       provider, model, thinking, sourceSession, selection, closeAgents, ...extra });
   let packet = compose({});
   const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet,
     { selection, attempts, ...(admission && reportsAdmission(admission) ? { admission } : {}), ...(plannerFallback ? { plannerFallback } : {}), ...details });
-  if (work && (entry || typeof options.task !== 'string' || !options.task.trim())) return result('refused', 'work-task-required-without-entry');
-  if (!work && !nonChange && !ENTRIES.has(entry)) return result('refused', 'lifecycle-entry-unknown');
-  if (nonChange && !TARGET_NAME.test(options.target ?? '')) return result('refused', 'non-change-target-required');
-  if (freshPlanner !== undefined && !FRESH_PLANNER.has(freshPlanner)) return result('refused', 'fresh-planner-reason-unknown');
-  if (entry === 'osgk-change-update' && freshPlanner !== 'effectively-new') return result('refused', 'change-update-fresh-planner-required');
+  let loaded;
+  const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository, change, env, platform }));
+  const refuseProblems = list => result('refused', list[0].code, { problems: list, attempts: [] });
   if (entry === 'osgk-change-initiate' && !sourceSession) return result('fallback', 'source-session-unavailable');
   /** The primary checkout, on the repository default branch; a failure is a ready result to return. */
   const primaryDefault = () => {
@@ -145,7 +179,10 @@ export async function startLifecycle(options) {
     if (!primary.branch) return { failure: result('refused', 'default-checkout-detached') };
     // Same rule as the Governance target catalog: only origin/HEAD names the repository default.
     const defaultBranch = (options.inspectDefault ?? defaultBranchOf)(primary.repositoryRoot);
-    if (!defaultBranch) return { failure: result('refused', 'default-branch-unknown') };
+    if (!defaultBranch) {
+      const fix = `git -C ${primary.repositoryRoot} ${SET_HEAD_FIX.slice(4)}`;
+      return { failure: result('refused', 'default-branch-unknown', { problems: [{ field: 'origin/HEAD', code: 'default-branch-unknown', fix }], fix, attempts: [] }) };
+    }
     if (primary.branch !== defaultBranch) return { failure: result('refused', 'default-checkout-not-on-default-branch') };
     return { primary };
   };
@@ -176,16 +213,45 @@ export async function startLifecycle(options) {
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (provider === 'pi-reviewer') return result('refused', 'reviewer-profile-not-for-lifecycle');
-  if (work && (!model || !thinking)) return result('refused', 'model-choice-required');
-  if ((model && !thinking) || (thinking && !model)) return result('refused', 'model-choice-required');
-  if (!approval?.source || !approval?.ownerWords || !approval?.handoff || (!work && !entry) ||
-      (!nonChange && (!change || branch !== `change/${change}` || !checkpoint))) {
-    return result('refused', 'handoff-authority-or-identity-missing');
+  let roleSelection = null;
+  if (work && options.role && !model && !thinking) {
+    const resolved = rolePair(await profilesOf(), options.role);
+    if (resolved) { ({ model, thinking } = resolved); roleSelection = options.role; }
   }
+  let setting;
+  if (!approval?.ownerWords) { try { setting = (await profilesOf()).launchApproval; } catch { /* the default code applies */ } }
+  const problems = startProblems({ ...options, work, nonChange, role: options.role, roleUnknown: Boolean(work && options.role && !roleSelection && !options.model),
+    identityExempt: Boolean(nonChange || (work && options.workspace)), setting, change, branch, checkpoint });
+  if (problems.length) return refuseProblems(problems);
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+  /** A ready placement's workspace; several records for one cwd keep the change's project, else the refusal lists every record. */
+  const settleDuplicates = resolved => {
+    if (resolved.status === 'ready') return { workspace: resolved.workspace };
+    if (resolved.reason !== 'duplicate-workspaces') return { failure: result('refused', resolved.reason, { placement: resolved }) };
+    const own = resolved.workspaces.filter(item => item.project === resolved.project.name);
+    if (own.length === 1) return { workspace: own[0] };
+    const records = resolved.workspaces.map(({ workspaceId, project }) => ({ workspaceId, project }));
+    const fix = `Archive the redundant workspace record (${records.map(r => r.workspaceId).join(', ')}) so one record remains for this project; see Workspace naming and duplicate primary records in harness-workspaces.md.`;
+    return { failure: result('refused', 'duplicate-workspaces', { placement: resolved, records, problems: [{ field: 'workspace', code: 'duplicate-workspaces', fix }], fix, attempts: [] }) };
+  };
+  /** A named existing workspace for a work session, matched by realpath of its cwd; Git facts are read from that cwd when it is a checkout. */
+  const placeNamed = async () => {
+    const candidates = [];
+    let want;
+    try { want = await realpath(expandHome(options.workspace)); } catch { want = null; }
+    const inventory = parseWorkspaceInventory(await run(['workspace', 'ls', '--json']));
+    if (want) for (const item of inventory) if (await sameDirectory(item.cwd, want)) candidates.push({ workspaceId: item.workspaceId, cwd: item.cwd, project: item.project });
+    const fail = (code, fix) => ({ failure: result('refused', code, { problems: [{ field: '--workspace', code, fix }], candidates, fix, attempts: [] }) });
+    if (candidates.length === 0) return fail('workspace-not-registered', `No registered Paseo workspace has cwd ${options.workspace}; pass the cwd of an existing workspace from paseo workspace ls, or report that the workspace does not exist.`);
+    if (candidates.length > 1) return fail('workspace-ambiguous', `Several workspace records share cwd ${options.workspace} (${candidates.map(c => c.workspaceId).join(', ')}); archive the redundant record.`);
+    const workspace = inventory.find(item => item.workspaceId === candidates[0].workspaceId);
+    const git = (options.inspectCheckout ?? inspectGitCheckout)(want);
+    return { cwd: want, workspace, target: { workspaceId: workspace.workspaceId, cwd: want,
+      ...(git ? { git: { repository: git.repositoryRoot, branch: git.branch ?? 'detached', commit: git.checkpoint } } : {}) } };
+  };
   /** The checkpoint, worktree and workspace checks; a failure is a ready result to return. */
   const place = async () => {
     const checkout = (options.inspectCheckout ?? inspectGitCheckout)(repository);
@@ -197,8 +263,9 @@ export async function startLifecycle(options) {
       inventory: parseWorkspaceInventory(await run(['workspace', 'ls', '--json'])),
       repositoryRoot: checkout.repositoryRoot, worktreeRoot: targets[0].cwd,
     });
-    if (resolved.status !== 'ready') return { failure: result('refused', resolved.reason, { placement: resolved }) };
-    const workspace = resolved.workspace;
+    const settled = settleDuplicates(resolved);
+    if (settled.failure) return settled;
+    const workspace = settled.workspace;
     if (workspace.title !== branch || workspace.isolation !== 'worktree') return { failure: result('refused', 'workspace-identity-mismatch') };
     return { cwd: targets[0].cwd, workspace };
   };
@@ -211,13 +278,12 @@ export async function startLifecycle(options) {
       inventory: parseWorkspaceInventory(await run(['workspace', 'ls', '--json'])),
       repositoryRoot: primary.repositoryRoot, worktreeRoot: primary.repositoryRoot,
     });
-    if (resolved.status !== 'ready') return { failure: result('refused', resolved.reason, { placement: resolved }) };
-    const workspace = resolved.workspace;
-    if (workspace.title !== 'default' || workspace.isolation !== 'local') return { failure: result('refused', 'default-workspace-identity-mismatch') };
+    const settled = settleDuplicates(resolved);
+    if (settled.failure) return settled;
+    const workspace = settled.workspace;
+    if (workspace.isolation !== 'local') return { failure: result('refused', 'default-workspace-identity-mismatch') };
     return { cwd: primary.repositoryRoot, branch: primary.branch, checkpoint: primary.checkpoint, workspace };
   };
-  let loaded;
-  const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository, change, env, platform }));
   /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
   const returnToPlanner = async () => {
     let planners;
@@ -230,7 +296,7 @@ export async function startLifecycle(options) {
     if (!await sameDirectory(planner.cwd, placed.cwd)) return { fallback: 'planner-wrong-worktree' };
     if (planner.status !== 'idle') return { fallback: 'planner-busy' };
     packet = compose({ returning: true });
-    if ((await profilesOf()).launchApproval === 'always-ask' && (approval.source !== 'launch-statement-yes' || !approval.ownerWords)) {
+    if ((await profilesOf()).launchApproval === 'always-ask' && !approval.ownerWords) {
       return { finished: result('refused', 'launch-confirmation-required', { plannerId: planner.id }) };
     }
     try { await sendPacket(run, planner.id, packet); }
@@ -264,8 +330,8 @@ export async function startLifecycle(options) {
       if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,
         { diagnostic: selection.diagnostic });
       ({ model, thinking } = selection.pair); packet = compose({});
-    } else selection = { source: 'owner-named', pair: { model, thinking }, tier: 'default' };
-    placed ??= nonChange ? await placeDefault() : await place();
+    } else selection = { source: roleSelection ? 'owner-role' : 'owner-named', ...(roleSelection ? { role: roleSelection } : {}), pair: { model, thinking }, tier: 'default' };
+    placed ??= work && options.workspace ? await placeNamed() : nonChange ? await placeDefault() : await place();
     if (placed.failure) return placed.failure;
     const { workspace } = placed;
     const startsRole = !work && !nonChange && ENTRY_ROLE[entry];

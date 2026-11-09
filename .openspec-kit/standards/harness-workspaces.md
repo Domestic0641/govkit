@@ -301,12 +301,27 @@ Missing or unknown values, including deferred `never-ask`, mean `always-ask`.
 
 | Setting | Default tier | Higher tier |
 | --- | --- | --- |
-| `always-ask` | State the local launch and pair, then obtain yes; record `--approval-source launch-statement-yes` and `--owner-words` | Record `--escalation-approval`; that approval also confirms this launch |
+| `always-ask` | State the local launch and pair, then obtain yes; pass the yes as `--approval` | Record `--escalation-approval`; that approval also confirms this launch |
 | `ask-on-escalation` | Launch the configured pair | Record `--escalation-approval` |
 | `always-external` | Return the manual or External Advisory packet; do not start | Same |
 
 Original request words alone do not confirm a default-tier `always-ask`
-launch. An explicit owner-named pair counts as approval and bypasses this
+launch. Every launch passes the owner's words once as `--approval "<words>"`
+(optional `--note "<context>"`); the helper records them in the packet.
+
+### Who approves which launch
+
+| Owner act | Covers |
+| --- | --- |
+| Confirmed planning meaning (Change Initiate) | provisioning and the Initiate continuation |
+| Confirmed plan or execution authority | every launch the plan names: Execute, the escalation to Plan Review and the return to the planner |
+| Approved transition into a lifecycle workflow (for example completion) | that workflow's launch |
+| Owner request to start a session ("start a session for X") | that launch, including its command and the task text the agent writes from the request (labelled as agent-written) |
+| Yes to a stated launch (`always-ask`) or an escalation approval | that launch |
+| Isolated-review route choice or role setting | that dispatch |
+
+A non-change launch needs an owner request or a yes, or a plan that names it.
+Escalation to a higher tier needs its own approval. An explicit owner-named pair counts as approval and bypasses this
 table. Escalation is a situational recommendation with reasons, never automatic;
 every escalation needs owner approval. For isolated review, selection order is
 controlling plan → current Direction → review role under this setting →
@@ -356,9 +371,9 @@ Results report selection and attempt records; no persistent registry is used.
 Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
 change-lifecycle handoffs into the verified change workspace, and for
 Roadmap Develop and Improvement Capture launches into the project's default
-workspace. When the helper cannot start a needed session, an approved
-direct `paseo run` always passes `--workspace <id>` and is checked afterwards
-with `paseo inspect <id> --json` (the *Offered direct launch* paragraph below has the rule).
+workspace. Start every session through the helper. When a limit in
+[Helper limits](#helper-limits) stops it, report the limit and give the owner the
+packet; never use `paseo send` or a direct `paseo run`.
 Apply the configured
 `launch-approval` policy in [Model roles](#model-roles) first. A fresh session
 is used on entry into Change Initiate, Change Execute, and Change Complete from
@@ -371,13 +386,8 @@ independent Plan or Change Review is not a session launch: the current session
 dispatches one isolated reviewer under
 [Classify the review scope and choose Stage 1](review-and-response.md#classify-the-review-scope-and-choose-stage-1).
 A Roadmap Develop or Improvement Capture launch is a side launch through the
-helper's non-change form (step 4). Its approval is an explicit owner request
-for that target's session or a yes to one launch offer, recorded with the
-owner's words; a plan confirmation or lifecycle transition never approves it.
-Under `launch-approval: ask-on-escalation` that request or yes is the whole
-approval. Under `always-ask` the agent first states the launch and pair, then
-records the owner's yes as `--approval-source launch-statement-yes`, as for
-lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while
+helper's non-change form (step 4); approval follows the table above, and under
+`always-ask` the agent first states the launch and pair. It lands in the primary checkout's `default`/`local` workspace and only while
 that checkout is on the `origin/HEAD` branch, whatever checkout the caller is
 in; otherwise the helper returns the manual handoff. It sets no role labels,
 closes no session and never returns to a planner. The source session reports
@@ -415,17 +425,9 @@ For plan-changing feedback or an escalation during Execute, start Plan Review
 the same way. The planner runs Update and the follow-up Plan Review, then a
 fresh Execute session resumes delivery.
 
-1. Identify approval: an explicit lifecycle-session request; Initiate's
-   confirmed planning meaning (including provisioning and continuation); the
-   plan's confirmed execution authority, which covers Execute's escalation to
-   Plan Review and Plan Review's start of Execute for that plan (record
-   `--approval-source plan-confirmation` and the owner's confirmation words); the
-   review's local/external choice or configured review role; the owner's
-   approval of the transition into the destination lifecycle workflow (for
-   example, a direction to complete accepted work; record `--approval-source`
-   with that approval and its words); or yes to a
-   handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
-   When no source applies, no or silence means manual handoff, no launch.
+1. Identify approval from [the table](#who-approves-which-launch) and apply
+   [Model roles](#model-roles), including `always-ask`. When none applies, no or
+   silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual
@@ -443,20 +445,32 @@ fresh Execute session resumes delivery.
 
    ```sh
    node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \
-     [--model <model> --thinking <level>] --approval-source <source> \
-     --owner-words <words> --handoff <handoff> [--feedback-file <f>] \
+     [--model <model> --thinking <level>] --approval "<owner words>" \
+     [--note "<context>"] [--feedback-file <f>] \
      [--tier first-line|extraordinary] [--escalation-approval <words>]
    ```
 
    `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 
-   Once `start` has returned, never run it again for the same work, except once after `handoff-authority-or-identity-missing` or `model-choice-required`: those refusals launch nothing, so supply the missing arguments from the same approval and run it once more. If its output cannot be read, inspect it or ask the owner instead of retrying.
+   The helper checks the whole call before any Paseo command. A refusal with
+   `attempts: []` launched nothing and lists every problem with a
+   `correctedCommand`; correct the call from it and run it again under the same
+   approval, up to 3 calls in total. When a start may have happened
+   (`ambiguous`, `launch-outcome-unknown` or unreadable output), do not rerun at
+   once: wait at least 60 s, list `paseo ls --all --json`, and look for the
+   reported marker (the title's `[marker]`). If a session carries it, report it
+   and do not rerun; only when none exists rerun, which counts as the next call.
+   For `host-memory-insufficient`, close one of your own finished sessions with
+   `close-source` and retry within the same limit. After 3 calls, or on a
+   documented limit, report the cause and the packet. A correction never changes
+   provider, model, thinking, workspace, task, approval meaning or the review
+   values `--coverage`, `--round`, `--owner-decision`, `--owner-request` and
+   `--baseline`. `--help` prints usage.
 
-   Supply only what the receiving workflow needs: the owner's actual words,
-   the handoff point and, where the receiver accepts them, specific
-   questions, issues or initial ideas for it. Don't carry forward the
-   sending workflow's own limits, gates or disclaimers. The receiver takes
-   its authority and restrictions from its own skill, recorded approvals and
+   Supply only what the receiving workflow needs: the owner's actual words and,
+   where the receiver accepts them, specific questions, issues or initial ideas.
+   Don't carry forward the sending workflow's limits, gates or disclaimers; the
+   receiver takes its authority from its own skill, recorded approvals and
    repository policy.
 
    The helper composes the packet from these fields; it refuses free caller
@@ -471,21 +485,16 @@ fresh Execute session resumes delivery.
    When it starts a planner or an executor, the helper adds a "Source session
    close" section naming older idle sessions of that role.
    Owner feedback the owner asks the receiver to assess may follow verbatim.
-   The manual handoff is the same packet.
-
    For a roadmap or improvement session, run the non-change form from any
    checkout of the project; the target is named, not derived from the branch:
 
    ```sh
    node .openspec-kit/bin/session-handoff.mjs start \
      --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \
-     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \
-     --owner-words <words> --handoff <handoff>
+     [--model <model> --thinking <level>] --approval "<owner words>"
    ```
 
-   Use `owner-request` or `offer-yes` under `ask-on-escalation`; under
-   `always-ask` use `launch-statement-yes` with the owner's yes to your stated
-   launch.
+   Under `always-ask` the approval is the owner's yes to your stated launch.
 
    Change Initiate takes the same `--target <name>` from any checkout, including
    the default branch, where no change branch exists to derive it from. With one
@@ -510,12 +519,11 @@ fresh Execute session resumes delivery.
    its source. Never fall back to a direct `paseo run` when that helper fits.
 
    Its packet is the same routing header with `for <improvement|roadmap> <name>`
-   in place of the change (`for <improvement|roadmap> <name>` instead of
-   `for change <name>`), the primary checkout's branch and commit, and the
-   source-session reference when readable.
+   instead of `for change <name>`, the primary checkout's branch and commit, and
+   the source-session reference when readable.
 
    ```text
-   Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
+   Launch approval: "<owner words>"[ (<note>)], for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
    Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>.
    Selection: <source>; role <role | none>; tier <tier>.
    This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
@@ -597,7 +605,7 @@ memory admission and keeps the planner's model pair. This is the only
 `paseo send` to an existing session that an agent may cause.
 
 The `launch-approval` setting applies as for a launch. `always-external` never
-returns. `always-ask` returns only with `launch-statement-yes`. An owner-named
+returns. `always-ask` returns only with the owner's yes as `--approval`. An owner-named
 pair bypasses neither. A failed send reports `ambiguous`, is not retried, and
 returns the manual packet.
 
@@ -631,44 +639,24 @@ the owner wrote. After the owner approves it verbatim, launch with:
 
 ```sh
 node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
-  --model <model> --thinking <level> --approval-source <source> \
-  --owner-words <words> --handoff <handoff>
+  (--role <role> | --model <model> --thinking <level>) --approval "<owner words>" \
+  [--task-source owner|agent] [--workspace <registered workspace cwd>]
 ```
 
 `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 
 The packet is a work-session header (not a lifecycle handoff; the receiver
-establishes its own frame), the task under *Owner-approved task*, and the
-source-session reference. Ask for the model/reasoning pair before every work
-launch; reuse an earlier pair only when the owner says so. Both `--model` and
-`--thinking` remain required. All launch safeguards above apply.
-
-Always use the helper for governed work and handoffs when a lifecycle,
-non-change or work launch fits, and never use direct Paseo commands to get
-around it.
-
-**Offered direct launch.** When the owner asks for a handoff or new session
-that the helper cannot start, or when a new session would help fulfil the
-owner's request, consider whether a direct `paseo run` would work. If it would,
-offer it without waiting to be asked. State exactly what the session will do
-(workspace, workflow and target), the full prompt it will
-receive, and the provider, model and thinking level, with a recommendation.
-Then ask for approval. The raw command need not be shown. One offer may list
-several sessions. Run only the approved launches, each exactly as described.
-Take the intended workspace's identity from `paseo workspace ls --json` and
-always pass `--workspace <id>`; Paseo otherwise uses the caller's own
-workspace and ignores `--cwd`. Start the session with a one-line hold message
-only, never the prompt. Then run `paseo inspect <id> --json` and compare its
-`Cwd` with the intended workspace's cwd. On a mismatch, run `paseo stop <id>`,
-send it nothing and report the mismatch to the owner. On a match, give the owner
-the prompt to send; do not run `paseo send`.
-If the owner declines or does not answer, return the prompt for the owner to
-start. The launched session establishes its own Governance and admission and
-inherits no authority. `paseo send` to an existing session remains prohibited,
-except through the helper's return route to the change's planner.
+establishes its own frame), the task under *Owner-approved task* (`--task-source
+owner`) or *Task (written by the agent from the owner's request)* (default), and
+the source-session reference. Show the owner the task text before launch only
+when the owner did not ask for that session. Model: pass `--role <role>` (the
+role's default tier) or `--model` with `--thinking`; when neither is clear from
+the request, ask once. `--workspace` takes the cwd of any existing registered
+Paseo workspace, including another project's; the helper starts the session
+there, inspects its identity and only then sends the packet.
 
 The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
-`mark-planner` and read-only `profile`; a non-change `start` takes `--target <name>`. `manual` returns the complete packet without Paseo effects. Paseo
+`mark-planner` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
 supports `start`, `close-source`, `mark-planner` and `profile`: review start waits,
 collects and ends; lifecycle start detaches; `close-source` stops and archives only
 a labelled executor or planner of this change, and never sends to the agent or
@@ -678,6 +666,14 @@ Other separate session operations are refused. Every unsuccessful start includes
 `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
 service: only one qualified title retry, no persistent session registry,
 orchestration loop or Paseo MCP agent tools.
+
+### Helper limits
+
+The helper stops a launch only for these limits, each returning the complete
+packet: Linux and the local Paseo host only; existing workspaces only; host
+memory admission (close your own finished sessions first); a provider or model
+that is not installed; bounded-review and round-4 rules; owner approval for
+higher tiers; Paseo unavailable.
 
 ## Workspace naming and duplicate primary records
 

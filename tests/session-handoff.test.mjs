@@ -105,7 +105,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       const options = {
         implementation: 'paseo', platform: 'linux', env: {}, feedback: packet, checkAdmission: admit,
         repository, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-        approval: { source: 'explicit session request', ownerWords: 'Start execution', handoff: 'Plan Review to Execute' },
+        approval: { ownerWords: 'Start execution' },
         ...(named ? { model: 'provider/model', thinking: 'high' } : {}),
         launcher: { executable: '/stub/paseo' },
         inspectCheckout: () => ({ repositoryRoot: repository }),
@@ -144,7 +144,7 @@ test('Paseo launch refuses unsupported environments before invoking the CLI', as
     let calls = 0;
     const result = await sessionHandoff('start', { implementation: 'paseo', feedback: packet, platform: 'linux', env: {},
       change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-      approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
+      approval: { ownerWords: 'start' },
       run: () => { calls++; throw new Error('must not run'); }, ...extra });
     assert.equal(calls, 0); assert(result.manualHandoff.startsWith('Launch approval:') && result.manualHandoff.endsWith(packet));
   }
@@ -160,7 +160,7 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
       const result = await sessionHandoff('start', {
         implementation: 'paseo', feedback: packet, platform: 'linux', env: {}, repository, checkAdmission: admit,
         change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-        approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' }, model: 'm', thinking: 'low',
+        approval: { ownerWords: 'start' }, model: 'm', thinking: 'low',
         launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
         inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: failure === 'checkpoint' ? 'other' : 'abc' }],
         run: async args => {
@@ -383,7 +383,7 @@ test('external choice, bad profiles and publication needs start no session', asy
 import { readStage1Contract, composeReviewPacket, reviewIdentity, reviewIntake } from '../.openspec-kit/lib/session-handoff/review.mjs';
 import { composeLifecyclePacket, composeWorkPacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
-const approval = { source: 'approval of Initiate confirmed planning meaning', ownerWords: 'Approve', handoff: 'Initiate continuation' };
+const approval = { ownerWords: 'Approve' };
 
 test('Paseo packets are composed from fields; free text and misplaced meaning start nothing', async () => {
   const base = { platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', approval,
@@ -472,11 +472,11 @@ test('one command derives the target from the worktree', async () => {
   try {
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
     const head = git('rev-parse', 'HEAD');
-    const review = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1', '--baseline', 'base', '--choice', 'external'], directory);
+    const review = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1', '--baseline', 'HEAD', '--choice', 'external'], directory);
     assert.equal(review.reason, 'external-choice');
-    assert(review.manualHandoff.includes(`Isolated Change Review Stage 1 for change demo at change/demo@${head}, review baseline base.`));
+    assert(review.manualHandoff.includes(`Isolated Change Review Stage 1 for change demo at change/demo@${head}, review baseline ${head}.`));
     assert(review.manualHandoff.includes(`Change files: openspec/changes/demo/ at ${head}.`));
-    const launch = await main(['start', '--entry', 'osgk-manage-documentation', '--model', 'm', '--thinking', 'low'], directory);
+    const launch = await main(['start', '--entry', 'osgk-manage-documentation', '--approval', 'go', '--model', 'm', '--thinking', 'low'], directory);
     assert.equal(launch.reason, 'lifecycle-entry-unknown');
     assert(launch.manualHandoff.includes(`for change demo (submit --target demo) / osgk-manage-documentation at change/demo@${head}`));
     assert.equal((await main(['start', '--kind', 'plan', '--bogus', 'x'], directory)).status, 'refused');
@@ -487,7 +487,7 @@ test('a work session carries the owner-approved task verbatim and starts nothing
   const task = 'Run the real compaction check: establish READ-ONLY, make 8 reads, stop.';
   const sourceSession = { paseoAgentId: 'a1', piSessionId: 'p1', sessionFile: '/s.jsonl' };
   const parts = composeWorkPacket({ approval, change: 'x', branch: 'change/x', checkpoint: 'abc', workspaceId: 'w1',
-    model: 'm', thinking: 'low', sourceSession, task }).split('\n\n');
+    model: 'm', thinking: 'low', sourceSession, task, taskSource: 'owner' }).split('\n\n');
   assert(parts[0].startsWith('Work session approval:') && parts[0].includes('not a lifecycle handoff'));
   assert.deepEqual(parts.slice(1, 3), ['## Owner-approved task', task]);
   assert.equal(parts[3], '## Source session'); assert.equal(parts.length, 5);
@@ -495,7 +495,7 @@ test('a work session carries the owner-approved task verbatim and starts nothing
     approval, work: true, model: 'm', thinking: 'low', readSource: () => null, launcher: { executable: '/stub/paseo' } };
   for (const [extra, reason] of [[{ task: '' }, 'work-task-required-without-entry'],
     [{ task, entry: 'osgk-change-execute' }, 'work-task-required-without-entry'],
-    [{ task, approval: { source: 's' } }, 'handoff-authority-or-identity-missing'],
+    [{ task, approval: {} }, 'approval-missing'],
     [{ task, model: undefined }, 'model-choice-required'], [{ task, thinking: undefined }, 'model-choice-required']]) {
     let calls = 0;
     const result = await sessionHandoff('start', { ...base, ...extra, run: () => { calls++; } });
@@ -506,8 +506,10 @@ test('a work session carries the owner-approved task verbatim and starts nothing
   try {
     const path = join(dir, 'task.txt'); await writeFile(path, task);
     const cli = await main(['start', '--work', '--task-file', path, '--model', 'm', '--thinking', 'low'], process.cwd());
-    assert.equal(cli.reason, 'handoff-authority-or-identity-missing');
-    assert(cli.manualHandoff.includes(`## Owner-approved task\n\n${task}`));
+    assert.equal(cli.reason, 'approval-missing');
+    assert(cli.manualHandoff.includes(`## Task (written by the agent from the owner's request)\n\n${task}`));
+    const owner = await main(['start', '--work', '--task-file', path, '--task-source', 'owner', '--model', 'm', '--thinking', 'low'], process.cwd());
+    assert(owner.manualHandoff.includes(`## Owner-approved task\n\n${task}`));
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
@@ -690,7 +692,7 @@ test('profiles merge named tiers and workflows, add roles, and fail closed on ma
   }
 });
 test('stage-1-plan-review resolves planner at every tier; references, cycles and uncovered workflows', async () => {
-  const p = await profilesFrom(); const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+  const p = await profilesFrom(); const approval = { ownerWords: 'yes' };
   assert.equal(selectPair({ profiles: p, workflow: 'stage-1-plan-review', approval }).pair.model, 'exact/model');
   assert.equal(selectPair({ profiles: p, workflow: 'stage-1-plan-review', tier: 'first-line', escalationApproval: 'yes' }).pair.thinking, 'high');
   for (const workflow of ['stage-1-plan-review', 'osgk-plan-review'])
@@ -708,9 +710,9 @@ test('profile approval table covers lifecycle and review, explicit choices win',
     assert.equal(p.launchApproval, ['always-external', 'ask-on-escalation'].includes(setting) ? setting : 'always-ask');
     for (const workflow of ['osgk-plan-review', 'stage-1-plan-review']) {
       const choose = extra => selectPair({ profiles: p, workflow, ...extra });
-      const plain = choose({ approval: { source: 'owner-request', ownerWords: 'start review' } });
+      const plain = choose({});
       assert.equal(plain.status, setting === 'always-external' ? 'external' : setting === 'ask-on-escalation' ? 'selected' : 'owner-pair-required');
-      assert.equal(choose({ approval: { source: 'launch-statement-yes', ownerWords: 'yes' } }).status,
+      assert.equal(choose({ approval: { ownerWords: 'yes' } }).status,
         setting === 'always-external' ? 'external' : 'selected');
       assert.equal(choose({ tier: 'first-line' }).reason, setting === 'always-external' ? 'always-external' : 'escalation-approval-required');
       assert.equal(choose({ tier: 'first-line', escalationApproval: 'yes' }).status, setting === 'always-external' ? 'external' : 'selected');
@@ -901,7 +903,7 @@ test('origins, references and the preview report the supplying layer', async () 
   const project = { version: 1, roles: { executor: { default: { role: 'alias' } },
     alias: { default: { model: 'project/model', thinking: 'high' } } } };
   const p = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux', readFile: layered({ base, project }).readFile });
-  const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+  const approval = { ownerWords: 'yes' };
   const selected = selectPair({ profiles: p, workflow: 'osgk-change-execute', approval });
   assert.equal(selected.status, 'selected');
   assert.equal(selected.pair.model, 'project/model');
@@ -950,7 +952,7 @@ test('the lifecycle launch path passes the change name to profile loading', asyn
     const calls = [];
     const result = await sessionHandoff('start', {
       implementation: 'paseo', repository: root, platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', checkAdmission: admit,
-      entry: 'osgk-change-execute', approval: { source: 'launch-statement-yes', ownerWords: 'yes', handoff: 'Execute' },
+      entry: 'osgk-change-execute', approval: { ownerWords: 'yes' },
       launcher: { executable: '/stub' }, inspectCheckout: () => ({ repositoryRoot: root }),
       inspectWorktrees: () => [{ cwd: root, branch: 'change/x', checkpoint: 'abc' }],
       run: async args => {
@@ -985,7 +987,7 @@ test('the review launch path passes the change name to profile loading', async (
     const calls = [];
     const options = reviewOptions(paths, { calls });
     delete options.model; delete options.thinking;
-    options.approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+    options.approval = { ownerWords: 'yes' };
     const inner = options.run;
     options.run = async (args, timeout) => args[0] === 'inspect'
       ? JSON.stringify({ Id: 'new-review', Archived: false, Cwd: paths.workspace, Provider: 'pi-reviewer', Model: 'provider/model', Thinking: 'high' })
@@ -1087,7 +1089,7 @@ async function lifecycleRoleCase(extra = {}) {
     workflows: ['osgk-change-execute'], default: { model: 'exact/model', thinking: 'low' } } } });
   const result = await sessionHandoff('start', {
     implementation: 'paseo', repository: process.cwd(), platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', checkAdmission: admit,
-    entry: 'osgk-change-execute', approval: { source: 'launch-statement-yes', ownerWords: 'yes', handoff: 'Execute' }, profiles,
+    entry: 'osgk-change-execute', approval: { ownerWords: 'yes' }, profiles,
     launcher: { executable: '/stub' }, inspectCheckout: () => ({ repositoryRoot: process.cwd() }),
     inspectWorktrees: () => [{ cwd: process.cwd(), branch: 'change/x', checkpoint: 'abc' }],
     run: async args => {
@@ -1107,7 +1109,7 @@ test('lifecycle role launches need the configured approval and withhold packets 
   const good = await lifecycleRoleCase(); assert.equal(good.result.status, 'launched', JSON.stringify(good.result));
   assert.equal(good.result.selection.source, 'model-role'); assert(good.sent.includes('role worker; tier default'));
   assert.equal(good.result.attempts.length, 1);
-  const missing = await lifecycleRoleCase({ approval: { source: 'owner-request', ownerWords: 'start', handoff: 'Execute' } });
+  const missing = await lifecycleRoleCase({ approval: {} });
   assert.equal(missing.result.reason, 'launch-confirmation-required'); assert.equal(missing.calls.length, 0);
   const mismatch = await lifecycleRoleCase({ badModel: true }); assert.equal(mismatch.result.reason, 'observed-pair-mismatch');
   assert(!mismatch.calls.some(a => a[0] === 'send'));
@@ -1128,7 +1130,7 @@ test('review role approval, recovery and identity cleanup preserve the contained
       delete options.model; delete options.thinking;
       options.reviewKind = 'plan';
       options.profiles = await profilesFrom();
-      options.approval = { source: mode === 'unconfirmed' ? 'owner-request' : 'launch-statement-yes', ownerWords: 'yes' };
+      options.approval = mode === 'unconfirmed' ? {} : { ownerWords: 'yes' };
       if (mode === 'external') options.profiles.launchApproval = 'always-external';
       const originalRun = options.run; let title;
       options.run = async (args, timeout) => {
@@ -1306,7 +1308,7 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
   const calls = [];
   const lifecycle = await sessionHandoff('start', { implementation: 'paseo', repository: process.cwd(), platform: 'linux',
     env: { OSGK_SESSION_RESERVE_MIB: '999999' }, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-    approval: { source: 's', ownerWords: 'yes', handoff: 'Execute' }, model: 'm', thinking: 'low', launcher: { executable: '/stub' },
+    approval: { ownerWords: 'yes' }, model: 'm', thinking: 'low', launcher: { executable: '/stub' },
     run: async args => { calls.push(args); return '[]'; } });
   assert.equal(lifecycle.status, 'refused'); assert.equal(lifecycle.reason, 'host-memory-insufficient');
   assert.deepEqual(lifecycle.admission.failed, ['memory']); assert(lifecycle.manualHandoff.includes('osgk-change-execute'));
@@ -1328,7 +1330,7 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
   // The Windows skip proceeds to the existing Linux-only fallback, which does not run the check at all.
   const windows = await sessionHandoff('start', { implementation: 'paseo', repository: process.cwd(), platform: 'win32', env: {},
     change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-    approval: { source: 's', ownerWords: 'yes', handoff: 'Execute' }, model: 'm', thinking: 'low', run: () => { throw new Error('must not run'); } });
+    approval: { ownerWords: 'yes' }, model: 'm', thinking: 'low', run: () => { throw new Error('must not run'); } });
   assert.equal(windows.reason, 'linux-local-only');
 });
 
@@ -1375,7 +1377,7 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     planner: { workflows: ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-review'], default: { model: 'provider/model', thinking: 'high' } },
     worker: { workflows: ['osgk-change-execute', 'osgk-change-complete'], default: { model: 'provider/model', thinking: 'high' } } } });
   const options = { implementation: 'paseo', platform: 'linux', env: { PASEO_AGENT_ID: 'exec', ...env }, repository, change, branch: `change/${change}`,
-    checkpoint: 'abc', entry, profiles, approval: approval ?? { source: 'plan-review-stage-2', ownerWords: 'yes', handoff: 'h' },
+    checkpoint: 'abc', entry, profiles, approval: approval ?? { ownerWords: 'yes' },
     readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
     checkAdmission: admit, launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: `change/${change}`, checkpoint: 'abc' }], run, ...extra };
@@ -1421,7 +1423,7 @@ test('the executor returns the packet to its one idle planner by send; no sessio
     assert.equal(result.plannerFallback, undefined); assert.equal(result.admission, undefined); assert.equal(result.selection, undefined);
     assert(!w.calls.some(args => ['run', 'provider'].includes(args[0])));
     assert.equal(w.sends.length, 1); assert.equal(w.sends[0].id, 'plan');
-    assert(w.sends[0].text.startsWith('Return approval: plan-review-stage-2 ("yes") at h, for change x (submit --target x) / osgk-change-plan-review'.replace('osgk-change-plan-review', 'osgk-plan-review')));
+    assert(w.sends[0].text.startsWith('Return approval: "yes", for change x (submit --target x) / osgk-change-plan-review'.replace('osgk-change-plan-review', 'osgk-plan-review')));
     assert(!w.sends[0].text.includes('Launch approval'));
     assert(!w.sends[0].text.includes('close-source') && !w.sends[0].text.includes('Source session close'));
     assert(w.calls.findIndex(args => args[0] === 'project') < w.calls.findIndex(args => args[0] === 'ls'));
@@ -1494,14 +1496,14 @@ test('a return passes the placement checks first and follows the launch-approval
     assert.equal(paired.status, 'launched'); assert.equal(paired.plannerFallback, undefined); // an owner pair is a launch, never a return
     assert.equal(external.sends.every(sent => sent.id === 'new-session'), true);
   } finally { await external.clean(); }
-  const ask = await world(seed, { profile: 'always-ask', approval: { source: 'plan-review-stage-2', ownerWords: 'go', handoff: 'h' } });
+  const ask = await world(seed, { profile: 'always-ask', approval: { ownerWords: 'go' } });
   try {
-    const asked = await ask.start({});
-    assert.equal(asked.status, 'refused'); assert.equal(asked.reason, 'launch-confirmation-required'); assert.equal(asked.plannerId, 'plan');
-    assert(asked.manualHandoff.startsWith('Return approval:')); assert.equal(ask.sends.length, 0);
-    const pairedAsk = await ask.start({ model: 'provider/model', thinking: 'high' });
+    const asked = await ask.start({ approval: {} });
+    assert.equal(asked.status, 'refused'); assert.equal(asked.reason, 'launch-confirmation-required'); assert.deepEqual(asked.attempts, []);
+    assert.equal(ask.sends.length, 0);
+    const pairedAsk = await ask.start({ approval: {}, model: 'provider/model', thinking: 'high' });
     assert.equal(pairedAsk.reason, 'launch-confirmation-required'); assert.equal(ask.sends.length, 0); // an owner pair does not bypass always-ask
-    const yes = await ask.start({ approval: { source: 'launch-statement-yes', ownerWords: 'yes, return it', handoff: 'h' } });
+    const yes = await ask.start({ approval: { ownerWords: 'yes, return it' } });
     assert.equal(yes.status, 'returned'); assert.equal(ask.sends.length, 1);
   } finally { await ask.clean(); }
   const escalation = await world(seed, { profile: 'ask-on-escalation' });
@@ -1689,9 +1691,9 @@ test('the CLI forwards the fresh-planner reason and mark-planner, and has no pla
     assert.equal(closed.status, 'refused'); assert.equal(closed.reason, 'unknown-option'); assert.equal(closed.option, '--planner'); assert(!closed.usage.includes('--planner'));
     const marked = await main(['mark-planner'], directory);
     assert.equal(marked.implementation, 'paseo'); assert.notEqual(marked.reason, 'paseo-start-only');
-    const update = await main(['start', '--entry', 'osgk-change-update', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
+    const update = await main(['start', '--entry', 'osgk-change-update', '--approval', 'w'], directory);
     assert.equal(update.reason, 'change-update-fresh-planner-required');
-    const unknown = await main(['start', '--entry', 'osgk-change-update', '--fresh-planner', 'now', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
+    const unknown = await main(['start', '--entry', 'osgk-change-update', '--fresh-planner', 'now', '--approval', 'w'], directory);
     assert.equal(unknown.reason, 'fresh-planner-reason-unknown');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
@@ -1708,7 +1710,7 @@ test('a lifecycle launch passes its kind through to a numbered title and does no
   } finally { await w.clean(); }
 });
 
-test('the CLI returns the coverage refusal before option errors and names malformed options', async () => {
+test('the CLI lists the coverage refusal with every option error and names malformed options', async () => {
   const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
   const directory = await mkdtemp(join(tmpdir(), 'osgk-optioncli-'));
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
@@ -1716,7 +1718,7 @@ test('the CLI returns the coverage refusal before option errors and names malfor
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
     for (const args of [['--coverage', 'revision', '--round', '2', '--reason', 'x'], ['--coverage', 'bounded', '--round']]) {
       const result = await main(['start', '--kind', 'plan', ...args], directory);
-      assert.equal(result.status, 'refused'); assert.equal(result.reason, 'review-coverage-not-isolated');
+      assert.equal(result.status, 'refused'); assert(result.problems.some(p => p.code === 'review-coverage-not-isolated'));
       assert(result.received && result.accepted && result.recovery);
     }
     const unknown = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '1', '--reason', 'x'], directory);
@@ -1734,7 +1736,7 @@ test('the CLI returns the coverage refusal before option errors and names malfor
     assert.equal(owner.reason, 'unknown-option');
     assert(unknown.usage.includes('a bounded round is reviewed in the presiding session'));
     const duplicate = await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--coverage', 'bounded', '--round', '1'], directory);
-    assert.equal(duplicate.reason, 'review-coverage-not-isolated'); assert.equal(duplicate.implementation, 'paseo-review');
+    assert(duplicate.problems.some(p => p.code === 'review-coverage-not-isolated')); assert.equal(duplicate.reason, 'duplicate-option'); assert.equal(duplicate.implementation, 'paseo-review');
     const duplicateOther = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '1', '--round', '2'], directory);
     assert.equal(duplicateOther.reason, 'duplicate-option'); assert.equal(duplicateOther.option, '--round'); assert.equal(duplicateOther.implementation, 'paseo-review');
   } finally { await rm(directory, { recursive: true, force: true }); }
@@ -1752,7 +1754,7 @@ async function nonChangeCase(extra = {}) {
     implementation: 'paseo', repository: '/stub/change-worktree', platform: 'linux', checkAdmission: admit, profiles,
     env: { PASEO_AGENT_ID: 'caller' }, branch: 'change/other', change: 'other', checkpoint: 'wrong',
     entry: 'osgk-improvement-capture', target: 'my-improvement',
-    approval: { source: 'owner-request', ownerWords: 'open an improvement session', handoff: 'planner side launch' },
+    approval: { ownerWords: 'open an improvement session' },
     launcher: { executable: '/stub' },
     readSource: () => ({ paseoAgentId: 'caller', piSessionId: 's1', sessionFile: '/stub/s1.jsonl' }),
     inspectCheckout: cwd => cwd === primary ? { repositoryRoot: primary, branch: primaryBranch, checkpoint: 'abc123' }
@@ -1782,7 +1784,7 @@ test('a non-change launch from a change worktree lands in the default workspace 
   assert(!run.includes('--cwd') && !run.includes('--label'));
   assert(/--title.*Improvement/.test(run.join(' ')));
   assert.equal(c.result.workspaceId, 'wks_default');
-  assert(c.sent.startsWith('Launch approval: owner-request ("open an improvement session") at planner side launch, for improvement my-improvement (submit --target my-improvement) / osgk-improvement-capture at main@abc123 in workspace wks_default.'));
+  assert(c.sent.startsWith('Launch approval: "open an improvement session", for improvement my-improvement (submit --target my-improvement) / osgk-improvement-capture at main@abc123 in workspace wks_default.'));
   assert(c.sent.includes('Selection: model-role; role planner; tier default.'));
   assert(c.sent.includes('Invoke the osgk-improvement-capture skill (.agents/skills/osgk-improvement-capture/SKILL.md) for target my-improvement.'));
   assert(c.sent.includes('## Source session\n\nPaseo agent caller; Pi session s1, file /stub/s1.jsonl.'));
@@ -1811,7 +1813,6 @@ test('non-change launches refuse without a launch when target, branch or workspa
     [{ defaultBranch: null }, 'default-branch-unknown'],
     [{ primaryBranch: 'feature' }, 'default-checkout-not-on-default-branch'],
     [{ workspace: { isolation: 'worktree' } }, 'default-workspace-identity-mismatch'],
-    [{ workspace: { name: 'other' } }, 'default-workspace-identity-mismatch'],
     [{ defaultCwd: '/stub/elsewhere' }, 'workspace-missing'],
   ]) {
     const c = await nonChangeCase(extra);
@@ -1823,20 +1824,19 @@ test('non-change launches refuse without a launch when target, branch or workspa
 
 test('a non-change launch needs recorded approval and applies always-ask unchanged', async () => {
   const none = await nonChangeCase({ approval: undefined });
-  assert.equal(none.result.reason, 'handoff-authority-or-identity-missing'); assert.equal(none.calls.length, 0);
+  assert.equal(none.result.reason, 'approval-missing'); assert.equal(none.calls.length, 0);
   const profiles = await profilesFrom({ version: 1, 'launch-approval': 'always-ask', roles: { planner: {
     workflows: ['osgk-improvement-capture'], default: { model: 'exact/model', thinking: 'low' } } } });
-  const ask = await nonChangeCase({ profiles });
-  assert.equal(ask.result.status, 'refused'); noLaunch(ask);
-  const asked = await nonChangeCase({ profiles, approval: { source: 'launch-statement-yes', ownerWords: 'yes, open it', handoff: 'planner side launch' } });
+  const ask = await nonChangeCase({ profiles, approval: undefined });
+  assert.equal(ask.result.reason, 'launch-confirmation-required'); noLaunch(ask);
+  const asked = await nonChangeCase({ profiles, approval: { ownerWords: 'yes, open it' } });
   assert.equal(asked.result.status, 'launched', JSON.stringify(asked.result));
-  assert(asked.sent.startsWith('Launch approval: launch-statement-yes ("yes, open it") at planner side launch, for improvement my-improvement'));
+  assert(asked.sent.startsWith('Launch approval: "yes, open it", for improvement my-improvement'));
 });
 
 test('the CLI accepts --target and forwards it for a non-change entry', async () => {
   const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
-  const result = await main(['start', '--entry', 'osgk-improvement-capture', '--target', 'Bad_Name', '--approval-source', 'owner-request',
-    '--owner-words', 'x', '--handoff', 'y'], process.cwd());
+  const result = await main(['start', '--entry', 'osgk-improvement-capture', '--target', 'Bad_Name', '--approval', 'x'], process.cwd());
   assert.equal(result.reason, 'non-change-target-required');
   assert(result.manualHandoff.includes('osgk-improvement-capture'));
 });
@@ -1853,7 +1853,7 @@ async function initiateCase(extra = {}) {
     implementation: 'paseo', repository: primary, platform: 'linux', checkAdmission: admit, profiles,
     env: { PASEO_AGENT_ID: 'caller' }, branch: callerBranch, change: callerBranch.startsWith('change/') ? callerBranch.slice(7) : null, checkpoint: 'abc123',
     entry: 'osgk-change-initiate', target: 'demo',
-    approval: { source: 'owner-request', ownerWords: 'initiate demo; the planning meaning is confirmed', handoff: 'initiate provisioning' },
+    approval: { ownerWords: 'initiate demo; the planning meaning is confirmed' },
     launcher: { executable: '/stub' },
     readSource: () => ({ paseoAgentId: 'caller', piSessionId: 's1', sessionFile: '/stub/s1.jsonl' }),
     inspectCheckout: () => ({ repositoryRoot: primary, branch: 'main', checkpoint: 'abc123' }),
@@ -1893,7 +1893,7 @@ test('a named Initiate launch with no worktree lands in the default workspace wi
   assert.equal(run[run.indexOf('--workspace') + 1], 'wks_default');
   assert(!run.includes('--label'), 'no role labels on the default route');
   assert(!c.calls.some(a => ['stop', 'archive', 'agent'].includes(a[0])), 'no close or label call');
-  assert(c.sent.startsWith('Launch approval: owner-request ("initiate demo; the planning meaning is confirmed") at initiate provisioning, for change demo (submit --target demo) / osgk-change-initiate at main@abc123 in workspace wks_default.'));
+  assert(c.sent.startsWith('Launch approval: "initiate demo; the planning meaning is confirmed", for change demo (submit --target demo) / osgk-change-initiate at main@abc123 in workspace wks_default.'));
   assert(c.sent.includes('Invoke the osgk-change-initiate skill (.agents/skills/osgk-change-initiate/SKILL.md) for target demo.'));
   assert(c.sent.includes('The owner\'s confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.'));
   assert(!c.sent.includes('The owner\'s request and the discovery'));
@@ -1997,8 +1997,7 @@ async function withCommandEnv(fixture, action) {
   }
 }
 
-const initiateArgs = (...extra) => ['start', '--entry', 'osgk-change-initiate', ...extra, '--approval-source', 'owner-request',
-  '--owner-words', 'initiate demo; the planning meaning is confirmed', '--handoff', 'initiate provisioning'];
+const initiateArgs = (...extra) => ['start', '--entry', 'osgk-change-initiate', ...extra, '--approval', 'initiate demo; the planning meaning is confirmed'];
 
 test('from the default branch, a named Initiate launch reaches the fresh change worktree', async () => {
   const f = await commandFixture();
@@ -2058,5 +2057,236 @@ test('without --target, Initiate derives the change from the caller branch as be
     assert.equal(fromChange.status, 'launched', JSON.stringify(fromChange));
     const run = (await f.calls()).find(c => c.args[0] === 'run').args;
     assert.equal(run[run.indexOf('--workspace') + 1], 'wks_demo');
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+// Launch-friction fixes: whole-call validation, --help, --approval, --role, --workspace and derivations, through main() with the stub.
+const words = command => [...command.matchAll(/'([^']*)'|"([^"]*)"|(\S+)/g)].map(m => m[1] ?? m[2] ?? m[3]);
+const sentOf = async f => (await f.calls()).find(c => c.args[0] === 'send')?.prompt;
+const runsOf = async f => (await f.calls()).filter(c => c.args[0] === 'run').map(c => c.args);
+const flagValue = (args, flag) => args[args.indexOf(flag) + 1];
+
+test('--help prints usage with exit 0 in every form, before any other check', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  for (const args of [['--help'], ['-h'], ['start', '--help'], ['start', '--kind', 'plan', '--help'], ['start', '--kind', 'change', '--coverage', 'bounded', '-h'],
+    ['start', '--work', '--bogus', '--help'], ['profile', '--help']]) {
+    const result = await main(args);
+    assert.equal(result.status, 'help', args.join(' ')); assert(result.usage.includes('--approval') && result.usage.includes('--role') && result.usage.includes('--workspace'));
+  }
+  const cli = execFileSync(process.execPath, ['.openspec-kit/bin/session-handoff.mjs', 'start', '--kind', 'plan', '--help'], { encoding: 'utf8' });
+  assert.equal(JSON.parse(cli).status, 'help');
+});
+
+test('a call with several problems is refused whole, before any Paseo command, with a corrected command', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const result = await withCommandEnv(f, () => main(['start', '--work', '--approval-source', 'owner-request', '--owner-words', 'go on', '--handoff', 'h', '--bogus', 'x', '--model', 'm'], f.trees.demo));
+    assert.equal(result.status, 'refused'); assert.equal(result.reason, 'option-retired'); assert.deepEqual(result.attempts, []);
+    const codes = result.problems.map(p => p.code);
+    for (const code of ['option-retired', 'unknown-option', 'work-task-required-without-entry', 'model-choice-required']) assert(codes.includes(code), code);
+    assert.equal(result.problems.filter(p => p.code === 'option-retired').length, 3);
+    assert(result.problems.filter(p => p.code === 'option-retired').every(p => p.fix.includes('--approval')));
+    assert(result.problems.every(p => p.field && p.fix));
+    assert.equal(result.correctedCommand, `node .openspec-kit/bin/session-handoff.mjs start --work --model m --approval 'go on' --thinking "<thinking>" --task-file "<file>"`);
+    assert(result.usage.includes('--approval')); assert.equal((await f.calls()).length, 0);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('a refused call is corrected from its corrected command and launches; the approval and values carry over', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const refused = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--approval-source', 's', '--owner-words', 'go on', '--handoff', 'h'], f.trees.demo));
+    assert.equal(refused.reason, 'option-retired'); assert.equal((await f.calls()).length, 0);
+    assert(refused.correctedCommand.includes("--approval 'go on'"));
+    const retry = words(refused.correctedCommand).slice(2);
+    const launched = await withCommandEnv(f, () => main(retry, f.trees.demo));
+    assert.equal(launched.status, 'launched', JSON.stringify(launched));
+    assert((await sentOf(f)).startsWith('Launch approval: "go on", for change demo'));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('missing approval is approval-missing, or launch-confirmation-required under always-ask; a review needs it only under always-ask', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const none = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate'], f.trees.demo));
+    assert.equal(none.reason, 'approval-missing'); assert(none.correctedCommand.includes('--approval "<owner words>"'));
+    const review = ['start', '--kind', 'plan', '--coverage', 'new', '--round', '1'];
+    assert.notEqual((await withCommandEnv(f, () => main(review, f.trees.demo))).reason, 'launch-confirmation-required');
+    await mkdir(join(f.trees.demo, '.osgk'), { recursive: true });
+    await writeFile(join(f.trees.demo, '.osgk/model-roles.yaml'), 'version: 1\nlaunch-approval: always-ask\nroles:\n  planner:\n    default:\n      model: claude-bridge/claude-opus-5-5\n      thinking: low\n');
+    const ask = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate'], f.trees.demo));
+    assert.equal(ask.reason, 'launch-confirmation-required');
+    const askReview = await withCommandEnv(f, () => main(review, f.trees.demo));
+    assert.equal(askReview.reason, 'launch-confirmation-required'); assert.deepEqual(askReview.attempts, []);
+    assert(askReview.correctedCommand.includes('--approval "<owner words>"'));
+    assert.equal((await f.calls()).length, 0);
+    const yes = await withCommandEnv(f, () => main([...review, '--approval', 'yes'], f.trees.demo));
+    assert.notEqual(yes.reason, 'launch-confirmation-required');
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('the packet header carries the owner words and the note', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const result = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--approval', 'Okay, go.', '--note', 'plan round 3 stable'], f.trees.demo));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    const head = f.git(f.trees.demo, 'rev-parse', 'HEAD');
+    assert((await sentOf(f)).startsWith(`Launch approval: "Okay, go." (plan round 3 stable), for change demo (submit --target demo) / osgk-change-initiate at change/demo@${head} in workspace wks_demo.`));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('review values stay exactly as given in the corrected command and carry no placeholder fix', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const result = await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--round', '2', '--owner-decision', 'record x', '--owner-request', 'review it please', '--bogus', 'z']);
+  assert.equal(result.status, 'refused');
+  for (const [flag, value] of [['--coverage', 'bounded'], ['--round', '2'], ['--owner-decision', "'record x'"], ['--owner-request', "'review it please'"]]) {
+    assert(result.correctedCommand.includes(`${flag} ${value}`), flag);
+  }
+  assert(!result.correctedCommand.includes('--bogus'));
+  const coverage = main(['start', '--kind', 'plan', '--coverage', 'foo', '--round', '2']);
+  const problem = (await coverage).problems.find(p => p.code === 'review-coverage-not-isolated');
+  assert(problem && !problem.fix.includes('<'));
+  assert((await coverage).correctedCommand.includes('--coverage foo'));
+});
+
+test('--baseline expands a short commit ID and refuses an unknown one with the other problems', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-baseline-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
+    const head = git('rev-parse', 'HEAD');
+    const review = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1', '--baseline', head.slice(0, 8), '--choice', 'external'], directory);
+    assert.equal(review.reason, 'external-choice'); assert(review.manualHandoff.includes(`review baseline ${head}.`));
+    const unknown = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1', '--baseline', 'deadbeef', '--bogus', 'x'], directory);
+    assert.deepEqual(unknown.problems.map(p => p.code).sort(), ['baseline-unknown', 'unknown-option']);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('--role resolves the default tier, including through a role reference, and every other form is refused first', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    await mkdir(join(f.trees.demo, '.osgk'), { recursive: true });
+    await writeFile(join(f.trees.demo, '.osgk/model-roles.yaml'), 'version: 1\nroles:\n  alias:\n    default:\n      role: planner\n');
+    const task = join(f.root, 'task.txt'); await writeFile(task, 'Read-only check.');
+    const base = ['start', '--work', '--task-file', task, '--approval', 'start a worker session'];
+    const direct = await withCommandEnv(f, () => main([...base, '--role', 'planner'], f.trees.demo));
+    assert.equal(direct.status, 'launched', JSON.stringify(direct)); assert.equal(direct.selection.source, 'owner-role');
+    const alias = await withCommandEnv(f, () => main([...base, '--role', 'alias'], f.trees.demo));
+    assert.equal(alias.status, 'launched', JSON.stringify(alias));
+    for (const run of await runsOf(f)) { assert.equal(flagValue(run, '--model'), 'claude-bridge/claude-opus-5-5'); assert.equal(flagValue(run, '--thinking'), 'low'); }
+    assert.equal((await runsOf(f)).length, 2);
+    await writeFile(f.log, '');
+    for (const extra of [['--role', 'nobody'], ['--role', 'planner', '--model', 'm', '--thinking', 'low'], []]) {
+      const refused = await withCommandEnv(f, () => main([...base, ...extra], f.trees.demo));
+      assert.equal(refused.reason, 'model-choice-required', extra.join(' ')); assert.deepEqual(refused.attempts, []);
+      assert(refused.problems.some(p => p.fix.includes('--role') && p.fix.includes('--model')));
+    }
+    const lifecycle = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--approval', 'go', '--role', 'planner'], f.trees.demo));
+    assert(lifecycle.problems.some(p => p.code === 'option-outside-work' && p.field === '--role'));
+    assert.equal((await f.calls()).length, 0);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+/** A second project's checkout, registered as a workspace in the fixture's Paseo state. */
+async function addForeignWorkspace(f, records = 1) {
+  const cwd = join(f.root, 'foreign');
+  execFileSync('git', ['init', '-q', '-b', 'main', cwd]);
+  execFileSync('git', ['-C', cwd, '-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-q', '-m', 'f']);
+  const state = JSON.parse(await readFile(join(f.root, 'state.json'), 'utf8'));
+  for (let i = 0; i < records; i++) state.workspaces.push({ workspaceId: `wks_foreign${i}`, cwd, project: 'foreign', name: 'foreign', isolation: 'local' });
+  await writeFile(join(f.root, 'state.json'), JSON.stringify(state));
+  return cwd;
+}
+
+test('--workspace launches a work session into another project through the helper and names the target in the header', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const cwd = await addForeignWorkspace(f);
+    const task = join(f.root, 'task.txt'); await writeFile(task, 'Read-only check.');
+    const args = ['start', '--work', '--task-file', task, '--approval', 'start a session in foreign', '--role', 'planner', '--workspace', cwd];
+    const result = await withCommandEnv(f, () => main(args, f.primary));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    const [run] = await runsOf(f); assert.equal(flagValue(run, '--workspace'), 'wks_foreign0');
+    const head = execFileSync('git', ['-C', cwd, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const sent = await sentOf(f); const header = sent.split('\n\n')[0];
+    assert(header.startsWith(`Work session approval: "start a session in foreign", in workspace wks_foreign0 at ${cwd}, repository ${cwd} on main@${head}.`));
+    assert(!header.includes(f.primary) && sent.includes('## Source session'));
+    assert(sent.includes("## Task (written by the agent from the owner's request)\n\nRead-only check."));
+    assert((await f.calls()).map(c => c.args[0]).indexOf('inspect') < (await f.calls()).map(c => c.args[0]).indexOf('send'));
+    // The caller was on the default branch, not a change branch, and no launch happened in its own workspace.
+    await writeFile(f.log, '');
+    await writeFile(f.stub, STUB.replace(/Cwd: state\.workspaces\.find\(.*?\)\.cwd,/, "Cwd: '/elsewhere',"), { mode: 0o755 });
+    const mismatch = await withCommandEnv(f, () => main(args, f.primary));
+    assert.equal(mismatch.reason, 'observed-pair-mismatch'); assert.equal(await sentOf(f), undefined);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('--workspace refuses an unregistered or ambiguous workspace with its candidates, and outside --work', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const task = join(f.root, 'task.txt'); await writeFile(task, 'Read-only check.');
+    const base = ['start', '--work', '--task-file', task, '--approval', 'go', '--role', 'planner'];
+    const missing = await withCommandEnv(f, () => main([...base, '--workspace', join(f.root, 'nowhere')], f.primary));
+    assert.equal(missing.reason, 'workspace-not-registered'); assert.deepEqual(missing.attempts, []);
+    assert.equal((await runsOf(f)).length, 0);
+    const cwd = await addForeignWorkspace(f, 2);
+    const ambiguous = await withCommandEnv(f, () => main([...base, '--workspace', cwd], f.primary));
+    assert.equal(ambiguous.reason, 'workspace-ambiguous'); assert.deepEqual(ambiguous.candidates.map(c => c.workspaceId), ['wks_foreign0', 'wks_foreign1']);
+    assert.equal((await runsOf(f)).length, 0);
+    const outside = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--approval', 'go', '--workspace', cwd], f.trees.demo));
+    assert(outside.problems.some(p => p.code === 'option-outside-work' && p.field === '--workspace'));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('a default workspace with any title launches, and duplicate records resolve to the change project or refuse listing every record', async () => {
+  const f = await commandFixture({ worktree: false });
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const state = JSON.parse(await readFile(join(f.root, 'state.json'), 'utf8'));
+    state.workspaces[0].name = 'main checkout';
+    await writeFile(join(f.root, 'state.json'), JSON.stringify(state));
+    const titled = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(titled.status, 'launched', JSON.stringify(titled));
+    const project = state.workspaces[0].project;
+    state.workspaces.push({ workspaceId: 'wks_dup', cwd: f.primary, project: 'stranger', name: 'dup', isolation: 'local' });
+    await writeFile(join(f.root, 'state.json'), JSON.stringify(state)); await writeFile(f.log, '');
+    const resolved = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(resolved.status, 'launched', JSON.stringify(resolved)); assert.equal(flagValue((await runsOf(f))[0], '--workspace'), 'wks_default');
+    state.workspaces.push({ workspaceId: 'wks_dup2', cwd: f.primary, project, name: 'dup2', isolation: 'local' });
+    await writeFile(join(f.root, 'state.json'), JSON.stringify(state)); await writeFile(f.log, '');
+    const refused = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(refused.reason, 'duplicate-workspaces'); assert.equal((await runsOf(f)).length, 0);
+    assert.deepEqual(refused.records.map(r => r.workspaceId), ['wks_default', 'wks_dup', 'wks_dup2']);
+    assert(refused.fix.includes('Archive'));
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('an unset origin/HEAD is recorded once with set-head --auto, and a remote without a HEAD refuses with that fix', async () => {
+  const { defaultBranchOf } = await import('../.openspec-kit/lib/session-handoff/paseo.mjs');
+  const f = await commandFixture({ worktree: false });
+  try {
+    f.git(f.primary, 'remote', 'set-head', 'origin', '-d');
+    assert.throws(() => f.git(f.primary, 'symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD'));
+    assert.equal(defaultBranchOf(f.primary), 'main');
+    assert.equal(f.git(f.primary, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD'), 'origin/main');
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    f.git(f.primary, 'remote', 'set-head', 'origin', '-d');
+    const launched = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(launched.status, 'launched', JSON.stringify(launched));
+    f.git(f.primary, 'remote', 'set-head', 'origin', '-d');
+    f.git(join(f.root, 'remote.git'), 'symbolic-ref', 'HEAD', 'refs/heads/ghost');
+    assert.equal(defaultBranchOf(f.primary), null);
+    await writeFile(f.log, '');
+    const refused = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
+    assert.equal(refused.reason, 'default-branch-unknown'); assert(refused.fix.includes('remote set-head origin --auto'));
+    assert.equal((await runsOf(f)).length, 0);
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
