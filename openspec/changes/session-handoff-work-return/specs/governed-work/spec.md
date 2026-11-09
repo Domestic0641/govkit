@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: The Paseo implementation exposes only start, close-source and mark-planner
-The helper's Paseo implementation SHALL expose only start, `close-source`, `mark-planner` and `return`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` and `return` MAY address a session the helper did not start: `close-source` the one executor named by a received packet, and `return` only the one planner labelled for the given work identity. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
+The helper's Paseo implementation SHALL expose only start, `close-source`, `mark-planner` and `return`, composing the other operations for the session that call started. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` (the one executor named by a received packet) and `return` (the one planner labelled for the given work identity) MAY address a session the helper did not start. The read-only `profile` operation SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
@@ -16,7 +16,7 @@ The helper's Paseo implementation SHALL expose only start, `close-source`, `mark
 - **THEN** it reports `manual-unsupported` with the packet and runs no Paseo command
 
 ### Requirement: Helper launches label planners and executors
-The helper SHALL label each lifecycle session it launches with `osgk-change=<change>` and a role: `osgk-role=planner` for Change Initiate, Plan Review and Change Update entries, and `osgk-role=executor` for Change Execute. A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>`, where the role is `--role` or `worker`, and SHALL NOT carry `osgk-change`. Other lifecycle, work and review sessions SHALL get no role label. A `mark-planner` operation SHALL label only the calling agent, and only when it runs non-archived in the current worktree: without `--work-id` as this change's planner, and with `--work-id <id>` as that work identity's planner. A labelled executor of the current change SHALL NOT be marked as a work planner.
+The helper SHALL label lifecycle sessions with `osgk-change=<change>` and `osgk-role=planner` (Initiate, Plan Review, Update) or `osgk-role=executor` (Execute). A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`) and no `osgk-change`. Other sessions SHALL get no role label. `mark-planner` SHALL label only the calling agent in the current worktree, as the change's planner or, with `--work-id`, that identity's.
 
 #### Scenario: Planner identity is not stored
 - **WHEN** a planner is labelled
@@ -58,7 +58,7 @@ An agent SHALL start every session through the helper and SHALL NOT run `paseo r
 - **THEN** the agent does not use `paseo send`
 
 ### Requirement: Work launches take an owner-named pair or role
-Governed workflow launches SHALL use the workflow's configured role without asking about the model. A work launch SHALL take either an owner-named model and reasoning level or a role name through `--role`, which resolves that role's default tier from the merged profile, including roles a project overlay defines. Supplying both, neither, or an unknown role SHALL be refused as `model-choice-required` with both fixes, and `--role` and `--work-id` SHALL be refused on lifecycle and review starts. When the owner's choice is missing or unclear, the agent SHALL ask once.
+Governed workflow launches SHALL use the workflow's configured role without asking about the model. A work launch SHALL take either an owner-named model and reasoning level or `--role`, which resolves that role's default tier from the merged profile, including project-defined roles. Both, neither, or an unknown role SHALL be refused as `model-choice-required`; `--role` and `--work-id` SHALL be refused on lifecycle and review starts. When the owner's choice is unclear, the agent SHALL ask once.
 
 #### Scenario: Work launch from a named role
 - **WHEN** the owner asks for a work session "as the worker"
