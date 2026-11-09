@@ -20,8 +20,8 @@
 
 ## 3. S2: drafts, templates and mapping
 
-- [ ] 3.1 Launch S2 once per D2 (`sittings/s2-distiller.md`, `claude-bridge/claude-fable-5-1`, high). Record as in 2.1.
-- [ ] 3.2 Wait and check per D2 step 5. Expected:
+- [x] 3.1 Launch S2 once per D2 (`sittings/s2-distiller.md`, `claude-bridge/claude-fable-5-1`, high). Record as in 2.1.
+- [x] 3.2 Wait and check per D2 step 5. Expected:
   - commits `S2 pass 2b`, `pass 3`, `pass 4a`, `pass 4b` and `S2 done`, in that order;
   - `W/drafts/review.md` with the four actions and new catalogue items, and `W/drafts/review.mapping.md` with held items and the item 29 recommendation;
   - under `W/drafts/templates/`, both ledgers' drafted review templates (item 11 fixed, `of:` added) and the disposition template or templates, each a held item in the mapping (design D4);

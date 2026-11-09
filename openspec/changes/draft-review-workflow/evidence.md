@@ -163,3 +163,85 @@ step 5; outputs in `evidence/s1/`.
 - **Observation for Automated Evidence 6:** `progress.md` records S1's
   passes and a log row per file, matching the commit messages, but no
   commit hashes. The hashes are above. Task 7.2 assesses this.
+
+## 3.1 S2 launch
+
+- **B:** `e034962e` (worktree clean; start state is the S1 check in 2.2).
+- **Command** (2026-11-09T01:59:12Z): as in 2.1, with
+  `--task-file openspec/changes/draft-review-workflow/sittings/s2-distiller.md`
+  and `--model claude-bridge/claude-fable-5-1 --thinking high`. The other
+  arguments are unchanged.
+- **Helper result:** exit 0, `status: launched`, `reason: packet-delivered`,
+  one attempt (`started`), title `Work #2 [8d70ff2e]`, workspace
+  `wks_c6d5a99f8afa9c27`, selection `owner-named`, tier `default`.
+- **Session id:** `5f074735-8e7c-4765-9a9e-1f32ab382ad5`.
+- **Requested pair:** `pi`, `claude-bridge/claude-fable-5-1`, `high` (D1).
+- **Observed:** Provider `pi`, Model `claude-bridge/claude-fable-5-1`,
+  Thinking `high`, Cwd this worktree. Equals the request and D1.
+- **Interruption, not a relaunch.** At 02:01Z `paseo wait` returned
+  `status: error`: "Claude rate limit (five_hour) — resets 3:30:00 AM"
+  (model `claude-bridge/claude-fable-5-1`), with no S2 commit yet. The
+  orchestrator's own session hit the same account limit. At 03:34Z
+  `paseo inspect` showed the same session `running` on the same model and
+  thinking, after the limit reset. The orchestrator did not run `start`
+  again and sent the session nothing. The owner's "Continue" resumed this
+  orchestrator. S2 then finished in the same session; its completion is
+  checked in 3.2.
+
+## 3.2 S2 check
+
+S2 went idle in the same session after the rate-limit pause in 3.1.
+Checked per D2 step 5; outputs in `evidence/s2/`.
+
+- **Commits after B `e034962e`**, in the task's order:
+  - `9bb33e6e` draft-review-workflow: S2 pass 2b
+  - `a55d6282` draft-review-workflow: S2 pass 3
+  - `9935d08e` draft-review-workflow: S2 pass 4a
+  - `05328d69` draft-review-workflow: S2 pass 4b
+  - `3210ae0c` draft-review-workflow: S2 done, passes 2b-4b
+- **Drafts:** `W/drafts/review.md` has the four actions
+  (`review.planning`, `review.delivery`, `review.worker`,
+  `review.dispose`), the new command `execution-stop`, and `change-ledger`
+  and `idea-ledger` drafted whole (design D4's exception).
+  `W/drafts/review.mapping.md` has the element tables, the held items for
+  A4b, the rows held for other workflows, item 7's remaining pairs, the
+  departures and the open questions. Item 29's recommendation is in it
+  (`plan-faithful`; Q3).
+- **Drafted templates** under `W/drafts/templates/`:
+  `change-ledger/review.md` and `idea-ledger/review.md` each have the
+  `of:` line (lines 21 and 20), and the old item 11 sentence "filled by
+  review.dispose" occurs 0 times in either. The disposition template is
+  `change-ledger/review-disposition.md` and
+  `idea-ledger/review-disposition.md`, entry name `review disposition`
+  (the collision with `idea-ledger` › disposition is named; for-owner Q1).
+  Its `of:` property names the review entries, the lines and any blocker.
+  There are replacement examples under `templates/examples/`. Each
+  template is in the mapping's "Drafted templates" table with its held
+  item.
+- **Documentation-family scenarios:** the mapping's table under
+  `review.delivery` gives one row per regression scenario (1 and 2 fail,
+  3 and 4 pass), each met by a sentence of step `documents-match-plan`.
+- **Checkers:**
+
+  | Check | Normal | Strict |
+  | --- | --- | --- |
+  | review | 0 problems, 0 warnings | 0 problems, 0 warnings |
+  | planning | 7 problems, 3 warnings | 7 problems, 3 warnings |
+  | frame | 3 problems, 36 warnings | 4 problems, 36 warnings |
+  | change | 0 problems, 25 warnings | 23 problems, 25 warnings |
+
+  Review is at 0 in both modes. The other ledgers' problem counts equal
+  D6. Change's 25 warnings are the same as after S1 (2.2).
+- **K checks:** `openspec-kit2/` diff exit 0; `check-framework.mjs` exit 0,
+  41 `ok`; `check-server.mjs` 0 problems, `/api/drafts` 4 actions and
+  0 problems. No loopback server left running.
+- **Paths** (`git diff --name-only e034962e 3210ae0c`): `W/STATUS.md` (the
+  review row and next step only), `W/conversion/review/` (catalogue
+  additions, distillation, for-owner, ledger, progress),
+  `W/drafts/review.md`, `W/drafts/review.mapping.md` and 10 files under
+  `W/drafts/templates/`. All are within S2's permission; no brief erratum.
+- **Worktree:** clean apart from the orchestrator's record files.
+- **Owner questions raised:** Q1 (the disposition entry's name), Q2 (where
+  the effectively-new question is asked) and Q3 (item 29), for D5's stop
+  after S3.
+- **Result: S2 passed.** The session is left idle.
