@@ -1,0 +1,32 @@
+[User] Please open an improvement session for the target launch-smoke, to note that the session helper works. Do not edit any files in this repository.
+[Thought] I'm setting this up as a governed session aimed at the launch-smoke target, using the osgk-improvement-capture entry, and I'll open it through the helper to establish the frame.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && ./osgk governance.confirm-frame establish --mode GOVERNED --target launch-smoke --entry osgk-improvement-capture --proven...
+Now I'll check how the session helper launches a session.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && grep -n -A40 "owner-approved-session-launch\|## Owner-approved session launch" .openspec-kit/standards/harness-workspaces...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && sed -n 408,520p .openspec-kit/standards/harness-workspaces.md; grep -n "launch-approval" -A15 .openspec-kit/standards/har...
+Let me check the launch-approval policy and profile.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && node .openspec-kit/bin/session-handoff.mjs profile --entry osgk-improvement-capture 2>&1 | head -40
+The policy is `ask-on-escalation` on the default tier, and the owner asked for this launch directly, so I'll start the session.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && node .openspec-kit/bin/session-handoff.mjs start --entry osgk-improvement-capture --target launch-smoke --approval "Pleas...
+I opened the improvement session for `launch-smoke` with the session helper, and it started on the first try. That shows the helper works.
+
+- **Session:** `Improvement #1 [2f33fff2]`, ID `998b880e-1a37-4804-ac1f-0df16b2a8fb6`
+- **Workspace:** `wks_c3e2c66ed8e08174`, the project's default workspace
+- **Model:** `pi` with `claude-bridge/claude-opus-5-5` at low reasoning, from the planner role's default tier
+- **Result:** `launched` / `packet-delivered`. Its brief contains your request word for word, including "do not edit any files".
+
+I didn't edit any files here. The new session runs Improvement Capture on its own, which needs your exact approval before it saves anything.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** improvement / launch-smoke
+- **Authorized entry:** osgk-improvement-capture
+- **Authority evidence:** Owner request to open an improvement session for launch-smoke; launch policy `ask-on-escalation` on the default tier
+- **Current workflow / gate:** Session launch through the helper — complete
+- **Branch:** change/reduce-session-launch-friction
+- **Checkpoint / commit:** Unchanged; no files edited in this repository
+- **Next recommended action:** Continue in session `998b880e-1a37-4804-ac1f-0df16b2a8fb6`
+
+**Control returned because:** Complete — the improvement session started and received its brief.
+[Thought] The launch is done, so now it's time to write the report. I'm skipping the rewrite skill since this is only a brief report.

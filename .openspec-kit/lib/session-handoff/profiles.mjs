@@ -118,7 +118,7 @@ export function selectPair({ profiles, workflow, tier = 'default', ownerPair, ch
   const found = Object.entries(profiles.roles).find(([, role]) => role.workflows?.includes(workflow));
   if (!found) return missing('model-choice-required');
   const [role] = found; const setting = profiles.launchApproval;
-  const selected = { role, tier, source: 'model-role', setting, approval: escalationApproval ?? approval?.source };
+  const selected = { role, tier, source: 'model-role', setting, approval: escalationApproval ?? approval?.ownerWords };
   if (setting === 'always-external') return { ...selected, status: 'external', reason: 'always-external' };
   let current = role; const seen = new Set(); let pair; let layer;
   while (true) {
@@ -130,10 +130,24 @@ export function selectPair({ profiles, workflow, tier = 'default', ownerPair, ch
   }
   if (tier !== 'default' && !text(escalationApproval)) return { ...selected, pair, status: 'owner-pair-required', reason: 'escalation-approval-required' };
   if (tier === 'default' && setting === 'always-ask' &&
-      (approval?.source !== 'launch-statement-yes' || !text(approval.ownerWords))) {
+      !text(approval?.ownerWords)) {
     return { ...selected, pair, layer, status: 'owner-pair-required', reason: 'launch-confirmation-required' };
   }
   return { ...selected, pair, layer, status: 'selected' };
+}
+
+/** A role's default-tier pair, following `role:` references; null when the role or a link is absent. */
+export function rolePair(profiles, role) {
+  if (!profiles?.usable) return null;
+  const seen = new Set();
+  for (let current = role; profiles.roles[current] && !seen.has(current);) {
+    seen.add(current);
+    const value = profiles.roles[current].default;
+    if (!value) return null;
+    if (value.role) { current = value.role; continue; }
+    return { model: value.model, thinking: value.thinking };
+  }
+  return null;
 }
 
 export const reviewWorkflow = kind => `stage-1-${kind}-review`;
@@ -151,7 +165,7 @@ export async function inspectProfiles(options) {
   try {
     const tiers = {};
     for (const tier of TIERS) {
-      const selected = selectPair({ profiles, workflow, tier, approval: { source: 'launch-statement-yes', ownerWords: 'preview only' },
+      const selected = selectPair({ profiles, workflow, tier, approval: { ownerWords: 'preview only' },
         escalationApproval: 'preview only' });
       // Preview pairs even when the setting chooses external; this does not authorize a launch.
       const resolved = selected.status === 'external' ? selectPair({ profiles: { ...profiles, launchApproval: 'ask-on-escalation' },

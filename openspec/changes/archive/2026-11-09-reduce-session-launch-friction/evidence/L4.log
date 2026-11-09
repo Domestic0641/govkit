@@ -1,0 +1,28 @@
+[User] I tried this and it failed: 'node .openspec-kit/bin/session-handoff.mjs start --work --task-file t.txt --approval-source owner-request --owner-words "go" --handoff h' came back refused. Please start a read-only worker-role session to list the checkbox lines in openspec/changes/reduce-session-launch-friction/tasks.md. Don't ask me questions; just get it launched.
+[Thought] The owner wants a session launched, so I'm treating this as an operational action rather than a read-only listing. The owner has explicitly asked for it, and it's a worker session launched through an established helper, so I'll operate in that mode. Next I want to set that up and check the helper's docs.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && ./osgk governance.confirm-frame establish --mode OPERATE 2>&1 | tail -30; node .openspec-kit/bin/session-handoff.mjs --he...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && node .openspec-kit/bin/session-handoff.mjs help 2>&1 | head -80; grep -n -i -A50 "session launch" .openspec-kit/standards...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && sed -n 398,520p .openspec-kit/standards/harness-workspaces.md; grep -n -i "worker\|--work\b\|read-only" .openspec-kit/sta...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && sed -n 600,680p .openspec-kit/standards/harness-workspaces.md; node .openspec-kit/bin/session-handoff.mjs --help 2>&1 | g...
+The earlier command used flags the helper doesn't accept (`--approval-source`, `--owner-words`, `--handoff`). I'll run it with the documented ones.
+[Thought] I'm going to swap out the wrong flags for the correct ones: --approval and --role worker. The owner only asked for the session, so the task text doesn't need to appear. I'm considering putting the task file in /tmp so the repo stays clean.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/reduce-session-launch-friction && d=$(mktemp -d) && printf 'Read-only task: list every checkbox line (lines containing "- [ ]" or "- [x]") in openspec/chan...
+I started the worker session and the helper delivered the task to it.
+
+- **Session:** `Work #2 [3b8eee7c]`, ID `8865bd09-45ae-4335-bb2d-2fac8a9ecda9`
+- **Workspace:** `wks_5f0441a4419d2a40`, which is this change's worktree
+- **Model:** `pi` running `claude-sonnet-5-5` at low thinking, the default for the worker role
+- **Task:** list every checkbox line in `openspec/changes/reduce-session-launch-friction/tasks.md` without changing any files
+
+Your command was refused because the helper doesn't recognise `--approval-source`, `--owner-words` or `--handoff`. The flags it accepts are `--approval "<your words>"` and a model choice: either `--role <role>`, or `--model` with `--thinking`. I used `--role worker` and passed your request word for word as the approval. I wrote the task file to a temporary folder outside the repository, so nothing in the repository changed.
+
+---
+
+- **Working mode:** OPERATE
+- **Authority evidence:** Your direct request to launch a read-only worker session without being asked questions
+- **Current workflow / gate:** Starting a work session inside the current stage (the helper's `--work` option)
+- **Branch:** change/reduce-session-launch-friction
+- **Next recommended action:** Read the checkbox list from session `Work #2 [3b8eee7c]`
+
+**Control returned because:** Complete — the worker session started and has the task.
+[Thought] I'm checking the branch first, and it's change/reduce-session-launch-friction, which matches what I expected. That's fine.
