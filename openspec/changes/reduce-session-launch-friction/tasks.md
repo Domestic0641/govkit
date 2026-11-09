@@ -8,7 +8,7 @@ Return to planning if a task would change a requirement in
 ## 1. Helper CLI (`.openspec-kit/bin/session-handoff.mjs`)
 
 - [ ] 1.1 D5: return `{ status: 'help', usage }` with exit 0 when `--help` or `-h` appears anywhere, before every other check; rewrite `USAGE` for the D1–D3 forms (`--approval`, `--note`, `--role`, `--workspace`).
-- [ ] 1.2 D1: add `--approval`, `--note`, `--role`, `--workspace` to `FLAGS`; refuse `--approval-source`, `--owner-words`, `--handoff` as `option-retired` naming `--approval`; pass `approval: { ownerWords, note }` to the library.
+- [ ] 1.2 D1: add `--approval`, `--note`, `--role`, `--workspace`, `--task-source` to `FLAGS`; refuse `--approval-source`, `--owner-words`, `--handoff` as `option-retired` naming `--approval`; pass `approval: { ownerWords, note }` to the library.
 - [ ] 1.3 D4: collect every parse and form-level problem as `{ field, code, fix }` (unknown, retired, missing value, duplicate, missing `--approval` (lifecycle, non-change and work; review only under `always-ask`; `launch-confirmation-required` or `approval-missing`), model choice, task file, target, `--role`/`--workspace` outside `--work`, review coverage, round and owner-decision problems with no placeholder fix and their values kept in `correctedCommand`); refuse with the first problem's code as `reason`, plus `problems`, `correctedCommand`, `usage`, `attempts: []`, before any Paseo command.
 
 ## 2. Library (`.openspec-kit/lib/session-handoff/`)

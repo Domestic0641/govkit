@@ -71,7 +71,8 @@ a session the owner asked for always starts unless a documented limit applies.
    prints usage in every form.
 5. **Recovery.** When nothing launched (`attempts: []`), the agent corrects the
    call and retries, up to 3 attempts in total under the same authority. When a
-   start may have happened, the existing marker and adoption check runs first.
+   start may have happened, the agent waits and checks the session list for
+   the attempt's marker before any rerun.
    After 3 attempts the agent reports the cause and the packet. This replaces
    the once-only retry rule.
 6. **Rules.** Plan confirmation covers the launches the plan names. An owner

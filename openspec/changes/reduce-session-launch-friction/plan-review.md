@@ -142,3 +142,19 @@ delta spec. The delta adds MODIFIED requirements for the approval record,
 duplicate placement, session titles, launch corrections and uncertain
 outcomes. Next: Plan Review round 3, `bounded` coverage over these
 corrections.
+
+## Round 3 — bounded, presiding session
+
+- **Placement:** checkpoint `10ea2da1`, clean; practice archive `passed`.
+- **Coverage:** `bounded`, over the R2-1 to R2-9 corrections only, reviewed
+  in the presiding session (the helper does not dispatch bounded rounds).
+- **Stage 1 (context-integrated):** each R2 item was checked against the
+  design, proposal, tasks and delta spec. Three stale references found:
+  - R3-1: the design risk list still described the `ls-remote` fallback.
+  - R3-2: proposal item 5 still said the existing in-call marker check runs
+    first, not the delayed check.
+  - R3-3: task 1.2 left `--task-source` out of `FLAGS`.
+- **Stage 2:** all three accepted as wording consistency fixes inside the
+  corrections, applied in this round. No new findings, and protected meaning
+  is unchanged.
+- **Verdict:** stable. The plan is ready for Change Execute.

@@ -247,8 +247,9 @@ steps 1–4 are replaced by references to the table and the limits.
   boundaries.
 - [`--workspace` launches into a foreign project] → this is intended and is
   bounded by owner request; the cwd identity check still stops a wrong landing.
-- [`ls-remote` needs the network] → it runs only when `origin/HEAD` is unset,
-  with a timeout, and failure gives the exact fix.
+- [`set-head --auto` needs the network and writes a local ref] → it runs only
+  when `origin/HEAD` is unset, writes only `refs/remotes/origin/HEAD`, and
+  failure gives the exact fix.
 - [Temporary work] → the post-cutover runtime will replace these mechanics; the
   owner accepted this.
 
