@@ -409,3 +409,145 @@ handoff.
 - **Outcome:** unchanged from count 1 round 2. Automated Evidence 1 to 8
   supported; Automated Evidence 9 stays Change Complete's.
 - **Result:** stable at `3e0cf09e`. Ready for Human Acceptance 1.
+
+## Change Review count 3, round 1 (owner direction)
+
+### Preflight
+
+- **Entry:** owner questions and direction after count 2 round 2 (stable
+  at `0b8c9b71`), while Human Acceptance 1 was pending. Provenance:
+  `human`. The owner's words, exact (typing slips kept):
+  1. "Can u walk em through how the execute action works . How does it
+     decide to do in context or delegated ? I see each option is a
+     separate step but how does the agent know which step to follow"
+  2. "Yeah, I'm wondering if delegate, if it's always delegating, because
+     isn't it the work is always done by the executor? It's just a
+     question of whether it's fresh context or in context. And then I'm
+     wondering if identifying. The next task includes a decision that it
+     has to record about whether it's going to be in context or fresh
+     context. And then the delegation. it takes that input and it invokes
+     the delegated worker either in whatever context condition is was
+     decided. And I'm wondering if that can be tightened up a little bit.
+     And I'm also wondering whether, because I currently use the
+     executor, I use Sonnet 1.5.5 low for execution in my current kit
+     with the delegated isolated context. I am hoping that I can actually
+     delegate that to like an haiku level model sometimes. So I'm curious
+     if you can comment on that."
+  3. "But I'm also wondering, so is the execute action itself should also
+     be fresh context, but it just maintains one. Context window
+     throughout the action, throughout the tasks until it's blocked. In
+     that it delegates the worker, receives The work, evaluates it, and
+     then assesses the next step, and then delegates again. So, but I
+     think that's also fresh context, correct? And then should the
+     planner decide whether the tasks belong should be delegated in a
+     fresh context or not? Is that more planning level work? And
+     likewise, should the planner decide what model If I could have a
+     several levels of executor, could the planner decide that somehow?"
+  4. "Is model and reasoning one dimension to choose from or are there
+     different factors tagt influence reasoning level choice … like would
+     there be value in having light low , light high, worker low , owner
+     high etc"
+  5. The approval of the four points below: "Agree. Except fable should
+     be an option for extremely complex , ambiguous work requiring
+     extraordinary discernment and judgment and nuance"
+- **Placement:** branch `change/draft-execute-workflow`, merge base
+  `d4fadebb`, tip `0b8c9b71`, worktree clean; this planner session.
+- **Count and coverage:** owner direction after control returned starts a
+  new count: round 1 of count 3. It enters Stage 2 directly; a correction
+  from it is `bounded`.
+
+### Stage 2 (presiding planner)
+
+| Label | Disposition | Class and reach | Evidence |
+|---|---|---|---|
+| OF2 | Accept as owner direction for A4b and C1, recorded, not applied. The planner's answers found: (a) `do-here` and `delegate-tasks` both run on every pass, each on the units `next-tasks` gave it, but neither step says so and the schema links no option to a step; the loop back to `next-tasks` is a sentence; (b) K contradicts itself on the orchestrator's context: the card (`framework.md` `change.execute`, M14) says `Context: same`, `Profile: planner`, while `docs/context-transitions.md` row 11 says "Plan accepted → Execute: fresh executor session"; the draft followed the card; (c) a per-unit context chosen by `next-tasks` cannot be passed today, since a contingent `Context` reads only a field an earlier action committed (schema §6a); (d) K's principle 13 says the invoking action decides the next one's context and model. The owner approved four points (below), with Fable added. Remedy: record them in the mapping's Open questions and the owner sheet; the drafts' steps, K and `model-roles` are unchanged, since applying them needs schema and `model-roles` changes that A4b and C1 own. No plan change: the plan holds additions as named items for A4b. | owner direction; delivery (record only) | `W/drafts/execute.md` steps 3 to 6; `framework.md` `change.execute` Context; `K/docs/context-transitions.md` rows 11 and 12; `K/schema/action-schema.md` §3 (delegate), §6a; `K/docs/principles.md` 13 |
+
+The four points the owner approved, with the owner's amendment:
+
+1. **Execute runs fresh.** One orchestrator context per entry: it
+   delegates, receives, verifies, decides the next units and delegates
+   again, until the tasks are done or the action is blocked; after a stop
+   and a revised plan it starts fresh again. This settles the conflict
+   between K's card (`Context: same`, planner) and K's transitions table
+   (row 11, fresh). Its profile stays strong enough to verify the work.
+2. **One delegate step.** The work is always `execute.worker`'s; one
+   delegate step invokes it for every unit, in the context the plan set
+   (in context, or a fresh worker, several in parallel when independent),
+   replacing the `do-here` and `delegate-tasks` pair; `verify-units`
+   checks every unit the same way, and the stopped-session rule (H-R4)
+   covers every unit. Needs a schema rule (C1): a delegate step may set
+   each unit's `Context` from the plan or from its own deciding step. The
+   same change applies to `idea.research`'s `conduct-here` and
+   `delegate-research`.
+3. **The plan sets each task's context and executor level.** Planning
+   work, under principle 13: `change.write` marks each task or group with
+   its context and level, Plan Review checks the marks, and the owner's
+   execution approval covers them. The orchestrator follows them and
+   changes one only to recover from a failure, recording why, never to a
+   cheaper choice than the plan's. "In context" means the orchestrator's
+   model, so it is kept for tiny tasks.
+4. **Executor levels are a short ladder of named model and reasoning
+   pairs**, mapped per host in `model-roles`; the plan names a level per
+   task, escalation moves one rung once under `recovery.bounded`, and a
+   Haiku trial (rework rate and weighted cost against the standard level)
+   settles the light level before it becomes a default. The example
+   ladder for this host: light (Haiku 5.5, low or medium) for mechanical
+   tasks with a written expected result; standard (Sonnet 5.5 low, the
+   worker today) for ordinary, clearly specified implementation; careful
+   (Sonnet 5.5 high, or Opus 5.5 low) for many connected steps, diagnosis
+   or judgement-heavy documents; strong (Opus 5.5 medium or high) for
+   orchestration, verification and anything close to design. **Owner's
+   amendment:** Fable (Fable 5.1) is a level above strong, for extremely
+   complex, ambiguous work requiring extraordinary discernment, judgement
+   and nuance. Open for C1: whether escalation may reach it or only the
+   plan names it.
+
+- **Roadmap:** none now. A4b applies points 1 to 3 to the drafts at
+  adoption; C1 owns the schema rule (point 2) and the `model-roles` levels
+  (point 4). The light level is also a feature for the current kit, to be
+  captured separately as an improvement after completion (the planner's
+  recommendation; not yet approved).
+- **Correction route:** the round 1 route the owner approved ("That's ok
+  sounds good"), as in count 2: a new Change Execute session (worker role,
+  `claude-bridge/claude-opus-5-5` high) records the direction, launching
+  no sitting, then returns here for a bounded round 2 of this count.
+- **Acceptance:** not ready; Human Acceptance 1 waits for round 2.
+
+### Correction handoff to Change Execute
+
+Delivery baseline `0b8c9b71` (delivery `3e0cf09e`); this entry.
+Record-only and implementation-only: no plan, task file, design or
+proposal change; no edit under `openspec-kit2/`; no change to the drafted
+steps in `W/drafts/execute.md` or to `model-roles`.
+
+- **`W/drafts/execute.mapping.md`, Open questions:** add **Q7 (owner;
+  A4b and C1)**, attributed (owner, 2026-11-09, Change Review count 3
+  round 1, OF2), holding the four points above and the owner's amendment
+  in substance, with the approval quoted verbatim ("Agree. Except fable
+  should be an option for extremely complex , ambiguous work requiring
+  extraordinary discernment and judgment and nuance", typing slips kept,
+  marked `[sic]`). Name its owners: A4b (points 1 to 3 at adoption, and
+  the same pair in `idea.research`), C1 (the schema rule of point 2; the
+  plan's marks in the tasks template, H-T3; the `model-roles` levels of
+  point 4). Point to `findings.md` count 3 for the owner's full words.
+- **D1** (line 133): one sentence at the end: the owner has since
+  directed that the pair become one delegate step (Q7, point 2), for A4b
+  and C1; the draft keeps the pair until the schema rule exists.
+- **`change.execute` Context row** (mapping line 10): add to its note that
+  the card's `same` conflicts with K's transitions table row 11 and the
+  owner directed fresh (Q7, point 1), for A4b.
+- **Owner sheet** (`W/conversion/execute/for-owner.md`, Owner answers):
+  add a "Change Review count 3, round 1 (2026-11-09)" entry in the form
+  of count 2's: the approval words verbatim, then the four points in
+  plain words and what was applied (recorded as Q7; nothing in the
+  drafts' steps changed).
+- **STATUS** (`W/STATUS.md`): one line beside the A1b held-items line
+  (about line 381) naming Q7 and its owners.
+- **Checks after:** as count 2's correction: `check-mapping.mjs` planning
+  7/7, frame 11/11, change 0/0, review 0/0, execute 0/0; K unchanged;
+  `check-framework.mjs` 41 `ok`; `check-server.mjs` 0 problems, 6 draft
+  actions; `openspec validate --strict`; whitespace against the merge
+  base; a fresh pre-integration check (log outside the repository);
+  `evidence.md` section "Change Review count 3 round 1 correction".
+  Commit with the `execute:` prefix and return with `start --entry
+  osgk-change-review`.
