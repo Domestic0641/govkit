@@ -5,8 +5,8 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | Pass | Role | Status | Sitting notes |
 |---|---|---|---|
 | 0 sources and skeleton | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | `sources.txt`: 5 whole files (brief §5's execute row) and 2 `agent-action-runtime` requirement headings named by the drift register (design D3); skeleton 435 rows (execute skill 103, change-execution spec 87, `testing-and-evidence.md` 200, `recovery.md` 29, `coding.md` 14, `agent-action-runtime` 2); 30 heading rows carry `carry:` pointers. Skeleton generated against the worktree tip `03486874`; its kit sources are identical to `d4fadebb` (`git diff --quiet d4fadebb HEAD -- .agents .openspec-kit openspec/specs`, exit 0). Drift since `64424a6f` in the five files: none |
-| 1 inventory | converter | not started | skeleton: 435 rows (140 headings/items, 295 prefilled paragraphs) |
-| 2a classify (plain) | converter | not started | |
+| 1 inventory | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | skeleton: 435 rows (140 headings/items, 295 prefilled paragraphs); 223 split rows, 0 appended; per-file log below |
+| 2a classify (plain) | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-09) | 658 rows, 0 problems, 0 warnings; 77 `review:`; one commit per file (`b60a9adf`, `0037d9fc`, `61c69aa1`, `be68b0e0`, `7ea53a20`, `a784818f`) |
 | 2b classify (rest) | distiller | not started | |
 | 3 distill | distiller | not started | |
 | 4a catalogue drafts | converter | not started | |
@@ -31,3 +31,42 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 ## Handoff notes
 
 (what the next sitting must know that the files above do not say; keep short, newest last)
+
+### S1 → S2 (converter, Claude Opus 5.5, medium, 2026-11-09)
+
+**Ledger.** 658 rows from 5 whole files and 2 `agent-action-runtime` headings at `d4fadebb`: 435 skeleton rows, 223 split rows, 0 appended. Checker: 0 problems, 0 warnings (strict: 82 problems, the `review:` and `*` rows). The other ledgers' problem counts equal D6: planning 7 (strict 7), frame 11 (strict 12), change 0 (strict 23), review 0 (strict 0).
+- Warnings that the execute ledger adds to the other ledgers (cross-ledger checks; problem counts unchanged):
+  - change: 25 → 32, all "execute Rn goes to `action:change.write/step:write-plan`, an action change drafts, and change's distillation does not cite it" (R209b, R210–R214, R268a, carried from change R158b, R159–R163, R191a);
+  - review: 0 → 9, of the same kind (R76c, R95b, R99c, R114, R133c, R142, R143c, R148a, R250c), each review's own work.
+
+**Carried readings.** `testing-and-evidence.md`: 151 rows carry the change ledger's reading (matched by statement); `recovery.md` and `coding.md`: every row carries the frame ledger's (R392 is frame R411 reworded). R435b's "Change Execute escalates" (frame) is read as `step:plan-executable/blocked`, the frame's `review.plan.dispose` now `review.dispose`. Rows the change ledger held for execute are now placed by rule:
+- the experiment run (R339–R343, R349, R361): `rule:evidence.experiments`;
+- the runtime facts and the per-claim report (R344–R348, R353–R360): `rule:evidence.validate-relative-to-claim`;
+- diagnostics and raw data (R351, R352, R362): `rule:records.privacy`;
+- R268b and R269a (was `out-of-scope:execute set`): `rule:evidence.least-elaborate-method` and `rule:verification.observable-completion`.
+
+**`review:` rows: 77.**
+- **Task progress lines (14 + 3 rows; register `2026-10-28-restore-execute-task-progress-reporting`):** R8, R11b, R13, R79, R80a, R80c, R81, R82a, R84a, R87b, R102a, R176, R177a, R178 read `rule:owner.clear-communication`; the start line R9 (`execute.worker` › `is-each-task-done`) and the completion line R10, R14a (`verify-units`) are the alternative. R82a and R102a may instead be `superseded:M4` (the footer).
+- **KM-11, the archived correction and the returned check failure (18 rows):** admission R17, R20a–R24, R188a, R435 (`review:command:admission`); the correction R20b, R25, R26, R188b (proposed step `correct-archived-delivery`); R27, R28 (blocked); R29, R30, R67a, R190 (`route:tasks-done`).
+- **Item 9 and item 31, re-entry (8 rows):** R33b, R64a, R87d, R108, R127, R174c (`are-the-tasks-done`); R64d (proposed step `re-entry`); R151 (`tool:one-commit`, the linked successor).
+- **The executor and the plan, M6 (5 rows):** R69, R92b, R92c, R111b, R139a. The kit lets Execute correct a design sentence, a task's text or a task split under the existing approval and record it; M6 and the card's Purpose say the executor makes no change to the plan. `rule:owner.authority` ("updating the plan so it describes the corrected result") sides with the kit. R92c also touches the tasks entry's two writers.
+- **Item 7's execute pair and H-K3, the blocker entry (5 rows):** R70c, R77b, R134b, R174b, R184a.
+- **Item 8, `task` on evidence (4 rows):** R86a, R88c, R136a, R175b.
+- **Item 14's execute part, the result vocabulary:** R174b and R284 (blocked; the live-check verdicts pass, fail, invalid (setup), not reproduced); R283 names it.
+- **The live behaviour check's method (14 rows):** R271–R293 (`review:rule:evidence.least-elaborate-method`): the rule says only "the claim gets a live behaviour check". R288 (`review:route:blocked`): the standard returns an exhausted batch to the owner, but `change.execute` escalates only to `review.dispose`.
+- **One kind of plan (3 rows):** R86e, R165, R166, the repository-wide verification cleanup; it may be the plan's tasks instead of a rule.
+- **No rule states it (2 rows):** R298 (short build-check loops), R299 (isolating deterministic checks).
+
+**`step:*` rows: 5.** R20b, R25, R26, R188b: proposed `correct-archived-delivery`. R64d: proposed `re-entry`.
+
+**Item 43 (b).** No execute source row holds a template line or the tasks template's Documentation section; the evidence template's fields appear only in R88c's Note.
+
+**Hardest sources.** The execute skill's Procedure steps 2–4 and 6 (R65–R84): Apply's pause classes, the envelope, recovery and progress lines are folded into single paragraphs. The archived-correction section (KM-11). The live behaviour check section of `testing-and-evidence.md`, new since the change ledger and with no rule text.
+
+**Ids used most.** `action:change.execute` 71 (`plan-executable/blocked` the largest), `rule:recovery.bounded` 44, `rule:evidence.experiments` 39, `rule:evidence.least-elaborate-method` 31, `rule:verification.proportionate-tests` 30. Among `review:` rows: `action:change.execute` 21, `rule:owner.clear-communication` 14, `rule:evidence.least-elaborate-method` 13. No new ids; `review:command:` is used only with `admission`.
+
+**Unplaced.** None. Every row has a destination.
+
+**Tooling.**
+- `information:change-ledger.evidence` does not parse as an id (the checker reads `change-ledger.evidence` as the item). The evidence entry is written `information:change-ledger` with the entry named in the Note, as the review ledger does.
+- The checker reads only this workflow's `catalogue-additions.md`, so `command:integration-check` is redeclared there with a pointer to the frame, change and review declarations. The distiller owns that file from S2.
