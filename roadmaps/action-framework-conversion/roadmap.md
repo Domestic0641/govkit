@@ -330,7 +330,7 @@ where the two meet.
 
 ### A1a. Draft the review workflow
 
-- **Status:** Proposed.
+- **Status:** Done; [draft-review-workflow](../../openspec/changes/archive/2026-11-09-draft-review-workflow/).
 - **Outcome:** Drafts of `review.planning`, `review.delivery`,
   `review.worker` and `review.dispose`, to the standard of the planning and
   change drafts: steps, routes, records, cited rules, catalogue items and a

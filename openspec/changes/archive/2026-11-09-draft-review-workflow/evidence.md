@@ -852,3 +852,59 @@ pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (
 - **Limitation:** the owner's statement is general; it does not name the
   three points separately. Completion still needs the owner's own
   approval.
+
+## Change Complete
+
+Run by an osgk-change-complete session on 2026-11-09. The owner launched it with "Okay, complete." A is the accepted checkpoint `0d62e536`. T is `origin/main` at `023860f0`. The base is `9fd9aedd`.
+
+### Completion guards
+
+- **Diagnostics:** OpenSpec preflight `ready`, 1.14.1; `openspec status` planning complete; `openspec instructions apply`, 14 of 14 tasks; `openspec validate draft-review-workflow --strict` valid (`skip_specs`, zero deltas).
+- **Review and acceptance:** Change Review is stable at `911b5649` (`findings.md`). CR5 (the pre-integration record mismatch) is **waived** by the owner, not passed. Human Acceptance 1 passed. Every Automated Evidence label (1 to 7) has passed.
+- **Specs:** `skip_specs: true`, with no `specs/` folder. The accepted specs are unchanged.
+- **Links:** the change folder's Markdown files have no inline, reference or image links to rewrite. No file outside the change folder links to the active change path or depends on it. The workspace mentions the change only by name.
+- **Overlap:** T changes 30 paths since the base, and none of them is among this change's 118 paths. T's `roadmaps/action-framework-conversion/roadmap.md` is identical to the change branch's.
+- **Used packets:** none. The proposal's packet scan names none.
+
+### Origin item status
+
+- Item A1a in `roadmaps/action-framework-conversion/roadmap.md`, read at T.
+- The edit unit is the one-line `- **Status:** Proposed.` item. It becomes `- **Status:** Done; [draft-review-workflow](../../openspec/changes/archive/2026-11-09-draft-review-workflow/).`
+- Entry state: the file was clean at HEAD, with bytes equal to T's (sha256 `879dc9cc2be6854a4ff275327e4e3363c4d306b0027f418781c53f8e9a25803a`).
+
+### Practice archive and pre-integration check
+
+`openspec-archive-rehearsal.mjs --change draft-review-workflow --target-ref 023860f0… --run-integration-check --roadmap-file roadmaps/action-framework-conversion/roadmap.md --json`:
+
+```text
+status: passed
+whitespace: synchronized-specs 0, prospective-integration 0; findings none
+specCombination: passed, no comparisons (no touched specs)
+pre-integration check: pass
+tree: 1078aeeb63946d47280a2abd1f76adcfef71d22c
+target commit: 023860f039432716e757f3320f3bcb693fa1acd3
+declaration (from T; same as the branch's): 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 193144ms
+```
+
+This check runs on the merged tree. It does not depend on the waived CR5 record.
+
+### Archive
+
+- `openspec-native.mjs archive draft-review-workflow --json --yes`: archived as `2026-11-09-draft-review-workflow`, `specsUpdated: false`, with no warnings. The active folder is gone. The change is now only at `openspec/changes/archive/2026-11-09-draft-review-workflow/`.
+- `openspec-archive-rehearsal.mjs --compare-synced` against the saved practice result: `passed`, no paths. The working tree has no changes under `openspec/specs/`.
+- `openspec validate --specs --strict`: 27 passed, 0 failed.
+- Links: none to rewrite (see Completion guards).
+
+### Strategy reconciliation
+
+No strategic follow-up. The Done Status entry is the only roadmap write. Delivery matches A1a's outcome:
+- items 7, 11, 14 (the review part), 29, 30 and 43 (a) have landed;
+- the documentation-family criterion has landed.
+
+The owner widened item 29 to a task standard for delegation. That standard reaches A4b as held items H-K6 to H-K8, which fits A4b's "adoption only" boundary. No priority, sequence, dependency, boundary or objective changes. A1b, A1c, A6 and A4b remain Proposed. C2's dependency on the `of:` shape is now met, which is the runtime roadmap's concern.
+
+**Limitation:** the workspace's `W/STATUS.md` still names Change Review and the owner's read as next. Completion does not edit delivered workspace files. The next workspace update can correct it.
+- Paseo workspace `wks_c6d5a99f8afa9c27`, its worktree and its branch are retained (human-managed).
