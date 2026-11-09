@@ -215,3 +215,39 @@ The owner's words, exact (typing slip kept):
   isolated reviewers and sessions a route starts. Item 4 now names
   isolated reviewers, and your words are item 5. D11 says the same.
   `work.delegation` gains nothing, and `delegate-tasks` is unchanged.
+
+### Change Review count 3, round 1 (2026-11-09)
+
+Recorded from the change's `findings.md` (Change Review count 3, round 1),
+which holds your questions in full. Your approval, exact (typing slips
+kept):
+
+> Agree. Except fable should be an option for extremely complex ,
+> ambiguous work requiring extraordinary discernment and judgment and
+> nuance
+
+- **OF2 (your direction), four points with your amendment:**
+  1. Execute runs in a fresh session. One orchestrator context hands out
+     the work, checks it and decides the next units until the tasks are
+     done or it is blocked. After a stop and a revised plan it starts
+     fresh again.
+  2. One delegate step replaces `do-here` and `delegate-tasks`. The work
+     is always the worker's, run in context or in a fresh worker as the
+     plan says, and every unit is checked the same way. The same change
+     applies to `idea.research`. This needs a schema rule.
+  3. The plan sets each task's context and executor level. Plan Review
+     checks them, and your execution approval covers them. The
+     orchestrator changes one only to recover from a failure, and never to
+     a cheaper choice.
+  4. Executor levels are a short ladder of model and reasoning pairs,
+     mapped per host in `model-roles`: light (Haiku 5.5, after a trial),
+     standard (Sonnet 5.5 low), careful (Sonnet 5.5 high or Opus 5.5 low)
+     and strong (Opus 5.5 medium or high). With your amendment, Fable 5.1
+     is a level above strong, for extremely complex, ambiguous work that
+     needs extraordinary discernment, judgement and nuance. C1 decides
+     whether escalation may reach Fable or only the plan names it.
+- **Applied:** recorded as Q7 in `drafts/execute.mapping.md`, owned by
+  A4b (points 1 to 3) and C1 (the schema rule, the plan's marks in the
+  tasks template and the `model-roles` levels). D1 and the
+  `change.execute` Context row point to it. No drafted step, nothing in K
+  and nothing in `model-roles` changed.

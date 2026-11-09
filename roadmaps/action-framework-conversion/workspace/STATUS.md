@@ -380,6 +380,10 @@ Counts:
   closed AF-5 and AF-6 with the owner's answers.
 - Held items: H-R1 to H-R4, H-I1 to H-I4, H-F1, H-T1 to H-T6, and H-K9 to
   H-K13.
+- Q7 (owner, Change Review count 3 round 1, OF2): Execute runs fresh, one
+  delegate step, the plan sets each task's context and executor level, and a
+  ladder of executor levels with Fable above strong; recorded only, for A4b
+  and C1.
 - Departures: D1 to D12.
 
 HANDOFF items 7 (execute pair), 8, 9 (execute part), 14 (execute part), 31

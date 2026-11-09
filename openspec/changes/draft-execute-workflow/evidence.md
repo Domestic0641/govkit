@@ -778,3 +778,59 @@ pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (
 
 Result: **pass**, exit 0, 178 s. `.osgk/integration-check.yaml` is
 unchanged.
+
+## Change Review count 3 round 1 correction
+
+Change Execute (worker role, `claude-bridge/claude-opus-5-5` high), a new
+session started from `0640da37` under the owner's direction OF2, approved
+as "Agree. Except fable should be an option for extremely complex ,
+ambiguous work requiring extraordinary discernment and judgment and
+nuance", and the round 1 correction route ("That's ok sounds good"). Both
+are recorded in `findings.md` (Change Review count 3, round 1). The work
+was record-only. It launched no sitting and edited nothing under
+`openspec-kit2/`. It changed no drafted step in `W/drafts/execute.md`, no
+`model-roles` file, and no plan, task file, design or proposal. W is
+`roadmaps/action-framework-conversion/workspace/`.
+
+| Item | What changed | Files |
+| --- | --- | --- |
+| OF2, Q7 | New open question **Q7 (owner; A4b and C1)**, attributed (owner, 2026-11-09, Change Review count 3 round 1, OF2). It quotes the approval verbatim with the typing slips marked `[sic]`, holds the four points and the Fable amendment in substance, names the owners (A4b: points 1 to 3 and the same pair in `idea.research`; C1: the schema rule of point 2, the plan's marks in the tasks template H-T3, the `model-roles` levels of point 4) and points to `findings.md` count 3 for the owner's full words. | `W/drafts/execute.mapping.md` |
+| OF2, D1 | One closing sentence: the owner has since directed that the pair become one delegate step (Q7, point 2), for A4b and C1; the draft keeps the pair until the schema rule exists. | `W/drafts/execute.mapping.md` |
+| OF2, Context row | The `change.execute` Context row's note says that the card's `same` conflicts with K's transitions table row 11 and that the owner directed fresh (Q7, point 1), for A4b. | `W/drafts/execute.mapping.md` |
+| OF2, owner sheet | A "Change Review count 3, round 1 (2026-11-09)" entry under Owner answers, in count 2's form: the approval words verbatim, the four points in plain words and what was applied. | `W/conversion/execute/for-owner.md` |
+| OF2, STATUS | One line after the held-items line of the A1b execute section, naming Q7 and its owners. | `W/STATUS.md` |
+
+Checks, run on the staged correction:
+
+- `W/bin/check-mapping.mjs`, normal and strict: planning 7 and 7, frame 11
+  and 11, change 0 and 0, review 0 and 0, execute 0 and 0 problems (design
+  D6; planning and frame exit 1 on their existing problems, unchanged).
+- `git diff --quiet d4fadebb -- openspec-kit2/`: exit 0 (K unchanged).
+- `check-framework.mjs`: exit 0, 41 lines, all `ok`.
+- `check-server.mjs`: exit 0, 0 problems; `/api/drafts` 6 actions,
+  `/api/data` 13 actions, `PUT /api/data` 405. No server was left running.
+- `openspec validate draft-execute-workflow --strict`: valid (`skip_specs`).
+- Whitespace: `git diff --cached --check d4fadebb` (the merge base): exit 0.
+- Pre-integration check: below.
+
+### Pre-integration check (Change Review count 3 round 1 correction)
+
+I ran `./osgk integration-check run` on the staged correction (tree
+`05f88586`, before this record was added). The log is at
+`/tmp/draft-execute-workflow-of2-pre-integration.log`, outside the
+repository (design D2). The correction checkpoint's tree differs from the
+checked tree only by this record.
+
+```text
+pre-integration check: pass
+tree: 05f885863e0f04d70eb0933f292910d18c3df8bc
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 185763ms
+summary: tests 556, pass 554, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=d4fadebbca6da3d05656a9878f7d5a52863c5ee5 (openspec/changes/draft-execute-workflow/model-roles.yaml changes kit behaviour)
+```
+
+Result: **pass**, exit 0, 186 s. `.osgk/integration-check.yaml` is
+unchanged.
