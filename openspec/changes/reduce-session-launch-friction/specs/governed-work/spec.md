@@ -1,7 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Launch approval comes from a named owner source
-Launch approval SHALL come from one owner act listed in the single approval table of `harness-workspaces.md`: confirmed planning meaning in Change Initiate, which covers provisioning and the continuation; a confirmed plan or execution authority, which covers every launch the plan names; approval of the transition into a lifecycle workflow; an owner request to start a session, which covers that launch including its command and task text; a yes to a stated launch or an escalation approval; or, for isolated review, the owner's route choice or a `launch-approval` setting that permits launch without a question. The helper SHALL record the owner's words through one `--approval` field. A no, silence or no answer SHALL produce the manual handoff.
+Launch approval SHALL come from one owner act listed in the single approval table of `harness-workspaces.md`, and each act SHALL cover only the launches the table gives it. The helper SHALL record the owner's words through one `--approval` field. A no, silence or no answer SHALL produce the manual handoff.
+
+#### Scenario: Approval table
+- **WHEN** an agent decides whether a launch is approved
+- **THEN** the table's acts are: confirmed planning meaning in Change Initiate (provisioning and the continuation); a confirmed plan or execution authority (every launch the plan names); approval of the transition into a lifecycle workflow (that launch); an owner request to start a session (that launch, including its command and task text); a yes to a stated launch or an escalation approval (that launch); and, for isolated review, the owner's route choice or a `launch-approval` setting that permits launch without a question
 
 #### Scenario: Owner asks for a new session
 - **WHEN** the owner asks the agent to start or open a new session for identified work on a supported Linux local host
@@ -61,7 +65,7 @@ A Roadmap Develop or Improvement Capture launch SHALL be approved only by an exp
 - **THEN** that request is the approval, recorded with the owner's words, and no lifecycle approval substitutes for it
 
 ### Requirement: Non-change governed entries launch into the default workspace
-With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `osgk-roadmap-develop` session for one kebab-case target into the project's default workspace: the one `local` Paseo workspace whose cwd is the primary checkout, which must be on the default branch. The workspace's title SHALL NOT be checked. The default branch SHALL come from `origin/HEAD`, or from the remote's advertised HEAD when `origin/HEAD` is unset. Otherwise the helper SHALL refuse before any launch. A caller in a change worktree SHALL still get the default workspace.
+With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `osgk-roadmap-develop` session for one kebab-case target into the project's default workspace: the one `local` Paseo workspace whose cwd is the primary checkout, which must be on the default branch. It SHALL NOT check that workspace's title. Otherwise it SHALL refuse before any launch. A caller in a change worktree SHALL still get the default workspace.
 
 #### Scenario: Agent in a change worktree launches an improvement session
 - **WHEN** an agent-scoped caller in a change worktree runs `start --entry osgk-improvement-capture --target <name>` with recorded approval
@@ -88,7 +92,11 @@ With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `o
 - **THEN** no session starts and the helper refuses with `manualHandoff` and the exact fix
 
 ### Requirement: Paseo launches are Linux-local only and fall back to the manual handoff
-The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. Every condition under which the helper cannot start a session SHALL be listed in one *Helper limits* section of `harness-workspaces.md`: Linux and the local Paseo host only; existing registered workspaces only, with no creation at launch; host memory admission; a model or provider that is not installed; the isolated-review coverage and round rules; owner approval for higher tiers; and Paseo unavailable. On any listed limit, or a start that stays refused or ambiguous after the allowed recovery, or a failed send, the helper SHALL report the exact result and return the same manual handoff.
+The Paseo implementation SHALL be supported only on Linux against the local Paseo host and SHALL refuse a remote host. Every condition under which the helper cannot start a session SHALL be listed in one *Helper limits* section of `harness-workspaces.md`. On any listed limit, a start still refused or ambiguous after the allowed recovery, or a failed send, the helper SHALL report the exact result and return the same manual handoff.
+
+#### Scenario: Helper limits section
+- **WHEN** an agent or owner reads *Helper limits*
+- **THEN** it lists: Linux and the local Paseo host only; existing registered workspaces only, with no creation at launch; host memory admission; a model or provider that is not installed; the isolated-review coverage and round rules; owner approval for higher tiers; and Paseo unavailable
 
 #### Scenario: Unsupported environment falls back
 - **WHEN** the platform is not Linux, the Paseo host is remote, or the Paseo CLI is missing or incompatible
