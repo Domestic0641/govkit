@@ -71,3 +71,13 @@ Implementation corrections CR-1 (wording), CR-7 and CR-8 go to a fresh
 Change Execute under the plan's execution authority; its delivery returns
 here as a `bounded` round 2. CR-1's owner facts are needed first, so the
 route waits for the owner.
+
+### Owner decision (2026-11-09)
+
+- Owner reply: "Appprve". Read as approval of the route (fresh Change
+  Execute for CR-1 wording, CR-7 and CR-8, including one live rerun of the L8
+  request on this Linux host with no Windows host connected) and of the
+  recommendation to accept C4 as unit-proven.
+- Not answered: whether the L8 `windows_run dir` call ran, and whether L5/L8
+  were approved. These remain open owner facts and are disclosed, not
+  assumed.
