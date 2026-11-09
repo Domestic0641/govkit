@@ -169,3 +169,34 @@ Inspected the corrected surfaces against the checker and server code at
   check.
 - **Validation:** `openspec validate draft-review-workflow --strict`
   passes.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return from round 2 (checkpoint
+  `d3692844`; predecessors `263a2960` and `27ed7f14`, preserved).
+- **Placement:** branch `change/draft-review-workflow`, base `9fd9aedd`,
+  tip `d3692844`, worktree clean.
+- **Practice archive:** `passed`; no paths; no whitespace findings.
+- **Count:** round 3; the count's one exposed-defect batch was round 2.
+- **Coverage and rigor:** `bounded`; Focused. Context-integrated Stage 1.
+
+### Stage 1 (context-integrated)
+
+Checked PR2-1's correction against `W/bin/check-mapping.mjs` (row checks
+at lines 108 and 113 resolve entries through `entryOf`, drafts first) and
+the `/api/drafts` merge (first item of an id wins, template check only on
+entries that carry a Template). A whole-drafted item is a superset of the
+`framework.md` item, so other workflows' checks, which also load
+`drafts/review.md`, keep D6's counts; any difference is already a D5 stop.
+The design, S2 and S3 agree on the exception and its audit. No findings.
+
+### Stage 2 (presiding planner)
+
+- **Result:** stable. No open findings, no Feedback Items, no roadmap
+  consequence, no owner decision outstanding before execution.
+- **Reviewed commit:** `d3692844`. The five task files in `C/sittings/` at
+  that commit are the texts the owner's execution yes approves.
+- **Execution approval:** pending the owner, recorded on receipt with the
+  owner's words as `plan-confirmation`.
