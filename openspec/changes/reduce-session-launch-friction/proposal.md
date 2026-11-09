@@ -62,7 +62,8 @@ a session the owner asked for always starts unless a documented limit applies.
 4. **Simpler CLI.** **BREAKING** for callers: one `--approval "<owner words>"`
    replaces `--approval-source`, `--owner-words` and `--handoff`, with an
    optional `--note`. The helper expands short commit IDs, reads the default
-   branch from the remote when `origin/HEAD` is unset, matches the default
+   branch from the remote when `origin/HEAD` is unset (by recording it with
+   `git remote set-head origin --auto`), matches the default
    workspace by the primary checkout's path instead of its title, and resolves
    duplicate workspaces to the change's project (or refuses with the exact
    fix). It validates the whole call before any Paseo effect. Every refusal
@@ -89,8 +90,12 @@ a session the owner asked for always starts unless a documented limit applies.
   the 3-attempt rule covers it.
 - A `reconcile` command, Pi-native sessions, a new launcher: oversized; the
   post-cutover roadmap owns them.
-- Escalation-tier policy, and every authority boundary (protected meaning,
-  acceptance, completion, publication): unchanged.
+- Escalation-tier policy, and the authority boundaries for protected
+  meaning, acceptance, completion and publication: unchanged. Launch-approval
+  coverage does widen, as the owner directed in item 6: a confirmed plan
+  covers the launches it names (including non-change launches it names), and
+  an owner request covers task text the agent writes from it, labelled as
+  agent-written in the packet.
 - Delivery to hosted projects: through a separate kit release and upgrade.
 
 ## Capabilities

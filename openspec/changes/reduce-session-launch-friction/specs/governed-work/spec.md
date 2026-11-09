@@ -20,15 +20,15 @@ Launch approval SHALL come from one owner act listed in the single approval tabl
 - **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace, asking only the `always-ask` confirmation when it applies, and terminates
 
 ### Requirement: Work transitions launch with owner-approved task text
-The owner MAY have the agent start a work session, for the same change or for other ad-hoc work. The helper SHALL launch it through the same admission, start, identity-inspection and report safeguards as any launch. The task text SHALL be written by the owner, approved verbatim, or covered by an owner request or confirmed plan that states it. The session SHALL land in the change worktree's workspace unless `--workspace <path>` names another existing registered Paseo workspace.
+The owner MAY have the agent start a work session, for the same change or for other ad-hoc work. The helper SHALL launch it through the same admission, start, identity-inspection and report safeguards as any launch. The task text SHALL be written by the owner, approved verbatim, or written by the agent under an owner request or confirmed plan that covers the launch; the packet SHALL label agent-written text as such. The session SHALL land in the change worktree's workspace unless `--workspace <path>` names another existing registered Paseo workspace.
 
 #### Scenario: Owner asks for a test session in the same stage
 - **WHEN** the owner approves the task for a new session on the same change
-- **THEN** the helper starts one session in the change workspace and returns a launch report; the packet is a work-session header (not a lifecycle handoff, no stage change, the receiver establishes its own frame), the task text verbatim under *Owner-approved task*, and the source-session reference when readable
+- **THEN** the helper starts one session in the change workspace and returns a launch report; the packet is a work-session header (not a lifecycle handoff, no stage change, the receiver establishes its own frame), the task text under *Owner-approved task* or, when the agent wrote it, under *Task (written by the agent from the owner's request)*, and the source-session reference when readable
 
 #### Scenario: Work launch into a named workspace
 - **WHEN** a work launch passes `--workspace <path>` and exactly one registered Paseo workspace has that cwd
-- **THEN** the helper starts the session with `--workspace` set to that workspace's identity, verifies the observed cwd before sending the packet, and does not require the caller to be on a change branch
+- **THEN** the helper starts the session with `--workspace` set to that workspace's identity, verifies the observed cwd before sending the packet, does not require the caller to be on a change branch, and the header names the target workspace's ID and cwd and, for a Git checkout, its repository, branch and commit, with the caller only under *Source session*
 
 #### Scenario: Named workspace is not registered or is ambiguous
 - **WHEN** no registered workspace, or more than one, has the named path as its cwd
@@ -39,7 +39,7 @@ The owner MAY have the agent start a work session, for the same change or for ot
 - **THEN** no session starts and the refusal names each missing field
 
 ### Requirement: The agent states the launch before it starts
-Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement without a question.
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes to that statement, recorded with `--approval`; a launch without `--approval` SHALL be refused as `launch-confirmation-required`. Under any other setting a lifecycle, non-change or work start without `--approval` SHALL be refused as `approval-missing`; a review start SHALL need `--approval` only under `always-ask`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement without a question.
 
 #### Scenario: Always-ask waits for yes
 - **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
@@ -81,7 +81,7 @@ With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `o
 
 #### Scenario: origin/HEAD is unset
 - **WHEN** `origin/HEAD` does not resolve but the remote advertises its HEAD branch
-- **THEN** the helper uses the advertised branch as the default branch
+- **THEN** the helper records it with `git remote set-head origin --auto` and uses the recorded `origin/HEAD`
 
 #### Scenario: Missing or invalid target
 - **WHEN** a non-change entry is started without `--target` or with an invalid name
@@ -120,6 +120,58 @@ A non-change launch packet SHALL carry the approval header, target, entry, prima
 #### Scenario: Model selection
 - **WHEN** no owner pair is named
 - **THEN** the helper selects the `planner` role's pair, because both entries are mapped to that role
+
+
+### Requirement: The recorded approval is owner direction for one handoff only
+The owner's `--approval` words, any `--note`, the requested provider, model and reasoning, the selection source, role and tier, and the handoff identity derived from entry, target, branch and checkpoint SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
+
+#### Scenario: Receiving session uses the approval
+- **WHEN** a launched session receives a packet carrying the owner's launch approval
+- **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
+
+### Requirement: Duplicate placement records stop without repair
+When more than one project or more than one workspace matches during provisioning, OSGK SHALL create nothing, report the exact records and return the manual handoff. At launch, when several workspace records share the cwd, the helper SHALL use the one belonging to the change's project and otherwise refuse with every record. OSGK SHALL NOT merge, delete or archive records except under the existing workspace-title reconciliation and archive rules. Placement rules are enforced on the local Linux host only.
+
+#### Scenario: Duplicate projects or workspaces stop placement
+- **WHEN** provisioning finds more than one project for the primary checkout or more than one workspace for the target cwd
+- **THEN** OSGK reports the records, creates and launches nothing, and returns the manual handoff
+
+### Requirement: Session titles are helper-built and capped
+The session title SHALL be built by the helper as `#<n> <workflow> [<marker>]`, where `<workflow>` is the entry or review kind without a leading `osgk-` and `<marker>` is the launch marker. The title SHALL NOT contain the change name, approval words or note text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet.
+
+#### Scenario: Long handoff text does not reach the title
+- **WHEN** the caller's `--note` exceeds 200 characters
+- **THEN** the session title is built from the workflow, number and marker, is at most 200 characters, and the note appears only in the packet
+
+### Requirement: Launch corrections never change approved meaning
+The helper's own corrections SHALL be limited to shortening the title. An agent's corrections between calls SHALL follow the retry requirement. Any other helper correction class SHALL ship only after a Change Update names it. No correction SHALL change the model, reasoning level, provider, workspace, task, packet, review values or approval scope.
+
+#### Scenario: Unavailable model is not a recovery fallback
+- **WHEN** a start is rejected because the model is unavailable
+- **THEN** no other model is tried and the source session follows the profile's approval rules
+
+### Requirement: Uncertain launch outcomes are reconciled before any retry
+After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace, and SHALL inspect the unique candidate before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Mismatch, missing fields or several matches SHALL stop without retry or send. No match without proven rejection SHALL mean `ambiguous`; the helper SHALL NOT retry, and an agent rerun SHALL follow the delayed marker check of the retry requirement.
+
+#### Scenario: Timed-out start created a session
+- **WHEN** a start times out and the session list shows one session with the attempt's marker
+- **THEN** the helper inspects it and adopts it only when non-archived state and provider/model/thinking/cwd are verified; no second session is started and the result records the adoption
+
+#### Scenario: Listing omits model
+- **WHEN** the list gives one marker/workspace candidate without a model field
+- **THEN** the helper obtains the model from inspection before deciding adoption, not from an assumed listing field
+
+#### Scenario: Candidate cannot be verified
+- **WHEN** inspection fails, omits a required field, reports an archived candidate or differs from the request
+- **THEN** the helper stops as `launch-outcome-unknown` without adoption, retry or packet send
+
+#### Scenario: Uncertain start with no match
+- **WHEN** a start times out and reconciliation finds no session with the attempt's marker
+- **THEN** the helper starts nothing further and returns `ambiguous` with the marker and the manual handoff
+
+#### Scenario: Several matching sessions
+- **WHEN** reconciliation finds more than one session with the attempt's marker
+- **THEN** the helper stops with `launch-duplicate-observed`, sends no packet, and reports the observed sessions
 
 ## REMOVED Requirements
 
@@ -172,15 +224,19 @@ Governed workflow launches SHALL use the workflow's configured role without aski
 - **THEN** the agent launches with that role and asks no model question
 
 ### Requirement: The helper validates the whole call before any effect
-The helper SHALL check every option and every form-level and identity requirement it can check locally before running any Paseo command. A refusal SHALL keep one `reason` code and SHALL list every problem found, each with its field and fix, a corrected command, the usage text and an empty attempt list. Retired options `--approval-source`, `--owner-words` and `--handoff` SHALL be refused as `option-retired` naming `--approval`.
+The helper SHALL check every option and every form-level and identity requirement it can check locally before running any Paseo command. A refusal SHALL keep one `reason` code and SHALL list every problem found, each with its field and fix, a corrected command, the usage text and an empty attempt list. Retired options SHALL be refused as `option-retired`. Review classification values SHALL never be corrected for the caller.
 
 #### Scenario: Several problems at once
 - **WHEN** a start call misses `--approval`, uses an unknown option and lacks a model choice
 - **THEN** no Paseo command runs and the refusal lists all three problems with a corrected command and `attempts: []`
 
 #### Scenario: Retired option
-- **WHEN** a call passes `--owner-words`
+- **WHEN** a call passes `--approval-source`, `--owner-words` or `--handoff`
 - **THEN** the refusal is `option-retired` and the corrected command uses `--approval`
+
+#### Scenario: Review classification problem
+- **WHEN** a review start has a coverage, round, `--owner-decision` or `--owner-request` problem
+- **THEN** the problem carries no placeholder fix and the corrected command keeps the caller's values
 
 ### Requirement: The helper prints usage for help in every form
 `--help` or `-h` anywhere in a helper call SHALL print the usage and succeed before any other check.
@@ -190,7 +246,11 @@ The helper SHALL check every option and every form-level and identity requiremen
 - **THEN** the helper returns the usage with a successful exit and runs nothing
 
 ### Requirement: The helper derives values it can prove
-The helper SHALL expand an unambiguous short commit ID for `--baseline` to the full commit and SHALL refuse an unknown or ambiguous one. When several workspace records share a launch cwd, it SHALL use the one record belonging to the change's project and otherwise refuse, listing every record and the fix. It SHALL NOT guess any value it cannot prove.
+The helper SHALL derive only values it can prove: the full commit for a short `--baseline`, `origin/HEAD` recorded with `git remote set-head origin --auto` when it is unset, and the one workspace record of the change's project among duplicates. Otherwise it SHALL refuse with the fix. It SHALL NOT guess any value it cannot prove.
+
+#### Scenario: Unset origin/HEAD cannot be recorded
+- **WHEN** `origin/HEAD` is unset and `git remote set-head origin --auto` fails
+- **THEN** the helper refuses `default-branch-unknown` with that command as the fix
 
 #### Scenario: Short baseline
 - **WHEN** a review start passes a short commit ID that names exactly one commit
@@ -201,20 +261,24 @@ The helper SHALL expand an unambiguous short commit ID for `--baseline` to the f
 - **THEN** the helper launches into that record
 
 ### Requirement: Agents correct and retry a refused launch up to three attempts
-When a result shows nothing launched, the agent SHALL correct the call and rerun it under the same approval, up to three calls in total for one approved launch. When a start may have happened, the agent SHALL NOT start again until the marker and adoption check shows no session with its marker. Corrections SHALL NOT change the pair, provider, workspace, task or approval. After three calls the agent SHALL report the cause and the packet.
+When a result shows nothing launched, the agent SHALL correct the call and rerun it under the same approval, up to three calls in total for one approved launch. When a start may have happened, the agent SHALL rerun only after a delayed marker check finds no session. Corrections SHALL NOT change the pair, provider, workspace, task, approval or review values. After three calls the agent SHALL report the cause and the packet.
 
 #### Scenario: Mistyped call recovers
 - **WHEN** the first call is refused with `attempts: []`
 - **THEN** the agent runs the corrected call without asking the owner
 
+#### Scenario: Delayed marker check
+- **WHEN** a result is `ambiguous`, `launch-outcome-unknown` or unreadable
+- **THEN** the agent waits at least 60 seconds, lists sessions for the attempt's marker, and reruns only when none exists
+
 #### Scenario: Possible start blocks a retry
-- **WHEN** a result is `ambiguous` or unreadable
-- **THEN** the agent starts nothing further until the marker check shows no session for that attempt
+- **WHEN** a result is `ambiguous` and a later session list shows a session with the attempt's marker
+- **THEN** the agent reports that session and starts nothing further
+
+#### Scenario: Review values are not corrected
+- **WHEN** a review start is refused for coverage or round
+- **THEN** the agent does not change `--coverage` or `--round` and stops for the owner or the review record
 
 #### Scenario: Memory admission refuses
 - **WHEN** a launch is refused as `host-memory-insufficient`
-- **THEN** the agent first closes its own finished sessions where eligible, then retries within the same limit
-
-#### Scenario: Limit reached
-- **WHEN** three calls for one approved launch have not launched it
-- **THEN** the agent stops and reports the cause and the manual packet
+- **THEN** the agent retries only after closing one of its own finished sessions, and otherwise reports the limit at once

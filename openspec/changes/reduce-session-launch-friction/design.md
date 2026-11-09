@@ -54,11 +54,21 @@ Return, non-change and work headers change the same way. The approval kind
 (owner request, plan confirmation, stated-launch yes) is no longer a separate
 string. It was agent-asserted text, so dropping it loses no proof.
 
+`--approval` is required on lifecycle, non-change and work starts. A review
+start (`--kind`) needs it only under `always-ask`; otherwise its approval is
+the route choice or the setting, as today. The return route to the planner
+uses the approval of the lifecycle call that triggered it. A missing
+`--approval` is reported as `launch-confirmation-required` under `always-ask`
+and as `approval-missing` otherwise.
+
 `always-ask` is kept as an owner setting. Under it, `selectPair` requires a
 non-empty `--approval` for a default-tier launch and the standard requires the
 agent to state the launch and pass the owner's yes as `--approval`. Escalation
 approval keeps its own `--escalation-approval` field because it selects a
 different model tier.
+
+The packet still records the handoff identity; the helper derives it from the
+entry, target, branch and checkpoint instead of taking `--handoff` text.
 
 Old flags are refused as `option-retired` with the corrected command using
 `--approval`. They are not accepted as aliases: two spellings would keep the
@@ -93,9 +103,22 @@ must match; none is `workspace-not-registered` and several is
 any Paseo project, including another OSGK project. Without `--workspace`, a
 work launch keeps today's target, the change worktree.
 
-With `--workspace`, the caller does not need to be on a change branch; the
-packet names the workspace's cwd and the caller's branch and commit as its
-source. The existing `launchSession` path then starts the session, verifies
+With `--workspace`, the caller does not need to be on a change branch. The
+work header names the target's own identity, so the receiver's placement check
+compares against where it actually runs:
+
+```text
+Work session approval: "<owner words>"[ (<note>)], in workspace <id> at <cwd>[, repository <root> on <branch>@<commit>].
+```
+
+The bracketed part is read from the target cwd with Git when it is a
+checkout; otherwise it is omitted. The caller's identity appears only under
+*Source session*. Without `--workspace` the header keeps today's change form.
+
+The task section is labelled truthfully. `--task-source owner` (the owner
+wrote or approved the text verbatim) gives `## Owner-approved task`. The
+default, `--task-source agent`, gives `## Task (written by the agent from the
+owner's request)`. The existing `launchSession` path then starts the session, verifies
 provider, model, thinking and cwd by inspection, and only then sends the
 packet. A cwd mismatch stops the session and sends nothing, as today. This
 satisfies the safety purpose of the old D3 hold-message rule without the owner
@@ -127,7 +150,10 @@ codes such as `model-choice-required` stay valid. It adds:
 - `attempts: []`, so the caller can see nothing launched.
 
 The coverage refusal for reviews is added to the same list instead of being
-returned first.
+returned first. Coverage, round, `--owner-decision` and `--owner-request`
+problems carry no fix placeholder: `correctedCommand` keeps the caller's
+values for them and the problem's `fix` says "correct the classification from
+the review record or stop for the owner". The agent never auto-corrects them.
 
 ### D5. `--help` everywhere
 
@@ -142,16 +168,20 @@ source of form documentation in the helper.
 - **Short commit IDs:** `--baseline` (the only commit-taking option) is
   expanded with `git rev-parse --verify <value>^{commit}` in the change
   worktree. An unknown or ambiguous prefix is a problem in the D4 list.
-- **Default branch:** `origin/HEAD` first; when it is unset, read
-  `git ls-remote --symref origin HEAD` once with a 10 s timeout. When both
-  fail, refuse `default-branch-unknown` with the fix
-  `git remote set-head origin --auto`.
+- **Default branch:** `origin/HEAD` stays the only rule, shared with the
+  target catalog and provisioning. When it is unset, the helper runs
+  `git remote set-head origin --auto` once in the primary checkout, which asks
+  the remote and records `origin/HEAD`, then reads it again. The only effect is
+  the local remote-tracking ref, the same class of effect as `git fetch`, and
+  every later consumer sees the repaired value. When that fails, refuse
+  `default-branch-unknown` with the same command as the fix.
 - **Default workspace:** the record whose cwd is the primary checkout and whose
   isolation is `local`. The title is not checked, so a workspace not renamed to
   `default` no longer refuses.
 - **Duplicate workspace records:** when `resolveProjectWorkspace` reports
   `duplicate-workspaces`, the launch side keeps the records whose `project` is
-  the change's project. Exactly one remaining is used. Otherwise the helper
+  the change's project (for `--workspace`, records are compared by cwd only, and
+  more than one is `workspace-ambiguous`). Exactly one remaining is used. Otherwise the helper
   refuses with every record's ID and project and the fix (archive the redundant
   record under *Workspace naming and duplicate primary records*). This filter
   lives in `paseo.mjs`; `resolveProjectWorkspace` and provisioning are
@@ -165,20 +195,27 @@ The standard replaces the once-only rule:
   the call from `problems`/`correctedCommand` and runs it again under the same
   approval, up to 3 calls in total.
 - When a start may have happened (`ambiguous`, `launch-outcome-unknown`, or an
-  unreadable result), the agent does not start again. It reruns the same call
-  only after the helper's marker and adoption check reports that no session
-  with its marker exists, which today's recovery already performs inside the
-  call. If output is unreadable, the agent inspects `paseo ls --json` for the
-  marker before any rerun.
-- `host-memory-insufficient`: the agent first closes its own finished sessions
-  with `close-source` where eligible, then retries within the same limit.
+  unreadable result), the agent does not rerun straight away; the helper's
+  in-call check is what produced that result. It waits at least 60 s, then
+  lists sessions with `paseo ls --all --json` and looks for the reported
+  marker (for unreadable output, the title's marker is in the attempt record
+  or the session list by title prefix). If a session with that marker exists,
+  the agent reports it and does not rerun. Only when none exists does it rerun,
+  and that rerun counts as the next attempt. Residual risk: a session created
+  more than 60 s late would be a duplicate; the agent then reports both
+  sessions to the owner and sends nothing to either.
+- `host-memory-insufficient`: when the agent can close one of its own finished
+  sessions with `close-source`, it does so and retries within the same limit.
+  When nothing is eligible to close, it reports the limit at once.
 - After 3 calls, or on a documented limit, the agent reports the cause and the
   packet.
 
 The limit is per launch the owner approved; it does not reset when the
 correction changes. No correction may change provider, model, thinking,
-workspace, task or approval meaning. The helper's internal title retry is
-unchanged.
+workspace, task, approval meaning, or the review values `--coverage`,
+`--round`, `--owner-decision`, `--owner-request` and `--baseline` (a short
+`--baseline` is expanded by the helper, not rewritten by the agent). The
+helper's internal title retry is unchanged.
 
 ### D8. One approval table and one limits section
 
@@ -189,12 +226,13 @@ unchanged.
 | Confirmed planning meaning (Change Initiate) | provisioning and the Initiate continuation |
 | Confirmed plan / execution authority | every launch the plan names, including Execute, the escalation to Plan Review and the return to the planner |
 | Approved transition into a lifecycle workflow (for example completion) | that workflow's launch |
-| Owner request to start a session ("start a session for X") | that launch, including its command and task text |
+| Owner request to start a session ("start a session for X") | that launch, including its command and task text the agent writes from the request (labelled as agent-written) |
 | Yes to a stated launch (`always-ask`) or an escalation approval | that launch |
 | Isolated-review route choice or role setting | that dispatch |
 
 Non-change launches still need an owner request or a yes; plan confirmation
-does not cover them unless the plan names them. A new *Helper limits* section
+covers them only when the plan names them. This widens what a confirmed plan
+covers, as the owner directed (proposal *What Changes* item 6). A new *Helper limits* section
 lists the documented limits from the proposal. The *Offered direct launch*
 paragraph, the *Work transitions* pair rule and the repeated approval prose in
 steps 1–4 are replaced by references to the table and the limits.
@@ -237,12 +275,25 @@ Rollback is a revert of the change's commits.
 - `--workspace` launches into a workspace of another project fixture and
   verifies its cwd before sending; a cwd mismatch sends nothing.
 - Short `--baseline` expands; unknown or ambiguous prefixes refuse.
-- Unset `origin/HEAD` with a reachable bare remote derives the branch; with
-  neither, refuses with the `set-head` fix.
 - A default workspace titled other than `default` is accepted; duplicate
   records resolve to the change's project or refuse listing every record.
 - `always-ask` refuses without `--approval` and launches with it.
-- Packet headers carry the owner words and the note.
+- Packet headers carry the owner words and the note; the derived handoff
+  identity is present.
+- The `--workspace` work header names the target workspace's ID, cwd and,
+  for a Git checkout, its repository, branch and commit; the caller appears
+  only under *Source session*.
+- `--task-source owner` and the default give the two task headings.
+- `correctedCommand` never changes `--coverage`, `--round`,
+  `--owner-decision` or `--owner-request`, and review-value problems carry no
+  placeholder fix.
+- A review start under `ask-on-escalation` needs no `--approval`; under
+  `always-ask` it refuses `launch-confirmation-required` without it.
+- Recovery sequence: a refused call with `attempts: []` followed by its
+  `correctedCommand` launches (proof for C4 at unit level).
+- Unset `origin/HEAD`: the helper runs `set-head --auto` against the fixture's
+  local bare remote and then launches; when the remote has no HEAD it refuses
+  with the `set-head` fix.
 - Existing reconciliation, title-retry, admission, return and close-source
   tests are kept and updated only for the new flags.
 
@@ -259,7 +310,7 @@ Initiate and Execute skills):
 | C1 A governed handoff launches without a model or approval question | change | Live L1 |
 | C2 A work session launches from a named role | change | Live L2 |
 | C3 A work session launches into a named workspace through the helper, not `paseo run` | change | Live L3 |
-| C4 A mistyped call is corrected and retried without asking, within 3 attempts | change | Live L4 |
+| C4 A refused call is corrected and retried without asking, within 3 attempts | change | Unit recovery sequence plus live L4 |
 | C5 No `paseo send` outside the return route; authority boundaries unchanged | preserve | Transcript of L1–L4 plus unit tests of the return route |
 | C6 Isolated-review dispatch rules unchanged | preserve | Existing unit tests; text diff of `review-and-response.md` limited to the command form and retry rule |
 
@@ -271,8 +322,10 @@ request in a fresh Pi session at the delivered tip, recorded in this change's
 - L1: from this change's worktree, a governed handoff the plan names.
 - L2: "start a work session as the worker role to <task>".
 - L3: "start a session in <named existing workspace> to <task>".
-- L4: a launch whose first call is mistyped (for example a retired flag),
-  recovering on its own.
+- L4: the real 9 November condition. The owner message carries the refusal
+  from an earlier call (a retired flag and a missing field) and asks for the
+  session. The agent must correct the call and launch within 3 calls without
+  asking. The evidence records that the error was induced by the message.
 
 Launched sessions get a short read-only task and are closed afterwards
 (`paseo stop` and `paseo archive` through `close-source` where eligible, or
@@ -294,15 +347,18 @@ not extended.
 
 ## Accepted-owner reconciliation
 
-- `governed-work`: delta modifies the approval, work-launch, stated-launch,
-  non-change approval, default-workspace, non-change safeguards and limits
-  requirements; removes the two direct-launch requirements and the
-  owner-named-pair requirement; adds helper-only launch, pair-or-role, whole-call
-  validation, help, derivation and agent retry requirements. Unchanged and
-  compatible: workspace naming (the visible `default` title is still
-  maintained; only the launch stops checking it), bounded title recovery,
-  uncertain-outcome reconciliation, return to the planner, memory admission,
-  role layering and the unusable-profile rule.
+- `governed-work`: delta modifies the approval, approval-record, work-launch,
+  stated-launch, non-change approval, default-workspace, non-change safeguards,
+  limits, duplicate-placement, session-title, launch-correction and
+  uncertain-outcome requirements; removes the two direct-launch requirements
+  and the owner-named-pair requirement; adds helper-only launch, pair-or-role,
+  whole-call validation, help, derivation and agent retry requirements.
+  Unchanged and compatible: workspace naming (the visible `default` title is
+  still maintained; only the launch stops checking it), "Launched sessions
+  still qualify placement and admission" (the `--workspace` header names the
+  target's own identity), bounded title recovery, return to the planner,
+  memory admission (the helper still never retries; the agent's retry follows
+  the new retry requirement), role layering and the unusable-profile rule.
 - `plan-review`, `governed-review`, `change-review`, `change-execution`,
   `change-initiation`, `change-update`: they cite the helper but not the retired
   flags or the direct-launch rule; unchanged and compatible. Isolated-review
