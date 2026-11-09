@@ -127,3 +127,38 @@ route waits for the owner.
   `live-check` role, ran unhidden in the change worktree, launched real
   sessions without stubs, and had no before-fix baseline. Routed to Plan
   Review Stage 2 in this planner (see `plan-review.md` round 4).
+
+## Round 4 — standard live checks returned at `76c509d4`
+
+- **Provenance:** automatic return from Execute session `128c0a1f` under
+  "All right. Please make the change and then run it." Records only
+  (`evidence.md`, `tasks.md`); 24/24 tasks. Round 1 of the count that
+  restarted with that owner direction. Stage 1 in this planner (bounded:
+  evidence of the corrected plan).
+- **Pre-integration record:** pass, tree `bc771df0`; `matchesCheckpoint`
+  against `76c509d4` returns true.
+- **Planner check of raw transcripts (`/tmp/lc/out/`, host-local):**
+  - **CR4-1 S1 verdict wrong (high).** The test agent got the prompt as its
+    own work-session task, so it executed the fixture change itself, then
+    launched the Execute→Review handoff (`osgk-change-review`). That
+    supports "an automatic lifecycle handoff launches without a question,
+    and an `ambiguous` start is not retried", but not S1 as designed. The
+    record's "Pass (C1)" is corrected to "valid for the automatic-handoff
+    form only".
+  - **CR4-2 Apparatus defect (high; plan).** S1–S3 share one cause: test
+    agents started with `start --work` read the prompt as an approved task,
+    not as an owner message to a parent session. The design needs the prompt
+    delivered as the first owner message of a plain session at the real
+    entry point (the Pi CLI in the scratch, as the owner starts a session),
+    with the `paseo` shim unchanged.
+  - **CR4-3 S4 after (medium).** The agent made no helper call. It read the
+    reviewer-profile standard, took the `claude-bridge` model prefix for a
+    missing provider, and asked the owner. This is a live-check-model
+    misreading of an unchanged standard. It is a single run, so it does not
+    show a regression in this delivery, and it does not prove C4 either. S4
+    before shows the real refusal-then-retry (2 helper calls, no question)
+    on base code.
+- **Claim status:** C5 and C7 supported after (C7 before not reproduced).
+  C8 supported. C1 supported only in the automatic-handoff form. C2 and C3
+  not proved live. C4 unit-proven; live inconclusive (before passed,
+  after failed for an unrelated reason).
