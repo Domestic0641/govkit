@@ -197,3 +197,13 @@ Implementation-only; no plan, task file, design or proposal changes.
 - **Batch:** CR5 is this count's one introduced defect batch.
 - **Recommended:** option 1.
 - **Acceptance:** ready once CR5 is waived; Human Acceptance 1 pending.
+
+### Owner decision (2026-11-09)
+
+- **Owner's words:** "Okay, I mean I reviewed it. I reviewed the drops. They look good. Um and I do waive the um I waive the um CR5."
+- **CR5:** **waived**, not passed. The recorded pre-integration pass (tree
+  `703bf9c3`) differs from delivery `911b5649` only by its own output
+  log `evidence/cr1/pre-integration-check.txt` (and the excluded
+  `evidence.md`). Change Complete's gate runs the check again.
+- **Stage 2:** stable. No open finding. Acceptance ready; Human
+  Acceptance 1 recorded in `evidence.md`.

@@ -831,3 +831,24 @@ duration: 272314ms
 summary: tests 542, pass 540, fail 0, cancelled 0, skipped 2, todo 0
 pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (openspec/changes/draft-review-workflow/model-roles.yaml changes kit behaviour)
 ```
+
+## Change Review result
+
+- **Change Review:** ran in two rounds (`findings.md`). Round 1 (isolated
+  Stage 1, Opus 5.5 high) found CR1 to CR4; CR2 was resolved by the owner's
+  attribution, and CR1, CR3 and CR4 were corrected at `911b5649`. Round 2
+  (context-integrated) confirmed them and found CR5, which the owner
+  waived. Stable at `911b5649`.
+- **Pre-integration check:** the recorded `pass` at tree `703bf9c3` does
+  not match `911b5649` (the only difference is the check's own output log);
+  **waived** by the owner, not passed (CR5).
+
+### Human Acceptance 1: the owner reads the drafts — passed
+
+- **Owner's words (2026-11-09):** "Okay, I mean I reviewed it. I reviewed the drops. They look good. Um and I do waive the um I waive the um CR5."
+- **Observation:** the owner read the drafts (`W/drafts/review.md`,
+  `W/drafts/review.mapping.md`, the drafted templates and
+  `W/conversion/review/for-owner.md`) and judged that they look good.
+- **Limitation:** the owner's statement is general; it does not name the
+  three points separately. Completion still needs the owner's own
+  approval.
