@@ -366,3 +366,46 @@ edit under `openspec-kit2/`.
   `evidence.md` section "Change Review count 2 round 1 correction".
   Commit with the `execute:` prefix and return with `start --entry
   osgk-change-review`.
+
+## Change Review count 2, round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Execute correction return (checkpoint
+  `3e0cf09e`, `execute:`, from `740a2787`). Provenance: `automatic`.
+- **Placement:** branch `change/draft-execute-workflow`, merge base
+  `d4fadebb`, tip `3e0cf09e`, worktree clean; this planner session.
+- **Pre-integration record:** `pass`, tree `a9040cf9`;
+  `matchesCheckpoint(a9040cf9…, 3e0cf09e…, {change})` returns `true`.
+  `openspec-kit2/` and `.osgk/` unchanged from base; whitespace against
+  the merge base clean.
+- **Count and coverage:** round 2 of count 2; `bounded`; Stage 1
+  context-integrated, no helper call.
+
+### Stage 1 (context-integrated)
+
+Read the diff `740a2787..3e0cf09e` (8 files) against the count 2 round 1
+handoff.
+
+- H-R4 targets `recovery.bounded` (draft), with the paragraph "When a
+  session stops or is lost." after "How to escalate". It applies to
+  delegated workers, isolated reviewers (`review.worker`) and
+  route-started sessions; `work.delegation` gains nothing. Items 1 to 3
+  are unchanged; item 4's coverage sentence names isolated reviewers;
+  item 5 quotes the owner verbatim with `[sic]`.
+- D11, the `drafts/execute.md` introduction and drafting note, STATUS,
+  `distillation.md` G5 and D11, the R436 Note, `progress.md` and
+  `for-owner.md` (D11, Q3's Applied line, the new Owner answers entry)
+  agree. The historical records and `delegate-tasks` are unchanged.
+- Checks rerun here: `check-mapping.mjs` planning 7/7, frame 11/11,
+  change 0/0, review 0/0, execute 0/0; `check-framework.mjs` 41 `ok`;
+  `check-server.mjs` `/api/drafts` 6 actions, 0 problems; `openspec
+  validate --strict` valid.
+- No new finding.
+
+### Stage 2 (presiding planner)
+
+- **Findings:** OF1 resolved as dispositioned; no new item.
+- **Outcome:** unchanged from count 1 round 2. Automated Evidence 1 to 8
+  supported; Automated Evidence 9 stays Change Complete's.
+- **Result:** stable at `3e0cf09e`. Ready for Human Acceptance 1.
