@@ -493,6 +493,16 @@ The review drafts' misses, like the planning and change audits', are not fatigue
 | AF-6 | minor | mechanical | The header comment of `drafts/templates/examples/idea-ledger/review.md` was copied from the change-ledger example ("the delivery review's one line became three") | Rewrite the comment for entry 6, the `change.propose` review | no |
 | AF-7 | minor | mechanical | Eight rows sit in the Rows line of two groups (R53d, R69e, R608c, R146k, R66c, R67c, R285b, R779), against brief pass 3 | Keep each row in its destination's group, and mention it as "also cited" in the other | no |
 
+R1 (Claude Fable 5.1 high, 2026-11-09), one line per finding:
+
+- **AF-1.** Remediated: held item H-K4 added for A4b on the `openspec-archive-rehearsal` Definition (the full-tree whitespace policy on every run, a proven preserved-evidence finding non-blocking and never clean, missing proof blocking); G66 reheaded "adds: held item H-K4" with its "Already stated" corrected and change row 141a cited (`drafts/review.mapping.md`, `conversion/review/distillation.md`, `636936e7`)
+- **AF-2.** Remediated: stores judged inside the design (the frame's `left-to:openspec` rows cover the OpenSpec skills' store selection, not the kit's guard, and no register decision removes stores), so R94b, R347 and R348 keep their destination; held item H-K5 added for A4b on the `openspec-apply-instructions` Definition (verify store support, propagate `--store`, fail closed for a required store, record the local-root limitation); G65 reheaded "adds: held item H-K5" with its "Already stated" corrected (`drafts/review.mapping.md`, `conversion/review/distillation.md`, `925fb8a3`; citation form `080e69d0`)
+- **AF-3.** Left: material, needs the owner's answer to for-owner question 2; recommended (a); R2 drafts H-R1's sentence if the owner chooses it
+- **AF-4.** Remediated: departure D10 added, the in-round correction, with schema §3/§3a and the one-disposer rule and the knock-on on the round count naming question 2 (`drafts/review.mapping.md`, `8942a610`)
+- **AF-5.** Remediated: G64's "Already stated" now names the item's actual sources (role configuration, owner-named pair, situational recommendation) and cites R518's and R539's controlling-plan precedence as cut by M3, as frame rows 1841 and 1842 are (`conversion/review/distillation.md`, `0fc64fd3`)
+- **AF-6.** Remediated: the header comment of the idea-ledger review example rewritten for entry 6, `change.propose`'s self-check review (`drafts/templates/examples/idea-ledger/review.md`, `b280c126`)
+- **AF-7.** Remediated: each of the eight rows stays in its destination's group (R53d, R69e, R608c in G3; R146k in G14; R66c, R67c, R285b, R779 in G31) and the other group's Rows line says "also cited" (G14, G37, G56, G57) (`conversion/review/distillation.md`, `0fc64fd3`)
+
 **Totals.**
 - 7 findings: 3 material, 4 minor.
 - 3 judgment, 4 mechanical.

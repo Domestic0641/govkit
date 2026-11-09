@@ -11,9 +11,9 @@ Read it with:
 
 Decide from this sheet; the ledger is evidence. Each question below has a recommendation, and the drafts already follow it, so a yes changes nothing.
 
-**Remediation comes first.** Three findings are material:
-- **AF-1 and AF-2:** two kit conditions were recorded as "already stated" in `framework.md` but are not there. Neither needs you.
-- **AF-3:** needs your answer to question 2.
+**Remediation needed first: done, except AF-3.** R1 (Claude Fable 5.1 high, 2026-11-09, commits `636936e7` to `b280c126`) fixed AF-1, AF-2 and the four minor findings; `audit.md`'s remediation list records each. Of the three material findings:
+- **AF-1 and AF-2:** two kit conditions were recorded as "already stated" in `framework.md` but are not there. Fixed as held items H-K4 and H-K5 for A4b; neither needed you.
+- **AF-3:** still open; it needs your answer to question 2.
 
 ## Conflicts
 
@@ -29,12 +29,12 @@ R717's "pending owner decision" disposition is replaced, not lost. The owner nee
   - **What G66 claimed:** that `openspec-archive-rehearsal` already states the check.
   - **What the item says:** it runs only the bounded policy, and only at completion.
   - **Consequence:** replayed on the archived change `adopt-planning-frame-change-drafts`, its CR4 (trailing whitespace in captured evidence) would surface only after your acceptance, not at the plan review that caught it.
-  - **Fix:** a held item for A4b.
+  - **Fix:** done in R1, held item H-K4 (`drafts/review.mapping.md`).
 - **AF-2. OpenSpec store handling** (R94b, R347, R348).
   - **What G65 claimed:** that `openspec-apply-instructions` states it.
   - **What `framework.md` says:** nothing; "store" appears nowhere in it.
   - **What is lost:** a review can silently read the nearest local root.
-  - **Fix:** a held item for A4b, or `superseded:` with a reason if stores are outside the design.
+  - **Fix:** done in R1, held item H-K5. R1 judged stores inside the design: the frame left the OpenSpec skills' store *selection* to the CLI, but these rows are the kit's guard around it, and no decision removes stores.
 - **Superseded rows you might want back.** There are 180 superseded rows. Almost all are structural:
 
   | Decision | Rows | What it removed |
@@ -65,8 +65,7 @@ Each departure is recorded with the schema rule it touches in `drafts/review.map
 - **D7.** `review.dispose` writes its own `review disposition` entry; the line it disposes is never edited (item 11).
 - **D8.** The worker's packet check is text (tooling T4).
 - **D9.** An explicit `blocked` route on `review.planning` and `review.delivery`, dropped at adoption (H-C1).
-
-**Missing departure (AF-4).** The kit could correct one newly exposed defect inside the same plan review round (archived R2-1). Under the drafts, a review step only records, so the defect goes through `review.dispose` and costs a round. This needs a D10.
+- **D10.** No correction inside a review round: the kit could correct one newly exposed defect inside the same plan review round (archived R2-1); under the drafts a review step only records, so the defect goes through `review.dispose` and costs a round. Added by R1 (AF-4); its knock-on on the round count is question 2.
 
 ## Assumptions
 
@@ -116,7 +115,7 @@ Each departure is recorded with the schema rule it touches in `drafts/review.map
 
 **Ledger:** 1,284 rows, 734 in scope, 0 `review:`.
 
-**Checker** (before and after the audit, unchanged):
+**Checker** (before and after the audit, and after R1, unchanged):
 
 | Ledger | Normal | `--strict` |
 |---|---|---|
@@ -138,6 +137,8 @@ All match design D6 except T3.
 | Conditions lost | 2, both material |
 | Replay differences with no departure | 3 |
 | Findings | 7 (3 material, 4 minor), 1 needing you |
+| Remediated in R1 | 6 (AF-1, AF-2, AF-4 to AF-7); AF-3 open for question 2 |
+| Held items for A4b after R1 | H-R1, H-R2, H-R3, H-R5, H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K5 |
 
 **Compared with the earlier audits:** planning had 1 miss in 75, with 5 conditions lost. The review's material losses both sit in "adds nothing" catalogue groups.
 
