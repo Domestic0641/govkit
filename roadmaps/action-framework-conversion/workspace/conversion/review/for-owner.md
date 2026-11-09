@@ -11,9 +11,9 @@ Read it with:
 
 Decide from this sheet; the ledger is evidence. Each question below has a recommendation, and the drafts already follow it, so a yes changes nothing.
 
-**Remediation needed first: done, except AF-3.** R1 (Claude Fable 5.1 high, 2026-11-09, commits `636936e7` to `b280c126`) fixed AF-1, AF-2 and the four minor findings; `audit.md`'s remediation list records each. Of the three material findings:
+**Remediation needed first: done.** R1 (Claude Fable 5.1 high, 2026-11-09, commits `636936e7` to `b280c126`) fixed AF-1, AF-2 and the four minor findings; R2 (Claude Fable 5.1 high, 2026-11-09, `af27343f`) fixed AF-3 with your answer to question 2; `audit.md`'s remediation list records each. Of the three material findings:
 - **AF-1 and AF-2:** two kit conditions were recorded as "already stated" in `framework.md` but are not there. Fixed as held items H-K4 and H-K5 for A4b; neither needed you.
-- **AF-3:** still open; it needs your answer to question 2.
+- **AF-3:** fixed in R2 by your answer to question 2, option (a).
 
 ## Conflicts
 
@@ -115,7 +115,7 @@ Each departure is recorded with the schema rule it touches in `drafts/review.map
 
 **Ledger:** 1,284 rows, 734 in scope, 0 `review:`.
 
-**Checker** (before and after the audit, and after R1, unchanged):
+**Checker** (before and after the audit, after R1 and after R2, unchanged):
 
 | Ledger | Normal | `--strict` |
 |---|---|---|
@@ -137,8 +137,8 @@ All match design D6 except T3.
 | Conditions lost | 2, both material |
 | Replay differences with no departure | 3 |
 | Findings | 7 (3 material, 4 minor), 1 needing you |
-| Remediated in R1 | 6 (AF-1, AF-2, AF-4 to AF-7); AF-3 open for question 2 |
-| Held items for A4b after R1 | H-R1, H-R2, H-R3, H-R5, H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K5 |
+| Remediated in R1 | 6 (AF-1, AF-2, AF-4 to AF-7); AF-3 in R2 (question 2) |
+| Held items for A4b after R2 | H-R1, H-R2, H-R3, H-R5, H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K8 |
 
 **Compared with the earlier audits:** planning had 1 miss in 75, with 5 conditions lost. The review's material losses both sit in "adds nothing" catalogue groups.
 
@@ -172,6 +172,10 @@ after them.
        `review.planning` and `change.execute` › `next-tasks` cite one rule
        rather than repeat it.
    - The owner rejected the sheet's recommendation (a) for this question.
+   - Applied: the approved sentences replace the distiller's "writer's choices" sentence at `review.planning` › `plan-faithful`, which now also cites `work.delegation`; G8 and the mapping record the decision and the pending mark is cleared; the writer's side is held for A4b as H-K6 (`change.write` Purpose and `write-plan`), H-K7 (`review-plan-fidelity`) and H-K8 (the sizing criterion once, beside `work.delegation`); R117b and R371 carry the decision (`drafts/review.md`, `drafts/review.mapping.md`, `conversion/review/distillation.md`, `conversion/review/ledger.md`, `e6f65317`)
 2. **Round count (AF-3).** Owner: "approve a"
+   - Applied: H-R1 now says the first review of a complete delivery starts a new count at round 1 and a plan review entered for a delivery finding carries that delivery count; the change-ledger review and review-disposition templates and the disposition example name the delivery's count; AF-3 marked remediated; R547, R771b, R772c carry the decision (`drafts/review.mapping.md`, `conversion/review/distillation.md` G36, `drafts/templates/change-ledger/`, `drafts/templates/examples/change-ledger/review-disposition.md`, `conversion/review/audit.md`, `conversion/review/ledger.md`, `af27343f`)
 3. **Disposition entry's name.** Owner: "approve a"
+   - Applied: no change needed (drafted as `review disposition` in both ledgers); the decision is recorded on R66c, R67c, R285b, R779 and the mapping's Q1 reads as decided (`conversion/review/ledger.md`, `drafts/review.mapping.md`, `ecea0efe`)
 4. **Where "effectively new" is asked.** Owner: "approve"
+   - Applied: no change needed (drafted so: `review.dispose` proposes, the proposing action's stop asks; H-K1 stands); the decision is recorded on R53c, R146j, R608b and the mapping's Q2 reads as decided (`conversion/review/ledger.md`, `drafts/review.mapping.md`, `ecea0efe`)
