@@ -85,3 +85,58 @@ Each finding was checked against the files at `7bc6081a`.
   sitting with its own task file, through Change Update and Plan Review
   first.
 - **Acceptance:** not ready; Human Acceptance 1 stays pending.
+
+### Owner decision (2026-11-09)
+
+- **Owner's words:** "Approve . I sent the continue messages"
+- **CR2:** resolved. The owner sent the "Continue" messages that resumed
+  S2 and S3 (both S3 resumptions). Recorded in `evidence.md`, Change
+  Review round 1. No correction remains.
+- **Corrections:** approved as recommended. A new Change Execute session
+  (worker role, `claude-bridge/claude-opus-5-5` high) makes the CR1, CR3
+  and CR4 corrections itself, inside the change's Boundaries, launching no
+  sitting.
+
+### Correction handoff to Change Execute
+
+Delivery baseline `7bc6081a`; review record `43683917` and this entry.
+Implementation-only; no plan, task file, design or proposal changes.
+
+- **CR1.** In `W/drafts/review.mapping.md`:
+  - H-K8's exact text: replace "Independent tasks are marked so and run
+    in parallel; dependent tasks are in order; small related tasks are
+    grouped into one. The writer sizes the tasks; the executor chooses
+    the sessions and does not re-split them." with the approved
+    sentences: "Tasks that can run independently are marked so, and
+    dependent ones are in order. Small related tasks may be grouped."
+    Keep its first two sentences and its parenthesis.
+  - G8's row (line 17): "small related tasks grouped" becomes "small
+    related tasks may be grouped".
+  - Check H-K6 and H-K7 against `for-owner.md` › Owner answers, question
+    1, the same way: they may restate only what the approved proposal
+    says. Correct any clause that goes further, and record each change.
+- **CR3.**
+  - `W/drafts/templates/idea-ledger/review-disposition.md` line 1: the
+    reach list in the comment becomes `objective | research | sequence |
+    meaning | none`, as the header.
+  - `W/drafts/review.md`, the two "Review disposition entry" Write rules
+    (lines 310 and 359) and their held items H-I2 and H-I4: add that the
+    entry's `reach` is the earliest layer any accepted line reaches, or
+    `none` when every line was rejected or overtaken.
+  - `W/drafts/templates/examples/change-ledger/review-disposition.md`:
+    the summary (line 17) must agree with the Route section (no
+    execution was live, so nothing was stopped), and the comment (line
+    3) must call entry 8 the first review of the complete delivery, as
+    the Round section does.
+- **CR4.** `W/conversion/review/for-owner.md`: one line after the opening
+  paragraph (line 16): the questions are kept as asked; the Owner answers
+  at the end supersede them, and question 1 was not drafted as (a).
+- **Preserved:** everything else in the delivery.
+- **Checks after:** review checker 0 problems and 0 warnings, normal and
+  strict; planning, frame and change equal to D6 (change warnings 25);
+  `git diff --quiet 9fd9aedd -- openspec-kit2/` exit 0;
+  `check-framework.mjs` 41 `ok`; `check-server.mjs` 0 problems, 4 draft
+  actions; `openspec validate --strict`; whitespace against the merge
+  base; a fresh pre-integration check recorded in `evidence.md`.
+- **Records:** the correction and its checks go in `evidence.md`; the
+  delivery returns to this planner for Change Review round 2 (bounded).

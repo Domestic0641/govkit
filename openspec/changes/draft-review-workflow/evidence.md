@@ -712,3 +712,10 @@ duration: 208403ms
 summary: tests 542, pass 540, fail 0, cancelled 0, skipped 2, todo 0
 pre-integration check: mode=full base=9fd9aedde127598b79e6b495d8b586e932d7dfa9 (openspec/changes/draft-review-workflow/model-roles.yaml changes kit behaviour)
 ```
+
+## Change Review round 1: attribution of the resume messages
+
+- The owner confirmed on 2026-11-09: "I sent the continue messages". The
+  "Continue" messages that resumed S2 (3.1) and S3 (4.2, both
+  resumptions) were the owner's. Review finding CR2 is resolved
+  (`findings.md`, Change Review round 1).
