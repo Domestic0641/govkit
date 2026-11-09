@@ -592,3 +592,30 @@ limits, recorded for Change Review:
 Result: **Automated Evidence 6 passes for `evidence.md`.** `progress.md`
 falls short of naming every commit, as stated above. This is not a
 design D5 stop: no count, model or D2 step 5 check differs.
+
+## 7.6 Boundaries, validation and whitespace (Automated Evidence 7)
+
+- **Whitespace fix (orchestrator):** `git diff --check d4fadebb HEAD`
+  found trailing whitespace on `W/conversion/execute/audit.md` lines 74
+  and 114 (exit 2). Both were space-only lines inside list continuations
+  (S3's text). They are now empty lines, so the rendering is unchanged:
+  2 lines changed, no other edit to `audit.md`.
+- **Merge base:** `git merge-base HEAD main` = `d4fadebb`, the plan's
+  base.
+- **Paths:** `git diff --cached --name-only d4fadebb` lists 132 paths
+  (`evidence/final/paths-since-merge-base.txt`): `W/conversion/execute/` 7;
+  `W/drafts/execute.md` and `execute.mapping.md`; `W/drafts/templates/` 6
+  (5 added, plus A1a's drafted example `examples/change-ledger-run.md`
+  changed); the change and frame ledgers (the 24 rows only, 7.3); the
+  drift register (the Notes of the five A1b entries, 2.2); `W/STATUS.md`;
+  `W/HANDOFF.md`, all hunks within §c (lines 41 to 111); this change
+  folder 112. Every path is a Boundaries "Write only" path. Nothing under
+  `openspec-kit2/`, `W/bin/`, `W/docs/`, `W/drafts/review*`, the roadmap
+  files, `.openspec-kit/` or `.agents/`.
+- **Validation:** `openspec validate draft-execute-workflow --strict`
+  reports "Change 'draft-execute-workflow' is valid", exit 0. The CLI
+  notes that `skip_specs` is set: no spec deltas.
+- **Whitespace:** `git diff --cached --check d4fadebb`, on the staged tree
+  that includes these records: exit 0.
+
+Result: **Automated Evidence 7 passes.**

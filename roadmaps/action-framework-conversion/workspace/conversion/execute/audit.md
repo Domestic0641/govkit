@@ -71,7 +71,7 @@ Outside the sample, the dedup checks (§3) found two more conditions lost in "ad
   - templates `change-ledger/evidence.md`, `change-ledger/blocker.md`, `change/tasks.md` (3);
   - examples `change-ledger-run.md`, `change-ledger/evidence.md`, `timeline.md` (3);
   - held items H-R1–H-R3, H-I1–H-I3, H-T1–H-T6, H-K9–H-K11 (15).
-  
+
   Elements without support: 0. Two supported elements differ from what the mapping says they keep (below, and §8).
 - **Catalogue items.** `command:integration-check` is redeclared with its rows (R242, R246, R258, R29, R67a, R190); `rule:evidence.live-behaviour-check` is new (12 rows). The rule's nine source paragraphs (G22) were checked one by one: the budget defaults, run count, regression recreation, verdicts and per-run record are all present. One duty is missing: R295's "Record the alias used and that its underlying build is unknown" (AF-4).
 - **Templates and examples against their held items.**
@@ -111,7 +111,7 @@ In each, only the destination and the Note changed (an "A1b: …" suffix); sourc
 - **Checker counts:** problems did not rise in any ledger; frame `--strict` fell from 12 to 11 (R475b resolved). **Warnings rose:**
   - review 0 → 9: execute rows held for review.delivery and review.dispose (R76c, R95b, R99c, R114, R133c, R142, R143c, R148a, R250c);
   - change 25 → 32: R209b–R214 (the Proof Method Gate rows, to `change.write/step:write-plan`) and R268a.
-  
+
   These are execute rows cited into adopted or drafted actions, not errors. But `progress.md` (the "Where things are" paragraph) calls the 32 change warnings "of the pre-existing `change.write` cross-ledger kind" and gives review as 0/0 without its 9 warnings; 16 of them are new with this change (AF-11).
 
 ## 6. The compressed shape's adjustments
