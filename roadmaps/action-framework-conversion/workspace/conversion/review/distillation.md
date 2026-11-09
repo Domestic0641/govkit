@@ -452,9 +452,15 @@ A rule's surviving statement here is only what the shared item in `framework.md`
 
 **Already stated** by the item: the pair resolved only after isolation is selected, from the controlling plan, current direction or the role's default tier, a tier above default needing the owner's approval, rigor informing the recommendation and selecting no pair (R61b, R227, R434, R435a, R436, R518, R528b, R539, R540, R624).
 
-#### G65 · `command:openspec-apply-instructions` (adds nothing)
+#### G65 · `command:openspec-apply-instructions` (adds: held item H-K5)
 
-**Already stated** by the item (and `fact:plan.progress`): the nested task progress read through the CLI, store discovery used only when supported, the local-root result and limitation recorded otherwise (R94b, R302, R347, R348).
+**Already stated** by the item (and `fact:plan.progress`): the nested task progress read through the CLI's `openspec instructions apply --json`, returned unchanged (R302; the first clause of R94b).
+
+**Surviving statement (H-K5, adds to the Definition).** When the owner names a store or the environment reliably detects one, verify first that the installed CLI supports store discovery and `--store` propagation; with a capable CLI, discover the store id and pass it to status, instructions and every applicable follow-up call. When a store is required and the CLI lacks the capability, fail closed and report it; never fall back to the nearest local root. When no store applies, record the local-root result and the exact capability limitation, and claim no store-handling proof.
+
+**Rows.** R94b, R347, R348.
+
+**Cut.** "the installed Verify workflow's supported … context path" (M12: the Verify skill is dropped; the helper runs the CLI directly); "Change Review SHALL" as the subject (the guard runs where the CLI is called, so the helper carries it; `review.delivery` reads the fact the helper observes). Stores are not outside the design: the frame placed the OpenSpec skills' store-selection rows (frame R828, R925, R968, R1057, R1138) `left-to:openspec` as CLI usage, but these three rows state the kit's own guard around that usage (verify, propagate, fail closed, record the limitation), which no register decision removes and no item states; so they keep their destination and the guard is held for the helper's Definition. R1 (AF-2, 2026-11-09): the earlier "Already stated" claimed store handling the item does not have.
 
 #### G66 · `command:openspec-archive-rehearsal` (adds: held item H-K4)
 
@@ -524,4 +530,4 @@ Q1 (the disposition entry's name), Q2 (where the effectively-new question is ask
 
 ## Counts
 
-Rows grouped: 753 with an action, rule, fact, information, command, profile or preamble destination, plus 24 `routing-layer:` rows in G35 (Part E) and the five decision rows R775–R779. Groups: G1–G72 (G19 points at G2). Held items for A4b: H-R1, H-R2, H-R3, H-R5, H-R7 (rules), H-I1–H-I4 (the two ledger items); the drafted templates are listed in `drafts/review.mapping.md`.
+Rows grouped: 753 with an action, rule, fact, information, command, profile or preamble destination, plus 24 `routing-layer:` rows in G35 (Part E) and the five decision rows R775–R779. Groups: G1–G72 (G19 points at G2). Held items for A4b: H-R1, H-R2, H-R3, H-R5, H-R7 (rules), H-I1–H-I4 (the two ledger items), H-K4 and H-K5 (the `openspec-archive-rehearsal` and `openspec-apply-instructions` helpers, added by R1 after the audit, G66 and G65); the drafted templates are listed in `drafts/review.mapping.md`.
