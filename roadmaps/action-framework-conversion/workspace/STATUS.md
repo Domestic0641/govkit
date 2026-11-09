@@ -9,6 +9,9 @@ mapping, not redone.
 The review ledger (`conversion/review/`, change `draft-review-workflow`)
 reads the kit at `9fd9aedd` (design D3); its only drift from `64424a6f` in
 its sources is one hunk of `review-and-response.md` at line 327.
+The execute ledger (`conversion/execute/`, change `draft-execute-workflow`)
+reads the kit at `d4fadebb`; its kit sources are identical at the change's
+worktree tip `03486874`.
 Mode of this workspace: non-normative design; owner-approved on 2026-10-18 as a
 scratch workspace outside the kit repository. Not under OSGK governance: the
 plan of record is this file, one commit per sitting, checker at zero.
@@ -56,15 +59,19 @@ contradict a decision.
 | frame | passes 1–4c done (2026-10-26): 2,547 rows, 0 review, 0 conflict; 63 distillation groups (G62 `review.plan`, G63 `review.delivery` added in 4c); `drafts/frame.md` holds the preamble (3 topics), 23 rule items (3 complete, 20 addenda to the planning rules), 3 information, 4 facts, 15 commands and 4 profiles, all `draft`, with `drafts/frame.mapping.md`; C1–C3 and the owner decisions after 4a (observers, O1, O5, templates) applied; pass 4c re-pointed the 54 plan-review, delivery-review and execution-approval rows and the drafts to `review.plan` and `review.delivery` (for-owner A12); checker non-strict 0 problems, `--strict` 27, all rows held for other workflows (A5, T6). Template proposals await the owner in `conversion/frame/for-owner.md`. Rules merge done (2026-10-26): the 23 rule items are retired into `drafts/rules.md` (31 whole rules with Intent and lead-phrase Statements; `drafts/rules.mapping.md`); the web-review tooling closed T4 and T6, so `--strict` is 18 (A5 only). Templates sitting done (distiller, 2026-10-26): every template under `templates/` carries its declared properties as `key: value` lines above the body (the "Outcome", "Target", "Kind" and "Decision" headings became properties), the frame's four template proposals are applied, and `templates/examples/` holds one populated example per template (16) and two end-to-end runs (planning ledger 13 entries, change ledger 10) of one imagined change; 7 questions and the rule-named items are in `conversion/frame/for-owner.md`; checker unchanged (planning 0, frame 18). Owner review of the templates done 2026-10-27 (nine decisions). Propagation done (distiller, 2026-10-27): the nine decisions carried through `framework.md`, the schema, the planning and frame drafts and mapping, the rules, both ledgers and distillations, the brief's register and §13, and `templates/` (folder renamed `idea-ledger`, four templates and their examples retired, the runs and timeline rewritten without the parked stretch); checker planning 0, frame 18; `framework.md` 0 problems. Next: the owner's spot-read of the drafts; the change workflow's pass 0 |
 | change | passes 0–4b done (2026-10-27): 682 rows (673 plus 9 decision rows), 0 problems, 0 warnings, 0 `review:`; `--strict` 23, all `change.execute/step:*` rows held for the execute workflow. Passes 2b, 3, 4a and 4b ran as **sitting A of the compressed-pass trial** (distiller, Claude Fable 5.1, high; four commits `mapping(change): pass <n> distiller (trial)`): 2b sample seed 20261027, 27 rows, 0 corrections, 2 judgment calls re-pointed (R103a, R137); `distillation.md` 351 rows in 43 groups; `drafts/change.md` holds the preamble topic `open-items`, the `change` item with the specs, tasks and drafts entries, the `change.write` command and the `change.write` action (five steps, four records, the plan written route); `verification.by-risk` drafted whole and six shared rules extended in `drafts/rules.md`; `drafts/change.mapping.md`; 0 conflicts, departures D1–D3 and F1–F5, questions Q1–Q4. **Sitting B** done 2026-10-27 (converter, Claude Opus 5.5, high; passes 5a and 5b with the compression assessment; `conversion/change/audit.md`, `for-owner.md` rewritten): 5a sample seed 20261028, 36 of 351 rows, 0 misses; independent 2b sample seed 20261029, 26 rows, 0 misclassified; the distiller's sample reproduced exactly; 49 elements, 1 contradicting (AU2), 3 light; 4 conditions lost (1 medium); **AU1 material**: 60 rows planning G29/G33 and the frame hold for `change.write` uncited, six task-writing duties in no draft. Verdict: **keep with named adjustments** (cross-ledger held groups listed in the prompt, departures checked against the schema, cross-item additions placed). Remediation A done 2026-10-27 (distiller; AU1: 60 held rows dispositioned in `distillation.md` Part E, the six duties in the drafts; `770b001`). Owner decisions the same day on AU2, AU3, AU5, Q4, Q5 and the several-findings rule. Remediation C done 2026-10-27 (distiller, Claude Fable 5.1, medium): the decisions applied to `drafts/change.md` (re-entry runs the whole action; unticked tasks the writer's; the specification impact the design's, Context plainly `same`), with leave to `drafts/planning.md` (the design's specification-impact statement; the fresh-planner Context contingency on `change.propose` and `idea.intent`, "absent: same" for the owner to confirm) and `drafts/frame.md` (the origin entry's `change`, `idea`, `item`, `summary` properties; the review entry's one route and `overtaken`; `plan.progress` read by `change.write`); frame ledger R267, the 17 documentation rows and R2132 re-pointed (`prop:`); change ledger Notes and distillation updated, D2 and F1 retired; checker change 0 and strict 23, planning 0 and 0, frame 0 and strict 18 (R475b plus the 17 `plan-documentation` rows the checker cannot resolve across drafts: `framework.md`'s `change.write` lacks the step). Remediation B done 2026-10-27 (converter, Claude Opus 5.5, medium; AU4, AU6–AU10; `a9b2ed6`, then the owner's three answers applied: AU4 placed, R121 and R133 `superseded:M4`, Q3 yes). Next: owner review of the change drafts |
 | review | passes 0 to 5b done (2026-11-09, change `draft-review-workflow`): S1 converter (Claude Opus 5.5 medium), passes 0, 1 and 2a: 1,279 rows from 7 source files at `9fd9aedd`, 91 `review:` rows; S2 distiller (Claude Fable 5.1 high), passes 2b, 3, 4a and 4b, one commit each (`9bb33e6e`, `a55d6282`, `9935d08e`, `05328d69`): 2b sample seed 20261109, 47 of 934 rows, 1 correction; 0 conflicts, questions Q1–Q3 (the disposition entry's name, where effectively new is asked, item 29) in `conversion/review/for-owner.md`; `distillation.md` 753 rows in 72 groups with Part H citing the 135 rows the planning, frame and change distillations hold; `drafts/review.md` holds the four review actions (`review.delivery` with three review steps; `review.dispose` with the `review disposition` entry, the `execution-stop` route command, the `resume` route and the round-limit stop), the `change-ledger` and `idea-ledger` items drafted whole with the `of` property and the disposition entry, and the `execution-stop` command; `drafts/templates/` holds both review templates (items 7 and 11), the two disposition templates and five examples; `drafts/review.mapping.md` holds the element tables, the four regression scenarios, held items H-R1–H-R7, H-I1–H-I4, H-T1–H-T6, H-C1, H-K1–H-K3 and departures D1–D9. Checker 0 problems, 0 warnings, normal and strict; planning 7 / frame 3 (strict 4) / change 0 (strict 23) unchanged; nothing under `openspec-kit2/` changed. S3 converter (Claude Opus 5.5 high, fresh), passes 5a and 5b: `audit.md` (seed 20261109, 74 of 734 rows, 2 misses; 73 elements, 0 unsupported; 2 conditions lost; replay of the 2026-11-03 archived change, 3 differences with no departure); remediation AF-1 to AF-7, 3 material (AF-1 rehearsal whitespace policy, AF-2 store handling, AF-3 one round count across plan and delivery reviews), 4 minor, 1 needing the owner (AF-3); `for-owner.md` rewritten with questions for the owner 1–4 (item 29 first); checker unchanged. R1 (Claude Fable 5.1 high, work session): AF-1, AF-2, AF-4 to AF-7 fixed (`636936e7` to `b280c126`): held items H-K4 (`openspec-archive-rehearsal`, the full-tree whitespace policy on every run) and H-K5 (`openspec-apply-instructions`, store handling; stores judged inside the design), departure D10, G64–G66 corrected, eight double-listed rows resolved, one example comment; AF-3 left for the owner's question 2; checker unchanged (review 0 / 0; planning 7 / 7, frame 3 / 4, change 0 / 23). Owner stop (design D5) done 2026-11-09: four answers recorded verbatim in `for-owner.md` (`894d23e0`): item 29 decided by the owner's own task standard (not the sheet's option (a)), the round count (a), the entry's name (a), effectively new as drafted. R2 (Claude Fable 5.1 high, work session, 2026-11-09; `e6f65317`, `af27343f`, `ecea0efe`): the task standard drafted at `review.planning` › `plan-faithful` (citing `work.delegation`) with held items H-K6–H-K8 for `change.write`, `review-plan-fidelity` and `work.delegation`; H-R1's delivery-count sentence (AF-3 remediated); the two accepted recommendations recorded on their rows; nothing left open; checker unchanged (review 0 / 0; planning 7 / 7, frame 3 / 4, change 0 / 23). Next: the Execute orchestrator's records and verification, Change Review, then the owner's read of the drafts (Human Acceptance 1) |
-| execute, complete | not started; `sources.txt` written when the previous workflow reaches owner review |
+| execute | passes 0 to 5b done (2026-11-09, change `draft-execute-workflow`): S1 converter (Claude Opus 5.5 medium), passes 0, 1 and 2a: 658 rows (435 source rows, 223 split rows) from 5 whole source files and 2 `agent-action-runtime` headings at `d4fadebb`, 77 `review:` rows; S2 distiller (Claude Fable 5.1 high), passes 2b, 3, 4a and 4b, one commit each (`fa5e5b52`, `9e9fa4a3`, `a0008c14`, `113723f7`): 2b sample seed 20261110, 22 of 445 rows, 0 corrections; 0 conflicts, questions Q1 (the task progress lines as step text) and Q2 (the conditional review entry) and assumptions A1–A3 in `conversion/execute/for-owner.md`; `distillation.md` 437 rows in 52 groups with Part F citing the 59 held rows (planning 1, frame 27, change 27, review 4); `drafts/execute.md`: `change.execute` (six steps; the delegate route as a delegate step, the archived correction as a scope condition, no re-entry step, `verify-units` writing the evidence entry's Verification section per A3 answer 6), `execute.worker` (`do-task`, `is-each-task-done`), the new rule `evidence.live-behaviour-check`; templates `change-ledger/evidence.md`, `change-ledger/blocker.md`, `change/tasks.md` and three examples under `drafts/templates/`; held items H-R1–H-R3, H-I1–H-I3, H-T1–H-T6, H-K9–H-K11 and departures D1–D9 in `drafts/execute.mapping.md`; the 24 held change and frame rows re-labelled; ledger 662 rows (658 plus 4 decision rows), 0 problems, 0 warnings, `--strict` 0; the four other ledgers at D6 (planning 7/7, frame 11/11, change 0/0, review 0/0); S3 converter (Claude Opus 5.5 high, fresh), passes 5a and 5b: `conversion/execute/audit.md`, sample seed 20261109, 44 of 437 rows, 1 miss (R165, material), 3 conditions lost, 2 replay differences, one constructed item-31 case; 11 findings AF-1 to AF-11 (6 material, 5 minor), 2 needing the owner; `for-owner.md` rewritten (D1–D10, A1–A3, Q1–Q4, T1–T3); checker unchanged through S3 (review warnings 9 and change 32 include 16 execute rows cited into review and `change.write` steps, AF-11). R1 (Claude Fable 5.1 high, work session, 2026-11-09): AF-1 to AF-4 and AF-7 to AF-11 fixed, one commit each (`02adc30d` to `ffb212c4`): the owner's Notes and card sentences restored exactly, held items H-I4 (cleanup task order), H-K12 (`live-check` role), H-F1 (nested checkboxes), the alias record restored, G38/G39/G47/G49 corrected, D10 listed; AF-5 and AF-6 left for the owner's Q3 and Q4 with R1's recommendations; checker unchanged (execute 0 / 0; change 0 / 0, frame 11 / 11, planning 7 / 7, review 0 / 0). Owner answers recorded 2026-11-09 (`ad82d440`): Q1, Q2 and Q4 accept the recommendations, Q3 answered with the owner's record (a stopped worker session is inspected, a blocked return, one fresh delegation after a temporary cause). R2 (Claude Fable 5.1 medium, work session, 2026-11-09), one commit per question (`0caad728`, `ba8d5cf7`, `b9f520cb`, `bdf4db00`): the Q3 record word for word in `delegate-tasks` and held as H-R4 (D11; for `recovery.bounded` since Change Review count 2 round 1, OF1); Q4 in `are-the-tasks-done`, the evidence template and H-I3, with `execution-stop` discarding the stopped units' own uncommitted edits held as H-K13 (D12; corrected in Change Review round 1, CR1, to keep the delivered work, the ticks and the evidence entries); 20 ledger rows carry `decision: owner 2026-11-09, Q<n>`; `for-owner.md` up to date; checker unchanged. A3 (no re-entry step) confirmed by the owner on 2026-11-09 in Change Review round 1, with the owner's addition OA1 held in H-R4; in Change Review count 2 round 1 the owner placed H-R4 in `recovery.bounded` and extended it to isolated reviewers (OF1). Next: the owner's read of the drafts (Human Acceptance 1, after the change's Change Review) |
+| complete | not started; `sources.txt` written when the previous workflow reaches owner review |
 
 ## Next step
 
-**A1a, change `draft-review-workflow`: Change Review, then the owner's
-read.** The five sittings are done (section "Review workflow drafted"
-below). The planner's Change Review comes next; then the owner reads the
-drafts (Human Acceptance 1), in the order of R2's handoff note in
-`conversion/review/progress.md`.
+**A1b, change `draft-execute-workflow`: the owner's read of the drafts.** S1,
+S2, S3 (passes 5a and 5b, the fresh converter's audit and sheet), R1 (the
+remediation of the audit's findings, nine of eleven fixed) and R2 (the owner's
+answers to Q1 to Q4 applied, AF-5 and AF-6 closed) are done. What remains is
+the owner's read of `drafts/execute.md`, `drafts/execute.mapping.md` and the
+drafted templates (Human Acceptance 1, after the change's Change Review). The
+owner confirmed A3 (no re-entry step) on 2026-11-09 in Change Review round 1. The
+change's own lifecycle (tasks, evidence, Change Review) stays with its planner.
 
 **Step 2 of the fold (owner).** The owner runs `osgk-roadmap-develop` in the
 kit, with `docs/kit-roadmap-draft.md` and `HANDOFF.md` as input. Step 1, the
@@ -323,6 +330,65 @@ Counts:
 
 HANDOFF items 7, 11, 14 (review part), 29, 30 and 43 (a) are marked with
 their locators.
+
+## Execute workflow drafted (2026-11, roadmap item A1b)
+
+Change `draft-execute-workflow`, base `d4fadebb` (design D3). The execute
+sources are mapped into `drafts/execute.md`: `change.execute`,
+`execute.worker` and the new rule `evidence.live-behaviour-check`. The
+drafted templates and examples are under `drafts/templates/`. The mapping,
+held items for A4b and departures are in `drafts/execute.mapping.md`.
+Nothing under `openspec-kit2/` changed; adoption is A4b's.
+
+| Sitting | Model | Work | Commits |
+| --- | --- | --- | --- |
+| S1 converter | Claude Opus 5.5 medium | passes 0, 1, 2a | `2b8b0b5a` to `9324ed6f` (8) |
+| S2 distiller | Claude Fable 5.1 high | passes 2b to 4b | `fa5e5b52` to `89442075` (5) |
+| S3 audit | Claude Opus 5.5 high | pass 5a, the 5b sheet | `10f9cf6a` |
+| R1 remediation | Claude Fable 5.1 high | AF-1 to AF-4, AF-7 to AF-11 | `02adc30d` to `e3eabd6a` (11) |
+| R2 owner answers | Claude Fable 5.1 medium | questions 1 to 4 | `0caad728` to `f886ba44` (5) |
+
+The owner's answers (2026-11-09, `conversion/execute/for-owner.md`) are:
+
+- Q1: the task progress lines stay step text.
+- Q2: `verify-units` keeps its conditional review entry (D9).
+- Q3: whenever a worker session stops, the dispatching session inspects
+  its record and worktree before acting on the result. A worker that stops
+  without returning is a blocked return; after a temporary cause it is
+  delegated once more to a fresh worker (D11). The general rule is held
+  for `recovery.bounded` (H-R4; owner, Change Review count 2 round 1,
+  OF1), and it covers isolated reviewers too.
+- Q4: on a mid-run plan correction, only the stopped units' own
+  uncommitted edits are discarded; the delivered work, the ticks and the
+  evidence entries stay. The stopped units' drafted entries are kept,
+  marked superseded and never verified, and drafted work that survived
+  the stop is verified only against an unchanged task (D12, H-K13;
+  corrected in Change Review round 1, CR1).
+
+Counts:
+
+- The execute ledger has 662 rows.
+- `check-mapping execute` reports 0 problems and 0 warnings, normal and
+  strict.
+- Planning, frame, change and review are at design D6's problem counts:
+  7/7, 11/11, 0/0 and 0/0. Change strict went from 23 to 0 and frame
+  strict from 12 to 11, as the 24 held rows were labelled.
+- Change warnings rose from 25 to 32 and review warnings from 0 to 9. The
+  increase is the cross-ledger warnings of execute rows on `change.write`
+  steps (R209b to R214, R268a, held for A4b) and on review steps.
+- The audit found AF-1 to AF-11 (6 material). R1 remediated nine; R2
+  closed AF-5 and AF-6 with the owner's answers.
+- Held items: H-R1 to H-R4, H-I1 to H-I4, H-F1, H-T1 to H-T6, and H-K9 to
+  H-K13.
+- Q7 (owner, Change Review count 3 round 1, OF2): Execute runs fresh, one
+  delegate step, the plan sets each task's context and executor level, and a
+  ladder of executor levels with Fable above strong; recorded only, for A4b
+  and C1.
+- Departures: D1 to D12.
+
+HANDOFF items 7 (execute pair), 8, 9 (execute part), 14 (execute part), 31
+and 43 (b), and the documentation-family criterion (execution part), are
+marked with their locators.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

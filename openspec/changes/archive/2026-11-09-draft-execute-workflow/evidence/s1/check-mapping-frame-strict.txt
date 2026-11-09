@@ -1,0 +1,77 @@
+2656 rows
+drafts: framework.md restricted to the 0 actions adopted in history/adopted-drafts/frame.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
+  action:change.complete: 17
+  action:change.execute: 23
+  action:change.propose: 24
+  action:change.write: 34
+  action:execute.worker: 4
+  action:review.delivery: 73
+  action:review.planning: 8
+  command: 217
+  dropped: 14
+  fact: 40
+  information: 45
+  left-to: 583
+  out-of-scope: 522
+  preamble: 24
+  profile: 13
+  routing-layer: 230
+  rule: 327
+  superseded: 416
+  tool: 42
+42 warnings:
+ - R232: source ".openspec-kit/standards/harness-workspaces.md#Confirm the launch ¶4" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R233: source ".openspec-kit/standards/harness-workspaces.md#Confirm the launch ¶5" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R275: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2310: source ".openspec-kit/standards/harness-workspaces.md#Confirm the launch ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2324: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2325: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2298: goes to command:model-roles but no distillation group lists it
+ - R2300: goes to profile:user-selected but no distillation group lists it
+ - R2310: goes to command:model-roles but no distillation group lists it
+ - R2311a: goes to command:session-launch but no distillation group lists it
+ - R2311d: goes to command:session-launch but no distillation group lists it
+ - R2311f: goes to command:session-launch but no distillation group lists it
+ - R2313: goes to command:session-launch but no distillation group lists it
+ - R2323: goes to command:session-launch but no distillation group lists it
+ - R2326: goes to command:integration-check but no distillation group lists it
+ - R2327: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2329: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2330: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2331: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2343: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2344a: goes to command:session-launch but no distillation group lists it
+ - R2344d: goes to command:session-launch but no distillation group lists it
+ - R2345a: goes to rule:review.isolation but no distillation group lists it
+ - R2345b: goes to preamble:blocked-route but no distillation group lists it
+ - R2346: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2347: goes to rule:review.isolation but no distillation group lists it
+ - R2348: goes to rule:review.isolation but no distillation group lists it
+ - R2352a: goes to command:session-launch but no distillation group lists it
+ - R2354: goes to command:session-launch but no distillation group lists it
+ - R2356: goes to profile:user-selected but no distillation group lists it
+ - R2357: goes to command:session-launch but no distillation group lists it
+ - R2365: goes to command:model-roles but no distillation group lists it
+ - R2369: goes to preamble:context-rules but no distillation group lists it
+ - R2370: goes to command:model-roles but no distillation group lists it
+ - R2371: goes to preamble:context-rules but no distillation group lists it
+ - R2372: goes to command:session-launch but no distillation group lists it
+ - R2374: goes to command:session-launch but no distillation group lists it
+ - R2375: goes to command:session-launch but no distillation group lists it
+ - R2376a: goes to profile:planner but no distillation group lists it
+ - R2376c: goes to profile:planner but no distillation group lists it
+ - R2377b: goes to profile:user-selected but no distillation group lists it
+ - R2379a: goes to command:session-launch but no distillation group lists it
+12 problems:
+ - R475b: step placeholder * must be a label before --strict
+ - not in ledger: .openspec-kit/standards/harness-workspaces.md#Who approves which launch
+ - not in ledger: .openspec-kit/standards/harness-workspaces.md#Helper limits
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Paseo provisioning accepts a caller branch prefix
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Change Initiate launches name their target from any checkout
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Named Initiate launches keep their guards
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Every session launches through the helper
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Work launches take an owner-named pair or role
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: The helper validates the whole call before any effect
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: The helper prints usage for help in every form
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: The helper derives values it can prove
+ - not in ledger: openspec/specs/governed-work/spec.md#Requirement: Agents correct and retry a refused launch up to three attempts

@@ -357,7 +357,7 @@ where the two meet.
 
 ### A1b. Draft the execute workflow
 
-- **Status:** Proposed.
+- **Status:** Done; [draft-execute-workflow](../../openspec/changes/archive/2026-11-09-draft-execute-workflow/).
 - **Outcome:** Drafts of `change.execute` and `execute.worker`. They include:
   - the 24 held rows;
   - `task` on evidence and verify-not-redo on re-entry (items 8 and 9);

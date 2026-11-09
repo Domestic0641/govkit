@@ -1,7 +1,7 @@
 # Change ledger · change export-footnotes · `openspec/changes/export-footnotes/ledger.md`
 
-<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Otherwise the templates sitting's example, unchanged. -->
-<!-- Example run (templates sitting, 2026-10-26). The whole change ledger of the imagined change export-footnotes in the project notebook, every entry kind in the order the actions wrote it: origin (change.propose), review (change.write's self-check), review (review.planning, isolated, with the execution approval), three evidence entries and the verify-units review (change.execute), review (review.delivery, isolated), acceptance and completion (change.complete). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/change-ledger/ are these entries where the kinds coincide. The review.planning entry's lines are labelled with review.planning's step labels (owner, 2026-10-27). -->
+<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Edited by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T4 of drafts/execute.mapping.md): the three evidence entries carry the `task` and `outcome` properties and a Verification section each, into which the separate verify-units review entry (the old entry 7) is folded (A3 answer (6)); entry 7 is now the pre-integration check's evidence entry, written by the tasks done route's command; the delivery review's references follow. Otherwise the templates sitting's example, unchanged. -->
+<!-- Example run (templates sitting, 2026-10-26). The whole change ledger of the imagined change export-footnotes in the project notebook, every entry kind in the order the actions wrote it: origin (change.propose), review (change.write's self-check), review (review.planning, isolated, with the execution approval), three evidence entries with their Verification sections and the pre-integration check's evidence entry (change.execute), review (review.delivery, isolated), acceptance and completion (change.complete). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/change-ledger/ are these entries where the kinds coincide. The review.planning entry's lines are labelled with review.planning's step labels (owner, 2026-10-27). -->
 
 ---
 
@@ -150,9 +150,11 @@ purpose: prove done item 1 (footnotes rendered and linked)
 authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: passed at d8e4f21
+task: 1
+outcome: done
 
 ## Number
-Task 1 (tasks entry), proving done item 1 of the intent.
+Done item 1 of the intent.
 
 ## Claim
 Exporting a note with footnote references and definitions to HTML produces a page in which every reference is a link to its footnote and the footnote definitions appear once, at the end, under the heading "Notes".
@@ -168,6 +170,9 @@ Passed at `d8e4f21`, 1 test in 0.3 s, after the extension was enabled in `notebo
 
 ## Limitation
 The test checks the markup, not the page as the site generator renders it; done item 2, the owner's observation of the published page, covers that.
+
+## Verification
+Pass. Checked at `d8e4f21` against task 1 and its proof, the design's decision on the extension and the heading, and `plan.progress` as `openspec instructions apply --json` reported it: the test the task names passes; the diff is the configuration line and the test with its fixture. The task was ticked after this check, in the same session (no worker was delegated).
 
 ---
 
@@ -186,9 +191,11 @@ purpose: prove done item 3 (notes without footnotes unchanged)
 authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: failed once (fixture line endings), corrected, passed at d8e4f21
+task: 2
+outcome: done
 
 ## Number
-Task 2 (tasks entry, `openspec/changes/export-footnotes/tasks.md`), proving done item 3 of the intent.
+Done item 3 of the intent.
 
 ## Claim
 A note without footnotes exports to HTML byte for byte as before the change: the golden file produced at `4a1c9e7`, before the renderer configuration changed, equals the output after it.
@@ -204,6 +211,9 @@ First run, at `c3b7e90`: failed. The comparison reported a difference on every l
 
 ## Limitation
 One fixture note; it does not exercise every Markdown construct the export supports. The construct list is `export-check`'s, and this test does not read it.
+
+## Verification
+Corrected, attempt 1, then pass. Checked at `c3b7e90`, then `d8e4f21`, against task 2 and its proof. Found: the golden-file test failed on line endings, not on the renderer's output. Changed: the fixture's line endings and a `.gitattributes` line, as Result records, with the failed run preserved; the renderer and the claim untouched. Rechecked: the test passes. The task was ticked after the second run, in the same session.
 
 ---
 
@@ -222,9 +232,11 @@ purpose: apply the drafted documentation and show it is in place
 authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: done at d8e4f21; the strict documentation build passes
+task: 3
+outcome: done
 
 ## Number
-Task 3 (tasks entry), the documentation task; it proves no done item of its own and supports done item 1's documentation.
+None; the documentation task supports done item 1's documentation.
 
 ## Claim
 `docs/export.md` lists footnotes under "Supported syntax" with the "Notes" heading, as the drafted text in the change folder says, and the changelog carries one line under "Unreleased".
@@ -241,51 +253,49 @@ Done at `d8e4f21`. The section reads as drafted; `mkdocs build --strict` passed 
 ## Limitation
 None; a documentation edit with a single owner document.
 
+## Verification
+Pass. Checked at `d8e4f21` against task 3 and its proof and the drafted documentation in the change folder: the applied text matches the draft as a section replacement with no adaptation beyond the heading level; the one referring document (the changelog line) keeps its treatment, a thin reference that links the section and copies nothing; the strict build passes. The task was ticked, in the same session.
+
 ---
 
-# 7 · review · change.execute / tasks done
+# 7 · evidence · change.execute / tasks done
 
 entry: 7
-kind: review
+kind: evidence
 record: change-ledger
 change: export-footnotes
 action: change.execute
 route: tasks done
 date: 2026-12-03
 session: executor-20261203-1
-source: each unit as it returned, against its task and proof (entries 4 to 6)
-purpose: the supervisor's check of each unit before its task is ticked
-authority: owner, 2026-12-02, "Execute now, local only as approved."
+source: the staged delivery at d8e4f21 and the project's pre-integration check declaration
+purpose: run the declared pre-integration check on the staged delivery before the delivery commit, as the tasks done route's command does
+authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
 base: 4a1c9e7
-summary: task 2 corrected once; all three ticked
-subject: implementation
-coverage: new
-rigor: Focused
-result: corrected
-of: change › tasks v1 (1 to 3); entries 4, 5, 6
+summary: pre-integration check: none declared
+task: none
+outcome: done
 
-## Coverage and rigor
-Reviewed: each unit as it returned, against its task and the proof the task names, at the commits the evidence entries record, with the delivery complete at `d8e4f21`. Coverage new: the first delivery of this plan. Rigor Focused, consumed from the plan review. Round 1.
+## Number
+None; the route command's record, not a task's proof.
 
-## Isolation
-none. change.execute's review step is a self-check, never isolated; the independent review is review.delivery's.
+## Claim
+The project declares no pre-integration check, so nothing about integration changes for this delivery.
 
-## Lines
+## Command or observation
+`./osgk integration-check run --json` on the staged delivery, run by the tasks done route's command before the commit; the checked tree is the staged delivery before this entry was added.
 
-### verify-units · task 1
-of: entry 4; change › tasks v1 task 1
-Checked at `d8e4f21`. Reference: task 1 and its proof, the design's decision on the extension and the heading, the plan's `plan.progress` as `openspec instructions apply --json` reported it. Result: pass. The test the task names passes; the diff is the configuration line and the test with its fixture; the task was ticked after this check.
+## Result
+pre-integration check: none declared
 
-### verify-units · task 2
-of: entry 5; change › tasks v1 task 2
-Checked at `c3b7e90`, then `d8e4f21`. Reference: task 2 and its proof. Result: corrected, attempt 1. Found: the golden-file test failed on line endings, not on the renderer's output. Changed: the fixture's line endings and a `.gitattributes` line, as the evidence entry records, with the failed run preserved; the renderer and the claim untouched. Rechecked: the test passes; the task was ticked after the second run.
+## Path or commit
+The staged delivery committed as `d8e4f21` on `change/export-footnotes`.
 
-### verify-units · task 3
-of: entry 6; change › tasks v1 task 3
-Checked at `d8e4f21`. Reference: task 3 and its proof, the drafted documentation in the change folder. Result: pass. The applied text matches the draft; the strict build passes; the task was ticked.
+## Limitation
+None; with no declaration, review.delivery reads this line and change.complete records the same line at the archive.
 
-## Limitations
-All three tasks ran in this session; no worker was delegated, so no returned unit was verified across a session boundary.
+## Verification
+Not applicable; the entry is the route command's record and no task names it.
 
 ---
 
@@ -299,7 +309,7 @@ action: review.delivery
 route: delivery passed
 date: 2026-12-03
 session: planner-20261203-1
-source: the delivery at d8e4f21 against the plan at 4a1c9e7 and the evidence (entries 4 to 6)
+source: the delivery at d8e4f21 against the plan at 4a1c9e7 and the evidence (entries 4 to 7)
 purpose: the independent review of the delivery, producing the evidence per done item that acceptance reads
 authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval; the delivery review needs none of its own)
 base: d8e4f21
@@ -320,7 +330,7 @@ The review step ran isolated in review.worker, by rule review.isolation (first d
 
 ### review-delivery · the implementation against the plan
 of: the delivery at d8e4f21; change › tasks v1, specs v1, design v1; entries 4, 5, 6, 7
-Checked at `d8e4f21`. Reference: `change › tasks` (1 to 3, all ticked), `change › specs` (the delta), `change › design`, the evidence entries 4 to 6 and the supervisor's verification (entry 7), the archive rehearsal of the delta (`openspec-archive-rehearsal`, clean), the pre-integration check record (none declared), rules `review.rigor`, `verification.by-risk`. Result: pass. Every task is done with evidence that it was done, each independently re-run by the reviewer (both tests pass; the strict docs build passes); the ADDED requirement's two scenarios and the plain-note scenario are implemented, no accepted scenario removed or lost; behaviour and tests match the design's decisions; the configuration change follows the module's pattern; task 2's correction is a fixture fix, not a change to the claim, and its failed run is preserved; no delta was removed and the design's statement of the changed capability holds.
+Checked at `d8e4f21`. Reference: `change › tasks` (1 to 3, all ticked), `change › specs` (the delta), `change › design`, the evidence entries 4 to 6 with the supervisor's verification in their Verification sections, the archive rehearsal of the delta (`openspec-archive-rehearsal`, clean), the pre-integration check record (entry 7, none declared), rules `review.rigor`, `verification.by-risk`. Result: pass. Every task is done with evidence that it was done, each independently re-run by the reviewer (both tests pass; the strict docs build passes); the ADDED requirement's two scenarios and the plain-note scenario are implemented, no accepted scenario removed or lost; behaviour and tests match the design's decisions; the configuration change follows the module's pattern; task 2's correction is a fixture fix, not a change to the claim, and its failed run is preserved; no delta was removed and the design's statement of the changed capability holds.
 
 ### documents-match-plan · the delivered documents against the plan's treatment
 of: change › drafts v1; the delivered `docs/export.md` and the changelog at d8e4f21; change › tasks v1 task 3; entry 6
