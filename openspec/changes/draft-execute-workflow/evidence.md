@@ -534,3 +534,61 @@ Result: **Automated Evidence 1 and 2 pass.**
   `gateway.mjs` recorded at 1.2.
 
 Result: **Automated Evidence 3 passes.**
+
+## 7.5 Replay and sitting records (Automated Evidence 4 and 6)
+
+**Automated Evidence 4** (`W/conversion/execute/audit.md`, from the fresh
+S3 sitting):
+
+- §9 replays A1a's Execute run (archived change
+  `2026-11-09-draft-review-workflow`) through the drafts and covers design
+  D7's three points:
+  - S2 and S3 stopped and resumed (events 1, 2 and 5);
+  - the orchestrator stopped at task 4.2 and a fresh session resumed,
+    testing item 9 (event 3, matches);
+  - the Change Review round 1 correction re-entered Execute (event 4).
+- §10 walks item 31 on a case headed "Constructed case (item 31), labelled
+  as such" and marked "*Constructed, not observed.*", separate from the
+  replay. It covers what stays and what is reverted, and `execution-stop`.
+- §1, §2 and §5 cover the coverage sample (44 rows, seed 20261109),
+  drafts-to-rows and the cross-ledger check.
+- **After remediation:** the replay's two differences with no departure
+  are AF-5 (event 1; R2, departure D11) and AF-10 (event 4; R1). The
+  constructed case's gap is AF-6 (R2, D12). All 11 findings carry a
+  `Remediated:` line (R1 lists nine, R2 two), so no minor finding is left.
+  Event 2's "resume in place becomes re-entry" is read by the audit as K's
+  intent (no resume point), not a difference.
+- The execute checker is still 0 problems and 0 warnings (7.3).
+
+Result: **Automated Evidence 4 passes.**
+
+**Automated Evidence 6:**
+
+| Sitting | Launch command, pair (D1) | Session | Observed | Wait calls | Commits in `evidence.md` | Path and cell check |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | 2.1: `--model claude-bridge/claude-opus-5-5 --thinking medium` | `61683a0e-…` | pi, Opus 5.5, medium | 1 | 8 | 2.2 passed |
+| S2 | 3.1: `claude-fable-5-1`, `high` | `68c1e398-…` | pi, Fable 5.1, high | 1 | 5 | 3.2 passed (24 rows only) |
+| S3 | 4.1: `claude-opus-5-5`, `high` | `b9e1f204-…` | pi, Opus 5.5, high | 1 | 1 | 4.2 passed |
+| R1 | 5.1: `claude-fable-5-1`, `high` | `b7d24d98-…` | pi, Fable 5.1, high | 1 | 11 | 5.1 passed |
+| R2 | 6.2: `claude-fable-5-1`, `medium` | `c5afc18d-…` | pi, Fable 5.1, medium | 1 | 5 | 6.2 passed |
+
+Each sitting's section records the exact `session-handoff.mjs start
+--work` command, the helper's result (`evidence/<s>/`), the counts and 2
+`inspect` calls. Every requested pair matches design D1. Each section's
+D2 step 5 check confirms only permitted paths changed, and that in
+`W/STATUS.md`, the drift register and the change and frame ledgers only
+the permitted rows or cells changed.
+
+`W/conversion/execute/progress.md` names each sitting's commits, with two
+limits, recorded for Change Review:
+
+- A file cannot name the commit that contains it. Each sitting's closing
+  commit, and S3's single commit `10f9cf6a`, are named only in
+  `evidence.md`: S1 `9324ed6f`, S2 `89442075`, R1 `e3eabd6a`, R2
+  `f886ba44`.
+- S1's pass 0 commit `2b8b0b5a` is not named in `progress.md`; its pass 0
+  row has no commit. `evidence.md` (2.1) names it.
+
+Result: **Automated Evidence 6 passes for `evidence.md`.** `progress.md`
+falls short of naming every commit, as stated above. This is not a
+design D5 stop: no count, model or D2 step 5 check differs.
