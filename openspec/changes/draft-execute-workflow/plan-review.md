@@ -164,3 +164,20 @@ lists.
 - **Result:** stable at `9657d093`. Execution needs the owner's yes, which
   approves the five task files at `9657d093` verbatim, with their model
   pairs (design D1, D2).
+
+### Execution approval
+
+- **Owner words:** "execute", in answer to the stable return's question.
+  That question asked for a yes approving the five task files at `9657d093`
+  verbatim, with their model pairs, and starting Change Execute.
+- **Approves:** `sittings/s1-converter.md`, `sittings/s2-distiller.md`,
+  `sittings/s3-audit.md`, `sittings/r1-audit-remediation.md` and
+  `sittings/r2-owner-answers.md` as they stand at `9657d093`. The model
+  pairs are those in design D1: S1 Opus 5.5 medium, S2 Fable 5.1 high, S3
+  Opus 5.5 high, R1 Fable 5.1 high, R2 Fable 5.1 medium. Execute records
+  this as passed for the verbatim-task-text requirement.
+- **Waived, not passed:** the separate ask before each launch, model pair
+  included ("If I pre-approve it in the plan, I shouldn't have to approve
+  it again.").
+- **Launch:** Change Execute in a new session, through the helper, `worker`
+  role (`claude-bridge/claude-opus-5-5`, high).
