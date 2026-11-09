@@ -289,3 +289,80 @@ correction handoff.
   for the counts, K, validation, whitespace and the pre-integration
   record). Automated Evidence 9 stays Change Complete's.
 - **Result:** stable at `c727d0bf`. Ready for Human Acceptance 1.
+
+## Change Review count 2, round 1 (owner feedback)
+
+### Preflight
+
+- **Entry:** owner feedback on completed delivery after round 2 (stable at
+  `2bf9d876`), given to the Change Execute session and returned here by
+  it with no edits. Provenance: `human`. Owner's words, exact: "It's a
+  genrnal rule applies to isolated reviewers as well. It's part of
+  recovery."
+- **Placement:** branch `change/draft-execute-workflow`, merge base
+  `d4fadebb`, tip `2bf9d876`, worktree clean; this planner session.
+- **Count and coverage:** owner direction after control returned starts a
+  new count: round 1 of count 2. The feedback enters Stage 2 directly; a
+  correction from it is `bounded`.
+
+### Stage 2 (presiding planner)
+
+| Label | Disposition | Class and reach | Evidence |
+|---|---|---|---|
+| OF1 | Accept as owner direction. Two parts. (1) Isolated reviewers: H-R4 item 1 already says "execution, review and any other delegated work", and the placement names the review drafts' delegate steps, but item 4's coverage sentence names only the planner starting `change.execute`, `execute.worker` and the research workers; an isolated reviewer (`review.worker`, `W/drafts/review.md` line 163; the isolated Stage 1 reviewer) is not named. (2) "Part of recovery": H-R4 is held for `work.delegation` and D11 leaves the route-started part's home open, while K's `recovery.bounded` (draft, `framework.md` line 1757) covers failing attempts and a worker returning its blocker but no session that stops or is lost without returning. The owner's direction settles the home: the stopped-session rule is part of recovery. Remedy: H-R4 is retargeted to `recovery.bounded`, item 4 names isolated reviewers, and D11, STATUS and the owner sheet say so. No plan change: the plan holds additions as named items for A4b, and which rule holds this one is the owner's decision recorded here. | owner direction; delivery | `W/drafts/execute.mapping.md` H-R4 (line 62), D11 (line 143); `framework.md` `recovery.bounded`, `work.delegation`; STATUS line 359 |
+
+- **Roadmap:** none.
+- **Correction route:** the round 1 route the owner approved ("That's ok
+  sounds good"): a new Change Execute session (worker role,
+  `claude-bridge/claude-opus-5-5` high) makes the correction itself,
+  launching no sitting, then returns here for a bounded round 2 of this
+  count. The owner's feedback is the direction for the content.
+- **Acceptance:** not ready; Human Acceptance 1 waits for round 2.
+
+### Correction handoff to Change Execute
+
+Delivery baseline `2bf9d876` (delivery `c727d0bf`); this entry.
+Implementation-only; no plan, task file, design or proposal changes; no
+edit under `openspec-kit2/`.
+
+- **H-R4** (`W/drafts/execute.mapping.md` line 62):
+  - Target column: rule `recovery.bounded` (draft), not `work.delegation`
+    (owner, 2026-11-09, count 2 round 1, OF1: "It's part of recovery.").
+    Placement: a paragraph on a session that stops or is lost without
+    returning, after "How to escalate"; it applies to every session one
+    action or step starts: delegated workers (`execute.worker`, the
+    research workers, the review drafts' delegate steps), isolated
+    reviewers (`review.worker`) and sessions a route starts (the planner
+    starting `change.execute`). `work.delegation` gains nothing; A4b may
+    link it.
+  - Held text: keep items 1 to 4 word for word. Extend only item 4's
+    coverage sentence to name isolated reviewers: "This covers the
+    planner starting `change.execute`, `execute.worker`, the research
+    workers and isolated reviewers." Add after item 4, attributed (owner,
+    2026-11-09, Change Review count 2 round 1, OF1), the owner's words
+    verbatim: "It's a genrnal rule applies to isolated reviewers as well.
+    It's part of recovery." (typing slip kept, marked `[sic]`).
+- **D11** (line 143): the general rule is held for `recovery.bounded`
+  (OF1), not `work.delegation`; replace the note that A4b places the
+  route-started part "possibly outside `work.delegation`" with the
+  owner's placement; A4b applies it to every delegating and isolating
+  action, the review drafts included.
+- **Other references:** STATUS line 359 and any other W or C current-state
+  line naming H-R4 as `work.delegation`'s addition. Keep historical lines
+  (the owner's approved Q3 record at `for-owner.md` line 149 and the
+  quoted messages) unchanged.
+- **Owner sheet:** add under **Owner answers** a "Change Review count 2,
+  round 1" entry with the owner's words and what was applied; update D11's
+  line (line 46) and Q3's Applied line (line 67) where they name
+  `work.delegation` as the rule's home.
+- **Not changed:** `delegate-tasks`' text (the owner's Q3 record word for
+  word); `drafts/execute.md` line 34's `Ref: rules work.delegation`
+  (it refers to the delegation rule the step follows, not to H-R4).
+- **Checks after:** as round 1's correction: `check-mapping.mjs` planning
+  7/7, frame 11/11, change 0/0, review 0/0, execute 0/0; K unchanged;
+  `check-framework.mjs` 41 `ok`; `check-server.mjs` 0 problems, 6 draft
+  actions; `openspec validate --strict`; whitespace against the merge
+  base; a fresh pre-integration check (log outside the repository);
+  `evidence.md` section "Change Review count 2 round 1 correction".
+  Commit with the `execute:` prefix and return with `start --entry
+  osgk-change-review`.
