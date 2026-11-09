@@ -497,7 +497,8 @@ R1 (Claude Fable 5.1 high, 2026-11-09), one line per finding:
 
 - **AF-1.** Remediated: held item H-K4 added for A4b on the `openspec-archive-rehearsal` Definition (the full-tree whitespace policy on every run, a proven preserved-evidence finding non-blocking and never clean, missing proof blocking); G66 reheaded "adds: held item H-K4" with its "Already stated" corrected and change row 141a cited (`drafts/review.mapping.md`, `conversion/review/distillation.md`, `636936e7`)
 - **AF-2.** Remediated: stores judged inside the design (the frame's `left-to:openspec` rows cover the OpenSpec skills' store selection, not the kit's guard, and no register decision removes stores), so R94b, R347 and R348 keep their destination; held item H-K5 added for A4b on the `openspec-apply-instructions` Definition (verify store support, propagate `--store`, fail closed for a required store, record the local-root limitation); G65 reheaded "adds: held item H-K5" with its "Already stated" corrected (`drafts/review.mapping.md`, `conversion/review/distillation.md`, `925fb8a3`; citation form `080e69d0`)
-- **AF-3.** Left: material, needs the owner's answer to for-owner question 2; recommended (a); R2 drafts H-R1's sentence if the owner chooses it
+- **AF-3.** Left by R1: material, needs the owner's answer to for-owner question 2; recommended (a); R2 drafts H-R1's sentence if the owner chooses it
+- **AF-3.** Remediated in R2 (Claude Fable 5.1 high, 2026-11-09): the owner chose (a) (for-owner question 2, 2026-11-09); H-R1 now says the first review of a complete delivery starts a new count at round 1 and a plan review entered for a delivery finding carries that delivery count (`drafts/review.mapping.md` H-R1, `conversion/review/distillation.md` G36; the change-ledger review and review-disposition templates and the disposition example name the delivery's count; R547, R771b, R772c carry the decision). In the replay, the first delivery review becomes round 1 and runs unattended, as the kit did
 - **AF-4.** Remediated: departure D10 added, the in-round correction, with schema §3/§3a and the one-disposer rule and the knock-on on the round count naming question 2 (`drafts/review.mapping.md`, `8942a610`)
 - **AF-5.** Remediated: G64's "Already stated" now names the item's actual sources (role configuration, owner-named pair, situational recommendation) and cites R518's and R539's controlling-plan precedence as cut by M3, as frame rows 1841 and 1842 are (`conversion/review/distillation.md`, `0fc64fd3`)
 - **AF-6.** Remediated: the header comment of the idea-ledger review example rewritten for entry 6, `change.propose`'s self-check review (`drafts/templates/examples/idea-ledger/review.md`, `b280c126`)
@@ -508,6 +509,6 @@ R1 (Claude Fable 5.1 high, 2026-11-09), one line per finding:
 - 3 judgment, 4 mechanical.
 - 1 needs the owner: AF-3.
 
-**Order.** Remediation should come first. AF-1 and AF-2 need no owner decision. AF-3 needs the owner's answer before its fix is drafted.
+**Order.** Remediation should come first. AF-1 and AF-2 need no owner decision. AF-3 needs the owner's answer before its fix is drafted. (After R2: all seven remediated.)
 
 **Withdrawn during the audit.** A suspected lost exception at G10 (the owner's advance execution approval) is not a finding. The preamble (`framework.md:66`) carries that approval as `execution-approved`.

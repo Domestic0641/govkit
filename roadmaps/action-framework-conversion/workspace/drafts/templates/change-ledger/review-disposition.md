@@ -19,7 +19,7 @@ coverage: bounded | effectively new
 round: <n> of the current count; stopped at the limit: yes | no
 
 ## Round
-The round number within the current count and what opened the count (the first review, or the owner's direction that reset it, quoted or referenced); whether this run reached the limit and stopped for the owner, and, when it did, the owner's decision: continue with another round, or the owner's own decisions on the open lines.
+The round number within the current count and what opened the count (the first review, the first review of the complete delivery, or the owner's direction that reset it, quoted or referenced); whether this run reached the limit and stopped for the owner, and, when it did, the owner's decision: continue with another round, or the owner's own decisions on the open lines.
 
 ## Lines
 One section per line disposed, in the order of the review entries, each a readable section and never a table. Each section opens with `of:` naming the review entry and line (or the blocker) it disposes, then:

@@ -21,7 +21,7 @@ coverage: bounded
 round: 1 of the current count; stopped at the limit: no
 
 ## Round
-Round 1 of the count opened by the owner's execution approval on 2026-12-02 ("Execute now, local only as approved."), the first correction round of this delivery; the limit is not reached.
+Round 1 of the count opened by the first review of the complete delivery (entry 8): the plan reviews' count ended with the plan, and this is the first correction round of this delivery; the limit is not reached.
 
 ## Lines
 
