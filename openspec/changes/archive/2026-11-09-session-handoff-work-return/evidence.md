@@ -74,3 +74,16 @@ Limitation: the unit tests do not exercise the real top-level derivation; the li
 - **CR3:** `harness-workspaces.md` sentence qualified: a return never starts a planner while one is found; concurrent approved returns are not serialized, so two that both find none can each start one.
 - **CR4:** `governance-actions.html` change is the expected generated consequence of task 3.4 (managed-block sentence), not extra scope. Test totals: `node --test tests/session-handoff.test.mjs` covers one file (now 119 pass, 0 fail); `./osgk-test` is the fast inventory (now 185 pass, 0 fail; was 183); the integration check runs the full suite plus the catalog `--check` (564 tests, 562 pass, 0 fail, 2 skipped). The totals differ by scope.
 - **CR5:** `./osgk integration-check run` on the staged corrected delivery (before this record): `pre-integration check: mode=full base=3fff00c547f311ac4b8758eb66e5bd5a59ed5709`; 564 tests, 562 pass, 0 fail, 2 skipped; checked tree id `c9d603fd5734442c4edee8686d7e8f370d91c09a`. This supersedes the earlier pre-integration record.
+
+## Completion: practice archive and pre-integration gate
+- Origin: standalone change, no roadmap Status edit (no-op). A = 5c04a8bc, T = 3fff00c5 (ancestor of A).
+- `openspec-archive-rehearsal --target-ref main --run-integration-check`: `passed`; specCombination `passed`; whitespace findings none.
+- `integrationCheck`: pass, checked tree id `f0d2a43981107d894e410b3553f5037601af96b4`, T commit `3fff00c547f311ac4b8758eb66e5bd5a59ed5709`; full suite 564 tests, 562 pass, 0 fail, 2 skipped.
+
+## Completion: archive results
+- Real archive: `openspec-native archive --json --yes` succeeded once; archived as `2026-11-09-session-handoff-work-return`; specs updated (added 3, modified 4, removed 0, renamed 1) in `openspec/specs/governed-work/spec.md`. No warnings.
+- `--compare-synced` against the saved practice-archive JSON: `passed`, no divergent paths.
+- `openspec validate --specs --strict`: 27 passed, 0 failed.
+- Links: no relative Markdown links in the archived files; no incoming references to the old active path. No rewrites needed.
+- Roadmap: standalone, no Status edit; no material strategy consequence.
+- Paseo workspace and worktree retained (default).
