@@ -154,7 +154,7 @@ Result: **S1 passed design D2 step 5.** The session is left idle.
 
 - **B:** `1d3aba46` (after the orchestrator's record commit for S1;
   worktree clean). Start state: the S1 check counts (`evidence/s1/`).
-- **Launch command** (2026-11-09T17:33Z, Bash time limit 700 s):
+- **Launch command** (2026-11-09T17:33:09Z, Bash time limit 700 s):
 
   ```sh
   node .openspec-kit/bin/session-handoff.mjs start --work \
@@ -227,3 +227,57 @@ Result: **S1 passed design D2 step 5.** The session is left idle.
   running.
 
 Result: **S2 passed design D2 step 5.** The session is left idle.
+
+## 4.1 and 4.2 S3: fresh audit 5a and owner sheet 5b
+
+- **B:** `569cd91f` (after the orchestrator's record commit for S2;
+  worktree clean). Start state: the S2 check counts (`evidence/s2/`).
+- **Launch command** (2026-11-09T18:20:51Z, Bash time limit 700 s), a new
+  session:
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/draft-execute-workflow/sittings/s3-audit.md \
+    --model claude-bridge/claude-opus-5-5 --thinking high --task-source owner \
+    --approval "execute, approving the task files at 9657d093; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."
+  ```
+
+- **Helper result** (`evidence/s3/helper-result.json`): exit 0,
+  `status: launched`, `reason: packet-delivered`, one attempt (`started`),
+  selection `owner-named`, requested `pi` /
+  `claude-bridge/claude-opus-5-5` / `high`, session
+  `b9e1f204-c3f5-48d3-bb2e-94f1ef38e6be`.
+- **Observed model** (`paseo inspect`, after launch and when idle): `pi`,
+  `claude-bridge/claude-opus-5-5`, `high`. Equal to D1.
+- **Wait calls:** 1; nothing between waits; 2 `inspect` calls.
+- **Commit after B** (1): `10f9cf6a` S3 audit and owner sheet.
+- **Paths:** `git diff --name-only B HEAD` lists only `W/STATUS.md`,
+  `W/conversion/execute/audit.md`, `for-owner.md` and `progress.md`. In
+  `W/STATUS.md`, only the execute row and the Next step changed. Worktree
+  clean.
+- **Audit** (`W/conversion/execute/audit.md`): parts 1 to 11 and the
+  remediation list. Sample seed `20261109`, 44 of 437 eligible rows, 1 miss
+  (R165, a condition lost); 39 drafted elements checked, 0 without support;
+  3 conditions lost; 2 replay differences with no departure. Part 9
+  replays A1a's Execute run through D7's three points: S2 and S3 stopped
+  and resumed (events 1 and 2); the stopped orchestrator and the fresh
+  Execute session (event 3, item 9: "Matches"); and the Change Review
+  round 1 correction re-entry (event 4). Part 10 is the item-31 case,
+  labelled "Constructed, not observed". Remediation list: AF-1 to AF-11,
+  6 material (AF-1 to AF-6) and 5 minor; 8 mechanical and 3 judgment; 2
+  need the owner (AF-5 and AF-6, as questions 3 and 4).
+- **Owner sheet** (`for-owner.md`): rewritten; **Questions for the owner**
+  1 to 4, each with a recommendation; an empty **Owner answers** heading.
+- **Checks** (outputs in `evidence/s3/`): execute 0 and 0 (no warnings);
+  planning 7 and 7; frame 11 and 11; change 0 and 0 (32 warnings); review
+  0 and 0 (9 warnings). Unchanged from S2. K: `openspec-kit2/` unchanged,
+  `check-framework.mjs` exit 0 with 41 `ok` lines, `check-server.mjs` 0
+  problems (`/api/drafts` 6 actions).
+- **Whitespace, noted for task 7.6:** `git diff --check` against the merge
+  base reports trailing whitespace at `audit.md` lines 74 and 114, and a
+  new blank line at the end of `W/conversion/execute/progress.md` (from S2,
+  kept by S3). These are not D2 step 5 conditions. The orchestrator makes
+  a whitespace-only correction before the delivery checkpoint, after the
+  last sitting, and records it.
+
+Result: **S3 passed design D2 step 5.** The session is left idle.

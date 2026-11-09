@@ -44,8 +44,8 @@ check, never while the sitting runs (D2 step 3).
 
 ## 4. S3: independent audit and owner sheet
 
-- [ ] 4.1 Launch S3 per D2 (`sittings/s3-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
-- [ ] 4.2 Wait and check per D2. Expected:
+- [x] 4.1 Launch S3 per D2 (`sittings/s3-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
+- [x] 4.2 Wait and check per D2. Expected:
   - one commit, `S3 audit and owner sheet`;
   - `W/conversion/execute/audit.md` with all its parts, including the replay of A1a's Execute run, the constructed item-31 case labelled as constructed (design D7), and a remediation list labelled by weight and kind;
   - `for-owner.md` with **Questions for the owner** and an empty **Owner answers**;
