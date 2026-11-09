@@ -21,7 +21,8 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 
 | # | File | Rows | Split rows | Appended | `review:` | Checker problems on these rows |
 |---|---|---|---|---|---|---|
-| 1 | `.agents/skills/osgk-plan-review/SKILL.md` | 188 | 105 | 0 | 19 | 0 (ledger: 0 problems, all "no destination" on later files; 0 warnings) |
+| 2 | `.agents/skills/osgk-change-review/SKILL.md` | 193 | 97 | 0 | 23 | 0 (ledger: 565 problems, 0 warnings) |
+| 1 | `.agents/skills/osgk-plan-review/SKILL.md` | 188 | 105 | 0 | 19 | 0 (ledger: 565 problems, 0 warnings) |
 
 ## Handoff notes
 
