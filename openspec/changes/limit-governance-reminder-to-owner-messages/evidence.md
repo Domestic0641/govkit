@@ -92,3 +92,10 @@ mode=full base=5dde84e5f3c3b3e0d849fe5aa9b5da713fc0afe5
 ```
 
 Full suite inside the check: 564 tests, 562 pass, 0 fail, 2 skipped. This supersedes the earlier 4.1 record, whose tree predates the round 1 corrections.
+
+## Completion: pre-archive rehearsal
+
+- Origin item Status: no-op (standalone change, no roadmap origin).
+- Practice archive against T `5dde84e5f3c3b3e0d849fe5aa9b5da713fc0afe5`: `passed`; whitespace findings none; `specCombination` passed for `openspec/specs/agent-action-runtime/spec.md` (digest `73f31811f7dd153b0a1b361f939d2721f8bc3462ac6489a026ee31167f788e30`).
+- Pre-integration check (`integrationCheck`): `pass` at checked tree X `d50120abc6da5d7128e53ac90f3f5bd7f01db66d`, target commit `5dde84e5`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`.
+- The Paseo workspace `wks_405e719a1b4edea7` and its worktree are retained.
