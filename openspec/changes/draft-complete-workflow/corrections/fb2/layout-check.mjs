@@ -14,12 +14,12 @@ const [before, after] = process.argv.slice(2);
 const flat = (s) => s.replace(/\s+/g, ' ');
 const NEW = ['What to read', 'The review as it stands', 'Presenting the items', 'One result per item',
   'Earlier acceptance', "The owner's answer", 'Last item of a sequence', 'Derived statuses',
-  'Evidence, not the answer', 'Routed owner questions', 'The acceptance entry',
-  'Retirement and notes', 'Rewrites to record', 'Incoming links', 'After a recorded stop',
-  'The link rewrites', 'Formatting and validation', 'A moved default branch',
+  'The sequence', 'Routed owner questions', 'The acceptance entry',
+  'Spec retirement, notes and warnings', 'Link resolution and rewrites', 'Incoming links', 'After a recorded stop',
+  'After the comparison', 'A moved default branch',
   'The pre-integration check', 'Already archived'];
 const EXISTING = ['The review and the tasks', 'The specs', 'The links', 'The practice archive', 'Drift'];
-const RULE_LEADS = ['Mechanical only', 'The classifier', 'Restore in the same run', 'Not a formatting failure', 'Only what remains'];
+const RULE_LEADS = ['Mechanical only', 'The classifier', 'Restore in the same run', 'Not a formatting failure', 'Archived change limits'];
 const ITEMS = ['trim only the surplus', 'when the practice archive reports a merge conflict',
   'never archive again or unarchive', "apply only what remains of the citing step's work",
   'never implement the correction of a failed check', 'never edit acceptance or review records'];

@@ -54,24 +54,23 @@ paragraphs("1. judge `owner-acceptance` ·",
   ("The owner's answer", "Acceptance is the owner's answer here", False),
   ("Last item of a sequence", "When the change is the last item of its sequence", False),
   ("Derived statuses", "Derived statuses are read only through", False),
-  ("Evidence, not the answer", "The accepted delivery is evidence for the owner's answer", False),
+  ("The sequence", "The accepted delivery is evidence for the owner's answer", False),
   ("Routed owner questions", "An owner question that a blocker of this action raised", False),
   ("The acceptance entry", "The acceptance entry names in `of`", False)])
 
 paragraphs("2. observe `ready-to-archive` ·", None, [
   ("The review and the tasks", "The review and the tasks: ", True),
   ("The specs", "The specs: ", True),
-  ("Retirement and notes", "a capability is retired only for a planned", False),
+  ("Spec retirement, notes and warnings", "a capability is retired only for a planned", False),
   ("The links", "The links: ", True),
-  ("Rewrites to record", "for each repository-local relative path record", False),
+  ("Link resolution and rewrites", "for each repository-local relative path record", False),
   ("Incoming links", "Inspect the incoming links", False),
   ("The practice archive", "The practice archive: ", True),
   ("Drift", "Drift: ", True),
   ("After a recorded stop", "For an archived change admitted under a recorded stop", False)])
 
 paragraphs("5. act `links-and-integration-check` ·", None, [
-  ("The link rewrites", "Only after `archive-change`'s passing comparison", False),
-  ("Formatting and validation", "apply the formatting corrections the helper proves", False),
+  ("After the comparison", "Only after `archive-change`'s passing comparison", False),
   ("A moved default branch", "If the default branch moved", False),
   ("The pre-integration check", "Then run `integration-check` on the tree", False),
   ("Already archived", "For an archived change, as `recovery.archived-change` requires.", False)])
@@ -108,7 +107,7 @@ A divergence is never called a formatting failure.""", """
 rule("""**Statement:**
 For an archived change: never archive again or unarchive; apply only what remains of the citing step's work, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks; never implement the correction of a failed check here, which is change.execute's, reviewed by review.delivery; never edit acceptance or review records.""",
 """**Statement:**
-**Only what remains.** For an archived change:
+**Archived change limits.** For an archived change:
 
 - never archive again or unarchive;
 - apply only what remains of the citing step's work, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks;

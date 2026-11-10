@@ -907,3 +907,86 @@ kit's behaviour, and no helper work.
 - **Practice archive:** run at the commit below.
 - **Stage 2:** stable. Next is the owner's yes to run tasks 11.1 and
   11.2 with the scripts at this commit.
+
+## FB2 meaning check against the kit source (this session)
+
+- **Owner, 2026-11-10:** "ok approve AS LONG AS THIS IS VERIFIED AS NOT
+  CHANING HTE MEANING FROM THE OSGK SOURCE REFERENCE". This approves
+  tasks 11.1 and 11.2 on the condition that the layout is verified not to
+  change the meaning of the kit source.
+- **Method:**
+  - Each paragraph of the packet at `03c1ac7b` was compared with the
+    complete ledger rows that carry its text, and with each row's
+    Statement (the kit source) and Note.
+  - Each lead must name what its paragraph says, add no condition, duty
+    or exception, and not narrow or widen how its sentences read.
+  - Each split must leave every clause under the condition that governs
+    it in the kit source and in the accepted draft.
+- **Found and corrected in the packet.** These four would have changed
+  how the text reads:
+  1. **`links-and-integration-check`.** "Only after `archive-change`'s
+     passing comparison: …" governs all three clauses of its sentence:
+     the link rewrites (R68e), the formatting corrections (R66o) and the
+     validation and diff inspection (R131a). The split into "The link
+     rewrites" and "Formatting and validation" moved the last two out
+     from under that condition, the same scope loss as FB1-CR1. The
+     sentence is now one item, "After the comparison".
+  2. **`owner-acceptance`.** In "The accepted delivery is evidence for
+     the owner's answer, never the answer", the owner's answer is the
+     answer to the realized question. Planning G38, absorbed into G2,
+     says "the accepted delivery is evidence for the realized question,
+     never the answer". Under the lead "Evidence, not the answer" it
+     could be read as the acceptance answer. The lead is now "The
+     sequence", which also covers the item's second clause, the sequence
+     impact.
+  3. **`ready-to-archive`.** The clauses split from "The specs" are
+     retirement (R31c, R168), notes and archive warnings (R51c), and
+     focused direct comparison (R51c, R167). The lead "Retirement and
+     notes" left the comparison out and dropped the spec scope. It is now
+     "Spec retirement, notes and warnings".
+  4. **`ready-to-archive`.** The clauses split from "The links" (R172 to
+     R174) include keeping syntax, leaving non-local links unchanged and
+     never guessing. These are not things "to record". The lead is now
+     "Link resolution and rewrites", after the source requirements'
+     titles.
+
+  One further lead was changed. `recovery.archived-change`'s lead "Only
+  what remains" named one of its four clauses (R113) as if it summed up
+  the others (R118, R217b, R105c). It is now "Archived change limits".
+- **Checked and kept:**
+
+  | Lead | Kit source rows |
+  | --- | --- |
+  | What to read | R15b, R16 (Required context) |
+  | The review as it stands | R36c, R37a, R158a |
+  | Presenting the items | R268 |
+  | One result per item | R9b, R130a, R160b, R170b |
+  | Earlier acceptance | R30c |
+  | The owner's answer | R11b, R209a, R268 |
+  | Last item of a sequence | R69b, R195a; G2 |
+  | Derived statuses | the owner's 2026-10-25 sentences, kept whole |
+  | Routed owner questions | review.dispose routing; G-K items |
+  | The acceptance entry | R155a, R161a |
+  | The review and the tasks, The specs, The links, The practice archive, Drift | the text's own leads, made bold |
+  | Incoming links | R54, R152 |
+  | After a recorded stop | R113, R117 (Resume after the real archive) |
+  | A moved default branch | R74h |
+  | The pre-integration check | Q8 sentences, kept whole |
+  | Already archived | the citation of `recovery.archived-change` |
+  | Mechanical only, The classifier | R92, R96, R66k |
+  | Restore in the same run, Not a formatting failure | R68b, R95, R114 to R116 |
+
+  The two rules' lists keep their opening sentence's colon, so every item
+  stays under "Before the archive … only when a script proves it
+  mechanical" and "For an archived change". Every split in
+  `owner-acceptance` falls at a sentence end.
+- **Corrected packet:** `corrections/fb2/` at the commit below.
+  - 19 step leads and 5 rule leads (78 words); `expected-blobs.txt` and
+    `preview.md` are regenerated.
+  - The layout check passes from `03c1ac7b`.
+  - Automated Evidence 8 passes.
+  - Ledgers: complete 0 strict; planning 7; frame 16; the rest 0.
+  - Whitespace is clean.
+- **Stage 2:** stable. The owner's condition is met for the corrected
+  packet. That packet differs from the one at `03c1ac7b` that the owner
+  approved, so it goes back to the owner before it is applied.

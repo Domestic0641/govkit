@@ -1,5 +1,5 @@
 f0af4ed5b5c33cdc513e25e1a2303be140189138 roadmaps/action-framework-conversion/workspace/STATUS.md
 d6cddb0a25a65dbb37c2aca2cf9736b946003092 roadmaps/action-framework-conversion/workspace/conversion/complete/for-owner.md
 0bfccb70b519fed52744bd66865df42e5ef4aa1b roadmaps/action-framework-conversion/workspace/conversion/complete/progress.md
-a78f7bbd2c7323f348b5ae2d475933f6748b472a roadmaps/action-framework-conversion/workspace/conversion/complete/restructure.md
-bd026030edf6a5fa537593c44cbf77a3c40eb84c roadmaps/action-framework-conversion/workspace/drafts/complete.md
+6623f381264484c0e2e81b2c758ac62b21981f6f roadmaps/action-framework-conversion/workspace/conversion/complete/restructure.md
+523f9f54b2095bde90d3af2dd85aa7577e8c11cb roadmaps/action-framework-conversion/workspace/drafts/complete.md

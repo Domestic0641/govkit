@@ -162,6 +162,12 @@ of `links-and-integration-check` becomes a list item with a bold lead
 phrase, and each paragraph of the three rules' Statements opens with one.
 Layout only. The exact text is in two scripts under `corrections/fb2/`,
 with the expected result in `expected-blobs.txt` (design D2 and D5).
+The owner approved on condition that the layout is verified not to change
+the meaning of the kit source ("ok approve AS LONG AS THIS IS VERIFIED AS
+NOT CHANING HTE MEANING FROM THE OSGK SOURCE REFERENCE"). Plan Review
+checked each lead and split point against the complete ledger rows it
+carries (`plan-review.md`, "FB2 meaning check against the kit source"),
+and the following Change Review checks the applied text the same way.
 
 - [ ] 11.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb2/<script> .` for `1-drafts.py` and then `2-records.py`. Expected:
   - both scripts exit 0; a failed assertion stops the run (design D5), and nothing is adapted;
