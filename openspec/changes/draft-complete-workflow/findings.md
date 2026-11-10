@@ -75,3 +75,84 @@ Each finding was checked against the files before it was assessed.
 - **Roadmap:** no roadmap consequence.
 - **Acceptance:** not open. Human Acceptance 1 waits until the findings
   are resolved.
+
+## Change Review round 2
+
+### Preflight
+
+- **Entry:** automatic. The delivery of the round 1 corrections returned
+  to this planner session: checkpoint `ca511dbf`, correction commit
+  `c6830a45`, executed under the owner's "i choose 1".
+- **Placement:** branch `change/draft-complete-workflow`, merge base with
+  `main` `d359e0e3`, tip `ca511dbf`, worktree clean. The baseline is the
+  stable plan, `a3281219`.
+- **Status:** 22 of 22 tasks (`all_done`); `openspec validate --strict`
+  passes; `skip_specs: true`.
+- **Count:** round 2 of the count that round 1 started.
+- **Coverage and rigor:** `bounded` (a delivery returned after a review
+  correction); Focused. Stage 1 runs context-integrated, in this session,
+  and covers the changed surfaces and the proof that depends on them.
+
+### Stage 1 (context-integrated)
+
+- **Verbatim check.** I applied the packet's replacements to the
+  `a3281219` text of `W/drafts/complete.mapping.md`,
+  `W/conversion/complete/distillation.md` and `W/STATUS.md`. The results
+  equal the `c6830a45` files byte for byte. The insertions in
+  `for-owner.md` (A1 line, Remediation sentence) and `progress.md` (R2
+  row, corrections section) match the packet text, at the packet's
+  positions. `git diff --name-only a3281219 c6830a45` lists only the five
+  W files.
+- **CR1.** Both H-K1 statements now admit `review.dispose`'s disposition
+  commit, with reach none, for an owner-only blocker (H-D2). The other
+  conditions of H-K1 are unchanged.
+- **CR2.** `for-owner.md` A1 and its opening, and the STATUS Next step,
+  now state CR1 and its fix. R2's handoff note is unchanged; the new
+  `progress.md` section says its "Nothing waits on a further answer" now
+  holds.
+- **CR3.** R2's row is in the pass table with its commits. `evidence.md`
+  §8.2 records the verification miss and leaves §6.2 as written.
+- **Proof** (reused where the basis is unchanged; checked here where
+  cheap):
+  - I reran the strict ledger checks: complete 0 problems; planning 7,
+    frame 16, change 0, review 0 and execute 0 problems (D6).
+  - `git diff --check d359e0e3 HEAD` is clean.
+  - The practice archive (source `ca511dbf`, target `main` `f76b14b2`)
+    passed, with no paths and no whitespace findings.
+  - `openspec-kit2/` and `.osgk/` are unchanged since the base.
+  - The pre-integration record is `pass` on tree `2074949e`, and
+    `matchesCheckpoint(2074949e, ca511dbf, {change})` returns `true`.
+  - The K checks and the normal-mode ledger outputs are reused from
+    `evidence/cr1/`, which the executor recorded as byte-identical to
+    `evidence/final/`.
+- **Result:** no finding. Round 1's claims are resolved; nothing else in
+  the delivery changed.
+
+### Stage 2 (presiding planner)
+
+No item needs disposition or correction. Nonblocking items, recorded:
+
+- **Automated Evidence 6, partly met.** `evidence.md` names every
+  sitting's commits, pair, session, waits and archive. `progress.md`
+  does not name every sitting's commits (A1b had the same gap, its CR3).
+  R2's row now names its commits. This is a records gap with no effect
+  on the drafts. Accepted as nonblocking, with that limitation.
+- **AF-7 / for-owner T3.** A1c's own Change Complete runs and records the
+  pre-integration check on the integrated tree. Carried to Change
+  Complete.
+- **`43c78c2f` without the `execute:` prefix.** Recorded in `evidence.md`
+  7.8. History is not rewritten; the checkpoints `10daf965` and
+  `ca511dbf` carry the prefix. Nonblocking.
+- **Automated Evidence 9 (cost record):** Change Complete's, before the
+  real archive (D8).
+
+**Acceptance readiness.**
+- Automated Evidence 1 to 5, 7 and 8: passed (`evidence.md` 7.1 to 7.7,
+  rechecked in 8.2).
+- Automated Evidence 6: passed for the session records, with the
+  `progress.md` limitation above.
+- Automated Evidence 9: pending at Change Complete.
+- Human Acceptance 1 (the owner reads the drafts): open, requested now.
+  It is not inferred.
+
+Result: **stable; ready for Human Acceptance 1.**
