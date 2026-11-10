@@ -1,0 +1,16 @@
+534 rows
+drafts: drafts/complete.md; the strict, tracing and cross-ledger checks run
+  action:change.complete: 114
+  action:change.write: 1
+  action:review.delivery: 2
+  action:review.dispose: 14
+  command: 145
+  information: 9
+  left-to: 23
+  out-of-scope: 106
+  preamble: 31
+  routing-layer: 6
+  rule: 40
+  superseded: 30
+  tool: 13
+0 problems
