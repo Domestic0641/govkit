@@ -27,3 +27,11 @@
   - Live agent-behavior check: not run. Proof was mechanical, and the owner waiver is pending.
   - Two live observations in this session support the change: the escalation return and the Execute relaunch both launched without `--approval` and recorded `no launch approval needed under ask-on-escalation`.
   - Human Acceptance: pending the owner.
+
+## Human Acceptance
+
+- **Owner answer:** "approve." This answered the three requests the planner presented as needed "to move to Change Complete".
+- **Delivery acceptance:** passed, on the owner's explicit approval.
+- **Local `npm ci` (F2):** acknowledged by the owner after the fact.
+- **Live agent-behaviour check:** waived by the owner. The proof was mechanical: helper tests plus a text review. Recorded as waived, not passed.
+- **Completion:** approved. Change Complete is launched with the worker role.
