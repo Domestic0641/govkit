@@ -492,3 +492,56 @@ Result: **stable; ready for Human Acceptance 1.**
     check against the kit source still holds.
 - **Route:** a layout-only correction through Change Update, as for FB2.
   Exact scripts are returned for the owner's yes before they are applied.
+
+## Change Review of the FB3 paragraph lines
+
+### Preflight
+
+- **Entry:** automatic. The FB3 delivery returned to this planner
+  session: checkpoint `c91c8afc`, layout commit `af24b85b`, executed
+  under the owner's "Approve" (recorded at `07187352`).
+- **Placement:** branch `change/draft-complete-workflow`, merge base
+  `d359e0e3`, tip `c91c8afc`, clean. The baseline is the stable plan,
+  `1c1b1e2b`.
+- **Status:** 31 of 31 tasks. `openspec validate --strict` passes.
+- **Coverage and rigor:** `bounded`; Focused; Stage 1
+  context-integrated, on the applied layout and its proofs.
+
+### Stage 1 (context-integrated)
+
+- **Verbatim:**
+  - `af24b85b` changes exactly the five files in
+    `corrections/fb3/expected-blobs.txt`, and each blob matches.
+  - The packet is unchanged from `1c1b1e2b`.
+  - `W/` does not change after `af24b85b`. `c91c8afc` changes only the
+    change folder.
+- **Proofs rerun here:**
+  - Automated Evidence 12 (`fc3fd078` → `HEAD`): pass. The text is
+    byte for byte identical once the breaks are removed and the 24
+    markers restored, and parts and catalogue items are identical.
+  - Automated Evidence 8: pass.
+  - No `ledger.md` changed since `641bf122`. Strict checks: complete 0,
+    planning 7, frame 16, change, review and execute 0.
+  - K and `.osgk/` are unchanged, and the whitespace check is clean.
+  - The pre-integration check is taken from `evidence.md` section 12: it
+    passed on tree `22f4d76a`, which differs from the checkpoint only in
+    `evidence.md`.
+- **Reading:**
+  - In the three steps, the paragraphs are lines that each open with a
+    bold lead. Only the parts (`Options`, `Ref`, `Stop`, `Ask`,
+    `Produces`, `Mutates`, `Blocked if`) are list items. FB3's feedback
+    is met.
+  - The leads, split points and wording are FB2's, so the FB2 meaning
+    check against the kit source still holds.
+- No finding.
+
+### Stage 2 (presiding planner)
+
+- **Result:** stable; ready for Human Acceptance 1.
+- **Acceptance readiness:**
+  - Automated Evidence 1 to 5, 7, 8 and 10 to 12: passed. Evidence 10 and 11
+    each held at its own commit, and later layout changes are bridged by
+    Automated Evidence 11 and 12.
+  - Automated Evidence 6: passed with its recorded limitation.
+  - Automated Evidence 9 and AF-7 (T3): Change Complete's.
+  - Human Acceptance 1: open.
