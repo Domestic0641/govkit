@@ -704,6 +704,94 @@ pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (
 
 Result: **pass**, exit 0, 309 s.
 
+## 8. Change Review round 1 corrections (CR1 to CR3)
+
+Applied verbatim from `plan-review.md`, "Change Review round 1 findings",
+"Correction packet (option 1)", on the owner's "i choose 1" (2026-11-10).
+Executor: a new Change Execute session (Opus 5.5, medium), from the stable
+plan at `a3281219`.
+
+### 8.1 Correction commit: passed
+
+- **Anchors:** before editing, every quoted text was found exactly once:
+  H-K1's tip clause in `W/drafts/complete.mapping.md` and in G24 of
+  `W/conversion/complete/distillation.md`; A1's "*Audit note:*" line and the
+  "**Remediation needed first: none.**" paragraph in `for-owner.md`; "and
+  only AF-7 remains, which needs no draft edit." in `W/STATUS.md`; the "R1
+  remediation" and "owner review" rows in `progress.md`. No D5 stop.
+- **Commit:** `c6830a45` "draft-complete-workflow: Change Review round 1
+  corrections (CR1-CR3)", 10 insertions and 4 deletions.
+- **`git diff --name-only a3281219 c6830a45`:** only the five W files
+  (`STATUS.md`, `conversion/complete/{distillation, for-owner,
+  progress}.md`, `drafts/complete.mapping.md`).
+- **Word diff:** the only changes are the packet's text. CR1 replaces the
+  tip clause in both files. CR2 adds the A1 line, the sentence after the
+  Remediation paragraph and the STATUS sentence. CR3 adds R2's row and the
+  "Change Review corrections" section. `git diff --check` is clean.
+  Inserted text keeps the surrounding line form: the STATUS sentence sits
+  inside the wrapped line without reflowing, and the A1 line follows the
+  "*Audit note:*" line directly, as the A1 lines do.
+
+### 8.2 Proofs on the corrected tree: passed
+
+Outputs: `evidence/cr1/` (each ledger and mode with its exit code,
+`check-framework.txt` and `check-server.txt`).
+
+- **CR3's verification miss.** When §6.2 recorded R2's check (D2 step 5)
+  as passed, `progress.md`'s pass table had no row for R2. That check
+  confirmed permitted paths, rows and cells, but not that R2 added its own
+  pass row. §6.2 is left as written. CR3 adds the row in `c6830a45` (8.1).
+- **Ledgers** (from W, `2>&1`, on `c6830a45`):
+
+  | Ledger | Normal | Strict | D6 problems |
+  | --- | --- | --- | --- |
+  | complete | 0 problems, 0 warnings (exit 0) | 0, 0 (exit 0) | 0 expected |
+  | planning | 7 problems, 3 warnings (exit 1) | 7, 3 (exit 1) | 7 |
+  | frame | 16 problems, 42 warnings (exit 1) | 16, 42 (exit 1) | 16 |
+  | change | 0 problems, 33 warnings | 0, 33 | 0 |
+  | review | 0 problems, 25 warnings | 0, 25 | 0 |
+  | execute | 0 problems, 0 warnings | 0, 0 | 0 |
+
+  Every output is byte-identical to its `evidence/final/` counterpart from
+  7.3 (exit lines aside), so 7.3's named warning changes still hold. The
+  correction touches no ledger file.
+- **K (as 7.4):** `git diff --quiet d359e0e3 HEAD -- openspec-kit2/` and the
+  worktree diff exit 0. `node bin/check-framework.mjs` (from K): exit 0, 41
+  `ok` lines. `node bin/check-server.mjs` (from K, run by the
+  orchestrator): exit 0, 0 problems; `/api/data` 13 actions and
+  `/api/drafts` 7 actions, 0 problems each; `PUT` refused with 405.
+  Afterwards the only `framework-server.mjs` process is the owner's
+  service (pid 4167626).
+- **`openspec validate draft-complete-workflow --strict`:** "Change
+  'draft-complete-workflow' is valid", exit 0.
+- **Whitespace:** merge base with `main` is `d359e0e3`. `git diff --check
+  d359e0e3 HEAD` exits 0, and so does the staged check `git diff --cached
+  --check d359e0e3` with this section's files staged.
+
+- **Pre-integration check (as 7.8): pass.** Run with `./osgk
+  integration-check run` on the staged correction (tree below: `HEAD`
+  `c6830a45` plus `evidence/cr1/`, this section up to the whitespace line,
+  and the 8.1 and 8.2 ticks), before this record was added. The log is at
+  `/tmp/draft-complete-workflow-pre-integration-cr1.log`, outside the
+  repository (design D2), so the checkpoint's tree differs from the checked
+  tree only by this record.
+
+  ```text
+  pre-integration check: pass
+  tree: 2074949e953aa921a02fd75d44716d9438ae5405
+  declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+  command: ["node","scripts/pre-integration-check.mjs"]
+  exit: 0
+  duration: 189850ms
+  summary: tests 564, pass 562, fail 0, cancelled 0, skipped 2, todo 0
+  pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (openspec/changes/draft-complete-workflow/model-roles.yaml changes kit behaviour)
+  ```
+
+- **For Change Review round 2:** tasks 22 of 22 ticked. The delivery
+  summary below is round 1's and stays as written. Its first two "For
+  Change Review" points are now CR1 and CR3, corrected here. AF-7 is
+  unchanged.
+
 ## Delivery summary
 
 - **Tasks:** 20 of 20 ticked.

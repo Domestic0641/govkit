@@ -95,13 +95,13 @@ The owner chose option 1 ("i choose 1", 2026-11-10). The exact edits are in
 `plan-review.md`, "Change Review round 1 findings", "Correction packet
 (option 1)". Apply them verbatim (design D2 and D5).
 
-- [ ] 8.1 Apply the packet's delivery edits verbatim, in one commit `draft-complete-workflow: Change Review round 1 corrections (CR1-CR3)`:
+- [x] 8.1 Apply the packet's delivery edits verbatim, in one commit `draft-complete-workflow: Change Review round 1 corrections (CR1-CR3)`:
   - CR1: H-K1's tip clause in `W/drafts/complete.mapping.md` and G24 in `W/conversion/complete/distillation.md`;
   - CR2: the A1 line and the "Remediation needed first" sentence in `W/conversion/complete/for-owner.md`, and the A1c Next step in `W/STATUS.md`;
   - CR3: R2's row and the "Change Review corrections" section in `W/conversion/complete/progress.md`.
 
   If a quoted text to be replaced is not found exactly once, stop (design D5); do not adapt the wording. Expected: `git diff --name-only` of the commit lists only those five files, and `git diff` shows only the packet's text.
-- [ ] 8.2 Rerun and record the proofs in a new `evidence.md` section. That section also records CR3's verification miss: R2's `progress.md` row was missing when §6.2 recorded step 5 as passed. Do not edit §6.2. Expected:
+- [x] 8.2 Rerun and record the proofs in a new `evidence.md` section. That section also records CR3's verification miss: R2's `progress.md` row was missing when §6.2 recorded step 5 as passed. Do not edit §6.2. Expected:
   - complete normal and strict at 0 problems;
   - the other five ledgers at D6's problem counts;
   - the K checks as in 7.4;
