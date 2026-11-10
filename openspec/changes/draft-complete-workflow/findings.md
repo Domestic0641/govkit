@@ -467,3 +467,28 @@ Result: **stable; ready for Human Acceptance 1.**
   - Automated Evidence 6: passed with its recorded limitation.
   - Automated Evidence 9 and AF-7 (T3): Change Complete's.
   - Human Acceptance 1: open.
+
+## Owner feedback FB3 on the FB2 layout (Stage 2)
+
+- **Source:** the owner, 2026-11-10, in place of Human Acceptance 1:
+  "The bullets under the step procedure are the same idndcntditon and
+  style as the other bullets related to records and blockers etc … hard
+  to distinguish between them logically".
+- **Assessment:**
+  - The FB2 paragraph items sit at the same indent and in the same list
+    as the step parts (`- Options:`, `- Ref:`, `- Blocked if:` and the
+    rest). In the file and in Markdown previews they read as one list.
+  - The K parser fixes the layout options. Step text is any line indented
+    three spaces. Blank lines and deeper-indented lines inside a step are
+    dropped. A part is a `- Name:` line. The drafts viewer runs plain lines
+    together into one block.
+  - The one layout that keeps the paragraphs apart and unlike the parts is
+    plain lines, each opening with its bold lead, and each but the last
+    ending in a backslash (a Markdown hard line break).
+  - Rendering was checked with `marked`. In the viewer's step text and in
+    a preview of the whole file, each paragraph shows on its own line and
+    the parts stay a bulleted list.
+  - The FB2 leads, split points and wording are unchanged, so the meaning
+    check against the kit source still holds.
+- **Route:** a layout-only correction through Change Update, as for FB2.
+  Exact scripts are returned for the owner's yes before they are applied.

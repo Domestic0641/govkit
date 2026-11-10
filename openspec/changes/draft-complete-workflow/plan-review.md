@@ -1006,3 +1006,58 @@ kit's behaviour, and no helper work.
   layout does not change the kit source's meaning, still holds. The
   following Change Review checks the applied text against the kit source.
   The separate ask before launch stays waived (design D2).
+
+## Change Update: FB3 paragraph lines (this session)
+
+- **Owner feedback:** FB3 (2026-11-10), recorded in `findings.md`.
+- **Packet:** the files in `corrections/fb3/`.
+  - `1-drafts.py` works on the three steps. Each must have exactly the
+    expected number of `- **` paragraph items (11, 9 and 4), placed
+    together at the end of its text and followed by a part. The script
+    removes those markers and adds a backslash to every text line but the
+    last, the header line included. It stops if any line already ends in
+    a backslash or in a space.
+  - `2-records.py` records the change in:
+    - `restructure.md`, the "Steps." and "Proof." items;
+    - `for-owner.md` D8;
+    - the STATUS complete row;
+    - a `progress.md` section.
+  - `expected-blobs.txt` lists the five resulting blobs.
+  - `layout-check.mjs` is the proof for Automated Evidence 12.
+  - `preview.md` shows the three steps as they will read.
+- **Plan changes:**
+  - design D2 and D5 name FB3 under the same exception and stops;
+  - the proposal adds Automated Evidence 12, and records that Automated
+    Evidence 11 holds at the FB2 commit;
+  - tasks section 12.
+
+  No sessions are added and the effect envelope is unchanged.
+- **Proved on a scratch worktree** (detached at `fc3fd078`). The scripts
+  reproduce the listed blobs, and a second run is refused because the
+  backslashes are already there.
+  - Layout check `fc3fd078` → scratch: pass. The text is byte for byte
+    identical once the 25 breaks are removed and the 24 markers restored.
+    Parts, fields, records, routes and catalogue items are identical. A
+    one-word edit made as a negative test was caught.
+  - Automated Evidence 8: pass.
+  - Ledgers: complete 0 strict; planning 7; frame 16; the rest 0. No
+    ledger file changed.
+  - `git diff --check d359e0e3` is clean, and K is unchanged.
+
+### Re-review (bounded, context-integrated)
+
+- **Coverage:** `bounded`. Layout only, and the leads and splits are
+  FB2's.
+- **Meaning:** no word, lead or split point changes, so FB2's check
+  against the kit source ("FB2 meaning check against the kit source")
+  still holds for the text.
+  - A line break groups less than a list did, and no line now reads as
+    the child of another.
+  - Each step's header line still opens the step's text, and the parts
+    still follow it as a list.
+- **Viewer side effect:** each header line of the three steps ends with a
+  visible backslash in the raw file, and the drafts viewer shows none.
+  This is recorded in `restructure.md`.
+- **Practice archive:** run at the commit below.
+- **Stage 2:** stable. Next is the owner's yes to run tasks 12.1 and 12.2
+  with the scripts at this commit.

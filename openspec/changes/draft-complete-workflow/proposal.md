@@ -397,6 +397,25 @@ agent-behaviour check is planned.
   - complete at 0 problems, normal and strict, and the other ledgers at
     design D6's counts, with no ledger file changed.
 
+  Automated Evidence 11 holds at the FB2 commit (task 11.2). FB3 removes
+  FB2's list markers, so Automated Evidence 11 is not rerun after it;
+  Automated Evidence 12 proves that FB3 changes nothing else.
+
+#### Automated Evidence 12: The paragraph lines change layout only
+
+- **Check:** after task 12.1, the orchestrator runs
+  `corrections/fb3/layout-check.mjs` from the FB2 review commit to the
+  FB3 commit on `W/drafts/complete.md`.
+- **Expected result:**
+  - after it removes the backslash line breaks and restores the 24 list
+    markers, the file is byte for byte identical to the earlier one;
+  - every action field, record, route and step part, and every catalogue
+    item, parses identically, and each step's text differs only by the
+    breaks and markers;
+  - Automated Evidence 8 still passes;
+  - complete at 0 problems, normal and strict, and the other ledgers at
+    design D6's counts, with no ledger file changed.
+
 ### Human Acceptance
 
 #### Human Acceptance 1: The owner reads the drafts
