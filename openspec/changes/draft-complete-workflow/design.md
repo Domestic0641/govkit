@@ -292,9 +292,11 @@ proves the edit is whitespace-only: `git diff --ignore-all-space
 --ignore-blank-lines` between the commits before and after is empty. It
 commits the edit as `draft-complete-workflow: whitespace normalization`
 and records each finding, the fix and the proof in `evidence.md`. Any
-other finding, or one in another path, stops the run (D5). This is the
-orchestrator's only edit to sitting-written files. It comes after the
-last sitting, so no sitting's step 5 range contains it.
+other finding, or one in another path, stops the run (D5). This and the
+Change Review round 1 corrections (`plan-review.md`, "Change Review round
+1 findings"), applied verbatim, are the orchestrator's only edits to
+sitting-written files. Both come after the last sitting, so no sitting's
+step 5 range contains them.
 
 **The pre-integration check's log** stays out of the repository. The
 orchestrator writes it under the system temporary directory, for example
@@ -549,7 +551,9 @@ The owner stops kept by the confirmed meaning:
 
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends and the owner decides. S3 fixes
-nothing. Sittings never launch agents, start services (the orchestrator
+nothing. The orchestrator writes no draft wording of its own. Its one
+exception is applying, verbatim, the Change Review round 1 corrections
+that Plan Review wrote and the owner chose (option 1, "i choose 1"). Sittings never launch agents, start services (the orchestrator
 runs `check-server.mjs`), publish, modify the kit's normative text, or
 write anything under `openspec-kit2/`.
 

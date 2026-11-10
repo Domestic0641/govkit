@@ -89,6 +89,26 @@ Each task records its result, with outputs under `evidence/`, in
   - Run Automated Evidence 7: the changed paths against the merge base with `main`, `openspec validate draft-complete-workflow --strict` and the staged whitespace check against the merge base. Expected: only permitted paths changed, validation passes, and the whitespace check is clean.
 - [x] 7.8 Run the project's declared pre-integration check on the staged delivery, writing its log under the system temporary directory, not the repository (design D2). Record the status, the tree checked, the command, the exit code and the duration. Expected: `pass`, on the tree of the delivery checkpoint.
 
+## 8. Change Review round 1 corrections
+
+The owner chose option 1 ("i choose 1", 2026-11-10). The exact edits are in
+`plan-review.md`, "Change Review round 1 findings", "Correction packet
+(option 1)". Apply them verbatim (design D2 and D5).
+
+- [ ] 8.1 Apply the packet's delivery edits verbatim, in one commit `draft-complete-workflow: Change Review round 1 corrections (CR1-CR3)`:
+  - CR1: H-K1's tip clause in `W/drafts/complete.mapping.md` and G24 in `W/conversion/complete/distillation.md`;
+  - CR2: the A1 line and the "Remediation needed first" sentence in `W/conversion/complete/for-owner.md`, and the A1c Next step in `W/STATUS.md`;
+  - CR3: R2's row and the "Change Review corrections" section in `W/conversion/complete/progress.md`.
+
+  If a quoted text to be replaced is not found exactly once, stop (design D5); do not adapt the wording. Expected: `git diff --name-only` of the commit lists only those five files, and `git diff` shows only the packet's text.
+- [ ] 8.2 Rerun and record the proofs in a new `evidence.md` section. That section also records CR3's verification miss: R2's `progress.md` row was missing when §6.2 recorded step 5 as passed. Do not edit §6.2. Expected:
+  - complete normal and strict at 0 problems;
+  - the other five ledgers at D6's problem counts;
+  - the K checks as in 7.4;
+  - `openspec validate draft-complete-workflow --strict` passes;
+  - the whitespace check against the merge base is clean;
+  - the declared pre-integration check passes on the corrected tree (as 7.8, log under the temporary directory).
+
 ## Workflow follow-up
 
 - Change Review: the Stage 1 launch passes `--baseline <approved-plan commit>` (design D9).
