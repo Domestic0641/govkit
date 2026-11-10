@@ -155,7 +155,7 @@ exist.
 | Start | A5, then A0 | — |
 | After A0 | A2 (A3 can start with A0), then A4a | B1, then B1b; B3 |
 | Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
-| Late | A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
+| Late | A1d, then A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
 
 The runtime roadmap owns its own items and dependencies. This table only shows
 where the two meet.
@@ -470,15 +470,44 @@ where the two meet.
   The audit confirms that every `routing-layer:<topic>` row held when A6 runs has a
   destination.
 
+### A1d. Name a helper for every mechanical step
+
+- **Status:** Proposed.
+- **Outcome:** An inventory of every step in the thirteen actions and the A6
+  design that reads or writes by fixed procedure. Each such step is named to
+  one of:
+  - an existing kit command;
+  - a fact and the helper that reads it;
+  - an existing H item in `openspec-kit2/docs/rule-mechanics.md`;
+  - a new H item.
+
+  The inventory is kept in the roadmap workspace. Steps that now spell out
+  the mechanics in prose get drafted rewrites that refer to the named
+  helper, held for A4b.
+- **Why here:** The drafts for A1a and A1b were not checked against
+  `rule-mechanics.md`, and that list has not been revisited since 2026-10.
+  Naming helpers before adoption keeps the runtime from building from prose
+  mechanics, and is cheaper than revising adopted text later.
+- **Dependencies:** A1c, A6.
+- **Boundaries:**
+  - Names and drafts helpers; builds none. The runtime roadmap builds them.
+  - Nothing under `openspec-kit2/` changes; A4b carries the results there.
+- **Primary real-use proof:** Replay `draft-execute-workflow`'s Change
+  Complete run against the drafted `change.complete`. Every step done there
+  by hand maps to a named helper or H item, including the pre-integration
+  check on the merged tree, the session-file mapping for the cost record,
+  and the link and evidence steps.
+
 ### A4b. Adopt the remaining drafts
 
 - **Status:** Proposed.
 - **Outcome:** `framework.md` holds all thirteen actions and the A6 design.
   All drafts are retired to history. `framework.md` is the one design text.
   It also takes item 43 (d): schema §5's list of conditional records, and
-  the schema's opening paragraph that still calls it a draft.
+  the schema's opening paragraph that still calls it a draft. It updates
+  the helper list in `rule-mechanics.md` from A1d's inventory.
 - **Why last:** It closes the design that the cutover makes normative.
-- **Dependencies:** A1c, A6.
+- **Dependencies:** A1c, A6, A1d.
 - **Boundaries:**
   - Adoption only, with no new design.
   - A final drift sweep runs from the last checkpoint to A4b's base, so the
