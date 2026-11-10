@@ -207,3 +207,9 @@ One line per finding, added by R1; nothing else in this audit was changed.
 - AF-5 — Remediated: "On re-entry after a blocked stop it also records the blocker entry it follows, what the earlier run had applied and what this run completed." added to `record-completion`, to the `change-ledger` item's Completion entry rule, to H-I2 and to G5 and G39; the template's Recovery section is unchanged (`drafts/complete.md`, `drafts/complete.mapping.md`, `conversion/complete/distillation.md`, `82e24bd3`)
 - AF-6 — Remediated: G36 reads "holds by absence: no command's Effects closes a session (R209b)" (`conversion/complete/distillation.md`, `5e5f71ad`)
 - AF-7 — Left: minor, no draft edit is due; the rerun on the integrated tree is for A1c's own Change Complete to run and record, and `for-owner.md` T3 names it
+
+### Remediation R2 (distiller, Claude Fable 5.2 low, work session, 2026-11-10)
+
+One line, added by R2 after the owner's answer to Q8; nothing else in this audit was changed.
+
+- AF-2 — Remediated: the owner accepted the recommendation (2026-11-10, Q8). The post-archive check runs before the completion entry is written and covers the integrated tree with the change's ledger excluded; stated in `integration-check`'s Definition, `archive-change`, `record-completion`, the Completion entry rule (H-I2), the completion template's Pre-integration check section and H-K3, with the knock-on added to D1 (`drafts/complete.md`, `drafts/complete.mapping.md`, `drafts/templates/change-ledger/completion.md`, `conversion/complete/distillation.md`, `40e6a509`)

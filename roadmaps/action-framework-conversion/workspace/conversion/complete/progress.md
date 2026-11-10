@@ -179,3 +179,25 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 **Not changed, for the owner or R2 to weigh.** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. The audit did not raise it and R1 did not reword H-K1 beyond AF-3.
 
 **For R2.** Apply the owner's answers to Q1 to Q8 from "Owner answers" in `for-owner.md`. Q1 to Q7 are drafted as recommended, so only a no changes the drafts. Q8 always needs an edit (AF-2). Then bring `for-owner.md` up to date, add AF-2's `Remediated:` line to `audit.md`, and rerun the checks.
+
+### R2 → the owner's read of the drafts (distiller, Claude Fable 5.2 low, work session, 2026-11-10)
+
+**State.** R2 ran on Claude Fable 5.2 at low reasoning and applied the owner's answers of 2026-11-10 to Q1 to Q8 (`for-owner.md`, "Owner answers"). Checker after R2: complete 0 problems and 0 warnings, strict the same; planning 7 / 3, frame 16 / 42, change 0 / 33, review 0 / 25, execute 0 / 0 (problems / warnings), strict the same, all as before R2. `git diff --quiet d359e0e3 -- openspec-kit2/`: exit 0.
+
+**Applied.**
+- Q1, Q2, Q3, Q5, Q7 (`152ae650`): each accepts the recommendation the drafts already carry. No draft changed; the decision is recorded in the Notes of the 33 rows the questions name.
+- Q4 (`b71cf24a`): the owner did not know "M5" and then approved the orchestrator's option (a). "(a kit helper, M5)" reads "(a kit helper)" in `owner-acceptance` and in G2. No other word of the owner's four sentences changed. The mapping's wording table and O3 record it.
+- Q6 (`b0ec26e1`): step text stays. The owner's identification of a link helper as a candidate for the tooling roadmap item is recorded in O7, in the 8 rows' Notes and in `for-owner.md` T4.
+- Q8 (`40e6a509`), which fixes AF-2: the last check runs from `archive-change` before the completion entry is written and covers everything that will be integrated except the change's ledger. Changed: `integration-check`'s Definition, `archive-change`, `record-completion`, the Completion entry rule and H-I2, H-K3 (`integrate` also stops when the two trees differ outside that ledger), the completion template's Pre-integration check section, D1's knock-on, G4, G5, G27, G29, G39 and Part E, and the `A1c:` Notes of change R438 and R444 and execute R249 and R255 (Note cells only). `audit.md` has AF-2's `Remediated:` line.
+- `for-owner.md` brought up to date: the opening, "Remediation needed first: none", Conflicts, D1 and D3 to D5, A1, the pending KM-11 line, T4 and the counts; an `Applied:` line under each question.
+
+**Left.** No answer was left unapplied. AF-7 stays as R1 left it: no draft edit, and A1c's own Change Complete should run and record the check on the integrated tree (`for-owner.md` T3).
+
+**Agent wording R2 added, for the owner's read.**
+- Q8's sentences are all agent wording, in fields that held none of the owner's text. Two go beyond restating the answer: in `archive-change`, "after it only that ledger changes before the route's commit, and any other change means the check is run again"; in H-K3, `integrate` stops "when the tree it is about to produce differs from the checked tree outside that ledger".
+- The example completion entry was not changed: its project declares no check, so it has nothing to say about the tree.
+
+**Not changed, still for the owner to weigh (from R1).** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. No answer covers it, so R2 changed nothing.
+
+**For the owner's read of the drafts.** Read `drafts/complete.md` with `drafts/complete.mapping.md` and the six drafted files under `drafts/templates/`; `for-owner.md` now states every position as the drafts stand. Nothing waits on a further answer.
+
