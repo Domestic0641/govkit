@@ -282,6 +282,20 @@ outside the run, the orchestrator, or a fresh Execute session, resumes at
 that sitting's wait (step 4) and check (step 5). It records the
 interruption and the resume in `evidence.md`.
 
+**Whitespace normalization** (Plan Review, escalation E1, W1). A sitting
+may leave a whitespace defect in its own files, such as a blank line at
+end of file, and no sitting is due to remove it. Before Automated
+Evidence 7 (task 7.7), the orchestrator runs `git diff --check` against
+the merge base. It removes only blank lines at end of file and trailing
+whitespace in files under `W/conversion/complete/` and `W/drafts/`, and
+proves the edit is whitespace-only: `git diff --ignore-all-space
+--ignore-blank-lines` between the commits before and after is empty. It
+commits the edit as `draft-complete-workflow: whitespace normalization`
+and records each finding, the fix and the proof in `evidence.md`. Any
+other finding, or one in another path, stops the run (D5). This is the
+orchestrator's only edit to sitting-written files. It comes after the
+last sitting, so no sitting's step 5 range contains it.
+
 **The pre-integration check's log** stays out of the repository. The
 orchestrator writes it under the system temporary directory, for example
 `$TMPDIR/draft-complete-workflow-pre-integration.log`. `evidence.md`
