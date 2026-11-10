@@ -236,3 +236,7 @@ Applied verbatim from `openspec/changes/draft-complete-workflow/plan-review.md`,
 ### Change Review FB1 corrections (orchestrator, 2026-11-10)
 
 Applied verbatim from the plan's exact patch on the owner's decision of 2026-11-10 ("approve 1"; `openspec/changes/draft-complete-workflow/findings.md`, "Change Review round 1 of the FB1 count"). FB1-CR1: the paragraph "For an archived change: …" is the rule `recovery.archived-change`, whole, cited by `resolve-before-archive`, `archive-change` and `links-and-integration-check`; R3 had left "never archive again or unarchive" and "never implement the correction of a failed check here …" on one step each. "the above" became "the citing step's work". R105c, R113, R118 and R217b point at the rule. FB1-CR2: the `integration-check` Definition names `links-and-integration-check`. The R3 note's "For the reviewer to judge" on that paragraph and its "Left as it was" are superseded; `restructure.md`, the mapping, the distillation, the catalogue additions and `for-owner.md` describe the corrected text.
+
+### Paragraph layout FB2 (orchestrator, 2026-11-10)
+
+Applied verbatim from the plan's exact text on the owner's feedback of 2026-11-10 (`openspec/changes/draft-complete-workflow/findings.md`, "Owner feedback FB2"). `owner-acceptance`, `ready-to-archive` and `links-and-integration-check` are split into paragraphs, each a list item with a bold lead phrase, and the three rules' Statements open each paragraph with a bold lead phrase. Layout only; `restructure.md`, "Paragraph layout", lists every lead.
