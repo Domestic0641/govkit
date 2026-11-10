@@ -5,6 +5,37 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Helper audit item A1d (2026-11-10)
+
+- **Source:** after A1b's completion, the owner asked whether the process
+  finds the mechanical helpers that Change Complete needs, then worried that
+  the A1a and A1b drafts missed helpers too. The agent recommended naming
+  helpers during conversion and building them in the runtime roadmap. The
+  owner directed the revision ("Ok revise e" [sic]) and approved the
+  explained item, sequence, publication and cleanup: "Approve and clean up
+  the leftovers".
+- **Base:** `main` at `27b297db`.
+- **Changes in `roadmap.md`:**
+  - new item A1d, "Name a helper for every mechanical step": an inventory
+    that names each fixed-procedure step in the thirteen actions and the A6
+    design to an existing command, a fact and its helper, an existing H item
+    in `openspec-kit2/docs/rule-mechanics.md`, or a new H item, with held
+    step rewrites for A4b. It depends on A1c and A6, builds no helper and
+    changes nothing under `openspec-kit2/`. Its proof replays
+    `draft-execute-workflow`'s Change Complete run;
+  - A4b depends on A1d as well and updates `rule-mechanics.md`'s helper list
+    from A1d's inventory, still adoption only;
+  - the concurrency table's Late row reads "A1d, then A4b".
+- **Alternative considered:** folding the audit into A1c. Rejected: A1c
+  would reach back into adopted actions and the A1a and A1b drafts and
+  would have to wait for A6.
+- **Runtime roadmap:** unchanged. It already reuses or extends kit helpers
+  item by item; A1d's H list gives it named build requirements once adopted.
+  No runtime item already built or in progress is affected.
+- **Improvement scan:** none of the eight active packets is used or changed.
+  `cross-platform-line-endings` mentions a shared helper, but for line-ending
+  normalisation, which is unrelated.
+
 ## S2 model comparison and distiller row (2026-11-09)
 
 - **Source:** the owner asked to record the blind S2 model comparison as
