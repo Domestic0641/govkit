@@ -193,11 +193,11 @@ so FB2's check against the kit source still holds. The exact text is in two
 scripts under `corrections/fb3/`, with the expected result in
 `expected-blobs.txt` (design D2 and D5).
 
-- [ ] 12.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb3/<script> .` for `1-drafts.py` and then `2-records.py`. Expected:
+- [x] 12.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb3/<script> .` for `1-drafts.py` and then `2-records.py`. Expected:
   - both scripts exit 0; a failed assertion stops the run (design D5), and nothing is adapted;
   - `git status --porcelain` lists exactly the five files of `expected-blobs.txt`, and `git hash-object` of each equals its listed blob;
   - one commit, `draft-complete-workflow: paragraph lines (FB3)`.
-- [ ] 12.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb3/`:
+- [x] 12.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb3/`:
   - Automated Evidence 12 with `corrections/fb3/layout-check.mjs fc3fd078 <12.1 commit>`: pass;
   - Automated Evidence 8 with `evidence/r3/owner-wording-check.mjs 5745132a <12.1 commit>`: pass;
   - complete normal and strict at 0 problems, the other five ledgers at D6's problem counts, and no ledger file changed since `641bf122`;
