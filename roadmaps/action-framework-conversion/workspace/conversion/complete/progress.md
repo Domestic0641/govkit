@@ -15,6 +15,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 5b for-owner | converter (fresh; the compressed shape gives 5b to the audit sitting) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `for-owner.md` rewritten: 0 conflicts, 1 assumption (A1), 8 questions (Q1 to Q7 drafted as recommended, Q8 open), remediation needed first |
 | R1 remediation | distiller (work session) | done (distiller, Claude Fable 5.2 medium, work session R1, 2026-11-10) | 5 of the audit's 7 findings fixed, one commit each (`1ba5c83b` AF-1, `3f964ecb` AF-3, `55ea50ba` AF-4, `82e24bd3` AF-5, `5e5f71ad` AF-6); AF-2 left for the owner's Q8, AF-7 left (no draft edit); 11 rows re-pointed, none added; G42 and held item H-F1 added (19 held items); checker 0 problems, 0 warnings, strict and non-strict; record below |
 | R2 owner answers | distiller (work session) | done (distiller, Claude Fable 5.2 low, work session R2, 2026-11-10; row added by the orchestrator for Change Review CR3) | Q1 to Q8 applied: `152ae650`, `b71cf24a`, `b0ec26e1`, `40e6a509`, `2a26c071`; see the R2 handoff note |
+| R3 step restructure | distiller (work session) | done (distiller, Claude Fable 5.2 medium, work session R3, 2026-11-10) | `archive-change` split into three steps and two `pasted` rules, layout only, on the owner's feedback: `49933124` (the split), `ec32d404` (the rules), `42752102` (22 destinations re-pointed, 2 Notes), `c5f0fb95` (6 held-row Notes), `b387d6ab` (mapping D7, distillation, catalogue additions), `08ef6d1c` (`restructure.md`); 534 rows, checker 0 problems, 0 warnings, strict and non-strict; see the R3 handoff note |
 | owner review | owner | not started | |
 
 ## Pass 1-2a log
@@ -201,6 +202,32 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 **Not changed, still for the owner to weigh (from R1).** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. No answer covers it, so R2 changed nothing.
 
 **For the owner's read of the drafts.** Read `drafts/complete.md` with `drafts/complete.mapping.md` and the six drafted files under `drafts/templates/`; `for-owner.md` now states every position as the drafts stand. Nothing waits on a further answer.
+
+### R3 → the owner's read of the drafts (distiller, Claude Fable 5.2 medium, work session, 2026-11-10)
+
+**State.** R3 restructured `change.complete`'s `archive-change` step on the owner's feedback of 2026-11-10. It is layout only. Checker after R3: complete 0 problems and 0 warnings, strict the same; planning 7 / 3, frame 16 / 42, change 0 / 33, review 0 / 25, execute 0 / 0 (problems / warnings), strict the same, all as before R3. `git diff --quiet d359e0e3 -- openspec-kit2/`: exit 0. The ledger still has 534 rows.
+
+**What changed.**
+- **Three steps** (`49933124`), between `ready-to-archive` and `record-completion`: `resolve-before-archive`, `archive-change` (label and header kept) and `links-and-integration-check`. The action has six steps. Both routes' "Decided by" name the three.
+- **Two rules** (`ec32d404`), `Applies: pasted`, under a new `# Rules` section of `drafts/complete.md`: `recovery.mechanical-resolution` and `recovery.spec-restoration`. Each Statement is the step's own text, moved word for word.
+- **Ledger** (`42752102`): 22 of the 34 destinations re-pointed (7 to the first rule, 5 to the second, 7 to `links-and-integration-check`, 2 to its `Blocked if`, 1 to `resolve-before-archive`); 12 stay on `archive-change`. Two Notes relabelled (R74k, R145a).
+- **Held rows** (`c5f0fb95`): the step label in six Notes (change R438, R444, R446; execute R249, R255, R257). The five frame Notes did not change.
+- **Provenance** (`b387d6ab`): the mapping's element tables, D1 and a new D7; the distillation's G4, G6, G8, G29, D1, D2 and a D7 line; two rule declarations in the catalogue additions.
+- **The table** (`08ef6d1c`): `restructure.md`. Of 219 old clauses, 213 are unchanged. Six no longer appear word for word and 59 are new, each with a counterpart and a class.
+
+**For the reviewer to judge.** These are the places where I had to choose, and none adds or drops a duty:
+- **The paragraph "For an archived change: …".** Its clause on applying only what remains, or the owner's exact resolution, is in all three steps, each with the opening words. So is "never edit acceptance or review records", which goes with it. "never archive again or unarchive" is in `archive-change` only. "never implement the correction of a failed check here …" is in `links-and-integration-check` only, where the checks run. The repeats are entries N2 to N5 of the table.
+- **"Only after a passing comparison:"** opened one sentence that now spans two steps. `archive-change` keeps it. `links-and-integration-check` opens with "Only after `archive-change`'s passing comparison:", a reference that names the step (N19).
+- **`Ref`, `Mutates`, `Blocked if`.** Each entry is on the step it applies to and repeated where it applies to more than one. All three steps keep `recovery.bounded`, `planning.protected-meaning` and `owner.authority`.
+- **One row per new step.** `resolve-before-archive`'s text is now the rule's, so it needed a row of its own for the checker. R203a ("resolve a problem itself only when a script verifies it as mechanical or when it is Completion's own invocation error") points at the step, whose header cites the rule and whose `Ref` keeps `recovery.bounded`.
+- **No lead phrases.** The schema's Statement style asks for a bold lead phrase on each paragraph of a rule. I wrote none, because a lead would be a new clause.
+- **One action applies both rules.** The brief's dedup rule 2 says two actions make a rule. D7 records the departure, on the owner's direction.
+
+**Left as it was.** The `integration-check` item's Definition in `drafts/complete.md` still says the last check is called "from `archive-change`". It is now called from `links-and-integration-check`. R3 may not change a Commands item, so D7 records it for A4b. The distillation's G29 and the catalogue additions do name the new step, as the label rule requires, so they differ from the drafted item in that one label.
+
+**Not done here.** No helper was added, designed or cited. The link-helper candidate (Q6, T4, O7) stays as recorded. I did not tick `tasks.md`, write the change's `evidence.md` or run the conservation check as evidence; that is the orchestrator's (Automated Evidence 10). My own run of the same comparison gave the table's counts.
+
+**For the owner's read of the drafts.** Read `change.complete` in `drafts/complete.md` with its two rules, then "Step restructure" in `for-owner.md`. `restructure.md` shows where every sentence went.
 
 ### Change Review corrections (orchestrator, 2026-11-10)
 

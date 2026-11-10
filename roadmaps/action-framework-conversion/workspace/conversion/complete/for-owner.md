@@ -23,12 +23,27 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Yo
 
 ## Departures
 
-- **D1.** The card's two steps become four. `ready-to-archive` and `archive-change` sit between the acceptance stop and `record-completion`. The guards, the practice archive and the archive need judgment and change files, so they are steps; the route's command only commits and integrates. One consequence, which you decided in Q8: the last pre-integration check runs from `archive-change`, before the completion entry is written, so it covers everything that will be integrated except the change's ledger. The kit reruns the check on the exact tree after the completion commit.
+- **D1.** The card's two steps become six. `ready-to-archive`, `resolve-before-archive`, `archive-change` and `links-and-integration-check` sit between the acceptance stop and `record-completion`. The last three were one step, `archive-change`, until the restructure on your feedback (D7, and "Step restructure" below). The guards, the practice archive and the archive need judgment and change files, so they are steps; the route's command only commits and integrates. One consequence, which you decided in Q8: the last pre-integration check runs from `links-and-integration-check`, before the completion entry is written, so it covers everything that will be integrated except the change's ledger. The kit reruns the check on the exact tree after the completion commit.
 - **D2.** No resume step. A re-entered `change.complete` runs whole and skips what an earlier run already did.
 - **D3.** The completion entry records nothing that happens after the route's commit (Q1, decided).
 - **D4.** Completing past a recorded review blocker is decided at `review.dispose`'s round-limit stop (Q2, decided).
 - **D5.** An owner need raised by this action's blocker is asked at the acceptance stop on re-entry (Q3, decided).
 - **D6 (tooling).** The blocked route is written out; A4b drops the repetition.
+- **D7.** `archive-change` is laid out as three steps and two rules, on your feedback of 2026-11-10. Layout only ("Step restructure" below).
+
+## Step restructure (your feedback, 2026-11-10)
+
+You found `archive-change` too dense, and asked that nothing diverge from the kit's behaviour and that no helper work be done here. R3 (Claude Fable 5.2 medium, work session, 2026-11-10) changed the layout only.
+
+- **Three steps where there was one.**
+  - `resolve-before-archive`: before the archive, resolve a problem only when a script proves it mechanical.
+  - `archive-change`: the one archive call, the comparison with the practice archive's saved result, the check of the accepted specs and the archive location, the warnings, and the duplicate-scenario normalization.
+  - `links-and-integration-check`: the link rewrites, the formatting corrections, validation, the whole-diff inspection, the final-tree check with its one default update, and the last pre-integration check.
+- **Two rules hold the long passages.** `recovery.mechanical-resolution` holds the text on the blank-line trim and the mechanical merge. `recovery.spec-restoration` holds the text on restoring specs that diverge after the archive. Both are `pasted`, so a card still shows the full text under each step that cites it.
+- **Nothing was reworded.** Of the action's 219 clauses, 213 are unchanged. The other six, and the 59 new lines, are step headers, field lines, rule citations, rewritten references and provenance. `conversion/complete/restructure.md` lists every one, and shows where each sentence went.
+- **Words per step** fall from 622 to 420 on average. `archive-change` falls from 825 to 307; the two new steps have 133 and 413.
+- **No helper** was added or designed. The link-helper candidate (Q6, T4) stays for the helper roadmap item.
+- **One label is left for A4b.** The `integration-check` item still says the last check is called from `archive-change`. It is now called from `links-and-integration-check`. R3 was not allowed to change that item.
 
 ## Assumption
 
@@ -83,9 +98,9 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Yo
 
 ## Counts
 
-**Ledger:** 534 rows; 0 `review:`, 0 `conflict:`. R1 re-pointed 11 rows and added none. R2 recorded your decisions in the Notes of 45 rows, and re-pointed and added none.
+**Ledger:** 534 rows; 0 `review:`, 0 `conflict:`. R1 re-pointed 11 rows and added none. R2 recorded your decisions in the Notes of 45 rows, and re-pointed and added none. R3 re-pointed 22 rows for the step restructure and added none.
 
-**Checker** (`--strict` matches the plain run; identical at the start and the end of S3, and unchanged after R1 and after R2):
+**Checker** (`--strict` matches the plain run; identical at the start and the end of S3, and unchanged after R1, R2 and R3):
 
 | Ledger | Problems | Warnings |
 |---|---|---|
