@@ -19,7 +19,8 @@ episodes are in the [review history](review-history/README.md).
     Governance reminder (`context` hook) is in one ledger and not in the
     design; the progress guidance, compatibility check and session-state
     reset hooks appear in neither.
-  - The extension's 18 failure codes and five recovery classes: two codes
+  - The extension's 12 failure codes (19 entries with cause-specific
+    variants) and five recovery classes: two codes
     (`native-timeout`, `native-interruption`) appear in ledgers, none in the
     design.
   - `.openspec-kit/lib/`: `governance-qualification`, `local-residue`,
@@ -43,6 +44,15 @@ episodes are in the [review history](review-history/README.md).
   runtime item already built or in progress is affected.
 - **Improvement scan:** none of the eight active packets is used or
   changed.
+- **Review:** automatic entry from Authoring commit `be89d69e`; bounded
+  coverage; Verification rigor, context-integrated. Stage 1 checked that
+  only `roadmap.md` and `review.md` changed, that A1d matches the approved
+  widening, and the inventory's figures against the source. One finding:
+  the record said 18 failure codes; the extension's recovery table holds 12
+  distinct codes, 19 entries with cause-specific variants, and the five
+  recovery classes named. Stage 2 accepted it and Authoring corrected the
+  figure. Recheck: counts match `FAILURE_RECOVERY` in
+  `.openspec-kit/pi/package/extensions/index.ts`. Result: stable.
 
 ## Helper audit item A1d (2026-11-10)
 
