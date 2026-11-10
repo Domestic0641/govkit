@@ -325,3 +325,53 @@ Result: **stable; ready for Human Acceptance 1.**
   fix FB1-CR2's label; all as exact text written into the plan through
   Change Update, re-reviewed, and brought back for the owner's yes before
   the orchestrator applies it.
+
+## Change Review round 2 of the FB1 count
+
+### Preflight
+
+- **Entry:** automatic. The delivery of the FB1 corrections returned to
+  this planner session: checkpoint `5a99fff1`, correction commit
+  `641bf122`, executed under the owner's "approve.".
+- **Placement:** branch `change/draft-complete-workflow`, merge base with
+  `main` `d359e0e3`, tip `5a99fff1`, worktree clean. The baseline is the
+  stable plan, `aa8ee264`.
+- **Status:** 27 of 27 tasks (`all_done`); `openspec validate --strict`
+  passes.
+- **Coverage and rigor:** `bounded`; Focused; Stage 1 context-integrated,
+  on the corrected surfaces and the proofs that depend on them.
+
+### Stage 1 (context-integrated)
+
+- **Verbatim check:** `641bf122` changes exactly the nine files of
+  `corrections/fb1-cr/expected-blobs.txt`, and each blob equals its listed
+  blob. Those are the files the re-review proved on the scratch worktree.
+  `W/` does not change after `641bf122`. `5a99fff1` changes only the
+  change folder: `evidence.md` section 10, `evidence/fb1-cr/`, and the
+  10.1 and 10.2 ticks.
+- **Proofs rerun here:**
+  - Automated Evidence 10 (`ca511dbf` → `HEAD`): pass.
+  - Automated Evidence 8: pass.
+  - Strict ledger checks: complete 0; planning 7; frame 16; change,
+    review and execute 0 (D6).
+  - `openspec-kit2/` and `.osgk/` are unchanged.
+  - `git diff --check d359e0e3 HEAD` is clean.
+- **Pre-integration check:** taken from `evidence.md` 10.2. It passed on
+  tree `b737ecfb`, which differs from the checkpoint only in `evidence.md`.
+- **FB1-CR1 and FB1-CR2:** resolved as reviewed in the Change Update
+  re-review. Each of the three act steps cites `recovery.archived-change`,
+  whose Statement is the whole paragraph, and the `integration-check`
+  Definition names `links-and-integration-check`.
+- No finding.
+
+### Stage 2 (presiding planner)
+
+- **Result:** stable; ready for Human Acceptance 1.
+- **Acceptance readiness:**
+  - Automated Evidence 1 to 5, 7, 8 and 10: passed.
+  - Automated Evidence 6: passed, with the `progress.md` limitation
+    recorded in round 2 of the first count.
+  - Automated Evidence 9 (cost record): pending, Change Complete's,
+    before the real archive (D8).
+  - AF-7 (for-owner T3): carried to Change Complete.
+  - Human Acceptance 1: open.
