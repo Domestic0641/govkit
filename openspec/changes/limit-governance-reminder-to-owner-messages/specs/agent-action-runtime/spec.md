@@ -6,7 +6,10 @@ requests in the same owner turn SHALL receive no injected user-role Governance
 reminder or candidate-source notice while qualification passes. Source,
 session, worktree, ancestry, system-prompt and native result/receipt checks
 SHALL continue at each later context boundary, and a failed check SHALL still
-deliver its existing failure notice and recovery.
+deliver its existing failure notice and recovery. No extra semantic delivery
+or permission may be inferred from hook execution. Preparation, native
+receipts, complete procedure projection, semantic determination and
+provider-token processing SHALL remain distinct.
 
 #### Scenario: Tool follow-ups carry no reminder
 - **WHEN** one owner message causes several tool/model cycles and every qualification check passes
@@ -64,7 +67,7 @@ delivered.
 
 #### Scenario: Source changes after body retirement
 - **WHEN** governing source A becomes inconsistent with adopted source B, source changes are unexpected or unattributed, or required source qualification is uncertain after initial projection
-- **THEN** stale reliance refuses or requires qualified reconstruction; source correlation remains independent of dynamic body residency
+- **THEN** within the turn no mid-turn notice is delivered; at the next owner message stale reliance refuses or requires qualified reconstruction; source correlation remains independent of dynamic body residency
 
 #### Scenario: Authorized candidate edits after body retirement
 - **WHEN** native edit results, actual diffs and approved scope establish authorized self-edits to candidate source B while delivered-source A context remains qualified
@@ -128,6 +131,46 @@ determination SHALL be retained for the next owner message.
 #### Scenario: Other failures and uncertain outcomes still invalidate
 - **WHEN** a confirmation fails with any other code, or its attempt is interrupted, mismatched, unverified, unrecorded or too large to record
 - **THEN** reuse is disabled as before
+
+### Requirement: Essential later context comes from stable sources rather than repeated packets
+Stable loaded policy, actual conversation/results and applicable workflow
+instructions SHALL supply essential later context; absence/uncertainty SHALL
+stop affected work or use one existing qualified recovery, not routine
+full-packet repetition.
+
+#### Scenario: Required continuing context is unavailable
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
+- **THEN** affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
+
+#### Scenario: Unchanged frame requires no completion acknowledgment
+- **WHEN** existing state remains applicable during normal internal continuation
+- **THEN** neither semantic resubmission nor a completion acknowledgment is required; unresolved assessment still blocks dependent effects and transport observations grant no permission
+
+### Requirement: Authorized candidate edits preserve continuing Governance context
+An already-qualified agent SHALL continue its own authorized source edits under
+delivered instructions without a forced turn return or routine re-establishment.
+Candidate rules SHALL NOT silently replace governing instructions or grant permission.
+Unattributed or unexpected edits SHALL require qualification; within a turn the
+agent applies this from the delivered rules, and the next owner message's
+preparation reports the source change.
+
+#### Scenario: The agent edits governed source during its work
+- **WHEN** native edit results, actual diffs and approved scope establish that changes after qualified delivery are the agent's own authorized edits
+- **THEN** work continues with the original qualified frame and source-bound instruction snapshot
+- **AND** further tool/context requests and candidate edits require no owner continuation message, mandatory stop or confirmation retry
+- **AND** edited policy bytes are not rendered as the original instructions
+- **AND** source drift alone creates no failure entry or mechanical permission claim
+
+#### Scenario: Changed bytes cannot be attributed to authorized work
+- **WHEN** changes are unexpected, outside scope, unattributed or uncertain
+- **THEN** the delivered rules require stopping dependent work and qualifying the change, and no mid-turn notice is delivered
+- **AND** hashes, successful writes or tool-call timing alone do not certify authorship or authorization
+
+#### Scenario: Fresh qualification adopts current source
+- **WHEN** ordinary input, correlated steering/follow-up, explicit fresh confirmation or a new/reloaded session prepares current-source instructions
+- **THEN** obsolete delivery/binding is retired and current source is qualified without relabelling old state
+- **AND** stale ordinary preparation is replaced if source changes again before delivery
+- **AND** initial delivery, semantic submission, session/worktree, ordered occurrences, receipts, loaded kernel and current-state-result safeguards remain
 
 ## REMOVED Requirements
 

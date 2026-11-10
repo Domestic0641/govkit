@@ -38,12 +38,18 @@ renderer.
   message without restarting confirmation, and `confirm-frame` runs only when
   no applicable Governance instructions were supplied for the current owner
   message.
-- **D5 Keep the reminder source.** `within-turn-reminder.md`,
-  `renderWithinTurnReminder` and `reminderSnapshot` stay as they are. The
-  snapshot still binds source integrity and the size check, and removing them
-  would add work to `action.mjs`, the generated HTML and source inventories for
-  no current benefit. Its "Establish pending" and "Established state" wording
-  is no longer delivered. Deleting it is left to the runtime-roadmap rebuild.
+- **D5 Keep the passive source, drop its runtime use.** Keep
+  `within-turn-reminder.md`, its inventory entry, `renderWithinTurnReminder`
+  and its renderer tests, so `action.mjs` and generated inventories are
+  unchanged. In `index.ts`, keep the source-identity checks but remove the
+  reminder render and size check from `reminderSnapshot`, remove
+  `withinTurnReminder`, and remove the `candidateSourceChanged` observation.
+  An undelivered render must not be able to fail a real delivery. Deleting
+  the source is left to the runtime-roadmap rebuild.
+- **D6 Generated copy.** `AGENTS.md` and `docs/generated/governance-actions.html`
+  are generated from the template by
+  `node .openspec-kit/bin/generate-agent-action-catalog.mjs`; edit only the
+  template, then regenerate.
 
 ## Risks / Trade-offs
 

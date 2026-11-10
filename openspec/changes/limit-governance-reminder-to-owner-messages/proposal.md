@@ -46,7 +46,8 @@ None.
 
 - `.openspec-kit/pi/package/extensions/index.ts` (context hook)
 - `tests/agent-action-runtime.test.mjs`, `tests/pi-extension.test.mjs`
-- `.openspec-kit/docs/governance-confirmation.md`
+- `.openspec-kit/docs/governance-confirmation.md`, `.openspec-kit/pi/package/README.md`
+- `.openspec-kit/docs/generated/governance-actions.html` (regenerated)
 - `.openspec-kit/templates/agents-block.md` and the managed block in `AGENTS.md`
 - Downstream projects (for example DAGSTRE TL) get the fix only through a later
   `./osgk` upgrade.
