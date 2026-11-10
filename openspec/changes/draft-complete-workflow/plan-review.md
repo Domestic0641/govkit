@@ -808,3 +808,13 @@ kit's behaviour, and no helper work.
 - **Practice archive:** run at the commit below.
 - **Stage 2:** stable. Next is the owner's yes to execute tasks 10.1 and
   10.2 by the scripts at this commit.
+
+### Execution approval (FB1 corrections)
+
+- **Owner, 2026-11-10:** "approve.", answering the request to approve
+  running tasks 10.1 and 10.2 with the `corrections/fb1-cr/` scripts as
+  they stand at `aa8ee264`.
+- **Approves:** the three scripts and `expected-blobs.txt` verbatim at
+  `aa8ee264`, applied by a new Change Execute session (worker role), and
+  tasks 10.1 and 10.2. No writing session. The separate ask before the
+  launch stays waived (design D2).
