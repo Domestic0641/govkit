@@ -1534,3 +1534,28 @@ and A4b remain Proposed; A1d's and A4b's dependency on A1c is now met.
 
 - Paseo workspace `wks_964b0e4538a16bd3`, its worktree and its branch are
   retained (human-managed).
+
+### Pre-integration check on the integrated tree (I)
+
+The second half of AF-7 (for-owner T3). After the archive, completion
+checkpoint C `69047906` was taken. T `f76b14b2` is not an ancestor of C,
+so I is `git merge-tree --write-tree T C`, conflict-free. It was wrapped
+in a throwaway commit `f3d6aa8e` (parents T and C, no ref) and checked
+with `./osgk integration-check run --ref f3d6aa8e`. T's and C's
+declarations are the same, so there was one run. The log is outside the
+repository (`/tmp/a1c-cost/icheck.txt`).
+
+```text
+pre-integration check: pass
+tree (I): f7ed3ace15972fd38463d95d98e591cce8d6320b
+X (practice archive): cfe9774d2ee2cdadb66e606fd4b188e1c6f87634
+T: f76b14b291c8cff7c6ed69edd482f36b905fdb8e
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 264258ms
+summary: tests 568, pass 566, fail 0, skipped 2
+```
+
+This record is committed after the check, so the tree that integrates
+differs from I only in this file, `evidence.md`.
