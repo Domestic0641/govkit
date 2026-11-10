@@ -21,3 +21,9 @@ Stage 1 result usable, no validation flags. Stage 2 checked each claim against t
 ### Change Update (bounded)
 
 Applied findings 1 to 7 to `specs/agent-action-runtime/spec.md` (ADDED safeguards; MODIFIED "Essential later context…", "Authorized candidate edits…", source-change scenario), `design.md` (D5 revised, D6 added), `tasks.md`, `evidence-plan.md` and `proposal.md` Impact. Protected meaning unchanged.
+
+## Round 2 (coverage: bounded; context-integrated, baseline `5c71db3d`, result `d5c6e4b4`)
+
+Checked the round 1 diff against each finding. All seven are resolved, and the old reminder wording survives only in the REMOVED heading. Strict validation passes and `isPlanningComplete` is true. No new defects were found and protected meaning is unchanged.
+
+**Result: stable.** Evidence labels previewed: unit suite against the baseline (2.1–2.3), catalog `--check` (3.2), strict validation and pre-integration check (4.1), live claude-bridge check (4.2, required; waivable only by the owner). Human acceptance is the owner's review of the 4.2 record. Execution authority: the owner's "Approve" of the protected meaning (proposal, Origin and authority).
