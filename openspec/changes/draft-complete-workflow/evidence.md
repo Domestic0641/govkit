@@ -336,3 +336,62 @@ removes the line.
   bfcb749c-d73d-4dfa-948c-171d6c6b4789 --json` returned `status:
   archived`, `archivedAt: 2026-11-10T18:03:23.943Z`; `paseo ls --all -g
   --json` then lists it with `status: closed`.
+
+## 5. R1: remediation of the audit's material findings
+
+The audit lists 3 material findings (AF-1, AF-2, AF-3), so R1 ran.
+
+### 5.1 Launch, wait and check: passed
+
+- **Before (D2 step 1):** orchestrator records committed as `167a7c5c`
+  (`draft-complete-workflow: orchestrator records after S3`). Worktree
+  clean; B = `167a7c5c`. The task file's blob equals the approved one
+  (`535eeac01a70`). Start-state checkers: complete 0/0, planning 7/7,
+  frame 16/16, change 0/0, review 0/0, execute 0/0 (problems).
+- **Command** (one call, Bash time limit 700 s): as 2.1, with
+  `--task-file openspec/changes/draft-complete-workflow/sittings/r1-audit-remediation.md --model claude-bridge/claude-fable-5-2 --thinking medium`
+  and the same `--task-source owner --approval "…"`.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `06f7ed90-e63f-4086-a3ca-5fc745a35370`
+  ("Work #1 [2653dee0]"); requested `pi`, `claude-bridge/claude-fable-5-2`,
+  `medium`.
+- **Observed** (first inspect): `pi`, `claude-bridge/claude-fable-5-2`,
+  `medium`, cwd this worktree. Equal to D1.
+- **Wait calls: 1**, returned `idle`.
+- **Commits after B:** `1ba5c83b` R1 AF-1, `3f964ecb` R1 AF-3,
+  `55ea50ba` R1 AF-4, `82e24bd3` R1 AF-5, `5e5f71ad` R1 AF-6, `7a76262f`
+  R1 done. Worktree clean.
+- **Paths:** `git diff --name-only 167a7c5c HEAD` lists `W/STATUS.md`
+  (two hunks: the complete row and the next step),
+  `W/conversion/complete/{audit, distillation, for-owner, ledger,
+  progress}.md` and `W/drafts/complete.md` and `complete.mapping.md`. All
+  are within R1's permission. No other ledger and no template changed.
+  The audit diff only adds lines.
+- **Findings:** AF-1 and AF-3 (material) `Remediated:`; AF-4, AF-5 and
+  AF-6 (minor, mechanical) `Remediated:`; AF-2 (material) `Left:`, for the
+  owner's answer to `for-owner.md` Q8 (raised by S3, with R1's note under
+  it); AF-7 (minor) `Left:`, no draft edit due. So every material finding
+  is remediated or on **Questions for the owner**.
+- **R1's notes beside the fixes** (`progress.md`, "R1 → the owner's
+  answers"): two additions marked as agent wording (AF-1's clause for a
+  change already archived on its own branch, and held item H-F1), and
+  one observation not raised by the audit and not put on the sheet: after
+  an owner-only blocker, `review.dispose`'s `resume` may land a commit
+  before `admission`, so the tip would not be "a committed blocked-route
+  commit of this action" as H-K1 says. It is reported with the owner stop
+  (6.1) and left for Change Review.
+- **Server (E1 recurrence check):** nothing R1 added mentions a server,
+  and the only `framework-server.mjs` process is the owner's service. No
+  recurrence.
+- **Counts** (outputs in `evidence/r1/`): complete 0 problems, 0
+  warnings, normal and strict; planning 7/3, frame 16/42, change 0/33,
+  review 0/25, execute 0/0 (problems/warnings), strict the same. Problem
+  counts equal D6.
+- **K:** `git diff --quiet d359e0e3 -- openspec-kit2/` exits 0;
+  `check-framework.mjs` exit 0, 41 `ok`; `check-server.mjs` 0 problems,
+  `/api/drafts` 7 actions.
+- **Second inspect:** idle, `claude-bridge/claude-fable-5-2`, `medium`.
+- **Archive (D2 step 6):** `paseo ls --all -g --json` showed `06f7ed90-…`
+  `idle`. `paseo archive 06f7ed90-e63f-4086-a3ca-5fc745a35370 --json`
+  returned `status: archived`, `archivedAt: 2026-11-10T18:10:16.257Z`;
+  `paseo ls --all -g --json` then lists it with `status: closed`.
