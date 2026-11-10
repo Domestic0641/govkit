@@ -1377,3 +1377,160 @@ this note is the delivery checkpoint handed to Change Review. Nothing but
 - **Completion:** the same words approve Change Complete. Automated
   Evidence 9 (the cost record) and AF-7 (the pre-integration check on
   the integrated tree, for-owner T3) remain Change Complete's.
+
+## Change Complete
+
+Run by an osgk-change-complete session (Paseo agent `7cc4e550`, role
+`completer`, `claude-bridge/claude-opus-5-5` medium) on 2026-11-10. The
+owner launched it with "Approve and complete" (Human Acceptance, above). A
+is the accepted checkpoint `0cd89d59`. T is `origin/main` at `f76b14b2`.
+The base is `d359e0e3`.
+
+### Completion guards
+
+- **Diagnostics:** OpenSpec preflight `ready`, 1.14.1; `openspec status`
+  planning complete; `openspec instructions apply` `all_done`, 31 of 31
+  tasks; `openspec validate draft-complete-workflow --strict` valid
+  (`skip_specs`, zero deltas). Worktree clean at A on
+  `change/draft-complete-workflow`.
+- **Review and acceptance:** the Change Review of FB3 is stable at
+  `112817d5` (`findings.md`), with no finding, and covers delivery
+  `c91c8afc`; `0cd89d59` adds only the acceptance record. Automated
+  Evidence 1 to 5, 7, 8 and 10 to 12 pass. Automated Evidence 6 passes with
+  its recorded limitation (`progress.md` does not name every sitting's
+  commits, 7.5). Automated Evidence 10 holds at `641bf122`, 11 at
+  `b2119ff8` and 12 at `af24b85b`, as the proposal directs. Human
+  Acceptance 1 is accepted by the owner, not waived. Automated Evidence 9 is
+  recorded below. Carried note: `43c78c2f` lacks the `execute:` prefix
+  (Delivery summary, "Checkpoint note").
+- **Specs:** `skip_specs: true`, with no `specs/` folder. The accepted
+  specs are unchanged.
+- **Links:** the change folder's Markdown files have no repository-relative
+  links to rewrite. No file outside the change folder links to the active
+  change path. Seven lines in `W/conversion/complete/progress.md` and
+  `restructure.md` name files in it as code spans; they are historical
+  references in delivered files, not links, and stay as written.
+- **Overlap:** T changes 14 paths since the base (the archived
+  `honor-ask-on-escalation-launches`, its `governed-work` spec, one
+  improvement packet, kit files and a test); none is among this change's
+  paths. T's `roadmaps/action-framework-conversion/roadmap.md` is
+  identical to the change branch's.
+- **Used packets:** none (proposal, packet scan).
+
+### Automated Evidence 9: cost record
+
+Read-only, from each Pi session file of this change, by design D8's method.
+Each Paseo agent was matched to its Pi file by creation time, model and,
+where Paseo keeps it, its last usage. Only counts were taken; no session
+content was copied. The script is outside the repository
+(`/tmp/a1c-cost/cost.py`). The source session is counted from entry
+`dacbc3ee` ("Start a1c", 2026-11-10T13:36:57Z).
+
+| Session | Pi session | Turns | cacheRead | cacheWrite | Output | Peak context | Compactions | Weighted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Source planning (A1b's Completer `bba6eb26`, from "Start a1c") | `01a1c2a9-4c1a` | 34 | 601,689 | 2,671,148 | 30,307 | 125,236 | 0 | 3,550,639 |
+| Planner `9a3b4a1b` (Change Initiate) | `01a1c5f1-52d0` | 70 | 1,265,458 | 6,889,750 | 174,490 | 174,939 | 0 | 9,611,183 |
+| Planner `23f79ffe` (after the restart; Plan Review) | `01a1c618-4b75` | 164 | 18,227,140 | 476,531 | 133,507 | 188,397 | 2 | 3,085,913 |
+| Plan Review Stage 1 `e7626b78` | `01a1c629-76c9` | 43 | 3,449,399 | 121,764 | 22,938 | 123,980 | 0 | 611,835 |
+| Execute orchestrator `614b4ab8` (S1, S2) | `01a1c650-71eb` | 52 | 4,376,513 | 118,407 | 29,290 | 132,657 | 0 | 732,110 |
+| S1 converter `fe8a42ef` | `01a1c651-e58b` | 127 | 12,928,319 | 475,311 | 102,722 | 190,189 | 2 | 2,400,581 |
+| S2 distiller `4c6ee9dc` (Fable 5.2) | `01a1c662-cf73` | 113 | 21,735,570 | 689,592 | 164,810 | 399,131 | 1 | 3,859,597 |
+| Planner `1647d7c2` (E1 ruling, Change Review, FB1 to FB3 updates, Human Acceptance) | `01a1c67f-6018` | 243 | 29,400,414 | 925,480 | 305,812 | 191,477 | 3 | 5,625,951 |
+| Execute orchestrator `aa8599bb` (resumed; S3, R1, R2) | `01a1c683-dd34` | 122 | 12,997,082 | 248,562 | 67,813 | 189,216 | 1 | 1,949,476 |
+| S3 audit `bfcb749c` | `01a1c685-2c43` | 196 | 23,553,767 | 668,956 | 134,759 | 189,892 | 3 | 3,865,367 |
+| R1 remediation `06f7ed90` (Fable 5.2) | `01a1c6a1-a89b` | 34 | 3,508,185 | 152,091 | 32,808 | 164,438 | 0 | 704,972 |
+| R2 owner answers `4cc51989` (Fable 5.2) | `01a1c6cb-b718` | 26 | 1,892,525 | 110,308 | 25,406 | 123,781 | 0 | 454,168 |
+| Change Review Stage 1 `e527c373` | `01a1c6db-edce` | 39 | 3,552,924 | 273,546 | 24,524 | 190,834 | 1 | 819,845 |
+| Correction CR1 to CR3 `864d9679` | `01a1c6e5-f68f` | 43 | 2,422,700 | 79,410 | 22,637 | 87,297 | 0 | 454,718 |
+| FB1 orchestrator `d548513d` (R3) | `01a1c701-c9cd` | 73 | 7,183,574 | 132,984 | 40,587 | 148,740 | 0 | 1,087,522 |
+| R3 restructure `5e637c46` (Fable 5.2) | `01a1c703-5653` | 49 | 5,777,634 | 189,902 | 68,984 | 199,949 | 0 | 1,160,061 |
+| FB1-CR correction `475abc58` | `01a1c758-9d82` | 25 | 1,076,006 | 48,560 | 12,458 | 62,420 | 0 | 230,591 |
+| FB2 layout `2b8f1fd2` | `01a1c79e-a25f` | 28 | 1,186,340 | 46,710 | 12,301 | 60,415 | 0 | 238,526 |
+| FB3 lines `81ce700c` | `01a1c7b4-a209` | 25 | 1,026,872 | 42,368 | 11,417 | 57,885 | 0 | 212,732 |
+| **Total** | | **1,506** | 156,162,111 | 14,361,380 | 1,417,570 | | **13** | **40,655,786** |
+
+- **Weighted cost:** cacheRead×0.1 + cacheWrite×1.25 + output×5.
+- **Comparison:** about 40.66M, against A1a's whole-item total of about
+  26.75M (about 1.52 times) and A1b's of about 36.60M (about 1.11 times).
+  Without the source planning session the total is about 37.11M.
+- **Notable costs:** the first planner, `9a3b4a1b`, wrote 6.89M tokens
+  to cache in 70 turns (about 9.61M weighted), almost a quarter of the
+  total. The six owner-feedback and correction sessions after Change Review
+  round 1 (CR, R3 with its orchestrator, FB1-CR, FB2, FB3) together cost
+  about 3.38M, against A1b's three corrections at about 10.42M. S2's peak
+  context, 399,131, is the only one above 200,000.
+- **Fable 5.2:** S2, R1, R2 and R3 ran on Fable 5.2, whose per-token rate
+  is higher; weighted tokens do not price that difference.
+- **Polling (D8):** the orchestrators made 6 `paseo wait` calls, one per
+  sitting: `614b4ab8` 2 (S1, S2), `aa8599bb` 3 (S3, R1, R2) and
+  `d548513d` 1 (R3), each `--timeout 3300`. The two orchestrators of the
+  main run took 174 turns together (52 and 122), against A1b's 5 waits and
+  157 turns; the restart after escalation E1 accounts for the split. The R3
+  orchestrator took 73 turns.
+- **Left out:** this Change Complete session (`7cc4e550`, Pi
+  `01a1c7bc-5032`), which is still running (D8). Paseo agent `31e37879`
+  runs in another repository and is not part of this change.
+
+Result: **Automated Evidence 9 passes.** The table is complete, and every
+session of this change through Change Review is accounted for.
+
+### Origin item status
+
+- Item A1c in `roadmaps/action-framework-conversion/roadmap.md`, read at T.
+- The edit unit is the one-line `- **Status:** Proposed.` item. It becomes
+  `- **Status:** Done; [draft-complete-workflow](../../openspec/changes/archive/2026-11-10-draft-complete-workflow/).`
+- Entry state: the file was clean at HEAD, with bytes equal to T's
+  (sha256 `181080ddfd7a45b8c2b4450052ad82c38b927a378ef0929fa8d44368c329bb42`).
+
+### Practice archive and pre-integration check (X)
+
+`openspec-archive-rehearsal.mjs --change draft-complete-workflow --target-ref f76b14b2… --run-integration-check --roadmap-file roadmaps/action-framework-conversion/roadmap.md --json`
+(this change's records up to "Origin item status" and the Done status edit
+were in the working tree; the JSON is saved outside the repository at
+`/tmp/a1c-cost/rehearsal.json`):
+
+```text
+status: passed
+whitespace: synchronized-specs 0, prospective-integration 0; findings none
+specCombination: passed, no comparisons (no touched specs)
+pre-integration check: pass
+tree (X): cfe9774d2ee2cdadb66e606fd4b188e1c6f87634
+target commit: f76b14b291c8cff7c6ed69edd482f36b905fdb8e
+declaration (from T; the branch's is the same, one run): 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 241789ms
+summary: tests 568, pass 566, fail 0, cancelled 0, skipped 2, todo 0
+```
+
+This is the first half of AF-7 (for-owner T3): the check ran on the merged
+tree on top of T, not on the branch alone. Step 11 reruns it on the exact
+integrated tree after the archive.
+
+### Archive
+
+- `openspec-native.mjs archive draft-complete-workflow --json --yes`:
+  archived as `2026-11-10-draft-complete-workflow`, `specsUpdated: false`,
+  with no warnings. The active folder is gone. The change is now only at
+  `openspec/changes/archive/2026-11-10-draft-complete-workflow/`.
+- `openspec-archive-rehearsal.mjs --compare-synced` against the saved
+  practice result: `passed`, no paths. The working tree has no changes
+  under `openspec/specs/`.
+- `openspec validate --specs --strict`: 27 passed, 0 failed.
+- Links: none to rewrite (see Completion guards). The roadmap's new Done
+  link resolves to the archive folder.
+
+### Strategy reconciliation
+
+No strategic follow-up. The Done Status entry is the only roadmap write.
+Delivery matches A1c's outcome: the draft of `change.complete` with
+acceptance as the one stop, the realized question read through
+`sequence-status` as a condition, pending success measures, the 53 held
+rows and the questions left by the review and execute drafts (Automated
+Evidence 1, 2, 4, 5 and 8). The held items for A4b and the answer left
+for later (H-K1) fall within A4b's and A1d's existing boundaries. No
+priority, sequence, dependency, boundary or objective changes. A6, A1d
+and A4b remain Proposed; A1d's and A4b's dependency on A1c is now met.
+
+- Paseo workspace `wks_964b0e4538a16bd3`, its worktree and its branch are
+  retained (human-managed).

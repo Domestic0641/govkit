@@ -374,7 +374,7 @@ where the two meet.
 
 ### A1c. Draft the complete workflow
 
-- **Status:** Proposed.
+- **Status:** Done; [draft-complete-workflow](../../openspec/changes/archive/2026-11-10-draft-complete-workflow/).
 - **Outcome:** A draft of `change.complete`:
   - acceptance as the one stop;
   - the realized question read against derived statuses through
