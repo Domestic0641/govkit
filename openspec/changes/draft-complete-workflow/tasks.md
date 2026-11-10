@@ -67,7 +67,7 @@ check, never while the sitting runs (D2 step 3).
 ## 6. Owner answers applied
 
 - [x] 6.1 Apply D5's owner stop. If `for-owner.md` has questions for the owner, stop and present them with their recommendations. Then append the owner's answers verbatim under **Owner answers** and commit `draft-complete-workflow: owner answers`. Expected: every question answered, or deferred by the owner in their own words. If there are no questions, record "no owner stop needed" with the sheet's locator.
-- [ ] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise launch, wait for and check R2 per D2 (`sittings/r2-owner-answers.md`, `claude-bridge/claude-fable-5-2`, low). Expected:
+- [x] 6.2 If every answer accepts a recommendation the drafts already carry, record "R2 not needed" with the sheet's locators. Otherwise launch, wait for and check R2 per D2 (`sittings/r2-owner-answers.md`, `claude-bridge/claude-fable-5-2`, low). Expected:
   - every question marked `Applied:`;
   - `for-owner.md` brought up to date, with no pre-answer position left as current;
   - the checkers as in 5.1.
@@ -77,7 +77,7 @@ check, never while the sitting runs (D2 step 3).
 Each task records its result, with outputs under `evidence/`, in
 `evidence.md`. A failed check stops the run (design D5).
 
-- [ ] 7.1 Mark HANDOFF §c item 32, and item 34's A1c part, in `W/HANDOFF.md` with their locators; item 34 stays C2's for the helper. Add the A1c section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Check: Automated Evidence 5 passes.
+- [x] 7.1 Mark HANDOFF §c item 32, and item 34's A1c part, in `W/HANDOFF.md` with their locators; item 34 stays C2's for the helper. Add the A1c section to `W/STATUS.md`: the sittings, their models, the commits and the counts. Check: Automated Evidence 5 passes.
 - [ ] 7.2 Run Automated Evidence 8. Compare each owner-approved sentence the drafts carry with the owner's recorded words, by exact match. Then read the consistency cross-check and the current `for-owner.md`. Expected: no wording difference, no unrecorded contradiction, and no pre-answer position left as current.
 - [ ] 7.3 Run Automated Evidence 1 and 2: the complete checker in both modes, the other five ledgers in both modes, and the ledger diff of the 53 rows. Expected: complete 0 and 0, the other ledgers at D6's problem counts, and only the 53 rows' destination and Note cells changed.
 - [ ] 7.4 Run Automated Evidence 3: the K checks. Expected: no change under `openspec-kit2/`, `check-framework.mjs` exit 0 with 41 `ok` lines, and `check-server.mjs` with 0 problems and 7 actions under `/api/drafts`.

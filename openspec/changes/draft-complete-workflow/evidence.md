@@ -414,3 +414,99 @@ The audit lists 3 material findings (AF-1, AF-2, AF-3), so R1 ran.
   as `7a5e465e` (`draft-complete-workflow: owner answers`).
 - R1's H-K1 observation (§5.1) was reported with the stop. The owner did
   not ask to settle it now, so it stays for Change Review.
+
+### 6.2 R2: launch, wait and check: passed
+
+R2 was needed: Q8 needs a draft edit (AF-2), and Q4's answer (a) drops
+"M5" from an owner sentence. Q1, Q2, Q3, Q5 and Q7 accept recommendations
+the drafts already carry; Q6 adds the owner's helper-candidate note.
+
+- **Before (D2 step 1):** orchestrator records committed as `d33598de`
+  (`draft-complete-workflow: orchestrator records before R2`). Worktree
+  clean; B = `d33598de`. The task file's blob equals the approved one
+  (`b4858acd9264`). Start-state checkers: complete 0/0, planning 7/7,
+  frame 16/16, change 0/0, review 0/0, execute 0/0 (problems).
+- **Command** (one call, Bash time limit 700 s): as 2.1, with
+  `--task-file openspec/changes/draft-complete-workflow/sittings/r2-owner-answers.md --model claude-bridge/claude-fable-5-2 --thinking low`
+  and the same `--task-source owner --approval "…"`.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `4cc51989-9248-4c6a-8b39-cd5b4a70e993`
+  ("Work #1 [4949751a]"); requested `pi`, `claude-bridge/claude-fable-5-2`,
+  `low`.
+- **Observed** (first inspect): `pi`, `claude-bridge/claude-fable-5-2`,
+  `low`, cwd this worktree. Equal to D1.
+- **Wait calls: 1**, returned `idle`.
+- **Commits after B:** `152ae650` R2 question 1, 2, 3, 5, 7; `b71cf24a` R2
+  question 4; `b0ec26e1` R2 question 6; `40e6a509` R2 question 8;
+  `2a26c071` R2 done. Worktree clean.
+- **Paths:** `W/STATUS.md` (two hunks: the complete row and the next
+  step); `W/conversion/complete/{audit, catalogue-additions, distillation,
+  for-owner, ledger, progress}.md`; `W/drafts/complete.md`,
+  `complete.mapping.md` and `templates/change-ledger/completion.md` (drafted
+  by S2); and the change and execute ledgers. All are within R2's
+  permission.
+- **Held rows:** the row-by-row comparison against B finds 4 changed rows,
+  all held (change R438, R444; execute R249, R255), with Row, Source and
+  Statement unchanged; no non-row line changed. Against `d359e0e3` the
+  total is still 16 changed rows, all held.
+- **Q4 wording:** in `drafts/complete.md` the only change to the owner's
+  sentence is "(a kit helper, M5)" → "(a kit helper)"; the mapping
+  records the drop on the owner's approval of 2026-11-10.
+- **Answers:** every question carries an `Applied:` line in
+  `for-owner.md`. "Remediation needed first: none"; AF-2 is remediated by
+  the Q8 answer, and AF-7 needs no draft edit. Handoff note:
+  `progress.md`, "R2 → the owner's read of the drafts".
+- **Server (E1 recurrence check):** nothing R2 added mentions a server,
+  and the only `framework-server.mjs` process is the owner's service. No
+  recurrence.
+- **Counts** (outputs in `evidence/r2/`): complete 0 problems, 0
+  warnings, normal and strict; planning 7/3, frame 16/42, change 0/33,
+  review 0/25, execute 0/0 (problems/warnings), strict the same. Problem
+  counts equal D6.
+- **K:** `git diff --quiet d359e0e3 -- openspec-kit2/` exits 0;
+  `check-framework.mjs` exit 0, 41 `ok`; `check-server.mjs` 0 problems,
+  `/api/drafts` 7 actions.
+- **Second inspect:** idle, `claude-bridge/claude-fable-5-2`, `low`.
+- **Archive (D2 step 6):** `paseo ls --all -g --json` showed `4cc51989-…`
+  `idle`. `paseo archive 4cc51989-9248-4c6a-8b39-cd5b4a70e993 --json`
+  returned `status: archived`, `archivedAt: 2026-11-10T18:54:50.168Z`;
+  `paseo ls --all -g --json` then lists it with `status: closed`.
+
+## 7. Records and verification
+
+### 7.1 HANDOFF marks, STATUS section, Automated Evidence 5: passed
+
+- `W/HANDOFF.md` §c item 32 is marked done with its locators, and item 34
+  is marked "A1c part done" with its locators; item 34's helper stays
+  C2's.
+- `W/STATUS.md` gains "Complete workflow drafted (2026-11, roadmap item
+  A1c)": the sittings with models and commits, the owner's answers, the
+  counts, the held items and departures.
+- **Automated Evidence 5** (each item under "What the drafts must settle"
+  has a locator):
+  - `owner-acceptance` is the one stop (`W/drafts/complete.md` line 24,
+    `Stop: always`; Purpose line 15, "in one stop after independent
+    review"), and its Ask carries the realized question for the last item
+    of a sequence not dropped (line 29);
+  - the question reads the derived statuses only through
+    `sequence-status`, stated as a condition (line 25, "Condition: a very
+    easy projection …"; "Without the helper the derivation is not
+    accepted"; the action is blocked when the helper cannot show them;
+    nothing is written to the sequence, lines 25 and 40);
+  - success measures that need real use are marked pending
+    (`record-completion`, line 40; the entry's `pending` property, line
+    130; `W/drafts/templates/change-ledger/completion.md` lines 16 and 34;
+    the example's lines 17, 18 and 37);
+  - the 53 held rows are cited or absorbed: `W/conversion/complete/distillation.md`
+    Part E (line 313) and `W/drafts/complete.mapping.md`, "The 53 rows held
+    by the other ledgers" (line 80);
+  - the questions pending A1c are settled with locators:
+    `W/conversion/complete/for-owner.md`, "Pending review and execute
+    questions, and where each is settled" (line 39): the archived-change
+    recovery remains (A1; H-E1, H-E2), the archived own-branch admission
+    (H-K1, corrected by AF-3), item 7's acceptance pair (H-I1), and KM-11's
+    open point (D5, H-D2; Q3);
+  - each of the three register entries has its A1c Note
+    (`W/conversion/drift/register.md` lines 31, 42 and 43).
+
+  Result: **passed**.

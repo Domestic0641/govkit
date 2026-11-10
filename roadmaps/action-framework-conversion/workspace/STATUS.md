@@ -402,6 +402,66 @@ HANDOFF items 7 (execute pair), 8, 9 (execute part), 14 (execute part), 31
 and 43 (b), and the documentation-family criterion (execution part), are
 marked with their locators.
 
+## Complete workflow drafted (2026-11, roadmap item A1c)
+
+Change `draft-complete-workflow`, base `d359e0e3` (design D3). The complete
+sources are mapped into `drafts/complete.md`: `change.complete`, the
+commands `integration-check` and `openspec-archive`, and the
+`change-ledger` item drafted whole. The drafted templates and examples are
+under `drafts/templates/`. The mapping, held items for A4b and departures
+are in `drafts/complete.mapping.md`. Nothing under `openspec-kit2/`
+changed; adoption is A4b's. The Execute orchestrator launched each sitting
+as a work session and archived it after its check.
+
+| Sitting | Model | Work | Commits |
+| --- | --- | --- | --- |
+| S1 converter | Claude Opus 5.5 medium | passes 0, 1, 2a | `00c77f5c` to `984a39a6` (9) |
+| S2 distiller | Claude Fable 5.2 medium | passes 2b to 4b | `0209b9ca` to `25433cc2` (5) |
+| S3 audit | Claude Opus 5.5 high | pass 5a, the 5b sheet | `8f292ff9` |
+| R1 remediation | Claude Fable 5.2 medium | AF-1, AF-3 to AF-6 | `1ba5c83b` to `7a76262f` (6) |
+| R2 owner answers | Claude Fable 5.2 low | questions 1 to 8 | `152ae650` to `2a26c071` (5) |
+
+The owner's answers (2026-11-10, `conversion/complete/for-owner.md`)
+accept every recommendation:
+
+- Q1: the completion entry records nothing after the route's commit (D3).
+- Q2: completing past a recorded review blocker is decided at
+  `review.dispose`'s round-limit stop (D4, H-D1).
+- Q3: owner-only needs raised after acceptance are blockers asked at the
+  acceptance stop on re-entry (D5, H-D2).
+- Q4: "M5" is dropped from the owner's 2026-10-25 sentence, which now
+  reads "One command (a kit helper) shows…".
+- Q5: a harmless update from the default branch is the helper's own
+  mechanics.
+- Q6: links on archive stay step text; the owner identifies an
+  `archive-links` helper as a candidate for the tooling roadmap item.
+- Q7: the acceptance results use plain words.
+- Q8: the last pre-integration check covers everything integrated except
+  the change's ledger (AF-2).
+
+Counts:
+
+- The complete ledger has 535 rows.
+- `check-mapping complete` reports 0 problems and 0 warnings, normal and
+  strict.
+- Planning, frame, change, review and execute are at design D6's problem
+  counts: 7/7, 16/16, 0/0, 0/0 and 0/0.
+- Change warnings rose from 32 to 33 and review warnings from 9 to 25. The
+  increase is the complete ledger's cross-ledger citations (complete R243a
+  on `change.write`; 14 complete rows on `review.dispose` ›
+  `correction-reach`, R9a and R160a on `review.delivery`).
+- The 53 held rows of the other ledgers are cited or absorbed
+  (`conversion/complete/distillation.md`, Part E); 16 of them changed, in
+  the Note cell only.
+- The audit found AF-1 to AF-7 (3 material). R1 remediated five; R2
+  closed AF-2 with the owner's answer to Q8; AF-7 needs no draft edit.
+- Held items: H-F1, H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2, H-E1, H-E2
+  and H-T1 to H-T7.
+- Departures: D1 to D6.
+
+HANDOFF item 32, and item 34's A1c part, are marked with their locators;
+item 34's helper stays C2's.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the
