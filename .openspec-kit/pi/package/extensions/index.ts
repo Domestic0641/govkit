@@ -245,13 +245,13 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
       const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
       if (prior && !stateEntry?.data?.native?.toolCallId) throw bindingChanged("retained-entry-missing");
       const binding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, rulesDiverged: delivery.rulesDiverged, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
-      retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, delivery.loaded)};
+      retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, delivery.loaded)};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
     // Ephemeral initial projection only; no chat event or persistent message.
     return delivery.message;
   }
-  async function reminderSnapshot(ctx: any, binding: any, loaded: any) {
+  async function sourceSnapshot(ctx: any, binding: any, loaded: any) {
     const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/action.mjs')).href);
     if (await actionSourceIdentity(ctx.cwd, loaded) !== binding.sourceIdentity) throw new Error('osgk-context-source-changed');
     return {loaded};
@@ -260,7 +260,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
     if (!retainedBinding) return;
     if (retainedBinding.sourceIdentity !== sourceIdentity) { retainedBinding = null; return; }
     const binding = {...retainedBinding, state, stateToolCallId:toolCallId};
-    retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, binding.loaded)};
+    retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, binding.loaded)};
   }
   pi.on("context", async (event: any, ctx: any) => {
     const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
@@ -363,7 +363,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
           const {kernel, rulesDiverged} = await qualifiedKernel(ctx);
           const binding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, rulesDiverged, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
-          retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, await loadAction(ctx.cwd))};
+          retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, await loadAction(ctx.cwd))};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }

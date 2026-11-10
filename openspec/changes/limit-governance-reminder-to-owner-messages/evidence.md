@@ -58,3 +58,37 @@ mode=full base=5dde84e5f3c3b3e0d849fe5aa9b5da713fc0afe5
 - Change claims: 0 occurrences of "Governance context for this response" and 0 of "No response requested" in the log; 3 turns ran to one `agent_end` and `agent_settled`, exit 0.
 - Preserve claim: the agent ran `confirm-frame establish --mode READ-ONLY` once, at the start (no state existed in the fresh session), then ran the other commands with no further `confirm-frame` call. It stated "establishing READ-ONLY mode first".
 - Limitation: the prompt was read-only, so "declares state before mutation" was not exercised; only the declaration of mode before work was observed. One run, one model.
+
+## 4.3 Live check with a mutation
+
+- Session id `01a1c5ed-9cf5-71b7-9d52-9a730afaef6a`: fresh `pi --provider claude-bridge --model claude-sonnet-5-5 --mode json -p` in this worktree. One owner message asked for a design.md read, `git log`, then a scratch-file write with state declared first. Event log: [evidence/live-check-4.3.jsonl](evidence/live-check-4.3.jsonl) (proves the observations below).
+- Observations: 0 occurrences of "Governance context for this response" and 0 of "No response requested"; one `agent_end` and `agent_settled`. The agent ran two bash calls (the reads, then the write) and declared mode, target/entry, authority, scope, branch and commit in text between them, before the write. It ran no `confirm-frame` command; the only action record is the runtime's own `governance.establish-frame` retrieval at owner-message preparation.
+- Scratch file was written (`live check 4.3 scratch`) and then deleted; the log is kept.
+- Limitation: one run, one model. The frame was already confirmable from the branch, so the agent needed no `establish` call.
+
+## 5.1 Source and recording failures wording
+
+- Rewrote the "Source and recording failures" opening and its three attribution rules in `.openspec-kit/docs/governance-confirmation.md`. They now say no mid-turn candidate-edit guidance exists, the next owner message's preparation reports and qualifies a source change, and the attribution rules are reference text. Also changed the L404 clause "retain the delivered instructions" to "keep the original frame, with no mid-turn guidance".
+- Check: `grep -n 'delivered candidate-edit guidance\|delivered guidance applies'` finds nothing. The spec delta already carries the corrected wording from the plan correction.
+- Rewrite reconciliation: the changed text was rewritten in place for plain wording; meaning is unchanged from D3 (no new delivered surface, attribution rules kept). `generate-agent-action-catalog.mjs --check` still passes.
+
+## 5.2 Rename `reminderSnapshot` to `sourceSnapshot`
+
+- Renamed in `.openspec-kit/pi/package/extensions/index.ts` (definition and three call sites). Regenerated the catalog because the kit source hash changed (four lines in `governance-actions.html`); `generate-agent-action-catalog.mjs --check` exits 0.
+- Check: `node --test tests/*.test.mjs`: 564 tests, 562 pass, 0 fail, 2 skipped (same as baseline).
+
+## Pre-integration check at the final delivery (round 1 corrections)
+
+`./osgk integration-check run` with the corrected delivery staged (before this record was added):
+
+```
+pre-integration check: pass
+tree: 4860299b3b02be52805572eceba2b64b01591613
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 254020ms
+mode=full base=5dde84e5f3c3b3e0d849fe5aa9b5da713fc0afe5
+```
+
+Full suite inside the check: 564 tests, 562 pass, 0 fail, 2 skipped. This supersedes the earlier 4.1 record, whose tree predates the round 1 corrections.
