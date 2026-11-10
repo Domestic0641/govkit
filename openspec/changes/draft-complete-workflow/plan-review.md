@@ -130,3 +130,45 @@ it was disposed.
   sittings, their order and models (D1); the waiting rule; the base counts
   (D6); Automated Evidence 1 to 5 and 7 to 9; Human Acceptance 1;
   `skip_specs: true`; the overlay; the S1, S2, S3, R1 and R2 task text.
+
+**Owner decision.** "OK 2" (owner, 2026-11-10, in reply to the RF1
+options). Option 2 is confirmed as stated above: the orchestrator archives
+its own finished sittings within the stated limits, with the host-memory
+retry. The answer confirms the correction only. Execution still needs the
+owner's yes at the stable return, which presents the task files at the
+reviewed commit (design D2, "Approval"). The coverage stays `bounded`, as
+recorded.
+
+### Change Update (this session)
+
+- **Applied:** RF1, option 2.
+  - `proposal.md`:
+    - Origin: the `close-source` bullet leaves the factual corrections
+      and becomes "Owner decision since the confirmation", quoting the
+      owner's answer;
+    - What Changes: the sittings bullet names the archive;
+    - Automated Evidence 6: each sitting that passed its check is
+      archived, with its record.
+  - `design.md`:
+    - D2's rules list notes the owner's choice;
+    - "Closing sessions" states the archive limits: only this run's
+      sittings, by full id, after step 5 and while idle, only `paseo
+      archive <id> --json`, never `--force`, stop, delete or another
+      session;
+    - step 2 adds the host-memory archive-and-retry within the 3 calls;
+    - step 6 archives and confirms; a failed archive is recorded and
+      listed for the owner, and the run continues;
+    - D5: a host-memory refusal stops the run only when the retry does
+      not clear it;
+    - Risks: "Finished sittings stay open" is replaced;
+    - Effect envelope: `paseo ls` joins the read-only observation row,
+      and the new row "Archiving finished sittings".
+  - `tasks.md`: the introduction, 2.2, 3.2 and 4.2 (the sitting is
+    archived; 5.1 and 6.2 record as in 2.2), and 7.6 (how each session
+    ended).
+- **Not changed:** the five sitting task files, D1, D3, D4, D6 to D9, the
+  overlay, Automated Evidence 1 to 5 and 7 to 9, and Human Acceptance 1.
+- **`skip_specs`:** kept (`true` before and after). The corrected plan
+  still changes no accepted behaviour contract.
+- **Proof:** Automated Evidence 6 gains the archive record. The other
+  labels are preserved.

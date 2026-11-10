@@ -3,7 +3,7 @@
 The Execute orchestrator does every task below. The sittings do the mapping
 work and never tick these tasks (design D2). Each launch task runs one
 sitting through design D2 steps 1 to 3, and each check task runs D2 steps 4
-to 6. Before each launch, the orchestrator commits its own records (D2 step
+to 6, ending with the archive of the checked sitting (D2 step 6). Before each launch, the orchestrator commits its own records (D2 step
 1). It writes each launch record into `evidence.md` with that sitting's
 check, never while the sitting runs (D2 step 3).
 
@@ -23,9 +23,10 @@ check, never while the sitting runs (D2 step 3).
   - the register-named `agent-action-runtime` requirement in `sources.txt` with its entry comment, or named in its entry's Note for another workflow (design D3);
   - complete normal at 0 problems, and the other five ledgers equal to D6;
   - the K checks of D2 step 5, with `/api/drafts` still at 6 actions;
-  - `git diff --name-only` within S1's permitted paths.
+  - `git diff --name-only` within S1's permitted paths;
+  - S1 archived per D2 step 6.
 
-  Record in `evidence.md` the launch record from 2.1, the commits, the counts and the number of wait calls.
+  Record in `evidence.md` the launch record from 2.1, the commits, the counts, the number of wait calls and the archive record.
 
 ## 3. S2: drafts, templates, held rows and mapping
 
@@ -38,7 +39,8 @@ check, never while the sitting runs (D2 step 3).
   - the consistency cross-check recorded in `progress.md` (design D4);
   - complete normal and strict at 0 problems; the other five ledgers at D6's problem counts, each changed warning count named in S2's handoff note;
   - the K checks of D2 step 5, with `/api/drafts` at 7 actions and 0 problems;
-  - paths within S2's permission.
+  - paths within S2's permission;
+  - S2 archived per D2 step 6.
 
   Record as in 2.2.
 
@@ -50,7 +52,8 @@ check, never while the sitting runs (D2 step 3).
   - `W/conversion/complete/audit.md` with all its parts, including the replay of A1b's Change Complete run (design D7), and a remediation list labelled by weight and kind;
   - `for-owner.md` with **Questions for the owner** and an empty **Owner answers**;
   - `git diff --name-only` limited to `audit.md`, `for-owner.md`, `progress.md` and `STATUS.md`;
-  - strict counts unchanged.
+  - strict counts unchanged;
+  - S3 archived per D2 step 6.
 
   Record as in 2.2.
 
@@ -79,7 +82,7 @@ Each task records its result, with outputs under `evidence/`, in
 - [ ] 7.3 Run Automated Evidence 1 and 2: the complete checker in both modes, the other five ledgers in both modes, and the ledger diff of the 53 rows. Expected: complete 0 and 0, the other ledgers at D6's problem counts, and only the 53 rows' destination and Note cells changed.
 - [ ] 7.4 Run Automated Evidence 3: the K checks. Expected: no change under `openspec-kit2/`, `check-framework.mjs` exit 0 with 41 `ok` lines, and `check-server.mjs` with 0 problems and 7 actions under `/api/drafts`.
 - [ ] 7.5 Check Automated Evidence 4 and 6 against `W/conversion/complete/audit.md` and the sitting records in `evidence.md`. Expected: the replay covers design D7's five points, and every sitting has its command, result, observed model, commits, counts and wait calls.
-- [ ] 7.6 Record in `evidence.md` every session this run finished that remains open: each sitting and remediation session by id, and each session a packet listed that `close-source` refused, with the reason (design D2, "Closing sessions"). Expected: every session the run launched is listed as closed or as left open for the owner.
+- [ ] 7.6 Record in `evidence.md` how each session this run launched ended: each sitting and remediation session by id, archived (with its D2 step 6 record) or left open with the reason, and each session a packet listed that `close-source` refused, with the reason (design D2, "Closing sessions"). Expected: every sitting that passed its check is archived, or listed for the owner with the reason its archive failed.
 - [ ] 7.7 Run Automated Evidence 7: the changed paths against the merge base with `main`, `openspec validate draft-complete-workflow --strict` and the staged whitespace check against the merge base. Expected: only permitted paths changed, validation passes, and the whitespace check is clean.
 - [ ] 7.8 Run the project's declared pre-integration check on the staged delivery, writing its log under the system temporary directory, not the repository (design D2). Record the status, the tree checked, the command, the exit code and the duration. Expected: `pass`, on the tree of the delivery checkpoint.
 

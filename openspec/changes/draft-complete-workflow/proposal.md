@@ -61,7 +61,9 @@ cross-check).
   approval of this plan approves those task files verbatim, as Plan Review
   presents them at the reviewed commit, and their model pairs. The
   separate ask before each launch stays waived. The orchestrator waits
-  under the owner's session rules (design D2 step 4).
+  under the owner's session rules (design D2 step 4), and archives each
+  sitting once it passes its check (design D2 step 6, the owner's choice
+  at Plan Review).
 - **Records.** Each sitting records its commits in
   `W/conversion/complete/progress.md`. The orchestrator records each exact
   launch command and model in this change's `evidence.md`. HANDOFF §c and
@@ -130,13 +132,18 @@ meaning. Each was measured at base while writing this plan:
 - **The frame checker reports 16 problems at base, not A1b's 11.** The
   five new ones are `harness-workspaces.md` and `governed-work` headings
   added since A1b; they belong to A4b's drift sweep.
-- **`close-source` cannot close work sessions.** The owner's rule is that
-  finished sessions are closed with the helper's `close-source`. The
-  helper closes only an idle planner or executor of this change that a
-  packet lists; work sessions carry no change label, and Change Complete
-  closes no session (`harness-workspaces.md`, "Host memory admission" and
-  "Work sessions"). Design D2 applies the rule as far as the helper
-  allows and lists every session left open for the owner.
+
+**Owner decision since the confirmation (Plan Review round 1, RF1).** The
+confirmed session rules said "Finished sessions are closed with the
+helper's `close-source`". The helper closes only an idle planner or
+executor of this change that a packet lists. Work sessions carry no
+change label, so it cannot close the sittings, and Change Complete closes
+no session (`harness-workspaces.md`, "Host memory admission" and "Work
+sessions"). Plan Review put three options to the owner. The owner chose
+the second ("OK 2", 2026-11-10): the orchestrator archives its own
+finished sittings with `paseo archive`, within the limits of design D2
+("Closing sessions" and step 6). `close-source` stays the route for labelled planners and
+executors. The record is in `plan-review.md`, round 1.
 
 **Constraints and predecessors:**
 
@@ -298,6 +305,9 @@ agent-behaviour check is planned.
     helper's result and session id, the observed model, and the number of
     wait calls;
   - every requested pair matches design D1;
+  - each sitting that passed its check is archived by id, with the
+    command, its result and `paseo ls --all` showing it archived (design
+    D2 step 6);
   - no sitting edited a path outside its permission, and where its task
     permits only some rows or cells of a file (`W/STATUS.md`, the drift
     register, the five other ledgers), it changed only those.

@@ -100,7 +100,9 @@ Each extra review round adds one reviewer session on the same model.
 - the orchestrator makes one blocking `paseo wait --timeout 3300` per
   sitting, with no loops, sleep scripts or log tailing, and checks each
   sitting from commits and files, not transcripts;
-- finished sessions are closed with the helper's `close-source`.
+- finished sessions are closed with the helper's `close-source`; for the
+  sittings, which it cannot close, the owner chose archiving by the
+  orchestrator (Plan Review round 1, RF1, "OK 2").
 
 **How the lifecycle runs under them.** This planner runs
 `session-handoff.mjs mark-planner` once before the `initiate:` checkpoint,
@@ -127,10 +129,22 @@ section lists (`harness-workspaces.md`, "Host memory admission"). So:
   sittings; Change Complete closes no session; the latest planner and
   executor stay open by kit rule.
 
-The orchestrator never stops, archives or messages a session by any other
-means. It lists every finished session left open, with its id, in
-`evidence.md`, for the owner to close. A launch the helper refuses for
-host memory (`host-memory-insufficient`) stops the run (D5).
+For the sittings the owner chose the second option of Plan Review round
+1, RF1 ("OK 2"): the orchestrator archives each finished sitting itself
+(step 6). Its limits:
+
+- only a sitting or remediation session this orchestrator launched in this
+  run, by the full session id the helper returned;
+- only after step 5 has passed for that sitting, and while `paseo ls`
+  shows it idle;
+- only `paseo archive <id> --json`, never `--force`, `paseo stop` or
+  `paseo delete`;
+- never any other session.
+
+A sitting that fails step 5 is left as it is (D5). The orchestrator never
+stops, archives or messages a session in any other way. It records each
+archive in `evidence.md`, and lists any finished session still open, with
+its id and the reason, for the owner.
 
 **Approval.** The approved plan approves the sittings. Plan Review's
 stable return presents the five task files in `C/sittings/` at the
@@ -197,6 +211,10 @@ For each sitting, in order, the orchestrator does this:
      `paseo ls --all --json` once, looking for the reported marker. If a
      session carries it, report it and do not rerun. Only when none
      exists, rerun, which counts as the next call;
+   - after `host-memory-insufficient`, if a sitting of this run passed
+     step 5 and is still open (for example after a resume), archive it
+     under step 6's limits and run the launch again, within the same 3
+     calls. With no such sitting, the refusal stops the run (D5);
    - any other result than `launched`, or 3 calls without one, stops the
      run (D5).
 
@@ -247,8 +265,13 @@ For each sitting, in order, the orchestrator does this:
 
    An idle session that fails any check has failed. Leave it as it is,
    send it nothing, and stop the run.
-6. **Leave** the finished sitting idle. `close-source` cannot close it;
-   do not stop, archive or message it. List it for the owner (above).
+6. **Archive** the finished sitting, under the limits in "Closing
+   sessions" above: confirm with `paseo ls` that it is idle, run `paseo
+   archive <id> --json` once, and confirm with `paseo ls --all --json`
+   that it is archived. Send it nothing. Record the command, the result
+   and the confirmation in `evidence.md` with step 5's record. If the
+   archive fails, record the failure and list the session for the owner;
+   the run continues.
 
 **Interrupted sittings.** If a sitting goes idle or reports an error
 without its final commit, it has failed under step 5, and the run stops
@@ -483,7 +506,8 @@ happens:
 
 - a D1 model is unavailable, or a launch or observed pair differs from D1;
 - a sitting fails D2 step 5, or the helper's result is not `launched`
-  within D2's recovery, including a host-memory refusal;
+  within D2's recovery, including a host-memory refusal that step 2's
+  archive-and-retry does not clear;
 - a checker differs from what its sitting expects:
   - `complete`: any problem, normal or strict, once its sitting expects 0;
   - planning, frame, change, review and execute: a problem count other
@@ -662,10 +686,14 @@ gates:
 - **Held items instead of edits.** Additions to adopted items and to the
   review and execute drafts wait for A4b as exact text. The audit checks
   each one against its rows.
-- **Finished sittings stay open.** `close-source` cannot close them. Idle
-  sessions use no tokens, but they hold host memory, and a later launch
-  may be refused for it; D5 stops the run then, and the orchestrator's
-  list lets the owner close them.
+- **Closing the sittings outside the helper.** `close-source` cannot close
+  work sessions, so the orchestrator archives its own finished sittings
+  with `paseo archive` (D2 step 6, the owner's choice). The limits keep it
+  to sessions this run launched, idle and checked, by full id, without
+  `--force`. An archived session is soft-deleted and still listed by
+  `paseo ls --all`. Other projects' sessions share the host's memory, so a
+  launch may still be refused; D2 step 2 retries once a finished sitting
+  is archived, and otherwise D5 stops the run.
 - **Task approval through the plan.** The owner's execution yes covers the
   fixed task texts at the reviewed commit, which Plan Review reads in
   full. Only the separate ask before each launch is waived.
@@ -683,7 +711,8 @@ effects: D1, D2 and the owner's confirmed launch authority govern them.
 | Effect | Targets and purpose | Limits | Recovery | Stops |
 | --- | --- | --- | --- | --- |
 | Paid model calls: Pi work sessions launched by the kit helper | S1, S2, S3 and zero to two remediation sessions (R1, R2), on the D1 pairs, to do the mapping passes | At most five sessions; one launched session per sitting; 8 hours of wall clock per sitting | D2 step 2's helper recovery only (up to 3 calls when nothing launched). No other relaunch. A restart after a failure is the owner's decision | D5 |
-| Read-only session observation | `paseo wait` and `paseo inspect` on the sittings, to wait for completion and record the model | Read-only; one blocking `wait` per sitting, repeated only after a timeout, and nothing between waits; two `inspect` calls per sitting; no `paseo send`, stop or archive | Repeat the same `wait`; it has no effect | A sitting not idle after 8 hours |
+| Read-only session observation | `paseo wait`, `paseo inspect` and `paseo ls` on the sittings, to wait for completion, record the model and confirm state | Read-only; one blocking `wait` per sitting, repeated only after a timeout, and nothing between waits; two `inspect` calls per sitting; no `paseo send` or stop | Repeat the same `wait`; it has no effect | A sitting not idle after 8 hours |
+| Archiving finished sittings (owner's choice, Plan Review round 1, RF1) | `paseo archive <id> --json` on each sitting or remediation session this run launched, to free host memory | Only after D2 step 5 passes and `paseo ls` shows it idle; full session id; once per sitting, plus D2 step 2's host-memory retry; never `--force`, stop, delete or another session | A failed archive is recorded and the session listed for the owner; not retried | none (the run continues) |
 | Local checkers | `check-mapping.mjs`, `check-framework.mjs`, `openspec validate`, the whitespace check, the declared pre-integration check | Read-only, except the pre-integration log under the temporary directory | Rerun freely | A count other than D6's or the task's |
 | Local loopback server | `check-server.mjs` starts `framework-server.mjs` on loopback for seconds and stops it, to check `/api/drafts` | Run by the orchestrator only, never by a sitting; loopback only; not left running | Rerun freely | A server left running, or a non-zero problem count |
 | Reading Pi session files | the cost record (D8), at Change Complete | Read-only; no session content is copied, only the counts | Rerun freely | none |
