@@ -395,3 +395,22 @@ The audit lists 3 material findings (AF-1, AF-2, AF-3), so R1 ran.
   `idle`. `paseo archive 06f7ed90-e63f-4086-a3ca-5fc745a35370 --json`
   returned `status: archived`, `archivedAt: 2026-11-10T18:10:16.257Z`;
   `paseo ls --all -g --json` then lists it with `status: closed`.
+
+## 6. Owner answers
+
+### 6.1 Owner stop (D5): answered
+
+- `W/conversion/complete/for-owner.md`, **Questions for the owner**,
+  held Q1 to Q8 after R1. The orchestrator stopped and presented them with
+  their recommendations, then explained each in plain language at the
+  owner's request.
+- The owner answered all eight: Q1 ok, Q2 agree, Q3 ok, Q5 ok, Q6 ok, with
+  "i identify it as a helper candidate when we get to that roadmap item",
+  Q7 yes, Q8 ok. On Q4 ("i dont know what m5 is") the orchestrator
+  explained M5 and offered (a) drop "M5" now (recommended), (b) keep it
+  until A4b, or (c) drop the whole parenthesis; the owner answered
+  "approve.", that is, (a). No question was deferred.
+- The answers were appended verbatim under **Owner answers** and committed
+  as `7a5e465e` (`draft-complete-workflow: owner answers`).
+- R1's H-K1 observation (§5.1) was reported with the stop. The owner did
+  not ask to settle it now, so it stays for Change Review.
