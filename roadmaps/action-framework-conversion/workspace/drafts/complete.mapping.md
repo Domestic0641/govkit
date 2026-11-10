@@ -154,5 +154,5 @@ Each is on `conversion/complete/for-owner.md` with a recommendation; the drafts 
 - **O4 (for-owner Q2).** Recorded review blockers are decided at review.dispose's stop (D4).
 - **O5 (for-owner Q3).** Owner needs raised by this action's blockers return to the acceptance stop (D5).
 - **O6 (for-owner Q5).** A mechanical default update is a merge made before the route's commit.
-- **O7 (for-owner Q6).** No helper inventories and rewrites archive links; the steps carry the duty as text.
+- **O7 (for-owner Q6).** Decided, owner 2026-11-10: no helper inventories and rewrites archive links, and the steps carry the duty as text. The owner identifies it as a helper candidate for the tooling roadmap item ("ok - but i identify it as a helper candidate when we get to that roadmap item"); an `archive-links` helper is a proposed id, declared in no catalogue.
 - **O8 (for-owner Q7).** The acceptance results are worded "accepted on the evidence" and "what the owner observed" where the kit says `delegated` and `passed`.
