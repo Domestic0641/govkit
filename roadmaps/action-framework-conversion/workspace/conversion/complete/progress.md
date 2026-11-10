@@ -11,8 +11,8 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 3 distill | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `distillation.md`: 41 groups (G1 to G41) in Parts A to D, Part E for the held rows and pending questions; 534 rows, 0 problems, 0 warnings; 356 rows grouped, each in exactly one group, plus 6 `routing-layer:` rows (G12); 17 rows held for other workflows' actions (Part B); 4 decision rows appended (R324 to R327) and 5 re-pointed (`3:` Notes); 9 held items named (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2); 6 departures (D1 to D6; a seventh, a `Blocked if` on the judge step, was withdrawn in pass 4b because the schema does not allow it); Part E cites or absorbs the 53 held rows and names the 19 pending-question rows |
 | 4a catalogue drafts | converter | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10; the compressed shape gives 4a to the distiller) | `drafts/complete.md`: 2 new commands (`integration-check`, `openspec-archive`) and the `change-ledger` item drafted whole from `drafts/review.md`'s text with 2 additions merged (the acceptance and completion entries: Write rules and Properties); templates drafted whole: `change-ledger/acceptance.md`, `change-ledger/completion.md`; examples: `examples/change-ledger/acceptance.md`, `examples/change-ledger/completion.md` (new drafts), `examples/change-ledger-run.md` and `examples/timeline.md` (edited; no entry renumbered); `idea-ledger/disposition.md`, its example and `examples/idea-ledger-run.md` checked and left unchanged (the realized outcome is already in the template; the example idea is a single change); checker 0 problems; kit diff against `d359e0e3` exits 0; `node bin/check-server.mjs` 0 problems |
 | 4b action drafts | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `change.complete` drafted in `drafts/complete.md`: 4 steps, 2 records, 3 routes (`archived` with `Command: integrate`, `not accepted`, `blocked` explicit); `drafts/complete.mapping.md` written; `for-owner.md`: 0 conflicts, 1 assumption, 7 questions; 6 departures (D1 to D6); 18 held items (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2, H-E1, H-E2, H-T1 to H-T7); 16 Note cells changed in the other ledgers (change 5, execute 5, frame 5, planning 1), no destination; checker: complete 0 problems and 0 warnings, strict and non-strict; planning 7, frame 16, change 0, review 0, execute 0 problems, strict and non-strict, as D6; kit diff against `d359e0e3` exits 0; `check-server.mjs`: `/api/drafts` 7 actions, 0 problems |
-| 5a audit | converter (fresh) | not started | |
-| 5b for-owner | distiller | not started | |
+| 5a audit | converter (fresh) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `audit.md`: sample 36 of 356 rows, seed 20261110, 1 miss (R36a, material); 40 drafted elements, 1 without support; 18 held items; 53 held rows, 16 Notes changed, 0 destinations; 2 replay differences with no departure; 7 findings AF-1 to AF-7 (3 material, 4 minor; 4 judgment, 3 mechanical; 1 needs the owner, Q8); checker identical at start and end |
+| 5b for-owner | converter (fresh; the compressed shape gives 5b to the audit sitting) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `for-owner.md` rewritten: 0 conflicts, 1 assumption (A1), 8 questions (Q1 to Q7 drafted as recommended, Q8 open), remediation needed first |
 | owner review | owner | not started | |
 
 ## Pass 1-2a log
@@ -143,3 +143,15 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 - The `idea-ledger` item was not drafted whole: nothing in it changes.
 - `integration-check` was drafted here although four earlier workflows declared it; `drafts/execute.md` does not hold it.
 - One point for the audit to judge: `owner-acceptance` is the first step, so the guards run after the owner's yes, as in the kit. A guard that fails then blocks after acceptance.
+
+### S3 → remediation (converter, Claude Opus 5.5, high, fresh, 2026-11-10)
+
+**State.** S3 fixed nothing. `audit.md` and `for-owner.md` written; checker identical at start and end (complete 0/0; planning 7/3, frame 16/42, change 0/33, review 0/25, execute 0/0; strict the same). K diff against `d359e0e3`: exit 0.
+
+**Remediation first, before the owner reads the drafts.**
+- AF-1 (material): completion's eligibility guard (review currency with the record-only exception, stale or missing review, tasks done) goes into `ready-to-archive`; G24 and G40 corrected.
+- AF-3 (material): H-K1's tip and acceptance conditions admit the corrected change after a pre-integration-check stop.
+- AF-2 (material): waits on the owner's Q8 (which tree the last check covers); recommended: the integrated tree with the change's ledger excluded.
+- AF-4 to AF-7 (minor): the closing report sentence in the Notes; the Recovery section's source; G36's wording; A1b's missing integrated-tree check, for A1c's own completion (no draft edit).
+
+**Sample seed.** 20261110, mulberry32 with Fisher–Yates, eligible destinations `action|rule|fact|information|command|profile|preamble`, k = 36.
