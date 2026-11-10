@@ -242,6 +242,23 @@ D6.**
   would cost an owner re-approval for a risk the orchestrator's
   after-sitting check already detects.
 
+#### E1 disposition and archive (resumed session)
+
+- **Disposition:** Plan Review accepted option 1 (`plan-review.md`,
+  "Escalation E1 from Change Execute", Stage 2 row E1; stable at
+  `d4e71e80`). E1 is not a safety issue. **D2 step 5: passed, with
+  deviation E1 recorded** (S2 ran `check-server.mjs` on loopback against
+  its task text; nothing left running, nothing changed). W1 corrected
+  task 7.7 (whitespace normalization by the orchestrator).
+- **Resumed by** a new Execute session (Pi, `claude-bridge/claude-opus-5-5`,
+  medium) at `d4e71e80`; the previous executor `614b4ab8-…` was closed
+  through `close-source` (`status: closed`, `source-closed`).
+- **Archive (D2 step 6):** `paseo ls --all -g --json` showed
+  `4c6ee9dc-5c13-4fc7-9d98-27f849a9aa8a` `idle`. `paseo archive
+  4c6ee9dc-5c13-4fc7-9d98-27f849a9aa8a --json` returned `status:
+  archived`, `archivedAt: 2026-11-10T17:32:25.241Z`. `paseo ls --all -g
+  --json` then lists it with `status: closed`.
+
 #### Whitespace note for task 7.7
 
 At checkpoint `8f4a2794`, `git diff --check <merge-base> HEAD` passes on
