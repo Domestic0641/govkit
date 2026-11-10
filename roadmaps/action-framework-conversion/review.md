@@ -5,6 +5,55 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A1d widened to code and tests (2026-11-10)
+
+- **Source:** after A1d was published, the owner asked whether anything
+  else like helpers was missed. The agent found that the conversion read the
+  kit's standards, skills and specs but hardly its code or tests. The owner
+  approved a read-only inventory ("Approve"), then the explained widening
+  of A1d with publication after stable review ("Approve").
+- **Base:** `main` at `e497b488`.
+- **Inventory (read-only, file counts in the conversion ledgers and the
+  design):**
+  - Pi extension (`.openspec-kit/pi/package/extensions/index.ts`): the
+    Governance reminder (`context` hook) is in one ledger and not in the
+    design; the progress guidance, compatibility check and session-state
+    reset hooks appear in neither.
+  - The extension's 12 failure codes (19 entries with cause-specific
+    variants) and five recovery classes: two codes
+    (`native-timeout`, `native-interruption`) appear in ledgers, none in the
+    design.
+  - `.openspec-kit/lib/`: `governance-qualification`, `local-residue`,
+    `governed-workspace`, `line-endings`, `pi-trust` and `pi-version`
+    appear in neither; `integrate`, `branch-cleanup`, `session-handoff` and
+    `agent-action-runtime` are named, mostly without their rules.
+  - Tests: 34 test files, 539 tests; none is compared with the drafts.
+  - Generated docs under `.openspec-kit/docs/generated/`: never mentioned.
+  These counts come from a text search and show where to look; A1d does the
+  step-by-step accounting.
+- **Changes in `roadmap.md`:** A1d becomes "Account for every mechanical
+  step and code-held behaviour", with three directions: steps to helpers
+  (as published), code to design (each guard, hook, failure code with its
+  recovery class and code-only rule gets a rule, helper, runtime guard or
+  owner-approved drop), and tests to drafts (each test file matched to a
+  covering rule or helper, or recorded as a gap). It may split through a
+  roadmap update into steps and code, then the tests pass. Its proof adds
+  that every failure code `draft-execute-workflow`'s completion run hit maps
+  to a home in the design. Dependencies, boundaries and A4b are unchanged.
+- **Runtime roadmap:** unchanged. A1d's results reach it through A4b; no
+  runtime item already built or in progress is affected.
+- **Improvement scan:** none of the eight active packets is used or
+  changed.
+- **Review:** automatic entry from Authoring commit `be89d69e`; bounded
+  coverage; Verification rigor, context-integrated. Stage 1 checked that
+  only `roadmap.md` and `review.md` changed, that A1d matches the approved
+  widening, and the inventory's figures against the source. One finding:
+  the record said 18 failure codes; the extension's recovery table holds 12
+  distinct codes, 19 entries with cause-specific variants, and the five
+  recovery classes named. Stage 2 accepted it and Authoring corrected the
+  figure. Recheck: counts match `FAILURE_RECOVERY` in
+  `.openspec-kit/pi/package/extensions/index.ts`. Result: stable.
+
 ## Helper audit item A1d (2026-11-10)
 
 - **Source:** after A1b's completion, the owner asked whether the process

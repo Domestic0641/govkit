@@ -470,33 +470,49 @@ where the two meet.
   The audit confirms that every `routing-layer:<topic>` row held when A6 runs has a
   destination.
 
-### A1d. Name a helper for every mechanical step
+### A1d. Account for every mechanical step and code-held behaviour
 
 - **Status:** Proposed.
-- **Outcome:** An inventory of every step in the thirteen actions and the A6
-  design that reads or writes by fixed procedure. Each such step is named to
-  one of:
-  - an existing kit command;
-  - a fact and the helper that reads it;
-  - an existing H item in `openspec-kit2/docs/rule-mechanics.md`;
-  - a new H item.
+- **Outcome:** One inventory, kept in the roadmap workspace, that works in
+  three directions:
+  - **Steps to helpers.** Every step in the thirteen actions and the A6
+    design that reads or writes by fixed procedure is named to an existing
+    kit command, a fact and the helper that reads it, an existing H item in
+    `openspec-kit2/docs/rule-mechanics.md`, or a new H item.
+  - **Code to design.** Every guard, hook, failure code with its recovery
+    class, and rule held only in code, in the kit's Pi extension and
+    `.openspec-kit/lib/`, gets a home in the design: a rule, a helper, a
+    runtime guard, or a drop the owner approves. Examples are the Governance
+    reminder on each owner message, the recovery classes (`retry-safe`,
+    `re-establish`, `new-session`, `owner-action`, `stop`), the refusal of
+    overlapping Bash calls and the "do not rerun" rule after a timeout.
+  - **Tests to drafts.** Each test file in the kit's suite is matched to
+    the draft rule or helper that covers its behaviour, or recorded as a
+    gap.
 
-  The inventory is kept in the roadmap workspace. Steps that now spell out
-  the mechanics in prose get drafted rewrites that refer to the named
-  helper, held for A4b.
-- **Why here:** The drafts for A1a and A1b were not checked against
-  `rule-mechanics.md`, and that list has not been revisited since 2026-10.
-  Naming helpers before adoption keeps the runtime from building from prose
-  mechanics, and is cheaper than revising adopted text later.
+  Steps that now spell out the mechanics in prose, and any gap found, get
+  drafted rewrites held for A4b.
+- **Why here:** The conversion read the kit's standards, skills and specs,
+  but hardly its code or tests. The A1a and A1b drafts were not checked
+  against `rule-mechanics.md`, which has not been revisited since 2026-10.
+  The extension's failure codes and most `.openspec-kit/lib/` rules appear
+  nowhere in the design. Accounting for them before adoption keeps the
+  cutover from dropping them silently, and is cheaper than revising adopted
+  text later.
 - **Dependencies:** A1c, A6.
 - **Boundaries:**
-  - Names and drafts helpers; builds none. The runtime roadmap builds them.
+  - Names and drafts; builds no helper or guard. The runtime roadmap builds
+    them.
   - Nothing under `openspec-kit2/` changes; A4b carries the results there.
+  - If Change Initiate finds it too large for one change, A1d splits through
+    a roadmap update into steps and code, then the tests pass.
 - **Primary real-use proof:** Replay `draft-execute-workflow`'s Change
   Complete run against the drafted `change.complete`. Every step done there
   by hand maps to a named helper or H item, including the pre-integration
   check on the merged tree, the session-file mapping for the cost record,
-  and the link and evidence steps.
+  and the link and evidence steps. Every failure code that run hit
+  (`osgk-native-bash-overlap-unsupported`, `osgk-native-timeout`) maps to
+  its home in the design.
 
 ### A4b. Adopt the remaining drafts
 
