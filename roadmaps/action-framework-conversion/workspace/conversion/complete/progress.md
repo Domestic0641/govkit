@@ -13,6 +13,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 4b action drafts | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `change.complete` drafted in `drafts/complete.md`: 4 steps, 2 records, 3 routes (`archived` with `Command: integrate`, `not accepted`, `blocked` explicit); `drafts/complete.mapping.md` written; `for-owner.md`: 0 conflicts, 1 assumption, 7 questions; 6 departures (D1 to D6); 18 held items (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2, H-E1, H-E2, H-T1 to H-T7); 16 Note cells changed in the other ledgers (change 5, execute 5, frame 5, planning 1), no destination; checker: complete 0 problems and 0 warnings, strict and non-strict; planning 7, frame 16, change 0, review 0, execute 0 problems, strict and non-strict, as D6; kit diff against `d359e0e3` exits 0; `check-server.mjs`: `/api/drafts` 7 actions, 0 problems |
 | 5a audit | converter (fresh) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `audit.md`: sample 36 of 356 rows, seed 20261110, 1 miss (R36a, material); 40 drafted elements, 1 without support; 18 held items; 53 held rows, 16 Notes changed, 0 destinations; 2 replay differences with no departure; 7 findings AF-1 to AF-7 (3 material, 4 minor; 4 judgment, 3 mechanical; 1 needs the owner, Q8); checker identical at start and end |
 | 5b for-owner | converter (fresh; the compressed shape gives 5b to the audit sitting) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `for-owner.md` rewritten: 0 conflicts, 1 assumption (A1), 8 questions (Q1 to Q7 drafted as recommended, Q8 open), remediation needed first |
+| R1 remediation | distiller (work session) | done (distiller, Claude Fable 5.2 medium, work session R1, 2026-11-10) | 5 of the audit's 7 findings fixed, one commit each (`1ba5c83b` AF-1, `3f964ecb` AF-3, `55ea50ba` AF-4, `82e24bd3` AF-5, `5e5f71ad` AF-6); AF-2 left for the owner's Q8, AF-7 left (no draft edit); 11 rows re-pointed, none added; G42 and held item H-F1 added (19 held items); checker 0 problems, 0 warnings, strict and non-strict; record below |
 | owner review | owner | not started | |
 
 ## Pass 1-2a log
@@ -155,3 +156,26 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 - AF-4 to AF-7 (minor): the closing report sentence in the Notes; the Recovery section's source; G36's wording; A1b's missing integrated-tree check, for A1c's own completion (no draft edit).
 
 **Sample seed.** 20261110, mulberry32 with Fisher–Yates, eligible destinations `action|rule|fact|information|command|profile|preamble`, k = 36.
+
+### R1 → the owner's answers (distiller, Claude Fable 5.2 medium, work session, 2026-11-10)
+
+**State.** R1 ran on Claude Fable 5.2 at medium reasoning. Checker after R1: complete 0 problems and 0 warnings, strict the same; planning 7 / 3, frame 16 / 42, change 0 / 33, review 0 / 25, execute 0 / 0 (problems / warnings), strict the same, all as before R1. `git diff --quiet d359e0e3 -- openspec-kit2/`: exit 0. No other ledger, no held row's cell and no template or example changed.
+
+**Fixed.**
+- AF-1 (material, `1ba5c83b`): `ready-to-archive` opens with the review-and-tasks guard and has two new Blocked if causes; `plan.progress` is in its Ref. R30a, R31a, R36a, R145a, R157a and R171a moved from `command:admission` to the step; R36b and R157b from `preamble:blocked-route` to the step's Blocked if. G3 holds them; G24 and G40 no longer claim the text. New: G42 and held item H-F1 (the fact and its helper name this action as a reader).
+- AF-3 (material, `3f964ecb`): H-K1's tip and acceptance conditions, in the mapping and G24, worded as the audit gives them.
+- AF-4 (minor, `55ea50ba`): the audit's sentence on the report to the owner, in the action's Notes. R90c, R128 and R136 moved to `action:change.complete/notes`; G14 reads "adds".
+- AF-5 (minor, `82e24bd3`): the re-entry sentence in `record-completion`, the `change-ledger` Completion entry rule, H-I2, G5 and G39. The template's Recovery section is unchanged and now has text behind it.
+- AF-6 (minor, `5e5f71ad`): G36 reads "holds by absence".
+
+**Left.**
+- AF-2 (material): needs the owner's answer to Q8. Nothing is drafted either way: `archive-change` still runs the last check before `record-completion` writes, and H-K3 still asks for a pass "on the tree it is about to produce". R2 applies the answer in `integration-check`'s Definition, `archive-change`, `record-completion`, the completion template's Pre-integration check section, H-K3 and departure D1's knock-on.
+- AF-7 (minor): no draft edit is due. A1c's own Change Complete should run and record the check on the integrated tree (`for-owner.md` T3).
+
+**Two things R1 added beyond the audit's wording, both agent wording.**
+- AF-1's guard has a clause for a change already archived on its own branch: the branch may also differ from the delivery commit "in what this action's earlier run applied". Without it the guard would refuse every re-entry after the archive, since the archive itself changes the branch.
+- H-F1. `plan.progress` is an always fact, so the action command must observe it for the step that cites it (schema invariant 10). K's fact and helper name three other actions as readers.
+
+**Not changed, for the owner or R2 to weigh.** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. The audit did not raise it and R1 did not reword H-K1 beyond AF-3.
+
+**For R2.** Apply the owner's answers to Q1 to Q8 from "Owner answers" in `for-owner.md`. Q1 to Q7 are drafted as recommended, so only a no changes the drafts. Q8 always needs an edit (AF-2). Then bring `for-owner.md` up to date, add AF-2's `Remediated:` line to `audit.md`, and rerun the checks.

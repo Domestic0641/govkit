@@ -195,3 +195,15 @@ A1b's Change Complete (session `bba6eb26`, 2026-11-09; A `a3d65e62`, T `2205e525
 | AF-7 | minor | judgment | Replay: A1b's completion recorded no pre-integration check on its integrated tree (`d2b6f547`; only `2bea454b` was checked), though the kit requires it. The draft keeps the rerun; this is a practice gap, not a draft defect | No draft edit. A1c's own Change Complete runs and records the rerun on the integrated tree as the kit's SKILL requires; for-owner names it | no |
 
 Totals: 7 findings; 3 material (AF-1 to AF-3), 4 minor; 4 judgment, 3 mechanical; 1 needs an owner decision (AF-2, Q8). No owner word changed.
+
+### Remediation R1 (distiller, Claude Fable 5.2 medium, work session, 2026-11-10)
+
+One line per finding, added by R1; nothing else in this audit was changed.
+
+- AF-1 — Remediated: `ready-to-archive` opens with the review-and-tasks guard (the delivery review entry passed the delivery commit, the branch differing only in records, with a clause for a change already archived on its own branch; every tracked task done as `plan.progress` reports), two new Blocked if causes and the fact in Ref; R30a, R31a, R36a, R145a, R157a, R171a re-pointed to the step and R36b, R157b to its Blocked if; G3 gains the statement and rows, G24 and G40 no longer claim it; held item H-F1 and G42 add this action to the fact's readers (`drafts/complete.md`, `drafts/complete.mapping.md`, `conversion/complete/distillation.md`, `conversion/complete/ledger.md`, `1ba5c83b`)
+- AF-2 — Left: material, needs the owner's answer to Q8 in `for-owner.md`; nothing is drafted either way, and R2 applies the answer
+- AF-3 — Remediated: H-K1's tip and acceptance conditions reworded as the finding gives them, in the mapping and in G24 (`drafts/complete.mapping.md`, `conversion/complete/distillation.md`, `3f964ecb`)
+- AF-4 — Remediated: the finding's sentence on the report to the owner added to `change.complete`'s Notes; G14 reads "adds", R90c, R128 and R136 re-pointed to `action:change.complete/notes` (`drafts/complete.md`, `drafts/complete.mapping.md`, `conversion/complete/distillation.md`, `conversion/complete/ledger.md`, `55ea50ba`)
+- AF-5 — Remediated: "On re-entry after a blocked stop it also records the blocker entry it follows, what the earlier run had applied and what this run completed." added to `record-completion`, to the `change-ledger` item's Completion entry rule, to H-I2 and to G5 and G39; the template's Recovery section is unchanged (`drafts/complete.md`, `drafts/complete.mapping.md`, `conversion/complete/distillation.md`, `82e24bd3`)
+- AF-6 — Remediated: G36 reads "holds by absence: no command's Effects closes a session (R209b)" (`conversion/complete/distillation.md`, `5e5f71ad`)
+- AF-7 — Left: minor, no draft edit is due; the rerun on the integrated tree is for A1c's own Change Complete to run and record, and `for-owner.md` T3 names it

@@ -4,9 +4,9 @@ Pass 5b, written by the converter (Claude Opus 5.5, high, fresh) on 2026-11-10 i
 - the distiller's sheet from passes 2b–4b (Claude Fable 5.2 medium, S2), whose content it replaces;
 - the audit, `audit.md`, with findings AF-1 to AF-7.
 
-Read it with `drafts/complete.md` (the action `change.complete`, the commands `integration-check` and `openspec-archive`, and the `change-ledger` item), `drafts/complete.mapping.md` and the drafted templates and examples under `drafts/templates/`. The ledger is evidence. Every question below has a recommendation. Q1 to Q7 are drafted as recommended, so a yes changes nothing; Q8 waits for your answer.
+Read it with `drafts/complete.md` (the action `change.complete`, the commands `integration-check` and `openspec-archive`, and the `change-ledger` item), `drafts/complete.mapping.md` and the drafted templates and examples under `drafts/templates/`. The ledger is evidence. Every question below has a recommendation. Q1 to Q7 are drafted as recommended, so a yes changes nothing; Q8 waits for your answer. Remediation R1 (Claude Fable 5.2 medium, work session, 2026-11-10) then fixed AF-1 and AF-3 to AF-6 and updated the lines below that those fixes changed; each is marked R1.
 
-**Remediation needed first: yes.** The audit found three material problems: AF-1, AF-2 and AF-3. AF-1 and AF-3 need no decision from you and should be fixed before you read the drafts. AF-2 needs your answer to Q8 first. The four minor findings (AF-4 to AF-7) can be fixed in the same pass. No owner wording was changed.
+**Remediation needed first: one finding remains (R1).** The audit found three material problems: AF-1, AF-2 and AF-3. R1 fixed AF-1 and AF-3, and the minor AF-4, AF-5 and AF-6. AF-2 is not fixed: it needs your answer to Q8, and the drafts carry neither answer yet. AF-7 needs no draft edit (T3). No owner wording was changed.
 
 ## Conflicts
 
@@ -17,8 +17,8 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 
 ## Material drops and superseded rows
 
-- **Completion's own eligibility check** (R36a, R36b, R30a, R31a, R145a, R157a, R157b, R171a; AF-1). The kit has Complete confirm that the review covers the current delivery (a records-only commit since then is fine), that a stale or missing review stops, and that every task, nested ones included, is done. The distillation says K's `admission` already says this; it does not, and no step of the draft checks it. A1b's real completion did check it. The fix puts it back in `ready-to-archive`.
-- **The closing report's contents** (R90c, R128, R136; AF-4, minor). The kit lists what the final report states: every completed and incomplete effect, the archive and spec paths, validation, the commit, the merge and remote state, and what remains. K's communication rule does not carry this list. The fix is one sentence in the action's Notes.
+- **Completion's own eligibility check** (R36a, R36b, R30a, R31a, R145a, R157a, R157b, R171a; AF-1). The kit has Complete confirm that the review covers the current delivery (a records-only commit since then is fine), that a stale or missing review stops, and that every task, nested ones included, is done. The distillation says K's `admission` already says this; it does not, and no step of the draft checks it. A1b's real completion did check it. *R1:* fixed. `ready-to-archive` now opens with this check and stops on a missing or stale review or an undone task. For a change already archived on its own branch, the archive made by the earlier run does not count as a change since the review.
+- **The closing report's contents** (R90c, R128, R136; AF-4, minor). The kit lists what the final report states: every completed and incomplete effect, the archive and spec paths, validation, the commit, the merge and remote state, and what remains. K's communication rule does not carry this list. *R1:* fixed, with one sentence in the action's Notes.
 - **Superseded rows (30).** The strategy-reconciliation step and the roadmap "Done" edit go, because status is derived from the records (M4, M14: R21, R30f, R69a, R71a, R164a, R201c). A1b made that edit; under the drafts it is not written. "Every item now Done" becomes the realized question at the acceptance stop.
 
 ## Departures
@@ -34,12 +34,12 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 
 **A1. A change that is already archived when something fails can still be finished** (R14, R29b, R68f, R74i, R107 to R111, R205, R323). The last check before integration must run on a tree that contains the archive, so a failure can only show after the archive. The drafts keep the kit's recovery in the design's shape. The blocked route's commit holds the archived state. `admission` admits the archived change only under that recorded stop (H-K1). `change.execute` corrects a failed check and `review.delivery` reviews it.
 *If no:* the archive would have to move after integration, which the kit forbids.
-*Audit note:* as drafted, H-K1 would refuse the change after that correction. AF-3 fixes the wording.
+*Audit note:* as drafted, H-K1 would refuse the change after that correction. *R1:* fixed (AF-3). H-K1 now admits the corrected change once `review.delivery` has passed the correction.
 
 ## Pending review and execute questions, and where each is settled
 
 - **Archived correction** (execute mapping Q6 and D4, execute for-owner A2; review mapping D5, review for-owner A3): it remains (A1). The execute and review sentences stand, with H-E1 ("evidence entry" becomes "blocker entry") and H-E2 ("pending A1c" becomes "kept by A1c").
-- **Archived own-branch admission** (R14, R29b, R107 to R111, R205, R323): held item H-K1, corrected by AF-3.
+- **Archived own-branch admission** (R14, R29b, R107 to R111, R205, R323): held item H-K1, corrected by R1 (AF-3).
 - **Item 7's acceptance pair:** the acceptance entry's `of` names the review entry and the evidence entries (H-I1; the example's entry 9).
 - **KM-11's open point** (an invalid check declaration held only by the default branch): a blocker that `review.dispose` returns to the acceptance stop (D5, H-D2; Q3).
 - **Item 34, the `sequence-status` condition:** step text in `owner-acceptance`; building the helper is C2's.
@@ -63,6 +63,7 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 8. **What must the last pre-integration check cover?** (AF-2; R74j, R216; change R438, R444) The draft runs the last check after the archive and before the completion entry is written. Writing that entry changes the files, so what gets integrated is never exactly what was checked. Read literally, held item H-K3 would then have `integrate` refuse every completion. The kit runs the check after the completion commit instead; recording its result then needs one more commit, which the design's one-commit route does not allow.
    - **Recommendation:** the check covers everything that will be integrated except the change's ledger. `review.delivery` already reads this check the same way. The code, specs and archive that integrate are exactly what was checked; only the records written afterwards differ.
    - **Alternative:** the route's command reruns the check on the exact tree after the commit and before integrating. Its report gives the result, which is then not in the completion entry.
+   - *R1:* AF-2 is left open for this answer. The drafts still run the last check before the completion entry is written, and H-K3 is unchanged. R1's recommendation is the audit's: the check covers everything integrated except the change's ledger.
 
 ## Tooling
 
@@ -72,9 +73,9 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 
 ## Counts
 
-**Ledger:** 534 rows; 0 `review:`, 0 `conflict:`.
+**Ledger:** 534 rows; 0 `review:`, 0 `conflict:`. R1 re-pointed 11 rows and added none.
 
-**Checker** (`--strict` matches the plain run; identical at the start and the end of S3):
+**Checker** (`--strict` matches the plain run; identical at the start and the end of S3, and unchanged after R1):
 
 | Ledger | Problems | Warnings |
 |---|---|---|
@@ -92,10 +93,11 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 | Sample | 36 rows, seed 20261110 |
 | Misses | 1: R36a, condition lost (material) |
 | Drafted elements checked | 40; 1 without support (the completion template's Recovery section) |
-| Held items checked | 18 |
+| Held items checked | 18; 19 after R1 (H-F1 added) |
 | Held rows of other ledgers | 53; 16 Notes changed, no destination |
 | Replay differences with no departure | 2 |
 | Findings | 7 (3 material, 4 minor); 1 needs your answer (Q8) |
+| After R1 | 5 fixed (AF-1, AF-3, AF-4, AF-5, AF-6); 2 left (AF-2 for Q8; AF-7, no draft edit) |
 
 **Compared with the earlier audits:** planning had 1 miss in 75, review 2 in 74 and execute 1 in 44; complete has 1 in 36. As before, the material loss sits in an "adds nothing" group.
 
