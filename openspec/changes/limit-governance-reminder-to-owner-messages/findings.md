@@ -22,4 +22,4 @@ Pre-integration record: evidence.md records `pass`. Change Complete owns the tre
 
 ### Human Acceptance
 
-- **HA1:** the owner accepts the live-check records 4.2 and 4.3 (`evidence.md`) as showing the outcome: no per-tool reminder and no early stops, with frame discipline kept. Result: pending owner.
+- **HA1:** the owner accepts the live-check records 4.2 and 4.3 (`evidence.md`) as showing the outcome: no per-tool reminder and no early stops, with frame discipline kept. Result: **passed** — owner "approve" (2026-11-10), which also approved completion. Limitation: one run per live check, one model.
