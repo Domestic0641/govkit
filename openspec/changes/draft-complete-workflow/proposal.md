@@ -367,8 +367,9 @@ agent-behaviour check is planned.
   - `owner-acceptance`, `ready-to-archive`, `record-completion` and the
     Records show no difference;
   - in the complete ledger only the 34 rows' destination cells and step
-    labels in their Notes changed, and it still has 534 rows; in the
-    execute ledger only the Notes of R249, R255 and R257 changed;
+    labels in Notes changed, and it still has 534 rows; in the other
+    ledgers only step labels in the Notes of change R438, R444 and R446
+    and execute R249, R255 and R257 changed;
   - complete at 0 problems, normal and strict, and the other ledgers at
     design D6's counts;
   - no new command or helper is cited.

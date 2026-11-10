@@ -539,13 +539,17 @@ item compares the drafts with existing helpers). R3
   these two rules only. Each Statement is the moved text, and each Intent
   restates it.
 - **Labels other ledgers cite** stay: no other ledger's destination
-  names `archive-change`. Only the Notes of execute R249, R255 and R257
-  name it. They are held rows, and R3 changes only that label in them,
-  to the step or steps that now hold the duty, as "The held rows' cells"
-  permits.
+  names `archive-change`. Held rows' Notes name it: change R438, R444
+  and R446, execute R249, R255 and R257, and frame R1481, R1611, R1672,
+  R1711 and R1712. Where a Note names it for a duty that moved (the
+  pre-integration check, or the archived-change scope condition), R3
+  replaces only that label, as "The held rows' cells" permits. The frame
+  rows name it for the archive transaction, which stays, so they do not
+  change.
 - **Complete ledger.** Only the destination cells of the 34 rows at
   `step:archive-change`, `…/blocked` and `…/mutates` at `ca511dbf` change,
-  and a step label in their Notes. The row count stays 534.
+  and, in any row, a step label in its Note under the same rule. The row
+  count stays 534.
 - **Conservation check** (Automated Evidence 10), run by the orchestrator
   after R3's step 5 check:
   1. Take `change.complete`'s text, from its heading to `# Information`,

@@ -131,25 +131,33 @@ complete ledger, distillation and catalogue additions where they name
    - Complete ledger: point each row whose destination is
      `action:change.complete/step:archive-change`, `…/blocked` or
      `…/mutates` at the step, field or rule (`rule:<id>`) that now holds
-     its text. Change a Note only to replace a step label. No row is
-     added, deleted or renumbered, and no other cell changes.
-   - Execute ledger R249, R255 and R257, held rows:
-     - R249 and R255: their Notes name `archive-change` for the
-       pre-integration check. Replace that label with
-       `links-and-integration-check`.
-     - R257: its Note names `archive-change` and `ready-to-archive` for
-       the archived-change scope condition. Replace `archive-change` with
-       the three new steps' labels.
-
-     Change nothing else in those rows.
+     its text. No row is added, deleted or renumbered.
+   - **The label rule.** In any complete-ledger Note, and in the held
+     rows below, where `archive-change` is named for a duty that now sits
+     in `resolve-before-archive` or `links-and-integration-check`, replace
+     that label with the new step's. Where it is named for the
+     archived-change scope condition, name the three new steps. Where it
+     is named for what stays in `archive-change` (the archive transaction,
+     `openspec-archive`), leave it. Change nothing else in a Note, and no
+     other cell.
+   - Held rows of other ledgers, under the label rule:
+     - change R438 and R444, and execute R249 and R255, name it for the
+       pre-integration check;
+     - change R446 and execute R257 name it for the scope condition;
+     - frame R1481, R1611, R1672, R1711 and R1712 name it for the archive
+       transaction, so they do not change.
 5. **Provenance.**
    - Mapping: element tables for the three steps and the two rules, with
      their rows. Add a departure D7 recording the split and the rules (the
      owner's feedback, layout only, the schema rules touched). Update D1
      so that the card's two steps become six.
    - Distillation: where a group's destination names `archive-change`,
-     name the step or rule that now holds it. No surviving statement
-     changes.
+     name the step or rule that now holds it. A surviving statement
+     changes only under the label rule, or where it lists the steps (the
+     routes' "Decided by", departures D1 and D2).
+   - Mapping and catalogue additions: the label rule applies to every
+     place they name `archive-change`, the held-row table and the held
+     items included. A held item's text changes in nothing else.
    - Catalogue additions: declare the two rules (`## rule:<id>`), with
      their groups and rows.
 6. **The restructure table.** Write `W/conversion/complete/restructure.md`.
@@ -200,7 +208,8 @@ You may modify only:
 - `W/conversion/complete/`: in `ledger.md` only the cells named above,
   plus `distillation.md`, `catalogue-additions.md`, `progress.md`,
   `for-owner.md`, and the new `restructure.md`;
-- the Note cells of R249, R255 and R257 in
+- the Note cells of R438, R444 and R446 in
+  `W/conversion/change/ledger.md`, and of R249, R255 and R257 in
   `W/conversion/execute/ledger.md`;
 - the complete row and next step of `W/STATUS.md`.
 

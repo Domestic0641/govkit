@@ -121,7 +121,7 @@ design D4, "Restructure on owner feedback (R3)").
   - only the paths and cells the task permits, by D2 step 5;
   - complete normal and strict at 0 problems, and the other ledgers at D6's problem counts;
   - the K checks as in 7.4.
-- [ ] 9.2 Run Automated Evidence 10, design D4's conservation check, and keep the script and its output under `evidence/r3/`. Also diff the complete and execute ledgers from R3's start, and record the words per step before and after. Expected: every reported clause is listed in `W/conversion/complete/restructure.md` with a counterpart and class a, b or c; the unchanged steps and the Records show no difference; only the permitted ledger cells changed; complete still has 534 rows. A failure stops the run (design D5).
+- [ ] 9.2 Run Automated Evidence 10, design D4's conservation check, and keep the script and its output under `evidence/r3/`. Also diff the six ledgers from R3's start, and record the words per step before and after. Expected: every reported clause is listed in `W/conversion/complete/restructure.md` with a counterpart and class a, b or c; the unchanged steps and the Records show no difference; only the permitted ledger cells changed; complete still has 534 rows. A failure stops the run (design D5).
 - [ ] 9.3 Rerun and record the proofs in a new `evidence.md` section:
   - Automated Evidence 8's exact-match comparison of the owner-approved sentences;
   - the whitespace normalization and Automated Evidence 7, as in 7.7;
