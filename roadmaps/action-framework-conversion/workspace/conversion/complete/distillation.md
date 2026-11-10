@@ -134,11 +134,15 @@ Every rule here is already in `framework.md` or `drafts/execute.md`; no group ad
 
 **Already stated** by `framework.md`'s rule, "Exact overrides", "Evidence and settings grant no permission" and "Stops and limits apply at once": an exact override may mark one named prerequisite waived after its risk is stated, is disclosed once and not asked again, never makes a failed operation or a false claim successful, reaches only what it names and clears no other guard; platform and safety controls are never bypassed; authority comes only from the owner's words, recorded approvals and repository policy, and project context, guidance or launch text grants and restricts nothing; a waived check or claim is recorded waived, never passed (R6b, R10, R28, R33, R40, R66j, R74m, R156, R159, R163c, R178, R207, R212c, R244b). What the waiver of a failed pre-integration check must name (the change, the failing result, the checked tree id, the risk) is the ask's content, G2.
 
-#### G14 · `rule:owner.clear-communication` (adds nothing)
+#### G14 · `rule:owner.clear-communication` (adds: one sentence in `change.complete`'s Notes)
 
-**Already stated** by `framework.md`'s rule, "Lead with the practical result": a request that follows a failure leads with the practical failure, the proposed resolution, what is preserved, the validation and cleanup that follow and any material risk or irreversible effect; commit ids, parent order, refs and checkpoint labels are supporting detail unless the owner must act on one; the completion report states every completed and incomplete effect, the archive and spec paths, the validation result, the commit and what remains (R90c, R128, R136, R191a, R191b).
+**Already stated** by `framework.md`'s rule, "Lead with the practical result": a request that follows a failure leads with the practical failure, the proposed resolution, what is preserved, the validation and cleanup that follow and any material risk or irreversible effect; commit ids, parent order, refs and checkpoint labels are supporting detail unless the owner must act on one (R191a, R191b).
 
-**Cut.** "roadmap effect, objective status", "separate strategy-reconciliation output" (`superseded:M4`, `superseded:M14`).
+**Surviving statement (`action:change.complete/notes`; remediation R1, audit AF-4, 2026-11-10).** After `integrate` returns, the report to the owner leads with the practical result and states every completed and incomplete effect, the archive and spec paths, the validation result, the completion commit and the merge, the remote state and what remains. The rule has no completion-report content ("end with a clear summary of what happened" only), so the list is text on the one action that reports it.
+
+**Rows.** `action:change.complete/notes`: R90c, R128, R136.
+
+**Cut.** "roadmap effect, objective status", "separate strategy-reconciliation output" (`superseded:M4`, `superseded:M14`); "**A**, **C**, **T**, **M**" as labels (R90c: the completion commit and the merge; the rule's "supporting detail"); "link state", "synchronized capabilities, migration proof" and "bounded recovery authority needed" (R128, R136: among the completed and incomplete effects and what remains; a failure's recovery is the blocker entry's, G8); "remaining dirt" (R136: what remains).
 
 #### G15 · `rule:owner.requests` (adds nothing)
 

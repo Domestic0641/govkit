@@ -17,7 +17,7 @@ Pass 4a (catalogue items, templates and examples) and pass 4b (the action, held 
 | route `archived` → archived, Command `integrate` | G6, G27 (H-K3), G25 | R11c, R70a, R74n, R124, R139a, R201c, R327; change rows 439b; execute row 250b | The card's Kind and Information kept. Decided by adds the three steps as preconditions. `Command: integrate` is new on the route (schema §6: an end route's command commits it; `framework.md`'s item already says it is run by this route's command) |
 | route `not accepted` → review.dispose | G7 | R324 | The card's, word for word |
 | route `blocked` → review.dispose (explicit) | G8, G39 (H-I3), G40 | R66h, R74i, R74l, R101, R102, R103, R104, R105a, R126, R177, R203c, R203d, R212b, R215c, R215d, R217a; change rows 440, 441a, 441c, 442, 446; execute rows 251, 252a, 252c, 253, 257 | The preamble's default repeated (D6, tooling); its Information carries the blocker entry's content |
-| Notes | — | — | Agent wording; the first paragraph states what the routes do, the second the drafting record |
+| Notes | G14 | R90c, R128, R136 | Agent wording; the first paragraph states what the routes do, the second the drafting record. Remediation R1 (audit AF-4): the first paragraph's sentence on the report to the owner ("After `integrate` returns, …"), which `owner.clear-communication` does not carry |
 
 ## Catalogue items drafted in `drafts/complete.md`
 
