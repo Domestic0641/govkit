@@ -30,7 +30,7 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Yo
 - **D5.** An owner need raised by this action's blocker is asked at the acceptance stop on re-entry (Q3, decided).
 - **D6 (tooling).** The blocked route is written out; A4b drops the repetition.
 - **D7.** `archive-change` is laid out as three steps and three rules, on your feedback of 2026-11-10. Layout only ("Step restructure" below).
-- **D8.** `owner-acceptance`, `ready-to-archive`, `links-and-integration-check` and the three rules are split into paragraphs, each opening with a bold phrase, on your further feedback of 2026-11-10. Layout only (`restructure.md`, "Paragraph layout").
+- **D8.** `owner-acceptance`, `ready-to-archive`, `links-and-integration-check` and the three rules are split into paragraphs, each opening with a bold phrase, on your further feedback of 2026-11-10. In the steps the paragraphs are lines with a line break, not bullets, so they do not look like the step's `Ref`, `Blocked if` and other parts (your feedback FB3). Layout only (`restructure.md`, "Paragraph layout").
 
 ## Step restructure (your feedback, 2026-11-10)
 

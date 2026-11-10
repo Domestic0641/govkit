@@ -240,3 +240,7 @@ Applied verbatim from the plan's exact patch on the owner's decision of 2026-11-
 ### Paragraph layout FB2 (orchestrator, 2026-11-10)
 
 Applied verbatim from the plan's exact text on the owner's feedback of 2026-11-10 (`openspec/changes/draft-complete-workflow/findings.md`, "Owner feedback FB2"). `owner-acceptance`, `ready-to-archive` and `links-and-integration-check` are split into paragraphs, each a list item with a bold lead phrase, and the three rules' Statements open each paragraph with a bold lead phrase. Layout only; `restructure.md`, "Paragraph layout", lists every lead.
+
+### Paragraph layout FB3 (orchestrator, 2026-11-10)
+
+Applied verbatim from the plan's exact text on the owner's feedback of 2026-11-10 that the paragraph bullets looked the same as the steps' parts (`openspec/changes/draft-complete-workflow/findings.md`, "Owner feedback FB3"). In `owner-acceptance`, `ready-to-archive` and `links-and-integration-check` the paragraphs lose their list markers and each line but the last ends with a Markdown line break. Layout only.
