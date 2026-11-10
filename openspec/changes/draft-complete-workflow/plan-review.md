@@ -679,3 +679,52 @@ kit's behaviour, and no helper work.
   Automated Evidence 1 to 9; Human Acceptance 1; `skip_specs: true`.
 - **Validation:** strict validation passes. The CLI tracks 25 tasks, 22
   done.
+
+### Re-review (bounded, context-integrated)
+
+- **Preflight:** branch `change/draft-complete-workflow`, merge base
+  `d359e0e3`, `main` at `f76b14b2`, clean. Coverage `bounded`: the
+  correction adds a step to the plan and does not replace its result.
+  First Plan Review round in the count that FB1 started.
+- **Practice archive** (target `main`): `passed`, no paths, at `1b781831`
+  and again at `00060da2`.
+- **Stage 1:**
+  - **RR1 (fixed in `00060da2`).** At `1b781831` the task named only
+    execute R249, R255 and R257 as Notes that name `archive-change`. A
+    search of every ledger's Notes for the label found more:
+    - change R438, R444 and R446 (held rows, the same duties as execute
+      R249, R255 and R257);
+    - complete R74k, R145a and R146;
+    - frame R1481, R1611, R1672, R1711 and R1712 (the archive
+      transaction, which stays in `archive-change`).
+
+    The task also said "No surviving statement changes", but the routes'
+    statements and departures D1 and D2 list the steps. The task, D4 and
+    Automated Evidence 10 now give one label rule:
+    - a moved duty gets the new step's label;
+    - the scope condition names the three steps;
+    - what stays in `archive-change` is left.
+
+    It applies to Notes, the distillation, the mapping (held items
+    included) and the catalogue additions. The change ledger's three
+    Notes are added to R3's permitted cells.
+  - **Kept label.** Keeping `archive-change` for the middle step leaves
+    `openspec-archive`'s "Called from `change.complete` › `archive-change`"
+    and H-K2's call sites true. So the Commands and the held items'
+    meaning do not change.
+  - **Format.** `Applies: pasted` is a schema value (catalogue table).
+    `W/drafts/execute.md` already drafts a rule, and the checker resolves
+    rule ids from every drafts file.
+  - **Clause comparison.** Prototyped on `ca511dbf`: 219 clauses, and
+    only step-label repeats, so it is workable as specified.
+  - **Owner wording** (Q8's last-check sentence) moves only whole.
+  - No other finding.
+- **Stage 2:** stable at `00060da2`. The next step needs the owner's yes
+  to execute:
+  - R3's task file verbatim at this commit, on Fable 5.2 medium;
+  - the sixth session;
+  - tasks 9.1 to 9.3.
+
+  On yes, a new Change Execute session (worker role, Opus 5.5 medium)
+  runs section 9. Its delivery returns here for Change Review: round 1 of
+  the new count, `bounded`, context-integrated.
