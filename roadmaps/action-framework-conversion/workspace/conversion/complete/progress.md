@@ -15,6 +15,14 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 5b for-owner | distiller | not started | |
 | owner review | owner | not started | |
 
+## Pass 1-2a log
+
+Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review:` counts every row marked for the distiller. Checker problems are on this file's rows.
+
+| # | File | Rows | Split rows | Appended | `review:` | Checker problems on these rows |
+|---|---|---|---|---|---|---|
+| 1 | `.agents/skills/osgk-change-complete/SKILL.md` | 270 | 129 | 0 | 48 | 0 (ledger: 182 problems, 0 warnings); `command:integration-check` redeclared in the new `catalogue-additions.md`; no kit drift in this file since `64424a6f`, so no re-read |
+
 ## Handoff notes
 
 (what the next sitting must know that the files above do not say; keep short, newest last)
