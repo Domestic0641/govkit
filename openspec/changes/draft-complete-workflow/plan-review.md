@@ -546,3 +546,9 @@ and its Checker sections; design D2 step 5, D5 and the Effect envelope;
   round 2. Your yes to option 1 or 2 also confirms execution of the
   correction, unless you say otherwise.
 - **Roadmap:** no roadmap consequence.
+
+**Owner decision.** "i choose 1" (owner, 2026-11-10, in reply to the
+CR1 to CR3 options). Option 1 is confirmed as stated above: the
+orchestrator applies the exact edits in the correction packet verbatim.
+The yes also confirms executing the correction. Coverage stays `bounded`,
+as recorded.
