@@ -225,3 +225,94 @@ Result: **stable; ready for Human Acceptance 1.**
   §6, departure notes). That is a schema matter, not FB1's.
 - **Disposition:** no correction in this change. Carried to the helper
   roadmap item.
+
+## Change Review round 1 of the FB1 count
+
+### Preflight
+
+- **Entry:** automatic. The delivery of the FB1 correction returned to
+  this planner session: checkpoint `8384fc7e` (from `5745132a`), R3's
+  commits `49933124..7c8b06a2`, executed under the owner's "1".
+- **Placement:** branch `change/draft-complete-workflow`, merge base with
+  `main` `d359e0e3`, tip `8384fc7e`, worktree clean. The baseline is the
+  stable plan, `00060da2`.
+- **Status:** 25 of 25 tasks (`all_done`); `openspec validate --strict`
+  passes.
+- **Count:** round 1 of the count that FB1 started.
+- **Coverage and rigor:** `bounded`; Focused. Stage 1 runs
+  context-integrated, in this session, on R3's surfaces and the proofs
+  that depend on them.
+
+### Stage 1 (context-integrated)
+
+- **Clause comparison, rerun independently.** My own splitter (the
+  prototype from the FB1 re-review) on `ca511dbf` and `7c8b06a2` gives
+  219 and 272 clauses, 6 gone and 59 new: the same six as `restructure.md`
+  O1 to O6. The Execute script also exits 0. `W/` does not change after
+  `7c8b06a2`.
+- **Ledgers.** Row sets are unchanged in all six. Complete: 24 rows
+  changed, destination and Note cells only; 22 are rows that were at
+  `archive-change`, and R74k and R145a changed one label in their Notes.
+  Change R438, R444 and R446 and execute R249, R255 and R257 changed only
+  their Notes. Every changed cell is a label swap under the label rule;
+  no other words changed. Frame, planning and review are unchanged.
+  Strict checks: complete 0; planning 7; frame 16; change, review and
+  execute 0 (D6).
+- **Other proofs.** `openspec-kit2/` and `.osgk/` unchanged since
+  `d359e0e3`; `git diff --check d359e0e3 HEAD` clean. The pre-integration
+  check and Automated Evidence 7 and 8 are taken from `evidence.md` 9.3.
+  The Automated Evidence 8 method fix (Q8's sentences no longer chosen
+  from the action's Notes, which hold agent wording) is sound. Q8's
+  sentence is present whole in `links-and-integration-check`.
+- **Class b entries.** O1/N19 ("Only after `archive-change`'s passing
+  comparison") keeps the order: the link work still follows the
+  comparison, and `archive-change` precedes it. O2/N20 is the task's own
+  example. N2 and N3 repeat "apply only what remains of the above …" with
+  "the above" now meaning each step's own text; together the three cover
+  what the one clause covered, and the owner's one resolution is not
+  multiplied.
+- **FB1-CR1 (material): a prohibition now covers less of the work.** At
+  `ca511dbf` the paragraph "For an archived change: …" closed the one
+  step `archive-change`, so each of its clauses governed all of that
+  step's work. R3 repeated "never edit acceptance or review records" in
+  all three new steps (N4, N5), and "apply only what remains …" too (N2,
+  N3). But it put two prohibitions in one step only:
+  - "never implement the correction of a failed check here, which is
+    change.execute's, reviewed by review.delivery" is only in
+    `links-and-integration-check`. Checks also run in
+    `resolve-before-archive` (the rule's strict validation, `git diff
+    --check`, declared check and repeated practice archive) and in
+    `archive-change` (the comparison and the verification of the
+    accepted-spec effects).
+  - "never archive again or unarchive" is only in `archive-change`. An
+    agent re-entering an archived change at `resolve-before-archive`,
+    whose header is "Before the archive", no longer reads it there.
+
+  The clause comparison cannot see this, because each clause still
+  appears as often as before. It breaks R3's "Never drop, weaken …" and
+  the owner's "I don't want to introduce risk of divergence". Fix: the
+  same paragraph, whole and word for word as at `ca511dbf`, closes each
+  of the three steps, as N2 to N5 already do in part. The provenance
+  (`restructure.md`, mapping D7) records the extra repeats as class a.
+- **FB1-CR2 (minor, plan gap): one stale label in the drafts.**
+  `integration-check`'s Definition (`W/drafts/complete.md:206`) still
+  says the check after the archive runs "from `archive-change`"; it now
+  runs from `links-and-integration-check`. The R3 task froze Information,
+  and my label rule (RR1) did not reach drafted items, so R3 correctly
+  left it and recorded it under mapping D7 for A4b. It is a plain
+  location error in a drafted item, and the label rule applies to it.
+- No other finding.
+
+### Stage 2 (presiding planner)
+
+- **Result:** not ready for acceptance. FB1-CR1 is material, and FB1-CR2
+  is minor. Both are delivery corrections to sitting-written text, and
+  neither changes the plan's intent.
+- **Who can make them:** under the current plan, no one. D5 allows no
+  session beyond R3, and D2 lets the orchestrator edit sitting-written
+  files only for whitespace and the round 1 corrections. The fix is
+  exact text (a repeat of an existing paragraph and one label), so it
+  fits the round 1 precedent: a named orchestrator exception with an
+  exact packet, through Change Update, a bounded re-review and the
+  owner's yes.
+- **Owner decision:** recorded below when given.
