@@ -57,6 +57,7 @@ this pipeline; the cost record (D8) measures the result.
 | S3: audit 5a and sheet 5b (fresh session; fixes nothing) | `claude-bridge/claude-opus-5-5`, high | work launch, `C/sittings/s3-audit.md` |
 | R1: fixing audit findings (only if the audit lists a material finding) | `claude-bridge/claude-fable-5-2`, medium | work launch, `C/sittings/r1-audit-remediation.md` |
 | R2: applying owner answers already given (only if D5's stop needs it) | `claude-bridge/claude-fable-5-2`, low | work launch, `C/sittings/r2-owner-answers.md` |
+| R3: restructuring `archive-change` on the owner's feedback FB1 (layout only; D4) | `claude-bridge/claude-fable-5-2`, medium | work launch, `C/sittings/r3-step-density.md` |
 | Change Review Stage 1 | `claude-bridge/claude-opus-5-5`, high | helper, `planner` role (`--kind change`) |
 | Change Complete | `claude-bridge/claude-opus-5-5`, medium | helper, `completer` role |
 
@@ -80,7 +81,7 @@ Expected sessions:
 - Plan Review Stage 1;
 - the Execute orchestrator;
 - S1, S2 and S3;
-- zero to two remediation sessions;
+- zero to two remediation sessions, and R3 for the owner's feedback FB1;
 - Change Review Stage 1;
 - Change Complete.
 
@@ -156,6 +157,10 @@ reviewed commit, with the pairs in D1:
 - `r2-owner-answers.md`.
 
 The owner's yes to execute approves those files verbatim and those pairs.
+R3's task file, `r3-step-density.md`, came later, with the correction for
+the owner's feedback FB1 (`plan-review.md`). The owner's yes to executing
+that correction approves it verbatim, with its D1 pair, at the commit Plan
+Review presents.
 That yes and the commit are recorded in `plan-review.md`. After the
 approval, the orchestrator never edits a task file. A needed change goes
 back through Change Update and Plan Review.
@@ -295,8 +300,9 @@ and records each finding, the fix and the proof in `evidence.md`. Any
 other finding, or one in another path, stops the run (D5). This and the
 Change Review round 1 corrections (`plan-review.md`, "Change Review round
 1 findings"), applied verbatim, are the orchestrator's only edits to
-sitting-written files. Both come after the last sitting, so no sitting's
-step 5 range contains them.
+sitting-written files. Each comes after the sittings before it, outside
+every sitting's step 5 range. After R3 the normalization may run once
+more, under the same limits (task 9.3).
 
 **The pre-integration check's log** stays out of the repository. The
 orchestrator writes it under the system temporary directory, for example
@@ -514,6 +520,56 @@ Write rules. It checks the vocabularies, entry kinds, reach lists, route
 names and summaries, and records the result in `progress.md`. S3 checks it
 again.
 
+**Restructure on owner feedback (R3).** Added for the owner's feedback
+FB1 (2026-11-10; `plan-review.md`, "Owner feedback FB1"). The owner agreed
+to split `archive-change` and to move the mechanical-merge and
+spec-restore text into rules, on two conditions: nothing may diverge from
+the kit's behaviour, and no helper work is done here (a separate roadmap
+item compares the drafts with existing helpers). R3
+(`C/sittings/r3-step-density.md`) does it:
+
+- **Steps.** `archive-change` becomes three act steps:
+  `resolve-before-archive`, `archive-change` (label kept) and
+  `links-and-integration-check`. The other steps, the Records, the
+  Information and Commands items and the templates do not change. The
+  routes change only in "Decided by".
+- **Rules.** Two new rule items are drafted in `W/drafts/complete.md`,
+  with `Applies: pasted`: `recovery.mechanical-resolution` and
+  `recovery.spec-restoration`. This extends "New catalogue items" above to
+  these two rules only. Each Statement is the moved text, and each Intent
+  restates it.
+- **Labels other ledgers cite** stay: no other ledger's destination
+  names `archive-change`. Only the Notes of execute R249, R255 and R257
+  name it. They are held rows, and R3 changes only that label in them,
+  to the step or steps that now hold the duty, as "The held rows' cells"
+  permits.
+- **Complete ledger.** Only the destination cells of the 34 rows at
+  `step:archive-change`, `…/blocked` and `…/mutates` at `ca511dbf` change,
+  and a step label in their Notes. The row count stays 534.
+- **Conservation check** (Automated Evidence 10), run by the orchestrator
+  after R3's step 5 check:
+  1. Take `change.complete`'s text, from its heading to `# Information`,
+     at `ca511dbf` (old), and the same at R3's final commit together with
+     the two rules' sections (new).
+  2. Split each into clauses. Per line, drop a leading list number or
+     dash and a field label (`Ref:`, `Mutates:`, `Blocked if:`,
+     `Produces:`, `Options:`, `Stop:`, `Ask:`, `Kind:`, `Command:`,
+     `Information:`, `Decided by:`). Split at `; `, and at a `.` or `:`
+     followed by a space and a capital letter, backtick, `*` or `(`.
+     Collapse whitespace and trim trailing `.;:,`.
+  3. Compare the two as multisets: old clauses missing from the new text,
+     and new clauses missing from the old.
+  4. The check passes when both lists equal the entries of
+     `W/conversion/complete/restructure.md`, each with a counterpart and
+     class a, b or c (R3's task). Any difference in `owner-acceptance`,
+     `ready-to-archive`, `record-completion` or the Records fails it.
+
+  The script and its output are kept under `C/evidence/r3/`. The check
+  shows where every difference is. Change Review judges whether each
+  listed difference keeps the meaning.
+- **Words per step** before and after are recorded as an observation, not
+  a pass condition.
+
 ### D5. Stops and who decides
 
 The orchestrator stops the run and reports to the owner, with the evidence
@@ -533,7 +589,8 @@ happens:
 - a held row's cited label cannot be kept or recorded as a renamed held
   item;
 - a finding needs an owner decision outside the stop below;
-- remediation would need a third session.
+- remediation would need a session beyond R1, R2 and R3;
+- R3's conservation check (Automated Evidence 10) fails.
 
 The owner stops kept by the confirmed meaning:
 
@@ -551,7 +608,7 @@ The owner stops kept by the confirmed meaning:
 
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends and the owner decides. S3 fixes
-nothing. The orchestrator writes no draft wording of its own. Its one
+nothing. R3 changes layout only (D4). The orchestrator writes no draft wording of its own. Its one
 exception is applying, verbatim, the Change Review round 1 corrections
 that Plan Review wrote and the owner chose (option 1, "i choose 1"). Sittings never launch agents, start services (the orchestrator
 runs `check-server.mjs`), publish, modify the kit's normative text, or
@@ -672,6 +729,8 @@ the table is complete and every session is accounted for.
 4. D5's owner stop, and R2 if needed.
 5. The orchestrator's records and verification, including the
    pre-integration check (D2) and Automated Evidence 8.
+6. After Change Review round 2 and the owner's feedback FB1: R3, the
+   conservation check and the proofs again (tasks section 9).
 
 Change Review follows the `execute:` checkpoint. Two lessons apply at the
 gates:
@@ -712,6 +771,11 @@ gates:
   `paseo ls --all`. Other projects' sessions share the host's memory, so a
   launch may still be refused; D2 step 2 retries once a finished sitting
   is archived, and otherwise D5 stops the run.
+- **The restructure may change meaning by moving text.** A clause moved
+  to another step can change when it applies. The conservation check
+  lists every difference, the unchanged steps must show none, and Change
+  Review reads each listed difference. The owner then reads the result at
+  Human Acceptance 1.
 - **Task approval through the plan.** The owner's execution yes covers the
   fixed task texts at the reviewed commit, which Plan Review reads in
   full. Only the separate ask before each launch is waived.
@@ -728,7 +792,7 @@ effects: D1, D2 and the owner's confirmed launch authority govern them.
 
 | Effect | Targets and purpose | Limits | Recovery | Stops |
 | --- | --- | --- | --- | --- |
-| Paid model calls: Pi work sessions launched by the kit helper | S1, S2, S3 and zero to two remediation sessions (R1, R2), on the D1 pairs, to do the mapping passes | At most five sessions; one launched session per sitting; 8 hours of wall clock per sitting | D2 step 2's helper recovery only (up to 3 calls when nothing launched). No other relaunch. A restart after a failure is the owner's decision | D5 |
+| Paid model calls: Pi work sessions launched by the kit helper | S1, S2, S3, zero to two remediation sessions (R1, R2) and R3 (the owner's feedback FB1), on the D1 pairs, to do the mapping passes | At most six sessions; one launched session per sitting; 8 hours of wall clock per sitting | D2 step 2's helper recovery only (up to 3 calls when nothing launched). No other relaunch. A restart after a failure is the owner's decision | D5 |
 | Read-only session observation | `paseo wait`, `paseo inspect` and `paseo ls` on the sittings, to wait for completion, record the model and confirm state | Read-only; one blocking `wait` per sitting, repeated only after a timeout, and nothing between waits; two `inspect` calls per sitting; no `paseo send` or stop | Repeat the same `wait`; it has no effect | A sitting not idle after 8 hours |
 | Archiving finished sittings (owner's choice, Plan Review round 1, RF1) | `paseo archive <id> --json` on each sitting or remediation session this run launched, to free host memory | Only after D2 step 5 passes and `paseo ls` shows it idle; full session id; once per sitting, plus D2 step 2's host-memory retry; never `--force`, stop, delete or another session | A failed archive is recorded and the session listed for the owner; not retried | none (the run continues) |
 | Local checkers | `check-mapping.mjs`, `check-framework.mjs`, `openspec validate`, the whitespace check, the declared pre-integration check | Read-only, except the pre-integration log under the temporary directory | Rerun freely | A count other than D6's or the task's |
@@ -739,10 +803,10 @@ effects: D1, D2 and the owner's confirmed launch authority govern them.
 
 | ID | Target | Change | Draft locator |
 | --- | --- | --- | --- |
-| DP-1 | `W/drafts/complete.md` (new) | `change.complete`, any whole-drafted Information item and new catalogue items | S2 passes 4a and 4b |
-| DP-2 | `W/drafts/complete.mapping.md` (new) | Element tables, held items, departures, questions | S2 pass 4b |
+| DP-1 | `W/drafts/complete.md` (new) | `change.complete`, any whole-drafted Information item and new catalogue items | S2 passes 4a and 4b; R3 (restructure, two rules) |
+| DP-2 | `W/drafts/complete.mapping.md` (new) | Element tables, held items, departures, questions | S2 pass 4b; R3 |
 | DP-3 | `W/drafts/templates/`: the acceptance and completion templates, the disposition template, their examples, and the run and timeline examples, where they change | Items 32 and 34; held for A4b | S2 pass 4a |
-| DP-4 | `W/conversion/complete/*` (new) | Source set, ledger, distillation, additions, progress, audit, for-owner sheet | S1 to S3, R1, R2 |
-| DP-5 | the planning, frame, change, review and execute ledgers | Destination and Note cells of the 53 held rows, only as D4 permits | S2 pass 4b |
+| DP-4 | `W/conversion/complete/*` (new) | Source set, ledger, distillation, additions, progress, audit, for-owner sheet; R3's restructure table | S1 to S3, R1 to R3 |
+| DP-5 | the planning, frame, change, review and execute ledgers | Destination and Note cells of the 53 held rows, only as D4 permits | S2 pass 4b; R3 (Notes of execute R249, R255, R257) |
 | DP-6 | `W/STATUS.md`, `W/HANDOFF.md`, `W/conversion/drift/register.md` | Complete row and next step, checkpoint line, A1c section; §c marks; register Notes | sittings (row, next step, checkpoint line, Notes); orchestrator (A1c section, §c marks) |
 | DP-7 | C `evidence.md` | Automated Evidence 1 to 9, Human Acceptance 1 | proposal, Evidence and Acceptance Plan |

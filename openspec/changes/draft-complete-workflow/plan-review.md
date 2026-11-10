@@ -650,3 +650,32 @@ kit's behaviour, and no helper work.
 - **Return route:** Change Update, then a bounded Plan Review, then the
   owner's execution yes, then Change Execute, then Change Review (new
   count, round 1, bounded, context-integrated in this planner).
+
+### Change Update (this session)
+
+- **Applied:** the correction packet above.
+  - `proposal.md`: R3 in the sittings bullet; new Automated Evidence 10.
+  - `design.md`:
+    - D1: an R3 row and R3 in the expected sessions;
+    - D2: R3's task file and its approval; the whitespace normalization
+      may run once more after R3;
+    - D4: "Restructure on owner feedback (R3)", with the three steps, the
+      two `pasted` rules, the label and ledger limits, and the
+      conservation check;
+    - D5: the stops on a session beyond R3 and on a failed conservation
+      check; R3's role;
+    - D9: step 6;
+    - Risks: the restructure risk;
+    - Effect envelope: at most six sessions;
+    - Documentation Plan: R3 in DP-1, DP-2, DP-4 and DP-5.
+  - `tasks.md`: section 9, with tasks 9.1 (R3), 9.2 (Automated Evidence
+    10) and 9.3 (the proofs again).
+  - New `sittings/r3-step-density.md`.
+- **One detail found while writing it:** execute R257's Note names
+  `archive-change` for the archived-change scope condition, not for the
+  pre-integration check. So R3 gives R249 and R255 the label
+  `links-and-integration-check`, and R257 the three new labels.
+- **Not changed:** the other five task files; D3, D6, D7 and D8;
+  Automated Evidence 1 to 9; Human Acceptance 1; `skip_specs: true`.
+- **Validation:** strict validation passes. The CLI tracks 25 tasks, 22
+  done.

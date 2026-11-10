@@ -55,7 +55,9 @@ cross-check).
   written whole under `W/drafts/templates/`, and each is a held item for
   A4b. Nothing under `openspec-kit2/` changes.
 - **Sittings dispatched without the owner.** The Execute orchestrator runs
-  three sittings and up to two remediation sessions in order, each launched
+  three sittings and up to two remediation sessions in order, then, on
+  the owner's feedback FB1 after Change Review, the restructure session R3
+  (layout only, design D4). Each is launched
   through `session-handoff.mjs start --work` from a fixed task file in
   this change's `sittings/` folder (design D1, D2). The owner's execution
   approval of this plan approves those task files verbatim, as Plan Review
@@ -351,6 +353,28 @@ agent-behaviour check is planned.
   whole-item weighted total of about 26.75M and A1b's of about 36.60M,
   and names every session left out. This item is recorded after Change
   Review by design. Change Review reads it as planned, not missing.
+
+#### Automated Evidence 10: The step restructure changes layout only
+
+- **Check:** after R3, the orchestrator runs design D4's conservation
+  check on `change.complete` at `ca511dbf` against `change.complete` and
+  the two drafted rules at R3's final commit. It also diffs the complete
+  ledger and the execute ledger from R3's start.
+- **Expected result:**
+  - every clause the check reports missing or new is listed in
+    `W/conversion/complete/restructure.md` with its counterpart and class
+    a, b or c, and nothing else differs;
+  - `owner-acceptance`, `ready-to-archive`, `record-completion` and the
+    Records show no difference;
+  - in the complete ledger only the 34 rows' destination cells and step
+    labels in their Notes changed, and it still has 534 rows; in the
+    execute ledger only the Notes of R249, R255 and R257 changed;
+  - complete at 0 problems, normal and strict, and the other ledgers at
+    design D6's counts;
+  - no new command or helper is cited.
+
+  Whether each listed difference keeps the meaning is Change Review's
+  judgment, and then the owner's at Human Acceptance 1.
 
 ### Human Acceptance
 
