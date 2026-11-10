@@ -70,7 +70,7 @@ contradict a decision.
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1 and R2 are done. R2 applied the owner's answers of 2026-11-10 to
 Q1 to Q8 of `conversion/complete/for-owner.md`; AF-2 is fixed by the answer to
-Q8, and only AF-7 remains, which needs no draft edit. The change's Execute
+Q8, and only AF-7 remains, which needs no draft edit. Change Review's CR1 (H-K1 after an owner-only blocker) is fixed, and the sheet's A1 says so. The change's Execute
 stage finishes and Change Review follows; the owner then reads
 `drafts/complete.md` with its mapping and the drafted templates (Human
 Acceptance 1). Start from the R2 handoff note in

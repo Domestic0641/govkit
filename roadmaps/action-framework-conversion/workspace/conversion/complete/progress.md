@@ -14,6 +14,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 5a audit | converter (fresh) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `audit.md`: sample 36 of 356 rows, seed 20261110, 1 miss (R36a, material); 40 drafted elements, 1 without support; 18 held items; 53 held rows, 16 Notes changed, 0 destinations; 2 replay differences with no departure; 7 findings AF-1 to AF-7 (3 material, 4 minor; 4 judgment, 3 mechanical; 1 needs the owner, Q8); checker identical at start and end |
 | 5b for-owner | converter (fresh; the compressed shape gives 5b to the audit sitting) | done (converter, Claude Opus 5.5, high, fresh, S3, 2026-11-10) | `for-owner.md` rewritten: 0 conflicts, 1 assumption (A1), 8 questions (Q1 to Q7 drafted as recommended, Q8 open), remediation needed first |
 | R1 remediation | distiller (work session) | done (distiller, Claude Fable 5.2 medium, work session R1, 2026-11-10) | 5 of the audit's 7 findings fixed, one commit each (`1ba5c83b` AF-1, `3f964ecb` AF-3, `55ea50ba` AF-4, `82e24bd3` AF-5, `5e5f71ad` AF-6); AF-2 left for the owner's Q8, AF-7 left (no draft edit); 11 rows re-pointed, none added; G42 and held item H-F1 added (19 held items); checker 0 problems, 0 warnings, strict and non-strict; record below |
+| R2 owner answers | distiller (work session) | done (distiller, Claude Fable 5.2 low, work session R2, 2026-11-10; row added by the orchestrator for Change Review CR3) | Q1 to Q8 applied: `152ae650`, `b71cf24a`, `b0ec26e1`, `40e6a509`, `2a26c071`; see the R2 handoff note |
 | owner review | owner | not started | |
 
 ## Pass 1-2a log
@@ -200,3 +201,7 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 **Not changed, still for the owner to weigh (from R1).** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. No answer covers it, so R2 changed nothing.
 
 **For the owner's read of the drafts.** Read `drafts/complete.md` with `drafts/complete.mapping.md` and the six drafted files under `drafts/templates/`; `for-owner.md` now states every position as the drafts stand. Nothing waits on a further answer.
+
+### Change Review corrections (orchestrator, 2026-11-10)
+
+Applied verbatim from `openspec/changes/draft-complete-workflow/plan-review.md`, "Change Review round 1 findings": CR1 rewords H-K1's tip clause (mapping and G24) so that `review.dispose`'s `resume` commit after an owner-only blocker is admitted; this settles R1's and R2's "Not changed" point, and R2's "Nothing waits on a further answer" now holds. CR2 adds CR1 to `for-owner.md` A1 and to the STATUS Next step. CR3 adds R2's row to the pass table.

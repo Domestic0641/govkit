@@ -6,7 +6,7 @@ Pass 5b, written by the converter (Claude Opus 5.5, high, fresh) on 2026-11-10 i
 
 Read it with `drafts/complete.md` (the action `change.complete`, the commands `integration-check` and `openspec-archive`, and the `change-ledger` item), `drafts/complete.mapping.md` and the drafted templates and examples under `drafts/templates/`. The ledger is evidence. Every question below has a recommendation. Remediation R1 (Claude Fable 5.2 medium, work session, 2026-11-10) fixed AF-1 and AF-3 to AF-6 and updated the lines below that those fixes changed; each is marked R1. You answered all eight questions on 2026-11-10 (**Owner answers**, at the end). R2 (Claude Fable 5.2 low, work session, 2026-11-10) applied them: Q1, Q2, Q3, Q5, Q6 and Q7 stand as drafted, Q4 drops "M5" from your sentence, and Q8 fixes AF-2. Every section below reads as the drafts stand after your answers; each question carries an `Applied:` line.
 
-**Remediation needed first: none.** The audit found three material problems: AF-1, AF-2 and AF-3. R1 fixed AF-1 and AF-3, and the minor AF-4, AF-5 and AF-6. R2 fixed AF-2 with your answer to Q8. AF-7 needs no draft edit (T3). One owner sentence changed, on your approval: "(a kit helper, M5)" now reads "(a kit helper)" (Q4).
+**Remediation needed first: none.** The audit found three material problems: AF-1, AF-2 and AF-3. R1 fixed AF-1 and AF-3, and the minor AF-4, AF-5 and AF-6. R2 fixed AF-2 with your answer to Q8. AF-7 needs no draft edit (T3). One owner sentence changed, on your approval: "(a kit helper, M5)" now reads "(a kit helper)" (Q4). Change Review then found one more problem in H-K1 (CR1, under A1); it is fixed.
 
 ## Conflicts
 
@@ -35,6 +35,7 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Yo
 **A1. A change that is already archived when something fails can still be finished** (R14, R29b, R68f, R74i, R107 to R111, R205, R323). The last check before integration must run on a tree that contains the archive, so a failure can only show after the archive. That check covers everything integrated except the change's ledger (Q8). The drafts keep the kit's recovery in the design's shape. The blocked route's commit holds the archived state. `admission` admits the archived change only under that recorded stop (H-K1). `change.execute` corrects a failed check and `review.delivery` reviews it.
 *If no:* the archive would have to move after integration, which the kit forbids.
 *Audit note:* as drafted, H-K1 would refuse the change after that correction. *R1:* fixed (AF-3). H-K1 now admits the corrected change once `review.delivery` has passed the correction.
+*Change Review (CR1):* H-K1 also refused the change after a blocker that only you can decide, because `review.dispose`'s `resume` commit becomes the tip. Fixed: H-K1 now also admits that disposition commit when its reach is none, it names the blocker entry and it sits directly on the blocked-route commit. This is agent wording, for your read.
 
 ## Pending review and execute questions, and where each is settled
 
