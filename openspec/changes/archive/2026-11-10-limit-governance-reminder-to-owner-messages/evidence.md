@@ -107,3 +107,7 @@ Full suite inside the check: 564 tests, 562 pass, 0 fail, 2 skipped. This supers
 - Link inventory: the only relative links are the same-folder `evidence/live-check-*.jsonl` links, which still resolve. No incoming links to the retired active path.
 - Roadmap: no origin item, so no Status edit. No strategic follow-up is needed, so Roadmap Develop is not entered.
 - Strict specs validation: passed.
+
+## Completion: pre-integration check on the integrated tree
+
+- T `5dde84e5f3c3b3e0d849fe5aa9b5da713fc0afe5` is an ancestor of C `b9a48c11`, so the integrated tree I equals C's tree ``a3d91da1da4fd1c9ed2d3d6fe1a791859b1cd6e4``. The check ran on a throwaway two-parent commit (T, C) with no ref, using the declaration from T (unchanged on the branch). Result: pass; 564 tests, 562 pass, 0 fail, 2 skipped. X (rehearsal tree) was `d50120ab`.
