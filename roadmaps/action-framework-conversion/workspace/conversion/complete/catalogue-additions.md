@@ -8,7 +8,7 @@ Declared in the frame, change, review and execute additions (`conversion/frame/c
 
 **Rows.** R60d (the practice archive's gate) and R74j (the rerun on the integrated tree).
 
-**Pass 3 (distiller).** At `change.complete` the draft calls the helper from steps, not from the route's command: through the practice archive's gate in `ready-to-archive`, and on the exact integrated tree in `archive-change`, since the kit runs the rerun "before choosing the route" (R74j). `drafts/complete.md` drafts the item whole with that wording (distillation G29, departure D1). Rows also R210a, R211a, R214, R216.
+**Pass 3 (distiller).** At `change.complete` the draft calls the helper from steps, not from the route's command: through the practice archive's gate in `ready-to-archive`, and on the integrated tree in `archive-change` (the change's ledger excluded: owner 2026-11-10, for-owner Q8), since the kit runs the rerun "before choosing the route" (R74j). `drafts/complete.md` drafts the item whole with that wording (distillation G29, departure D1). Rows also R210a, R211a, R214, R216.
 
 ## command:openspec-archive
 
