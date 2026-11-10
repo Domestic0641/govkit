@@ -423,3 +423,126 @@ and its Checker sections; design D2 step 5, D5 and the Effect envelope;
   - **Launch:** Change Execute in a fresh session (`worker` role, opus
     5.5 medium), which resumes at 3.2 per "Instructions for Execute (E1)"
     above.
+
+## Change Review round 1 findings (Plan Review Stage 2)
+
+- **Source:** `findings.md`, "Change Review round 1", CR1 to CR3, at
+  delivery checkpoint `10daf965`. This planner session received them
+  directly from Change Review; no helper return was needed.
+- **Placement and Governance:** unchanged from the Change Review
+  Preflight: branch `change/draft-complete-workflow`, tip `10daf965`,
+  clean.
+- **Count:** this section is for an originating Change Review round, so
+  it starts a new count: round 1.
+- **New or recurrence:** CR1 to CR3 are new. E1 and W1 are unrelated, and
+  E1 has not recurred (`evidence.md` §5 and §6).
+
+### Assessment
+
+| Label | Disposition | Why it is a plan matter | Class |
+|---|---|---|---|
+| CR1 | Accept: correct H-K1's tip clause | The plan has no actor left to correct it. Five sessions are used, and the envelope allows at most five. D5 stops the run when "remediation would need a third session". D2 lets the orchestrator edit sitting-written files only to normalize whitespace, and D5 keeps design and wording out of the orchestrator's role. Any correction therefore changes either the envelope or D2/D5's role limit. | protected-meaning correction (owner decision) |
+| CR2 | Accept: state CR1 and its fix on the owner sheet and in STATUS | Same actor problem as CR1. The fix follows from it. | protected-meaning correction (owner decision) |
+| CR3 | Accept: add R2's row to `progress.md` and record the verification miss in `evidence.md` | Same actor problem for the row. The `evidence.md` note is the orchestrator's own record and needs no plan change. | protected-meaning correction (owner decision), minor |
+
+**Minimum-sufficiency check.**
+- **Baseline:** leave the drafts as delivered.
+- **Material difference:** H-K1, which A4b is due to adopt into K, would
+  refuse the recovery path the owner approved in Q3, and the owner would
+  read a sheet saying nothing is open.
+- **Smallest complete fix:** three exact text edits and one table row,
+  written below so that no one has to design them later.
+- **Retained complexity:** rerunning the checkers and the pre-integration
+  check, because the delivery tree changes.
+
+### Options for the owner
+
+1. **The orchestrator applies the exact edits below in one correction
+   commit** (recommended). This adds one named exception to D2's "only
+   edit to sitting-written files" and to D5's role limit, for these edits
+   only, with the wording fixed here. No new sitting, no new task file and
+   no change to the envelope.
+2. **A sixth sitting, R3** (Claude Fable 5.2 medium), with a new task file
+   that you would approve verbatim. The envelope grows from five to six
+   sessions, and D5's third-remediation stop is lifted for R3. This costs
+   more and needs a task-file approval.
+3. **No delivery edit.** CR1 to CR3 stay recorded in `findings.md` and
+   `evidence.md` and are presented at Human Acceptance 1, and A4b fixes
+   H-K1 when it adopts it. This leaves stale owner-facing surfaces and a
+   known defect in a held item. Not recommended.
+
+### Correction packet (option 1)
+
+- **Base:** `d359e0e3`. **Reviewed delivery:** `10daf965` (preserved).
+- **Plan edits (Change Update, this session):**
+  - `design.md` D2, "Whitespace normalization": the sentence "This is the
+    orchestrator's only edit to sitting-written files" gains the exception
+    "and the Change Review round 1 corrections (plan-review.md, 'Change
+    Review round 1 findings'), applied verbatim".
+  - `design.md` D5's role sentence: the same exception.
+  - `tasks.md`: a new section 8, "Change Review round 1 corrections", with
+    task 8.1 (apply the edits verbatim, in one commit) and task 8.2 (rerun
+    the proofs below and record them). The tasks cite this packet.
+- **Delivery edits (Change Execute, verbatim):**
+  - **CR1.** In `W/drafts/complete.mapping.md` (H-K1, line 49) and in
+    `W/conversion/complete/distillation.md` (G24's surviving statement,
+    line 193), replace
+
+    > the tip is a committed blocked-route commit of this action, or, after a pre-integration-check stop, review.delivery's passing commit for the correction that descends from it, with a clean worktree;
+
+    with
+
+    > the tip is a committed blocked-route commit of this action; or, after a blocker whose only need is the owner's decision (H-D2), review.dispose's disposition commit with reach none whose `of` names that blocker entry and whose parent is that blocked-route commit; or, after a pre-integration-check stop, review.delivery's passing commit for the correction that descends from it; in each case with a clean worktree;
+
+  - **CR2.**
+    - `W/conversion/complete/for-owner.md`, A1: after the line beginning
+      "*Audit note:*", add the line
+
+      > *Change Review (CR1):* H-K1 also refused the change after a blocker that only you can decide, because `review.dispose`'s `resume` commit becomes the tip. Fixed: H-K1 now also admits that disposition commit when its reach is none, it names the blocker entry and it sits directly on the blocked-route commit. This is agent wording, for your read.
+
+    - Same file, at the end of the paragraph beginning "**Remediation
+      needed first: none.**", add
+
+      > Change Review then found one more problem in H-K1 (CR1, under A1); it is fixed.
+
+    - `W/STATUS.md`, "Next step", A1c paragraph: replace "and only AF-7
+      remains, which needs no draft edit." with
+
+      > and only AF-7 remains, which needs no draft edit. Change Review's CR1 (H-K1 after an owner-only blocker) is fixed, and the sheet's A1 says so.
+
+  - **CR3.** `W/conversion/complete/progress.md`:
+    - in the pass table, between the "R1 remediation" row and the "owner
+      review" row, add
+
+      > | R2 owner answers | distiller (work session) | done (distiller, Claude Fable 5.2 low, work session R2, 2026-11-10; row added by the orchestrator for Change Review CR3) | Q1 to Q8 applied: `152ae650`, `b71cf24a`, `b0ec26e1`, `40e6a509`, `2a26c071`; see the R2 handoff note |
+
+    - at the end of the file, add the section
+
+      > ### Change Review corrections (orchestrator, 2026-11-10)
+      >
+      > Applied verbatim from `openspec/changes/draft-complete-workflow/plan-review.md`, "Change Review round 1 findings": CR1 rewords H-K1's tip clause (mapping and G24) so that `review.dispose`'s `resume` commit after an owner-only blocker is admitted; this settles R1's and R2's "Not changed" point, and R2's "Nothing waits on a further answer" now holds. CR2 adds CR1 to `for-owner.md` A1 and to the STATUS Next step. CR3 adds R2's row to the pass table.
+
+  - **`evidence.md`:** a new section for the corrections, recording CR3's
+    verification miss in §6.2 (R2's row was missing when step 5 was
+    recorded as passed; §6.2 itself is not edited), the commit, and the
+    proofs.
+- **Proofs to rerun (task 8.2):**
+  - complete normal and strict at 0 problems;
+  - the other five ledgers at D6's problem counts;
+  - the K checks;
+  - `git diff --name-only` of the correction commit limited to the five W
+    files above;
+  - `openspec validate --strict`;
+  - the whitespace check against the merge base;
+  - the pre-integration check on the corrected tree (as 7.8).
+- **Preserved:** every other draft, held item and owner answer; the
+  envelope; the five task files; Automated Evidence 1 to 9; Human
+  Acceptance 1; `skip_specs: true`.
+- **Expected coverage:** `bounded`. The correction rewords one clause and
+  updates three records; it does not replace the result or its framing.
+- **Route:** after your yes, Change Update in this session, then a
+  bounded Plan Review here, then a new Change Execute session for tasks
+  8.1 and 8.2. Its delivery returns to this planner for Change Review
+  round 2. Your yes to option 1 or 2 also confirms execution of the
+  correction, unless you say otherwise.
+- **Roadmap:** no roadmap consequence.
