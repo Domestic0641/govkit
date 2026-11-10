@@ -728,3 +728,17 @@ kit's behaviour, and no helper work.
   On yes, a new Change Execute session (worker role, Opus 5.5 medium)
   runs section 9. Its delivery returns here for Change Review: round 1 of
   the new count, `bounded`, context-integrated.
+
+### Execution approval (FB1 correction)
+
+- **Owner, 2026-11-10:** "1", answering the choice between option 1
+  (approve the R3 plan as it stands and record the candidate facts for
+  the helper roadmap item) and option 2 (extend R3 to
+  `ready-to-archive`). The question said that with option 1 the yes also
+  approves executing the R3 plan at `00060da2`.
+- **Approves:** `sittings/r3-step-density.md` verbatim at `00060da2`, on
+  `claude-bridge/claude-fable-5-2` medium; the sixth session; tasks 9.1
+  to 9.3. The separate ask before the launch stays waived (design D2).
+- **Not changed:** `ready-to-archive` stays as drafted. The candidate
+  facts are recorded in `findings.md` ("Owner question on
+  `ready-to-archive`") for the helper roadmap item.

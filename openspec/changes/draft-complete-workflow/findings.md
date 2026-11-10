@@ -190,3 +190,38 @@ Result: **stable; ready for Human Acceptance 1.**
   - the orchestrator may not write draft wording (D5), and a restructure
     is not a verbatim packet;
   - D4 allows new commands, facts and profiles, but not rules.
+
+## Owner question on `ready-to-archive` (Stage 2, nonblocking)
+
+- **Source:** the owner, 2026-11-10: "also i was wondering why the
+  'observe' step is so long. isnt that a set of facts that it has to
+  invoke?" They chose option 1: leave the step as drafted and record the
+  candidates for the helper roadmap item.
+- **Assessment:** the step has 497 procedure words, plus a 167-word
+  "Blocked if":
+  - specs, 140 words;
+  - links, 135;
+  - practice archive, 72;
+  - review and tasks, 68;
+  - archived-change state, 51;
+  - drift, 31.
+
+  It cites one fact, `plan.progress`. The rest is written out because the
+  kit's skill writes it out and no fact item exists for it. Judgments
+  that a fact cannot make stay as step text: scenario-set fidelity,
+  retirement authority, and whether drift is owned by the change.
+- **Candidate facts and helpers, for the helper roadmap item** (not
+  drafted here: they are new design, outside FB1's layout-only limit):
+  - the link inventory and its archived-path resolution (the recorded
+    link-helper candidate, Q6, T4, O7);
+  - the practice-archive result (`openspec-archive-rehearsal`), as a
+    fact;
+  - whether the branch differs from the reviewed delivery commit only in
+    records;
+  - the change's delta inventory against the accepted specs;
+  - what an earlier run already applied to an archived change.
+- **Also noted:** the step settles things, so it reads as `judge`. It is
+  typed `observe` because a judge step carries no `Blocked if` (schema
+  §6, departure notes). That is a schema matter, not FB1's.
+- **Disposition:** no correction in this change. Carried to the helper
+  roadmap item.
