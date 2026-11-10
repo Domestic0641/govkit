@@ -654,3 +654,72 @@ Observed with `paseo ls --all -g --json` after R2's archive.
 
 Every sitting that passed its check is archived; none is left open. No
 packet listed a session that `close-source` refused.
+
+### 7.7 Whitespace normalization and Automated Evidence 7: passed
+
+- **Findings:** `git diff --check d359e0e3 8a19b02e` (the merge base with
+  `main` is `d359e0e3`) exit 2, two findings, both permitted classes in
+  `W/conversion/complete/`:
+  - `catalogue-additions.md:18`: a blank line at end of file (known, S2);
+  - `progress.md:203`: a blank line at end of file (R2's closing edit).
+- **Fix:** one surplus terminal newline removed from each file; nothing
+  else edited. Commit `072af4d9` "draft-complete-workflow: whitespace
+  normalization" (2 deletions).
+- **Proof:** `git diff --ignore-all-space --ignore-blank-lines 8a19b02e
+  072af4d9` prints nothing (0 bytes).
+- **Automated Evidence 7:**
+  - `git diff --name-only d359e0e3 HEAD`: only Boundaries paths — this
+    change folder; `W/conversion/complete/`; `W/drafts/complete.md`,
+    `W/drafts/complete.mapping.md` and six files under
+    `W/drafts/templates/`; the planning, frame, change and execute ledgers
+    (16 held rows, Note cells only, 7.3); the drift register (3 lines, the
+    three A1c Notes); `W/STATUS.md`; `W/HANDOFF.md` (2 lines, §c items 32
+    and 34). Nothing under `openspec-kit2/`, `W/bin/`, `W/docs/`, the
+    review and execute drafts, the roadmap files, `.openspec-kit/` or
+    `.agents/`.
+  - `openspec validate draft-complete-workflow --strict`: "Change
+    'draft-complete-workflow' is valid", exit 0.
+  - `git diff --check d359e0e3 HEAD` and the staged check `git diff
+    --cached --check d359e0e3`: exit 0.
+
+### 7.8 Pre-integration check: pass
+
+Run with `./osgk integration-check run` on the staged delivery (tree
+below: `HEAD` `072af4d9` plus the 7.7 record and the 7.7 and 7.8 ticks)
+before this record was added. The log is at
+`/tmp/draft-complete-workflow-pre-integration.log`, outside the repository
+(design D2), so the delivery checkpoint's tree differs from the checked
+tree only by this record and the delivery summary below.
+
+```text
+pre-integration check: pass
+tree: 258246979bfbb714ba4fe3aff66fbaef88352bb9
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 309057ms
+summary: tests 564, pass 562, fail 0, cancelled 0, skipped 2, todo 0
+pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (openspec/changes/draft-complete-workflow/model-roles.yaml changes kit behaviour)
+```
+
+Result: **pass**, exit 0, 309 s.
+
+## Delivery summary
+
+- **Tasks:** 20 of 20 ticked.
+- **Sittings:** S1, S2, S3, R1 and R2 ran on their D1 pairs, each
+  observed, checked and archived. One deviation, E1 (S2 ran
+  `check-server.mjs`), ruled by Plan Review at `d4e71e80`; no recurrence.
+- **Owner answers:** Q1 to Q8 recorded verbatim (6.1) and applied by R2.
+- **Counts:** complete 0 problems, 0 warnings; the other ledgers at D6.
+  `openspec-kit2/` unchanged; `check-framework` 41 ok; `check-server` 0
+  problems.
+- **For Change Review:**
+  - H-K1's tip after an owner-only blocker's resume (5.1, R1's
+    observation; not on the owner sheet);
+  - `progress.md` does not name every sitting's commits (7.5, as A1b's
+    CR3);
+  - AF-7: A1c's own Change Complete should run and record the
+    pre-integration check on the integrated tree (for-owner T3).
+- **Not done here:** Automated Evidence 9 (cost record) is Change
+  Complete's; Human Acceptance 1 follows independent review.
