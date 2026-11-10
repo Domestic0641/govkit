@@ -375,3 +375,29 @@ Result: **stable; ready for Human Acceptance 1.**
     before the real archive (D8).
   - AF-7 (for-owner T3): carried to Change Complete.
   - Human Acceptance 1: open.
+
+## Owner feedback FB2 on round 2 of the FB1 count: paragraphs (Stage 2)
+
+- **Source:** the owner, 2026-11-10, in place of Human Acceptance 1: "Part
+  of the issue is that the step 1 and 2 espeically are long unborken
+  paragraph . any way these can be split into paragaphs with key
+  pghrase/heading introudcing them... eg. "archival links: lorum
+  ipsem"...."
+- **Assessment:**
+  - The owner's Statement style (schema, 2026-10-26) already asks for
+    paragraphs of one idea each, about 80 words at most, each with a bold
+    lead phrase of two to five words. It covers rule Statements and long
+    Definitions, not step text.
+  - `owner-acceptance` (537 body words) and `ready-to-archive` (497) are
+    each one line.
+  - Proposed: line breaks and lead phrases only, written as exact text
+    through Change Update, with no writing session.
+- **Owner decision:** "apporve." (2026-11-10), in answer to "option 1 or
+  2?". It is read as the recommended option 2:
+  - steps `owner-acceptance`, `ready-to-archive` and
+    `links-and-integration-check`;
+  - lead phrases in the three rules' Statements;
+  - the other actions unchanged, with a schema proposal recorded.
+
+  The exact text returns for the owner's yes before it is applied, so
+  the scope is confirmed then.
