@@ -1,0 +1,12 @@
+old ca511dbf: 219 clauses; new 641bf122: 286 clauses
+unchanged (multiset intersection): 212
+old clauses gone: computed 7, listed 7
+new clauses: computed 74, listed 74
+entries without class a, b or c or without a counterpart: 0
+classes: old gone a 2, b 3, c 2; new a 46, b 3, c 25
+owner-acceptance: no difference
+ready-to-archive: no difference
+record-completion: no difference
+Records: no difference
+Automated Evidence 10: pass
+exit 0

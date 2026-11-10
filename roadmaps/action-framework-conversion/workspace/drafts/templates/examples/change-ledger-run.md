@@ -1,6 +1,6 @@
 # Change ledger · change export-footnotes · `openspec/changes/export-footnotes/ledger.md`
 
-<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Edited by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T4 of drafts/execute.mapping.md): the three evidence entries carry the `task` and `outcome` properties and a Verification section each, into which the separate verify-units review entry (the old entry 7) is folded (A3 answer (6)); entry 7 is now the pre-integration check's evidence entry, written by the tasks done route's command; the delivery review's references follow. Otherwise the templates sitting's example, unchanged. -->
+<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Edited by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T4 of drafts/execute.mapping.md): the three evidence entries carry the `task` and `outcome` properties and a Verification section each, into which the separate verify-units review entry (the old entry 7) is folded (A3 answer (6)); entry 7 is now the pre-integration check's evidence entry, written by the tasks done route's command; the delivery review's references follow. Edited by the complete workflow (S2, change draft-complete-workflow, 2026-11-10; held item H-T5 of drafts/complete.mapping.md): entries 9 and 10 replaced by the drafted single examples (the acceptance entry's `of`, `approved` and `realized`; the completion entry written before the archived route's commit, with `pending` and no publication or cleanup result); no entry was renumbered. Otherwise the templates sitting's example, unchanged. -->
 <!-- Example run (templates sitting, 2026-10-26). The whole change ledger of the imagined change export-footnotes in the project notebook, every entry kind in the order the actions wrote it: origin (change.propose), review (change.write's self-check), review (review.planning, isolated, with the execution approval), three evidence entries with their Verification sections and the pre-integration check's evidence entry (change.execute), review (review.delivery, isolated), acceptance and completion (change.complete). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/change-ledger/ are these entries where the kinds coincide. The review.planning entry's lines are labelled with review.planning's step labels (owner, 2026-10-27). -->
 
 ---
@@ -355,26 +355,32 @@ action: change.complete
 route: archived
 date: 2026-12-04
 session: planner-20261204-1
-source: the delivery review's evidence (entry 8) and the owner's observation of done item 2
+source: the delivery review's evidence per done item (entry 8, its outcome-evidenced line) and the owner's observation of done item 2
 purpose: the owner's acceptance of each done item and approval of completion, in one ask
 authority: owner, 2026-12-04, "Both footnotes are on the page, numbered and linked. Accepted; complete it."
 base: 0b7a6e3
-summary: accepted; success measure 2 pending until 2026-12-31
+summary: accepted, done item 2 on the owner's observation; completion approved
+of: entry 8 (review.delivery, the outcome-evidenced line); entries 4, 5, 6 (evidence)
+approved: yes
+realized: not asked
 
 ## Accepted
-The owner accepted every done item of the intent, presented with the delivery review's evidence of 2026-12-03:
+The owner accepted every done item of the intent, presented with the delivery review's evidence of 2026-12-03 (entry 8):
 
-- Done 1 (footnote references linked, definitions once at the end): evidence from task 1's test `test_html_footnotes` at `d8e4f21`; accepted on the evidence.
+- Done 1 (footnote references linked, definitions once at the end): accepted on the evidence, task 1's test `test_html_footnotes` at `d8e4f21` (entry 4).
 - Done 2 (the 30 October reading note shows its two footnotes on the published page): marked for the owner's observation. The owner ran `publish.sh` on 2026-12-04 against the delivery at `d8e4f21` and observed both footnotes under the "Notes" heading, numbered and linked from the text. Accepted on the owner's observation.
-- Done 3 (a note without footnotes exports unchanged): evidence from task 2's test at `d8e4f21`, with its corrected fixture; accepted on the evidence.
+- Done 3 (a note without footnotes exports unchanged): accepted on the evidence, task 2's test at `d8e4f21` with its corrected fixture (entry 5).
 
-Success measure 1 (the site's HTML validation step passes on exported notes with footnotes): confirmed at completion by the owner's run of `publish.sh`, whose validation step reported no error. Success measure 2 (no footnote loss in the weekly publish for four weeks): recorded pending, to be confirmed or reopened after 2026-12-31. No sequence applies, so no realization question was asked.
+The review recorded one limitation, given here as it wrote it: the PDF format was not exported; the design says it renders the HTML and the delivery did not touch it. No waiver was recorded.
 
 ## Delivery commit
-`d8e4f21` on `change/export-footnotes`, reviewed by review.delivery at `0b7a6e3`.
+`d8e4f21` on `change/export-footnotes`, passed by review.delivery (entry 8, committed at `0b7a6e3`).
 
 ## Approval
-The owner's message of 2026-12-04 above: acceptance of the three done items and approval of completion, which covers integration into `main` and publication under the installed policy (push to the owner's remote; no pull request).
+The owner's message of 2026-12-04 above: acceptance of the three done items and approval of completion, which covers the archive, integration into `main`, and publication and cleanup under the installed policy (push to the owner's remote; no pull request). No waiver or resolution was asked.
+
+## Realized
+Not asked: the change is a single change and no sequence applies.
 
 ---
 
@@ -388,26 +394,31 @@ action: change.complete
 route: archived
 date: 2026-12-04
 session: planner-20261204-1
-source: the accepted delivery (entry 9)
-purpose: integrate, publish, archive and clean up, and record the facts recovery would need
+source: the accepted delivery (entry 9), the practice archive and the archive
+purpose: record what the archive did and what integration is given, before the route's commit
 authority: owner, 2026-12-04, "Both footnotes are on the page, numbered and linked. Accepted; complete it." (the acceptance entry of the same day)
 base: 0b7a6e3
-summary: merged e9c2a15, archived 1f6b3d7, pushed, clean
+summary: archived, specs synchronized, pre-integration check: none declared; success measure 2 pending
+pending: 2
 
 ## Binding and checkpoints
-Repository `notebook`, change `export-footnotes`, branch `change/export-footnotes` at `d8e4f21` at entry, worktree `.worktrees/export-footnotes`. Checkpoints the result relied on: the plan at `4a1c9e7` (review.planning, 2026-12-02); the delivery at `d8e4f21` (review.delivery, `0b7a6e3`, 2026-12-03); the acceptance of 2026-12-04. Success measure 2 is pending until 2026-12-31.
+Repository `notebook`, change `export-footnotes`, branch `change/export-footnotes` at `0b7a6e3` at entry, worktree `.worktrees/export-footnotes`. Checkpoints the result relied on: the plan at `4a1c9e7` (review.planning, 2026-12-02); the delivery at `d8e4f21`, passed by review.delivery (entry 8); the acceptance of 2026-12-04 (entry 9); `main` at `6c0d2b8`, read for the practice archive and again for the last pre-integration check, unchanged between them.
+
+## Practice archive and corrections
+`openspec-archive-rehearsal` against `main` at `6c0d2b8`: passed, raw whitespace check clean, no finding labelled; the specs it produced on the merged tree and on `main`'s own specs are the same. No correction was needed and no default update was taken. No invocation error.
 
 ## Archive
-`openspec archive export-footnotes` run after the merge: the change moved to `openspec/changes/archive/2026-12-04-export-footnotes/`, this ledger with it. Synchronization: the delta merged into `openspec/specs/export/spec.md`; one requirement added ("Footnotes in HTML export", two scenarios) and one scenario added under "HTML export of plain notes"; the rehearsal of 2026-12-03 and the actual archive produced the same spec text. Archive commit `1f6b3d7` on `main`.
+The archive moved the change to `openspec/changes/archive/2026-12-04-export-footnotes/`, this ledger with it. Synchronization: capability `export`, in `openspec/specs/export/spec.md`: one requirement added ("Footnotes in HTML export", two scenarios) and one scenario added under "HTML export of plain notes"; nothing modified, removed, renamed or retired. The real specs match the practice archive's saved result. Links: the change's folder held three relative links, all to targets inside the folder, which resolve unchanged from the archived location; no incoming link or executable dependency named the active path; no rewrite was needed. Strict validation passed after the archive; the final tree checked clean against `main`.
+
+## Pre-integration check
+pre-integration check: none declared
 
 ## Integration
-`change/export-footnotes` merged into `main` by fast-forward at `e9c2a15`; the merge included the three tasks' commits and nothing else (`git diff --stat 4a1c9e7..d8e4f21` showed the five files the design listed and `.gitattributes`). The worktree was clean before the merge.
+Given to the route's command: target `main` at `6c0d2b8`, publishing mode under the installed policy (push on completion, no pull request). The merge, the push and the cleanup follow this entry's commit and are not recorded here.
 
-## Publication
-`main` pushed to the owner's remote at `1f6b3d7` under the installed policy (push on completion, no pull request). The remote reported the same tip.
-
-## Cleanup
-Worktree `.worktrees/export-footnotes` removed; branch `change/export-footnotes` deleted locally after the merge was verified; no remote branch existed. `git status` on `main` clean at `1f6b3d7`.
+## Success measures
+- Measure 1 (the site's HTML validation step passes on exported notes with footnotes): confirmed, by the owner's run of `publish.sh` on 2026-12-04, whose validation step reported no error.
+- Measure 2 (no footnote loss in the weekly publish for four weeks): pending; four weekly publishes will show it, read after 2026-12-31, then confirmed or reopened.
 
 ## Recovery
-Not applicable; the stop was normal.
+Not applicable; no blocked stop preceded this entry.
