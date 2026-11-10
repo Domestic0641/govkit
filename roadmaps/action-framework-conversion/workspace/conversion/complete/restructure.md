@@ -1,6 +1,8 @@
-# Restructure R3: `archive-change` split, and two rules
+# Restructure R3: `archive-change` split, and three rules
 
 The restructure of `change.complete` on the owner's feedback of 2026-11-10 (Plan Review, "Owner feedback FB1"; mapping departure D7). It was done by a distiller work session (R3, Claude Fable 5.2 medium, 2026-11-10) of change `draft-complete-workflow`. It changes layout only: no duty, condition, limit, exception or order of the action changed its words.
+
+Change Review's FB1-CR1 found that R3 had left two clauses of the paragraph "For an archived change: …" on one step each, where that paragraph had governed the whole old step. On the owner's decision of 2026-11-10 the orchestrator applied the plan's exact correction: the paragraph is now the rule `recovery.archived-change`, whole, and each of the three steps cites it. FB1-CR2 relabelled the `integration-check` Definition. This file describes the corrected text.
 
 This file lists every clause of the old `change.complete` text that no longer appears word for word, and every new clause. Each has a counterpart and one class. A reader who wants to know whether the meaning moved needs to read only these lines.
 
@@ -9,11 +11,11 @@ This file lists every clause of the old `change.complete` text that no longer ap
 As design D4 of the change says ("Restructure on owner feedback (R3)", the conservation check):
 
 - **Old text:** `change.complete` in `drafts/complete.md` at commit `ca511dbf`, from its heading to `# Information`.
-- **New text:** the same span at R3's final commit. It now includes the `# Rules` section, so the two rules are compared too.
+- **New text:** the same span at the corrected commit. It now includes the `# Rules` section, so the three rules are compared too.
 - **Clauses:** per line, a leading list number or dash and a field label are dropped. The line is split at `; `, and at a `.` or `:` followed by a space and a capital letter, a backtick, `*` or `(`. Whitespace is collapsed and trailing `.;:,` trimmed.
 - **Comparison:** as multisets. A clause that is repeated counts once per copy.
 
-The old text has 219 clauses and the new text 272. Six old clauses no longer appear word for word, and 59 clauses are new. The other 213 are unchanged, wherever they now sit.
+The old text has 219 clauses and the new text 286. Seven old clauses no longer appear word for word, and 74 clauses are new. The other 212 are unchanged, wherever they now sit. The correction removed entries N2 to N7, N16 and N27 and added O7 and N60 to N82.
 
 ## Classes
 
@@ -23,15 +25,12 @@ The old text has 219 clauses and the new text 272. Six old clauses no longer app
 
 | | a | b | c | Total |
 |---|---|---|---|---|
-| Old clauses gone | 2 | 2 | 2 | 6 |
-| New clauses | 37 | 4 | 18 | 59 |
+| Old clauses gone | 2 | 3 | 2 | 7 |
+| New clauses | 46 | 3 | 25 | 74 |
 
-Four entries need a reviewer's eye, because they repeat a clause of the step's text and no class names that exactly:
+One entry needs a reviewer's eye: **O7 and N78 (class b).** In the paragraph "For an archived change: …", "apply only what remains of the above" meant the one old step's text. In the rule it reads "apply only what remains of the citing step's work". Each of the three steps cites the rule, so together they cover what the one clause covered. The paragraph's other three clauses appear word for word in the rule.
 
-- **N2 and N3 (class b).** The clause "apply only what remains of the above, or the exact resolution the owner granted …" of the paragraph "For an archived change: …" governs all three steps. `archive-change` keeps it word for word. The other two steps repeat it with the paragraph's opening words, as the task directs.
-- **N4 and N5 (class a).** "never edit acceptance or review records", the last clause of that paragraph, is repeated in each of the three steps. It goes with the clause above, which says how the owner's resolution is recorded.
-
-The opening paragraph of `drafts/complete.md` is outside the compared span. Its one changed sentence is class c: "No rule, fact or profile is drafted: …" now says that two rules are drafted by this restructure, and that no other rule, fact or profile is.
+The opening paragraph of `drafts/complete.md` is outside the compared span. Its one changed sentence is class c: "No rule, fact or profile is drafted: …" now says that three rules are drafted by this restructure and its correction, and that no other rule, fact or profile is. The `integration-check` item's Definition, also outside the span, now names `links-and-integration-check` (FB1-CR2).
 
 ## Where the old step's text went
 
@@ -50,10 +49,10 @@ The old `archive-change` had twelve sentences. None was split inside a clause.
 | "apply only the precomputed link rewrites …; apply the formatting corrections …; run strict validation … against the default branch." (last three clauses) | `links-and-integration-check` (O1, N19) |
 | "If the default branch moved and a conflict appears, … verified as before the archive." | `links-and-integration-check` (O2, N20) |
 | "Then run `integration-check` …", "The check covers everything …", "Every run must pass on its own; …" | `links-and-integration-check`, whole and word for word |
-| "For an archived change: never archive again or unarchive" | `archive-change` |
-| "apply only what remains of the above, … unless the owner asks" | each of the three steps (N2, N3) |
-| "never implement the correction of a failed check here, which is change.execute's, reviewed by review.delivery" | `links-and-integration-check`, where the checks run |
-| "never edit acceptance or review records" | each of the three steps (N4, N5) |
+| "For an archived change: never archive again or unarchive" | `recovery.archived-change`, Statement, cited by the three steps |
+| "apply only what remains of the above, … unless the owner asks" | `recovery.archived-change`, Statement (O7, N78) |
+| "never implement the correction of a failed check here, which is change.execute's, reviewed by review.delivery" | `recovery.archived-change`, Statement |
+| "never edit acceptance or review records" | `recovery.archived-change`, Statement |
 
 When each rule applies, and how often, stays in the steps:
 
@@ -73,18 +72,13 @@ When each rule applies, and how often, stays in the steps:
 | O4 | helpers `openspec-archive`, `openspec-archive-rehearsal`, `integration-check` | a | new: the `Ref` helper lists of the three steps, each with the helpers its text calls |
 | O5 | Like every action, change.complete runs its whole procedure on re-entry: there is no resume point, each step confirms what stands and remakes what an open item touches, and for a change already archived on its own branch the archived state is a scope condition on `ready-to-archive` and `archive-change` | c | new: the same Notes sentence, naming the three steps for the archived-change scope |
 | O6 | The card's two steps are four (departure D1): the observe step `ready-to-archive` and the act step `archive-change` carry the kit's guards, practice archive, archive and proof, which need the agent's judgment and change the working tree before the route's commit (schema §1, §3) | c | new: the same Notes sentence, "six (departures D1 and D7)", naming the three act steps |
+| O7 | apply only what remains of the above, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks | b | new: N78, the same clause in `recovery.archived-change`'s Statement with "the above" rewritten as "the citing step's work". The clause closed the one step `archive-change`, so "the above" was that step's text; the rule is cited by each of the three steps that replace it, so it now names the citing step's |
 
 ## New clauses
 
 | # | New clause | Class | Counterpart |
 |---|---|---|---|
 | N1 | act `resolve-before-archive` · Before the archive, resolve a problem only as `recovery.mechanical-resolution` allows | a | none: the new step's header line; its sentence cites the rule (the citation stands where the rule's text was) |
-| N2 | For an archived change: apply only what remains of the above, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks | b | old: "apply only what remains of the above, or the exact resolution … unless the owner asks", which `archive-change` still carries word for word. Here the clause is repeated in `resolve-before-archive` with the paragraph's opening words, as the task directs; "the above" is this step's own text |
-| N3 | For an archived change: apply only what remains of the above, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks | b | old: "apply only what remains of the above, or the exact resolution … unless the owner asks", which `archive-change` still carries word for word. Here the clause is repeated in `links-and-integration-check` with the paragraph's opening words, as the task directs; "the above" is this step's own text |
-| N4 | never edit acceptance or review records | a | old: the same clause of the "For an archived change: …" paragraph, which `links-and-integration-check` carries; repeated word for word in `resolve-before-archive`, which it also governs |
-| N5 | never edit acceptance or review records | a | old: the same clause of the "For an archived change: …" paragraph, which `links-and-integration-check` carries; repeated word for word in `archive-change`, which it also governs |
-| N6 | rules `recovery.mechanical-resolution`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `resolve-before-archive`'s, with the rule it cites |
-| N7 | rules `recovery.mechanical-resolution`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `links-and-integration-check`'s, with the rule it cites |
 | N8 | helpers `openspec-archive-rehearsal`, `integration-check` | a | old: the `Ref` helper list; `resolve-before-archive`'s |
 | N9 | helpers `openspec-archive-rehearsal`, `integration-check` | a | old: the `Ref` helper list; `links-and-integration-check`'s |
 | N10 | the formatting corrections proved mechanical | a | old: the same `Mutates` entry; it applies to `resolve-before-archive` and `links-and-integration-check` and is repeated in each |
@@ -93,7 +87,6 @@ When each rule applies, and how often, stays in the steps:
 | N13 | a resolution that would change accepted requirements, behaviour, design, policies or workflow rules, which is never applied here | a | old: the same `Blocked if` entry; it applies to the three steps and is repeated in each |
 | N14 | a resolution that would change accepted requirements, behaviour, design, policies or workflow rules, which is never applied here | a | old: the same `Blocked if` entry; it applies to the three steps and is repeated in each |
 | N15 | On a divergence, restore as `recovery.spec-restoration` requires | a | none: the citation of `recovery.spec-restoration`, where its text was in `archive-change` |
-| N16 | rules `recovery.spec-restoration`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `archive-change`'s, with the rule it cites |
 | N17 | helpers `openspec-archive`, `openspec-archive-rehearsal` | a | old: the `Ref` helper list; `archive-change`'s |
 | N18 | act `links-and-integration-check` · Apply the link rewrites, check the archived result and run the pre-integration check on the tree integration will produce | a | none: the new step's header line |
 | N19 | Only after `archive-change`'s passing comparison: apply only the precomputed link rewrites and verify the inventory from the archived locations, with incoming links and executable dependencies on durable sources | b | old: "apply only the precomputed link rewrites …" (first table) |
@@ -104,7 +97,6 @@ When each rule applies, and how often, stays in the steps:
 | N24 | `links-and-integration-check` | a | none: a "Decided by" line of the `blocked` route |
 | N25 | Like every action, change.complete runs its whole procedure on re-entry: there is no resume point, each step confirms what stands and remakes what an open item touches, and for a change already archived on its own branch the archived state is a scope condition on `ready-to-archive`, `resolve-before-archive`, `archive-change` and `links-and-integration-check` | c | old: the same Notes sentence (first table) |
 | N26 | The card's two steps are six (departures D1 and D7): the observe step `ready-to-archive` and the act steps `resolve-before-archive`, `archive-change` and `links-and-integration-check` carry the kit's guards, practice archive, archive and proof, which need the agent's judgment and change the working tree before the route's commit (schema §1, §3) | c | old: the same Notes sentence (first table) |
-| N27 | The three act steps and the two `pasted` rules they cite, `recovery.mechanical-resolution` and `recovery.spec-restoration`, are the restructure R3 of 2026-11-10 on the owner's feedback: layout only, every clause kept word for word (D7 | c | none: Notes, the restructure's record |
 | N28 | `conversion/complete/restructure.md`) | c | none: Notes, the end of the restructure's record |
 | N29 | `conversion/complete/restructure.md`) | c | none: Kit source of `recovery.mechanical-resolution` |
 | N30 | `conversion/complete/restructure.md`) | c | none: Kit source of `recovery.spec-restoration` |
@@ -137,6 +129,29 @@ When each rule applies, and how often, stays in the steps:
 | N57 | `conversion/complete/distillation.md` G4 (R68b, R95, R114, R115, R116) | c | none: the rule's Kit source |
 | N58 | `conversion/complete/catalogue-additions.md` `rule:recovery.spec-restoration` (new, restructure R3 of change `draft-complete-workflow`, 2026-11-10, on the owner's feedback of that day) | c | none: the rule's Kit source |
 | N59 | Cited by `change.complete` (`archive-change`) | c | none: the rule's Kit source |
+| N60 | For an archived change, as `recovery.archived-change` requires | a | none: the citation of `recovery.archived-change` in `resolve-before-archive`, where the paragraph "For an archived change: …" was (correction FB1-CR1) |
+| N61 | For an archived change, as `recovery.archived-change` requires | a | none: the citation of `recovery.archived-change` in `archive-change`, where the paragraph closed the old step |
+| N62 | For an archived change, as `recovery.archived-change` requires | a | none: the citation of `recovery.archived-change` in `links-and-integration-check` |
+| N63 | rules `recovery.mechanical-resolution`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `resolve-before-archive`'s, with the two rules it cites |
+| N64 | rules `recovery.mechanical-resolution`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `links-and-integration-check`'s, with the two rules it cites |
+| N65 | rules `recovery.spec-restoration`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority` | a | old: the `Ref` rule list; `archive-change`'s, with the two rules it cites |
+| N66 | The three act steps and the three `pasted` rules they cite, `recovery.mechanical-resolution`, `recovery.spec-restoration` and `recovery.archived-change`, are the restructure R3 of 2026-11-10 on the owner's feedback, with its correction of the same day: layout only, every clause kept word for word (D7 | c | none: Notes, the restructure's record, naming the three rules |
+| N67 | `conversion/complete/restructure.md`) | c | none: Kit source of `recovery.archived-change` |
+| N68 | **Status:** | a | a field line of `recovery.archived-change` |
+| N69 | draft | a | a field line of `recovery.archived-change` |
+| N70 | **Applies:** | a | a field line of `recovery.archived-change` |
+| N71 | pasted | a | a field line of `recovery.archived-change` |
+| N72 | **Intent:** | a | a field line of `recovery.archived-change` |
+| N73 | **Statement:** | a | a field line of `recovery.archived-change` |
+| N74 | **Kit source:** | a | a field line of `recovery.archived-change` |
+| N75 | ## recovery.archived-change · Archived change | a | none: the rule's heading |
+| N76 | Encourage: for an archived change, a step applies only what remains of its work, or the owner's exact resolution recorded with the owner's words | c | none: the rule's Intent; it says only what the Statement says |
+| N77 | Prevent: archiving again or unarchiving, implementing the correction of a failed check, or editing acceptance or review records | c | none: the rule's Intent; it says only what the Statement says |
+| N78 | apply only what remains of the citing step's work, or the exact resolution the owner granted at the acceptance stop, and only it, recorded with the owner's words, which is not a review pass, leaves the delivery commit unchanged and does not reopen acceptance unless the owner asks | b | old: O7, the same clause with "the above" |
+| N79 | `conversion/complete/distillation.md` G4 (R105c, R113, R118, R217b) | c | none: the rule's Kit source |
+| N80 | `conversion/complete/catalogue-additions.md` `rule:recovery.archived-change` (new, correction FB1-CR1 of change `draft-complete-workflow`, 2026-11-10, on the owner's decision of that day) | c | none: the rule's Kit source |
+| N81 | The Statement is the paragraph that closed `change.complete` › `archive-change` before the restructure, moved whole and word for word, with "the above" rewritten as "the citing step's work" (departure D7 of `drafts/complete.mapping.md` | c | none: the rule's Kit source |
+| N82 | Cited by `change.complete` (`resolve-before-archive`, `archive-change` and `links-and-integration-check`) | c | none: the rule's Kit source |
 
 ## Procedure words per step
 
@@ -146,16 +161,16 @@ Counted as the orchestrator's feedback counted them: the words of every line of 
 |---|---|---|---|---|---|---|
 | `owner-acceptance` | 627 | 627 | 537 | 537 | — | — |
 | `ready-to-archive` | 712 | 712 | 497 | 497 | 167 | 167 |
-| `resolve-before-archive` | — | 133 | — | 56 | — | 34 |
-| `archive-change` | 825 | 307 | 608 | 189 | 153 | 75 |
-| `links-and-integration-check` | — | 413 | — | 258 | — | 99 |
+| `resolve-before-archive` | — | 85 | — | 7 | — | 34 |
+| `archive-change` | 825 | 254 | 608 | 135 | 153 | 75 |
+| `links-and-integration-check` | — | 350 | — | 194 | — | 99 |
 | `record-completion` | 326 | 326 | 271 | 271 | — | — |
-| **Average per step** | **622** (4 steps) | **420** (6 steps) | | | | |
+| **Average per step** | **622** (4 steps) | **392** (6 steps) | | | | |
 
-The three steps that replace `archive-change` hold 853 words where it held 825. Of the old step's words, 228 moved into the rules. The 256 added are the two new header lines, the two citations, the two further sets of `Ref`, `Mutates` and `Blocked if` lines with their repeated entries, and the repeated clauses of the paragraph "For an archived change: …".
+The three steps that replace `archive-change` hold 689 words where it held 825. Of the old step's words, 304 moved into the rules. The 168 added are the two new header lines, the citations of the rules (one of `recovery.archived-change` in each step), and the two further sets of `Ref`, `Mutates` and `Blocked if` lines with their repeated entries.
 
-The two rules' Statements hold 144 words (`recovery.mechanical-resolution`) and 84 words (`recovery.spec-restoration`). Both are `Applies: pasted`, so a card shows a rule in full under each step that cites it. An agent reading `resolve-before-archive` or `links-and-integration-check` therefore still reads the first rule, and one reading `archive-change` the second.
+The three rules' Statements hold 144 words (`recovery.mechanical-resolution`), 84 words (`recovery.spec-restoration`) and 78 words (`recovery.archived-change`). All are `Applies: pasted`, so a card shows a rule in full under each step that cites it. An agent reading `resolve-before-archive` or `links-and-integration-check` therefore still reads the first rule, one reading `archive-change` the second, and one reading any of the three the third.
 
 ## Not placed
 
-Nothing was left in the old step for want of a place. One label outside the compared span is now out of date, and R3 may not change it: the `integration-check` item's Definition in `drafts/complete.md` says the last check is called "from `archive-change`". It is now called from `links-and-integration-check`. The mapping records this under departure D7 for A4b.
+Nothing was left in the old step for want of a place. R3 left one label outside the compared span out of date, because it could not change it: the `integration-check` item's Definition said the last check is called "from `archive-change`". The correction FB1-CR2 relabelled it `links-and-integration-check`.

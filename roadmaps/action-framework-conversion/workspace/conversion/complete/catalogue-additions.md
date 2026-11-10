@@ -27,3 +27,9 @@ New (distiller, restructure R3, 2026-11-10). A rule `change.complete` cites from
 New (distiller, restructure R3, 2026-11-10). A rule `change.complete` cites from `archive-change`: the text on a divergence between the real specs after the archive and the practice archive's saved result. It was step text of `archive-change` and is moved word for word; nothing is added. `Applies: pasted`. One action applies it (mapping departure D7). `drafts/complete.md` drafts the item.
 
 **Rows.** Distillation G4: R68b (the record, the restoration in the run, never a formatting failure); R95, R114, R115, R116 (the regeneration, the replacement, restoration and removal limits, and the two comparisons that must pass).
+
+## rule:recovery.archived-change
+
+New (orchestrator, correction FB1-CR1 of the restructure R3, 2026-11-10, on the owner's decision of that day). A rule `change.complete` cites from `resolve-before-archive`, `archive-change` and `links-and-integration-check`: the paragraph "For an archived change: …" that closed `archive-change` before the restructure, moved whole and word for word, with "the above" rewritten as "the citing step's work". Nothing is added. `Applies: pasted`. One action applies it (mapping departure D7). `drafts/complete.md` drafts the item.
+
+**Rows.** Distillation G4: R105c, R113 (only what remains, or the owner's exact resolution, recorded with the owner's words); R118, R217b (never archive again or unarchive, never implement the correction, never edit acceptance or review records).
