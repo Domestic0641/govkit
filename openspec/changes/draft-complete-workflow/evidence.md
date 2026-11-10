@@ -1347,3 +1347,33 @@ Outputs: `evidence/fb3/` (the scripts' outputs, `layout-check.txt`,
 commit message. History is not rewritten; the `execute:` commit that adds
 this note is the delivery checkpoint handed to Change Review. Nothing but
 `evidence.md` differs from the checked tree.
+
+## Human Acceptance
+
+### Human Acceptance 1: the owner reads the drafts — passed
+
+- **Owner's words (2026-11-10):** "Approve and complete". These answer
+  the request for Human Acceptance 1 and approval of Change Complete,
+  after the stable Change Review of FB3 (`findings.md`, `112817d5`).
+- **Observation:** the owner read the drafts as they were corrected
+  through FB1, FB2 and FB3:
+  - `W/drafts/complete.md` with its three rules;
+  - `W/drafts/complete.mapping.md`;
+  - the drafted templates;
+  - `W/conversion/complete/for-owner.md`.
+
+  The owner gave feedback on step density (FB1), paragraphs (FB2) and
+  their layout (FB3), each corrected and reviewed. The owner then
+  accepted the drafts.
+- **Condition carried:** the FB2 approval required that the layout not
+  change the meaning of the kit source. Change Review verified this
+  against the ledger rows (`findings.md`, "Change Review of the FB2
+  paragraph layout"), and FB3 left the wording unchanged (Automated
+  Evidence 12).
+- **Limitation:** the acceptance is general. It does not name the three
+  points separately: acceptance as the one stop, with the question read
+  through `sequence-status`; pending success measures; and the answers
+  left for later (H-K1).
+- **Completion:** the same words approve Change Complete. Automated
+  Evidence 9 (the cost record) and AF-7 (the pre-integration check on
+  the integrated tree, for-owner T3) remain Change Complete's.
