@@ -1,0 +1,109 @@
+530 rows
+drafts: none; the strict, tracing and cross-ledger checks are skipped
+  action:change.complete: 93
+  action:change.write: 1
+  action:review.delivery: 2
+  action:review.dispose: 20
+  command: 141
+  information: 9
+  left-to: 23
+  out-of-scope: 106
+  preamble: 42
+  review: 85
+  routing-layer: 6
+  rule: 41
+  superseded: 33
+  tool: 13
+92 problems:
+ - R8c: review: rows must be resolved before --strict
+ - R9b: review: rows must be resolved before --strict
+ - R14: review: rows must be resolved before --strict
+ - R29b: review: rows must be resolved before --strict
+ - R30b: review: rows must be resolved before --strict
+ - R30d: review: rows must be resolved before --strict
+ - R32a: review: rows must be resolved before --strict
+ - R37c: review: rows must be resolved before --strict
+ - R38: review: rows must be resolved before --strict
+ - R39: review: rows must be resolved before --strict
+ - R53: review: rows must be resolved before --strict
+ - R54: review: rows must be resolved before --strict
+ - R66h: review: rows must be resolved before --strict
+ - R66o: review: rows must be resolved before --strict
+ - R68b: review: rows must be resolved before --strict
+ - R68e: review: rows must be resolved before --strict
+ - R68f: review: rows must be resolved before --strict
+ - R69b: review: rows must be resolved before --strict
+ - R74a: review: rows must be resolved before --strict
+ - R74d: review: rows must be resolved before --strict
+ - R74e: review: rows must be resolved before --strict
+ - R74i: review: rows must be resolved before --strict
+ - R74l: review: rows must be resolved before --strict
+ - R75: review: rows must be resolved before --strict
+ - R76: review: rows must be resolved before --strict
+ - R77: review: rows must be resolved before --strict
+ - R95: review: rows must be resolved before --strict
+ - R101: review: rows must be resolved before --strict
+ - R102: review: rows must be resolved before --strict
+ - R103: review: rows must be resolved before --strict
+ - R104: review: rows must be resolved before --strict
+ - R105a: review: rows must be resolved before --strict
+ - R105c: review: rows must be resolved before --strict
+ - R107: review: rows must be resolved before --strict
+ - R108: review: rows must be resolved before --strict
+ - R109: review: rows must be resolved before --strict
+ - R110: review: rows must be resolved before --strict
+ - R111: review: rows must be resolved before --strict
+ - R112: review: rows must be resolved before --strict
+ - R113: review: rows must be resolved before --strict
+ - R113: step placeholder * must be a label before --strict
+ - R114: review: rows must be resolved before --strict
+ - R114: step placeholder * must be a label before --strict
+ - R115: review: rows must be resolved before --strict
+ - R115: step placeholder * must be a label before --strict
+ - R116: review: rows must be resolved before --strict
+ - R116: step placeholder * must be a label before --strict
+ - R117: review: rows must be resolved before --strict
+ - R117: step placeholder * must be a label before --strict
+ - R118: review: rows must be resolved before --strict
+ - R118: step placeholder * must be a label before --strict
+ - R126: review: rows must be resolved before --strict
+ - R130a: review: rows must be resolved before --strict
+ - R139b: review: rows must be resolved before --strict
+ - R145b: review: rows must be resolved before --strict
+ - R145d: review: rows must be resolved before --strict
+ - R148b: review: rows must be resolved before --strict
+ - R148c: review: rows must be resolved before --strict
+ - R149: review: rows must be resolved before --strict
+ - R152: review: rows must be resolved before --strict
+ - R155a: review: rows must be resolved before --strict
+ - R155b: review: rows must be resolved before --strict
+ - R157c: review: rows must be resolved before --strict
+ - R158b: review: rows must be resolved before --strict
+ - R160b: review: rows must be resolved before --strict
+ - R161b: review: rows must be resolved before --strict
+ - R170b: review: rows must be resolved before --strict
+ - R171b: review: rows must be resolved before --strict
+ - R172: review: rows must be resolved before --strict
+ - R173: review: rows must be resolved before --strict
+ - R174: review: rows must be resolved before --strict
+ - R175: review: rows must be resolved before --strict
+ - R176: review: rows must be resolved before --strict
+ - R177: review: rows must be resolved before --strict
+ - R180: review: rows must be resolved before --strict
+ - R183: review: rows must be resolved before --strict
+ - R184: review: rows must be resolved before --strict
+ - R185: review: rows must be resolved before --strict
+ - R195a: review: rows must be resolved before --strict
+ - R201b: review: rows must be resolved before --strict
+ - R203c: review: rows must be resolved before --strict
+ - R203d: review: rows must be resolved before --strict
+ - R205: review: rows must be resolved before --strict
+ - R212b: review: rows must be resolved before --strict
+ - R215d: review: rows must be resolved before --strict
+ - R217a: review: rows must be resolved before --strict
+ - R217b: review: rows must be resolved before --strict
+ - R217b: step placeholder * must be a label before --strict
+ - R257: review: rows must be resolved before --strict
+ - R258: review: rows must be resolved before --strict
+ - R259: review: rows must be resolved before --strict
+ - R323: review: rows must be resolved before --strict

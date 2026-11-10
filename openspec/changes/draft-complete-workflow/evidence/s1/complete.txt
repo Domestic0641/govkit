@@ -1,0 +1,17 @@
+530 rows
+drafts: none; the strict, tracing and cross-ledger checks are skipped
+  action:change.complete: 93
+  action:change.write: 1
+  action:review.delivery: 2
+  action:review.dispose: 20
+  command: 141
+  information: 9
+  left-to: 23
+  out-of-scope: 106
+  preamble: 42
+  review: 85
+  routing-layer: 6
+  rule: 41
+  superseded: 33
+  tool: 13
+0 problems
