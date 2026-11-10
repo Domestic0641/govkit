@@ -8,6 +8,8 @@ Declared in the frame, change, review and execute additions (`conversion/frame/c
 
 **Rows.** R60d (the practice archive's gate) and R74j (the rerun on the integrated tree).
 
+**Pass 3 (distiller).** At `change.complete` the draft calls the helper from steps, not from the route's command: through the practice archive's gate in `ready-to-archive`, and on the exact integrated tree in `archive-change`, since the kit runs the rerun "before choosing the route" (R74j). `drafts/complete.md` drafts the item whole with that wording (distillation G29, departure D1). Rows also R210a, R211a, R214, R216.
+
 ## command:openspec-archive
 
 New (distiller, pass 2b). A helper the agent calls from `change.complete`'s `archive-change` step: the pinned OpenSpec archive transaction for one named change, run through the kit's exact-version runtime entry, non-interactive and with structured output. It merges the change's deltas into the accepted specs, retires a capability only under valid retirement metadata, validates the rebuilt specs, moves the change folder to its dated archive location and rolls back on failure; a valid skipped-specs change archives without delta files. The transaction's own behaviour is OpenSpec's; the kit pins the version and the entry. No catalogue names it: the frame's `openspec-archive-rehearsal` is the practice run in a temporary copy, and the adopted `integrate` command starts after the archive. The kit runs it with `node .openspec-kit/bin/openspec-native.mjs archive <change> --json --yes`.

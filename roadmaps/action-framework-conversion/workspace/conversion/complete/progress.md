@@ -8,7 +8,7 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 1 inventory | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-10) | skeleton: 323 rows (137 headings/items, 186 prefilled paragraphs); 207 split rows, 0 appended; per-file log below |
 | 2a classify (plain) | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-10) | 530 rows, 0 problems, 0 warnings; 85 `review:` (7 `action:change.complete/step:*`); one commit per file (`1bbc153c`, `e11fa1a7`, `e2f9569f`, `acd4f319`, `d175b3bc`, `6fb5374d`) |
 | 2b classify (rest) | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | 530 rows, 0 problems, 0 warnings; 0 `review:` rows and 0 `step:*` (85 settled, the 7 `step:*` labelled); 122 rows changed (`2b` in the Note): the 85 `review:` rows and 37 unmarked rows re-pointed for the two drafted steps; 1 id declared (`command:openspec-archive`); 0 conflicts; sample and judgment calls below |
-| 3 distill | distiller | not started | |
+| 3 distill | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `distillation.md`: 41 groups (G1 to G41) in Parts A to D, Part E for the held rows and pending questions; 534 rows, 0 problems, 0 warnings; 356 rows grouped, each in exactly one group, plus 6 `routing-layer:` rows (G12); 17 rows held for other workflows' actions (Part B); 4 decision rows appended (R324 to R327) and 5 re-pointed (`3:` Notes); 9 held items named (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2); 7 departures (D1 to D7); Part E cites or absorbs the 53 held rows and names the 19 pending-question rows |
 | 4a catalogue drafts | converter | not started | |
 | 4b action drafts | distiller | not started | |
 | 5a audit | converter (fresh) | not started | |
@@ -46,7 +46,7 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 
 **Id declared.** `command:openspec-archive`, the real archive transaction (R146). No id for the archive links: the kit has no such helper.
 
-**Sample.** Seed 20261111. Eligible rows: the converter's 348 unmarked rows (530, less the 85 `review:` rows, the 60 split parents and the 37 heading rows). Drawn with Python's `random.Random(20261111).sample(rows in ledger order, 17)`, read against the kit at `d359e0e3`: R15b, R30c, R43, R59, R61a, R66f, R81, R90a, R99, R131a, R146, R195b, R201c, R208, R209b, R265, R308. Corrections: 0. Every statement matches its source and every destination fits the vocabulary and the card as it stood. Two of the 17 (R131a, R146) are among the rows re-pointed for the drafted steps.
+**Sample.** Seed 20261111. Eligible rows: the converter's 348 unmarked rows (530, less the 85 `review:` rows, the 66 split parents and the 31 heading rows). Drawn with Python's `random.Random(20261111).sample(rows in ledger order, 17)`, read against the kit at `d359e0e3`: R15b, R30c, R43, R59, R61a, R66f, R81, R90a, R99, R131a, R146, R195b, R201c, R208, R209b, R265, R308. Corrections: 0. Every statement matches its source and every destination fits the vocabulary and the card as it stood. Two of the 17 (R131a, R146) are among the rows re-pointed for the drafted steps.
 
 **The converter's judgment calls, each checked.**
 1. Recorded review blockers at completion: confirmed as placed, and put to the owner (for-owner Q2).
