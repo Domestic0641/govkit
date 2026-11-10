@@ -22,6 +22,7 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 | # | File | Rows | Split rows | Appended | `review:` | Checker problems on these rows |
 |---|---|---|---|---|---|---|
 | 1 | `.agents/skills/osgk-change-complete/SKILL.md` | 270 | 129 | 0 | 48 | 0 (ledger: 182 problems, 0 warnings); `command:integration-check` redeclared in the new `catalogue-additions.md`; no kit drift in this file since `64424a6f`, so no re-read |
+| 2 | `openspec/specs/change-completion/spec.md` | 145 | 69 | 0 | 33 | 0 (ledger: 106 problems, 0 warnings); the skeleton holds each requirement's statement only; no kit drift since `64424a6f`, so no re-read |
 
 ## Handoff notes
 
