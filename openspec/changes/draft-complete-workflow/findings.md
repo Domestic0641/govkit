@@ -401,3 +401,69 @@ Result: **stable; ready for Human Acceptance 1.**
 
   The exact text returns for the owner's yes before it is applied, so
   the scope is confirmed then.
+
+## Change Review of the FB2 paragraph layout
+
+### Preflight
+
+- **Entry:** automatic. The FB2 delivery returned to this planner
+  session: checkpoint `79e10e4a`, layout commit `b2119ff8`, executed
+  under the owner's "Approve" with the condition that the layout does not
+  change the meaning of the kit source.
+- **Placement:** branch `change/draft-complete-workflow`, merge base
+  `d359e0e3`, tip `79e10e4a`, clean. The baseline is the stable plan,
+  `04295167`; the approval is recorded at `07c6992a`.
+- **Status:** 29 of 29 tasks. `openspec validate --strict` passes.
+- **Coverage and rigor:** `bounded`; Focused; Stage 1
+  context-integrated. The scope is the applied layout, its proofs, and
+  the owner's condition.
+
+### Stage 1 (context-integrated)
+
+- **Verbatim:**
+  - `b2119ff8` changes exactly the five files in
+    `corrections/fb2/expected-blobs.txt`, and each blob matches.
+  - The packet is unchanged from `04295167`.
+  - `W/` does not change after `b2119ff8`. `79e10e4a` changes only the
+    change folder.
+- **Proofs rerun here:**
+  - Automated Evidence 11 (`641bf122` → `HEAD`): pass. 19 step leads and
+    5 rule leads; otherwise the text is identical. Fields, records,
+    routes, step parts and non-Statement catalogue fields are identical.
+  - Automated Evidence 8: pass.
+  - No `ledger.md` changed since `641bf122`. Strict checks: complete 0,
+    planning 7, frame 16, change, review and execute 0.
+  - K and `.osgk/` are unchanged, and the whitespace check is clean.
+  - The pre-integration check is taken from `evidence.md` section 11: it
+    passed on tree `4f84d680`, which differs from the checkpoint only in
+    `evidence.md`.
+- **The owner's condition: meaning against the kit source.** Each
+  applied lead and split point was read again in `W/drafts/complete.md`
+  and checked against the rows recorded in `plan-review.md`, "FB2
+  meaning check against the kit source".
+  - "After the comparison" holds the whole sentence. The link rewrites
+    (R68e), the formatting corrections (R66o) and the validation and
+    diff inspection (R131a) all stay under "Only after `archive-change`'s
+    passing comparison".
+  - The two rule lists stay under their opening sentence's colon.
+  - Every split in `owner-acceptance` falls at a sentence end.
+  - The splits in `ready-to-archive` fall at semicolons inside a topic.
+    Each new lead keeps that topic: "Spec …" covers R31c, R51c, R167 and
+    R168; "Link resolution and rewrites" covers R172 to R174.
+  - "The sequence" keeps "the owner's answer" read as the realized
+    answer (planning G38, absorbed into G2). That ambiguity was already
+    in the accepted text, where the word means acceptance one item
+    earlier; the lead narrows rather than widens it.
+  - Each step's header line still governs all of its items.
+  - No lead states a duty, condition or exception.
+- No finding.
+
+### Stage 2 (presiding planner)
+
+- **Result:** stable. The owner's condition is met: the applied layout
+  does not change the meaning of the kit source text it carries.
+- **Acceptance readiness:**
+  - Automated Evidence 1 to 5, 7, 8, 10 (at `641bf122`) and 11: passed.
+  - Automated Evidence 6: passed with its recorded limitation.
+  - Automated Evidence 9 and AF-7 (T3): Change Complete's.
+  - Human Acceptance 1: open.
