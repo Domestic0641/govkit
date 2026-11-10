@@ -1061,3 +1061,18 @@ kit's behaviour, and no helper work.
 - **Practice archive:** run at the commit below.
 - **Stage 2:** stable. Next is the owner's yes to run tasks 12.1 and 12.2
   with the scripts at this commit.
+
+### Execution approval (FB3 paragraph lines)
+
+- **Owner, 2026-11-10:** "Approve". This answers the request to approve
+  running tasks 12.1 and 12.2 with the `corrections/fb3/` scripts at
+  `1c1b1e2b`.
+- **Covers:**
+  - the two scripts, `layout-check.mjs` and `expected-blobs.txt`, applied
+    verbatim as they stand at `1c1b1e2b`;
+  - one new Change Execute session (worker role) to apply them;
+  - tasks 12.1 and 12.2.
+
+  No writing session is used. The owner's condition of the FB2 approval,
+  that the meaning of the kit source is unchanged, still applies. The
+  separate ask before launch stays waived (design D2).
