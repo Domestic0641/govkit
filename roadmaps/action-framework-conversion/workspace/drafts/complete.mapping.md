@@ -129,7 +129,7 @@ A seventh departure, a `Blocked if` on `owner-acceptance` for the `sequence-stat
 | Element | Owner text, kept word for word | Draft agent wording |
 |---|---|---|
 | Purpose | the whole field (the card) | none |
-| `owner-acceptance` | the sentence; the first line ("Present the delivery review's evidence per done item; the owner observes the items marked for them; the done items are the intent's."); Options; Stop; Ask; Produces (the card). "Condition: a very easy projection of the latest statuses. One command (a kit helper, M5) shows each sequence's items with their current derived status and the change behind each. It reads the active and archived changes and needs no agent judgment." and "Without the helper the derivation is not accepted." (owner, STATUS decision log 2026-10-25) | every other sentence of the text, including "Derived statuses are read only through `sequence-status`." and the sentence after the owner's four; the Ref additions |
+| `owner-acceptance` | the sentence; the first line ("Present the delivery review's evidence per done item; the owner observes the items marked for them; the done items are the intent's."); Options; Stop; Ask; Produces (the card). "Condition: a very easy projection of the latest statuses. One command (a kit helper) shows each sequence's items with their current derived status and the change behind each. It reads the active and archived changes and needs no agent judgment." and "Without the helper the derivation is not accepted." (owner, STATUS decision log 2026-10-25; the label "M5" dropped from the parenthesis on the owner's approval of 2026-11-10, for-owner Q4) | every other sentence of the text, including "Derived statuses are read only through `sequence-status`." and the sentence after the owner's four; the Ref additions |
 | `ready-to-archive` | none | the whole step |
 | `archive-change` | none | the whole step |
 | `record-completion` | the sentence ("Record completion: … what makes the item delivered."), Mutates, Produces (the card) | the text after the sentence; the Ref |
@@ -142,7 +142,7 @@ A seventh departure, a `Blocked if` on `owner-acceptance` for the `sequence-stat
 | `change-ledger` | none new | the two replaced sentences and the two Properties lines |
 | templates and examples | none | every changed line |
 
-The owner's 2026-10-25 text is copied from the decision log between "**Condition:" and "needs no agent judgment." and the one sentence "Without the helper the derivation is not accepted."; the two sentences between them in the log ("The same helper serves the dependency check … and `review.delivery.dispose`'s `sequence-realized` …") name another action's use and a retired label and are not carried. The copied text keeps the log's "(a kit helper, M5)" (open question O3).
+The owner's 2026-10-25 text is copied from the decision log between "**Condition:" and "needs no agent judgment." and the one sentence "Without the helper the derivation is not accepted."; the two sentences between them in the log ("The same helper serves the dependency check … and `review.delivery.dispose`'s `sequence-realized` …") name another action's use and a retired label and are not carried. The log's parenthesis reads "(a kit helper, M5)"; the copied text reads "(a kit helper)": the owner approved dropping the label "M5" on 2026-11-10 (for-owner Q4, option a), and no other word of the four sentences differs from the log.
 
 ## Open questions
 
@@ -150,7 +150,7 @@ Each is on `conversion/complete/for-owner.md` with a recommendation; the drafts 
 
 - **O1 (for-owner A1).** The archived-change recovery remains.
 - **O2 (for-owner Q1).** The completion entry holds no integration, publication or cleanup result (D3).
-- **O3 (for-owner Q4).** The owner's copied sentence carries "(a kit helper, M5)" in an agent-read field.
+- **O3 (for-owner Q4).** Decided, owner 2026-11-10: "M5" is dropped now, so the owner's copied sentence reads "One command (a kit helper) shows…".
 - **O4 (for-owner Q2).** Recorded review blockers are decided at review.dispose's stop (D4).
 - **O5 (for-owner Q3).** Owner needs raised by this action's blockers return to the acceptance stop (D5).
 - **O6 (for-owner Q5).** A mechanical default update is a merge made before the route's commit.
