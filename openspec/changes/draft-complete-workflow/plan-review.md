@@ -552,3 +552,46 @@ CR1 to CR3 options). Option 1 is confirmed as stated above: the
 orchestrator applies the exact edits in the correction packet verbatim.
 The yes also confirms executing the correction. Coverage stays `bounded`,
 as recorded.
+
+### Change Update (this session)
+
+- **Applied:** option 1.
+  - `design.md` D2, "Whitespace normalization": the orchestrator's only
+    edits to sitting-written files are now this one and the Change Review
+    round 1 corrections, applied verbatim.
+  - `design.md` D5's roles paragraph: the orchestrator writes no draft
+    wording of its own, except by applying these corrections verbatim.
+  - `tasks.md`: new section 8 with tasks 8.1 (apply verbatim, one commit;
+    stop if a quoted text is not found exactly once) and 8.2 (rerun and
+    record the proofs, and record CR3's verification miss).
+- **Not changed:** the proposal, the Effect envelope, the five task
+  files, D1, D3, D4, D6 to D9, Automated Evidence 1 to 9, Human
+  Acceptance 1, `skip_specs: true`.
+- **Validation:** strict validation passes; the CLI tracks 22 tasks, 20
+  done; the staged whitespace check is clean.
+- **Checkpoint:** `01f8d4b1`. The predecessors `10daf965`, `d03bfeb3` and
+  `ba6ccf4e` are preserved.
+
+### Re-review (bounded, context-integrated)
+
+- **Preflight:** branch `change/draft-complete-workflow`, merge base
+  `d359e0e3`, tip `01f8d4b1`, clean; `isPlanningComplete: true`.
+  Coverage is `bounded`, as Stage 2 expected. Round 2 of the current
+  count.
+- **Practice archive** (source `01f8d4b1`, target `main` `f76b14b2`):
+  `passed`; no paths; no whitespace findings.
+- **Stage 1:**
+  - Every quoted text that 8.1 replaces or anchors on occurs exactly once
+    in its file at `01f8d4b1`: the H-K1 clause in the mapping and in G24,
+    A1's "*Audit note:*" line, the "Remediation needed first" paragraph,
+    the STATUS sentence, and the R1 and "owner review" rows.
+  - The edits touch no ledger rows, so 7.3's held-row diff and the D6
+    counts should be unaffected. 8.2 reruns them anyway.
+  - The pre-integration check is rerun because the delivery tree changes.
+  - The new tasks cite the packet by location, so a fresh executor can
+    work from the repository alone.
+  - No finding.
+- **Stage 2:** stable at `01f8d4b1`. The owner's "i choose 1" confirms
+  executing the correction. Launch: a new Change Execute session (worker
+  role, Opus 5.5 medium) for tasks 8.1 and 8.2. Its delivery returns to
+  this planner for Change Review round 2.
