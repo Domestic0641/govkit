@@ -141,6 +141,12 @@ standard only aligns its wording with the table the agents already read and
 with the helper's behavior. The owner can waive this in Plan Review. All
 checks are cheap unit tests. No testing guide is needed.
 
+## Effect envelope
+
+- Local edits and test runs in this worktree.
+- `npm ci` in this worktree, lockfile-exact, writing only the untracked `node_modules/`. This is a test-environment readiness step with no global or remote effect. Up to two runs, as task 4.0 sets out.
+- No publication, no remote effects, and no installs outside this worktree.
+
 ## Documentation Plan
 
 - `.openspec-kit/standards/harness-workspaces.md`:

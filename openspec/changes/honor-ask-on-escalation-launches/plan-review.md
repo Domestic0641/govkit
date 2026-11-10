@@ -31,3 +31,13 @@
   - Agent-behavior proof: mechanical (helper tests plus text review). No live check is planned; the owner may waive this.
   - Human Acceptance: none beyond Change Review.
 - **Result: stable.** Execution authority comes from the owner's confirmation of the planning meaning ("A sounds good…"), which covered Change Execute of the stable plan.
+
+## Execute escalation: task 4.1, pinned dependency missing (not counted toward the round limit)
+
+- **Source:** Change Execute escalation at `7341c767` (see `evidence.md`, "Escalation to Plan Review Stage 2"). The executor confirms it is not a safety escalation.
+- **Blocker:** genuinely new. A fresh worktree has no `node_modules/`, so `tests/agent-action-runtime.test.mjs` cannot load the pinned `@earendil-works/pi-coding-agent` 0.84.4. The main checkout has that exact version installed from the same lockfile.
+- **Disposition:** an environment-readiness gap in the plan, with protected meaning unchanged. Correction cycle 1 of 2 for this blocker:
+  - task 4.0 runs a lockfile-exact local `npm ci`, with one retry;
+  - design adds an "Effect envelope" section covering it.
+- Option (b), waiving the test file, was rejected because a faithful proof is cheap. No owner question is needed: the confirmed plan is the authority.
+- **Result:** stable. Change Execute resumes at task 4.0.
