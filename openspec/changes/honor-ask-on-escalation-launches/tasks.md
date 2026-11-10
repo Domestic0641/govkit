@@ -26,7 +26,7 @@
 
 ## 4. Verify
 
-- [ ] 4.0 Environment readiness: in this worktree, run `npm ci` (lockfile-exact, local `node_modules/` only; installs the pinned `@earendil-works/pi-coding-agent` 0.84.4). If it fails, retry once after `npm cache verify`. If it fails again, record the output in `evidence.md` and escalate. Do not commit `node_modules/`.
-- [ ] 4.1 `node --test tests/session-handoff.test.mjs` passes, and so does the full `node --test tests/`.
+- [x] 4.0 Environment readiness: in this worktree, run `npm ci` (lockfile-exact, local `node_modules/` only; installs the pinned `@earendil-works/pi-coding-agent` 0.84.4). If it fails, retry once after `npm cache verify`. If it fails again, record the output in `evidence.md` and escalate. Do not commit `node_modules/`.
+- [x] 4.1 `node --test tests/session-handoff.test.mjs` passes, and so does the full `node --test tests/`.
 - [x] 4.2 `openspec validate honor-ask-on-escalation-launches --strict` passes.
 - [x] 4.3 Run `grep -n "Every launch passes" .openspec-kit/standards/harness-workspaces.md` and expect no match. Check that `USAGE` shows the optional form for lifecycle lines only. Read the standard's "Confirm the launch" section side by side with the spec delta and confirm that they agree. Record the results, and the design's known limitation, in the delivery handoff.

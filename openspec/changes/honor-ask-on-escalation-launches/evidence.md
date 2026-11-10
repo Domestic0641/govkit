@@ -33,7 +33,7 @@
 
 - Existing `escalation-approval-required` and `always-external` tests are untouched: the test diff removes only lines from the task 3.1 test. All pass (123/0).
 
-## Task 4.1 (blocked: unmet condition)
+## Task 4.1 (earlier blocked attempt; superseded by the rerun below)
 
 - `node --test tests/session-handoff.test.mjs` → 123 pass, 0 fail.
 - `node --test tests/` is not a valid invocation on this Node (v22.23.3: "Cannot find module …/tests"); the equivalent glob `node --test "tests/*.test.mjs"` → 441 tests, 438 pass, 2 skipped, 1 file-level failure.
@@ -66,3 +66,17 @@
 - **Options:** (a) approve a local `npm ci` in this worktree, then rerun the suite; (b) waive the one file for this change and record "waived".
 - **Recommendation:** (a).
 - **State:** 12 of 13 tasks done. Task 4.1 is unticked; the other 438 tests in the suite pass and `tests/session-handoff.test.mjs` passes 123/0. No integration check has been run yet (it belongs with the final delivery checkpoint).
+
+## Task 4.0
+
+- `npm ci` in this worktree → added 128 packages; `node_modules/@earendil-works/pi-coding-agent` is 0.84.4 (pinned). `node_modules/` is git-ignored; `git status` clean. First attempt succeeded, no retry needed. `npm audit` reported 4 vulnerabilities; not acted on (outside plan).
+
+## Task 4.1 (rerun after task 4.0)
+
+- `node --test tests/session-handoff.test.mjs` → 123 pass, 0 fail.
+- `node --test "tests/*.test.mjs"` (the glob equivalent of `tests/`; the bare directory form is not valid on Node 22) with the pinned SDK 0.84.4 installed → 568 tests, 566 pass, 0 fail, 2 skipped. `tests/agent-action-runtime.test.mjs` now loads and passes, so the earlier file-level failure was the missing dependency. Full log: /tmp/full-suite.log (not retained).
+- The earlier escalation to Plan Review is resolved by the plan's added task 4.0.
+
+## Pre-integration check
+
+- `./osgk integration-check run` on the staged delivery (tree `ea1122da1e99d375b32ac1bbcb1e77d31724f042`, before this record): **pass**. Declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; command `["node","scripts/pre-integration-check.mjs"]`; exit 0; 178064 ms; mode=full, base `d359e0e3ef6d54e2e033919002478ecbdeea0a7f`; 568 tests, 566 pass, 0 fail, 2 skipped.
