@@ -31,10 +31,30 @@ episodes are in the [review history](review-history/README.md).
   would have to wait for A6.
 - **Runtime roadmap:** unchanged. It already reuses or extends kit helpers
   item by item; A1d's H list gives it named build requirements once adopted.
-  No runtime item already built or in progress is affected.
+  No runtime item already built or in progress is affected. Runtime C4, C5
+  and C6 depend on conversion A4b, so their start now also waits for A1d;
+  all three are Proposed.
 - **Improvement scan:** none of the eight active packets is used or changed.
   `cross-platform-line-endings` mentions a shared helper, but for line-ending
   normalisation, which is unrelated.
+- **Review:** automatic entry from Authoring commit `ee628b4b`; bounded
+  coverage; Verification rigor, context-integrated. Stage 1 checked that only
+  `roadmap.md` and `review.md` changed, that A1d matches the approved
+  description, that `rule-mechanics.md` was last changed on 2026-10-28
+  (`0d58f305`), and that neither the review nor the execute draft cites it.
+  One finding: the record left out that runtime C4 to C6 now also wait for
+  A1d. Stage 2 accepted it and Authoring added the sentence. Recheck: the
+  runtime roadmap's C4, C5 and C6 each list "conversion A4b" as a
+  dependency and are Proposed. Result: stable.
+- **Cleanup:** the owner released the five leftover branches listed at step
+  0. Removed: `change/draft-review-workflow`,
+  `change/session-handoff-work-return` and
+  `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`
+  (with its worktree). Kept by the command:
+  `change/proportional-fresh-context-review-routing` and
+  `change/require-live-agent-behaviour-checks` (divergent local and remote
+  tips). `change/draft-execute-workflow` was not listed and is kept (its
+  Paseo worktree).
 
 ## S2 model comparison and distiller row (2026-11-09)
 
