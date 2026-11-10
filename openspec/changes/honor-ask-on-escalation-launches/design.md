@@ -39,26 +39,52 @@ unchanged.
 
 ### D2. Record automatic provenance in the header
 
-`approvalText(approval, setting)` returns
-`automatic under <setting>` when `ownerWords` is absent, followed by
-` (<note>)` when `--note` is given. With owner words the output is unchanged.
-The CLI copies `--note` into `fields.approval` even without `--approval`, so
-the covering act can be named. The lifecycle composer, including the planner
-return form, receives the setting and uses it. Example header:
+When `ownerWords` is absent, `approvalText(approval, setting, escalationApproval)`
+returns:
 
-`Launch approval: automatic under ask-on-escalation (plan review round 2 stable), for change demo …`
+- `no launch approval needed under <setting>`, the phrase
+  `composeWorkReturnPacket` already uses, so one phrase covers both;
+- then `; escalation approval "<words>"` when escalation approval authorized
+  the launch;
+- then ` (agent note: <note>)` when `--note` is given, because the archived D1
+  says a note is not authority.
 
-### D3. Never treat `approval-missing` as a reason to ask
+With owner words the output is unchanged. `composeWorkReturnPacket` switches
+to the shared helper but keeps the same text. The CLI copies `--note` into
+`fields.approval` even without `--approval`. The `compose` closure in
+`startLifecycle` passes `setting` and `escalationApproval` to every composer:
+lifecycle launch, planner return, and non-change, which covers the named
+Initiate start from another checkout (`nonChange = 'change'`). Work starts
+always carry words. Example header:
+
+`Launch approval: no launch approval needed under ask-on-escalation (agent note: plan review round 2 stable), for change demo …`
+
+**Named Initiate from another checkout.** `startProblems` already treats
+`--entry osgk-change-initiate --target <name>` as a lifecycle start. The
+"Who approves which launch" table says a confirmed planning meaning covers
+provisioning and the Initiate continuation, so this start follows D1 and needs
+no `--approval` under `ask-on-escalation`.
+
+### D3. Ask only when nothing covers the launch
 
 The `approval-missing` fix text for non-change and work starts becomes:
 
-> Pass --approval with the owner's existing request words or the recorded job
-> approval; do not ask the owner for new words.
+> Pass --approval with the owner's existing request words or the recorded
+> approval; ask the owner only when no request or recorded approval covers
+> this launch.
 
-The standard says the same. A launch with no covering approval at all, outside
-governed work or an established procedure, is already an owner request, and
-those words are what the agent passes. `correctedCommand` keeps adding
-`--approval "<owner words>"` for these codes.
+The standard says the same. The owner's rule decides the split:
+
+- an approved job or an established procedure runs on the words already given
+  and never asks again;
+- a session the agent starts on its own, outside governed work or an
+  established procedure, needs the owner's yes.
+
+`correctedCommand` keeps adding `--approval "<owner words>"` for these codes.
+The CLI `USAGE` lines for `start --entry <osgk-skill>` and named Initiate
+(`bin/session-handoff.mjs` ~12-13) show `[--approval "<owner words>"]` with
+"(not needed under ask-on-escalation)". The non-change and `--work` lines keep
+`--approval` required.
 
 ### D4. Partial supersession of reduce-session-launch-friction D1
 
@@ -76,6 +102,15 @@ edited.
 - **Relax work starts too.** Rejected: this breaks the owner's rule for ad hoc
   sessions, and dagster-etl already supplies recorded approval.
 
+## Known limitation
+
+The accepted scenario "Escalation approval also confirms the launch" says
+that, under `always-ask`, escalation approval alone permits a higher-tier
+launch. `startProblems` refuses that case today because it checks only
+`ownerWords`. This change does not alter that path: the owner kept
+escalation unchanged, and the defect is outside `ask-on-escalation`. The
+delivery handoff reports it as a candidate improvement.
+
 ## Risks
 
 - **An agent launches a lifecycle session without any covering act.** The
@@ -88,7 +123,11 @@ edited.
 
 | Claim | Proof |
 | --- | --- |
-| An `ask-on-escalation` lifecycle start without `--approval` launches, and its header records `automatic under ask-on-escalation (<note>)` | New test in `tests/session-handoff.test.mjs` (through `main`, with the stub) |
+| An `ask-on-escalation` lifecycle start without `--approval` launches, and its header records `no launch approval needed under ask-on-escalation (agent note: <note>)` | New test in `tests/session-handoff.test.mjs` (through `main`, with the stub) |
+| A named Initiate start from another checkout without `--approval` launches with the same header (no `undefined`) | New test |
+| A planner return without `--approval` records `Return approval: no launch approval needed under ask-on-escalation` | New test |
+| A higher-tier lifecycle start under `ask-on-escalation` with `--escalation-approval` and no `--approval` launches and records the escalation words; without escalation approval it is refused with `escalation-approval-required` | New test |
+| The CLI usage shows `--approval` as optional for lifecycle starts | Assertion on `result.usage` in the help test |
 | `always-ask` without `--approval` is still refused | Existing tests (lines ~2110 and ~1113) still pass |
 | A higher tier without escalation approval is still refused | Existing tests for `escalation-approval-required` still pass |
 | Non-change and work starts without `--approval` are still `approval-missing`, with the new fix text | Updated assertions in the existing tests (~498/509 and ~1825) |
@@ -112,5 +151,7 @@ checks are cheap unit tests. No testing guide is needed.
     required.
   - The planner return line (~644) is already optional; leave it unchanged.
   - Non-change and work synopses: keep `--approval` required.
+- `.openspec-kit/bin/session-handoff.mjs` `USAGE` (agent-visible): the two
+  lifecycle lines, as in D3.
 - No other documents change. The Initiate skill's "always-ask yes (passed as
   `--approval`)" sentence is already correct.

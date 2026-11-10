@@ -1,11 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: The agent states the launch before it starts
-Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a start without `--approval` SHALL be refused as `launch-confirmation-required`. Under `ask-on-escalation` a lifecycle start SHALL NOT need `--approval`. Any other start without required `--approval` SHALL be refused as `approval-missing`, which SHALL never be a reason to ask the owner. Higher-tier escalation approval SHALL also confirm that launch.
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier start without `--approval` SHALL be refused as `launch-confirmation-required`. Under `ask-on-escalation` a lifecycle start SHALL NOT need `--approval`. Any other start without required `--approval` SHALL be refused as `approval-missing`; the agent SHALL ask only when nothing covers the launch. Higher-tier escalation approval SHALL also confirm that launch.
 
 #### Scenario: Approval-missing points to existing words
 - **WHEN** a non-change or work start is refused as `approval-missing`
-- **THEN** its fix directs the agent to pass the owner's existing request words or recorded approval, not to ask the owner for new words
+- **THEN** its fix directs the agent to pass the owner's existing request words or recorded approval, and to ask the owner only for a session it starts on its own outside governed work or an established procedure
 
 #### Scenario: Forms that need approval
 - **WHEN** a start has no `--approval`
@@ -25,7 +25,7 @@ Before a profile launch the source SHALL state route, role, tier, pair, workflow
 
 #### Scenario: Ask-on-escalation launches the default tier
 - **WHEN** the setting is `ask-on-escalation` and the default tier is selected
-- **THEN** the agent states the launch and the helper starts it without a question or `--approval`, and its packet header records `automatic under ask-on-escalation` with any `--note`
+- **THEN** the agent states the launch and the helper starts it without a question or `--approval`, and its packet header records `no launch approval needed under ask-on-escalation`, any escalation approval words and any `--note` as an agent note
 
 #### Scenario: Recorded job approval keeps work starts running
 - **WHEN** a controller starts a work session under `ask-on-escalation` with `--work`, `--approval` carrying the job's recorded approval, and `--work-id`

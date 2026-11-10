@@ -51,9 +51,12 @@ to ask the owner. That is the friction this kit setting exists to remove.
 
 - Under `ask-on-escalation`, a lifecycle start (`start --entry <lifecycle
   entry>`) without `--approval` is no longer refused. The packet header records
-  `Launch approval: automatic under ask-on-escalation`, followed by the
-  optional `--note` text that names the covering act, such as a confirmed plan
-  or an approved transition. A return to the planner without `--approval`
+  `Launch approval: no launch approval needed under ask-on-escalation`,
+  the escalation approval words when they authorized the launch, and the
+  optional `--note` text, marked as an agent note, that names the covering
+  act, such as a confirmed plan or an approved transition. This includes a
+  named Initiate launch (`--entry osgk-change-initiate --target <name>`) from
+  another checkout, which a confirmed planning meaning covers. A return to the planner without `--approval`
   records the same automatic provenance instead of an empty value.
 - Unchanged:
   - `always-ask` still refuses a start without `--approval`, with
@@ -64,9 +67,11 @@ to ask the owner. That is the friction this kit setting exists to remove.
 - Non-change starts (`osgk-improvement-capture`, `osgk-roadmap-develop`) and
   work starts (`--work`) still require `--approval`. Their `approval-missing`
   fix text tells the agent to pass the owner's existing request words or
-  recorded approval, and never to ask the owner for new words.
-- The standard and the spec say that `approval-missing` is never a reason to
-  ask the owner.
+  recorded approval. The agent asks the owner only for a session it starts on
+  its own outside governed work or an established procedure.
+- The standard, the spec and the CLI usage text say that `approval-missing`
+  is never a reason to ask again for a launch already covered by a request or
+  a recorded approval.
 
 ## Constraint: dagster-etl compatibility
 
