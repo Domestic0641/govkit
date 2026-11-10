@@ -130,6 +130,29 @@ design D4, "Restructure on owner feedback (R3)").
 
   Expected: no wording difference; only permitted paths changed; validation passes; the whitespace check is clean; the pre-integration check passes on the tree of the delivery checkpoint.
 
+## 10. Change Review FB1 corrections
+
+The owner chose revised option 1 ("approve 1", 2026-11-10; `findings.md`,
+"Change Review round 1 of the FB1 count"). FB1-CR1: the paragraph "For an
+archived change: …" becomes the `pasted` rule `recovery.archived-change`,
+cited by the three act steps. FB1-CR2: the `integration-check` Definition
+names `links-and-integration-check`. The exact text is in three scripts
+under `corrections/fb1-cr/`, with the expected result in
+`expected-blobs.txt` (design D2 and D5).
+
+- [ ] 10.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb1-cr/<script> .` for `1-drafts-and-ledger.py`, `2-provenance.py` and `3-records.py`, in that order. Expected:
+  - every script exits 0; a failed assertion stops the run (design D5), and nothing is adapted;
+  - `git status --porcelain` lists exactly the nine files of `expected-blobs.txt`, and `git hash-object` of each equals its listed blob;
+  - one commit, `draft-complete-workflow: Change Review FB1 corrections (FB1-CR1, FB1-CR2)`.
+- [ ] 10.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb1-cr/`:
+  - Automated Evidence 10 with `evidence/r3/conservation-check.mjs ca511dbf <10.1 commit>`: pass, 219 and 286 clauses, 7 gone and 74 new, all listed;
+  - complete normal and strict at 0 problems, the other five ledgers at D6's problem counts, and complete still at 534 rows;
+  - Automated Evidence 8 with `evidence/r3/owner-wording-check.mjs 5745132a <10.1 commit>`: pass;
+  - the K checks as in 7.4, and `git diff --quiet d359e0e3 -- openspec-kit2/` exits 0;
+  - `openspec validate draft-complete-workflow --strict` passes;
+  - the whitespace check against the merge base is clean;
+  - the declared pre-integration check passes on the tree of the delivery checkpoint, as in 7.8.
+
 ## Workflow follow-up
 
 - Change Review: the Stage 1 launch passes `--baseline <approved-plan commit>` (design D9).

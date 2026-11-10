@@ -742,3 +742,69 @@ kit's behaviour, and no helper work.
 - **Not changed:** `ready-to-archive` stays as drafted. The candidate
   facts are recorded in `findings.md` ("Owner question on
   `ready-to-archive`") for the helper roadmap item.
+
+## Change Update: FB1-CR1 and FB1-CR2 (this session)
+
+- **Owner decision:** "approve 1" (2026-11-10), revised option 1 in
+  `findings.md`, "Change Review round 1 of the FB1 count".
+- **Packet:** three scripts in `corrections/fb1-cr/`. Each asserts that
+  every text it replaces occurs exactly as expected:
+  - `1-drafts-and-ledger.py`:
+    - in `W/drafts/complete.md`: the rule `recovery.archived-change`; the
+      three steps' citation line ("For an archived change, as
+      `recovery.archived-change` requires.") in place of their
+      archived-change paragraphs; the rule in each step's `Ref`; the
+      opening paragraph and Notes; FB1-CR2's label in the
+      `integration-check` Definition;
+    - in the complete ledger: R105c, R113, R118 and R217b re-pointed to
+      `rule:recovery.archived-change`.
+  - `2-provenance.py`: the catalogue additions' declaration; the mapping
+    (element rows, rule rows, the owner-wording table, D7); the
+    distillation (G4, Part C, D7).
+  - `3-records.py`: `restructure.md` (tables O7 and N60 to N82,
+    replacing N2 to N7, N16 and N27; counts; the words per step);
+    `for-owner.md`; the STATUS complete row and Next step; a
+    `progress.md` section.
+
+  `expected-blobs.txt` lists the nine resulting files' blobs.
+- **Plan:** design D2 and D5 name the exception and its stops; tasks
+  section 10 (10.1 applies, 10.2 reruns the proofs). There are no new
+  sessions, and the effect envelope is unchanged.
+- **Prepared and proved on a scratch worktree** (detached at `d579242f`,
+  outside the branch). The scripts reproduce the listed blobs from
+  `d579242f`.
+  - **Clause comparison** `ca511dbf` → corrected: pass. 219 and 286
+    clauses; 7 gone and 74 new, all listed and classed (gone a 2, b 3,
+    c 2; new a 46, b 3, c 25). The unchanged steps and Records show no
+    difference.
+  - **Strict ledger checks:** complete 0; planning 7; frame 16; change,
+    review and execute 0.
+  - **Other proofs:** Automated Evidence 8 passes;
+    `git diff --check d359e0e3` is clean; nothing under
+    `openspec-kit2/`, `.osgk/` or `openspec/` changes.
+  - **Words per step** average 392. The three act steps have 85, 254 and
+    350 words, and the rules' Statements 144, 84 and 78.
+
+### Re-review (bounded, context-integrated)
+
+- **Coverage:** `bounded`. Plan correction only; the change's result is
+  unchanged.
+- **Meaning:**
+  - The rule's Statement is the `ca511dbf` paragraph word for word,
+    except "the above" → "the citing step's work". That is one class b
+    reference (O7/N78), the kind R3's task permits. All four clauses now
+    govern all three act steps, as they governed the whole old step.
+  - "here" in "never implement the correction of a failed check here"
+    reads as the citing step, so together the three steps cover what the
+    one step covered.
+  - The Intent restates only the Statement.
+  - `ready-to-archive`'s own archived-change sentence is untouched.
+- **Ledger rows:** R105c, R113, R118 and R217b are exactly the rows whose
+  text the paragraph carries. R105c's grant and R113's "permitted
+  corrections" are its middle clause; R118 and R217b are its
+  prohibitions. Notes are unchanged.
+- **FB1-CR2:** one label; H-K2's "from `archive-change` after it" stays
+  true (the regeneration and comparison stay there).
+- **Practice archive:** run at the commit below.
+- **Stage 2:** stable. Next is the owner's yes to execute tasks 10.1 and
+  10.2 by the scripts at this commit.

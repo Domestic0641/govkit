@@ -297,9 +297,10 @@ proves the edit is whitespace-only: `git diff --ignore-all-space
 --ignore-blank-lines` between the commits before and after is empty. It
 commits the edit as `draft-complete-workflow: whitespace normalization`
 and records each finding, the fix and the proof in `evidence.md`. Any
-other finding, or one in another path, stops the run (D5). This and the
+other finding, or one in another path, stops the run (D5). This, the
 Change Review round 1 corrections (`plan-review.md`, "Change Review round
-1 findings"), applied verbatim, are the orchestrator's only edits to
+1 findings") and the FB1 corrections (`corrections/fb1-cr/`, task 10.1),
+each applied verbatim, are the orchestrator's only edits to
 sitting-written files. Each comes after the sittings before it, outside
 every sitting's step 5 range. After R3 the normalization may run once
 more, under the same limits (task 9.3).
@@ -613,8 +614,14 @@ The owner stops kept by the confirmed meaning:
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends and the owner decides. S3 fixes
 nothing. R3 changes layout only (D4). The orchestrator writes no draft wording of its own. Its one
-exception is applying, verbatim, the Change Review round 1 corrections
-that Plan Review wrote and the owner chose (option 1, "i choose 1"). Sittings never launch agents, start services (the orchestrator
+exceptions are applying, verbatim, the Change Review round 1 corrections
+that Plan Review wrote and the owner chose (option 1, "i choose 1"), and
+the FB1 corrections FB1-CR1 and FB1-CR2 that Change Update wrote as
+scripts under `corrections/fb1-cr/` and the owner chose (revised option 1,
+"approve 1"). For the FB1 corrections, a failed assertion in a script, or
+a file whose blob differs from `corrections/fb1-cr/expected-blobs.txt`,
+stops the run; the orchestrator never adapts the text. They need no
+further session. Sittings never launch agents, start services (the orchestrator
 runs `check-server.mjs`), publish, modify the kit's normative text, or
 write anything under `openspec-kit2/`.
 
