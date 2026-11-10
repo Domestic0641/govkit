@@ -1030,6 +1030,110 @@ it `closed`.
     `archive-change`" (9.2, limitation), held under mapping D7 for A4b;
   - AF-7 and the round 1 points (8.2) are unchanged.
 
+## 10. Change Review FB1 corrections (FB1-CR1, FB1-CR2)
+
+### 10.1 Correction commit: passed
+
+- From the worktree root at a clean tree (`fbcb0150`), `python3 -I
+  openspec/changes/draft-complete-workflow/corrections/fb1-cr/<script> .`
+  ran for `1-drafts-and-ledger.py`, `2-provenance.py` and `3-records.py`,
+  in that order. Each exited 0 with no assertion failure; no text was
+  adapted (design D5).
+- `git status --porcelain` listed exactly the nine files of
+  `corrections/fb1-cr/expected-blobs.txt`, and `git hash-object` of each
+  equalled its listed blob (9 of 9).
+- One commit: `641bf122` "draft-complete-workflow: Change Review FB1
+  corrections (FB1-CR1, FB1-CR2)", 9 files. The staged whitespace check
+  `git diff --cached --check d359e0e3` exited 0 before it.
+
+### 10.2 Proofs on the corrected tree: passed
+
+Outputs: `evidence/fb1-cr/` (each script's output, each ledger and mode
+with its exit code, `check-framework.txt` and `check-server.txt`).
+
+- **Automated Evidence 10: pass, exit 0.** Command: `node
+  openspec/changes/draft-complete-workflow/evidence/r3/conservation-check.mjs
+  ca511dbf 641bf122` (`evidence/fb1-cr/conservation-check.txt`).
+  - Clauses: 219 old and 286 new; 212 unchanged.
+  - Old clauses gone: 7 computed and 7 listed (a 2, b 3, c 2).
+  - New clauses: 74 computed and 74 listed (a 46, b 3, c 25).
+  - Every entry has a class and a counterpart. `owner-acceptance`,
+    `ready-to-archive`, `record-completion` and the Records show no
+    difference.
+- **Ledgers** (from W, `2>&1`, on `641bf122`):
+
+  | Ledger | Normal | Strict | D6 problems |
+  | --- | --- | --- | --- |
+  | complete | 0 problems, 0 warnings (exit 0) | 0, 0 (exit 0) | 0 expected |
+  | planning | 7 problems, 3 warnings (exit 1) | 7, 3 (exit 1) | 7 |
+  | frame | 16 problems, 42 warnings (exit 1) | 16, 42 (exit 1) | 16 |
+  | change | 0 problems, 33 warnings | 0, 33 | 0 |
+  | review | 0 problems, 25 warnings | 0, 25 | 0 |
+  | execute | 0 problems, 0 warnings | 0, 0 | 0 |
+
+  Complete still has 534 rows. Its destination tally differs from R3's
+  in two lines only: `action:change.complete` 113 → 109 and `rule`
+  49 → 53. These are the four rows that FB1-CR1 moves to the rule
+  `recovery.archived-change`. The other five ledgers' outputs are
+  byte-identical to `evidence/r3/`, exit lines aside.
+- **Automated Evidence 8: pass, exit 0.** Command: `node
+  openspec/changes/draft-complete-workflow/evidence/r3/owner-wording-check.mjs
+  5745132a 641bf122` (`evidence/fb1-cr/owner-wording-check.txt`): K card
+  owner lines 27 of 27, the owner's 2026-10-25 sentences 2 of 2, Q6's
+  words 1 of 1, the Q8 sentences 3 of 3.
+- **K (as 7.4):** `git diff --quiet d359e0e3 HEAD -- openspec-kit2/` and
+  `git diff --quiet d359e0e3 -- openspec-kit2/` exit 0. `node
+  bin/check-framework.mjs` (from K): exit 0, 41 `ok` lines. `node
+  bin/check-server.mjs` (from K, run by the orchestrator): exit 0, 0
+  problems; `/api/data` 13 actions and `/api/drafts` 7 actions, 0
+  problems each; `PUT` refused with 405. Afterwards the only
+  `framework-server.mjs` process is the owner's service (pid 4167626).
+- **`openspec validate draft-complete-workflow --strict`:** "Change
+  'draft-complete-workflow' is valid", exit 0.
+- **Whitespace:** the merge base with `main` is `d359e0e3`. `git diff
+  --check d359e0e3 HEAD` exits 0, and so does the staged check `git diff
+  --cached --check d359e0e3` with this section's files staged.
+
+- **Pre-integration check (as 7.8): pass.** Run with `./osgk
+  integration-check run` on the staged delivery (tree below: `HEAD`
+  `641bf122` plus `evidence/fb1-cr/`, sections 10.1 and 10.2 up to the
+  whitespace line, and the 10.1 and 10.2 ticks), before this record was
+  added. The log is at
+  `/tmp/draft-complete-workflow-pre-integration-fb1cr.log`, outside the
+  repository (design D2). The checkpoint's tree differs from the checked
+  tree only by this record and the FB1-CR delivery note below.
+
+  ```text
+  pre-integration check: pass
+  tree: b737ecfb8c7a9a412fc28e6a03135fc93d4843b0
+  declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+  command: ["node","scripts/pre-integration-check.mjs"]
+  exit: 0
+  duration: 202845ms
+  tests 564, pass 562, fail 0, cancelled 0, skipped 2, todo 0 (from the log's TAP summary)
+  pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (openspec/changes/draft-complete-workflow/model-roles.yaml changes kit behaviour)
+  ```
+
+### FB1-CR delivery note (for Change Review, FB1 count round 2)
+
+- **Tasks:** 27 of 27 ticked. This session did only section 10, from the
+  stable plan at `aa8ee264` and the approval recorded at `fbcb0150`.
+- **Delivery since the round 1 checkpoint:** the correction commit
+  `641bf122` (9 files, each equal to its blob in `expected-blobs.txt`)
+  and this `execute:` checkpoint (`C/evidence.md` section 10,
+  `C/evidence/fb1-cr/`, `C/tasks.md`).
+- **Sessions:** no writing session was launched. The earlier executor,
+  `d548513d-…`, was already archived: `close-source` refused it with
+  `close-source-already-archived`.
+- **Proofs:** Automated Evidence 10 and 8 passed. The ledger counts
+  equal D6, and complete has 534 rows with 0 problems. The K checks,
+  strict validation and the whitespace checks are clean. The
+  pre-integration check passed.
+- **For Change Review:** FB1-CR1, the new `pasted` rule
+  `recovery.archived-change` and its citations by the three act steps;
+  FB1-CR2, the `integration-check` Definition, which now names
+  `links-and-integration-check`.
+
 ## Delivery summary
 
 - **Tasks:** 20 of 20 ticked.

@@ -140,11 +140,11 @@ names `links-and-integration-check`. The exact text is in three scripts
 under `corrections/fb1-cr/`, with the expected result in
 `expected-blobs.txt` (design D2 and D5).
 
-- [ ] 10.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb1-cr/<script> .` for `1-drafts-and-ledger.py`, `2-provenance.py` and `3-records.py`, in that order. Expected:
+- [x] 10.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb1-cr/<script> .` for `1-drafts-and-ledger.py`, `2-provenance.py` and `3-records.py`, in that order. Expected:
   - every script exits 0; a failed assertion stops the run (design D5), and nothing is adapted;
   - `git status --porcelain` lists exactly the nine files of `expected-blobs.txt`, and `git hash-object` of each equals its listed blob;
   - one commit, `draft-complete-workflow: Change Review FB1 corrections (FB1-CR1, FB1-CR2)`.
-- [ ] 10.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb1-cr/`:
+- [x] 10.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb1-cr/`:
   - Automated Evidence 10 with `evidence/r3/conservation-check.mjs ca511dbf <10.1 commit>`: pass, 219 and 286 clauses, 7 gone and 74 new, all listed;
   - complete normal and strict at 0 problems, the other five ledgers at D6's problem counts, and complete still at 534 rows;
   - Automated Evidence 8 with `evidence/r3/owner-wording-check.mjs 5745132a <10.1 commit>`: pass;
