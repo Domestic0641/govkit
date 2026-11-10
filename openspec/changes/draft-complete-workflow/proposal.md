@@ -377,6 +377,26 @@ agent-behaviour check is planned.
   Whether each listed difference keeps the meaning is Change Review's
   judgment, and then the owner's at Human Acceptance 1.
 
+  Automated Evidence 10 holds at the FB1 correction commit (task 10.2).
+  The FB2 paragraph layout deliberately changes `owner-acceptance` and
+  `ready-to-archive`, so Automated Evidence 10 is not rerun after it;
+  Automated Evidence 11 proves that the layout changes nothing else.
+
+#### Automated Evidence 11: The paragraph layout changes layout only
+
+- **Check:** after task 11.1, the orchestrator runs
+  `corrections/fb2/layout-check.mjs` from the FB1 correction commit to the
+  FB2 commit on `W/drafts/complete.md`.
+- **Expected result:**
+  - after it removes exactly the listed lead phrases and list markers, and
+    unbolds the five leads the text already had, the file is identical to
+    the earlier one once runs of whitespace are single spaces;
+  - every action field, record, route and step part, and every catalogue
+    field but the three rules' Statements, parses identically;
+  - Automated Evidence 8 still passes;
+  - complete at 0 problems, normal and strict, and the other ledgers at
+    design D6's counts, with no ledger file changed.
+
 ### Human Acceptance
 
 #### Human Acceptance 1: The owner reads the drafts

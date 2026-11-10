@@ -818,3 +818,92 @@ kit's behaviour, and no helper work.
   `aa8ee264`, applied by a new Change Execute session (worker role), and
   tasks 10.1 and 10.2. No writing session. The separate ask before the
   launch stays waived (design D2).
+
+## Change Update: FB2 paragraph layout (this session)
+
+- **Owner feedback and decision:** FB2 and "apporve." (2026-11-10),
+  option 2. Both are recorded in `findings.md`, "Owner feedback FB2".
+- **Packet:** the scripts in `corrections/fb2/`. Each asserts every text
+  it changes.
+  - `1-drafts.py` works on `W/drafts/complete.md`:
+    - It splits each paragraph of `owner-acceptance`, `ready-to-archive`
+      and `links-and-integration-check` into a list item with a bold lead
+      phrase. There are 20 new leads, and the 5 leads the text already had
+      are made bold.
+    - Each split point must be a sentence or clause boundary, found
+      exactly once and in order.
+    - Each paragraph of the three rules' Statements gets a bold lead
+      phrase (5 in all). The semicolon clauses of
+      `recovery.mechanical-resolution`'s first sentence (2) and of
+      `recovery.archived-change` (4) become list items.
+  - `2-records.py` records the layout in four files:
+    - `restructure.md`, "Paragraph layout", which lists every lead;
+    - `for-owner.md` D8;
+    - the STATUS complete row;
+    - a `progress.md` section.
+  - `expected-blobs.txt` lists the blobs of the five resulting files.
+  - `layout-check.mjs` is the proof for Automated Evidence 11.
+  - `preview.md` shows the owner the resulting text.
+- **Plan changes:**
+  - design D2 and D5 name the exception and its stops;
+  - the proposal adds Automated Evidence 11, and records that Automated
+    Evidence 10 holds at `641bf122` and is not rerun after FB2;
+  - tasks section 11: 11.1 applies the scripts, 11.2 reruns the proofs.
+
+  No sessions are added and the effect envelope is unchanged.
+- **Representation chosen.** Steps use list items with colon leads,
+  following the owner's example ("archival links: …"). Rules use
+  full-stop leads, following the schema's Statement style (owner,
+  2026-10-26). There are three reasons for list items in steps:
+  - the drafts viewer (`framework-server.mjs`, `stepRO`, `marked.parse`)
+    joins plain lines into one block;
+  - the K parser drops blank lines inside a step;
+  - a list is the only layout that keeps paragraphs apart both in the
+    viewer and in the file. This was checked by rendering with `marked`.
+
+  Each item opens with `**`, so the step-part pattern (`- Name:`) never
+  matches it. The parsed parts were proved identical.
+- **Proved on a scratch worktree** (detached at `f9a8c641`, whose `W/`
+  equals `5a99fff1`'s). The scripts reproduce the listed blobs.
+  - Layout check `f9a8c641` → scratch: pass. The text is identical
+    without the listed leads and markers. Fields, records, routes, step
+    parts and catalogue fields other than rule Statements are identical.
+    A one-word edit made as a negative test was caught.
+  - Automated Evidence 8: pass.
+  - Ledger checks: complete 0, normal and strict; planning 7; frame 16;
+    change, review and execute 0. No ledger file changed.
+  - `git diff --check d359e0e3` is clean, and `openspec-kit2/` and
+    `.osgk/` are unchanged.
+  - Automated Evidence 10 rerun after the layout fails by design: it
+    expects `owner-acceptance` and `ready-to-archive` unchanged.
+    Automated Evidence 11 replaces it for this step.
+
+### Re-review (bounded, context-integrated)
+
+- **Coverage:** `bounded`. This is a plan correction for layout only;
+  the change's result is unchanged.
+- **Meaning:**
+  - The 25 leads only name their paragraphs. None states a duty,
+    condition or exception. "Evidence, not the answer" and "Only what
+    remains" restate their first sentence.
+  - The leads add 80 words and are not counted in the step word table.
+  - The owner's 2026-10-25 sentences stay together in one item ("Derived
+    statuses", 84 words), and the Q8 sentences in another ("The
+    pre-integration check", 90 words).
+  - Two items stay above about 80 words because they are single
+    sentences: "Routed owner questions" (93) and "The pre-integration
+    check" (90). Nested lists are not possible in step text, because the
+    parser drops lines indented five spaces with no part open.
+- **Scope:**
+  - `archive-change`, `resolve-before-archive`, `record-completion` and
+    every `Blocked if` part are untouched.
+  - The other drafted actions are untouched.
+  - Applying the style to all step text is a schema matter. It is
+    recorded below for the owner, not done here.
+- **Schema proposal (recorded, no effect):** extend the Statement style
+  to step text longer than one paragraph, and have the viewer keep step
+  paragraphs, so that a list is not needed. Two places own this: the
+  schema owner and A4b/C1 (renderer).
+- **Practice archive:** run at the commit below.
+- **Stage 2:** stable. Next is the owner's yes to run tasks 11.1 and
+  11.2 with the scripts at this commit.
