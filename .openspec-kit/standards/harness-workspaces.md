@@ -306,8 +306,19 @@ Missing or unknown values, including deferred `never-ask`, mean `always-ask`.
 | `always-external` | Return the manual or External Advisory packet; do not start | Same |
 
 Original request words alone do not confirm a default-tier `always-ask`
-launch. Every launch passes the owner's words once as `--approval "<words>"`
-(optional `--note "<context>"`); the helper records them in the packet.
+launch.
+
+- Under `ask-on-escalation`, a lifecycle start may omit `--approval`. The packet
+  header then records automatic provenance: `no launch approval needed under
+  ask-on-escalation`, plus any escalation approval words. Pass
+  `--note "<context>"` to name the covering act; the header shows it as an
+  agent note.
+- Non-change and work starts, and every start under `always-ask`, pass the
+  owner's words once as `--approval "<words>"` (optional `--note`). The helper
+  records them in the packet.
+- `approval-missing` means: pass the existing request or recorded approval
+  words. Ask the owner only for a session you start on your own outside
+  governed work or an established procedure.
 
 ### Who approves which launch
 
@@ -445,7 +456,7 @@ fresh Execute session resumes delivery.
 
    ```sh
    node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \
-     [--model <model> --thinking <level>] --approval "<owner words>" \
+     [--model <model> --thinking <level>] [--approval "<owner words>"] \
      [--note "<context>"] [--feedback-file <f>] \
      [--tier first-line|extraordinary] [--escalation-approval <words>]
    ```

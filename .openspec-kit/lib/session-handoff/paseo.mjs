@@ -20,7 +20,9 @@ const TARGET_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FRESH_PLANNER = new Set(['owner-request', 'effectively-new']);
 const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-review': 'planner', 'osgk-change-execute': 'executor' };
 /** `"<words>"` plus the optional note, the one approval form every packet header uses. */
-const approvalText = approval => `${JSON.stringify(approval?.ownerWords)}${approval?.note ? ` (${approval.note})` : ''}`;
+const approvalText = (approval, setting, escalationApproval) => (approval?.ownerWords
+  ? `${JSON.stringify(approval.ownerWords)}${approval.note ? ` (${approval.note})` : ''}`
+  : `no launch approval needed under ${setting}${escalationApproval ? `; escalation approval ${JSON.stringify(escalationApproval)}` : ''}${approval?.note ? ` (agent note: ${approval.note})` : ''}`);
 const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
 const WORK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 /** Labels of a project-chosen work identity; never `osgk-change`, so change routes cannot see these sessions. */
@@ -36,12 +38,12 @@ export function readSourceSession(env = process.env) {
 }
 
 /** The whole lifecycle packet: approval header, one routing line, Initiate's source-session reference, owner feedback verbatim, and the agents to close. */
-export function composeLifecyclePacket({ approval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
+export function composeLifecyclePacket({ approval, setting, escalationApproval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
   sourceSession, feedback, selection, closeAgents = [], returning = false }) {
   const identity = `for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint}`;
   const parts = [returning
-    ? `Return approval: ${approvalText(approval)}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
-    : `Launch approval: ${approvalText(approval)}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+    ? `Return approval: ${approvalText(approval, setting, escalationApproval)}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
+    : `Launch approval: ${approvalText(approval, setting, escalationApproval)}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) {
@@ -56,9 +58,9 @@ export function composeLifecyclePacket({ approval, change, entry, branch, checkp
 }
 
 /** A non-change session: approval header, target and entry, the primary checkout it runs in, and the source session. */
-export function composeNonChangePacket({ approval, kind, target, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
+export function composeNonChangePacket({ approval, setting, escalationApproval, kind, target, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
   sourceSession, selection }) {
-  const parts = [`Launch approval: ${approvalText(approval)}, for ${kind} ${target} (submit --target ${target}) / ${entry} at ${branch ?? 'the default branch'}@${checkpoint ?? 'the primary checkout head'} in workspace ${workspaceId ?? 'the default workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+  const parts = [`Launch approval: ${approvalText(approval, setting, escalationApproval)}, for ${kind} ${target} (submit --target ${target}) / ${entry} at ${branch ?? 'the default branch'}@${checkpoint ?? 'the primary checkout head'} in workspace ${workspaceId ?? 'the default workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${target}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}. ${entry === 'osgk-change-initiate'
@@ -169,9 +171,10 @@ export function startProblems({ work, entry, target, freshPlanner, approval, mod
   else if (work && !pair && !role) add('--role', 'model-choice-required', 'Pass --model <m> --thinking <t>, or --role <name> for the role the owner named; ask the owner once if they gave neither.');
   else if (work && pair && role) add('--role', 'model-choice-required', 'Pass either --model with --thinking or --role, not both.');
   else if (roleUnknown) add('--role', 'model-choice-required', `--role ${role} is not a role with a default tier in the merged profile; use a configured role or pass --model and --thinking.`);
-  if (!approval?.ownerWords) {
+  if (!approval?.ownerWords && (work || nonChange || setting !== 'ask-on-escalation')) {
     add('--approval', setting === 'always-ask' ? 'launch-confirmation-required' : 'approval-missing',
-      setting === 'always-ask' ? 'State the launch to the owner and pass their yes as --approval "<owner words>".' : 'Pass --approval "<the owner\'s words that approved this launch>".');
+      setting === 'always-ask' ? 'State the launch to the owner and pass their yes as --approval "<owner words>".'
+        : 'Pass --approval with the owner\'s existing request words or the recorded approval; ask the owner only when no request or recorded approval covers this launch.');
   }
   if (!identityExempt && (!change || branch !== `change/${change}` || !checkpoint)) {
     add('cwd', 'handoff-authority-or-identity-missing', 'Run from the change worktree on its change/<name> branch with a checkpoint, or use --workspace for a work session elsewhere.');
@@ -189,9 +192,9 @@ export async function startLifecycle(options) {
   let nonChange = Object.hasOwn(NON_CHANGE_ENTRIES, entry) ? NON_CHANGE_ENTRIES[entry] : null;
   let admission = null; let closeAgents = []; let plannerFallback = null;
   const sourceSession = work || nonChange || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
-  let placed = null;
+  let placed = null; let setting;
   const compose = extra => options.rawPacket ?? (work ? composeWorkPacket : nonChange ? composeNonChangePacket : composeLifecyclePacket)(
-    { ...options, change, branch, checkpoint, workspaceTarget: placed?.target, ...(nonChange ? { kind: nonChange, branch: placed?.branch, checkpoint: placed?.checkpoint, workspaceId: placed?.workspace?.workspaceId } : {}),
+    { ...options, setting, change, branch, checkpoint, workspaceTarget: placed?.target, ...(nonChange ? { kind: nonChange, branch: placed?.branch, checkpoint: placed?.checkpoint, workspaceId: placed?.workspace?.workspaceId } : {}),
       provider, model, thinking, sourceSession, selection, closeAgents, ...extra });
   let packet = compose({});
   const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet,
@@ -246,8 +249,8 @@ export async function startLifecycle(options) {
     const resolved = rolePair(await profilesOf(), options.role);
     if (resolved) { ({ model, thinking } = resolved); roleSelection = options.role; }
   }
-  let setting;
   if (!approval?.ownerWords) { try { setting = (await profilesOf()).launchApproval; } catch { /* the default code applies */ } }
+  packet = compose({});
   const problems = startProblems({ ...options, work, nonChange, role: options.role, roleUnknown: Boolean(work && options.role && !roleSelection && !options.model),
     identityExempt: Boolean(nonChange || (work && options.workspace)), setting, change, branch, checkpoint });
   if (problems.length) return refuseProblems(problems);
@@ -472,7 +475,7 @@ export async function markPlanner(options) {
 
 /** The work-return packet: fields composed here, the returning session's text verbatim, and its source session. */
 export function composeWorkReturnPacket({ workId, approval, setting, cwd, agent, text, sourceSession }) {
-  const why = approval?.ownerWords ? approvalText(approval) : `no launch approval needed under ${setting}`;
+  const why = approvalText(approval, setting);
   const parts = [`Work return for ${workId}: ${why}, from ${cwd}${agent ? ` (returning agent ${agent})` : ''}.\nThis is a work return to this work identity's planner, not a lifecycle handoff. Verify your placement, then continue under your own Governance frame; this return grants no new authority.`,
     `## Returned result (written by the returning session)\n\n${text}`];
   if (sourceSession) parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}.`);
