@@ -316,3 +316,12 @@ Result: **stable; ready for Human Acceptance 1.**
   exact packet, through Change Update, a bounded re-review and the
   owner's yes.
 - **Owner decision:** recorded below when given.
+- **Owner decision, 2026-11-10:** "approve 1", after the owner asked
+  whether FB1-CR1 is "not the definition of what a shared rule should
+  provide". Revised option 1: fix FB1-CR1 with a third `pasted` rule,
+  `recovery.archived-change`, whose Statement is the old paragraph "For an
+  archived change: …" moved whole (with "the above" rewritten as a
+  reference to the citing step), cited by each of the three act steps;
+  fix FB1-CR2's label; all as exact text written into the plan through
+  Change Update, re-reviewed, and brought back for the owner's yes before
+  the orchestrator applies it.
