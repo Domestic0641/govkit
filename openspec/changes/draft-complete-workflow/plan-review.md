@@ -364,3 +364,62 @@ and its Checker sections; design D2 step 5, D5 and the Effect envelope;
   the Effect envelope; Automated Evidence 1 to 9 (Automated Evidence 7
   keeps "the whitespace check exits 0"); Human Acceptance 1; the five
   task files and their approval; `skip_specs: true`.
+
+### Change Update (this session)
+
+- **Applied:** W1, as in the correction packet.
+  - `tasks.md` 7.7: three steps. First, normalize the sittings'
+    whitespace within the stated limits. Second, prove the edit is
+    whitespace-only and record it, or record "no whitespace normalization
+    needed". Third, run Automated Evidence 7 as before. The known finding
+    is named.
+  - `design.md` D2: the "Whitespace normalization" paragraph, placed
+    before the pre-integration log paragraph.
+- **Not changed:** the proposal; D1, D3 to D9; the Effect envelope; the
+  five task files; Automated Evidence 1 to 9 and Human Acceptance 1.
+- **`skip_specs`:** kept (`true` before and after).
+- **Validation:** strict validation passes; the staged whitespace check
+  on the changed paths against `d359e0e3` is clean; the CLI still tracks
+  20 tasks, 6 done.
+- **Checkpoint:** `b033bc11` (`update: ...`). Predecessors `863db461`
+  and `d72578e6` are preserved.
+
+### Re-review of the correction (bounded, context-integrated)
+
+- **Preflight:** branch `change/draft-complete-workflow`, merge base
+  `d359e0e3`, tip `b033bc11`, worktree clean;
+  `isPlanningComplete: true`. Coverage `bounded`, as Stage 2 expected; the
+  correction adds one task step and its rule and replaces nothing.
+- **Practice archive** (source `b033bc11`, target `main` `f76b14b2`):
+  `whitespace-failed`, with the same single finding, W1. It remains
+  because the line is in a delivery file, and neither Plan Review nor
+  Change Update may edit delivery files. The corrected task 7.7 now owns
+  its removal before Automated Evidence 7. **Divergence, recorded:** the
+  plan is declared stable with this finding still in the tree. The
+  planning defect (no route to remove it) is corrected. The removal
+  itself is delivery work, so stability is not blocked on it. Change
+  Review's and Change Complete's practice archives will show whether 7.7
+  removed it.
+- **Stage 1:**
+  - The proof method works. In a scratch repository, removing a trailing
+    blank line and trailing spaces left `git diff --ignore-all-space
+    --ignore-blank-lines` empty.
+  - The ledgers are under `W/conversion/<ledger>/`, outside the
+    permitted folders. A whitespace finding in a ledger therefore stops
+    the run instead of disturbing 7.3's held-row diff.
+  - `W/STATUS.md` and the drift register are excluded in the same way.
+  - 7.7 runs after 6.2, so no sitting's step 5 range contains the commit.
+  - 7.8's pre-integration check runs on the delivery checkpoint after it.
+  - The edit is an ordinary worktree change, not an envelope effect.
+  - No finding.
+- **Stage 2:** no further item. E1 is dispositioned and W1 is corrected
+  (cycle 1 of 2).
+  - **Acceptance preview:** as in round 2. Automated Evidence 7's check
+    and expected result are unchanged; task 7.7 does the normalization
+    first.
+  - **Result:** stable at `b033bc11`. The owner's execution approval at
+    `84f5fd44` still covers execution. Neither correction changes
+    protected meaning or any task file.
+  - **Launch:** Change Execute in a fresh session (`worker` role, opus
+    5.5 medium), which resumes at 3.2 per "Instructions for Execute (E1)"
+    above.
