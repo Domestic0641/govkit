@@ -242,3 +242,19 @@ chose.
   Change Execute (orchestrator: `execute` profile, opus medium) through
   `session-handoff.mjs start --entry osgk-change-execute` and ends its
   turn.
+
+### Execution approval
+
+- **Owner's words:** "approve." (owner, 2026-11-10, in reply to the
+  stable return at `84f5fd44`).
+- **Approves:** execution of the plan at `84f5fd44`, and the five task
+  files in `sittings/` at that commit verbatim, with the D1 pairs:
+  `s1-converter.md` (blob `5b798ab75851`), `s2-distiller.md`
+  (`6e49b5b10806`), `s3-audit.md` (`14beb909def6`),
+  `r1-audit-remediation.md` (`535eeac01a70`) and `r2-owner-answers.md`
+  (`b4858acd9264`).
+- **Waived:** the separate ask before each launch ("If I pre-approve it in
+  the plan, I shouldn't have to approve it again.").
+- **Launch:** Change Execute in a fresh session through
+  `session-handoff.mjs start --entry osgk-change-execute`, from the
+  overlay's `execute` profile (opus 5.5, medium).
