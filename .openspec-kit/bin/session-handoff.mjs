@@ -9,8 +9,8 @@ import { loadProfiles } from '../lib/session-handoff/profiles.mjs';
 
 const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
   + ' | start --kind plan|change --coverage new|effectively-new (a bounded round is reviewed in the presiding session and is not dispatched) --round <n> [--owner-decision <ref> | --owner-request <words>] [--approval <owner words> (needed only under always-ask)] [--model <m> --thinking <t>] [--baseline <commit>] [--feedback-file <f>] [--choice local|external]'
-  + ' | start --entry <osgk-skill> --approval "<owner words>" [--note <text>] [--model <m> --thinking <t>] [--feedback-file <f>]'
-  + ' | start --entry osgk-change-initiate --target <name> --approval "<owner words>" (from any checkout; launches in the change worktree, or the default workspace when none exists)'
+  + ' | start --entry <osgk-skill> [--approval "<owner words>" (not needed under ask-on-escalation)] [--note <text>] [--model <m> --thinking <t>] [--feedback-file <f>]'
+  + ' | start --entry osgk-change-initiate --target <name> [--approval "<owner words>" (not needed under ask-on-escalation)] (from any checkout; launches in the change worktree, or the default workspace when none exists)'
   + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> --approval "<owner words>"'
   + ' | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent] [--work-id <id>]'
   + ' | close-source --agent <id>'
@@ -154,7 +154,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
     if (returnText !== undefined) fields.packetText = returnText;
-    if (flags.approval) fields.approval = { ownerWords: flags.approval, ...(flags.note ? { note: flags.note } : {}) };
+    if (flags.approval || flags.note) fields.approval = { ...(flags.approval ? { ownerWords: flags.approval } : {}), ...(flags.note ? { note: flags.note } : {}) };
     if (implementation === 'paseo-review' && !fields.choice && !request.choice) fields.choice = 'local';
     const result = await sessionHandoff(operation, { ...request, ...derived, ...fields, implementation, packet });
     if (result.status === 'refused' && operation === 'start') {

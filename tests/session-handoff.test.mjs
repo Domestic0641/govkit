@@ -507,6 +507,7 @@ test('a work session carries the owner-approved task verbatim and starts nothing
     const path = join(dir, 'task.txt'); await writeFile(path, task);
     const cli = await main(['start', '--work', '--task-file', path, '--model', 'm', '--thinking', 'low'], process.cwd());
     assert.equal(cli.reason, 'approval-missing');
+    assert.match(cli.problems[0].fix, /existing request words or the recorded approval/);
     assert(cli.manualHandoff.includes(`## Task (written by the agent from the owner's request)\n\n${task}`));
     const owner = await main(['start', '--work', '--task-file', path, '--task-source', 'owner', '--model', 'm', '--thinking', 'low'], process.cwd());
     assert(owner.manualHandoff.includes(`## Owner-approved task\n\n${task}`));
@@ -1825,6 +1826,7 @@ test('non-change launches refuse without a launch when target, branch or workspa
 test('a non-change launch needs recorded approval and applies always-ask unchanged', async () => {
   const none = await nonChangeCase({ approval: undefined });
   assert.equal(none.result.reason, 'approval-missing'); assert.equal(none.calls.length, 0);
+  assert.match(none.result.problems[0].fix, /existing request words or the recorded approval; ask the owner only when no request or recorded approval covers this launch/);
   const profiles = await profilesFrom({ version: 1, 'launch-approval': 'always-ask', roles: { planner: {
     workflows: ['osgk-improvement-capture'], default: { model: 'exact/model', thinking: 'low' } } } });
   const ask = await nonChangeCase({ profiles, approval: undefined });
@@ -1997,6 +1999,29 @@ async function withCommandEnv(fixture, action) {
   }
 }
 
+test('a planner return without approval records automatic provenance under ask-on-escalation', async () => {
+  const w = await world(() => ({ exec: executor(), plan: planner() }), { approval: {} });
+  try {
+    const result = await w.start({});
+    assert.equal(result.status, 'returned', JSON.stringify(result));
+    assert(w.sends[0].text.startsWith('Return approval: no launch approval needed under ask-on-escalation, for change x'));
+    assert(!w.sends[0].text.includes('undefined'));
+  } finally { await w.clean(); }
+});
+
+test('a higher-tier lifecycle start without approval needs escalation approval and records its words', async () => {
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': 'ask-on-escalation', roles: {
+    planner: { workflows: ['osgk-plan-review'], default: { model: 'provider/model', thinking: 'high' }, 'first-line': { model: 'provider/model', thinking: 'high' } } } });
+  const w = await world({}, { approval: {}, extra: { profiles } });
+  try {
+    const refused = await w.start({ tier: 'first-line' });
+    assert.equal(refused.reason, 'escalation-approval-required'); assert(!w.calls.some(args => args[0] === 'run'));
+    const launched = await w.start({ tier: 'first-line', escalationApproval: 'owner OK for first-line' });
+    assert.equal(launched.status, 'launched', JSON.stringify(launched));
+    assert(w.sends.at(-1).text.startsWith('Launch approval: no launch approval needed under ask-on-escalation; escalation approval "owner OK for first-line", for change x'));
+  } finally { await w.clean(); }
+});
+
 const initiateArgs = (...extra) => ['start', '--entry', 'osgk-change-initiate', ...extra, '--approval', 'initiate demo; the planning meaning is confirmed'];
 
 test('from the default branch, a named Initiate launch reaches the fresh change worktree', async () => {
@@ -2015,6 +2040,18 @@ test('from the default branch, a named Initiate launch reaches the fresh change 
     await writeFile(f.log, '');
     const ahead = await withCommandEnv(f, () => main(initiateArgs('--target', 'demo'), f.primary));
     assert.equal(ahead.reason, 'initiate-target-checkpoint-mismatch'); assert.equal((await f.calls()).length, 0);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('a named Initiate launch from another checkout needs no approval under ask-on-escalation and its header has no undefined', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const result = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--target', 'demo'], f.primary));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    const sent = await sentOf(f);
+    assert(sent.startsWith('Launch approval: no launch approval needed under ask-on-escalation, for change demo'));
+    assert(!sent.includes('undefined'));
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
 
@@ -2075,6 +2112,9 @@ test('--help prints usage with exit 0 in every form, before any other check', as
   }
   const cli = execFileSync(process.execPath, ['.openspec-kit/bin/session-handoff.mjs', 'start', '--kind', 'plan', '--help'], { encoding: 'utf8' });
   assert.equal(JSON.parse(cli).status, 'help');
+  const { usage } = await main(['--help']);
+  assert(usage.includes('start --entry <osgk-skill> [--approval') && usage.includes('--target <name> [--approval'));
+  assert(usage.includes('--target <name> --approval "<owner words>"') && usage.includes('start --work --task-file <f> --approval'));
 });
 
 test('a call with several problems is refused whole, before any Paseo command, with a corrected command', async () => {
@@ -2107,22 +2147,27 @@ test('a refused call is corrected from its corrected command and launches; the a
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
 
-test('missing approval is approval-missing, or launch-confirmation-required under always-ask; a review needs it only under always-ask', async () => {
+test('a lifecycle start needs no approval under ask-on-escalation and is launch-confirmation-required under always-ask; a review needs it only under always-ask', async () => {
   const f = await commandFixture();
   try {
     const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
-    const none = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate'], f.trees.demo));
-    assert.equal(none.reason, 'approval-missing'); assert(none.correctedCommand.includes('--approval "<owner words>"'));
+    const none = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate', '--note', 'plan stable'], f.trees.demo));
+    assert.equal(none.status, 'launched', JSON.stringify(none));
+    assert((await sentOf(f)).includes('Launch approval: no launch approval needed under ask-on-escalation (agent note: plan stable), for change demo'));
+    const bare = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate'], f.trees.demo));
+    assert.equal(bare.status, 'launched', JSON.stringify(bare));
+    assert((await f.calls()).filter(c => c.args[0] === 'send').at(-1).prompt.startsWith('Launch approval: no launch approval needed under ask-on-escalation, for change demo'));
     const review = ['start', '--kind', 'plan', '--coverage', 'new', '--round', '1'];
     assert.notEqual((await withCommandEnv(f, () => main(review, f.trees.demo))).reason, 'launch-confirmation-required');
     await mkdir(join(f.trees.demo, '.osgk'), { recursive: true });
     await writeFile(join(f.trees.demo, '.osgk/model-roles.yaml'), 'version: 1\nlaunch-approval: always-ask\nroles:\n  planner:\n    default:\n      model: claude-bridge/claude-opus-5-5\n      thinking: low\n');
+    const before = (await f.calls()).length;
     const ask = await withCommandEnv(f, () => main(['start', '--entry', 'osgk-change-initiate'], f.trees.demo));
     assert.equal(ask.reason, 'launch-confirmation-required');
     const askReview = await withCommandEnv(f, () => main(review, f.trees.demo));
     assert.equal(askReview.reason, 'launch-confirmation-required'); assert.deepEqual(askReview.attempts, []);
     assert(askReview.correctedCommand.includes('--approval "<owner words>"'));
-    assert.equal((await f.calls()).length, 0);
+    assert.equal((await f.calls()).length, before);
     const yes = await withCommandEnv(f, () => main([...review, '--approval', 'yes'], f.trees.demo));
     assert.notEqual(yes.reason, 'launch-confirmation-required');
   } finally { await rm(f.root, { recursive: true, force: true }); }
@@ -2245,6 +2290,19 @@ test('--workspace launches a work session into another project through the helpe
     await writeFile(f.stub, STUB.replace(/Cwd: state\.workspaces\.find\(.*?\)\.cwd,/, "Cwd: '/elsewhere',"), { mode: 0o755 });
     const mismatch = await withCommandEnv(f, () => main(args, f.primary));
     assert.equal(mismatch.reason, 'observed-pair-mismatch'); assert.equal(await sentOf(f), undefined);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test('the dagster-etl work form launches under ask-on-escalation on the job approval', async () => {
+  const f = await commandFixture();
+  try {
+    const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+    const cwd = await addForeignWorkspace(f);
+    const task = join(f.root, 'task.txt'); await writeFile(task, 'Run the job.');
+    const args = ['start', '--work', '--task-file', task, '--model', 'claude-bridge/claude-opus-5-5', '--thinking', 'low', '--workspace', cwd, '--approval', 'job approved: nightly etl', '--work-id', 'job-1'];
+    const result = await withCommandEnv(f, () => main(args, f.primary));
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    assert((await sentOf(f)).startsWith('Work session approval: "job approved: nightly etl"'));
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
 
