@@ -283,17 +283,8 @@ test('authorized source edits retain Governance context through continued work a
       const assertContinues = async () => {
         const outgoing = await context();
         assert.equal(outgoing.messages.filter(m => m.customType === 'osgk.cgf').length, 0);
-        const text = outgoing.messages.at(-1).content[0].text;
-        assert.match(text, /Governance context for this response/);
-        assert.match(text, /Working mode:\*\* GOVERNED/);
-        assert.match(text, /self-edit/);
-        assert.match(text, /Candidate rules have not been adopted/);
-        assert.match(text, /If native edit results, actual diffs and the approved scope/);
-        assert.match(text, /continue that work under the retained instructions/);
-        assert.match(text, /unexpected, outside scope, unattributed or uncertain, stop dependent work/);
-        assert.match(text, /timing alone does not establish authorship or authorization/);
-        assert.match(text, /Source changes grant no permission/);
-        assert.doesNotMatch(text, /CANDIDATE_REMINDER|CANDIDATE_NOTICE|Do not re-establish Governance now|return control/);
+        assert.ok(!JSON.stringify(outgoing.messages).includes('Governance context for this response'), 'no mid-turn reminder or candidate notice');
+        assert.ok(!JSON.stringify(outgoing.messages).includes('CANDIDATE_'));
         assert.deepEqual(['osgk.action', 'osgk.cgf-delivery', 'osgk.cgf-failed'].map(type => entries(type).length), baseline);
         assert.equal(entries('osgk.action').at(-1).data.sourceIdentity, originalRecord.sourceIdentity);
       };
@@ -444,13 +435,11 @@ test('Automated Evidence 1: diverged rules warn and continue, absent rules fail 
   assert.match(delivered[0].content, DIVERGED);
   assert.match(delivered[0].content, /Automatic pre-model Governance context/);
   assert.equal(unavailable(delivered[0].content), null);
-  // Reuse continues: the later request carries the retained reminder with the warning.
+  // Reuse continues: the later request carries no reminder; the warning was on the owner-message delivery.
   await f.native('true');
   const later = await f.context();
   assert.equal(later.messages.filter(m => m.customType === 'osgk.cgf').length, 0);
-  const reminder = later.messages.at(-1).content[0].text;
-  assert.match(reminder, DIVERGED);
-  assert.match(reminder, /Governance context for this response/);
+  assert.ok(!JSON.stringify(later.messages).includes('Governance context for this response'));
   assert.equal(f.entries('osgk.cgf-failed').length, failedBefore);
   // Manual recovery in the diverged state binds with the warning too.
   const reestablished = await f.establish();
@@ -460,12 +449,12 @@ test('Automated Evidence 1: diverged rules warn and continue, absent rules fail 
   const broken = await f.events.get('context')({ messages: stripped }, f.ctx);
   assert.equal(unavailable(broken.messages.find(m => m.customType === 'osgk.cgf').content)[2], 'state-result-mismatch');
   await f.native('./osgk governance.confirm-frame');
-  // Manual recovery binds silently and keeps uncertainty; its binding's
-  // reminders carry the warning once a determination is recorded.
+  // Manual recovery binds silently and keeps uncertainty.
   assert.equal((await f.context()).messages.filter(m => m.customType === 'osgk.cgf').length, 0);
   await f.establish();
   const recovered = await f.context();
-  assert.match(recovered.messages.at(-1).content[0].text, DIVERGED);
+  assert.equal(recovered.messages.filter(m => m.customType === 'osgk.cgf').length, 0);
+  assert.ok(!JSON.stringify(recovered.messages).includes('Governance context for this response'));
   await rm(f.root, { recursive: true, force: true });
 });
 
