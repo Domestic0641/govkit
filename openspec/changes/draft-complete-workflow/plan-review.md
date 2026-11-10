@@ -959,13 +959,13 @@ kit's behaviour, and no helper work.
   | --- | --- |
   | What to read | R15b, R16 (Required context) |
   | The review as it stands | R36c, R37a, R158a |
-  | Presenting the items | R268 |
-  | One result per item | R9b, R130a, R160b, R170b |
+  | Presenting the items | review G32 rows 171, 321, 322, 354, 355a, 452c, 485, 743b (absorbed into G2) |
+  | One result per item | R9b, R130a, R160b, R170b; review G32 rows 170, 324 |
   | Earlier acceptance | R30c |
-  | The owner's answer | R11b, R209a, R268 |
+  | The owner's answer | R11b, R209a, R268; frame G5 row 498; review G32 rows 172a, 179b, 323 |
   | Last item of a sequence | R69b, R195a; G2 |
   | Derived statuses | the owner's 2026-10-25 sentences, kept whole |
-  | Routed owner questions | review.dispose routing; G-K items |
+  | Routed owner questions | the sentence's own subject (questions `review.dispose` routes here); not re-traced row by row |
   | The acceptance entry | R155a, R161a |
   | The review and the tasks, The specs, The links, The practice archive, Drift | the text's own leads, made bold |
   | Incoming links | R54, R152 |
