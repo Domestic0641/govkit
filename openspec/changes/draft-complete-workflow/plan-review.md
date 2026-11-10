@@ -990,3 +990,19 @@ kit's behaviour, and no helper work.
 - **Stage 2:** stable. The owner's condition is met for the corrected
   packet. That packet differs from the one at `03c1ac7b` that the owner
   approved, so it goes back to the owner before it is applied.
+
+### Execution approval (FB2 paragraph layout)
+
+- **Owner, 2026-11-10:** "Approve". This answers the request to approve
+  running tasks 11.1 and 11.2 with the corrected `corrections/fb2/`
+  scripts at `04295167`.
+- **Covers:**
+  - the two scripts, `layout-check.mjs` and `expected-blobs.txt`, applied
+    verbatim as they stand at `04295167`;
+  - one new Change Execute session (worker role) to apply them;
+  - tasks 11.1 and 11.2.
+
+  No writing session is used. The owner's earlier condition, that the
+  layout does not change the kit source's meaning, still holds. The
+  following Change Review checks the applied text against the kit source.
+  The separate ask before launch stays waived (design D2).
