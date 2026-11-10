@@ -6,14 +6,15 @@ requests in the same owner turn SHALL receive no injected user-role Governance
 reminder or candidate-source notice while qualification passes. Source,
 session, worktree, ancestry, system-prompt and native result/receipt checks
 SHALL continue at each later context boundary, and a failed check SHALL still
-deliver its existing failure notice and recovery. No extra semantic delivery
-or permission may be inferred from hook execution. Preparation, native
-receipts, complete procedure projection, semantic determination and
-provider-token processing SHALL remain distinct.
+deliver its existing failure notice and recovery.
 
 #### Scenario: Tool follow-ups carry no reminder
 - **WHEN** one owner message causes several tool/model cycles and every qualification check passes
 - **THEN** no follow-up request contains a "Governance context for this response" message and the outgoing messages equal the native conversation messages
+
+#### Scenario: Hook execution grants nothing
+- **WHEN** the context hook runs for a follow-up request
+- **THEN** no extra semantic delivery or permission is inferred from it, and preparation, native receipts, complete procedure projection, semantic determination and provider-token processing remain distinct
 
 #### Scenario: Failed check still reports
 - **WHEN** a follow-up request fails a qualification check
