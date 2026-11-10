@@ -792,6 +792,244 @@ Outputs: `evidence/cr1/` (each ledger and mode with its exit code,
   Change Review" points are now CR1 and CR3, corrected here. AF-7 is
   unchanged.
 
+## 9. R3: step restructure on the owner's feedback FB1
+
+Executor: a new Change Execute session (Opus 5.5, medium), from the stable
+plan at `00060da2` (records at `5745132a`). On resumption the previous
+executor `864d9679-17d7-4f43-9775-6de49ed0564a` was closed by this
+session's `close-source`, as the packet listed; `paseo ls --all -g` shows
+it `closed`.
+
+### 9.1 Launch, wait and check: passed
+
+- **Task approval.** Work-launch task text approved verbatim before
+  launch: **passed**. Source: `plan-review.md`, "Execution approval (FB1
+  correction)". The owner answered "1" (2026-11-10), which approves
+  `sittings/r3-step-density.md` verbatim at `00060da2` on
+  `claude-bridge/claude-fable-5-2` medium. The blob is `ac5e6d357150` at
+  both `00060da2` and B. The separate ask before the launch was
+  **waived, not passed** (design D2).
+- **Before (D2 step 1):** no orchestrator records were waiting to be
+  committed. The worktree was clean on `change/draft-complete-workflow`;
+  B = `5745132a`. Both D1 slugs are listed by `paseo provider models pi`.
+  Start-state checkers (problems, normal/strict): complete 0/0, planning
+  7/7, frame 16/16, change 0/0, review 0/0, execute 0/0, equal to D6.
+- **Command** (one call, Bash time limit 700 s): as 2.1, with
+  `--task-file openspec/changes/draft-complete-workflow/sittings/r3-step-density.md --model claude-bridge/claude-fable-5-2 --thinking medium --task-source owner`
+  and `--approval "1 (owner, 2026-11-10, execution of the draft-complete-workflow FB1 correction at 00060da2), approving the task file sittings/r3-step-density.md at 00060da2; per-launch ask waived: If I pre-approve it in the plan, I shouldn't have to approve it again."`
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `5e637c46-1d4f-4cfc-91cd-e5d1d58314cd`
+  ("Work #1 [8d4cc2b1]"), workspace `wks_964b0e4538a16bd3`; requested
+  `pi`, `claude-bridge/claude-fable-5-2`, `medium` (`owner-named`).
+- **Observed** (first inspect): `pi`, `claude-bridge/claude-fable-5-2`,
+  `medium`, cwd this worktree. Equal to D1.
+- **Wait calls: 1.** It returned `idle`; nothing ran between the launch
+  and the wait.
+- **Commits after B** (`5745132a..7c8b06a2`): `49933124` R3 split
+  archive-change; `ec32d404` R3 rules; `42752102` complete ledger
+  re-pointed; `c5f0fb95` held-row Notes (change, execute); `b387d6ab`
+  provenance (mapping, distillation, catalogue additions); `08ef6d1c`
+  restructure table; `7c8b06a2` R3 done. All three named commits are
+  present. The worktree is clean.
+- **Paths:** `git diff --name-only 5745132a HEAD` lists only
+  `W/drafts/complete.md`, `W/drafts/complete.mapping.md`,
+  `W/conversion/complete/{ledger, distillation, catalogue-additions,
+  progress, for-owner, restructure}.md`, the change and execute ledgers
+  and `W/STATUS.md`. All are within R3's permission.
+- **Cells** (row-by-row comparison against B; the script is outside the
+  repository):
+  - **Change ledger:** 720 rows, none added or removed. Only the Note
+    cells of R438, R444 and R446 changed. No line outside the rows
+    changed.
+  - **Execute ledger:** 662 rows. Only the Note cells of R249, R255 and
+    R257 changed. No line outside the rows changed.
+  - **Label rule:** R438, R444, R249 and R255 replace `archive-change`
+    with `links-and-integration-check` (the pre-integration check). R446
+    and R257 name the three new steps (the scope condition). Nothing else
+    in those Notes changed.
+  - **Complete ledger:** still 534 rows in the same order; no line
+    outside the rows changed. 22 Destination cells changed, all 22 among
+    the 34 rows at `step:archive-change` (29), `…/blocked` (3) and
+    `…/mutates` (2) at `ca511dbf`. That file is the same at `ca511dbf`
+    and B. The 22 split as follows:
+    - 7 rows go to `rule:recovery.mechanical-resolution`;
+    - 5 rows go to `rule:recovery.spec-restoration`;
+    - 8 rows go to `step:links-and-integration-check`;
+    - 2 rows go to `step:links-and-integration-check/blocked`;
+    - 1 row goes to `step:resolve-before-archive`.
+
+    The other 12 rows stay at `archive-change`. Two Notes changed by the
+    label rule only: R74k and R145a, `archive-change` →
+    `links-and-integration-check`. R146 names `archive-change` for the
+    archive transaction and is correctly unchanged.
+  - **`W/STATUS.md`:** only the complete row and the next-step paragraph
+    changed.
+- **Files:** `progress.md` has R3's pass-table row (line 18) and the
+  handoff note "R3 → the owner's read of the drafts" (line 206).
+  `for-owner.md` has "Step restructure (your feedback, 2026-11-10)".
+  `restructure.md` exists.
+- **Counts** (outputs in `evidence/r3/`):
+
+  | Ledger | Normal | Strict | D6 problems |
+  | --- | --- | --- | --- |
+  | complete | 0 problems, 0 warnings (exit 0) | 0, 0 (exit 0) | 0 expected |
+  | planning | 7 problems, 3 warnings (exit 1) | 7, 3 (exit 1) | 7 |
+  | frame | 16 problems, 42 warnings (exit 1) | 16, 42 (exit 1) | 16 |
+  | change | 0 problems, 33 warnings | 0, 33 | 0 |
+  | review | 0 problems, 25 warnings | 0, 25 | 0 |
+  | execute | 0 problems, 0 warnings | 0, 0 | 0 |
+
+  The five other ledgers' outputs are byte-identical to `evidence/cr1/`.
+  Complete's output differs from `evidence/cr1/` only in its destination
+  tally: `action:change.complete` 125 → 113 and `rule` 37 → 49, the 12
+  rows re-pointed to the two rules.
+- **K (as 7.4):** `git diff --quiet d359e0e3 HEAD -- openspec-kit2/` and
+  the worktree diff both exit 0. `check-framework.mjs` exits 0 with 41
+  `ok` lines. `check-server.mjs` (run by the orchestrator) exits 0 with 0
+  problems: `/api/data` 13 actions and `/api/drafts` 7 actions, 0
+  problems each; `PUT` is refused with 405. Afterwards the only
+  `framework-server.mjs` process is the owner's service (pid 4167626).
+- **Second inspect:** `idle`, `claude-bridge/claude-fable-5-2`, `medium`.
+- **Archive (D2 step 6):** `paseo ls --all -g --json` showed `5e637c46-…`
+  `idle`. `paseo archive 5e637c46-1d4f-4cfc-91cd-e5d1d58314cd --json`
+  returned `status: archived`, `archivedAt: 2026-11-10T20:03:07.888Z`.
+  `paseo ls --all -g --json` then lists it with `status: closed`.
+
+### 9.2 Automated Evidence 10 (conservation check): passed
+
+- **Claim:** the restructure changes layout only. Every clause that
+  differs between `change.complete` at `ca511dbf` and at R3's final commit
+  is listed in `W/conversion/complete/restructure.md` with a counterpart
+  and class a, b or c. The unchanged steps and the Records show no
+  difference.
+- **Command:** `node openspec/changes/draft-complete-workflow/evidence/r3/conservation-check.mjs ca511dbf 7c8b06a2`
+  (script and output in `evidence/r3/conservation-check.{mjs,txt}`). The
+  script implements design D4's steps 1 to 4 independently of R3's own
+  script: span, clause split, multiset comparison, and comparison with
+  `restructure.md`'s two tables. `drafts/complete.md` and
+  `W/conversion/complete/` are the same at `ca511dbf` and B.
+- **Result: pass, exit 0.**
+  - Clauses: 219 old and 272 new; 213 unchanged.
+  - Old clauses gone: 6 computed and 6 listed, equal as multisets (classes
+    a 2, b 2, c 2).
+  - New clauses: 59 computed and 59 listed, equal (a 37, b 4, c 18).
+  - Every entry has a class and a counterpart.
+  - `owner-acceptance`, `ready-to-archive`, `record-completion` (compared
+    after its step number, which moves from 4 to 6) and the Records show
+    no difference.
+- **Ledgers from R3's start** (`5745132a..7c8b06a2`;
+  `evidence/r3/ledger-diff.txt` with `ledger-rowdiff.mjs`):
+  - planning, frame and review: no difference;
+  - change: only the Note cells of R438, R444 and R446;
+  - execute: only the Note cells of R249, R255 and R257;
+  - complete: 534 rows, unchanged order, 22 Destination cells (all among
+    the 34 permitted rows) and 2 Notes (R74k, R145a, label only); no line
+    outside the rows changed (9.1).
+
+  Only the permitted cells changed; complete still has 534 rows.
+- **Words per step** (observation, not a pass condition;
+  `evidence/r3/words-per-step.{mjs,txt}`). Every line of the step is
+  counted, header and field lines included, as the feedback counted:
+
+  | Step | Before (`ca511dbf`) | After (`7c8b06a2`) |
+  | --- | --- | --- |
+  | `owner-acceptance` | 627 | 627 |
+  | `ready-to-archive` | 712 | 712 |
+  | `resolve-before-archive` | — | 133 |
+  | `archive-change` | 825 (body 608, Blocked if 153) | 307 (body 189, Blocked if 75) |
+  | `links-and-integration-check` | — | 413 |
+  | `record-completion` | 326 | 326 |
+  | Average | 622.5 (4 steps) | 419.7 (6 steps) |
+
+  These equal R3's figures in `restructure.md`. The two rules' Statements
+  (144 and 84 words) are `Applies: pasted`, so a card still shows them
+  under each citing step.
+- **Limitation:** the check shows where every difference is. It does not
+  judge meaning; Change Review judges each listed difference (design D4).
+  One reviewer pointer comes from R3's "Not placed": the `integration-check`
+  item's Definition, which is outside the compared span and which R3 may
+  not edit, still says the last check is called "from `archive-change`".
+  It is now called from `links-and-integration-check`. The mapping holds
+  it under departure D7 for A4b.
+
+### 9.3 Proofs after R3: passed
+
+- **Automated Evidence 8, rerun: passed.** Command: `node openspec/changes/draft-complete-workflow/evidence/r3/owner-wording-check.mjs 5745132a 7c8b06a2`
+  (script and output in `evidence/r3/owner-wording-check.{mjs,txt}`). It
+  compares exact text at B and at R3's final commit, with whitespace
+  collapsed:
+  - the 27 owner lines of K's `change.complete` card (field labels,
+    Context, Profile and Ref lines aside; a step line is compared after
+    its number): 27 of 27 present at both commits;
+  - the owner's 2026-10-25 sentences from the STATUS decision log, with
+    "M5" dropped as approved (Q4): 2 of 2;
+  - Q6's words in the mapping: present;
+  - the three sentences that carry the owner's Q8 answer, taken from the
+    draft at B (the last check covers everything integrated except the
+    change's ledger): 3 of 3, word for word, at both commits.
+
+  No wording difference.
+  **Method fix:** the first run picked its Q8 sentences by the phrase
+  "covers everything". That also caught the action's Notes sentence on
+  the step count, which R3 revised as class c (`restructure.md` O6). The
+  mapping marks that sentence as agent wording, not owner text. The
+  selection now leaves out the action's Notes. The obligation it proves is
+  unchanged.
+- **Whitespace normalization: not needed.** The merge base with `main` is
+  `d359e0e3`. `git diff --check d359e0e3 7c8b06a2` exits 0 with no
+  findings, so no normalization commit was made.
+- **Automated Evidence 7: passed.** Since 7.7 (`072af4d9`),
+  `git diff --name-only d359e0e3 HEAD` adds only
+  `W/conversion/complete/restructure.md` outside this change folder. That
+  path is within R3's permission. Nothing changed under `openspec-kit2/`,
+  `W/bin/`, `W/docs/`, the review and execute drafts, the roadmap files,
+  `.openspec-kit/` or `.agents/`. The ledger cells are as in 9.1 and 9.2.
+- **`openspec validate draft-complete-workflow --strict`:** "Change
+  'draft-complete-workflow' is valid", exit 0.
+- **Staged whitespace:** `git diff --cached --check d359e0e3` exits 0, with
+  this section's files staged.
+
+- **Pre-integration check (as 7.8): pass.** The check ran with `./osgk
+  integration-check run` on the staged delivery, before this record was
+  added. The tree below is `HEAD` `7c8b06a2` plus `evidence/r3/`, sections
+  9.1 to 9.3 up to the staged-whitespace line, and the 9.1 to 9.3 ticks.
+  The log is at `/tmp/draft-complete-workflow-pre-integration-r3.log`,
+  outside the repository (design D2). The checkpoint's tree differs from
+  the checked tree only by this record and the FB1 delivery note below.
+
+  ```text
+  pre-integration check: pass
+  tree: 442836ed5f85f99fbeeb292a16fc9b960efbc2a4
+  declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+  command: ["node","scripts/pre-integration-check.mjs"]
+  exit: 0
+  duration: 186668ms
+  tests 564, pass 562, fail 0, cancelled 0, skipped 2, todo 0 (from the log's TAP summary)
+  pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (openspec/changes/draft-complete-workflow/model-roles.yaml changes kit behaviour)
+  ```
+
+### FB1 delivery note (for Change Review, new count round 1)
+
+- **Tasks:** 25 of 25 ticked. Section 9 was done by this session from
+  the stable plan at `00060da2`.
+- **Delivery since the last reviewed checkpoint (`5745132a`):** R3's
+  seven commits (`49933124..7c8b06a2`) and this `execute:` checkpoint
+  (`C/evidence.md` section 9, `C/evidence/r3/`, `C/tasks.md`).
+- **Sessions:** R3 (`5e637c46-…`, Fable 5.2 medium) was launched,
+  observed, checked and archived (`closed`). The previous executor
+  `864d9679-…` was closed by `close-source`. No sitting is left open.
+- **Proofs:** Automated Evidence 10 passed, with all 65 differences listed
+  and classed. Automated Evidence 8 and 7 passed. Strict validation and
+  the whitespace checks are clean. The pre-integration check passed.
+  Ledger counts equal D6; complete is at 0/0; the K checks are clean.
+- **For Change Review:**
+  - the meaning of each listed difference in `restructure.md`: the 4 class b
+    references (O1, O2, N19, N20) and the repeated scope clauses (N2 to
+    N5) are the entries R3 itself flags for a reviewer;
+  - the `integration-check` item's Definition still says "from
+    `archive-change`" (9.2, limitation), held under mapping D7 for A4b;
+  - AF-7 and the round 1 points (8.2) are unchanged.
+
 ## Delivery summary
 
 - **Tasks:** 20 of 20 ticked.
