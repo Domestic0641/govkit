@@ -689,7 +689,7 @@ below: `HEAD` `072af4d9` plus the 7.7 record and the 7.7 and 7.8 ticks)
 before this record was added. The log is at
 `/tmp/draft-complete-workflow-pre-integration.log`, outside the repository
 (design D2), so the delivery checkpoint's tree differs from the checked
-tree only by this record and the delivery summary below.
+tree only by this record, the delivery summary and the checkpoint note below.
 
 ```text
 pre-integration check: pass
@@ -723,3 +723,9 @@ Result: **pass**, exit 0, 309 s.
     pre-integration check on the integrated tree (for-owner T3).
 - **Not done here:** Automated Evidence 9 (cost record) is Change
   Complete's; Human Acceptance 1 follows independent review.
+
+**Checkpoint note.** `43c78c2f` carried this record under the prefix
+`draft-complete-workflow:` instead of the Operations `execute:` working
+commit message. History is not rewritten; the `execute:` commit that adds
+this note is the delivery checkpoint handed to Change Review. Nothing but
+`evidence.md` differs from the checked tree.
