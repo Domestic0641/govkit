@@ -88,3 +88,14 @@
 - Practice archive (`openspec-archive-rehearsal.mjs --target-ref d359e0e3ef6d54e2e033919002478ecbdeea0a7f --run-integration-check`): `passed`. Whitespace findings: none. `specCombination` passed for `openspec/specs/governed-work/spec.md` (merged and expected digest `1d47c95e37d7269b710cd31028a93f224bfcd7fab0d1675dd2f76a44545f9aa0`).
 - `integrationCheck`: **pass**, checked tree `6d8dae2145e50f1768ab630e3fdf98aedc488b37` on target commit `d359e0e3ef6d54e2e033919002478ecbdeea0a7f`. Declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` (from the target; the branch declaration is identical). 568 tests, 566 pass, 0 fail, 2 skipped.
 - Owner waiver on record: live agent-behaviour check, **waived** (not passed).
+
+## Completion: archive result
+
+- `openspec-native.mjs archive honor-ask-on-escalation-launches --json --yes`: success, no warnings. Archived as `openspec/changes/archive/2026-11-10-honor-ask-on-escalation-launches`. Specs updated: `openspec/specs/governed-work/spec.md` (1 requirement modified: "The agent states the launch before it starts"; 0 added, removed or renamed).
+- `--compare-synced` against the saved practice-archive JSON: `passed`, no divergence.
+- `openspec validate --specs --strict`: 27 passed, 0 failed.
+- The active change has no working copy; it exists only at the archive path.
+- Strategy reconciliation: no origin roadmap item, no change to priority, sequence, dependency, boundary or objective. No Roadmap Develop input. Roadmaps are not edited.
+- Candidate improvement (from Change Review F1, not acted on here): restore the `always-ask` escalation-only launch path in `startProblems`.
+- Waived by the owner: live agent-behaviour check. Acknowledged: local `npm ci` (F2).
+- Paseo workspace `wks_f52aa7084b1017b8` and its worktree are retained.
