@@ -264,7 +264,7 @@ Every rule here is already in `framework.md` or `drafts/execute.md`; no group ad
 
 #### G36 · `command:session-launch` (adds nothing)
 
-**Already stated**: a separately authorized handoff goes through the launch helper, which verifies placement; no action closes a session (R138, R193, R209b).
+**Already stated**: a separately authorized handoff goes through the launch helper, which verifies placement (R138, R193). Holds by absence: no command's Effects closes a session (R209b); the item has no such sentence (remediation R1, audit AF-6).
 
 #### G37 · `command:worktree` (adds nothing)
 
