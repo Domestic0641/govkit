@@ -8,9 +8,9 @@ Every sitting reads this first and updates it last. One line per pass: who, when
 | 1 inventory | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-10) | skeleton: 323 rows (137 headings/items, 186 prefilled paragraphs); 207 split rows, 0 appended; per-file log below |
 | 2a classify (plain) | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-10) | 530 rows, 0 problems, 0 warnings; 85 `review:` (7 `action:change.complete/step:*`); one commit per file (`1bbc153c`, `e11fa1a7`, `e2f9569f`, `acd4f319`, `d175b3bc`, `6fb5374d`) |
 | 2b classify (rest) | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | 530 rows, 0 problems, 0 warnings; 0 `review:` rows and 0 `step:*` (85 settled, the 7 `step:*` labelled); 122 rows changed (`2b` in the Note): the 85 `review:` rows and 37 unmarked rows re-pointed for the two drafted steps; 1 id declared (`command:openspec-archive`); 0 conflicts; sample and judgment calls below |
-| 3 distill | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `distillation.md`: 41 groups (G1 to G41) in Parts A to D, Part E for the held rows and pending questions; 534 rows, 0 problems, 0 warnings; 356 rows grouped, each in exactly one group, plus 6 `routing-layer:` rows (G12); 17 rows held for other workflows' actions (Part B); 4 decision rows appended (R324 to R327) and 5 re-pointed (`3:` Notes); 9 held items named (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2); 7 departures (D1 to D7); Part E cites or absorbs the 53 held rows and names the 19 pending-question rows |
+| 3 distill | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `distillation.md`: 41 groups (G1 to G41) in Parts A to D, Part E for the held rows and pending questions; 534 rows, 0 problems, 0 warnings; 356 rows grouped, each in exactly one group, plus 6 `routing-layer:` rows (G12); 17 rows held for other workflows' actions (Part B); 4 decision rows appended (R324 to R327) and 5 re-pointed (`3:` Notes); 9 held items named (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2); 6 departures (D1 to D6; a seventh, a `Blocked if` on the judge step, was withdrawn in pass 4b because the schema does not allow it); Part E cites or absorbs the 53 held rows and names the 19 pending-question rows |
 | 4a catalogue drafts | converter | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10; the compressed shape gives 4a to the distiller) | `drafts/complete.md`: 2 new commands (`integration-check`, `openspec-archive`) and the `change-ledger` item drafted whole from `drafts/review.md`'s text with 2 additions merged (the acceptance and completion entries: Write rules and Properties); templates drafted whole: `change-ledger/acceptance.md`, `change-ledger/completion.md`; examples: `examples/change-ledger/acceptance.md`, `examples/change-ledger/completion.md` (new drafts), `examples/change-ledger-run.md` and `examples/timeline.md` (edited; no entry renumbered); `idea-ledger/disposition.md`, its example and `examples/idea-ledger-run.md` checked and left unchanged (the realized outcome is already in the template; the example idea is a single change); checker 0 problems; kit diff against `d359e0e3` exits 0; `node bin/check-server.mjs` 0 problems |
-| 4b action drafts | distiller | not started | |
+| 4b action drafts | distiller | done (distiller, Claude Fable 5.2 medium, S2, 2026-11-10) | `change.complete` drafted in `drafts/complete.md`: 4 steps, 2 records, 3 routes (`archived` with `Command: integrate`, `not accepted`, `blocked` explicit); `drafts/complete.mapping.md` written; `for-owner.md`: 0 conflicts, 1 assumption, 7 questions; 6 departures (D1 to D6); 18 held items (H-K1 to H-K4, H-I1 to H-I3, H-D1, H-D2, H-E1, H-E2, H-T1 to H-T7); 16 Note cells changed in the other ledgers (change 5, execute 5, frame 5, planning 1), no destination; checker: complete 0 problems and 0 warnings, strict and non-strict; planning 7, frame 16, change 0, review 0, execute 0 problems, strict and non-strict, as D6; kit diff against `d359e0e3` exits 0; `check-server.mjs`: `/api/drafts` 7 actions, 0 problems |
 | 5a audit | converter (fresh) | not started | |
 | 5b for-owner | distiller | not started | |
 | owner review | owner | not started | |
@@ -56,6 +56,31 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 5. `rule:roadmap.sequencing` for "dependencies are closed" (R30d, R145d): changed to `rule:roadmap.relationship`, which holds the dependency rule.
 6. `superseded:M16` for the route selection and the policy values (R75, R184, R185): changed to `command:integrate`, which reads the policy; M16 covers asking for or explaining the policy, not what the command does under each value.
 
+## Pass 4b record (distiller, S2)
+
+**Checker counts** (from W, strict and non-strict the same in every ledger):
+
+| Ledger | Problems | Warnings | D6 | Changed warnings and the element |
+|---|---|---|---|---|
+| complete | 0 | 0 | no ledger | new |
+| planning | 7 | 3 | 7, 3 | none |
+| frame | 16 | 42 | 16, 42 | none |
+| change | 0 | 33 | 0, 32 | +1: complete R243a goes to `change.write` › `write-plan` and the change distillation does not cite it (S1's row) |
+| review | 0 | 25 | 0, 9 | +16: 14 complete rows go to `review.dispose` › `correction-reach` (R8c, R30b, R32a, R37c, R38, R39, R139b, R145b, R148c, R155b, R157c, R158b, R161b, R171b) and 2 to `review.delivery` › `outcome-evidenced` (R9a, R160a); S1 left 31, and pass 2b took 6 rows off `correction-reach` (R101 to R104, R105c, R203c) |
+| execute | 0 | 0 | 0, 0 | none |
+
+`git diff --quiet d359e0e3 -- openspec-kit2/` exits 0. `node openspec-kit2/bin/check-server.mjs`: `/api/data` 13 actions, `/api/drafts` 7 actions, 0 problems each (the check binds a local port for its own requests and exits; no service was started or left running).
+
+**Consistency cross-check** (templates and examples against each other, against the drafted actions and against the ledger Write rules). Result: 7 points found; 4 fixed in this workflow's drafts, 3 recorded as held items; none left open without a home.
+1. *Completion entry against the one commit.* The adopted Write rule and K's example put the merge, push and cleanup results in the completion entry, which the route commits before integration. Fixed in the drafts: the item's sentence, the template and the example (departure D3; H-I2, H-T2, H-T4; for-owner Q1).
+2. *K's completion example against the drafted action.* It archived on the default branch after a fast-forward merge. Fixed: the archive is in the route's one commit on the change branch and the merge is the command's (H-T4, H-T5, H-T6).
+3. *Success measures.* K's acceptance example carried them; the card has `record-completion` mark them pending. Fixed: they are the completion entry's, with the `pending` property (H-T1 to H-T4).
+4. *Properties against templates.* The item's Properties (`of`, `approved`, `realized`; `pending`) match the two templates and both examples; the entry kinds, the route names (`archived`, `not accepted`, `blocked`) and the action name in every header match the draft. No entry was renumbered, so the review and evidence examples' references (entries 4 to 8) stand.
+5. *`drafts/execute.md` against the blocked route.* It reads a failed check after the archive "from the archived ledger's evidence entry"; this action records it on the blocker entry. Held, not edited: H-E1 (and H-E2 for the Note's "pending A1c").
+6. *The drafted blocker template (A1b) against this action's blocker.* It has no place for the stop's kind or the three default-branch options. Held, not edited: H-T7.
+7. *`framework.md`'s helper callers.* `openspec-archive-rehearsal`, `plan-readiness` and `branch-cleanup` name "the archived route command", "the archive route" and "the local-only route". Held: H-K2, H-K4 (with H-K3).
+Checked and consistent, no change: `drafts/review.md`'s delivery passed route (passes the evidence per done item and the intent) and its archived-correction sentences; `sequence.item-status` and `roadmap.relationship` (the realized question at `owner-acceptance`); the idea ledger's disposition template (`realized`, written by the `archived` route); the evidence example's entry 7 ("change.complete records the same line at the archive"); the reach list (a not-accepted answer is an open line routed by review.dispose).
+
 ## Handoff notes
 
 (what the next sitting must know that the files above do not say; keep short, newest last)
@@ -86,3 +111,35 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 2. A project-configuration stop (an `invalid-declaration` held only by T): the kit stops for the owner (R66h, R215d); the framework's blocked route goes to `review.dispose`.
 3. A non-serious judged-stop grant that stays inside Completion (R105c): a `change.complete` step, or `review.dispose`'s disposition.
 
+### S2 → S3 (distiller, Claude Fable 5.2 medium, 2026-11-10)
+
+**State.** 534 rows, 0 problems and 0 warnings, strict and non-strict. No `review:` row, no conflict. `drafts/complete.md`: `change.complete`, `integration-check`, `openspec-archive`, `change-ledger` whole. Mapping: `drafts/complete.mapping.md`. Sheet: `for-owner.md`.
+
+**Departures (mapping, "Departures").**
+- D1: four steps where the card has two (`ready-to-archive`, `archive-change` added). The gate and the rerun of the pre-integration check are called from these steps, not run by the route's command.
+- D2: no `resume-archived` step; the archived-change recovery remains as scope conditions.
+- D3: the completion entry records nothing after the route's commit.
+- D4: completing past a recorded review blocker is decided at review.dispose's stop.
+- D5: an owner need this action's blocker raises is asked at `owner-acceptance` on re-entry.
+- D6: the blocked route is explicit (tooling).
+
+**Open questions and recommendations (`for-owner.md`).** A1 recovery remains. Q1 completion entry without integration results (recommended). Q2 review blockers decided at review.dispose (recommended). Q3 owner-only decisions return to the acceptance stop (recommended). Q4 "(a kit helper, M5)" in the copied owner sentence (keep until adoption). Q5 the mechanical default update is a merge before the route's commit (accept as helper mechanics). Q6 no link helper (leave as text). Q7 plain acceptance result words (recommended).
+
+**The 53 rows.** All cited or absorbed in distillation Part E, on lines naming each ledger. No destination changed. Note cells changed: change rows 436, 438, 442, 444, 446; execute rows 247, 249, 253, 255, 257; frame rows 1481, 1611, 1672, 1711, 1712; planning row 565b. The table is in the mapping.
+
+**Pending questions.** Archived-change recovery: remains (execute A2 and review A3 keep their sentences). Archived own-branch admission: H-K1. Item 7's pair: settled (H-I1). KM-11's default-only invalid declaration: a blocked cause asked at the acceptance stop.
+
+**Hardest groups, worth the audit's time.**
+- G4 (`archive-change`): 34 rows in one act step; the order of the comparison, restoration, verification, link rewrites and the last check; the two mechanical default updates.
+- G8 with G11 (the blocked route, H-D1, H-D2): the kit's judged stop spread over the blocker entry, review.dispose and the acceptance stop. Check that R101 to R105 lose nothing.
+- G5 and G39 (the completion entry, D3): R164a against R90d and R186.
+- G2: 20 rows plus 22 held rows of other ledgers in one step; check the acceptance results wording (Q7) against frame row 1996 and review rows 170, 324.
+- G27 (H-K3): the local-only mode and the "integrates only a checked tree" sentence are new text for an adopted command.
+
+**Shortened or not done.**
+- The sample was 17 of 348 rows; the 37 rows re-pointed in 2b and the 5 in pass 3 were not sampled again after the move.
+- Command groups (G24 to G37) say "already stated" from a reading of each item's Definition against the rows' statements; the 53 `integrate` rows and 24 rehearsal rows were read at 230 characters each in pass 3, not in full.
+- No scenario table or replay was written (the execute mapping has both); the audit's replay is D7's.
+- The `idea-ledger` item was not drafted whole: nothing in it changes.
+- `integration-check` was drafted here although four earlier workflows declared it; `drafts/execute.md` does not hold it.
+- One point for the audit to judge: `owner-acceptance` is the first step, so the guards run after the owner's yes, as in the kit. A guard that fails then blocks after acceptance.
