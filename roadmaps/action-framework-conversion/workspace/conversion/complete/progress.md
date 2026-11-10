@@ -26,6 +26,7 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 | 3 | `openspec/specs/default-branch-integration/spec.md` | 22 | 0 | 0 | 0 | 0 (ledger: 84 problems, 0 warnings); R224, R238 and R239 changed since `64424a6f` (`--eligible-prefix`, literal paths) and were re-read at `d359e0e3`; the commands' own mechanics |
 | 4 | `openspec/specs/live-behaviour-checks/spec.md` | 23 | 7 | 0 | 0 | 0 (ledger: 68 problems, 0 warnings); read as execute read the testing standard's live-check sections (R268–R295); no kit drift since `64424a6f` |
 | 5 | `.openspec-kit/standards/operations-and-handoffs.md` (11 sections) | 69 | 2 | 0 | 3 | 0 (ledger: 1 problem, 0 warnings); every paragraph carries the frame ledger's reading (R486–R565, R2329–R2331), translated and named in the Note; R271, R272 and R283 changed since `64424a6f` (`--eligible-prefix`) and were re-read at `d359e0e3`; R272 is new, with no frame row; the 3 `review:` rows are publication-policy rows (M16) |
+| 6 | `openspec/specs/agent-action-runtime/spec.md` (1 requirement) | 1 | 0 | 0 | 1 | 0 (ledger: 0 problems, 0 warnings); carries execute R435 and review R774; `review:` for the archived-change recovery; unchanged since `64424a6f` |
 
 ## Handoff notes
 
