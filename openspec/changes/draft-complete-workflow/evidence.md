@@ -241,3 +241,14 @@ D6.**
   sitting's paths. Every content check passes. Option 3's file edits
   would cost an owner re-approval for a risk the orchestrator's
   after-sitting check already detects.
+
+#### Whitespace note for task 7.7
+
+At checkpoint `8f4a2794`, `git diff --check <merge-base> HEAD` passes on
+this change folder's paths. Over the whole delivery it reports one
+finding in a sitting's file:
+`W/conversion/complete/catalogue-additions.md:18: new blank line at EOF`
+(last touched by S2 pass 3, `13cf181a`). The orchestrator wrote no part of
+it and has not edited it. Task 7.7's whitespace check over the whole
+delivery will fail until a sitting (R1 or R2) or a governed correction
+removes the line.
