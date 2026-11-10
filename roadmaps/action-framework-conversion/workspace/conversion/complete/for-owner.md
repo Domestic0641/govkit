@@ -102,3 +102,28 @@ None. No row is `conflict:`. In three places the kit and the design disagree. Ea
 **Compared with the earlier audits:** planning had 1 miss in 75, review 2 in 74 and execute 1 in 44; complete has 1 in 36. As before, the material loss sits in an "adds nothing" group.
 
 ## Owner answers
+
+Recorded verbatim by the Execute orchestrator (task 6.1, 2026-11-10). The
+owner's messages are quoted in order; the orchestrator's replies between
+them are summarized in brackets.
+
+[After the eight questions were presented, the owner asked for each
+decision in simple language, with its practical consequences and the
+reason for the recommendation, and was answered. Then:]
+
+> q1 - ok
+> q2 - agree
+> q3 - ok
+> q4 - i dont know what m5 is
+> q5 - ok
+> q6 - ok - but i identify it as a helper candidate when we get to that roadmap item
+> q7 - yes
+> q8 - ok
+
+[The orchestrator explained that M5 is the mapping brief's rule "Mechanics
+are not judgment", whose label was carried into the owner's 2026-10-25
+sentence, and offered for Q4: (a) drop "M5" now, so the sentence reads
+"One command (a kit helper) shows…" (recommended); (b) keep it until A4b;
+(c) drop the whole parenthesis. Then:]
+
+> approve.
