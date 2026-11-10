@@ -47,9 +47,9 @@ Rows = the file's rows after the pass, split rows (`R<n>a`…) included. `review
 - The archived-change recovery (execute Q6, review departure D5), undecided for A1c: R14, R29b, R66o, R68b, R68f, R74i, R74l, R95, R105a, R107–R118, R126, R177, R203d, R205, R212b, R217a, R217b, R323. R113–R118 and R217b are `action:change.complete/step:*` with the proposed step `resume-archived`.
 - HANDOFF item 32 and item 34 (A1c's part): R69b, R195a (the realized question and the material-consequence check at the acceptance stop; carry planning R697).
 - Item 7's acceptance pair: R9b, R130a, R148b, R155a, R160b, R170b.
-- Blocker disposition (the skill has the owner decide recorded review blockers at Complete; in the framework `delivery passed` leaves only with no open line, so `review.dispose` decides): R38, R39, R101–R104, R105c. The other rows on this reading are plain `action:review.dispose/step:correction-reach`.
+- Blocker disposition (the skill has the owner decide recorded review blockers at Complete; in the framework `delivery passed` leaves only with no open line, so `review.dispose` decides), all `review:action:review.dispose/step:correction-reach`: R8c, R30b, R32a, R37c, R38, R39, R101–R104, R105c, R139b, R145b, R148c, R155b, R157c, R158b, R161b, R171b, R203c.
 - Publication policy (M16): R75–R77, R180, R183–R185, R201b, R74e, R257–R259.
-- Others: R30d and R145d (dependencies, `rule:roadmap.sequencing`), R74d (strategy-only drift), R53, R54, R74a, R149, R152, R172–R176 (archive link rewriting: no command id; proposed `archive-links`), R66h and R215d (the project-configuration stop for the owner).
+- Others: R30d and R145d (dependencies, `rule:roadmap.sequencing`), R74d (strategy-only drift), R53, R54, R68e, R74a, R149, R152, R172–R176 (archive link rewriting: no command id; proposed `archive-links`), R66h and R215d (the project-configuration stop for the owner).
 
 **Ids not created.** The real OpenSpec archive has no command id (proposed `openspec-archive` in R67b's Note); archive link rewriting has none (proposed `archive-links`). Both rows go to `action:change.complete/route:archived`, so the checker stays at 0. `command:integration-check` is redeclared in `catalogue-additions.md`.
 
