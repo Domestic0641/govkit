@@ -172,3 +172,73 @@ recorded.
   still changes no accepted behaviour contract.
 - **Proof:** Automated Evidence 6 gains the archive record. The other
   labels are preserved.
+- **Validation:** `openspec validate draft-complete-workflow --strict`
+  passes; the staged whitespace check against `d359e0e3` is clean.
+- **Checkpoint:** `84f5fd44`, `update: draft-complete-workflow plan review
+  round 1 correction (RF1: orchestrator archives finished sittings)`;
+  predecessors `2a641201` and `18313e76`, preserved.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this session (checkpoint
+  `84f5fd44`).
+- **Placement:** branch `change/draft-complete-workflow`, base `d359e0e3`
+  (merge base with `main`), tip `84f5fd44`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; 20 tasks; strict validation
+  passes; labels unchanged and in order; one Effect envelope and one
+  Documentation Plan. Result: `ready`.
+- **Practice archive:** `passed`; no paths; no whitespace findings
+  (source `84f5fd44`, target `d359e0e3`).
+- **Count:** round 2 of the current count.
+- **Coverage and rigor:** `bounded`; Focused. The correction changes one
+  session rule, its envelope row and its records. It does not replace the
+  result or its framing.
+- **Stage 1:** context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Read the diff `2a641201..84f5fd44` and the parts of the plan it touches:
+the proposal's Origin, What Changes and Automated Evidence 6; D2's rules,
+"Closing sessions", steps 2, 4, 5 and 6; D5; Risks; the Effect envelope;
+tasks 2.2 to 7.6; and D8's cost method.
+
+- The archive comes after step 5's check, while the sitting is idle, and
+  its record is written with step 5's record, so the worktree stays
+  untouched while a sitting runs. Step 4's "nothing between waits" is
+  kept: the `paseo ls` calls come after the sitting is idle.
+- A failed sitting is never archived; D5 keeps it as it is. A failed
+  archive is recorded and listed, and does not stop the run, matching the
+  envelope row.
+- The host-memory retry stays inside the helper's 3-call limit and does
+  not change provider, model, thinking, task or approval.
+- No sitting task file mentions closing; none needs to change.
+- D8 finds sessions by their Pi files. Archived agents keep those files:
+  for example, agent `6fea4c59`, archived 2026-11-06, still has its
+  `nativeHandle` file. The cost record is unaffected.
+- `paseo archive --help`: without `--force` it does not interrupt a
+  running agent, so the idle condition and the no-`--force` limit agree.
+
+No finding.
+
+### Stage 2 (presiding planner)
+
+No item needs disposition or correction. RF1 is applied as the owner
+chose.
+
+- **Roadmap:** no roadmap consequence.
+- **Acceptance preview:**
+  - Automated Evidence 1 to 8: Execute records them (tasks 7.1 to 7.7),
+    each with a check and an expected result;
+  - Automated Evidence 9: Change Complete records it before the real
+    archive (D8);
+  - Human Acceptance 1: the owner's read of the drafts after Change
+    Review. Not inferred.
+- **Pending real-use proof:** A4b, C1 and C2, as the proposal states.
+- **Result:** stable at `84f5fd44`. Execution needs the owner's yes, which
+  approves the five task files in `sittings/` at `84f5fd44` verbatim, with
+  the D1 pairs (design D2, "Approval"). On that yes, this planner launches
+  Change Execute (orchestrator: `execute` profile, opus medium) through
+  `session-handoff.mjs start --entry osgk-change-execute` and ends its
+  turn.
