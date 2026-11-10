@@ -269,3 +269,70 @@ finding in a sitting's file:
 it and has not edited it. Task 7.7's whitespace check over the whole
 delivery will fail until a sitting (R1 or R2) or a governed correction
 removes the line.
+
+## 4. S3: audit and owner sheet (passes 5a and 5b)
+
+### 4.1 Launch record
+
+- **Before (D2 step 1):** orchestrator records committed as `a26b2f41`
+  (`draft-complete-workflow: orchestrator records before S3`). Worktree
+  clean; B = `a26b2f41`. The task file's blob at B equals the approved
+  one (`14beb909def6`). Start-state checkers: complete 0/0 (normal and
+  strict), planning 7/7, frame 16/16, change 0/0, review 0/0, execute 0/0
+  (problems).
+- **Command** (one call, Bash time limit 700 s): as 2.1, with
+  `--task-file openspec/changes/draft-complete-workflow/sittings/s3-audit.md --model claude-bridge/claude-opus-5-5 --thinking high`
+  and the same `--task-source owner --approval "…"`. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `bfcb749c-d73d-4dfa-948c-171d6c6b4789`
+  ("Work #1 [e8615c9b]"), workspace `wks_964b0e4538a16bd3`; requested
+  `pi`, `claude-bridge/claude-opus-5-5`, `high` (selection `owner-named`).
+- **Observed** (first inspect): `pi`, `claude-bridge/claude-opus-5-5`,
+  `high`, cwd this worktree. Equal to D1.
+
+### 4.2 Wait and check: passed
+
+- **Wait calls: 1.** `paseo wait bfcb749c-… --timeout 3300 --json`
+  returned `idle`, with nothing run between launch and wait.
+- **Commits after B:** one, `8f292ff9` S3 audit and owner sheet. Worktree
+  clean.
+- **Paths:** `git diff --name-only a26b2f41 HEAD` lists only
+  `W/STATUS.md` and `W/conversion/complete/{audit, for-owner,
+  progress}.md`. The STATUS diff has two hunks: the complete row and the
+  next step.
+- **`audit.md`:** parts 1 to 10 and a remediation list labelled by weight
+  and kind. The replay (part 9) covers D7's five points: the acceptance
+  stop and the realized question, the completion guards, the Done status
+  edit, the practice archive and the pre-integration check on the
+  integrated tree, and the archive, integration, publication and
+  retained workspace. It treats the cost record as the plan's duty, not a
+  finding. Findings: AF-1 to AF-7, 3 material (AF-1, AF-2, AF-3), 4
+  minor; AF-2 needs the owner (Q8).
+- **`for-owner.md`:** **Questions for the owner** (Q1 to Q8) and an empty
+  **Owner answers** heading at the end.
+- **Handoff note:** `progress.md`, "S3 → remediation".
+- **Server (recurrence check for E1):** nothing S3 added mentions
+  `check-server.mjs` or a server, and after S3 the only
+  `framework-server.mjs` process is the owner's service (pid 4167626).
+  No recurrence.
+- **Counts** (outputs in `evidence/s3/`): unchanged from the start state.
+
+  | Ledger | Normal | Strict |
+  | --- | --- | --- |
+  | complete | 0 problems, 0 warnings | 0, 0 |
+  | planning | 7 problems, 3 warnings | 7, 3 |
+  | frame | 16 problems, 42 warnings | 16, 42 |
+  | change | 0 problems, 33 warnings | 0, 33 |
+  | review | 0 problems, 25 warnings | 0, 25 |
+  | execute | 0 problems, 0 warnings | 0, 0 |
+
+- **K** (run by the orchestrator): `git diff --quiet d359e0e3 --
+  openspec-kit2/` exits 0; `check-framework.mjs` exit 0, 41 `ok`;
+  `check-server.mjs` 0 problems, `/api/drafts` 7 actions. No server of
+  the check was left running.
+- **Second inspect:** idle, `claude-bridge/claude-opus-5-5`, `high`.
+- **Archive (D2 step 6):** `paseo ls --all -g --json` showed
+  `bfcb749c-…` `idle`. `paseo archive
+  bfcb749c-d73d-4dfa-948c-171d6c6b4789 --json` returned `status:
+  archived`, `archivedAt: 2026-11-10T18:03:23.943Z`; `paseo ls --all -g
+  --json` then lists it with `status: closed`.
