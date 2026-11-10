@@ -169,11 +169,11 @@ checked each lead and split point against the complete ledger rows it
 carries (`plan-review.md`, "FB2 meaning check against the kit source"),
 and the following Change Review checks the applied text the same way.
 
-- [ ] 11.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb2/<script> .` for `1-drafts.py` and then `2-records.py`. Expected:
+- [x] 11.1 From the worktree root, at a clean tree, run `python3 -I openspec/changes/draft-complete-workflow/corrections/fb2/<script> .` for `1-drafts.py` and then `2-records.py`. Expected:
   - both scripts exit 0; a failed assertion stops the run (design D5), and nothing is adapted;
   - `git status --porcelain` lists exactly the five files of `expected-blobs.txt`, and `git hash-object` of each equals its listed blob;
   - one commit, `draft-complete-workflow: paragraph layout (FB2)`.
-- [ ] 11.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb2/`:
+- [x] 11.2 Rerun and record the proofs in a new `evidence.md` section, with outputs under `evidence/fb2/`:
   - Automated Evidence 11 with `corrections/fb2/layout-check.mjs 641bf122 <11.1 commit>`: pass;
   - Automated Evidence 8 with `evidence/r3/owner-wording-check.mjs 5745132a <11.1 commit>`: pass;
   - complete normal and strict at 0 problems, the other five ledgers at D6's problem counts, and no ledger file changed since `641bf122`;

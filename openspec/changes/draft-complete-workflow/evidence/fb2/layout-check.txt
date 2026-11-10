@@ -1,0 +1,6 @@
+text without the listed leads and markers: identical
+action fields, records, routes and step parts: identical
+catalogue fields other than rule Statements: identical
+leads added: 19 in steps, 5 in rules (78 words); existing leads made bold: 5; rule list items: 6
+FB2 layout check: pass
+AE11 exit 0

@@ -1134,6 +1134,101 @@ with its exit code, `check-framework.txt` and `check-server.txt`).
   FB1-CR2, the `integration-check` Definition, which now names
   `links-and-integration-check`.
 
+## 11. Paragraph layout (owner feedback FB2)
+
+### 11.1 Layout commit: passed
+
+- From the worktree root at a clean tree (`07c6992a`), `python3 -I
+  openspec/changes/draft-complete-workflow/corrections/fb2/<script> .`
+  ran for `1-drafts.py` and then `2-records.py`. Each exited 0 with no
+  assertion failure; no text was adapted (design D5). Outputs:
+  `evidence/fb2/1-drafts.txt`, `evidence/fb2/2-records.txt`.
+- `git status --porcelain` listed exactly the five files of
+  `corrections/fb2/expected-blobs.txt`, and `git hash-object` of each
+  equalled its listed blob (5 of 5).
+- One commit: `b2119ff8` "draft-complete-workflow: paragraph layout
+  (FB2)", 5 files. The staged whitespace check `git diff --cached --check
+  d359e0e3` exited 0 before it.
+
+### 11.2 Proofs on the layout commit: passed
+
+Outputs: `evidence/fb2/` (the scripts' outputs, `layout-check.txt`,
+`owner-wording-check.txt`, each ledger and mode with its exit code,
+`check-framework.txt` and `check-server.txt`).
+
+- **Automated Evidence 11: pass, exit 0.** Command: `node
+  openspec/changes/draft-complete-workflow/corrections/fb2/layout-check.mjs
+  641bf122 b2119ff8` (`evidence/fb2/layout-check.txt`).
+  - With the listed leads and markers removed, the text is identical.
+  - Action fields, records, routes and step parts are identical.
+  - Catalogue fields other than the rule Statements are identical.
+  - Leads added: 19 in steps and 5 in rules (78 words). Existing leads
+    made bold: 5. Rule list items: 6.
+- **Automated Evidence 8: pass, exit 0.** Command: `node
+  openspec/changes/draft-complete-workflow/evidence/r3/owner-wording-check.mjs
+  5745132a b2119ff8` (`evidence/fb2/owner-wording-check.txt`): K card
+  owner lines 27 of 27, the owner's 2026-10-25 sentences 2 of 2, Q6's
+  words 1 of 1, the Q8 sentences 3 of 3.
+- **Ledgers** (from W, `node bin/check-mapping.mjs <ledger>` and
+  `--strict`, `2>&1`, on `b2119ff8`): complete 0 problems and 0 warnings
+  in both modes (exit 0); planning 7, frame 16, change 0, review 0 and
+  execute 0 problems in both modes, equal to D6. All twelve outputs are
+  byte-identical to `evidence/fb1-cr/`. No `ledger.md` changed between
+  `641bf122` and `b2119ff8` (`git diff --name-only`: none).
+- **K (as 7.4):** `git diff --quiet d359e0e3 HEAD -- openspec-kit2/` and
+  `git diff --quiet d359e0e3 -- openspec-kit2/` exit 0. `node
+  bin/check-framework.mjs` (from K): exit 0, 41 `ok` lines. `node
+  bin/check-server.mjs` (from K, run by the orchestrator): exit 0, 0
+  problems; `/api/data` 13 actions and `/api/drafts` 7 actions, 0
+  problems each; `PUT` refused with 405. Afterwards the only
+  `framework-server.mjs` process is the owner's service (pid 4167626).
+- **`openspec validate draft-complete-workflow --strict`:** "Change
+  'draft-complete-workflow' is valid", exit 0.
+- **Whitespace:** the merge base with `main` is `d359e0e3`. `git diff
+  --check d359e0e3 HEAD` exits 0, and so does the staged check `git diff
+  --cached --check d359e0e3` with this section's files staged.
+- **Not rerun:** Automated Evidence 10, as the proposal directs after FB2.
+
+- **Pre-integration check (as 7.8): pass.** Run with `./osgk
+  integration-check run` on the staged delivery before this record was
+  added. The checked tree is `HEAD` `b2119ff8` plus `evidence/fb2/`,
+  section 11 up to the line "Not rerun", and the 11.1 and 11.2 ticks. The
+  output is at `/tmp/draft-complete-workflow-pre-integration-fb2.out`,
+  outside the repository (design D2). The checkpoint's tree differs from
+  the checked tree only by this record and the FB2 delivery note below.
+
+  ```text
+  pre-integration check: pass
+  tree: 4f84d680ca6cdf40509397813c9a2d1db21e0c0c
+  declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+  command: ["node","scripts/pre-integration-check.mjs"]
+  exit: 0
+  duration: 191542ms
+  tests 564, pass 562, fail 0, cancelled 0, skipped 2, todo 0 (from the output's TAP summary)
+  pre-integration check: mode=full base=d359e0e3ef6d54e2e033919002478ecbdeea0a7f (openspec/changes/draft-complete-workflow/model-roles.yaml changes kit behaviour)
+  ```
+
+### FB2 delivery note (for Change Review, bounded)
+
+- **Tasks:** 29 of 29 ticked. This session did only section 11, from the
+  stable plan at `04295167` and the approval recorded at `07c6992a`.
+- **Delivery since the FB1-CR checkpoint:** the layout commit `b2119ff8`
+  (5 files, each equal to its blob in `corrections/fb2/expected-blobs.txt`)
+  and this `execute:` checkpoint (`C/evidence.md` section 11,
+  `C/evidence/fb2/`, `C/tasks.md`).
+- **Sessions:** no writing session was launched. `close-source` closed
+  the earlier executor `475abc58-…` (`source-closed`).
+- **Proofs:** Automated Evidence 11 and 8 passed. The ledger outputs are
+  byte-identical to FB1-CR's, at D6, and no ledger changed. The K checks,
+  strict validation and the whitespace checks are clean. The
+  pre-integration check passed. Automated Evidence 10 was not rerun, as
+  the proposal directs.
+- **For Change Review:** check each applied lead and split point in
+  `W/drafts/complete.md` (`owner-acceptance`, `ready-to-archive`,
+  `links-and-integration-check` and the three rules' Statements) against
+  the kit-source ledger rows it carries. This is the owner's condition
+  that the layout does not change the meaning of the kit source.
+
 ## Delivery summary
 
 - **Tasks:** 20 of 20 ticked.
