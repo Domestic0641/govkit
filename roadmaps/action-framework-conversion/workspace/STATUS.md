@@ -441,7 +441,7 @@ accept every recommendation:
 
 Counts:
 
-- The complete ledger has 535 rows.
+- The complete ledger has 534 rows.
 - `check-mapping complete` reports 0 problems and 0 warnings, normal and
   strict.
 - Planning, frame, change, review and execute are at design D6's problem

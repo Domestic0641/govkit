@@ -510,3 +510,147 @@ the drafts already carry; Q6 adds the owner's helper-candidate note.
     (`W/conversion/drift/register.md` lines 31, 42 and 43).
 
   Result: **passed**.
+
+### 7.2 Automated Evidence 8: passed
+
+- **Owner wording** (script outside the repository): every line of K's
+  `change.complete` card that carries owner text (the field labels,
+  `Context`, `Profile` and the Ref lines aside) is present verbatim in
+  `W/drafts/complete.md`. The one apparent miss is `record-completion`,
+  whose step number is 4 instead of 2 (departure D1); its text after the
+  number equals the card's exactly. The owner's four 2026-10-25 sentences
+  from the STATUS decision log are carried word for word, apart from
+  "(a kit helper, M5)" → "(a kit helper)", which the owner approved on
+  2026-11-10 (Q4, option a). No optional word was made firm or dropped,
+  and nothing was added inside an owner sentence. Agent wording beside the
+  owner text is marked in `W/drafts/complete.mapping.md`, "Draft agent
+  wording beside owner text". The owner's Q6 words are quoted exactly in
+  the mapping's O7.
+- **Consistency:** S2's cross-check (`progress.md` line 75) found 7
+  points: 4 fixed, 3 held. S3's repeat (`audit.md` §6 item 5, §8) found 3
+  more, which became AF-2, AF-3 and AF-5; all three are now remediated (R1
+  and R2). After R2, the Q8 rule reads the same in `integration-check`
+  (line 146), `archive-change`, `record-completion`, H-K3, H-I2 and the
+  completion template (line 28): the last check covers everything
+  integrated except the change's ledger. No unrecorded contradiction
+  remains.
+- **`for-owner.md`:** "Remediation needed first: none"; Departures,
+  Assumption A1, Tooling and Counts state the post-answer positions, with
+  the decided questions marked. The R1 lines under Q8 and A1 are dated
+  annotations followed by R2's `Applied:` line, not current positions.
+- **Correction to 7.1's STATUS section:** the complete ledger has 534
+  rows. The first draft said 535, counting the table's header row; fixed.
+
+### 7.3 Automated Evidence 1 and 2: passed
+
+Outputs: `evidence/final/` (each ledger and mode with its exit code, and
+`held-rows-diff.txt`).
+
+| Ledger | Normal | Strict | D6 problems |
+| --- | --- | --- | --- |
+| complete | 0 problems, 0 warnings (exit 0) | 0, 0 (exit 0) | 0 expected |
+| planning | 7 problems, 3 warnings (exit 1) | 7, 3 (exit 1) | 7 |
+| frame | 16 problems, 42 warnings (exit 1) | 16, 42 (exit 1) | 16 |
+| change | 0 problems, 33 warnings | 0, 33 | 0 |
+| review | 0 problems, 25 warnings | 0, 25 | 0 |
+| execute | 0 problems, 0 warnings | 0, 0 | 0 |
+
+- **Automated Evidence 1:** complete is at 0 problems in both modes, with
+  534 rows and no warnings to name.
+- **Automated Evidence 2:** the problem counts equal D6. The changed
+  warning counts are named, and each is explained by a complete draft
+  element: change 32 → 33 (complete R243a → `change.write` ›
+  `write-plan`); review 9 → 25 (14 complete rows → `review.dispose` ›
+  `correction-reach`, R9a and R160a → `review.delivery` ›
+  `outcome-evidenced`).
+- **Ledger diff** against `d359e0e3`: 16 rows changed in four ledgers
+  (`git diff --stat`: 16 insertions, 16 deletions), all among the 53 held
+  rows: planning R565b; frame R1481, R1611, R1672, R1711, R1712; change
+  R436, R438, R442, R444, R446; execute R247, R249, R253, R255, R257.
+  Review is unchanged. In every changed row only the Note cell differs
+  (Row, Source, Statement and Destination are equal), and no non-row line
+  changed.
+
+### 7.4 Automated Evidence 3: passed
+
+- `git diff --quiet d359e0e3 HEAD -- openspec-kit2/` exits 0, and so does
+  the worktree diff.
+- `node bin/check-framework.mjs` (from K): exit 0, 41 lines, all `ok`
+  (`evidence/final/check-framework.txt`).
+- `node bin/check-server.mjs` (from K, run by the orchestrator): exit 0,
+  0 problems; `/api/data` 13 actions and `/api/drafts` 7 actions, 0
+  problems each; `PUT` refused with 405 (`evidence/final/check-server.txt`).
+  Afterwards the only `framework-server.mjs` process is the owner's
+  service (pid 4167626); nothing of the check was left running.
+
+### 7.5 Automated Evidence 4 and 6
+
+**Automated Evidence 4: passed.** `W/conversion/complete/audit.md` §9
+replays A1b's real Change Complete (session `bba6eb26`; commits
+`9d08efe8` and `27b297db`) through the drafted `change.complete`. It
+covers design D7's five points: the acceptance stop and the realized
+question (not asked, since A1b is not the last item); the completion
+guards; the Done status edit against the derived status (a recorded
+departure, M4 and M14); the practice archive and the pre-integration
+check on the integrated tree; and the archive, the spec sync, the
+integration and publication under `balanced`, and the retained workspace.
+It treats the cost record as the plan's duty, not a finding. Its two
+differences with no departure are AF-1 (remediated by R1) and AF-7 (minor,
+left with its reason: a practice gap in A1b's run, not a draft defect).
+The audit also has the coverage sample (§1), drafts to rows (§2) and the
+cross-ledger check (§5). The complete checker is at 0 after remediation
+(7.3).
+
+**Automated Evidence 6: the sitting records in `evidence.md` pass; the
+`progress.md` part falls short, as in A1b.**
+
+| Sitting | Launch command, pair (D1) | Session | Observed | Wait calls | Commits in `evidence.md` | Path and cell check | Archived |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | 2.1: `claude-opus-5-5`, `medium` | `fe8a42ef-…` | pi, Opus 5.5, medium | 1 | 9 | 2.2 passed | 2.2 |
+| S2 | 3.1: `claude-fable-5-2`, `medium` | `4c6ee9dc-…` | pi, Fable 5.2, medium | 1 | 5 | 3.2 passed, deviation E1 | 3.2 (E1 disposition) |
+| S3 | 4.1: `claude-opus-5-5`, `high` | `bfcb749c-…` | pi, Opus 5.5, high | 1 | 1 | 4.2 passed | 4.2 |
+| R1 | 5.1: `claude-fable-5-2`, `medium` | `06f7ed90-…` | pi, Fable 5.2, medium | 1 | 6 | 5.1 passed | 5.1 |
+| R2 | 6.2: `claude-fable-5-2`, `low` | `4cc51989-…` | pi, Fable 5.2, low | 1 | 5 | 6.2 passed (4 held rows' Notes only) | 6.2 |
+
+Each section records the exact `session-handoff.mjs start --work`
+command, the helper's result (status, reason, session id, requested
+pair), the observed model from the first inspect, the counts and the
+second inspect. Every requested and observed pair matches D1. Each
+sitting was archived after its check by full id with `paseo archive <id>
+--json`, and `paseo ls --all -g --json` showed it closed. Each D2 step 5
+check confirmed only permitted paths, and only the permitted rows or cells
+in `W/STATUS.md`, the drift register and the five other ledgers.
+
+`W/conversion/complete/progress.md` does not name every sitting's
+commits:
+
+- the S1 rows (passes 0 to 2a) say "one commit per file" without commit
+  ids;
+- the S2 rows (2b to 4b) and the S3 rows (5a, 5b) name no commits;
+- R1's row names its five finding commits; R2's handoff note names its
+  four question commits. Neither names its closing commit (`7a76262f`,
+  `2a26c071`), because a file cannot name the commit that contains it.
+
+`evidence.md` names every commit (2.2, 3.2, 4.2, 5.1, 6.2). The
+orchestrator may not edit `progress.md` (design D2: whitespace
+normalization is its only edit to sitting-written files), and no sitting
+remains to run. This is not a design D5 stop, since no count, model or D2
+step 5 check differs. As A1b's CR3 did, it is recorded here for Change
+Review.
+
+### 7.6 How each session of this run ended: passed
+
+Observed with `paseo ls --all -g --json` after R2's archive.
+
+| Session | Role | End |
+| --- | --- | --- |
+| `fe8a42ef-2333-41d8-9142-f1ce20dbc9a2` | S1 | archived after its check (2.2, D2 step 6); `closed` |
+| `4c6ee9dc-5c13-4fc7-9d98-27f849a9aa8a` | S2 | archived after the E1 disposition (3.2); `closed` |
+| `bfcb749c-d73d-4dfa-948c-171d6c6b4789` | S3 | archived after its check (4.2); `closed` |
+| `06f7ed90-e63f-4086-a3ca-5fc745a35370` | R1 | archived after its check (5.1); `closed` |
+| `4cc51989-9248-4c6a-8b39-cd5b4a70e993` | R2 | archived after its check (6.2); `closed` |
+| `614b4ab8-6f00-40a8-8ae7-ed23d94740ed` | previous executor | closed by this executor's `close-source` on resumption (3.2; `source-closed`) |
+| `1647d7c2-651f-44ba-b8e8-17534f8ac98f` | planner that ruled E1 (Plan Review, `d4e71e80`) | open, `idle`: the change's latest planner stays open by kit rule (design D2, "Closing sessions") and receives the Change Review handoff |
+
+Every sitting that passed its check is archived; none is left open. No
+packet listed a session that `close-source` refused.
