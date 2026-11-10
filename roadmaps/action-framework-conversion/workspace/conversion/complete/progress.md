@@ -200,4 +200,3 @@ Checked and consistent, no change: `drafts/review.md`'s delivery passed route (p
 **Not changed, still for the owner to weigh (from R1).** After an owner-only blocker (D5), review.dispose's `resume` returns to change.complete. If its route's commit lands before `admission` runs, the tip is that commit and not "a committed blocked-route commit of this action", as H-K1 says. No answer covers it, so R2 changed nothing.
 
 **For the owner's read of the drafts.** Read `drafts/complete.md` with `drafts/complete.mapping.md` and the six drafted files under `drafts/templates/`; `for-owner.md` now states every position as the drafts stand. Nothing waits on a further answer.
-
