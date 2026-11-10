@@ -595,3 +595,58 @@ as recorded.
   executing the correction. Launch: a new Change Execute session (worker
   role, Opus 5.5 medium) for tasks 8.1 and 8.2. Its delivery returns to
   this planner for Change Review round 2.
+
+## Owner feedback FB1 (Plan Review Stage 2)
+
+Source: `findings.md`, "Owner feedback FB1 on round 2". The owner agreed
+to the recommendations, with two constraints: no divergence from the
+kit's behaviour, and no helper work.
+
+### Assessment
+
+- **Stays in this change:** yes. It corrects the layout of the drafts this
+  change delivers. The outcome, the target and the other drafts do not
+  change.
+- **Protected meaning:** the drafts' meaning does not change; the
+  constraint forbids it. The plan's own limits do change: one more
+  session, a new kind of drafted item (rules), and one more proof.
+- **Who writes it:** a restructure needs judgment about where each clause
+  goes. So a distiller sitting writes it (R3, Fable 5.2 medium, the R1
+  pair), not the orchestrator and not this planner. A packet written by
+  the reviewer would leave no independent check of its own text.
+- **How divergence is excluded:** by a mechanical conservation check.
+  Every clause of the action before and after is compared. Each
+  difference must be listed and of an allowed layout class, so the meaning
+  review reads only the listed differences. Steps outside `archive-change`
+  do not change.
+- **Rules are `pasted`:** the card shows them in full where they are
+  cited, so the agent reads the same text.
+- **Helpers:** none added, designed or cited. The link-helper candidate
+  (Q6, T4, O7) stays recorded for the helper roadmap item.
+
+### Correction packet
+
+- **`proposal.md`:**
+  - What Changes: the sittings bullet adds R3, on the owner's feedback;
+  - new Automated Evidence 10: the restructure changes layout only.
+- **`design.md`:**
+  - D1: an R3 row (`claude-bridge/claude-fable-5-2`, medium), and R3 in
+    the expected sessions;
+  - D2: R3's task file in the approval list, with its own approval
+    (the owner's yes to this correction); the whitespace normalization
+    may run again after R3;
+  - D4: a new subsection, "Restructure on owner feedback (R3)", with the
+    three steps, the two rules, what may change, the conservation check
+    and the ledger limits;
+  - D5: the stop on a third remediation session now reads "a session
+    beyond R3", plus a stop for a failed conservation check;
+  - Risks: the restructure risk and its control;
+  - Effect envelope: at most six sessions;
+  - Documentation Plan: R3 in DP-1, DP-2, DP-4 to DP-6.
+- **`tasks.md`:** new section 9 (launch and check R3, the conservation
+  check, the proofs again).
+- **New `sittings/r3-step-density.md`:** the R3 task text, approved
+  verbatim by the owner's yes to execute.
+- **Return route:** Change Update, then a bounded Plan Review, then the
+  owner's execution yes, then Change Execute, then Change Review (new
+  count, round 1, bounded, context-integrated in this planner).

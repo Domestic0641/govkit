@@ -156,3 +156,37 @@ No item needs disposition or correction. Nonblocking items, recorded:
   It is not inferred.
 
 Result: **stable; ready for Human Acceptance 1.**
+
+## Owner feedback FB1 on round 2: step density (Stage 2)
+
+- **Source:** the owner, 2026-11-10, after round 2 returned control:
+  "OK pass to a revewer. Agree with the recommendations. However, I don't
+  want to introduce risk of divergence from the current kit's behaviour.
+  And keep in mind we have a sperate roadmap item for comparing against
+  existing helpers and recognizing new helper opportunities." It came back
+  through the Execute session with its measurements and recommendations,
+  on delivery `ca511dbf`; that session made no edit.
+- **Count:** owner direction after control returned, so the next review
+  round starts a new count (round 1).
+- **Finding FB1 (readability, owner-raised).** `change.complete`'s steps
+  in `W/drafts/complete.md` average 622 procedure words per step. The
+  other drafted actions average 105 to 303. `archive-change` alone has a
+  608-word body and a 153-word "Blocked if". The owner agreed to two
+  recommendations:
+  1. split `archive-change` into about three steps: resolving problems
+     before the archive; the archive with spec verification and
+     restoration; the links and the pre-integration check;
+  2. move the mechanical-merge and spec-restore text into rule items that
+     the steps cite.
+
+  Constraints: layout only, with every ledger row keeping its meaning and
+  staying mapped; nothing dropped, weakened, generalized or added; the
+  checkers unchanged; no helpers.
+- **Classification:** a delivery correction that needs a plan change, so
+  it is a possible plan change, routed to Plan Review Stage 2 in this
+  session. Three things in the approved plan stop it from being made
+  inside the plan as written:
+  - no sitting is left: the envelope allows five sessions, and five ran;
+  - the orchestrator may not write draft wording (D5), and a restructure
+    is not a verbatim packet;
+  - D4 allows new commands, facts and profiles, but not rules.
