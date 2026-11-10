@@ -80,3 +80,11 @@
 ## Pre-integration check
 
 - `./osgk integration-check run` on the staged delivery (tree `ea1122da1e99d375b32ac1bbcb1e77d31724f042`, before this record): **pass**. Declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; command `["node","scripts/pre-integration-check.mjs"]`; exit 0; 178064 ms; mode=full, base `d359e0e3ef6d54e2e033919002478ecbdeea0a7f`; 568 tests, 566 pass, 0 fail, 2 skipped.
+
+## Completion: practice archive and pre-integration check
+
+- Roadmap Status edit: no-op. The proposal records the roadmap as a trace only ("The roadmap is not edited"), not as an origin item.
+- Link inventory: the change has no repository-relative Markdown links or images, and nothing links to its active path. No rewrites.
+- Practice archive (`openspec-archive-rehearsal.mjs --target-ref d359e0e3ef6d54e2e033919002478ecbdeea0a7f --run-integration-check`): `passed`. Whitespace findings: none. `specCombination` passed for `openspec/specs/governed-work/spec.md` (merged and expected digest `1d47c95e37d7269b710cd31028a93f224bfcd7fab0d1675dd2f76a44545f9aa0`).
+- `integrationCheck`: **pass**, checked tree `6d8dae2145e50f1768ab630e3fdf98aedc488b37` on target commit `d359e0e3ef6d54e2e033919002478ecbdeea0a7f`. Declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` (from the target; the branch declaration is identical). 568 tests, 566 pass, 0 fail, 2 skipped.
+- Owner waiver on record: live agent-behaviour check, **waived** (not passed).
