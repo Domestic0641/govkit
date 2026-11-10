@@ -1,0 +1,20 @@
+# Progress: complete
+
+Every sitting reads this first and updates it last. One line per pass: who, when, what is done, where to resume. Counts come from `node bin/check-mapping.mjs complete`.
+
+| Pass | Role | Status | Sitting notes |
+|---|---|---|---|
+| 0 sources and skeleton | converter | done (converter, Claude Opus 5.5, medium, S1, 2026-11-10) | `sources.txt`: 4 whole files (the complete skill; the `change-completion`, `default-branch-integration` and `live-behaviour-checks` specs), 11 `operations-and-handoffs.md` sections ("Publish reviewed roadmap-only work" left out as Roadmap Develop's), 1 `agent-action-runtime` requirement heading named by the drift register (design D3); skeleton 323 rows (skill 141, `change-completion` 76, `default-branch-integration` 22, `live-behaviour-checks` 16, operations 67, `agent-action-runtime` 1); 12 heading rows carry `carry:` pointers (the operations sections, frame ledger; the runtime heading, review R774 / execute R435). Skeleton generated against the worktree tip `255b6185`; its kit sources are identical to `d359e0e3` (`git diff --quiet d359e0e3 HEAD -- .agents .openspec-kit openspec/specs`, exit 0). Drift since `64424a6f` over the set: `operations-and-handoffs.md` and `default-branch-integration/spec.md` (sources.txt header) |
+| 1 inventory | converter | not started | skeleton: 323 rows (137 headings/items, 186 prefilled paragraphs) |
+| 2a classify (plain) | converter | not started | |
+| 2b classify (rest) | distiller | not started | |
+| 3 distill | distiller | not started | |
+| 4a catalogue drafts | converter | not started | |
+| 4b action drafts | distiller | not started | |
+| 5a audit | converter (fresh) | not started | |
+| 5b for-owner | distiller | not started | |
+| owner review | owner | not started | |
+
+## Handoff notes
+
+(what the next sitting must know that the files above do not say; keep short, newest last)
