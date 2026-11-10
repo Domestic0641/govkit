@@ -258,3 +258,109 @@ chose.
 - **Launch:** Change Execute in a fresh session through
   `session-handoff.mjs start --entry osgk-change-execute`, from the
   overlay's `execute` profile (opus 5.5, medium).
+
+## Escalation E1 from Change Execute (not counted as a round)
+
+### Preflight
+
+- **Entry:** automatic lifecycle handoff from Change Execute (safety
+  escalation E1, permission), checkpoint `863db461`. The launch carried the
+  owner's execution approval at `84f5fd44`. Placement and Governance were
+  re-run in this session: GOVERNED, change `draft-complete-workflow`, entry
+  `osgk-plan-review`.
+- **Placement:** branch `change/draft-complete-workflow`, merge base with
+  `main` `d359e0e3` (`main` is now at `f76b14b2`), tip `863db461`,
+  worktree clean.
+- **Readiness:** `isPlanningComplete: true`; strict validation passes;
+  `skip_specs: true`, no delta files; 20 tasks, 6 done (1.1 to 1.3, 2.1,
+  2.2, 3.1).
+- **Practice archive** (source `863db461`, target `main` `f76b14b2`):
+  `whitespace-failed`. One blocking finding, from the
+  prospective-integration check:
+  `W/conversion/complete/catalogue-additions.md:18: new blank line at EOF`.
+  The synchronized-specs check passed. No merge conflict.
+- **Count:** a Change Execute escalation. It is not counted as a round;
+  each blocker keeps its own cycle count (below).
+- **Coverage and rigor:** `bounded`; Focused. The permission factor raises
+  rigor, not coverage. Stage 1 is context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Read `evidence.md` §3.2 and Escalation E1; `s2-distiller.md` lines 24-25
+and its Checker sections; design D2 step 5, D5 and the Effect envelope;
+`W/conversion/complete/progress.md` line 72; and
+`openspec-kit2/bin/check-server.mjs`. Earlier escalations in
+`evidence.md`: none. E1 is a new blocker.
+
+- **What S2 ran.** `check-server.mjs` (lines 1-4, 14-15, 36-43) picks a
+  free port on `127.0.0.1` and starts `framework-server.mjs` there. It
+  sends each route one GET and sends one PUT, which must be refused with
+  405, then kills the server. It writes nothing.
+- **What remains.** Checked now: the only `framework-server.mjs` process
+  is the owner's service (pid 4167626, started 2026-10-28, on
+  `100.81.11.57:8765`). Nothing of S2's is listening.
+  `git diff --quiet d359e0e3 -- openspec-kit2/` passed at the
+  orchestrator's check.
+- **The limit S2 crossed.** The approved task text says "Never ... start
+  a server". The envelope's loopback-server row says "Run by the
+  orchestrator only, never by a sitting". D5 says sittings never start
+  services. S2's task does not name `check-server.mjs` in its checker
+  steps; S2 ran it on its own initiative and recorded it openly.
+- **Step 5.** Every check D2 step 5 lists for S2 passes (evidence.md
+  §3.2). The breach is not one of step 5's checks, and D5's stop list
+  does not name it. The orchestrator was right to escalate rather than
+  decide alone.
+- **Whitespace.** The practice-archive finding matches the orchestrator's
+  note for task 7.7. The line was written by S2 pass 3 (`13cf181a`).
+  `s3-audit.md` permits only `audit.md`, `for-owner.md`, `progress.md` and
+  `STATUS.md`. R1 and R2 run only on conditions. The orchestrator writes
+  only `C/` records. So no step of the plan removes the line, and task
+  7.7 (Automated Evidence 7) would fail on it.
+
+### Stage 2 (presiding planner)
+
+| Label | Item | Assessment | Disposition | Class |
+|---|---|---|---|---|
+| E1 | S2 ran `check-server.mjs`, against its task text, the envelope row and D5 | **Not a real safety issue.** The effect was on loopback only, on a free port, and lasted seconds. It was read-only: GETs plus a PUT that is refused. Nothing was left running and no file changed. No private data was involved, and nothing outside this host or this worktree was touched. It is the same effect the envelope already lets the orchestrator "rerun freely"; only the actor differs. So it is handled as an ordinary blocker. **Ordinary-blocker result:** S2 passed D2 step 5. The breach is a recorded deviation of S2's own, not a failed sitting. No plan correction is needed to continue. The envelope, D5 and the task files stay as approved. Making the limit more explicit in `s3-audit.md`, `r1-audit-remediation.md` and `r2-owner-answers.md` (Execute's option 3) would need the owner to re-approve those files. Those files already state "Never ... start a server", the harm of a repeat is the same negligible effect, and S2 reported its run openly. Not worth an owner stop. | Accept Execute's option 1: S2 passes with deviation E1 recorded. | ordinary blocker; resolved by disposition, no correction cycle spent |
+| W1 | Practice archive `whitespace-failed`: `W/conversion/complete/catalogue-additions.md:18`, new blank line at EOF | A plan defect. No task removes a whitespace defect that a sitting leaves in its own files, so task 7.7 cannot pass. Removing blank lines at EOF and trailing spaces changes no meaning, and this file is within the Boundaries paths. The fix is a task step inside the envelope: an ordinary local edit in this worktree. It does not change the outcome, requirements, boundaries, acceptance criteria or envelope. | Correct the plan: before its check, task 7.7 has the orchestrator remove only such findings in sitting-written files under `W/conversion/complete/` and `W/drafts/`. One commit, with proof that the change is whitespace-only. Any other whitespace finding, or one in another path, stops the run (D5). | correction within protected meaning; new blocker, cycle 1 of 2 |
+
+- **Instructions for Execute (E1).** A new Execute session resumes at 3.2:
+  1. confirm with `paseo ls --all -g --json` that S2
+     (`4c6ee9dc-5c13-4fc7-9d98-27f849a9aa8a`) is idle;
+  2. archive it under D2 step 6;
+  3. record in `evidence.md` that step 5 passed, with deviation E1 and
+     this disposition (cite this section);
+  4. tick 3.2 and continue at 4.1 (S3).
+
+  If S3, R1 or R2 also starts a server, that is a recurrence of E1. The
+  orchestrator records it and escalates it back here, citing this section,
+  as before.
+- **Roadmap:** no roadmap consequence.
+- **Owner:** no decision needed. Both items are resolved inside the
+  approved plan, and the owner's execution approval at `84f5fd44` still
+  covers execution. The breach is disclosed in this record and in the
+  return.
+- **Route:** Change Update in this session. Expected coverage: `bounded`
+  (one task step and its design rule; the result and its framing are
+  unchanged).
+
+**Correction packet (W1).**
+
+- **Base:** `d359e0e3`. **Reviewed checkpoint:** `863db461` (preserved).
+- **`tasks.md` 7.7:** before the check, the orchestrator runs
+  `git diff --check $(git merge-base HEAD main) HEAD`. It removes only
+  blank lines at end of file and trailing whitespace that the check
+  reports in files under `W/conversion/complete/` or `W/drafts/`. It
+  proves the edit is whitespace-only: `git diff --ignore-all-space
+  --ignore-blank-lines` between the commits before and after is empty.
+  It commits `draft-complete-workflow: whitespace normalization` and
+  records each finding, the fix and the proof in `evidence.md`. Any other
+  finding, or one in another path, stops the run (D5).
+- **`design.md` D2:** a "Whitespace normalization" paragraph stating the
+  same rule. It is the orchestrator's only edit to sitting-written files.
+  It comes after the last sitting, so no sitting's step 5 range contains
+  it.
+- **Preserved:** the outcome; D1, D3 to D9 apart from the D2 paragraph;
+  the Effect envelope; Automated Evidence 1 to 9 (Automated Evidence 7
+  keeps "the whitespace check exits 0"); Human Acceptance 1; the five
+  task files and their approval; `skip_specs: true`.
