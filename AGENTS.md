@@ -44,7 +44,7 @@ Policy: balanced
 
 Use the Governance instructions supplied for each new owner message. Assess whether the message changes the current qualified working state; do not retrieve or resubmit confirmation solely because another message arrived.
 
-During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once from the root of the checkout where this session started, even when work happens in a worktree, and follow its returned procedure; unresolved qualification stops dependent work.
+During tool follow-ups for the same message, continue under the frame confirmed for that message without restarting confirmation. Run `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) only when no applicable Governance instructions were supplied for the current owner message, once from the root of the checkout where this session started, even when work happens in a worktree, and follow its returned procedure; unresolved qualification stops dependent work.
 
 Always apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md):
 

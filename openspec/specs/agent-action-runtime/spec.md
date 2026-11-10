@@ -19,15 +19,15 @@ delivered.
 
 #### Scenario: Second and later model requests receive no fresh projection
 - **WHEN** a successfully served input has no newer delivered human occurrence and another model request is made
-- **THEN** the context hook emits no additional preparation, action/receipt or complete work body, but supplies at most one compact qualified mode/frame reminder while needed source/native checks continue
+- **THEN** the context hook emits no additional preparation, action/receipt or complete work body, and injects no Governance reminder; needed source/native checks continue and a failed check still delivers its failure notice
 
 #### Scenario: Several tool calls do not restart Governance
 - **WHEN** one input causes several internal tool/model cycles
-- **THEN** none causes another automatic preparation or complete procedure projection, each later request receives at most one current reminder, and hook counts are not counted as human turns or semantic injections
+- **THEN** none causes another automatic preparation or complete procedure projection, no later request receives an injected Governance reminder, and hook counts are not counted as human turns or semantic injections
 
 #### Scenario: Valid determination retires prior contextual guidance
 - **WHEN** a new complete determination semantically validates, even with uncertain later recording
-- **THEN** it supersedes obsolete contextual state and reminder immediately without claiming reusable history, provider acceptance or persistence; a later reminder can reflect only the newly qualified state
+- **THEN** it supersedes obsolete contextual state immediately without claiming reusable history, provider acceptance or persistence; later requests in the turn continue under the newly qualified state
 
 #### Scenario: Newly delivered steering input receives its own delivery
 - **WHEN** supported finalized native steering/follow-up becomes part of current ancestry before a request
@@ -42,16 +42,16 @@ delivered.
 - **THEN** no successful local projection/provider acceptance is falsely recorded, unsafe reuse is suppressed and uncertain effects are not automatically replayed
 
 #### Scenario: Required continuing context is unavailable
-- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
-- **THEN** no current reminder is shown as qualified and affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions or applicable workflow instructions
+- **THEN** affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
 
 #### Scenario: Source changes after body retirement
 - **WHEN** governing source A becomes inconsistent with adopted source B, source changes are unexpected or unattributed, or required source qualification is uncertain after initial projection
-- **THEN** stale reliance refuses or requires qualified reconstruction; source correlation remains independent of dynamic body residency
+- **THEN** within the turn no mid-turn notice is delivered; at the next owner message stale reliance refuses or requires qualified reconstruction; source correlation remains independent of dynamic body residency
 
 #### Scenario: Authorized candidate edits after body retirement
 - **WHEN** native edit results, actual diffs and approved scope establish authorized self-edits to candidate source B while delivered-source A context remains qualified
-- **THEN** the agent continues that work with its original frame and source-bound reminder/notice snapshot, without forced return, routine re-establishment or another owner message
+- **THEN** the agent continues that work with its original frame and delivered instructions, without a mid-turn notice, forced return, routine re-establishment or another owner message
 - **AND** candidate instructions are not silently adopted, native safeguards remain, and fresh semantic submission still requires applicable source qualification
 
 #### Scenario: Ordered batching and canceled input
@@ -63,8 +63,8 @@ delivered.
 - **THEN** neither semantic resubmission nor a completion acknowledgment is required; unresolved assessment still blocks dependent effects and transport observations grant no permission
 
 #### Scenario: Source-owned within-turn reminder guidance
-- **WHEN** the qualified Pi integration renders a within-turn reminder for an established state or the pending Establish procedure
-- **THEN** its agent-facing wording comes from one declared and source-identity-bound Governance action-family instruction source, with only validated current fields substituted; the Pi adapter retains qualification and delivery timing, and rendering creates no new semantic confirmation, preparation, native action, receipt, persistent context or effect permission
+- **WHEN** the qualified Pi integration renders the passive within-turn reminder source for an established state or the pending Establish procedure
+- **THEN** its wording comes from one declared and source-identity-bound Governance action-family instruction source with only validated current fields substituted, the rendered text is not delivered on follow-up requests, and rendering creates no new semantic confirmation, preparation, native action, receipt, persistent context or effect permission
 
 ### Requirement: Automatic context failure supports bounded qualified recovery
 When automatic preparation or model-bound projection is absent, failed or
@@ -989,51 +989,6 @@ The native confirmation wrapper SHALL preserve a safe bounded diagnosis before p
 - **WHEN** a failure contains private paths, credentials or transcript content
 - **THEN** only declared safe phase/cause facts survive cleanup and sensitive raw text is not retained as diagnosis
 
-### Requirement: Later requests in a turn receive at most one compact qualified reminder
-Later model requests in the same human turn SHALL receive at most one compact,
-non-semantic qualified current mode/frame reminder derived from that delivery.
-Source/session/worktree/ancestry qualification and native result/receipt
-checks SHALL continue at later context boundaries before a reminder is used.
-
-#### Scenario: Second and later model requests receive no fresh projection
-- **WHEN** a successfully served input has no newer delivered human occurrence and another model request is made
-- **THEN** the context hook emits no additional preparation, action/receipt or complete work body, but supplies at most one compact qualified mode/frame reminder while needed source/native checks continue
-
-#### Scenario: Several tool calls do not restart Governance
-- **WHEN** one input causes several internal tool/model cycles
-- **THEN** none causes another automatic preparation or complete procedure projection, each later request receives at most one current reminder, and hook counts are not counted as human turns or semantic injections
-
-### Requirement: The within-turn reminder identifies the current frame without granting permission
-The within-turn reminder SHALL identify the current working mode and, for
-GOVERNED, target and authorized entry; reference maintained applicable
-working-mode guidance; and state that it continues the same turn without
-restarting confirmation or granting permission.
-
-#### Scenario: Source-owned within-turn reminder guidance
-- **WHEN** the qualified Pi integration renders a within-turn reminder for an established state or the pending Establish procedure
-- **THEN** its agent-facing wording comes from one declared and source-identity-bound Governance action-family instruction source, with only validated current fields substituted; the Pi adapter retains qualification and delivery timing, and rendering creates no new semantic confirmation, preparation, native action, receipt, persistent context or effect permission
-
-#### Scenario: Second and later model requests receive no fresh projection
-- **WHEN** a successfully served input has no newer delivered human occurrence and another model request is made
-- **THEN** the context hook emits no additional preparation, action/receipt or complete work body, but supplies at most one compact qualified mode/frame reminder while needed source/native checks continue
-
-### Requirement: Within-turn reminders are ephemeral and distinct from delivery evidence
-The within-turn reminder SHALL be replaced after validated state change,
-invalidated on stale/failed/conflicting/uncertain qualification, remain
-ephemeral, and neither accumulate nor create preparation/action/delivery
-receipts. No extra semantic delivery or permission may be inferred from hook
-execution. Preparation, native receipts, complete procedure projection,
-compact reminder, semantic determination and provider-token processing SHALL
-remain distinct.
-
-#### Scenario: Valid determination retires prior contextual guidance
-- **WHEN** a new complete determination semantically validates, even with uncertain later recording
-- **THEN** it supersedes obsolete contextual state and reminder immediately without claiming reusable history, provider acceptance or persistence; a later reminder can reflect only the newly qualified state
-
-#### Scenario: Required continuing context is unavailable
-- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
-- **THEN** no current reminder is shown as qualified and affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
-
 ### Requirement: Essential later context comes from stable sources rather than repeated packets
 Stable loaded policy, actual conversation/results and applicable workflow
 instructions SHALL supply essential later context; absence/uncertainty SHALL
@@ -1041,8 +996,8 @@ stop affected work or use one existing qualified recovery, not routine
 full-packet repetition.
 
 #### Scenario: Required continuing context is unavailable
-- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
-- **THEN** no current reminder is shown as qualified and affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions or applicable workflow instructions
+- **THEN** affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
 
 #### Scenario: Unchanged frame requires no completion acknowledgment
 - **WHEN** existing state remains applicable during normal internal continuation
@@ -2306,15 +2261,15 @@ Compaction summary text SHALL NOT qualify state, scope or permission.
 
 #### Scenario: Compaction summarized the current state's result
 - **WHEN** a later request in the same turn follows a compaction that summarized the validated state's tool result, and the native record and all other checks still qualify
-- **THEN** the request receives exactly one compact qualified mode/frame reminder for that state, with no failure notice and no new preparation, action, receipt or failure entry
+- **THEN** the request continues under that state with no injected reminder, no failure notice and no new preparation, action, receipt or failure entry
 
 #### Scenario: Native record does not qualify after compaction
 - **WHEN** compaction summarized the result, but the matching native action record is missing, duplicated or uncertain, or records a different state
-- **THEN** no reminder is shown as qualified and affected work stops as it does for any other missing current state
+- **THEN** affected work stops as it does for any other missing current state
 
 #### Scenario: Other qualification fails after compaction
 - **WHEN** compaction summarized the result and the session, worktree, source identity, loaded kernel, delivery entry or branch result no longer qualifies
-- **THEN** no reminder is shown as qualified and the existing failure and recovery behavior applies
+- **THEN** the existing failure and recovery behavior applies
 
 #### Scenario: Result is missing without a covering compaction
 - **WHEN** the current-state result is absent from the outgoing messages but no compaction summarized it
@@ -2322,7 +2277,7 @@ Compaction summary text SHALL NOT qualify state, scope or permission.
 
 #### Scenario: Owner message after compaction
 - **WHEN** a new owner message arrives after a compaction that summarized a still-qualified current state
-- **THEN** it receives one ordinary Continue preparation for that state, and later requests in the turn receive at most one compact qualified reminder
+- **THEN** it receives one ordinary Continue preparation for that state, and later requests in the turn receive no injected reminder
 
 ### Requirement: Source-change resets are reported plainly
 When Governance discards saved working state during source qualification, the
@@ -2343,18 +2298,20 @@ change grants no permission. Old state SHALL NOT be silently rebound.
 An already-qualified agent SHALL continue its own authorized source edits under
 delivered instructions without a forced turn return or routine re-establishment.
 Candidate rules SHALL NOT silently replace governing instructions or grant permission.
-Unattributed or unexpected edits SHALL require qualification.
+Unattributed or unexpected edits SHALL require qualification. No mid-turn candidate guidance is
+delivered; the next owner message's preparation reports and qualifies the
+source change.
 
 #### Scenario: The agent edits governed source during its work
 - **WHEN** native edit results, actual diffs and approved scope establish that changes after qualified delivery are the agent's own authorized edits
 - **THEN** work continues with the original qualified frame and source-bound instruction snapshot
 - **AND** further tool/context requests and candidate edits require no owner continuation message, mandatory stop or confirmation retry
-- **AND** edited reminder/policy bytes are not rendered as the original instructions
+- **AND** edited policy bytes are not rendered as the original instructions
 - **AND** source drift alone creates no failure entry or mechanical permission claim
 
 #### Scenario: Changed bytes cannot be attributed to authorized work
 - **WHEN** changes are unexpected, outside scope, unattributed or uncertain
-- **THEN** guidance requires stopping dependent work and qualifying the change
+- **THEN** no mid-turn notice is delivered, and the next owner message's preparation reports the source change and requires qualification before dependent work relies on it
 - **AND** hashes, successful writes or tool-call timing alone do not certify authorship or authorization
 
 #### Scenario: Fresh qualification adopts current source
@@ -2368,13 +2325,12 @@ A confirmation refused with `archived-target-requires-owning-route`,
 `frame-target-invalid`, `target-entry-incompatible`,
 `establishment-entry-invalid` or `foreign-target-worktree`, whose native
 correlation is verified, SHALL NOT record a failure marker or an invocation
-entry, and SHALL NOT invalidate the earlier qualified working state or its
-reminder. All other failures SHALL keep invalidating reuse. A later successful
+entry, and SHALL NOT invalidate the earlier qualified working state. All other failures SHALL keep invalidating reuse. A later successful
 determination SHALL be retained for the next owner message.
 
 #### Scenario: Refused establish keeps prior state
 - **WHEN** a valid working state exists and a later establish is refused with one of the named target-refusal codes
-- **THEN** no `osgk.cgf-failed` or `osgk.action` entry is recorded for the refusal and the next owner message receives the earlier state and reminder
+- **THEN** no `osgk.cgf-failed` or `osgk.action` entry is recorded for the refusal and the next owner message receives the earlier state
 
 #### Scenario: Valid establish after a refusal survives
 - **WHEN** an establish is refused and a later establish in the same session succeeds and is recorded
@@ -2495,3 +2451,27 @@ command.
 #### Scenario: Owner aborts a command
 - **WHEN** a command is aborted and no confirmation attempt was discovered
 - **THEN** the error names `osgk-native-interruption` with its existing advice
+
+### Requirement: Later requests in a turn receive no injected Governance reminder
+After the complete Governance projection for an owner message, later model
+requests in the same owner turn SHALL receive no injected user-role Governance
+reminder or candidate-source notice while qualification passes. Source,
+session, worktree, ancestry, system-prompt and native result/receipt checks
+SHALL continue at each later context boundary, and a failed check SHALL still
+deliver its existing failure notice and recovery.
+
+#### Scenario: Tool follow-ups carry no reminder
+- **WHEN** one owner message causes several tool/model cycles and every qualification check passes
+- **THEN** no follow-up request contains a "Governance context for this response" message and the outgoing messages equal the native conversation messages
+
+#### Scenario: Hook execution grants nothing
+- **WHEN** the context hook runs for a follow-up request
+- **THEN** no extra semantic delivery or permission is inferred from it, and preparation, native receipts, complete procedure projection, semantic determination and provider-token processing remain distinct
+
+#### Scenario: Failed check still reports
+- **WHEN** a follow-up request fails a qualification check
+- **THEN** the existing failure notice is delivered and reuse is disabled as before
+
+#### Scenario: Authorized candidate edits
+- **WHEN** the agent makes authorized edits to kit source within the turn
+- **THEN** no mid-turn candidate notice is delivered, candidate rules are not adopted, and the next owner message prepares from current source

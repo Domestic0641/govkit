@@ -137,7 +137,7 @@ routine policy reread or new loaded-policy receipt store is introduced.
 
 When the rules a session loaded differ from
 `.openspec-kit/templates/agents-block.md`, delivery continues. Each delivery
-and reminder then starts with a warning that points the agent to the
+then starts with a warning that points the agent to the
 template's Frame Decision Rules and Working mode guidance for the latest
 instructions, and to regenerate `AGENTS.md` if it is out of date. The warning
 grants no permission. Of the rules checks, only a session that never loaded the
@@ -401,9 +401,9 @@ A smaller instruction body alone does not demonstrate successful, cheaper or fas
 
 ## Within-turn continuation
 
-The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The [passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) owns its wording; the Pi adapter owns qualification and delivery timing. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame. Missing or inconsistent governing instruction/session/worktree/state evidence suppresses it; authorized candidate edits can retain the delivered instructions as described under [source and recording failures](#source-and-recording-failures).
+The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive no injected Governance message while qualification passes, and no further complete procedure or semantic preparation. The Pi adapter still checks source, session, worktree, ancestry, system-prompt and native result/receipt evidence at each context boundary; a failed check delivers its existing failure notice. A validated state change replaces its frame. Authorized candidate edits keep the original frame, with no mid-turn guidance, as described under [source and recording failures](#source-and-recording-failures).
 
-The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when neither applicable instructions nor a qualified reminder is available. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
+The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when no applicable Governance instructions were supplied for the current owner message. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
 
 ## Manual confirmation and recovery
 
@@ -498,29 +498,33 @@ A parser error message by itself does not prove the absence of every previous ef
 ### Source and recording failures
 
 An agent continues authorized Governance source edits without stopping merely
-because the source fingerprint changed. After a qualified
-delivery, the adapter retains the original source-bound frame, reminder and
-candidate-edit guidance. Edited rules do not become governing instructions.
-Within the same owner turn, edits stay candidates. On the next owner message the
-adapter adopts current source; if the loaded rules then differ from the
+because the source fingerprint changed. After a qualified delivery, the adapter
+retains the original source-bound frame. Edited rules do not become governing
+instructions. No mid-turn candidate-edit guidance exists: within the same owner
+turn, edits stay candidates and nothing is delivered about them. On the next
+owner message the adapter's preparation reports and qualifies the source
+change and adopts current source; if the loaded rules then differ from the
 template, the [divergence warning](#turn-specific-action-instructions) points the
 agent to the current template.
 
-When that guidance reports changed or unavailable candidate source:
+When source changed within the turn, apply these attribution rules as reference
+text, whether you notice the change yourself or the next owner message's
+preparation reports it:
 
 1. Use native edit results, actual diffs and the approved scope to determine
    whether these are your own authorized edits. If so, continue the same work
-   under the delivered instructions and existing authority. Do not re-establish
+   under the existing instructions and authority. Do not re-establish
    or require another owner message solely because of those edits.
 2. If changes are unexpected, outside scope, unattributed or uncertain, stop
    dependent work and qualify the change. A hash, successful write or tool-call
    time window alone does not certify authorship or authorization. The adapter
-   supplies evidence and guidance; it does not make that semantic judgment.
+   supplies evidence; it does not make that semantic judgment.
 3. Keep applying current restrictions and native guards. Missing kernel,
    session/worktree, receipt or current-state-result evidence is still a real
    qualification failure. Candidate instruction files can be incomplete during
-   editing without replacing intact delivered instructions; unavailable
-   candidate identity is disclosed without inventing a hash or unsafe reads.
+   editing without replacing the intact instructions already delivered;
+   unavailable candidate identity is disclosed without inventing a hash or
+   unsafe reads.
 
 Fresh preparation for ordinary input, correlated steering/follow-up input,
 explicit fresh confirmation or a new/reloaded session qualifies the then-current
@@ -593,7 +597,7 @@ The confirmation rules, procedures and action definitions have different canonic
 | Action facts and rule references | `.openspec-kit/config/agent-actions/governance/*.yaml` |
 | Routing and state submission | `.openspec-kit/config/agent-actions/governance/command.mjs` |
 | Shared action serving and validation | `.openspec-kit/lib/agent-action-runtime/` |
-| Within-turn reminder wording | [Passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) |
+| Within-turn reminder wording (passive, not delivered) | [Passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) |
 | Pi delivery and custom session-history integration | `.openspec-kit/pi/package/extensions/index.ts` |
 | Authored explanation | This guide |
 | Generated action and journey views | `.openspec-kit/docs/action-families/` and the applicable generated catalog files |

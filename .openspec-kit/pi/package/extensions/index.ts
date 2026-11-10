@@ -245,33 +245,22 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
       const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
       if (prior && !stateEntry?.data?.native?.toolCallId) throw bindingChanged("retained-entry-missing");
       const binding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, rulesDiverged: delivery.rulesDiverged, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
-      retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, delivery.loaded)};
+      retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, delivery.loaded)};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
     // Ephemeral initial projection only; no chat event or persistent message.
     return delivery.message;
   }
-  async function reminderSnapshot(ctx: any, binding: any, loaded: any) {
+  async function sourceSnapshot(ctx: any, binding: any, loaded: any) {
     const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/action.mjs')).href);
-    const {renderWithinTurnReminder} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/governance-family.mjs')).href);
     if (await actionSourceIdentity(ctx.cwd, loaded) !== binding.sourceIdentity) throw new Error('osgk-context-source-changed');
-    const options = {state:binding.state, selectedAction:binding.action};
-    const reminder = await renderWithinTurnReminder(ctx.cwd, options);
-    const candidateReminder = await renderWithinTurnReminder(ctx.cwd, {...options, includeCandidateNotice:true});
-    if (Buffer.byteLength((reminder ?? '') + (candidateReminder ?? '')) > 64 * 1024) throw new Error('osgk-context-body-too-large');
-    if (await actionSourceIdentity(ctx.cwd, loaded) !== binding.sourceIdentity) throw new Error('osgk-context-source-changed');
-    return {reminder, candidateReminder, loaded};
-  }
-  async function withinTurnReminder(_ctx: any, binding: any) {
-    if (!binding) return null;
-    const text = binding?.candidateSourceChanged ? binding.candidateReminder : binding?.reminder;
-    return text == null ? null : {role:"user", content:[{type:"text", text: binding.rulesDiverged ? RULES_DIVERGED_WARNING + "\n\n" + text : text}], timestamp:Date.now()};
+    return {loaded};
   }
   async function replaceBindingState(ctx: any, state: any, toolCallId: string, sourceIdentity: string) {
     if (!retainedBinding) return;
     if (retainedBinding.sourceIdentity !== sourceIdentity) { retainedBinding = null; return; }
     const binding = {...retainedBinding, state, stateToolCallId:toolCallId};
-    retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, binding.loaded)};
+    retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, binding.loaded)};
   }
   pi.on("context", async (event: any, ctx: any) => {
     const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
@@ -324,17 +313,12 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
         throw new Error("osgk-context-receipt-unverified");
       }
       if (retainedBinding && !currentDelivery?.failed) {
-        const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
         const {instructionPresent} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/template.mjs")).href);
         const prompt = ctx.getSystemPrompt?.();
         if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree) throw bindingChanged("session-or-worktree-changed");
         if (!ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)) throw bindingChanged("retained-entry-missing");
         if (retainedBinding.rulesDiverged ? !(typeof prompt === "string" && prompt.includes(RULES_MARKER))
           : !retainedBinding.kernel?.every((body: string) => instructionPresent(prompt, body))) throw bindingChanged("system-prompt-missing");
-        // Observe candidate bytes using the original safe path inventory. Do
-        // not parse/import unfinished candidate instructions as governing rules.
-        try { retainedBinding.candidateSourceChanged = await actionSourceIdentity(ctx.cwd, retainedBinding.loaded) !== retainedBinding.sourceIdentity; }
-        catch { retainedBinding.candidateSourceChanged = true; } // Unknown identity, never fabricated or an authorship claim.
         // The initial body supplies current state once. Later requests need the
         // actual current validation result, not just a loaded policy kernel.
         if (!initialProjections.length && retainedBinding.stateToolCallId) {
@@ -361,8 +345,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
         }
       }
       if (!currentDelivery) {
-        const reminder = !initialProjections.length && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
-        return {messages: [...messages, ...initialProjections, ...(reminder ? [reminder] : [])]};
+        return {messages: [...messages, ...initialProjections]};
       }
       const delivery = currentDelivery;
       if (delivery.failed && delivery.manual) {
@@ -380,15 +363,14 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
           const {kernel, rulesDiverged} = await qualifiedKernel(ctx);
           const binding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, rulesDiverged, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
-          retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, await loadAction(ctx.cwd))};
+          retainedBinding = {...binding, ...await sourceSnapshot(ctx, binding, await loadAction(ctx.cwd))};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }
         delete delivery.manual; // Lost, modified or stale results cannot certify recovery.
       }
       const projected = await projectDelivery(ctx, delivery);
-      const reminder = !initialProjections.length && !projected && !delivery.failed && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
-      return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : []), ...(reminder ? [reminder] : [])]};
+      return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : [])]};
     } catch (error) {
       const original = currentDelivery?.failed ? currentDelivery : null;
       const failure = markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown", (error as any)?.osgkCause);
@@ -611,7 +593,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
           if (record.result.kind === 'error' && TARGET_REFUSALS.has(record.result.code)) {
             // A fully correlated target refusal is a served non-effect. Like a
             // rejected argv, it neither enters native history nor invalidates
-            // the earlier qualified state and retained reminder.
+            // the earlier qualified state and retained binding.
             throw Object.assign(new Error(JSON.stringify(transport.failure)), {osgk: transport.failure, targetRefusal: true});
           }
           // Validated state supersedes current confirmation context.
