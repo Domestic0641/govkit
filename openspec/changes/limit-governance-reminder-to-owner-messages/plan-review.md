@@ -27,3 +27,7 @@ Applied findings 1 to 7 to `specs/agent-action-runtime/spec.md` (ADDED safeguard
 Checked the round 1 diff against each finding. All seven are resolved, and the old reminder wording survives only in the REMOVED heading. Strict validation passes and `isPlanningComplete` is true. No new defects were found and protected meaning is unchanged.
 
 **Result: stable.** Evidence labels previewed: unit suite against the baseline (2.1–2.3), catalog `--check` (3.2), strict validation and pre-integration check (4.1), live claude-bridge check (4.2, required; waivable only by the owner). Human acceptance is the owner's review of the 4.2 record. Execution authority: the owner's "Approve" of the protected meaning (proposal, Origin and authority).
+
+## Round 3 (from Change Review round 1; coverage: bounded, context-integrated)
+
+Findings 1–3 in `findings.md` were dispositioned here as plan corrections within protected meaning (D3 unchanged). Change Update corrected the spec wording and added tasks 5.1, 5.2 and 4.3. Strict validation passes. **Result: stable.** Route: Change Execute → Change Review round 2.

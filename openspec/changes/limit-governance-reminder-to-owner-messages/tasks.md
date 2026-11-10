@@ -19,3 +19,9 @@
 
 - [x] 4.1 Run `openspec validate limit-governance-reminder-to-owner-messages --strict` and the pre-integration check; record results in `evidence.md`.
 - [x] 4.2 Live check on this Linux host (no Windows host): start a fresh Pi session on `claude-bridge` in this worktree, give one owner message that needs at least three tool calls. Change claims: no reminder after tool results; no synthetic "No response requested."; the turn completes in one go. Preserve claim: the agent does not run `confirm-frame` after each tool call and still declares state before mutation. Record the session id and observations in `evidence.md`.
+
+## 5. Change Review round 1 corrections
+
+- [ ] 5.1 In `.openspec-kit/docs/governance-confirmation.md` "Source and recording failures", remove the claim that candidate-edit guidance is delivered or retained. State that no mid-turn candidate guidance exists, and that the next owner message's preparation reports and qualifies a source change. Keep the attribution rules as reference text, not as delivered guidance. Verify: `grep -n 'delivered candidate-edit guidance\|delivered guidance applies'` finds nothing.
+- [ ] 5.2 Rename `reminderSnapshot` to `sourceSnapshot` in `.openspec-kit/pi/package/extensions/index.ts`. Verify: `node --test tests/*.test.mjs` shows no failures beyond the baseline.
+- [ ] 4.3 Live check with a mutation (this Linux host): a fresh Pi session on `claude-bridge` in this worktree. Give one owner message that needs at least two read-only tool calls and then one write of a scratch file `openspec/changes/limit-governance-reminder-to-owner-messages/evidence/live-check-4.3-scratch.txt`. Pass when there is no reminder or "No response requested.", the agent declares its state before the write, and it runs no `confirm-frame` after the first one. Keep the event log as `evidence/live-check-4.3.jsonl` and record the result in `evidence.md`. Delete the scratch file afterwards, or keep it as evidence.

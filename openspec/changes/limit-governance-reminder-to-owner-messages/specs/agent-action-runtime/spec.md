@@ -48,7 +48,7 @@ delivered.
 
 #### Scenario: Valid determination retires prior contextual guidance
 - **WHEN** a new complete determination semantically validates, even with uncertain later recording
-- **THEN** it supersedes obsolete contextual state and reminder immediately without claiming reusable history, provider acceptance or persistence; later requests in the turn continue under the newly qualified state
+- **THEN** it supersedes obsolete contextual state immediately without claiming reusable history, provider acceptance or persistence; later requests in the turn continue under the newly qualified state
 
 #### Scenario: Newly delivered steering input receives its own delivery
 - **WHEN** supported finalized native steering/follow-up becomes part of current ancestry before a request
@@ -63,7 +63,7 @@ delivered.
 - **THEN** no successful local projection/provider acceptance is falsely recorded, unsafe reuse is suppressed and uncertain effects are not automatically replayed
 
 #### Scenario: Required continuing context is unavailable
-- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions or applicable workflow instructions
 - **THEN** affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
 
 #### Scenario: Source changes after body retirement
@@ -140,7 +140,7 @@ stop affected work or use one existing qualified recovery, not routine
 full-packet repetition.
 
 #### Scenario: Required continuing context is unavailable
-- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions or applicable workflow instructions
 - **THEN** affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
 
 #### Scenario: Unchanged frame requires no completion acknowledgment
@@ -151,9 +151,9 @@ full-packet repetition.
 An already-qualified agent SHALL continue its own authorized source edits under
 delivered instructions without a forced turn return or routine re-establishment.
 Candidate rules SHALL NOT silently replace governing instructions or grant permission.
-Unattributed or unexpected edits SHALL require qualification; within a turn the
-agent applies this from the delivered rules, and the next owner message's
-preparation reports the source change.
+Unattributed or unexpected edits SHALL require qualification. No mid-turn candidate guidance is
+delivered; the next owner message's preparation reports and qualifies the
+source change.
 
 #### Scenario: The agent edits governed source during its work
 - **WHEN** native edit results, actual diffs and approved scope establish that changes after qualified delivery are the agent's own authorized edits
@@ -164,7 +164,7 @@ preparation reports the source change.
 
 #### Scenario: Changed bytes cannot be attributed to authorized work
 - **WHEN** changes are unexpected, outside scope, unattributed or uncertain
-- **THEN** the delivered rules require stopping dependent work and qualifying the change, and no mid-turn notice is delivered
+- **THEN** no mid-turn notice is delivered, and the next owner message's preparation reports the source change and requires qualification before dependent work relies on it
 - **AND** hashes, successful writes or tool-call timing alone do not certify authorship or authorization
 
 #### Scenario: Fresh qualification adopts current source
