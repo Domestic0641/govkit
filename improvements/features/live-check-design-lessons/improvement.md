@@ -116,6 +116,32 @@ Add these rules to the existing subsections of "Check agent behaviour live":
 16. **Run limits.** Give each run a wall-clock limit. The test agent waits
     through the project's status command, not its own polling loop.
 
+### Proportion and decidability
+
+The archived change `test-sonnet-progress-reporting-mechanisms` (2026-11-12)
+showed the opposite failure: too much apparatus for a low-risk check, and a
+design that could not decide its question. Lessons 1-16 add apparatus; the
+rules below limit when that apparatus is needed at all. The later change must
+keep both.
+
+17. **Proportionate route.** For a low-risk change to agent instructions, the
+    default live check is a bounded real-use observation on the change branch:
+    make the change and watch the real workflow run. Use a scratch copy,
+    fixture and hidden test only when the check involves authority, safety,
+    external effects, or behaviour that knowing about the test would change.
+    This resolves the conflict between "Select the least elaborate faithful
+    method", which ranks a real-use observation above a fixture, and
+    "Realistic design", which requires a scratch copy and fixture commit for
+    every live check.
+18. **Decidability check.** Before any paid run, state which result means yes
+    and which means no, and check that the arms can be compared: the same run
+    count and the same setup apart from the thing under test. A known
+    difference between arms that could change the verdict stops the plan; it
+    is not recorded as an accepted limitation.
+19. **Gates include the pre-integration check.** "The same gates the agent
+    will run" includes the project's declared pre-integration check, run on
+    the candidate commit before any counted session.
+
 ## Alternatives considered
 
 - **Tooling (a reusable shim and scratch builder).** It would enforce lessons
@@ -128,7 +154,8 @@ Add these rules to the existing subsections of "Check agent behaviour live":
 
 ## Boundaries and open points
 
-- Rule edits inside the existing section only; no new tooling.
+- Rule edits inside the existing section, including its relationship to
+  "Select the least elaborate faithful method"; no new tooling.
 - Lesson 10 must be reconciled with the current rule not to commit raw
   transcripts. The likely form is sanitized excerpts or a durable location,
   never raw streams.
@@ -148,4 +175,6 @@ objective clearly owns it; it can be planned as a standalone change.
 ## Revisit conditions
 
 Revisit if the standard's live-check section is rewritten, or if a later
-change shows that rules alone do not prevent these apparatus defects.
+change shows that rules alone do not prevent these apparatus defects. Revisit
+rule 17 if a check run on a change branch leaks or confounds a result that a
+scratch copy would have protected.

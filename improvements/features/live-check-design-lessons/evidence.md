@@ -34,3 +34,13 @@ Host paths and transcripts are not cited.
 | 14 Proof point | `findings.md` CR-7; `evidence.md` 11.8 | The end-of-job criterion named a session that stopped at the briefing; an extra check was needed. |
 | 15 Fixes inside a budget | `evidence.md` 8.2 runs 3-4, 11.7, 11.7a | Skill fixes after failed runs used up two three-run budgets and led to escalations. |
 | 16 Run limits | `evidence.md` 11.7 run 2 | An agent polled in its own loop for 20 minutes after its review had failed. |
+
+Lessons 17-19 come from the change `test-sonnet-progress-reporting-mechanisms`
+(2026-11-12), in `openspec/changes/test-sonnet-progress-reporting-mechanisms/`
+until it is archived.
+
+| Lesson | Source | Observation |
+| --- | --- | --- |
+| 17 Proportionate route | `design.md` § Evidence design; `proposal.md` § Origin | The owner asked for "a very light change". The plan still built a fixture, scratch repositories, a scoring script and a control arm, following "Realistic design". Watching the real executor on the change branch would have answered the same question. |
+| 18 Decidability check | `plan-review.md` round 1, F3; `evidence.md` 2.1-2.2 | 1 control run against 3 candidate runs, with an extra commit in the control. Plan Review accepted the difference as a limitation. After one run per arm both scored 3 of 6 lines; 4 of 5 paid sessions were used and the question stayed open. |
+| 19 Pre-integration gate | `evidence.md` 1.3, 2.2 | `./osgk-test` passed at the candidate commit, but its skill link broke `tests/osgk-release-bundle.test.mjs`, which the executor's pre-integration check runs. That failure ended the candidate run before its Change Review handoff. |
