@@ -25,27 +25,27 @@ external-advisory standard; it does not use this local runtime.
 ## Report every task
 
 This rule applies throughout delivery, on every model. For each `tasks.md`
-task, post two lines in the conversation:
+task, post two lines of under 100 characters each as visible text. Longer
+notes are turned into hidden progress updates, so keep each line short.
 
-- **Start line**: write it as text in the same response as the task's first
-  tool call, before that call: the task's `tasks.md` label (such as `2.3`, not
-  the CLI's sequential `id`), its title and the counts. Directly below it,
-  write at least one plain sentence saying what the task will do and why. Never
-  begin a task's tool calls in a response that lacks its start line.
+- **Start line**: write it in the same response as the task's first tool
+  call, before that call: `▶ <label> <short title> (N/M): <a few words on what
+  and why>`. `<label>` is the `tasks.md` number (such as `2.3`), not the CLI's
+  `id`. Never begin a task's tool calls in a response that lacks its start
+  line.
 - **Completion line**: after the tool call that ticks the task's checkbox and
   refreshes `openspec instructions apply --change <name> --json` returns, write
-  the same label, title and refreshed counts as text in your next response,
-  before any tool call for the next task. That response may also carry the next
-  task's start line.
+  `✓ <label> (N/M): <result, a few words>` in your next response, before any
+  tool call for the next task. That response may also carry the next task's
+  start line.
 
-Take counts from the `progress` field of the latest Apply instructions. Add
-`· blocked: <label> (<condition>)` when any task is blocked. For example:
+Counts N/M come from the `progress` field of the latest Apply instructions.
+Add `· blocked: <label> (<condition>)` when any task is blocked. For example:
 
 ```text
-▶ 2.3 Add the export flag — 7/15 done · 8 remaining
-Adds `--export` so task 2.4 can document it; the plan needs it before release.
+▶ 2.3 Add export flag (7/15): adds --export for task 2.4
 ...
-✓ 2.3 Add the export flag — 8/15 done · 7 remaining
+✓ 2.3 (8/15): flag added, tests pass
 ```
 
 Do not run several tasks as one unbroken chain of tool calls; every task
