@@ -33,6 +33,38 @@ every ordinary case added within an unchanged group.
 | `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and local clones; no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
 | `confirm-frame-eval` | Protect capture pairing, usage arithmetic, summary admission, result classes, and redaction for the bounded confirmation comparison. | In-memory known-answer JSONL and gzip fixtures; low setup and no paid agent. | Run when the local comparison parser, protocol, or scoring rule changes. It does not prove genuine client capture, comparable cost, or Human Acceptance. |
 
+## Paused heavy tests
+
+On 2026-11-12 the owner paused every test file that took more than 10 s on its
+own (DIRECT), because the full suite had become the main cost of every change:
+
+| File | Time alone |
+| --- | --- |
+| `tests/agent-action-runtime.test.mjs` | 144 s |
+| `tests/openspec-archive-rehearsal.test.mjs` | 83 s |
+| `tests/branch-cleanup.test.mjs` | 83 s |
+| `tests/default-branch-integration.test.mjs` | 79 s |
+| `tests/osgk-updater.test.mjs` | 32 s |
+| `tests/openspec-preflight.test.mjs` | 24 s |
+| `tests/pi-extension.test.mjs` | 19 s |
+| `tests/openspec-archive-transaction.test.mjs` | 16 s |
+| `tests/session-handoff.test.mjs` | 13 s |
+
+[`scripts/paused-tests.mjs`](../scripts/paused-tests.mjs) lists them.
+`./osgk-test` and the pre-integration check skip them unless
+`OSGK_RUN_HEAVY=1` is set, and print how many they skipped.
+
+While they are paused, changes land without the proof these files give for the
+agent action runtime, archive rehearsal and transaction, default-branch
+integration, branch cleanup, the updater, OpenSpec preflight, the Pi extension
+and session handoff. Run `OSGK_RUN_HEAVY=1 ./osgk-test --integration` (and
+`OSGK_RUN_HEAVY=1 ./osgk-test`) by hand before a release or after touching
+those areas.
+
+To undo the pause, empty `PAUSED_TEST_FILES` or revert the commit that added
+it. The [test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
+decides each file.
+
 ## Pre-integration check selection
 
 [`scripts/pre-integration-check.mjs`](../scripts/pre-integration-check.mjs) owns the skip list and the tests that still run when the suite is skipped. When every changed path, compared with the default branch's merge base, is in the skip list, it runs only those tests and the generated-catalog check; otherwise it runs the full suite. Any uncertainty (an unresolved default branch, a failed git step, an empty diff, a changed `model-roles.yaml`) also runs the full suite. The script prints the chosen mode and ends with a `mode=… base=…` summary line.

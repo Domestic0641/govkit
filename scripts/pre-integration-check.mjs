@@ -15,6 +15,7 @@ import {spawnSync} from 'node:child_process';
 import {existsSync, readdirSync, realpathSync} from 'node:fs';
 import {basename, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {withoutPaused} from './paused-tests.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -82,10 +83,10 @@ function main() {
 
   const tests = selection.mode === 'skip'
     ? SKIP_MODE_TESTS
-    : readdirSync(join(root, 'tests'))
+    : withoutPaused(readdirSync(join(root, 'tests'))
       .filter((name) => name.endsWith('.test.mjs'))
       .sort()
-      .map((name) => join('tests', name));
+      .map((name) => `tests/${name}`));
 
   let failed = false;
   if (run(['--test', ...tests]) !== 0) {
