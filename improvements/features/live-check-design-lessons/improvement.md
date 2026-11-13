@@ -142,6 +142,50 @@ keep both.
     will run" includes the project's declared pre-integration check, run on
     the candidate commit before any counted session.
 
+### Spend ladder and review
+
+The dagster-etl change `simplify-etl-change-to-toolkit` (2026-11-13) ran an
+end-of-change proof that cost a paid 1.5-hour run and failed three of five
+criteria. Two failures were in the proof, not the product: the planted faults
+never reached the frozen plans, and two criteria read data sources that could
+not show the result. The standard already had most of the needed rules (the
+least elaborate faithful method, short loops, a SETUP-OK preflight, the Proof
+Method Gate), but nothing in planning or review made anyone apply them, and
+Plan Review findings only ever added apparatus. Lessons 4, 5, 14 and 17-19
+cover parts of this; the rules below cover the rest.
+
+20. **Spend ladder.** Any proof that costs paid model time or more than a few
+    minutes climbs a ladder, and each rung must pass before the next one is
+    paid for: free deterministic checks; a scripted, model-free rehearsal of
+    the whole loop; the smallest paid live probe (one unit, a short wall-clock
+    cap); then the counted run, once, under a watchdog that stops at the first
+    lost criterion. The method order picks a method; the ladder decides when
+    to spend on it.
+21. **Plan Review checks proportion.** Plan Review asks whether the proof
+    triggers the Proof Method Gate and whether the gate was filled in, what the
+    cheapest first failure is, and which apparatus could be removed. A review
+    finding that adds apparatus names the risk it reduces. The proof-reset
+    warning "review findings that keep enlarging the mechanism" applies during
+    Plan Review, not only after evidence arrives.
+22. **Measured sources and a tested checker.** Each criterion names its data
+    source, and the plan checks that the source is complete for the whole run
+    (for example, not a windowed log). The checker must pass on real dry-run
+    output before a counted run, not only on hand-made records. This applies
+    to pass/fail checkers, not only to scored experiments.
+23. **Setup iterates; the counted run does not.** Fixes to setup, fixtures and
+    the checker are free and unlimited until the dry run is clean, and need no
+    owner decision while the claims and criteria stay unchanged. The counted
+    run happens once, against criteria fixed beforehand. A run spoiled by its
+    setup is recorded as **invalid (setup)**, never as a product failure or a
+    pass. This narrows lesson 15.
+24. **Early real use.** Task order puts a real-use probe on one real unit as
+    soon as the core path works, before the remaining tasks, so a design flaw
+    surfaces while it is still cheap to fix.
+25. **Trust through openness.** When the owner wants proof they can trust,
+    prefer a small, open check the owner can re-run over anti-gaming apparatus
+    such as hidden fault files, integrity hashes and disclosure scans. Use
+    that apparatus only for a named adversarial risk.
+
 ## Alternatives considered
 
 - **Tooling (a reusable shim and scratch builder).** It would enforce lessons
@@ -155,13 +199,19 @@ keep both.
 ## Boundaries and open points
 
 - Rule edits inside the existing section, including its relationship to
-  "Select the least elaborate faithful method"; no new tooling.
+  "Select the least elaborate faithful method", plus the Plan Review checks in
+  lesson 21; no new tooling.
 - Lesson 10 must be reconciled with the current rule not to commit raw
-  transcripts. The likely form is sanitized excerpts or a durable location,
-  never raw streams.
+  transcripts. The owner has said they do not mind session logs being
+  committed (2026-11-13), so the later change may allow committed logs after
+  a sensitive-information check, instead of excerpts only.
 - Lesson 8 must fit the existing retry allowance for test defects.
 - Lesson 15 must be reconciled with the current rule that a repair reacting
-  to an observed result needs a new owner decision.
+  to an observed result needs a new owner decision. Lesson 23 proposes the
+  split: setup fixes are free, counted-run repairs need the decision.
+- Lessons 20-22 touch Plan Review and planning, not only the testing standard.
+  The later change decides whether they live in the standard, the Plan Review
+  skill, or both.
 - Lesson 13 needs a teardown check the runner can carry out.
 - The later change decides the exact wording and placement.
 
