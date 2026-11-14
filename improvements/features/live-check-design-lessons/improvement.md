@@ -186,6 +186,104 @@ cover parts of this; the rules below cover the rest.
     such as hidden fault files, integrity hashes and disclosure scans. Use
     that apparatus only for a named adversarial risk.
 
+### Calibrate, judge outcomes and stop tuning
+
+The same change then spent four counted one-job attempts, three uncounted
+smoke runs and three review rounds before one simple run passed in 10.5
+minutes. Two of the four attempts were set-up defects scored as failures, and
+attempt 4 was a near-pass (the worker had found the planted fault and
+reproduced the column exactly) recorded as a failure. An isolated review,
+asked whether the method or the model was blocking progress, found the method
+was. The run that passed dropped most of the apparatus: one session, one real
+job, one real fault, a 45-minute backstop and an outcome-only verdict.
+
+26. **Calibrate limits from observation.** Every time limit and threshold is
+    set from a measured baseline (for example a prior real run), at about
+    three times the expected time. A limit tighter than the baseline run's own
+    timings is a defect in the plan. The 15-minute cap decided two attempts,
+    and a 5-minute "first action" stop failed every smoke, when the earlier
+    real run took about 14 minutes to its first toolkit call.
+27. **Judge the outcome, not the route.** Pass criteria name the result the
+    owner cares about (here, an exact match and a passing final check). Do
+    not make intermediate process steps pass conditions: "a ledger line
+    within 5 minutes", "read the brief, then run `next`", "a `fix` line is
+    logged". When a planted fault cannot be passed without recovering it, the
+    outcome already proves the recovery. Record process steps as observations.
+28. **Triage before scoring.** Before a run is recorded as a product failure,
+    the planner reads its transcript and asks: could a correct agent have
+    passed in this setup? If the setup asked for something impossible (an
+    instruction that needs an actor who is absent from the test, a stale
+    lessons entry, a missing command), the run is invalid (setup). This
+    makes lesson 23 enforceable.
+29. **Test the topology real use takes.** Run the agent in the same
+    arrangement it will have in real use. If the test removes a role (here,
+    a worker with no planner), first check the instructions for steps that
+    need that role. In this change the single-job card told the worker that
+    the planner declares the column, and gave no re-prepare command.
+30. **Stops only for death and safety.** Automatic stops are a generous
+    wall-clock backstop and real safety events, such as a permission
+    request. Do not auto-stop on activity heuristics (no start, stalled,
+    looping), which repeat the backstop and stop good runs. Do not auto-stop
+    on pattern matches over natural language, such as an "addressed to the
+    owner" regex, which gave a false positive at 50 seconds. Treat those as
+    flags read after the run.
+31. **A smoke checks mechanics, not ability.** An uncounted smoke run checks
+    that the set-up works: the launch, the files the agent reads, and the
+    commands it is told to use. If a smoke repeats the counted test with
+    tighter limits, it measures the model's speed and fails for the same
+    reasons the counted run would.
+32. **Decide the fallback before the method is proven.** "One counted
+    attempt; failure means the fallback" is valid only with an invalid (setup)
+    outcome and a set-up that passed the free rungs. Without them, each
+    set-up defect becomes a strategic verdict, and the owner rightly reopens
+    the rule. Here it was reopened three times, which turned a fail-fast proof
+    into a tuning loop.
+33. **Reset with an independent review, not more tuning.** After two
+    consecutive counted or smoke runs that do not decide the question, stop
+    tuning. Commission an isolated review of the method itself: what it
+    measures, whether the method or the model blocks progress, and the
+    simplest test that would decide. Change one variable at a time; do not
+    switch models while the method is in doubt.
+34. **Place captured records for archiving.** Captured agent output
+    (transcripts, cards, diffs, reports) goes under the change's
+    `evidence/` folder when it is captured. Completion's preserved-evidence
+    route accepts only that folder, and captured bytes must not be trimmed.
+    Tool caches inside the change folder also block the archive.
+
+### Patterns to avoid
+
+These test patterns cost runs in this and earlier changes, and nothing they
+added was needed for the decision. Avoid them unless the plan names a specific
+risk that only the pattern addresses:
+
+- deadlines for the first action, and caps tighter than a measured baseline;
+- process-milestone pass criteria (obedience proxies) in place of the
+  outcome;
+- hidden fault files, integrity hashes and disclosure scans with no named
+  adversary (lesson 25);
+- regex or heuristic classifiers over agent prose as automatic stops;
+- a smoke that is a faster copy of the counted run;
+- a single counted run with a strategic fallback and no invalid outcome;
+- a test arrangement real use never takes, with instructions unchecked for
+  the missing role;
+- planted faults whose recovery the outcome does not imply, which then
+  need a separate "fix logged" criterion;
+- switching the model while the method is still in doubt;
+- review findings that add apparatus without naming the risk they reduce
+  (lesson 21).
+
+### What worked
+
+- The free rungs: preflight and a scripted, model-free rehearsal. They found
+  real toolkit defects at no cost.
+- Committed session logs. The owner allowed them, and they let the isolated
+  review find that attempt 4 had been misrecorded.
+- An isolated review given the owner's direct questions about the method,
+  the model and the simplest test.
+- The simplest test: one session on one real job with a fault copied from a
+  real planner error, a 45-minute backstop, an outcome verdict and an
+  invalid (setup) route. It passed on its first run.
+
 ## Alternatives considered
 
 - **Tooling (a reusable shim and scratch builder).** It would enforce lessons
@@ -209,7 +307,10 @@ cover parts of this; the rules below cover the rest.
 - Lesson 15 must be reconciled with the current rule that a repair reacting
   to an observed result needs a new owner decision. Lesson 23 proposes the
   split: setup fixes are free, counted-run repairs need the decision.
-- Lessons 20-22 touch Plan Review and planning, not only the testing standard.
+- Lessons 20-22 and 33 touch Plan Review and planning, not only the
+  testing standard. Lessons 28 and 32 touch Change Execute's handling of a
+  failed counted run. Lesson 34 touches Change Execute's evidence placement
+  and Change Complete.
   The later change decides whether they live in the standard, the Plan Review
   skill, or both.
 - Lesson 13 needs a teardown check the runner can carry out.
