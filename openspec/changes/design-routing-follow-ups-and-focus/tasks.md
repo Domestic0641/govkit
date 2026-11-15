@@ -14,8 +14,8 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 2. S1: drafting
 
-- [ ] 2.1 Launch S1 per D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record command, helper result, session id and observed pair.
-- [ ] 2.2 Wait and check per D2. Expected: commits `S1 drift`, `S1 place <ledger>` per ledger, `S1 drafts`, `S1 gaps`, `S1 done`; `drift.md` covering every changed cited source (design D4), filled `held-rows.md` including any Drift section (0 empty Placement cells), `W/drafts/routing.md`, `W/drafts/routing.mapping.md` with `H-R<n>` amendment items (D5.3), the D5.5 edit only in `W/drafts/complete.md` (no new step, route or record), the one cite fix in `K/docs/roadmap-as-idea.md`, `for-owner.md`, `progress.md`, `W/STATUS.md`; `git diff --name-only 2a15af7a` inside the effect envelope; `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0; check-mapping output unchanged against 1.3. Archive S1 per D2. Record in `C/evidence.md`.
+- [x] 2.1 Launch S1 per D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record command, helper result, session id and observed pair.
+- [x] 2.2 Wait and check per D2. Expected: commits `S1 drift`, `S1 place <ledger>` per ledger, `S1 drafts`, `S1 gaps`, `S1 done`; `drift.md` covering every changed cited source (design D4), filled `held-rows.md` including any Drift section (0 empty Placement cells), `W/drafts/routing.md`, `W/drafts/routing.mapping.md` with `H-R<n>` amendment items (D5.3), the D5.5 edit only in `W/drafts/complete.md` (no new step, route or record), the one cite fix in `K/docs/roadmap-as-idea.md`, `for-owner.md`, `progress.md`, `W/STATUS.md`; `git diff --name-only 2a15af7a` inside the effect envelope; `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0; check-mapping output unchanged against 1.3. Archive S1 per D2. Record in `C/evidence.md`.
 
 ## 3. S2: audit
 

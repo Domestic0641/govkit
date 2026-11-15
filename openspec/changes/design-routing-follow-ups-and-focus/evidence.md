@@ -91,3 +91,82 @@ these outputs exactly.
   W/conversion/drift/register.md` exits 0 (read-only on ledgers).
 - Commit `c26e6908` `A6a sitting 0: held routing rows` (2 files, only
   `W/conversion/routing/`).
+
+## 2. S1: drafting
+
+### 2.1 Launch record
+
+- **Before (D2 step 1):** orchestrator records committed as `20a340ed`
+  (`C/tasks.md`, `C/evidence.md`, `C/evidence/` only); worktree clean on
+  `change/design-routing-follow-ups-and-focus`; `B = 20a340ed`. Start-state
+  checkers: task 1.3's base counts.
+- **Command:**
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/design-routing-follow-ups-and-focus/sittings/s1-drafting.md --model claude-bridge/claude-fable-5-2 --thinking high --task-source owner --approval "Yes (owner, 2026-11-15, execution of design-routing-follow-ups-and-focus after Plan Review round 3 stable), approving the task files at fb8dcf81; per-launch ask waived: it also waives a separate yes before each sitting launch."
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`classification: started`), session
+  `cd02891a-7083-4fc5-bc89-d04995c4b083` ("Work #1 [ee233157]") in
+  workspace `wks_3dd3f096a007f886`; requested `pi`,
+  `claude-bridge/claude-fable-5-2`, `high`.
+- **Observed pair** (`paseo inspect`, after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+
+### 2.2 Wait and check: passed
+
+- **Wait:** one `paseo wait cd02891a-… --timeout 3300 --json`, returned
+  `idle` (1 wait call, nothing run between launch and wait).
+- **Commits after `B`:** `eee2b8de S1 drift`, `97d4427f S1 place change`,
+  `bab2e742 S1 place complete`, `ea7d2656 S1 place execute`,
+  `8866b6cf S1 place frame`, `e5d94be2 S1 place planning`,
+  `97075da8 S1 place review`, `bcedbb57 S1 place drift`,
+  `02fec0fb S1 drafts`, `eaf0262b S1 gaps`, `709176be S1 done`. One
+  `S1 place` per ledger plus one for the Drift section.
+- **Worktree** clean after the sitting.
+- **Paths:** `git diff --name-only 20a340ed HEAD` lists only
+  `W/conversion/routing/{drift,for-owner,held-rows,progress}.md`,
+  `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+  `W/drafts/complete.md`, `W/STATUS.md`, `K/docs/roadmap-as-idea.md`.
+  `git diff --name-only 2a15af7a` (outside `C/`) adds only
+  `W/conversion/routing/README.md` (sitting 0). All inside the effect
+  envelope.
+- **`held-rows.md`:** 433 rows (384 held, 36 note-only, 11 drift, 2
+  register, the drift register's `routing-layer` mentions placed by hand);
+  **0 empty Placement or Draft locator cells** (parser honouring escaped
+  `\|`). Placements: `adapter` 358, `governance-today` 67, `superseded` 8,
+  `after-cutover` 0 (mapping departure D5 explains).
+- **`drift.md`:** every distinct source cited in `held-rows.md` that
+  changed between `64424a6f` and `2a15af7a` is named in `drift.md`
+  (orchestrator cross-check over 57 cited sources: 0 missing). The focus
+  baseline (`index.ts`, its README, `AGENTS.md` block) is covered; the
+  one-in-five sample of unchanged sources is recorded (8 of 8 identical).
+- **Drafts:** `W/drafts/routing.md` (rules `routing.*`, preamble
+  `follow-ups` and `open-items`, `idea.intent`, `routing.focus`,
+  `routing.focus-reminder` held, command `session-label`, adapter A1–A7);
+  `W/drafts/routing.mapping.md` with amendment items `H-R1` to `H-R13`.
+- **D5.5:** `git diff 20a340ed HEAD -- W/drafts/complete.md` adds one
+  paragraph to the `record-completion` step's text and extends the
+  closing-message sentence in the action Notes (the report after
+  `integrate`); no step, route or record added.
+- **K:** `git diff 20a340ed HEAD -- openspec-kit2/` changes only the
+  broken cite `docs/planning-lead.md` in `K/docs/roadmap-as-idea.md`, at
+  the two places S1's task names (lines 5 and 126).
+- **Other files:** `for-owner.md` (Q1–Q6, empty Owner answers section),
+  `progress.md` (S1 row and handoff note), `W/STATUS.md` (additions only,
+  A6a state).
+- **Ledgers untouched:** `git diff --quiet 2a15af7a --
+  W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+- **check-mapping:** all 7 ledgers, normal and strict, byte-identical to
+  task 1.3's outputs.
+- **Finding for task 6.2:** `git diff --check` against the merge base
+  reports a new blank line at end of file in
+  `W/conversion/routing/for-owner.md` and `W/drafts/routing.mapping.md`.
+  Handled by the whitespace normalization that design D2 inherits from
+  A1c D2, after the last sitting.
+- **Archive (D2 step 6):** `paseo ls --json` showed the session `idle`;
+  `paseo archive cd02891a-7083-4fc5-bc89-d04995c4b083 --json` returned
+  `status: archived`, `archivedAt: 2026-11-15T22:22:53.322Z`;
+  `paseo ls --all -g --json` and `paseo inspect` show it closed,
+  `Archived: true`.
