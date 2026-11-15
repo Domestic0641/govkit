@@ -1,0 +1,461 @@
+445 rows
+drafts: none; the strict, tracing and cross-ledger checks are skipped
+  conflict: 5
+  out-of-scope: 9
+  rule: 165
+18 warnings:
+ - R5: source ".agents/skills/osgk-change-initiate/SKILL.md#Governed-frame input ¶4" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R6: source ".agents/skills/osgk-change-initiate/SKILL.md#Governed-frame input ¶5" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R16: source ".agents/skills/osgk-change-initiate/SKILL.md#Receiving returned advice ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R54: source ".agents/skills/osgk-change-initiate/SKILL.md#Confirm the protected planning meaning ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R55: source ".agents/skills/osgk-change-initiate/SKILL.md#Confirm the protected planning meaning ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R56: source ".agents/skills/osgk-change-initiate/SKILL.md#Confirm the protected planning meaning ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R57: source ".agents/skills/osgk-change-initiate/SKILL.md#Confirm the protected planning meaning ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R58: source ".agents/skills/osgk-change-initiate/SKILL.md#Confirm the protected planning meaning ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R365: source ".agents/skills/openspec-explore/SKILL.md ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R366: source ".agents/skills/openspec-explore/SKILL.md ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R367: source ".agents/skills/openspec-explore/SKILL.md ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R368: source ".agents/skills/openspec-explore/SKILL.md ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R369: source ".agents/skills/openspec-explore/SKILL.md ¶3" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R370: source ".agents/skills/openspec-explore/SKILL.md ¶4" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R371: source ".agents/skills/openspec-explore/SKILL.md ¶5" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R372: source ".agents/skills/openspec-explore/SKILL.md ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R373: source ".agents/skills/openspec-explore/SKILL.md ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R374: source ".agents/skills/openspec-explore/SKILL.md ¶8" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+436 problems:
+ - R1: destination "mechanics:invocation" is not in the vocabulary
+ - R2: destination "mechanics:invocation" is not in the vocabulary
+ - R3: destination "mechanics:record" is not in the vocabulary
+ - R4: destination "mechanics:invocation" is not in the vocabulary
+ - R5: destination "mechanics:invocation" is not in the vocabulary
+ - R6: destination "superseded:D7" is not in the vocabulary
+ - R7: destination "card:change-initiate.frame-objective/input" is not in the vocabulary
+ - R8: destination "card:change-update.revise/input" is not in the vocabulary
+ - R9: destination "mechanics:invocation" is not in the vocabulary
+ - R10: destination "mechanics:helper" is not in the vocabulary
+ - R11: destination "card:change-initiate.frame-objective/facts" is not in the vocabulary
+ - R12: destination "superseded:D7" is not in the vocabulary
+ - R13: destination "superseded:D7" is not in the vocabulary
+ - R14: destination "superseded:D7" is not in the vocabulary
+ - R15: destination "superseded:D7" is not in the vocabulary
+ - R16: destination "superseded:D7" is not in the vocabulary
+ - R17: destination "superseded:D7" is not in the vocabulary
+ - R18: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R19: destination "superseded:D7" is not in the vocabulary
+ - R20: destination "mechanics:invocation" is not in the vocabulary
+ - R21: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R22: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R23: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R24: destination "superseded:D8" is not in the vocabulary
+ - R25: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R26: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R27: destination "card:research.plan/procedure" is not in the vocabulary
+ - R28: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R29: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R30: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R31: destination "superseded:D1" is not in the vocabulary
+ - R32: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R33: destination "superseded:D1" is not in the vocabulary
+ - R34: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R35: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R36: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R37: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R38: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R39: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R40: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R41: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R42: destination "card:research.plan/procedure" is not in the vocabulary
+ - R43: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R44: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R45: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R46: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R47: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R48: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R49: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R50: destination "card:change-initiate.frame-objective/spec" is not in the vocabulary
+ - R51: destination "superseded:D8" is not in the vocabulary
+ - R52: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R53: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R54: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R55: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R56: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R57: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R58: rule `rule.roadmap-item-to-change` is neither in the catalogue nor under "## rule:rule.roadmap-item-to-change" in catalogue-additions.md
+ - R59: destination "mechanics:helper" is not in the vocabulary
+ - R60: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R61: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R62: destination "card:change-initiate.author/input" is not in the vocabulary
+ - R63: destination "mechanics:invocation" is not in the vocabulary
+ - R64: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R65: destination "mechanics:helper" is not in the vocabulary
+ - R66: destination "mechanics:helper" is not in the vocabulary
+ - R67: destination "superseded:D5" is not in the vocabulary
+ - R68: destination "mechanics:record" is not in the vocabulary
+ - R69: destination "mechanics:helper" is not in the vocabulary
+ - R71: destination "superseded:D1" is not in the vocabulary
+ - R72: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R73: rule `rule.roadmap-item-to-change` is neither in the catalogue nor under "## rule:rule.roadmap-item-to-change" in catalogue-additions.md
+ - R74: rule `rule.roadmap-item-to-change` is neither in the catalogue nor under "## rule:rule.roadmap-item-to-change" in catalogue-additions.md
+ - R75: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R76: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R77: destination "superseded:D1" is not in the vocabulary
+ - R78: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R79: destination "mechanics:helper" is not in the vocabulary
+ - R80: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R81: destination "superseded:D7" is not in the vocabulary
+ - R82: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R83: destination "superseded:D8" is not in the vocabulary
+ - R84: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R85: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R86: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R87: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R88: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R89: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R90: destination "mechanics:helper" is not in the vocabulary
+ - R91: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R92: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R93: destination "mechanics:record" is not in the vocabulary
+ - R96: destination "card:intake.start/procedure" is not in the vocabulary
+ - R97: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R98: destination "mechanics:helper" is not in the vocabulary
+ - R99: destination "superseded:D1" is not in the vocabulary
+ - R100: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R101: destination "card:change-execute.run/input" is not in the vocabulary
+ - R102: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R103: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R104: destination "card:plan-review.preflight/procedure" is not in the vocabulary
+ - R105: destination "superseded:D1" is not in the vocabulary
+ - R106: destination "card:change-update.revise/input" is not in the vocabulary
+ - R107: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R108: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R109: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R110: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R111: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R112: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R113: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R114: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R115: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R116: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R117: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R118: destination "card:change-initiate.propose-meaning/dispositions" is not in the vocabulary
+ - R119: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R120: destination "superseded:D8" is not in the vocabulary
+ - R121: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R122: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R123: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R124: destination "superseded:D7" is not in the vocabulary
+ - R125: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R126: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R127: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R128: destination "superseded:D8" is not in the vocabulary
+ - R130: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R131: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R132: destination "mechanics:helper" is not in the vocabulary
+ - R133: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R134: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R135: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R136: destination "mechanics:invocation" is not in the vocabulary
+ - R137: destination "superseded:D1" is not in the vocabulary
+ - R138: destination "card:research.plan/procedure" is not in the vocabulary
+ - R139: destination "card:research.plan/procedure" is not in the vocabulary
+ - R140: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R141: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R142: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R143: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R144: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R145: destination "card:plan-review.review/dispositions" is not in the vocabulary
+ - R146: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R147: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R148: destination "mechanics:invocation" is not in the vocabulary
+ - R149: destination "card:plan-review.review/dispositions" is not in the vocabulary
+ - R150: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R151: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R152: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R153: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R154: destination "mechanics:record" is not in the vocabulary
+ - R155: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R156: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R157: destination "card:plan-review.preflight/procedure" is not in the vocabulary
+ - R158: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R159: destination "superseded:D1" is not in the vocabulary
+ - R160: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R161: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R162: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R163: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R164: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R165: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R166: destination "card:change-initiate.author/dispositions" is not in the vocabulary
+ - R167: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R168: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R169: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R170: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R171: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R172: rule `rule.packets-are-advisory` is neither in the catalogue nor under "## rule:rule.packets-are-advisory" in catalogue-additions.md
+ - R173: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R174: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R175: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R176: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R177: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R178: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R179: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R180: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R181: destination "superseded:D8" is not in the vocabulary
+ - R182: destination "superseded:D1" is not in the vocabulary
+ - R183: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R184: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R185: destination "superseded:D7" is not in the vocabulary
+ - R186: destination "superseded:D7" is not in the vocabulary
+ - R187: destination "superseded:D7" is not in the vocabulary
+ - R188: destination "superseded:D7" is not in the vocabulary
+ - R189: destination "superseded:D7" is not in the vocabulary
+ - R190: destination "superseded:D7" is not in the vocabulary
+ - R191: destination "superseded:D1" is not in the vocabulary
+ - R192: destination "superseded:D7" is not in the vocabulary
+ - R193: destination "superseded:D7" is not in the vocabulary
+ - R194: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R195: destination "superseded:D7" is not in the vocabulary
+ - R196: destination "superseded:D8" is not in the vocabulary
+ - R197: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R198: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R199: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R200: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R201: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R202: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R203: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R204: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R205: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R206: destination "card:change-initiate.propose-meaning/procedure" is not in the vocabulary
+ - R207: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R208: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R209: destination "superseded:D8" is not in the vocabulary
+ - R213: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R214: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R215: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R216: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R217: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R218: destination "mechanics:helper" is not in the vocabulary
+ - R219: destination "mechanics:helper" is not in the vocabulary
+ - R220: destination "mechanics:helper" is not in the vocabulary
+ - R221: destination "mechanics:helper" is not in the vocabulary
+ - R222: destination "mechanics:invocation" is not in the vocabulary
+ - R223: destination "mechanics:helper" is not in the vocabulary
+ - R224: destination "mechanics:helper" is not in the vocabulary
+ - R225: destination "mechanics:helper" is not in the vocabulary
+ - R226: destination "superseded:D7" is not in the vocabulary
+ - R227: destination "mechanics:record" is not in the vocabulary
+ - R228: destination "mechanics:record" is not in the vocabulary
+ - R229: destination "mechanics:record" is not in the vocabulary
+ - R230: destination "superseded:D7" is not in the vocabulary
+ - R231: destination "superseded:D7" is not in the vocabulary
+ - R232: destination "superseded:D7" is not in the vocabulary
+ - R233: destination "mechanics:invocation" is not in the vocabulary
+ - R234: destination "mechanics:helper" is not in the vocabulary
+ - R235: destination "mechanics:helper" is not in the vocabulary
+ - R236: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R237: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R238: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R239: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R240: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R241: destination "mechanics:helper" is not in the vocabulary
+ - R242: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R243: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R244: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R245: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R246: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R247: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R248: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R250: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R251: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R252: rule `rule.preserve-confirmed-outcome` is neither in the catalogue nor under "## rule:rule.preserve-confirmed-outcome" in catalogue-additions.md
+ - R253: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R254: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R255: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R256: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R257: rule `rule.supporting-work-tied-to-objective` is neither in the catalogue nor under "## rule:rule.supporting-work-tied-to-objective" in catalogue-additions.md
+ - R258: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R259: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R260: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R261: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R262: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R263: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R264: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R265: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R266: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R267: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R268: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R269: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R270: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R271: rule `rule.sufficient-change` is neither in the catalogue nor under "## rule:rule.sufficient-change" in catalogue-additions.md
+ - R272: rule `rule.change-versus-roadmap` is neither in the catalogue nor under "## rule:rule.change-versus-roadmap" in catalogue-additions.md
+ - R273: destination "mechanics:helper" is not in the vocabulary
+ - R274: rule `rule.read-current-strategy` is neither in the catalogue nor under "## rule:rule.read-current-strategy" in catalogue-additions.md
+ - R275: rule `rule.read-current-strategy` is neither in the catalogue nor under "## rule:rule.read-current-strategy" in catalogue-additions.md
+ - R276: rule `rule.roadmap-item-to-change` is neither in the catalogue nor under "## rule:rule.roadmap-item-to-change" in catalogue-additions.md
+ - R277: rule `rule.roadmap-item-to-change` is neither in the catalogue nor under "## rule:rule.roadmap-item-to-change" in catalogue-additions.md
+ - R279: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R280: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R281: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R282: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R283: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R284: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R285: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R286: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R287: rule `rule.inspect-packets-and-roadmaps` is neither in the catalogue nor under "## rule:rule.inspect-packets-and-roadmaps" in catalogue-additions.md
+ - R288: destination "card:roadmap.propose/procedure" is not in the vocabulary
+ - R289: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R290: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R291: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R292: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R293: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R294: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R295: rule `rule.packets-are-advisory` is neither in the catalogue nor under "## rule:rule.packets-are-advisory" in catalogue-additions.md
+ - R296: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R297: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R298: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R299: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R300: rule `rule.disposition-used-packets` is neither in the catalogue nor under "## rule:rule.disposition-used-packets" in catalogue-additions.md
+ - R301: rule `rule.resolve-overlap` is neither in the catalogue nor under "## rule:rule.resolve-overlap" in catalogue-additions.md
+ - R302: rule `rule.resolve-overlap` is neither in the catalogue nor under "## rule:rule.resolve-overlap" in catalogue-additions.md
+ - R303: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R304: destination "mechanics:helper" is not in the vocabulary
+ - R305: destination "mechanics:helper" is not in the vocabulary
+ - R306: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R307: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R308: rule `rule.check-duplication` is neither in the catalogue nor under "## rule:rule.check-duplication" in catalogue-additions.md
+ - R309: destination "mechanics:helper" is not in the vocabulary
+ - R310: destination "mechanics:helper" is not in the vocabulary
+ - R311: destination "mechanics:helper" is not in the vocabulary
+ - R312: destination "card:improvement.capture/procedure" is not in the vocabulary
+ - R313: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R314: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R315: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R316: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R317: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R318: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R319: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R320: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R321: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R322: destination "superseded:D1" is not in the vocabulary
+ - R323: destination "superseded:D1" is not in the vocabulary
+ - R324: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R325: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R326: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R327: destination "mechanics:invocation" is not in the vocabulary
+ - R328: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R329: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R330: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R331: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R332: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R333: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R334: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R335: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R336: rule `rule.minimum-sufficiency` is neither in the catalogue nor under "## rule:rule.minimum-sufficiency" in catalogue-additions.md
+ - R337: destination "superseded:D8" is not in the vocabulary
+ - R338: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R339: destination "superseded:D8" is not in the vocabulary
+ - R340: rule `rule.explain-protected-meaning` is neither in the catalogue nor under "## rule:rule.explain-protected-meaning" in catalogue-additions.md
+ - R341: destination "superseded:D7" is not in the vocabulary
+ - R342: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R343: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R344: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R345: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R346: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R347: destination "superseded:D8" is not in the vocabulary
+ - R348: destination "superseded:D8" is not in the vocabulary
+ - R349: destination "mechanics:helper" is not in the vocabulary
+ - R350: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R351: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R352: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R353: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R354: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R355: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R356: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R357: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R358: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R359: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R360: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R361: destination "card:change-initiate.propose-meaning/spec" is not in the vocabulary
+ - R362: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R363: destination "card:change-initiate.author/spec" is not in the vocabulary
+ - R364: destination "card:change-initiate.author/procedure" is not in the vocabulary
+ - R365: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R366: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R367: destination "superseded:D1" is not in the vocabulary
+ - R368: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R369: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R370: destination "mechanics:helper" is not in the vocabulary
+ - R371: destination "mechanics:helper" is not in the vocabulary
+ - R372: destination "mechanics:helper" is not in the vocabulary
+ - R375: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R376: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R377: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R378: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R379: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R380: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R381: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R382: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R383: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R384: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R385: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R386: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R387: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R389: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R390: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R391: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R392: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R393: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R394: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R395: destination "mechanics:helper" is not in the vocabulary
+ - R396: destination "mechanics:helper" is not in the vocabulary
+ - R397: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R398: destination "mechanics:helper" is not in the vocabulary
+ - R399: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R400: destination "superseded:D1" is not in the vocabulary
+ - R401: destination "superseded:D1" is not in the vocabulary
+ - R402: destination "mechanics:helper" is not in the vocabulary
+ - R403: destination "mechanics:helper" is not in the vocabulary
+ - R404: destination "mechanics:helper" is not in the vocabulary
+ - R405: destination "mechanics:helper" is not in the vocabulary
+ - R406: destination "superseded:D1" is not in the vocabulary
+ - R407: destination "mechanics:helper" is not in the vocabulary
+ - R408: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R409: destination "superseded:D1" is not in the vocabulary
+ - R410: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R411: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R413: destination "superseded:D1" is not in the vocabulary
+ - R414: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R416: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R417: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R418: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R419: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R420: rule `rule.confirm-before-durable-write` is neither in the catalogue nor under "## rule:rule.confirm-before-durable-write" in catalogue-additions.md
+ - R421: destination "mechanics:helper" is not in the vocabulary
+ - R422: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R423: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R424: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R425: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R426: destination "card:research.plan/procedure" is not in the vocabulary
+ - R427: destination "card:research.plan/procedure" is not in the vocabulary
+ - R428: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R429: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R430: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R431: rule `rule.explore-stance` is neither in the catalogue nor under "## rule:rule.explore-stance" in catalogue-additions.md
+ - R432: destination "card:roadmap.frame/procedure" is not in the vocabulary
+ - R433: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R434: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R435: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R436: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R437: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R438: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R439: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R440: rule `rule.develop-credible-alternatives` is neither in the catalogue nor under "## rule:rule.develop-credible-alternatives" in catalogue-additions.md
+ - R441: destination "card:change-initiate.frame-objective/spec" is not in the vocabulary
+ - R442: destination "card:change-initiate.frame-objective/procedure" is not in the vocabulary
+ - R443: destination "card:change-initiate.frame-objective/dispositions" is not in the vocabulary
+ - R444: destination "card:change-initiate.frame-objective/dispositions" is not in the vocabulary
+ - R445: destination "card:change-initiate.frame-objective/facts" is not in the vocabulary
+ - not in ledger: openspec/specs/change-initiation/spec.md#Requirement: Envelope entries are bounded by kind and name sensitive effects
+ - not in ledger: openspec/specs/change-initiation/spec.md#Requirement: Remote tasks have environment-readiness work
+ - not in ledger: openspec/specs/change-initiation/spec.md#Requirement: Kit lifecycle launches and reviews are outside the envelope
+ - not in ledger: openspec/specs/change-initiation/spec.md#Requirement: Initiation plans behaviour claims for changes that could influence agent behaviour
+ - not in ledger: .agents/skills/openspec-explore/SKILL.md#(intro)

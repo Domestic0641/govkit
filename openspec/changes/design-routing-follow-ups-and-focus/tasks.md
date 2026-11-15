@@ -7,10 +7,10 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 1. Start state and sitting 0
 
-- [ ] 1.1 Confirm `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`, that `$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts` exists (design D7), that `session-handoff.mjs profile` resolves the lifecycle roles to design D1's table, and that the worktree is clean on `change/design-routing-follow-ups-and-focus`. Record in `C/evidence.md`. A missing slug or bridge entry stops the run (design D8).
-- [ ] 1.2 Record in `C/evidence.md` the execution approval from `C/plan-review.md` (owner words, reviewed commit, the four task files in `C/sittings/`) as passed, and the per-launch ask as waived with the owner's words (design D2).
-- [ ] 1.3 From W, run `node bin/check-mapping.mjs` on each ledger in `W/conversion/*/` and record outputs as the base counts in `C/evidence.md`.
-- [ ] 1.4 Run `node C/bin/collect-routing-rows.mjs` from the worktree root (design D3). Expected: `W/conversion/routing/held-rows.md` and `README.md` (base `2a15af7a`, collected-at commit); 384 held and 36 note-only rows, or the difference recorded. Commit `A6a sitting 0: held routing rows`.
+- [x] 1.1 Confirm `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`, that `$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts` exists (design D7), that `session-handoff.mjs profile` resolves the lifecycle roles to design D1's table, and that the worktree is clean on `change/design-routing-follow-ups-and-focus`. Record in `C/evidence.md`. A missing slug or bridge entry stops the run (design D8).
+- [x] 1.2 Record in `C/evidence.md` the execution approval from `C/plan-review.md` (owner words, reviewed commit, the four task files in `C/sittings/`) as passed, and the per-launch ask as waived with the owner's words (design D2).
+- [x] 1.3 From W, run `node bin/check-mapping.mjs` on each ledger in `W/conversion/*/` and record outputs as the base counts in `C/evidence.md`.
+- [x] 1.4 Run `node C/bin/collect-routing-rows.mjs` from the worktree root (design D3). Expected: `W/conversion/routing/held-rows.md` and `README.md` (base `2a15af7a`, collected-at commit); 384 held and 36 note-only rows, or the difference recorded. Commit `A6a sitting 0: held routing rows`.
 
 ## 2. S1: drafting
 
