@@ -389,7 +389,19 @@ No item needs disposition. **The plan is stable** at `fb8dcf81`.
 
 ### Execution authority
 
-Not yet given. Design D2: the owner's yes to execute, given after this
-stable return, approves the task files in `C/sittings/` verbatim at
-`fb8dcf81` with D1's pairs, and waives the separate ask before each sitting
-launch.
+**Given.** After the stable return, the planner asked: "Do you approve
+execution? A yes approves the task files in `sittings/` exactly as they
+are at `fb8dcf81`, with their model pairs. As before, it also waives a
+separate yes before each sitting launch." The owner answered **"Yes"**
+(2026-11-15).
+
+- **Approved task files**, unchanged since `fb8dcf81`:
+  - `C/sittings/s1-drafting.md`
+  - `C/sittings/s2-audit.md`
+  - `C/sittings/s3-live-check.md` (also used for the conditional rerun)
+  - `C/sittings/r1-remediation.md`
+- **Model pairs:** design D1.
+- **Per-launch ask:** waived ("it also waives a separate yes before each
+  sitting launch"). Record it as waived, not passed.
+- **Next:** the planner starts Change Execute in a new session through the
+  helper.
