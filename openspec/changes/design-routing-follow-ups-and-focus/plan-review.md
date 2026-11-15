@@ -233,6 +233,13 @@ Not stable yet. Corrections RF1 to RF10 route to Change Update in this
 session after the owner answers RF5. The corrected plan returns to
 Plan Review Preflight (bounded, context-integrated).
 
-### Status
+### Owner decision
 
-Waiting for the owner's confirmation of RF5 (protected meaning).
+- **RF5 and RF10 reviewer setting:** the owner was asked "Do you approve
+  RF5, and the RF10 reviewer setting?" and answered "Okay" (2026-11-15).
+  RF5 is confirmed as a protected-meaning correction; coverage stays
+  `bounded`. This approval does not authorize execution.
+- In the same message the owner asked for confirmation of the planned
+  sittings, sessions and model selections. Change Update starts after that
+  answer, so that any change to a model choice can be included in the same
+  correction.
