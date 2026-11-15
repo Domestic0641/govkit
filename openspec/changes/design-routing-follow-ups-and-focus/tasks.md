@@ -19,8 +19,8 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 3. S2: audit
 
-- [ ] 3.1 Launch S2 per D2 (`C/sittings/s2-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
-- [ ] 3.2 Wait and check per D2. Expected: one commit `S2 audit`; `W/conversion/routing/audit.md` with all seven parts of design D6, including replays (a)–(c) on real subjects and the "later or now?" step; changes only to `audit.md`, `for-owner.md`, `progress.md`. Archive S2. Record in `C/evidence.md`, with the count of material items.
+- [x] 3.1 Launch S2 per D2 (`C/sittings/s2-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
+- [x] 3.2 Wait and check per D2. Expected: one commit `S2 audit`; `W/conversion/routing/audit.md` with all seven parts of design D6, including replays (a)–(c) on real subjects and the "later or now?" step; changes only to `audit.md`, `for-owner.md`, `progress.md`. Archive S2. Record in `C/evidence.md`, with the count of material items.
 
 ## 4. S3: live focus check
 

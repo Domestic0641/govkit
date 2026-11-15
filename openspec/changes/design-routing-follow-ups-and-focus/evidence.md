@@ -170,3 +170,46 @@ these outputs exactly.
   `status: archived`, `archivedAt: 2026-11-15T22:22:53.322Z`;
   `paseo ls --all -g --json` and `paseo inspect` show it closed,
   `Archived: true`.
+
+## 3. S2: audit
+
+### 3.1 Launch record
+
+- **Before:** records committed as `ad8f717c`; worktree clean; `B =
+  ad8f717c`.
+- **Command:** as 2.1, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s2-audit.md
+  --model claude-bridge/claude-opus-5-5 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `e49f37be-8e23-4f80-9987-ad932a49b324`
+  ("Work #1 [599df91e]"); requested `pi`, `claude-bridge/claude-opus-5-5`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-opus-5-5`, `high`. Equal to D1.
+
+### 3.2 Wait and check: passed
+
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `80a24bad S2 audit`. Worktree clean.
+- **Paths:** `git diff --name-only ad8f717c HEAD` lists only
+  `W/conversion/routing/audit.md` (new), `for-owner.md` (the "Not yet run"
+  audit line replaced, Q7 and Q8 added) and `progress.md` (S2 row and
+  handoff note).
+- **`audit.md`** has the seven parts of design D6: 1 Coverage (all 433
+  rows), 2 Correctness (seeded sample), 3 Drift re-sample, 4 Paper replays
+  (a) A1c `2026-11-10-draft-complete-workflow` closing with its
+  `archive-links` helper item, raised with "later or now?" and sent to an
+  existing idea; (b) a non-existent destination through "approve and leave
+  for now"; (c) `improvements/features/area-based-test-selection` and
+  `roadmaps/test-suite-standards` merged under primary idea first and
+  closed through the trace table, with the empty-cell case; plus the
+  closing-rule check; 5 Confirmed meaning (seven parts); 6 Scope (no
+  finding); 7 Remediation list.
+- **Material items: 5** (AR-1 to AR-5); minor: 4 (AR-6 to AR-9); 2 need
+  an owner decision (AR-1 → Q7, AR-6 → Q8). The list is non-empty, so R1
+  runs under D8 (task 5.1).
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  e49f37be-8e23-4f80-9987-ad932a49b324 --json` returned `status: archived`,
+  `archivedAt: 2026-11-15T22:42:52.874Z`; `paseo inspect` shows
+  `Archived: true`.
