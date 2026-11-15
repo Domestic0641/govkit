@@ -67,6 +67,14 @@ contradict a decision.
 
 ## Next step
 
+**A6a, change `design-routing-follow-ups-and-focus`: the audit (S2) and the live
+focus check (S3).** S1 is done: every held routing row is placed and the
+drafts are in `drafts/routing.md`. S2 audits the placements and replays the
+follow-up and related-ideas rules on paper. S3 tests the focus rules in Pi
+with no hook and decides the reserve reminder. The owner's questions are
+in `conversion/routing/for-owner.md`. The paragraph below is the earlier
+next step, for A1c, which is complete.
+
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1, R2 and R3 are done. R3 restructured `archive-change` into three
 steps and two rules on the owner's feedback of 2026-11-10, layout only, and
@@ -467,6 +475,46 @@ Counts:
 
 HANDOFF item 32, and item 34's A1c part, are marked with their locators;
 item 34's helper stays C2's.
+
+## Routing, follow-ups and focus drafted (2026-11, roadmap item A6a)
+
+Change `design-routing-follow-ups-and-focus`, base `2a15af7a`. The rows the
+ledgers hold as `routing-layer:<topic>` are collected in
+`conversion/routing/held-rows.md` and each has a placement there. The
+design is drafted in `drafts/routing.md`: the final `routing.*` rules, the
+`follow-ups` preamble topic, the follow-up outcomes and the closing rule,
+the two related-ideas rules with the trace table, `idea.intent`'s "approve
+and leave for now", the focus rules, the command `session-label`, the
+reserve reminder (held) and the adapter list. The mapping, the held items
+and the departures are in `drafts/routing.mapping.md`. No ledger and
+nothing under `openspec-kit2/` changed except one path cite in
+`docs/roadmap-as-idea.md`; adoption is A4b's.
+
+| Sitting | Model | Work | State |
+| --- | --- | --- | --- |
+| 0 row collection | script | `held-rows.md`, `README.md` | done, `c26e6908` |
+| S1 drafting | Claude Fable 5.2 high | drift, placement, drafts, gaps, owner sheet | done, `S1 drift` to `S1 done` (11 commits) |
+| S2 audit | Claude Opus 5.5 high | `conversion/routing/audit.md` | not yet run |
+| S3 live focus check | Claude Opus 5.5 high (probes at low) | `live-check/results.md` in the change folder | not yet run |
+| R1 remediation | Claude Fable 5.2 high | only on the design's trigger (D8) | not yet decided |
+
+State after S1:
+
+- Rows: 433 placed, none empty. 384 held, 36 note-only, 11 drift rows and
+  the drift register's 2 mentions. `adapter` 358, `governance-today` 67
+  (34 of them "design: A6b"), `superseded` 8, `after-cutover` 0.
+- Drift from `64424a6f` to `2a15af7a`: 10 cited source files changed, 12
+  held rows stale, 11 new statements (`conversion/routing/drift.md`).
+- Held items for A4b: H-R1 to H-R13, with exact text. For A6b: H-A6b-1 to
+  H-A6b-6. For A4b from the design review: H-A4b-1, H-A4b-2.
+- Departures: D1 to D9. D1 is the owner's 2026-11-15 decision that replaces
+  the roadmap's related-ideas action with two rules.
+- `drafts/complete.md`: `record-completion`'s text and the closing message
+  only (design D5.5).
+- `check-mapping` for all seven ledgers gives the same output as at base:
+  change-initiate 436 problems, planning 7, frame 16, change 0, review 0,
+  execute 0, complete 0.
+- Open for the owner: Q1 to Q6 of `conversion/routing/for-owner.md`.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

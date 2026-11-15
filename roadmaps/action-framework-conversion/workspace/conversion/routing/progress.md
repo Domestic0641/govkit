@@ -14,7 +14,7 @@ Done at `c26e6908`: `held-rows.md` and `README.md` (384 held rows, 36 note-only)
 | 2. Placement (D5.1) | done: 433 rows placed, none empty (see "Step 2" below) | `S1 place <ledger>`, seven commits |
 | 3. Drafts (D5.2 to D5.5) | done (see "Step 3" below) | `S1 drafts` |
 | 4. Gaps and path fix (D5.4, D5.6) | done (see "Step 4" below) | `S1 gaps` |
-| 5. Owner sheet and status (D5.7) | not started | |
+| 5. Owner sheet and status (D5.7) | done (see "Step 5" below) | `S1 done` |
 
 ### Sources read
 
@@ -76,3 +76,49 @@ The 36 `note-only` rows were each read against their ledger Destination. None is
 - `drafts/routing.mapping.md`, "Design-review gap settlements": items 1, 4, 5, 6 and 9 settled, each with its locator. Items 2, 7 and 8 are held for A6b (H-A6b-4 to H-A6b-6) and items 3 and 10 for A4b (H-A4b-1, H-A4b-2).
 - `K/docs/roadmap-as-idea.md`: the two cites of `docs/planning-lead.md` (lines 5 and 126) now name `../../roadmaps/action-framework-conversion/workspace/docs/planning-lead.md`. No other K edit. The neighbouring cite `docs/roadmap-model.md` resolves and is unchanged.
 - `drafts/routing.md`, `routing.entry-action`: one paragraph added ("Say it before starting") and two sentences in "Latest admitted action", from `W/docs/routing-table-draft.md`, which was read at this step. It records the owner's entry list of 2026-10-21 and 2026-10-22. Its admission evidence belongs to the helper `admission` and is not carried into the rule.
+
+### Step 5: owner sheet, status and checks
+
+- `conversion/routing/for-owner.md`: six questions (Q1 to Q6), each with a recommendation; seven notes; empty sections for the audit result, the live check result and the owner's answers.
+- `STATUS.md`: a section for A6a after the A1c section, and one paragraph at the head of "Next step".
+- `drafts/routing.mapping.md`: the open questions O1 to O6.
+
+`node bin/check-mapping.mjs <ledger>`, run from W for every ledger at the `S1 gaps` commit plus this step's files. S1 edited no ledger, so all seven were run and each output was compared with the base file the orchestrator recorded in `C/evidence/base/<ledger>.normal.txt`:
+
+| Ledger | Result | Exit | Against base |
+|---|---|---|---|
+| change-initiate | 436 problems | 1 | identical |
+| planning | 7 problems | 1 | identical |
+| frame | 16 problems | 1 | identical |
+| change | 0 problems | 0 | identical |
+| review | 0 problems | 0 | identical |
+| execute | 0 problems | 0 | identical |
+| complete | 0 problems | 0 | identical |
+
+The problems in change-initiate, planning and frame are the base counts (`C/evidence.md`, 1.3); none comes from this sitting. `node bin/check-mapping.mjs routing` cannot run: the routing folder has no `ledger.md`, by design.
+
+Done-when checks, run at the end of step 5:
+
+- No empty Placement cell: 433 rows, each with one of the four placements and a locator.
+- Every locator resolves: each draft item and lead phrase named exists in `drafts/routing.md`; each `governance-today` row names a v1 file that exists; each `superseded` row names the owner's 2026-11-15 decision and its replacement in the draft. 0 failures.
+- `git diff --name-only 2a15af7a` lists only paths inside the design's effect envelope: `W/conversion/routing/**`, `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md`, `W/STATUS.md`, `K/docs/roadmap-as-idea.md` and `C/**`.
+- `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0: no ledger and no register edit.
+
+### Handoff note (S1)
+
+S1 is complete: steps 1 to 5, eleven commits from `S1 drift` to `S1 done`. S1 ticked no task, wrote no evidence file and handed off to no one.
+
+For S2 (audit):
+
+- The rows are in `held-rows.md`; the grouped view, the placement rule, the held items and the departures are in `drafts/routing.mapping.md`.
+- The placement rule has one judgment worth sampling hard: `adapter` against `governance-today` for the frame-topic rows. A row is `adapter` when its duty holds after cutover and `governance-today` when it is v1's own mechanism (the frame's fields, submission, procedures and layout).
+- No row is `after-cutover` (mapping, departure D5).
+- The replays need these carriers: the `follow-up` entry and "later or now?" (preamble `follow-ups`); the list at the close and the four outcomes (`routing.follow-up-outcomes`, with the `drafts/complete.md` edit and held items H-R7, H-R8); lines from another target (preamble `open-items`); the route `left for now` (`idea.intent`); and `routing.primary-idea-first` with `routing.close-with-a-trace`, where the closing reaches the other idea as a follow-up after the primary has taken the content.
+
+For S3 (live check):
+
+- The focus rules to extract are named in the opening of `drafts/routing.md` ("The focus rules, for the live check").
+- The label's format and the stand-in file `.osgk-session-label` are in the command `session-label`.
+- The reserve reminder is `routing.focus-reminder`, marked held in reserve.
+
+Left open: the owner's questions Q1 to Q6. Nothing blocks S2 or S3.

@@ -280,3 +280,15 @@ The gaps are section 3 of `roadmaps/action-framework-conversion/evidence/2026-11
 ## Draft agent wording beside owner text
 
 Owner text kept word for word: the adopted Statements of the four `routing.*` rules, each kept in the paragraphs its Kit source names (the sentence on feedback now points to `routing.feedback`, and "goes to governance.routing" reads "is routed before any work on it"); the names of the four outcomes and of the two rules of outcome 5; "later or now?"; "approve and leave for now"; "dropped, owner approved". Everything else in `drafts/routing.md` is agent wording, marked draft.
+
+## Open questions
+
+Each is on `conversion/routing/for-owner.md` with a recommendation, and each is drafted as recommended.
+
+- **O1 (for-owner Q1).** An idea is closed by its own action's escapes, and `idea.intent` gains a `withdraw` route (D2).
+- **O2 (for-owner Q2).** The label has no provenance field (D3).
+- **O3 (for-owner Q3).** The follow-up list at a change's close is asked at the acceptance stop (D4).
+- **O4 (for-owner Q4).** `superseded` is a fifth closing outcome (D6).
+- **O5 (for-owner Q5).** A new idea from a sent follow-up is created just after the close (D7).
+- **O6 (for-owner Q6).** `routing.entry-action` keeps the owner's 2026-10-22 "say the action before starting it".
+
