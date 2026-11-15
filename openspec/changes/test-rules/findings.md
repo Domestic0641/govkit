@@ -27,3 +27,7 @@ All corrections are implementation-only and within the confirmed plan; none chan
 - **RF1–RF7:** each resolved as dispositioned in round 1. No new findings.
 - **Result:** stable. Automated Evidence labels verified against `evidence.md`. Known limitation kept: the ratchet's failure paths are proved by unit tests only, because the real merge base has no prior `TEST_LIMITS`.
 - **Human Acceptance:** the owner's review of the delivered rules; pending the owner's answer.
+
+### Human Acceptance
+
+- Owner review of the delivered rules: `passed` — the owner replied "Complete" (2026-11-15) to "Do you accept the delivered test rules and approve completion?", which also approves Change Complete.
