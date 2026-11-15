@@ -11,7 +11,7 @@ Done at `c26e6908`: `held-rows.md` and `README.md` (384 held rows, 36 note-only)
 | Step | State | Commit |
 |---|---|---|
 | 1. Drift (D4) | done | `S1 drift` |
-| 2. Placement (D5.1) | not started | |
+| 2. Placement (D5.1) | in progress: ledger by ledger (see "Step 2" below) | `S1 place <ledger>` |
 | 3. Drafts (D5.2 to D5.5) | not started | |
 | 4. Gaps and path fix (D5.4, D5.6) | not started | |
 | 5. Owner sheet and status (D5.7) | not started | |
@@ -34,3 +34,20 @@ Done at `c26e6908`: `held-rows.md` and `README.md` (384 held rows, 36 note-only)
 - 11 new routing statements, rows `DR1` to `DR11` in the Drift section of `held-rows.md`.
 - Sample of unchanged sources: seed `20261115`, 8 of 39 files, all identical; 72 of 73 statements found (the exception is a heading row).
 - The plan expected about 19 changed cited files. By exact Source path there are 10; `drift.md` "Counts" explains the difference and lists all 24 changed files.
+
+### Step 2: placement
+
+The rule used for every row (also stated in `drafts/routing.mapping.md`):
+
+- `adapter`: the duty still holds at and after cutover, and `drafts/routing.md` carries it. The locator names the rule, preamble topic, command or adapter item, and the lead phrase of the paragraph.
+- `governance-today`: the statement is v1's own mechanism (the frame's fields and submission, its procedures, v1 helpers, session launches). Today's Governance performs it until cutover. The locator is the v1 source, then either "design: A6b" (launches and sessions) or the draft item that takes its place at cutover.
+- `superseded`: the statement's own subject is a mechanism the owner's 2026-11-15 decisions drop: per-message delivery of instructions and the within-turn reminder. The locator names the decision and the draft text that replaces it.
+- `after-cutover`: no row. No held row's duty waits for the escalation ladder, the inbox, Pi-native session creation, the session graph or the review tuning.
+- A `note-only` row keeps its ledger Destination. Its locator says so and then places the routing part its Note names.
+- A stale row (step 1) names the Drift row that carries the current text.
+
+The locators cite headings that step 3 writes in `drafts/routing.md`. The ids and lead phrases were fixed before placement began.
+
+| Ledger | Rows | adapter | governance-today | superseded | Commit |
+|---|---|---|---|---|---|
+| change | 28 | 27 | 1 | 0 | `S1 place change` |
