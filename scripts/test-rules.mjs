@@ -5,10 +5,11 @@
 // docs/testing.md ("Test rules"). Sizes and recorded limits live in
 // scripts/test-inventory.mjs.
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, relative} from 'node:path';
-import {pathToFileURL, fileURLToPath} from 'node:url';
+import {fileURLToPath} from 'node:url';
+import {runInNewContext} from 'node:vm';
 import {PAUSED_TEST_FILES} from './paused-tests.mjs';
 import {TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
 
@@ -61,7 +62,7 @@ export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS
 // ---- static check (pure) ----
 
 const RE_SPAWN = /(?:from\s*|import\s*\(\s*|require\s*\(\s*)['"](?:node:)?child_process['"]|['"][^'"]*git-isolation(?:\.mjs)?['"]/;
-const RE_NESTED = /['"]--test['"]|import\s*\{[^}]*\brun\b[^}]*\}\s*from\s*['"](?:node:)?test['"]/;
+const RE_NESTED = /['"]--test['"]|import\s*(?:[\w$]+\s*,\s*)?\{[^}]*\brun\b[^}]*\}\s*from\s*['"](?:node:)?test['"]/;
 const RE_CLONE = /\bgit\s+clone\b|['"]clone['"]/;
 
 // baseLimits: the merge base's TEST_LIMITS; 'absent' when the base has no
@@ -84,6 +85,7 @@ export function checkTestRules({files, paused = PAUSED_TEST_FILES, read, sizes =
     if (RE_NESTED.test(text) && !exempt(file, 'nested-runner')) add(file, 'nested-runner');
     if (RE_CLONE.test(text) && !exempt(file, 'clone')) add(file, 'clone');
   }
+  for (const file of Object.keys(limits)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-limit');
   if (baseLimits === null) add(null, 'ratchet-base-unresolved');
   else if (baseLimits !== 'absent') {
     for (const [file, entry] of Object.entries(limits)) {
@@ -108,20 +110,32 @@ function git(cwd, args) {
   return result.error || result.status !== 0 ? null : result.stdout;
 }
 
+// The TEST_LIMITS literal in an inventory's text, read without importing the
+// file: 'absent' when there is no export, null when the value is not a plain
+// object literal. The literal is evaluated in an empty context, so it cannot
+// reach imports or the host; the rest of the inventory may import anything.
+export function parseBaseLimits(text) {
+  const head = /export\s+const\s+TEST_LIMITS\s*=\s*(?:Object\.freeze\s*\(\s*)?/.exec(text);
+  if (!head) return 'absent';
+  const open = head.index + head[0].length;
+  if (text[open] !== '{') return null;
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === '{') depth++;
+    else if (text[i] === '}' && --depth === 0) {
+      try { return JSON.parse(runInNewContext(`JSON.stringify(${text.slice(open, i + 1)})`, Object.create(null), {timeout: 1000})); } catch { return null; }
+    }
+  }
+  return null;
+}
+
 // The merge base's TEST_LIMITS, 'absent', or null when it cannot be resolved.
-export async function resolveBaseLimits(cwd = root) {
+export function resolveBaseLimits(cwd = root) {
   const head = git(cwd, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim();
   if (!head?.startsWith('origin/')) return null;
   const base = git(cwd, ['merge-base', 'HEAD', `refs/heads/${head.slice('origin/'.length)}`])?.trim();
   const text = base && git(cwd, ['show', `${base}:scripts/test-inventory.mjs`]);
-  if (!text) return null;
-  const dir = mkdtempSync(join(tmpdir(), 'osgk-base-inventory-'));
-  try {
-    const path = join(dir, 'test-inventory.mjs');
-    writeFileSync(path, text);
-    const module = await import(pathToFileURL(path));
-    return module.TEST_LIMITS ?? 'absent';
-  } catch { return null; } finally { rmSync(dir, {recursive: true, force: true}); }
+  return text ? parseBaseLimits(text) : null;
 }
 
 export async function staticCheck({cwd = root, resolveBase = resolveBaseLimits} = {}) {
@@ -191,4 +205,4 @@ async function main() {
   } else { process.stderr.write('usage: node scripts/test-rules.mjs --check\n'); process.exitCode = 2; }
 }
 
-if (process.argv[1] && process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();

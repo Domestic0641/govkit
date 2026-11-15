@@ -136,3 +136,30 @@ pre-integration check: mode=full base=b438a26b567961648e517c6201eb2b55138a8753 (
 ```
 
 The recorded tree is the staged delivery before this record was added.
+
+## Change Review round 1 corrections (RF1–RF7)
+
+- **RF1:** deleted the stray `item.` line in `docs/testing.md` ("Entry rule and the limits list").
+- **RF2:** the Measurements paragraph now says the alone figure (about 28 s) covers the 22 unpaused files then present, and the lane figure (about 12 s) covers 23 files with `tests/test-rules.test.mjs` added.
+- **RF3:** `resolveBaseLimits` no longer imports the base inventory. New pure `parseBaseLimits(text)` finds the `TEST_LIMITS` literal and evaluates only that literal in an empty `node:vm` context (JSON round trip), returning `'absent'` when there is no export and `null` when the value is not a plain literal. The temporary directory and file write are gone. `docs/testing.md` states that the rest of the inventory may import anything and that `TEST_LIMITS` must stay a plain literal. Unit test: `parseBaseLimits` (an inventory with an import, empty literal, absent, non-literal, call inside the literal).
+- **RF4:** the `--check` main guard now compares `realpathSync` paths, as `scripts/pre-integration-check.mjs` does. Observed: running the script through an absolute symlink in `/tmp` prints `static check passed`.
+- **RF5:** `docs/testing.md` says a `ratchet` failure has no override: fix the test, or change the limits through a governed plan that edits the rule; the `ratchet` bullet points to it. The title is now "Test rules, test groups and proportional maintenance" (Documentation Plan).
+- **RF6:** `RE_NESTED` now also matches `import test, {run} from 'node:test'`. New rule `stale-limit` flags `TEST_LIMITS` entries for missing or paused files. Unit tests added for each; both are listed in the docs' static-check list.
+- **RF7 (disclosed departure, no effect):** lane runs 2 and 3 of task 3.3 started at load 1.59 and 1.73, which did not meet D5's quiet-host rule. No `fileSeconds` limit was set from them, and the slowest single test (5.3 s) is far below the 20 s gate, so no limit or gate decision depends on those runs.
+- **Checks:** `node --test tests/test-rules.test.mjs` → 23 pass, 0 fail; `node scripts/test-rules.mjs --check` → `static check passed`; `./osgk-test` → exit 0, lane 2.6 s of 300 s.
+
+## Pre-integration check (round 1 corrections, before the `execute:` commit)
+
+```text
+pre-integration check: pass
+tree: 2199c4c73ccced902838fe8eefc160e62977025f
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 13164ms
+output tail:
+test-rules: lane: 13.0 s of 300 s budget (reporting only)
+pre-integration check: mode=full base=b438a26b567961648e517c6201eb2b55138a8753 (docs/testing.md is outside the untested paths)
+```
+
+The recorded tree is the staged correction before this record was added. It supersedes the earlier `pass` record for the corrected tree.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, fileLimit, selectRunnable} from '../scripts/test-rules.mjs';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, fileLimit, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
 
 // Forbidden patterns are assembled so this file does not itself match them.
 const quoted = (text) => `'${text}'`;
@@ -40,6 +40,7 @@ test('small-spawn: child_process and Git isolation, medium allowed, exemption ho
 test('nested-runner: --test argument and run import; --test-reporter is fine', () => {
   assert.deepEqual(rules({read: () => `spawn(process.execPath, [${TEST_FLAG}, 'x'])`}), [`${A}:nested-runner`]);
   assert.deepEqual(rules({read: () => `import {run} from 'node:${'te' + 'st'}';`}), [`${A}:nested-runner`]);
+  assert.deepEqual(rules({read: () => `import test, {run} from 'node:${'te' + 'st'}';`}), [`${A}:nested-runner`]);
   assert.deepEqual(rules({read: () => `import test, {describe} from 'node:test'; ${quoted('--test-reporter')}`}), []);
 });
 
@@ -66,7 +67,7 @@ test('ratchet: added entry, raised limit and widened exemption fail; lowered or 
   assert.deepEqual(rules({limits: {}, baseLimits: base}), []);
   assert.deepEqual(rules({limits: {[A]: {fileSeconds: 101, exempt: [CLONE_RULE]}}, baseLimits: base}), [`${A}:ratchet`]);
   assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE, 'small-spawn']}}, baseLimits: base}), [`${A}:ratchet`]);
-  assert.deepEqual(rules({limits: {[B]: {fileSeconds: 10}}, baseLimits: base}), [`${B}:ratchet`]);
+  assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits: {[B]: {fileSeconds: 10}}, baseLimits: base}), [`${B}:ratchet`]);
 });
 
 test('ratchet: a renamed file counts as an added entry', () => {
@@ -75,6 +76,22 @@ test('ratchet: a renamed file counts as an added entry', () => {
 
 test('ratchet: an entry with only exempt raised above the 60 s default is raised', () => {
   assert.deepEqual(rules({limits: {[A]: {fileSeconds: 61}}, baseLimits: {[A]: {exempt: [CLONE_RULE]}}}), [`${A}:ratchet`]);
+});
+
+test('stale-limit: an entry for a missing or paused file is flagged', () => {
+  const limits = {[B]: {fileSeconds: 10}};
+  assert.deepEqual(rules({limits}), [`${B}:stale-limit`]);
+  assert.deepEqual(rules({files: [A, B], paused: [B], limits}), [`${B}:stale-limit`]);
+  assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits}), []);
+});
+
+test('parseBaseLimits: reads the literal without importing; an inventory with an import is fine', () => {
+  const text = `import {x} from './missing.mjs';\nexport const TEST_LIMITS = Object.freeze({\n  '${A}': { exempt: ['x'], fileSeconds: 5 },\n});\nexport const Y = {a: 1};`;
+  assert.deepEqual(parseBaseLimits(text), {[A]: {exempt: ['x'], fileSeconds: 5}});
+  assert.deepEqual(parseBaseLimits('export const TEST_LIMITS = {};'), {});
+  assert.equal(parseBaseLimits('export const OTHER = {};'), 'absent');
+  assert.equal(parseBaseLimits('export const TEST_LIMITS = build();'), null);
+  assert.equal(parseBaseLimits('export const TEST_LIMITS = {a: process.exit(1)};'), null);
 });
 
 test('ratchet: unresolved base is reported as ratchet-base-unresolved', () => {

@@ -1,4 +1,4 @@
-# Test groups and proportional maintenance
+# Test rules, test groups and proportional maintenance
 
 Use this guide when proposing, changing, reviewing, or retiring tests in the
 OpenSpec Governance Kit source repository. It records why each current group
@@ -91,7 +91,14 @@ widened. Entries can only be lowered or removed. The first change that
 introduced `TEST_LIMITS` was accepted because the merge base had no list; after
 that the base always has one. Today the only entries are the four files that run
 `git clone`, which are exempt from the `clone` rule until roadmap Item 2.
-item.
+
+The check reads the base's `TEST_LIMITS` as text and evaluates only that
+literal, so the rest of `scripts/test-inventory.mjs` may import anything.
+`TEST_LIMITS` itself must stay a plain object literal (optionally inside
+`Object.freeze`); anything else makes the base unresolved.
+
+A `ratchet` failure has no override. Fix the test so the entry or raise is not
+needed, or change the limits through a governed plan that edits this rule.
 
 ### Static check
 
@@ -104,9 +111,11 @@ It reports:
 - `small-spawn`: a small file imports `child_process` or the Git isolation
   helper.
 - `nested-runner`: a test file passes `--test` as a process argument or imports
-  `run` from `node:test`, which would run the test runner inside a test.
+  `run` (alone or beside a default import) from `node:test`, which would run the test runner inside a test.
 - `clone`: a test file runs `git clone`.
-- `ratchet`: a limit or exemption was added or raised, as above.
+- `stale-limit`: a `TEST_LIMITS` entry names a missing or paused file.
+- `ratchet`: a limit or exemption was added or raised, as above. See the entry
+  rule for what to do about it.
 - `ratchet-base-unresolved`: the merge base could not be read. The
   pre-integration check fails closed on it; `./osgk-test` prints a warning and
   still runs the other rules and the tests, so a missing remote does not stop
@@ -129,8 +138,9 @@ the lane line. Paused files have no size, so the runner refuses them even with
 ### Measurements, 2026-11
 
 On 2026-11-15, on this VPS (4 CPUs, Node v22.23.3), with the 9 paused files
-excluded, the 23 unpaused files took about 12 s as an enforced lane run and
-about 28 s when each ran alone, with Node start-up included. The slowest single
+excluded, the 22 unpaused files then present took about 28 s when each ran
+alone, and the 23 files of the enforced lane run (`tests/test-rules.test.mjs`
+added) about 12 s, with Node start-up included. The slowest single
 test took 5.3 s. No unpaused file is near its 60 s budget, so the limits list has
 no time limits. The 2026-11-12 rise to 520 s was mostly the paused files; their
 times are in [Paused heavy tests](#paused-heavy-tests) below and were not re-run. Still unknown is the per-file
