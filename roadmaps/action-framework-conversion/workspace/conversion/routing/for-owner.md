@@ -81,7 +81,39 @@ On 2026-10-22 you asked that routing state the next action and its scope and wai
 
 ## Audit result (S2)
 
-Not yet run.
+Written by S2 (Claude Opus 5.5, high, fresh work session) on 2026-11-15. The detail is in `conversion/routing/audit.md`.
+
+- **Coverage, drift and scope are clean.**
+  - All 433 rows are placed and their locators resolve.
+  - The drift file covers all 10 changed sources, and the 12 stale rows were confirmed independently.
+  - Every change is inside the effect envelope, and no ledger or the register was touched.
+- **The sample found no wrong placement.** Of 44 rows (seed `a6a-s2-20261115`), 3 locators are imprecise (minor).
+- **The three paper replays pass on paper:**
+  - (a) A1c's archive-links helper candidate, sent to the runtime roadmap;
+  - (b) the same item, sent to a new idea;
+  - (c) `area-based-test-selection` merged into `test-suite-standards`, with an open question as the empty cell.
+- **The replays found 9 findings: 5 material and 4 minor.** R1 fixes them or brings them back here. Two need your decision.
+
+### Q7. Can a follow-up be sent before its own idea closes?
+
+In the drafts, a follow-up answered "later" waits for the close of the target that wrote it. This is fine for a change, which closes within days. An idea with a sequence may stay open for months.
+
+The case that shows it: you merge one idea into another. The other idea's closing is a follow-up written in the primary idea. With "later" it reaches the other idea only when the primary idea closes. Until then the absorbed idea stays open, with its content in two places. Today's kit closes it in the same planning step.
+
+- **Recommended: yes.** A follow-up's outcome may be settled at the approval stop of the action that wrote it. The line is then sent at that action's commit. The close lists only what is still open.
+- Alternative: keep it as drafted, and answer "now" for every follow-up that closes another idea.
+
+Audit: AR-1.
+
+### Q8. What happens if you then decline the new idea that a sent follow-up needs?
+
+This adds to Q5. Suppose a change closes with a follow-up "sent to a new idea", and then you don't approve that idea's intent. Nothing records the line. The archived change says "still to be created", and an idea dropped before its first record writes nothing.
+
+- **Recommended:** the agent treats your decline as dropping the follow-up, quotes your words in the session, and says the line is now recorded only in the archived change. The risk is accepted, as in Q5.
+- Alternative: create the new idea before the change completes (Q5's alternative), so the line always has a home before the archive.
+
+Audit: AR-6.
+
 
 ## Live check result (S3)
 

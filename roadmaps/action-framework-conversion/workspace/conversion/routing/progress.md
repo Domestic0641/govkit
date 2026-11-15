@@ -122,3 +122,20 @@ For S3 (live check):
 - The reserve reminder is `routing.focus-reminder`, marked held in reserve.
 
 Left open: the owner's questions Q1 to Q6. Nothing blocks S2 or S3.
+
+## Sitting S2: audit (Claude Opus 5.5, high, fresh work session, 2026-11-15)
+
+### Handoff note (S2)
+
+S2 is complete. It wrote `audit.md` and added the S2 result and owner questions Q7 and Q8 to `for-owner.md`. It changed no draft, ticked no task, wrote no evidence file and handed off to no one. It audited `ad8f717c6` and committed one commit, `S2 audit`.
+
+- **Clean parts.**
+  - Coverage: 433 rows, 0 failures.
+  - Drift: 10 of 10 changed sources covered, and the 12 stale rows confirmed.
+  - Scope: inside the envelope, no ledger or register edit, and check-mapping output byte-identical to the base.
+  - Sample: 44 rows (seed `a6a-s2-20261115`), no wrong placement.
+- **Remediation list: 9 items, AR-1 to AR-9.**
+  - 5 material: AR-1 a "later" follow-up waits for its idea's close; AR-2 the closing rule is missing for became and realized; AR-3 `record-completion`'s closing-rule sentence runs after the archive; AR-4 the trace table omits template headings; AR-5 two definitions of an open line.
+  - 4 minor: AR-6 to AR-9.
+  - AR-1 and AR-6 wait on the owner (Q7, Q8); the rest are within S1's paths.
+- **For R1.** Under design D8, R1 runs because the list is non-empty. Each item names its fix location in `audit.md` › "Remediation list". The fixes for AR-3 and AR-4 touch text that S3's focus rules do not include. AR-1's fix touches `routing.primary-idea-first` › "The other sides", which is one of the always-on rules S3 extracts.
