@@ -311,4 +311,3 @@ Each is on `conversion/routing/for-owner.md` with a recommendation. O1 to O7 are
 - **O7 (for-owner Q7; audit AR-1).** An idea's follow-ups can be settled at the approval stop of its actions, before its close (D10).
 - **O8 (for-owner Q8; audit AR-6). Not drafted.** What happens when the owner declines the new idea a sent follow-up needs. The recommended answer drops the line without a record, and the confirmed meaning says a drop is recorded, so R1 left the choice to the owner.
 - **O9 (for-owner Q9; live check). Not drafted.** Whether the label must be written in a step of its own before the work. The DIRECT probe failed with and without the reminder, so it returns to the planner (design D8), and `routing.focus` is unchanged.
-

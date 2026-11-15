@@ -174,4 +174,3 @@ The recommended answer treats your decline as a drop that no ledger records. By 
 - **N8. A follow-up noticed after the archive step.** The audit found that one sentence S1 added to `record-completion` could not be true. "Nothing is archived while a follow-up lacks an outcome" was placed in a step that runs after the archive step has moved the change. Your closing rule is kept by a check before anything is written (held item H-R8). The sentence now says what happens to a follow-up first written after that check: the close stops, the change is not integrated, and the outcome is asked at the acceptance stop when the action is entered again. In that one case the change's folder is already at its archive location, on the change's own branch. It needs no decision unless you want that case handled another way.
 
 ## Owner answers
-
