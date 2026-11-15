@@ -15,6 +15,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/external-advisory-publication.test.mjs',
   'tests/confirm-frame-eval.test.mjs',
   'tests/test-rules.test.mjs',
+  'tests/pi-trust.test.mjs',
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
@@ -33,6 +34,7 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/pi-extension.test.mjs',
   'tests/osgk-updater.test.mjs',
   'tests/osgk-release-bundle.test.mjs',
+  'tests/integration-check.test.mjs',
 ]);
 
 export const ALL_TEST_FILES = Object.freeze([...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]);
@@ -79,10 +81,10 @@ export const TEST_SIZES = Object.freeze({
 // scripts/test-rules.mjs fails when one is added or raised against the merge
 // base.
 export const TEST_LIMITS = Object.freeze({
-  'tests/external-advisory-publication.test.mjs': { exempt: ['clone'] },
-  'tests/governed-workspace.test.mjs': { exempt: ['clone'] },
-  'tests/integration-check.test.mjs': { exempt: ['clone'] },
-  'tests/osgk-release-bundle.test.mjs': { exempt: ['clone'] },
+  'tests/integration-check.test.mjs': {
+    exempt: ['clone'],
+    reason: 'AE-3 checks that a local clone of the checked tree works; the clone is the behaviour under test.',
+  },
 });
 
 // Explicitly invoked test-only historical apparatus; not an ordinary test tier.

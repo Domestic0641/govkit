@@ -292,7 +292,8 @@ test('exact handoff push and fetch preserve the referenced checkpoint under a la
     execFileSync('git', ['-C', sender, 'push', 'origin', `${checkpoint}:refs/heads/change/x`]);
     const remoteTip = execFileSync('git', ['-C', sender, 'ls-remote', '--heads', 'origin', 'refs/heads/change/x'], { encoding: 'utf8' }).split(/\s/u)[0];
     assert.equal(remoteTip, checkpoint);
-    execFileSync('git', ['clone', '--no-checkout', remote, receiver]);
+    execFileSync('git', ['init', receiver]);
+    execFileSync('git', ['-C', receiver, 'remote', 'add', 'origin', remote]);
     execFileSync('git', ['-C', receiver, 'fetch', 'origin', 'refs/heads/change/x:refs/remotes/origin/change/x']);
     execFileSync('git', ['-C', receiver, 'cat-file', '-e', `${checkpoint}^{commit}`]);
     execFileSync('git', ['-C', receiver, 'merge-base', '--is-ancestor', checkpoint, 'refs/remotes/origin/change/x']);

@@ -9,6 +9,7 @@ const CLONE = quoted('clo' + 'ne');
 const CLONE_RULE = 'clo' + 'ne';
 const CHILD = 'child_' + 'process';
 const GIT_CLONE = 'git ' + 'clo' + 'ne';
+const REASON = 'the exempted pattern is the behaviour under test';
 
 const A = 'tests/a.test.mjs';
 const B = 'tests/b.test.mjs';
@@ -33,7 +34,7 @@ test('small-spawn: child_process and Git isolation, medium allowed, exemption ho
   for (const text of [`import {spawnSync} from 'node:${CHILD}';`, `const cp = require('${CHILD}');`, `import '../tests/support/git-${'isolation'}.mjs';`]) {
     assert.deepEqual(rules({read: () => text}), [`${A}:small-spawn`], text);
     assert.deepEqual(rules({read: () => text, sizes: {[A]: 'medium'}}), [], text);
-    assert.deepEqual(rules({read: () => text, limits: {[A]: {exempt: ['small-spawn']}}, baseLimits: {[A]: {exempt: ['small-spawn']}}}), [], text);
+    assert.deepEqual(rules({read: () => text, limits: {[A]: {exempt: ['small-spawn'], reason: REASON}}, baseLimits: {[A]: {exempt: ['small-spawn']}}}), [], text);
   }
 });
 
@@ -47,26 +48,36 @@ test('nested-runner: --test argument and run import; --test-reporter is fine', (
 test('clone rule: a Git clone call and a clone argument, exemption honoured', () => {
   assert.deepEqual(rules({read: () => `git([${CLONE}, '--bare', a, b])`, sizes: {[A]: 'medium'}}), [`${A}:clone`]);
   assert.deepEqual(rules({read: () => `// run ${GIT_CLONE} here`, sizes: {[A]: 'medium'}}), [`${A}:clone`]);
-  const limits = {[A]: {exempt: [CLONE_RULE]}};
+  const limits = {[A]: {exempt: [CLONE_RULE], reason: REASON}};
   assert.deepEqual(rules({read: () => `git([${CLONE}])`, sizes: {[A]: 'medium'}, limits, baseLimits: limits}), []);
 });
 
 test('an exemption suppresses only its named rule', () => {
-  const limits = {[A]: {exempt: [CLONE_RULE]}};
+  const limits = {[A]: {exempt: [CLONE_RULE], reason: REASON}};
   assert.deepEqual(rules({read: () => `${TEST_FLAG} ${CLONE}`, sizes: {[A]: 'medium'}, limits, baseLimits: limits}), [`${A}:nested-runner`]);
 });
 
+test('exempt-no-reason: an exemption needs a non-empty reason; adding one is not a ratchet widening', () => {
+  const read = () => `git([${CLONE}])`;
+  const base = {[A]: {exempt: [CLONE_RULE]}};
+  for (const entry of [{exempt: [CLONE_RULE]}, {exempt: [CLONE_RULE], reason: ''}, {exempt: [CLONE_RULE], reason: '  '}, {exempt: [CLONE_RULE], reason: 5}]) {
+    assert.deepEqual(rules({read, sizes: {[A]: 'medium'}, limits: {[A]: entry}, baseLimits: base}), [`${A}:exempt-no-reason`]);
+  }
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 30}}, baseLimits: 'absent'}), []);
+  assert.deepEqual(rules({read, sizes: {[A]: 'medium'}, limits: {[A]: {exempt: [CLONE_RULE], reason: REASON}}, baseLimits: base}), []);
+});
+
 test('ratchet: starting state accepts every entry', () => {
-  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 500, exempt: [CLONE_RULE]}}, baseLimits: 'absent'}), []);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 500, exempt: [CLONE_RULE], reason: REASON}}, baseLimits: 'absent'}), []);
 });
 
 test('ratchet: added entry, raised limit and widened exemption fail; lowered or removed pass', () => {
   const base = {[A]: {fileSeconds: 100, exempt: [CLONE_RULE]}};
-  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE]}}, baseLimits: base}), []);
-  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 90, exempt: [CLONE_RULE]}}, baseLimits: base}), []);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE], reason: REASON}}, baseLimits: base}), []);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 90, exempt: [CLONE_RULE], reason: REASON}}, baseLimits: base}), []);
   assert.deepEqual(rules({limits: {}, baseLimits: base}), []);
-  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 101, exempt: [CLONE_RULE]}}, baseLimits: base}), [`${A}:ratchet`]);
-  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE, 'small-spawn']}}, baseLimits: base}), [`${A}:ratchet`]);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 101, exempt: [CLONE_RULE], reason: REASON}}, baseLimits: base}), [`${A}:ratchet`]);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE, 'small-spawn'], reason: REASON}}, baseLimits: base}), [`${A}:ratchet`]);
   assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits: {[B]: {fileSeconds: 10}}, baseLimits: base}), [`${B}:ratchet`]);
 });
 
@@ -112,7 +123,7 @@ const evaluate = (entries, extra = {}) => evaluateTimings({files: [A], sizes: {[
 test('timings: within budget passes silently', () => {
   const result = evaluate([timing(A, 5)]);
   assert.equal(result.failed, false);
-  assert.deepEqual(result.lines, ['tests/a.test.mjs: 5.0 s of 60 s', 'lane: 10.0 s of 300 s budget (reporting only)']);
+  assert.deepEqual(result.lines, ['tests/a.test.mjs: 5.0 s of 60 s', 'lane: 10.0 s of 300 s budget, 600 s timeout']);
 });
 
 test('timings: file over budget but within timeout is reported, not failed', () => {
@@ -142,11 +153,20 @@ test('timings: test over budget is reported; over twice the budget fails', () =>
   assert.equal(evaluate([timing(A, 1.5)], {sizes: {[A]: 'small'}}).failed, false);
 });
 
-test('timings: lane over budget is reported and does not fail', () => {
-  const result = evaluate([timing(A, 1)], {laneSeconds: 320});
-  assert.equal(result.failed, false);
-  assert.equal(result.laneOver, true);
-  assert.match(result.lines.at(-1), /lane: 320\.0 s of 300 s budget \(reporting only; over budget\)/);
+test('timings: lane line forms; fails only over the 600 s timeout', () => {
+  const lane = (laneSeconds) => evaluate([timing(A, 1)], {laneSeconds});
+  assert.equal(TIMEOUT_FACTOR * BUDGETS.lane, 600);
+  const within = lane(10);
+  assert.equal(within.failed, false);
+  assert.equal(within.lines.at(-1), 'lane: 10.0 s of 300 s budget, 600 s timeout');
+  const over = lane(320);
+  assert.equal(over.failed, false);
+  assert.equal(over.laneOver, true);
+  assert.equal(over.lines.at(-1), 'lane: 320.0 s of 300 s budget, 600 s timeout (over budget)');
+  assert.equal(lane(600).failed, false);
+  const timedOut = lane(601);
+  assert.equal(timedOut.failed, true);
+  assert.equal(timedOut.lines.at(-1), 'lane: 601.0 s of 300 s budget, 600 s timeout (over timeout)');
 });
 
 test('timings: a file with no timing is named and its limit unchecked', () => {
