@@ -114,7 +114,7 @@ Rejected alternative:
 
 ### Item 2 - audit-tests
 
-- **Status:** Proposed.
+- **Status:** Done; [audit-tests](../../openspec/changes/archive/2026-11-15-audit-tests/).
 - **Outcome:** Every test file is judged against the rules and recorded as
   compliant, fixed or paused. Per-test bare remotes, clones and worktrees
   give way to one Git template per session copied per test; helpers are

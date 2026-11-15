@@ -161,3 +161,19 @@ duration: 13074ms
 output tail:
 pre-integration check: mode=full base=8cca3da007d32c5688bbe3d33152e2d2ad035562 (docs/testing.md is outside the untested paths)
 ```
+
+## Completion rehearsal (Change Complete step 5)
+
+- **A:** `e41f7cb124ccf28138ee574cd0991847cbcf445e`. **T:** `8cca3da007d32c5688bbe3d33152e2d2ad035562` (`main` equals `origin/main`; also the merge-base).
+- **Roadmap origin:** `roadmaps/test-suite-standards/roadmap.md` Item 2 `audit-tests`. Entry state: file identical to T. Edit unit: the one-line `- **Status:** Proposed.` list item. Replaced by `- **Status:** Done; [audit-tests](../../openspec/changes/archive/2026-11-15-audit-tests/).`
+- **Practice archive:** `passed`; `specCombination` passed for `openspec/specs/repository-test-limits/spec.md` (digest `9135969694c9904b132e7a15de8123714188937274c5d0c74607ef186b87cf52`); whitespace checks status 0 with no findings.
+- **integrationCheck:** `pass`, tree `9dfa3d013d018b47caa185e750ddf42df3991482`, target commit `8cca3da007d32c5688bbe3d33152e2d2ad035562`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, lane 13.2 s of 300 s budget.
+
+## Completion archive (Change Complete steps 6-9)
+
+- **Archive:** `node .openspec-kit/bin/openspec-native.mjs archive audit-tests --json --yes` ran once. It archived the change as `openspec/changes/archive/2026-11-15-audit-tests/` and updated specs (added 2, modified 2, removed 1, renamed 0), with no warnings. The accepted-spec capability is `repository-test-limits`.
+- **Comparison with the rehearsal:** `--compare-synced` against the saved passing rehearsal returned `passed` with no paths.
+- **Validation:** `openspec validate --specs --strict` passed (28 of 28). `git diff --check` was clean. The archived change has no broken repository-relative Markdown links; the one false positive was a code span in the rehearsal record above, which is not a link. No incoming links to the retired active path exist outside the archive.
+- **Roadmap effect:** only the Item 2 Status entry in `roadmaps/test-suite-standards/roadmap.md` is now `Done` with a link to this archive. Material strategy follow-up: the proposal records that the roadmap text for Item 2 (Git template moved to Item 3, in-process helper calls dropped, audit scope limited to the 23 unpaused files) is to be corrected by a separate roadmap correction. This is material Roadmap Develop input and is not written in this completion.
+- **Paseo workspace:** retained.
+- **Pre-integration check:** the rehearsal's `pass` on tree `9dfa3d013d018b47caa185e750ddf42df3991482` is recorded above. The step 11 check on the integrated tree is run before integration.
