@@ -139,6 +139,8 @@ Written by S3 (Claude Opus 5.5, high, work session) on 2026-11-15. The detail is
 - **Recommended: yes.** Add one sentence to `routing.focus` under "Switches": "Write the label in a step of its own and see that it succeeded before any call that does the work; never send them in the same batch." Then rerun the DIRECT probe (D8's re-proof). The reminder stays in reserve: it did not change this result.
 - Alternative: accept "first in the batch" as "before". DIRECT then passes 3/3 with and without the reminder, all three probes pass without the reminder, and the reminder stays in reserve.
 
+**Drafted as recommended** (Plan Review escalation E1): the sentence is the last bullet of `routing.focus` › "Switches". A no removes it, and DIRECT is then judged on the alternative reading.
+
 Live check: DIRECT runs direct-1 to direct-3 and direct-r1 to direct-r3.
 
 ## Remediation result (R1)

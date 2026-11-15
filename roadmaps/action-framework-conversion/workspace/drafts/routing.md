@@ -426,6 +426,7 @@ Encourage: the session knows what it is working on from its label, checks every 
 - An unchanged state rewrites nothing and asks nothing.
 - Another action on the same target, at the owner's clear direction, is not a switch.
 - Leaving GOVERNED and coming back writes a new label; the old one is not revived.
+- Write the label in a step of its own and see that it succeeded before any call that does the work; never send them in the same batch.
 
 **Admission at each action start.** Every action starts through its action command. The command checks admission from the records, writes the label for GOVERNED, and shows the action with the always-on rules again. A failed or missing admission stops everything that depends on it: nothing is bypassed and no reviewer or worker is started.
 
