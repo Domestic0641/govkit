@@ -1,3 +1,6 @@
+## Purpose
+Sets the size, time limits and automatic checks for this repository's own test suite, so a slow or forbidden test pattern fails the check instead of slipping in.
+
 ## ADDED Requirements
 
 ### Requirement: Every test file has a size
