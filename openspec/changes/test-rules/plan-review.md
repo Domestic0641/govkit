@@ -26,3 +26,9 @@
 | F10 departure from the preview (new capability instead of a `project-integration-check` delta) | Owner decision | Recommended: approve the new `repository-test-limits` capability; outcome, rules and scope unchanged |
 
 Coverage of the corrections: bounded (no change to the outcome or framing). Strict validation passes after correction.
+
+### Owner decision and result
+
+- **F10:** owner approved the new `repository-test-limits` capability ("Appprve", 2026-11-15).
+- **Acceptance preview:** Automated Evidence per the design's Evidence and Acceptance Plan; no Human Acceptance label beyond the owner's review of the delivered rules.
+- **Result:** stable at this checkpoint. Execution authority: the owner's plan confirmation (proposal Origin) covers Change Execute.
