@@ -513,3 +513,34 @@ blocker: no earlier escalation in `evidence.md`).
   ledger tasks are orchestrator steps within protected meaning (Plan
   Review's escalation rule). After stable Plan Review, a fresh Change
   Execute resumes at 5.3.
+
+### E1 return: Preflight and result (bounded, context-integrated)
+
+- **Entry:** Change Update returns in this session: `bf5d79a9` (tasks 5.3,
+  5.4, 6.4; D8), then `d24fd4c7` (6.4 whitespace route). Predecessor
+  `1e859a61`.
+- **Placement:** branch `change/design-routing-follow-ups-and-focus`, tip
+  `d24fd4c7`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; `openspec validate --strict`
+  passes; the CLI tracks 18 tasks (14 done; 5.3, 5.4, 6.4 and 6.3 open).
+  `skip_specs: true` holds.
+- **Task files:** `git diff --quiet fb8dcf81 -- C/sittings` is clean, so the
+  owner's execution approval still covers them verbatim.
+- **Practice archive:** `whitespace-failed`, one finding:
+  `…/live-check/apparatus/rules.md:98` "new blank line at EOF"
+  (prospective-integration; hint `completion-correctable`). It is a
+  delivered-content finding, not a plan-artifact defect. It is labelled
+  here and corrected by task 6.4 (normalization, then the practice archive
+  must report `passed`), so no unlabelled finding remains. Change Complete
+  still checks it.
+- **Stage 1:**
+  - 5.3 gives the exact sentence, its location and the Q9 note.
+  - 5.4 reuses the envelope's single S3 rerun with the unchanged task file,
+    the strict DIRECT criterion and the cycle-2 return.
+  - 6.4 scopes the re-checks and evidence reuse, and closes the whitespace
+    finding.
+  - D8 records the trigger. The effect envelope and models are unchanged.
+  - No new defect.
+- **Result:** **stable** at `d24fd4c7`. Execution resumes at 5.3 in a fresh
+  Change Execute session, under the owner's existing "Yes". E1 stays at
+  cycle 1 of 2.
