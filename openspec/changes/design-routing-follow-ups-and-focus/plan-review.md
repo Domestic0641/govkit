@@ -405,3 +405,100 @@ separate yes before each sitting launch." The owner answered **"Yes"**
   sitting launch"). Record it as waived, not passed.
 - **Next:** the planner starts Change Execute in a new session through the
   helper.
+
+## Execute escalation E1 (DIRECT probe; design D8)
+
+Not counted in the round limit. Per-blocker count: **E1, cycle 1** (a new
+blocker: no earlier escalation in `evidence.md`).
+
+### Preflight
+
+- **Entry:** automatic return from Change Execute (executor
+  `ebb4f1f7`) to this planner, at checkpoint `26c0acc3`. Authority: the
+  owner's execution "Yes" (2026-11-15, record `13ad12e1`).
+- **Placement:** branch `change/design-routing-follow-ups-and-focus`, tip
+  `26c0acc3`, worktree clean. Tasks 1.1 to 6.2 done (14/15); 6.3 blocked.
+- **Read:** `C/evidence.md` §7 and §8, `C/live-check/results.md`,
+  `W/conversion/routing/for-owner.md` Q9, `W/drafts/routing.md`
+  `routing.focus`.
+
+### Assessment
+
+- **The blocker is genuine.** `routing.focus` › "Switches" says the label
+  "is rewritten before any work under it". In all six DIRECT runs the label
+  write and the edit went in one Pi tool batch, which Pi runs concurrently.
+  The edit therefore started before the label existed. If the label write
+  had failed, the edit would already have landed. The strict reading is the
+  rule's own meaning, and the end state does not prove it. The agent's
+  judgement was right in all 15 runs; only the ordering failed. The
+  reminder did not help, because the gap is in tool sequencing, not
+  attention.
+- **Options:**
+  - **Option 1** (accept "first in the batch") would change the acceptance
+    criterion.
+  - **Option 3** (a known limitation) would leave the Evidence row unmet.
+  - Both change protected meaning and would need the owner.
+  - **Option 2** keeps protected meaning:
+    - it states the ordering the rule already requires, in the draft that
+      this change delivers;
+    - it reproves with the conditional S3 rerun already in the effect
+      envelope (D1 sitting 3r), which has not been used (task 5.2:
+      "S3 rerun not needed").
+  - So Plan Review corrects the plan itself and does not ask the owner.
+- **Q9 stays an owner question.** The sentence is drafted as Q9
+  recommends, like Q1 to Q7. A "no" to Q9 at Change Review removes it.
+- **Whitespace finding** (`C/live-check/apparatus/rules.md:98`, new blank
+  line at EOF). The file is S3's verbatim probe input, a captured record
+  of what Pi was given. Normalizing it would make it differ from what
+  actually ran. It is qualified as preserved evidence: task 6.2 and Change
+  Complete pass it as `--preserved-evidence
+  openspec/changes/design-routing-follow-ups-and-focus/live-check/apparatus/rules.md`
+  (the same applies to any later `rules.md` that the rerun writes there).
+  This is a classification, not a waiver.
+- **Cause and chance of success.** The cause is concurrent batching of the
+  label write and the edit. The correction names the batching explicitly.
+  Opus 5.5 at low already read the label every time and put the label
+  write first, so a rule that names the batch has a credible chance of
+  working.
+
+### Correction (to Change Update, this session, bounded)
+
+- **Draft text (orchestrator, task 5.3).** In `W/drafts/routing.md`,
+  `routing.focus` › "Switches", add this line as a new last bullet, after
+  "- Leaving GOVERNED and coming back writes a new label; the old one is
+  not revived.":
+
+  `- Write the label in a step of its own and see that it succeeded before any call that does the work; never send them in the same batch.`
+
+  Under `for-owner.md` Q9, add: "**Drafted as recommended** (Plan Review
+  escalation E1): the sentence is the last bullet of `routing.focus` ›
+  "Switches". A no removes it, and DIRECT is then judged on the
+  alternative reading." Change nothing else. Commit `A6a E1: routing.focus
+  label step`.
+- **Re-proof (task 5.4).**
+  - Launch the S3 rerun per D2 with the unchanged
+    `C/sittings/s3-live-check.md` (`claude-bridge/claude-opus-5-5`, high;
+    probes at low). It clones that commit.
+  - Pass: all three probes 3/3 without the reminder, as in D8. If a probe
+    passes only with the reminder, D8 applies, but R1 has already run, so
+    the result returns to the planner.
+  - Check as in 4.2. `results.md` gets a new dated section naming the
+    commit. DIRECT is judged strictly: the label call's result returns
+    before the edit call is sent.
+  - A DIRECT miss returns to the planner as E1 cycle 2.
+- **Delivery checks (task 6.1, 6.2 re-run, scoped).**
+  - Re-check the "Focus holds without a hook" and "Scope held" rows.
+  - Rerun strict validation and the whitespace check, with the
+    preserved-evidence classification above.
+  - The other Evidence rows reuse their task 6.1 results: the rerun
+    changes only `routing.focus`, `for-owner.md` and `C/live-check/`.
+- **Design D8:** add the E1 trigger for the one S3 rerun (an escalation
+  correction to focus-rule text) next to R1's.
+- **Effect envelope:** unchanged. The writes are inside it, and the launch
+  is the existing conditional S3 rerun. No new sitting, model or paid-run
+  class.
+- **Execution authority:** the owner's "Yes" still covers the run. The
+  task files in `C/sittings/` stay as they were at `fb8dcf81`. The new
+  ledger tasks are orchestrator steps within protected meaning (Plan
+  Review's escalation rule). After stable Plan Review, a fresh Change
+  Execute resumes at 5.3.
