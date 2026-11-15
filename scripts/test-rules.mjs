@@ -17,7 +17,8 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 // Seconds. A test is judged against its size's `test` budget; a file against
 // its size's `file` budget unless TEST_LIMITS gives it a measured limit; the
-// lane is the wall-clock total of all runs and is reported, never failed.
+// lane is the wall-clock total of one entry point's runs: reported over its
+// budget, failed over TIMEOUT_FACTOR x the budget.
 export const BUDGETS = Object.freeze({
   small: Object.freeze({test: 1, file: 60}),
   medium: Object.freeze({test: 10, file: 60}),
@@ -34,7 +35,8 @@ export function fileLimit(path, size, limits = TEST_LIMITS) {
 
 // Compare timing lines with budgets. `entries` are the reporter's lines with
 // repository-relative `file`. Only a test or file over TIMEOUT_FACTOR x its
-// budget sets `failed`; a time over budget is only reported.
+// budget sets `failed`, and so does a lane total over TIMEOUT_FACTOR x its
+// budget; a time over budget is only reported.
 export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS, entries, laneSeconds}) {
   const lines = [];
   let failed = false;
@@ -55,7 +57,10 @@ export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS
     else lines.push(`${file}: ${total.toFixed(1)} s of ${limit} s`);
   }
   const over = laneSeconds > BUDGETS.lane;
-  lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${BUDGETS.lane} s budget (reporting only${over ? '; over budget' : ''})`);
+  const timeout = BUDGETS.lane * TIMEOUT_FACTOR;
+  const timedOut = laneSeconds > timeout;
+  if (timedOut) failed = true;
+  lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${BUDGETS.lane} s budget, ${timeout} s timeout${timedOut ? ' (over timeout)' : over ? ' (over budget)' : ''}`);
   return {failed, lines, laneOver: over};
 }
 
@@ -86,6 +91,9 @@ export function checkTestRules({files, paused = PAUSED_TEST_FILES, read, sizes =
     if (RE_CLONE.test(text) && !exempt(file, 'clone')) add(file, 'clone');
   }
   for (const file of Object.keys(limits)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-limit');
+  for (const [file, entry] of Object.entries(limits)) {
+    if ((entry.exempt ?? []).length && !(typeof entry.reason === 'string' && entry.reason.trim())) add(file, 'exempt-no-reason');
+  }
   if (baseLimits === null) add(null, 'ratchet-base-unresolved');
   else if (baseLimits !== 'absent') {
     for (const [file, entry] of Object.entries(limits)) {

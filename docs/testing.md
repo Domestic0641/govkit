@@ -26,7 +26,7 @@ every ordinary case added within an unchanged group.
 | --- | --- | --- | --- |
 | `target-creation-check` | Protect complete default/live-branch/open-PR coverage, immutable-object reuse, exact active/archive collisions, first-effect evidence invalidation and privacy-safe creation stops. | Bounded injected API responses and a fake gh spawn; no network, credential, checkout or model effect. | Run for creation adapter/CLI or admission changes. Does not prove live authentication, repository visibility or atomic uniqueness; reconsider if a smaller supported provider route offers equivalent coverage. |
 | `agent-action-runtime-platform` | Protect CRLF parsing/kernel checks, portable absolute identities, preservation of meaningful checkout-path whitespace and unborn branch extraction, correlated parser refusals and source-repository line-ending rules. | Pure checks plus one temporary Git checkout with local `autocrlf=true`; no model or live daemon. | Run for those boundaries or `.gitattributes`/`.editorconfig` changes. Proves checkout endings, one binary-preservation case and matching editor configuration text, not actual editor saves, CLI trust or live judgment. |
-| `governed-workspace` | Protect unique project/workspace membership, create-once project reconciliation, duplicate-record refusal, explicit project binding, accurate new-branch comparison setup, existing-branch checkout with a Git-authoritative diff warning, foreign-checkout refusal, exact reuse/identity, transfer order, all-stage session placement, native Git independence, manual parity, and fail-safe one-shot behavior. | Small deterministic cases plus bounded temporary Git/remote repositories and portable fake launchers; native Windows CMD transport runs only on Windows. Setup and diagnosis are material but contained. | Run for workspace helper, Harness/Operations transfer or placement, launcher, comparison metadata, or lifecycle admission changes. It proves helper and Git behavior, not live UI visibility or unavailable native platforms/providers; reconsider when Paseo exposes a smaller stable public creation/session contract. |
+| `governed-workspace` | Protect unique project/workspace membership, create-once project reconciliation, duplicate-record refusal, explicit project binding, accurate new-branch comparison setup, existing-branch checkout with a Git-authoritative diff warning, foreign-checkout refusal, exact reuse/identity, transfer order, all-stage session placement, native Git independence, manual parity, and fail-safe one-shot behavior. | Small deterministic cases plus bounded temporary Git/remote repositories (the handoff receiver is a `git init` that fetches, not a clone) and portable fake launchers; native Windows CMD transport runs only on Windows. Setup and diagnosis are material but contained. | Run for workspace helper, Harness/Operations transfer or placement, launcher, comparison metadata, or lifecycle admission changes. It proves helper and Git behavior, not live UI visibility or unavailable native platforms/providers; reconsider when Paseo exposes a smaller stable public creation/session contract. |
 | `session-handoff` | Protect complete fallback packets, role merge/approval, exact model IDs, bounded titles, inspect-before-adoption, retry limits and helper containment/failure boundaries, named-target launch placement from any checkout, whole-call validation with a corrected command before any Paseo effect, `--help`, work-identity labels and return, derived values (baseline, default branch, default workspace, duplicate records, role, registered workspace), and the boundary between a correctable `attempts: []` refusal and an uncertain start. | Deterministic injected commands, inline config/error inputs and temporary private packet files; a bounded fixture Git repository (primary checkout, local bare remote, optional worktrees) with a `PASEO_CLI` stub drives the real command; no live daemon or model. | Run for helper, profile, approval or dispatch changes. Conditional title fixtures prove the source-qualified branch, not live reachability; fixtures do not prove owner authority or real host identity. Use a separately approved withheld-packet smoke for host integration; reconsider when the public harness contract changes. |
 | `distribution-boundary` | Protect distributable roots, the custom-skill namespace, and manifest names consumed by installation and discovery. | Manifest and filesystem reads; no repository fixture or subprocess. Low burden. | Run for payload, installation, or discovery changes. It proves structure, not documentation quality; revisit if payload or discovery format changes. |
 | `documentation-target-review` | Protect resolvable documentation anchors and generated agent-action fact locators consumed by software. | Link, anchor, and generated JSON parsing; no repository fixture. Low burden. | Run for documentation ownership, link-target, or locator changes. It does not prove prose quality or compliance; reconsider if these stop being stable machine interfaces. |
@@ -34,8 +34,9 @@ every ordinary case added within an unchanged group.
 | `roadmap-organization` | Protect discovered date-free active-roadmap collections, owned history, and resolvable migrated links; strategy growth must not fail a fixed active-name allowlist. | Filesystem and link resolution; no repository fixture. Low burden. | Run for roadmap storage, navigation, or archive changes. It does not test archive instructions or strategy quality; revisit when topology, links, or ownership change. |
 | `pre-integration-selection` | Protect the release gate: this repository's pre-integration check must never skip the full suite for a kit, script or test change, and any uncertainty must run it. | Temporary Git repositories, including a detached two-parent merge and quarantine-style object directories; no network or model. About one second. | Run for changes to `scripts/pre-integration-check.mjs` or its suite selection. It proves the selector's decisions, not a full rehearsal by the kit; reconsider if the kit offers its own area-based selection. |
 | `governed-publication-policy` | Protect cadence tokens and legacy migration, direct eligibility and required-PR refusal observations, GitHub setting discovery and conservative cleanup decisions. | Bounded policy responses and shared command fixtures; no live remote or source-repository mutation. | Run for governed Git publication, integration, GitHub rules, merge methods, completion, cleanup, or Paseo admission/archive changes. It proves resolver decisions, Git topology, fail-closed public evidence, and retention-versus-authority decisions; it does not prove prose quality, roadmap-only review/publication judgment, preservation of every prospective historical strategy tree, Paseo's UI, live merge behavior, or live archive effects. Use a bounded actual-tree observation for changed historical-strategy contracts rather than prose-string assertions. Reconsider if a smaller accepted provider contract covers these transitions. |
-| `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and local clones; no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
+| `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and `git init` plus `fetch` peers (no clones); no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
 | `confirm-frame-eval` | Protect capture pairing, usage arithmetic, summary admission, result classes, and redaction for the bounded confirmation comparison. | In-memory known-answer JSONL and gzip fixtures; low setup and no paid agent. | Run when the local comparison parser, protocol, or scoring rule changes. It does not prove genuine client capture, comparable cost, or Human Acceptance. |
+| `pi-trust` | Protect Pi project-trust resolution: exact and closest-parent boolean decisions, skipped nulls, missing or malformed settings, `PI_CODING_AGENT_DIR` and canonical paths. | In-process calls with a temporary settings folder and injected readers; no process, Git or network. Low burden. | Run for Pi trust or settings-reading changes. It proves the decision logic on fixtures, not live Pi loading. |
 | `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, and refusal of unsized files. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. Reconsider if the rules move into the shared standard. |
 
 ## Test rules
@@ -65,18 +66,19 @@ Each unpaused `tests/*.test.mjs` file has exactly one size in `TEST_SIZES` in
 | `medium` | Use temporary folders and `git` or `openspec` subprocesses. | 10 s per test |
 | `large` | Not allowed in the change lane. There is no slow lane yet, so a new large test is refused. | none |
 
-A file of either size has a budget of 60 s. The change lane, which is all
-unpaused files together, has a budget of 300 s of wall-clock time. A file's time
+A file of either size has a budget of 60 s. The change lane is the wall-clock
+total of one entry point's runs (one `./osgk-test` tier, or the full
+pre-integration run). It has a budget of 300 s and a timeout of 600 s. A file's time
 is the sum of its top-level test durations (module load time is not counted).
 
 ### Budget and timeout
 
 Budgets are judged on a quiet VPS. The timeout, twice the budget, is the only
 thing that fails a run: `node --test --test-timeout` fails a test over 2 s
-(small) or 20 s (medium), and a file over twice its limit fails. A time over
-budget but within the timeout is printed and does not fail. The lane total is
-printed against its 300 s budget and never fails; roadmap Item 2
-decides whether it becomes a failing limit. If a run fails because the host was
+(small) or 20 s (medium), a file over twice its limit fails, and so does a
+lane over 600 s. A time over budget but within the timeout is printed and does
+not fail. The lane line reads `lane: N s of 300 s budget, 600 s timeout`, with
+`(over budget)` or `(over timeout)` added when it applies. If a run fails because the host was
 busy, the message names the test or file and its limit.
 
 ### Entry rule and the limits list
@@ -84,13 +86,17 @@ busy, the message names the test or file and its limit.
 New and changed tests get these limits at once. An existing file that goes over
 a default, or breaks a static rule, may have an entry in `TEST_LIMITS` in the
 same inventory: a measured `fileSeconds` limit, an `exempt` list of rule names
-(`clone`, `nested-runner`, `small-spawn`), or both. The static check fails when,
+(`clone`, `nested-runner`, `small-spawn`) with a `reason`, or both. An
+exemption must give a non-empty reason saying why the exempted pattern is the
+behaviour under test; the static check refuses one without it, and adding or
+changing a reason is not a widening. The static check fails when,
 compared with the merge base of the default branch, an entry is added (a renamed
 file counts as added), a `fileSeconds` value is raised or an exemption is
 widened. Entries can only be lowered or removed. The first change that
 introduced `TEST_LIMITS` was accepted because the merge base had no list; after
-that the base always has one. Today the only entries are the four files that run
-`git clone`, which are exempt from the `clone` rule until roadmap Item 2.
+that the base always has one. Today the only entry is
+`tests/integration-check.test.mjs`, exempt from the `clone` rule because its
+AE-3 check is that a local clone of the checked tree works.
 
 The check reads the base's `TEST_LIMITS` as text and evaluates only that
 literal, so the rest of `scripts/test-inventory.mjs` may import anything.
@@ -114,6 +120,8 @@ It reports:
   `run` (alone or beside a default import) from `node:test`, which would run the test runner inside a test.
 - `clone`: a test file runs `git clone`.
 - `stale-limit`: a `TEST_LIMITS` entry names a missing or paused file.
+- `exempt-no-reason`: a `TEST_LIMITS` entry exempts a rule and gives no
+  non-empty `reason`.
 - `ratchet`: a limit or exemption was added or raised, as above. See the entry
   rule for what to do about it.
 - `ratchet-base-unresolved`: the merge base could not be read. The
@@ -134,6 +142,18 @@ runs nothing) any selected file without a size, runs one `node --test` per
 size with that size's timeout, and prints each file's time against its limit and
 the lane line. Paused files have no size, so the runner refuses them even with
 `OSGK_RUN_HEAVY=1`.
+
+### Audit, 2026-11
+
+The `audit-tests` change checked all 23 unpaused files against these rules, their
+size and their entry points: 18 were compliant and 5 were fixed. Three files
+(`external-advisory-publication`, `governed-workspace`, `osgk-release-bundle`)
+used `git clone` only to build a fixture; each now builds it with `git init`,
+`fetch` or `push`, and its exemption is gone. `pi-trust` and `integration-check`
+were in neither `./osgk-test` tier and now run in the fast and integration
+tiers. The one permanent exemption is `integration-check`, whose clone is the
+behaviour under test. The per-file table is in that change's `evidence.md`,
+which moves to the archive with the change; this document does not copy it.
 
 ### Measurements, 2026-11
 
@@ -215,7 +235,8 @@ smaller production boundary proves the same risk.
 | `openspec-preflight` | Protect runtime identity, Doctor and structured contracts, Windows launchers, ambiguity handling, Paseo applicability and the admitted-placement gate, and fail-closed diagnosis. | Many subprocess and temporary-project cases, including temporary Git worktrees and a fake `paseo`; setup and execution are a major suite cost. | Run for runtime, preflight, platform, launcher, Paseo applicability, or release changes. Reconsider the Paseo cases if the placement check moves to a smaller shared boundary. Narrow if OpenSpec provides a smaller stable admission API. |
 | `pi-extension` | Protect Bash-only registration, progress guidance, bundled entry/source identity, minimum stable version, consumer integrity, portable read-only preflight and bounded legacy inventory. Governance delivery is also exercised by the native action-runtime suite. | Native dependency aliases and bounded temporary consumer-state roots; no live model or network installer. | Run for Pi extension, source guard, compatibility or release changes. Fixtures do not prove ordinary discovery, project trust, live host loading or model compliance; reconsider when Pi exposes a smaller stable conformance boundary. |
 | `osgk-updater` | Protect acquisition, manifest safety, verified-default installation/upgrade, topic exclusion, one pre-write approval, shared integration/creator release, user-content preservation, collision refusal, incoming runtime preflight and isolated recovery. | Temporary targets, bundles, archives and bounded Git projects for committed-base/incoming-entry overlap, ignored destinations, unsafe parents and owner settings. Callback fixtures do not prove actual incoming-package initialization. Ignored-entry checks inspect the prepared commit and integrated state, not only temporary files. Repository shape is required; setup and diagnosis are material. | Run for installer, updater, predecessor, platform, or release changes. Consolidate when supported predecessor and platform paths shrink. |
-| `osgk-release-bundle` | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, Pi release binding, and GNU/BSD tar argument selection. | One disposable committed candidate snapshot and temporary bundles; same-source entry/source/shared-helper digests, missing resources and independent-pin removal. Two native builds check identical gzip bytes and archive uid/gid/UTC epoch timestamps. Flavor-selection cases cover GNU, BSD and unknown implementations; native execution qualifies only the installed tar, not both flavors. Packaging and identity diagnosis are material; no immutable publication claim. | Run for payload, packaging, predecessor, publication, Pi binding, or release changes. Reconsider if packaging gains a smaller accepted boundary. |
+| `osgk-release-bundle` | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, Pi release binding, and GNU/BSD tar argument selection. | One disposable committed candidate snapshot (a fresh repository sharing the source's objects read-only, with a bare remote built by `git init --bare` and `push`; no clone and no source write) and temporary bundles; same-source entry/source/shared-helper digests, missing resources and independent-pin removal. Two native builds check identical gzip bytes and archive uid/gid/UTC epoch timestamps. Flavor-selection cases cover GNU, BSD and unknown implementations; native execution qualifies only the installed tar, not both flavors. Packaging and identity diagnosis are material; no immutable publication claim. | Run for payload, packaging, predecessor, publication, Pi binding, or release changes. Reconsider if packaging gains a smaller accepted boundary. |
+| `integration-check` | Protect the declared pre-integration check: declaration validation, pass/fail/start-failure and timeout results, capped clean output, dirty-checkout refusal, `--ref` detached-worktree runs, tree matching, and that a local clone of the checked tree works (the one permanent `clone` exemption). | Temporary Git repositories with detached worktrees, a throwaway merge-tree commit and one local clone; medium, about 4 s. | Run for `integration-check`, declaration or evidence-tree-matching changes. It proves local Git behaviour, not a hosted runner or platform differences. Reconsider the clone case if the check stops depending on a clone of the tree. |
 
 The Governance runtime tests prove finite action routing, source assembly,
 four-mode result contracts and bounded native entry/context behavior. They

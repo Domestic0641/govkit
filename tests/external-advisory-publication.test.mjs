@@ -70,7 +70,9 @@ test('generic transfer cannot infer authority and unsafe or unverifiable transfe
       if (variant === 'history') options = { historySafe: false };
       if (variant === 'divergent') {
         const peer = join(f.root, 'peer');
-        must(f.root, 'clone', f.remote, peer);
+        must(f.root, 'init', peer);
+        must(peer, 'remote', 'add', 'origin', f.remote);
+        must(peer, 'fetch', 'origin', `refs/heads/${f.branch}:refs/remotes/origin/${f.branch}`);
         must(peer, 'checkout', '-b', f.branch, `origin/${f.branch}`);
         must(peer, 'commit', '--allow-empty', '-m', 'independent remote change');
         must(peer, 'push', 'origin', `HEAD:refs/heads/${f.branch}`);
