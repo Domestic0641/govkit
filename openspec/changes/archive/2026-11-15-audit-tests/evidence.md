@@ -177,3 +177,9 @@ pre-integration check: mode=full base=8cca3da007d32c5688bbe3d33152e2d2ad035562 (
 - **Roadmap effect:** only the Item 2 Status entry in `roadmaps/test-suite-standards/roadmap.md` is now `Done` with a link to this archive. Material strategy follow-up: the proposal records that the roadmap text for Item 2 (Git template moved to Item 3, in-process helper calls dropped, audit scope limited to the 23 unpaused files) is to be corrected by a separate roadmap correction. This is material Roadmap Develop input and is not written in this completion.
 - **Paseo workspace:** retained.
 - **Pre-integration check:** the rehearsal's `pass` on tree `9dfa3d013d018b47caa185e750ddf42df3991482` is recorded above. The step 11 check on the integrated tree is run before integration.
+
+## Pre-integration check (step 11, integrated tree)
+
+- **X** (step 5 checked tree): `9dfa3d013d018b47caa185e750ddf42df3991482`. **I** (tree of completion tip `f1d726a49`; T `8cca3da00` is its ancestor): `7e34cd7499d7b5401bc196f86cdbc475111fa085`. **T:** `8cca3da007d32c5688bbe3d33152e2d2ad035562` (equal to `origin/main` when rechecked).
+- Run through `./osgk integration-check run --ref <throwaway two-parent commit>`: `pre-integration check: pass`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, lane 12.8 s of 300 s budget. Only T declares the check and C's declaration is identical.
+- Limitation: this record was added after the run, in the only file changed since I (this evidence file).
