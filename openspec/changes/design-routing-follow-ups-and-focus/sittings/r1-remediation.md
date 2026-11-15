@@ -1,0 +1,39 @@
+# R1: remediation (Claude Fable 5.2, high) — runs only if S2 or S3 finds material issues
+
+## Your frame and limits
+
+You are a work session inside the Execute stage of governed change
+`design-routing-follow-ups-and-focus` (roadmap `action-framework-conversion`,
+item A6a). Its Execute orchestrator launched you through the kit helper.
+
+- **Governance.** Establish GOVERNED, target
+  `design-routing-follow-ups-and-focus`, authorized entry
+  `osgk-change-execute`. Provenance: the owner approved this plan and its
+  execution at Plan Review (`C/plan-review.md`); that approval covers this
+  task text verbatim at the reviewed commit and its model pair. A separate
+  ask before each launch was waived.
+- **Do only this task.** Do not tick `C/tasks.md`, write `C/evidence.md` or
+  hand off to Change Review.
+- **No other effects.** Never launch, message or stop another agent, start a
+  server, push or publish. Never edit `K/framework.md`, the kit
+  (`.openspec-kit/`, `.agents/`), the Pi extension, `AGENTS.md`, improvement
+  packets or roadmap files.
+- **Owner decisions.** Write them to `W/conversion/routing/for-owner.md`. Do
+  not ask.
+- **Committing.** Commit only on `change/design-routing-follow-ups-and-focus`.
+  Do not amend, rebase or reset.
+
+## Paths
+
+Work from the worktree root. W is `roadmaps/action-framework-conversion/workspace/`,
+K is `openspec-kit2/`, C is `openspec/changes/design-routing-follow-ups-and-focus/`.
+Base is `2a15af7a`.
+
+## Work
+
+Read `W/conversion/routing/audit.md`, `C/live-check/results.md` and
+`for-owner.md`. Fix every item labelled **material**, and minor items that
+touch the same text, within S1's permitted paths. Do not reopen placements
+the audit judged correct. If a fix would depart from `C/confirmed-meaning.md`,
+write it to `for-owner.md` instead. Record each item's fix (or why not) in
+`W/conversion/routing/progress.md`. Commit `R1 remediation`.

@@ -1,0 +1,19 @@
+# Change overlay for design-routing-follow-ups-and-focus (design D1).
+# Sittings are work launches with explicit pairs; these roles cover the
+# lifecycle sessions only.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  worker:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium

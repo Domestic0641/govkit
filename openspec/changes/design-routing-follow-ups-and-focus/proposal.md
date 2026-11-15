@@ -1,0 +1,102 @@
+# Proposal: design routing, follow-ups and focus (A6a)
+
+## Why
+
+The action framework (v2) cannot cut over until routing, follow-ups and
+focus have one agreed design. The conversion ledgers hold 384 rows as
+`routing-layer:<topic>` with no destination. The 2026-11-15 design review
+(`roadmaps/action-framework-conversion/evidence/2026-11-15-simplest-design-review.md`
+§3) also found gaps that leave drafted actions without a carrier for items
+noticed during work, without next steps at completion, and with a focus
+design that assumed a classifying hook.
+
+## Origin and roadmap trace
+
+- **Roadmap:** `action-framework-conversion`, item **A6a**, read from the
+  published default tree at `main@2a15af7a` (review stable). Dependency A3
+  is met. A6b (planner session and launches) is separate and not designed
+  here.
+- **Owner confirmation:** "Approve", 2026-11-15, in planner session
+  a1aecb78-479b-4fdd-8cd8-f1ab36aaf885, after two owner revisions. The full
+  confirmed meaning is preserved verbatim in
+  [`confirmed-meaning.md`](confirmed-meaning.md). It is this change's
+  protected planning meaning.
+- **Departure from the published roadmap text (owner decision, 2026-11-15).**
+  The roadmap's A6a names "one small planner action" for operations across
+  related ideas and an offer-only list at completion. The owner replaced
+  both: no related-ideas action (two rules instead: *primary idea first* and
+  *close with a trace*), and four fixed follow-up outcomes with a closing
+  rule. The roadmap text is reconciled at Change Complete, not here.
+- **Improvement packet scan.** All ten active packets were read by name and
+  purpose.
+  - Cited only, left in place (no disposition):
+    `features/add-bounded-cheap-classifier` (confirms the reserve reminder
+    needs no classifier) and `features/guard-bulk-rewrite-commands` (a v1
+    guard, consistent with "no tool guard" in v2).
+  - Unrelated: `bugs/kit-work-return-across-worktrees`,
+    `bugs/persist-isolated-review-results`, `features/area-based-test-selection`,
+    `features/cross-platform-line-endings`, `features/domain-packs`,
+    `features/live-check-design-lessons` (read by the live-check sitting
+    for method only), `features/optimize-harness-context-compaction`,
+    `features/title-close-and-resume-job-workers`.
+
+## What changes
+
+Text only, in the conversion workspace, in the action schema's shape. No kit
+behaviour changes; A4b adopts the drafts into `framework.md` later.
+
+1. **Routing.** Every held `routing-layer:<topic>` row (384 by Destination
+   at base, about 425 table lines counting Note mentions and the drift
+   register; design D3) gets one destination: handled by today's Governance, adapter work, after cutover,
+   or superseded by the owner's 2026-11-15 decisions. The `routing.*` rules
+   are made final.
+2. **Follow-ups.** One line format (what was noticed, where the evidence is,
+   suggested destination) and one `follow-up` ledger entry. Written to the
+   action's own target ledger without approval and committed by the
+   action's route. The agent raises them itself and asks "later or now?".
+   Workers put them in their returns. Outside GOVERNED they are recorded
+   through `idea.intent`'s "approve and leave for now" or offered at session
+   end.
+3. **"Approve and leave for now"** at `idea.intent`: a route that ends after
+   the commit, with no parked state.
+4. **Follow-up outcomes.** Each follow-up gets one of: *start now*, *start
+   after closing*, *send to its target* (default), or *drop* (owner yes).
+   Nothing archives or closes while a follow-up lacks an outcome. This lives
+   in `change.complete`'s `record-completion` and closing message, and in
+   closing an idea.
+5. **Related ideas.** Two rules, no action: *primary idea first* and *close
+   with a trace* (a filled trace table; any empty cell keeps the idea open).
+6. **Focus without a hook.** Static rules, one session label written by an
+   `osgk` command, admission at each action start, commits only through
+   route commands, mode switch by owner yes. No per-message injection,
+   context binding or tool guard. A one-line reminder is held in reserve and
+   adopted only if the live check fails without it.
+7. **Design-review gaps** §3 items 1 (including the broken path cite in
+   `openspec-kit2/docs/roadmap-as-idea.md`), 4, 5, 6 and 9 are settled.
+   Items 2, 7, 8 belong to A6b; 3 and 10 to A4b.
+
+## Capabilities
+
+None. No accepted OpenSpec requirement changes (`skip_specs: true`; see
+design "Specification impact").
+
+## Impact
+
+- Writes: `roadmaps/action-framework-conversion/workspace/` (new
+  `conversion/routing/`, `drafts/routing.md`, `drafts/routing.mapping.md`,
+  an edit to `drafts/complete.md`, `STATUS.md`); one path fix in
+  `openspec-kit2/docs/roadmap-as-idea.md`; this change folder.
+- Not touched: `openspec-kit2/framework.md`, the distributable kit, the Pi
+  extension, `AGENTS.md`, improvement packets, roadmap files.
+- Publication policy: `balanced` (root `AGENTS.md`).
+
+## Minimum sufficiency
+
+- **Outcome baseline:** the A6a item as published. The confirmed outcome is
+  smaller: one rule pair replaces a planned action.
+- **Plan baseline:** one drafting session and one audit session.
+- **Retained beyond it:** a mechanical row-collection script (cheaper and
+  more exact than a session); a live Pi focus check (the only way to test
+  focus without a hook, and it decides whether the reserve reminder is
+  needed); a conditional remediation sitting.
+- **Removed:** a separate converter sitting; the related-ideas action.
