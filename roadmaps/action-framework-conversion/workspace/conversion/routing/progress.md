@@ -54,3 +54,4 @@ The locators cite headings that step 3 writes in `drafts/routing.md`. The ids an
 | complete | 7 | 7 | 0 | 0 | `S1 place complete` |
 | execute | 11 | 11 | 0 | 0 | `S1 place execute` |
 | frame | 250 | 193 | 51 | 6 | `S1 place frame` |
+| planning | 92 | 89 | 3 | 0 | `S1 place planning` |
