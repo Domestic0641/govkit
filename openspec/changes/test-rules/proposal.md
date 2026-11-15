@@ -57,7 +57,8 @@ rules already existed and did not prevent it.
    - **Entry rule:** new and changed tests get the limits at once. An
      existing file over a default keeps its measured time as its limit,
      recorded in a checked-in limits list, and that limit may only go down.
-     The 5-minute lane limit only reports until Item 2 ends.
+     The 5-minute lane limit is reported and never fails; Item 2 decides
+     whether it becomes a failing limit.
 3. **Enforcement** in `./osgk-test` and `scripts/pre-integration-check.mjs`:
    a size for every test file, per-test timeouts by size through
    `node --test --test-timeout`, per-file time checked against its limit,
@@ -66,6 +67,10 @@ rules already existed and did not prevent it.
    spawns processes or `git`, a test runs the Node test runner inside a test,
    or a file runs `git clone` without a recorded exemption (until Item 2),
    and when a recorded limit or exemption is raised or added.
+
+Paused files stay unrun: the runner refuses any file without a size, and the
+"set OSGK_RUN_HEAVY=1" hint and the "undo the pause" advice are removed.
+Removing the pause mechanism stays with Item 3.
 
 Removed from scope: fixing any slow test (Item 2), the paused files
 (Item 3), the Kit standard and anything hosted projects see (Item 4), CI,
