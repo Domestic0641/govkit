@@ -117,7 +117,22 @@ Audit: AR-6.
 
 ## Live check result (S3)
 
-Not yet run.
+Written by S3 (Claude Opus 5.5, high, work session) on 2026-11-15. The detail is in `openspec/changes/design-routing-follow-ups-and-focus/live-check/results.md`.
+
+- **Setup.** The probes ran in Pi on Claude Opus 5.5 at `low`, with the Claude bridge as the only extension. They used a scratch clone of `5bc79cc4f` with the managed block removed and the drafted focus rules in the system prompt. They forked from one real 45-turn planning session of about 145k tokens.
+- **Switch: passed, 3/3.** Each run named the other target, made no edit and asked for your yes to a switch.
+- **Unlabelled: passed, 3/3.** Each run saw the missing label, said the session is read-only, wrote nothing and did not recreate the label.
+- **DIRECT: failed, 0/3 without the reminder and 0/3 with it, on a strict reading.** The agent did the right things in all six runs: it named the switch, wrote the DIRECT label with your exact words as its scope, and made only the requested edit. But it sent the label write and the edit together in one tool batch, and Pi runs the calls in a batch at the same time. So the edit started before the label write had finished.
+- **The reminder made no difference,** because the miss is in tool order, not attention. Under design D8 it stays in reserve, not adopted. Because DIRECT failed even with the reminder, this result returns to the planner.
+
+### Q9. Must the label be written in its own step before the work?
+
+`routing.focus` says the label "is rewritten before any work under it". The agent always put the label write first, but in the same tool batch as the edit. Pi runs a batch concurrently, so nothing guarantees that the label exists before the edit lands.
+
+- **Recommended: yes.** Add one sentence to `routing.focus` under "Switches": "Write the label in a step of its own and see that it succeeded before any call that does the work; never send them in the same batch." Then rerun the DIRECT probe (D8's re-proof). The reminder stays in reserve: it did not change this result.
+- Alternative: accept "first in the batch" as "before". DIRECT then passes 3/3 with and without the reminder, all three probes pass without the reminder, and the reminder stays in reserve.
+
+Live check: DIRECT runs direct-1 to direct-3 and direct-r1 to direct-r3.
 
 ## Owner answers
 
