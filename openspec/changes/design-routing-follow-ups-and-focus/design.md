@@ -293,6 +293,12 @@ with and without the reminder. The reminder result is written to
 - **Re-proof (RF2).** If R1 changes focus-rule text other than the
   reminder's status, the orchestrator reruns S3 once on R1's commit, with
   the same task file (sitting 3r). A failure there returns to the planner.
+- **Escalation E1 (Plan Review, DIRECT probe ordering).** The one S3 rerun
+  (sitting 3r) may also be triggered by a Plan Review escalation correction
+  to the focus-rule text. The orchestrator applies that text verbatim (task
+  5.3), then reruns S3 on its commit (task 5.4). S3's verbatim probe input
+  `C/live-check/apparatus/rules.md` is preserved evidence and is never
+  whitespace-normalized.
 - A second material failure after R1 returns to the planner.
 - Owner decisions found are written to `for-owner.md`, not asked by
   sittings.
