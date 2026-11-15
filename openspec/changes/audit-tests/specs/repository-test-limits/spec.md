@@ -7,7 +7,7 @@
 ## ADDED Requirements
 
 ### Requirement: The change lane has a budget and a timeout
-The change lane SHALL have a budget of 300 s of wall-clock time across its runs and a timeout of twice that budget, 600 s. A lane total over its timeout SHALL fail the run. A total over its budget but within its timeout SHALL be reported, not failed.
+The change lane SHALL have a budget of 300 s of wall-clock time across the runs one entry point makes (one `./osgk-test` tier, or the full pre-integration run) and a timeout of twice that budget, 600 s. A lane total over its timeout SHALL fail the run. A total over its budget but within its timeout SHALL be reported, not failed.
 
 #### Scenario: Lane over budget only
 - **WHEN** the lane takes 320 s and nothing exceeds a test or file timeout
@@ -29,6 +29,21 @@ Every limits-list entry that exempts a rule SHALL give a non-empty reason saying
 - **THEN** the ratchet passes for that entry
 
 ## MODIFIED Requirements
+
+### Requirement: Sizes have budgets and timeouts
+A small test SHALL have a budget of 1 s and a medium test 10 s. A test file of either size SHALL have a budget of 60 s unless the limits list gives it a measured limit. A file's time SHALL be the sum of its top-level test durations. Each test and file timeout SHALL be twice its budget. Only a test, file or lane timeout SHALL fail a run; a time over budget but within the timeout SHALL be reported, not failed.
+
+#### Scenario: Test exceeds its timeout
+- **WHEN** a small test runs longer than 2 s
+- **THEN** the run fails and names the test
+
+#### Scenario: File over budget within timeout
+- **WHEN** a medium file takes 70 s
+- **THEN** the run reports the file as over budget and does not fail for it
+
+#### Scenario: File over its timeout
+- **WHEN** a medium file with no recorded limit takes more than 120 s
+- **THEN** the run fails and names the file
 
 ### Requirement: Both entry points enforce the rules
 `./osgk-test` and `scripts/pre-integration-check.mjs` SHALL run the static check before the tests, run tests with the size timeouts, check each file's time against its limit, and check the change-lane wall-clock total against its budget and timeout.
