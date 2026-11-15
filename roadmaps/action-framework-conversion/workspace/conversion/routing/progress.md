@@ -51,3 +51,4 @@ The locators cite headings that step 3 writes in `drafts/routing.md`. The ids an
 | Ledger | Rows | adapter | governance-today | superseded | Commit |
 |---|---|---|---|---|---|
 | change | 28 | 27 | 1 | 0 | `S1 place change` |
+| complete | 7 | 7 | 0 | 0 | `S1 place complete` |
