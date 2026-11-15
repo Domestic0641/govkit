@@ -250,7 +250,9 @@ always
 Encourage: work enters the action the target's records admit, on the owner's direction, and continues where it stands. Prevent: work started by repository state or by the agent's own choice, or an action restarted because its name was recorded at entry.
 
 **Statement:**
-**Latest admitted action.** Enter the latest admitted action of the target's workflow; enter another admitted action only when the owner asks. Choose the action from what the owner wants to do with the target (Adapter A2).
+**Latest admitted action.** Enter the latest admitted action of the target's workflow; enter another admitted action only when the owner asks. Choose the action from what the owner wants to do with the target (Adapter A2). When several items of a sequence are admitted, offer the earliest and let the owner pick another. A closed idea admits nothing: new work is a new idea, and an idea that became a change is routed as that change.
+
+**Say it before starting.** State the action about to be entered and its scope, and wait for the owner, unless their request named that action and target.
 
 **Entry is not progress.** The action a session entered by is where it started, not where the work is. Continuing work resumes the current step, and a route moves the work to its next action without new owner direction and without confirming anything again. The action command rewrites the label's action at each admission. A later action need not be the one entered.
 
@@ -275,6 +277,7 @@ Encourage: work enters the action the target's records admit, on the owner's dir
 `.openspec-kit/templates/agents-block.md#Entry routes`
 `.openspec-kit/standards/review-and-response.md#Enter the owning review`
 `.openspec-kit/templates/agents-block.md#GOVERNED working mode`
+`docs/routing-table-draft.md` (the owner's entry list of 2026-10-21 and 2026-10-22: the latest admitted action, the earliest admitted item, closed ideas, and confirmation before work; its admission evidence is the helper `admission`'s, not this rule's)
 The adopted Statement of `framework.md`, kept in "Latest admitted action" and "Nothing starts itself". Held rows: `drafts/routing.mapping.md`.
 
 ## routing.primary-idea-first · Primary idea first

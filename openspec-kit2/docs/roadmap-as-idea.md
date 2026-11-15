@@ -2,7 +2,7 @@
 
 Status: draft (agent), 2026-10-22, from the owner's direction in conversation.
 For review before any change to `framework.md`. Supersedes
-`docs/planning-lead.md` and `docs/roadmap-model.md`; basis for D9.
+`../../roadmaps/action-framework-conversion/workspace/docs/planning-lead.md` and `docs/roadmap-model.md`; basis for D9.
 
 ## 1. In one paragraph
 
@@ -123,7 +123,7 @@ item is, or the order, is a governed update.
 ## 7. What this removes
 
 - The planning lead role, its D1–D3 decisions and lead notes
-  (`docs/planning-lead.md`).
+  (`../../roadmaps/action-framework-conversion/workspace/docs/planning-lead.md`).
 - The "every roadmap item is its own idea" layer (`docs/roadmap-model.md`).
 
 ## 8. Pencilled in, not built yet (owner, 2026-10-22)
