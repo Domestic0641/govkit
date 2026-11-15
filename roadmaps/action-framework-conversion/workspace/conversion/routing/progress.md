@@ -11,7 +11,7 @@ Done at `c26e6908`: `held-rows.md` and `README.md` (384 held rows, 36 note-only)
 | Step | State | Commit |
 |---|---|---|
 | 1. Drift (D4) | done | `S1 drift` |
-| 2. Placement (D5.1) | in progress: ledger by ledger (see "Step 2" below) | `S1 place <ledger>` |
+| 2. Placement (D5.1) | done: 433 rows placed, none empty (see "Step 2" below) | `S1 place <ledger>`, seven commits |
 | 3. Drafts (D5.2 to D5.5) | not started | |
 | 4. Gaps and path fix (D5.4, D5.6) | not started | |
 | 5. Owner sheet and status (D5.7) | not started | |
@@ -56,3 +56,8 @@ The locators cite headings that step 3 writes in `drafts/routing.md`. The ids an
 | frame | 250 | 193 | 51 | 6 | `S1 place frame` |
 | planning | 92 | 89 | 3 | 0 | `S1 place planning` |
 | review | 32 | 31 | 1 | 0 | `S1 place review` |
+| drift (the Drift section, `DR1` to `DR11`) | 11 | 0 | 9 | 2 | `S1 place drift` |
+| drift-register (the register's two mentions, `REG1`, `REG2`) | 2 | 0 | 2 | 0 | `S1 place drift` |
+| **Total** | **433** | **358** | **67** | **8** | |
+
+The 36 `note-only` rows were each read against their ledger Destination. None is held: each keeps its Destination, and its locator places only the routing part the Note names.
