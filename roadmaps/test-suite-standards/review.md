@@ -2,7 +2,8 @@
 
 ## Current result
 
-Revised 2026-11-15 under GOVERNED `osgk-roadmap-develop`. Awaiting Review.
+Stable at `78794ad29` (review 2026-11-15). Revised under GOVERNED
+`osgk-roadmap-develop`.
 It authorizes no implementation.
 
 ## History and authority
@@ -34,3 +35,14 @@ It authorizes no implementation.
 
 No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
 (tip not in `main`), `roadmap/action-framework-conversion` (Paseo-held).
+
+## Review 2026-11-15 (checkpoint `78794ad29`)
+
+- **Preflight:** automatic entry from Authoring; coverage effectively new;
+  Focused rigor; context-integrated.
+- **Stage 1:** checked the items, order, dependencies and boundaries against
+  the approved strategy and report §5, §7 and §8; checked the links
+  (`docs/testing.md#paused-heavy-tests`, the improvement packet,
+  `scripts/paused-tests.mjs`). Each item has an outcome, dependencies and a
+  next usable state. Both rejected simpler sequences are recorded.
+- **Stage 2:** no findings need a correction. Stable.
