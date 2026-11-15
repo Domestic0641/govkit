@@ -94,7 +94,7 @@ Rejected alternative:
 
 ### Item 1 - test-rules
 
-- **Status:** Proposed.
+- **Status:** Done; [test-rules](../../openspec/changes/archive/2026-11-15-test-rules/).
 - **Outcome:**
   - The causes above are recorded in `docs/testing.md` with the reasoning
     for each rule.

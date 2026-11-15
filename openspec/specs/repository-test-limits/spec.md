@@ -1,0 +1,99 @@
+# repository-test-limits Specification
+
+## Purpose
+Sets the size, time limits and automatic checks for this repository's own test suite, so a slow or forbidden test pattern fails the check instead of slipping in.
+
+## Requirements
+
+### Requirement: Every test file has a size
+Every `tests/*.test.mjs` file that is not paused SHALL have exactly one size, `small` or `medium`, recorded in `scripts/test-inventory.mjs`. A `large` size SHALL NOT be accepted in the change lane. Paused files SHALL need no size. The runner SHALL refuse any selected file without a size, so paused files are not run.
+
+#### Scenario: File without a size
+- **WHEN** an unpaused test file has no recorded size
+- **THEN** the static check fails and names the file
+
+#### Scenario: Large file
+- **WHEN** a test file is recorded as `large`
+- **THEN** the static check fails, because the change lane admits no large test
+
+### Requirement: Sizes have budgets and timeouts
+A small test SHALL have a budget of 1 s and a medium test 10 s. A test file of either size SHALL have a budget of 60 s unless the limits list gives it a measured limit. A file's time SHALL be the sum of its top-level test durations. Each test and file timeout SHALL be twice its budget. Only a test or file timeout SHALL fail a run; a time over budget but within the timeout SHALL be reported, not failed.
+
+#### Scenario: Test exceeds its timeout
+- **WHEN** a small test runs longer than 2 s
+- **THEN** the run fails and names the test
+
+#### Scenario: File over budget within timeout
+- **WHEN** a medium file takes 70 s
+- **THEN** the run reports the file as over budget and does not fail for it
+
+#### Scenario: File over its timeout
+- **WHEN** a medium file with no recorded limit takes more than 120 s
+- **THEN** the run fails and names the file
+
+### Requirement: The change lane total is reported, not failed
+The change lane SHALL have a budget of 300 s of wall-clock time across its runs. The total SHALL be reported against that budget and SHALL NOT fail a run.
+
+#### Scenario: Lane over budget only
+- **WHEN** the lane takes 320 s and nothing exceeds a test or file timeout
+- **THEN** the lane is reported as over budget and the run passes
+
+### Requirement: Existing files keep a measured limit that only goes down
+An existing file whose measured time exceeds its file budget, or that breaks a static rule, MAY have an entry in a checked-in limits list giving its measured limit or the exempted rule. Per-test timeouts SHALL apply to every test. The static check SHALL fail when, compared with the default branch's merge base, an entry is added (a renamed file counts as added), a limit is raised or an exemption is widened.
+
+#### Scenario: Limit raised
+- **WHEN** a change raises a file's recorded limit above its merge-base value
+- **THEN** the static check fails
+
+#### Scenario: Entry added
+- **WHEN** a change adds a limits-list entry that the merge base does not have, and the merge base has a limits list
+- **THEN** the static check fails
+
+#### Scenario: Limit lowered
+- **WHEN** a change lowers a file's recorded limit or removes its entry
+- **THEN** the static check passes for that entry
+
+### Requirement: The ratchet has a defined base
+When the merge base has no limits list, every entry SHALL be accepted. When the merge base cannot be resolved, the pre-integration check SHALL fail with `ratchet-base-unresolved`, and `./osgk-test` SHALL warn and still run the tests.
+
+#### Scenario: First limits list
+- **WHEN** the merge base has no limits list
+- **THEN** every entry is accepted
+
+#### Scenario: Base unresolved
+- **WHEN** the merge base cannot be resolved
+- **THEN** the pre-integration check fails with `ratchet-base-unresolved` and `./osgk-test` prints a warning and runs the tests
+
+### Requirement: The static check refuses forbidden patterns
+The static check SHALL fail when a small test file imports `child_process` or the Git isolation helper, when any test file runs the Node test runner inside a test, and when a test file runs `git clone` without a recorded exemption.
+
+#### Scenario: Small file spawns a process
+- **WHEN** a file recorded as small imports `node:child_process`
+- **THEN** the static check fails and names the file and rule
+
+#### Scenario: Nested runner
+- **WHEN** a test file passes `--test` as a process argument
+- **THEN** the static check fails
+
+#### Scenario: Stale size
+- **WHEN** a size entry names a missing or paused file
+- **THEN** the static check fails
+
+#### Scenario: Unexempted clone
+- **WHEN** a test file contains a `git clone` invocation and has no clone exemption
+- **THEN** the static check fails
+
+### Requirement: Both entry points enforce the rules
+`./osgk-test` and `scripts/pre-integration-check.mjs` SHALL run the static check before the tests, run tests with the size timeouts, check each file's time against its limit, and print the change-lane wall-clock total against its budget.
+
+#### Scenario: Static check fails
+- **WHEN** the static check fails
+- **THEN** the entry point runs no tests and exits non-zero
+
+#### Scenario: File without a size selected
+- **WHEN** `OSGK_RUN_HEAVY=1` selects a paused file with no size
+- **THEN** the entry point refuses it, names it and runs no tests
+
+#### Scenario: Lane over budget
+- **WHEN** the change lane takes 320 s and every test and file is within its timeout
+- **THEN** the run reports the lane as over budget and passes

@@ -163,3 +163,27 @@ pre-integration check: mode=full base=b438a26b567961648e517c6201eb2b55138a8753 (
 ```
 
 The recorded tree is the staged correction before this record was added. It supersedes the earlier `pass` record for the corrected tree.
+
+## Change Complete: origin item and practice archive
+
+- **Origin item:** `roadmaps/test-suite-standards/roadmap.md` Item 1 (`test-rules`). Target T = `b438a26b567961648e517c6201eb2b55138a8753`. The file at T equals the branch file. Preparation-entry bytes were preserved before the edit.
+- **Edit unit:** the single line `- **Status:** Proposed.` is replaced by `- **Status:** Done; [test-rules](../../openspec/changes/archive/2026-11-15-test-rules/).`
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change test-rules --target-ref b438a26b5 --run-integration-check --roadmap-file roadmaps/test-suite-standards/roadmap.md` returned `passed`. No whitespace findings and no `specCombination` mismatch.
+
+```text
+pre-integration check: pass
+tree: df12b89af9ac0f1bad4dce3f9702fc0f3de9cba8
+target: b438a26b567961648e517c6201eb2b55138a8753
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 17677ms
+```
+
+## Change Complete: archive result
+
+- **Archive:** `node .openspec-kit/bin/openspec-native.mjs archive test-rules --json --yes` ran once. Archived as `openspec/changes/archive/2026-11-15-test-rules`; `specsUpdated: true`; 7 requirements added to the new capability `openspec/specs/repository-test-limits/spec.md`; none modified, removed or renamed; no warnings.
+- **Comparison:** `openspec-archive-rehearsal.mjs --change test-rules --compare-synced <saved rehearsal JSON>` returned `passed`; no archive divergence.
+- **State:** the active `openspec/changes/test-rules/` no longer exists. No incoming links to the active path exist and the archived change has no repository-relative Markdown links, so no link rewrite was needed.
+- **Roadmap:** the only roadmap write is the Item 1 Status entry in `roadmaps/test-suite-standards/roadmap.md`, now `Done; [test-rules](../../openspec/changes/archive/2026-11-15-test-rules/)`. Other items are Proposed, so no roadmap output beyond this entry arises. The Done edit alone is not a material consequence, so no Roadmap Develop follow-up.
+- **Paseo workspace:** `wks_fc5d69f0ce48f4fa` and its worktree are retained.
