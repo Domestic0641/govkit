@@ -5,6 +5,10 @@ OpenSpec Governance Kit source repository. It records why each current group
 exists and when its cost should be reconsidered. The reusable rule is
 [Testing and Evidence](../.openspec-kit/standards/testing-and-evidence.md#keep-tests-and-verification-proportionate-over-time).
 
+This document also holds this repository's binding test rules: size, time
+limits and the automatic checks that enforce them. Read [Test rules](#test-rules)
+before adding or changing a test.
+
 A group is a set of related tests assessed together because they protect the
 same behavior or share substantial setup and maintenance costs.
 
@@ -32,6 +36,107 @@ every ordinary case added within an unchanged group.
 | `governed-publication-policy` | Protect cadence tokens and legacy migration, direct eligibility and required-PR refusal observations, GitHub setting discovery and conservative cleanup decisions. | Bounded policy responses and shared command fixtures; no live remote or source-repository mutation. | Run for governed Git publication, integration, GitHub rules, merge methods, completion, cleanup, or Paseo admission/archive changes. It proves resolver decisions, Git topology, fail-closed public evidence, and retention-versus-authority decisions; it does not prove prose quality, roadmap-only review/publication judgment, preservation of every prospective historical strategy tree, Paseo's UI, live merge behavior, or live archive effects. Use a bounded actual-tree observation for changed historical-strategy contracts rather than prose-string assertions. Reconsider if a smaller accepted provider contract covers these transitions. |
 | `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and local clones; no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
 | `confirm-frame-eval` | Protect capture pairing, usage arithmetic, summary admission, result classes, and redaction for the bounded confirmation comparison. | In-memory known-answer JSONL and gzip fixtures; low setup and no paid agent. | Run when the local comparison parser, protocol, or scoring rule changes. It does not prove genuine client capture, comparable cost, or Human Acceptance. |
+| `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, and refusal of unsized files. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. Reconsider if the rules move into the shared standard. |
+
+## Test rules
+
+These rules bind every test in this repository's `tests/` folder. They exist
+because a full pre-integration check went from about 175 s (2026-11-02) to about
+520 s (2026-11-12) through many reasonable local decisions with no number that
+could stop them. The 2026-11-15 review found five causes: the Kit standard
+asks for "proportionate" tests and sets no limit; defects from running tests in
+the wrong place were answered with heavier whole-world tests; reviews and
+incidents only added tests, and development scaffolding was kept as regression
+tests; "run once" became three to six runs across the lifecycle; and heavy
+checks ran at the same time on a shared host while agents treated long checks
+as normal. Qualitative proportionality rules already existed and did not
+prevent this, so these rules have numbers and automatic checks. The
+[test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
+holds the wider plan.
+
+### Sizes
+
+Each unpaused `tests/*.test.mjs` file has exactly one size in `TEST_SIZES` in
+[`scripts/test-inventory.mjs`](../scripts/test-inventory.mjs).
+
+| Size | A test may | Budget |
+| --- | --- | --- |
+| `small` | Work in-process only: no subprocess, no `git`, no network. | 1 s per test |
+| `medium` | Use temporary folders and `git` or `openspec` subprocesses. | 10 s per test |
+| `large` | Not allowed in the change lane. There is no slow lane yet, so a new large test is refused. | none |
+
+A file of either size has a budget of 60 s. The change lane, which is all
+unpaused files together, has a budget of 300 s of wall-clock time. A file's time
+is the sum of its top-level test durations (module load time is not counted).
+
+### Budget and timeout
+
+Budgets are judged on a quiet VPS. The timeout, twice the budget, is the only
+thing that fails a run: `node --test --test-timeout` fails a test over 2 s
+(small) or 20 s (medium), and a file over twice its limit fails. A time over
+budget but within the timeout is printed and does not fail. The lane total is
+printed against its 300 s budget and never fails; roadmap Item 2
+decides whether it becomes a failing limit. If a run fails because the host was
+busy, the message names the test or file and its limit.
+
+### Entry rule and the limits list
+
+New and changed tests get these limits at once. An existing file that goes over
+a default, or breaks a static rule, may have an entry in `TEST_LIMITS` in the
+same inventory: a measured `fileSeconds` limit, an `exempt` list of rule names
+(`clone`, `nested-runner`, `small-spawn`), or both. The static check fails when,
+compared with the merge base of the default branch, an entry is added (a renamed
+file counts as added), a `fileSeconds` value is raised or an exemption is
+widened. Entries can only be lowered or removed. The first change that
+introduced `TEST_LIMITS` was accepted because the merge base had no list; after
+that the base always has one. Today the only entries are the four files that run
+`git clone`, which are exempt from the `clone` rule until roadmap Item 2.
+item.
+
+### Static check
+
+`node scripts/test-rules.mjs --check` runs the static check by itself; both
+entry points run it before any test and stop with a non-zero exit when it fails.
+It reports:
+
+- `no-size`, `large-size`, `stale-size`: a file has no size, has a size other
+  than `small` or `medium`, or a size entry names a missing or paused file.
+- `small-spawn`: a small file imports `child_process` or the Git isolation
+  helper.
+- `nested-runner`: a test file passes `--test` as a process argument or imports
+  `run` from `node:test`, which would run the test runner inside a test.
+- `clone`: a test file runs `git clone`.
+- `ratchet`: a limit or exemption was added or raised, as above.
+- `ratchet-base-unresolved`: the merge base could not be read. The
+  pre-integration check fails closed on it; `./osgk-test` prints a warning and
+  still runs the other rules and the tests, so a missing remote does not stop
+  the everyday loop.
+
+The check reads file text, so it does not see spawning that happens only inside
+kit modules a test imports. The small-test timeout catches the cost of that.
+Write tests so that the check does not need to: if a test needs a process, give
+the file the `medium` size.
+
+### How the entry points run
+
+`./osgk-test` and `scripts/pre-integration-check.mjs` both call the runner in
+[`scripts/test-rules.mjs`](../scripts/test-rules.mjs). It refuses (names, and
+runs nothing) any selected file without a size, runs one `node --test` per
+size with that size's timeout, and prints each file's time against its limit and
+the lane line. Paused files have no size, so the runner refuses them even with
+`OSGK_RUN_HEAVY=1`.
+
+### Measurements, 2026-11
+
+On 2026-11-15, on this VPS (4 CPUs, Node v22.23.3), with the 9 paused files
+excluded, the 23 unpaused files took about 12 s as an enforced lane run and
+about 28 s when each ran alone, with Node start-up included. The slowest single
+test took 5.3 s. No unpaused file is near its 60 s budget, so the limits list has
+no time limits. The 2026-11-12 rise to 520 s was mostly the paused files; their
+times are in [Paused heavy tests](#paused-heavy-tests) below and were not re-run. Still unknown is the per-file
+split of the 175 s figure from 2026-11-02. The per-file tables and raw output
+are in the `test-rules` change's `evidence.md` and `evidence/measurement/`,
+which move with the change when it is archived.
 
 ## Paused heavy tests
 
@@ -51,19 +156,17 @@ own (DIRECT), because the full suite had become the main cost of every change:
 | `tests/session-handoff.test.mjs` | 13 s |
 
 [`scripts/paused-tests.mjs`](../scripts/paused-tests.mjs) lists them.
-`./osgk-test` and the pre-integration check skip them unless
-`OSGK_RUN_HEAVY=1` is set, and print how many they skipped.
+`./osgk-test` and the pre-integration check skip them and print how many they
+skipped. The owner decided on 2026-11-15 that they stay unrun, by hand or on a
+schedule, until the
+[test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
+fixes or deletes each one. They have no size, so the
+[test runner](#how-the-entry-points-run) refuses them.
 
-While they are paused, changes land without the proof these files give for the
-agent action runtime, archive rehearsal and transaction, default-branch
-integration, branch cleanup, the updater, OpenSpec preflight, the Pi extension
-and session handoff. Run `OSGK_RUN_HEAVY=1 ./osgk-test --integration` (and
-`OSGK_RUN_HEAVY=1 ./osgk-test`) by hand before a release or after touching
-those areas.
-
-To undo the pause, empty `PAUSED_TEST_FILES` or revert the commit that added
-it. The [test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
-decides each file.
+While they are paused, no check covers the agent action runtime, archive
+rehearsal and transaction, default-branch integration, branch cleanup, the
+updater, OpenSpec preflight, the Pi extension or session handoff. Review
+changes to those areas with that gap in mind.
 
 ## Pre-integration check selection
 
