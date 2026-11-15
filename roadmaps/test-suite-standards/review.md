@@ -2,9 +2,7 @@
 
 ## Current result
 
-Stable at `78794ad29` (review 2026-11-15). Revised under GOVERNED
-`osgk-roadmap-develop`.
-It authorizes no implementation.
+Stable at `f6226a262` after the 2026-11-15 correction (Item 0 removed).
 
 ## History and authority
 
@@ -23,6 +21,14 @@ It authorizes no implementation.
   tests, no release rule without releases, size limits, lane timeout and
   disposal apply to all. No publication choice was given, so the branch stays
   local and unpublished.
+
+- **Correction (owner, 2026-11-15):** asked to start Item 0, the owner
+  replied "I refuse to reenable tests until they are fixed. So no", then
+  "Approve" of the correction: remove Item 0's slow lane, fold one
+  quiet-host measurement into Item 1, drop the manual pre-release run, make
+  Item 4 depend on Item 3. Accepted risk: no check covers archiving,
+  integration, the updater or session handoff until Item 3. Change
+  `restore-test-protection` was never created.
 
 ## Improvement scan
 
@@ -46,3 +52,13 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   `scripts/paused-tests.mjs`). Each item has an outcome, dependencies and a
   next usable state. Both rejected simpler sequences are recorded.
 - **Stage 2:** no findings need a correction. Stable.
+
+## Review 2026-11-15 (correction, checkpoint `f6226a262`)
+
+- **Preflight:** automatic entry; bounded coverage (Item 0 removal and its
+  effects); Verification rigor; context-integrated.
+- **Stage 1:** no remaining reference to Item 0 or a manual run of paused
+  files outside the recorded decision; Item 1 holds the quiet-host
+  measurement; Item 4 depends on Item 3; the graph matches the items; the
+  accepted risk is stated.
+- **Stage 2:** no findings. Stable.
