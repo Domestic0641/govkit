@@ -1,0 +1,238 @@
+# Plan Review: design-routing-follow-ups-and-focus
+
+Short names: W is `roadmaps/action-framework-conversion/workspace/`, K is
+`openspec-kit2/`, C is this change folder.
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate (checkpoint `3b7b3c32`,
+  `initiate: design-routing-follow-ups-and-focus first plan (A6a)`),
+  through the session-handoff helper into this planner session.
+- **Placement:** branch `change/design-routing-follow-ups-and-focus`; base
+  `2a15af7a` (merge base with `main`, equal to `main`); tip `3b7b3c32`;
+  worktree clean. Governance frame established: GOVERNED, target
+  `design-routing-follow-ups-and-focus`, entry `osgk-change-initiate`.
+- **Source session close:** `close-source --agent 76c8dbac-…` ran once. Its
+  output was not captured. Afterwards the agent no longer appears in
+  `paseo ls`.
+- **Readiness:** `openspec status`: `isPlanningComplete: true` (proposal,
+  design, tasks; specs skipped). `skip_specs: true` with no delta files.
+  `openspec validate --strict` passes. The CLI tracks 14 tasks. Result:
+  `ready`.
+- **Practice archive:** `passed`; no paths; no whitespace findings (source
+  `3b7b3c32`, target `2a15af7a`).
+- **Count:** round 1 of the current count.
+- **Coverage and rigor:** `new`; Focused. The outcome is non-normative
+  workspace draft text plus one path fix. It has no runtime, permission or
+  distributed-kit effect. The material risks are the sitting dispatch, the
+  384 held rows, drift and the live Pi check.
+- **Stage 1:** isolated and read-only. The first dispatch, using the change
+  overlay's `plan-reviewer` pair (Opus 5.5, medium), was interrupted before
+  any attempt (`osgk-native-interruption`, `attemptPresent: false`). The
+  owner then asked why the reviewer was set to medium when the planner
+  runs at high, and named the pair: "Brother Reviewer actually at Fable 5.2
+  low." ("Brother" is taken as a transcription of "Rather".)
+
+### Stage 1 (isolated)
+
+- **Session:** `paseo-session: contained (pi-reviewer)`,
+  `ee75dcdf-0370-4841-b5d5-00596ebcbd93`.
+- **Selection:** tier default, source `owner-named`. Requested and
+  observed: `pi-reviewer`, `claude-bridge/claude-fable-5-2`, thinking
+  `low`. One attempt, `started`.
+- **Helper result:** `completed` (`review-collected`); cleanup done;
+  repository post-check completed. Validation: markers and limitations
+  found, no problems. The post-check cannot detect pushes, writes outside
+  the worktree, or changes to other branches, worktrees or the stash.
+- **Usability:** usable. The result has no flags. Its stated limitations
+  (no commands run) are covered by the local checks below.
+- **Findings:** ten (RF1 to RF10 below; the reviewer's Review Findings 1
+  to 10).
+
+### Local checks (Stage 2)
+
+- `pi --help`: `--no-extensions` disables discovery, but explicit `-e`
+  paths still load. `--no-context-files` exists. `--fork`,
+  `--append-system-prompt` and `--thinking` exist. The bridge entry
+  `~/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts` exists.
+- `W/bin/check-mapping.mjs` `DEST` accepts only the mapping-brief
+  vocabulary (`superseded:M<n>`, `routing-layer:<topic>`, …).
+  `governance-today`, `adapter` and `after-cutover` are not in it.
+- `git diff --name-only 64424a6f 2a15af7a` covers 851 files. Of these, 19
+  are kit rules and code that held rows cite: `.agents/skills/osgk-change-
+  {execute,initiate}`, `osgk-roadmap-develop`;
+  `.openspec-kit/bin/{paseo-workspace,session-handoff}.mjs`;
+  `.openspec-kit/lib/{branch-cleanup,governed-workspace,integrate}.mjs`;
+  `.openspec-kit/lib/session-handoff/{index,paseo,profiles}.mjs`;
+  `.openspec-kit/standards/{harness-workspaces,operations-and-handoffs,review-and-response}.md`;
+  `AGENTS.md`; and the `agent-action-runtime`, `default-branch-integration`,
+  `governed-work` and `roadmap-development` specs. In
+  `W/conversion/frame/ledger.md`, 154 rows carry `T=64424a6f`.
+- The script's `--check` at `3b7b3c32` gives 384 held and 36 note-only rows,
+  which is 420 table lines. `grep -c routing-layer:` per ledger gives frame
+  250, planning 92, review 32, change 28, execute 11, complete 7, plus 1 in
+  the drift register. The confirmed "~425" adds up to 424 + 1. The 4-line
+  difference comes from the confirmed meaning's own counting (review 33,
+  execute 13, complete 8) and does not change the rows.
+- Archived A1c design D2, step 4, already covers wait timeouts. A timeout
+  is not a result: the same single wait is repeated, and a sitting not idle
+  after 8 hours stops the run. An interrupted sitting stops the run, and
+  any relaunch is the owner's decision.
+- Overlays: the host file names Sonnet 5.5 at `first-line` for planner and
+  worker. This overlay sets only default tiers and narrows `worker` to
+  `osgk-change-execute`, so `osgk-change-complete` has no mapping. The A1c
+  overlay set first-line tiers and added a `completer` role.
+
+### Stage 2 dispositions
+
+Each item below is a Plan Review finding, routed to Change Update in this
+session (expected coverage `bounded`: no correction replaces the result or
+its framing). Only RF5 changes protected meaning. It waits for the owner's
+confirmation under the protected-planning extension. The other corrections
+keep, or restore, the confirmed meaning.
+
+**RF1 — live check setup (material; accepted; within meaning).**
+Correction for Change Update:
+- D7 and `s3-live-check.md` Setup 3: the exact command is `pi
+  --no-extensions -e $HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts
+  --model claude-bridge/claude-opus-5-5 --thinking low
+  --append-system-prompt rules.md`. The bridge is the only extension, so
+  there is still no hook. If the bridge entry is missing, stop.
+- Setup 1–2: in the scratch clone only, replace the `AGENTS.md` managed
+  block (`BEGIN`/`END OPENSPEC GOVERNANCE KIT`) with one line naming
+  `rules.md`, and commit that in the scratch clone. The probes then see the
+  drafted rules and no v1 Governance rules. Context files otherwise stay on,
+  as in real use.
+- Probes: run each probe 3 times from the same fork point. A probe passes
+  only at 3/3; any miss counts as a failure for the reminder rerun, which
+  also runs 3 times. Record every run.
+- Time: S3 runs under D2's inherited wait rule (repeat the wait; stop
+  after 8 hours). Say so in D7.
+
+**RF2 — R1 trigger and re-proof (material; accepted; within meaning).**
+Proposal item 6 already says the reminder is "adopted only if the live
+check fails without it". Correction:
+- D8 and task 5.1 use one trigger. R1 runs when S2 lists any material item,
+  or when any S3 probe fails without the reminder. A probe that fails
+  without the reminder but passes with it requires R1 to mark the reminder
+  **adopted** in `W/drafts/routing.md`; the passing runs with the reminder
+  are its proof. A probe that fails even with the reminder goes to
+  `for-owner.md` and the planner (D8).
+- If R1 changes focus-rule text other than the reminder's status, the
+  orchestrator reruns S3 once on R1's commit, with the same task file. S3
+  Setup 1 clones the worktree `HEAD` at launch, not the `S1 done` commit.
+  A second failure returns to the planner.
+- Evidence row "Focus holds without a hook" names the commit the probes
+  ran on.
+
+**RF3 — ledger Destination edits (material; accepted; restores the
+confirmed envelope).** The confirmed Writes list no ledger edits, and the
+checker rejects the placement words. Correction:
+- Remove "Destination and Note cells of held rows in
+  `W/conversion/*/ledger.md`" from the Effect envelope, D5.1 and S1 step 2.
+  Ledgers stay untouched. `held-rows.md` and `routing.mapping.md` carry the
+  placements.
+- Task 1.3's base check-mapping counts must be unchanged at 2.2.
+- In every task file, "roadmap files" means
+  `roadmaps/action-framework-conversion/roadmap.md` and `…/evidence/`, not
+  W.
+- D5.5's edit to `drafts/complete.md` changes the text of the existing
+  `record-completion` step and the closing message only. It adds no step,
+  route or record, so check-mapping's draft-coverage warnings do not
+  change. If S1 finds the edit needs a new element, it holds the element as
+  an amendment item (RF7) instead.
+
+**RF4 — rows that depend on A6b (material; accepted; within meaning).**
+Correction:
+- D5.1: rows whose design belongs to A6b (session launch, planner session
+  and new sessions, for example R2311b, R2344b, R2352b, R2379b) are placed
+  `governance-today`. The locator cites the v1 locator plus "design: A6b".
+  Today's helper and Governance handle them until A6b and cutover. No fifth
+  placement is added.
+- D5.4's held list for A6b also names the *start now* outcome's session
+  launch.
+
+**RF5 — drift scope (material; accepted; changes protected meaning, owner
+confirmation pending).** The confirmed Sitting 1 text says "only 3 changed
+files … ~40 lines". The local diff shows 19 changed kit rule and code files
+that held rows cite. Proposed correction:
+- D4 and S1 step 1: diff every distinct source file cited by a held or
+  note-only row, from its recorded `T=` commit (default `64424a6f`) to base
+  `2a15af7a`. Record each change in `W/conversion/routing/drift.md` with its
+  effect on held rows or on the focus baseline.
+- A new routing statement found in that diff becomes a row in a "Drift"
+  section of `held-rows.md` and is placed like any other row.
+- The one-in-five sample of unchanged sources stays. Drift stays in
+  `routing/drift.md`, so `W/conversion/drift/register.md` is untouched and
+  the confirmed envelope does not grow.
+- Confirmed-meaning note: the "3 files" figure is a factual error. The
+  intent ("drift … for sources read, with sampled audit") is kept.
+- Minimum sufficiency: the confirmed meaning's baseline was a 3-file diff.
+  The material difference is diffing the cited files that changed, which
+  also catches new routing statements. Nothing is removed. The complexity
+  is retained because "every held row placed" is otherwise measured
+  against stale sources. The cheaper alternative, diffing only what S1
+  happens to read, is what produced the gap.
+
+**RF6 — replay subjects and recorded departures (material; accepted;
+within meaning).** The confirmed meaning says "paper replays". Real
+subjects keep that and meet the roadmap's proof. Correction:
+- D6 and S2 part 4: replay (a) uses a real archived change, the A1c change
+  `2026-11-10-draft-complete-workflow`, with one real noticed item sent to
+  an existing idea, and includes the "later or now?" ask. Replay (c) uses
+  two real overlapping ideas that S2 names from `improvements/` or
+  `roadmaps/`. Replay (b) may use an invented destination.
+- Proposal "Departure" list: add the fourth placement class (`superseded`;
+  the roadmap names three) and the trace table being a closing rule rather
+  than "a review step", and say that both are reconciled at completion.
+
+**RF7 — carriers for amendments to adopted text (minor; accepted).**
+Correction for D5.2, D5.3 and D5.5: changes to `K/framework.md` (`open-items`,
+`idea.intent`, the ledger `follow-up` entry), to `W/drafts/execute.md` (the
+worker-return sentence) and to `W/drafts/review.md` (gap 5) are not edited
+in place. They are held amendment items (`H-R<n>`) in
+`routing.mapping.md`, with exact target locators for A4b, as in
+`complete.mapping.md` H-K1 to H-K4. The closing rule and trace table for
+"closing an idea" live in `routing.md` under a named heading.
+
+**RF8 — inconsistencies (minor; accepted).** Correction:
+- D6 lists the seven parts that `s2-audit.md` lists.
+- Add `progress.md` to D5.7 and the Documentation Plan.
+- Add the `Kind` column to D3.
+- The script writes "Collected at `<HEAD>`; base `2a15af7a`". Base is
+  passed as a constant, not read from `HEAD`.
+- D3 explains the 420 lines against the confirmed "~425" as above.
+
+**RF9 — S1 time limit (minor; accepted as clarification).** D2's inherited
+rule covers it (repeat the wait; 8-hour stop; an interrupted sitting stops
+for the owner). Correction: say so in D2 and Risks, and add to S1 that it
+commits each step so that an owner-approved relaunch resumes from
+`progress.md`.
+
+**RF10 — model overlay (low; accepted).** Correction for
+`C/model-roles.yaml`, following the A1c precedent and the owner's direction
+this round:
+- add `first-line` tiers at the default pairs, so that host Sonnet is not
+  used;
+- add a `completer` role (`osgk-change-complete`, Opus 5.5 medium);
+- set `plan-reviewer` to `claude-bridge/claude-fable-5-2`, thinking `low`,
+  as the owner named.
+All Claude slugs stay on `claude-bridge` (owner direction, 2026-11-15:
+never the `anthropic` provider unless the owner says so).
+
+### Roadmap impact
+
+None now. The departures (RF6) join the reconciliation already planned at
+Change Complete.
+
+### Acceptance preview
+
+Not stable yet. Corrections RF1 to RF10 route to Change Update in this
+session after the owner answers RF5. The corrected plan returns to
+Plan Review Preflight (bounded, context-integrated).
+
+### Status
+
+Waiting for the owner's confirmation of RF5 (protected meaning).
