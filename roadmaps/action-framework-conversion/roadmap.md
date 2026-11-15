@@ -55,6 +55,60 @@ Roadmap Develop run.
   that moves the checkpoint to current `main`. A0's sittings use the lowest
   viable models, starting from the host defaults.
 
+- **Owner, 2026-11-15.** After a design review by a fresh Fable 5.2 session
+  ([evidence](evidence/2026-11-15-simplest-design-review.md)), the owner
+  approved these decisions, each with the recommendation given:
+  - **Start from the simplest design.** Use what agents already do well:
+    follow instructions and keep track of a list. Add machinery only on
+    evidence.
+  - **Follow-ups.** Anything noticed during work that belongs to another
+    target is written as one follow-up line in the current target's ledger:
+    what was noticed, where the evidence is, and a suggested destination (a
+    new idea, an existing idea or a roadmap). It needs no approval and does
+    not switch the target. Workers put follow-ups in their returns. The agent
+    raises follow-ups itself, from its own findings, from review findings
+    that belong elsewhere, and from the owner's feedback, not only when the
+    owner asks. Each time it says so in one sentence and asks "later or now?";
+    later is the default and leaves the line for the next steps at
+    completion; now opens a fresh planner session for that target, with the
+    line as its input, and the current work continues.
+  - **`idea.intent` gains "approve and leave for now"**, a route that ends
+    after the commit and writes no parked state.
+  - **Next steps after completion.** After the archive, `change.complete`'s
+    closing message lists the open follow-ups, each with a recommendation;
+    the owner's reply starts ordinary actions, one after the other.
+  - **One owner-facing session per target**, the target's planner session.
+    Other sessions return to their caller. A worker that needs the owner
+    returns blocked with its exact question, which the planner quotes at a
+    stop; the answer reaches the next worker in the owner's words, from the
+    records. Until the inbox exists, this sets aside the 2026-10-18 "control
+    interface" and the proposed "no relay agent" line.
+  - **No per-message hook.** This replaces the 2026-10-28 "scope check on
+    every message" above: the check stays as a static rule the agent applies.
+    Focus comes from static rules, one session label written by an `osgk`
+    command, admission when each action starts, and route commands that
+    make governed commits. A session with no label is READ-ONLY. DIRECT
+    records the owner's approved scope in the label; OPERATE names its
+    operation. No tool guard on writes. A one-line reminder from the label is
+    held in reserve, used only if the long-session proof fails.
+  - **Execution.** One fresh executor runs at the highest level the plan
+    marks, does the tasks at its own level itself, and hands down only the
+    task groups the plan marks for a lower level or for isolation. This
+    partly changes Q7 point 1 of the execute workflow's owner answers
+    (always-strong orchestrator that does no work); revisit after the
+    runtime's B5. The drafted `do-here` and `delegate-tasks` pair stays, and
+    Q7 point 2's single delegate step and its schema rule are dropped.
+  - **Fork.** The first form of fork is a fresh planner session started
+    from a follow-up. Pi's own context-carrying fork is added only on
+    evidence. This narrows the 2026-10-28 direction above.
+  - **Split A6** into A6a and A6b, with no separate checkpoint item: each
+    item applies the drift rule to the sources it reads.
+  - **Easy to port.** Claude Code support is not needed now, but the design
+    should make it easy to add. Governance never lives in a harness
+    extension, and harness-specific parts sit behind one small adapter in
+    the session helper. This refines the 2026-10-28 "session management
+    belongs in Pi": Pi is the first adapter, not a dependency of the design.
+
 The draft and handoff were local-only until A5 imported them; they are now
 at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
@@ -81,14 +135,15 @@ work must be finished here before it.
 **Needed before cutover:**
 
 - all thirteen actions drafted, reviewed and adopted into `framework.md`;
-- a design for routing and idea relationships (A6) that covers:
+- a design for routing and idea relationships (A6a and A6b) that covers:
   - the adapter between the actions and today's Governance routing;
+  - follow-ups and the next steps offered at completion;
   - the operations across related ideas;
   - the content-trace rule;
-  - the session index and fork;
-  - automatic route launches through one launch interface, with the session
-    metadata entry;
-  - the per-message scope check;
+  - focus without a hook, in all four working modes;
+  - the session label, and a fresh planner session from a follow-up;
+  - automatic route launches through one launch interface, with one
+    owner-facing planner session per target;
 - the answers to the owner's open questions (A3).
 
 **After cutover, under the revised
@@ -140,9 +195,18 @@ exist.
   item only from text adopted into `framework.md` (A4a or A4b). Every
   conversion item's review names any effect on runtime items already built or
   in progress.
-- **Move things upstream.** Use what Pi, Git and OpenSpec provide natively,
-  and write kit code only where they lack something. Paseo is a display and
-  convenience layer, never the record or the launcher of record.
+- **Move things upstream.** Use what the harness, Git and OpenSpec provide
+  natively, and write kit code only where they lack something. Paseo is a
+  display and convenience layer, never the record or the launcher of record.
+- **Simplest design first; no governance in harness extensions.** Start from
+  the simplest design that meets the goal, and use what agents already do
+  well: follow instructions and keep track of a list. Rules live in the
+  static instruction file; admission, the session label and governed commits
+  live in `osgk` commands. A harness extension holds only optional
+  conveniences. What depends on the harness (starting a session, sending a
+  return, reading or writing the session label) sits behind one small
+  adapter in the session helper, so that adding Claude Code beside Pi is one
+  small adapter. Owner, 2026-11-15.
 - **The agent does the thinking.** Where a design needs judgment (idea
   relationships, routing), the design relies on the agent's own analysis and
   records it, and adds no engine, store or state machine. Consistency comes
@@ -154,13 +218,13 @@ exist.
 |---|---|---|
 | Start | A5, then A0 | — |
 | After A0 | A2 (A3 can start with A0), then A4a | B1, then B1b; B3 |
-| Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
-| Late | A1d, then A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
+| Middle | A1a, A1b, A1c, then A6a and A6b | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
+| Late | A1d, then A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6a |
 
 The runtime roadmap owns its own items and dependencies. This table only shows
 where the two meet.
 
-## Current sequence (2026-11-02)
+## Current sequence (2026-11-15)
 
 ### A5. Bootstrap `openspec-kit2/`
 
@@ -387,108 +451,198 @@ where the two meet.
 - **Primary real-use proof:** As A1a, with a replay of a delivered change
   through acceptance.
 
-### A6. Design routing, idea relationships and route launches
+### A6a. Design routing, follow-ups, related ideas and focus
 
 - **Status:** Proposed.
-- **Outcome:** One agreed design, drafted as actions in the schema's shape,
-  for six parts.
+- **Outcome:** One agreed design, drafted as actions and rules in the
+  schema's shape, for the owner's scenarios of 2026-11-15. A6a and A6b
+  together replace the earlier item A6; a reference to A6 in a done item or
+  in the conversion process brief means both. A6a covers:
   - **The routing adapter.** Every row the ledgers hold as
     `routing-layer:<topic>` is resolved one of three ways: handled by today's
-    Governance, adapter work, or after cutover. The adapter itself:
-    - teaches Governance the new target kinds (ideas, sequences) and entry
-      actions;
-    - writes owner feedback on drafted work as an open line for
-      `review.dispose`;
-    - takes the "route elsewhere" and "withdraw" escapes.
-  - **Operations across related ideas.** One lightweight workflow covers:
-    - redirecting one idea into another;
-    - merging two ideas;
-    - splitting an idea;
-    - changing two ideas so they overlap less;
-    - taking coordinated actions across two or more ideas at once;
-    - folding an idea into a sequence, or merging it into an existing one.
-    The agent reads the ideas involved and recommends a list of operations;
-    the owner approves the list once; the agent carries the operations out
-    step by step, with ledger entries on every idea touched and one commit
-    per step.
-  - **The content-trace rule.** A source idea is disposed of only when every
-    piece of its content is traced to the idea, sequence or entry that now
-    holds it. A review step checks that trace before the disposal is written;
-    until then the idea stays open. No intellectual content is lost.
-  - **The session metadata entry, index and fork.** When a session starts,
-    the kit writes one metadata entry into it: target, action, route commit
-    and parent session. The entry is a label, not a binding; the ledgers and
-    route commits stay the source of truth. With the commit trailers, a
-    session can be found from a commit and a commit from a session. A small
-    index lists each idea's sessions and content. One command forks any
-    session into a new or existing idea, through Pi's own fork.
-  - **Automatic route launches.** Each route says whether the next action
-    continues in the same context or starts in a fresh one. Fresh sessions
-    are launched without manual owner steps, with the plan-named model and
-    under `launch-approval`, at least as well as the current kit's handoffs.
-    Every route launches through one launch interface whose backend can
-    change: Pi-native creation where the runtime's B3 shows it works,
-    otherwise today's Paseo launcher.
-  - **The per-message scope check.** A Pi extension hook classifies each
-    owner message against the target and action in the session's metadata
-    entry, using `routing.owner-messages`: an answer, a question, feedback,
-    or a new request or target switch, which goes to routing. It replaces
-    the current per-turn integrity binding, whose authority role the
-    ledgers and admission take over. The design confirms that admission at
-    each action's start gives the protection the binding gave.
+    Governance, adapter work, or after cutover. The `routing.*` rules are
+    made final. The adapter teaches Governance the new target kinds (ideas,
+    sequences) and entry actions, writes owner feedback on drafted work as an
+    open line for `review.dispose`, and takes the "route elsewhere" and
+    "withdraw" escapes.
+  - **Follow-ups.** One preamble topic, like `open-items`, and one
+    `follow-up` entry in each ledger. Any action may write a follow-up line
+    to its own target's ledger: what was noticed, where the evidence is, and
+    the suggested destination. It needs no approval and is committed by the
+    action's ordinary route. The agent raises follow-ups itself, from its own
+    findings, from review findings that belong to another target, and from
+    the owner's feedback, and asks "later or now?". Later leaves the line for
+    completion. Now starts a fresh planner session for the destination
+    (A6b), and the line is marked taken. Workers put follow-ups in their
+    returns. Work outside GOVERNED, which has no target ledger, records an
+    item through `idea.intent`'s "approve and leave for now" or offers it at
+    the end of the session.
+  - **"Approve and leave for now"** at `idea.intent`'s approval stop: a
+    route that ends after the commit and writes no parked state.
+  - **Next steps at completion.** `change.complete`'s `record-completion`
+    lists every open follow-up with a recommended destination; after the
+    archive, the closing message offers them, numbered. The owner's reply is
+    an ordinary owner message, and each item taken enters its ordinary
+    action. Anything not taken now is recommended as an idea left at its
+    intent, so that it is read with the other ideas' summaries.
+  - **Operations across related ideas.** One small planner action, entered
+    from routing. It reads the ideas' summaries and sequence status, opens
+    in full only the ideas that look related, and recommends a list of
+    operations built from three writes: add to an idea, remove from an idea,
+    and close an idea with a disposition that names where its content went.
+    Redirecting, merging, splitting, reducing overlap, folding into a
+    sequence and coordinated actions are combinations of these. The owner
+    approves the list once. Each line is carried out by the affected idea's
+    own action as an open item, which asks again only when the result
+    differs from what the list showed. No planning lead, no stored
+    relationships and no index.
+  - **The content-trace rule.** Before an idea is closed, a review step
+    fills one table: every part of the idea, taken from its template's
+    headings, against where it now lives or "dropped, owner approved". An
+    empty cell leaves the idea open.
+  - **Focus without a hook.** The rules are static in the instruction file.
+    One session label, written by an `osgk` command, records the working
+    mode and, by mode, the target and action (GOVERNED), the owner's approved
+    scope (DIRECT) or the named operation (OPERATE). A session with no label
+    is READ-ONLY. Admission is checked when each action starts, and the
+    action command shows the always-on rules again. Only route commands make
+    governed commits. A mode switch needs the owner's yes and rewrites the
+    label. There is no per-message injection, no context binding and no tool
+    guard. A one-line reminder from the label is held in reserve.
 - **Inputs:**
   - the held routing rows;
-  - `docs/planning-lead.md`, extended rather than replaced;
+  - `openspec-kit2/docs/roadmap-as-idea.md`, with
+    `workspace/docs/planning-lead.md` for its reasoning only (it is
+    superseded);
   - `docs/infrastructure-requirements.md` §1, §2 and §4;
-  - the escalation rules of the owner-configured models roadmap;
-  - the current kit's `session-handoff` helper, model roles and Pi
-    extension, as the baseline the launches must match;
-  - from the runtime's B1 run, a related-targets view that shows ideas and
-    changes together.
+  - the [2026-11-15 design review](evidence/2026-11-15-simplest-design-review.md),
+    including its list of conflicts and gaps in the adopted design and
+    drafts;
+  - today's `AGENTS.md` block and Pi extension, as the baseline the focus
+    design replaces;
+  - the improvement packets
+    [`add-bounded-cheap-classifier`](../../improvements/features/add-bounded-cheap-classifier/)
+    (a possible engine for the reserve reminder) and
+    [`guard-bulk-rewrite-commands`](../../improvements/features/guard-bulk-rewrite-commands/)
+    (a v1 guard, consistent with "no tool guard" in v2), read as inputs and
+    left in place.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
-  needs A3's answers to the infrastructure questions.
-- **Dependencies:** A3. It can run alongside A1. Routing rows that the A1
-  sittings produce after A6 is accepted are placed by those sittings against
-  A6's design, or held for A4b.
+  needs A3's answers to the infrastructure questions. It is text only, so it
+  comes before the session mechanics that depend on it.
+- **Dependencies:** A3. It can run alongside A1. Routing rows that later
+  sittings produce are placed against A6a's design, or held for A4b.
 - **Boundaries:**
+  - Its first sitting applies the drift rule to the sources it reads, from
+    `64424a6f` to its base, with a sampled audit.
   - The full session graph, control panel, inbox and escalation ladder are
     not designed here. Today's model tiers and the round limit stay.
   - No new engine, store or state machine.
-  - Today's working modes, frame confirmation and footer stay until cutover.
-  - If Change Initiate finds the six parts too large for one change, A6
-    splits through a roadmap update into routing and idea relationships,
-    then route launches and the scope check.
-- **Primary real-use proof:** Replayed on two real overlapping ideas, the
-  drafted workflow:
-  - recommends a merge and a redirect;
-  - after one approval, carries them out step by step;
-  - leaves a trace that accounts for every piece of the source ideas'
-    content.
-  Replayed on a real change, a route to a fresh-context review launches
-  without manual steps, and an owner message that switches target is caught
-  and sent to routing.
-  The audit confirms that every `routing-layer:<topic>` row held when A6 runs has a
-  destination.
+  - Today's working modes, frame confirmation and footer stay in v1 until
+    cutover.
+- **Primary real-use proof:**
+  - In a replayed real change, an insight for another idea is written as a
+    follow-up without leaving the action, is raised by the agent with
+    "later or now?", and reaches that idea's destination at completion.
+  - On two real overlapping ideas, one approved list merges them, and the
+    trace table accounts for every part of the closed idea.
+  - Late in a long session, with no hook, an owner message that switches
+    target is routed; a DIRECT request is confirmed and labelled; a session
+    with no label writes nothing. If the switch is missed, the reserve
+    reminder is adopted and the proof rerun.
+  - The audit confirms that every `routing-layer:<topic>` row held when A6a
+    runs has a destination.
+
+### A6b. Design the planner session, route launches and new sessions
+
+- **Status:** Proposed.
+- **Outcome:** One agreed design, drafted as actions and rules in the
+  schema's shape, for working through one session:
+  - **One owner-facing session per target**, the target's planner session.
+    Every action with Profile `planner` and Context `same` runs in it, and
+    the schema's `same` is reworded to mean "the session of this action's
+    profile for this target", not "the invoking session".
+  - **Every route says one of three things:** continue here; start a fresh
+    session, which returns to its caller; or return to the target's planner
+    session.
+  - **Questions come through the planner.** A worker or executor that needs
+    the owner returns blocked, with its exact question. It does not wait.
+    The planner quotes the question at a stop, naming the session that
+    asked, and the owner's answer reaches the next worker in the owner's
+    words, from the records.
+  - **Route launches without manual owner steps**, with the plan-named
+    model and under `launch-approval`, at least as well as the current
+    kit's handoffs, through today's session helper as the one launch
+    interface. An idea's planner session gets a label, as a change's does.
+  - **A new session from a follow-up.** One step turns a follow-up taken
+    "now" into a fresh planner session for its destination, found later
+    from the idea's commits and their trailers. Pi's own context-carrying
+    fork is added only if a real case shows that the conversation itself was
+    the needed input.
+  - **One small harness adapter.** What depends on the harness (starting a
+    session, sending a return, reading or writing the session label) sits
+    behind one small adapter in the session helper, with Pi as the only
+    implementation. The design names nothing only Pi has, so a Claude Code
+    adapter can be added later beside it.
+- **Inputs:**
+  - A6a's design;
+  - the current kit's `session-handoff` helper, planner and executor labels,
+    work sessions and work returns, as the baseline the launches must match;
+  - the improvement packets
+    [`title-close-and-resume-job-workers`](../../improvements/features/title-close-and-resume-job-workers/),
+    [`kit-work-return-across-worktrees`](../../improvements/bugs/kit-work-return-across-worktrees/)
+    and
+    [`optimize-harness-context-compaction`](../../improvements/features/optimize-harness-context-compaction/)
+    (the planner session is long-lived), read as inputs and left in place;
+  - the escalation rules of the owner-configured models roadmap;
+  - the runtime's B3 spike on commit trailers and sessions.
+- **Why here:** It depends on A6a's routes and follow-ups, and on the helper
+  as it is now.
+- **Dependencies:** A6a.
+- **Boundaries:**
+  - Its first sitting applies the drift rule to the launch and session
+    sources it reads, from the frame ledger's recorded base to its own.
+  - No inbox, no two-way messaging and no session graph; the owner can
+    watch any session in Paseo. Delivering the owner's reply live to the
+    session that asked waits for the inbox, after cutover.
+  - No second launch backend in the design, and no Claude Code adapter
+    built.
+  - No new engine, store or state machine.
+- **Primary real-use proof:**
+  - On a real change, the owner speaks only to the planner session; an
+    executor's question reaches the owner there, quoted, and the answer
+    reaches the next worker in the owner's words.
+  - A route to a fresh-context review launches without manual steps and
+    returns to the planner session.
+  - A follow-up taken "now" opens a new planner session for a new idea in
+    one step, and that session is found from the idea's commits.
+  - The adapter boundary is listed, and each item on it has a one-line
+    Claude Code equivalent or a stated gap.
 
 ### A1d. Account for every mechanical step and code-held behaviour
 
 - **Status:** Proposed.
 - **Outcome:** One inventory, kept in the roadmap workspace, that works in
   three directions:
-  - **Steps to helpers.** Every step in the thirteen actions and the A6
-    design that reads or writes by fixed procedure is named to an existing
+  - **Steps to helpers.** Every step in the thirteen actions and the A6a
+    and A6b designs that reads or writes by fixed procedure is named to an existing
     kit command, a fact and the helper that reads it, an existing H item in
     `openspec-kit2/docs/rule-mechanics.md`, or a new H item.
   - **Code to design.** Every guard, hook, failure code with its recovery
     class, and rule held only in code, in the kit's Pi extension and
     `.openspec-kit/lib/`, gets a home in the design: a rule, a helper, a
-    runtime guard, or a drop the owner approves. Examples are the Governance
+    runtime guard, or a drop the owner approves. Each part of the Pi
+    extension is classed as dropped, moved into an `osgk` command, or kept in
+    the Pi adapter; each Pi adapter part gets one line naming what a Claude
+    Code adapter would need. The failure codes of the context binding take
+    one disposition, retired with the binding, when A6a retires it.
+    Examples are the Governance
     reminder on each owner message, the recovery classes (`retry-safe`,
     `re-establish`, `new-session`, `owner-action`, `stop`), the refusal of
     overlapping Bash calls and the "do not rerun" rule after a timeout.
   - **Tests to drafts.** Each test file in the kit's suite is matched to
     the draft rule or helper that covers its behaviour, or recorded as a
-    gap.
+    gap. Tests of code that v2 retires, such as the context binding, are
+    recorded as retired with it.
 
   Steps that now spell out the mechanics in prose, and any gap found, get
   drafted rewrites held for A4b.
@@ -499,7 +653,7 @@ where the two meet.
   nowhere in the design. Accounting for them before adoption keeps the
   cutover from dropping them silently, and is cheaper than revising adopted
   text later.
-- **Dependencies:** A1c, A6.
+- **Dependencies:** A1c, A6a, A6b.
 - **Boundaries:**
   - Names and drafts; builds no helper or guard. The runtime roadmap builds
     them.
@@ -517,17 +671,21 @@ where the two meet.
 ### A4b. Adopt the remaining drafts
 
 - **Status:** Proposed.
-- **Outcome:** `framework.md` holds all thirteen actions and the A6 design.
+- **Outcome:** `framework.md` holds all thirteen actions and the A6a and A6b
+  designs.
   All drafts are retired to history. `framework.md` is the one design text.
   It also takes item 43 (d): schema §5's list of conditional records, and
-  the schema's opening paragraph that still calls it a draft. It updates
+  the schema's opening paragraph that still calls it a draft. It carries the
+  owner's 2026-11-15 execution decisions into the adopted `change.execute`:
+  Context `fresh`, the executor's level from the plan's marks, and the
+  `do-here` and `delegate-tasks` pair. It updates
   the helper list in `rule-mechanics.md` from A1d's inventory.
 - **Why last:** It closes the design that the cutover makes normative.
-- **Dependencies:** A1c, A6, A1d.
+- **Dependencies:** A1c, A6a, A6b, A1d.
 - **Boundaries:**
   - Adoption only, with no new design.
-  - A final drift sweep runs from the last checkpoint to A4b's base, so the
-    adopted text matches the kit at cutover.
+  - A final drift sweep runs for every ledger from its own recorded base to
+    A4b's base, so the adopted text matches the kit at cutover.
   - The front end shows every view, and `/drafts` is either reworked or
     deliberately retired, never left broken.
 - **Primary real-use proof:** Every `routing-layer:<topic>` row in every

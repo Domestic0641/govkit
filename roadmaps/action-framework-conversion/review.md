@@ -5,6 +5,79 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Simplest design: A6 split into A6a and A6b (2026-11-15)
+
+- **Source:** the owner asked which item comes next, how kit updates since
+  the last review reach the conversion, and how routing, capture of ideas
+  and evidence during work, working through one session, focus without the
+  per-message hook, the other working modes and execution delegation can be
+  made as simple as possible. The owner delegated the questions to Fable 5.2
+  at medium ("now I'd like to delegate this to Fable 5.2 Medium"). After the
+  report, the owner said "I approve everything" to its ten recommendations,
+  to the follow-up timing (later by default, or now in a fresh planner
+  session) and to Opus writing with a Fable review; added that the agent
+  should raise follow-ups itself, from findings and feedback; and asked that
+  OSGK be easy to port to Claude Code by keeping the Pi extension minimal,
+  then narrowed that to "not a requirement" now. The owner approved the
+  explained update with "Okay, I approve that", and asked for the review by
+  Fable 5.2 at medium.
+- **Base:** `main` at `86ac66b7`. Step 0's cleanup inventory listed no
+  candidates.
+- **Evidence:** [`evidence/2026-11-15-simplest-design-review.md`](evidence/2026-11-15-simplest-design-review.md),
+  the design review copied unedited.
+- **Changes in `roadmap.md`:**
+  - Source direction: a 2026-11-15 entry records the decisions and names
+    the earlier directions they change (the 2026-10-28 per-message scope
+    check, now a static rule; 2026-10-28 fork, narrowed; session
+    management in Pi, now Pi as the first adapter; Q7 points 1 and 2 of the
+    execute owner answers; the 2026-10-18 control interface and the
+    proposed "no relay agent" line, set aside until the inbox exists).
+  - Principles: "Move things upstream" names the harness, not Pi; a new
+    principle, "Simplest design first; no governance in harness
+    extensions".
+  - The cutover line lists follow-ups, focus without a hook, the session
+    label, a fresh planner session from a follow-up and the one
+    owner-facing planner session, in place of the session index, fork and
+    per-message scope check.
+  - A6 is replaced by A6a (routing, follow-ups, "approve and leave for
+    now", next steps at completion, related-idea operations, the
+    content-trace table, focus without a hook) and A6b (the planner
+    session, route statements, questions through the planner, launches
+    through today's helper, a new session from a follow-up, one small
+    harness adapter). A6b depends on A6a. The per-message hook, the stored
+    session index, a second launch backend and the planning lead as an input
+    are dropped.
+  - Drift: no separate checkpoint item. A6a and A6b each apply the standing
+    drift rule to the sources they read; A4b's sweep runs for every ledger
+    from its own recorded base.
+  - A1d depends on A6a and A6b, classes each part of the Pi extension as
+    dropped, moved into an `osgk` command or kept in the Pi adapter (with a
+    one-line Claude Code equivalent), and records the binding's failure
+    codes and tests as retired with it.
+  - A4b depends on A6a, A6b and A1d and carries the 2026-11-15 execution
+    decisions into the adopted `change.execute`.
+  - The concurrency table and the sequence heading are updated.
+- **Alternatives considered:** a separate checkpoint item A0b before A6
+  (rejected: nothing is adopted before A6, and A6 would repeat the move at
+  its own base); a new `idea.capture` action (rejected: `idea.intent`
+  already takes in findings with evidence); a `tool_call` guard on writes
+  (rejected: it cannot see Bash and today's kit has none); the planner
+  delegating directly to workers (rejected: it fills the owner-facing
+  session with verification output). Each with its reasons in the evidence.
+- **Runtime roadmap:** unchanged here. Its item R mirrors A6 and needs the
+  same edit through its own Roadmap Develop run; this is recorded as a
+  follow-up. No runtime item already built or in progress is affected.
+- **Improvement scan:** none of the ten active packets is used, moved or
+  archived. `title-close-and-resume-job-workers`,
+  `kit-work-return-across-worktrees` and
+  `optimize-harness-context-compaction` are cited as A6b inputs;
+  `add-bounded-cheap-classifier` and `guard-bulk-rewrite-commands` as A6a
+  inputs. The other five (`persist-isolated-review-results`,
+  `area-based-test-selection`, `cross-platform-line-endings`,
+  `domain-packs`, `live-check-design-lessons`) are unrelated to these
+  items.
+- **Review:** pending.
+
 ## A1d widened to code and tests (2026-11-10)
 
 - **Source:** after A1d was published, the owner asked whether anything
