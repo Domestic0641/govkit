@@ -17,3 +17,13 @@
 | RF7 lane runs 2–3 at load 1.59/1.73 without D5's rule | Accepted, no effect on limits (no `fileSeconds` set; slowest 5.3 s) | Implementation correction: record it in `evidence.md` as a disclosed departure with no effect |
 
 All corrections are implementation-only and within the confirmed plan; none changes protected meaning. Route: Change Execute under the plan's confirmed execution authority, then back to this planner for a bounded round 2. The correcting executor reruns `node scripts/test-rules.mjs --check`, `./osgk-test`, and the pre-integration check, and records a fresh pass for the corrected tree.
+
+## Round 2
+
+- **Entry:** automatic, from Change Execute (round 1 corrections). Baseline `0c29805b6`, delivery `cd132e83f`, clean.
+- **Coverage / rigor:** `bounded` / Focused; context-integrated Stage 1 in the planner, scoped to the changed surfaces (`docs/testing.md`, `scripts/test-rules.mjs`, `tests/test-rules.test.mjs`, `evidence.md`).
+- **Checks run here:** `node --test tests/test-rules.test.mjs` 23 pass; `node scripts/test-rules.mjs --check` passes; `openspec validate test-rules --strict` valid; stray line gone; title updated; `ratchet` next step and `stale-limit` documented; `.osgk/integration-check.yaml` unchanged.
+- **Pre-integration record:** `pass` for tree `2199c4c73ccc…`; `matchesCheckpoint(…, cd132e83f, {change: 'test-rules'})` returns true.
+- **RF1–RF7:** each resolved as dispositioned in round 1. No new findings.
+- **Result:** stable. Automated Evidence labels verified against `evidence.md`. Known limitation kept: the ratchet's failure paths are proved by unit tests only, because the real merge base has no prior `TEST_LIMITS`.
+- **Human Acceptance:** the owner's review of the delivered rules; pending the owner's answer.
