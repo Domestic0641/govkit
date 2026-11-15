@@ -285,3 +285,66 @@ Plan Review Preflight (bounded, context-integrated).
   base; `skip_specs` reassessed.
 - **Return:** Plan Review round 2, `bounded`, context-integrated in this
   session.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** Change Update return in this session (`e65ba326`, `update:
+  … round 1 corrections (RF1-RF10; RF5 owner-confirmed)`). Predecessor
+  `aeb20b64`.
+- **Placement:** branch `change/design-routing-follow-ups-and-focus`, base
+  `2a15af7a`, tip `e65ba326`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; `openspec validate --strict`
+  passes; the CLI tracks 15 tasks (5.2 added). `skip_specs: true` holds:
+  still workspace draft text only, with no delta files.
+- **Practice archive:** `passed`; no paths; no whitespace findings.
+- **Model profiles:** `session-handoff.mjs profile` resolves `--kind plan`
+  to `plan-reviewer` (`claude-bridge/claude-fable-5-2`), `--kind change`
+  and `--entry osgk-change-review` to `planner` (Opus 5.5),
+  `osgk-change-execute` to `worker` (Opus 5.5) and `osgk-change-complete`
+  to `completer` (Opus 5.5). All come from the change layer. No
+  `anthropic/` slug appears in the change.
+- **Count:** round 2 of the current count. **Coverage:** `bounded` (the
+  corrections keep the result and its framing). **Rigor:** Focused.
+  **Stage 1:** context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Each of RF1 to RF10 was checked against the corrected files:
+- RF1: D7 and S3 Setup (bridge-only `-e`, v1 block removed in the scratch
+  clone, 3 runs per probe, D2 wait rule).
+- RF2: D8, tasks 5.1 and 5.2, S3 clones `HEAD`, R1 adopts the reminder.
+- RF3: envelope, D5.1, S1–S3 and R1 limits, and the Evidence row "Ledgers
+  untouched".
+- RF4: D5.1 A6b rows, and the D5.4 held list.
+- RF5: D4, proposal correction note, S1 step 1, S2 part 3.
+- RF6: D6 and S2 part 4 on real subjects, and the proposal's departures.
+- RF7: D5.3 `H-R<n>` items, and S1 step 3.
+- RF8: D3 Kind and counts, D6 seven parts, `progress.md`, script base.
+- RF9: D2 time rules, Risks, and S1 resume.
+- RF10: `model-roles.yaml` and the D1 lifecycle table.
+
+All are realized at execution fidelity. One newly exposed defect:
+
+**RF11 — remediation trigger narrower than the confirmed meaning (minor;
+accepted; restores confirmed meaning).** Confirmed Sitting 4 says
+"Remediation by the drafting session if the audit finds anything". D8,
+task 5.1 and the R1 task file run R1 only on a *material* audit item, and
+R1 fixes only material items and minors in the same text. Correction:
+- R1 runs when S2's remediation list has any item, or on D8's probe
+  trigger.
+- R1 fixes every listed item within S1's paths, or writes it to
+  `for-owner.md` with the reason.
+- "By the drafting session" is realized as the drafting role on the same
+  pair (Fable 5.2, high) in a fresh session. S1 is archived after its
+  check (D2), and work sessions cannot be messaged (no `paseo send`). D1
+  says so.
+- Affected: `C/design.md` D1 and D8, `C/tasks.md` 5.1,
+  `C/sittings/r1-remediation.md`.
+- Coverage of the correction: `bounded`; it stays in this session.
+
+### Stage 2
+
+RF11 routes to Change Update in this session. It restores the confirmed
+meaning, so no owner question is needed. Round 3 then reviews the result.
