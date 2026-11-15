@@ -32,7 +32,7 @@
 
 ## Task 3.1 audit (design D1; Automated Evidence 4)
 
-Checked at the working tree for this change, before the `execute:` commit. Times are from `evidence/runs/audit-lane*.txt` (this VPS), each far under its 60 s budget; no test is near its timeout. "PI" = the pre-integration full run (`scripts/pre-integration-check.mjs` runs every unpaused file; skip-mode runs only the two named). Every file passes the static check; only `integration-check` relies on an exemption.
+Checked at commit `bd0303c5c` (the audited test files are unchanged since; RF5), at the working tree before that `execute:` commit. Times are from `evidence/runs/audit-lane*.txt` (this VPS), each far under its 60 s budget; no test is near its timeout. "PI" = the pre-integration full run (`scripts/pre-integration-check.mjs` runs every unpaused file; skip-mode runs only the two named). Every file passes the static check; only `integration-check` relies on an exemption.
 
 | File | Size | Entry points | Time (s) | Result | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -41,16 +41,16 @@ Checked at the working tree for this change, before the `execute:` commit. Times
 | `tests/distribution-boundary.test.mjs` | small | fast; PI | 0.0 | compliant | Reads manifests and repository files only; no process. |
 | `tests/documentation-target-review.test.mjs` | small | fast; PI | 0.1 | compliant | Link, anchor and JSON parsing of repository files; no process. |
 | `tests/external-advisory-publication.test.mjs` | medium | fast; PI | 0.9 | fixed | Peer `git clone` replaced by `git init` + `fetch` (task 1.1); exemption removed. |
-| `tests/frame-cli-mode.test.mjs` | small | fast; PI | 0.0 | compliant | Pure frame parsing; no temp folder or process. No docs group row (not added: outside the Documentation Plan). |
+| `tests/frame-cli-mode.test.mjs` | small | fast; PI | 0.0 | fixed | Pure frame parsing on inline inputs; no temp folder or process. Had no docs group row; row added (RF2). |
 | `tests/git-isolation.test.mjs` | medium | fast; PI | 0.1 | compliant | Spawns Git in temp folders to check the isolation helper; medium fits. Covered by docs "Git fixtures". |
-| `tests/governance-fact-catalog.test.mjs` | medium | integration; PI | 1.1 | compliant | Spawns processes in temp folders; medium fits. No docs group row (not added: outside the plan). |
+| `tests/governance-fact-catalog.test.mjs` | medium | integration; PI | 1.1 | fixed | Reads the catalog, spawns the generator check and builds one temp folder; medium fits. Had no docs group row; row added (RF2). |
 | `tests/governed-publication-policy.test.mjs` | small | fast; PI | 0.0 | compliant | Pure policy functions; "git" appears only as policy text. No process. |
 | `tests/governed-workspace.test.mjs` | medium | integration; PI | 4.2 | fixed | Receiver `git clone` replaced by `git init` + `remote add` (task 1.2); exemption removed. |
 | `tests/guidance-evaluation-harness.test.mjs` | medium | integration; PI | 0.2 | compliant | Temp projections and subprocess adapters; medium fits. |
 | `tests/improvement-organization.test.mjs` | small | fast; PI; skip-mode | 0.1 | compliant | Filesystem and link inspection of repository files; no process. |
 | `tests/integration-check.test.mjs` | medium | integration (added); PI | 4.0 | fixed | Was in neither `./osgk-test` tier; added to the integration tier (D1). Keeps its `clone` exemption: AE-3 clones the checked tree, which is the behaviour under test; reason now recorded. |
-| `tests/line-endings.test.mjs` | small | fast; PI | 0.0 | compliant | Reads repository files; no process. No docs group row (not added: outside the plan). |
-| `tests/local-residue.test.mjs` | small | fast; PI | 0.0 | compliant | Reads repository files; no process. No docs group row (not added: outside the plan). |
+| `tests/line-endings.test.mjs` | small | fast; PI | 0.0 | fixed | Pure functions on inline strings; no file or process. Had no docs group row; row added (RF2). |
+| `tests/local-residue.test.mjs` | small | fast; PI | 0.0 | fixed | Pure functions on inline records; no file or process. Had no docs group row; row added (RF2). |
 | `tests/openspec-feature-policy.test.mjs` | medium | integration; PI | 4.9 | compliant | Isolated OpenSpec repositories via the real runtime; medium fits. |
 | `tests/openspec-runtime.test.mjs` | medium | integration; PI | 0.3 | compliant | Temp metadata fixtures and process runner checks; medium fits. |
 | `tests/osgk-release-bundle.test.mjs` | medium | integration; PI | 5.4 | fixed | Candidate `git clone` replaced by init + alternates + fetch, bare-remote `clone --bare` by `init --bare` + push (task 1.3); exemption removed. |
@@ -60,13 +60,13 @@ Checked at the working tree for this change, before the `execute:` commit. Times
 | `tests/target-creation-check.test.mjs` | medium | fast; PI | 1.1 | compliant | Temp Git/OpenSpec fixtures; medium fits. |
 | `tests/test-rules.test.mjs` | small | fast; PI | 0.0 | compliant | Pure functions; forbidden patterns assembled so the file does not match them. |
 
-Totals: 23 rows, 18 compliant, 5 fixed. The 9 paused files are Item 3's and have no row.
+Totals: 23 rows, 14 compliant, 9 fixed. The 9 paused files are Item 3's and have no row.
 
-Limitation: five compliant files (`frame-cli-mode`, `governance-fact-catalog`, `line-endings`, `local-residue`, and `git-isolation`, which has its "Git fixtures" section) have no group row in `docs/testing.md`. The plan adds rows only for `pi-trust` and `integration-check`, so these are reported, not added.
+Limitation: `git-isolation` has no group row of its own; it is covered by the docs "Git fixtures" section, so it stays compliant. The other four files without a row were given one after Change Review round 1 (RF2).
 
 ## Task 4.1 documentation
 
-- `docs/testing.md` updated per the Documentation Plan: lane budget and timeout (Sizes, Budget and timeout), reason requirement and the single remaining entry (Entry rule), `exempt-no-reason` (Static check), a `### Audit, 2026-11` summary with counts only, clone wording in the `external-advisory-publication`, `governed-workspace` and `osgk-release-bundle` rows, and new `pi-trust` and `integration-check` group rows.
+- `docs/testing.md` updated per the Documentation Plan: lane budget and timeout (Sizes, Budget and timeout), reason requirement and the single remaining entry (Entry rule), `exempt-no-reason` (Static check), a `### Audit, 2026-11` summary with counts only, clone wording in the `external-advisory-publication`, `governed-workspace` and `osgk-release-bundle` rows, and new `pi-trust` and `integration-check` group rows. Round 1 corrections (below) added four more group rows.
 - Same-context rewrite (execution-owned reconciliation): targets were the lane/timeout paragraphs, the entry-rule paragraph, the audit summary and the two new rows. Each was drafted and compared with its source; the lane/timeout and entry-rule text was shortened and re-wrapped (materially simplified), keeping the figures, the `(over budget)`/`(over timeout)` tokens and rule names exactly (substantially retained, because they are identifiers). The audit summary and new rows were already plain and no clearer faithful form existed. No meaning change; nothing unresolved.
 - `node --test tests/documentation-target-review.test.mjs`: 2 pass, 0 fail.
 
@@ -77,8 +77,8 @@ Outputs are in `evidence/runs/`: `osgk-test.txt`, `osgk-test-integration.txt`, `
 - **AE-1, AE-2:** `node --test tests/test-rules.test.mjs`: 24 pass; they also ran inside `./osgk-test` and the pre-integration run below.
 - **AE-3:** `node scripts/test-rules.mjs --check` passes with only the `integration-check` entry; counts and times per file are in tasks 1.1-1.3 above (same test counts before and after; source worktrees and refs unchanged).
 - **AE-4:** the 23-row audit table above; `pi-trust` runs in the `./osgk-test` fast tier and `integration-check` in the integration tier (both appear in the saved lane output).
-- **AE-5:** `./osgk-test` (exit 0, lane 11.7 s), `./osgk-test --integration` (exit 0, lane 12.7 s) and `node scripts/pre-integration-check.mjs` (exit 0, mode=full, lane 12.5 s) each print `lane: N s of 300 s budget, 600 s timeout`. Paused files did not run (8 skipped by the fast tier output, 1 by the integration tier, 9 by the pre-integration run).
-- `openspec validate audit-tests --strict`: "Change 'audit-tests' is valid".
+- **AE-5:** `./osgk-test` (exit 0, lane 2.2 s), `./osgk-test --integration` (exit 0, lane 10.7 s) and `node scripts/pre-integration-check.mjs` (exit 0, mode=full, lane 13.3 s) each print `lane: N s of 300 s budget, 600 s timeout`. Paused files did not run: 1 skipped by the fast tier, 8 by the integration tier, 9 by the pre-integration run. Each output file in `evidence/runs/` ends with its `exit=` status. Rerun after Change Review round 1 (RF1); the first record's fast-tier figure (11.7 s) and skip counts (8 and 1, swapped) were wrong.
+- `openspec validate audit-tests --strict`: "Change 'audit-tests' is valid" (exit 0, `validate.txt`).
 - Limitation: the run proves the lane timeout only through unit cases (601 s); no real run came near 600 s.
 
 ## Pre-integration check (step 11)
@@ -133,4 +133,31 @@ test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
 test-rules: lane: 14.0 s of 300 s budget, 600 s timeout
 pre-integration check: mode=full base=8cca3da007d32c5688bbe3d33152e2d2ad035562 (docs/testing.md is outside the untested paths)
 
+```
+
+## Change Review round 1 corrections (execute round 2)
+
+Source: `findings.md` Stage 2 dispositions. All are implementation or evidence corrections inside the confirmed plan.
+
+- **RF1:** AE-5 text corrected and the three entry points rerun with exit status saved (see Task 4.2 above). Both `osgk-test` outputs and `pre-integration.txt` end with `exit=0`.
+- **RF2:** `docs/testing.md` gained group rows for `frame-cli-mode`, `governance-fact-catalog`, `line-endings` and `local-residue`; the audit table marks them `fixed` (totals now 14 compliant, 9 fixed); `git-isolation` stays compliant, covered by "Git fixtures". The earlier table text said `line-endings` and `local-residue` read repository files; they are pure functions on inline input, and the rows now say so.
+- **RF3:** the `osgk-release-bundle` row now describes the candidate snapshot and the separate bare-remote fixture in separate clauses.
+- **RF4:** the `integration-check` row has no size label and "clone exemption" no longer says "one"; the Entry rule paragraph points to `TEST_LIMITS` instead of naming today's entry.
+- **RF5:** the audit is tied to commit `bd0303c5c` in `docs/testing.md` and in the audit section here; the audited test files are unchanged since.
+- Checks after the corrections: `node --test tests/documentation-target-review.test.mjs` passes; `node scripts/test-rules.mjs --check` passes; `openspec validate audit-tests --strict` valid.
+- Same-context rewrite: targets were the four new rows, the revised `osgk-release-bundle` and `integration-check` text, the Entry rule sentence and the audit summary. Each was compared with its source facts; no meaning change; nothing unresolved.
+
+### Pre-integration check, execute round 2 (step 11)
+
+Run on the staged round 2 correction before this record was added (`./osgk integration-check run`).
+
+```text
+pre-integration check: pass
+tree: 4d094a4a18612b0a7e1619b013ac514b22421632
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 13074ms
+output tail:
+pre-integration check: mode=full base=8cca3da007d32c5688bbe3d33152e2d2ad035562 (docs/testing.md is outside the untested paths)
 ```
