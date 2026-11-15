@@ -29,11 +29,11 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 5. Remediation (conditional)
 
-- [ ] 5.1 If 3.2's remediation list has any item (material or minor) or 4.2 has a probe that fails without the reminder (design D8), launch R1 per D2 (`C/sittings/r1-remediation.md`, `claude-bridge/claude-fable-5-2`, high); wait, check (commit `R1 remediation`; every listed item fixed or sent to `for-owner.md` with the reason; the reminder marked adopted in `W/drafts/routing.md` if a probe passed only with it; a probe failing with the reminder too is in `for-owner.md`; paths inside S1's), archive and record. Otherwise record "R1 not needed" with the reason. A probe failing with the reminder too, or a second material failure, returns to the planner (design D8).
-- [ ] 5.2 If R1 changed focus-rule text other than the reminder's status (`git diff` of `W/drafts/routing.md`'s focus section across R1), launch the S3 rerun per D2 with the unchanged `C/sittings/s3-live-check.md` (`claude-bridge/claude-opus-5-5`, high), wait, check as in 4.2 on R1's commit, archive and record. A failure returns to the planner. Otherwise record "S3 rerun not needed" with the reason.
+- [x] 5.1 If 3.2's remediation list has any item (material or minor) or 4.2 has a probe that fails without the reminder (design D8), launch R1 per D2 (`C/sittings/r1-remediation.md`, `claude-bridge/claude-fable-5-2`, high); wait, check (commit `R1 remediation`; every listed item fixed or sent to `for-owner.md` with the reason; the reminder marked adopted in `W/drafts/routing.md` if a probe passed only with it; a probe failing with the reminder too is in `for-owner.md`; paths inside S1's), archive and record. Otherwise record "R1 not needed" with the reason. A probe failing with the reminder too, or a second material failure, returns to the planner (design D8).
+- [x] 5.2 If R1 changed focus-rule text other than the reminder's status (`git diff` of `W/drafts/routing.md`'s focus section across R1), launch the S3 rerun per D2 with the unchanged `C/sittings/s3-live-check.md` (`claude-bridge/claude-opus-5-5`, high), wait, check as in 4.2 on R1's commit, archive and record. A failure returns to the planner. Otherwise record "S3 rerun not needed" with the reason.
 
 ## 6. Delivery checks and handoff
 
-- [ ] 6.1 Check the Evidence and Acceptance Plan rows in design, one by one, and record each result in `C/evidence.md`.
+- [x] 6.1 Check the Evidence and Acceptance Plan rows in design, one by one, and record each result in `C/evidence.md`.
 - [ ] 6.2 Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`; record.
 - [ ] 6.3 Checkpoint delivery and hand off to Change Review through `session-handoff.mjs start --entry osgk-change-review`, presenting `for-owner.md` for the owner.

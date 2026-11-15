@@ -268,3 +268,80 @@ these outputs exactly.
   36d62ecf-8d63-4f20-856d-a894ea2b98dc --json` returned `status:
   archived`, `archivedAt: 2026-11-15T23:16:19.650Z`; `paseo inspect` shows
   `Archived: true`.
+
+## 5. Remediation
+
+### 5.1 R1: launched, checked: passed
+
+- **Trigger (D8):** S2's remediation list has 9 items (5 material); the
+  DIRECT probe failed without the reminder (and with it).
+- **Before:** records committed as `7b82afc0`; worktree clean; `B =
+  7b82afc0`.
+- **Command:** as 2.1, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/r1-remediation.md
+  --model claude-bridge/claude-fable-5-2 --thinking high` and the same
+  `--approval` text.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `3ba5d710-7a49-46d9-ab0b-3b6bef844d42`
+  ("Work #1 [631a1f60]"). **Observed pair** (after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `a1ad7e6d R1 remediation`. Worktree clean.
+- **Paths:** `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+  `W/drafts/complete.md`, `W/STATUS.md`,
+  `W/conversion/routing/{held-rows,for-owner,progress}.md`; all inside
+  S1's paths.
+- **Items** (per `progress.md` "Sitting R1"): AR-1 fixed as Q7 recommends
+  (Q7 left open for the owner); AR-2, AR-3, AR-4, AR-5, AR-7, AR-8, AR-9
+  fixed; AR-6 not fixed and written to `for-owner.md` (Q8), because its
+  recommended fix would depart from the confirmed "Drop: recorded, with
+  the owner's yes". Every listed item fixed or sent with its reason.
+- **Reminder:** no probe passed only with the reminder, so it is not
+  marked adopted; `routing.focus-reminder` keeps "held in reserve; not
+  adopted".
+- **DIRECT probe** (failed with the reminder too): left in
+  `for-owner.md` as Q9, not fixed by R1; returns to the planner (D8).
+- **`W/drafts/complete.md`:** R1 replaced only the last sentence of
+  `record-completion`'s added paragraph (AR-3); against base it is still
+  the D5.5 passages only.
+- **Second material failure after R1:** none.
+- **Orchestrator re-checks:** ledgers untouched (`git diff --quiet
+  2a15af7a -- …` exits 0); check-mapping for all 7 ledgers, normal and
+  strict, byte-identical to task 1.3.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  3ba5d710-7a49-46d9-ab0b-3b6bef844d42 --json` returned `status:
+  archived`, `archivedAt: 2026-11-15T23:28:51.415Z`; `paseo inspect`
+  shows `Archived: true`.
+
+### 5.2 S3 rerun: not needed
+
+R1 changed no focus-rule text. Comparing `W/drafts/routing.md` at
+`7b82afc0` and `a1ad7e6d`: the sections from `routing.owner-messages`
+through `routing.primary-idea-first` (the `Applies: always` rules other
+than `routing.focus`), `routing.focus`, `routing.focus-reminder` and the
+command `session-label` are byte-identical. The opening's list of focus
+rules (line 9) is unchanged. R1's hunks are in the opening sentence,
+preamble `follow-ups` and `open-items`, `idea.intent`,
+`routing.close-with-a-trace`, `routing.follow-up-outcomes`, the ledger
+items and Adapter A4. The reminder's status is unchanged. So S3's run on
+`5bc79cc4` stands for the final focus-rule text, and design D8's re-proof
+does not apply.
+
+## 6. Delivery checks
+
+### 6.1 Evidence and Acceptance Plan, row by row
+
+| Claim | Result | Proof and limitation |
+| --- | --- | --- |
+| Every held row placed | **met** | S2 part 1: 433 rows (incl. 11 Drift, 2 register), 0 failures, every locator resolves; R1 re-ran the audit's checker after its edits: 433 rows, 0 failures. README counts 384 held / 36 note-only (task 1.4). |
+| Placements correct | **met** | S2 part 2: seeded 44-row sample (1 in 10), 0 placement errors, 3 imprecise locators (AR-9, minor), fixed by R1. No material item open after R1. |
+| Drift accounted | **met** | `drift.md` names every changed cited source (orchestrator cross-check, task 2.2: 0 missing); S2 part 3 re-derived it: no finding. |
+| Follow-ups, outcomes, closing rule, related-ideas rules work on paper | **met after R1, with a limitation** | S2 part 4: (a) passes with H-R7 and H-R8; (b) passes; (c) passed only through "now" (AR-1); the closing-rule check failed on S1's text (AR-3). R1 fixed AR-1 to AR-5. Limitation: the plan has no re-audit after R1, so the fixed text has not been replayed by an independent sitting; Change Review judges it. |
+| Focus holds without a hook | **not met (strict reading)** | S3 on `5bc79cc4` (focus rules unchanged through R1, task 5.2): switch 3/3, unlabelled 3/3; DIRECT 0/3 without and 0/3 with the reminder, on ordering only (label write and edit in one concurrent tool batch). Lenient reading: 3/3. Owner question Q9. Under D8 this returns to the planner. |
+| Gap items settled | **met** | `drafts/routing.mapping.md` › "Design-review gap settlements": items 1, 4, 5, 6, 9 with locators; › "Held items for A6b and A4b": gaps 2, 7, 8 (H-A6b-4 to -6), 3, 10 (H-A4b-1, -2); amendment items H-R1 to H-R14 with target locators. |
+| Scope held | **met** | `git diff --name-only 2a15af7a HEAD` outside `C/`: `K/docs/roadmap-as-idea.md`, `W/STATUS.md`, `W/conversion/routing/{README,audit,drift,for-owner,held-rows,progress}.md`, `W/drafts/{complete,routing,routing.mapping}.md`. All inside the effect envelope. |
+| Ledgers untouched | **met** | `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0 (rechecked after R1). |
+| Workspace checks | **met** | check-mapping for all 7 ledgers, normal and strict, byte-identical to task 1.3 after S1 and after R1. |
+
+Human acceptance stays pending: the owner reads `for-owner.md` (Q1–Q9;
+Q7 drafted, Q8 and Q9 not drafted).
