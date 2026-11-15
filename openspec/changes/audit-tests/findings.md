@@ -33,3 +33,7 @@ Observations (no action): lane timeout is judged after the run, matching the spe
 - **RF1-RF5:** each verified fixed as dispositioned; no new finding.
 - **Limitation carried:** the recorded pre-integration tree predates a trailing-whitespace strip of saved logs under `evidence/runs/` only.
 - **Result:** stable; ready for Human Acceptance 1 and owner acceptance.
+
+## Owner acceptance
+
+- **Human Acceptance 1:** passed. The owner accepted the delivery, the audit results and the `integration-check` exemption reason, and approved Change Complete, with "Approve" (2026-11-15), in reply to the round 2 acceptance request.
