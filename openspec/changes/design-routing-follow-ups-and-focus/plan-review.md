@@ -348,3 +348,48 @@ R1 fixes only material items and minors in the same text. Correction:
 
 RF11 routes to Change Update in this session. It restores the confirmed
 meaning, so no owner question is needed. Round 3 then reviews the result.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** Change Update return in this session (`fb8dcf81`, RF11).
+  Predecessor `107428c5`.
+- **Placement:** branch `change/design-routing-follow-ups-and-focus`, base
+  `2a15af7a`, tip `fb8dcf81`, worktree clean.
+- **Readiness:** `isPlanningComplete: true`; `openspec validate --strict`
+  passes; 15 tasks; `skip_specs: true` holds.
+- **Practice archive:** `passed`; no paths; no whitespace findings.
+- **Count:** round 3 of the current count (the limit). **Coverage:**
+  `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated.
+
+### Stage 1 (context-integrated)
+
+RF11 is realized in D1 (drafting role on S1's pair, fresh session), D8 (any
+listed item; fix or `for-owner.md`), task 5.1 and the R1 task file. The
+correction touched nothing else. No new defect.
+
+### Stage 2
+
+No item needs disposition. **The plan is stable** at `fb8dcf81`.
+
+### Acceptance preview
+
+| Evidence (design "Evidence and Acceptance Plan") | Preview |
+|---|---|
+| Every held row placed | S2 part 1, all rows including Drift; README counts |
+| Placements correct | S2 part 2 seeded sample; no material item left open after R1 |
+| Drift accounted | `drift.md` covers every changed cited source; S2 part 3 checks it mechanically |
+| Paper replays | S2 part 4 (a)–(c) on real subjects, with "later or now?" |
+| Focus holds without a hook | S3 probes 3/3 on the final focus-rule commit, or 3/3 with the reminder and the draft marking it adopted |
+| Gap items settled | mapping locators for 1, 4, 5, 6, 9; held 2, 3, 7, 8, 10; `H-R<n>` items |
+| Scope held / ledgers untouched | `git diff --name-only 2a15af7a` inside the envelope; ledger and register diff empty |
+| Workspace checks | check-mapping output unchanged against task 1.3 |
+| Human acceptance | The owner reads `W/conversion/routing/for-owner.md` (questions, the reminder result) at Change Review. Acceptance is not inferred. |
+
+### Execution authority
+
+Not yet given. Design D2: the owner's yes to execute, given after this
+stable return, approves the task files in `C/sittings/` verbatim at
+`fb8dcf81` with D1's pairs, and waives the separate ask before each sitting
+launch.
