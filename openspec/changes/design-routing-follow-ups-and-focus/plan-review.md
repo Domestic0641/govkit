@@ -243,3 +243,45 @@ Plan Review Preflight (bounded, context-integrated).
   sittings, sessions and model selections. Change Update starts after that
   answer, so that any change to a model choice can be included in the same
   correction.
+- **Model table:** the planner set out every sitting, session and model
+  pair after the corrections. The table is reproduced under "Correction
+  packet" below. The owner answered "Approve" (2026-11-15). The planner
+  had also asked whether Change Review Stage 1 should use Fable 5.2 low as
+  well. The owner made no change, so the approved table stands: Change
+  Review Stage 1 runs on the `planner` role, Opus 5.5 high.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- **Target and authority:** change `design-routing-follow-ups-and-focus`.
+  Covered by Stage 2 dispositions RF1 to RF10 above, the owner's "Okay"
+  for RF5 and the RF10 reviewer setting, and the owner's "Approve" for the
+  model table.
+- **Protected-meaning effect:** RF5 corrects the confirmed Sitting 1 drift
+  figure. Every other item keeps or restores the confirmed meaning (RF3
+  restores the confirmed Writes).
+- **Affected paths:** `C/proposal.md`, `C/design.md`, `C/tasks.md`,
+  `C/model-roles.yaml`, `C/sittings/{s1-drafting,s2-audit,s3-live-check,r1-remediation}.md`,
+  `C/bin/collect-routing-rows.mjs`. `C/confirmed-meaning.md` is not edited;
+  it keeps the owner's verbatim confirmation. The RF5 correction is recorded
+  in the proposal and design.
+- **Approved model table:**
+
+  | Session | Model, thinking (all `claude-bridge`) |
+  |---|---|
+  | S0 | script |
+  | S1 drafting | Fable 5.2, high |
+  | S2 audit | Opus 5.5, high (fresh) |
+  | S3 live check | Opus 5.5, high; probes Opus 5.5, low |
+  | R1 remediation (conditional) | Fable 5.2, high |
+  | S3 rerun (conditional, RF2) | Opus 5.5, high; probes low |
+  | Planner, including Change Review Stage 2 | Opus 5.5, high; first-line the same |
+  | Plan Review Stage 1 (`plan-reviewer`) | Fable 5.2, low |
+  | Execute orchestrator (`worker`) | Opus 5.5, medium; first-line the same |
+  | Change Review Stage 1 (`planner` role) | Opus 5.5, high |
+  | Change Complete (`completer`) | Opus 5.5, medium |
+
+- **Validation:** `openspec validate --strict`; the script's `--check`
+  still reports 384 held and 36 note-only rows; whitespace against the merge
+  base; `skip_specs` reassessed.
+- **Return:** Plan Review round 2, `bounded`, context-integrated in this
+  session.
