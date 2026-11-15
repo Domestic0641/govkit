@@ -463,6 +463,17 @@ blocker: no earlier escalation in `evidence.md`).
 
 ### Correction (to Change Update, this session, bounded)
 
+> **Revised in this session (Stage 2, before stability):** the
+> preserved-evidence classification of `rules.md` in the Assessment above is
+> withdrawn. `openspec-archive-rehearsal.mjs` accepts `--preserved-evidence`
+> only under `C/evidence/` ("Invalid preserved evidence source"). Without
+> it, the rehearsal reports `whitespace-failed` for that blank line, with
+> hint `completion-correctable`. The correction is now: task 6.4 extends
+> D2's inherited whitespace normalization to `C/live-check/` (blank lines
+> at end of file and trailing whitespace only), recorded as whitespace-only
+> against the probe input, and the practice archive must pass. Update
+> `bf5d79a9` carried the withdrawn form; its successor carries this one.
+
 - **Draft text (orchestrator, task 5.3).** In `W/drafts/routing.md`,
   `routing.focus` › "Switches", add this line as a new last bullet, after
   "- Leaving GOVERNED and coming back writes a new label; the old one is
