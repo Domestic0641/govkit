@@ -35,5 +35,5 @@ launch record into `C/evidence.md` with that sitting's check.
 ## 6. Delivery checks and handoff
 
 - [x] 6.1 Check the Evidence and Acceptance Plan rows in design, one by one, and record each result in `C/evidence.md`.
-- [ ] 6.2 Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`; record.
+- [x] 6.2 Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`; record.
 - [ ] 6.3 Checkpoint delivery and hand off to Change Review through `session-handoff.mjs start --entry osgk-change-review`, presenting `for-owner.md` for the owner.

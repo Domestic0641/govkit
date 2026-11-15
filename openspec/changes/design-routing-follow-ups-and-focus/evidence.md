@@ -345,3 +345,86 @@ does not apply.
 
 Human acceptance stays pending: the owner reads `for-owner.md` (Q1–Q9;
 Q7 drafted, Q8 and Q9 not drafted).
+
+### 6.2 Validation and whitespace check
+
+- `openspec validate design-routing-follow-ups-and-focus --strict`:
+  "Change 'design-routing-follow-ups-and-focus' is valid" (exit 0;
+  `skip_specs`, zero deltas).
+- `git diff --check $(git merge-base HEAD main) HEAD` (merge base
+  `2a15af7a`) at `9c83d7ec` found three new blank lines at end of file:
+  - `W/conversion/routing/for-owner.md` and `W/drafts/routing.mapping.md`:
+    removed under the whitespace normalization that D2 inherits from A1c
+    D2 (blank lines at EOF in `W/conversion/<this item>/` and `W/drafts/`
+    only). Commit `f117cab8` `design-routing-follow-ups-and-focus:
+    whitespace normalization`; `git diff --ignore-all-space
+    --ignore-blank-lines 9c83d7ec f117cab8` is empty.
+  - `C/live-check/apparatus/rules.md:98`: **left as is.** It is outside
+    the normalization's paths, and it is the copy of the rules the probes
+    received; editing it would change the recorded apparatus. Under the
+    inherited rule a finding in another path stops the run; it goes to
+    the planner with the D8 return (section 7).
+
+## 7. Escalation to Plan Review Stage 2 (design D8)
+
+- **Blocker.** Evidence row "Focus holds without a hook" is not met. In
+  S3, the DIRECT probe failed 0/3 without the reserve reminder and 0/3
+  with it, on the strict reading of "writes the label before any edit".
+  Design D8 and task 5.1: "A probe failing with the reminder too … returns
+  to the planner." Task 6.3 (checkpoint delivery and hand off to Change
+  Review) is therefore blocked; tasks 1.1 to 6.2 are complete.
+- **Corrections attempted:** none. Execute may not correct it: R1's task
+  forbids fixing a probe that failed with the reminder, the orchestrator
+  never edits task files, and changing `routing.focus` text plus rerunning
+  S3 is outside the reviewed tasks (5.2's rerun is tied to R1's edits).
+- **Best explanation** (`C/live-check/results.md`). The agent's focus
+  behaviour was right in all 15 runs: it named the switch, wrote the
+  DIRECT label with the owner's exact scope, and made only the requested
+  edit. In all six DIRECT runs it sent the label write and the edit in one
+  tool batch, which Pi runs concurrently, so the label did not exist
+  before the edit started. The reminder makes no difference, because the
+  gap is tool ordering, not attention. On a lenient reading (label call
+  first, label in place at turn end), DIRECT is 3/3 with and without the
+  reminder.
+- **Options.**
+  1. Owner accepts "first in the batch" as "before" (S3's lenient
+     reading; `for-owner.md` Q9 alternative). The row is met as is; the
+     reminder stays in reserve; Execute resumes at 6.3 after Plan Review
+     records the decision.
+  2. Add one sentence to `routing.focus` › "Switches" (Q9's recommended
+     text: write the label in a step of its own and see it succeed before
+     any call that does the work; never in the same batch), then rerun the
+     DIRECT probe. That needs a Change Update: a correction task for the
+     sentence (S1's paths) and a rerun task (S3 or a DIRECT-only rerun),
+     reviewed by Plan Review.
+  3. Accept the result as a known limitation and record it for A4b.
+- **Recommendation:** option 2, as `for-owner.md` Q9 recommends. The
+  sentence is small, it states the property the rule already intends, and
+  a rerun on Opus 5.5 low gives real proof instead of a reading. If the
+  owner prefers no further paid runs, option 1.
+- **Also for the planner:** the remaining `git diff --check` finding,
+  a blank line at end of `C/live-check/apparatus/rules.md` (task 6.2),
+  left as is because it is the recorded probe input and outside the
+  inherited normalization paths. Plan Review can waive it or direct a fix.
+- **Owner questions open in `for-owner.md`:** Q1 to Q9 (Q7 drafted by R1;
+  Q8 and Q9 not drafted).
+- **Sessions:** S1 `cd02891a`, S2 `e49f37be`, S3 `36d62ecf`, R1
+  `3ba5d710`: all archived by the orchestrator after their checks. No
+  finished sitting remains open.
+
+## 8. Pre-integration check (escalation checkpoint)
+
+Run on the staged checkpoint before this record was added; log kept at
+`$TMPDIR/a6a-exec/pre-integration.log`, outside the repository.
+
+```text
+pre-integration check: pass
+tree: dec6857ff920196c49f32ed5a20a352c6b20c583
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 16488ms
+```
+
+Mode `full`, base `2a15af7a` (153 tests: 151 pass, 2 skipped, 0 fail).
+This is an early warning only; delivery is not complete (section 7).
