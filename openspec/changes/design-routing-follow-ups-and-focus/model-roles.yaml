@@ -1,19 +1,37 @@
-# Change overlay for design-routing-follow-ups-and-focus (design D1).
-# Sittings are work launches with explicit pairs; these roles cover the
-# lifecycle sessions only.
+# Change overlay for design-routing-follow-ups-and-focus (design D1; owner
+# approved the model table at Plan Review round 1, 2026-11-15). It replaces
+# the host file's tiers, which name Opus at low and Sonnet 5.5; Sonnet is not
+# used in this change. All Claude models use the claude-bridge provider, never
+# anthropic/ unless the owner says so. The worker role keeps only Change
+# Execute, and a completer role takes Change Complete. Sittings are work
+# launches with the explicit pairs that design D1 names; these roles cover the
+# lifecycle sessions only. Change Review Stage 1 (stage-1-change-review) maps
+# to the planner role in the kit defaults.
 version: 1
 roles:
   planner:
     default:
       model: claude-bridge/claude-opus-5-5
       thinking: high
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
   plan-reviewer:
     default:
-      model: claude-bridge/claude-opus-5-5
-      thinking: medium
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
   worker:
     workflows:
       - osgk-change-execute
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  completer:
+    workflows:
+      - osgk-change-complete
     default:
       model: claude-bridge/claude-opus-5-5
       thinking: medium

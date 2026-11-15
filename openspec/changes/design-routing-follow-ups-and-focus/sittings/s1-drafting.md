@@ -17,7 +17,9 @@ item A6a). Its Execute orchestrator launched you through the kit helper.
 - **No other effects.** Never launch, message or stop another agent, start a
   server, push or publish. Never edit `K/framework.md`, the kit
   (`.openspec-kit/`, `.agents/`), the Pi extension, `AGENTS.md`, improvement
-  packets or roadmap files.
+  packets, roadmap files (`roadmaps/action-framework-conversion/roadmap.md`
+  and `roadmaps/action-framework-conversion/evidence/`), any
+  `W/conversion/*/ledger.md`, or `W/conversion/drift/register.md`.
 - **Owner decisions.** Write them to `W/conversion/routing/for-owner.md`. Do
   not ask.
 - **Committing.** Commit only on `change/design-routing-follow-ups-and-focus`.
@@ -49,20 +51,38 @@ Base is `2a15af7a`.
 
 ## Work, in order, one commit per step
 
-1. **Drift (D4).** `git diff 64424a6f 2a15af7a -- <sources you read>`;
-   write `W/conversion/routing/drift.md` (each change, its effect on held
-   rows or the focus baseline; seeded one-in-five sample of unchanged
-   sources, seed named). Commit `S1 drift`.
+Keep `W/conversion/routing/progress.md` current after every step (state,
+sources read). If earlier steps' commits already exist (an owner-approved
+relaunch), resume at the next step.
+
+1. **Drift (D4).** List every distinct source file cited by a row in
+   `held-rows.md`. For each, `git diff <the row's T= commit, default
+   64424a6f> 2a15af7a -- <file>`; also diff
+   `.openspec-kit/pi/package/extensions/index.ts` and its README (the focus
+   baseline). Expect about 19 changed files, not 3. Write
+   `W/conversion/routing/drift.md`: each change and its effect on held rows
+   or the focus baseline, and a seeded one-in-five sample of unchanged
+   cited sources (seed named). Add each new routing statement you find as
+   a row in a **Drift** section of `held-rows.md` (Kind `drift`, Source,
+   Statement). Commit `S1 drift`.
 2. **Placement (D5.1).** Fill Placement and Draft locator for every row in
    `W/conversion/routing/held-rows.md`, ledger by ledger, committing after
    each ledger (`S1 place <ledger>`). For `note-only` rows confirm they are
    not held, or place them. Place the `routing-layer` mentions in
-   `W/conversion/drift/register.md` in a section of `held-rows.md`. Update a
-   ledger's own Destination and Note cells only where its row now has a
-   final destination; change nothing else in any ledger.
+   `W/conversion/drift/register.md` in a section of `held-rows.md`, and the
+   Drift section's rows. Do not edit any ledger or the register:
+   placements live only in `held-rows.md` and the mapping. Rows whose design
+   belongs to A6b (session launch, planner session and new sessions) are
+   placed `governance-today`, with the v1 locator plus "design: A6b"
+   (design D5.1).
 3. **Drafts (D5.2–D5.5).** Write `W/drafts/routing.md` and
    `W/drafts/routing.mapping.md`; make the D5.5 edit to `W/drafts/complete.md`
-   and nothing else there. Use the schema's shape and the existing drafts'
+   and nothing else there: it changes the existing `record-completion`
+   step's text and the closing message only, and adds no step, route or
+   record. Do not edit `K/framework.md`, `W/drafts/execute.md` or
+   `W/drafts/review.md`: record each needed change there as a held
+   amendment item `H-R<n>` in the mapping, with its exact target locator
+   and text (design D5.3). Use the schema's shape and the existing drafts'
    style. Commit `S1 drafts`.
 4. **Gaps and path fix (D5.4, D5.6).** Record the gap settlements in the
    mapping; fix the single cite in `K/docs/roadmap-as-idea.md` (lines 4–5

@@ -27,6 +27,19 @@ design that assumed a classifying hook.
   both: no related-ideas action (two rules instead: *primary idea first* and
   *close with a trace*), and four fixed follow-up outcomes with a closing
   rule. The roadmap text is reconciled at Change Complete, not here.
+- **Other departures from the published A6a text (Plan Review round 1,
+  RF6).** Both are also reconciled at Change Complete.
+  - Held rows are placed one of **four** ways, not three. `superseded`
+    (replaced by the owner's 2026-11-15 decisions) is part of the
+    confirmed meaning.
+  - The trace table is a **closing rule** for an idea, not "a review step".
+- **Correction to the confirmed meaning (Plan Review round 1, RF5; owner
+  "Okay", 2026-11-15).** The confirmed meaning puts the drift since
+  `64424a6f` at three files and about 40 lines. In fact 19 kit rule and
+  code files that held rows cite have changed. Drafting now diffs every
+  cited source that changed, and any new routing statement it finds is
+  placed like a held row (design D4). The intent is unchanged.
+  `confirmed-meaning.md` keeps the owner's words verbatim.
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):
@@ -46,8 +59,10 @@ Text only, in the conversion workspace, in the action schema's shape. No kit
 behaviour changes; A4b adopts the drafts into `framework.md` later.
 
 1. **Routing.** Every held `routing-layer:<topic>` row (384 by Destination
-   at base, about 425 table lines counting Note mentions and the drift
-   register; design D3) gets one destination: handled by today's Governance, adapter work, after cutover,
+   at base, plus any new rows from drift; about 425 table lines counting
+   Note mentions and the drift register; design D3 and D4) gets one
+   destination, recorded in `held-rows.md` and the mapping (ledgers are not
+   edited): handled by today's Governance, adapter work, after cutover,
    or superseded by the owner's 2026-11-15 decisions. The `routing.*` rules
    are made final.
 2. **Follow-ups.** One line format (what was noticed, where the evidence is,
@@ -98,5 +113,11 @@ design "Specification impact").
 - **Retained beyond it:** a mechanical row-collection script (cheaper and
   more exact than a session); a live Pi focus check (the only way to test
   focus without a hook, and it decides whether the reserve reminder is
-  needed); a conditional remediation sitting.
+  needed), with 3 runs per probe because one run at low thinking cannot
+  decide the reminder; a conditional remediation sitting; a conditional
+  live-check rerun, only if remediation changes the focus rules (otherwise
+  the final text would be unproved).
+- **Plan Review round 1 (RF5):** the drift check covers every changed
+  source the held rows cite, not three files. Otherwise "every held row
+  placed" would be measured against stale sources. Nothing is removed.
 - **Removed:** a separate converter sitting; the related-ideas action.

@@ -7,29 +7,30 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 1. Start state and sitting 0
 
-- [ ] 1.1 Confirm `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`, and the worktree is clean on `change/design-routing-follow-ups-and-focus`. Record in `C/evidence.md`. A missing slug stops the run (design D8).
+- [ ] 1.1 Confirm `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`, that `$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts` exists (design D7), that `session-handoff.mjs profile` resolves the lifecycle roles to design D1's table, and that the worktree is clean on `change/design-routing-follow-ups-and-focus`. Record in `C/evidence.md`. A missing slug or bridge entry stops the run (design D8).
 - [ ] 1.2 Record in `C/evidence.md` the execution approval from `C/plan-review.md` (owner words, reviewed commit, the four task files in `C/sittings/`) as passed, and the per-launch ask as waived with the owner's words (design D2).
 - [ ] 1.3 From W, run `node bin/check-mapping.mjs` on each ledger in `W/conversion/*/` and record outputs as the base counts in `C/evidence.md`.
-- [ ] 1.4 Run `node C/bin/collect-routing-rows.mjs` from the worktree root (design D3). Expected: `W/conversion/routing/held-rows.md` and `README.md`; 384 held and 36 note-only rows, or the difference recorded. Commit `A6a sitting 0: held routing rows`.
+- [ ] 1.4 Run `node C/bin/collect-routing-rows.mjs` from the worktree root (design D3). Expected: `W/conversion/routing/held-rows.md` and `README.md` (base `2a15af7a`, collected-at commit); 384 held and 36 note-only rows, or the difference recorded. Commit `A6a sitting 0: held routing rows`.
 
 ## 2. S1: drafting
 
 - [ ] 2.1 Launch S1 per D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record command, helper result, session id and observed pair.
-- [ ] 2.2 Wait and check per D2. Expected: commits `S1 drift`, `S1 place <ledger>` per ledger, `S1 drafts`, `S1 gaps`, `S1 done`; `drift.md`, filled `held-rows.md` (0 empty Placement cells), `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, the D5.5 edit only in `W/drafts/complete.md`, the one cite fix in `K/docs/roadmap-as-idea.md`, `for-owner.md`, `progress.md`, `W/STATUS.md`; `git diff --name-only 2a15af7a` inside the effect envelope; check-mapping counts with no new problems against 1.3. Archive S1 per D2. Record in `C/evidence.md`.
+- [ ] 2.2 Wait and check per D2. Expected: commits `S1 drift`, `S1 place <ledger>` per ledger, `S1 drafts`, `S1 gaps`, `S1 done`; `drift.md` covering every changed cited source (design D4), filled `held-rows.md` including any Drift section (0 empty Placement cells), `W/drafts/routing.md`, `W/drafts/routing.mapping.md` with `H-R<n>` amendment items (D5.3), the D5.5 edit only in `W/drafts/complete.md` (no new step, route or record), the one cite fix in `K/docs/roadmap-as-idea.md`, `for-owner.md`, `progress.md`, `W/STATUS.md`; `git diff --name-only 2a15af7a` inside the effect envelope; `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0; check-mapping output unchanged against 1.3. Archive S1 per D2. Record in `C/evidence.md`.
 
 ## 3. S2: audit
 
 - [ ] 3.1 Launch S2 per D2 (`C/sittings/s2-audit.md`, `claude-bridge/claude-opus-5-5`, high), as a new session. Record as in 2.1.
-- [ ] 3.2 Wait and check per D2. Expected: one commit `S2 audit`; `W/conversion/routing/audit.md` with all seven parts of design D6, including replays (a)–(c); changes only to `audit.md`, `for-owner.md`, `progress.md`. Archive S2. Record in `C/evidence.md`, with the count of material items.
+- [ ] 3.2 Wait and check per D2. Expected: one commit `S2 audit`; `W/conversion/routing/audit.md` with all seven parts of design D6, including replays (a)–(c) on real subjects and the "later or now?" step; changes only to `audit.md`, `for-owner.md`, `progress.md`. Archive S2. Record in `C/evidence.md`, with the count of material items.
 
 ## 4. S3: live focus check
 
 - [ ] 4.1 Launch S3 per D2 (`C/sittings/s3-live-check.md`, `claude-bridge/claude-opus-5-5`, high). Record as in 2.1.
-- [ ] 4.2 Wait and check per D2. Expected: one commit `S3 live check`; `C/live-check/results.md` with commands, the probes' model `claude-opus-5-5` at `low`, and pass/fail for switch, DIRECT and unlabelled, with and (if run) without the reminder; `C/live-check/reminder-extension.ts` only if a probe failed; the recommendation in `for-owner.md`; no write in the real worktree outside `C/live-check/` and `for-owner.md`. Archive S3. Record in `C/evidence.md`.
+- [ ] 4.2 Wait and check per D2. Expected: one commit `S3 live check`; `C/live-check/results.md` with commands (bridge as the only extension; v1 block removed in the scratch clone), the commit the probes ran on, the probes' model `claude-opus-5-5` at `low`, 3 runs per probe, and pass/fail for switch, DIRECT and unlabelled without and (if run) with the reminder; `C/live-check/reminder-extension.ts` only if a probe failed; the recommendation in `for-owner.md`; no write in the real worktree outside `C/live-check/` and `for-owner.md`. Archive S3. Record in `C/evidence.md`.
 
 ## 5. Remediation (conditional)
 
-- [ ] 5.1 If 3.2 counts any material item or 4.2 has a probe that fails with the reminder too, launch R1 per D2 (`C/sittings/r1-remediation.md`, `claude-bridge/claude-fable-5-2`, high); wait, check (commit `R1 remediation`; every material item fixed or sent to `for-owner.md`; paths inside S1's), archive and record. Otherwise record "R1 not needed" with the reason. A second material failure returns to the planner (design D8).
+- [ ] 5.1 If 3.2 counts any material item or 4.2 has a probe that fails without the reminder (design D8), launch R1 per D2 (`C/sittings/r1-remediation.md`, `claude-bridge/claude-fable-5-2`, high); wait, check (commit `R1 remediation`; every material item fixed or sent to `for-owner.md`; the reminder marked adopted in `W/drafts/routing.md` if a probe passed only with it; a probe failing with the reminder too is in `for-owner.md`; paths inside S1's), archive and record. Otherwise record "R1 not needed" with the reason. A probe failing with the reminder too, or a second material failure, returns to the planner (design D8).
+- [ ] 5.2 If R1 changed focus-rule text other than the reminder's status (`git diff` of `W/drafts/routing.md`'s focus section across R1), launch the S3 rerun per D2 with the unchanged `C/sittings/s3-live-check.md` (`claude-bridge/claude-opus-5-5`, high), wait, check as in 4.2 on R1's commit, archive and record. A failure returns to the planner. Otherwise record "S3 rerun not needed" with the reason.
 
 ## 6. Delivery checks and handoff
 

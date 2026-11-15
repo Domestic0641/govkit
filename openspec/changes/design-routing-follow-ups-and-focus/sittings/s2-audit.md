@@ -19,7 +19,9 @@ item A6a). Its Execute orchestrator launched you through the kit helper.
 - **No other effects.** Never launch, message or stop another agent, start a
   server, push or publish. Never edit `K/framework.md`, the kit
   (`.openspec-kit/`, `.agents/`), the Pi extension, `AGENTS.md`, improvement
-  packets or roadmap files.
+  packets, roadmap files (`roadmaps/action-framework-conversion/roadmap.md`
+  and `roadmaps/action-framework-conversion/evidence/`), any
+  `W/conversion/*/ledger.md`, or `W/conversion/drift/register.md`.
 - **Owner decisions.** Write them to `W/conversion/routing/for-owner.md`. Do
   not ask.
 - **Committing.** Commit only on `change/design-routing-follow-ups-and-focus`.
@@ -42,19 +44,26 @@ as a model.
 
 ## Write `W/conversion/routing/audit.md` (design D6)
 
-1. **Coverage (all rows).** Every held and note-only row has a Placement
+1. **Coverage (all rows).** Every held, note-only and drift row has a Placement
    from the vocabulary and a locator that resolves. List any that fail.
 2. **Correctness (sample).** A seeded one-in-ten sample (seed named, row ids
    listed); judge each placement against its statement and the confirmed
    meaning.
 3. **Drift re-sample.** Re-check two files from `drift.md` and a seeded
-   sample of unchanged sources.
+   sample of unchanged cited sources. Confirm `drift.md` covers every
+   source file cited in `held-rows.md` that changed between its `T=` commit
+   and `2a15af7a` (mechanical: `git diff --name-only`).
 4. **Paper replays**, each step citing the draft rule used:
-   (a) a change closes with a follow-up *sent to an existing idea*; that
-   idea's next action surfaces the line with its evidence link;
+   (a) the archived change `2026-11-10-draft-complete-workflow` (A1c)
+   closes with one real item noticed in it (name it and its evidence); the
+   agent raises it with "later or now?", it gets the outcome *send to its
+   target*, and it is sent to an existing idea; that idea's next action
+   surfaces the line with its evidence link;
    (b) a follow-up whose destination does not exist creates a new idea via
    "approve and leave for now", with the follow-up as its first open item;
-   (c) two overlapping ideas merged under *primary idea first*, the other
+   (c) two real overlapping ideas, which you name from `improvements/` or
+   `roadmaps/` with the reason they overlap, merged under *primary idea
+   first*, the other
    closed through the trace table, including one empty-cell case that keeps
    it open.
    Also check the closing rule: nothing archives while a follow-up lacks an
@@ -62,7 +71,7 @@ as a model.
 5. **Confirmed meaning.** Each of its seven outcome parts against the
    drafts: present, absent or departed.
 6. **Scope.** `git diff --name-only 2a15af7a` against design "Effect
-   envelope".
+   envelope"; no ledger or drift-register change.
 7. **Remediation list**, each item labelled material or minor, and by kind.
 
 Add any owner questions to `for-owner.md`. Change no other file except

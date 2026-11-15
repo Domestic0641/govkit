@@ -17,7 +17,9 @@ item A6a). Its Execute orchestrator launched you through the kit helper.
 - **No other effects.** Never launch, message or stop another agent, start a
   server, push or publish. Never edit `K/framework.md`, the kit
   (`.openspec-kit/`, `.agents/`), the Pi extension, `AGENTS.md`, improvement
-  packets or roadmap files.
+  packets, roadmap files (`roadmaps/action-framework-conversion/roadmap.md`
+  and `roadmaps/action-framework-conversion/evidence/`), any
+  `W/conversion/*/ledger.md`, or `W/conversion/drift/register.md`.
 - **Owner decisions.** Write them to `W/conversion/routing/for-owner.md`. Do
   not ask.
 - **Committing.** Commit only on `change/design-routing-follow-ups-and-focus`.
@@ -35,5 +37,11 @@ Read `W/conversion/routing/audit.md`, `C/live-check/results.md` and
 `for-owner.md`. Fix every item labelled **material**, and minor items that
 touch the same text, within S1's permitted paths. Do not reopen placements
 the audit judged correct. If a fix would depart from `C/confirmed-meaning.md`,
-write it to `for-owner.md` instead. Record each item's fix (or why not) in
-`W/conversion/routing/progress.md`. Commit `R1 remediation`.
+write it to `for-owner.md` instead. If `results.md` shows a probe that
+failed without the reminder and passed with it, mark the reserve reminder
+**adopted** in `W/drafts/routing.md` (design D8). Do not try to fix a probe
+that failed even with the reminder; leave it in `for-owner.md`. If you
+change focus-rule text other than the reminder's status, say so in your
+handoff note, because the orchestrator then reruns S3. Record each item's
+fix (or why not) in `W/conversion/routing/progress.md`. Commit `R1
+remediation`.
