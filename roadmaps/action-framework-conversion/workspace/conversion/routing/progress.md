@@ -1,0 +1,36 @@
+# Progress: routing conversion (A6a)
+
+Change `design-routing-follow-ups-and-focus`, base `2a15af7a`. Each sitting keeps this file current after every step.
+
+## Sitting 0: row collection (orchestrator, script)
+
+Done at `c26e6908`: `held-rows.md` and `README.md` (384 held rows, 36 note-only).
+
+## Sitting S1: drafting (Claude Fable 5.2, high, work session, 2026-11-15)
+
+| Step | State | Commit |
+|---|---|---|
+| 1. Drift (D4) | done | `S1 drift` |
+| 2. Placement (D5.1) | not started | |
+| 3. Drafts (D5.2 to D5.5) | not started | |
+| 4. Gaps and path fix (D5.4, D5.6) | not started | |
+| 5. Owner sheet and status (D5.7) | not started | |
+
+### Sources read
+
+- `C/confirmed-meaning.md`, `C/proposal.md`, `C/design.md` (whole).
+- `W/docs/mapping-brief.md` (whole, errata last), `W/STATUS.md` (head, the workflow table, the item sections A0 to A1c), `K/schema/action-schema.md`, `K/docs/principles.md`.
+- `roadmaps/action-framework-conversion/roadmap.md` (source direction, the cutover line, A6a, A6b) and `evidence/2026-11-15-simplest-design-review.md` (whole).
+- `K/docs/roadmap-as-idea.md`, `K/docs/infrastructure-requirements.md` §1, §2, §4, `W/docs/planning-lead.md` (reasoning only).
+- `K/framework.md`: the preamble topics, `idea.intent`, `change.complete`, `review.dispose`, the four `routing.*` rules, the `idea`, `idea-ledger` and `change-ledger` items.
+- `W/drafts/complete.md` and its mapping, `W/drafts/execute.md`, `W/drafts/review.md` (`review.dispose`, the two ledger items).
+- The focus baseline: the managed block in `AGENTS.md`, `.openspec-kit/pi/package/extensions/index.ts` (diff and the reminder paths) and its `README.md`.
+- Step 1: the diff `64424a6f..2a15af7a` of all 24 changed kit rule and code files.
+
+### Step 1 result
+
+- 49 distinct cited source files; 10 changed, 39 unchanged; 3 focus baseline files changed; 24 kit files changed in all, every one read (`drift.md`).
+- 12 held rows are stale (their cited text changed), all in the frame ledger: R5a, R5b, R9b, R274, R2311c, R2311h, R2316, R2320, R2324, R2359, R2361, R2362.
+- 11 new routing statements, rows `DR1` to `DR11` in the Drift section of `held-rows.md`.
+- Sample of unchanged sources: seed `20261115`, 8 of 39 files, all identical; 72 of 73 statements found (the exception is a heading row).
+- The plan expected about 19 changed cited files. By exact Source path there are 10; `drift.md` "Counts" explains the difference and lists all 24 changed files.
