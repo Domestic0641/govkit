@@ -11,11 +11,15 @@
 // repository. Anything else, and any uncertainty, runs the full suite. A test
 // that starts reading a skip-list folder from the real repository must be
 // added to SKIP_MODE_TESTS (or the folder removed from SKIP_PREFIXES).
+//
+// Tests run under the test rules (docs/testing.md, "Test rules") through
+// scripts/test-rules.mjs; an unresolved ratchet base fails this check closed.
 import {spawnSync} from 'node:child_process';
 import {existsSync, readdirSync, realpathSync} from 'node:fs';
 import {basename, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {withoutPaused} from './paused-tests.mjs';
+import {runTests} from './test-rules.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -62,7 +66,7 @@ function run(args) {
   return result.status ?? 1;
 }
 
-function main() {
+async function main() {
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   if (!existsSync(join(root, 'node_modules'))) {
     const install = spawnSync(npm, ['ci', '--no-audit', '--no-fund'], {cwd: root, stdio: 'inherit', shell: process.platform === 'win32'});
@@ -89,7 +93,7 @@ function main() {
       .map((name) => `tests/${name}`));
 
   let failed = false;
-  if (run(['--test', ...tests]) !== 0) {
+  if (await runTests({files: tests, failOnUnresolvedBase: true}) !== 0) {
     failed = true;
     console.error('pre-integration check: the test suite failed');
   }
@@ -101,4 +105,4 @@ function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) main();
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();

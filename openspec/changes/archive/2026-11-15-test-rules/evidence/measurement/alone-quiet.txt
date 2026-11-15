@@ -1,0 +1,2 @@
+quiet: load 0.96 after 120s
+host instance-20260507-2257 cpus 4 node v22.23.3 date 2026-11-15T22:25:25+00:00

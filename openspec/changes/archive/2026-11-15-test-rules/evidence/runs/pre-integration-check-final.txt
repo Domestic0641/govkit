@@ -1,0 +1,249 @@
+pre-integration check: full suite (docs/testing.md is outside the untested paths)
+paused tests: skipped 9 heavy file(s); they stay unrun until they are fixed or deleted
+test-rules: running 11 small file(s), 2 s timeout per test
+✔ known turns pair calls and outputs, count usage once, and exclude owner wait (5.017108ms)
+✔ missing output, malformed stream, changed prompt, and truncated output are visible (3.393979ms)
+✔ summary admission precedes cost and frozen result classes (0.653563ms)
+✔ redaction removes declared paths and refuses common secret forms (1.314247ms)
+✔ nested process intervals are not double counted and changed session identity fails (0.731164ms)
+✔ distribution declares the kit root custom skills and managed launchers (8.640888ms)
+✔ custom namespace contains every kit skill once and no aliases (10.6767ms)
+✔ Documentation links and generated locators resolve to the canonical owner (96.49106ms)
+✔ instruction authoring aid is linked from its canonical documentation owner (3.6751ms)
+✔ CLI accepts displayed mode labels and keeps canonical lowercase state (2.766895ms)
+✔ mode normalization retains strict argument checks (1.103686ms)
+✔ instruction section nesting preserves hierarchy and literal fenced examples (1.333448ms)
+✔ assembled procedure rules and facts remain children of Agent instructions (0.446203ms)
+✔ impossible Markdown heading depth refuses instead of flattening hierarchy (0.338522ms)
+✔ empty and whitespace target values retain the typed parser refusal (0.259801ms)
+✔ publication policy distinguishes direct, PR, incompatible and unresolved routes (2.601015ms)
+✔ automatic remote deletion never substitutes for recovery and local safety (1.590529ms)
+✔ publication documentation retains cadence and separates workspace provisioning (24.292656ms)
+✔ checkpoint guidance preserves reliance and permits only qualified coherent successors (3.381099ms)
+✔ lifecycle consumers use generic placement and keep provisioning bounded (7.532962ms)
+✔ active improvement packets use the supported classes and metadata field (18.252663ms)
+✔ shared improvement owner, consumers, and links resolve (142.199437ms)
+✔ known disposition archive remains intact and linked (4.362824ms)
+✔ toLf converts CR LF and leaves LF, empty and lone CR input alone (1.215847ms)
+✔ splitLines gives the same lines for LF, CR LF and mixed input (1.162607ms)
+✔ stripFinalNewline removes exactly one final LF or CR LF (0.448883ms)
+✔ lineEndingKind classifies none, lf, crlf and mixed text (0.268241ms)
+✔ exact containment qualifies terminal local residue (1.393487ms)
+✔ exact merged PR evidence supports squash or rebase integration (0.271641ms)
+✔ dirty, occupied, divergent and recovery-bearing state is retained (0.485282ms)
+✔ completed change residue waits for Paseo workspace release (0.217401ms)
+✔ expected-tip races cancel mutation (2.034132ms)
+✔ Pi trust uses exact and closest parent boolean decisions, skipping null (16.483413ms)
+✔ Pi trust distinguishes no decision, default always, missing files and malformed inputs (11.545905ms)
+✔ Pi trust honors PI_CODING_AGENT_DIR, canonical paths and injected readers (4.983188ms)
+✔ active roadmaps are self-contained collections (12.680351ms)
+✔ roadmap-owned review and reference history remains with its collection (4.230944ms)
+✔ migrated roadmap links resolve from their final locations (61.359144ms)
+✔ a clean small file passes (2.719175ms)
+✔ no-size, large-size and stale-size (0.967046ms)
+✔ a paused file needs no size and is not scanned (0.502803ms)
+✔ small-spawn: child_process and Git isolation, medium allowed, exemption honoured (0.782525ms)
+✔ nested-runner: --test argument and run import; --test-reporter is fine (0.473083ms)
+✔ clone rule: a Git clone call and a clone argument, exemption honoured (0.335921ms)
+✔ an exemption suppresses only its named rule (0.452842ms)
+✔ ratchet: starting state accepts every entry (0.215361ms)
+✔ ratchet: added entry, raised limit and widened exemption fail; lowered or removed pass (0.972046ms)
+✔ ratchet: a renamed file counts as an added entry (1.030326ms)
+✔ ratchet: an entry with only exempt raised above the 60 s default is raised (0.421042ms)
+✔ ratchet: unresolved base is reported as ratchet-base-unresolved (1.287807ms)
+✔ fileLimit: size default, measured limit (0.233801ms)
+✔ timings: within budget passes silently (0.457163ms)
+✔ timings: file over budget but within timeout is reported, not failed (0.334802ms)
+✔ timings: file over its timeout fails (0.605123ms)
+✔ timings: fileSeconds changes the limit and the timeout (0.234241ms)
+✔ timings: test over budget is reported; over twice the budget fails (0.265762ms)
+✔ timings: lane over budget is reported and does not fail (0.173161ms)
+✔ timings: a file with no timing is named and its limit unchecked (0.151121ms)
+✔ selectRunnable refuses files without a size, paused ones included (0.219241ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 531.438459
+test-rules: running 12 medium file(s), 20 s timeout per test
+✔ repository checkout policy overrides autocrlf and preserves binary bytes (63.681397ms)
+✔ instruction sections accept CRLF without weakening anchor checks (3.062897ms)
+✔ loaded kernel comparison tolerates only CRLF differences (0.218761ms)
+✔ runtime and schema agree on portable absolute filesystem identities (2.783175ms)
+✔ route resolution accepts the native checkout and refuses unknown entries (22.923649ms)
+✔ only fully correlated pre-serving refusals preserve native history (3.791942ms)
+✔ unbound parser refusal stays ordinary diagnostic, not proof of native continuity (0.723364ms)
+✔ native context accepts absolute session paths but still verifies worktree (8.018164ms)
+✔ both source-loader predicates reject native parent and cross-drive escapes (5.147909ms)
+✔ both source loaders refuse directory-link escapes and preserve contained reads (11.662705ms)
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+✔ Git fact extraction preserves meaningful trailing spaces in checkout paths (98.042989ms)
+✔ qualified outbound review request publishes once and verifies before handoff (157.652964ms)
+✔ generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff (750.544888ms)
+✔ an inherited GIT_DIR cannot redirect fixture git commands into a real repository (85.070397ms)
+✔ no test writes identity with git config, and every test that spawns git imports the helper (6.399515ms)
+✔ one catalog has explicit non-overclaiming consumer selections (15.531167ms)
+✔ target-dependent facts remain catalogued without a separate Plan Review consumer (6.384476ms)
+✔ generated catalog is stable and check mode detects drift (1244.040014ms)
+✔ branch target checks only safe active markers and shares the branch observation (53.910942ms)
+Preparing worktree (new branch 'job/x')
+Preparing worktree (checking out 'change/x')
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Switched to a new branch 'change/x'
+To /tmp/osgk-handoff-FKQchl/remote.git
+ * [new branch]      1bfa13fe9ad017e8eeb7e2f915012f03e6e910c6 -> change/x
+Cloning into '/tmp/osgk-handoff-FKQchl/receiver'...
+done.
+To /tmp/osgk-handoff-FKQchl/remote.git
+   1bfa13f..f28abe3  HEAD -> change/x
+From /tmp/osgk-handoff-FKQchl/remote
+   1bfa13f..f28abe3  change/x   -> origin/change/x
+Preparing worktree (new branch 'change/y')
+✔ launcher resolution honors validated PASEO_CLI before PATH (2.641654ms)
+✔ Windows PATH resolution finds a cmd shim with native invocation (0.910165ms)
+✔ workspace inventory rejects malformed public JSON (0.778245ms)
+✔ branch-off command binds repository, base, new branch, slug and title (0.506242ms)
+✔ unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported (0.359762ms)
+✔ manual commands are exact on Linux and Windows (0.900645ms)
+﹣ rendered Windows cmd command transports branch-off arguments and spaced paths natively (0.14124ms) # SKIP
+✔ generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt (0.399922ms)
+✔ provisioning reuses exact state and admits qualified existing-branch routes (2.784696ms)
+✔ automatic provisioning calls create once and recognizes delayed success (1.647249ms)
+✔ pre-launch create failure preserves eligible manual fallback (0.713724ms)
+✔ fresh precheck stops when the default advances before creation (0.262961ms)
+✔ canonical branch preparation is read-only unless apply is selected (0.611523ms)
+✔ canonical branch preparation rejects wrong identity, tip, and checkpoint object (0.313442ms)
+✔ caller branch prefix is accepted, mismatched or defaulted by both library functions (0.762964ms)
+✔ branch prefix validation refuses unsafe segments (0.717644ms)
+✔ CLI --branch-prefix verifies a prefixed checkout and refuses unsafe prefixes before any effect (266.649095ms)
+✔ native Git preparation and placement require no Paseo launcher (96.2101ms)
+✔ creation inspection qualifies an alternate local default and preserves an existing branch (0.514603ms)
+✔ comparison inspection accepts recognized metadata and rejects a redirected path (1.994531ms)
+✔ new creation requires the exact comparison while legacy reuse does not (0.557643ms)
+✔ exact handoff push and fetch preserve the referenced checkpoint under a later remote tip (196.19746ms)
+✔ helper leaves the branch absent and delegates branch-off creation to Paseo (2812.273166ms)
+✔ default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree (754.48567ms)
+✔ duplicate primary records preserve one useful record and retain active ambiguity (1.286208ms)
+✔ project/workspace resolution admits only unique canonical membership (1.023566ms)
+✔ missing project creates once; ambiguous completion reconciles without retry (1.596169ms)
+✔ provisioning binds an explicit project without changing the remaining vector (0.272961ms)
+✔ preregistration freezes conditions, repetition, gates, and rerun policy (1.963291ms)
+✔ known calibration fixtures produce the required classifications (1.69185ms)
+✔ projection set comes from one immutable commit and changes only config (167.60914ms)
+✔ complete matrix rejects missing provenance and derives medians and variability (8.316166ms)
+✔ visibility and Verify adapters preserve action boundaries and Apply context files (0.629603ms)
+✔ fresh-session adapters are read-only, ephemeral, and condition-neutral (0.503763ms)
+✔ raw evaluator results are checked against separately stored golden expectations (4.516145ms)
+✔ AE-1 a valid declaration is accepted with default and explicit timeouts (4.923947ms)
+✔ AE-1 malformed declarations are refused with a reason (2.948856ms)
+✔ AE-2 exit 0 is pass, exit 3 is fail with its code and tail (173.789854ms)
+✔ AE-2 a timeout kills the command and reports fail (1056.487603ms)
+✔ AE-2 an unstartable command is a start failure, not a pass (50.711525ms)
+✔ AE-2 the output tail is capped and control characters are removed (0.684684ms)
+✔ AE-3 a dirty checkout is refused and nothing runs (55.502152ms)
+✔ AE-3 a staged declaration is read without --ref (111.188384ms)
+✔ AE-3 --ref runs in a detached worktree outside the repository and removes it (1364.102727ms)
+fatal: Needed a single revision
+✔ AE-3 --declaration-from reads another commit and the record names both (144.160688ms)
+✔ AE-4 no declaration reports none-declared, exits 0 and runs nothing (94.47513ms)
+✔ AE-5 the throwaway merge-tree commit selects the prospective integrated tree (134.548434ms)
+✔ AE-7 a recorded tree matches a checkpoint that differs only in the change's evidence.md (135.448799ms)
+✔ the declaration digest is the SHA-256 of the file bytes (0.253522ms)
+✔ AE-3 a supplied tree sits on the real ref and a local clone of the checked worktree succeeds (458.34053ms)
+✔ AE-3 a declaration absent from the named commit reports none-declared instead of a setup failure (233.942032ms)
+✔ isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss (5054.839539ms)
+✔ known legacy contract remains legacy and malformed new identity refuses (2.388693ms)
+✔ descriptor exact pin and LF digests refuse disagreement (8.546688ms)
+✔ qualified generation requires exact receipt and contained CLI (55.717553ms)
+﹣ Windows store ACL rejects another principal without repairing existing access (0.233681ms) # SKIP
+✔ preflight consumer rejects exit-zero empty and partial reports (153.575701ms)
+✔ supplier launch failure is a result, not a missing-output exception (3.51706ms)
+✔ Node runner preserves cwd and failure status and aborts its child (76.891591ms)
+✔ generation directory link cannot escape the private store (5.923273ms)
+✔ descriptor directory link cannot escape configuration root (3.803541ms)
+✔ descriptor symlink cannot escape configuration root (3.719261ms)
+✔ finite predecessor catalog covers every promised identity reproducibly (778.859967ms)
+✔ historical manifest uses current bytes, modes, block, and no ancestry metadata (20.786117ms)
+✔ current manifest hashes the canonical marked block inside the archived template (815.780614ms)
+✔ release publication uses one platform-neutral immutable GitHub sequence (1.283127ms)
+✔ v1.13.0-shaped delayed attestation retries only the unfinished verification (0.701164ms)
+✔ exhausted attestation verification returns commands without repeating publication (1.126607ms)
+✔ non-attestation verification errors are rethrown on the first call (0.842525ms)
+✔ publication stops before creating a release when its source commit is not pushed (0.566003ms)
+✔ release command suggests patch minor and major tags from the latest canonical tag (1.86709ms)
+✔ prompted and explicit candidates propagate the canonical predecessor identity (1.417328ms)
+✔ canonical source uses its own builder and preserves a dirty caller on success and failure (731.752183ms)
+✔ release binding needs one coherent bundled source, not a package recommendation (53.52498ms)
+✔ bundled staged asset binds exact entry, implementation and guard bytes (81.854139ms)
+✔ bundled source rejects missing entry and mismatched entry before release construction (251.260969ms)
+✔ release ownership flags follow the tar implementation, not the host platform (0.962166ms)
+✔ release bundle preserves same-source Pi bytes without independent package pins (2224.455871ms)
+✔ release builder rejects invalid predecessor identities before writing a bundle (49.174076ms)
+✔ Linux and Windows launchers forward to the same Node entry points (0.430562ms)
+✔ skip-list-only changes skip the suite and list the paths (65.491687ms)
+✔ one path outside the skip list runs the full suite (334.574115ms)
+✔ an empty diff runs the full suite (54.870628ms)
+✔ an unresolvable default branch or a failing git step runs the full suite (97.623907ms)
+✔ a changed model-roles.yaml overlay runs the full suite (63.187074ms)
+✔ the index decides, not HEAD (rehearsal layout) (128.837082ms)
+✔ quarantine-style object directories give the same modes (127.445114ms)
+✔ a detached two-parent integration commit follows its changed paths (246.847224ms)
+✔ creation observes complete membership and reuses equal immutable objects without a write route (16.354051ms)
+✔ creation paginates all branch and draft PR heads to immutable content (4.291504ms)
+✔ exact active/archive/canonical-branch collisions stop creation and preserve attribution (3.371259ms)
+✔ truncation, inaccessible fork heads, malformed coverage and page limits never clear absence (4.750866ms)
+✔ a changed branch or PR membership/head invalidates retained creation evidence (2.196332ms)
+✔ normal gh authentication is used only for bounded GET calls and safe errors (2.083652ms)
+✔ cached equal-head classification still obeys time and retained-evidence bounds (80.553291ms)
+✔ root creation front door returns clear/collision/incomplete without credential or Git effects (913.579842ms)
+ℹ tests 115
+ℹ suites 0
+ℹ pass 113
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 11958.600963
+test-rules: tests/agent-action-runtime-platform.test.mjs: 0.2 s of 60 s
+test-rules: tests/confirm-frame-eval.test.mjs: 0.0 s of 60 s
+test-rules: tests/distribution-boundary.test.mjs: 0.0 s of 60 s
+test-rules: tests/documentation-target-review.test.mjs: 0.1 s of 60 s
+test-rules: tests/external-advisory-publication.test.mjs: 0.9 s of 60 s
+test-rules: tests/frame-cli-mode.test.mjs: 0.0 s of 60 s
+test-rules: tests/git-isolation.test.mjs: 0.1 s of 60 s
+test-rules: tests/governance-fact-catalog.test.mjs: 1.3 s of 60 s
+test-rules: tests/governed-publication-policy.test.mjs: 0.0 s of 60 s
+test-rules: tests/governed-workspace.test.mjs: 4.1 s of 60 s
+test-rules: tests/guidance-evaluation-harness.test.mjs: 0.2 s of 60 s
+test-rules: tests/improvement-organization.test.mjs: 0.2 s of 60 s
+test-rules: tests/integration-check.test.mjs: 4.0 s of 60 s
+test-rules: tests/line-endings.test.mjs: 0.0 s of 60 s
+test-rules: tests/local-residue.test.mjs: 0.0 s of 60 s
+test-rules: tests/openspec-feature-policy.test.mjs: 5.1 s of 60 s
+test-rules: tests/openspec-runtime.test.mjs: 0.3 s of 60 s
+test-rules: tests/osgk-release-bundle.test.mjs: 5.0 s of 60 s
+test-rules: tests/pi-trust.test.mjs: 0.0 s of 60 s
+test-rules: tests/pre-integration-selection.test.mjs: 1.1 s of 60 s
+test-rules: tests/roadmap-organization.test.mjs: 0.1 s of 60 s
+test-rules: tests/target-creation-check.test.mjs: 1.0 s of 60 s
+test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
+test-rules: lane: 12.6 s of 300 s budget (reporting only)
+pre-integration check: mode=full base=b438a26b567961648e517c6201eb2b55138a8753 (docs/testing.md is outside the untested paths)
+exit=0

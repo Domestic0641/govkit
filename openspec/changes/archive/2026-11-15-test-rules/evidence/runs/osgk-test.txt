@@ -1,0 +1,129 @@
+paused tests: skipped 1 heavy file(s); set OSGK_RUN_HEAVY=1 to run them
+test-rules: running 10 small file(s), 2 s timeout per test
+✔ known turns pair calls and outputs, count usage once, and exclude owner wait (6.202955ms)
+✔ missing output, malformed stream, changed prompt, and truncated output are visible (1.567849ms)
+✔ summary admission precedes cost and frozen result classes (0.383762ms)
+✔ redaction removes declared paths and refuses common secret forms (1.280047ms)
+✔ nested process intervals are not double counted and changed session identity fails (0.743884ms)
+✔ distribution declares the kit root custom skills and managed launchers (8.307847ms)
+✔ custom namespace contains every kit skill once and no aliases (9.983696ms)
+✔ Documentation links and generated locators resolve to the canonical owner (100.542803ms)
+✔ instruction authoring aid is linked from its canonical documentation owner (6.691677ms)
+✔ CLI accepts displayed mode labels and keeps canonical lowercase state (2.637774ms)
+✔ mode normalization retains strict argument checks (0.909325ms)
+✔ instruction section nesting preserves hierarchy and literal fenced examples (1.312928ms)
+✔ assembled procedure rules and facts remain children of Agent instructions (0.519843ms)
+✔ impossible Markdown heading depth refuses instead of flattening hierarchy (0.272882ms)
+✔ empty and whitespace target values retain the typed parser refusal (0.358322ms)
+✔ publication policy distinguishes direct, PR, incompatible and unresolved routes (3.958822ms)
+✔ automatic remote deletion never substitutes for recovery and local safety (0.587644ms)
+✔ publication documentation retains cadence and separates workspace provisioning (15.872369ms)
+✔ checkpoint guidance preserves reliance and permits only qualified coherent successors (2.407373ms)
+✔ lifecycle consumers use generic placement and keep provisioning bounded (7.17832ms)
+✔ active improvement packets use the supported classes and metadata field (19.908672ms)
+✔ shared improvement owner, consumers, and links resolve (119.65043ms)
+✔ known disposition archive remains intact and linked (3.54382ms)
+✔ toLf converts CR LF and leaves LF, empty and lone CR input alone (1.104806ms)
+✔ splitLines gives the same lines for LF, CR LF and mixed input (2.691415ms)
+✔ stripFinalNewline removes exactly one final LF or CR LF (0.361442ms)
+✔ lineEndingKind classifies none, lf, crlf and mixed text (0.428482ms)
+✔ exact containment qualifies terminal local residue (1.218526ms)
+✔ exact merged PR evidence supports squash or rebase integration (2.251213ms)
+✔ dirty, occupied, divergent and recovery-bearing state is retained (0.626044ms)
+✔ completed change residue waits for Paseo workspace release (0.227122ms)
+✔ expected-tip races cancel mutation (0.627324ms)
+✔ active roadmaps are self-contained collections (11.685506ms)
+✔ roadmap-owned review and reference history remains with its collection (4.327624ms)
+✔ migrated roadmap links resolve from their final locations (70.986798ms)
+✔ a clean small file passes (3.048377ms)
+✔ no-size, large-size and stale-size (1.180367ms)
+✔ a paused file needs no size and is not scanned (0.481723ms)
+✔ small-spawn: child_process and Git isolation, medium allowed, exemption honoured (0.839045ms)
+✔ nested-runner: --test argument and run import; --test-reporter is fine (0.441883ms)
+✔ clone rule: a Git clone call and a clone argument, exemption honoured (0.311282ms)
+✔ an exemption suppresses only its named rule (0.496523ms)
+✔ ratchet: starting state accepts every entry (0.199321ms)
+✔ ratchet: added entry, raised limit and widened exemption fail; lowered or removed pass (1.160726ms)
+✔ ratchet: a renamed file counts as an added entry (1.010606ms)
+✔ ratchet: an entry with only exempt raised above the 60 s default is raised (1.519209ms)
+✔ ratchet: unresolved base is reported as ratchet-base-unresolved (0.245002ms)
+✔ fileLimit: size default, measured limit (0.174361ms)
+✔ timings: within budget passes silently (0.371642ms)
+✔ timings: file over budget but within timeout is reported, not failed (0.379842ms)
+✔ timings: file over its timeout fails (0.492643ms)
+✔ timings: fileSeconds changes the limit and the timeout (0.350002ms)
+✔ timings: test over budget is reported; over twice the budget fails (0.321641ms)
+✔ timings: lane over budget is reported and does not fail (0.193201ms)
+✔ timings: a file with no timing is named and its limit unchecked (0.157921ms)
+✔ selectRunnable refuses files without a size, paused ones included (0.309922ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 457.296163
+test-rules: running 5 medium file(s), 20 s timeout per test
+✔ repository checkout policy overrides autocrlf and preserves binary bytes (59.327733ms)
+✔ instruction sections accept CRLF without weakening anchor checks (2.474094ms)
+✔ loaded kernel comparison tolerates only CRLF differences (0.315482ms)
+✔ runtime and schema agree on portable absolute filesystem identities (3.256899ms)
+✔ route resolution accepts the native checkout and refuses unknown entries (24.650699ms)
+✔ only fully correlated pre-serving refusals preserve native history (1.123887ms)
+✔ unbound parser refusal stays ordinary diagnostic, not proof of native continuity (0.655164ms)
+✔ native context accepts absolute session paths but still verifies worktree (5.951233ms)
+✔ both source-loader predicates reject native parent and cross-drive escapes (4.121823ms)
+✔ both source loaders refuse directory-link escapes and preserve contained reads (7.564083ms)
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+✔ Git fact extraction preserves meaningful trailing spaces in checkout paths (85.246198ms)
+✔ qualified outbound review request publishes once and verifies before handoff (135.713641ms)
+✔ generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff (712.556354ms)
+✔ an inherited GIT_DIR cannot redirect fixture git commands into a real repository (77.119592ms)
+✔ no test writes identity with git config, and every test that spawns git imports the helper (6.182274ms)
+✔ skip-list-only changes skip the suite and list the paths (68.818266ms)
+✔ one path outside the skip list runs the full suite (313.596758ms)
+✔ an empty diff runs the full suite (48.347191ms)
+✔ an unresolvable default branch or a failing git step runs the full suite (89.479262ms)
+✔ a changed model-roles.yaml overlay runs the full suite (63.796677ms)
+✔ the index decides, not HEAD (rehearsal layout) (120.791597ms)
+✔ quarantine-style object directories give the same modes (102.941777ms)
+✔ a detached two-parent integration commit follows its changed paths (226.413389ms)
+✔ creation observes complete membership and reuses equal immutable objects without a write route (17.82338ms)
+✔ creation paginates all branch and draft PR heads to immutable content (5.034228ms)
+✔ exact active/archive/canonical-branch collisions stop creation and preserve attribution (4.744707ms)
+✔ truncation, inaccessible fork heads, malformed coverage and page limits never clear absence (5.079069ms)
+✔ a changed branch or PR membership/head invalidates retained creation evidence (2.263213ms)
+✔ normal gh authentication is used only for bounded GET calls and safe errors (2.118852ms)
+✔ cached equal-head classification still obeys time and retained-evidence bounds (78.46464ms)
+✔ root creation front door returns clear/collision/incomplete without credential or Git effects (913.877802ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1436.684133
+test-rules: tests/line-endings.test.mjs: 0.0 s of 60 s
+test-rules: tests/git-isolation.test.mjs: 0.1 s of 60 s
+test-rules: tests/local-residue.test.mjs: 0.0 s of 60 s
+test-rules: tests/frame-cli-mode.test.mjs: 0.0 s of 60 s
+test-rules: tests/agent-action-runtime-platform.test.mjs: 0.2 s of 60 s
+test-rules: tests/target-creation-check.test.mjs: 1.0 s of 60 s
+test-rules: tests/documentation-target-review.test.mjs: 0.1 s of 60 s
+test-rules: tests/distribution-boundary.test.mjs: 0.0 s of 60 s
+test-rules: tests/improvement-organization.test.mjs: 0.1 s of 60 s
+test-rules: tests/roadmap-organization.test.mjs: 0.1 s of 60 s
+test-rules: tests/pre-integration-selection.test.mjs: 1.0 s of 60 s
+test-rules: tests/governed-publication-policy.test.mjs: 0.0 s of 60 s
+test-rules: tests/external-advisory-publication.test.mjs: 0.8 s of 60 s
+test-rules: tests/confirm-frame-eval.test.mjs: 0.0 s of 60 s
+test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
+test-rules: lane: 2.0 s of 300 s budget (reporting only)
+exit=0

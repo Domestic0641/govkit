@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, fileLimit, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
+
+// Forbidden patterns are assembled so this file does not itself match them.
+const quoted = (text) => `'${text}'`;
+const TEST_FLAG = quoted('--te' + 'st');
+const CLONE = quoted('clo' + 'ne');
+const CLONE_RULE = 'clo' + 'ne';
+const CHILD = 'child_' + 'process';
+const GIT_CLONE = 'git ' + 'clo' + 'ne';
+
+const A = 'tests/a.test.mjs';
+const B = 'tests/b.test.mjs';
+const clean = {files: [A], paused: [], read: () => 'export {};', sizes: {[A]: 'small'}, limits: {}, baseLimits: 'absent'};
+const rules = (overrides) => checkTestRules({...clean, ...overrides}).map(({file, rule}) => `${file}:${rule}`);
+
+test('a clean small file passes', () => assert.deepEqual(rules({}), []));
+
+test('no-size, large-size and stale-size', () => {
+  assert.deepEqual(rules({sizes: {}}), [`${A}:no-size`]);
+  assert.deepEqual(rules({sizes: {[A]: 'large'}}), [`${A}:large-size`]);
+  assert.deepEqual(rules({sizes: {[A]: 'huge'}}), [`${A}:large-size`]);
+  assert.deepEqual(rules({sizes: {[A]: 'small', [B]: 'small'}}), [`${B}:stale-size`]);
+  assert.deepEqual(rules({files: [A, B], paused: [B], sizes: {[A]: 'small', [B]: 'small'}}), [`${B}:stale-size`]);
+});
+
+test('a paused file needs no size and is not scanned', () => {
+  assert.deepEqual(rules({files: [A, B], paused: [B], read: (f) => (f === B ? `import 'node:${CHILD}'; ${TEST_FLAG}` : '')}), []);
+});
+
+test('small-spawn: child_process and Git isolation, medium allowed, exemption honoured', () => {
+  for (const text of [`import {spawnSync} from 'node:${CHILD}';`, `const cp = require('${CHILD}');`, `import '../tests/support/git-${'isolation'}.mjs';`]) {
+    assert.deepEqual(rules({read: () => text}), [`${A}:small-spawn`], text);
+    assert.deepEqual(rules({read: () => text, sizes: {[A]: 'medium'}}), [], text);
+    assert.deepEqual(rules({read: () => text, limits: {[A]: {exempt: ['small-spawn']}}, baseLimits: {[A]: {exempt: ['small-spawn']}}}), [], text);
+  }
+});
+
+test('nested-runner: --test argument and run import; --test-reporter is fine', () => {
+  assert.deepEqual(rules({read: () => `spawn(process.execPath, [${TEST_FLAG}, 'x'])`}), [`${A}:nested-runner`]);
+  assert.deepEqual(rules({read: () => `import {run} from 'node:${'te' + 'st'}';`}), [`${A}:nested-runner`]);
+  assert.deepEqual(rules({read: () => `import test, {run} from 'node:${'te' + 'st'}';`}), [`${A}:nested-runner`]);
+  assert.deepEqual(rules({read: () => `import test, {describe} from 'node:test'; ${quoted('--test-reporter')}`}), []);
+});
+
+test('clone rule: a Git clone call and a clone argument, exemption honoured', () => {
+  assert.deepEqual(rules({read: () => `git([${CLONE}, '--bare', a, b])`, sizes: {[A]: 'medium'}}), [`${A}:clone`]);
+  assert.deepEqual(rules({read: () => `// run ${GIT_CLONE} here`, sizes: {[A]: 'medium'}}), [`${A}:clone`]);
+  const limits = {[A]: {exempt: [CLONE_RULE]}};
+  assert.deepEqual(rules({read: () => `git([${CLONE}])`, sizes: {[A]: 'medium'}, limits, baseLimits: limits}), []);
+});
+
+test('an exemption suppresses only its named rule', () => {
+  const limits = {[A]: {exempt: [CLONE_RULE]}};
+  assert.deepEqual(rules({read: () => `${TEST_FLAG} ${CLONE}`, sizes: {[A]: 'medium'}, limits, baseLimits: limits}), [`${A}:nested-runner`]);
+});
+
+test('ratchet: starting state accepts every entry', () => {
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 500, exempt: [CLONE_RULE]}}, baseLimits: 'absent'}), []);
+});
+
+test('ratchet: added entry, raised limit and widened exemption fail; lowered or removed pass', () => {
+  const base = {[A]: {fileSeconds: 100, exempt: [CLONE_RULE]}};
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE]}}, baseLimits: base}), []);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 90, exempt: [CLONE_RULE]}}, baseLimits: base}), []);
+  assert.deepEqual(rules({limits: {}, baseLimits: base}), []);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 101, exempt: [CLONE_RULE]}}, baseLimits: base}), [`${A}:ratchet`]);
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 100, exempt: [CLONE_RULE, 'small-spawn']}}, baseLimits: base}), [`${A}:ratchet`]);
+  assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits: {[B]: {fileSeconds: 10}}, baseLimits: base}), [`${B}:ratchet`]);
+});
+
+test('ratchet: a renamed file counts as an added entry', () => {
+  assert.deepEqual(rules({files: [B], sizes: {[B]: 'small'}, limits: {[B]: {fileSeconds: 100}}, baseLimits: {[A]: {fileSeconds: 100}}}), [`${B}:ratchet`]);
+});
+
+test('ratchet: an entry with only exempt raised above the 60 s default is raised', () => {
+  assert.deepEqual(rules({limits: {[A]: {fileSeconds: 61}}, baseLimits: {[A]: {exempt: [CLONE_RULE]}}}), [`${A}:ratchet`]);
+});
+
+test('stale-limit: an entry for a missing or paused file is flagged', () => {
+  const limits = {[B]: {fileSeconds: 10}};
+  assert.deepEqual(rules({limits}), [`${B}:stale-limit`]);
+  assert.deepEqual(rules({files: [A, B], paused: [B], limits}), [`${B}:stale-limit`]);
+  assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits}), []);
+});
+
+test('parseBaseLimits: reads the literal without importing; an inventory with an import is fine', () => {
+  const text = `import {x} from './missing.mjs';\nexport const TEST_LIMITS = Object.freeze({\n  '${A}': { exempt: ['x'], fileSeconds: 5 },\n});\nexport const Y = {a: 1};`;
+  assert.deepEqual(parseBaseLimits(text), {[A]: {exempt: ['x'], fileSeconds: 5}});
+  assert.deepEqual(parseBaseLimits('export const TEST_LIMITS = {};'), {});
+  assert.equal(parseBaseLimits('export const OTHER = {};'), 'absent');
+  assert.equal(parseBaseLimits('export const TEST_LIMITS = build();'), null);
+  assert.equal(parseBaseLimits('export const TEST_LIMITS = {a: process.exit(1)};'), null);
+});
+
+test('ratchet: unresolved base is reported as ratchet-base-unresolved', () => {
+  assert.deepEqual(rules({baseLimits: null}), ['null:ratchet-base-unresolved']);
+});
+
+test('fileLimit: size default, measured limit', () => {
+  assert.equal(fileLimit(A, 'small', {}), 60);
+  assert.equal(fileLimit(A, 'medium', {}), 60);
+  assert.equal(fileLimit(A, 'medium', {[A]: {fileSeconds: 12}}), 12);
+  assert.equal(BUDGETS.lane, 300);
+  assert.equal(TIMEOUT_FACTOR, 2);
+});
+
+const timing = (file, seconds, name = 't') => ({file, name, durationMs: seconds * 1000, passed: true});
+const evaluate = (entries, extra = {}) => evaluateTimings({files: [A], sizes: {[A]: 'medium'}, limits: {}, entries, laneSeconds: 10, ...extra});
+
+test('timings: within budget passes silently', () => {
+  const result = evaluate([timing(A, 5)]);
+  assert.equal(result.failed, false);
+  assert.deepEqual(result.lines, ['tests/a.test.mjs: 5.0 s of 60 s', 'lane: 10.0 s of 300 s budget (reporting only)']);
+});
+
+test('timings: file over budget but within timeout is reported, not failed', () => {
+  const result = evaluate([timing(A, 7), timing(A, 7, 'u'), ...Array(9).fill(0).map((_, i) => timing(A, 7, `v${i}`))]);
+  assert.equal(result.failed, false);
+  assert.match(result.lines.join('\n'), /over budget: tests\/a\.test\.mjs took 77\.0 s, limit 60 s/);
+});
+
+test('timings: file over its timeout fails', () => {
+  const result = evaluate(Array.from({length: 13}, (_, i) => timing(A, 9.5, `t${i}`)));
+  assert.equal(result.failed, true);
+  assert.match(result.lines.join('\n'), /over timeout: tests\/a\.test\.mjs took 123\.5 s, timeout 120 s/);
+});
+
+test('timings: fileSeconds changes the limit and the timeout', () => {
+  const limits = {[A]: {fileSeconds: 5}};
+  assert.equal(evaluate([timing(A, 8)], {limits}).failed, false);
+  assert.match(evaluate([timing(A, 8)], {limits}).lines.join('\n'), /over budget/);
+  assert.equal(evaluate([timing(A, 4), timing(A, 7, 'u')], {limits}).failed, true);
+});
+
+test('timings: test over budget is reported; over twice the budget fails', () => {
+  assert.equal(evaluate([timing(A, 11)]).failed, false);
+  assert.match(evaluate([timing(A, 11)]).lines.join('\n'), /over budget: .*"t" took 11\.0 s, budget 10 s/);
+  assert.equal(evaluate([timing(A, 21)]).failed, true);
+  assert.equal(evaluate([timing(A, 2.5)], {sizes: {[A]: 'small'}}).failed, true);
+  assert.equal(evaluate([timing(A, 1.5)], {sizes: {[A]: 'small'}}).failed, false);
+});
+
+test('timings: lane over budget is reported and does not fail', () => {
+  const result = evaluate([timing(A, 1)], {laneSeconds: 320});
+  assert.equal(result.failed, false);
+  assert.equal(result.laneOver, true);
+  assert.match(result.lines.at(-1), /lane: 320\.0 s of 300 s budget \(reporting only; over budget\)/);
+});
+
+test('timings: a file with no timing is named and its limit unchecked', () => {
+  const result = evaluate([]);
+  assert.equal(result.failed, false);
+  assert.match(result.lines[0], /no timing recorded for tests\/a\.test\.mjs/);
+});
+
+test('selectRunnable refuses files without a size, paused ones included', () => {
+  const sizes = {[A]: 'small'};
+  assert.deepEqual(selectRunnable([A, B], sizes), {runnable: [A], refused: [B]});
+  assert.deepEqual(selectRunnable(['tests/pi-extension.test.mjs']).refused, ['tests/pi-extension.test.mjs']);
+});

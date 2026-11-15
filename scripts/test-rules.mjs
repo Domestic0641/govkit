@@ -1,0 +1,208 @@
+#!/usr/bin/env node
+// This repository's test rules, made executable: sizes, budgets, the static
+// check, and the shared runner used by ./osgk-test and
+// scripts/pre-integration-check.mjs. The rules and their reasons are in
+// docs/testing.md ("Test rules"). Sizes and recorded limits live in
+// scripts/test-inventory.mjs.
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join, relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {runInNewContext} from 'node:vm';
+import {PAUSED_TEST_FILES} from './paused-tests.mjs';
+import {TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+
+// Seconds. A test is judged against its size's `test` budget; a file against
+// its size's `file` budget unless TEST_LIMITS gives it a measured limit; the
+// lane is the wall-clock total of all runs and is reported, never failed.
+export const BUDGETS = Object.freeze({
+  small: Object.freeze({test: 1, file: 60}),
+  medium: Object.freeze({test: 10, file: 60}),
+  lane: 300,
+});
+export const TIMEOUT_FACTOR = 2;
+const RULES = ['clone', 'nested-runner', 'small-spawn'];
+
+// ---- limits (pure) ----
+
+export function fileLimit(path, size, limits = TEST_LIMITS) {
+  return limits[path]?.fileSeconds ?? BUDGETS[size].file;
+}
+
+// Compare timing lines with budgets. `entries` are the reporter's lines with
+// repository-relative `file`. Only a test or file over TIMEOUT_FACTOR x its
+// budget sets `failed`; a time over budget is only reported.
+export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS, entries, laneSeconds}) {
+  const lines = [];
+  let failed = false;
+  for (const file of files) {
+    const own = entries.filter((entry) => entry.file === file);
+    if (!own.length) { lines.push(`no timing recorded for ${file}; its file limit was not checked`); continue; }
+    const size = sizes[file];
+    const testBudget = BUDGETS[size].test;
+    for (const entry of own) {
+      const seconds = entry.durationMs / 1000;
+      if (seconds > testBudget * TIMEOUT_FACTOR) { failed = true; lines.push(`over timeout: ${file}: "${entry.name}" took ${seconds.toFixed(1)} s, timeout ${testBudget * TIMEOUT_FACTOR} s (${size} test budget ${testBudget} s)`); }
+      else if (seconds > testBudget) lines.push(`over budget: ${file}: "${entry.name}" took ${seconds.toFixed(1)} s, budget ${testBudget} s (${size})`);
+    }
+    const total = own.reduce((sum, entry) => sum + entry.durationMs, 0) / 1000;
+    const limit = fileLimit(file, size, limits);
+    if (total > limit * TIMEOUT_FACTOR) { failed = true; lines.push(`over timeout: ${file} took ${total.toFixed(1)} s, timeout ${limit * TIMEOUT_FACTOR} s (file limit ${limit} s)`); }
+    else if (total > limit) lines.push(`over budget: ${file} took ${total.toFixed(1)} s, limit ${limit} s`);
+    else lines.push(`${file}: ${total.toFixed(1)} s of ${limit} s`);
+  }
+  const over = laneSeconds > BUDGETS.lane;
+  lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${BUDGETS.lane} s budget (reporting only${over ? '; over budget' : ''})`);
+  return {failed, lines, laneOver: over};
+}
+
+// ---- static check (pure) ----
+
+const RE_SPAWN = /(?:from\s*|import\s*\(\s*|require\s*\(\s*)['"](?:node:)?child_process['"]|['"][^'"]*git-isolation(?:\.mjs)?['"]/;
+const RE_NESTED = /['"]--test['"]|import\s*(?:[\w$]+\s*,\s*)?\{[^}]*\brun\b[^}]*\}\s*from\s*['"](?:node:)?test['"]/;
+const RE_CLONE = /\bgit\s+clone\b|['"]clone['"]/;
+
+// baseLimits: the merge base's TEST_LIMITS; 'absent' when the base has no
+// TEST_LIMITS export (the ratchet is being set up: every entry is accepted);
+// null when the base could not be resolved.
+export function checkTestRules({files, paused = PAUSED_TEST_FILES, read, sizes = TEST_SIZES, limits = TEST_LIMITS, baseLimits}) {
+  const problems = [];
+  const add = (file, rule) => problems.push({file, rule});
+  const exempt = (file, rule) => limits[file]?.exempt?.includes(rule) === true;
+  const unpaused = files.filter((file) => !paused.includes(file));
+  for (const file of unpaused) {
+    const size = sizes[file];
+    if (size === undefined) add(file, 'no-size');
+    else if (size !== 'small' && size !== 'medium') add(file, 'large-size');
+  }
+  for (const file of Object.keys(sizes)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-size');
+  for (const file of unpaused) {
+    const text = read(file);
+    if (sizes[file] === 'small' && RE_SPAWN.test(text) && !exempt(file, 'small-spawn')) add(file, 'small-spawn');
+    if (RE_NESTED.test(text) && !exempt(file, 'nested-runner')) add(file, 'nested-runner');
+    if (RE_CLONE.test(text) && !exempt(file, 'clone')) add(file, 'clone');
+  }
+  for (const file of Object.keys(limits)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-limit');
+  if (baseLimits === null) add(null, 'ratchet-base-unresolved');
+  else if (baseLimits !== 'absent') {
+    for (const [file, entry] of Object.entries(limits)) {
+      const before = baseLimits[file];
+      if (!before) { add(file, 'ratchet'); continue; }
+      const size = sizes[file] ?? 'medium';
+      if (fileLimit(file, size, limits) > fileLimit(file, size, baseLimits)) add(file, 'ratchet');
+      else if ((entry.exempt ?? []).some((rule) => !(before.exempt ?? []).includes(rule))) add(file, 'ratchet');
+    }
+  }
+  return problems;
+}
+
+// ---- repository wiring ----
+
+export function testFiles(cwd = root) {
+  return readdirSync(join(cwd, 'tests')).filter((name) => name.endsWith('.test.mjs')).sort().map((name) => `tests/${name}`);
+}
+
+function git(cwd, args) {
+  const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
+  return result.error || result.status !== 0 ? null : result.stdout;
+}
+
+// The TEST_LIMITS literal in an inventory's text, read without importing the
+// file: 'absent' when there is no export, null when the value is not a plain
+// object literal. The literal is evaluated in an empty context, so it cannot
+// reach imports or the host; the rest of the inventory may import anything.
+export function parseBaseLimits(text) {
+  const head = /export\s+const\s+TEST_LIMITS\s*=\s*(?:Object\.freeze\s*\(\s*)?/.exec(text);
+  if (!head) return 'absent';
+  const open = head.index + head[0].length;
+  if (text[open] !== '{') return null;
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === '{') depth++;
+    else if (text[i] === '}' && --depth === 0) {
+      try { return JSON.parse(runInNewContext(`JSON.stringify(${text.slice(open, i + 1)})`, Object.create(null), {timeout: 1000})); } catch { return null; }
+    }
+  }
+  return null;
+}
+
+// The merge base's TEST_LIMITS, 'absent', or null when it cannot be resolved.
+export function resolveBaseLimits(cwd = root) {
+  const head = git(cwd, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim();
+  if (!head?.startsWith('origin/')) return null;
+  const base = git(cwd, ['merge-base', 'HEAD', `refs/heads/${head.slice('origin/'.length)}`])?.trim();
+  const text = base && git(cwd, ['show', `${base}:scripts/test-inventory.mjs`]);
+  return text ? parseBaseLimits(text) : null;
+}
+
+export async function staticCheck({cwd = root, resolveBase = resolveBaseLimits} = {}) {
+  return checkTestRules({files: testFiles(cwd), read: (file) => readFileSync(join(cwd, file), 'utf8'), baseLimits: await resolveBase(cwd)});
+}
+
+// Split selected files into those with a size and those without.
+export function selectRunnable(files, sizes = TEST_SIZES) {
+  return {runnable: files.filter((file) => sizes[file] !== undefined), refused: files.filter((file) => sizes[file] === undefined)};
+}
+
+function printProblems(problems) {
+  for (const {file, rule} of problems) process.stderr.write(`test-rules: ${rule}${file ? `: ${file}` : ''}\n`);
+}
+
+// Shared runner. Runs the static check, refuses files without a size, runs
+// one `node --test` per size with that size's per-test timeout, then checks
+// file times and prints the lane total. Returns the exit code.
+export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase}) {
+  const problems = await staticCheck({cwd, resolveBase});
+  const fatal = problems.filter((p) => p.rule !== 'ratchet-base-unresolved' || failOnUnresolvedBase);
+  for (const problem of problems) if (!fatal.includes(problem)) process.stderr.write('test-rules: warning: ratchet-base-unresolved; the limits ratchet was not checked\n');
+  if (fatal.length) { printProblems(fatal); process.stderr.write('test-rules: the static check failed; no tests were run\n'); return 1; }
+  const {runnable, refused} = selectRunnable(files);
+  if (refused.length) {
+    for (const file of refused) process.stderr.write(`test-rules: refused (no size): ${file}\n`);
+    process.stderr.write('test-rules: files without a size are never run; no tests were run\n');
+    return 1;
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
+  const started = performance.now();
+  let failed = false;
+  try {
+    const entries = [];
+    for (const size of ['small', 'medium']) {
+      const group = runnable.filter((file) => TEST_SIZES[file] === size);
+      if (!group.length) continue;
+      const timeout = BUDGETS[size].test * TIMEOUT_FACTOR * 1000;
+      const timingFile = join(dir, `${size}.jsonl`);
+      process.stdout.write(`test-rules: running ${group.length} ${size} file(s), ${timeout / 1000} s timeout per test\n`);
+      const args = [...preload.flatMap((path) => ['--import', path]), '--test', `--test-timeout=${timeout}`,
+        '--test-reporter=spec', '--test-reporter-destination=stdout',
+        `--test-reporter=${join(root, 'scripts', 'test-timing-reporter.mjs')}`, `--test-reporter-destination=${timingFile}`, ...group];
+      const result = spawnSync(process.execPath, args, {cwd, stdio: 'inherit'});
+      if (result.error || result.status !== 0) failed = true;
+      try {
+        for (const line of readFileSync(timingFile, 'utf8').split('\n').filter(Boolean)) {
+          const entry = JSON.parse(line);
+          entries.push({...entry, file: relative(cwd, entry.file)});
+        }
+      } catch { /* no timing: reported by evaluateTimings */ }
+    }
+    const laneSeconds = (performance.now() - started) / 1000;
+    const report = evaluateTimings({files: runnable, entries, laneSeconds});
+    for (const line of report.lines) process.stdout.write(`test-rules: ${line}\n`);
+    if (report.failed) failed = true;
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+  return failed ? 1 : 0;
+}
+
+async function main() {
+  if (process.argv.length === 3 && process.argv[2] === '--check') {
+    const problems = await staticCheck();
+    printProblems(problems);
+    if (!problems.length) process.stdout.write('test-rules: static check passed\n');
+    process.exitCode = problems.length ? 1 : 0;
+  } else { process.stderr.write('usage: node scripts/test-rules.mjs --check\n'); process.exitCode = 2; }
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();
