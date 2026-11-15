@@ -8,7 +8,7 @@ through one session, staying focused without the per-message hook, and
 delegating execution. The planner delegated the questions to a fresh,
 read-only Claude Fable 5.2 session at medium thinking (owner: "now I'd like to
 delegate this to Fable 5.2 Medium"). The report below is copied unedited
-except that the host-local session reference at its end is removed.
+except that its title line is replaced by this header.
 
 The planner checked its main claims against the files before presenting it:
 the 2026-10-28 scope-check direction, the superseded planning lead, the

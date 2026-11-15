@@ -100,7 +100,10 @@ Roadmap Develop run.
     Q7 point 2's single delegate step and its schema rule are dropped.
   - **Fork.** The first form of fork is a fresh planner session started
     from a follow-up. Pi's own context-carrying fork is added only on
-    evidence. This narrows the 2026-10-28 direction above.
+    evidence. This narrows the 2026-10-28 direction above. No session index
+    is stored: an idea's sessions and content are found from its commits
+    and their trailers, which is how the 2026-10-28 "track sessions and
+    content by idea" is met.
   - **Split A6** into A6a and A6b, with no separate checkpoint item: each
     item applies the drift rule to the sources it reads.
   - **Easy to port.** Claude Code support is not needed now, but the design
@@ -150,8 +153,7 @@ work must be finished here before it.
 [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
 
 - the escalation ladder and the inbox;
-- Pi-native session creation, only if the runtime's B3 shows it cannot be
-  built before cutover;
+- Pi-native session creation (A6b designs no second launch backend);
 - the session graph and project control panel, starting with the Paseo panel
   spike;
 - the isolated-review tuning.
@@ -456,8 +458,9 @@ where the two meet.
 - **Status:** Proposed.
 - **Outcome:** One agreed design, drafted as actions and rules in the
   schema's shape, for the owner's scenarios of 2026-11-15. A6a and A6b
-  together replace the earlier item A6; a reference to A6 in a done item or
-  in the conversion process brief means both. A6a covers:
+  together replace the earlier item A6; a reference to A6 in the source
+  direction, a done item or the conversion process brief means both, and
+  the held routing rows are A6a's. A6a covers:
   - **The routing adapter.** Every row the ledgers hold as
     `routing-layer:<topic>` is resolved one of three ways: handled by today's
     Governance, adapter work, or after cutover. The `routing.*` rules are
@@ -484,7 +487,9 @@ where the two meet.
     archive, the closing message offers them, numbered. The owner's reply is
     an ordinary owner message, and each item taken enters its ordinary
     action. Anything not taken now is recommended as an idea left at its
-    intent, so that it is read with the other ideas' summaries.
+    intent, so that it is read with the other ideas' summaries. The same
+    closing list is offered when the owner ends work on an idea without a
+    change.
   - **Operations across related ideas.** One small planner action, entered
     from routing. It reads the ideas' summaries and sequence status, opens
     in full only the ideas that look related, and recommends a list of
@@ -514,7 +519,7 @@ where the two meet.
   - `openspec-kit2/docs/roadmap-as-idea.md`, with
     `workspace/docs/planning-lead.md` for its reasoning only (it is
     superseded);
-  - `docs/infrastructure-requirements.md` §1, §2 and §4;
+  - `openspec-kit2/docs/infrastructure-requirements.md` §1, §2 and §4;
   - the [2026-11-15 design review](evidence/2026-11-15-simplest-design-review.md),
     including its list of conflicts and gaps in the adopted design and
     drafts;
@@ -522,14 +527,15 @@ where the two meet.
     design replaces;
   - the improvement packets
     [`add-bounded-cheap-classifier`](../../improvements/features/add-bounded-cheap-classifier/)
-    (a possible engine for the reserve reminder) and
+    (read only to confirm that the reserve reminder, a static line from the
+    label, needs no classifier) and
     [`guard-bulk-rewrite-commands`](../../improvements/features/guard-bulk-rewrite-commands/)
     (a v1 guard, consistent with "no tool guard" in v2), read as inputs and
     left in place.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
   needs A3's answers to the infrastructure questions. It is text only, so it
   comes before the session mechanics that depend on it.
-- **Dependencies:** A3. It can run alongside A1. Routing rows that later
+- **Dependencies:** A3. It can start now. Routing rows that later
   sittings produce are placed against A6a's design, or held for A4b.
 - **Boundaries:**
   - Its first sitting applies the drift rule to the sources it reads, from
@@ -539,6 +545,8 @@ where the two meet.
   - No new engine, store or state machine.
   - Today's working modes, frame confirmation and footer stay in v1 until
     cutover.
+  - The real-use proofs run in Pi only; no proof is required in another
+    harness.
 - **Primary real-use proof:**
   - In a replayed real change, an insight for another idea is written as a
     follow-up without leaving the action, is raised by the agent with
@@ -585,6 +593,9 @@ where the two meet.
     adapter can be added later beside it.
 - **Inputs:**
   - A6a's design;
+  - the [2026-11-15 design review](evidence/2026-11-15-simplest-design-review.md),
+    section 3 items 2 (`same` once Execute runs fresh) and 7 (where an
+    executor's owner question is asked);
   - the current kit's `session-handoff` helper, planner and executor labels,
     work sessions and work returns, as the baseline the launches must match;
   - the improvement packets
@@ -605,7 +616,9 @@ where the two meet.
     watch any session in Paseo. Delivering the owner's reply live to the
     session that asked waits for the inbox, after cutover.
   - No second launch backend in the design, and no Claude Code adapter
-    built.
+    built. No stored session index.
+  - The real-use proofs run in Pi only; no proof is required in another
+    harness.
   - No new engine, store or state machine.
 - **Primary real-use proof:**
   - On a real change, the owner speaks only to the planner session; an
@@ -615,8 +628,8 @@ where the two meet.
     returns to the planner session.
   - A follow-up taken "now" opens a new planner session for a new idea in
     one step, and that session is found from the idea's commits.
-  - The adapter boundary is listed, and each item on it has a one-line
-    Claude Code equivalent or a stated gap.
+  - The adapter boundary is listed, and nothing in the design outside it
+    names something only Pi has.
 
 ### A1d. Account for every mechanical step and code-held behaviour
 
@@ -632,8 +645,8 @@ where the two meet.
     `.openspec-kit/lib/`, gets a home in the design: a rule, a helper, a
     runtime guard, or a drop the owner approves. Each part of the Pi
     extension is classed as dropped, moved into an `osgk` command, or kept in
-    the Pi adapter; each Pi adapter part gets one line naming what a Claude
-    Code adapter would need. The failure codes of the context binding take
+    the Pi adapter; each part on A6b's adapter list gets one line naming
+    what a Claude Code adapter would need. The failure codes of the context binding take
     one disposition, retired with the binding, when A6a retires it.
     Examples are the Governance
     reminder on each owner message, the recovery classes (`retry-safe`,
@@ -675,10 +688,13 @@ where the two meet.
   designs.
   All drafts are retired to history. `framework.md` is the one design text.
   It also takes item 43 (d): schema §5's list of conditional records, and
-  the schema's opening paragraph that still calls it a draft. It carries the
-  owner's 2026-11-15 execution decisions into the adopted `change.execute`:
-  Context `fresh`, the executor's level from the plan's marks, and the
-  `do-here` and `delegate-tasks` pair. It updates
+  the schema's opening paragraph that still calls it a draft. It applies the
+  owner's 2026-11-15 execution decisions at adoption, as recorded decisions
+  and not new design: `change.execute` at Context `fresh` with the
+  executor's level taken from the plan's marks, the `do-here` and
+  `delegate-tasks` pair, and the matching wording in the tasks template,
+  `change.write` and the `worker` profile. The executor-level rule is
+  revisited after the runtime's B5. It updates
   the helper list in `rule-mechanics.md` from A1d's inventory.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6a, A6b, A1d.

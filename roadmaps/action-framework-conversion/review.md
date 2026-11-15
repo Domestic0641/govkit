@@ -45,8 +45,11 @@ episodes are in the [review history](review-history/README.md).
     session, route statements, questions through the planner, launches
     through today's helper, a new session from a follow-up, one small
     harness adapter). A6b depends on A6a. The per-message hook, the stored
-    session index, a second launch backend and the planning lead as an input
-    are dropped.
+    session index and a second launch backend are dropped. The planning
+    lead as a design to extend is dropped; `planning-lead.md` stays only as
+    superseded background. The runtime B1 related-targets view is no longer
+    an A6a input: the related-ideas action reads summaries and sequence
+    status.
   - Drift: no separate checkpoint item. A6a and A6b each apply the standing
     drift rule to the sources they read; A4b's sweep runs for every ledger
     from its own recorded base.
@@ -76,7 +79,38 @@ episodes are in the [review history](review-history/README.md).
   `area-based-test-selection`, `cross-platform-line-endings`,
   `domain-packs`, `live-check-design-lessons`) are unrelated to these
   items.
-- **Review:** pending.
+- **Review:** automatic entry from Authoring commit `61467893`; new
+  coverage; Focused rigor. Stage 1 was isolated, as the owner asked: a
+  fresh, read-only Claude Fable 5.2 session at medium thinking, reviewing
+  against the approved explanation, its own earlier advice, the rest of the
+  roadmap, readability and the record. It found no material finding and ten
+  minor ones. Stage 2 accepted all ten:
+  - F1 and F2, approved points not written: A6a and A6b say the proofs run
+    in Pi only; the source direction and A6b say no session index is
+    stored, and how the 2026-10-28 "track sessions and content by idea" is
+    met.
+  - F3: the cutover line no longer implies Pi-native session creation
+    before cutover.
+  - F4 and F5: this record now says the planning lead is dropped as a
+    design to extend and kept as background, and that the B1
+    related-targets view is no longer an A6a input.
+  - F6: the closing list of follow-ups is also offered when work on an idea
+    ends without a change, as the advice said.
+  - F7: A4b applies the execution decisions as recorded decisions, names
+    the tasks template, `change.write` and the `worker` profile, and keeps
+    "revisited after B5".
+  - F8: the Claude Code equivalent lines are A1d's only; A6b's proof checks
+    that nothing outside the adapter names something only Pi has.
+  - F9: the classifier packet is read only to confirm that the reserve
+    reminder needs no classifier.
+  - F10: A6a "can start now"; the meaning of references to A6 includes the
+    source direction and gives the routing rows to A6a; A6b's inputs name
+    design review items 2 and 7; the evidence header says only its title
+    line was replaced; the infrastructure requirements path is written in
+    full.
+  Recheck (context-integrated, Verification): each correction is in the
+  text as recommended and changes no strategy; links resolve; no other line
+  changed. Result: stable.
 
 ## A1d widened to code and tests (2026-11-10)
 
