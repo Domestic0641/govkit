@@ -1,7 +1,8 @@
 # Roadmap - Test suite standards
 
 Status: Proposed — owner direction (2026-11-12); revised 2026-11-15 from the
-testing and CI review (revision 2, owner decisions in its section 8).
+testing and CI review (revision 2, owner decisions in its section 8), and
+corrected on 2026-11-15 after Item 2 to match its delivery.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -115,11 +116,14 @@ Rejected alternative:
 ### Item 2 - audit-tests
 
 - **Status:** Done; [audit-tests](../../openspec/changes/archive/2026-11-15-audit-tests/).
-- **Outcome:** Every test file is judged against the rules and recorded as
-  compliant, fixed or paused. Per-test bare remotes, clones and worktrees
-  give way to one Git template per session copied per test; helpers are
-  called in-process where possible; real `git` and `openspec` calls stay in
-  medium tests. When the audit ends, the change-lane limit becomes hard.
+- **Outcome:** Each of the 23 unpaused test files is judged against the
+  rules and recorded as compliant or fixed, with a short reason. A clone that
+  only sets up a test gives way to a cheaper set-up. A clone that is the
+  behaviour under test (`integration-check`) keeps a permanent exemption with
+  its reason. A helper call is converted in-process only as a local fix for a
+  file the audit finds out of rule. When the audit ends, the change-lane limit
+  becomes hard, with a 600 s timeout. The 9 paused files belong to Item 3 and
+  get no audit row.
 - **Dependencies:** Item 1.
 - **Next usable state:** The change lane fits 5 minutes.
 
@@ -128,8 +132,11 @@ Rejected alternative:
 - **Status:** Proposed.
 - **Outcome:** Each paused file's claims are listed, then the file is rebuilt
   within the rules or deleted, so no protected claim is lost silently. The
-  pause mechanism (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is
-  removed. A paused file runs again only in its fixed form.
+  paused files are judged against the rules, as Item 2 did for the unpaused
+  ones. Per-test bare remotes, clones and worktrees give way to one Git
+  template per session copied per test, because the heavy Git set-up is all in
+  these files. The pause mechanism (`scripts/paused-tests.mjs` and
+  `OSGK_RUN_HEAVY`) is removed. A paused file runs again only in its fixed form.
 - **Dependencies:** Item 2.
 - **Next usable state:** No paused tests; large tests live only in the slow
   lane.

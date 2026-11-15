@@ -30,6 +30,15 @@ Stable at `f6226a262` after the 2026-11-15 correction (Item 0 removed).
   integration, the updater or session handoff until Item 3. Change
   `restore-test-protection` was never created.
 
+- **Correction after Item 2 (owner, 2026-11-15):** `audit-tests` is Done
+  (archived `2026-11-15-audit-tests`, integrated at `f34494ecf`). The owner
+  chose option (a) in its plan preview ("Ok approve") and then "Approve"
+  for the roadmap correction: Item 2's outcome now matches its delivery; the
+  one Git template per session moves to Item 3; in-process helper calls are no
+  longer a goal and happen only as a local fix; the 9 paused files get no
+  Item 2 audit row. Publication to `origin/main` and release of
+  `change/audit-tests` were approved if the review is stable.
+
 ## Improvement scan
 
 - `features/area-based-test-selection`: relevant; referenced in Deferred, not
