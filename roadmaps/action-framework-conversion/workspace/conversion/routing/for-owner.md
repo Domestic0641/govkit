@@ -1,14 +1,21 @@
 # For the owner: routing, follow-ups and focus (A6a)
 
-Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2) and the live focus check (S3) add their results below. Every question has a recommendation.
+Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2), the live focus check (S3) and the remediation (R1) add their results below. Every question has a recommendation.
 
 ## What you are asked
 
-Five decisions (Q1 to Q5) and one confirmation (Q6). None blocks the audit or the live check. Each is drafted as recommended, so a "yes to all" changes nothing in the drafts.
+Eight decisions (Q1 to Q5 and Q7 to Q9) and one confirmation (Q6).
+
+- **Q1 to Q7 are drafted as recommended.** A yes to them changes nothing in the drafts.
+- **Q8 and Q9 are not drafted.** A yes to either adds one sentence to the drafts. Q9 also needs the DIRECT probe run again, and the plan returns it to the planner first.
+
+Q1 to Q6 are S1's, Q7 and Q8 the audit's, and Q9 the live check's. "Remediation result (R1)" below says how Q7 and Q8 were handled.
 
 ## Conflicts with the confirmed meaning
 
-None in substance. In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-up list is asked at a change's close (Q3).
+None in the drafts. In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-up list is asked at a change's close (Q3).
+
+One recommended answer would conflict, and so it is not drafted: Q8's, which drops a follow-up without a record, while your revision says a drop is recorded.
 
 ## Questions for the owner
 
@@ -75,7 +82,7 @@ On 2026-10-22 you asked that routing state the next action and its scope and wai
 - **N2. The conversion roadmap's A6a text** still says "one small planner action". Your revision replaced it; the text is reconciled at completion, as the plan says.
 - **N3. Placement.** All 433 rows have a placement: 358 are carried by the drafts, 67 stay with today's Governance (34 of them launch and session rows for A6b), 8 are superseded by your "no per-message hook" decision, and none waits for a post-cutover owner. The 36 rows that only mention routing in a note keep their own destinations.
 - **N4. Drift.** The plan expected about 19 changed source files. By exact source path 10 changed; all 24 changed kit files were read. Twelve held rows cite text that has since changed, all about session launches or the reminder. `conversion/routing/drift.md` has the detail.
-- **N5. Changes to adopted text are held, not made.** Thirteen held items (H-R1 to H-R13) give A4b the exact text for `framework.md`, `drafts/execute.md`, `drafts/review.md` and the parts of `drafts/complete.md` that S1 was not allowed to edit.
+- **N5. Changes to adopted text are held, not made.** Fourteen held items (H-R1 to H-R14; R1 added H-R14) give A4b the exact text for `framework.md`, `drafts/execute.md`, `drafts/review.md` and the parts of `drafts/complete.md` that S1 was not allowed to edit.
 - **N6. OpenSpec's own "not set up" text** (11 rows) stays with the generated OpenSpec skills. A governed project has OpenSpec installed, so the routing drafts add nothing for it.
 - **N7. The reserve reminder** is drafted and marked held in reserve. The live check decides whether it is adopted.
 
@@ -133,6 +140,38 @@ Written by S3 (Claude Opus 5.5, high, work session) on 2026-11-15. The detail is
 - Alternative: accept "first in the batch" as "before". DIRECT then passes 3/3 with and without the reminder, all three probes pass without the reminder, and the reminder stays in reserve.
 
 Live check: DIRECT runs direct-1 to direct-3 and direct-r1 to direct-r3.
+
+## Remediation result (R1)
+
+Written by R1 (Claude Fable 5.2, high, work session) on 2026-11-15. Each fix is listed in `conversion/routing/progress.md`.
+
+- **Seven of the audit's nine findings are fixed in the drafts:** AR-2 to AR-5 and AR-7 to AR-9. None needed a decision from you, and no placement changed.
+- **Q7 (AR-1) is drafted as recommended,** with one limit that R1 added. See "Q7 as drafted".
+- **Q8 (AR-6) is not drafted.** See "Q8 is left for you".
+- **Q9 (the DIRECT probe) is not drafted.** The probe failed with the reminder too. The plan sends that result back to the planner, and R1's task says not to fix it. `routing.focus` is unchanged, and so is every other rule a session always carries.
+- **The reminder stays in reserve.** No probe failed without it and passed with it.
+
+### Q7 as drafted
+
+An idea's open follow-ups are now listed at the approval stop of each of its actions: when you approve the objective, the sequence or a change's meaning. Each has a recommendation. "Send to its target" is the default when the destination idea exists, so one yes sends them, and the line is written to the destination at that action's commit.
+
+In a merge, the absorbed idea therefore gets its closing line when you approve the content moving. The agent then offers to close that idea as the next step.
+
+R1 limited this to ideas. A change's follow-ups still wait for its close, as your 2026-11-15 revision has it, because a sent line links to its evidence in the archived change. A change closes within days, and "now" is still available for it.
+
+- A **yes** to Q7 changes nothing in the drafts.
+- A **no** removes the paragraph "Before the close" from `routing.follow-up-outcomes`, and the lists at those stops (mapping: departure D10, held item H-R14). You would then answer "now" for each follow-up that closes another idea.
+
+### Q8 is left for you
+
+The recommended answer treats your decline as a drop that no ledger records. By then the change is archived, and an idea declined before its first record writes nothing. Your 2026-11-15 revision says a drop is recorded. The recommended answer would depart from that, and R1 may not draft a departure. So the drafts still say nothing about this case.
+
+- If you answer **as recommended**, this sentence is added to `routing.follow-up-outcomes` › "A destination that does not exist": "If the owner then does not approve the new idea, the follow-up is dropped: the agent says so, quoting the owner's words, and the line stays recorded only in the closed target's entry."
+- If you choose the **alternative**, Q5 changes with it: the new idea is created before the change completes.
+
+### Note
+
+- **N8. A follow-up noticed after the archive step.** The audit found that one sentence S1 added to `record-completion` could not be true. "Nothing is archived while a follow-up lacks an outcome" was placed in a step that runs after the archive step has moved the change. Your closing rule is kept by a check before anything is written (held item H-R8). The sentence now says what happens to a follow-up first written after that check: the close stops, the change is not integrated, and the outcome is asked at the acceptance stop when the action is entered again. In that one case the change's folder is already at its archive location, on the change's own branch. It needs no decision unless you want that case handled another way.
 
 ## Owner answers
 

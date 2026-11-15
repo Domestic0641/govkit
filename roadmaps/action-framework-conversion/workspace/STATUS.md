@@ -67,13 +67,14 @@ contradict a decision.
 
 ## Next step
 
-**A6a, change `design-routing-follow-ups-and-focus`: the audit (S2) and the live
-focus check (S3).** S1 is done: every held routing row is placed and the
-drafts are in `drafts/routing.md`. S2 audits the placements and replays the
-follow-up and related-ideas rules on paper. S3 tests the focus rules in Pi
-with no hook and decides the reserve reminder. The owner's questions are
-in `conversion/routing/for-owner.md`. The paragraph below is the earlier
-next step, for A1c, which is complete.
+**A6a, change `design-routing-follow-ups-and-focus`: the planner and the
+owner's answers.** S1, S2, S3 and R1 are done. Every held routing row is
+placed and the drafts are in `drafts/routing.md`. The audit's findings are
+fixed or with the owner. The live focus check's DIRECT probe failed with and
+without the reserve reminder, so under design D8 that result returns to the
+planner. The owner's questions Q1 to Q9 are in
+`conversion/routing/for-owner.md`. The paragraph below is the earlier next
+step, for A1c, which is complete.
 
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1, R2 and R3 are done. R3 restructured `archive-change` into three
@@ -494,9 +495,9 @@ nothing under `openspec-kit2/` changed except one path cite in
 | --- | --- | --- | --- |
 | 0 row collection | script | `held-rows.md`, `README.md` | done, `c26e6908` |
 | S1 drafting | Claude Fable 5.2 high | drift, placement, drafts, gaps, owner sheet | done, `S1 drift` to `S1 done` (11 commits) |
-| S2 audit | Claude Opus 5.5 high | `conversion/routing/audit.md` | not yet run |
-| S3 live focus check | Claude Opus 5.5 high (probes at low) | `live-check/results.md` in the change folder | not yet run |
-| R1 remediation | Claude Fable 5.2 high | only on the design's trigger (D8) | not yet decided |
+| S2 audit | Claude Opus 5.5 high | `conversion/routing/audit.md` | done, `S2 audit`: 9 findings, 5 material |
+| S3 live focus check | Claude Opus 5.5 high (probes at low) | `live-check/results.md` in the change folder | done, `S3 live check`: switch and unlabelled passed 3/3; DIRECT failed 0/3 with and without the reminder |
+| R1 remediation | Claude Fable 5.2 high | the audit's nine findings | done, `R1 remediation` |
 
 State after S1:
 
@@ -515,6 +516,25 @@ State after S1:
   change-initiate 436 problems, planning 7, frame 16, change 0, review 0,
   execute 0, complete 0.
 - Open for the owner: Q1 to Q6 of `conversion/routing/for-owner.md`.
+
+State after R1 (it replaces the lines above where they differ):
+
+- Audit findings: AR-2 to AR-5 and AR-7 to AR-9 are fixed in the drafts.
+  AR-1 is drafted as its question Q7 recommends. AR-6 is not drafted and
+  waits for the owner's answer to Q8.
+- Live check: the reserve reminder stays held in reserve. The DIRECT
+  probe's failure is the owner's question Q9 and returns to the planner.
+  R1 changed no rule a session always carries, so the focus rules the
+  probes ran on are the current text.
+- Held items for A4b: H-R1 to H-R14 (H-R14 is new). Departures: D1 to D10
+  (D10 is new).
+- Rows: still 433 placed, with the same placements. Three locators were
+  made more exact (frame R2153a and R2361, complete R74b).
+- `drafts/complete.md`: one sentence of `record-completion`'s added
+  paragraph was replaced. `check-mapping complete` gives the same output as
+  at base.
+- Open for the owner: Q1 to Q9 of `conversion/routing/for-owner.md`. Q1 to
+  Q7 are drafted as recommended. Q8 and Q9 are not drafted.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
