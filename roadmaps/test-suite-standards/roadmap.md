@@ -9,8 +9,8 @@ Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 The owner and agents can develop without the tests getting in the way. Every
 test has a size, and each size has a time limit that a tool enforces. The
 everyday change check fits within 5 minutes. Large tests run in a slow lane,
-never in the development loop, and the protection the paused tests gave comes
-back. The Kit then ships one small, platform-neutral test-suite standard that
+never in the development loop. The paused tests come back only once each is
+fixed to fit the rules or deleted. The Kit then ships one small, platform-neutral test-suite standard that
 hosted projects can adopt.
 
 The audience is the project owner and the agents that write and run tests,
@@ -67,45 +67,30 @@ so the rules here have numbers and automatic checks.
 
 ```mermaid
 flowchart LR
-    I0[0. Restore protection: slow lane] --> I1[1. Rules with numbers]
-    I1 --> I2[2. Audit every test]
-    I2 --> I3[3. Decide each paused test]
-    I1 --> I4[4. Kit test-suite standard]
+    I1[1. Rules with numbers] --> I2[2. Audit every test]
+    I2 --> I3[3. Fix or delete each paused test]
+    I3 --> I4[4. Kit test-suite standard]
     D[dagster-etl audit] -.-> I4
-    I0 -.-> I4
 ```
 
-Item 0 comes first because it needs no rules: it runs the paused files as
-they are, so protection returns while the rules are written. Rules come
-before the audit and the rebuild so neither recreates the problem. The audit
-comes before the paused-test decisions because the change lane must fit its
-limit first. Item 4 waits for dagster-etl's audit, which tests the draft
-rules on a real suite; its own helper tests run in Item 0's slow lane.
+Rules come first so neither the audit nor the rebuilt tests recreate the
+problem. The audit comes before the paused-test decisions because the change
+lane must fit its limit first. Item 4 waits for Item 3, because it edits the
+integration-check helper whose tests are paused, and for dagster-etl's audit,
+which tests the draft rules on a real suite.
 
-Simpler sequences were rejected:
+The owner decided on 2026-11-15 not to re-enable any paused test until it is
+fixed. The earlier Item 0 (run the paused files as a slow lane) and the
+manual pre-release run were removed. Until Item 3 lands, no check covers
+archiving, integration, the updater or session handoff; the owner accepted
+that risk.
 
-- **Rules first, without Item 0.** Less work, but the archive, integration
-  and updater claims would stay unprotected.
+Rejected alternative:
+
 - **Shipping the Kit standard now.** Its 10-minute ceiling would immediately
   make dagster-etl's `timeout: 3600` invalid and stop every completion there.
 
 ## Items
-
-### Item 0 - restore-protection
-
-- **Status:** Proposed. Can start now.
-- **Outcome:**
-  - The full suite is measured once on a quiet host.
-  - The 9 paused files run as OSGK's slow lane: when `main` has moved, before
-    each Kit release, and before integrating any change that touches the
-    integration-check helper, archiving, integration, the updater or session
-    handoff. Each run writes a slow-lane result record.
-- **Dependencies:** None.
-- **Boundaries:** The owner chooses the runner. A VPS scheduled job changes
-  the VPS and needs the owner's separate approval in this item's plan. One
-  heavy run per host at a time.
-- **Next usable state:** The paused files run again outside the development
-  loop, and a failure is seen.
 
 ### Item 1 - test-rules
 
@@ -121,7 +106,9 @@ Simpler sequences were rejected:
     file's limit is its measured time and may only go down; the lane limit
     reports only until Item 2 ends.
   - An automatic check for each mechanical rule.
-- **Dependencies:** Item 0 (measurement).
+- **Dependencies:** None. The plan starts by measuring the unpaused suite
+  once on a quiet host, to explain the rise from 175 s to 520 s and set the
+  starting limits. It does not run the paused files.
 - **Next usable state:** New tests are written to the rules and the checks
   stop violations.
 
@@ -136,13 +123,13 @@ Simpler sequences were rejected:
 - **Dependencies:** Item 1.
 - **Next usable state:** The change lane fits 5 minutes.
 
-### Item 3 - decide-paused-tests
+### Item 3 - fix-paused-tests
 
 - **Status:** Proposed.
 - **Outcome:** Each paused file's claims are listed, then the file is rebuilt
   within the rules or deleted, so no protected claim is lost silently. The
   pause mechanism (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is
-  removed.
+  removed. A paused file runs again only in its fixed form.
 - **Dependencies:** Item 2.
 - **Next usable state:** No paused tests; large tests live only in the slow
   lane.
@@ -169,9 +156,8 @@ Simpler sequences were rejected:
     project.
   - Upgrade notes name the migration step for projects declaring a larger
     `timeout`.
-- **Dependencies:** Item 1; dagster-etl's audit (its Phase 2). Item 0's slow
-  lane runs this change's integration-check helper tests, not its own
-  completion check.
+- **Dependencies:** Item 3 (its helper tests must be fixed first);
+  dagster-etl's audit (its Phase 2).
 - **Boundaries:** Released once. The Kit defines the lane and the record, not
   where the lane runs.
 - **Next usable state:** Hosted projects adopt one numeric, tool-enforced
@@ -189,8 +175,8 @@ change lane if it fits 5 minutes.
 
 - The roadmap authorizes no implementation; each item needs its own governed
   change.
-- The paused files stay paused until Item 3. Until Item 0 lands, run them by
-  hand before a release.
+- The paused files stay paused, and are not run by hand, until Item 3 fixes
+  or deletes each one.
 - A change that reduces test cost must not depend on running the costly
   tests.
 - Live agent runs and review-round cost are out of scope.

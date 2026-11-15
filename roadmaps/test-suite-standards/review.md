@@ -2,9 +2,7 @@
 
 ## Current result
 
-Stable at `78794ad29` (review 2026-11-15). Revised under GOVERNED
-`osgk-roadmap-develop`.
-It authorizes no implementation.
+Corrected 2026-11-15 (Item 0 removed). Awaiting Review.
 
 ## History and authority
 
@@ -23,6 +21,14 @@ It authorizes no implementation.
   tests, no release rule without releases, size limits, lane timeout and
   disposal apply to all. No publication choice was given, so the branch stays
   local and unpublished.
+
+- **Correction (owner, 2026-11-15):** asked to start Item 0, the owner
+  replied "I refuse to reenable tests until they are fixed. So no", then
+  "Approve" of the correction: remove Item 0's slow lane, fold one
+  quiet-host measurement into Item 1, drop the manual pre-release run, make
+  Item 4 depend on Item 3. Accepted risk: no check covers archiving,
+  integration, the updater or session handoff until Item 3. Change
+  `restore-test-protection` was never created.
 
 ## Improvement scan
 
