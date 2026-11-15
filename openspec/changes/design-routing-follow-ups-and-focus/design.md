@@ -37,7 +37,7 @@ completion).
 | 1. Drafting | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/s1-drafting.md` |
 | 2. Audit | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s2-audit.md` |
 | 3. Live focus check | fresh work session | `claude-bridge/claude-opus-5-5`, high (it drives probes run at low) | `C/sittings/s3-live-check.md` |
-| 4. Remediation (only on D8's trigger) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r1-remediation.md` |
+| 4. Remediation (only on D8's trigger) | work session in the drafting role (S1's pair; S1 itself is archived after its check and cannot be messaged) | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r1-remediation.md` |
 | 3r. Live check rerun (only if R1 changes focus-rule text; D8) | fresh work session | `claude-bridge/claude-opus-5-5`, high (probes at low) | `C/sittings/s3-live-check.md`, unchanged |
 
 Fable 5.2 for drafting was approved by the owner over the conversion
@@ -281,8 +281,10 @@ with and without the reminder. The reminder result is written to
 
 - A ledger unreadable by the script, a missing model slug or bridge entry,
   or a sitting writing outside its paths stops the run for the planner.
-- **R1 trigger (RF2).** R1 runs once when S2 lists any material item, or
-  when any S3 probe fails without the reminder.
+- **R1 trigger (RF2, RF11).** R1 runs once when S2's remediation list has
+  any item (material or minor), or when any S3 probe fails without the
+  reminder. R1 fixes every listed item within S1's paths, or writes it to
+  `for-owner.md` with the reason.
   - A probe that fails without the reminder but passes with it: R1 marks
     the reminder **adopted** in `W/drafts/routing.md`, as proposal item 6
     already provides. S3's runs with the reminder are its proof.

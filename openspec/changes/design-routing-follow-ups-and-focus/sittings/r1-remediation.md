@@ -1,4 +1,4 @@
-# R1: remediation (Claude Fable 5.2, high) — runs only if S2 or S3 finds material issues
+# R1: remediation (Claude Fable 5.2, high) — runs only if S2 lists any item or an S3 probe fails without the reminder
 
 ## Your frame and limits
 
@@ -34,8 +34,9 @@ Base is `2a15af7a`.
 ## Work
 
 Read `W/conversion/routing/audit.md`, `C/live-check/results.md` and
-`for-owner.md`. Fix every item labelled **material**, and minor items that
-touch the same text, within S1's permitted paths. Do not reopen placements
+`for-owner.md`. Fix every item in the audit's remediation list, material
+and minor, within S1's permitted paths, or write it to `for-owner.md` with
+the reason. Do not reopen placements
 the audit judged correct. If a fix would depart from `C/confirmed-meaning.md`,
 write it to `for-owner.md` instead. If `results.md` shows a probe that
 failed without the reminder and passed with it, mark the reserve reminder
