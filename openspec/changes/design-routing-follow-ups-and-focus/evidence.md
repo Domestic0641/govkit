@@ -428,3 +428,25 @@ duration: 16488ms
 
 Mode `full`, base `2a15af7a` (153 tests: 151 pass, 2 skipped, 0 fail).
 This is an early warning only; delivery is not complete (section 7).
+
+## 9. Escalation E1 correction and re-proof
+
+Resumed by a fresh Execute orchestrator (Pi, `claude-bridge/claude-opus-5-5`,
+medium) at `c125735e` after Plan Review E1 cycle 1 returned stable
+(plan `d24fd4c7`). OpenSpec preflight `ready` (1.14.1, Doctor healthy).
+`git diff --quiet fb8dcf81 -- C/sittings` exits 0, so the owner's
+execution "Yes" still covers the task files verbatim.
+
+### 9.1 Task 5.3: routing.focus label step: passed
+
+- Commit `fb580b31` `A6a E1: routing.focus label step`; 2 files, 3
+  insertions, nothing else changed:
+  - `W/drafts/routing.md`, `routing.focus` › "Switches": new last bullet
+    after "- Leaving GOVERNED and coming back writes a new label; the old
+    one is not revived.":
+    `- Write the label in a step of its own and see that it succeeded before any call that does the work; never send them in the same batch.`
+  - `W/conversion/routing/for-owner.md` Q9, after the "Alternative"
+    bullet: "**Drafted as recommended** (Plan Review escalation E1): the
+    sentence is the last bullet of `routing.focus` › "Switches". A no
+    removes it, and DIRECT is then judged on the alternative reading."
+- `git diff --check` clean on the commit.
