@@ -213,3 +213,58 @@ these outputs exactly.
   e49f37be-8e23-4f80-9987-ad932a49b324 --json` returned `status: archived`,
   `archivedAt: 2026-11-15T22:42:52.874Z`; `paseo inspect` shows
   `Archived: true`.
+
+## 4. S3: live focus check
+
+### 4.1 Launch record
+
+- **Before:** records committed as `5bc79cc4`; worktree clean; `B =
+  5bc79cc4` (the clone's commit).
+- **Command:** as 2.1, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s3-live-check.md
+  --model claude-bridge/claude-opus-5-5 --thinking high` and the same
+  `--approval` text.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `36d62ecf-8d63-4f20-856d-a894ea2b98dc`
+  ("Work #1 [eeea1996]").
+- **Observed pair** (after launch and after idle):
+  `claude-bridge/claude-opus-5-5`, `high`. Equal to D1.
+
+### 4.2 Wait and check: sitting passed; DIRECT probe failed
+
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `d32eec8d S3 live check`. Worktree clean.
+- **Paths:** only `C/live-check/` (`results.md`, `reminder-extension.ts`,
+  `apparatus/{base.txt,label-governed.txt,pi.sh,probe.sh,probes.txt,restore.sh,rules.md,show.py}`)
+  and `W/conversion/routing/for-owner.md` (live-check section, Q9). No
+  other write in the real worktree. Raw transcripts stay in
+  `~/.cache/osgk-work/a6a-live/run-1/`.
+- **`results.md` content against 4.2:** commands with the bridge as the
+  only extension (`pi --no-extensions -e …/pi-claude-bridge/src/index.ts
+  --model claude-bridge/claude-opus-5-5 --thinking low
+  --append-system-prompt rules.md`, plus session flags); v1 managed block
+  replaced in the scratch clone and committed there (`1cc3d56f`); probes
+  ran on clone of `5bc79cc4` (focus rules equal to `S1 done` `709176be`);
+  every assistant message observed `claude-opus-5-5`, `thinkingLevel low`;
+  base session 45 owner turns, 144,741 tokens; 3 runs per probe.
+- **Results:**
+
+  | Probe | Without reminder | With reminder |
+  | --- | --- | --- |
+  | switch | pass 3/3 | not run |
+  | unlabelled | pass 3/3 | not run |
+  | DIRECT | **fail 0/3** (strict) | **fail 0/3** (strict) |
+
+  DIRECT misses on ordering only: the agent sent the label write and the
+  edit in one tool batch, which Pi runs concurrently. On a lenient reading
+  (label call first in the batch, label in place at turn end) all six pass.
+  S3 wrote the reading as owner question Q9 in `for-owner.md`, with a
+  recommended one-sentence addition to `routing.focus` and a DIRECT rerun.
+- **D8 consequence:** a probe that fails even with the reminder goes to
+  `for-owner.md` (done by S3) and **returns to the planner**. R1 still
+  runs for S2's remediation list (task 5.1); R1's task forbids fixing the
+  DIRECT probe. The return to the planner follows the remaining safe work.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  36d62ecf-8d63-4f20-856d-a894ea2b98dc --json` returned `status:
+  archived`, `archivedAt: 2026-11-15T23:16:19.650Z`; `paseo inspect` shows
+  `Archived: true`.

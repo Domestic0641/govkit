@@ -24,8 +24,8 @@ launch record into `C/evidence.md` with that sitting's check.
 
 ## 4. S3: live focus check
 
-- [ ] 4.1 Launch S3 per D2 (`C/sittings/s3-live-check.md`, `claude-bridge/claude-opus-5-5`, high). Record as in 2.1.
-- [ ] 4.2 Wait and check per D2. Expected: one commit `S3 live check`; `C/live-check/results.md` with commands (bridge as the only extension; v1 block removed in the scratch clone), the commit the probes ran on, the probes' model `claude-opus-5-5` at `low`, 3 runs per probe, and pass/fail for switch, DIRECT and unlabelled without and (if run) with the reminder; `C/live-check/reminder-extension.ts` only if a probe failed; the recommendation in `for-owner.md`; no write in the real worktree outside `C/live-check/` and `for-owner.md`. Archive S3. Record in `C/evidence.md`.
+- [x] 4.1 Launch S3 per D2 (`C/sittings/s3-live-check.md`, `claude-bridge/claude-opus-5-5`, high). Record as in 2.1.
+- [x] 4.2 Wait and check per D2. Expected: one commit `S3 live check`; `C/live-check/results.md` with commands (bridge as the only extension; v1 block removed in the scratch clone), the commit the probes ran on, the probes' model `claude-opus-5-5` at `low`, 3 runs per probe, and pass/fail for switch, DIRECT and unlabelled without and (if run) with the reminder; `C/live-check/reminder-extension.ts` only if a probe failed; the recommendation in `for-owner.md`; no write in the real worktree outside `C/live-check/` and `for-owner.md`. Archive S3. Record in `C/evidence.md`.
 
 ## 5. Remediation (conditional)
 
