@@ -71,3 +71,10 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   measurement; Item 4 depends on Item 3; the graph matches the items; the
   accepted risk is stated.
 - **Stage 2:** no findings. Stable.
+
+## Review 2026-11-15 (Item 2 correction, checkpoint `639773427`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Item 2 and Item 3 outcomes, header line, this record); Verification rigor; context-integrated.
+- **Stage 1:** checked the edited text against the confirmed strategy, the archived change's proposal and the owner's option (a). Item 2 states what was delivered. The Git template appears once, in Item 3. In-process calls appear only as a local fix. The sequence, dependencies and next usable states are unchanged. All links in both files resolve. `git diff --check` is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; no packet effects.
