@@ -23,3 +23,13 @@ All are implementation or evidence corrections within the confirmed meaning. The
 Observations (no action): lane timeout is judged after the run, matching the spec; the duplicated lane scenario is harmless; Human Acceptance 1 stays pending.
 
 - **Route:** implementation correction, new executor; delivery returns here for a `bounded` round 2.
+
+## Round 2
+
+- **Entry provenance:** automatic, Change Execute return of the round 1 corrections.
+- **Delivery:** `dcc19f76a` on `dabb9a2f1`; only `docs/testing.md`, `evidence.md` and `evidence/runs/*` changed; no code, test, plan or spec change; clean.
+- **Coverage / rigor:** `bounded` / Verification; context-integrated Stage 1.
+- **Checks here:** `node scripts/test-rules.mjs --check` passed; `tests/documentation-target-review.test.mjs` 2 pass; `openspec validate audit-tests --strict` valid; each saved run ends `exit=0`; fast lane line 2.2 s, integration lane 10.7 s, both with the 300 s budget and 600 s timeout.
+- **RF1-RF5:** each verified fixed as dispositioned; no new finding.
+- **Limitation carried:** the recorded pre-integration tree predates a trailing-whitespace strip of saved logs under `evidence/runs/` only.
+- **Result:** stable; ready for Human Acceptance 1 and owner acceptance.
