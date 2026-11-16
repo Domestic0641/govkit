@@ -886,3 +886,82 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
   This is read as yes to the isolated, `effectively-new` Stage 1 proposed
   above, with the reviewer pair `claude-bridge/claude-fable-5-2`, medium,
   in place of the role default (low).
+
+### CR-R2 Plan Review Stage 1 (isolated, effectively new)
+
+- **Session:** `eeddf407-6fa9-4613-8da1-ba0e5f2e8164`. Pair observed
+  `claude-bridge/claude-fable-5-2`, medium. Baseline `ddc0fc68`.
+- **Helper result:** `completed`, `review-collected`.
+- **Result:** `C/evidence/2026-11-16-cr2-plan-review-fable-medium.md`. Six
+  Feedback Items, Review Findings 1 to 5, and Limitations.
+
+### CR-R2 Plan Review Stage 2
+
+Everything is accepted. Corrections need the owner where they settle
+meaning; the rest are plan mechanics within decisions 1 to 6.
+
+- **Owner choices,** each with the planner's recommendation:
+  - **O-a (FI3.1), what "later" means.** It is the owner's decision. For
+    an existing destination it means *for its destination*. For a new idea
+    it means *create idea*, asked at the close. "Now" means *start now*. A
+    line stays undecided only when no owner is present.
+  - **O-b (RF2), unreachable lines.** The owner's answer at
+    `idea.intent`'s start is a `follow-up` entry in the ledger of the idea
+    that action works on. It names the line in `of`: *adopted* (this idea
+    now carries it) or *dropped* (with the owner's words). The fact skips
+    any line that a later entry names in `of`. RF3: a line naming an idea
+    that became a change follows it to that change. A realized idea's
+    lines are unreachable.
+  - **O-c (RF4), byte-identity failure.** R2 and R2f run the check
+    themselves before they commit. If the orchestrator's check still
+    fails, the planner restores the Statement bytes verbatim from
+    `run-3/rules.md`, in one recorded step. That step is not a new cycle.
+    Approving it now pre-approves the step.
+  - **O-d (FI6), Q7.** Decision 2 answers Q7 yes: approval stops list
+    undecided lines. Q7 is marked answered.
+  - **O-e (FI3.3), where the common-purpose text goes.** A paragraph in
+    the preamble `follow-ups`, which is pasted with every action. The
+    limitation: the text is not in the instruction file, so it applies
+    inside actions. `routing.target` › "Overlapping targets" already
+    applies to a bare owner message.
+- **Mechanics,** applied with the owner choices:
+  - **RF1.** R2f gets its own task file, `C/sittings/r2f-fixes.md`.
+    `r2-redraft.md` loses its "Fix pass" section.
+  - **FI1.** The fact is the source and `open-items` pastes what it
+    returns. The fact's name is set in D9.
+  - **FI2.**
+    - Received lines at an idea's close: the disposition entry records
+      *applied*, *followed* (to the idea that took the content) or
+      *dropped*. This settles where "applied" is recorded in replay (c).
+    - Workers do not collect lines. The launching action passes on what
+      they need.
+    - D9 gets a clause table: before and after for outcomes 2, 4 and 5,
+      and for replay (a).
+  - **FI3.**
+    - Outcome vocabulary: `none | destination | started | created |
+      adopted | dropped`.
+    - Outside GOVERNED, the line is carried by entering the destination
+      idea's `idea.intent` with the owner's yes, which writes it as that
+      idea's own line.
+    - Q3 and Q5 are changed by CR-R2, and Q8 is settled.
+  - **FI4.**
+    - When R2f runs, the replays on the final text are round 3's.
+    - After R2f, the orchestrator repeats the locator check.
+    - 8.7's tick before the handoff is an accepted limitation. If the
+      handoff fails, the manual packet is recorded.
+  - **FI5.**
+    - The "adapter items" bullet is removed.
+    - D6 has S2r's eight parts.
+  - **FI6.**
+    - The footer held item is mechanism-neutral, naming the three
+      mechanisms for A6b. An agent-written line needs live proof, held
+      with H-A4b-3.
+    - The proposal adds "or earlier on 'now'".
+    - D8's two choices are the planner's presentation; the owner may
+      choose otherwise.
+  - **RF5.** Correct "8.1 to 8.8" and the tick task in `C/findings.md`,
+    and the task count here (30: 23 done, 7 open). Add "Round 2" to R2's
+    read list.
+- **Route:** Change Update in this session, after the owner answers O-a
+  to O-e. Then a bounded return to Plan Review, because the corrections
+  are exact and listed.
