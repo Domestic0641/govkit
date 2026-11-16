@@ -281,3 +281,63 @@ three confirmed meaning changes (C1 to C3), with Q1 answered.
   `paseo archive b78b827a-42d0-44da-8d51-f8504e36e916 --json` returned
   `archived` at 2026-11-16T20:25:14Z; `paseo inspect` confirms
   `Archived: true`.
+
+## 4. Independent audit (S2)
+
+### 4.1 S2 launch
+
+- **Before (D2 step 1):** records committed as `d6d18252`
+  "design-planner-session-and-launches: execute F1 recorded; records
+  before S2"; worktree clean. **B = `d6d18252`.**
+- **Command** (Bash time limit 700 s), a new session:
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/s2-audit.md \
+    --model claude-bridge/claude-opus-5-5 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); task file as reviewed at 41a9751c"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `cd59fafc-aa4b-4930-97a0-11fc49beb460`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-opus-5-5` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-opus-5-5`, thinking `high`, cwd this worktree.
+  Matches D1. No per-launch question was asked (see 1.2).
+
+### 4.2 S2 wait, check and close
+
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B:** one, `57a88843` S2 audit. As expected.
+- **Files** (`git diff --name-only d6d18252 57a88843`):
+  `W/conversion/sessions/audit.md` (new), `for-owner.md` and
+  `progress.md`. Only permitted paths.
+  - `for-owner.md`: added lines only, one question N2 under "Questions
+    for the owner" › "Open". Nothing else changed.
+  - `progress.md`: S2's two rows in "Rewrite coverage" (part 10 of
+    `audit.md`; the question N2) and one "Handoff note (S2)".
+  - `audit.md`: parts 1 to 10 of design D7, with replays (a) to (g) in
+    part 4.
+- **Worktree:** clean. `git diff --check d6d18252 57a88843`: no finding.
+- **`--check`** (rerun by the orchestrator): exit 0, no failure in any
+  of the five sections.
+- **Items** (part 10): **12, of which 4 material and 8 minor.**
+  - Material: SA-1 (drafted templates in `W/drafts/templates/` still ask
+    for a separate execution approval, with no held item); SA-2 (H-S10
+    deletes the remote branch on the local-only route); SA-3 (H-S9's
+    wording keeps the branch that decision 2 removes); SA-4 (where the
+    change's planner session works once the worktree exists; an owner
+    decision, added as N2).
+  - Minor: SA-5 to SA-12 (the record of "start the plan" after "plan
+    only"; R2362/R2311h exclusion; SD8; SD7; a Claude Code stall-check
+    line; "another session" wording in eleven route rows; a garbled
+    `M-BM-7` in `for-owner.md`; "role" for "profile" on the sheet).
+  - S2's note asks F2 to update the sheet's opening, which still says
+    "One new question, N1".
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive cd59fafc-aa4b-4930-97a0-11fc49beb460 --json` returned
+  `archived` at 2026-11-16T20:49:51Z; `paseo inspect` confirms
+  `Archived: true`.
