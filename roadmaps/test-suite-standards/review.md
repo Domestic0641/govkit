@@ -2,7 +2,8 @@
 
 ## Current result
 
-Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
+Pending review of the 2026-11-16 host-lock and CI correction (Items 3e and 5).
+Previous stable checkpoint: `d22e704e9`.
 
 ## History and authority
 
@@ -62,12 +63,29 @@ Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
   to match before any build. Publication and branch release follow the
   earlier pattern only if separately approved.
 
+- **Host-lock and CI correction (owner, 2026-11-16):** after two
+  integration checks failed under load from other checkouts, the owner
+  directed "ok lets work on the smallest solution to solve immediate
+  conflicts bewteen tests across checkouts. then long term strategy has to
+  be CI." (source planner session `76df9b37-3507-4a51-8052-3f2d4d61e2a7`).
+  Options presented: an in-runner queue, then a single Node lock, then
+  plain `flock`. The owner raised complexity, tech debt and hosts without
+  `flock`, and replied "approve" to `flock` with a waiting message and a
+  no-`flock` fallback (Item 3e), CI as Item 5, and the host lock removed
+  from Deferred. No publication or cleanup release was given.
+
 ## Improvement scan
 
 - `features/area-based-test-selection`: relevant; referenced in Deferred, not
   used. Stays active, unchanged.
 - All other active packets (`bugs/*`, other `features/*`): unrelated.
 - No packet effects.
+
+## Cleanup inventory (2026-11-16)
+
+No releasable candidates. Kept as Paseo-held worktrees:
+`change/design-routing-follow-ups-and-focus` and
+`change/fix-cancellation-test-race-and-failure-logging`.
 
 ## Cleanup inventory (2026-11-15)
 

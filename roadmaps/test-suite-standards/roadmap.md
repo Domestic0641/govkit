@@ -4,7 +4,8 @@ Status: Proposed — owner direction (2026-11-12); revised 2026-11-15 from the
 testing and CI review (revision 2, owner decisions in its section 8), and
 corrected on 2026-11-15 after Item 2 to match its delivery, and on 2026-11-16
 to split Item 3 and drop large tests from OSGK, then after a strategy review
-to bound each change's total test cost.
+to bound each change's total test cost, and later that day to add a host
+test lock (Item 3e) and CI as the long-term direction (Item 5).
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -79,6 +80,8 @@ flowchart LR
     I3a2 --> I3b[3b. Updater, preflight, session handoff]
     I3b --> I3c[3c. Pi extension, action runtime; remove pause]
     I3c --> I4[4. Kit test-suite standard]
+    I3c --> I3e[3e. One test run at a time per host]
+    I3e --> I5[5. CI]
     D[dagster-etl audit] -.-> I4
 ```
 
@@ -128,6 +131,23 @@ Rejected alternatives:
   claim that needs it.
 - **Shipping the Kit standard now.** Its 10-minute ceiling would immediately
   make dagster-etl's `timeout: 3600` invalid and stop every completion there.
+
+Item 3e and Item 5 were added on 2026-11-16. Test runs from different
+checkouts on this 4-CPU host overlapped: two integration checks for
+`fix-cancellation-test-race-and-failure-logging` failed with file timeouts
+at load averages of 6.5 to 8, with lanes of about 190 s, while clean runs of
+the same tree took 114–122 s. Item 3e is the smallest stopgap; Item 5 is the
+long-term direction. Item 3e does not wait for Item 4 or Item 5.
+
+Rejected for Item 3e:
+
+- **A queue in the test runner** (arrival order, queue position, wait
+  estimate, status command): about 150–250 lines of custom code that CI
+  later replaces.
+- **A single Node lock with periodic status lines:** smaller, but still more
+  than the owner needs, which is to see why a run is not moving.
+- **`task-spooler` or `pueue`:** a host install on every host, with a
+  fallback still needed where it is missing.
 
 ## Items
 
@@ -249,6 +269,27 @@ Every part:
 - **Next usable state:** No paused tests and no large tests; the whole suite
   runs in the change lane.
 
+#### Item 3e - one test run at a time per host
+
+- **Status:** Proposed.
+- **Outcome:** The `osgk-test` entry point runs the tests under `flock` on
+  one lock file in the system temp directory, shared by every checkout on
+  the host. If the lock is free, the run starts as today. If it is busy, the
+  run prints one line naming the run that holds it (checkout, branch, start
+  time, from a note the holder writes beside the lock) and then waits. When
+  it starts, it reports how long it waited, separately from run time, so
+  waiting is never counted against a time limit or mistaken for a hung
+  test. Where `flock` is missing, such as on Windows, the run prints one
+  warning and runs without coordination. The lane is measured again once
+  runs no longer overlap; whether limits move to CPU time is decided from
+  those numbers.
+- **Dependencies:** None (Item 3c is done).
+- **Boundaries:** A stopgap. No queue order, queue position, wait estimate
+  or status command, and no coordination across hosts. It is removed or
+  kept only as a local fallback when Item 5 lands.
+- **Next usable state:** Test runs from different checkouts on this host
+  no longer overlap, and a waiting run says what it is waiting for.
+
 ### Item 4 - kit-test-standard
 
 - **Status:** Proposed; waits for dagster-etl's audit.
@@ -278,10 +319,29 @@ Every part:
 - **Next usable state:** Hosted projects adopt one numeric, tool-enforced
   test standard through the normal upgrade.
 
+### Item 5 - ci
+
+- **Status:** Proposed; long-term direction, no design yet.
+- **Outcome:** OSGK's completion checks run in CI, so the result does not
+  depend on which host holds the checkout or what else it is running. The
+  repository is on GitHub, so GitHub Actions is the first candidate.
+- **Decisions its plan must make:**
+  - GitHub-hosted runners or a self-hosted runner on this VPS;
+  - how the lifecycle's local checks (end of Execute, practice archive,
+    before integration) use a CI result when change branches are not yet
+    published, which touches the publication policy;
+  - whether Item 3e's lock is deleted or kept as the local fallback.
+- **Dependencies:** Item 3e. Independent of Item 4.
+- **Boundaries:** This repository's own CI. Item 4's boundary stays: the
+  Kit defines the lane and the record, not where the lane runs.
+- **Next usable state:** Completion checks give the same result from any
+  host.
+
 ## Deferred
 
-Added only when measurements show a need: a budget command, a host lock,
-plan-template fields and review checks. The
+Added only when measurements show a need: a budget command,
+plan-template fields and review checks. The host lock moved to Item 3e on
+2026-11-16 once the overlap failures above showed the need. The
 [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
 improvement is decided after Item 3c, from its measurements, leaning towards
 running the whole change lane if it fits 120 s.
