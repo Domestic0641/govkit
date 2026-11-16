@@ -1672,3 +1672,55 @@ change, before the runtime builds its session work.
   the Effect envelope (five work sessions, the fifth only on the
   owner's yes), tasks, and every other file.
 - **Return:** Plan Review in this session.
+
+### Plan Review of the third correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`ec97178d`, `update:
+  … Paseo as a layer on top of the engine; no Paseo adapter`).
+  Predecessor `0a0474eb`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `ec97178d`; worktree clean.
+- **Readiness:** `ready`. `openspec validate --strict` passes; 17 tasks,
+  12 done. `skip_specs: true` holds. The evidence labels are unchanged.
+- **Script:** `--check` exits 0 in all five sections, on F2's text.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** SA-4, cycle 1 (the same correction, redirected by the owner
+  before any sitting ran on it). **Coverage:** `bounded`. **Rigor:**
+  Focused. **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).**
+
+- **The owner's direction** is quoted in design D5, point 5, and each of
+  its three parts has a place: the engine unchanged with no Paseo
+  adapter; the layer on top, reading through the interface and grouping
+  by the label; and the owner working through the layer.
+- **What F3 drafts:** a harness-neutral passage in the command
+  `session`, one table in the adapters section, a held note and a
+  departure (F3 "Read first" 2 and 6; steps 2 and 5). The withdrawn
+  proposal is named in F3 as not to be drafted.
+- **The script:** its `neutral` section exempts the adapters section, so
+  the new table does not fail it; its `mentions` section reads the
+  collected files only. Both were checked in the script's source.
+- **The confirmed meaning:** `C/confirmed-meaning.md` is not edited. The
+  corrected line is shown before and after in design D5 and named in
+  the proposal.
+- **Risks:** the line on how the owner opens sessions after cutover now
+  says that the kit after cutover is not usable for the owner until the
+  layer's least form exists, and that the roadmap must place it.
+- **Unchanged since `3fb7ff71`:** N2 items 1 to 6, N1, points 1, 2 and
+  4, design D1 and D8, the Effect envelope, the tasks.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `ec97178d`. It replaces `3fb7ff71` as the reviewed commit.
+
+**Execution authority.** **Still withheld for F3.** None of the owner's
+messages in this section says yes to the fifth work session. Change
+Execute is not relaunched until that yes is recorded here.
+
+- **Reviewed commit:** `ec97178d`.
+- **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
+- **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
