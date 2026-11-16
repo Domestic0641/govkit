@@ -211,7 +211,7 @@ A test that reads a skip-list folder from the real repository, rather than a tem
 
 A test file that runs git imports `./support/git-isolation.mjs` as its first import, and `osgk-test` preloads it. The helper removes inherited repository-location variables such as `GIT_DIR` and gives git a temporary global fixture identity. Without it, a fixture's `git init` can reinitialise a real repository named by an inherited `GIT_DIR`, and a later `git config` or commit then writes into that repository. Never write identity with `git config user.*`; rely on the helper's identity, or pass `-c user.name=… -c user.email=…` for one command. `tests/git-isolation.test.mjs` checks both rules. Its scan sees only direct git spawns, so a file that runs git only through kit modules relies on the `osgk-test` preload.
 
-`tests/support/git-template.mjs` builds a bare remote, a base commit and a working repository once per test process and gives each test a copy (`gitFixture(t)`), with the remote URL and its `insteadOf` section rewritten to the copy's own remote. It is used by `tests/default-branch-integration.test.mjs` and `tests/branch-cleanup.test.mjs`. The template has no linked worktrees and is built without cloning; a test that needs a second checkout of the remote uses `checkout()` (`init` plus `fetch`). It also writes the `git` stand-in the commands under test find on `PATH`: a shell script, not a Node script, because those commands run Git dozens of times per call and a Node start for each dominated both files (`openspec/changes/fix-archive-integration-tests/evidence/profile.md`, which moves to the archive with the change).
+`tests/support/git-template.mjs` builds a bare remote, a base commit and a working repository once per test process and gives each test a copy (`gitFixture(t)`), with the remote URL and its `insteadOf` section rewritten to the copy's own remote. It is used by six test files, through two support fixtures: `tests/support/default-branch-fixture.mjs` serves `tests/default-branch-integration.test.mjs`, `-lineage` and `-removal`, and `tests/support/branch-cleanup-fixture.mjs` serves `tests/branch-cleanup.test.mjs`, `-families` and `-removal`. The template has no linked worktrees and is built without cloning; a test that needs a second checkout of the remote uses `checkout()` (`init` plus `fetch`). It also writes the `git` stand-in the commands under test find on `PATH`: a shell script, not a Node script, because those commands run Git dozens of times per call and a Node start for each dominated both files (`openspec/changes/fix-archive-integration-tests/evidence/profile.md`, which moves to the archive with the change).
 
 ## Direct integration and cleanup
 
@@ -223,7 +223,7 @@ are production inputs, not test-only safety booleans. Use disposable
 Git repositories and a local bare remote for actual ref and worktree effects;
 replace only external policy observations at the existing process boundary.
 Run this group when CLI, Git integration, cleanup or caller contracts change.
-Its fixtures are copies of the Git template above; the `git`, `gh` and `paseo`
+Its tests are split across those six files (three for each of the two command groups) because the runner's timeout covers a whole file; their fixtures are copies of the Git template above; the `git`, `gh` and `paseo`
 stand-ins are shell scripts. It does not prove live GitHub policy, arbitrary owner assertions, external
 filesystem non-use or native Windows behavior. Consolidate fixtures when a
 smaller production boundary proves the same risk.

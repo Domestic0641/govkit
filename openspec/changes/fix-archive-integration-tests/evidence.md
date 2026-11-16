@@ -27,7 +27,7 @@
 
 ## 3.1 branch-cleanup rebuild
 
-Run alone: 14 tests pass, file 24 s (was 147 s) on the loaded host; longest test ~3 s. Levers: shared template, `sh` stand-ins for `git`/`paseo`, in-process `cleanupBranches` for most cases, the two long tests split into named tests. Original kept at `/tmp/prof/branch-cleanup.orig.mjs` (not committed; `git show HEAD:tests/branch-cleanup.test.mjs` is the original).
+Run alone: 14 tests pass, file 24 s (was 147 s) on the loaded host; longest test ~3 s. Levers: shared template, `sh` stand-ins for `git`/`paseo`, in-process `cleanupBranches` for most cases, the two long tests split into named tests. The original is `git show 6056ba675:tests/branch-cleanup.test.mjs`.
 
 ## 3.2 default-branch-integration rebuild
 
@@ -39,11 +39,11 @@ Run alone: 42 tests pass, file 70 s (93.6 s for the 49 tests measured just befor
 
 ## 3.4 transaction and 3.5 fallback
 
-Transaction file 5.9 s (was 39.5 s). The rehearsal file was 70 s after the merges (over the 60 s default), so Decision 6 was applied: split into two files of 41 s and 35 s with shared fixtures in `tests/support/rehearsal-fixture.mjs`. All new files import `git-isolation` first. No defect found in scope. No `TEST_LIMITS` entry.
+Transaction file 5.9 s (was 39.5 s). The rehearsal file was 70 s after the merges (over the 60 s default), so Decision 6 was applied; the first split made two files of 41 s and 35 s, and later splits (6.1, 6.2) left the final 22-file layout, listed in `evidence/claims.md` "Final file layout" and timed in `evidence/timings.md`. All new files import `git-isolation` first. No defect found in scope. No `TEST_LIMITS` entry.
 
 ## 4.1 Unpause
 
-Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five files (the four plus `openspec-archive-rehearsal-roadmap-evidence`) as `medium` in `TEST_SIZES` and the new file to `INTEGRATION_TEST_FILES`. `TEST_LIMITS` unchanged (`git diff` shows no change). `node scripts/test-rules.mjs --check`: "static check passed". The bracket-path test in `default-branch-integration` used `git clone`, which the clone rule rejects, so it now uses the template.
+Removed the four files from `PAUSED_TEST_FILES` (five remain); added each of the 22 files of the final layout (the four originals and the 18 split from them) as `medium` in `TEST_SIZES` and to `INTEGRATION_TEST_FILES`. `TEST_LIMITS` unchanged (`git diff` shows no change). `node scripts/test-rules.mjs --check`: "static check passed". The bracket-path test in `default-branch-integration` used `git clone`, which the clone rule rejects, so it now uses the template.
 
 ## 5.1 Documentation
 
@@ -55,8 +55,30 @@ First lane run failed: the runner's per-test timeout also covers a whole file, a
 
 ## 6.2 Pre-integration check and final layout
 
-Two `./osgk integration-check run` attempts failed ("the test suite failed") on a loaded host (load average about 6 from other sessions): files of 10-12 s alone exceeded the 20 s whole-file timeout. A first, unsaved `node scripts/pre-integration-check.mjs` run also failed once without a visible cause (tail only); later runs of that script passed three times. Fix: split the files again so each is 7.5 s or less alone (see `evidence/timings.md`, `evidence/claims.md` "Final file layout").
+Two `./osgk integration-check run` attempts failed ("the test suite failed") on a loaded host (load average about 6 from other sessions): files of 10-12 s alone exceeded the 20 s whole-file timeout. A first, unsaved `node scripts/pre-integration-check.mjs` run also failed once without a visible cause (tail only); later runs of that script passed three times. The cause of that first failure was never found; it is carried as a risk (below). Fix: split the files again so each is 7.5 s or less alone (see `evidence/timings.md`, `evidence/claims.md` "Final file layout").
 
-Final: `./osgk integration-check run` on the committed tree (HEAD before this record) printed `pre-integration check: pass`, `mode=full base=3cbdd96e6bea993e274ce614b26f0f15cdd75e9c`, lane 57.6 s of 300 s (`evidence/integration-check-final.log`). `openspec validate fix-archive-integration-tests --strict`: valid.
+Declared check on the final tree: see "Final check" below, recorded after the `evidence/` files were final.
 
-Limitations: timings depend on host load; the ~40 s lane guidance and the 100 s summed-file target are missed in parallel lane timing (see `evidence/timings.md`) and go to Human Acceptance. Possible intermittent failure at lower margins is not excluded.
+## 6.3 Review round 1 corrections (CR1, CR3, CR4)
+
+- CR1: `evidence/timings.md` now lists all 22 files from a fresh lane run (`evidence/lane-final.log`): summed file time 133.5 s against the 100 s target, and per group cleanup 17.7 s (guidance 20), integration 22.7 s (25), rehearsal 86.5 s (40), transaction 6.6 s (15). The rehearsal group and the total miss; the lane took 56.4 s against about 40 s. Misses go to Human Acceptance. The earlier check log `evidence/integration-check-final.log` kept only the output tail and the superseded 16-file layout, so it was removed.
+- CR2: owner decision "a" (findings.md): the 22-file layout stays as the Decision 6 fallback; the runner's file-timeout defect is captured separately.
+- CR3: `docs/testing.md` names all six template users (three `branch-cleanup*` and three `default-branch-integration*` files) and their support fixtures.
+- CR4: 3.4 and 4.1 above now describe the 22-file layout; the `/tmp` reference is gone.
+
+Risks and limitations: timings depend on host load. The 100 s summed-file target and the about 40 s lane guidance are missed. A first, unsaved `node scripts/pre-integration-check.mjs` run failed once and the cause is unexplained; later runs and the final check passed, but an intermittent failure is not excluded.
+
+## Final check
+
+`./osgk integration-check run` on the staged corrections (tree before the final edit of this record; `lane-final.log` trailing whitespace was stripped first, then the check was rerun):
+
+```
+pre-integration check: pass
+tree: 03de06aa88fe788c8d56b4b2c92e2de13bc41e4a
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 70848ms
+```
+
+`openspec validate fix-archive-integration-tests --strict`: valid. Only this record changed after the check. Rewrite reconciliation: the revised `docs/testing.md` sentences and the new `timings.md` text were reread for meaning against the evidence; no meaning changed.
