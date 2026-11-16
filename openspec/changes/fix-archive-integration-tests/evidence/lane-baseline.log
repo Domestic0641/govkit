@@ -1,0 +1,139 @@
+paused tests: skipped 8 heavy file(s); they stay unrun until they are fixed or deleted
+test-rules: running 7 medium file(s), 20 s timeout per test
+✔ one catalog has explicit non-overclaiming consumer selections (14.377322ms)
+✔ target-dependent facts remain catalogued without a separate Plan Review consumer (11.796667ms)
+✔ generated catalog is stable and check mode detects drift (1418.122977ms)
+✔ branch target checks only safe active markers and shares the branch observation (56.004076ms)
+Preparing worktree (new branch 'job/x')
+Preparing worktree (checking out 'change/x')
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Switched to a new branch 'change/x'
+To /tmp/osgk-handoff-yDhz79/remote.git
+ * [new branch]      086f2ee38c2389f2721da5cc667556a0a9f872ad -> change/x
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+From /tmp/osgk-handoff-yDhz79/remote
+ * [new branch]      change/x   -> origin/change/x
+To /tmp/osgk-handoff-yDhz79/remote.git
+   086f2ee..b3c65c2  HEAD -> change/x
+From /tmp/osgk-handoff-yDhz79/remote
+   086f2ee..b3c65c2  change/x   -> origin/change/x
+Preparing worktree (new branch 'change/y')
+✔ launcher resolution honors validated PASEO_CLI before PATH (2.618575ms)
+✔ Windows PATH resolution finds a cmd shim with native invocation (0.773404ms)
+✔ workspace inventory rejects malformed public JSON (0.872045ms)
+✔ branch-off command binds repository, base, new branch, slug and title (0.480162ms)
+✔ unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported (0.390002ms)
+✔ manual commands are exact on Linux and Windows (0.987646ms)
+﹣ rendered Windows cmd command transports branch-off arguments and spaced paths natively (0.131521ms) # SKIP
+✔ generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt (0.364962ms)
+✔ provisioning reuses exact state and admits qualified existing-branch routes (11.215504ms)
+✔ automatic provisioning calls create once and recognizes delayed success (2.911417ms)
+✔ pre-launch create failure preserves eligible manual fallback (0.621764ms)
+✔ fresh precheck stops when the default advances before creation (0.262241ms)
+✔ canonical branch preparation is read-only unless apply is selected (0.623284ms)
+✔ canonical branch preparation rejects wrong identity, tip, and checkpoint object (0.318402ms)
+✔ caller branch prefix is accepted, mismatched or defaulted by both library functions (0.845205ms)
+✔ branch prefix validation refuses unsafe segments (0.705564ms)
+✔ CLI --branch-prefix verifies a prefixed checkout and refuses unsafe prefixes before any effect (357.423741ms)
+✔ native Git preparation and placement require no Paseo launcher (114.93141ms)
+✔ creation inspection qualifies an alternate local default and preserves an existing branch (0.516523ms)
+✔ comparison inspection accepts recognized metadata and rejects a redirected path (1.393128ms)
+✔ new creation requires the exact comparison while legacy reuse does not (0.653203ms)
+✔ exact handoff push and fetch preserve the referenced checkpoint under a later remote tip (320.977295ms)
+✔ helper leaves the branch absent and delegates branch-off creation to Paseo (3189.815472ms)
+✔ default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree (892.603525ms)
+✔ duplicate primary records preserve one useful record and retain active ambiguity (0.797204ms)
+✔ project/workspace resolution admits only unique canonical membership (3.401259ms)
+✔ missing project creates once; ambiguous completion reconciles without retry (2.813896ms)
+✔ provisioning binds an explicit project without changing the remaining vector (0.233401ms)
+✔ preregistration freezes conditions, repetition, gates, and rerun policy (1.982211ms)
+✔ known calibration fixtures produce the required classifications (1.79681ms)
+✔ projection set comes from one immutable commit and changes only config (271.906937ms)
+✔ complete matrix rejects missing provenance and derives medians and variability (14.269801ms)
+✔ visibility and Verify adapters preserve action boundaries and Apply context files (0.675684ms)
+✔ fresh-session adapters are read-only, ephemeral, and condition-neutral (0.577923ms)
+✔ raw evaluator results are checked against separately stored golden expectations (10.722101ms)
+✔ AE-1 a valid declaration is accepted with default and explicit timeouts (7.844885ms)
+✔ AE-1 malformed declarations are refused with a reason (3.266698ms)
+✔ AE-2 exit 0 is pass, exit 3 is fail with its code and tail (262.772765ms)
+✔ AE-2 a timeout kills the command and reports fail (1091.784212ms)
+✔ AE-2 an unstartable command is a start failure, not a pass (82.975149ms)
+✔ AE-2 the output tail is capped and control characters are removed (2.547895ms)
+✔ AE-3 a dirty checkout is refused and nothing runs (87.071132ms)
+✔ AE-3 a staged declaration is read without --ref (158.097413ms)
+✔ AE-3 --ref runs in a detached worktree outside the repository and removes it (1429.092639ms)
+fatal: Needed a single revision
+✔ AE-3 --declaration-from reads another commit and the record names both (176.769959ms)
+✔ AE-4 no declaration reports none-declared, exits 0 and runs nothing (93.937131ms)
+✔ AE-5 the throwaway merge-tree commit selects the prospective integrated tree (129.08269ms)
+✔ AE-7 a recorded tree matches a checkpoint that differs only in the change's evidence.md (136.528892ms)
+✔ the declaration digest is the SHA-256 of the file bytes (0.257762ms)
+✔ AE-3 a supplied tree sits on the real ref and a local clone of the checked worktree succeeds (545.486004ms)
+✔ AE-3 a declaration absent from the named commit reports none-declared instead of a setup failure (269.851246ms)
+✔ isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss (5640.463244ms)
+✔ known legacy contract remains legacy and malformed new identity refuses (2.392693ms)
+✔ descriptor exact pin and LF digests refuse disagreement (8.013646ms)
+✔ qualified generation requires exact receipt and contained CLI (54.290987ms)
+﹣ Windows store ACL rejects another principal without repairing existing access (0.150241ms) # SKIP
+✔ preflight consumer rejects exit-zero empty and partial reports (161.534633ms)
+✔ supplier launch failure is a result, not a missing-output exception (2.451054ms)
+✔ Node runner preserves cwd and failure status and aborts its child (93.078166ms)
+✔ generation directory link cannot escape the private store (6.378156ms)
+✔ descriptor directory link cannot escape configuration root (4.306665ms)
+✔ descriptor symlink cannot escape configuration root (4.389945ms)
+✔ finite predecessor catalog covers every promised identity reproducibly (948.962564ms)
+✔ historical manifest uses current bytes, modes, block, and no ancestry metadata (27.074513ms)
+✔ current manifest hashes the canonical marked block inside the archived template (853.436784ms)
+✔ release publication uses one platform-neutral immutable GitHub sequence (1.012926ms)
+✔ v1.13.0-shaped delayed attestation retries only the unfinished verification (0.772885ms)
+✔ exhausted attestation verification returns commands without repeating publication (1.066926ms)
+✔ non-attestation verification errors are rethrown on the first call (0.804285ms)
+✔ publication stops before creating a release when its source commit is not pushed (0.482163ms)
+✔ release command suggests patch minor and major tags from the latest canonical tag (1.77709ms)
+✔ prompted and explicit candidates propagate the canonical predecessor identity (1.459529ms)
+✔ canonical source uses its own builder and preserves a dirty caller on success and failure (774.765859ms)
+✔ release binding needs one coherent bundled source, not a package recommendation (60.807303ms)
+✔ bundled staged asset binds exact entry, implementation and guard bytes (88.696861ms)
+✔ bundled source rejects missing entry and mismatched entry before release construction (273.358825ms)
+✔ release ownership flags follow the tar implementation, not the host platform (1.040446ms)
+✔ release bundle preserves same-source Pi bytes without independent package pins (2532.340993ms)
+✔ release builder rejects invalid predecessor identities before writing a bundle (51.503932ms)
+✔ Linux and Windows launchers forward to the same Node entry points (0.466763ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 12552.135831
+test-rules: tests/governance-fact-catalog.test.mjs: 1.5 s of 60 s
+test-rules: tests/governed-workspace.test.mjs: 4.9 s of 60 s
+test-rules: tests/guidance-evaluation-harness.test.mjs: 0.3 s of 60 s
+test-rules: tests/openspec-feature-policy.test.mjs: 5.6 s of 60 s
+test-rules: tests/openspec-runtime.test.mjs: 0.3 s of 60 s
+test-rules: tests/osgk-release-bundle.test.mjs: 5.6 s of 60 s
+test-rules: tests/integration-check.test.mjs: 4.5 s of 60 s
+test-rules: lane: 12.7 s of 300 s budget, 600 s timeout
+
+real	0m12.755s
+user	0m11.798s
+sys	0m9.560s
