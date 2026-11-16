@@ -618,3 +618,32 @@ S3a is complete: one commit, `S3a audit`. It changed three files: `audit.md` (th
   - Q12 is new in `for-owner.md`. "What you are asked" there still lists Q1 to Q11 only, and S3a did not edit it.
   - Frame and review `check-mapping` outputs still differ from the base files by the one problem that came with the merge of `main`.
 - **For PL.** No plain-language finding is reported here. The three reconciling sentences and H-A4b-6 are as R3 left them.
+
+## Sitting PL: plain-language check (Claude Fable 5.2, high, fresh work session, 2026-11-16)
+
+### Handoff note (PL)
+
+PL is complete: one commit, `PL plain-language check`. It changed three files: the new `plain-language.md`, `for-owner.md` (the new section "Plain-language check (PL)" with Q13 to Q15, placed before "Owner answers") and this note. PL fixed nothing, ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Covered.** Every Statement, Intent, Definition, Status, step, adapter item and preamble paragraph of `drafts/routing.md`; the two passages of `drafts/complete.md` that `R3 redraft` changed; the exact text of H-R1 to H-R18 and the proposed text of H-A4b-5; and, for plain language only, the sections of `for-owner.md` that R3 wrote or rewrote. `plain-language.md` ends with the passages that were checked and have no finding.
+- **The list: 88 passages,** each with a locator, its exact words, a kind and a disposition. Sixteen carry a leaked note.
+  - A (42): `drafts/routing.md`, text that may change now.
+  - B (2): `drafts/complete.md`.
+  - C (8): held items' text in the mapping.
+  - D (26): the rules a session always carries, held for A4b. R3f copies 25 of them into H-A4b-6 with their proposed text. D21 is already in H-A4b-5 (a).
+  - E (10): `for-owner.md`.
+- **The five sentences the owner named** are gone from the rule text. One came back in a shorter form (A13), and its schema sentence in H-R13 can still be read the wrong way round (C3).
+- **The three reconciling sentences** are intended. Two read plainly. The first needs a rewrite (A4), and the mapping's table quotes it.
+- **The owner commented during the sitting:** "Why is there an adaptor. This will be implemented in a clean break." PL answered from the records and recorded the comment as Q15. The roadmaps' 2026-10-28 text has the actions run under today's routing, with an adapter. The owner's 2026-11-15 decisions and the runtime roadmap ("cutover is a straight replacement") overtook it.
+- **For R3f.**
+  - Apply each disposition in A, B, C and E. Six replacements are long and stand under "Longer replacement texts".
+  - A17 has no replacement: it waits for the owner's answer to Q13.
+  - A37 rewrites the adapter's opening sentence only. The list and its name wait for Q15.
+  - Three rows change a quote elsewhere: A4 (the mapping's "Reconciling sentences"), A35 (H-R3 names the passage by its lead) and C3 (the Kit source of preamble `follow-ups`).
+  - A22, A24 and A39 touch the same lines of `routing.close-with-a-trace` and Adapter A4, so apply them together.
+  - B1 makes one implied check explicit ("Look again now"). The note under Text B1 says what to do if round 4 reads that as a change of meaning.
+  - No replacement touches a Statement of an `Applies: always` rule, the `session-label` Definition, the reminder's Status or their heading lines.
+- **For the planner.**
+  - Q13 to Q15 are new in `for-owner.md`. "What you are asked" there still lists Q1 to Q11 only (E1).
+  - H-A4b-6 would hold 25 wording items for A4b, which adds to note N12 on A4b's boundary.
+- **Checks.** A script outside the repository (`~/.cache/osgk-work/pl/verify.py` and `lines.py`) found every quoted passage in its source file, word for word, and on the line the locator names. `git diff --check` is clean.

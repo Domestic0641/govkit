@@ -370,4 +370,72 @@ Written by the S3a auditor (Claude Opus 5.5, high, work session) on 2026-11-16. 
 
 **Recommendation:** 2. It keeps the executor's stop for follow-ups that really appear during execution, which is the case your comment on execution was about.
 
+## Plain-language check (PL)
+
+Written by PL (Claude Fable 5.2, high, fresh work session) on 2026-11-16. The list is in `plain-language.md`. PL fixed nothing.
+
+- **The result.** The rule text now reads mostly as plain instructions. PL lists 88 passages to change, and none blocks the design.
+- **What R3f changes now:** 61 passages in the drafts, the held items and this file. One more (A17) waits for Q13.
+- **What waits for A4b:** 26 passages in the rules a session always carries. Those rules cannot change in this change, so the passages go to held item H-A4b-6 with proposed text.
+- **What needs you:** three choices, Q13 to Q15. In each, plain words would change the meaning, so PL proposes no text. Until you answer, each passage stays as it is.
+
+"What you are asked" at the top of this file was written before the audit and this check. It does not list Q12 to Q15 yet.
+
+### Q13. What does an action do with the evidence of a follow-up it takes up?
+
+The draft says of a follow-up: "its evidence becomes a supplied report" (preamble `open-items`, "What to do with one").
+
+"Supplied report" is a name from `idea.intent`. When evidence arrives with an idea, that action writes it up as an entry in the idea's research record. The sentence has no plain reading for an action on a change, which has no such record. So plain words must choose:
+
+1. **Check only.** Every action treats the follow-up's analysis note as a claim to check, and writes nothing more. The follow-up's own file stays the record, and its evidence stays as links.
+2. **Write it up for an idea.** An action on an idea also writes the evidence up as a supplied report entry, as `idea.intent` does today. An action on a change checks only.
+
+**Recommendation:** 1. It is the smaller rule, and it fits your round 3 decision that evidence is kept as links and never as copies. Option 2 is the literal reading of today's sentence, for ideas only.
+
+Plain-language list: A17.
+
+### Q14. After cutover, do "roadmap" and "improvement" stay in use as names?
+
+`routing.target` says: "An idea with a sequence is what today's kit calls a roadmap; an idea left at its intent is what it calls an improvement." "Today's kit" is a note about the present. It becomes wrong once the new framework is the kit. So plain words must choose:
+
+1. **The names stay in use.** The sentence becomes: "An idea with a sequence is also called a roadmap, and an idea left at its intent is also called an improvement."
+2. **The names end at cutover.** A4b removes the sentence when it adopts the rule.
+
+**Recommendation:** 1. You still say "roadmap", and a session must know what you mean.
+
+Either way nothing changes in this change. The sentence is in the rules a session always carries, so it is held for A4b.
+
+Plain-language list: D11.
+
+### Q15. Should the "Adapter" list stay, now that cutover is a clean break?
+
+**Your comment (2026-11-16, during this check):** "Why is there an adaptor. This will be implemented in a clean break."
+
+**Why it is there.** It comes from your 2026-10-28 direction, which both roadmaps still record: "Today's … Governance routing continue as they are. Rebuilding them is not part of the minimum for cutover", with "the routing adapter" needed before cutover. Under that plan the new actions were to run under today's routing, and the adapter joined the two.
+
+**Why it no longer fits.** Your 2026-11-15 decisions overtook that plan. The drafts replace today's routing at cutover: the `routing.*` rules and the session label take the place of the frame. The runtime roadmap also says "There is no selector, so cutover is a straight replacement." Nothing is left to adapt.
+
+**What the list holds now.** No bridge between two systems is drafted. The seven items are:
+
+- A1 and A2: a translation from today's target kinds and entry workflows to the new ones, with the entry table;
+- A3 to A5: three accounts of rules that are drafted elsewhere (owner feedback, and the two escapes);
+- A6: the statement that the label replaces the frame at cutover;
+- A7: a hold for roadmap item A6b, on session launches.
+
+Its opening sentence still says the actions "run under" today's routing. That is the leftover.
+
+**Options.**
+
+1. **Reword now, and settle the list at A4b.**
+   - R3f rewrites the opening sentence, so that it says the list shows what replaces each part of today's routing (plain-language list, A37).
+   - The heading "Adapter" stays for now. `routing.entry-action`, a rule every session carries, cites "Adapter A2", and that rule cannot change in this change.
+   - A4b then places what is still needed: the entry table where `routing.entry-action` can point at it, and the translation of today's names as a cutover note. It removes what the rules already say.
+   - The name `adapter` also marks 358 held rows, where it means "the drafts carry this duty", and both roadmaps say "the routing adapter". Those are reconciled at completion.
+2. **Remove the list now.** R3f would move A4's account of "route elsewhere" into a rule, and repoint the 15 held rows and the pointers that name the list. This is a redraft in the last correction cycle the plan allows, with no audit after it. The pointer "Adapter A2" in the always-carried rule would lead nowhere until A4b.
+3. **Keep the list and its name as drafted.**
+
+**Recommendation:** 1. It removes the wrong statement now, and leaves the larger move to the item that adopts the text.
+
+Plain-language list: A37, A24 and D16.
+
 ## Owner answers
