@@ -90,3 +90,13 @@ inside the same envelope and claim.
 - Change Update applied in this session (`design.md`, `tasks.md`,
   `proposal.md`); coverage `bounded`. Strict validation valid.
 - Result: **stable**; return to Change Execute for task 4.4.
+
+## Round 4 (owner decision on the S2 escalation, cycle 2)
+
+- The S2 recheck failed 3/3 (clause 2), so it returned to the owner as Round
+  3 required. Options presented: waive clause 2, redesign S2 in a non-OSGK
+  project, or reword again.
+- Owner: "ok approve and complete." (2026-11-16): option 1. Automated
+  Evidence 2 clause 2 is recorded **waived, not passed** in `evidence.md`;
+  task 4.4 is complete. No plan correction. Next: Change Review, then Change
+  Complete.

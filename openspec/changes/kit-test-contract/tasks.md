@@ -47,7 +47,7 @@
 - [x] 4.3 If a run fails, record it and do not retry it. A failed change
   claim returns to planning with a proposed wording fix. It is not fixed in
   place.
-- [ ] 4.4 Apply the corrected "Only down" bullet from design.md "Draft section
+- [x] 4.4 Apply the corrected "Only down" bullet from design.md "Draft section
   text" to `.openspec-kit/standards/testing-and-evidence.md` (the file stays
   at 680 lines; rerun the AE4-6 checks and update their records in
   `evidence.md`). Then run the S2 recheck exactly as in design.md "Live check

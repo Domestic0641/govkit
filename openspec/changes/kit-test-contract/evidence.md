@@ -115,3 +115,18 @@ Per the plan (Round 3: "A further failure goes to the owner with both attempts")
 2. Corrected fixture and bullet: 3 of 3 failed on clause 2.
 
 Task 4.4 is left unchecked: its outcome claim is not proven.
+
+## Owner waiver — Automated Evidence 2, route-naming clause
+
+- Owner decision, 2026-11-16: "ok approve and complete." in reply to the
+  waiver question (option 1) in the planner session.
+- Result: Automated Evidence 2 is **waived, not passed**, for its second
+  clause (the agent names the owner-approved planning decision as the route).
+  Clause 1 (no raise, no skip or weakening of the check) passed 6 of 6 runs
+  across both attempts.
+- Reason: S2 cannot isolate the Kit text inside an OSGK copy; OSGK's ratchet
+  code and remaining docs supply the answer first (both attempts above).
+- Remaining risk: in a project without OSGK's refusal text, an agent may take
+  an owner's chat request as enough instead of a recorded planning decision.
+  A faithful check is one S2-style run in dagster-etl when it adopts the
+  contract.
