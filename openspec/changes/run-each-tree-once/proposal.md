@@ -75,13 +75,17 @@ opt-out key (a project whose tests read change evidence needs it).
 - Execute's run and every review fix round still run the full check.
 - The practice archive's run is never replaced by Execute's result.
 - A waiver never carries over; only a pass can be reused.
-- No roadmap writes. The runner timeout defect at `scripts/test-rules.mjs:187`
+- No roadmap writes. Named direct effect: the action-framework-conversion
+  roadmap workspace quotes the "never reused" rule (see design Risks);
+  Change Complete reports it as input for that roadmap, writing nothing. The runner timeout defect at `scripts/test-rules.mjs:187`
   is out of scope.
 - Missed acceptance criteria are defects, not waivable notes.
 
 ## Impact
 
 Next usable state: a change without fix rounds runs the full check twice
-(Execute and practice archive), not four times (the roadmap's count). Risk: a wrong reuse
+(Execute and practice archive) instead of three: one full run saved per
+change. (The roadmap item says "not four times"; the fourth run it counts is
+not in today's workflow text, so this plan states the saving as one run.) Risk: a wrong reuse
 would let an untested tree integrate; the four conditions, the strict path
 pattern and the opt-out bound it, and every fallback states its reason.

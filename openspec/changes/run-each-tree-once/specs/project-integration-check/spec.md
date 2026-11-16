@@ -31,7 +31,7 @@ Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a 
 - **THEN** the declaration is invalid
 
 ### Requirement: The helper reports one result record
-The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, any exit code, the duration, a reason when not `pass`, `reusedFrom` when `reused`, and the last at most 40 lines or 4000 characters of output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
+The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, the exit code when one exists, the duration, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
 
 #### Scenario: Passing record
 - **WHEN** the command passes
@@ -43,12 +43,16 @@ The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `n
 
 #### Scenario: Reused record
 - **WHEN** the helper reuses a practice pass
-- **THEN** the record has `status: reused`, the checked tree id, `reusedFrom` and the reason, runs no command, and the helper exits 0
+- **THEN** the record has `status: reused`, the checked tree id, `reusedFrom` (the practice tree id) and the reason, runs no command, and the helper exits 0
+
+#### Scenario: Reuse not applied
+- **WHEN** `--practice` is given and the helper runs the check
+- **THEN** the record also carries `reuse: {applied: false, reason}`
 
 ## ADDED Requirements
 
 ### Requirement: The helper reuses a matching practice pass
-With `--ref <commit>` and `--practice <path>` naming a saved practice-archive JSON, the helper SHALL report `reused`, running nothing, only when the practice passed, `T` and the declarations are unchanged, no declaration opts out, and only the change's archived evidence differs. Otherwise it SHALL run the check and name the first failed condition.
+With `--ref <commit>` and `--practice <path>` naming a saved practice-archive JSON, the helper SHALL report `reused`, running nothing, only when the practice passed and its listing rebuilds its tree id, `T` and the declarations are unchanged, no declaration opts out, and only the change's archived evidence differs. Otherwise it SHALL run the check and name the first failed condition.
 
 #### Scenario: Only evidence differs
 - **WHEN** the practice check passed, `T` is unchanged, the digests match, and every path whose mode or blob differs from the practice `checkedTree` listing is `openspec/changes/archive/<YYYY-MM-DD>-<change>/evidence.md` or under that directory's `evidence/`, `<change>` being the practice JSON's change name
@@ -77,3 +81,7 @@ With `--ref <commit>` and `--practice <path>` naming a saved practice-archive JS
 #### Scenario: Practice file unusable
 - **WHEN** the practice file is missing, unreadable or lacks the listing
 - **THEN** the helper runs the check and the record names `practice-unreadable`
+
+#### Scenario: Listing does not match the practice tree
+- **WHEN** the practice `checkedTree` listing does not rebuild the practice `treeId`
+- **THEN** the helper runs the check and the record names `practice-unverified`

@@ -64,7 +64,7 @@ After its default-branch currency rechecks and before choosing the integration r
 - **THEN** Complete checks the merged prospective tree rather than `C`'s tree
 
 ### Requirement: The integration-step rerun is a separate result
-The result of the check at the pre-integration step SHALL stand on its own. Only a pre-archive `pass` MAY carry over, and only as a `reused` result decided by the helper; a pre-archive waiver SHALL NOT carry over. Change Complete SHALL integrate only a tree whose pre-integration-step result passed, was reused, or was exactly waived.
+The result of the check at the pre-integration step SHALL be its own result. A pre-archive `pass` MAY be reused there only as a `reused` result decided by the helper; a pre-archive waiver SHALL NOT carry over. Change Complete SHALL integrate only a tree whose pre-integration-step result passed, was reused, or was exactly waived.
 
 #### Scenario: Rerun fails after the archive
 - **WHEN** the rerun at the pre-integration step fails
@@ -73,3 +73,18 @@ The result of the check at the pre-integration step SHALL stand on its own. Only
 #### Scenario: Earlier waiver does not carry over
 - **WHEN** the pre-archive result was waived and the pre-integration-step run fails
 - **THEN** that failure needs a new exact waiver naming its own tree id
+
+### Requirement: Completion runs every distinct declaration
+Complete SHALL run the declaration found in `T` (using `--declaration-from T`) and, when `C` holds a different or newly added declaration, SHALL also run `C`'s. Every run SHALL end `pass` or `reused`, or be exactly waived. When neither declares a check, Complete SHALL record `pre-integration check: none declared` and proceed.
+
+#### Scenario: Change adds the declaration
+- **WHEN** `T` has no declaration and `C` adds one
+- **THEN** Complete runs `C`'s declaration
+
+#### Scenario: Change weakens the declaration
+- **WHEN** `T` and `C` hold different declarations
+- **THEN** Complete runs both and each must end `pass` or `reused`
+
+#### Scenario: Nothing declared
+- **WHEN** neither `T` nor `C` declares a check
+- **THEN** Complete records `pre-integration check: none declared` and proceeds

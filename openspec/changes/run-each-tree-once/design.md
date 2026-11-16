@@ -46,6 +46,10 @@ a safety decision in agent judgment; a helper is testable.
 1. `practice-unreadable`: file missing, not JSON, or lacking
    `integrationCheck.{status, treeId, targetCommit, change, runs,
    checkedTree}`.
+1a. `practice-unverified`: the `checkedTree` listing does not rebuild
+   `treeId`. Load it into a temporary index (`git update-index --index-info`
+   with a temporary `GIT_INDEX_FILE`) and run `git write-tree --missing-ok`;
+   no blob objects are needed.
 2. `practice-not-passed`: `integrationCheck.status !== 'pass'`.
 3. `target-changed`: `git rev-parse <ref>^1` is missing or differs from
    `targetCommit`.
@@ -59,6 +63,14 @@ a safety decision in agent judgment; a helper is testable.
    `^openspec/changes/archive/\d{4}-\d{2}-\d{2}-<change>/(evidence\.md|evidence/.+)$`
    with `<change>` regex-escaped. The first failing path (sorted) is named.
 
+This rule is separate from `matchesCheckpoint` in the same module, which
+Change Review uses: that one compares the active change's `evidence.md` only,
+by `git diff`, between two trees that both exist. The new rule compares the
+archived path, includes `evidence/` (Complete archives captured evidence
+there), and works from a listing because the practice tree no longer exists.
+Share one small helper for the path test only if it fits naturally; the two
+rules stay separate because they protect different points.
+
 Success reason: `only-evidence-differs` (or `identical-tree`). Submodule
 (`commit`) rows compare like blobs. A different archive date makes every
 archived file differ, so it falls back; that is accepted.
@@ -69,10 +81,11 @@ The rehearsal adds `change` and `checkedTree: [{path, mode, blob}]` to
 `integrationCheck`, read with `git ls-tree -r -z --full-tree <treeId>` through
 the temporary store env before the store is removed. The listing is written
 only when the check ran (any status), so a later reader sees the tree that was
-checked. The listing is not verified against `treeId` (the store is gone);
-the file is Complete's own output, kept outside the repository, and an altered
-file can only cause a fallback or a wrong reuse by deliberate edit. This
-residual risk is recorded, not engineered away.
+checked. The listing is verified against `treeId` at reuse time (condition 1a), so an
+altered, truncated or mismatched listing falls back. An alternative (save only
+the evidence entries and rebuild **I** with them substituted) was rejected
+because the roadmap item asks for the listing and the verified listing is as
+safe.
 
 ### 4. Opt-out key
 
@@ -89,9 +102,11 @@ reason; it never prints `pass`. For a run with `--practice`, it prints
 
 ### 6. Workflow text
 
-- Change Complete step 5: save the `--json` output to a file outside the
-  repository (for example `$TMPDIR/osgk-practice-<name>.json`) and record its
-  path in active `evidence.md`.
+- Change Complete step 5 already saves the final passing rehearsal JSON
+  outside the repository for the step 7 comparison. Reuse that one file: say
+  it is the last passing rehearsal (after any retry or trim rerun), record its
+  path once in active `evidence.md`, and pass the same path to step 11. No
+  second save.
 - Step 11: replace "Step 5's result is never reused. Always rerun the check on
   **I**" with: run the helper with `--ref <throwaway> --practice <saved>` for
   each declaration as before; record `pre-integration check: reused from <X>`
@@ -105,10 +120,27 @@ reason; it never prints `pass`. For a run with `--practice`, it prints
 
 ## Risks / Trade-offs
 
+- Reuse assumes the tree content is the only input to the check. The two runs
+  differ in Git context: the practice run has `HEAD` at **T** with the merged
+  tree in the index; step 11 has `HEAD` at the throwaway commit (parents **T**
+  and **C**), later in time. A check that reads `HEAD`, history, refs, time or
+  environment must opt out; the docs say so. This repository's check
+  (`scripts/pre-integration-check.mjs` `selectSuite`, and the ratchet in
+  `scripts/test-rules.mjs`) uses `merge-base HEAD <default>`: with the local
+  default branch at **T** this is **T** in both runs, and the trees differ only
+  in evidence, so the suite selection is the same. Execute records this
+  reasoning in `evidence.md`; the repository keeps reuse on.
+
 - A wrong reuse lets an untested tree integrate. Mitigations: strict path
   regex bound to the change name, set equality on digests, `T` equality,
   fallback on any doubt, tests for each fallback.
 - Projects whose check reads change evidence must opt out; the docs say so.
+- Direct effect outside this change: the action-framework-conversion roadmap
+  workspace quotes the rule this change reverses
+  (`roadmaps/action-framework-conversion/workspace/drafts/complete.md:250`
+  status list; `conversion/complete/distillation.md:324` "never reused";
+  ledger rows R74j, R255, R438, R444). This change writes no roadmap. Change
+  Complete reports it as material input for that roadmap's Roadmap Develop.
 
 ## Documentation Plan
 
@@ -118,6 +150,7 @@ reason; it never prints `pass`. For a run with `--practice`, it prints
 | `.agents/skills/osgk-change-complete/SKILL.md` steps 5 and 11 | Save JSON; `--practice`; record wording | agent-behaviour (live check) |
 | `.openspec-kit/docs/pre-integration-check.md` | Key, status, run timing, opt-out | user reference (mechanical review) |
 | Rehearsal `--help` text and integration-check usage string | `checkedTree`, `change`, `--practice` | machine/CLI (tests) |
+| `.openspec-kit/docs/pre-integration-check.md` opt-out guidance | Names checks that read change evidence, `HEAD`, history, refs, time or environment | user reference |
 | `docs/testing.md` | Row for the new rehearsal test file in the existing group | project testing guide |
 
 No substantial external draft exists; texts are authored in Execute from this
@@ -129,7 +162,7 @@ design.
   - `tests/integration-check.test.mjs`: opt-out key parse (valid, non-boolean);
     one fallback test per condition (`practice-unreadable`,
     `practice-not-passed`, `target-changed`, `declaration-changed`,
-    `opted-out`, `tree-differs`) using a small Git repo and a synthetic
+    `opted-out`, `tree-differs`, `practice-unverified`) using a small Git repo and a synthetic
     practice JSON built from `git ls-tree`; one reuse test asserting
     `status: reused`, `reusedFrom`, no command ran (marker file absent), exit
     0, and CLI text containing `reused from` and not `pass`. Combine cases in
