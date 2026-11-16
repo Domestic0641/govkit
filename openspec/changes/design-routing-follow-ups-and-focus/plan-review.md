@@ -882,3 +882,7 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
     `C/model-roles.yaml`), round 1 of this correction's plan review, with
     baseline `ddc0fc68` (the merge).
   - The review's packet lists the round 2 records made before the merge.
+- **Owner decision on coverage (2026-11-16):** "Use fable 5.2 medium".
+  This is read as yes to the isolated, `effectively-new` Stage 1 proposed
+  above, with the reviewer pair `claude-bridge/claude-fable-5-2`, medium,
+  in place of the role default (low).
