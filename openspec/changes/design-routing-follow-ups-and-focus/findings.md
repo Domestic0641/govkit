@@ -686,3 +686,62 @@ a new idea". It needs no waiver. The reviewer's three conditions apply:
   fixed) and Q13 to Q15.
 - **Stage 1:** isolated and read-only, with role `planner`, at
   `claude-bridge/claude-opus-5-5`, high.
+
+### Stage 1 (isolated)
+
+- **Session:** `51edd293-73c7-44c7-add9-2963e1ccd5c2`. The pair was
+  `claude-bridge/claude-opus-5-5`, high.
+- **Dispatch:** `start` returned `pending`, and one `review-poll` returned
+  `completed`, `review-collected`. The post-check was `completed`.
+- **Result:** `C/evidence/2026-11-16-cr4-stage1-opus-high.md`.
+  - It answers checks 1 to 8.
+  - It holds Review Findings 1 to 4, all non-blocking. There are no
+    blocking findings.
+  - The replays (a) to (g) on R3f's final text: (a) and (c) to (g) pass.
+    (b) passes to step 4, and step 5 meets AR3-1 and RF2.
+  - No PL rewrite changed meaning. B1, "Look again now", states a check
+    that H-R8 already had.
+
+### Stage 2
+
+The planner's own checks agree with Stage 1's limitations:
+- byte identity is identical;
+- the ledgers are untouched;
+- `main` is at `e44abcbb`.
+
+Every finding is accepted, as non-blocking:
+
+- **RF1 (AR3-1 and Q12):** the defect is real. Q12's "What it costs"
+  should say "unless any `review.dispose` run already named them". Option
+  2 is recommended. It changes D10 item 5's definition of "new", so it is
+  the owner's answer.
+- **RF2:** accepted. It is a real gap on D10 item 4's main path: no text
+  has `review.delivery` run `done` for a follow-up the delivery carried
+  out. The remedy is a held item for `drafts/review.md` `review.delivery`
+  with the reviewer's wording, plus an open question. It stays inside D10
+  items 4 and 5.
+- **RF3:** accepted. Q3 gains one sentence: a "not accepted" on any
+  follow-up is the answer to the acceptance too.
+- **RF4:** accepted.
+  - Q15 is corrected: the list keeps its items, numbers and name, and
+    their wording was made plain.
+  - "Limits" adds that S3a replayed R3's text, and that round 4 replayed
+    the final text.
+- **Two borderline H-A4b-6 omissions,** in `session-label` and
+  `routing.entry-action` › "Separate requests": noted for A4b. No change.
+
+**Terminal rule (D8).** No blocking defect, so Human Acceptance is next.
+The remedies for RF1 to RF4, and recording the owner's answers to Q1 to
+Q15, are small edits to the drafts and the owner sheet. Under D8 they
+need the owner's narrow waiver. The planner recommends that it apply them
+itself in one commit, with:
+- the byte-identity check;
+- the locator check;
+- a bounded re-check in this session;
+- no new sittings.
+
+The alternative is to accept with RF1 to RF4 recorded as limitations
+carried to A4b.
+
+**Status: stable,** with no blocking finding. Human Acceptance is held
+until the owner has read the drafts and answered.
