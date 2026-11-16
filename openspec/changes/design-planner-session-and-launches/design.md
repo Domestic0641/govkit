@@ -637,8 +637,9 @@ further direction" and "Owner's third message on the panel"): one list
 of the ideas and changes underway, each with its status and its agent's
 latest state; a click into the one to work in; the sessions underneath
 on request; organized by repository, then target, then planner session;
-and provided by "a paseo plugin or something". The planner reads all of
-it as the five points below. They are a reading: the owner's sheet
+and provided by "a paseo plugin or something". Two more messages said
+that the owner cannot work without such a surface, and what part Paseo
+plays (point 5). The planner reads all of it as the five points below. They are a reading: the owner's sheet
 shows them as one, and the owner may change them at acceptance.
 
 1. **The name says what a session is for.** Every session's name in the
@@ -661,31 +662,68 @@ shows them as one, and the owner may change them at acceptance.
    sessions underneath, as S1 drafted. The overview reads labels,
    commits and records, and keeps no list of its own. It adds no
    operation: it is composed from what `find` and `read` already return.
-   Until a panel exists, this is the owner's list, as text, and a
-   session is opened from the harness's own list by its name. For each
+   It is what the layer of point 5 shows. Where there is no layer, it
+   is a list as text, and a session is opened from the harness's own
+   list by its name. For each
    adapter, the draft says what the harness's own list can show (search,
    sorting, named sessions only), and marks what is documented and not
    proven.
 4. **Said plainly where it falls short.** If a harness's own list cannot
    meet the condition, the owner's sheet says so and names what is
    missing.
-5. **The panel is recorded for its own item, and not designed here.**
-   The roadmap places the project control panel after cutover, and the
-   confirmed meaning says that there is no multi-session panel until
-   that item. Both stay. The mapping's "Held for others" records the
-   owner's three messages on the panel word for word, for that item,
-   with three notes:
-   - the panel's three levels are the repository, the target, and the
-     target's planner session with the other sessions reached from it;
-   - a panel needs nothing beyond the overview of point 3 and the
-     interface's `find` and `read`, run in each repository;
-   - the owner names a Paseo plugin as one way to provide it, while the
-     confirmed meaning has the kit use no Paseo after cutover. Whether a
-     viewer outside the kit may be a Paseo plugin is for the panel's own
-     item to decide.
+5. **Paseo is a layer on top, and not the driver.** The owner's
+   direction, in the owner's words (`C/plan-review.md`, "Owner's fourth
+   message" and "Owner's direction on Paseo"): Paseo "is not the driver
+   of session orchestration like it currently is"; "we use The
+   underlying harness to orchestrate the sessions"; and there is "a
+   passio projection or controller. layer on top that the user uses to
+   interact with the underlying session orchestration engine". The
+   owner does not use command-line tools directly, and needs "at least
+   to see the sessions in paseo workspaces". So:
+   - **The engine** is the session interface with its adapters, as
+     drafted. It starts, finds and closes sessions through the harness.
+     It never calls the layer, and nothing it records depends on the
+     layer. No Paseo adapter is added.
+   - **The layer on top** shows the engine's sessions and carries the
+     owner's messages to them. It reads through the interface: the
+     overview of point 3, `find` and `read`. It groups by repository,
+     then target, then the planner session with the other sessions
+     reached from it. It takes the target from a session's label and
+     not from its folder, so a planner session that works from the main
+     checkout is still shown with its change.
+   - **F3 drafts what a layer on top may rely on,** in the command
+     `session`, in words that name no harness: the overview, the label,
+     the place a session works in, and how a message from the owner
+     reaches a session.
+   - **F3 adds one table to the adapters section,** "Paseo, as a layer
+     on top". It says what Paseo offers for each need: showing a
+     session that the harness started, a workspace for each target, the
+     title, archiving on close, and a plugin for the list. Each line is
+     marked as proven by today's kit, documented, or a gap. Two gaps
+     are named whatever F3 finds, because nothing here has proven them:
+     whether a session can be watched in Paseo while the engine runs
+     it, and whether the owner's message through Paseo reaches the same
+     session and not a second copy of it.
+   - **Not done here:** the layer is not built, and the full control
+     panel is not designed.
+   - **For the roadmap:** the mapping's "Held for others" records the
+     owner's five messages on the panel and on Paseo, word for word,
+     with two notes. First, the least the owner needs before cutover is
+     every session shown in a Paseo workspace and open to the owner's
+     messages there. Second, the roadmap now places the control panel
+     after cutover, and says "After cutover the kit does not use
+     Paseo". Both need the roadmap's own update.
+
+   This corrects one line of the confirmed meaning. *Before:* "After
+   cutover you open sessions from the harness's own list, by label.
+   There is no multi-session panel until the after-cutover item."
+   *After:* after cutover the owner sees and steers the sessions
+   through a Paseo layer on top of the engine. The engine does not
+   depend on it, and the harness's own list remains as the fallback.
 
    The rules and the command text of this change still name no harness.
-   The held note is in the mapping and on the owner's sheet only.
+   Paseo is named only in the adapters section, in the held note and on
+   the owner's sheet.
 
 The owner also remarked that this is a big change from the Paseo
 system. The sheet says the difference plainly: today a change's
@@ -1196,6 +1234,9 @@ S2 re-reads.
 - **No second audit.** The text of F2 and F3 is checked mechanically and
   by Change Review, not replayed again. The owner chose this, and a second material
   failure comes back to them.
-- **After cutover the owner opens sessions from the harness's own list,
-  by label.** There is no multi-session panel until the after-cutover
-  item. The walk-through says so.
+- **After cutover the owner works through a Paseo layer on top of the
+  engine, and this change does not build it.** The design says what the
+  layer may rely on and names Paseo's gaps, and the walk-through says
+  so. Until the layer's least form is proven, the kit after cutover
+  does not work for the owner. The roadmap's own update must place it
+  before cutover (D5, "The owner's condition on N2", point 5).

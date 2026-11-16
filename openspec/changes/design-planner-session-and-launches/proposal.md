@@ -110,10 +110,15 @@ held one more open question. The owner answered both
   session's name shows which idea or change it is for, and the main
   checkout does not end up with one long list. The owner's ideal is a
   control panel, organized by repository, then target, then planner
-  session. The panel stays with its after-cutover item. This change
-  drafts the overview that a panel is built from, which is also the
-  owner's list, as text, until then. Design D5 gives the planner's
-  reading in five points.
+  session. The owner's direction on Paseo: it stops driving the
+  sessions, and becomes a layer on top through which the owner sees and
+  steers them. The engine of this change is unchanged, and no Paseo
+  adapter is added. This change drafts what such a layer may rely on,
+  and names what Paseo offers and lacks for it. It does not build the
+  layer. One line of the confirmed meaning is corrected ("After cutover
+  you open sessions from the harness's own list, by label"), and the
+  roadmap needs its own update. Design D5 gives the planner's reading
+  in five points.
 - **Before:** it was open what covers the plan's choice of model for
   each task, now that there is no separate execution approval.
   **After:** the approval of the meaning covers it.

@@ -60,7 +60,9 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 2. `C/plan-review.md`, section "Execute escalation: SA-4 not fixed
    (design D8)" in full: the owner's messages word for word, and the
    planner's reading of the owner's condition, as revised there after
-   the owner's messages on the control panel.
+   the owner's messages on the control panel and on Paseo. A correction
+   that the planner proposed there and withdrew (Paseo as a third
+   adapter) is not to be drafted.
 3. `W/conversion/sessions/audit.md`, part 10, item SA-4, and the replays
    (c) and (e) of part 4 that exposed it.
 4. `W/conversion/sessions/progress.md`, above all "Handoff note (F2)",
@@ -73,8 +75,12 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 6. For the adapter lines you change: the harness's own documentation.
    For Pi, `sessions.md`, `session-format.md` and `cli.md` under
    `~/.local/share/node-runtime/lib/node_modules/@earendil-works/pi-coding-agent/docs/`.
-   For Claude Code, `claude --help`. Run nothing against a session. Mark
-   each line as documented, proven or a gap, as the tables already do.
+   For Claude Code, `claude --help`. For the Paseo table, the help text
+   of `paseo`, `paseo import`, `paseo workspace create`, `paseo agent`
+   and `paseo plugin`, and what today's kit already runs
+   (`.openspec-kit/lib/session-handoff/paseo.mjs`). Run nothing against
+   a session, and create no workspace. Mark each line as documented,
+   proven or a gap, as the tables already do.
 
 ## Work, in one commit
 
@@ -96,11 +102,21 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    comes from, and add no operation and no stored list. For point 4,
    judge honestly from the documentation whether each harness's own
    list meets the condition, and say on the owner's sheet what is
-   missing where it does not. For point 5, write the held note for the
-   control panel in the mapping's "Held for others", with the owner's
-   three messages on the panel word for word and the three notes. Do
-   not design the panel. Name Paseo only in that note and on the
-   owner's sheet, never in a rule or in the command text.
+   missing where it does not. For point 5:
+   - draft, in the command `session` and in words that name no harness,
+     what a layer on top may rely on;
+   - add the table "Paseo, as a layer on top" to the adapters section,
+     with the two named gaps whatever else you find;
+   - add no Paseo adapter, and let no rule or operation call the layer;
+   - write the held note for the roadmap in the mapping's "Held for
+     others", with the owner's five messages on the panel and on Paseo
+     word for word and the two notes;
+   - add the departure to the mapping's "Departures", beside the
+     earlier ones;
+   - do not build the layer or design the panel.
+
+   Name Paseo only in the adapters section, in the held note and the
+   departure, and on the owner's sheet.
 3. **N1** (D5). Check that no passage says otherwise.
 4. Keep the mapping, `rows.md` and `mentions.md` true after each change.
    A new held item continues the `H-S<n>` numbering.
@@ -118,10 +134,15 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
      how the main checkout's list stays short; the overview that lists
      the ideas and changes underway, with what each entry shows; and the
      difference from today's grouping of sessions under each change's
-     worktree. Say plainly that the control panel the owner described is
-     not part of this change, where it is recorded, and what the owner
-     has until it exists. Show the planner's reading of the condition as
-     a reading that the owner may change.
+     worktree. Say plainly, in the owner's own terms: the engine runs
+     the sessions through the harness; Paseo is the layer on top
+     through which the owner sees and steers them; this change designs
+     the engine and what the layer relies on, and does not build the
+     layer; what Paseo offers for it and what is not yet proven; and
+     that the kit after cutover is not usable for the owner until the
+     layer's least form exists, which the roadmap must place. Show the
+     planner's reading of the condition as a reading that the owner may
+     change.
 6. Re-read every passage you changed, in the drafts, the held text, the
    mapping's prose, the owner's sheet and the STATUS section, for leaked
    notes and for anything hard to follow. Use plain words and explain
