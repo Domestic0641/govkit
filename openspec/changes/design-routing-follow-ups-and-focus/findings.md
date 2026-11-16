@@ -778,3 +778,27 @@ owner has read the drafts.
   "roadmap", following Q14;
 - `review-objective` of `idea.intent` gains one clause on overlap with a
   proposed new idea.
+
+## Bounded review of D11 (round 5)
+
+### Stage 1 (isolated)
+
+- **Session:** `6982b39e-ace1-498c-85a1-c5bf146b73c8`, `claude-bridge/claude-opus-5-5`, high. Coverage `bounded`, owner-requested, round 5 under the owner's decision recorded above.
+- **Result:** `C/evidence/2026-11-16-cr5-d11-bounded-opus-high.md`. No blocking finding; Review Findings 1 to 7, all non-blocking. Replays (a), (b), (h) and (i) pass on paper; (b) now passes step 5. Round 4 RF2 and RF3 resolved; RF1 and RF4 resolved with residues (RF4 and RF7 below).
+- **Reviewer limitation:** no shell. The planner's own checks on `eb10e4d5` are in `C/evidence.md` §14 (byte identity, locators 0 failures, check-mapping unchanged, validate, practice archive passed).
+
+### Stage 2
+
+Every finding is accepted as non-blocking:
+
+- **RF1:** accepted. `change.propose` writes the meaning, not the plan, so "the change's plan takes it" should read "the change's proposal and design take it". `write-meaning` should name each follow-up id it took in the design, as a link, so the reviews can trace it (a link, not a copy, so Q13 holds). A follow-up for the sequence itself stays with the idea for `idea.propose-sequence`, as part of the sequence exception.
+- **RF2:** accepted. "Closing an idea" and close-with-a-trace "Other open items" still allow pointing at the change the idea became; their last sentence should defer to "An idea that becomes a change".
+- **RF3:** accepted. Part 1, whether an open new-idea follow-up whose raising target has closed counts as orphaned, changes D10 item 6, so **the owner decides**. The planner recommends that it does not: it stays a proposed new idea, reviewed at planning, until it is taken, created or dropped. That fits the owner's Q5 words ("Otherwise they'll just get lost forever"). Parts 2 and 3 are wording inside D11 item 8: an overlap already managed in the records of what is being planned is not asked again unless something changed, and taking in a proposal kept separate earlier revises the stated boundary.
+- **RF4:** accepted. Extend "What to do with one" to `change.write` (the plan takes it), and narrow D11 item 4's claim to an idea's follow-ups.
+- **RF5:** accepted. Workers write "not checked" under "Related targets" and under the new-idea part of "Why it matters", and the receiving action completes them. The sheet lists all three drafting choices and the overlap options. "Merge" is replaced by "drop it, with the owner's words", because a proposed new idea has no idea to close.
+- **RF6:** accepted. The sheet's Q5 answer should say "when a change or an idea closes", matching the approved read-back and the drafts.
+- **RF7:** accepted. Stale passages are marked or updated, H-L1 gets the eight headings, O17 is corrected and H-R19's garbled sentence is fixed.
+
+**Terminal rule (D8).** No blocking defect. The remedies are further edits, so under D8 they need a new owner waiver. The planner recommends one more narrow pass, applied by the planner in one commit with the mechanical checks and a bounded re-check in this session (no new session), and the owner's answer on RF3 part 1. The alternative is to accept with RF1 to RF7 recorded as limitations carried to A4b.
+
+**Status: stable,** with no blocking finding. Human Acceptance is held for the owner's choice and reading.
