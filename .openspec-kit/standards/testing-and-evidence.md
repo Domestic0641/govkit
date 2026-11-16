@@ -85,49 +85,48 @@ ordinary evidence record; do not create an evidence-lease system.
 
 ## Keep tests and verification proportionate over time
 
-Apply this rule when proposing, adding, running, maintaining, or removing tests
-and their supporting tools. It covers unit and integration tests, fixtures,
-mocks, snapshots, harnesses, and temporary or canary repositories. Consider the
-total effort required to build, set up, run, diagnose, clean up, and maintain
-them, not just execution time.
+This section covers tests and their apparatus: fixtures, mocks, snapshots,
+harnesses, and temporary or canary repositories. Count their whole burden
+(building, setup, running, diagnosis, cleanup, maintenance), not only run
+time, and match each explanation to the behaviour's importance and burden.
+[Choose evidence by risk](#choose-evidence-by-risk) already decides when a
+test earns its cost, when to retire one and when a broad rerun is needed.
+For a materially expensive group of related tests, record its claim and
+recurring risk, distinct value, cheapest faithful level, total burden,
+trigger, and when to narrow, merge, run less often or retire it. Investigation
+apparatus is disposable unless that record supports keeping it; keep only the
+smallest focused check a durable contract needs. Beyond the contract below,
+require no registry, score, quota, per-test form or change to every group.
 
-Assess related tests together when they protect the same behavior or share
-substantial setup and maintenance costs. For example, installation tests might
-share a temporary repository and package-building setup. Grouping them helps
-assess their combined cost; it does not justify keeping redundant tests.
+### Declare a test-suite contract
 
-### Choose verification that earns its cost
+A project with an automated test suite declares these limits in its testing
+guidance. This is guidance: the project's own runner or check enforces it, and
+no Kit workflow checks it. It fixes which limits exist; the project measures
+and chooses every number (the Kit source repository's are an example only).
 
-For proposed or materially revised verification, name the accepted behavior,
-credible regression risk, and cheapest faithful method. Match the explanation
-and implementation to the behavior's importance and total burden: construction,
-setup, execution, failure diagnosis, cleanup, and maintenance. Fast runtime
-alone does not make a check cheap. A cheap focused check needs only a brief
-risk-and-method explanation.
-
-### Keep expensive groups of tests only when justified
-
-For each materially expensive group of tests, record:
-
-- its accepted claim and credible recurring risk;
-- its distinct value and cheapest faithful level;
-- its total lifecycle burden and intentional trigger; and
-- when to narrow, consolidate, run less often, or retire it.
-
-Prior cost, apparent rigor, or test count does not justify retention. Treat
-decision-investigation apparatus as disposable unless this account supports
-promotion. Preserve only the smallest focused check needed for a durable
-contract.
-
-### Run broader checks only when needed
-
-Run broad verification only for a named affected shared assumption, component,
-integration or release boundary, migration risk, test-infrastructure surface,
-or similar risk that narrower evidence cannot cover. Otherwise reuse evidence
-whose basis, assumptions, and claims still apply, and record why.
-
-Do not require a registry, score, quota, per-test form, universal tier, or a
-change to every group of tests.
+- **Sizes.** Each test is *small* (in-process: no subprocess or network),
+  *medium* (local subprocesses, temporary repositories) or *large* (anything
+  heavier, such as network access or end-to-end runs).
+- **Lanes.** The *change lane* runs small and medium tests for every change.
+  Large tests run only in a separately triggered *slow lane*.
+- **Budget and timeout.** Each size has a per-test budget and each lane a
+  wall-clock budget, measured on a named reference machine. Each timeout is
+  about twice its budget. Only a timeout fails a run; time over budget is
+  reported. Check what the runner's timeout bounds: it may cover more than
+  one test (Node's `--test-timeout` also bounds each file).
+- **Limits list.** One checked-in list names each existing test or file
+  allowed over a default, with its measured limit or exemption and reason.
+  New tests meet the defaults.
+- **Only down.** An ordinary change may only lower or remove limits and
+  entries. To raise a limit, add an entry or widen an exemption, first get an
+  explicit owner-approved planning decision that records the reason and the
+  measurement. Until then, make no such edit and do not skip or weaken the
+  project's limit check.
+- **Lowest runtime.** Run the change lane on the lowest runtime version the
+  project supports.
+- **Failure reporting.** The project's declared test command names each
+  failure in its last output lines and prints the path of its full log.
 
 ### Run the project's declared pre-integration check
 

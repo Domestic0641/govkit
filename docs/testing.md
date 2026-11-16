@@ -6,8 +6,11 @@ exists and when its cost should be reconsidered. The reusable rule is
 [Testing and Evidence](../.openspec-kit/standards/testing-and-evidence.md#keep-tests-and-verification-proportionate-over-time).
 
 This document also holds this repository's binding test rules: size, time
-limits and the automatic checks that enforce them. Read [Test rules](#test-rules)
-before adding or changing a test.
+limits and the automatic checks that enforce them. They are the worked example
+of the Kit's
+[test-suite contract](../.openspec-kit/standards/testing-and-evidence.md#declare-a-test-suite-contract):
+the contract fixes which limits exist, and these rules hold this repository's
+numbers. Read [Test rules](#test-rules) before adding or changing a test.
 
 A group is a set of related tests assessed together because they protect the
 same behavior or share substantial setup and maintenance costs.
@@ -41,7 +44,7 @@ every ordinary case added within an unchanged group.
 | `governance-fact-catalog` | Protect the governance fact catalog: unique facts with complete contracts, explicit consumer selections, a stable generated catalog whose check mode detects drift, and branch-target observation of only safe active markers. | Reads the catalog, runs the generator's check as a subprocess and builds one temporary folder for the branch-target case; no network. Medium burden. | Run for catalog, fact or generator changes. It proves catalog shape and drift detection, not that each fact's supplier is correct. |
 | `line-endings` | Protect the shared line-ending helpers: CR LF conversion, line splitting, final-newline removal and line-ending classification on LF, CR LF, mixed and lone-CR input. | Pure functions on inline strings; no file, Git or process. Low burden. | Run for changes to `.openspec-kit/lib/line-endings.mjs`. It proves the helpers, not the repository line-ending policy (see the platform group). |
 | `local-residue` | Protect local-residue removal: only exactly contained or verified-merged work qualifies, and dirty, occupied, divergent, recovery-bearing, released-workspace-pending or racing state is kept or cancelled. | Pure functions on inline records; no Git or process. Low burden. | Run for changes to `.openspec-kit/lib/local-residue.mjs`. It proves the decisions on records, not live Git or Paseo state. |
-| `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, refusal of unsized files, and failure lines. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. Reconsider if the rules move into the shared standard. |
+| `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, refusal of unsized files, and failure lines. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. The shared standard now holds the contract and this file holds this repository's numbers; reconsider if the numbers move elsewhere. |
 
 ## Test rules
 
@@ -68,9 +71,11 @@ Each `tests/*.test.mjs` file has exactly one size in `TEST_SIZES` in
 | --- | --- | --- |
 | `small` | Work in-process only: no subprocess, no `git`, no network. | 1 s per test |
 | `medium` | Use temporary folders and `git` or `openspec` subprocesses. | 10 s per test |
-| `large` | Not allowed in the change lane. There is no slow lane yet, so a new large test is refused. | none |
+| `large` | Not allowed. The owner decided on 2026-11-16 that this repository has no large tests and no slow lane, so a new large test is refused. | none |
 
-A file of either size has a budget of 60 s. The change lane is the wall-clock
+A file of either size has a budget of 60 s. This per-file budget is an addition
+of this repository to the contract, which sets per-test and lane budgets only.
+The change lane is the wall-clock
 total of one entry point's runs (one `./osgk-test` tier, or the full
 pre-integration run). It has a budget of 120 s and a timeout of 240 s. The fast
 tier (`./osgk-test` without arguments) has its own lane budget of 15 s and a timeout of
@@ -79,11 +84,20 @@ is the sum of its top-level test durations (module load time is not counted).
 
 ### Budget and timeout
 
-Budgets are judged on a quiet VPS. The timeout, twice the budget, is the only
-thing that fails a run: `node --test --test-timeout` fails a test over 2 s
-(small) or 20 s (medium), a file over twice its limit fails, and so does a
-lane over its timeout (240 s, or 30 s for the fast tier). A time over budget but
-within the timeout is printed and does not fail. The lane line reads
+Budgets are judged on the reference machine, this 4-CPU VPS (see
+[Measurements, 2026-11](#measurements-2026-11)). The timeout, twice the budget,
+is the only thing that fails a run: `node --test --test-timeout` fails a test
+over 2 s (small) or 20 s (medium), and so does a lane over its timeout (240 s,
+or 30 s for the fast tier). A time over budget but
+within the timeout is printed and does not fail.
+
+Known runner defect: the same `--test-timeout` also bounds each file
+(`scripts/test-rules.mjs:221`; see the "Why 22 files" paragraph in
+`openspec/changes/archive/2026-11-16-fix-archive-integration-tests/evidence/timings.md`),
+so today a medium file fails at 20 s, not 120 s, and the 60 s per-file budget
+and its 120 s timeout cannot be reached. The defect is not yet captured as an
+improvement or fixed. The `repository-test-limits` specification still states
+the intended per-file behaviour. The lane line reads
 `lane: N s of 120 s budget, 240 s timeout` (`of 15 s budget, 30 s timeout` for the
 fast tier), with `(over budget)` or `(over timeout)` added when it applies. If a run fails because the host was
 busy, the message names the test or file and its limit.
@@ -110,7 +124,19 @@ literal, so the rest of `scripts/test-inventory.mjs` may import anything.
 `Object.freeze`); anything else makes the base unresolved.
 
 A `ratchet` failure has no override. Fix the test so the entry or raise is not
-needed, or change the limits through a governed plan that edits this rule.
+needed. Otherwise the route is the contract's: an explicit owner-approved
+planning decision that records the reason and the measurement. The static check
+cannot see that approval and still fails such a change, so the plan must say
+how that failure is handled.
+
+### Lowest supported runtime
+
+The contract asks for the change lane to run on the lowest runtime version the
+project supports. This repository does not meet that yet. The Kit supports
+Node.js 20 or newer (`.openspec-kit/README.md`), but the runner starts tests
+with the invoking Node (`process.execPath`; v22.23.3 on the reference machine at
+the 2026-11 measurements), and nothing runs the lane on Node 20. Fixing this is
+not part of the change that added the contract; it is a later roadmap decision.
 
 ### Static check
 
