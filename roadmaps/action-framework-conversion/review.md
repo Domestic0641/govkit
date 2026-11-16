@@ -5,6 +5,80 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## The kit after cutover: harness-neutral sessions and flexible orchestration (2026-11-16)
+
+- **Source:** while A6b's Change Initiate was being started, the owner
+  said that the whole roadmap designs the kit after cutover; that Paseo
+  stays in use until cutover and not after ("I wanna have a Harness Neutral
+  session interface"); and that the framework must accommodate any
+  orchestrated sequence of agents and models that best meets an intent,
+  prescribed by the owner or designed by the agent ("we shouldn't be stuck
+  with a default pattern"). The owner approved the explained update ("that
+  all sounds good") and asked for a Fable review.
+- **Base:** `main` at `2f451f54`.
+- **Changes in `roadmap.md`:**
+  - **Source direction:** an "Owner, 2026-11-16" entry records the three
+    directions.
+  - **The cutover line:** launches go through one harness-neutral session
+    interface with Pi as its first adapter and no Paseo; flexible
+    orchestration is added. "Pi-native session creation" and the Paseo
+    panel spike leave the after-cutover list.
+  - **A6b, Outcome:** launches go through the session interface, with
+    today's handoffs as the baseline; "One small harness adapter" becomes
+    "A harness-neutral session interface" with its operations; a new part,
+    "Flexible orchestration".
+  - **A6b, Boundaries:** no dependence on any harness display; one
+    interface with Pi as the only adapter designed in full; design only,
+    with the interface's live proofs left to the runtime.
+  - **A6b, proof:** paper replays of real sessions from today's kit,
+    adding a real orchestrated sequence and a check that no operation names
+    Paseo or something only Pi has.
+- **Not edited: the runtime roadmap.** Its own Roadmap Develop update,
+  after A6b, must change these parts of `roadmaps/action-framework/roadmap.md`:
+  - **Source direction** ("Today's tools keep working … Paseo interaction",
+    the Paseo panel spike, "Session management moves from Paseo into Pi"):
+    add the 2026-11-16 direction beside them.
+  - **Principles:** the same Paseo sentence as this roadmap's "Move things
+    upstream".
+  - **The cutover line:** "one launch interface" becomes the harness-neutral
+    session interface; "Pi-native session creation, only if B3 shows it
+    cannot be built" moves before cutover (B3 passed); B6 is dropped.
+  - **B3:** the fallback to "today's Paseo launcher" no longer applies.
+  - **C3:** its launches through `session-launch` move off Paseo, through
+    R, before cutover.
+  - **R:** builds the full interface (start, return, wait or read, find,
+    label, close) with the Pi adapter and no Paseo, and builds flexible
+    orchestration. Its proof adds the live interface proofs A6b leaves to
+    the runtime, a live orchestrated sequence, and a check that no launch
+    uses Paseo. Its stale per-message hook, session index and fork are
+    replaced by A6a's and A6b's designs.
+  - **C7 (cutover):** the migration rule for work in flight covers
+    sessions still running in Paseo at cutover.
+  - **The owner-configured models roadmap:** its later revision drops its
+    item 6 (Pi-native creation) and the Paseo panel spike of item 7, and
+    closes sessions through the session interface, not by archiving them in
+    Paseo.
+- **Review (fresh Fable 5.2 at medium, read-only work session, owner
+  "approve. use fable 5.2 medium."):** Not stable, with three blocking and
+  eight non-blocking findings, all applied:
+  - B1: "Move things upstream" now says Paseo is used only until cutover.
+  - B2: A6b lists and redrafts adopted text that names Paseo, A1d classes
+    what depends on Paseo, and A4b adopts the replacements.
+  - B3: the runtime-roadmap note above lists every part to change.
+  - N1: the "Simplest design first" principle names the session interface.
+  - N2: the Source direction entry says what it replaces.
+  - N3: the four limits on flexible orchestration the owner did not state
+    are now A6b's proposals for the owner's decision.
+  - N4: the plan-named model, model tiers and executor-level rule are named
+    as defaults.
+  - N5: the orchestration proof is traced on paper, and the proof list is
+    one list.
+  - N6: A6b gains a split clause.
+  - N7: A1d's adapter line points at A6b's interface operations.
+  - N8: the footer starts from the harness's own display, not Paseo's.
+  A context-integrated recheck of each fix against its finding found them
+  applied as proposed. Stable.
+
 ## Cleanup at every integration in A6b (2026-11-16)
 
 - **Source:** after the A6a reconciliation, the owner said H-L1, the held

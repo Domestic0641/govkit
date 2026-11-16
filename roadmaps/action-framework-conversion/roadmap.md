@@ -112,6 +112,26 @@ Roadmap Develop run.
     the session helper. This refines the 2026-10-28 "session management
     belongs in Pi": Pi is the first adapter, not a dependency of the design.
 
+- **Owner, 2026-11-16.** While A6b was being started, the owner set three
+  directions:
+  - **The design is the kit after cutover.** Everything this roadmap
+    designs describes how OSGK runs after cutover. Today's kit and Paseo keep
+    running unchanged until then.
+  - **No Paseo after cutover.** "we can keep using the Passio Harness, but
+    once we cut over it to the new version I don't wanna use it anymore. I
+    wanna have a Harness Neutral session interface." Pi is that interface's
+    first adapter, and a Claude Code adapter can be added beside it.
+  - **Flexible orchestration.** The default pattern of routes, profiles
+    and models is never a fixed one. When the owner's intent or objective is
+    best met by a specific sequence of orchestrated agents and models, the
+    framework accommodates it, whether the owner prescribes the sequence or
+    asks the agent to design it: "we shouldn't be stuck with a default
+    pattern. there should be flexibility."
+
+  For the kit after cutover, this replaces the 2026-10-28 "Today's Paseo
+  interaction … keep working" and widens the 2026-11-15 "one small adapter"
+  into a full session interface.
+
 The draft and handoff were local-only until A5 imported them; they are now
 at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
@@ -146,8 +166,11 @@ work must be finished here before it.
     trace*;
   - focus without a hook, in all four working modes;
   - the session label, and a fresh planner session from a follow-up;
-  - automatic route launches through one launch interface, with one
+  - automatic route launches through one harness-neutral session
+    interface, with Pi as its first adapter and no Paseo, and one
     owner-facing planner session per target;
+  - flexible orchestration: the owner's own sequence of agents and models,
+    prescribed or agent-designed, in place of the default pattern;
   - cleanup of dead branches and other leftovers at every integration;
 - the answers to the owner's open questions (A3).
 
@@ -155,9 +178,7 @@ work must be finished here before it.
 [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
 
 - the escalation ladder and the inbox;
-- Pi-native session creation (A6b designs no second launch backend);
-- the session graph and project control panel, starting with the Paseo panel
-  spike;
+- the session graph and project control panel;
 - the isolated-review tuning.
 
 That roadmap is revised separately, after this one and the runtime roadmap
@@ -204,17 +225,17 @@ exist.
   conversion item's review names any effect on runtime items already built or
   in progress.
 - **Move things upstream.** Use what the harness, Git and OpenSpec provide
-  natively, and write kit code only where they lack something. Paseo is a
-  display and convenience layer, never the record or the launcher of record.
+  natively, and write kit code only where they lack something. Until
+  cutover, Paseo is a display and convenience layer, never the record or the
+  launcher of record. After cutover the kit does not use Paseo.
 - **Simplest design first; no governance in harness extensions.** Start from
   the simplest design that meets the goal, and use what agents already do
   well: follow instructions and keep track of a list. Rules live in the
   static instruction file; admission, the session label and governed commits
   live in `osgk` commands. A harness extension holds only optional
-  conveniences. What depends on the harness (starting a session, sending a
-  return, reading or writing the session label) sits behind one small
-  adapter in the session helper, so that adding Claude Code beside Pi is one
-  small adapter. Owner, 2026-11-15.
+  conveniences. What depends on the harness sits behind one harness-neutral
+  session interface (A6b), with Pi as its first adapter, so that adding
+  Claude Code is one more adapter. Owner, 2026-11-15 and 2026-11-16.
 - **The agent does the thinking.** Where a design needs judgment (idea
   relationships, routing), the design relies on the agent's own analysis and
   records it, and adds no engine, store or state machine. Consistency comes
@@ -605,20 +626,42 @@ where the two meet.
     The planner quotes the question at a stop, naming the session that
     asked, and the owner's answer reaches the next worker in the owner's
     words, from the records.
-  - **Route launches without manual owner steps**, with the plan-named
-    model and under `launch-approval`, at least as well as the current
-    kit's handoffs, through today's session helper as the one launch
-    interface. An idea's planner session gets a label, as a change's does.
+  - **Route launches without manual owner steps**, with the model the
+    plan or the agreed orchestration names, and under `launch-approval`, through the harness-neutral session
+    interface. They match or beat today's handoffs and work sessions, which
+    are the baseline. An idea's planner session gets a label, as a change's
+    does.
   - **A new session from a follow-up.** One step turns a follow-up taken
     "now" into a fresh planner session for its destination, found later
     from the idea's commits and their trailers. Pi's own context-carrying
     fork is added only if a real case shows that the conversation itself was
     the needed input.
-  - **One small harness adapter.** What depends on the harness (starting a
-    session, sending a return, reading or writing the session label) sits
-    behind one small adapter in the session helper, with Pi as the only
-    implementation. The design names nothing only Pi has, so a Claude Code
-    adapter can be added later beside it.
+  - **A harness-neutral session interface.** One interface in the `osgk`
+    helper covers what depends on the harness: start a session with its
+    profile, model and label; send a return; wait for or read a result;
+    find a target's sessions; read or write the label; and close. The Pi
+    adapter uses Pi's own session creation, which the runtime's B3 spike
+    proved. Every operation names what a Claude Code adapter would need.
+    Nothing in the design depends on Paseo. A6b lists every place where
+    adopted `framework.md` text or A6a's drafts name Paseo or today's
+    `session-launch`, and drafts the replacement, held for A4b.
+  - **Flexible orchestration.** The framework's routes, profiles and
+    models are a default pattern, never a fixed one. When the owner's
+    intent or objective is best met by a specific sequence of orchestrated
+    agents, sessions and models, the framework accommodates it in either
+    of two ways: the owner prescribes the sequence, in any detail, from
+    naming one model to laying out every step; or the owner asks the agent
+    to design it, and the agent proposes the sequence, with models and
+    sessions for each part. Changing the orchestration needs no design
+    change, and the default pattern applies only where the owner or an
+    agreed orchestration says nothing. The plan-named model, the model
+    tiers and the executor-level rule are parts of the default pattern.
+    A6a's sittings table is an example of a sequence the agent designed
+    and the owner approved. A6b proposes, for the owner's decision: an
+    agent-designed sequence is approved by the owner before use; the agreed
+    sequence is recorded with the target; a departure from it returns to
+    the owner; and an orchestration changes who does the work and with
+    which model, not which records, approvals and reviews apply.
   - **Cleanup at every integration** (A6a's held item H-L1, widened by the
     owner on 2026-11-16). In today's kit the sweep of other leftovers runs
     in Roadmap Develop. In the new framework, every route that integrates a branch
@@ -637,7 +680,8 @@ where the two meet.
   - A6a's design, with its held items H-A6b-1 to H-A6b-8 in
     `workspace/drafts/routing.mapping.md`. Among them, H-A6b-7 is the
     footer: whether a session shows its state in each turn, and how. The
-    owner answered that A6b decides it, starting from the harness display;
+    owner answered that A6b decides it, starting from what the harness's
+    own display shows (Pi's, not Paseo's), without depending on it;
     an agent-written line is added only if A4b's live test shows the label
     is not kept in view without one;
   - the [2026-11-15 design review](evidence/2026-11-15-simplest-design-review.md),
@@ -663,26 +707,34 @@ where the two meet.
 - **Boundaries:**
   - Its first sitting applies the drift rule to the launch and session
     sources it reads, from the frame ledger's recorded base to its own.
-  - No inbox, no two-way messaging and no session graph; the owner can
-    watch any session in Paseo. Delivering the owner's reply live to the
-    session that asked waits for the inbox, after cutover.
-  - No second launch backend in the design, and no Claude Code adapter
-    built. No stored session index.
-  - The real-use proofs run in Pi only; no proof is required in another
-    harness.
+  - No inbox, no two-way messaging and no session graph. A harness display
+    may show sessions, but the kit does not depend on one. Delivering the
+    owner's reply live to the session that asked waits for the inbox, after
+    cutover.
+  - One session interface, with Pi as the only adapter designed in full.
+    No Claude Code adapter is built. No stored session index.
+  - Design only: nothing is built. The live proofs of the interface are
+    the runtime's, which builds it.
+  - If Change Initiate finds it too large for one change, A6b splits
+    through a roadmap update into the planner session and routes, then the
+    session interface, orchestration and cleanup.
   - No new engine, store or state machine.
-- **Primary real-use proof:**
-  - On a real change, the owner speaks only to the planner session; an
-    executor's question reaches the owner there, quoted, and the answer
-    reaches the next worker in the owner's words.
-  - A route to a fresh-context review launches without manual steps and
-    returns to the planner session.
-  - A follow-up taken "now" opens a new planner session for a new idea in
-    one step, and that session is found from the idea's commits.
-  - The adapter boundary is listed, and nothing in the design outside it
-    names something only Pi has.
-  - Replayed on paper against a real change's completion and a real
-    roadmap's publication, the cleanup at integration removes the
+- **Primary real-use proof:** paper replays of real sessions from today's
+  kit against the design:
+  - the owner speaks only to the planner session; an executor's question
+    reaches the owner there, quoted, and the answer reaches the next worker
+    in the owner's words;
+  - a route to a fresh-context review launches without manual steps and
+    returns to the planner session;
+  - a follow-up taken "now" opens a new planner session for a new idea in
+    one step, and that session is found from the idea's commits;
+  - a real orchestrated sequence, such as A6a's sittings, is expressed in
+    the design and traced step by step through the interface's operations,
+    with nothing missing;
+  - the interface's operations are listed, and none names Paseo or
+    something only Pi has;
+  - the cleanup at integration, replayed against a real change's
+    completion and a real roadmap's publication, removes the
     integrated branch and the leftovers the owner released, and lists every
     other dead branch, stale worktree and orphaned follow-up for the owner.
 
@@ -705,8 +757,10 @@ where the two meet.
     `.openspec-kit/lib/`, gets a home in the design: a rule, a helper, a
     runtime guard, or a drop the owner approves. Each part of the Pi
     extension is classed as dropped, moved into an `osgk` command, or kept in
-    the Pi adapter; each part on A6b's adapter list gets one line naming
-    what a Claude Code adapter would need. The failure codes of the context binding take
+    the Pi adapter, behind one of A6b's interface operations; a part that
+    fits no operation is a gap returned to A6b's design. Each part of
+    today's kit that depends on Paseo is classed as retired at cutover or
+    moved behind the session interface. The failure codes of the context binding take
     one disposition, retired with the binding, when A6a retires it.
     Examples are the Governance
     reminder on each owner message, the recovery classes (`retry-safe`,
@@ -761,7 +815,8 @@ where the two meet.
   borderline omissions of H-A4b-6 stand) and the carried items C3-1 to
   C3-3. It applies the owner's answer to Q14: "roadmap" and "improvement"
   end at cutover, so A4b removes the sentence of `routing.target` that
-  names them.
+  names them. It adopts A6b's replacements for adopted text that names
+  Paseo, so `framework.md` names no Paseo.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6a, A6b, A1d.
 - **Boundaries:**
