@@ -1815,3 +1815,110 @@ software works.
 adapter) or B (the plan as it stands). The planner tells the owner that
 the choice also starts the one fix sitting that applies it, the fifth
 work session, unless the owner says "hold".
+
+### Owner's choice: A, with a requirement (2026-11-16)
+
+Word for word:
+
+~~~~text
+my requierment is that each idea/change is listed in a workspace and i can click and see the planning agent and its underlying sessions/subagents, to track everyhting happening. hoping we can adapt paseo to meet this requirement. sounds like A is the best option. I do find paseo orhcestratino clunky and error prone but maybe thats just the current implementaiton, although it has improved slowly as we worked on it.
+~~~~
+
+### What it settles
+
+- **The choice is A:** Paseo runs the sessions for the owner, as one
+  adapter of the session interface ("sounds like A is the best option").
+  The reading "Paseo is a layer on top, and not the driver", reviewed at
+  `ec97178d`, is replaced.
+- **The fifth work session (F3) is approved.** The planner's question
+  said: "Your choice also starts the one fix session that applies it
+  (Fable 5.2 high). That is the fifth work session, where you approved
+  four. Add 'hold' if you don't want it started yet." The owner chose A
+  and did not say "hold". That is the owner's yes to the fifth work
+  session, for the fix sitting F3 on `claude-bridge/claude-fable-5-2` at
+  high.
+- **The requirement,** in the owner's words: "each idea/change is listed
+  in a workspace and i can click and see the planning agent and its
+  underlying sessions/subagents, to track everyhting happening."
+- **The owner's remark** on Paseo's orchestration ("clunky and error
+  prone but maybe thats just the current implementaiton, although it has
+  improved slowly") is recorded for the runtime, which builds the
+  adapter.
+
+### Facts checked for the requirement (read-only; nothing was run against a session)
+
+- **Many titled workspaces on one folder exist already.** Paseo's own
+  list of workspaces here has 120 entries on this repository's main
+  checkout, each with its own title, and 61 on another repository's.
+  So one workspace for each idea or change, on the main checkout, is
+  the owner's present practice and needs nothing new.
+- **A session's workspace and its folder are given separately.** In
+  Paseo 0.11.2's server code (`create-agent/intent.js` and `create.js`),
+  a session started with a named workspace is placed in that workspace
+  with the folder it asked for. `paseo run` has both `--workspace` and
+  `--cwd`. This was read in the code, and not proven by a run.
+- **A session started by another session is recorded as its child,** and
+  by default goes into its parent's workspace (the same code;
+  `paseo inspect` shows `ParentAgentId`).
+
+### The planner's reading: how the requirement is met
+
+This is a reading. The owner's sheet shows it as one, and the owner may
+change it at acceptance. It keeps the owner's answer on N2 (the planner
+session works from the main checkout).
+
+1. **One workspace for each idea and each change,** in the project of
+   its repository, titled with the target. That is the owner's list of
+   what is underway.
+2. **The planner session is in that workspace for the target's whole
+   life.** One planner session per target, as confirmed.
+3. **Every other session of the target is shown in the same workspace,
+   under the session that started it,** while it works in the change's
+   worktree. A click on the workspace shows the planner session and the
+   sessions under it.
+4. **If point 3 fails its live proof,** the other sessions show in the
+   change's worktree workspace, as today, and the planner's workspace
+   names that workspace. The owner is told which holds.
+5. **The requirement is written in words that name no harness,** as a
+   requirement on the owner's display. The Paseo table says how Paseo
+   meets it.
+
+### Confirmed correction
+
+- **Paseo is a third adapter,** beside Pi and Claude Code, and the one
+  the owner's installation uses. Which adapter an installation uses is
+  a setting. No rule and no command text names a harness.
+- **The record is never in Paseo.** What a session did is found from
+  the commits and the change's records. Paseo's titles and labels only
+  mirror the label.
+- **The layout** of the reading above.
+- **The line of the confirmed meaning, before and after.** *Before:*
+  "After cutover you open sessions from the harness's own list, by
+  label. There is no multi-session panel until the after-cutover item."
+  *After:* after cutover the owner sees and works in the sessions in
+  Paseo, one workspace for each idea and each change. Paseo is one
+  adapter of the engine, and no rule depends on it.
+- **Departures for the roadmap,** reconciled in its own lane: "After
+  cutover the kit does not use Paseo" becomes "no rule depends on
+  Paseo; it is one adapter"; the A6b item's "no dependence on any
+  harness display" and "Pi as the only adapter designed in full" are
+  widened by a Paseo table; the runtime builds the Paseo adapter from
+  today's helper. The full control panel stays with its later item.
+
+**Minimum sufficiency.** The engine and its operations are unchanged.
+The addition is one adapter table from commands today's kit already
+runs, one harness-neutral requirement on the display, and the rows that
+were retired only because Paseo was to go. It needs no new software
+before cutover, where the layer on top did.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- `C/design.md`: D5, "The owner's condition on N2" (the opening
+  paragraph, point 3's last sentences, point 5); Risks.
+- `C/proposal.md`, "Answers after the audit".
+- `C/sittings/f3-owner-decisions.md`: "Read first" items 2 and 6; steps
+  2 and 5.
+- Unchanged: N2 items 1 to 6, N1, points 1, 2 and 4, design D1 and D8,
+  the Effect envelope, the tasks, and every other file.
+- **Return:** Plan Review in this session, then Change Execute resumes
+  at task 5.2.
