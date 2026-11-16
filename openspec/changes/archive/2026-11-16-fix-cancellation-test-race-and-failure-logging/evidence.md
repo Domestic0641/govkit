@@ -168,3 +168,39 @@ test-rules: full output: /tmp/osgk-test-logs/2026-11-16T16-45-21-317Z-3610128
   does not alter sizes, limits or budgets; the owner may want a separate
   change. The first two failures happened with the new failure lines in place
   and were named correctly.
+
+## Completion: practice archive and guards (osgk-change-complete)
+
+- Accepted checkpoint A = `35248e655b8e78b371f87281208bdd07213acbda`; target T =
+  `2f451f5426327985a17b26eb5b09e469a06e13d1` (main). No roadmap item is
+  recorded for this change (proposal: no roadmap write), so the origin-item
+  Done Status edit is a no-op.
+- Raw `evidence/live/` output is gitignored and local-only, and the rehearsal
+  rejected it as an untracked archive source (`setup-failed`). Before the
+  rerun it was copied to `~/.cache/osgk-evidence/<change>/live/` (sha256
+  list `live.sha256` beside it, all files verified) and the ignored
+  `evidence/` directory was removed from the change. The references above to
+  `evidence/live/*` now point at that local copy.
+- Practice archive: `status: passed`; `specCombination: passed`
+  (`openspec/specs/repository-test-limits/spec.md`, digest `8e54cc76e039...`);
+  whitespace checks clean; no warnings. Saved JSON (outside the repository):
+  `/tmp/osgk-complete-fcl/rehearsal.json`.
+- `integrationCheck`: **pass**, tree `afafe429b37a35ee4f7ef0774100fa48b7e6f300`,
+  T commit `2f451f5426327985a17b26eb5b09e469a06e13d1`, declaration digest
+  `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0,
+  116.6 s.
+
+## Completion: real archive result
+
+- `openspec-native archive --json --yes`: archived as
+  `2026-11-16-fix-cancellation-test-race-and-failure-logging`; `specsUpdated`
+  true; totals added 1, modified 0, removed 0, renamed 0 (new requirement in
+  `openspec/specs/repository-test-limits/spec.md`). No warnings.
+- `--compare-synced` against the saved practice JSON: `passed`, no divergent
+  paths.
+- Links: the archived change has no repository-relative internal links, and no
+  file links to the retired active path, so no rewrites were needed.
+- Strategy reconciliation: standalone change, no recorded roadmap item, no
+  roadmap write and no material strategic consequence; no Roadmap Develop
+  handoff.
+- Paseo workspace and worktree are retained.
