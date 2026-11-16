@@ -64,3 +64,7 @@ Rehearsal files now (seconds): captured-evidence 4.2, combination 5.1, conflicts
 Lane: 43.0 s (was 56.4 s) for the 26 files. Result: total about 100 s met (98.4 s); rehearsal group 53.6 s against 40 s not met (over by 13.6 s); lane 43.0 s against about 40 s not met (over by 3 s). Further cuts would delete real-archive coverage, because each remaining file's time is dominated by the runtime spawns inside the tests that exercise real archives.
 
 Claim changes: only AE-7 is deleted. Merged onto one run: CLI + function roadmap conflict (roadmap-evidence, roadmap-tracked), accepted + ordinary captured-evidence views, EOF eligible/ambiguous/CR LF change artifacts, restoration and divergence (now one test in restoration), declared-check cases (into hints-and-check). Moved in-process (`checkTree` on a stand-in): whitespace hints, preserved-evidence validation, standalone final check, whitespace EOF diagnostic. The conflict-classification `rehearse()` repeats and the "same requirement" combination mode are covered by the classification tests (judgment class) rather than a second real rehearsal.
+
+### Owner decision on the residual (CR5)
+
+The owner accepted the residual: rehearsal group 53.6 s against 40 s guidance and lane 43.0 s against about 40 s guidance. Both targets are recorded as **waived**, not passed. The total target (98.4 s against about 100 s) is met. No real-archive coverage is deleted.
