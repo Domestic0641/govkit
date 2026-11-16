@@ -1724,3 +1724,94 @@ Execute is not relaunched until that yes is recorded here.
 - **Reviewed commit:** `ec97178d`.
 - **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
 - **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
+
+### Owner's question: keep Paseo as the engine? (2026-11-16)
+
+Word for word:
+
+~~~~text
+OR is it better to keep paseo as the orchestration engine? but optimize it to work as per the specs? My concern is that i rely on paseo as my development environment and i dont want to lose functionality. for example i use paseo plugin as mcp server for remote command execution on windows hosts.
+~~~~
+
+**What it is.** A question to the planner, not a decision and not a yes
+to the fifth work session. It reopens the direction recorded just above
+("Paseo is a layer on top, and not the driver"). The plan stays as
+reviewed at `ec97178d` until the owner chooses. Nothing is launched.
+
+### Facts checked for the answer (read-only)
+
+- **A correction to "Facts checked" above.** That list says "No plugin
+  is installed here". It is true only of this Linux host's own list
+  (`paseo plugin ls` returns none). The owner's remote Windows commands
+  do use a Paseo plugin, on the Windows side: the project
+  `~/Dev/paseo-remote-exec` runs Windows commands "over the existing
+  encrypted Paseo relay", and its README pins the Paseo client, plugin
+  and protocol at 0.11.2. On Linux its tools reach a session through a
+  Pi extension (`~/.pi/agent/extensions/windows-approval.ts`), which
+  asks the owner for approval in the session's own display.
+- **So that tool needs two things from Paseo:** the daemon and its
+  relay, and a display in which the session can ask the owner. It does
+  not need Paseo to be the one that starts the kit's sessions.
+- **What else Paseo gives the owner today,** from its configuration and
+  commands: the live view of each session, messages to a session,
+  workspaces by project, permission requests, dictation and voice (the
+  owner's last messages were dictated), the paired app, schedules, and
+  the provider settings under which every Pi session here runs.
+- **How Paseo shows a session:** it runs the harness process itself.
+  `paseo import` turns an existing harness session into a Paseo agent,
+  which Paseo then runs. Paseo's help text shows no way to watch or
+  steer a session that another process is running. So the layer of the
+  last reading would need new software, and its two named gaps sit at
+  its centre.
+- **What the interface needs, against Paseo's commands:** start (`run`),
+  wait (`wait`), read (`inspect`, `logs`), find (`ls --label`), label
+  (title and labels), send (`send`) and close (`archive`) are all run
+  by today's kit or documented. The gap is `branch`, a copy of a
+  conversation as a new session.
+
+### The planner's answer and recommendation
+
+**Yes: for the owner's installation it is better to keep Paseo as what
+runs the sessions, and make it follow the design.**
+
+- **The design already allows it.** The engine is one interface with
+  adapters, and no rule names a harness. Which adapter an installation
+  uses is a setting, and not part of the design. Paseo becomes a third
+  adapter beside Pi and Claude Code, and the one the owner uses.
+- **Nothing the owner relies on is lost:** the live view, the
+  workspaces, approvals, voice, the app, and the relay that the Windows
+  tool rides on.
+- **It is the proven path.** Today's kit runs every one of these
+  commands daily. For the Pi adapter, most operations are documented
+  and not proven here.
+- **What "follow the design" changes from today's use of Paseo:**
+  - the record of what a session did is in the commits and the change's
+    records, never in Paseo, whose labels and titles only mirror it;
+  - no rule or command text names Paseo, only its adapter table does;
+  - one planner session per target, the three route kinds, the rule on
+    resuming or resetting context, and execution following the approval
+    of the meaning all apply unchanged;
+  - `branch` is a named gap for Paseo until it is proven.
+- **What stays possible:** the Pi and Claude Code adapters remain in
+  the design, so the kit can run without Paseo, for another user or
+  later.
+- **The cost:** the owner's installation keeps depending on Paseo's
+  command line and its versions, which is the dependence the earlier
+  direction wanted to end. The roadmap's "After cutover the kit does not
+  use Paseo" is then replaced by "no rule depends on Paseo; it is one
+  adapter".
+- **The layout in Paseo** is as recorded under "Owner's fourth message":
+  a change's planner session shows in the main workspace under the
+  owner's answer on N2. The full repo, target, planner layout needs
+  either the other answer on N2 or a small view later.
+
+**The alternative** is the plan as it stands at `ec97178d`: the harness
+runs the sessions and a Paseo layer is built on top. It ends the
+dependence on Paseo's command line. It needs new software that does not
+exist, and the kit after cutover is not usable for the owner until that
+software works.
+
+**What the planner asks the owner:** A (Paseo runs the sessions, as an
+adapter) or B (the plan as it stands). The planner tells the owner that
+the choice also starts the one fix sitting that applies it, the fifth
+work session, unless the owner says "hold".
