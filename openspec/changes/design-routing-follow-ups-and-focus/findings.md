@@ -446,3 +446,88 @@ Accepted as findings:
 - **Stage 1:** isolated and read-only. Role `planner` for `--kind change`:
   `claude-bridge/claude-opus-5-5`, high, the pair this change has used for
   Change Review Stage 1.
+
+### Stage 1 (isolated, read-only)
+
+- **Session:** `fe5a511b-404b-4ec1-aa0f-d7b820cd6457`, pair observed
+  `claude-bridge/claude-opus-5-5`, high.
+- **Dispatch:** `start` returned `pending`, and one `review-poll` returned
+  `completed`, `review-collected`. The post-check was `completed`, with no
+  problems. This was the first review run under the merged timeout fix,
+  and it ran to the end.
+- **Result:** `C/evidence/2026-11-16-cr3-stage1-opus-high.md`. It has
+  Feedback Items 1 to 7 (the seven checks), Review Finding 1, and
+  Limitations. None is blocking.
+
+### Stage 2
+
+**Checks the reviewer could not run, run here on `f1ea3e0e`:**
+- The byte-identity extraction against `run-3/rules.md`: identical
+  (`cmp` exit 0).
+- `git diff --name-only e0bc7ef2 HEAD`: 76 paths, all inside the
+  envelope, as the reviewer counted.
+- The ledgers and the drift register are untouched since `e0bc7ef2`.
+- No W path changed after R2f (`995b96c9`).
+
+**Dispositions.** All findings are accepted. Every one is non-blocking.
+Under D8 no correction cycle runs. The items below go to the owner at Human
+Acceptance as stated limitations, and to A4b as carried items. Change
+Complete records them in the roadmap reconciliation.
+
+- **FI1 (D9 coverage): accepted.** Items 1–11 and the clause table are
+  carried, and no operative send mechanism remains. Two refinements of D9
+  are accepted:
+  - (i) a line follows to the idea *or change* that took the content
+    (R2f judgment 3, consistent with "What closing is");
+  - (ii) "later" on a new-idea line is recorded `none` until the close
+    asks "create idea X?". The owner's decision is the closing answer,
+    and "later" defers it to that stop, as D9 item 5 times it.
+- **FI2 (replays on the final text): accepted.** (a), (a2) and (b) to (e)
+  pass on paper. (a2), S2r's failure AR2-2, now passes. The proof is paper
+  only, by decision A.
+- **FI3 (R2f's judgments): accepted.** All three are sound.
+  - **Carried C3-1:** `review.dispose`'s card (`drafts/review.md`
+    `read-open-items`) does not name follow-up lines as an input. It
+    relies on the pasted preamble. A4b adds the source to the card.
+- **FI4 (the always-on set): accepted.** Byte identity is confirmed above.
+  - **Carried C3-2:** reading (ii). The always-on "carries it out" in
+    `routing.primary-idea-first` is narrowed to "verify" by the pasted
+    `open-items`. A4b may align it only with live proof, because the
+    Statement is in the tested set.
+- **FI5 (evidence): accepted.** The commit chain matches.
+  - **"Workspace checks":** the row is literally unmet for frame and
+    review, because of one extra "not in ledger" line. The line comes
+    from the governed-review requirement that the owner-approved merge of
+    `main` brought in.
+  - **Disclosed at acceptance in the row's own words.**
+  - **Noted:**
+    - §12.5's "72 paths" was counted on `995b96c9`. The checkpoint has 76
+      paths: the four `C/evidence/cr2/` files.
+    - The source commit is named two ways (`c6d209f5` and `77e3815e`).
+  - **Carried C3-3:** the new governed-review requirement has no mapping
+    in any conversion ledger. It is offered to the owner as a follow-up
+    for the ledger owners.
+- **FI6 (owner sheet): accepted.** The sheet is current. Its one gap,
+  Review Finding 1, is disclosed in the acceptance packet instead, because
+  the last-cycle rule bars a W edit now.
+- **FI7 (scope): accepted.** The scope is inside the envelope.
+- **Review Finding 1: accepted as real, and non-blocking.**
+  - **Confirmed against the text:**
+    - fact `follow-ups-for` › "Orphaned lines" (`drafts/routing.md:566`)
+      counts a `created` line that no intent links as orphaned;
+    - `idea.intent` step 4 lists orphaned lines at the stop that comes
+      before step 5's `write-intent` links them.
+  - **Why it is not blocking:** the drafts are held text for A4b, and
+    nothing is adopted.
+  - **Carried C3-4:** A4b applies remedy (a) or (b). Under (a), the fact
+    excludes a `created` line while the `idea.intent` creating that idea
+    runs. Under (b), step 4 shows those lines as the idea's input, not as
+    cleanup.
+  - **Disclosed to the owner at acceptance.**
+
+**Result:** stable, with no blocking finding. CR5 is moot, because
+`matchesCheckpoint` is true at `9e058577`. Next is Human Acceptance:
+- the owner reads the redrafted follow-up text;
+- the owner answers or accepts Q1–Q6 and Q9–Q11 as drafted;
+- the owner accepts with C3-1 to C3-4 and the workspace-checks limitation
+  stated.
