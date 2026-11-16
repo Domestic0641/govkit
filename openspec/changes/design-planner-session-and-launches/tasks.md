@@ -1,0 +1,97 @@
+# Tasks
+
+The Execute orchestrator does every task below. Sittings do the drafting,
+audit and fix work, and never tick these tasks.
+
+- **Short names:** W is `roadmaps/action-framework-conversion/workspace/`,
+  K is `openspec-kit2/`, and C is
+  `openspec/changes/design-planner-session-and-launches/`.
+- **The script** is `C/bin/collect-session-inputs.mjs`, run from the
+  worktree root.
+- **Each launch** follows design D2: launch, note, wait, check, close. Its
+  record goes in `C/evidence.md` with the sitting's check.
+- **A stop** named in design D8 is escalated to the planner, as that
+  section says.
+- **Execution runs in two Execute sessions.** The first ends at task 3.1,
+  when the owner's read goes to the planner. The second starts at task 3.2.
+
+## 1. Start state and collected inputs
+
+- [ ] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
+  - `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`.
+  - `node .openspec-kit/bin/session-handoff.mjs profile` resolves the lifecycle roles to design D1's table (`--entry osgk-change-execute`, `--entry osgk-change-complete`, `--kind plan`, `--kind change`).
+  - The worktree is clean on `change/design-planner-session-and-launches`.
+- [ ] 1.2 Record the execution authority in `C/evidence.md`:
+  - the owner's "approve" of 2026-11-16 to the protected meaning (`C/confirmed-meaning.md`);
+  - Plan Review's stable result, with its reviewed commit (`C/plan-review.md`);
+  - the four task files in `C/sittings/` at that commit, with their D1 pairs;
+  - that no question is asked before each launch, and why (design D2).
+- [ ] 1.3 Record the base checks.
+  - From K, `node bin/check-framework.mjs`. Expected: exit 0 with 41 `ok` lines.
+  - From K, `node bin/check-server.mjs`. Expected: the last line is `0 problems`.
+  - The script with `--drafts-problems`, saved as `C/evidence/drafts-problems-base.txt`. Expected: 8 actions and 5 problems.
+- [ ] 1.4 Run the script with no option (design D3), and commit `A6b sitting 0: session inputs`. Expected:
+  - `README.md`, `rows.md`, `mentions.md` and `sources.md` in `W/conversion/sessions/`;
+  - the counts of design D3 (34 rows, 31 mentions, 28 sources of which 21 changed, 26 archived changes), or each difference recorded.
+
+## 2. Drafted session design (S1)
+
+- [ ] 2.1 Launch S1 per design D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record the command, the helper's result, the session id and the observed pair.
+- [ ] 2.2 Wait and check per design D2, then archive S1 and record in `C/evidence.md`. Expected:
+  - commits `S1 drift`, `S1 drafts`, `S1 mapping`, `S1 rows`, `S1 plain language` and, last, `S1 done`;
+  - `W/drafts/sessions.md` with a `# Harness adapters` section, and `W/drafts/sessions.mapping.md`;
+  - in `W/conversion/sessions/`: `drift.md`, filled `rows.md` and `mentions.md`, `for-owner.md` with the four parts of design D6, and `progress.md`;
+  - one new A6b section in `W/STATUS.md`;
+  - `git diff --name-only B HEAD` lists only those files;
+  - the script with `--check` exits 0, with no failure in any of its five sections;
+  - from K, `node bin/check-framework.mjs` exits 0 with 41 `ok` lines, and `node bin/check-server.mjs` ends with `0 problems`;
+  - the script with `--drafts-problems`, saved as `C/evidence/drafts-problems-after-s1.txt`. A difference from the base file is recorded and is not a stop, because S2 reads the file.
+
+## 3. Owner's read applied
+
+- [ ] 3.1 Hand the owner's read to the planner (design D6).
+  - Record the handoff in `C/evidence.md`, tick this task, and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
+  - Run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --note "planned owner read (design D6)"`.
+  - A `returned` or `launched` result ends this Execute session with the helper's report. If the handoff cannot start, return its manual packet.
+- [ ] 3.2 In the Execute session that the planner starts after the read, copy the owner's answers into the sheet.
+  - First confirm that `C/plan-review.md` has an "Owner read" section with the owner's answers word for word and the planner's sorting of each one (no change, text change or meaning change), and that no meaning change is left open there. Otherwise stop (design D8).
+  - Copy the answers word for word into "Owner answers" of `W/conversion/sessions/for-owner.md`, with the date. Change nothing else.
+  - Commit `A6b owner read: answers`, and record the commit in `C/evidence.md`.
+- [ ] 3.3 If the planner sorted any answer as a text change, launch F1 per design D2 (`C/sittings/f1-owner-answers.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F1 not needed" with the reason. Expected from F1:
+  - one commit `F1 owner answers`, with paths inside S1's list;
+  - the script with `--check` exits 0, and `check-server.mjs` ends with `0 problems`;
+  - F1's handoff note in `progress.md` names each answer and where it was applied;
+  - the note names no conflict with the confirmed meaning. A named conflict is a stop (design D8).
+
+## 4. Independent audit (S2)
+
+- [ ] 4.1 Launch S2 per design D2 (`C/sittings/s2-audit.md`, `claude-bridge/claude-opus-5-5`, high) as a new session. Record as in 2.1.
+- [ ] 4.2 Wait and check per design D2, then archive S2 and record in `C/evidence.md`, with the number of material and minor items. Expected:
+  - one commit `S2 audit`;
+  - `W/conversion/sessions/audit.md` with the ten parts of design D7, including replays (a) to (e) on the named real cases;
+  - changes only to `audit.md`, appended owner questions in `for-owner.md`, and one note in `progress.md`.
+
+## 5. Audit list fixed (F2, only if the list has an item)
+
+- [ ] 5.1 If part 10 of `audit.md` lists any item, launch F2 per design D2 (`C/sittings/f2-audit-fixes.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F2 not needed". Expected from F2:
+  - one commit `F2 fixes`, with paths inside S1's list;
+  - in `progress.md`, each listed item marked fixed, with its place; or not fixed because the audit is wrong, with the reason; or sent to `for-owner.md`, with the reason;
+  - the script with `--check` exits 0;
+  - from K, `check-framework.mjs` exits 0 with 41 `ok` lines, and `check-server.mjs` ends with `0 problems`;
+  - the script with `--drafts-problems`, saved as `C/evidence/drafts-problems-final.txt`.
+
+  A material item that F2 reports as not fixed, or a failed check, goes to the planner, and no further sitting runs (design D8).
+
+## 6. Delivery checked
+
+- [ ] 6.1 Complete the sitting table of the A6b section in `W/STATUS.md` with facts only: one row for each sitting that ran or was not needed, with its model, commits and result. Run design D2's whitespace normalization if the checkpoint whitespace check finds a defect it covers. Commit, and record in `C/evidence.md`.
+- [ ] 6.2 Check Automated Evidence 1 to 8 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where no sitting changed the text after an earlier check, say which earlier result is reused.
+- [ ] 6.3 Run the closing checks and record each result:
+  - `openspec validate design-planner-session-and-launches --strict`;
+  - the checkpoint whitespace check against `git merge-base HEAD main`;
+  - the practice archive, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change design-planner-session-and-launches --target-ref main --json`, which must report `passed`.
+
+After 6.3, Change Execute closes under its own rules: the pre-integration
+check, the `execute:` checkpoint, and the handoff to Change Review. The
+handoff names `W/conversion/sessions/for-owner.md` as the sheet the owner
+reads for Human Acceptance 1.
