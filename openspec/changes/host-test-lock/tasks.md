@@ -20,5 +20,5 @@
 ## 5. Verification
 
 - [ ] 5.1 Run `./osgk-test`, `./osgk-test --integration` and `openspec validate host-test-lock --strict`; all pass.
-- [ ] 5.2 Run two overlapping `./osgk-test` from this worktree and a second worktree of the same commit; record in `openspec/changes/host-test-lock/evidence/two-run-demo.md` the holder line, `waited N s` and the second run's lane total showing the wait excluded.
+- [ ] 5.2 Start two overlapping `./osgk-test` runs from this worktree (the lock is host-wide, so no second worktree is needed); record in `openspec/changes/host-test-lock/evidence/two-run-demo.md` the holder line, `waited N s` and the second run's lane total showing the wait excluded.
 - [ ] 5.3 On a quiet host (load average below 1 before starting), run `./osgk-test --integration` once; record lane time, load average and date in `openspec/changes/host-test-lock/evidence/lane-remeasure.md`. If the lane is not below about 100 s, record it there as a follow-up for the roadmap; do not change budgets here.

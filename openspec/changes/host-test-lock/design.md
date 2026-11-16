@@ -107,7 +107,7 @@ exists; no change there.
 | Marker skips the wait | same file: `env` with marker returns `nested` without spawning |
 | Missing `flock` warns and runs uncoordinated | same file: `flockCommand` set to a missing command |
 | Lock released on parent death | same file: a child acquires and reports `held`, is then SIGKILLed; the test then gets `held` within its medium timeout |
-| Two real runs do not overlap; wait excluded from lane time | one recorded manual demonstration in `evidence/two-run-demo.md`: two overlapping `./osgk-test` runs from two worktrees, showing the holder line, `waited N s` and a lane total without the wait |
+| Two real runs do not overlap; wait excluded from lane time | one recorded manual demonstration in `evidence/two-run-demo.md`: two overlapping `./osgk-test` runs from this worktree, showing the holder line, `waited N s` and a lane total without the wait |
 | Spec delta valid | `openspec validate host-test-lock --strict` |
 | Quiet-host lane re-measure | one `./osgk-test --integration` on a quiet host; lane time and load average recorded in `evidence/lane-remeasure.md`; above about 100 s is reported as a follow-up, not fixed here |
 
