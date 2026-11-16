@@ -1084,3 +1084,18 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
 - **Result:** stable. No material finding is open. The plan is ready for
   the owner's execution yes, which also approves `r2-redraft.md`,
   `s2r-replays.md` and `r2f-fixes.md` verbatim at the reviewed commit.
+
+### Execution authority (CR-R2)
+
+- **Owner's words (2026-11-16):** "approve.", in answer to "Start
+  execution?".
+- **The question stated what a yes approves:**
+  - Change Execute for tasks 8.1 to 8.7 (worker, Opus 5.5 medium);
+  - the sittings R2, S2r and the conditional R2f, with D1's pairs and no
+    live testing;
+  - the task files `C/sittings/r2-redraft.md`, `C/sittings/s2r-replays.md`
+    and `C/sittings/r2f-fixes.md`, verbatim at reviewed commit
+    `62961db0`;
+  - the handoff to Change Review round 3, with an isolated Stage 1.
+- **Separate launch asks:** waived, not passed. The launch setting is
+  ask-on-escalation.
