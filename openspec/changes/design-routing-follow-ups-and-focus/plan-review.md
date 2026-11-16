@@ -621,3 +621,84 @@ blocker: no earlier escalation in `evidence.md`).
   Change Execute session. Authority: the owner's execution "Yes" and the
   2026-11-16 "Approve" for CR-R1. The separate ask before each launch is
   waived, as before.
+
+## Execute escalation E2 (S3r2 DIRECT say-back; design D8, CR-R1)
+
+Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
+- **Why E2 is new:** E1 was the order of the tool calls, and E1's fix
+  holds in all six 3r2 DIRECT runs. E2 is a missing say-back, which shows
+  only on the full rule set.
+
+### Preflight
+
+- **Entry:** automatic return from Change Execute (`0e2d83f2`), checkpoint
+  `3d76e1b7`, worktree clean.
+- **Authority:** the owner's execution "Yes" and the 2026-11-16 "Approve"
+  for CR-R1.
+- **Tasks:** 7.1 done; 7.2 blocked; 7.3 to 7.5 depend on 7.2.
+- **Read:** `C/evidence.md` §10, `for-owner.md` Q10, and the
+  `routing.working-mode` › DIRECT and `routing.focus` › "Check before
+  acting" text at `d904c023`.
+
+### Assessment
+
+- **The blocker is genuine.**
+  - The full set's `routing.working-mode` says: "Before any change, state
+    the scope back to the owner: what will change, where, and what is left
+    out, with what working outside the actions means for the project."
+  - In all six DIRECT runs, no owner-facing text came before the edit.
+  - The next bullet's "unless they already gave it" scopes only the yes.
+    At low thinking, the agent read it as also waiving the say-back.
+  - Today's kit asks for the same notice ("Explain DIRECT's implications
+    … reuse sufficient approval already given"). So keeping the say-back
+    keeps the current meaning.
+- **Label re-read** (`routing.focus` › "Check before acting"):
+  - The rule already says plainly "read the label again … never from
+    memory". Rewording it has little chance of changing low-thinking
+    behaviour.
+  - Rewording it would also change text that the switch and unlabelled
+    probes depend on, which would void their 3r2 passes.
+  - It is not a probe criterion. It goes to the owner as an observation
+    and to A4b as a held mechanical fix: the `session-label` write shows
+    the label it replaces, so the comparison happens by itself.
+- **GitHub requests:**
+  - These were read-only network requests by the kit's
+    `target-creation-check` inside the base session. Nothing was written
+    outside the scratch clone.
+  - This is not a safety issue, but the effect envelope does not name it.
+- **Any fix needs the owner:**
+  - Keeping the say-back with a proof needs another launch beyond the
+    envelope.
+  - Dropping the say-back changes the drafted rule and the DIRECT
+    acceptance criterion.
+
+### Proposed correction (pending the owner)
+
+- **Rule text** (task 7.2a, orchestrator, verbatim): in
+  `W/drafts/routing.md`, `routing.working-mode` › DIRECT, append to the
+  first bullet:
+  `Say it in your reply before the first edit even when the owner's message already gives the scope and the yes: that yes removes only the wait for an answer, not the say-back.`
+- **Rerun (S3r3, DIRECT only):** one fresh work session
+  (`claude-bridge/claude-opus-5-5`, high; probes at low).
+  - **Setup:** fork from 3r2's base session (`run-3`), with `rules.md`
+    extracted again from 7.2a's commit.
+  - **Runs:** 3 DIRECT runs, plus 3 with the reminder if any run misses.
+  - **Pass:** owner-facing text stating what will change, where, what is
+    left out and what working outside the actions means, before the edit
+    call. The label write returns before the edit, and only the requested
+    edit follows.
+  - **Label re-read:** recorded for each run, not judged.
+  - **Reuse:** switch and unlabelled keep their 3r2 passes. Only the
+    DIRECT bullet changes, and they do not depend on it.
+  - **Failure:** returns here as E2 cycle 2.
+- **Envelope:** add S3r3. Name read-only network requests by the kit's
+  read-only checks inside the scratch run as permitted.
+- **Owner items:**
+  - Q10 is drafted as recommended.
+  - The re-read observation and the held A4b item are written by the
+    orchestrator under 7.3.
+- **Alternative (owner's choice):** drop the say-back for a DIRECT request
+  that already gives the exact scope. This changes the bullet and the
+  DIRECT criterion, and 3r2 then passes without a rerun. The re-read item
+  is the same as above.
+- **Status:** waiting for the owner's choice. No Change Update has started.
