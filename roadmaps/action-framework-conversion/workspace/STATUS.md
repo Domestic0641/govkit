@@ -735,6 +735,66 @@ differ):
 - Open for the owner: Q1 to Q6 and Q9 to Q15. Q12 to Q15 are new since
   R3: Q12 from the audit, and Q13 to Q15 from the plain-language check.
 
+## Sessions, launches and cleanup drafted (2026-11, roadmap item A6b)
+
+Change `design-planner-session-and-launches`, base `137ebaa3`. It designs
+how work moves between agent sessions: the planner session, the launches,
+one session interface that names no harness, flexible orchestration and
+cleanup. It is design text only. Nothing is built, and nothing was run
+live. Its inputs are in `conversion/sessions/`: the 34 launch and session
+rows that A6a held (`rows.md`), the 31 lines that name Paseo or today's
+launch helper (`mentions.md`), and the 30 source files that changed since
+the ledgers were written (`sources.md`, `drift.md`). The design is drafted
+in `drafts/sessions.md`, and the mapping, the held text and the departures
+are in `drafts/sessions.mapping.md`. No ledger, nothing under
+`openspec-kit2/` and no other draft changed; adoption is A4b's.
+
+| Sitting | Model | Work | State |
+| --- | --- | --- | --- |
+| 0 collection | script | `rows.md`, `mentions.md`, `sources.md`, `README.md` | done, `cb2d6f87` |
+| S1 drafting | Claude Fable 5.2 high | drift, drafts, mapping and held text, rows and mentions, owner sheet, plain-language pass | done, `S1 drift` to `S1 done` (7 commits) |
+| The owner's early read | the planner, with the owner | `conversion/sessions/for-owner.md` | not started |
+| F1 owner's answers | Claude Fable 5.2 high | only if an answer changes the text | not started |
+| S2 audit and paper replays | Claude Opus 5.5 high | `conversion/sessions/audit.md` | not started |
+| F2 audit fixes | Claude Fable 5.2 high | only if the audit lists an item | not started |
+
+State after S1:
+
+- **Drift.** All 30 changed source files are listed in `drift.md`. 10 of
+  the 34 rows cite text that has since changed, and A6a had marked each
+  one. 13 new statements are rows `SD1` to `SD13`.
+- **Drafts.** `drafts/sessions.md` holds nine rules, one command and two
+  adapter tables:
+  - the rules `sessions.planner`, `sessions.route-kinds`,
+    `sessions.owner-questions`, `sessions.launches`,
+    `sessions.from-a-follow-up`, `sessions.waiting`,
+    `sessions.orchestration`, `sessions.cleanup` and
+    `sessions.another-repository`;
+  - the command `session`, the session interface, with seven operations:
+    `start`, `return`, `wait`, `read`, `find`, `label` and `close`;
+  - the adapter tables for Pi (22 lines, each with the place in Pi's
+    documentation) and for Claude Code (12 lines, not built).
+- **Held text.** 22 items, H-S1 to H-S22, each with its exact target and
+  the text A4b adopts. They cover the 9 lines of adopted and drafted text
+  that name Paseo or `session-launch`. Six clause tables show what became
+  of every clause of `session-launch`, `worktree` and `branch-cleanup`.
+  One clause is retired, the Paseo workspace provision of `worktree`.
+- **Routes.** Every route of the adopted and drafted actions has its kind
+  in the mapping's route table: continue here, start a fresh session, or
+  return to the target's planner session.
+- **Rows.** 47 rows have a home: 42 drafted, 4 held text, 1 retired. The
+  31 mentions have a disposition: 9 replaced, 22 background.
+- **A6a's held items.** H-A6b-1 to H-A6b-8, H-L1 and H-A4b-4 are settled,
+  and so are items 2, 7 and 8 of the 2026-11-15 design review. Each has a
+  locator in the mapping.
+- **Check.** `collect-session-inputs.mjs --check` exits 0.
+- **Open for the owner.** Six questions, Q1 to Q6, in
+  `conversion/sessions/for-owner.md`. Each is drafted as recommended. Two
+  of them are departures from the roadmap's words: an `executor` profile
+  (Q1), and a return that waits in the records when the planner session
+  cannot take it (Q2).
+- **Next.** The owner's early read, then S2.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the

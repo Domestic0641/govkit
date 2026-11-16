@@ -12,7 +12,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 | 2. Drafts | done | `S1 drafts` |
 | 3. Mapping and held text | done | `S1 mapping` |
 | 4. Rows and mentions | done | `S1 rows` |
-| 5. Owner sheet and status | not started | |
+| 5. Owner sheet and status | done | `S1 owner sheet` |
 | 6. Plain-language pass | not started | |
 | 7. Check and hand off | not started | |
 
@@ -52,3 +52,13 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 - **Mentions:** every one of the 31 lines of `mentions.md` has a Disposition and a locator or reason. The 9 lines in adopted and drafted text are `replaced`, each with its `H-S<n>` item. The 22 lines in background documents are `background`, each with what the line describes and who owns a later edit. None is `kept`.
 - **No other cell changed:** each changed line differs from the collected line only in its last two cells (checked against the previous commit, 47 lines of `rows.md` and 31 of `mentions.md`).
 - **Check:** `collect-session-inputs.mjs --check` reports no failure for rows, mentions, neutrality, drift or scope.
+
+### Step 5: owner sheet and status
+
+- **Result:** `for-owner.md` has its four parts:
+  - "How it works for you": eight scenarios, each starting with what the owner does, and none naming a rule;
+  - "What you no longer do by hand": eight things, and seven things the design still asks of the owner;
+  - "Questions for the owner": Q1 to Q6, each with a recommendation and where it is drafted, and the note on conflicts with the confirmed meaning (none found; four departures, two of them Q1 and Q2);
+  - "Owner answers": empty.
+- **Drafted as recommended:** all six questions. A yes to all changes nothing in the drafts.
+- **Status:** `W/STATUS.md` has one new section, "Sessions, launches and cleanup drafted (2026-11, roadmap item A6b)", after the A6a section, with the sitting table and the state after S1. Nothing else in that file changed.
