@@ -450,6 +450,14 @@ with and without the reminder. The reminder result is written to
     defect after it, at Execute or at Change Review round 4, goes to the
     owner to accept with the limitation recorded or to hold. No further
     correction cycle runs without a new owner waiver.
+- **Change Review round 4 (owner "Ok approve", 2026-11-16): a second,
+  narrow waiver** for one answers-and-fixes pass (D11). The planner applies
+  the owner's answers and Review Findings 1 to 4 itself, in one commit,
+  with no new sitting. It then runs the byte-identity check, the locator
+  check, strict validation and the practice archive, and one isolated
+  review of that commit only (Opus 5.5 high). The terminal rule applies
+  again after this pass: a blocking defect in it goes to the owner, to
+  accept with the limitation recorded or to hold.
 - Owner decisions found are written to `for-owner.md`, not asked by
   sittings.
 
@@ -1025,6 +1033,69 @@ check against it.
   - "What you are asked" brought up to date.
 - **Also:** `progress.md`, `STATUS.md`, and the `held-rows.md` locators
   that cite rewritten text.
+
+### D11. Owner answers after Change Review round 4 (owner "Ok approve", 2026-11-16)
+
+The owner answered for-owner Q1 to Q15 and added two directions. The
+planner read four answers back to the owner, who approved the readings
+("Ok approve"). This amends D10.
+
+1. **Q1, Q2, Q3, Q6, Q9, Q10:** as drafted. **Q11:** A6b decides the
+   footer, starting from the harness display (H-A6b-7). **Q15:** option
+   1, already applied.
+2. **Q4, the meaning of superseded.** Absorbed: another idea or a change
+   deliberately took the content. Withdrawn: the owner dropped the idea
+   for its own reasons. Superseded: other work overtook the idea, covering
+   its content after the fact or making it no longer matter. The
+   disposition names that work as a target and a commit.
+3. **Q5, proposals at a close.** The closing message of a change or an
+   idea proposes "Create idea X?", with `idea.intent`, for each open
+   follow-up for a new idea that the closing target raised. It does not
+   hold the close. One not taken up stays `open` and is reviewed at the
+   next planning stop. This replaces D10 item 7's "do not ask at a close".
+4. **Q12, an idea's follow-ups at `change.propose`.** Every open
+   follow-up for the idea is settled at that stop: `done` when the
+   change's plan takes it (naming the change, run once the change is
+   written), pointed elsewhere, or dropped in the owner's words. None is
+   passed on to the change. The one exception is an idea with a sequence:
+   a follow-up that belongs to a later item stays with the idea, and the
+   stop names the item. A new-idea follow-up the change takes is also
+   `done`. This replaces D10 item 4's pointing at the change and settles
+   audit AR3-1: D10 item 5's definition of "new" stands.
+5. **Q13:** option 1. An action checks a follow-up's analysis note and
+   evidence as claims and writes no copy. The owner's "Ok approve" is read
+   as taking the recommendation, because Q13 had no separate answer.
+6. **Q14:** option 2. "Roadmap" and "improvement" end at cutover and are
+   not applied to earlier records. A4b removes the always-on sentence
+   (H-A4b-6, D11). The pasted "Common purpose" paragraph says "sequence"
+   where it said "roadmap".
+7. **One template for follow-ups and proposed new ideas** (owner). The
+   analysis note has eight headings: Why it matters; Owner's intent; What
+   happened; Evidence, each link with what it shows and why it is
+   relevant; Related targets; Likely cause; Possible fix; Not checked. A
+   heading that does not fit holds "not applicable". "Related targets" is
+   the planner's addition, so that the alignment review in item 8 has the
+   connections at hand; it is reported to the owner as a drafting choice.
+8. **Planning reviews the proposed new ideas** (owner). At `idea.intent`,
+   `idea.propose-sequence` and `change.propose`, the agent reviews the
+   open follow-ups for a new idea with the existing ideas and changes. It
+   says which align with, connect to or overlap the work, and makes every
+   overlap intentional and managed: take it in, keep it separate with the
+   boundary stated, or merge. The owner decides at the planning stop.
+9. **Review Findings of round 4.** RF1 is settled by item 4. RF2: the
+   delivery review runs `done` for a follow-up the delivery carried out
+   (preamble `open-items`, held item H-R19). RF3: Q3 says that a "not
+   accepted" follow-up is the answer to the acceptance too. RF4: Q15 and
+   "Limits" no longer overstate.
+
+**Surfaces.** `W/drafts/routing.md` (preamble `follow-ups` and
+`open-items`, `idea.intent`, `routing.close-with-a-trace` › "What closing
+is", `routing.follow-up-outcomes`, information `follow-ups` and its
+template, helper `follow-up` › `add`); `W/drafts/routing.mapping.md` (H-R1,
+H-R5, H-R6, H-R9, H-R14, H-R16, H-R17, new H-R19, H-A4b-6, H-A6b-7,
+departures D6 and D7, O4, O5, O11, O13 to O17); `W/drafts/complete.md`
+(the closing message only); `W/conversion/routing/for-owner.md`. The
+rules a session always carries stay byte-identical.
 
 ## Specification impact
 

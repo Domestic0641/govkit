@@ -93,6 +93,16 @@ design that assumed a classifying hook.
     against the new design are held for A4b (H-A4b-5).
 
   Design D10 holds the exact meaning, with an amended clause table.
+- **Owner answers after Change Review round 4 ("Ok approve",
+  2026-11-16).** The owner answered Q1 to Q15 and added two directions,
+  applied by the planner in one commit under a second, narrow waiver of
+  the last-cycle rule. Design D11 holds them. In short: an idea's
+  follow-ups are settled when a change is proposed from it, and none is
+  passed on; a closing target proposes "Create idea X?" for each open
+  new-idea follow-up it raised; one eight-heading template serves
+  follow-ups and proposed new ideas; planning reviews the proposed new
+  ideas for alignment and overlap; superseded means overtaken by other
+  work; and "roadmap" and "improvement" end at cutover.
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):

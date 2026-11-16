@@ -745,3 +745,36 @@ carried to A4b.
 
 **Status: stable,** with no blocking finding. Human Acceptance is held
 until the owner has read the drafts and answered.
+
+## Owner answers and correction route (round 4)
+
+**Owner direction, 2026-11-16.** The owner answered Q1 to Q15. Four
+answers went beyond the sheet's options, so the planner read them back
+(Q4, Q5, Q12, Q14 and a template for follow-ups), recommended Q13 option
+1, and proposed one commit with an isolated review of it. The owner then
+added two directions (planning reviews the proposed new ideas for
+alignment and for overlap that is intentional and managed; the template
+also serves proposed new ideas) and answered "Ok approve".
+
+**Recorded as:**
+- the readings and both additions approved; design D11 holds them;
+- Q13: option 1, read from "Ok approve" because it had no separate
+  answer, and reported to the owner for correction if wrong;
+- a second, narrow waiver of D8's last-cycle rule for this one
+  answers-and-fixes pass. It is recorded as "waived", not "passed". The
+  terminal rule applies again after it.
+
+**Route.** The planner applies D11 and Review Findings 1 to 4 of round 4
+in one commit, with no new sitting. Then: byte identity, the locator
+check, strict validation, whitespace, the practice archive, and one
+isolated review of that commit only (`claude-bridge/claude-opus-5-5`,
+high). Stage 2 follows in this session, then Human Acceptance after the
+owner has read the drafts.
+
+**Planner's drafting choices, reported to the owner:**
+- the template's "Related targets" heading, added for the alignment
+  review;
+- the pasted "Common purpose" paragraph says "sequence" where it said
+  "roadmap", following Q14;
+- `review-objective` of `idea.intent` gains one clause on overlap with a
+  proposed new idea.

@@ -142,3 +142,10 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - coverage `effectively-new`, with an isolated Stage 1;
   - D8's terminal rule after this revision;
   - when R3f ran, the two checks round 4 owes on the final text: the replays (a) to (g), and the plain-language check, with R3f's before and after record in `progress.md`.
+
+## 10. Owner answers after Change Review round 4 (owner "Ok approve", 2026-11-16; `C/findings.md`; design D11; D8 waived for this one pass)
+
+- [x] 10.1 The planner applies design D11 and round 4 Review Findings 1 to 4 to `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md` (closing message only) and `W/conversion/routing/for-owner.md`, with D11 and the records, in one commit.
+- [ ] 10.2 Checks on that commit: byte identity of the always-on rules, the locator check, `openspec validate --strict`, whitespace, and the practice archive. Record in `C/evidence.md` §14.
+- [ ] 10.3 One isolated review of that commit only (`claude-bridge/claude-opus-5-5`, high), saved under `C/evidence/`, with Stage 2 in `C/findings.md`. The terminal rule applies: a blocking defect goes to the owner.
+- [ ] 10.4 Human Acceptance, after the owner has read the drafts.
