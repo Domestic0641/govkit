@@ -70,8 +70,11 @@ For each item of the audit's part 10, in order:
 
 Then:
 
-4. Re-read every passage you changed in rule, command or held text for
-   leaked notes and for anything hard to follow.
+4. Re-read every passage you changed, in the drafts, the held text, the
+   mapping's prose, the owner's sheet and the STATUS section, for leaked
+   notes and for anything hard to follow. Add one row per target you
+   changed to the "Rewrite coverage" table in `progress.md`, with F2 as
+   the sitting.
 5. Bring "How it works for you" in `for-owner.md` into line with the
    drafts as they now stand. Leave "Owner answers" exactly as it is.
 6. Keep the A6b section of `W/STATUS.md` true.

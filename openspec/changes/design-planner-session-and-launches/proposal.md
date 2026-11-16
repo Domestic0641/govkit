@@ -161,16 +161,19 @@ None. No accepted OpenSpec requirement changes, so `.openspec.yaml` sets
 
 - **Changed source files.** The confirmed meaning says 13 launch and
   session source files have changed since the ledgers were written. That
-  count used a list of eleven paths. The plan's list also covers the
-  cleanup sources and every source that the 34 rows cite. It has 28 files,
-  of which 21 changed between `64424a6f` and the base (design D4). A6a's
-  drift notes name 18 of the 21, for the range up to its base `2a15af7a`,
-  and 7 files changed after that. The intent is unchanged: drift for every
-  source A6b reads. The 26 archived changes are confirmed.
+  count used a list of eleven paths. The plan's list covers every source
+  that the 34 rows cite, the cleanup helpers, and every kit file that
+  changed in the range and whose diff names a launch, session or cleanup
+  word (design D4). It has 37 files, of which 30 changed between
+  `64424a6f` and the base. A6a's drift notes name 25 of the 30, for the
+  range up to its base `2a15af7a`, and 12 files changed after that. The
+  intent is unchanged: drift for every source A6b reads. The 26 archived
+  changes are confirmed.
 - **Mentions.** `K/framework.md` names Paseo on 4 lines, in three commands,
   as confirmed. Counting `session-launch` and `session-handoff` too, the
   script finds 9 lines in adopted and drafted text and 22 in K's background
-  documents (design D3). The background documents are listed and given a
+  documents (design D3). All 9 name Paseo or `session-launch`, so each
+  gets replacement text. The background documents are listed and given a
   disposition, and are not redrafted.
 
 - **The front end's check.** The confirmed meaning says the front end's
@@ -229,17 +232,19 @@ agent reads changes (design, "Agent-behaviour surfaces").
 - **Check:** the same command, section `drift`, and the audit's drift part
   (design D7, part 3).
 - **Expected result:** every source file that changed between `64424a6f`
-  and the base is named in `W/conversion/sessions/drift.md` (21 at
-  planning). Each new launch, session or cleanup statement is a drift row
-  with a home.
+  and the base is named in `W/conversion/sessions/drift.md` (30 at
+  planning), and the script's scan finds no changed kit file outside the
+  source list. Each new launch, session or cleanup statement is a drift
+  row with a home.
 
 #### Automated Evidence 3: Every mention has a disposition and every replaced passage a clause table
 
 - **Check:** the same command, section `mentions`, and the audit's
   replacement part (design D7, part 6).
 - **Expected result:** no failure in `mentions`: each of the 31 collected
-  lines has a disposition, and each of the lines that name Paseo in adopted
-  or drafted text is `replaced`. For each replaced Definition or Effects,
+  lines has a disposition, and each line that names Paseo or
+  `session-launch` in adopted or drafted text is `replaced` (9 at
+  planning). For each replaced Definition or Effects,
   the mapping's clause table marks every clause kept, reworded, moved or
   retired, and the audit finds none missing.
 
@@ -309,10 +314,14 @@ agent reads changes (design, "Agent-behaviour surfaces").
 
 #### Human Acceptance 1: The owner accepts the session design
 
-- **Observation or decision:** the owner reads `W/conversion/sessions/for-owner.md`
-  (the walk-through as finally drafted, the answers given at the early
-  read, and any open question), with the audit's summary, and decides
-  whether the design is accepted for A4b to adopt.
+- **Observation or decision:** the owner decides whether the design is
+  accepted for A4b to adopt, after reading:
+  - `W/conversion/sessions/for-owner.md`: the walk-through as finally
+    drafted, the answers given at the early read, and any open question;
+  - part 10 of `W/conversion/sessions/audit.md`: the audit's numbered
+    list of items, with its counts;
+  - the last fix sitting's handoff note in
+    `W/conversion/sessions/progress.md`, when a fix sitting ran.
 - **Expected result:** the owner accepts, or names what must change.
 - **Timing:** After independent review.
 

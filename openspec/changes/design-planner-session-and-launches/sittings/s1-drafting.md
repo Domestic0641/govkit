@@ -72,7 +72,9 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    sections 1, 2 and 4.
 9. `W/conversion/sessions/README.md`, `rows.md`, `mentions.md` and
    `sources.md`, which the script collected. Then today's baseline, at the
-   base: every file listed in `sources.md`.
+   base: every file listed in `sources.md`. Read the code files for what
+   they do when a session starts, waits, returns, is found or is closed,
+   and at cleanup.
 10. The three improvement packets the roadmap names, read-only:
     `improvements/features/title-close-and-resume-job-workers/`,
     `improvements/bugs/kit-work-return-across-worktrees/` and
@@ -113,8 +115,11 @@ commits of earlier steps already exist, resume at the next step.
    order that D5 "The files" item 1 gives. Draft every point of D5's
    settled design. The one new command is the session interface. Do not
    redraft a command that `K/framework.md` already has: its replacement
-   text is a held item (step 3). The section `# Harness adapters` holds
-   the Pi table and the Claude Code table. Name no harness anywhere else, except in Kit
+   text is a held item (step 3). Put every rule and command under a `# `
+   section heading (`# Rules`, `# Commands`), as the other drafts do, and
+   nothing but the origin note between the title and the first section
+   heading. The section `# Harness adapters` holds the Pi table and the
+   Claude Code table. Name no harness anywhere else, except in Kit
    source fields and the opening paragraph. Draft no action card in full.
    Check every new id against the ids in `K/framework.md` and the other
    drafts. Commit `S1 drafts`.
@@ -123,7 +128,11 @@ commits of earlier steps already exist, resume at the next step.
    lists:
    - each drafted item with what it carries;
    - the held items `H-S<n>`, each with its exact target locator and the
-     text A4b adopts;
+     text A4b adopts. Every line of the "Adopted and drafted text" table
+     of `mentions.md` that names Paseo or `session-launch` must be
+     covered by one. When a passage stays correct word for word, because
+     the name it uses survives, give the passage as it stands after
+     adoption and say what the name now refers to;
    - a clause table for each replaced Definition or Effects. List every
      clause as it stands, and mark it kept, reworded, moved or retired,
      with its place in the replacement or the reason. Retire only what
@@ -143,22 +152,35 @@ commits of earlier steps already exist, resume at the next step.
    every row of `rows.md`, the drift rows included, and **Disposition**
    and **Locator or reason** for every row of `mentions.md`. Use only the
    two vocabularies in `README.md`. Write `\|` for a pipe inside a cell.
-   Change no other cell. A line that names Paseo in adopted or drafted
-   text is always `replaced`. Commit `S1 rows`.
-5. **Plain-language pass (design D5).** Re-read every rule and command
-   text of `sessions.md` and every held replacement text. Remove design,
-   planning and review notes that leaked into them, and move them to the
-   mapping. Rewrite what is hard to follow, without changing meaning.
-   Record in `progress.md` how many passages you changed. Commit
-   `S1 plain language`.
-6. **Owner sheet and status (design D6).** Write
+   Change no other cell. A line that names Paseo or `session-launch` in
+   adopted or drafted text is always `replaced`, with its `H-S<n>` item
+   as the locator. Commit `S1 rows`.
+5. **Owner sheet and status (design D6).** Write
    `W/conversion/sessions/for-owner.md` with its four parts: "How it
    works for you" (at most eight short scenarios, each starting where the
    owner starts); "What you no longer do by hand"; "Questions for the
    owner", each with a recommendation, and any conflict with the confirmed
    meaning; and an empty "Owner answers". Write it for the owner, in plain
    language, with no rule ids in the scenarios. Add one section for A6b to
-   `W/STATUS.md`, with a sitting table and the state after S1. Run
+   `W/STATUS.md`, with a sitting table and the state after S1. Commit
+   `S1 owner sheet`.
+6. **Plain-language pass (design D5).** Re-read, in this order:
+   - every rule and command text of `sessions.md`;
+   - every held replacement text;
+   - the prose of `sessions.mapping.md` (not its tables of ids and
+     locators);
+   - `for-owner.md`;
+   - the A6b section of `W/STATUS.md`.
+
+   Remove design, planning and review notes that leaked into rule,
+   command or held text, and move them to the mapping. Rewrite what is
+   hard to follow, without changing meaning. If a rewrite would change
+   meaning, leave the passage and add a question to `for-owner.md`. Add a
+   table "Rewrite coverage" to `progress.md`, with one row per target:
+   the target, the sitting (S1), whether you simplified it or kept it as
+   written, the number of passages changed, and the reason when you kept
+   it. Commit `S1 plain language`.
+7. **Check and hand off.** Run
    `node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`
    and correct your files until it exits 0. Record its output and a
    handoff note in `progress.md`. Commit `S1 done`.
@@ -168,5 +190,7 @@ commits of earlier steps already exist, resume at the next step.
 The script's `--check` exits 0; no Home, Locator, Disposition or reason is
 empty; every locator resolves to an item of the drafts, an `H-S<n>` item,
 a named adopted or drafted passage, or a named later owner; every point of
-D5's settled design is drafted; and `git diff --name-only` since you
-started lists only the files you may write.
+D5's settled design is drafted; the "Rewrite coverage" table in
+`progress.md` has a row for each of the five targets of step 6; and
+`git diff --name-only` since you started lists only the files you may
+write.

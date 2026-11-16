@@ -177,7 +177,8 @@ The 8 hours of step 4 cover the first launch and the relaunch together.
 **Whitespace.** A sitting may leave a blank line at the end of a file or
 trailing whitespace. Before the delivery checks, the orchestrator runs the
 checkpoint whitespace check, removes only those two kinds of defect in
-files under `W/conversion/sessions/` and in the two draft files, proves
+files under `W/conversion/sessions/`, in the two draft files and in
+`W/STATUS.md`, proves
 the edit is whitespace-only (`git diff --ignore-all-space
 --ignore-blank-lines` between the two commits is empty), and commits it as
 `design-planner-session-and-launches: whitespace normalization`. Any other
@@ -200,10 +201,12 @@ four files it writes into `W/conversion/sessions/`:
     `W/drafts/`;
   - background documents: `K/README.md`, `K/runtime.md`, `K/docs/` and
     `K/schema/`.
-- **`sources.md`:** the 28 launch, session and cleanup source files of D4,
+- **`sources.md`:** the 37 launch, session and cleanup source files of D4,
   each with its change between `64424a6f` and the base, its change since
   A6a's base `2a15af7a`, whether A6a's drift notes name it, and how many
-  of the 34 rows cite it; and the list of changes archived in the range.
+  of the 34 rows cite it; any changed kit file outside the list that D4's
+  scan finds (none at planning); and the list of changes archived in the
+  range.
 - **`README.md`:** the base, the commit and command of the collection, the
   counts, the two vocabularies of D5, and the number of ledger rows whose
   Destination names a command this design redefines.
@@ -218,7 +221,8 @@ Counts at planning, from `--dry-run` at the base:
 | Rows | 34: frame 21, planning 2, drift 9 (`DR2` to `DR10`), drift register 2 (`REG1`, `REG2`) |
 | Mentions | 31: 9 in adopted and drafted text (`K/framework.md` 7, `W/drafts/review.md` 1, `W/drafts/review.mapping.md` 1); 22 in background documents (`infrastructure-requirements.md` 9, `kit-map.md` 4, `rule-mechanics.md` 9) |
 | Lines of `K/framework.md` that name Paseo | 4: `branch-cleanup` (line 2411), `session-launch` (2684), `worktree` (2718 and 2721) |
-| Source files | 28, of which 21 changed since `64424a6f` and 7 since `2a15af7a` |
+| Source files | 37, of which 30 changed since `64424a6f` and 12 since `2a15af7a`. A6a's drift notes name 25 of the 30 |
+| Changed kit files outside the list (D4's scan) | 0 |
 | Changes archived in the range | 26 |
 | Ledger rows with Destination `command:session-launch` | 85 (frame 58, review 15, execute 5, change 3, complete 3, planning 1) |
 | Ledger rows with Destination `command:worktree` | 57 |
@@ -234,13 +238,17 @@ orchestrator use:
   - `rows`: every collected row and every drift row has a Home from the
     vocabulary and a Locator;
   - `mentions`: every collected line has a Disposition from the
-    vocabulary and a locator or reason, and a line that names Paseo in
-    adopted or drafted text is `replaced`;
+    vocabulary and a locator or reason, and a line that names Paseo or
+    `session-launch` in adopted or drafted text is `replaced`;
   - `neutral`: in `W/drafts/sessions.md`, no line names Paseo, Pi or
     Claude Code outside the `# Harness adapters` section, the Kit source
-    fields and the opening paragraph;
+    fields and the opening note. The opening note is the text between
+    the title and the first `# ` section heading. An item heading (`## `)
+    inside it is a failure, so no rule can sit where the check does not
+    look;
   - `drift`: every changed source file is named in
-    `W/conversion/sessions/drift.md`;
+    `W/conversion/sessions/drift.md`, and D4's scan finds no changed kit
+    file outside the list;
   - `scope`: every path changed since the branch left `main`, committed
     or not, is inside the Effect envelope's paths.
 - `--drafts-problems` starts the front end on a free local port, prints
@@ -248,29 +256,56 @@ orchestrator use:
   and 5 problems, all from A6a's drafts.
 
 The script was run at planning in a scratch clone, on empty and on filled
-files, and both modes behaved as described.
+files, and both modes behaved as described. After Plan Review round 1 the
+changed checks were run there again on made-up files, and each failed
+where it should.
 
 ### D4. Drift
 
 The roadmap's drift rule applies to the launch, session and cleanup
 sources this change reads, from the frame ledger's recorded commit
-`64424a6f` to the base `137ebaa3`. The source list is fixed in the script:
+`64424a6f` to the base `137ebaa3`.
 
-- the standards `harness-workspaces.md`, `operations-and-handoffs.md` and
-  `isolated-agent-profiles.md`, and the template `agents-block.md`;
+**What is in the source list.** The list is fixed in the script. It holds:
+
+1. every source that one of the 34 rows cites;
+2. the cleanup helpers; and
+3. every kit file that changed in the range and whose diff names a
+   launch, session or cleanup word.
+
+For the third group, the kit files are the non-test files under
+`.openspec-kit/`, `.agents/skills/`, `openspec/specs/` and `.pi/`, and
+`AGENTS.md`. The words are `paseo`, `session-handoff`, `planner session`,
+`work session`, `launch`, `review-poll`, `branch-cleanup`, `close-source`,
+`mark-planner` and `worktree`. The script repeats this scan each time it
+runs and reports any matching file that is not in the list. It reports
+none at the base.
+
+A kit file that did not change in the range has no drift. The ledgers
+already read it at `64424a6f`, so its statements are in the 34 rows or
+already carried. The `change-execution`, `plan-review`, `change-review`,
+`toolkit-installation` and `toolkit-upgrade` specifications are such
+files.
+
+The 37 files are:
+
+- the standards `harness-workspaces.md`, `operations-and-handoffs.md`,
+  `isolated-agent-profiles.md` and `review-and-response.md`; the template
+  `agents-block.md`; root `AGENTS.md`; and
+  `.openspec-kit/docs/governance-confirmation.md`;
 - the configuration files `model-roles.yaml` and `session-admission.yaml`;
 - the helpers `session-handoff.mjs` with its seven library files,
-  `paseo-workspace.mjs` with `governed-workspace.mjs`, and
-  `branch-cleanup.mjs` with its library file and `local-residue.mjs`;
+  `paseo-workspace.mjs` with `governed-workspace.mjs`, `branch-cleanup.mjs`
+  with its library file and `local-residue.mjs`, and `integrate.mjs`;
 - the Pi extension `index.ts` and its README;
-- the specifications `governed-work`, `roadmap-development`,
-  `default-branch-integration` and `change-completion`;
-- the skills `osgk-change-initiate`, `osgk-roadmap-develop` and
-  `osgk-change-complete`.
+- the specifications `governed-work`, `governed-review`,
+  `roadmap-development`, `default-branch-integration`,
+  `change-completion` and `agent-action-runtime`;
+- the skills `osgk-change-initiate`, `osgk-roadmap-develop`,
+  `osgk-change-complete`, `osgk-change-execute`, `osgk-plan-review` and
+  `osgk-change-review`.
 
-Every source that one of the 34 rows cites is in the list.
-
-S1 reads `git diff 64424a6f 137ebaa3 -- <file>` for each of the 21
+S1 reads `git diff 64424a6f 137ebaa3 -- <file>` for each of the 30
 changed files and writes `W/conversion/sessions/drift.md`:
 
 - for each changed file, each change that adds, changes or removes a
@@ -426,21 +461,31 @@ recommendation and says so.
      need for the same operation, from `claude --help` (2.1.321) or its
      documentation, and is marked "not built".
 
-   Harness names appear only in that section, in Kit source fields and
-   in the opening note. No action card is drafted in full: a change to an
+   Every rule and command sits under a `# ` section heading (`# Rules`,
+   `# Commands`), as in the other drafts. Harness names appear only in
+   the `# Harness adapters` section, in Kit source fields and in the
+   opening note. No action card is drafted in full: a change to an
    adopted or drafted action is a held item.
 2. **`W/drafts/sessions.mapping.md`.** It holds:
    - each drafted item with the rows, held items and decisions it carries;
    - **held items `H-S<n>`**, each with its exact target locator and the
-     text A4b adopts. They cover at least: the reworded `same` in
-     `K/schema/action-schema.md` §6a; the replacement Definition and
-     Effects of `session-launch`, `worktree` and `branch-cleanup` in
-     `K/framework.md`; the sentence of `model-roles` that names
-     `session-launch`; `session-label` › "Where it is kept" and
-     `routing.follow-up-outcomes` › "Cleanup" in `W/drafts/routing.md`;
-     adapter item A7 of `W/drafts/routing.md`; and the two mentions in
-     `W/drafts/review.md` and `W/drafts/review.mapping.md`, if they
-     change;
+     text A4b adopts. They cover at least:
+     - the reworded `same` in `K/schema/action-schema.md` §6a;
+     - the replacement Definition and Effects of `session-launch`,
+       `worktree` and `branch-cleanup` in `K/framework.md`, and for
+       `session-launch` also its heading and its Kit source line;
+     - the sentence of `model-roles` that names `session-launch`;
+     - `session-label` › "Where it is kept" and
+       `routing.follow-up-outcomes` › "Cleanup" in `W/drafts/routing.md`,
+       and its adapter item A7;
+     - the two mentions of `session-launch` in `W/drafts/review.md` and
+       `W/drafts/review.mapping.md`.
+
+     Every line that names Paseo or `session-launch` in adopted or
+     drafted text is covered by one of these items (9 lines at
+     planning). When a passage stays correct word for word, because the
+     name it uses survives, its held item gives the passage as it stands
+     after adoption and says what the name now refers to;
    - **a clause table for each replaced Definition or Effects**: every
      clause as it stands, marked kept, reworded, moved or retired, with
      its place in the replacement or the reason it is retired. A clause
@@ -467,7 +512,8 @@ recommendation and says so.
 4. **`W/conversion/sessions/mentions.md`: a Disposition for every line.**
    - `replaced`: an `H-S<n>` item holds the replacement;
    - `kept`: still correct under this design, with the reason. It is never
-     used for a line that names Paseo in adopted or drafted text;
+     used for a line that names Paseo or `session-launch` in adopted or
+     drafted text;
    - `background`: a non-normative document outside adoption, with what it
      describes and who owns any later edit. Background documents are not
      redrafted.
@@ -480,11 +526,28 @@ recommendation and says so.
 
 #### The plain-language pass
 
-As its last drafting step, S1 re-reads every rule and command text and
-every held replacement text. It removes design, planning and review notes
-that leaked into them, and rewrites what is hard to follow, without
-changing meaning. It records the pass in `progress.md`. A6a's check found
-16 leaked notes in 88 passages, which is why the pass is planned.
+The pass is S1's last drafting step. It comes after the owner's sheet and
+the STATUS section are written, so that it covers them. S1 re-reads:
+
+- every rule and command text of `W/drafts/sessions.md`;
+- every held replacement text;
+- the prose of `W/drafts/sessions.mapping.md` (its tables of ids and
+  locators are not prose);
+- `W/conversion/sessions/for-owner.md`; and
+- the A6b section of `W/STATUS.md`.
+
+It removes design, planning and review notes that leaked into rule,
+command and held text, and rewrites what is hard to follow, without
+changing meaning. It records a table "Rewrite coverage" in `progress.md`:
+each target, whether it was simplified or kept as written, and the reason
+when it was kept. A6a's check found 16 leaked notes in 88 passages, which
+is why the pass is planned.
+
+F1 and F2 re-read every passage they change in any of these targets, and
+add their rows to the same table. S2 re-reads part 10 of its audit and
+the questions it adds to the owner's sheet. The orchestrator records the
+reconciliation in `C/evidence.md` (task 6.2). This is the same-context
+rewrite that Change Execute requires for new durable writing.
 
 ### D6. The owner's early read
 
@@ -508,29 +571,48 @@ and their answers are applied first (decision 7).
 
 **How the read reaches the owner.** Change Execute never returns a
 decision to the owner directly, so the read goes through the planner, as
-the design itself says a worker's question should:
+the design itself says a worker's question should. It uses the kit's
+existing rules and adds none:
 
-1. After S1 passes its check, the orchestrator checkpoints and starts
+1. **Execute escalates.** After S1 passes its check, the next tasks need
+   the owner's answers. The confirmed plan requires them before the
+   audit, and Change Execute may not ask for them. That is a missing
+   prerequisite under Change Execute's stopping rule, and no independent
+   work remains, because the audit follows the read. The orchestrator
+   records the escalation in `C/evidence.md` under the heading "Execute
+   escalation: owner's read (design D6)", with the unmet condition, the
+   sheet's path and its commit. It checkpoints and starts
    `session-handoff.mjs start --entry osgk-plan-review` with the note
-   "planned owner read (design D6)". The helper returns the packet to this
-   change's planner. That ends the Execute session.
-2. The planner adds a section "Owner read" to `C/plan-review.md`, presents
-   parts 1 to 3 of the sheet to the owner, and records the owner's answers
-   there word for word. This is a planned step, not a failure, and it is
-   not counted as a review round or an escalation cycle.
-3. The planner sorts each answer and records the result:
+   "Execute escalation: owner's read (design D6)". The helper returns the
+   packet to this change's planner. That ends the Execute session.
+2. **Plan Review asks the owner.** The planner handles the packet as an
+   Execute escalation under Plan Review Stage 2. It adds a section
+   "Execute escalation: owner's read (design D6)" to `C/plan-review.md`,
+   with its Preflight. It presents parts 1 to 3 of the sheet to the
+   owner. That is the one exact owner decision Plan Review returns. It
+   records the owner's answers in the section, word for word.
+3. **Plan Review sorts each answer** in that section:
    - **no change:** the answer accepts what is drafted;
    - **text change:** the answer changes drafted text inside the confirmed
      meaning and this plan;
    - **meaning change:** the answer changes one of the eight decisions, an
-     outcome part, a boundary or this plan. The planner takes it through
-     the protected-meaning correction route (Change Update, then Plan
-     Review) before execution resumes.
-4. The planner starts a fresh Change Execute session, under the execution
-   authority the plan already has. Its orchestrator copies the answers
-   word for word from `C/plan-review.md` into "Owner answers" of
-   `for-owner.md` and commits them. It launches F1 when any answer is a
-   text change, and otherwise records "F1 not needed".
+     outcome part, a boundary or this plan.
+4. **Plan Review records its result and restarts Execute.**
+   - With no meaning change, the result is "prerequisite supplied; plan
+     unchanged and stable at `<commit>`". Plan Review then launches a
+     fresh Change Execute session under its own "Stop and return" rule,
+     on the execution authority the plan already has.
+   - A meaning change first goes through the protected-planning
+     confirmation, Change Update and Plan Review. Execute is launched
+     only after that Plan Review returns the plan stable.
+5. **Execute resumes.** Its orchestrator copies the answers word for word
+   from `C/plan-review.md` into "Owner answers" of `for-owner.md` and
+   commits them. It launches F1 when any answer is a text change, and
+   otherwise records "F1 not needed".
+
+The kit already keeps an Execute escalation section outside Plan Review's
+round count. The escalation uses no correction cycle, because the plan is
+not corrected.
 
 F1 applies the answers and nothing else. It also brings the walk-through
 and the questions up to date, so that no position from before the answers
@@ -551,7 +633,8 @@ writes `W/conversion/sessions/audit.md` in ten parts:
    item, a named adopted or drafted passage, or a named later owner.
 2. **Rows, judged.** All 34 rows and every drift row: is the home right
    for the statement and the confirmed meaning?
-3. **Drift.** The `drift` section of `--check`. The diffs of
+3. **Drift.** The `drift` section of `--check`, which also repeats D4's
+   scan for changed kit files outside the source list. The diffs of
    `openspec/specs/governed-work/spec.md` and of two other changed files
    chosen by a named seed are read again, and every launch, session or
    cleanup statement they add or change is looked for in `drift.md`.
@@ -559,7 +642,8 @@ writes `W/conversion/sessions/audit.md` in ten parts:
    used, and anything the design does not cover is a gap:
    - **(a) A question through the planner.** A6a's Execute escalation E2
      (`plan-review.md`, "Execute escalation E2", and `evidence.md` §10.2,
-     in the archived A6a change): the executor returns blocked with its
+     §10.3 and §11, in the archived A6a change): the executor returns
+     blocked with its
      exact question; the planner quotes it at a stop and names the session;
      the owner's decision A reaches the next worker in the owner's words,
      from the records.
@@ -591,17 +675,22 @@ writes `W/conversion/sessions/audit.md` in ten parts:
      `git worktree list` and `paseo ls --all --json`, and sorts each
      leftover it finds into the three classes of D5 point 10. No follow-up
      list exists yet, so the replay uses one constructed orphaned
-     follow-up and says that it is constructed. S2 removes nothing.
+     follow-up and says that it is constructed. S2 removes nothing. It
+     records only the sessions whose working directory is this
+     repository or one of its worktrees. For any other session it gives
+     a count only, with no title, path or id.
 5. **Confirmed meaning.** Each of the eight outcome parts, each of the
    eight decisions and each boundary against the drafts: present as
    confirmed, absent, or departed.
 6. **Replacements.** The `mentions` section of `--check`. Every clause
    table is checked against the Definition or Effects it replaces: no
    clause is missing, no kept condition is lost in the replacement, and no
-   replacement text names a harness. A
-   seeded sample of one in ten of the 85 ledger rows whose Destination is
-   `command:session-launch` is read, and each row's statement is found in
-   the replacement text or in a retired clause with its reason.
+   replacement text names a harness. For
+   each replaced command, a seeded sample of one in ten of the ledger
+   rows whose Destination names it is read: `command:session-launch` (85
+   rows), `command:worktree` (57) and `command:branch-cleanup` (39). Each
+   row's statement is found in the replacement text or in a retired
+   clause with its reason.
 7. **Interface and adapters.** The `neutral` section of `--check`. Each
    operation is judged for anything only one harness has. Each Pi entry's
    documentation locator is opened in the installed documentation, and
@@ -620,7 +709,9 @@ writes `W/conversion/sessions/audit.md` in ten parts:
     item.
 
 S2 adds owner questions to `for-owner.md` and one handoff note to
-`progress.md`, and changes no other file.
+`progress.md`, and changes no other file. Before it commits, it re-reads
+part 10 and the questions it added, for plain wording, and says so in
+the note.
 
 ### D8. Stops and fixes
 
@@ -642,9 +733,11 @@ S2 adds owner questions to `for-owner.md` and one handoff note to
   not succeed within D2's recovery; a sitting that writes outside its
   paths; a sitting that fails its check or is interrupted a second time;
   a sitting not idle after 8 hours; a whitespace finding D2 does not
-  cover; an owner's read that is not recorded, or that leaves a meaning
-  change open, when execution resumes; and an owner answer that conflicts
-  with the confirmed meaning.
+  cover; a writing target changed after its last recorded plain-language
+  pass (task 6.2); an owner's read whose section in `C/plan-review.md` is
+  missing,
+  has no result, or leaves a meaning change open, when execution resumes;
+  and an owner answer that conflicts with the confirmed meaning.
 - **Owner decisions** found by a sitting are written to `for-owner.md`.
   Sittings never ask.
 - **Roles stay separate.** The orchestrator writes no draft wording. S2
@@ -719,9 +812,13 @@ Change Complete.
 
 The design is stated once, in `W/drafts/sessions.md`. The mapping, the
 owner's sheet and the status section point to it and do not restate its
-rules. The documentation requirements apply to the two draft files and the
-owner's sheet. S1's plain-language pass is their rewrite, and F1 and F2
-re-read the passages they change.
+rules. The documentation requirements apply to the two draft files, the
+owner's sheet and the A6b section of `W/STATUS.md`. The plain-language
+pass (D5) is their rewrite: S1 runs it last, over all of them; F1 and F2
+re-read the passages they change; and task 6.2 records the reconciliation.
+The other working records are tables and notes for the sittings and the
+reviewers. They get no separate pass, except part 10 of the audit, which
+S2 re-reads.
 
 ## Risks and trade-offs
 
@@ -733,9 +830,10 @@ re-read the passages they change.
   waiting rule therefore must work without it, and the audit's replays (b)
   and (d) check that it does.
 - **The owner's read splits execution into two Execute sessions.** That
-  costs one more orchestrator launch. It keeps the kit's rule that Execute
-  does not return decisions to the owner, and it is the pattern this
-  change designs.
+  costs one more orchestrator launch. The read travels as an ordinary
+  Execute escalation, which keeps the kit's rule that Execute does not
+  return decisions to the owner. It is also the pattern this change
+  designs.
 - **One sitting holds the whole design.** The rows are few (34), but the
   design work is new. S1 commits after each step and can be relaunched
   once from its commits (D2).

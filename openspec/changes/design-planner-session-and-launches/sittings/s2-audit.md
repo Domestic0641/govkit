@@ -65,7 +65,8 @@ one section of it.
 2. **Rows, judged.** For all 34 rows and every drift row, judge the Home
    against the row's statement and the confirmed meaning. List each one
    you find wrong, with the reason.
-3. **Drift.** The `drift` section. Then read again the diff
+3. **Drift.** The `drift` section, which includes the script's scan for
+   changed kit files outside the source list. Then read again the diff
    `git diff 64424a6f 137ebaa3` of `openspec/specs/governed-work/spec.md`
    and of two other changed files that you choose by a seed you name.
    List any launch, session or cleanup statement they add or change that
@@ -75,8 +76,8 @@ one section of it.
    mark as a gap any step the design does not cover.
    - **(a) A question through the planner.** A6a's Execute escalation E2:
      `openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/plan-review.md`,
-     "Execute escalation E2", and §10.2 and §10.3 of that change's
-     `evidence.md`. Show the executor returning blocked with its exact
+     "Execute escalation E2", and §10.2, §10.3 and §11 ("Resume after
+     E2") of that change's `evidence.md`. Show the executor returning blocked with its exact
      question, the planner quoting it at a stop and naming the session,
      and the owner's decision A reaching the next worker in the owner's
      words, from the records.
@@ -109,7 +110,9 @@ one section of it.
      classes of design D5 point 10: removed without asking, listed with a
      recommendation, or never removed. No follow-up list exists yet, so
      use one orphaned follow-up that you construct, and say that it is
-     constructed. Remove nothing.
+     constructed. Remove nothing. Record only the sessions whose working
+     directory is this repository or one of its worktrees. For any other
+     session, give a count only, and copy no title, path or id.
 5. **Confirmed meaning.** For each of the eight outcome parts, each of
    the eight decisions and each line of "Not included" in
    `C/confirmed-meaning.md`: present as confirmed, absent, or departed,
@@ -118,11 +121,13 @@ one section of it.
    or Effects, compare the mapping's clause table with the text it
    replaces in `K/framework.md` or the draft: list any clause that is
    missing, any kept condition that the replacement text lost, and any
-   replacement text that names a harness. Then
-   take a sample of one in ten of the 85 ledger rows whose Destination is
-   `command:session-launch` (`W/conversion/*/ledger.md`), by a seed you
-   name, and for each row find its statement in the replacement text or
-   in a retired clause with its reason.
+   replacement text that names a harness. Then,
+   for each of `command:session-launch` (85 rows), `command:worktree`
+   (57) and `command:branch-cleanup` (39), take a sample of one in ten
+   of the ledger rows whose Destination names it
+   (`W/conversion/*/ledger.md`), by a seed you name. For each row find
+   its statement in the replacement text or in a retired clause with its
+   reason.
 7. **Interface and adapters.** The `neutral` section. Judge each
    interface operation for anything that only one harness has. Open each
    documentation locator of the Pi table in
@@ -146,5 +151,7 @@ one section of it.
     review note in rule text, or a term that is not explained, is a minor
     item. End with the counts.
 
-Add any owner questions to `for-owner.md`, and one handoff note to
-`progress.md`. Commit `S2 audit`.
+Add any owner questions to `for-owner.md`. Then re-read part 10 and the
+questions you added, and make them plain: each item should say what is
+wrong, where, and what would fix it. Add one handoff note to
+`progress.md`, saying that you re-read them. Commit `S2 audit`.

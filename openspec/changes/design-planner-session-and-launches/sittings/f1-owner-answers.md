@@ -53,8 +53,8 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 4. `W/conversion/sessions/for-owner.md` in full, above all **Owner
    answers**. They are the owner's words, copied word for word by the
    orchestrator. They are the only new authority this session has.
-5. `C/plan-review.md`, the section "Owner read": the planner's sorting of
-   each answer.
+5. `C/plan-review.md`, the section "Execute escalation: owner's read
+   (design D6)": the planner's sorting of each answer.
 6. `W/drafts/sessions.md` and `W/drafts/sessions.mapping.md`.
 
 ## Work, in one commit
@@ -76,9 +76,11 @@ Then:
    answered, with the place where the answer is applied, and bring "How it
    works for you" and "What you no longer do by hand" into line with the
    drafts as they now stand. Leave "Owner answers" exactly as it is.
-5. Re-read every passage you changed in rule, command or held text for
-   leaked notes and for anything hard to follow, as S1's plain-language
-   pass did.
+5. Re-read every passage you changed, in the drafts, the held text, the
+   mapping's prose, the owner's sheet and the STATUS section, for leaked
+   notes and for anything hard to follow, as S1's plain-language pass
+   did. Add one row per target you changed to the "Rewrite coverage"
+   table in `progress.md`, with F1 as the sitting.
 6. Keep the A6b section of `W/STATUS.md` true.
 7. Run
    `node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`

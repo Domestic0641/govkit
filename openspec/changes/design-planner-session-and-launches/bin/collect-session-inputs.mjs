@@ -8,7 +8,7 @@
 //                       any of them exists.
 //   --dry-run           print the collection counts; write nothing.
 //   --check             read-only: check the filled files and the drafts
-//                       (design D6). Exit 1 when any check fails.
+//                       (design D3). Exit 1 when any check fails.
 //   --drafts-problems   read-only: start the front end on a free local port,
 //                       print what /api/drafts reports, stop it.
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -28,7 +28,9 @@ const A6A_BASE = '2a15af7a'; // A6a's base: its drift notes end here
 const HOMES = ['drafted', 'held-text', 'carried', 'retired', 'after-cutover'];
 const DISPOSITIONS = ['replaced', 'kept', 'background'];
 
-// The launch, session and cleanup sources A6b reads (design D4).
+// The launch, session and cleanup sources A6b reads (design D4): every source
+// a collected row cites, the cleanup helpers, and every changed kit file whose
+// diff names a launch, session or cleanup word (see `outsideList` below).
 const SOURCES = [
   '.openspec-kit/standards/harness-workspaces.md',
   '.openspec-kit/standards/operations-and-handoffs.md',
@@ -58,7 +60,21 @@ const SOURCES = [
   '.agents/skills/osgk-change-initiate/SKILL.md',
   '.agents/skills/osgk-roadmap-develop/SKILL.md',
   '.agents/skills/osgk-change-complete/SKILL.md',
+  '.agents/skills/osgk-change-execute/SKILL.md',
+  '.agents/skills/osgk-plan-review/SKILL.md',
+  '.agents/skills/osgk-change-review/SKILL.md',
+  '.openspec-kit/standards/review-and-response.md',
+  '.openspec-kit/docs/governance-confirmation.md',
+  '.openspec-kit/lib/integrate.mjs',
+  'openspec/specs/governed-review/spec.md',
+  'openspec/specs/agent-action-runtime/spec.md',
+  'AGENTS.md',
 ];
+// Where changed kit files are looked for, and the words that mark a launch,
+// session or cleanup change in a diff line.
+const KIT_PATHS = ['.openspec-kit', '.agents/skills', 'openspec/specs', '.pi', 'AGENTS.md'];
+const KIT_TEST = /(^|\/)(tests?|fixtures)\/|\.test\./;
+const KIT_WORDS = /paseo|session-handoff|planner session|work session|launch|review-poll|branch-cleanup|close-source|mark-planner|worktree/i;
 
 // Where a mention of Paseo or of today's launch helper is looked for.
 // `adopted`: adopted or drafted text, which needs replacement text.
@@ -114,7 +130,12 @@ function collectSources(rows) {
   }));
   const archived = [...new Set(git('diff', '--name-only', '--diff-filter=A', LEDGER_BASE, BASE, '--', 'openspec/changes/archive').split('\n').filter(Boolean).map((p) => p.split('/')[3]))].sort();
   const uncited = [...new Set(rows.flatMap((r) => [...r.source.matchAll(/`([^`#]+)(?:#[^`]*)?`/g)].map((m) => m[1])))].filter((p) => /[/.]/.test(p) && !p.startsWith('conversion/') && !SOURCES.includes(p));
-  return { files, archived, uncited };
+  // Changed kit files that are not in the list and whose diff names a launch,
+  // session or cleanup word. Expected: none.
+  const outsideList = git('diff', '--name-only', LEDGER_BASE, BASE, '--', ...KIT_PATHS).split('\n').filter((f) => f && !KIT_TEST.test(f) && !SOURCES.includes(f))
+    .map((f) => ({ file: f, lines: git('diff', LEDGER_BASE, BASE, '--', f).split('\n').filter((l) => /^[+-](?![+-])/.test(l) && KIT_WORDS.test(l)).length }))
+    .filter((x) => x.lines > 0);
+  return { files, archived, uncited, outsideList };
 }
 
 function consumers() {
@@ -151,6 +172,7 @@ function summary() {
       sourcesChangedSinceA6a: sources.files.filter((f) => f.sinceA6a !== 'unchanged').length,
       sourcesMissing: sources.files.filter((f) => !f.exists).map((f) => f.file),
       citedOutsideList: sources.uncited,
+      changedKitFilesOutsideList: sources.outsideList,
       archivedInRange: sources.archived.length,
       ledgerRowsCitingCommands: consumers(),
     },
@@ -180,11 +202,12 @@ function collect(dry) {
 
   let s = `# Launch, session and cleanup sources\n\n${head} The ledgers were read at \`${LEDGER_BASE}\`. A6a's drift notes (\`conversion/routing/drift.md\`) cover \`${LEDGER_BASE}\` to \`${A6A_BASE}\` for the files they name.\n\n| Source | \`${LEDGER_BASE}\` to base | \`${A6A_BASE}\` to base | Named in A6a's drift notes | Cited by rows |\n|---|---|---|---|---|\n`;
   for (const f of sources.files) s += `| \`${f.file}\` | ${f.exists ? f.full : 'missing at base'} | ${f.exists ? f.sinceA6a : ''} | ${f.inA6aDrift} | ${f.citedBy} |\n`;
+  s += `\n## Changed kit files outside the list (${sources.outsideList.length})\n\nNon-test files under ${KIT_PATHS.map((p) => `\`${p}\``).join(', ')} that changed between \`${LEDGER_BASE}\` and the base, are not in the table above, and have a diff line that names a launch, session or cleanup word. Expected: none.\n\n${sources.outsideList.length ? sources.outsideList.map((x) => `- \`${x.file}\`: ${x.lines} lines`).join('\n') : 'None.'}\n`;
   s += `\n## Changes archived in the range (${sources.archived.length})\n\n${sources.archived.map((a) => `- \`${a}\``).join('\n')}\n`;
   writeFileSync(join(OUT, 'sources.md'), s);
 
   const list = (o) => Object.entries(o).map(([k, v]) => `- ${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('\n');
-  writeFileSync(join(OUT, 'README.md'), `# Sessions conversion (A6b)\n\nBase: \`${BASE.slice(0, 8)}\`. Collected at: \`${counts.at}\`. Command: \`node ${SELF}\` from the worktree root. The same script with \`--check\` checks the filled files and the drafts.\n\n## Rows\n\n${counts.rows} rows (\`rows.md\`).\n\n${list(counts.rowsByLedger)}\n\nBy kind:\n\n${list(counts.rowsByKind)}\n\n## Mentions\n\n${counts.mentions} lines (\`mentions.md\`): ${counts.mentionsAdopted} in adopted and drafted text, ${counts.mentionsBackground} in background documents.\n\n${list(counts.mentionsByFile)}\n\n## Sources\n\n${counts.sources} files (\`sources.md\`): ${counts.sourcesChanged} changed between \`${LEDGER_BASE}\` and the base, ${counts.sourcesChangedSinceA6a} of them after \`${A6A_BASE}\`. ${counts.archivedInRange} changes were archived in the range.\n\n## Ledger rows whose Destination names a command this design redefines\n\nThe ledgers are not edited. The replacement text keeps these rows covered (design D5, clause tables).\n\n${list(counts.ledgerRowsCitingCommands)}\n\n## Home vocabulary (\`rows.md\`)\n\n- \`drafted\`: carried by an item of \`drafts/sessions.md\`; the locator names it.\n- \`held-text\`: carried by replacement text held for A4b; the locator names the held item in \`drafts/sessions.mapping.md\`.\n- \`carried\`: already carried by adopted or drafted text that stays as it is; the locator names it.\n- \`retired\`: not carried after cutover; the locator gives the reason and the owner direction.\n- \`after-cutover\`: belongs to a later item; the locator names its owner.\n\n## Disposition vocabulary (\`mentions.md\`)\n\n- \`replaced\`: replacement text is held for A4b; the locator names the held item.\n- \`kept\`: still correct under this design; the reason says why. Never used for a line that names Paseo in adopted or drafted text.\n- \`background\`: a non-normative document outside adoption; the reason names what it describes and who owns any later edit.\n`);
+  writeFileSync(join(OUT, 'README.md'), `# Sessions conversion (A6b)\n\nBase: \`${BASE.slice(0, 8)}\`. Collected at: \`${counts.at}\`. Command: \`node ${SELF}\` from the worktree root. The same script with \`--check\` checks the filled files and the drafts.\n\n## Rows\n\n${counts.rows} rows (\`rows.md\`).\n\n${list(counts.rowsByLedger)}\n\nBy kind:\n\n${list(counts.rowsByKind)}\n\n## Mentions\n\n${counts.mentions} lines (\`mentions.md\`): ${counts.mentionsAdopted} in adopted and drafted text, ${counts.mentionsBackground} in background documents.\n\n${list(counts.mentionsByFile)}\n\n## Sources\n\n${counts.sources} files (\`sources.md\`): ${counts.sourcesChanged} changed between \`${LEDGER_BASE}\` and the base, ${counts.sourcesChangedSinceA6a} of them after \`${A6A_BASE}\`. ${counts.archivedInRange} changes were archived in the range.\n\n## Ledger rows whose Destination names a command this design redefines\n\nThe ledgers are not edited. The replacement text keeps these rows covered (design D5, clause tables).\n\n${list(counts.ledgerRowsCitingCommands)}\n\n## Home vocabulary (\`rows.md\`)\n\n- \`drafted\`: carried by an item of \`drafts/sessions.md\`; the locator names it.\n- \`held-text\`: carried by replacement text held for A4b; the locator names the held item in \`drafts/sessions.mapping.md\`.\n- \`carried\`: already carried by adopted or drafted text that stays as it is; the locator names it.\n- \`retired\`: not carried after cutover; the locator gives the reason and the owner direction.\n- \`after-cutover\`: belongs to a later item; the locator names its owner.\n\n## Disposition vocabulary (\`mentions.md\`)\n\n- \`replaced\`: replacement text is held for A4b; the locator names the held item.\n- \`kept\`: still correct under this design; the reason says why. Never used for a line that names Paseo or \`session-launch\` in adopted or drafted text.\n- \`background\`: a non-normative document outside adoption; the reason names what it describes and who owns any later edit.\n`);
   console.log(JSON.stringify(counts, null, 2));
 }
 
@@ -227,7 +250,7 @@ function check() {
     if (!c) { add('mentions', `${m.file}:${m.line}: row missing`); continue; }
     const disposition = c[c.length - 2], why = c[c.length - 1];
     if (!DISPOSITIONS.includes(disposition)) add('mentions', `${m.file}:${m.line}: Disposition "${disposition}" is not in the vocabulary`);
-    else if (m.scope === 'adopted' && /paseo/.test(m.patterns) && disposition !== 'replaced') add('mentions', `${m.file}:${m.line}: names Paseo in adopted or drafted text and is not \`replaced\``);
+    else if (m.scope === 'adopted' && /paseo|session-launch/.test(m.patterns) && disposition !== 'replaced') add('mentions', `${m.file}:${m.line}: names Paseo or session-launch in adopted or drafted text and is not \`replaced\``);
     if (!why) add('mentions', `${m.file}:${m.line}: no locator or reason`);
   }
 
@@ -237,6 +260,9 @@ function check() {
     let h1 = 0, adapters = false, kitSource = false, sawAdapters = false;
     lines.forEach((text, i) => {
       if (/^# /.test(text)) { h1++; adapters = /^# Harness adapters\b/.test(text); sawAdapters ||= adapters; }
+      // The opening note is the text between the title and the first section
+      // heading. No item may sit there, or it would escape this check.
+      if (h1 < 2 && /^#{2,} /.test(text)) add('neutral', `${DRAFT}:${i + 1}: an item heading before the first \`# \` section heading`);
       if (/^\*\*Kit source:\*\*/.test(text)) kitSource = true;
       else if (kitSource && (text.trim() === '' || /^#/.test(text) || /^\*\*[^*]+:\*\*/.test(text))) kitSource = false;
       if (h1 < 2 || adapters || kitSource) return;
@@ -251,6 +277,7 @@ function check() {
     const drift = readFileSync(driftFile, 'utf8');
     for (const f of sources.files.filter((x) => x.full !== 'unchanged')) if (!drift.includes(f.file)) add('drift', `${f.file}: changed and not named in drift.md`);
   }
+  for (const x of sources.outsideList) add('drift', `${x.file}: a changed kit file outside the source list names a launch, session or cleanup word on ${x.lines} diff lines`);
 
   const allowed = [`${OUT}/`, DRAFT, MAPPING, join(W, 'STATUS.md'), 'openspec/changes/design-planner-session-and-launches/'];
   const mergeBase = git('merge-base', 'HEAD', 'main');
