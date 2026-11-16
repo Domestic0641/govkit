@@ -168,3 +168,15 @@ Earlier record (first delivery, tree `0fee9104e`: pass, lane 122.6 s) is superse
   `area-based-test-selection` ("decided after Item 3c, from its measurements") is now due. These are
   consequences for the planner, recorded as input; no other roadmap field is written here.
 - Paseo workspace and worktree: retained (default for completion).
+
+## Completion: pre-integration check before integration (Change Complete step 11)
+
+- X (practice-checked tree, rehearsal 2): `69a87ef6817909f72fa0fb66319f8c7e9768602d`; pre-integration check: pass.
+- I (integrated tree; T is an ancestor of C, so C's tree `eac5539795cd93f16bbdfc6a78968abec45df2d7` at
+  completion commit `e998fc599`); throwaway ref `8e0e1d73c7b8f46d4f2e16104e2181ff5e178fe4` (parents T, C; no ref kept).
+- T = `e44abcbbe887543be51f69f78455a5fda61130f1` (unchanged; local and `origin/main` agree); declaration digest
+  `8064a6c3b1e4…` identical on T and the change branch.
+- Result: pre-integration check: reused from 69a87ef6817909f72fa0fb66319f8c7e9768602d (reason
+  `only-evidence-differs`; I differs from X only in this change's archived `evidence.md`). Reused, not re-run, and
+  not described as a pass of I. Rehearsal 1's unexplained transient failure on X is recorded above.
+- The Paseo workspace and worktree are retained.
