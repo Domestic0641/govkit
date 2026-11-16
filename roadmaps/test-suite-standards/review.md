@@ -2,7 +2,7 @@
 
 ## Current result
 
-Stable at `f6226a262` after the 2026-11-15 correction (Item 0 removed).
+Correction splitting Item 3 under review (2026-11-16).
 
 ## History and authority
 
@@ -38,6 +38,17 @@ Stable at `f6226a262` after the 2026-11-15 correction (Item 0 removed).
   longer a goal and happen only as a local fix; the 9 paused files get no
   Item 2 audit row. Publication to `origin/main` and release of
   `change/audit-tests` were approved if the review is stable.
+
+- **Correction splitting Item 3 (owner, 2026-11-16):** asked to start Item 3,
+  the owner chose option "A" (no large tests in OSGK), asked for an
+  independent Fable 5.2 medium review of the split (work session
+  `6e7f0327-d7bc-4fac-adbd-8931b54ad48b`), then replied "Approve" to the
+  revised split (3a archive and integration with the shared Git template; 3b
+  updater, preflight, session handoff; 3c Pi extension, action runtime and
+  pause removal) and to this correction, in planner session
+  `d98a183a-2136-4d86-98dc-4c1d48536170`. Accepted: OSGK never exercises its
+  own slow-lane record or large-test disposal. No publication or cleanup
+  release was given with it.
 
 ## Improvement scan
 
@@ -78,3 +89,9 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
 - **Stage 1:** checked the edited text against the confirmed strategy, the archived change's proposal and the owner's option (a). Item 2 states what was delivered. The Git template appears once, in Item 3. In-process calls appear only as a local fix. The sequence, dependencies and next usable states are unchanged. All links in both files resolve. `git diff --check` is clean.
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; no packet effects.
+
+## Review 2026-11-16 (Item 3 split, checkpoint pending)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (outcome
+  paragraph, Terms, sequence and diagram, Item 3 parts, Item 4 dependency,
+  boundaries, this record); Verification rigor; context-integrated.
