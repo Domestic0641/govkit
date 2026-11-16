@@ -757,3 +757,92 @@ first confirmation word for word.
 (coverage `bounded`: the result and its framing stay), Plan Review in
 this session, then Change Execute resumes at task 3.2 without another
 question.
+
+### Owner's reply to the proposed correction
+
+The owner replied on 2026-11-16, in this planner session. The message is
+kept word for word. Two trailing spaces at line ends were removed, and
+nothing else. It ends at "3." with no text, and it does not mention Q1.
+
+~~~~text
+1. I like the "after" version but also adding some additional thinoughts:  yes becuase the planner has context and perspective tha the woker may lack that is important to share with the owner in order to help them understand what is being asked, its implications, and practical meaning; it may also be in a posiiton to recommend or correct assumptions from the source agent. the core issue, facts should not be modified by the planner; but should be presented by the planner in the most complete, clearest, accurate and actionble way.
+
+2- yes we need some rules around when to start a session fresh vs resume. for actions that have this dilemma a rule will be important. i imagaine a shared rule with a action-specific considerations. also, alternative mechanism to explore is "branching" an existing idle session.  that is possible in pi for sure.
+also noting that "branching" allows me to change models partway through a session. for example, what if i decide in the future that for "idea objective, and propsoe meaning" i want fable, but for research and paln writing i want opus. that oculd enable that.
+
+3.
+~~~~
+
+**Reading of the reply.**
+
+- **C1:** accepted ("I like the 'after' version"), with additions.
+- **C2:** accepted in direction ("yes we need some rules"), with a wider
+  shape: one shared rule with considerations for each action, and
+  branching an idle session as a further mechanism.
+- **C3:** no answer. The message stops at "3.".
+- **Q1:** no answer.
+
+**Facts checked for C2** (read-only):
+
+- Pi's documentation gives `--fork <path|id>`: it "forks a session …
+  into a new session in the current directory", and the original stays
+  unchanged (`cli.md`, "Sessions"; `sessions.md`, "Choose how to
+  branch", which also gives `/fork`, `/clone` and `/tree`). `--model` is
+  set at start. A fork on another model therefore uses documented
+  options. It has not been run here.
+- The schema already has the value: `Context: fork`, "a new session
+  carrying the invoking one's context" (`K/schema/action-schema.md`
+  §6a).
+- The roadmap's A6b item, design D5 point 5 and S1's mapping ("Inputs
+  read and not taken") say a fork is added only if a real case shows
+  that the conversation was the needed input. The owner's reply
+  reverses that line.
+
+### Proposed correction, as refined (pending the owner)
+
+**C1, refined.** The planner presents a worker's question in its own
+words. It adds the context and perspective that the worker may lack:
+what is being asked, what it implies and what it means in practice. It
+may recommend, and it may correct an assumption of the worker's, saying
+that it does. It never changes the core issue or the facts. It presents
+them in the most complete, clear, accurate and actionable way. The
+worker's exact question and the owner's exact answer stay in the
+records.
+
+**C2, refined.**
+- **One shared rule** settles how work continues after a stop, with
+  three options:
+  1. *resume:* the same session continues, with the answer;
+  2. *branch:* a new session starts from a copy of the idle session's
+     conversation. The original is untouched, and the new session may
+     run on another model;
+  3. *fresh:* a new session starts from the records alone.
+- **Shared considerations:** whether the session was on track; how much
+  of its context is left; whether the conversation itself is needed, or
+  the records are enough; the cost in tokens; and whether the task or
+  the model changes. The choice and its reason are recorded in one
+  line.
+- **Considerations for each action.** Each action that faces the choice
+  adds its own short considerations to the shared rule. They are held
+  text for A4b where the action is adopted or already drafted.
+- **Changing the model partway.** Branching makes it possible to carry
+  a conversation on with another model, for example the objective and
+  the meaning on one model and the research and the plan on another.
+  This change designs the mechanism. Which model does which step stays
+  with the default pattern and the agreed orchestration, and is not
+  decided here.
+- **The interface** gains two things: sending a message to a session
+  that its caller started, and starting a session as a branch of
+  another.
+- **Limits.** Branching and resuming are documented for Pi and not
+  proven here. When neither can be done, a fresh session reads the
+  records. A worker still never asks the owner directly.
+- **Departure.** This reverses "a fork only if a real case shows the
+  need" of the roadmap's A6b item, and is recorded as a departure.
+
+**C3 and Q1:** as proposed above, and still awaiting the owner.
+
+**Effect on the sittings.** No sitting is added. F1 carries more than
+first planned: a new rule, two interface additions with their adapter
+entries, and held text for the actions concerned. The audit checks all
+of it.
