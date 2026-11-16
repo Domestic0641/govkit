@@ -1571,3 +1571,104 @@ check the new text.
 **Coverage of the correction:** `bounded`. **Sequence after the owner's
 yes:** Change Update in this session, Plan Review in this session, then
 Change Execute resumes with F3.
+
+### Owner's direction on Paseo (2026-11-16)
+
+In reply to the proposed correction above. Word for word (dictated):
+
+~~~~text
+No, my direction, that's not my direction, um or that set of context. My direction is actually that um. To the passio is not the driver of session orchestration like it currently is, where we use passio CLI to orchestrate sessions, but we use The underlying harness to orchestrate the sessions, but then there would be a passio projection or controller. layer on top that the user uses to interact with the underlying session orchestration engine which is adapted for Py and Claude.
+~~~~
+
+### What it settles
+
+- **The proposed correction is withdrawn.** The planner proposed Paseo
+  as a third adapter that starts the sessions. The owner rejected that
+  reading: "that's not my direction".
+- **The owner's direction, restated by the planner:**
+  1. Paseo does not drive the sessions. Today the kit starts and steers
+     sessions through the Paseo command line; after cutover it does not.
+  2. The harness itself runs the sessions, through the session
+     interface, which has adapters for Pi and Claude Code. This is the
+     engine, and it is what this change designs.
+  3. On top of the engine sits a Paseo layer that shows the sessions
+     (a projection) and lets the owner steer them (a controller). The
+     owner works through that layer, and not through command-line
+     tools.
+- **What it corrects.** The engine of this change stays as drafted. Two
+  sentences were read too far from the owner's earlier words ("once we
+  cut over it to the new version I don't wanna use it anymore. I wanna
+  have a Harness Neutral session interface"):
+  - the roadmap's "After cutover the kit does not use Paseo"; and
+  - this change's confirmed meaning, "After cutover you open sessions
+    from the harness's own list, by label. There is no multi-session
+    panel until the after-cutover item."
+
+  The owner's direction is that Paseo stops being the driver, not that
+  it disappears.
+- **The fifth work session (F3):** the message does not mention it. It
+  is still not approved, and nothing is launched.
+
+### The planner's reading, revised again
+
+Points 1, 2 and 4 stand. Point 3 keeps its content: the overview is what
+the layer shows, and it is a list as text only where there is no layer.
+Point 5 is replaced:
+
+5. **Paseo is a layer on top, and not the driver.**
+   - *The engine* is the session interface with its adapters, as
+     drafted. It never calls the layer, and nothing it records depends
+     on the layer. No Paseo adapter is added.
+   - *The layer* shows the engine's sessions and carries the owner's
+     messages to them. It reads through the interface (the overview,
+     `find` and `read`). It groups by repository, then target, then the
+     planner session with the other sessions reached from it. It takes
+     the target from a session's label and not from its folder, so a
+     planner session that works from the main checkout is still shown
+     with its change. That reconciles the owner's answer on N2 with the
+     three levels.
+   - *What this change drafts:* in words that name no harness, what a
+     layer on top may rely on; and one table in the adapters section,
+     "Paseo, as a layer on top", with what Paseo offers for each need
+     and what is a gap.
+   - *What this change does not do:* build the layer, or design the
+     full control panel.
+   - *For the roadmap:* a held note with the owner's five messages on
+     this, word for word. The least the owner needs before cutover is
+     every session shown in a Paseo workspace and open to the owner's
+     messages there. The roadmap now places the panel after cutover and
+     says the kit uses no Paseo after cutover. Both need the roadmap's
+     own update.
+
+**The line of the confirmed meaning, before and after.**
+
+- *Before:* "After cutover you open sessions from the harness's own
+  list, by label. There is no multi-session panel until the
+  after-cutover item."
+- *After:* after cutover the owner sees and steers the sessions through
+  a Paseo layer on top of the engine. The engine does not depend on it,
+  and the harness's own list remains as the fallback. The layer is
+  built outside this change, and its least form is needed before
+  cutover.
+
+**Minimum sufficiency.** The engine is unchanged. The addition is one
+short harness-neutral passage, one table and one held note. Leaving the
+layer out entirely would hand A4b and the runtime a design that the
+owner has said they cannot use. **Roadmap impact:** a third departure,
+and the largest: the layer's least form must come before cutover, and
+one roadmap sentence is corrected. It is reconciled in the roadmap's
+lane, and the planner recommends a roadmap update soon after this
+change, before the runtime builds its session work.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- `C/design.md`: D5, "The owner's condition on N2" (the opening
+  paragraph, point 3's last sentences, point 5); Risks (the line on how
+  the owner opens sessions after cutover).
+- `C/proposal.md`, "Answers after the audit": the panel sentence.
+- `C/sittings/f3-owner-decisions.md`: "Read first" items 2 and 6; steps
+  2 and 5.
+- Unchanged: N2 items 1 to 6, N1, points 1, 2 and 4, design D1 and D8,
+  the Effect envelope (five work sessions, the fifth only on the
+  owner's yes), tasks, and every other file.
+- **Return:** Plan Review in this session.
