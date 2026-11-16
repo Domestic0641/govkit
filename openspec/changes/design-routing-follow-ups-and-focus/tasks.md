@@ -69,7 +69,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
 
   A write outside the paths stops the run (D8). A byte-identity difference is restored per D8 (owner O-c) and checked again; a second failure stops the run. Archive R2 per D2, and record in `C/evidence.md`.
-- [ ] 8.3 Launch S2r per D2 (`C/sittings/s2r-replays.md`, `claude-bridge/claude-opus-5-5`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
+- [x] 8.3 Launch S2r per D2 (`C/sittings/s2r-replays.md`, `claude-bridge/claude-opus-5-5`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
   - one commit, `S2r audit`;
   - changes only to `W/conversion/routing/audit.md`, one note in `progress.md`, and appended owner questions in `for-owner.md`;
   - the section "Audit after CR-R2" with all eight parts, including replays (a), (a2) and (b) to (e) on real subjects.

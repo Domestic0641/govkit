@@ -943,3 +943,44 @@ executor `65654424-12fd-41d8-ad0c-a3227039d6d0` was closed with
   7815c124-b760-4462-b6bf-ac6e2d4dca6b --json` returned `status: archived`,
   `archivedAt: 2026-11-16T05:34:46.756Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 12.3 Task 8.3: S2r audit and replays: launched, checked: passed
+
+- **Before:** records committed as `a3928e52`; worktree clean; `B =
+  a3928e52`.
+- **Command:** as 12.2, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s2r-replays.md
+  --model claude-bridge/claude-opus-5-5 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `547bf97e-bf0d-40d8-8bcb-f80f93a82a69`
+  ("Work #1 [77a19f53]"); requested `pi`, `claude-bridge/claude-opus-5-5`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-opus-5-5`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `76b3d1e2 S2r audit`. Worktree clean.
+- **Paths:** `git diff --name-only a3928e52 HEAD` lists only
+  `W/conversion/routing/audit.md` (+371, additions only) and
+  `W/conversion/routing/progress.md` (+22, the handoff note). No owner
+  question was appended to `for-owner.md`.
+- **`audit.md`, "Audit after CR-R2":** all eight parts. Results:
+  1. D9 coverage: items 1 to 11 present; no trace of the send mechanism.
+  2. Replays (a), (a2) and (b) to (e) on real subjects (A1c
+     `2026-11-10-draft-complete-workflow` for (a); real ideas for (c) and
+     (d)). All pass except (a2): the closing guard holds, but the line is
+     never marked resolved (AR2-2).
+  3. The closing rule, with the new decisions.
+  4. Locators: all 433 `held-rows.md` rows resolve.
+  5. Byte identity: identical (19299 bytes).
+  6. Confirmed meaning as amended: seven parts present, gaps listed.
+  7. Scope: every path changed since the merge base is inside the effect
+     envelope; no ledger or drift-register change.
+  8. Remediation list: **2 material** (AR2-1: lines to an idea absorbed
+     by a change are lost; AR2-2: a line to `review.dispose` is never
+     marked resolved) and **5 minor** (AR2-3 to AR2-7). The list is
+     non-empty, so R2f runs under D8 (task 8.4).
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  547bf97e-bf0d-40d8-8bcb-f80f93a82a69 --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T05:58:05.444Z`; `paseo ls --all -g --json` shows
+  it `closed`.
