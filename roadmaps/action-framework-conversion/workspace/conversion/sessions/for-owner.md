@@ -116,3 +116,34 @@ It says that what you decide "at review.dispose's stop" comes back as an open it
 
 ## Owner answers
 
+**Message 1, 2026-11-16,** from "Owner's answers" in `C/plan-review.md`, section "Execute escalation: owner's read (design D6)":
+
+~~~~text
+It quotes the question word for word, says which session asked, and gives its own recommendation after the quotation.=> we dont need to be so strict. teh planner is free to paraphrase and editorialize. it is accountable  and can use judgment in how to manage up on bhealf of its subagents. of course priority would be to preserve accurate effective communication.
+The worker that asked does not resume: a new one takes over and reads the records.=> Is this always the best practice. The decision about contex freshness should be about what context does the executor to be most efective and token efficient. if the executor is reay to rpoceed pending a small question then starting fresh culd be hugely wasteful. but if the executor was going on a tangent and was off base, maybe fresh context makes sense.
+An execution takes hours=> would be great to be able to see status update (task ledger update that the executor is supposed to be emitteing anyway).
+
+FUTURE IDEA- I will want to develop a planner capability to assess the nuance and complexity of a task to assign the right model... eg tasks requirement highly nuananced judgment + but low detail/compelxity may be fable low. OR tasks requiring nuanced judgment + average detail /complexity may be opus medium.... tasks with nuanced ugment and extremy detail - opus high ,,, thats a future idea that i want to impleemnt but will come later.,
+
+i actually liketo seee execution happen automatically after meaning approval as slong as plan review findings can be impleemnted within the scope of approved meaning. i want to revert that to reflect current kit behaviour.Yeah, so we need, regarding question one, I think we need to decouple the profiles from the model selection because, and context, because what if, like normally I would want the executor to be like a Sonnet medium, and maybe it will delegate to either delegate within context to itself, like as the execution worker, or it could delegate to a fresh context haiku worker. But if it's an exceptionally complex change, and I ask it to use Opus low for execution and Opus medium or high for planning, like that should be possible. So, and that kind of speaks to my idea of separating the model selection criteria from the profile. But I really don't want to overcomplicate things out of the gate. I think that can be a later addition. So tell me how to. So what maybe just tell me more about your recommendation. I don't know what A4B is, or Q7 and so on. You're just using codes. Agree Q2, agree with recommendation Q3. And by the way, Q2, like we should have some safeguards so that we don't have multiple overlapping sessions doing the same things, which I've seen happen. Q3, I agree, yes. Q4, agree with the recommendation. We should only close other sessions very cautiously with explicit approval. Q5, Q5, I agree that we should... Focus the always on on only what's essential and the rest should be only shown when needed. Q6, fine. D3, agree. D4, fine.
+~~~~
+
+**Message 2, 2026-11-16,** from "Owner's reply to the proposed correction" in `C/plan-review.md`, section "Execute escalation: owner's read (design D6)":
+
+~~~~text
+1. I like the "after" version but also adding some additional thinoughts:  yes becuase the planner has context and perspective tha the woker may lack that is important to share with the owner in order to help them understand what is being asked, its implications, and practical meaning; it may also be in a posiiton to recommend or correct assumptions from the source agent. the core issue, facts should not be modified by the planner; but should be presented by the planner in the most complete, clearest, accurate and actionble way.
+
+2- yes we need some rules around when to start a session fresh vs resume. for actions that have this dilemma a rule will be important. i imagaine a shared rule with a action-specific considerations. also, alternative mechanism to explore is "branching" an existing idle session.  that is possible in pi for sure.
+also noting that "branching" allows me to change models partway through a session. for example, what if i decide in the future that for "idea objective, and propsoe meaning" i want fable, but for research and paln writing i want opus. that oculd enable that.
+
+3.
+~~~~
+
+**Message 3, 2026-11-16,** from "Owner's confirmation" in `C/plan-review.md`, section "Execute escalation: owner's read (design D6)":
+
+~~~~text
+1 also the planner may dispose of the question itself without consultation with the owner. thats a KEY pathway as well.
+2 - this is not just after a stop. this is any time there is a routing between actions where there is a decision related to session context reset.  i imagine resuming is better in general, unless there is a technical cosntraint or issue . generally we dont need to fork one session in to mulitples.
+3. yes
+approve.
+~~~~
