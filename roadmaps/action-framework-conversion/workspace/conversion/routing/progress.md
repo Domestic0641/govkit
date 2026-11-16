@@ -439,3 +439,159 @@ R2f is complete: one commit, `R2f fixes`. R2f ticked no task, wrote no evidence 
 - **For Change Review round 3.** The replays on R2f's text are its work (audit part 8). Replay (a2), step 5, and the two variants of replay (c) are the ones the fixes change. The three judgments above are where R2f chose between readings of the audit's fix.
 - **For the planner, unchanged.** Frame and review `check-mapping` outputs differ from the base files by the one problem that came with the merge of `main` (audit part 7).
 - **Owner questions open:** Q1 to Q6 and Q9 to Q11, as before.
+
+## Sitting R3: redraft as a project follow-up list (Claude Fable 5.2, high, work session, 2026-11-16)
+
+R3 ran because the owner approved, after Change Review round 3, one revision of the follow-up design in this change (design D10: the project follow-up list). It started at `7a8e4bd71` and made one commit, `R3 redraft`. It replaced the follow-up text of R2 and R2f and rewrote the rule text the owner could not follow.
+
+### Sources read
+
+- `C/design.md` D10 with its clause table and surface list, D9 (items 7 to 11 as D10 item 11 amends them), D5 and the S3a and PL paragraphs of D6; `C/confirmed-meaning.md`; `C/evidence/2026-11-16-cr3-owner-comments-packet.md` (Parts A, B and C); `C/evidence/2026-11-16-cr3-owner-review-fable-high.md`; `C/findings.md` from "Owner comments after round 3" to the end, and its items C3-1 to C3-4; `C/sittings/s3a-audit.md` (what the audit will read).
+- `drafts/routing.md`, `drafts/routing.mapping.md` and `conversion/routing/for-owner.md` (whole); `drafts/complete.md` (`change.complete`, its routes and Notes); `held-rows.md` (every Draft locator cell); `progress.md`; `STATUS.md` (the A6a parts).
+- `drafts/execute.md` (`change.execute` whole, `execute.worker`'s return route); `drafts/review.md` (`review.dispose` and the two ledger items).
+- `K/schema/action-schema.md` §5, §6b, §8, §8a and §9; `K/framework.md`: `open-items`, `idea.intent`, `idea.propose-sequence`, `change.propose`, `idea.research` and `research.execute` (their steps and routes), the `idea` and `idea-ledger` items, the Facts catalogue, and the helpers `record-header`, `sequence-status` and `target-creation-check` (the shape of a helper); `K/templates/idea-ledger/disposition.md`; `K/bin/lib/framework.mjs` (how the checker reads headings and a fact's "Observed by"). K was read only.
+- `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py`.
+
+### Each D10 item, and where the drafts carry it
+
+| D10 item | Where it is drafted |
+|---|---|
+| 1. One follow-up, one file | information `follow-ups` (Location, Write rules, the entry and the template block); preamble `follow-ups` › "What a follow-up is", "Write it at the time" and "In every action"; fact `follow-ups.open`; mapping H-R13, H-R15, H-R16. Removed: the `follow-up` entries of both ledgers and their template, the `outcome` values, the fact `follow-ups-for`, the following of closed destinations |
+| 2. The helper `osgk follow-up` | command `follow-up`: "What it is", the five verbs, "What `add` fills in" and "Committing"; preamble `follow-ups` › "In every action" (an action that ends without a route's commit); mapping H-A1d-1 (the three things held for A1d) |
+| 3. When the agent asks | preamble `follow-ups` › "The owner raised it", "You raised it", "Asking", "A new idea", "Start now", "No owner present", "Workers" and "Before a close"; `routing.follow-up-outcomes` › "At a stop", "The closing rule" and "At the close"; mapping departure D10 |
+| 4. At the destination | preamble `open-items` › "Follow-ups for this target" and "What to do with one"; `routing.follow-up-outcomes` › "Follow-ups for a closing change", "An idea that becomes a change" and "Closing an idea"; `routing.close-with-a-trace` › "Primary first, then close" and "Other open items", with the template's line; preamble `follow-ups` › "Feedback about another target" and the three reconciling sentences (mapping, "Reconciling sentences"); mapping H-R1, H-R2, H-R5 to H-R8 |
+| 5. During execution | preamble `follow-ups` › "During execution" and "Workers"; preamble `open-items` › "During execution"; mapping H-R17 (`drafts/execute.md`, with the blocked route's amended condition and the Notes sentence on re-entry) and H-R18 (`drafts/review.md`) |
+| 6. Cleanup moments only | `routing.follow-up-outcomes` › "Orphaned follow-ups", "Cleanup" and "A cleanup answer"; preamble `follow-ups` › "Cleanup"; command `follow-up` › `list --orphaned`; mapping H-R1, H-R6, H-R7 (the stops) and H-L1 (the wider protocol) |
+| 7. New-idea follow-ups | `routing.follow-up-outcomes` › "New-idea follow-ups"; preamble `follow-ups` › "A new idea"; `idea.intent` (`read-context`, the stop, `write-intent`, Notes); mapping H-R1, H-R6, H-R14, departure D7 (withdrawn) |
+| 8. Another repository | preamble `follow-ups` › "Another repository"; Adapter A2 and A7; mapping H-X1 (withdrawn) and H-A6b-8 |
+| 9. Wording | "follow-up" throughout, "line" only for a line of a review entry and in the always-on Statements; the five sentences deleted (below); `routing.working-mode` › Intent names four modes; `routing.entry-action` › Intent carries the clarification of "latest" |
+| 10. Always-on text held for A4b | no always-on Statement changed ("Checks"); mapping H-A4b-5 with proposed text and H-A4b-6; for-owner, "The gap in the rules a session always carries" |
+| 11. D9 items kept, with changes | item 7: `for` may be a change (information `follow-ups`); item 8: preamble `follow-ups` › "Common purpose", in the same order; item 9: "Outside GOVERNED" and "In OPERATE"; item 10: unchanged (for-owner Q11, H-A6b-7); item 11: the byte-identity check. Carried items C3-1 to C3-4: mapping, "Carried items from Change Review round 3" |
+
+The five sentences the owner named, at `50b00870`:
+
+| Sentence | What R3 did |
+|---|---|
+| `routing.md:28`, "Later is the default, and it is the owner's decision on the line …" | deleted with its paragraph. "The owner raised it", "You raised it", "Asking" and "Start now" say when the owner is asked |
+| `:42`, "This paragraph is pasted with every action and is not in the instruction file, so it applies inside actions." | deleted. The fact is in the topic's Kit source and, in plain words, in for-owner "Limits you should know" |
+| `:50`, "It is stated once here and not repeated in each action's Records, as the blocker entry of the default blocked route is not." | deleted. "In every action" tells the agent what holds: any action may add or change a follow-up, and the route commits it. The comparison with the blocker entry is in the Kit source and H-R13 |
+| `:50`, "The same holds for the entry that records a decision given before the close, and for the entry that records the owner's answer on an orphaned line …" | deleted. Those entries no longer exist |
+| `:124`, "… work it does not cover is routed before it is acted on." | rewritten in `routing.owner-messages` › Intent: the agent first finds the target the work belongs to and asks before switching to it |
+
+### Each surface changed, and the item it serves
+
+`drafts/routing.md`:
+
+| Surface | Change | D10 item |
+|---|---|---|
+| Opening (line 3, and "What is drafted") | R3's provenance; the new information item, fact and helper are named | 1, 2 |
+| preamble `follow-ups` | whole: Summary, every paragraph and the Kit source. "Excluded work" changes one word ("noted"). "In OPERATE" changes its last sentence to an instruction. The lead phrases "Outside GOVERNED" and "Excluded work" are kept for the held rows | 1 to 8, 11 |
+| preamble `open-items` | whole: four paragraphs in place of five; Summary and Kit source | 4, 5 |
+| `idea.intent` | a `read-context` sentence; the stop's text and Ask; the `write-intent` sentence; the two escapes' Information; the second Notes paragraph | 4, 6, 7 |
+| `routing.owner-messages` › Intent | the Encourage clause, in plain words | 9 |
+| `routing.working-mode` › Intent | names OPERATE and READ-ONLY as well | 9 |
+| `routing.entry-action` › Intent | says what "latest" means, and what it does not | 9 |
+| `routing.primary-idea-first` › Intent | "noted as a follow-up for its own idea"; the sentence that described a line in this target's ledger is deleted | 1, 9 |
+| `routing.close-with-a-trace` | "Primary first, then close"; "Other open items", now a list of three; the template's "Other open items" line; Kit source | 4 |
+| `routing.follow-up-outcomes` | whole: the title ("Settling follow-ups"), the Intent, every paragraph and the Kit source. The id and the lead "At the close" are kept for the steps and held rows that cite them | 3, 4, 6, 7 |
+| Information | new item `follow-ups` with its template block; the `idea-ledger` addition keeps only "Disposition entry, added."; the `change-ledger` addition and the ledgers' follow-up template are removed | 1 |
+| Facts | `follow-ups-for` removed; the thin fact `follow-ups.open` added | 1, 4 |
+| Commands | new helper `follow-up`, before `session-label`, which is untouched | 2 |
+| Adapter | A2 (an idea for another repository), A3 (feedback about another target), A4 and A5 ("a follow-up for"), A7 (starting a session for a follow-up, and in another repository) | 4, 8, 9 |
+
+`drafts/routing.mapping.md`:
+
+| Surface | Change | D10 item |
+|---|---|---|
+| Opening paragraph | one sentence names R3's updates | list |
+| "Draft items" | rows revised; rows added for the information item, the fact and the helper | 1, 2 |
+| H-R1 to H-R3, H-R5 to H-R10, H-R12 to H-R15 | revised to the redrafted text | 1 to 7 |
+| H-R4 | withdrawn (D10): no ledger holds a follow-up | 1 |
+| H-R16 (new) | information `follow-ups` and its template | 1 |
+| H-R17 (new) | `drafts/execute.md`: the check at each task boundary, with exact text and locators | 5 |
+| H-R18 (new) | `drafts/review.md`: follow-ups as an input of `review.dispose` (C3-1) | 5, 11 |
+| H-A6b-1 | reworded: a session for a follow-up the owner wants started now | 3 |
+| H-A4b-5, H-A4b-6 (new) | the always-on passages that read against D10, with proposed text; the place for PL's findings on the always-on wording | 10 |
+| H-A6b-8 (new) | a session in another repository | 8 |
+| H-A1d-1 | revised: the helper's implementation and the three things held for A1d | 2 |
+| H-X1 | withdrawn (D10) | 8 |
+| H-X2, H-L1 | reworded; H-L1 is now in the shape of a follow-up file | 6, 9 |
+| new sections | "Carried items from Change Review round 3"; "Reconciling sentences" | 4, 11 |
+| "The edit to `drafts/complete.md`" | the two rows and the closing paragraph | 3, 4 |
+| Departures | D4 and D10 revised; D7 and D8 withdrawn; D11 replaced; D12 and D13 new, which state D10's two departures | 1 to 3 |
+| "Confirmed meaning, part by part" | rows 2, 4 and 5 | clause table |
+| Gap settlements 5 and 6 | revised | 1, 3 |
+| "Draft agent wording beside owner text" | the owner's words of 2026-11-16 | 3 |
+| "Open questions" | O3 and O5 restated; O7 and O8 replaced by D10; O13 new (R3's drafting choices) | 3, 6, 7 |
+
+`drafts/complete.md`: the same two passages, reworded. `record-completion`'s added paragraph says the entry records no follow-up, that the owner's answers are applied to the follow-up files, and what happens to a follow-up that appears after `ready-to-archive`. The closing message lists every follow-up the change raised, each with the target it is for. Nothing else changed (items 1, 3 and 4).
+
+`conversion/routing/for-owner.md`:
+
+- The opening paragraph names R3 and the marker "Replaced by D10".
+- "What you are asked" rewritten.
+- New section "Project follow-up list (round 3)": what the drafts now say, the two departures, the gap in the always-on rules, the limits, and six drafting choices.
+- New subsection "Your question on the session label".
+- "Follow-ups by reference (CR-R2)": its two lists replaced by a short "Replaced by D10" passage that names the four parts of CR-R2 that stand. Q11 is unchanged. The sentence "Common purpose applies inside actions" is said plainly under "Limits you should know".
+- Notes N10 and N11 rewritten, N12 extended. "Fixes after the audit (R2f)" marked "Replaced by D10".
+- "Conflicts with the confirmed meaning" rewritten.
+- Q3 and Q5 restated for D10. Q7 and Q8 marked "Replaced by D10". The numbers are kept.
+- "Q7 and Q8 after CR-R2" marked "Replaced by D10".
+- Smaller updates: N5 (eighteen held items), N8 (wording), the S2 replay sentence, and the two "Superseded by CR-R2" lines under "Remediation result (R1)".
+
+`held-rows.md`: no cell changed. Eight locators cite rewritten passages: complete R140 and planning R155b (`routing.follow-up-outcomes` › "At the close"), planning R466 (preamble `follow-ups` › "Outside GOVERNED"), and planning R129e, R598b, R649b, R669 and R988 (› "Excluded work"). R3 kept those three lead phrases and the rule's id. Each rewritten paragraph still carries its row's duty: the next steps in the closing message for R140 and R155b; the offer with "lost as project context unless it is recorded" for R466; and excluded work noted as a follow-up for the other five.
+
+`STATUS.md`: the A6a paragraph under "Next step", one sentence of the A6a section's opening, a row for R3 in the sitting table, and a list "State after R3".
+
+Not edited: `K/**`, `drafts/execute.md`, `drafts/review.md`, every ledger, the drift register, `drift.md`, `README.md`, `audit.md`, `C/**`.
+
+### Judgments for the audit to test
+
+D10 leaves these to the drafting. Each is stated in the drafts, and the first six are also put to the owner (for-owner, "Drafting choices that go beyond your words"; mapping O13).
+
+1. **An idea that closes because it became a change** settles the open follow-ups the change does not cover at that stop (`routing.follow-up-outcomes` › "An idea that becomes a change" and "Closing an idea"). D10 item 4 says "the rest stay with the idea, which stays open for the other items of a sequence". Left for a closed idea, they would be orphaned at once.
+2. **An orphaned follow-up the owner leaves unanswered** stays `open` and is listed at the next cleanup ("A cleanup answer"). Neither the closing rule nor the guard covers it, so it does not hold a close.
+3. **A new idea the owner's own message asks for** is not asked about again (preamble `follow-ups` › "A new idea").
+4. **`list --for` returns `open` follow-ups only.** D10 does not say which statuses each filter returns, except for `--orphaned`. `--origin` returns every status, for the closing message.
+5. **The first task boundary** is the one before the first unit is handed out (H-R17).
+6. **`review.dispose` may reject a follow-up.** It then stays `open` until the owner drops it (H-R18). A follow-up that concerns only the delivery leaves by the resume route, because nothing is corrected then.
+7. **The rule keeps its id, `routing.follow-up-outcomes`,** and takes the title "Settling follow-ups". D10 names the rule by that id, and `drafts/complete.md` and two held rows cite it.
+8. **The preamble carries the ask for every stop.** "Asking" tells every action to ask at its next stop. The four stops with held text (H-R1, H-R6, H-R7, H-R14) add the ask to their own Ask. So no action's stop is left out, which was a limit of R2's text.
+9. **The clarification of "latest"** is in `routing.entry-action` › Intent, inside the Encourage and Prevent clauses, and not in Adapter A2. D10 allows either.
+10. **The agent gives the slug of the id,** and the helper adds the date and the suffix on a clash.
+11. **A worker's follow-ups are `drafts` of the record `follow-ups` on its return route** (H-R9), and the delegate step's Expects names them, so that schema invariants 6 and 7 can hold. H-R13 asks C1 to resolve them as it resolves a blocker entry.
+12. **The template block is inside a list item** in `drafts/routing.md`. The checker's parser reads a line that starts with `## ` and one word as a new item, even inside a code block, and "## Evidence" is such a line. Indented, it is not read as an item.
+
+### Checks
+
+Run at the end of R3, before the commit:
+
+- **Byte identity.** `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0. The seven always-on Statements, the `session-label` Definition, the reminder's Status and their heading lines are byte-identical to the live-tested set.
+- **Locators.** A script (`~/.cache/osgk-work/r3/locators.py`, outside the repository) read every `item › "lead phrase"` and `(item, "lead phrase")` reference in `drafts/routing.md`, the mapping, `drafts/complete.md`, `for-owner.md`, `held-rows.md`, this section and `STATUS.md`. It checks each lead phrase inside the item that is named, not only anywhere in the file. Every one resolves. `held-rows.md` is unchanged, so its 433 rows and placements are as the audits found them.
+- **Workspace checks.** `node bin/check-mapping.mjs <ledger>` and `--strict`, from W, for all seven ledgers: every output is byte-identical to the output on the tree before R3 (`7a8e4bd71`). Frame and review still show the one problem more than their base files that came with the merge of `main` (R2, "Checks").
+- **The parser.** `K/bin/lib/framework.mjs` reads `drafts/routing.md` with the same items as before, less the fact `follow-ups-for` and the `change-ledger` addition, plus the information item `follow-ups`, the fact `follow-ups.open`, the command `follow-up` and the step `read-context` of `idea.intent`. No new stray item appears.
+- **Ledgers.** `git diff --quiet 2a15af7a -- 'W/conversion/*/ledger.md' W/conversion/drift/register.md` exits 0, and so does the same command against `git merge-base HEAD main`.
+- **Scope.** R3 changed six files, all on its list: `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md`, `W/STATUS.md`, and `for-owner.md` and `progress.md` under `W/conversion/routing/`.
+- **`drafts/complete.md` against the merge base.** Still two passages only. No step, route, record, field or Ref.
+- **Traces of D9 items 1 to 6.** A search of `drafts/routing.md` and `drafts/complete.md` for `follow-ups-for`, "undecided", "for its destination", "create idea", "orphaned line", "by reference", the `outcome` values and "line" used for a follow-up finds them only in Kit sources that say what was replaced, in the question the agent is told not to ask ("create idea X?"), and in the always-on Statement of `routing.primary-idea-first`, which R3 may not change (H-A4b-5).
+- **Whitespace.** `git diff --check` is clean.
+- **Wording.** Each new rule passage was read again for plain wording after it was drafted. Changed then: "You raised it" was split, and "Asking" is the second half; "Another repository" became four numbered steps; the definition of an orphaned follow-up moved out of "Cleanup" into "Orphaned follow-ups"; `add` was split, and "What `add` fills in" is the second half; `point` says why it takes the owner's words; the Intents of `routing.owner-messages` and `routing.entry-action` were reworded a second time. The full plain-language check is PL's. The held items' quoted text and the rule names were kept exact, because A4b merges them by string.
+
+### Handoff note (R3)
+
+R3 is complete: one commit, `R3 redraft`. R3 ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Always-on text: not changed.** The extraction check exits 0.
+- **No conflict went to the owner as a blocker.** Where an always-on Statement reads against D10, R3 changed text outside it and listed the passage in H-A4b-5, with proposed text. For-owner states the gap.
+- **For S3a.** The twelve judgments above are where the drafts go beyond D10's words. The replays need these carriers:
+  - (a): preamble `follow-ups` › "You raised it" and "Asking"; `routing.follow-up-outcomes` › "At a stop"; helper `follow-up` (`add`, `point`, `done`); preamble `open-items`.
+  - (b): preamble `follow-ups` › "The owner raised it" and "A new idea"; `routing.follow-up-outcomes` › "New-idea follow-ups" and "An idea that becomes a change"; H-R1 and H-R6.
+  - (c): `routing.primary-idea-first`; `routing.close-with-a-trace` › "Primary first, then close" and "Other open items"; `routing.follow-up-outcomes` › "Closing an idea".
+  - (d): `routing.follow-up-outcomes` › "Orphaned follow-ups", "Cleanup" and "A cleanup answer"; helper `follow-up` (`list --orphaned`, `drop`).
+  - (e): preamble `follow-ups` › "During execution"; preamble `open-items` › "During execution"; H-R17 and H-R18; `routing.follow-up-outcomes` › "Follow-ups for a closing change".
+  - (f): preamble `follow-ups` › "Another repository"; H-A6b-8.
+  - (g): preamble `follow-ups` › "Workers" and "No owner present"; `routing.follow-up-outcomes` › "At a stop"; helper `follow-up` (`add`, `drop`); H-R9.
+- **For PL.** The three reconciling sentences are listed in the mapping, "Reconciling sentences". H-A4b-6 is empty and waits for PL's findings on the always-on set.
+- **For the planner, unchanged.** Frame and review `check-mapping` outputs differ from the base files by the one problem that came with the merge of `main`.
+- **Owner questions open:** Q1 to Q6 and Q9 to Q11. Q3 and Q5 are restated for D10. Q7 and Q8 are replaced by D10. Six drafting choices are put to the owner for correction only.
+- **New for A4b:** H-R16 to H-R18, H-A4b-5 and H-A4b-6. **Revised for A1d:** H-A1d-1. **New for A6b:** H-A6b-8. **Withdrawn (D10):** H-R4 and H-X1.

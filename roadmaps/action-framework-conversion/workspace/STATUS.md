@@ -67,22 +67,26 @@ contradict a decision.
 
 ## Next step
 
-**A6a, change `design-routing-follow-ups-and-focus`: Change Review round
-3.** S1, S2, S3, R1, E1, S3r, CR4, 3r2, R2, S2r and R2f are done. Every
-held routing row is placed and the drafts are in `drafts/routing.md`. On
-2026-11-16 the owner replaced the "send" mechanism (Change Review
-correction CR-R2, design D9 of the change): a follow-up is one line that
-its destination finds by reference, through the fact `follow-ups-for`. R2
+**A6a, change `design-routing-follow-ups-and-focus`: the audit and the
+plain-language check of the round 3 redraft.** S1, S2, S3, R1, E1, S3r,
+CR4, 3r2, R2, S2r, R2f and R3 are done. Every held routing row is placed
+and the drafts are in `drafts/routing.md`. On 2026-11-16, after Change
+Review round 3, the owner replaced follow-ups by reference (CR-R2) with a
+project follow-up list (design D10 of the change). Each follow-up is one
+file in `follow-ups/` on the `ideas` branch, with an analysis note. It is
+written through the helper `osgk follow-up`, confirmed by the owner, and
+shown to its destination at the start of that target's next action. R3
 redrafted the follow-up text for it and changed no rule a session always
-carries. Live result, unchanged: focus routing held, and the reserve
-reminder stays in reserve. On the full rule set (3r2) the DIRECT say-back
-was missed 6/6 and the label re-read 6/6; these are limitations of the
-focus claim, held for A4b (H-A4b-3, H-A4b-4), and live testing stopped at
-the owner's decision A (2026-11-16). S2r audited R2's text and listed
-seven items, two material; R2f fixed all seven and changed no rule a
-session always carries. No blocker is open. Next: Change Review round 3,
-which replays R2f's text on paper, and the owner's answers to Q1 to Q6
-and Q9 to Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
+carries. Some passages of those rules read against the new design; they
+are held for A4b with proposed text (H-A4b-5). Live result, unchanged:
+focus routing held, and the reserve reminder stays in reserve. On the
+full rule set (3r2) the DIRECT say-back was missed 6/6 and the label
+re-read 6/6; these are limitations of the focus claim, held for A4b
+(H-A4b-3, H-A4b-4), and live testing stopped at the owner's decision A
+(2026-11-16). No blocker is open. Next: S3a, which audits R3's text and
+replays it on paper; PL, the plain-language check; R3f, only if either
+lists an item; then Change Review round 4, and the owner's answers to Q1
+to Q6 and Q9 to Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
 earlier next step, for A1c, which is complete.
 
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
@@ -492,9 +496,9 @@ Change `design-routing-follow-ups-and-focus`, base `2a15af7a`. The rows the
 ledgers hold as `routing-layer:<topic>` are collected in
 `conversion/routing/held-rows.md` and each has a placement there. The
 design is drafted in `drafts/routing.md`: the final `routing.*` rules, the
-`follow-ups` preamble topic, the owner's decisions on a follow-up and the
-closing rule, the fact `follow-ups-for` that finds a line at its
-destination, the two related-ideas rules with the trace table,
+`follow-ups` preamble topic, the project follow-up list with its helper
+`osgk follow-up`, the rule for settling follow-ups and the closing rule,
+the two related-ideas rules with the trace table,
 `idea.intent`'s "approve and leave for now", the focus rules, the command
 `session-label`, the reserve reminder (held) and the adapter list. The mapping, the held items
 and the departures are in `drafts/routing.mapping.md`. No ledger and
@@ -514,6 +518,7 @@ nothing under `openspec-kit2/` changed except one path cite in
 | R2 redraft | Claude Fable 5.2 high | CR-R2: follow-ups by reference (design D9) | done, `R2 redraft`; no rule a session always carries changed |
 | S2r audit after CR-R2 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after CR-R2" | done, `S2r audit`: 7 findings, 2 material; locators, byte identity and scope clean |
 | R2f fixes | Claude Fable 5.2 high | the audit's seven findings | done, `R2f fixes`: all seven fixed; no rule a session always carries changed |
+| R3 redraft | Claude Fable 5.2 high | round 3: the project follow-up list (design D10) | done, `R3 redraft`; no rule a session always carries changed |
 
 State after S1:
 
@@ -630,6 +635,64 @@ State after R2f (it adds to the list above):
   and `held-rows.md` did not change.
 - `check-mapping`: R2f changed no output.
 - Open for the owner: Q1 to Q6 and Q9 to Q11, as before.
+
+State after R3 (it replaces the two lists above where they differ):
+
+- The owner's decision of 2026-11-16 after Change Review round 3 (design
+  D10): a project follow-up list replaces follow-ups by reference. It
+  replaces design D9 items 1 to 6. Items 7 to 11 of D9 stand, as D10
+  item 11 amends them.
+- One follow-up is one file, `follow-ups/<id>.md` on the `ideas` branch,
+  with a one-line summary, where it came from, the target it is for, a
+  status (`unconfirmed`, `open`, `done`, `dropped`) and an analysis note.
+  No ledger holds a follow-up. The fact `follow-ups-for`, the `outcome`
+  values and the following of closed destinations are removed.
+- The helper `osgk follow-up` (`add`, `list`, `point`, `done`, `drop`)
+  writes the files, and the action's route commits them. Its
+  implementation is A1d's (H-A1d-1).
+- The owner is asked by one rule. A follow-up the owner raised is noted
+  and reported. One the agent raised is `unconfirmed` until the owner
+  says yes to one list with one question at the action's next stop. A
+  new idea is always confirmed. "Start now?" is asked only when waiting
+  would cost work.
+- A destination's actions start with its open follow-ups and verify each.
+  `change.execute` checks at each task boundary and goes to
+  `review.dispose`. Nothing closes with an unconfirmed follow-up it
+  raised, and a change does not archive with an open follow-up for it.
+  Orphaned follow-ups are listed at two cleanup moments only. Follow-ups
+  for a new idea are planning candidates. An item for another repository
+  is raised in that repository.
+- `drafts/routing.md`, redrafted: the preamble `follow-ups` and
+  `open-items`, whole; `idea.intent`'s changed elements; the Intents of
+  `routing.owner-messages`, `routing.working-mode`, `routing.entry-action`
+  and `routing.primary-idea-first`; `routing.close-with-a-trace` ›
+  "Primary first, then close" and "Other open items";
+  `routing.follow-up-outcomes`, whole, now titled "Settling follow-ups";
+  the new information item `follow-ups`, the new fact `follow-ups.open`
+  and the new command `follow-up`; Adapter A2, A3, A4, A5 and A7.
+- Rules a session always carries: unchanged. Their extraction is still
+  byte-identical to the live-tested set, and no live run follows. The
+  passages that read against D10 are held for A4b with proposed text
+  (H-A4b-5), and three sentences in the preamble `follow-ups` say how to
+  read them inside an action.
+- Held items for A4b: H-R1 to H-R18. H-R4 is withdrawn (D10). H-R16 (the
+  follow-up list and its template), H-R17 (`change.execute`'s check at
+  each task boundary) and H-R18 (follow-ups as an input of
+  `review.dispose`) are new, and so are H-A4b-5 and H-A4b-6 (the wording
+  of the always-on set, for PL's findings). H-A6b-8 (a session in another
+  repository) is new. H-A1d-1 is revised, and H-X1 is withdrawn (D10).
+- Departures: D1 to D13. D12 (the list replaces follow-ups by reference)
+  and D13 (the list crosses A6a's "no engine, store or index" boundary)
+  are new, and the owner approved both. D7 and D8 are withdrawn, D11 is
+  replaced by D12, and D4 and D10 are revised.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R3 changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q11. Q3 and Q5 are restated for
+  D10. Q7 and Q8 are replaced by D10. Six drafting choices are listed
+  for correction only (`conversion/routing/for-owner.md`, "Project
+  follow-up list (round 3)").
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

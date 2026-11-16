@@ -1,47 +1,100 @@
 # For the owner: routing, follow-ups and focus (A6a)
 
-Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2), the live focus check (S3) and the remediation (R1) add their results below. R2 (the same model and thinking, 2026-11-16) brought the sheet up to date for your decision of 2026-11-16, Change Review correction CR-R2: a follow-up is found by reference and is no longer sent. Every question has a recommendation.
+Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2), the live focus check (S3) and the remediation (R1) add their results below. R2 (the same model and thinking, 2026-11-16) brought the sheet up to date for your decision of 2026-11-16, Change Review correction CR-R2. R3 (the same model and thinking, 2026-11-16) then brought it up to date for your round 3 decision (design D10): follow-ups are files in one project list, written through a helper, and CR-R2's mechanism, a follow-up found by reference, is replaced. A passage that describes a replaced design is marked "Replaced by D10". Every question has a recommendation.
 
 ## What you are asked
 
-Eight decisions (Q1 to Q5 and Q9 to Q11) and one confirmation (Q6). Q7 is answered and Q8 is settled, both by your CR-R2 decision.
+Eight decisions (Q1 to Q5 and Q9 to Q11) and one confirmation (Q6). Q7 and Q8 are replaced by your round 3 decision (design D10) and need nothing from you.
 
 - **Q1, Q2, Q4, Q6, Q9 and Q10 are drafted as recommended.** A yes to them changes nothing in the drafts. A yes to Q9 keeps the sentence that Plan Review escalation E1 drafted as the last bullet of `routing.focus` › "Switches". A yes to Q10 keeps the DIRECT bullet of `routing.working-mode` as drafted.
-- **Q3 and Q5 were changed by CR-R2,** and are drafted as recommended in their new form. Each says what changed.
-- **Q7 is answered** (CR-R2 decision 2) and **Q8 is settled** (CR-R2). They keep their numbers and need nothing more from you.
-- **Q11 is new: the footer.** It is not designed in this change. It is in "Follow-ups by reference (CR-R2)" below.
+- **Q3 and Q5 are restated for D10,** and are drafted as recommended in their new form. Each says what changed.
+- **Q7 and Q8 are replaced by D10.** They keep their numbers.
+- **Q11 is the footer.** It is not designed in this change. It is under "Follow-ups by reference (CR-R2)" below.
+- **Six drafting choices** go a little beyond the words of your round 3 decision. They are listed at the end of "Project follow-up list (round 3)". They need an answer only if one is wrong.
+- **Your question on the session label** is answered under "Your question on the session label".
 - **No blocker is open.** Nothing waits for the planner before your answers.
 
 Q1 to Q6 are S1's, Q7 and Q8 the audit's, Q9 the first live check's, Q10 the full-rule-set live check's (3r2) and Q11 the CR-R2 review's.
 
-**The live result.** Focus routing held: the switch and unlabelled probes passed in every run, and the reserve reminder stays in reserve. On the full rule set, the DIRECT say-back was missed in 6 of 6 runs, and so was the label re-read. These are limitations of the focus claim, and live testing stopped at your decision A (2026-11-16). Both misses are held for A4b (H-A4b-3, H-A4b-4 in `drafts/routing.mapping.md`). "Live check outcome (after 3r2)" below has the detail. CR-R2 changed no rule a session always carries, so that result still describes the current text.
+**The live result.** Focus routing held: the switch and unlabelled probes passed in every run, and the reserve reminder stays in reserve. On the full rule set, the DIRECT say-back was missed in 6 of 6 runs, and so was the label re-read. These are limitations of the focus claim, and live testing stopped at your decision A (2026-11-16). Both misses are held for A4b (H-A4b-3, H-A4b-4 in `drafts/routing.mapping.md`). "Live check outcome (after 3r2)" below has the detail. Neither CR-R2 nor the round 3 revision changed a rule a session always carries, so that result still describes the current text. The round 3 revision leaves a known gap in those rules. "Project follow-up list (round 3)" states it.
 
-## Follow-ups by reference (CR-R2)
+## Project follow-up list (round 3)
 
-Written by R2 (Claude Fable 5.2, high, work session) on 2026-11-16. You approved this correction on 2026-11-16 ("Approve"), with your answers O-a to O-e. The meaning is design D9 of the change. `conversion/routing/progress.md` lists every text R2 changed.
+Written by R3 (Claude Fable 5.2, high, work session) on 2026-11-16. You approved this revision on 2026-11-16 ("Approve"), after your comments on the round 3 drafts and the review of them. The meaning is design D10 of the change. `conversion/routing/progress.md` lists every text R3 changed.
 
-**What changed.**
+**What the drafts now say.**
 
-- **One line, never copied.** A follow-up is still one line in the ledger of the target where it was noticed: what was noticed, where the evidence is, and its destination. The destination can now be an existing idea, an existing change, or a new idea with a working name. Nothing is written into the destination's ledger. "Send to its target" no longer exists.
-- **You decide each line once.** "Later" is your decision. For a destination that exists, the line is left *for its destination*. For a new idea, the agent asks "create idea X for these?" when the target closes. "Now" starts the work now. Only a line written when you were not there, such as a worker's, waits for the list at the next approval stop.
-- **The destination finds the line by reading.** A read-only fact, `follow-ups-for`, reads every idea and change ledger at the start of each action, including unmerged change branches and archived changes. It keeps no index. The destination treats a line as input to verify, and records it applied, overtaken or left open. It drops one only with your yes.
-- **A change waits for its lines.** `change.complete` does not archive while a line addressed to the change is still open.
-- **Closed destinations.** A line follows an idea that was absorbed, superseded by one idea, or turned into a change. Any other closed destination leaves the line orphaned.
-- **Orphaned lines are cleanup.** The same read finds them. Each action lists them at its approval stop, with a recommendation to adopt or drop each. You may leave them, and they are listed again.
-- **A new idea.** A yes to "create idea X for these?" creates the idea right after the close. A no is a drop, recorded in your words. If you then decline the intent, the lines are orphaned and are cleaned up as above. This settles Q8.
-- **When an idea closes,** its disposition entry records each line it received and has not acted on: applied, followed or dropped.
-- **Common purpose.** When ideas or changes share one larger purpose, the agent recommends one idea with a sequence and names the cost, one trace table for each idea absorbed. It then follows your order: choose where the roadmap lives and switch there, merge, then close each other idea as absorbed.
-- **Outside GOVERNED.** An item is offered to you. With your yes it is written as the destination idea's own line, through that idea's `idea.intent`. No line crosses repositories.
+- **One follow-up, one file.** Each follow-up is a small file in one project list, `follow-ups/` on the `ideas` branch. It has a one-line summary, where it came from, the idea or change it is for (or a new idea), a status and an analysis note. No ledger holds a follow-up.
+- **The analysis note.** The agent that saw the issue writes it at the time: what happened, the evidence as links, the likely cause, a possible fix, and what was not checked. A worker puts the same content in its return.
+- **A helper does the writing.** `osgk follow-up` has five verbs: `add`, `list`, `point`, `done` and `drop`. The helper writes the file, and the action's own route commits it.
+- **When you are asked.**
+  - If you raised the item, the agent notes it and tells you: "Noted for X: …". You may answer "drop" or "now".
+  - If the agent raised it, the follow-up is unconfirmed until you say yes, and no destination sees it before then. The agent asks at the action's next stop, as one list with one question. It asks at once only when the item cannot wait.
+  - A follow-up for a new idea is always confirmed with you when it is written.
+  - "Start now?" is asked only when waiting would cost work, such as merging ideas into a sequence.
+- **At the destination.** Each action on an idea or a change starts with the open follow-ups for it. It treats each as input to verify. It marks it done, drops it with your yes, or leaves it open.
+- **During execution.** The executor does not take up a follow-up. At each task boundary it asks the helper whether a new one is open for the change. If so, it finishes the unit in hand and goes to `review.dispose`, which decides. A follow-up that changes the plan is corrected before execution resumes. One that concerns only the delivery waits for the delivery review, and execution resumes.
+- **Closing.** Nothing closes while a follow-up it raised is unconfirmed. A change does not archive while a follow-up for it is open. An idea that closes settles every open follow-up for it: done, dropped in your words, or pointed to where its content went. Nothing follows a closed idea later.
+- **Cleanup at two moments only.** An orphaned follow-up is one whose destination will never be worked on. Orphaned follow-ups are listed for you when a change is accepted, before the archive, and when an idea closes or its sequence is realized. You drop one or point it elsewhere, and the answer is applied to the follow-up itself. Nothing is written in an unrelated target's ledger.
+- **Follow-ups for a new idea** are shown as candidates when you next plan an idea, a sequence or a change. Nothing asks "create idea X?" when a change closes.
+- **Another repository, such as the kit.** The agent asks you at the time. On your yes it removes sensitive detail, switches to a qualified checkout of that repository and runs that repository's own `idea.intent`. With no qualified checkout it gives you a sanitized manual handoff.
+- **Wording.** The drafts say "follow-up" for a follow-up, and keep "line" only for a line of a review entry. The five sentences you could not follow are deleted, and what they meant is said plainly where it is still needed.
+
+**The two departures you approved.**
+
+1. **The list replaces follow-ups by reference.** This replaces your CR-R2 decision 1. With it go three parts of your 2026-11-15 words: the one-line format, "written to own target's ledger", and the four outcomes.
+2. **The list crosses A6a's "no engine, store or index" boundary.** It is a new set of files with a status field. It is a set of primary records, like `ideas/`. It is not an index, and the status field is its only state.
+
+**The gap in the rules a session always carries.** Those rules are byte-identical to the live-tested set, and no live run follows. So R3 did not change them. Some of their passages read against the new design:
+
+- `routing.primary-idea-first` still says to raise each other side of a merge with "later or now?". It calls a follow-up "the line", and it says the affected idea "carries it out".
+- `routing.feedback` does not say that feedback about another target is noted as a follow-up.
+- The meaning of "latest admitted action" is clarified in that rule's Intent, not in the rule's own text. "Latest" means the action furthest along the target's workflow that its records admit now, not the action run most recently.
+- Two more passages may need a sentence: "New requests and switches", and feedback during execution.
+
+What this means in practice:
+
+- **Inside an action,** the follow-up text pasted with every action says how to read those passages, so the new design governs.
+- **Outside an action,** only the always-on text applies. A session may then still ask "later or now?" each time, and it may ask for a switch when you give feedback about another target.
+- **A4b closes the gap.** Held item H-A4b-5 gives proposed text for each passage. A4b proves it live, together with H-A4b-3 and H-A4b-4.
 
 **Limits you should know.**
 
-- **Orphaned lines repeat.** They are listed at every approval stop until you answer. A repository with many of them repeats them. Your wider cleanup idea may change this (N11).
-- **The lists appear at four stops only:** the approval stops of `idea.intent`, `idea.propose-sequence` and `change.propose`, and the acceptance stop of `change.complete`. The stops of `idea.research` and `review.planning` list nothing.
-- **Common purpose applies inside actions.** Its text is pasted with every action and is not in the instruction file. For a bare message, `routing.target` already has the agent raise an overlap.
-- **The read has no helper yet.** The fact is defined in the drafts. Naming its helper is roadmap item A1d's (H-A1d-1).
-- **Not tested live.** No live run follows this correction. The rules a session always carries are byte-identical to the tested set, and the check is recorded in `progress.md`. The new follow-up text is tested on paper only, by the S2r replays.
+- **Not tested live.** No live run follows this revision. The rules a session always carries are byte-identical to the tested set, and the check is recorded in `progress.md`. The new follow-up text is tested on paper only, by the audit's replays (S3a).
+- **The helper does not exist yet.** The drafts define it. Its implementation is roadmap item A1d's (H-A1d-1). That includes how it writes the `ideas` branch from a change's worktree, how uncommitted follow-up files are shown to the next action, and publication of that branch.
+- **An action that ends without a commit** leaves the follow-ups it wrote uncommitted. The next action reports them, and you decide.
+- **Common purpose applies only inside an action.** The agent sees that rule only while it is running an action. It is not in the short rule file every session always has. For a message outside an action, `routing.target` already has the agent raise an overlap.
+- **Starting a session in another repository is not designed** (H-A6b-8). Until A6b, the agent switches checkout itself or gives you the manual handoff.
 
-**The always-on rules.** None of them had to change, and none conflicts with the new model. One sentence now relies on a reading: in `routing.primary-idea-first`, "when the line reaches it (preamble `open-items`)" means "when that idea's next action reads it".
+**Drafting choices that go beyond your words.** Each is drafted as below. Tell the planner only if one is wrong (mapping: open question O13).
+
+1. **An idea that becomes a single change closes.** At that stop, the open follow-ups the change does not cover are settled like those of any closing idea. D10 says "the rest stay with the idea", which fits an idea with a sequence, because it stays open.
+2. **An orphaned follow-up you leave unanswered** stays open, is listed again at the next cleanup, and does not hold the close.
+3. **A new idea you asked for yourself** is not asked about again.
+4. **A destination never sees an unconfirmed follow-up.** `osgk follow-up list --for` returns open ones only.
+5. **The first task boundary of an execution** is the one before the first unit is handed out.
+6. **`review.dispose` may reject a follow-up** as wrong or no longer needed. It then stays open until you drop it, at the latest at the acceptance stop.
+
+### Your question on the session label
+
+You asked whether the session label is written once, or updated as the work goes through its actions.
+
+- **GOVERNED.** The action command writes the label, not the agent. Mode and target are written when the first action is admitted. `action` is rewritten at the start of each new action. Nothing changes at a step within an action.
+- **DIRECT and OPERATE.** The agent writes the label once, after your yes.
+- **A switch.** The label is rewritten on a switch of mode or target that you approved, and not otherwise.
+
+Sources: `session-label` › "Who writes it"; `routing.focus` › "One label" and "Switches".
+
+## Follow-ups by reference (CR-R2)
+
+**Replaced by D10.** This section described your CR-R2 decision of 2026-11-16: a follow-up was one line in the ledger of the target that noticed it, you decided it once, and its destination found it through the fact `follow-ups-for`. Your round 3 decision replaced that mechanism. "Project follow-up list (round 3)" above describes the current design.
+
+Four parts of CR-R2 stand:
+
+- a follow-up may be for a change;
+- the common-purpose order: choose where the roadmap lives and switch there, merge, then close each other idea as absorbed;
+- an item noticed outside GOVERNED is offered to you and, with your yes, added through the destination idea's `idea.intent`;
+- the footer question, Q11, below.
 
 ### Q11. Should a session show its state in each turn, and how?
 
@@ -66,32 +119,31 @@ Mapping: held item H-A6b-7, open question O11.
 ### Notes from CR-R2
 
 - **N9. Moving an active change under a new sequence is not designed.** The common-purpose merge takes in ideas. A change's origin entry cannot be rewritten, so an active change stays where it is (mapping: H-X2, O12). It needs a decision only when the case arises.
-- **N10. A line for another repository is held.** For example, a kit defect noticed in a project is offered to you and recorded in the kit's repository by an action run there. Nothing in the roadmap owns carrying a line across (mapping: H-X1).
-- **N11. Your wider cleanup protocol** (dead branches, stale worktrees and other leftovers) is outside this change. It is held as one follow-up line addressed to a new idea, "cleanup protocol for leftovers" (mapping: H-L1). Change Complete will ask you "create idea X?" for it.
-- **N12. Work held for A4b strains its boundary.** A4b is "adoption only, with no new design", and H-A4b-3 and H-A4b-4 ask it for live proof. The planner carries this to the roadmap reconciliation at completion.
+- **N10. Replaced by D10.** A follow-up for another repository was held here. It is now designed: see "Another repository" in "Project follow-up list (round 3)". Only how a session is started in the other repository is still held, for A6b (mapping: H-A6b-8).
+- **N11. Your wider cleanup protocol** (dead branches, stale worktrees and other leftovers) is outside this change. It is held as one follow-up for a new idea, "cleanup protocol for leftovers" (mapping: H-L1). You raised it, so nothing asks "create idea X?" for it. Change Complete offers it to you under today's kit.
+- **N12. Work held for A4b strains its boundary.** A4b is "adoption only, with no new design". H-A4b-3 and H-A4b-4 ask it for live proof, and H-A4b-5 and H-A4b-6 ask it for new wording in the rules a session always carries. The planner carries this to the roadmap reconciliation at completion.
 
 ### Fixes after the audit (R2f)
 
-Written by R2f (Claude Fable 5.2, high, work session) on 2026-11-16. The audit of R2's text (S2r) listed seven items, two of them material. All seven are fixed in the drafts, and none needs a decision from you. `conversion/routing/progress.md` lists each fix.
+**Replaced by D10.** R2f fixed seven audit items in the CR-R2 follow-up text. D10 replaced that text, so six of the fixes no longer describe the drafts.
 
-What the fixes change in the summary above:
-
-- **A line can follow to a change.** When a change took a closed idea's content, the line follows to that change. It is orphaned once that change is archived.
-- **A line that touches an executing change's plan is settled by `review.dispose`.** Accepted or narrowed counts as applied. Rejected as overtaken counts as overtaken. Any other rejection is a drop, and it still needs your yes in your words.
-- **A "later" on a line that names a new idea records nothing.** The line waits for "create idea X for these?" at the close.
-- **The rule text now names the four stops** that list orphaned lines. This limit was already in "Limits you should know".
-- **Evidence inside an archived change's folder** is read at its archive location.
-- **Common purpose, for an idea with no records yet.** No line is written, because the idea has no ledger. The roadmap idea's action is entered with what was said.
+One still holds. For common purpose, when the idea being worked on has nothing committed yet, no follow-up is added, and the roadmap idea's action is entered with what was said.
 
 ## Conflicts with the confirmed meaning
 
-**CR-R2 changed the confirmed meaning itself.** Your 2026-11-15 words stay recorded as you gave them. Design D9's clause table shows each clause before and after: "send to its target" became "for its destination"; the destination may be a change; the list at a close holds only undecided lines; common purpose is new.
+**Your decisions changed the confirmed meaning twice.** Your 2026-11-15 words stay recorded as you gave them. CR-R2 changed them first (design D9). Your round 3 decision changed them again (design D10), and its clause table shows each clause before and after:
 
-**Q7 no longer goes beyond the confirmed meaning.** It was an addition when R1 drafted it. Your CR-R2 decision 2 made it part of the meaning: "later" decides a line, and approval stops list the undecided ones.
+- the one-line format became one file with an analysis note;
+- "written to own target's ledger" became the project list;
+- "asks 'later or now?'" became your rule on when to ask;
+- "send to its target" became "the destination starts each action with what is for it";
+- common purpose stays as CR-R2 added it.
 
-In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-up list is asked at a change's close (Q3).
+**The "no engine, store or index" boundary is crossed,** with your approval. "Project follow-up list (round 3)" states it.
 
-**Q8's conflict is gone.** Its recommended answer dropped a follow-up without a record. Now a no to "create idea X for these?" is asked before the close and recorded in your words.
+In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-ups are asked at a change's close (Q3).
+
+**Q7 and Q8 conflict with nothing now.** D10 replaced the mechanisms they asked about.
 
 ## Questions for the owner
 
@@ -117,23 +169,24 @@ The confirmed meaning lists the label's fields: the mode, then the target and ac
 
 Mapping: departure D3; frame rows R53, R56 and R57 stay with today's Governance until cutover.
 
-### Q3. May the follow-up list at a change's close be asked with the acceptance?
+### Q3. May the follow-ups at a change's close be asked with the acceptance?
 
-**Changed by CR-R2.** The question stands. What the list holds changed.
+**Restated for D10 (round 3).** The question stands. What is asked changed.
 
-The confirmed meaning puts the list in `record-completion` and the closing message, and says nothing archives while a follow-up lacks an outcome. `record-completion` is a step that cannot ask you anything, and it runs after the archive is prepared. So the drafts ask the list at the acceptance stop, in the same ask, so one yes covers acceptance and the list. `record-completion` then records your decisions, and the closing message gives the follow-ups numbered, next steps first.
+The confirmed meaning puts the follow-up list in `record-completion` and the closing message. `record-completion` is a step that cannot ask you anything, and it runs after the archive is prepared. So the drafts ask at the acceptance stop, in the same ask, so that one yes covers the acceptance and the follow-ups.
 
-After CR-R2 the list holds:
+At that stop you are shown three lists:
 
-- the change's lines that are still undecided, each with one recommended decision, "for its destination" by default ("later" has already decided the rest);
-- "create idea X for these?" for the lines that name a new idea;
-- any line addressed to this change that is still open, because the change does not archive until it is applied, overtaken or decided by you;
-- the orphaned lines the action found, each to adopt or drop.
+- the follow-ups the change raised that you have not confirmed yet, with one question: "May I note these for X?";
+- any follow-up *for* this change that is still open. The change does not archive while one is. You drop it, point it at another idea or change, or answer "not accepted", which sends it to `review.dispose`;
+- the orphaned follow-ups, each with a recommendation to drop it or to point it at a target that will take it. This is one of the two cleanup moments.
 
-The plan allowed S1 to change only `record-completion`'s text and the closing message. The sentence for the acceptance stop is therefore a held item for A4b, not an edit.
+Your answers are applied to the follow-up files themselves, and the archive's commit carries them. The completion entry records no follow-up. After the archive, the closing message lists every follow-up the change raised and the target each is for, next steps first.
+
+The plan allowed only `record-completion`'s text and the closing message to be edited. The sentence for the acceptance stop is therefore a held item for A4b, not an edit.
 
 - **Recommended: yes.**
-- Alternative: apply the default decision without asking. A drop, or a new idea, would then happen without your yes, which your revision excludes.
+- Alternative: confirm the agent's own follow-ups without asking. An item you never saw would then reach another target as if you had approved it, which your rule excludes.
 
 Mapping: departure D4, held items H-R7 and H-R8.
 
@@ -146,16 +199,20 @@ Your revision names three ways an idea closes: absorbed, withdrawn, superseded. 
 
 Mapping: departure D6, held items H-R3 and H-R5.
 
-### Q5. When follow-up lines need a new idea, may the idea be created just after the change closes?
+### Q5. When a follow-up needs a new idea, when is the idea created?
 
-**Changed by CR-R2.** The question stands. How the new idea is asked for and recorded changed.
+**Restated for D10 (round 3).** The earlier answer, "just after the change closes", is replaced.
 
-`change.complete` cannot run `idea.intent` inside itself. So at the acceptance stop the agent asks "create idea X for these?" for the lines that name a new idea. On your yes, the idea is created as the first step after the close, in the same session, through "approve and leave for now". Its intent links the lines. The closing message lists it first. A no is a drop, recorded in your words before the close.
+A follow-up for a new idea is confirmed with you when it is written: "This looks like a new idea, X. May I note it for that?" It then waits in the list. It is shown as a candidate when you next plan: at `idea.intent`, `idea.propose-sequence` and `change.propose`. Creating the idea points the follow-up at it. So does taking the item into an idea, a sequence or a change that is being planned.
 
-- **Recommended: yes.** The risk is a session that ends between the archive and the new idea. The lines are then recorded as "create idea" in the archived change, and no idea links them. The next action on any target finds them as orphaned lines and puts them to you.
-- Alternative: create the idea before the change is completed. Completion would then wait on an objective conversation about something else.
+Nothing asks "create idea X?" when a change closes. The closing message lists the follow-up with "new idea: X". If you answer "now", `idea.intent` starts as an ordinary request.
 
-Mapping: departure D7.
+If no idea is ever created, the follow-up is listed at a cleanup moment once the target that raised it has closed. You then drop it or point it at another target.
+
+- **Recommended: yes, as drafted.** Closing a change no longer waits on a conversation about a different idea.
+- Alternative: ask "create idea X?" at every close, as CR-R2 had it. That is the interruption you asked to remove.
+
+Mapping: departure D7 (withdrawn); `routing.follow-up-outcomes` › "New-idea follow-ups".
 
 ### Q6. Does "say the action before starting it" still stand?
 
@@ -169,7 +226,7 @@ On 2026-10-22 you asked that routing state the next action and its scope and wai
 - **N2. The conversion roadmap's A6a text** still says "one small planner action". Your revision replaced it; the text is reconciled at completion, as the plan says.
 - **N3. Placement.** All 433 rows have a placement: 358 are carried by the drafts, 67 stay with today's Governance (34 of them launch and session rows for A6b), 8 are superseded by your "no per-message hook" decision, and none waits for a post-cutover owner. The 36 rows that only mention routing in a note keep their own destinations.
 - **N4. Drift.** The plan expected about 19 changed source files. By exact source path 10 changed; all 24 changed kit files were read. Twelve held rows cite text that has since changed, all about session launches or the reminder. `conversion/routing/drift.md` has the detail.
-- **N5. Changes to adopted text are held, not made.** Fifteen held items (H-R1 to H-R15; R1 added H-R14 and R2 added H-R15, the new fact) give A4b the exact text for `framework.md`, `drafts/execute.md`, `drafts/review.md` and the parts of `drafts/complete.md` that S1 was not allowed to edit. R2 revised H-R1 to H-R8, H-R13 and H-R14 for CR-R2.
+- **N5. Changes to adopted text are held, not made.** Eighteen held items (H-R1 to H-R18) give A4b the exact text for `framework.md`, `drafts/execute.md`, `drafts/review.md` and the parts of `drafts/complete.md` that S1 was not allowed to edit. R3 revised them for D10. H-R4 is withdrawn. H-R16 to H-R18 are new: the follow-up list, the check at each task boundary during execution, and follow-ups as an input of `review.dispose`.
 - **N6. OpenSpec's own "not set up" text** (11 rows) stays with the generated OpenSpec skills. A governed project has OpenSpec installed, so the routing drafts add nothing for it.
 - **N7. The reserve reminder** is drafted and marked held in reserve. The live check has decided: no probe passed only with it, so it is not adopted.
 
@@ -182,7 +239,7 @@ Written by S2 (Claude Opus 5.5, high, fresh work session) on 2026-11-15. The det
   - The drift file covers all 10 changed sources, and the 12 stale rows were confirmed independently.
   - Every change is inside the effect envelope, and no ledger or the register was touched.
 - **The sample found no wrong placement.** Of 44 rows (seed `a6a-s2-20261115`), 3 locators are imprecise (minor).
-- **The three paper replays passed on paper, on S1's text.** They used the send mechanism, which CR-R2 removed. The S2r audit replays the new text:
+- **The three paper replays passed on paper, on S1's text.** They used the send mechanism, which CR-R2 removed. D10 then replaced CR-R2's own text, and the audit of the round 3 text (S3a) replays the current design. S1's replays were:
   - (a) A1c's archive-links helper candidate, sent to the runtime roadmap;
   - (b) the same item, sent to a new idea;
   - (c) `area-based-test-selection` merged into `test-suite-standards`, with an open question as the empty cell.
@@ -190,21 +247,20 @@ Written by S2 (Claude Opus 5.5, high, fresh work session) on 2026-11-15. The det
 
 ### Q7. Can a follow-up be settled before its own idea closes?
 
-**Answered (CR-R2 decision 2): yes.** Nothing more is asked.
+**Replaced by D10.** Nothing is asked.
 
-The audit found that a follow-up answered "later" waited for the close of the target that wrote it (AR-1). An idea with a sequence may stay open for months, so the other side of a merge stayed open with its content in two places.
+The audit found that a follow-up answered "later" waited for the close of the target that wrote it (AR-1). Under D10 the question does not arise. Once a follow-up is open, its destination sees it at that target's next action, whatever the target that raised it does.
 
-Your CR-R2 decision goes further than the audit's recommendation. "Later" is now your decision on the line. When its destination exists, that idea's or change's next action finds it as soon as the decision is committed. The approval stops of an idea's actions list only the lines still undecided.
+Audit: AR-1. Mapping: its own departure D10, which is numbered apart from design D10.
 
-Audit: AR-1. Mapping: departure D10.
+### Q8. What happens if you decline the new idea that a follow-up needs?
 
-### Q8. What happens if you decline the new idea that follow-up lines need?
+**Replaced by D10.** Nothing is asked.
 
-**Settled (CR-R2).** Nothing more is asked.
+The audit found that nothing recorded the follow-up if you declined the new idea after the change had closed (AR-6). Under D10 nothing asks "create idea X?" at a close. A follow-up for a new idea waits in the list as a planning candidate. If the idea is never created, the follow-up is listed at a cleanup moment once the target that raised it has closed, and you drop it or point it at another target.
 
-The audit found that nothing recorded the line if you declined the new idea after the change had closed (AR-6). Now you are asked "create idea X for these?" at the stop that closes the target, so a no is a drop recorded in your words before the close. If you say yes and later decline the idea's intent, the lines are orphaned, and the next action lists them for you to adopt or drop.
+Audit: AR-6. Mapping: departure D7 (withdrawn).
 
-Audit: AR-6. Mapping: departure D7.
 
 
 ## Live check result (S3)
@@ -234,20 +290,20 @@ Written by R1 (Claude Fable 5.2, high, work session) on 2026-11-15. Each fix is 
 
 - **Seven of the audit's nine findings are fixed in the drafts:** AR-2 to AR-5 and AR-7 to AR-9. None needed a decision from you, and no placement changed.
 - **Q7 (AR-1) was drafted as recommended,** with one limit that R1 added.
-  - *Superseded by CR-R2:* Q7 is answered, and the limit is gone. A change's line can also be decided before its close.
+  - *Replaced by D10:* see Q7 above.
 - **Q8 (AR-6) was not drafted.**
-  - *Superseded by CR-R2:* Q8 is settled.
+  - *Replaced by D10:* see Q8 above.
 - **Q9 (the DIRECT probe) is not drafted.** The probe failed with the reminder too. The plan sends that result back to the planner, and R1's task says not to fix it. `routing.focus` is unchanged, and so is every other rule a session always carries.
   - *Superseded by E1:* Plan Review escalation E1 then drafted Q9's sentence as the last bullet of `routing.focus` › "Switches", and the S3 rerun (S3r) passed on it. Q9 is now drafted as recommended.
 - **The reminder stays in reserve.** No probe failed without it and passed with it.
 
 ### Q7 and Q8 after CR-R2
 
-R1's two sections here, "Q7 as drafted" and "Q8 is left for you", described the send mechanism. CR-R2 replaced it, so they are removed. Q7 and Q8 above say where each now stands, and "Follow-ups by reference (CR-R2)" has the whole change.
+**Replaced by D10.** R1's two sections here, "Q7 as drafted" and "Q8 is left for you", described the send mechanism, and CR-R2 removed them. D10 has since replaced CR-R2's follow-up mechanism as well. Q7 and Q8 above say where each stands now, and "Project follow-up list (round 3)" describes the current design.
 
 ### Note
 
-- **N8. A follow-up noticed after the archive step.** The audit found that one sentence S1 added to `record-completion` could not be true. "Nothing is archived while a follow-up lacks an outcome" was placed in a step that runs after the archive step has moved the change. Your closing rule is kept by a check before anything is written (held item H-R8). The sentence now says what happens to a follow-up first written after that check: the close stops, the change is not integrated, and the decision is asked at the acceptance stop when the action is entered again. In that one case the change's folder is already at its archive location, on the change's own branch. It needs no decision unless you want that case handled another way.
+- **N8. A follow-up noticed after the archive step.** The audit found that one sentence S1 added to `record-completion` could not be true. "Nothing is archived while a follow-up lacks an outcome" was placed in a step that runs after the archive step has moved the change. Your closing rule is kept by a check before anything is written (held item H-R8). The sentence now says what happens to a follow-up that appears after that check: the close stops, the change is not integrated, and you are asked at the acceptance stop when the action is entered again. In that one case the change's folder is already at its archive location, on the change's own branch. It needs no decision unless you want that case handled another way.
 
 ## Live check rerun result (S3r)
 
