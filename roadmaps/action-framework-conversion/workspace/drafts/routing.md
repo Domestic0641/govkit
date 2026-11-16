@@ -289,7 +289,7 @@ draft
 always
 
 **Intent:**
-Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side written down for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was.
+Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side written down for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was. The copy of a sent follow-up line that a route's command writes in the destination idea's ledger is a pointer, not work on that idea.
 
 **Statement:**
 **Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes. Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated, and record the candidates compared and the reason for each judgment in the action's review entry. Nothing about the relationships is stored anywhere else.
