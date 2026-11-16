@@ -104,11 +104,39 @@ Selection SHALL grant no mutation authority.
 - **THEN** the helper ends the session, runs the post-check and reports `review-stalled` with the elapsed time; no partial result is admitted
 
 ### Requirement: The local reviewer runs one bounded session
-The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait for its result within a 60-minute overall limit, collect one labeled advisory result for the presiding agent, and end the session. `start` SHALL wait up to 600 seconds; when the reviewer is still running then, `start` SHALL leave it running and return `pending`, and each `review-poll` call SHALL wait up to a further 600 seconds. A poll SHALL leave a reviewer running only while it is on track: the session is running and its log has grown within the last 5 minutes. It SHALL never send the packet to, resume or import a session it did not start for this review. Polling a session it started for this review SHALL NOT send it anything and is not a retry.
+The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait for its result within a 60-minute overall limit, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review.
 
 #### Scenario: Local reviewer always starts fresh
 - **WHEN** the local reviewer route dispatches
 - **THEN** it creates a new session and never reuses one it did not start for this review
+
+### Requirement: Review launches share the lifecycle launch safeguards
+Pre-launch validation, the 200-character helper-built title, bounded correction after a confirmed rejection, reconciliation before retry and the observed-pair check SHALL apply to the review start as they do to lifecycle launches.
+
+#### Scenario: Uncertain review start is reconciled
+- **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
+- **THEN** the helper adopts that session, starts no second reviewer, and continues under the same review time limits
+
+### Requirement: Session-handoff start instructions state its time limit
+Instructions that tell an agent to run `session-handoff.mjs start` SHALL state
+that it blocks until it finishes (a review waits up to 600 seconds), and that
+it needs a Bash time limit of at least 660 seconds. Instructions for a review
+start SHALL also state that a `pending` result is followed by running the
+returned `review-poll` command, under the same 660-second limit, until a final
+result, and that polling is not a retry.
+
+#### Scenario: Agent dispatches a review or handoff
+- **WHEN** an agent follows the review dispatch or a lifecycle handoff instruction
+- **THEN** the instruction gives the 660-second minimum time limit
+
+#### Scenario: Review start returns pending
+- **WHEN** an agent following review dispatch instructions receives `pending`
+- **THEN** the instruction tells it to run the returned `review-poll` command with a Bash time limit of at least 660 seconds until a final result, and not to start another reviewer
+
+## ADDED Requirements
+
+### Requirement: A running local review is polled until it ends
+`start` SHALL wait up to 600 seconds for the reviewer. When the reviewer is still running then, `start` SHALL leave it running and return `pending`, and each `review-poll` call SHALL wait up to a further 600 seconds. A poll SHALL leave the reviewer running only while it is on track: the session is running and its log has grown within the last 5 minutes. Polling a session the helper started for this review SHALL send it nothing and is not a retry.
 
 #### Scenario: Reviewer finishes within the first wait
 - **WHEN** the reviewer finishes within 600 seconds of `start`
@@ -137,26 +165,3 @@ The single supported session-handoff helper SHALL start exactly one new `pi-revi
 #### Scenario: A poll call is interrupted
 - **WHEN** a `review-poll` call is killed before it returns
 - **THEN** the next `review-poll` for that session continues from the saved review state, with the same start time and overall limit
-
-### Requirement: Review launches share the lifecycle launch safeguards
-Pre-launch validation, the 200-character helper-built title, bounded correction after a confirmed rejection, reconciliation before retry and the observed-pair check SHALL apply to the review start as they do to lifecycle launches.
-
-#### Scenario: Uncertain review start is reconciled
-- **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
-- **THEN** the helper adopts that session, starts no second reviewer, and continues under the same review time limits
-
-### Requirement: Session-handoff start instructions state its time limit
-Instructions that tell an agent to run `session-handoff.mjs start` SHALL state
-that it blocks until it finishes (a review waits up to 600 seconds), and that
-it needs a Bash time limit of at least 660 seconds. Instructions for a review
-start SHALL also state that a `pending` result is followed by running the
-returned `review-poll` command, under the same 660-second limit, until a final
-result, and that polling is not a retry.
-
-#### Scenario: Agent dispatches a review or handoff
-- **WHEN** an agent follows the review dispatch or a lifecycle handoff instruction
-- **THEN** the instruction gives the 660-second minimum time limit
-
-#### Scenario: Review start returns pending
-- **WHEN** an agent following review dispatch instructions receives `pending`
-- **THEN** the instruction tells it to run the returned `review-poll` command with a Bash time limit of at least 660 seconds until a final result, and not to start another reviewer

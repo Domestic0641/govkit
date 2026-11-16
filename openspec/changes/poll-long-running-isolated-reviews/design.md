@@ -207,7 +207,7 @@ are covered by the live check above. The two unchanged
 ## Specification impact
 
 Behaviour changes, so `skip_specs` is not set. The `governed-review` delta
-modifies five requirements (see `specs/governed-review/spec.md`). Other
+modifies five requirements and adds one (see `specs/governed-review/spec.md`). Other
 accepted owners checked and left unchanged-compatible:
 
 - "Automatic isolation uses one sanctioned contained mechanism" — its
