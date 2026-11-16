@@ -1317,3 +1317,74 @@ until that yes is recorded in this section.
 - **Reviewed commit:** `7ed7ad84`.
 - **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
 - **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
+
+### Owner's further direction (2026-11-16)
+
+Two messages, in reply to the planner's reading of the condition. Word
+for word:
+
+~~~~text
+ideally i just see a list of the ideas/changes underway, with its current satus, and the agent's attus/latest state, and then i can click into any one that i want to interact with.. i also want to be able to see the underlying sessions/agents as well if i want.
+~~~~
+
+~~~~text
+to be clear: this would be a paseo plugin or something to provide this control panel.
+~~~~
+
+### What they settle
+
+- **The owner's ideal is a control panel:** one list of the ideas and
+  changes underway, each with its current status and its agent's latest
+  state; a click opens the one the owner wants to work in; and the
+  sessions underneath can be seen on request.
+- **The panel is a separate thing,** "a paseo plugin or something". It
+  is not asked of this change. The roadmap already places the project
+  control panel after cutover, in the owner-configured models roadmap,
+  and this change's confirmed meaning says "There is no multi-session
+  panel until the after-cutover item." Both stay as they are.
+- **What this change owes the panel** is the planner's reading, below:
+  the read that such a panel is built from, and the same list as text
+  until the panel exists.
+- **The fifth work session (F3):** neither message mentions it. It is
+  still not approved, and nothing is launched.
+
+### The planner's reading, revised
+
+Points 1, 2 and 4 of the reading above stand. Point 3 is replaced, and
+point 5 is new:
+
+3. **One overview, by idea and change.** `osgk session find` with no
+   target returns one entry for each idea or change underway: its name
+   and kind; its current status, which is the step it has reached, read
+   from its records; and its planner session's name, state and last
+   reply, with the reference that opens it. With a target, it returns
+   the sessions underneath, as S1 drafted. It reads labels, commits and
+   records, and keeps no list of its own. Until a panel exists, this is
+   the owner's list, as text, and a session is opened from the harness's
+   own list by its name.
+5. **The panel is recorded for its own item, and not designed here.**
+   The mapping's "Held for others" records the owner's two messages word
+   for word for the after-cutover panel item, with two notes. First, a
+   panel needs nothing beyond the overview read of point 3 and the
+   interface's `read` and `find`. Second, the owner names a Paseo plugin
+   as one way to provide it, while the confirmed meaning has the kit use
+   no Paseo after cutover; the panel's own item decides whether a viewer
+   outside the kit may be a Paseo plugin. The rules and the command text
+   of this change still name no harness.
+
+**Minimum sufficiency.** The overview adds no store and no new
+operation: it is `find` without a target, composed from what `find` and
+`read` already return and from the change's records. The panel itself
+is left to its item. **Roadmap impact:** none; the panel stays where
+the roadmap puts it.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- `C/design.md`, D5, "The owner's condition on N2": point 3 replaced,
+  point 5 added, the owner's two messages cited.
+- `C/proposal.md`, "Answers after the audit": one sentence.
+- `C/sittings/f3-owner-decisions.md`: steps 2, 5 and 9.
+- `C/tasks.md`, task 5.2: the count of points.
+- Unchanged: everything else, including the Effect envelope as written
+  at `7ed7ad84` (five work sessions, the fifth only on the owner's yes).
+- **Return:** Plan Review in this session.
