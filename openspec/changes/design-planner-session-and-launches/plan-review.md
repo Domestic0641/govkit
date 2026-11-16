@@ -1413,3 +1413,52 @@ several side by side. So two things are added:
   too, with the three levels.
 
 The correction packet above stands, with these two additions.
+
+### Plan Review of the second correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`3fb7ff71`, `update:
+  … the overview by idea and change; the control panel held for its own
+  item`). Predecessor `6fe4f5b3`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `3fb7ff71`; worktree clean.
+- **Readiness:** `ready`. `openspec validate --strict` passes; 17 tasks,
+  12 done. `skip_specs: true` holds. The evidence labels are unchanged.
+- **Script:** `--check` exits 0 in all five sections, on F2's text.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** SA-4, cycle 1 (the same correction, widened by the owner
+  before any sitting ran on it). **Coverage:** `bounded`. **Rigor:**
+  Focused. **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).**
+
+- **The overview (point 3):** design D5, "The owner's condition on N2",
+  point 3, with each field of an entry and its source; F3 step 2, which
+  drafts it in the command `session` and both adapter tables, with no
+  new operation and no stored list. It agrees with the drafted rule
+  "No list of sessions" (`W/drafts/sessions.md`, command `session`).
+- **The panel (point 5):** design D5, point 5. The roadmap's placement
+  of the control panel and the confirmed meaning's line on it both
+  stay. F3 step 2 writes the held note with the owner's three messages
+  and the three notes, and designs no panel. Paseo is named only in
+  that note and on the owner's sheet, so the script's `neutral` and
+  `mentions` sections are not affected.
+- **The owner's sheet:** F3 step 5 says what the owner has until a panel
+  exists, and that the panel is not part of this change.
+- **Counts:** "five points" in design D5, task 5.2 and F3 steps 2 and 9.
+- **Unchanged since `7ed7ad84`:** N2 items 1 to 6, N1, points 1, 2 and
+  4, design D1 and D8, the Effect envelope and every other file.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `3fb7ff71`. It replaces `7ed7ad84` as the reviewed commit.
+
+**Execution authority.** **Still withheld for F3.** None of the owner's
+messages in this section says yes to the fifth work session. Change
+Execute is not relaunched until that yes is recorded here.
+
+- **Reviewed commit:** `3fb7ff71`.
+- **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
+- **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
