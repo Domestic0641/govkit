@@ -16,7 +16,9 @@ On 2026-11-16 the owner set three directions, recorded in the roadmap's
 Source direction: the whole roadmap designs the kit after cutover; the kit
 does not use Paseo after cutover and has a harness-neutral session
 interface; and the default pattern of routes, profiles and models is never
-a fixed one.
+a fixed one. (Corrected by the owner after the audit: Paseo stays as
+one adapter of that interface, and no rule depends on it; D5, "The
+owner's condition on N2", point 5.)
 
 The method and the session pattern follow the archived A6a change
 (`openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`),
@@ -637,9 +639,9 @@ further direction" and "Owner's third message on the panel"): one list
 of the ideas and changes underway, each with its status and its agent's
 latest state; a click into the one to work in; the sessions underneath
 on request; organized by repository, then target, then planner session;
-and provided by "a paseo plugin or something". Two more messages said
-that the owner cannot work without such a surface, and what part Paseo
-plays (point 5). The planner reads all of it as the five points below. They are a reading: the owner's sheet
+and provided by "a paseo plugin or something". Later messages said
+that the owner cannot work without such a surface, and settled what
+part Paseo plays (point 5). The planner reads all of it as the five points below. They are a reading: the owner's sheet
 shows them as one, and the owner may change them at acceptance.
 
 1. **The name says what a session is for.** Every session's name in the
@@ -662,68 +664,87 @@ shows them as one, and the owner may change them at acceptance.
    sessions underneath, as S1 drafted. The overview reads labels,
    commits and records, and keeps no list of its own. It adds no
    operation: it is composed from what `find` and `read` already return.
-   It is what the layer of point 5 shows. Where there is no layer, it
-   is a list as text, and a session is opened from the harness's own
-   list by its name. For each
+   Under the Paseo adapter the owner sees the same thing as Paseo's
+   list of workspaces (point 5). Under another adapter it is a list as
+   text, and a session is opened from the harness's own list by its
+   name. For each
    adapter, the draft says what the harness's own list can show (search,
    sorting, named sessions only), and marks what is documented and not
    proven.
 4. **Said plainly where it falls short.** If a harness's own list cannot
    meet the condition, the owner's sheet says so and names what is
    missing.
-5. **Paseo is a layer on top, and not the driver.** The owner's
-   direction, in the owner's words (`C/plan-review.md`, "Owner's fourth
-   message" and "Owner's direction on Paseo"): Paseo "is not the driver
-   of session orchestration like it currently is"; "we use The
-   underlying harness to orchestrate the sessions"; and there is "a
-   passio projection or controller. layer on top that the user uses to
-   interact with the underlying session orchestration engine". The
-   owner does not use command-line tools directly, and needs "at least
-   to see the sessions in paseo workspaces". So:
-   - **The engine** is the session interface with its adapters, as
-     drafted. It starts, finds and closes sessions through the harness.
-     It never calls the layer, and nothing it records depends on the
-     layer. No Paseo adapter is added.
-   - **The layer on top** shows the engine's sessions and carries the
-     owner's messages to them. It reads through the interface: the
-     overview of point 3, `find` and `read`. It groups by repository,
-     then target, then the planner session with the other sessions
-     reached from it. It takes the target from a session's label and
-     not from its folder, so a planner session that works from the main
-     checkout is still shown with its change.
-   - **F3 drafts what a layer on top may rely on,** in the command
-     `session`, in words that name no harness: the overview, the label,
-     the place a session works in, and how a message from the owner
-     reaches a session.
-   - **F3 adds one table to the adapters section,** "Paseo, as a layer
-     on top". It says what Paseo offers for each need: showing a
-     session that the harness started, a workspace for each target, the
-     title, archiving on close, and a plugin for the list. Each line is
-     marked as proven by today's kit, documented, or a gap. Two gaps
-     are named whatever F3 finds, because nothing here has proven them:
-     whether a session can be watched in Paseo while the engine runs
-     it, and whether the owner's message through Paseo reaches the same
-     session and not a second copy of it.
-   - **Not done here:** the layer is not built, and the full control
-     panel is not designed.
+5. **Paseo runs the owner's sessions, as one adapter, and each target
+   is a workspace.** The owner first asked for Paseo as a layer on top
+   of the engine, then asked whether it is better to keep Paseo as the
+   engine, and chose that (`C/plan-review.md`, "Owner's question: keep
+   Paseo as the engine?" and "Owner's choice: A, with a requirement").
+   The owner relies on Paseo as the development environment: the live
+   view, approvals, voice, and the relay that the remote Windows
+   commands use. The owner's requirement, word for word: "each
+   idea/change is listed in a workspace and i can click and see the
+   planning agent and its underlying sessions/subagents, to track
+   everyhting happening." So:
+   - **The engine stays one interface with adapters.** No rule and no
+     command text names a harness. Paseo is a third adapter beside Pi
+     and Claude Code, and the one the owner's installation uses. Which
+     adapter an installation uses is a setting. The Pi and Claude Code
+     tables stay, so the kit can run without Paseo.
+   - **The record is never in Paseo.** What a session did is found from
+     the commits and the change's records. Paseo's titles and labels
+     mirror the session's label, and nothing reads them as the source.
+   - **The layout,** as a requirement on the owner's display, in words
+     that name no harness: each idea and each change is listed once;
+     its entry holds its planner session for the target's whole life;
+     and every other session of the target is shown under the session
+     that started it. F3 writes it in `sessions.launches` › "Where a
+     session runs".
+   - **How Paseo meets it.** One workspace for each idea and each
+     change, in the project of its repository, titled with the target.
+     The planner session is in it and works from the main checkout
+     (N2). Every other session of the target is started in that same
+     workspace, as a child of the session that started it, with the
+     change's worktree as its folder (N2, item 5).
+   - **F3 adds the table "Paseo" to the adapters section.** It has one
+     line for each operation of the interface and for each part of the
+     layout, from the commands today's kit runs
+     (`.openspec-kit/lib/session-handoff/paseo.mjs`) and from Paseo's
+     help text. Each line is marked as proven by today's kit,
+     documented, read in Paseo's code, or a gap. Two gaps are named
+     whatever F3 finds: `branch`, a copy of a conversation as a new
+     session; and placing a session in a workspace other than its
+     folder's, which the planner read in Paseo's code and nobody has
+     run.
+   - **The fallback for the second gap** is said in the table and on
+     the owner's sheet: the target's other sessions show in the
+     change's worktree workspace, as today, and the planner's workspace
+     names it.
+   - **Rows placed again.** F3 places again every row whose home is
+     `retired`, and every clause it dropped, only because Paseo was to
+     go. The nine lines of adopted text that name Paseo stay replaced:
+     the rules name no harness either way.
+   - **Not done here:** nothing is built, and the full control panel is
+     not designed. Paseo's list of workspaces is the owner's list until
+     that item.
    - **For the roadmap:** the mapping's "Held for others" records the
-     owner's five messages on the panel and on Paseo, word for word,
-     with two notes. First, the least the owner needs before cutover is
-     every session shown in a Paseo workspace and open to the owner's
-     messages there. Second, the roadmap now places the control panel
-     after cutover, and says "After cutover the kit does not use
-     Paseo". Both need the roadmap's own update.
+     owner's messages on the panel and on Paseo, word for word, with
+     three notes. First, "After cutover the kit does not use Paseo"
+     becomes "no rule depends on Paseo; it is one adapter". Second, the
+     runtime builds the Paseo adapter first, from today's helper, and
+     proves the two gaps. Third, the owner finds today's orchestration
+     through Paseo "clunky and error prone", so the runtime carries
+     today's recovery rules and says what it improves. The mapping's
+     "Departures" gains this one, beside the earlier ones.
 
    This corrects one line of the confirmed meaning. *Before:* "After
    cutover you open sessions from the harness's own list, by label.
    There is no multi-session panel until the after-cutover item."
-   *After:* after cutover the owner sees and steers the sessions
-   through a Paseo layer on top of the engine. The engine does not
-   depend on it, and the harness's own list remains as the fallback.
+   *After:* after cutover the owner sees and works in the sessions in
+   Paseo, one workspace for each idea and each change. Paseo is one
+   adapter of the engine, and no rule depends on it.
 
-   The rules and the command text of this change still name no harness.
-   Paseo is named only in the adapters section, in the held note and on
-   the owner's sheet.
+   Paseo is named only in the adapters section, in the held note and
+   the departure, and on the owner's sheet.
 
 The owner also remarked that this is a big change from the Paseo
 system. The sheet says the difference plainly: today a change's
@@ -815,8 +836,11 @@ recommendation and says so.
      clause as it stands, marked kept, reworded, moved or retired, with
      its place in the replacement or the reason it is retired. A clause
      that exists only because of Paseo is retired by the owner's
-     2026-11-16 direction; every other condition is kept. No replacement
-     text names Paseo, and none names another harness;
+     2026-11-16 direction; every other condition is kept. (Corrected
+     after the audit: such a clause is placed in the Paseo table of the
+     adapters section, and F3 places again the ones already retired;
+     "The owner's condition on N2", point 5.) No replacement text names
+     Paseo, and none names another harness;
    - **the route table**: every route of the adopted actions in
      `K/framework.md` and of the drafted actions in `W/drafts/`, with its
      kind (point 2);
@@ -1234,9 +1258,13 @@ S2 re-reads.
 - **No second audit.** The text of F2 and F3 is checked mechanically and
   by Change Review, not replayed again. The owner chose this, and a second material
   failure comes back to them.
-- **After cutover the owner works through a Paseo layer on top of the
-  engine, and this change does not build it.** The design says what the
-  layer may rely on and names Paseo's gaps, and the walk-through says
-  so. Until the layer's least form is proven, the kit after cutover
-  does not work for the owner. The roadmap's own update must place it
-  before cutover (D5, "The owner's condition on N2", point 5).
+- **The owner's installation keeps depending on Paseo.** The owner
+  chose it, for what Paseo gives them. The rules name no harness, the
+  record is never in Paseo, and the Pi and Claude Code tables stay, so
+  the dependence is one adapter and not the design. Two parts of the
+  Paseo table are not proven: a branch, and a session shown in a
+  workspace other than its folder's. The second has a named fallback
+  (D5, "The owner's condition on N2", point 5).
+- **The Paseo table is written after the audit.** No audit replays it.
+  It maps to commands that today's kit runs daily, and Change Review
+  checks it.

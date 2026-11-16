@@ -60,9 +60,12 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 2. `C/plan-review.md`, section "Execute escalation: SA-4 not fixed
    (design D8)" in full: the owner's messages word for word, and the
    planner's reading of the owner's condition, as revised there after
-   the owner's messages on the control panel and on Paseo. A correction
-   that the planner proposed there and withdrew (Paseo as a third
-   adapter) is not to be drafted.
+   the owner's messages on the control panel and on Paseo. That
+   section changes direction more than once. The last word is "Owner's
+   choice: A, with a requirement": Paseo is one adapter of the session
+   interface, and each idea and each change is a workspace. The earlier
+   reading "Paseo is a layer on top, and not the driver" is replaced
+   and is not to be drafted. Design D5 holds the settled form.
 3. `W/conversion/sessions/audit.md`, part 10, item SA-4, and the replays
    (c) and (e) of part 4 that exposed it.
 4. `W/conversion/sessions/progress.md`, above all "Handoff note (F2)",
@@ -75,11 +78,13 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 6. For the adapter lines you change: the harness's own documentation.
    For Pi, `sessions.md`, `session-format.md` and `cli.md` under
    `~/.local/share/node-runtime/lib/node_modules/@earendil-works/pi-coding-agent/docs/`.
-   For Claude Code, `claude --help`. For the Paseo table, the help text
-   of `paseo`, `paseo import`, `paseo workspace create`, `paseo agent`
-   and `paseo plugin`, and what today's kit already runs
-   (`.openspec-kit/lib/session-handoff/paseo.mjs`). Run nothing against
-   a session, and create no workspace. Mark each line as documented,
+   For Claude Code, `claude --help`. For the Paseo table: what today's
+   kit already runs (`.openspec-kit/lib/session-handoff/paseo.mjs` and
+   `.openspec-kit/bin/paseo-workspace.mjs`); the help text of `paseo`,
+   `paseo run`, `paseo import`, `paseo workspace create` and
+   `paseo agent`; and "Facts checked for the requirement" in the
+   section of `C/plan-review.md` named above. Run nothing against a
+   session, and create no workspace. Mark each line as documented,
    proven or a gap, as the tables already do.
 
 ## Work, in one commit
@@ -103,17 +108,25 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    judge honestly from the documentation whether each harness's own
    list meets the condition, and say on the owner's sheet what is
    missing where it does not. For point 5:
-   - draft, in the command `session` and in words that name no harness,
-     what a layer on top may rely on;
-   - add the table "Paseo, as a layer on top" to the adapters section,
-     with the two named gaps whatever else you find;
-   - add no Paseo adapter, and let no rule or operation call the layer;
+   - write the layout in `sessions.launches` › "Where a session runs",
+     as a requirement on the owner's display, in words that name no
+     harness;
+   - say, where the adapters are introduced, that which adapter an
+     installation uses is a setting, and that no adapter's titles or
+     labels are ever read as the record;
+   - add the table "Paseo" to the adapters section, with one line for
+     each operation of the interface and each part of the layout, the
+     mark for each line, the two named gaps whatever else you find, and
+     the fallback for the second gap;
+   - place again every row whose home is `retired`, and every clause
+     you find dropped, only because Paseo was to go; leave the nine
+     replaced lines of adopted text replaced;
    - write the held note for the roadmap in the mapping's "Held for
-     others", with the owner's five messages on the panel and on Paseo
-     word for word and the two notes;
+     others", with the owner's messages on the panel and on Paseo word
+     for word and the three notes;
    - add the departure to the mapping's "Departures", beside the
      earlier ones;
-   - do not build the layer or design the panel.
+   - build nothing, and do not design the control panel.
 
    Name Paseo only in the adapters section, in the held note and the
    departure, and on the owner's sheet.
@@ -134,15 +147,14 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
      how the main checkout's list stays short; the overview that lists
      the ideas and changes underway, with what each entry shows; and the
      difference from today's grouping of sessions under each change's
-     worktree. Say plainly, in the owner's own terms: the engine runs
-     the sessions through the harness; Paseo is the layer on top
-     through which the owner sees and steers them; this change designs
-     the engine and what the layer relies on, and does not build the
-     layer; what Paseo offers for it and what is not yet proven; and
-     that the kit after cutover is not usable for the owner until the
-     layer's least form exists, which the roadmap must place. Show the
-     planner's reading of the condition as a reading that the owner may
-     change.
+     worktree. Say plainly, in the owner's own terms: Paseo keeps
+     running the sessions, so nothing the owner relies on in Paseo is
+     lost; each idea and each change is one workspace, and a click
+     shows its planning session and the sessions under it; what the
+     design changes from today's use of Paseo; the two parts that are
+     not yet proven, and what the owner sees if the second one fails;
+     and that the full control panel stays with its later item. Show
+     the planner's reading as a reading that the owner may change.
 6. Re-read every passage you changed, in the drafts, the held text, the
    mapping's prose, the owner's sheet and the STATUS section, for leaked
    notes and for anything hard to follow. Use plain words and explain
