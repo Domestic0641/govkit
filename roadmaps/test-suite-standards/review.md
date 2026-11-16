@@ -2,8 +2,8 @@
 
 ## Current result
 
-Stable after the 2026-11-16 host-lock and CI correction (Items 3e and 5); see
-the review below.
+Stable after the 2026-11-16 Fable review correction; see the last review
+below.
 
 ## History and authority
 
@@ -73,6 +73,17 @@ the review below.
   `flock`, and replied "approve" to `flock` with a waiting message and a
   no-`flock` fallback (Item 3e), CI as Item 5, and the host lock removed
   from Deferred. No publication or cleanup release was given.
+
+- **Fable review correction (owner, 2026-11-16):** the owner asked to route
+  the roadmap to Fable 5.2 medium to check the sequence and what it teaches
+  dagster-etl and the Kit standard (read-only work session
+  `c41c278d-834d-4ff8-a279-e3b2ed62e1e2`, reviewing `72220327d`). The planner
+  verified B1 (integration check calls `runTests` directly) and S6, and
+  recommended adopting B1, B2, S1, S2, S3, S4 with C1 and C2, S6 and C3, and
+  taking S5 to a dagster-etl roadmap session. The owner replied "approve",
+  covering adoption (including replacing "released once" with Items 4a and
+  4b), publication to `origin/main` with branch removal once stable, and a
+  dagster-etl roadmap session for S5.
 
 ## Improvement scan
 
@@ -174,3 +185,17 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   diagram consistent with the approved correction.
 - **Result:** stable. Not published; no publication or cleanup release was
   given.
+
+## Review 2026-11-16 Fable review correction
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Items 3a
+  status, 3e, 4a, 4b, 5a, 5b, sequence, Deferred); Verification rigor;
+  context-integrated. Stage 1 input: Fable findings from session `c41c278d`.
+- **Dispositions:** B1, B2, S1, S2, S3, S4, S6, C1, C2, C3 adopted as
+  recommended. S5 routed to dagster-etl's own roadmap; nothing written there
+  from this session.
+- **Checks:** every Item 4 and Item 5 reference names the right part;
+  diagram matches dependencies (3e, 4a, 5a after done 3c; 4b after 4a and
+  dagster-etl's audit; 5b after 5a and 3e); Item 4's boundary unchanged; no
+  packet effects.
+- **Result:** stable.
