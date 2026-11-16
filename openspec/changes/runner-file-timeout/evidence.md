@@ -50,3 +50,9 @@ pre-integration check: mode=full base=818866f4b1ca78b893076e10b3e42833641873aa (
 ```
 
 The lane was over budget (but within its timeout) in the full runs, so it printed and did not fail. Base lane time was not remeasured; this change only alters the Node timeout, not test work.
+
+## Change Review round 1 correction (Review Finding 1)
+
+- Edit: one sentence added to `docs/testing.md` "Budget and timeout": a file Node stops appears as a failed entry named after the file path, judged against the per-test timeout, with the file's own line possibly within its limit; the cancelled test's name is in Node's spec output and the full log. Documentation only; no code change.
+- E4 proof: the sentence matches `evidence/real-runner.md` Case 2 (`✖ tests/tmp-hung.test.mjs (4002.97ms)` with `'test timed out after 4000ms'`, then `over timeout` naming the file at 4.0 s against a 2 s timeout).
+- Check: `./osgk integration-check run --ref` on the correction commit (tree `26486eb`, with the temporary `node_modules` link, removed afterwards) ran `mode=full`; output tail showed `lane: 184.0 s of 120 s budget, 240 s timeout (over budget)` (within timeout, not a failure) and no failed lines. The `pass`/exit header was cut off by `tail`, so exit status was not captured directly; this is a limitation. The tree recorded here is of the commit before this evidence edit.

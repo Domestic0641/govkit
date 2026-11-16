@@ -97,7 +97,7 @@ it for each size group to the largest file timeout in the group (twice the file
 limit, 120 s by default), capped at the lane timeout, and Node stops a file that
 runs past it. A hung test therefore runs until that group timeout before it is
 stopped, and a file whose own limit is below the group's is failed and named
-after the run, not stopped at its own timeout. The lane line reads
+after the run, not stopped at its own timeout. A file that Node stops appears as a failed entry named after the file path, judged against the per-test timeout, and the file's own line can be within its limit; the name of the cancelled test is in Node's spec output and the full log. The lane line reads
 `lane: N s of 120 s budget, 240 s timeout` (`of 15 s budget, 30 s timeout` for the
 fast tier), with `(over budget)` or `(over timeout)` added when it applies. If a run fails because the host was
 busy, the message names the test or file and its limit.
