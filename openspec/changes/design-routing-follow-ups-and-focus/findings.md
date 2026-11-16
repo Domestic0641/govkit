@@ -548,3 +548,56 @@ Complete records them in the roadmap reconciliation.
   which the owner did not change.
 - **Status:** feedback only. It grants no correction authority, and
   dispositions follow the reviewer's result.
+
+#### Stage 1 (owner-requested, isolated)
+
+- **Session:** `7ab1b1dc-e8ed-4126-b00d-c4bde29161de`. The observed pair
+  was `claude-bridge/claude-fable-5-2`, high.
+- **Dispatch:** `start` returned `pending`, and one `review-poll` returned
+  `completed`, `review-collected`. The post-check was `completed`.
+- **Result:** `C/evidence/2026-11-16-cr3-owner-review-fable-high.md`. It
+  holds Feedback Items 1 to 10, which match Part B's numbering, and Review
+  Findings 1 to 3.
+
+#### Stage 2
+
+Everything is accepted. The planner's Part B is corrected where the
+reviewer differs:
+
+- **FI1:** the leaked design notes are deleted, not moved. A preamble
+  topic has no Notes field.
+- **FI2:** "line" is kept for review entries, and follow-ups are renamed.
+- **FI4:** the owner's Part C rule replaces the planner's item 4.
+  Agent-raised items are asked as one list at the next stop, or at once
+  if urgent. Owner-raised items are noted and reported.
+- **FI6:** use `change.execute`'s existing blocked route to
+  `review.dispose`, not a new escalation.
+- **FI8:** the in-context design is technically possible with a helper
+  but not the smallest. The recommendation is the minimal project list:
+  - five helper verbs;
+  - no ledger entries;
+  - closing a target settles what is for it.
+- **FI9:** "latest admitted action" stays as adopted text. A clarifying
+  sentence goes outside the Statement. The owner's meaning is to be
+  confirmed.
+- **RF1:** the always-on paragraph `routing.primary-idea-first` › "The
+  other sides" is hit three times. Confirmed at `drafts/routing.md:319`.
+- **RF2:** the list crosses the confirmed "no engine, store or index"
+  boundary and replaces CR-R2 decision 1. Both go to the owner.
+
+**Route:** option A, the split, which is D8's own "hold the remainder as …
+a new idea". It needs no waiver. The reviewer's three conditions apply:
+
+1. Record exactly what is accepted and what is set aside.
+2. Place the new item before A6b and A1d through the roadmap's update
+   route.
+3. Change Complete reports outcomes 2 and 4 as drafted and set aside.
+
+**Owner decisions now needed:**
+
+- the split and its conditions;
+- the remaining sheet questions (Q1, Q2, Q4, Q6, Q9, Q10, Q11; Q3 and Q5
+  are set aside);
+- the meaning of the "latest admitted action" comment;
+- whether the follow-up direction (FI3 to FI8) is the starting brief of
+  the new item.
