@@ -1,10 +1,10 @@
 # Drafts: routing
 
-Drafts for routing, follow-ups, related ideas and focus (roadmap item A6a), in `framework.md`'s format. Drafted by S1 of change `design-routing-follow-ups-and-focus` (Claude Fable 5.2 high, 2026-11-15) from the rows the conversion ledgers hold as `routing-layer:<topic>` (`conversion/routing/held-rows.md`), the owner's decisions of 2026-11-15 (roadmap source direction) and the change's confirmed meaning. The row-to-item mapping is `drafts/routing.mapping.md`. R1 of the same change (the same model and thinking, 2026-11-15) corrected the drafts for the audit's items AR-1 to AR-5 and AR-7 to AR-9 (`conversion/routing/audit.md`; `conversion/routing/progress.md` lists each fix). Plan Review escalation E1 (2026-11-16) added the last bullet of `routing.focus` › "Switches" (the label written in a step of its own), and Change Review correction CR4 (2026-11-16) added the pointer clause to `routing.primary-idea-first` › Intent. Nothing here is accepted design; every item is `draft`, and A4b adopts.
+Drafts for routing, follow-ups, related ideas and focus (roadmap item A6a), in `framework.md`'s format. Drafted by S1 of change `design-routing-follow-ups-and-focus` (Claude Fable 5.2 high, 2026-11-15) from the rows the conversion ledgers hold as `routing-layer:<topic>` (`conversion/routing/held-rows.md`), the owner's decisions of 2026-11-15 (roadmap source direction) and the change's confirmed meaning. The row-to-item mapping is `drafts/routing.mapping.md`. R1 of the same change (the same model and thinking, 2026-11-15) corrected the drafts for the audit's items AR-1 to AR-5 and AR-7 to AR-9 (`conversion/routing/audit.md`; `conversion/routing/progress.md` lists each fix). Plan Review escalation E1 (2026-11-16) added the last bullet of `routing.focus` › "Switches" (the label written in a step of its own). R2 of the same change (the same model and thinking, 2026-11-16) redrafted the follow-up text for Change Review correction CR-R2, the owner's decision of 2026-11-16 (the change's design D9): a follow-up is one line that its destination finds by reference, and nothing is copied into another target's ledger. R2 changed no Statement of a rule marked `Applies: always`, and neither the Definition of `session-label` nor the status line of `routing.focus-reminder`. It replaced the clause that Change Review correction CR4 (2026-11-16) had added to `routing.primary-idea-first` › Intent, which described a copy that no longer exists. Nothing here is accepted design; every item is `draft`, and A4b adopts.
 
 **What the routing layer is.** It is not an action and has no card. It is the agent applying the `routing.*` rules below to an owner message, in whatever session the message arrives. Adopted routes and rules name two destinations in it. `governance.routing` is `routing.target`, then `routing.primary-idea-first` when several ideas are touched, then `routing.entry-action`. `feedback.routing` is `routing.feedback`.
 
-**What is drafted.** Two preamble topics (`follow-ups`, new; `open-items`, one paragraph added). The changed elements of one action, `idea.intent`. Ten rules: the four `routing.*` rules of `framework.md` made final, and `routing.feedback`, `routing.primary-idea-first`, `routing.close-with-a-trace`, `routing.follow-up-outcomes`, `routing.focus` and the held `routing.focus-reminder`. The `follow-up` entry of both ledgers and the trace table of the disposition entry. One command, `session-label`. The adapter list. No item of `framework.md`, `drafts/execute.md` or `drafts/review.md` is edited: each change to them is a held item `H-R<n>` in the mapping, with its exact text.
+**What is drafted.** Two preamble topics (`follow-ups`, new; `open-items`, five paragraphs added). The changed elements of one action, `idea.intent`. Ten rules: the four `routing.*` rules of `framework.md` made final, and `routing.feedback`, `routing.primary-idea-first`, `routing.close-with-a-trace`, `routing.follow-up-outcomes`, `routing.focus` and the held `routing.focus-reminder`. The `follow-up` entry of both ledgers and the trace table of the disposition entry. One fact, `follow-ups-for`. One command, `session-label`. The adapter list. No item of `framework.md`, `drafts/execute.md` or `drafts/review.md` is edited: each change to them is a held item `H-R<n>` in the mapping, with its exact text.
 
 **The focus rules, for the live check (design D7).** The text a session needs in its instruction file is the Statement of each rule marked `Applies: always` below (`routing.owner-messages`, `routing.feedback`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `routing.primary-idea-first`, `routing.focus`), the Definition of `session-label`, and the status line of `routing.focus-reminder`.
 
@@ -16,27 +16,41 @@ Drafts for routing, follow-ups, related ideas and focus (roadmap item A6a), in `
 draft
 
 **Summary:**
-Anything noticed that belongs to another target is written as one line in this target's ledger, raised with "later or now?", and given an outcome before the target closes.
+Anything noticed that belongs to another target is written as one line in this target's ledger, raised with "later or now?", decided once by the owner, and found by its destination by reference.
 
 **Statement:**
-**The line.** Every action may write a follow-up: one line saying what was noticed, where the evidence is (a commit, file, entry or session) and the suggested destination (a new idea, a named existing idea, or a named idea with a sequence). It is a `follow-up` entry in the ledger of the target the action is working on, and the action's ordinary route commits it. Writing it switches no target and runs no other action.
+**The line.** Every action may write a follow-up: one line saying what was noticed, where the evidence is (a commit, file, entry or session) and its destination. The destination is an existing idea, an existing change, or a new idea with a working name. The line is a `follow-up` entry in the ledger of the target the action is working on, and the action's ordinary route commits it. Writing it switches no target and runs no other action.
 
-**No approval.** A follow-up is evidence and a pointer, never meaning. It needs no approval, changes no other target and adds nothing to this target's scope.
+**By reference.** The line stays where it was written. Nothing is copied into the destination's ledger, and no route's command writes into another target's ledger. The destination's actions find the line by reading the ledgers (fact `follow-ups-for`, preamble `open-items`).
 
-**Later or now.** The agent raises follow-ups itself: from its own findings, from a review finding that belongs to another target, and from the owner's feedback. Each time it says so in one sentence and asks "later or now?". Later is the default: the line waits for the next stop that settles follow-ups, which is the approval stop of an idea's action or the close of a change (`routing.follow-up-outcomes`, "Before the close" and "At the close"). Now is the outcome *start now*, and the work at hand continues or pauses as the owner says.
+**No approval.** A follow-up is evidence and a pointer, never meaning. Writing it needs no approval, changes no other target and adds nothing to this target's scope.
 
-**Workers.** A worker has no records. It puts each follow-up in its return, in the same line format, and the action that receives the return writes the entries.
+**Later or now.** The agent raises follow-ups itself: from its own findings, from a review finding that belongs to another target, and from the owner's feedback. Each time it says so in one sentence and asks "later or now?". Later is the default, and it is the owner's decision on the line: *for its destination* when the destination exists, and *create idea*, asked at the close, when the line names a new idea (`routing.follow-up-outcomes`). Now is *start now*, and the work at hand continues or pauses as the owner says.
 
-**Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY has no target ledger. An item noticed there is recorded through `idea.intent`'s "approve and leave for now", or is offered to the owner at the end of the session, with the note that it is lost as project context unless recorded.
+**Decided once.** The owner decides each line once. A line stays undecided only when no owner was present as it was written, as with a line from a worker's return. It waits for the list at the next approval stop (`routing.follow-up-outcomes`, "At each approval stop"). A destination finds only lines the owner has decided.
+
+**Workers.** A worker has no records. It puts each follow-up in its return, in the same line format, and the action that receives the return writes the entries. A worker does not read the lines addressed to its target: the action that launches it passes it what it needs.
+
+**Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY has no target ledger, and none is created outside a target. An item noticed there is offered to the owner, with the note that it is lost as project context unless recorded. With the owner's yes, the agent enters the `idea.intent` of the idea the item belongs to, or creates that idea through "approve and leave for now". That action writes the item as a line in the idea's own ledger, decided *for its destination* by the owner's yes.
+
+**In OPERATE.** An operation that is the project's own way of capturing such items follows its own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability, as a new or an existing idea. It is offered to the owner as "Outside GOVERNED" says.
+
+**Another repository.** No line crosses repositories. An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is offered to the owner and is recorded only by an action run in that repository. Carrying a line across repositories is held (mapping, held item H-X1).
 
 **Excluded work.** Useful work the current target leaves out (optional, deferred or unrelated) is written as a follow-up. An observation or finding never adds itself to the active scope, and it becomes an idea only through `idea.intent` and the owner's approval there.
 
-**At the close.** Every follow-up gets an outcome before its target closes (`routing.follow-up-outcomes`).
+**Common purpose.** When several ideas or changes share one larger purpose, the agent recommends one idea with a sequence (a roadmap) in their place, and names the cost: one trace table for each idea absorbed. This paragraph is pasted with every action and is not in the instruction file, so it applies inside actions. For a bare owner message, `routing.target`, "Overlapping targets", already has the agent raise the overlap. Moving an active change under a new sequence is not designed (mapping, open question O12). On the owner's yes the agent goes in this order:
 
-**A standing record.** The follow-up entry is a conditional record of every action, written when something was noticed. It is stated once here and not repeated in each action's Records, as the blocker entry of the default blocked route is not. The same holds for the entry that records an outcome given before the close, and for the copy of a sent line that the route's command writes in the destination idea's ledger.
+1. **Where the roadmap lives.** The agent chooses the idea that will hold the roadmap and says which. If that is the idea being worked on, the work proceeds there. If not, the agent writes a follow-up line addressed to that idea, saying that this idea and the named others are to be merged into it, and asks at once to switch. The owner's yes to the recommendation is that line's decision, *for its destination*.
+2. **The roadmap idea's action merges.** Its start reads that line (fact `follow-ups-for`). It writes one line for each other idea to be merged, merges their content and creates the sequence.
+3. **The other ideas close.** Each is closed as absorbed, with its trace table, by that idea's own action (`routing.close-with-a-trace`). The content moves first and each idea closes after, because an idea closed before the switch could not fill its trace table.
+
+**At the close.** Nothing closes while a line it wrote is undecided (`routing.follow-up-outcomes`, "The closing rule").
+
+**A standing record.** The follow-up entry is a conditional record of every action, written when something was noticed. It is stated once here and not repeated in each action's Records, as the blocker entry of the default blocked route is not. The same holds for the entry that records a decision given before the close, and for the entry that records the owner's answer on an orphaned line (`routing.follow-up-outcomes`, "Orphaned lines"). Each is written in the ledger of the target the action is working on, and in no other.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2); `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
+Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16 (Change Review correction CR-R2; the change's design D9, items 1, 2, 7, 8 and 9, with the owner's answers O-a and O-e); `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
 
 ## open-items · Open items addressed to this action
 
@@ -44,15 +58,21 @@ Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirme
 draft
 
 **Summary:**
-The paragraph added to the adopted topic: lines sent from another target.
+The paragraphs added to the adopted topic: the follow-up lines addressed to this target, found by reference.
 
 **Statement:**
-**Lines from another target.** The fact also holds the follow-up lines other targets sent to this idea: the `follow-up` entries of this idea's ledger that name another target in `from` and are still open, as the `idea-ledger` Write rules define it. Each is pasted with its line, the target that sent it and the link to its evidence in that target's records (for an archived change, its archive location). The command pastes them at the start of this idea's next action, whichever action that is, under their own header line, apart from the lines `review.dispose` routed here.
+**Lines addressed to this target.** The fact also holds what fact `follow-ups-for` returns for the action's target: the follow-up lines, in any ledger of the repository, that the owner decided *for its destination* and that name this idea or change. Each is pasted with its line, the target that wrote it and the link to its evidence in that target's records. The command pastes them at the start of every action on the idea or the change, under their own header line, apart from the lines `review.dispose` routed here. Nothing is written in this target's ledger to hold them: they are read again each time. The three workers (`research.execute`, `execute.worker`, `review.worker`) are not shown them, and the action that launches a worker passes it what it needs.
 
-**What the action does with one.** A line from another target is input, not a finding to apply. The action takes it up within its own procedure and its own approval (evidence becomes a supplied report; a change to the objective or the sequence is developed and approved here), or leaves it open and says so. It records what it did in its review entry's line for the incoming item: applied, overtaken with the reason, or left open. Applied or overtaken resolves the line, and it is not pasted again. A line left open stays open and is pasted at the idea's next action. At the idea's close it gets an outcome like any other open item (`routing.close-with-a-trace`, "Other open items").
+**What the action does with one.** A line addressed to this target is input to verify, not a finding to apply. The action takes it up within its own procedure and its own approval (evidence becomes a supplied report; a change to the objective, the sequence or the plan is developed and approved here), or leaves it open and says so. It records what it did in its review entry's line for the incoming item, which names the line in `of`: applied, overtaken with the reason, or left open. Applied or overtaken resolves the line, and it is not pasted again. A line left open is pasted at the target's next action. Dropping one needs the owner's yes: a `follow-up` entry in this target's ledger names the line in `of` and records `dropped`, with the owner's words.
+
+**In an executing change.** A line that touches the plan of a change in execution is not taken up by the action that reads it. It is kept as owner feedback is, as an open line of a review entry that names the line and the target that wrote it, and it goes to `review.dispose` (`routing.feedback`, "During execution"). Execution continues with what the line does not touch.
+
+**Orphaned lines.** The same read identifies the repository's orphaned lines, and the command pastes them under a second header line. They are cleanup items for the owner, listed at the action's approval stop. They are not input to this action unless the owner has it adopt one (`routing.follow-up-outcomes`, "Orphaned lines").
+
+**At the close.** When an idea closes, its disposition entry records each line it received and has not acted on (`routing.close-with-a-trace`, "Other open items"). A change is not archived while a line addressed to it is still open (`routing.follow-up-outcomes`, "The closing rule").
 
 **Kit source:**
-Owner revision, 2026-11-15 (confirmed meaning, outcome 4, *send to its target*). The adopted topic is `framework.md` `open-items`; held item H-R2 of the mapping gives the exact text A4b adds to it.
+Owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 (Change Review correction CR-R2; the change's design D9, items 3, 4 and 6): a line is found by reference, and nothing is written in the destination's ledger. The adopted topic is `framework.md` `open-items`; held item H-R2 of the mapping gives the exact text A4b adds to it.
 
 # Actions
 
@@ -61,10 +81,11 @@ Only the elements of `idea.intent` that change. Every other element of the adopt
 ## idea.intent · Define the objective
 
 **Procedure:**
-4. judge `approve-and-pursue-now` · the step's text gains: "The owner may approve the entry and leave the idea at its intent for now: the entry is written and committed exactly as for pursuing it, and the action ends there. For an idea that already has committed records, the two escapes close it: route elsewhere, when another idea takes or replaces its content, and withdraw. Either needs the trace table of `routing.close-with-a-trace`, shown here with every cell filled, and an outcome for every open follow-up. When the idea has open follow-ups, the stop lists them with its question, each with a recommended outcome or 'leave open' (`routing.follow-up-outcomes`, 'Before the close')."
+4. judge `approve-and-pursue-now` · the step's text gains: "The owner may approve the entry and leave the idea at its intent for now: the entry is written and committed exactly as for pursuing it, and the action ends there. For an idea that already has committed records, the two escapes close it: route elsewhere, when another idea takes or replaces its content, and withdraw. Either needs the trace table of `routing.close-with-a-trace`, shown here with every cell filled, a decision for every follow-up line the idea wrote and a record for every line it received and has not acted on. With its question the stop lists the idea's undecided follow-up lines whose destination exists, each with one recommended decision, and the orphaned lines the start of the action identified, each with a recommendation to adopt it or to drop it (`routing.follow-up-outcomes`, 'At each approval stop' and 'Orphaned lines')."
    - Options: approve and pursue now / approve and leave for now / revise / route elsewhere / withdraw
    - Ref: adds rules `routing.close-with-a-trace`, `routing.follow-up-outcomes`
-   - Ask: adds "or approve it and leave the idea at its intent for now", and at the end "; and settle the idea's open follow-ups, each shown with its recommendation"
+   - Ask: adds "or approve it and leave the idea at its intent for now", and at the end "; and decide the follow-up lines listed, each shown with its recommendation"
+5. act `write-intent` · the step's text gains: "When the idea is created for follow-up lines, the entry's Evidence at hand links each line, by the target that wrote it and its entry (`routing.follow-up-outcomes`, 'New idea')."
 
 **Routes:**
 - **left for now** → left at its intent
@@ -72,23 +93,22 @@ Only the elements of `idea.intent` that change. Every other element of the adopt
   - Decided by:
     - `approve-and-pursue-now` → approve and leave for now
     - `write-intent`
-  - Information:
-    - writes `idea-ledger`: follow-up entry (received), when the idea was created from another target's follow-up: the line, the target that sent it and the link to its evidence, as the idea's first open item
 - **route elsewhere** → governance.routing
   - Kind: re-route
   - Decided by:
     - `approve-and-pursue-now` → route elsewhere
   - Information:
-    - writes `idea-ledger`: disposition entry (absorbed or superseded: the target and the commit that took the content), with the trace table and the outcome of every other open item, when the idea has committed records and the table is complete; nothing when nothing was written or the content has not moved yet
+    - writes `idea-ledger`: disposition entry (absorbed or superseded: the target and the commit that took the content), with the trace table and the record of every other open item (the decision for each line the idea wrote that was undecided; applied, followed or dropped for each line it received and has not acted on), when the idea has committed records and the table is complete; nothing when nothing was written or the content has not moved yet
 - **withdraw** → withdrawn
   - Kind: end
   - Decided by:
     - `approve-and-pursue-now` → withdraw
   - Information:
-    - writes `idea-ledger`: disposition entry (withdrawn: why, and what was learned), with the trace table and the outcome of every other open item, when the idea has committed records; nothing when nothing was written
+    - writes `idea-ledger`: disposition entry (withdrawn: why, and what was learned), with the trace table and the record of every other open item (the decision for each line the idea wrote that was undecided; applied or dropped for each line it received and has not acted on), when the idea has committed records; nothing when nothing was written
 
 **Notes:**
 "Approve and leave for now" is a route that ends after the commit (owner, 2026-11-15). It commits what pursue now commits, the intent and any supplied report, and writes no parked state, no disposition and no resume entry: the idea's state stays derived from its records, and the owner returns to it through the routing layer when they choose (owner, 2026-10-27, unchanged in substance). The two escapes are the adopted ones. Before anything is written they record nothing, as adopted. For an idea with committed records they are how the idea is closed, and the route's command commits the disposition entry once the trace table is complete (`routing.close-with-a-trace`). A route elsewhere that writes the disposition has nothing left to route, because the other target already holds the content: routing reports the close, names that target and the commit, and enters no action (Adapter A4). The adopted Notes sentence "Abandoning an idea before anything is written needs no route" stands.
+An idea created for follow-up lines links them in its intent, and creating it is their disposition (owner, 2026-11-16, CR-R2). Nothing is written for them in this idea's ledger: the lines stay where they were written. If the owner declines the intent, nothing is created and the lines are orphaned (`routing.follow-up-outcomes`, "New idea"). An item offered outside GOVERNED enters here on the owner's yes (preamble `follow-ups`, "Outside GOVERNED"): the action writes it as a `follow-up` entry in the idea's own ledger, and its ordinary route commits it.
 
 # Rules
 
@@ -289,7 +309,7 @@ draft
 always
 
 **Intent:**
-Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side written down for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was. The copy of a sent follow-up line that a route's command writes in the destination idea's ledger is a pointer, not work on that idea.
+Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side written down for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was. A follow-up addressed to another idea is a line in this target's own ledger, which that idea's action finds by reading: nothing is written into the other idea.
 
 **Statement:**
 **Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes. Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated, and record the candidates compared and the reason for each judgment in the action's review entry. Nothing about the relationships is stored anywhere else.
@@ -325,13 +345,13 @@ Encourage: an idea is closed only when every part of it is shown to live somewhe
 **Statement:**
 **What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change took its content), withdrawn, or superseded (one or more ideas replace it). The idea's own action writes it, by the withdraw or route elsewhere escape at its approval stop (`idea.intent`, `change.propose`), and the route's command commits it.
 
-**Primary first, then close.** The table can be filled only after the target that takes the content has committed it. So the content moves first, in the primary idea's own action, and the closing comes to this idea as a follow-up addressed to it, which its own action carries out. At its own approval stop the primary's action recommends sending that follow-up, so that it does not wait for the primary's close (`routing.follow-up-outcomes`, "Before the close"). Once the route has committed and sent it, the agent offers this idea's action as the next step. A route elsewhere taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: routing enters no action (Adapter A4).
+**Primary first, then close.** The table can be filled only after the target that takes the content has committed it. So the content moves first, in the primary idea's own action, and the closing comes to this idea as a follow-up line addressed to it, which its own action finds at its start and carries out (preamble `open-items`). The owner's "later" decides that line *for its destination*, so it does not wait for the primary's close. Once the primary's route has committed the content and the decision, the agent offers this idea's action as the next step. A route elsewhere taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: routing enters no action (Adapter A4).
 
 **The trace table.** Closing needs a filled trace table in that entry. It has one row for every part of the idea, taken from the headings of the idea's templates: the objective, the boundaries, each done item, each measure of success, each open question, the evidence at hand and each research report; and for a sequence its objective, its evidence and constraints, the simpler alternative considered, each item, its decisions and rejected paths, and its revision triggers. A part the idea does not have gets no row: an idea without a sequence has no sequence rows, and evidence at hand that reads "none" has none. The sequence's "Owner approval" heading has no row either, because it records an approval, which stays in the idea's history, and holds no content to move. Against each row the table gives where the part now lives, as a target and a commit, or "dropped, owner approved".
 
 **Empty cells.** Any empty cell keeps the idea open: the closing route is not taken. "Dropped, owner approved" is written only for a part the owner approved dropping at this stop, where the whole table is shown.
 
-**Other open items.** Every other open item of the idea (an open follow-up, a line another target sent, an open review line) becomes a follow-up with an outcome before the idea closes (`routing.follow-up-outcomes`). This holds for every closing outcome. An idea that becomes a change, or whose sequence is realized, needs no trace, because the change or the delivered sequence carries its content. Its open items still get their outcomes the same way, at the stop that closes it.
+**Other open items.** Every other open item of the idea is settled before it closes, and the disposition entry records each one. A line the idea wrote that is still undecided gets the owner's decision, and so does an open review line, which becomes a follow-up line (`routing.follow-up-outcomes`, "At the close"). A line the idea received and has not acted on is recorded as one of three: *applied*, when the close itself carries it out, as it does the line that asked for this close; *followed*, to the idea or change that took the content, as every remaining line is when the idea is absorbed; or *dropped*, with the owner's words. This holds for every closing outcome. An idea that becomes a change, or whose sequence is realized, needs no trace, because the change or the delivered sequence carries its content. Its open items are still settled the same way, at the stop that closes it.
 
 **Fully used.** An idea whose whole content another target took is closed this way, as absorbed. An idea used in part stays open and is rewritten to what remains.
 
@@ -358,11 +378,11 @@ One row per part of the idea, from the headings of its intent, its research and 
 | Revision triggers | |
 
 ## Other open items
-Each open follow-up, each line another target sent and each open review line, with its outcome: start now, start after closing, sent to its target, or dropped with the owner's yes. "none" when there are none. Required for every closing outcome.
+Each line this idea wrote that was undecided, and each open review line, with the owner's decision: for its destination, started, created, or dropped with the owner's words. Each line this idea received and has not acted on, named by the target that wrote it and its entry: applied, followed (the target it follows to), or dropped with the owner's words. "none" when there are none. Required for every closing outcome.
 ```
 
 **Kit source:**
-Owner revision, 2026-11-15 (confirmed meaning, outcome 5, *close with a trace*); `evidence/2026-11-15-simplest-design-review.md` Q2 ("Content-trace rule, made checkable"). `templates/idea/intent.md`, `templates/idea/sequence.md` and the research report entry give the rows: every heading of the two templates except the sequence's "Owner approval". Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). Held rows: `drafts/routing.mapping.md`.
+Owner revision, 2026-11-15 (confirmed meaning, outcome 5, *close with a trace*); "Primary first, then close" and "Other open items" as the owner changed them on 2026-11-16 (Change Review correction CR-R2; the change's design D9, item 6); `evidence/2026-11-15-simplest-design-review.md` Q2 ("Content-trace rule, made checkable"). `templates/idea/intent.md`, `templates/idea/sequence.md` and the research report entry give the rows: every heading of the two templates except the sequence's "Owner approval". Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). Held rows: `drafts/routing.mapping.md`.
 
 ## routing.follow-up-outcomes · Follow-up outcomes
 
@@ -373,28 +393,55 @@ draft
 pasted
 
 **Intent:**
-Encourage: every follow-up ends as started, sent to its target or dropped with the owner's yes, and a close takes one answer. Prevent: a change or an idea closed with a follow-up nobody decided.
+Encourage: the owner decides every follow-up once, its destination finds it without a copy, and a close takes one answer. Prevent: a change or an idea closed with a line nobody decided, or a line lost because its destination closed.
 
 **Statement:**
-**Four outcomes.** Every follow-up gets exactly one:
+**The decisions.** The owner decides every follow-up line once, as one of:
 
+- *For its destination*: the line stays in this target's ledger, and the next action on its destination finds it there, with the link to its evidence (fact `follow-ups-for`, preamble `open-items`). The destination is an existing idea or an existing change. Nothing is copied.
 - *Start now*: a fresh planner session for the destination, with the line as its input, in parallel or pausing this work.
 - *Start after closing*: this target closes first, and the item is the first numbered next step in the closing message.
-- *Send to its target*: the line is added to the destination idea's open items, with a link to its evidence in this target's records, and surfaces at the start of that idea's next action (preamble `open-items`). Given at the close, it lets this target close at once. The destination is an open idea. A closed idea admits no action, so it takes no line: the line goes to the open idea its disposition names, when it was absorbed or superseded, or to a new idea.
+- *Create idea*: for the lines that name a new idea ("New idea").
 - *Drop*: recorded, with the owner's yes in their words.
 
-**A destination that does not exist.** *Send to its target* then creates the idea through `idea.intent`'s "approve and leave for now", with the follow-up as its first open item. It is the first thing done after the close, in the same session.
+**Later or now.** A line raised while the owner is present is decided by their answer to "later or now?" (preamble `follow-ups`). "Later" is the decision itself: *for its destination* when the destination exists, and *create idea*, asked at the close, when the line names a new idea. "Now" is *start now*. A line stays undecided only when no owner was present, as with a line a worker wrote. It waits for the next stop's list.
 
-**The closing rule.** Nothing archives or closes, a change or an idea, while any of its follow-ups lacks an outcome.
+**At each approval stop.** The approval stop of each action on an idea (`approve-and-pursue-now`, `approve-sequence`, `approve-meaning`) lists the idea's undecided lines whose destination exists, with the stop's own question. Each has one recommended decision, and *for its destination* is the default. One yes takes the recommendations, and the owner may answer any line differently. A line already decided is not listed again. A change's undecided lines are listed with the acceptance at `change.complete` ("At the close").
 
-**Before the close.** An idea can stay open for months, so its follow-ups do not wait for its close. The approval stop of each action on an idea (`approve-and-pursue-now`, `approve-sequence`, `approve-meaning`) lists the idea's open follow-ups with the stop's own question. Each line has one recommendation: an outcome, or "leave open". *Send to its target* is the default for a line whose destination exists. A line that needs a new idea stays open until the close unless the owner starts it now. One yes takes the recommendations, and the owner may answer any line differently. A change's follow-ups are settled at its close, where their evidence gets its archive location, or earlier by *start now*.
+**New idea.** For the lines that name a new idea the agent asks "create idea X for these?", once for each working name. It asks at the stop that closes this target: the acceptance stop of `change.complete`, or the stop that closes an idea. It asks earlier when the owner answers "now", which is *start now* for the new idea.
 
-**At the close.** The agent lists the follow-ups still open, each with one recommended outcome. *Send to its target* is the default, so one yes from the owner settles the list. For a change, the list is asked with the acceptance at `change.complete`, `record-completion` records each outcome, and the closing message gives them numbered, the next steps first. A follow-up first written after `change.complete` has checked the list (`ready-to-archive`) stops the close: the action leaves by its blocked route, and the outcome is asked at the acceptance stop on re-entry. For an idea, the list is asked at the stop that closes it, whatever the closing outcome, and recorded in its disposition entry: at the escape that withdraws it or routes it elsewhere, at `change.propose`'s approval when the idea becomes a change, and with `change.complete`'s realized question when its sequence is realized. No line is left open at such a stop. The owner's reply to a closing message is an ordinary owner message, and each step taken enters its ordinary action.
+- A yes creates the idea through `idea.intent`'s "approve and leave for now", right after the close and in the same session. Its intent links the lines, and creating it is their disposition.
+- A no is a drop, recorded in the owner's words.
+- If the owner then declines the intent at `idea.intent`, nothing is created and the lines are orphaned ("Orphaned lines").
 
-**Recording an outcome.** An outcome given before the close is a `follow-up` entry that names the line in `of`: started, with the session; sent, with the destination idea; or dropped, with the owner's words. The action's ordinary route commits it. An outcome given at the close is recorded where the target closes: the completion entry or the disposition entry. A sent line is written to the destination idea's ledger by the command of the route that commits its outcome, with this target in `from` and the link to its evidence.
+**The closing rule.** Nothing archives or closes, a change or an idea, while a line it wrote is undecided. `change.complete` also does not archive while a line addressed to the change is neither applied, overtaken nor decided by the owner.
+
+**At the close.** The agent lists the lines still undecided, each with one recommended decision. "Later" has already decided the rest. *For its destination* is the default where the destination exists, and "create idea X for these?" is asked for the lines that name a new idea, so one yes from the owner settles the list. The closing message gives the follow-ups numbered, the next steps first. The owner's reply to a closing message is an ordinary owner message, and each step taken enters its ordinary action.
+
+- **A change.** The list is asked with the acceptance at `change.complete`, and `record-completion` records each decision. A line addressed to the change that is still open is listed there too. The owner decides it: the delivery is not accepted and the line goes to `review.dispose` with that answer, or the line is dropped, in their words. A follow-up first written after `change.complete` has checked the list (`ready-to-archive`) stops the close: the action leaves by its blocked route, and the decision is asked at the acceptance stop on re-entry.
+- **An idea.** The list is asked at the stop that closes it, whatever the closing outcome, and recorded in its disposition entry: at the escape that withdraws it or routes it elsewhere, at `change.propose`'s approval when the idea becomes a change, and with `change.complete`'s realized question when its sequence is realized. No line is left undecided at such a stop, and the lines the idea received are recorded there too (`routing.close-with-a-trace`, "Other open items").
+
+**At the destination.** The destination's action treats a line as input to verify under its own procedure and approval, never as a finding to apply, and records what it did with it (preamble `open-items`). The target that wrote the line records only the owner's decision. It is not updated when the destination acts.
+
+**Closed destinations.** A line follows a destination that closed and passed its content on. A line that names an idea absorbed, or superseded by one idea, follows the disposition to the idea that took the content. A line that names an idea that became a change follows it to that change (`routing.entry-action`, "Latest admitted action"). No line is rewritten: the fact follows the disposition entries on each read.
+
+**Orphaned lines.** A line is orphaned when no action will reach its destination. That is so when the destination is an idea withdrawn or realized, an idea superseded by several ideas, an archived change, a target renamed since, or a new idea that was never created. Orphaned lines are cleanup items, like leftover branches. The read that each action makes at its start identifies them, with no separate scan. The action lists them at its approval stop, each with a recommendation: adopt it into this target, or drop it. The owner may leave them for later, and they are then listed again.
+
+**A cleanup answer.** The owner's answer on an orphaned line is a `follow-up` entry in the ledger of the target that action works on. It names the line in `of`, with `adopted` or with `dropped` and the owner's words. The fact then skips the line. `adopted` means this target now carries it: the adopting entry is from then on a line addressed to this target (preamble `open-items`, "What the action does with one").
+
+**Recording a decision.** The `outcome` of an entry takes `none`, `destination`, `started`, `created`, `adopted` or `dropped`:
+
+- `none`: undecided;
+- `destination`: *for its destination*;
+- `started`: *start now*, with the session started, or *start after closing*;
+- `created`: *create idea*, with the owner's yes;
+- `adopted`: an orphaned line that this target now carries;
+- `dropped`: a drop, always with the owner's words, by the target that wrote the line, by its destination, or as cleanup.
+
+**Where it is written.** A decision made before a close is a `follow-up` entry that names the line in `of`, and the action's ordinary route commits it. A decision made at a close is recorded in the closing entry: the completion entry or the disposition entry. Every such entry is in the ledger of the target whose action took the decision, and nothing is written in any other.
 
 **Kit source:**
-Owner revision, 2026-11-15 (confirmed meaning, outcome 4); `evidence/2026-11-15-simplest-design-review.md` Q3. v1 text it replaces: `.agents/skills/osgk-change-complete/SKILL.md#Stop and next action`, `.agents/skills/osgk-roadmap-develop/SKILL.md#Stop and return`. Cited by `change.complete` (`record-completion`, D5.5 edit in `drafts/complete.md`) and `idea.intent` (`approve-and-pursue-now`), and by held items H-R6 and H-R14 `change.propose` (`approve-meaning`) and `idea.propose-sequence` (`approve-sequence`). The session for *start now* is A6b's to design (held item H-A6b-1 of the mapping). Held rows: `drafts/routing.mapping.md`.
+Owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 (Change Review correction CR-R2; the change's design D9, items 1 to 6, with its clause table and the owner's answers O-a, O-b and O-d): *send to its target* is removed, and a line is found by reference. `evidence/2026-11-15-simplest-design-review.md` Q3. v1 text it replaces: `.agents/skills/osgk-change-complete/SKILL.md#Stop and next action`, `.agents/skills/osgk-roadmap-develop/SKILL.md#Stop and return`. Cited by `change.complete` (`record-completion`, D5.5 edit in `drafts/complete.md`) and `idea.intent` (`approve-and-pursue-now`), and by held items H-R6 and H-R14 `change.propose` (`approve-meaning`) and `idea.propose-sequence` (`approve-sequence`). The session for *start now* is A6b's to design (held item H-A6b-1 of the mapping). Held rows: `drafts/routing.mapping.md`.
 
 ## routing.focus · Focus without a hook
 
@@ -463,19 +510,19 @@ Additions to the two adopted ledger items. Held items H-R3, H-R4 and H-R5 of the
 ## idea-ledger · Idea ledger
 
 **Write rules:**
-Follow-up entry. Written by any action working on this idea, without approval, and committed by that action's ordinary route. One entry per line: what was noticed, where the evidence is and the suggested destination. A line another target sent here names that target in `from` and links its evidence. An entry that names an earlier follow-up in `of` records an outcome given before the idea's close: started, with the session; sent, with the destination idea; or dropped, with the owner's words. A follow-up this idea wrote is open until such an entry or a disposition entry gives it an outcome. A line another target sent is open until a review entry's line records it applied or overtaken, or a disposition entry gives it an outcome.
-Disposition entry, added. The `outcome` is one of withdrawn, became, absorbed, superseded, realized. Every disposition entry carries the outcome of every open item of the idea (`routing.follow-up-outcomes`, "The closing rule"). A withdrawn, absorbed or superseded entry also carries the trace table (`routing.close-with-a-trace`) and is written by the withdraw or route elsewhere route of the idea's own action. A became entry and a realized entry are written by the routes the adopted text gives them (`change.propose`'s meaning written, `change.complete`'s archived) and need no trace.
+Follow-up entry. Written by any action working on this idea, without approval, and committed by that action's ordinary route. One entry per line: what was noticed, where the evidence is and the destination, which is an existing idea, an existing change or a new idea with a working name. The line stays in this ledger: nothing is copied to its destination, and no entry is written here for a line that another target addressed to this idea. An entry that names a follow-up in `of` records the owner's decision on it. For a line this idea wrote, given before the idea's close, the decision is `destination`, `started` with the session, or `dropped` with the owner's words. For a line addressed to this idea it is `dropped` with the owner's words. For an orphaned line it is `adopted`, or `dropped` with the owner's words. `of` names a line by the target that wrote it and its entry number, so it can name a line in another ledger. A line this idea wrote is undecided until such an entry or the disposition entry records its decision.
+Disposition entry, added. The `outcome` is one of withdrawn, became, absorbed, superseded, realized. Every disposition entry records every other open item of the idea (`routing.close-with-a-trace`, "Other open items"): the decision for each line the idea wrote that was undecided, and applied, followed or dropped for each line it received and has not acted on. A withdrawn, absorbed or superseded entry also carries the trace table (`routing.close-with-a-trace`) and is written by the withdraw or route elsewhere route of the idea's own action. A became entry and a realized entry are written by the routes the adopted text gives them (`change.propose`'s meaning written, `change.complete`'s archived) and need no trace.
 
 **Entries:**
 - **follow-up**
   - Write: append
   - Template: `templates/idea-ledger/follow-up.md`
-  - Properties: destination, evidence, from, of, outcome
+  - Properties: destination, evidence, of, outcome
 
 ## change-ledger · Change ledger
 
 **Write rules:**
-Follow-up entry. Written by any action working on this change, without approval, and committed by that action's ordinary route; a worker's follow-ups are written by the action that receives its return. One entry per line: what was noticed, where the evidence is and the suggested destination. An entry that names an earlier follow-up in `of` records its outcome *start now* with the session started. The completion entry lists every other follow-up with its outcome, and for one sent to its target the destination idea.
+Follow-up entry. Written by any action working on this change, without approval, and committed by that action's ordinary route; a worker's follow-ups are written by the action that receives its return. One entry per line: what was noticed, where the evidence is and the destination, which is an existing idea, an existing change or a new idea with a working name. The line stays in this ledger, before and after the archive: nothing is copied to its destination, and no entry is written here for a line that another target addressed to this change. An entry that names a follow-up in `of` records the owner's decision on it, as the idea ledger's Write rules say. The completion entry records the decision for every line the change wrote that was still undecided at the acceptance stop, and the owner's decision on any line addressed to the change that was still open there.
 
 **Entries:**
 - **follow-up**
@@ -483,17 +530,53 @@ Follow-up entry. Written by any action working on this change, without approval,
   - Template: `templates/change-ledger/follow-up.md`
   - Properties: destination, evidence, of, outcome
 
-The follow-up template, the same for both ledgers after the record header (held item H-R4). A change's ledger has no `from` line and uses only `none` and `started` for `outcome`, because a change's other outcomes are in its completion entry:
+The follow-up template, the same for both ledgers after the record header (held item H-R4). One entry kind carries a line and a decision on a line. A line has `of: none` and `outcome: none`. A decision names its line in `of` and repeats the line's `destination` and `evidence`; an `adopted` entry names this target as its destination:
 
 ```markdown
-destination: new idea "<working name>" | idea <slug>
+destination: new idea "<working name>" | idea <slug> | change <name>
 evidence: <commit, file, entry or session where it can be read>
-from: none | <kind> <name>
-of: none | <the follow-up entry whose outcome this records>
-outcome: none | started | sent | dropped
+of: none | <kind> <name>, entry <n> (the follow-up line this entry decides)
+outcome: none | destination | started | created | adopted | dropped
 
-<What was noticed, in one line.>
+<A line: what was noticed, in one line. A decision: the session started, or the owner's words for a drop.>
 ```
+
+# Facts
+
+One new fact. Held item H-R15 of the mapping adds it to `framework.md`, and held item H-A1d-1 leaves the naming of its helper to roadmap item A1d.
+
+## follow-ups-for · Follow-up lines for a target
+
+**Status:**
+draft
+
+**Definition:**
+**What it is.** `follow-ups-for <target>` is a read-only fact. For one idea or change it gives the follow-up lines that are addressed to it and that the owner has decided, and with them the repository's orphaned lines. It is derived on each read: it has no stored index and it writes nothing.
+
+**Inputs.** The target's kind and name, and every idea ledger and change ledger of the repository: the ideas' ledgers on the `ideas` branch, the ledgers of active changes on the default branch and on unmerged change branches, and the ledgers of archived changes. It reads their `follow-up` entries, the lines of their review entries that name a follow-up in `of`, and their completion and disposition entries. It also reads the intent entries on the `ideas` branch, for the lines an idea was created for.
+
+**Identity.** A line is identified by the target that wrote it and its entry number in that target's ledger, never by a path. Archiving a change moves its folder and leaves that identity as it was.
+
+**What it returns.** It returns every line decided *for its destination* that names the target, less any line that a later entry names in `of`. With each it gives the line, the target that wrote it and the link to its evidence in that target's records. A line is decided *for its destination* by a `follow-up` entry that names it in `of` with `destination`, or by the closing entry of the target that wrote it.
+
+**Later entries.** A later entry that names the line in `of` takes it out of the result when it records one of these: applied or overtaken, in a review entry's line; `dropped` or `adopted`, in a `follow-up` entry; applied or dropped, in a disposition entry. A review line that records the line left open takes nothing out. An `adopted` entry is itself returned for the target that wrote it, as a line addressed to that target, until a later entry there names it in `of`.
+
+**Closed destinations.** A line follows a destination that closed and passed its content on. A line that names an idea whose disposition is absorbed, or superseded by one idea, is returned for the idea that took the content, and so is a line that the disposition entry records as followed. A line that names an idea that became a change is returned for that change. The disposition entries are followed on each read, through as many closes as there are, and no line is rewritten.
+
+**Orphaned lines.** Beside the lines for the target, the same read returns every decided line that no action will reach, each with the reason. A line is orphaned when its destination is an idea withdrawn or realized, an idea superseded by several ideas, an archived change, a name that matches no idea or change (a renamed target), or a new idea that was never created (a line recorded `created` that no idea's intent links). An orphaned line that a later entry records `adopted` or `dropped` is not returned again.
+
+**Who reads it.** The action command of each action on an idea or a change observes it at the action's start and pastes the result (preamble `open-items`). The three workers do not read it: the action that launches a worker passes it what it needs.
+
+**The helper.** One helper makes the read. Naming it is roadmap item A1d's (mapping, held item H-A1d-1). Until then "Observed by" names the entry properties the fact is derived from.
+
+**Observed by:**
+`idea-ledger` › follow-up.outcome; `change-ledger` › follow-up.outcome
+
+**Use:**
+always
+
+**Kit source:**
+Owner, 2026-11-16 (Change Review correction CR-R2 of change `design-routing-follow-ups-and-focus`; its design D9, items 3 and 4, and the owner's answer O-b, "identified through normal processes"). Precedent for the read: helper `target-creation-check`, which reads every branch head, and helper `sequence-status`, which derives a status from ledger entries and stores nothing.
 
 # Commands
 

@@ -218,3 +218,124 @@ R1 is complete: one commit, `R1 remediation`. R1 ticked no task, wrote no eviden
 - **Owner questions open:** Q1 to Q9. Q1 to Q7 are drafted as recommended. Q8 and Q9 are not drafted; `for-owner.md` gives the sentence each would add.
 - **New for A4b:** held item H-R14 (`idea.propose-sequence` › `approve-sequence`), and additions to H-R1 and H-R4 to H-R8 and H-R13. Departure D10 is new, and D4 and D8 were extended.
 - **One judgment for the reviewer to test.** The earlier moment for settling follow-ups is limited to ideas, and it lists the idea's open follow-ups at every approval stop of an idea's action, not only the stop of the action that wrote the line. The audit's wording was "the approval stop of the action that wrote it"; R1 widened it so that a line written after that stop is not left until the close.
+
+## Sitting R2: redraft for CR-R2 (Claude Fable 5.2, high, work session, 2026-11-16)
+
+R2 ran because the owner approved Change Review correction CR-R2 on 2026-11-16: a follow-up is found by reference and is no longer sent (design D9). It started at `6535041ab` and made one commit, `R2 redraft`.
+
+### Sources read
+
+- `C/design.md` D9 with its clause table and surface list, D5 and D6; `C/confirmed-meaning.md`; `C/evidence/2026-11-16-cr2-owner-review-fable-high.md`; `C/findings.md` from "Round 2" to the end; `C/plan-review.md`, "Owner answers to O-a to O-e" to the end; `C/sittings/s2r-replays.md` (what the audit will read).
+- `drafts/routing.md`, `drafts/routing.mapping.md` and `conversion/routing/for-owner.md` (whole); `drafts/complete.md` (`change.complete`, its routes and Notes); `held-rows.md` (every Placement and Draft locator cell); `progress.md`; `STATUS.md` (the A6a parts).
+- `K/schema/action-schema.md` §8 and §8a (the shape of a fact); `K/framework.md`: `open-items`, `idea.intent`, the two ledger items, the Facts catalogue, `sequence-status` and `target-creation-check`; `K/templates/idea/intent.md` and `K/templates/idea-ledger/disposition.md`; `K/bin/lib/framework.mjs` (how the checker reads a fact's "Observed by"). K was read only.
+- `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py`.
+
+### Each D9 item, and where the drafts carry it
+
+| D9 item | Where it is drafted |
+|---|---|
+| 1. One line, by reference | preamble `follow-ups` › "The line" and "By reference"; both ledgers' Write rules and the template (no `from`, no `sent`); `routing.follow-up-outcomes` › "The decisions"; mapping D11 |
+| 2. Decided once | preamble `follow-ups` › "Later or now" and "Decided once"; `routing.follow-up-outcomes` › "Later or now", "At each approval stop", "Recording a decision" and "Where it is written"; mapping D8 and D10 |
+| 3. Found at the destination | fact `follow-ups-for`; preamble `open-items`, all five paragraphs; `routing.follow-up-outcomes` › "At the destination" and "The closing rule"; mapping H-R2, H-R8, H-R13, H-R15, H-A1d-1 |
+| 4. Closed destinations and orphaned lines | `routing.follow-up-outcomes` › "Closed destinations", "Orphaned lines" and "A cleanup answer"; fact `follow-ups-for` › "Closed destinations" and "Orphaned lines"; preamble `open-items` › "Orphaned lines"; mapping H-L1 (the wider cleanup protocol) |
+| 5. New idea | `routing.follow-up-outcomes` › "New idea"; `idea.intent` (`write-intent`, the route **left for now**, Notes); mapping D7, H-R1 |
+| 6. At a close | `routing.follow-up-outcomes` › "The closing rule" and "At the close"; `routing.close-with-a-trace` › "Other open items" and the template's "Other open items" line; the `idea-ledger` Write rules ("Disposition entry, added"); `drafts/complete.md` |
+| 7. Change destinations | preamble `follow-ups` › "The line"; the template's `destination` line; `routing.follow-up-outcomes` › "The decisions" |
+| 8. Common purpose | preamble `follow-ups` › "Common purpose", in the owner's order, with its limitation; mapping H-X2 and O12 |
+| 9. OPERATE and outside GOVERNED | preamble `follow-ups` › "Outside GOVERNED", "In OPERATE" and "Another repository"; `idea.intent` Notes; mapping H-X1 |
+| 10. Footer | not drafted, as D9 says: `for-owner.md` Q11; mapping H-A6b-7 and O11 |
+| 11. Preserved | no Statement of an `Applies: always` rule, nor the `session-label` Definition, the reminder's Status or their heading lines changed ("Checks" below) |
+
+### Each surface changed, and the item it serves
+
+`drafts/routing.md`:
+
+| Surface | Change | D9 item |
+|---|---|---|
+| Opening (line 3, and "What is drafted") | R2's provenance; the fact and the five `open-items` paragraphs are named | 1, 3 |
+| preamble `follow-ups` | Summary; "The line" (change destinations); new "By reference"; "Later or now"; new "Decided once"; "Workers" (one sentence); "Outside GOVERNED" rewritten; new "In OPERATE", "Another repository" and "Common purpose"; "At the close"; "A standing record"; Kit source. "No approval" has one word added ("Writing it"). "Excluded work" is unchanged | 1, 2, 7, 8, 9 |
+| preamble `open-items` | rewritten: "Lines addressed to this target", "What the action does with one", and the new "In an executing change", "Orphaned lines" and "At the close"; Summary and Kit source | 3, 4, 6 |
+| `idea.intent` | the stop's text and Ask; new `write-intent` sentence; **left for now** loses its received-entry line; the two escapes' Information; a second Notes paragraph | 3, 5, 6, 9 |
+| `routing.primary-idea-first` › Intent | CR4's pointer clause replaced by one sentence: a line is in this target's own ledger and nothing is written into the other idea. The Statement is untouched | 1 |
+| `routing.close-with-a-trace` | "Primary first, then close"; "Other open items"; the template's "Other open items" line; Kit source | 2, 6 |
+| `routing.follow-up-outcomes` | whole: Intent and every paragraph. "At the close" and "The closing rule" keep their lead phrases | 1 to 6 |
+| `idea-ledger`, `change-ledger` | the "Follow-up entry" and "Disposition entry, added" Write rules; the entry's Properties (no `from`); the template, now the same for both ledgers | 1, 2, 6, 7 |
+| new section "Facts" › `follow-ups-for` | the fact, in the schema's shape: Status, Definition, Observed by, Use, Kit source | 3, 4 |
+
+`drafts/routing.mapping.md`:
+
+| Surface | Change | D9 item |
+|---|---|---|
+| Opening paragraph | names the 2026-11-16 updates (O9, H-A4b-3, H-A4b-4) and R2's (CR6, FI2) | list |
+| "Draft items" | six rows revised; a row for `follow-ups-for` | 1 to 9 |
+| H-R1 to H-R8, H-R13, H-R14 | revised to the redrafted text; H-R8 loses the route's write to the destination and gains the guard on lines addressed to the change | 1 to 6 |
+| H-R15 (new) | the fact, added to `framework.md` | 3 |
+| new section "Held items from CR-R2" | H-A1d-1 (the helper), H-A6b-7 (the footer), H-X1 (another repository), H-X2 (an active change under a sequence), H-L1 (the cleanup-protocol line, addressed to a new idea) | 3, 4, 8, 9, 10 |
+| "The edit to `drafts/complete.md`" | the two rows and the closing paragraph | 6 |
+| Departures | D4, D7, D8 and D10 revised; D11 new | 1 to 6 |
+| "Confirmed meaning, part by part" | row 4 rewritten; rows 2 and 5 extended, because the clause table also amends outcomes 2 and 5 | clause table |
+| Gap settlements 5 and 6 | revised | 1, 6, 7 |
+| "Draft agent wording beside owner text" | the outcome names | 1 |
+| "Open questions" | O3 and O5 "changed by CR-R2", O7 "answered", O8 "settled"; O10 added for Q10 (CR6); O11 (the footer) and O12 (an active change under a sequence) added | 2, 5, 8, 10 |
+
+`drafts/complete.md`: the same two passages, reworded. `record-completion`'s added paragraph records decisions and no longer names a send. The closing message lists the lines left for their destination. Nothing else changed (items 1, 5 and 6).
+
+`conversion/routing/for-owner.md`:
+
+- "What you are asked" rewritten: eight decisions (Q1 to Q5, Q9 to Q11) and one confirmation (Q6).
+- New section "Follow-ups by reference (CR-R2)", with Q11 (the footer, D9 item 10's evidence stated exactly) and notes N9 to N12.
+- "Conflicts with the confirmed meaning" rewritten.
+- Q3 and Q5 marked "Changed by CR-R2", Q7 "Answered (CR-R2 decision 2)", Q8 "Settled (CR-R2)". The numbers are kept.
+- R1's sections "Q7 as drafted" and "Q8 is left for you" described the send mechanism. They are replaced by one short section, "Q7 and Q8 after CR-R2".
+- Stale sentences fixed (FI3 and CR7): the S3r2 section's "returns to the planner (task 7.2, design D8)"; "Q10 is new …"; N7; Q10's "Recommended" bullet and the paragraph after it; the last bullet of "Live check outcome (after 3r2)". N5 now counts fifteen held items.
+
+`held-rows.md`: no cell changed. Six locators cite rewritten paragraphs: complete R140 and planning R155b (`routing.follow-up-outcomes` › "At the close"), planning R466 (preamble `follow-ups` › "Outside GOVERNED"), and planning R129e, R598b, R649b, R669 and R988 (› "Excluded work", whose text is unchanged). R2 kept those lead phrases, and each rewritten paragraph still carries its row's duty: the numbered next steps in the closing message for R140 and R155b, and the offer with "lost as project context unless recorded" for R466.
+
+`STATUS.md`: the A6a paragraph under "Next step", one sentence of the A6a section's opening, a row for R2 in the sitting table, and a list "State after CR-R2 and R2".
+
+Not edited: `K/**`, `drafts/execute.md`, `drafts/review.md`, every ledger, the drift register, `drift.md`, `README.md`, `audit.md`, `C/**`.
+
+### Judgments for the audit to test
+
+D9 leaves these to the drafting. Each is stated in the drafts.
+
+1. **"Later" on a line that names a new idea records nothing until the close.** No `outcome` word fits a "create idea" that has not been asked yet. Such a line stays `none` and is not listed at an idea's intermediate approval stops; it is asked at the close ("New idea").
+2. **A review line that records "left open" removes nothing.** D9 says the fact returns a line "less any line that a later entry names in `of`", and also that the destination may record a line left open. The fact's "Later entries" paragraph says which later entries take a line out.
+3. **An `adopted` entry is itself a line for the adopting target.** D9 says the target "now carries it" and the fact "then skips the line". The fact skips the orphaned line and returns the adopting entry for the adopting target, so an adopted line is not lost if that action leaves it open.
+4. **A line addressed to a change, still open at its acceptance stop.** "Decided by the owner" is drafted as two answers: the delivery is not accepted and the line goes to `review.dispose`, or the line is dropped in the owner's words.
+5. **The lists are held text at four stops** (H-R1, H-R6, H-R7, H-R14). The stops of `idea.research` and `review.planning` list nothing (mapping D11).
+6. **An item offered outside GOVERNED** becomes a line in the destination idea's own ledger that names that idea, decided *for its destination* by the owner's yes.
+7. **Common purpose, step 1.** The owner's yes to the recommendation is drafted as the decision on the line addressed to the roadmap idea, so that idea's action finds it whether or not the switch is taken at once.
+8. **The fact's "Observed by"** names the entry properties it is derived from, `idea-ledger` › follow-up.outcome and `change-ledger` › follow-up.outcome, and not a helper. A first draft named "a helper that A1d names", and `check-mapping` then reported a new problem for every drafts file, because the field must be a helper id or an entry property. The helper stays held (H-A1d-1), and the fact's "The helper" paragraph says so.
+
+### Checks
+
+Run at the end of R2, before the commit:
+
+- **Byte identity.** `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0. The seven always-on Statements, the `session-label` Definition, the reminder's Status and their heading lines are byte-identical to the live-tested set.
+- **Locators.** A script read every row of `held-rows.md` (433 rows, none with an empty or unknown placement) and every `item › "lead phrase"` reference in it, in the mapping (99) and inside `drafts/routing.md` (22). Every lead phrase named for an item of `drafts/routing.md` exists there. The result is the same as on the text before R2.
+- **Workspace checks.** `node bin/check-mapping.mjs <ledger>` and `--strict`, from W, for all seven ledgers: every output is byte-identical to the output on the tree before R2 (`6535041ab`, exported to a scratch directory).
+  - Change-initiate, planning, change, execute and complete also match `C/evidence/base/<ledger>.normal.txt` and `.strict.txt`.
+  - **Frame and review do not match their base files, before R2 as after it.** Each has one problem more (frame 17, review 1): "not in ledger: `openspec/specs/governed-review/spec.md#Requirement: A running local review is polled until it ends`". That requirement came with the merge of `main` (`ddc0fc68`; main's `77e3815e`). It is not from this sitting, and R2 may not edit a ledger. The orchestrator's comparison against the base files will show it.
+- **Ledgers.** `git diff --quiet 2a15af7a -- 'W/conversion/*/ledger.md' W/conversion/drift/register.md` exits 0, and so does the same command against `git merge-base HEAD main`.
+- **Scope.** R2 changed six files, all on its list: `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md`, `W/STATUS.md`, and `for-owner.md` and `progress.md` under `W/conversion/routing/`.
+- **`drafts/complete.md` against the merge base.** Still two passages only. No step, route, record, field or Ref.
+- **The send mechanism.** A search of the three drafts for "send", "sent", "received" and `from` finds no rule text that sends a line. What remains is history that says the send was removed (Kit sources, mapping D11, the D5.5 table); "the lines it received", which is D9 item 6's wording for the lines addressed to an idea; Adapter A3's feedback "sent to `review.dispose`"; `routing.focus`'s "never send them in the same batch"; and `idea.intent`'s adopted Purpose, "send it to research".
+- **Whitespace.** `git diff --check` is clean.
+- **Wording.** Each new passage was redrafted once for plainer wording and compared with its first version. Four were changed: the three kinds of record in "Other open items"; the `adopted` and `dropped` lines of "Recording a decision", with the new lead "Where it is written"; the limitation sentences of "Common purpose"; and the opening of the fact's "What it returns". The rest were kept as first drafted. The held items' quoted text and the rule names were kept exact, because A4b merges them by string.
+
+### Handoff note (R2)
+
+R2 is complete: one commit, `R2 redraft`. R2 ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Always-on text: not changed.** The extraction check exits 0.
+- **No conflict went to the owner.** No always-on Statement reads against D9. One sentence relies on a reading, recorded on the sheet: in `routing.primary-idea-first`, "when the line reaches it (preamble `open-items`)" now means "when that idea's next action reads it".
+- **For the orchestrator.** The frame and review `check-mapping` outputs differ from the base files by one problem that came with the merge of `main`, not from R2 ("Checks").
+- **For S2r.** The eight judgments above are where the drafts go beyond D9's words. The replays need these carriers:
+  - (a) and (a2): `routing.follow-up-outcomes` › "The decisions" and "Recording a decision"; fact `follow-ups-for`; preamble `open-items`; for a change, "In an executing change" and "The closing rule" with H-R8.
+  - (b): "New idea"; `idea.intent`'s `write-intent` sentence and Notes.
+  - (c): preamble `follow-ups` › "Common purpose"; `routing.primary-idea-first`; `routing.close-with-a-trace` › "Other open items".
+  - (d): "Closed destinations", "Orphaned lines" and "A cleanup answer"; the fact's paragraphs of the same names.
+  - (e): preamble `open-items` › "What the action does with one".
+- **Owner questions open:** Q1 to Q6 and Q9 to Q11. Q11, the footer, is new and not designed.
+- **New for A4b:** H-R15. **New for A1d:** H-A1d-1. **New for A6b:** H-A6b-7. **Unowned:** H-X1, H-X2 and the held line H-L1.

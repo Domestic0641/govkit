@@ -67,17 +67,22 @@ contradict a decision.
 
 ## Next step
 
-**A6a, change `design-routing-follow-ups-and-focus`: the planner and the
-owner's answers.** S1, S2, S3, R1, E1, S3r, CR4 and 3r2 are done. Every
-held routing row is placed and the drafts are in `drafts/routing.md`. The
-audit's findings are fixed or with the owner. Live result: focus routing
-held, and the reserve reminder stays in reserve. On the full rule set (3r2)
-the DIRECT say-back was missed 6/6 and the label re-read 6/6; these are
-limitations of the focus claim, held for A4b (H-A4b-3, H-A4b-4), and live
-testing stopped at the owner's decision A (2026-11-16). No blocker is open.
-Next: Change Review round 2, then the owner's answers to Q1 to Q10 in
-`conversion/routing/for-owner.md`. The paragraph below is the earlier next
-step, for A1c, which is complete.
+**A6a, change `design-routing-follow-ups-and-focus`: the audit of the
+CR-R2 redraft.** S1, S2, S3, R1, E1, S3r, CR4, 3r2 and R2 are done. Every
+held routing row is placed and the drafts are in `drafts/routing.md`. On
+2026-11-16 the owner replaced the "send" mechanism (Change Review
+correction CR-R2, design D9 of the change): a follow-up is one line that
+its destination finds by reference, through the fact `follow-ups-for`. R2
+redrafted the follow-up text for it and changed no rule a session always
+carries. Live result, unchanged: focus routing held, and the reserve
+reminder stays in reserve. On the full rule set (3r2) the DIRECT say-back
+was missed 6/6 and the label re-read 6/6; these are limitations of the
+focus claim, held for A4b (H-A4b-3, H-A4b-4), and live testing stopped at
+the owner's decision A (2026-11-16). No blocker is open. Next: the S2r
+audit and paper replays of R2's text; R2f only if the audit lists fixes;
+then Change Review round 3 and the owner's answers to Q1 to Q6 and Q9 to
+Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
+earlier next step, for A1c, which is complete.
 
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1, R2 and R3 are done. R3 restructured `archive-change` into three
@@ -486,10 +491,11 @@ Change `design-routing-follow-ups-and-focus`, base `2a15af7a`. The rows the
 ledgers hold as `routing-layer:<topic>` are collected in
 `conversion/routing/held-rows.md` and each has a placement there. The
 design is drafted in `drafts/routing.md`: the final `routing.*` rules, the
-`follow-ups` preamble topic, the follow-up outcomes and the closing rule,
-the two related-ideas rules with the trace table, `idea.intent`'s "approve
-and leave for now", the focus rules, the command `session-label`, the
-reserve reminder (held) and the adapter list. The mapping, the held items
+`follow-ups` preamble topic, the owner's decisions on a follow-up and the
+closing rule, the fact `follow-ups-for` that finds a line at its
+destination, the two related-ideas rules with the trace table,
+`idea.intent`'s "approve and leave for now", the focus rules, the command
+`session-label`, the reserve reminder (held) and the adapter list. The mapping, the held items
 and the departures are in `drafts/routing.mapping.md`. No ledger and
 nothing under `openspec-kit2/` changed except one path cite in
 `docs/roadmap-as-idea.md`; adoption is A4b's.
@@ -504,6 +510,7 @@ nothing under `openspec-kit2/` changed except one path cite in
 | E1 correction | Execute orchestrator | `routing.focus` › "Switches": the label written in a step of its own | done, `fb580b31` |
 | S3r live check rerun | Claude Opus 5.5 high (probes at low) | rerun on E1's text, focus rules only | done, `4d817e3b`: switch, DIRECT and unlabelled passed 3/3 without the reminder |
 | 3r2 full-rule-set rerun | Claude Opus 5.5 high (probes at low) | rerun on CR4's text, every rule a session always carries | done, `90700122`: DIRECT 0/3 strict (say-back); live testing stopped, owner decision A |
+| R2 redraft | Claude Fable 5.2 high | CR-R2: follow-ups by reference (design D9) | done, `R2 redraft`; no rule a session always carries changed |
 
 State after S1:
 
@@ -560,6 +567,43 @@ State after E1 and CR-R1 (it replaces the lines above where they differ):
 - Open for the owner: Q1 to Q10 of `conversion/routing/for-owner.md`. Q1
   to Q7, Q9 and Q10 are drafted as recommended. Q8 is not drafted. No
   blocker is open.
+
+State after CR-R2 and R2 (it replaces the lines above where they differ):
+
+- The owner's decision of 2026-11-16 (Change Review correction CR-R2;
+  design D9): a follow-up line stays in the ledger that wrote it, the
+  owner decides it once, and its destination finds it by reference.
+  *Send to its target*, the received copy and the `from` property are
+  removed.
+- `drafts/routing.md`, redrafted: the preamble `follow-ups` (with the
+  common-purpose paragraph) and `open-items`; `idea.intent`'s changed
+  elements; `routing.primary-idea-first` › Intent;
+  `routing.close-with-a-trace` › "Primary first, then close" and "Other
+  open items"; `routing.follow-up-outcomes`, whole; the write rules,
+  entries and template of both ledgers; the new fact `follow-ups-for`.
+- Rules a session always carries: unchanged. Their extraction is
+  byte-identical to the live-tested set
+  (`live-check/apparatus/run-3/rules.md` in the change folder). No live
+  run follows.
+- Held items for A4b: H-R1 to H-R15. H-R15, the fact, is new; H-R1 to
+  H-R8, H-R13 and H-R14 are revised. New held items from CR-R2: H-A1d-1
+  (the fact's helper), H-A6b-7 (the footer), H-X1 (a line for another
+  repository), H-X2 (moving an active change under a sequence) and H-L1
+  (a held follow-up line for a wider cleanup protocol, addressed to a new
+  idea).
+- Departures: D1 to D11. D11, follow-ups by reference, is new; D4, D7, D8
+  and D10 are revised.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: still 433 placed, with the same placements. Every locator
+  resolves, and none needed a change.
+- `check-mapping`: R2 changed no output. Change-initiate, planning,
+  change, execute and complete match the base files. Frame and review each
+  show one problem more than their base files, in the tree before R2 as
+  after it: a requirement of `openspec/specs/governed-review/spec.md`
+  that came with the merge of `main` (`ddc0fc68`) and is in no ledger.
+- Open for the owner: Q1 to Q6 and Q9 to Q11. Q3 and Q5 were changed by
+  CR-R2, Q7 is answered and Q8 is settled. Q11, the footer, is new and
+  not designed here.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
