@@ -587,3 +587,69 @@ the paths execution may write.
 - **Next:** the planner starts Change Execute in a new session through
   the helper. The owner's early read returns to this planner as an
   Execute escalation (design D6).
+
+## Execute escalation: owner's read (design D6)
+
+### Preflight
+
+- **Entry:** automatic. The helper returned Change Execute's packet to
+  this planner session, with the note "Execute escalation: owner's read
+  (design D6)", at `18543715`. The escalation is recorded in
+  `C/evidence.md`, section 3.
+- **Kind:** the planned stop of design D6, not a failure. Change Execute
+  needs the owner's answers before the audit and may not ask for them.
+  This section is outside the round count, and it uses no correction
+  cycle, because the plan is not corrected.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `18543715`; worktree clean. Governance frame unchanged:
+  GOVERNED, target `design-planner-session-and-launches`, entry
+  `osgk-change-initiate`.
+- **`main` has moved** to `46212c59` (the `host-test-lock` change and two
+  `test-suite-standards` roadmap publications). It touched `scripts/`,
+  `tests/`, `docs/`, the `repository-test-limits` specification and that
+  change's archive. None is an input or a write path of this change.
+- **Plan:** unchanged since `78031551`. `openspec validate --strict`
+  passes. The CLI shows 7 of 16 tasks done (1.1 to 1.4, 2.1, 2.2 and
+  3.1).
+- **Delivery so far** (from `C/evidence.md`, sections 1 and 2):
+  - Sitting 0 collected the inputs with the planned counts.
+  - S1 ran once on `claude-bridge/claude-fable-5-2` at high, made its
+    seven commits, wrote only permitted paths, and is archived.
+  - The script's `--check` exits 0 in all five sections.
+    `check-framework.mjs` gives 41 `ok`, `check-server.mjs` gives
+    `0 problems`, and the draft list is the same as at base.
+  - S1 placed 47 rows (the 34 collected and 13 drift rows) and wrote 22
+    held items and six clause tables.
+- **Practice archive:** `whitespace-failed`, with one finding:
+  `W/conversion/sessions/for-owner.md:118: new blank line at EOF`. This
+  is a defect in S1's delivered text, not in the plan. Change Execute
+  recorded it (`C/evidence.md`, 2.2), and design D2's whitespace
+  normalization removes it before the delivery checks. Task 3.2 appends
+  the owner's answers at the end of that file, so its own commit check
+  will meet the same line first. The practice archive must pass at task
+  6.4. It is recorded here as not passed at this commit, and it is not
+  waived.
+- **One wrong sentence in S1's `progress.md`,** which S1 disclosed itself
+  (step 7 says two check runs differed; they did not). It is left for the
+  audit and Change Review, as `C/evidence.md` says.
+
+### The question put to the owner
+
+Parts 1 to 3 of `W/conversion/sessions/for-owner.md`, as written at
+`3ae36663` and unchanged at `18543715`, presented in full on 2026-11-16:
+
+1. "How it works for you": eight scenarios.
+2. "What you no longer do by hand", and what the design still asks of
+   the owner.
+3. "Questions for the owner": Q1 to Q6, each drafted as recommended, and
+   the two departures that need no answer unless one is wrong (D3, D4).
+
+The planner added one note of its own, on Q5. The rule
+`sessions.planner` would add ten short paragraphs to the text that every
+session always carries. A shorter alternative keeps always-on only the
+parts that apply outside any action, and shows the rest with the actions
+that need them. Choosing it would be a text change for F1.
+
+### Owner's answers
+
+Pending.
