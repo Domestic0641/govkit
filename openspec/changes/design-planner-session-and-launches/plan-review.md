@@ -1168,3 +1168,93 @@ with N2, so that one sitting can close both.
 - **Sequence after the owner's yes:** Change Update in this session
   (design D1, D8 and the Effect envelope; tasks; one new task file),
   Plan Review in this session, then Change Execute resumes with F3.
+
+### Owner's answer (2026-11-16)
+
+Word for word:
+
+~~~~text
+ok 1 - as long we can visually see wich changes/ideas a given session relates to. and its not just a huge list of items in main checkout. this is a big change from teh paseo system though.
+approve second question.
+~~~~
+
+### What it settles
+
+- **N2 (audit item SA-4):** answer 1, with a condition. The change's
+  planner session stays in the project's main checkout and runs each
+  command for the change inside the change's worktree. The condition, in
+  the owner's words: "as long we can visually see wich changes/ideas a
+  given session relates to. and its not just a huge list of items in
+  main checkout."
+- **The owner's remark** "this is a big change from teh paseo system
+  though" is recorded. Today each change's sessions are grouped under
+  the change's worktree. In the design, planner sessions sit in the
+  main checkout and are told apart by name.
+- **N1:** approved as recommended ("approve second question").
+- **The fifth work session (F3):** the reply does not mention it. It is
+  an effect outside the approved envelope ("up to four work sessions"),
+  so the planner does not read a yes into the two answers. It is asked
+  once more, alone. Nothing is launched before the owner's yes.
+
+### The planner's reading of the condition
+
+The owner's condition is short. This is how the planner reads it, to be
+drafted as read, shown on the owner's sheet as a reading, and open to
+the owner at Human Acceptance:
+
+1. **The name says what a session is for.** Every session's name in the
+   harness's own list starts with its target (the idea or the change),
+   then the action and the profile. S1 drafted this (command `session`,
+   `label`). The fix sitting checks that it holds from an idea's first
+   step, that the name follows when an idea becomes a change, and that
+   two planner sessions in the main checkout are told apart by the name
+   alone.
+2. **The main checkout's list stays short.** Only planner sessions sit
+   there, one for each open idea or change. A change's other sessions
+   run in the change's worktree, as drafted. When a target is finished,
+   its planner session leaves the open list: the completion's question
+   on leftovers names it and proposes to close it, and on the owner's
+   yes it is marked closed. No planner session is closed without that
+   yes (the owner's earlier answer, A10).
+3. **One view by target.** `osgk session find` with no target lists the
+   open sessions grouped by target. It reads labels and commits and
+   keeps no list of its own. For each adapter, the draft says what the
+   harness's own list can show (search, sorting, named sessions only)
+   and what is documented but not proven.
+4. **Said plainly where it falls short.** If a harness's own list cannot
+   meet the condition, the sheet says so and names what is missing. It
+   is not claimed as met.
+
+### Confirmed correction
+
+- **N2:** answer 1 with the condition, read as above.
+- **N1:** the approval of the meaning covers the plan's choice of model
+  for each task. Plan Review checks the marks, and the preview at the
+  start of execution shows them. A stronger model than the one the
+  meaning names still needs the owner's approval. The draft already
+  follows this; the sitting moves N1 to the answered questions.
+- **Pending the owner's yes:** one more fix sitting, F3, on
+  `claude-bridge/claude-fable-5-2` at high, and the envelope's "up to
+  four work sessions" becoming "up to five".
+
+**Minimum sufficiency.** The answers change four passages and the
+owner's sheet. The plan's four sittings have run, and the orchestrator
+writes no draft wording, so one sitting is the least that applies them.
+The alternative, leaving N2 open on the sheet for Human Acceptance,
+would carry a material audit item into Change Review unfixed, against
+design D8. **Roadmap impact:** none beyond the two departures already
+recorded.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- `C/design.md`: D1 (one row for F3); D5 (a subsection for the answers
+  after the audit, with the reading of the condition); D8 (F3 and its
+  stops); the Effect envelope (four becomes five, marked as pending the
+  owner's yes); the Documentation Plan's sitting names.
+- `C/proposal.md`: the correction section and "Impact".
+- `C/tasks.md`: one new task, 5.2, for F3.
+- `C/sittings/f3-owner-decisions.md`: new, on F2's frame and paths.
+- Unchanged: the eight decisions, the boundaries, the write paths, the
+  evidence labels, the audit, and every other sitting file.
+- **Return:** Plan Review in this session. Execution authority for F3 is
+  given only by the owner's yes to the fifth work session.
