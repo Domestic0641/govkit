@@ -11,9 +11,12 @@ planner. Session handoff runs on every lifecycle move. This is Item 3b of the
 
 | File | Tests | Time alone (2026-11-12) | What it protects |
 | --- | --- | --- | --- |
-| `tests/osgk-updater.test.mjs` | 33 | 32 s | Kit install and upgrade |
+| `tests/osgk-updater.test.mjs` | 33 declarations | 32 s | Kit install and upgrade |
 | `tests/openspec-preflight.test.mjs` | 36 | 24 s | OpenSpec checks before governed work |
-| `tests/session-handoff.test.mjs` | 135 | 13 s | Session launch, review dispatch, return to the planner |
+| `tests/session-handoff.test.mjs` | 135 | 13 s (before the 2026-11-16 review-polling change added tests) | Session launch, review dispatch, return to the planner |
+
+Counts and times are from the 2026-11-12 pause record; task 0.1 re-measures
+them.
 
 ## Origin and roadmap trace
 
@@ -55,8 +58,11 @@ planner. Session handoff runs on every lifecycle move. This is Item 3b of the
 - `docs/testing.md` is updated: paused table, coverage-gap paragraph and group
   rows.
 
-Time target, in both units: about 40 s of summed file time for the three
-files, and the lane wall-clock for them, recorded from the lane run. Today they
+Time target: about 40 s of summed file time for the three files. Lane
+wall-clock is reported for each entry point with no separate target:
+`session-handoff` runs in `./osgk-test` and the other two in
+`./osgk-test --integration`, so no single lane measures the three, and the
+lane shares are set by Item 3c's new limits. Today they
 sum to about 69 s (re-measured in task 0.1). A miss is reported at Human
 Acceptance, not treated as a failure.
 
