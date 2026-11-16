@@ -21,6 +21,6 @@ After (lane run on the loaded 4-CPU host, `evidence/lane-after.log`; file time =
 | `tests/openspec-archive-rehearsal.test.mjs` | 11.7 |
 | `tests/openspec-archive-transaction.test.mjs` | 7.2 |
 
-Summed file time: 141.0 s against the 100 s target. Lane: 60.0 s for 161 tests (budget 300 s, timeout 600 s). The guidance of about 40 s for the lane is missed (60.0 s): the lane now runs 77 more tests and the rebuilt files run alongside each other on 4 CPUs. Reported for Human Acceptance, not a failure. No over-budget line names these files; no `TEST_LIMITS` entry.
+Summed file time: 141.0 s against the 100 s target: missed. Those times were measured with files running in parallel on 4 CPUs; run alone the same files sum to about 112 s (6.7+6.8+6.9+9.8+7.7+9.6+10.4+8.0+5.7+10.1+10.5+11.7+8.5+5.9 transaction) and the longest single test is 6.2 s. Lane: 60.0 s for 161 tests (budget 300 s, timeout 600 s). The guidance of about 40 s for the lane is missed (60.0 s): the lane now runs 77 more tests and the rebuilt files run alongside each other on 4 CPUs. Reported for Human Acceptance, not a failure. No over-budget line names these files; no `TEST_LIMITS` entry.
 
 Why 13 files: the runner's `--test-timeout` (20 s for medium) also covers a whole file, so the first lane run failed three files that took 20 s or more even though every test was fast. Each former file was split by test (Decision 6) until each is about 12 s or less alone; fixtures moved to `tests/support/`.
