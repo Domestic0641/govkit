@@ -79,8 +79,10 @@ past 30 s.
 - No merging of previously split test files and no limit changes.
 - The lane timeout stays an after-run check; the run is not killed when it
   passes.
-- No Kit payload change: the Kit standard's warning that Node's
-  `--test-timeout` also bounds each file stays true.
+- No Kit payload change. The Kit standard's warning that Node's
+  `--test-timeout` "also bounds each file" is right that it bounds files,
+  though on Node 22 it does not bound individual tests; correcting that Kit
+  text is out of scope.
 - No specification delta (`skip_specs: true`; see design).
 - No roadmap edits and no Windows host action.
 

@@ -83,8 +83,10 @@ tests):
 - Line 165 ("The small-test timeout catches the cost of that.") stays true:
   the after-run check fails the test. Keep it.
 - Split reasons: `branch-cleanup` (line 277), `agent-action-runtime` (line 286,
-  "must stay under the 20 s per-test timeout"), and
-  `openspec-archive-rehearsal` (line 290) say the files were split when the
+  "must stay under the 20 s per-test timeout"),
+  `openspec-archive-rehearsal` (line 290) and `pi-extension` (line 293, "split
+  for the same reason"; state the past-tense reason directly so it does not
+  depend on the line 286 wording) say the files were split when the
   runner's timeout still covered a whole file at 2 s/20 s; they need not be
   merged back.
 - The `test-rules` group row (line 47) gains "group file timeout" in what it
@@ -108,7 +110,13 @@ No live agent check is planned.
   on those two files. Accept: medium file passes all three tests (would have
   been stopped at 20 s before); the small file's test is reported
   `over timeout` and named; the run exits 1; the progress lines show
-  `file timeout 120 s`. Record output in `evidence/real-runner.md`, then
+  `file timeout 120 s`. Also record that the 3 s small test ran to
+  completion and was named only by the after-run check (Node's flag did not
+  stop it). Second E2 case, proving the stop and the lane cap: call `runTests`
+  with `laneBudget: 2` (lane timeout 4 s) on a temporary small file
+  `tests/tmp-hung.test.mjs` with one test that runs about 6 s. Accept: the
+  progress line shows `file timeout 4 s`; Node stops the file at about 4 s;
+  the test or group is named in the failure lines; the run exits 1. Record output in `evidence/real-runner.md`, then
   remove the files and inventory entries and confirm `git status` shows no
   trace.
 - **E3 full runs:** `./osgk-test`, `./osgk-test --integration` and
