@@ -1,4 +1,4 @@
-const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach', 'close-source', 'mark-planner', 'return']);
+const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach', 'close-source', 'mark-planner', 'return', 'review-poll']);
 
 /** Every unsuccessful operation preserves the caller's complete fallback packet. */
 export function handoffResult(implementation, status, reason, packet, details = {}) {
@@ -7,7 +7,7 @@ export function handoffResult(implementation, status, reason, packet, details = 
     implementation,
     status,
     reason,
-    ...(['launched', 'completed', 'returned'].includes(status) && reason !== 'review-collected-with-warnings' ? {} : { manualHandoff: packet }),
+    ...(['launched', 'completed', 'returned', 'pending'].includes(status) && reason !== 'review-collected-with-warnings' ? {} : { manualHandoff: packet }),
   };
 }
 
@@ -35,6 +35,9 @@ export async function sessionHandoff(operation, options = {}) {
   }
   if (implementation === 'paseo' && operation === 'mark-planner') {
     return (await import('./paseo.mjs')).markPlanner(options);
+  }
+  if (implementation === 'paseo-review' && operation === 'review-poll') {
+    return (await import('./review.mjs')).pollReview(options);
   }
   if (['paseo', 'paseo-review'].includes(implementation) && operation !== 'start') {
     return handoffResult(implementation, 'refused', 'paseo-start-only', packet);

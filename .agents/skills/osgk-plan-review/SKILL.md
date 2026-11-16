@@ -280,7 +280,7 @@ with these exact values:
    `--owner-decision <ref>` for an `effectively-new` coverage (cite the Stage 2
    record of the owner's yes) or when the owner decided to continue past round 3.
    For an owner-requested review pass `--owner-request "<their words>"`.
-   `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
+   `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again.
    A bounded round makes no helper call. A helper refusal is not a setup
    failure: fix the command, or correct the classification from the review
    record, or stop for the owner. Never change the recorded values to get past

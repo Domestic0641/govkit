@@ -14,7 +14,13 @@ import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 // Existing release fixtures inspect a committed candidate snapshot, not dirty
 // HEAD or an immutable release claim. No network or publication is involved.
 const candidateRoot = mkdtempSync(join(tmpdir(), 'osgk-bundled-release-'));
-execFileSync('git', ['clone', '--local', '--no-hardlinks', process.cwd(), candidateRoot], {stdio:'pipe'});
+// Share the source's objects read-only instead of cloning; new commits land in the candidate's own store.
+execFileSync('git', ['init', '-q', candidateRoot], {stdio:'pipe'});
+const sourceObjects = join(execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding:'utf8'}).trim(), 'objects');
+mkdirSync(join(candidateRoot, '.git/objects/info'), {recursive:true});
+writeFileSync(join(candidateRoot, '.git/objects/info/alternates'), `${sourceObjects}\n`);
+execFileSync('git', ['-C', candidateRoot, 'fetch', '-q', '--no-tags', process.cwd(), 'HEAD', 'refs/tags/*:refs/tags/*'], {stdio:'pipe'});
+execFileSync('git', ['-C', candidateRoot, 'checkout', '-q', '--detach', 'FETCH_HEAD'], {stdio:'pipe'});
 for (const path of ['.openspec-kit', '.pi/extensions', 'package.json', 'scripts/osgk-release-bundle.mjs']) {
   cpSync(path, join(candidateRoot,path), {recursive:true});
 }
@@ -221,7 +227,8 @@ console.log(JSON.stringify({output, bundleSha256: 'b'.repeat(64), manifestSha256
     local('add', '.'); local('commit', '-qm', 'canonical');
     const sourceCommit = local('rev-parse', 'HEAD');
     local('tag', 'v1.0.0');
-    git(['clone', '--bare', root, remoteUrl]);
+    git(['init', '-q', '--bare', '--initial-branch=main', remoteUrl]);
+    local('push', '-q', remoteUrl, 'HEAD:refs/heads/main', 'refs/tags/v1.0.0');
     local('checkout', '-qb', 'topic');
     writeFileSync(join(root, 'scripts/osgk-release-bundle.mjs'), 'throw new Error("wrong builder");');
     local('add', '.'); local('commit', '-qm', 'topic');

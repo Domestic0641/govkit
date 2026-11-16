@@ -14,6 +14,8 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/governed-publication-policy.test.mjs',
   'tests/external-advisory-publication.test.mjs',
   'tests/confirm-frame-eval.test.mjs',
+  'tests/test-rules.test.mjs',
+  'tests/pi-trust.test.mjs',
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
@@ -32,6 +34,7 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/pi-extension.test.mjs',
   'tests/osgk-updater.test.mjs',
   'tests/osgk-release-bundle.test.mjs',
+  'tests/integration-check.test.mjs',
 ]);
 
 export const ALL_TEST_FILES = Object.freeze([...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]);
@@ -41,6 +44,48 @@ export function validateTestInventory() {
   if (!FAST_TEST_FILES.length || !INTEGRATION_TEST_FILES.length) throw new Error('empty-test-tier');
   return true;
 }
+
+// Size of every unpaused tests/*.test.mjs file (docs/testing.md, "Test rules").
+// small: in-process only (no subprocess, no git, no network). medium: temporary
+// folders and git/openspec subprocesses. A paused file has no size and is
+// never run. There is no large size in the change lane.
+export const TEST_SIZES = Object.freeze({
+  'tests/confirm-frame-eval.test.mjs': 'small',
+  'tests/distribution-boundary.test.mjs': 'small',
+  'tests/documentation-target-review.test.mjs': 'small',
+  'tests/frame-cli-mode.test.mjs': 'small',
+  'tests/governed-publication-policy.test.mjs': 'small',
+  'tests/improvement-organization.test.mjs': 'small',
+  'tests/line-endings.test.mjs': 'small',
+  'tests/local-residue.test.mjs': 'small',
+  'tests/pi-trust.test.mjs': 'small',
+  'tests/roadmap-organization.test.mjs': 'small',
+  'tests/test-rules.test.mjs': 'small',
+  'tests/agent-action-runtime-platform.test.mjs': 'medium',
+  'tests/external-advisory-publication.test.mjs': 'medium',
+  'tests/git-isolation.test.mjs': 'medium',
+  'tests/governance-fact-catalog.test.mjs': 'medium',
+  'tests/governed-workspace.test.mjs': 'medium',
+  'tests/guidance-evaluation-harness.test.mjs': 'medium',
+  'tests/integration-check.test.mjs': 'medium',
+  'tests/openspec-feature-policy.test.mjs': 'medium',
+  'tests/openspec-runtime.test.mjs': 'medium',
+  'tests/osgk-release-bundle.test.mjs': 'medium',
+  'tests/pre-integration-selection.test.mjs': 'medium',
+  'tests/target-creation-check.test.mjs': 'medium',
+});
+
+// Recorded exceptions for files that existed before the limits. An entry may
+// give a measured `fileSeconds` limit and/or `exempt` rules ('clone',
+// 'nested-runner', 'small-spawn'). Entries are only ever removed or lowered:
+// scripts/test-rules.mjs fails when one is added or raised against the merge
+// base.
+export const TEST_LIMITS = Object.freeze({
+  'tests/integration-check.test.mjs': {
+    exempt: ['clone'],
+    reason: 'AE-3 checks that a local clone of the checked tree works; the clone is the behaviour under test.',
+  },
+});
 
 // Explicitly invoked test-only historical apparatus; not an ordinary test tier.
 export const TEST_ONLY_TOOLS = Object.freeze([

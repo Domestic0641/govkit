@@ -120,10 +120,10 @@ no Governance setup. Missing external evidence is a reported limitation, not
 permission to widen its tools.
 
 Local isolated review uses [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery),
-waits within ten minutes, collects one final
+waits up to 60 minutes across `start` and `review-poll` (ending a reviewer whose log has not grown for 5 minutes or whose session failed or is missing, as `review-stalled`, or one still running at 60 minutes), collects one final
 advisory result and stops/archives. Label successful evidence
 `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after
-collection; reject mutations, unlocated, empty or oversized output, timeout or
+collection; reject mutations, unlocated, empty or oversized output, timeout, stall or
 cleanup failure and return the frozen external-reviewer handoff.
 
 For a result with validation problems, the presiding agent reads the text and
@@ -155,7 +155,7 @@ findings, and limitations without silently substituting another selector.
 Record the returned validation report and, for a flagged result, the usability
 decision and its reason in the review record.
 
-If local dispatch cannot honor the selected pair or any containment check,
+If local dispatch cannot honor the selected pair, any containment check, or the stall and 60-minute limits,
 return the frozen external-reviewer handoff with the reason; no partial result
 is admitted. Format-only problems follow the usability decision above instead.
 Reviewer selection grants no mutation authority.

@@ -1,8 +1,8 @@
 import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { mkdtemp, writeFile, rm, readFile, utimes } from 'node:fs/promises';
+import { existsSync, statSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -229,10 +229,12 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
         return JSON.stringify(failure?.includes('start-no-id') ? {} : { agentId: 'new-review' });
       }
       if (args[0] === 'wait' && failure?.includes('timeout') && args[2] !== '30') throw new Error('timeout');
+      if (args[0] === 'wait') return options.wait ? options.wait(args) : JSON.stringify({ agentId: args[1], status: 'idle' });
       if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Archived: false, Cwd: workspace, Provider: 'pi-reviewer',
         Model: failure === 'pair' ? 'provider/default' : 'provider/model', Thinking: 'low' });
       if (args[0] === 'archive' && failure === 'cleanup') throw new Error('archive failed');
       if (args[0] === 'send') sent = options.sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      if (args[0] === 'logs' && args.length === 2 && options.logSize) return 'x'.repeat(options.logSize());
       if (args[0] === 'logs') {
         const body = failure === 'empty' ? ''
           : failure === 'oversized' ? 'z'.repeat(256 * 1024 + 1)
@@ -380,7 +382,8 @@ test('external choice, bad profiles and publication needs start no session', asy
   });
 });
 
-import { readStage1Contract, composeReviewPacket, reviewIdentity, reviewIntake } from '../.openspec-kit/lib/session-handoff/review.mjs';
+import { readStage1Contract, composeReviewPacket, reviewIdentity, reviewIntake, awaitReview, reviewStateRoot,
+  WAIT_SECONDS, STALL_SECONDS, OVERALL_SECONDS, FINISH_RESERVE_SECONDS } from '../.openspec-kit/lib/session-handoff/review.mjs';
 import { composeLifecyclePacket, composeWorkPacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
 const approval = { ownerWords: 'Approve' };
@@ -1369,7 +1372,7 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
       sends.push({ id: args[1], text: await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8') });
       return '{}';
     }
-    if (args[0] === 'wait') return JSON.stringify({ status: agents.get(args[1])?.Status === 'running' ? 'running' : 'idle' });
+    if (args[0] === 'wait') return JSON.stringify({ status: agents.get(args[1])?.Status === 'running' ? 'timeout' : 'idle' });
     if (args[0] === 'archive') agents.get(args[1]).Archived = true;
     if (args[0] === 'agent' && args[1] === 'update') agents.get(args[2]).labels.push(...args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : [])));
     return '{}';
@@ -2519,4 +2522,255 @@ test('a project overlay with planner, reviewer and worker roles and no workflows
   const profiles = await profilesFrom({ ...profileBase, roles });
   const { rolePair } = await import('../.openspec-kit/lib/session-handoff/profiles.mjs');
   for (const role of Object.keys(roles)) assert.deepEqual(rolePair(profiles, role), { model: 'provider/model', thinking: 'high' });
+});
+
+/** A fake clock: each wait advances it by its own timeout, so no test waits in real time. */
+function clock(start = 1_000_000) { let t = start; return { now: () => t, advance: seconds => { t += seconds * 1000; } }; }
+const waitScript = (clk, status) => args => {
+  if (args[3] !== '30') clk.advance(Number(args[3]));
+  return JSON.stringify({ agentId: args[1], status: args[3] === '30' ? 'idle' : status(clk) });
+};
+const reviewState = (clk, extra = {}) => ({ sessionId: 'new-review', startedAt: clk.now(), lastSize: 0, lastGrowthAt: clk.now(), ...extra });
+const callBudget = clk => clk.now() + (WAIT_SECONDS - FINISH_RESERVE_SECONDS) * 1000;
+
+test('awaitReview waits in short intervals and stays pending while the log grows', async () => {
+  const clk = clock(); const state = reviewState(clk); const waits = []; let size = 0;
+  const run = async args => {
+    if (args[0] === 'wait') { waits.push(Number(args[3])); clk.advance(Number(args[3])); return JSON.stringify({ status: 'timeout' }); }
+    size += 10; return 'x'.repeat(size);
+  };
+  const outcome = await awaitReview(state, { run, now: clk.now, budgetDeadline: callBudget(clk) });
+  assert.equal(outcome.outcome, 'pending');
+  assert.deepEqual(waits, [...Array(9).fill(60), 15]);
+  assert.equal(state.lastSize, 100); assert.equal(state.lastGrowthAt, clk.now());
+});
+
+test('awaitReview ends a flat log only after the first 600 s, never earlier in a start', async () => {
+  const flat = async (clk, args) => { if (args[0] === 'wait') { clk.advance(Number(args[3])); return JSON.stringify({ status: 'timeout' }); } return 'same'; };
+  const start = clock(); const early = reviewState(start, { lastSize: 4 });
+  assert.equal((await awaitReview(early, { run: args => flat(start, args), now: start.now, budgetDeadline: callBudget(start) })).outcome, 'pending');
+  assert(start.now() - early.startedAt > STALL_SECONDS * 1000, 'the log was flat for longer than the stall limit');
+  const poll = clock(); const late = reviewState(poll, { startedAt: poll.now() - 540_000, lastGrowthAt: poll.now() - 540_000, lastSize: 4 });
+  assert.equal((await awaitReview(late, { run: args => flat(poll, args), now: poll.now, budgetDeadline: callBudget(poll) })).outcome, 'stalled');
+  const moving = clock(); const growing = reviewState(moving, { startedAt: moving.now() - 540_000, lastGrowthAt: moving.now() - 540_000, lastSize: 4 });
+  let size = 4;
+  const grow = async args => (args[0] === 'wait' ? flat(moving, args) : 'x'.repeat(++size));
+  assert.equal((await awaitReview(growing, { run: grow, now: moving.now, budgetDeadline: callBudget(moving) })).outcome, 'pending');
+});
+
+test('log-read failures alone never end a working reviewer as stalled', async () => {
+  const clk = clock();
+  const late = reviewState(clk, { startedAt: clk.now() - 540_000, lastGrowthAt: clk.now() - 540_000, lastSize: 4 });
+  const run = async args => {
+    if (args[0] === 'wait') { clk.advance(Number(args[3])); return JSON.stringify({ status: 'running' }); }
+    throw new Error('stdout maxBuffer length exceeded');
+  };
+  assert.equal((await awaitReview(late, { run, now: clk.now, budgetDeadline: callBudget(clk) })).outcome, 'pending');
+  assert.equal(late.lastSize, 4);
+});
+
+test('awaitReview reports idle as done, other statuses as failed, and the overall limit', async () => {
+  const clk = clock();
+  const statusRun = status => async args => (args[0] === 'wait' ? JSON.stringify({ agentId: 'new-review', status }) : '');
+  assert.equal((await awaitReview(reviewState(clk), { run: statusRun('idle'), now: clk.now, budgetDeadline: callBudget(clk) })).outcome, 'done');
+  for (const status of ['error', 'closed', undefined]) {
+    assert.equal((await awaitReview(reviewState(clk), { run: statusRun(status), now: clk.now, budgetDeadline: callBudget(clk) })).outcome, 'failed', String(status));
+  }
+  const calls = [];
+  const old = reviewState(clk, { startedAt: clk.now() - OVERALL_SECONDS * 1000 });
+  assert.equal((await awaitReview(old, { run: async args => { calls.push(args); return '{}'; }, now: clk.now, budgetDeadline: callBudget(clk) })).outcome, 'overall');
+  assert.equal(calls.length, 0);
+});
+
+test('an idle reviewer with no located result stays refused, never a stall', async () => {
+  await reviewFixture(async paths => {
+    const result = await sessionHandoff('start', reviewOptions(paths, { failure: 'unlocated' }));
+    assert.equal(result.status, 'refused');
+    assert.equal(result.reason, 'review-result-unlocated');
+  });
+});
+
+/** Review options with a fake clock, scripted wait statuses and a growing log. */
+function clockedOptions(paths, { status = () => 'timeout', grow = true, ...rest } = {}) {
+  const clk = clock(); let size = 0;
+  const options = reviewOptions(paths, rest);
+  Object.assign(options, { now: clk.now, logSize: () => (grow ? (size += 50) : 100) });
+  options.wait = waitScript(clk, status);
+  return { options, clk };
+}
+
+test('a start still on track at its budget returns pending with a private state file and no log text', async () => {
+  await reviewFixture(async paths => {
+    const calls = [];
+    const { options, clk } = clockedOptions(paths, { calls });
+    const began = clk.now();
+    const result = await sessionHandoff('start', options);
+    assert(clk.now() - began <= WAIT_SECONDS * 1000, 'start returns inside its call budget');
+    assert.equal(result.status, 'pending'); assert.equal(result.reason, 'review-running');
+    assert.equal(result.sessionId, 'new-review');
+    assert.equal(result.poll, 'node .openspec-kit/bin/session-handoff.mjs review-poll --session new-review');
+    assert.equal(result.manualHandoff, undefined); assert.equal(result.review, undefined);
+    assert.deepEqual(Object.keys(result).sort(), ['elapsedSeconds', 'implementation', 'logBytes', 'poll', 'reason', 'sessionId', 'status']);
+    assert(!calls.some(args => ['stop', 'archive'].includes(args[0])), 'the reviewer keeps running');
+    const root = reviewStateRoot({ HOME: paths.root }); const file = join(root, 'new-review.json');
+    assert(!root.startsWith(paths.workspace) && !root.startsWith(paths.repository));
+    assert.equal(statSync(file).mode & 0o777, 0o600); assert.equal(statSync(root).mode & 0o777, 0o700);
+    const state = JSON.parse(await readFile(file, 'utf8'));
+    assert.equal(state.sessionId, 'new-review'); assert.equal(state.packet, await options.sent);
+    assert.equal(state.lastSize, result.logBytes); assert(state.diffDirectory.startsWith(root));
+    assert(existsSync(options.diffPath), 'the delivery diff outlives a pending start');
+    assert(!JSON.stringify(result).includes('xxxx'));
+  });
+});
+
+test('a start that finishes inside its budget leaves no state and removes its diff', async () => {
+  await reviewFixture(async paths => {
+    const result = await sessionHandoff('start', reviewOptions(paths, {}));
+    assert.equal(result.reason, 'review-collected');
+    const root = reviewStateRoot({ HOME: paths.root });
+    assert.deepEqual(readdirSync(root), []);
+  });
+});
+
+test('a start whose reviewer fails or stops growing late ends cleanly', async () => {
+  await reviewFixture(async paths => {
+    const calls = [];
+    const failed = clockedOptions(paths, { calls, status: () => 'error' });
+    const result = await sessionHandoff('start', failed.options);
+    assert.equal(result.reason, 'review-stalled'); assert.equal(result.status, 'ambiguous');
+    assert.equal(result.externalReviewer, true); assert(result.manualHandoff.startsWith(STUB_CONTRACT));
+    assert(calls.some(args => args[0] === 'archive'));
+    assert.deepEqual(readdirSync(reviewStateRoot({ HOME: paths.root })), []);
+  });
+});
+
+/** Start a review that stays pending; `poll` then calls review-poll for it with the given wait status script. */
+async function pendingReview(paths, startExtra = {}) {
+  const calls = [];
+  const { options, clk } = clockedOptions(paths, { calls, ...startExtra });
+  const first = await sessionHandoff('start', options);
+  assert.equal(first.status, 'pending');
+  const root = reviewStateRoot({ HOME: paths.root });
+  const poll = (status = () => 'timeout', extra = {}) => {
+    options.wait = waitScript(clk, status); calls.length = 0;
+    return sessionHandoff('review-poll', { ...options, sessionId: 'new-review', ...extra });
+  };
+  return { first, options, clk, calls, poll, root, file: join(root, 'new-review.json') };
+}
+
+test('review-poll returns pending while the log grows, then collects and post-checks', async () => {
+  await reviewFixture(async paths => {
+    const { first, options, calls, poll, root, file } = await pendingReview(paths);
+    const second = await poll();
+    assert.equal(second.status, 'pending'); assert.equal(second.sessionId, first.sessionId);
+    assert(second.elapsedSeconds > first.elapsedSeconds); assert(second.logBytes > first.logBytes);
+    assert.equal(second.manualHandoff, undefined);
+    assert(existsSync(file));
+    const done = await poll(() => 'idle');
+    assert.equal(done.status, 'completed'); assert.equal(done.reason, 'review-collected');
+    assert.equal(done.review, 'No findings.\n## Limitations\nNone.');
+    assert.equal(done.postCheck, 'completed'); assert.equal(done.cleanup, true);
+    assert(calls.some(args => args[0] === 'archive'));
+    assert.deepEqual(readdirSync(root), []);
+    assert(!existsSync(options.diffPath));
+    assert.equal((await poll(() => 'idle')).reason, 'review-session-unknown');
+  });
+});
+
+test('review-poll refuses unknown, mismatched and malformed sessions before any Paseo call', async () => {
+  await reviewFixture(async paths => {
+    const { poll, file } = await pendingReview(paths);
+    for (const [change, expected] of [[{ sessionId: 'other-review' }, 'review-session-unknown'], [{ branch: 'change/y' }, 'review-session-unknown'],
+      [{ change: 'y' }, 'review-session-unknown'], [{ repository: '/elsewhere' }, 'review-session-unknown'],
+      [{ sessionId: '../new-review' }, 'review-session-invalid'], [{ sessionId: 'a/b' }, 'review-session-invalid'], [{ sessionId: '' }, 'review-session-invalid'],
+      [{ sessionId: 'x'.repeat(65) }, 'review-session-invalid'], [{ sessionId: undefined }, 'review-session-invalid']]) {
+      let ran = 0;
+      const result = await poll(undefined, { ...change, run: async () => { ran += 1; return '{}'; } });
+      assert.equal(result.status, 'refused'); assert.equal(result.reason, expected, JSON.stringify(change));
+      assert.equal(ran, 0, JSON.stringify(change));
+    }
+    assert(existsSync(file), 'refusals leave the pending review untouched');
+  });
+});
+
+test('each poll saves its progress, so a later call resumes with the same start time', async () => {
+  await reviewFixture(async paths => {
+    const { poll, file } = await pendingReview(paths);
+    const before = JSON.parse(await readFile(file, 'utf8'));
+    await poll();
+    const after = JSON.parse(await readFile(file, 'utf8'));
+    assert.equal(after.startedAt, before.startedAt); assert(after.lastSize > before.lastSize); assert(after.lastGrowthAt > before.lastGrowthAt);
+    assert.equal(statSync(file).mode & 0o777, 0o600);
+    assert((await poll()).elapsedSeconds >= (after.lastGrowthAt - after.startedAt) / 1000);
+  });
+});
+
+test('a poll ends a stalled or failed reviewer with the same fallback as start, frozen packet included', async () => {
+  await reviewFixture(async paths => {
+    for (const [name, status, grow] of [['failed', () => 'error', true], ['flat log', () => 'timeout', false], ['overall limit', () => 'timeout', true]]) {
+      const { options, clk, poll, root, calls } = await pendingReview(paths, { grow });
+      if (name === 'overall limit') clk.advance(OVERALL_SECONDS);
+      if (name === 'flat log') clk.advance(WAIT_SECONDS);
+      const result = await poll(status);
+      assert.equal(result.status, 'ambiguous', name);
+      assert.equal(result.reason, name === 'overall limit' ? 'review-timeout' : 'review-stalled', name);
+      assert.equal(result.manualHandoff, composeReviewPacket(STUB_CONTRACT, reviewIdentity(options), packet), name);
+      assert.equal(result.manualHandoff, await options.sent, name);
+      assert.equal(result.externalReviewer, true); assert.equal(result.review, undefined);
+      assert(calls.some(args => args[0] === 'stop') && calls.some(args => args[0] === 'archive'), name);
+      assert.deepEqual(readdirSync(root), [], name);
+    }
+  });
+});
+
+test('a poll result has the fields and fallback packet a start would have', async () => {
+  const normalized = value => JSON.parse(JSON.stringify(value).replaceAll(/diff-[A-Za-z0-9]+/g, 'diff-X').replaceAll(/Review \[[0-9a-f]+\]/g, 'Review [X]'));
+  for (const failure of ['no-limitations', 'unlocated']) {
+    await reviewFixture(async paths => {
+      const direct = await sessionHandoff('start', reviewOptions(paths, { failure }));
+      const { poll } = await pendingReview(paths, { failure });
+      const polled = await poll(() => 'idle');
+      assert.equal(polled.status, direct.status, failure);
+      assert.deepEqual(normalized(polled), normalized(direct), failure);
+      assert(polled.manualHandoff.includes('## Feedback to assess'), failure);
+    });
+  }
+});
+
+test('a worktree change between polls is reported by the post-check', async () => {
+  await reviewFixture(async paths => {
+    const { poll, root } = await pendingReview(paths);
+    const result = await poll(() => 'idle', { snapshot: async () => ({ head: 'changed' }) });
+    assert.equal(result.status, 'refused'); assert.equal(result.reason, 'review-post-check-failed');
+    assert.equal(result.postCheck, 'refused'); assert.equal(result.externalReviewer, true);
+    assert.deepEqual(readdirSync(root), []);
+  });
+});
+
+test('state and diffs of a review nobody polled are removed by the next call, without a Paseo call for them', async () => {
+  await reviewFixture(async paths => {
+    const { poll, clk, root, file, calls } = await pendingReview(paths);
+    const orphan = join(root, 'diff-orphan'); await mkdir(orphan);
+    const old = new Date(Date.now() - 2 * 3600_000); await utimes(orphan, old, old);
+    const fresh = join(root, 'diff-fresh'); await mkdir(fresh);
+    clk.advance(OVERALL_SECONDS + WAIT_SECONDS + 1);
+    const result = await poll(undefined, { now: () => Date.now() });
+    assert.equal(result.reason, 'review-session-unknown');
+    assert.deepEqual(readdirSync(root), ['diff-fresh']);
+    assert(!existsSync(file)); assert.equal(calls.length, 0);
+  });
+});
+
+test('review-poll is in the usage text and refuses a missing --session whole, with a corrected command and no Paseo call', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const { usage } = await main(['--help']);
+  assert(usage.includes('review-poll --session <id>'));
+  assert(usage.includes('A review start may return pending: run the returned review-poll command under the same limit until a final result; polling is not a retry.'));
+  const missing = await main(['review-poll'], tmpdir());
+  assert.equal(missing.status, 'refused'); assert.equal(missing.reason, 'session-required');
+  assert.equal(missing.implementation, 'paseo-review');
+  assert.equal(missing.correctedCommand, 'node .openspec-kit/bin/session-handoff.mjs review-poll --session "<id>"');
+  const extra = await main(['review-poll', '--session', 'abc', '--round', '2'], tmpdir());
+  assert.equal(extra.reason, 'unknown-option'); assert.equal(extra.option, '--round');
+  assert.equal(extra.correctedCommand, 'node .openspec-kit/bin/session-handoff.mjs review-poll --session abc');
 });

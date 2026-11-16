@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-import { spawn } from 'node:child_process';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './scripts/test-inventory.mjs';
 import { withoutPaused } from './scripts/paused-tests.mjs';
+import { runTests } from './scripts/test-rules.mjs';
+
+// Runs the tiers under the test rules (docs/testing.md, "Test rules"): static
+// check first, size timeouts, file times against limits, lane total against its budget (reported) and timeout (failed).
 
 validateTestInventory();
 const integration = process.argv.length === 3 && process.argv[2] === '--integration';
 if (process.argv.length > (integration ? 3 : 2)) { process.stderr.write('usage: ./osgk-test [--integration]\n'); process.exitCode = 2; }
 else {
   const files = withoutPaused(integration ? INTEGRATION_TEST_FILES : FAST_TEST_FILES);
-  const child = spawn(process.execPath, ['--import', './tests/support/git-isolation.mjs', '--test', ...files], { stdio: 'inherit' });
-  child.on('exit', (status, signal) => { process.exitCode = status ?? (signal ? 1 : 0); });
+  process.exitCode = await runTests({ files, preload: ['./tests/support/git-isolation.mjs'], failOnUnresolvedBase: false });
 }

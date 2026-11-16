@@ -2,8 +2,7 @@
 
 ## Current result
 
-New roadmap, created 2026-11-12 under DIRECT. Not yet reviewed. It authorizes
-no implementation.
+Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
 
 ## History and authority
 
@@ -11,3 +10,133 @@ no implementation.
   than 10s in main branch via DIRECT action. Make sure this is easily
   reversible. Take a look at the roadmap in dagster-etl regarding tests.
   Mirror that here please."
+- **Launch (owner, 2026-11-15):** approval "2" — the OSGK roadmap update from
+  `~/Dev/reports/2026-11-15-test-suite-review/report.md` revision 2 (owner
+  decisions §8; OSGK plan §5 and §7; Fable 5.2 review in `review.md`).
+  Companion: dagster-etl `test-suite-standards` at `167720e6e`.
+- **Strategy approval (owner, 2026-11-15):** "Approve" of the presented
+  sequence (Items 0–4, deferred list, boundaries) plus the small-project
+  addition to Item 4. The owner asked whether small projects without a
+  release process are exempt; answer adopted: no slow lane without large
+  tests, no release rule without releases, size limits, lane timeout and
+  disposal apply to all. No publication choice was given, so the branch stays
+  local and unpublished.
+
+- **Correction (owner, 2026-11-15):** asked to start Item 0, the owner
+  replied "I refuse to reenable tests until they are fixed. So no", then
+  "Approve" of the correction: remove Item 0's slow lane, fold one
+  quiet-host measurement into Item 1, drop the manual pre-release run, make
+  Item 4 depend on Item 3. Accepted risk: no check covers archiving,
+  integration, the updater or session handoff until Item 3. Change
+  `restore-test-protection` was never created.
+
+- **Correction after Item 2 (owner, 2026-11-15):** `audit-tests` is Done
+  (archived `2026-11-15-audit-tests`, integrated at `f34494ecf`). The owner
+  chose option (a) in its plan preview ("Ok approve") and then "Approve"
+  for the roadmap correction: Item 2's outcome now matches its delivery; the
+  one Git template per session moves to Item 3; in-process helper calls are no
+  longer a goal and happen only as a local fix; the 9 paused files get no
+  Item 2 audit row. Publication to `origin/main` and release of
+  `change/audit-tests` were approved if the review is stable.
+
+- **Correction splitting Item 3 (owner, 2026-11-16):** asked to start Item 3,
+  the owner chose option "A" (no large tests in OSGK), asked for an
+  independent Fable 5.2 medium review of the split (work session
+  `6e7f0327-d7bc-4fac-adbd-8931b54ad48b`), then replied "Approve" to the
+  revised split (3a archive and integration with the shared Git template; 3b
+  updater, preflight, session handoff; 3c Pi extension, action runtime and
+  pause removal) and to this correction, in planner session
+  `d98a183a-2136-4d86-98dc-4c1d48536170`. Accepted: OSGK never exercises its
+  own slow-lane record or large-test disposal. No publication or cleanup
+  release was given with it.
+
+- **Strategy-review correction (owner, 2026-11-16):** after learning a change
+  runs the full suite about four times, the owner asked for "an overall
+  strategy review of this roadmap and the plan for 3a ... against the goal of
+  a usable, effective development workflow with proportional and effective
+  tests". Fable 5.2 medium reviewed it read-only (work session
+  `4dd1b55d-1f1e-43b5-9694-273d1dcd5ef8`). The owner replied "Approve all" to
+  four decisions: (1) this correction, with new Item 3a2 "run each tree once";
+  (2) about 5 minutes of full test runs per change and a 120 s lane after 3c;
+  (3) reuse on by default with a per-project opt-out; (4) update the 3a plan
+  to match before any build. Publication and branch release follow the
+  earlier pattern only if separately approved.
+
+## Improvement scan
+
+- `features/area-based-test-selection`: relevant; referenced in Deferred, not
+  used. Stays active, unchanged.
+- All other active packets (`bugs/*`, other `features/*`): unrelated.
+- No packet effects.
+
+## Cleanup inventory (2026-11-15)
+
+No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
+(tip not in `main`), `roadmap/action-framework-conversion` (Paseo-held).
+
+## Review 2026-11-15 (checkpoint `78794ad29`)
+
+- **Preflight:** automatic entry from Authoring; coverage effectively new;
+  Focused rigor; context-integrated.
+- **Stage 1:** checked the items, order, dependencies and boundaries against
+  the approved strategy and report §5, §7 and §8; checked the links
+  (`docs/testing.md#paused-heavy-tests`, the improvement packet,
+  `scripts/paused-tests.mjs`). Each item has an outcome, dependencies and a
+  next usable state. Both rejected simpler sequences are recorded.
+- **Stage 2:** no findings need a correction. Stable.
+
+## Review 2026-11-15 (correction, checkpoint `f6226a262`)
+
+- **Preflight:** automatic entry; bounded coverage (Item 0 removal and its
+  effects); Verification rigor; context-integrated.
+- **Stage 1:** no remaining reference to Item 0 or a manual run of paused
+  files outside the recorded decision; Item 1 holds the quiet-host
+  measurement; Item 4 depends on Item 3; the graph matches the items; the
+  accepted risk is stated.
+- **Stage 2:** no findings. Stable.
+
+## Review 2026-11-15 (Item 2 correction, checkpoint `639773427`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Item 2 and Item 3 outcomes, header line, this record); Verification rigor; context-integrated.
+- **Stage 1:** checked the edited text against the confirmed strategy, the archived change's proposal and the owner's option (a). Item 2 states what was delivered. The Git template appears once, in Item 3. In-process calls appear only as a local fix. The sequence, dependencies and next usable states are unchanged. All links in both files resolve. `git diff --check` is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; no packet effects.
+
+## Review 2026-11-16 (Item 3 split, checkpoint `7f251dd46`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (outcome
+  paragraph, Terms, sequence and diagram, Item 3 parts, Item 4 dependency,
+  boundaries, this record); Verification rigor; context-integrated.
+- **Stage 1:** checked every point of the approved brief. The outcome,
+  Terms and Item 3 no longer place OSGK tests in a slow lane; the remaining
+  "slow lane" uses are the Kit-standard term, Item 4 and the recorded
+  decisions. 3a, 3b and 3c each have an outcome, dependencies and a next
+  usable state; the shared rules list covers claims by reading, deleted-claim
+  tables, return with a size, no new `TEST_LIMITS` entry, the 300 s share,
+  module load time, defects and `docs/testing.md`. The AE-7 move, the
+  template's per-run or per-file decision and the `repository-test-limits`
+  spec change are in their parts. The diagram matches the items; Item 4's
+  content is unchanged and depends on 3c; the pause boundary applies part by
+  part. Links resolve; `git diff --check` is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; no packet effects.
+
+## Review 2026-11-16 (strategy-review correction, checkpoint `d22e704e9`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (outcome,
+  sequence and diagram, rejected alternatives, Item 3 rules, 3a outcome, new
+  3a2, 3b dependency, 3c lane limits, Deferred, Boundaries, this record);
+  Focused rigor; context-integrated.
+- **Stage 1:** each of the four owner decisions appears once and matches the
+  review's recommendation: per-change budget in the outcome; 3a2 between 3a
+  and 3b with the narrow reuse conditions, opt-out and record wording; time
+  shares in both units; 120 s lane and fast-tier limit in 3c; tree-keyed reuse
+  removed from Deferred; area-based selection after 3c. 3b now depends on
+  3a2; the diagram matches. End-to-end cost question: a change without fix
+  rounds runs two full runs after 3a2; with the 3c lane at 120 s that is at
+  most 4 minutes, inside the 5-minute outcome. The 300 s figure remains only
+  as today's Item 2 rule, which 3c lowers. Links resolve; `git diff --check`
+  is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; `area-based-test-selection` stays active;
+  no packet effects.

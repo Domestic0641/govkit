@@ -676,8 +676,8 @@ Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` sema
 - **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
-- **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
-- **THEN** the helper ends the session and reports the timeout and elapsed time without new polling or deeper instrumentation
+- **WHEN** a `start` or `review-poll` call runs at or after 60 minutes from the review's start and the reviewer has not finished
+- **THEN** that call ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
 
 #### Scenario: A project has a web extension
 - **WHEN** Stage 1 begins in a host with independently selected web tools
@@ -2044,7 +2044,7 @@ Automatic isolation SHALL use exactly one sanctioned validated mechanism, the co
 
 ### Requirement: Isolation failures admit no partial result and selection grants no authority
 Failure of required permission, packet, runtime truth, output collection, session
-end or cleanup SHALL admit no partial result and route to the external reviewer.
+end or cleanup, a stalled reviewer, or expiry of the overall limit SHALL admit no partial result and route to the external reviewer.
 A collected result with only format problems is not an output failure; it
 follows the presiding usability decision.
 Selection SHALL grant no mutation authority.
@@ -2058,8 +2058,12 @@ Selection SHALL grant no mutation authority.
 - **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
-- **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
-- **THEN** the helper ends the session and reports the timeout and elapsed time without new polling or deeper instrumentation
+- **WHEN** a `start` or `review-poll` call runs at or after 60 minutes from the review's start and the reviewer has not finished
+- **THEN** that call ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
+
+#### Scenario: Reviewer stalls
+- **WHEN** during a `review-poll` call the reviewer's log has not grown for 5 minutes, or the session has failed
+- **THEN** the helper ends the session, runs the post-check and reports `review-stalled` with the elapsed time; no partial result is admitted
 
 ### Requirement: Future harnesses extend the one interface and Fresh Reader stays absent
 Future platform support SHALL add a contained local reviewer profile under this
@@ -2154,7 +2158,7 @@ The local isolated reviewer SHALL use the per-host `pi-reviewer` profile with th
 - **THEN** it has no write, edit or shell tool and the repository is unchanged
 
 ### Requirement: The local reviewer runs one bounded session
-The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review.
+The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait for its result within a 60-minute overall limit, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review.
 
 #### Scenario: Local reviewer always starts fresh
 - **WHEN** the local reviewer route dispatches
@@ -2287,7 +2291,7 @@ Pre-launch validation, the 200-character helper-built title, bounded correction 
 
 #### Scenario: Uncertain review start is reconciled
 - **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
-- **THEN** the helper adopts that session, starts no second reviewer, and continues within the same ten-minute ceiling
+- **THEN** the helper adopts that session, starts no second reviewer, and continues under the same review time limits
 
 ### Requirement: Correction coverage follows extent
 A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes, which also approves the isolated review that follows.
@@ -2420,8 +2424,54 @@ When an option is unknown or has no value, and no coverage refusal applies, the 
 ### Requirement: Session-handoff start instructions state its time limit
 Instructions that tell an agent to run `session-handoff.mjs start` SHALL state
 that it blocks until it finishes (a review waits up to 600 seconds), and that
-it needs a Bash time limit of at least 660 seconds.
+it needs a Bash time limit of at least 660 seconds. Instructions for a review
+start SHALL also state that a `pending` result is followed by running the
+returned `review-poll` command, under the same 660-second limit, until a final
+result, and that polling is not a retry.
 
 #### Scenario: Agent dispatches a review or handoff
 - **WHEN** an agent follows the review dispatch or a lifecycle handoff instruction
 - **THEN** the instruction gives the 660-second minimum time limit
+
+#### Scenario: Review start returns pending
+- **WHEN** an agent following review dispatch instructions receives `pending`
+- **THEN** the instruction tells it to run the returned `review-poll` command with a Bash time limit of at least 660 seconds until a final result, and not to start another reviewer
+
+### Requirement: A running local review is polled until it ends
+`start` SHALL wait up to 600 seconds for the reviewer. When the reviewer is still running then, `start` SHALL leave it running and return `pending`, and each `review-poll` call SHALL wait up to a further 600 seconds. A poll SHALL leave the reviewer running only while it is on track: the session is running and its log has grown within the last 5 minutes. Polling a session the helper started for this review SHALL send it nothing and is not a retry.
+
+#### Scenario: Reviewer finishes within the first wait
+- **WHEN** the reviewer finishes within 600 seconds of `start`
+- **THEN** `start` collects, ends the session, runs the post-check and returns the result as before, with no poll needed
+
+#### Scenario: Reviewer is still working when the first wait ends
+- **WHEN** the reviewer is still running when `start`'s 600-second wait ends
+- **THEN** `start` leaves the session running and returns `pending` with the session id, the elapsed time and the exact `review-poll` command; it runs no cleanup or post-check yet
+
+#### Scenario: Poll finds the reviewer on track
+- **WHEN** a `review-poll` call's wait ends while the session is running and its log has grown within the last 5 minutes
+- **THEN** the call returns `pending` again with the session id, elapsed time and log size, and sends nothing to the session
+
+#### Scenario: Poll finds the result
+- **WHEN** the reviewer finishes during a `review-poll` call
+- **THEN** the call collects the result exactly as `start` does, ends the session, runs the post-check against the snapshot taken before the review, and returns the result
+
+#### Scenario: Pending replies stay short
+- **WHEN** `start` or `review-poll` returns `pending`
+- **THEN** the reply contains no reviewer log text and no fallback packet
+
+#### Scenario: Poll names a session the helper did not start
+- **WHEN** `review-poll` names a session for which the helper holds no private review state written by its own `start`
+- **THEN** it refuses with `review-session-unknown` and makes no Paseo call
+
+#### Scenario: No stall before the first wait ends
+- **WHEN** the reviewer's log does not grow during `start`'s 600-second wait
+- **THEN** `start` does not end it for lack of progress; it returns `pending` if the reviewer is still running
+
+#### Scenario: Session id is malformed
+- **WHEN** `review-poll --session` contains characters other than letters, digits and hyphens
+- **THEN** it refuses with `review-session-invalid` and reads no file and makes no Paseo call
+
+#### Scenario: A poll call is interrupted
+- **WHEN** a `review-poll` call is killed before it returns
+- **THEN** the next `review-poll` for that session continues from the saved review state, with the same start time and overall limit
