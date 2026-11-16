@@ -15,3 +15,7 @@
 | Review Finding 3: `failureLines` takes an extra `sizes` argument not named in the design (trivial) | Yes, disclosed in `evidence.md`. | Accept as an implementation detail; no change. |
 
 No implementation or plan correction is needed. Result: **ready for Human Acceptance**.
+
+## Human Acceptance (owner, 2026-11-16)
+
+Owner: "complete" — accepts the delivery with the three recorded limitations (race not reproduced before the fix; lane near its 120 s budget with the log reporter's cost unmeasured; extra `sizes` argument) and approves Change Complete.
