@@ -196,3 +196,25 @@ difference to record.
 - **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
   osgk-plan-review --note "Execute escalation: owner's read (design D6)"`,
   run after this record is committed.
+
+### 3.2 Owner's answers copied
+
+Second Execute orchestrator (Pi, `claude-bridge/claude-opus-5-5`,
+medium), started by Plan Review's launch at `4c6dc1a6`.
+
+- **Prerequisite (design D8):** `C/plan-review.md` has the section
+  "Execute escalation: owner's read (design D6)" with the owner's three
+  messages word for word ("Owner's answers", "Owner's reply to the
+  proposed correction", "Owner's confirmation"), the sorting A1 to A12,
+  and a Result: "Prerequisite supplied; plan corrected and stable at
+  `41a9751c`". No meaning change is left open: C1 to C3 are confirmed and
+  in the plan, and Q1 is answered. `git diff 41a9751c 4c6dc1a6` changes
+  only `C/plan-review.md`, so the plan is the reviewed one.
+- **Copy:** the three messages, in order, each with its date
+  (2026-11-16) and its subsection, extracted mechanically from the
+  `~~~~text` blocks of that section and appended under "Owner answers"
+  of `W/conversion/sessions/for-owner.md`. Nothing else in the file
+  changed (the diff adds 31 lines and removes none).
+  The blank line that ended the file (noted in 2.2) now separates the
+  heading from the first message, so `git diff --check` finds nothing.
+- **Commit:** `29a62a25` "A6b owner read: answers".

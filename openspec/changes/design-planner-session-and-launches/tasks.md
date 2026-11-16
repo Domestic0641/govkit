@@ -55,7 +55,7 @@ audit and fix work, and never tick these tasks.
   - Tick this task and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
   - Run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --note "Execute escalation: owner's read (design D6)"`.
   - A `returned` or `launched` result ends this Execute session with the helper's report. If the handoff cannot start, return its manual packet.
-- [ ] 3.2 In the Execute session that Plan Review starts after the read, copy the owner's answers into the sheet.
+- [x] 3.2 In the Execute session that Plan Review starts after the read, copy the owner's answers into the sheet.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: owner's read (design D6)" with the owner's answers word for word, the sorting of each one (no change, text change or meaning change) and a result, and that no meaning change is left open there. Otherwise stop (design D8).
   - Copy the owner's three messages of that section word for word, in order, into "Owner answers" of `W/conversion/sessions/for-owner.md`, each with its date and the subsection it comes from ("Owner's answers", "Owner's reply to the proposed correction", "Owner's confirmation"). Change nothing else.
   - Commit `A6b owner read: answers`, and record the commit in `C/evidence.md`.
