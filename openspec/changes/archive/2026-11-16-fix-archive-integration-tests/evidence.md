@@ -140,3 +140,17 @@ Lane 46.2 s of 300 s budget, mode=full. Only this record changed after the check
   belongs to Item 3c through a separate Improvement Capture.
 - Time-result limits: the rehearsal-group (53.6 s vs 40 s) and lane (43.0 s vs
   40 s) guidance were waived by the owner (Round 3), not passed.
+
+## Completion: pre-integration check on the integrated tree
+
+- X (step 5 checked tree): `74fefe71b74af4a937445b85bb24ff7652b58ad0`.
+- T: `e0bc7ef2f3b567666df6b0b02f5ea6d2f1ad4f3a`. C before this record:
+  `23bd3014a44c01b5e58821c56d92d32a614b00d3`.
+- I (conflict-free `git merge-tree --write-tree T C`):
+  `bb94329ab49c0faa46a0ccc1606cb96da60058a1`, checked through a throwaway
+  two-parent commit with no ref.
+- `./osgk integration-check run`: `pre-integration check: pass`; declaration
+  digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+  (the same on T and C; the declaration is unchanged); command
+  `node scripts/pre-integration-check.mjs`; exit 0; 50119 ms; lane 45.8 s of
+  300 s. Only this record changed after the check.
