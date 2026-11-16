@@ -109,3 +109,10 @@ defect, not an acceptance item.
 - Stage 2: no open finding. Every acceptance criterion is met or waived by
   the owner. Remaining Human Acceptance item: the deleted-claim table (one
   deletion, AE-7).
+
+Human Acceptance (2026-11-16): owner "Approve" to the deleted-claim table
+(only AE-7 deleted, as a duplicate of integration-check AE-3). The time result
+was met (total) or waived (group and lane, Round 3). Change Review result:
+**accepted**. Next: Change Complete, passing `--preserved-evidence` for
+`lane-after.log`, `lane-baseline.log`, `pre-integration-check.log` and
+`lane-final.log`.
