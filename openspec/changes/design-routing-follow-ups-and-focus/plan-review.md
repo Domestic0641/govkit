@@ -798,3 +798,21 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
     write shows the label it replaces). It also sets STATUS.md's 3r2 row.
   - **Task 7.4:** re-checks the restated row.
   - **Unchanged:** the S3 task file and the envelope. No launch is added.
+
+### E2 return: Plan Review (bounded, context-integrated)
+
+- **Placement:** tip `d202ae02`, worktree clean.
+- **Readiness:**
+  - `isPlanningComplete: true`; strict validation passes.
+  - 23 tasks: 19 done (7.1 included); 7.2 to 7.5 open.
+  - The practice archive reports `passed`.
+- **Task files:** unchanged since `c0b45437`.
+- **Check:**
+  - D8's E2 entry, the restated Evidence row and tasks 7.2 to 7.4 agree.
+  - 7.3's held-item text is exact.
+  - No launch or model is added, and the envelope is unchanged.
+  - No new defect.
+- **Result:** stable at `d202ae02`. E2 is closed by owner decision A.
+  Execution resumes at 7.2 (record only) in a fresh Change Execute
+  session. Its delivery goes to Change Review round 2, which also runs the
+  paper replays (a) to (c) on the final text (`findings.md`, CR3).
