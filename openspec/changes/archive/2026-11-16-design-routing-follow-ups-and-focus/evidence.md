@@ -1618,3 +1618,85 @@ branch; the integration itself is step 12's merge.
   `- **Status:** Done; [design-routing-follow-ups-and-focus](../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).`
 - Entry state: the file was clean at HEAD, with bytes equal to T's
   (sha256 `8e44016532bf8e5e6721e38cb076141d8b0c7b993d192df34da08b7c0bf1676b`).
+
+### 17.4 Practice archive and pre-integration check (X): waived
+
+`openspec-archive-rehearsal.mjs --change design-routing-follow-ups-and-focus
+--target-ref 04dc4bb6… --run-integration-check --roadmap-file
+roadmaps/action-framework-conversion/roadmap.md --json`, source
+`56914552`, with the Done status edit prepared. Three runs; the last
+JSON is saved outside the repository at
+`/tmp/a6a-complete/rehearsal-saved.json` and is the step 7 comparison
+input.
+
+- **Archive, specs and whitespace:** every run passes them. Both
+  whitespace checks (`synchronized-specs`, `prospective-integration`)
+  return 0 with no findings; `specCombination` `passed`, no comparisons
+  (no touched specs). Merged tree X `5af837795eaf2b0594a779f3ebdef7cf2d3090d6`.
+- **Pre-integration check: fail, all three runs.** Declaration from T
+  (`8064a6c3…`, the branch's is the same, one run each), command
+  `node scripts/pre-integration-check.mjs`, exit 1, `the test suite
+  failed`, mode `full` (selected by the archived `model-roles.yaml`).
+  Durations 257 s, 193 s and 195 s. The first ran while another session's
+  four-CPU stress script was running. The 40-line output tail names no
+  failing test, so the cause is not identified.
+- **The same tree outside the rehearsal:** the declared check run by
+  hand in temporary worktrees outside the repository exits 0 on the
+  merged tree before archive (`0c8b8f24`, 119.5 s), on the exact tree X
+  (110.3 s) and on X with a quarantine object directory set as the
+  rehearsal sets it (123.0 s). A fourth reproduction (HEAD at T, files
+  holding X) was interrupted by the owner and gave no result.
+- **Restoration:** after each failed run the roadmap file was restored
+  to its entry bytes (sha256 `8e440165…`, verified), then re-prepared
+  with the identical Done edit from the same T before the next.
+- **Owner waiver.** Asked to waive the failed practice-archive check on
+  tree `5af83779` and the later check on the integrated tree, accepting
+  that the failure is unexplained, the owner answered "waiver confirme.d
+  go ahead." (2026-11-16), after first asking to skip the tests because
+  the change is documentation only.
+  **pre-integration check: waived** for X `5af83779` and for step 11's
+  integrated tree I. It is not passed. Risk carried: the failure is
+  unexplained and could be a defect on `main` or in the rehearsal's way
+  of running the check; this change adds no live code.
+
+### 17.5 Archive
+
+- `openspec-native.mjs archive design-routing-follow-ups-and-focus --json
+  --yes`: archived as `2026-11-16-design-routing-follow-ups-and-focus`,
+  `specsUpdated: false`, no warnings. The active folder is gone; the
+  change is only at
+  `openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`.
+- `openspec-archive-rehearsal.mjs --compare-synced` against the saved
+  practice result: `passed`, no paths. No change under `openspec/specs/`.
+- `openspec validate --specs --strict`: 28 passed, 0 failed.
+- Links: none to rewrite (17.1). The 13 links inside the folder resolve
+  from the archive. The roadmap's new Done link resolves to the archive
+  folder.
+- Paseo workspace `wks_3dd3f096a007f886`, its worktree and its branch are
+  retained (human-managed).
+
+### 17.6 Strategy reconciliation: material, for Roadmap Develop
+
+The Done Status entry is the only roadmap write in this completion. The
+rest of A6a's reconciliation is material and goes to a separate Roadmap
+Develop run for `action-framework-conversion` after integration:
+
+- **Departures from A6a's text:** no related-ideas planner action (rules
+  *primary idea first* and *close with a trace* instead); four fixed
+  follow-up outcomes with a closing rule, later revised by CR-R2, round 3
+  and D11/D12 (follow-ups found by reference, proposed ideas); held rows
+  placed four ways, not three; the trace table is a closing rule, not a
+  review step; the footer becomes an owner question and a held item.
+- **Owner's Q14 answer:** "roadmap" and "improvement" end at cutover.
+- **Held items carried:** to A4b, C3-1 to C3-3, H-A4b-3 to H-A4b-6 and
+  H-R1 to H-R20 (the two borderline H-A4b-6 omissions stand); to A6b, its
+  held items; to A1d, H-A1d-1 (the `osgk follow-up` helper). These strain
+  A4b's boundary (Review Finding 4 of the CR-R2 review).
+- **H-L1:** the held cleanup-protocol line, addressed to a new idea
+  ("cleanup protocol for leftovers"), which is also where tidying proposed
+  ideas that never align could be designed. Under today's kit it is
+  offered to the owner as a proposed next step (an improvement or roadmap
+  item); completion creates nothing for it.
+- **Other limitations carried** are those listed in `findings.md`, "Human
+  Acceptance (2026-11-16)", and the new `not in ledger` line of 17.2 for
+  A4b's complete ledger.
