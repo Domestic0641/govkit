@@ -67,4 +67,4 @@ Claim changes: only AE-7 is deleted. Merged onto one run: CLI + function roadmap
 
 ### Owner decision on the residual (CR5)
 
-The owner accepted the residual: rehearsal group 53.6 s against 40 s guidance and lane 43.0 s against about 40 s guidance. Both targets are recorded as **waived**, not passed. The total target (98.4 s against about 100 s) is met. No real-archive coverage is deleted.
+The owner accepted the residual: rehearsal group 53.6 s against 40 s guidance and lane 43.0 s against about 40 s guidance. Both targets are recorded as **waived**, not passed. Source: the owner waiver recorded in `findings.md` Round 3 ("I'll waive it", 2026-11-16, planner session). The total target (98.4 s against about 100 s) is met. No real-archive coverage is deleted.
