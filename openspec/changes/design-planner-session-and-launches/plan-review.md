@@ -2094,3 +2094,60 @@ owner start a Roadmap Develop update after it, for this roadmap, the
 runtime roadmap and item 7 of the owner-configured models roadmap.
 
 **Coverage of the correction:** `bounded`.
+
+### Owner's answer (2026-11-16)
+
+The planner asked: "Reply 'approve' to say yes to A, B, C as recommended
+and D. Otherwise tell me which to change. I will not start anything on
+a partial or unclear answer this time." Word for word:
+
+~~~~text
+approve.
+~~~~
+
+### What it confirms
+
+One explicit word, to the four lettered points above as the planner put
+them:
+
+- **A. The meaning as corrected after the audit:** confirmed, in its
+  four parts (where the planner session works; Paseo as one adapter;
+  the layout, as the planner's reading; the models for tasks).
+- **B. The fifth work session (F3):** confirmed. The record "taken from
+  an opt-out; confirmation asked" (`C/findings.md`, Review Finding 1)
+  now reads: confirmed by the owner after it ran.
+- **C. The main checkout after an integration:** as recommended. The
+  cleanup brings the main checkout's default branch up to date itself
+  when it runs from that checkout and the checkout is clean and on the
+  default branch. Otherwise the checkout is kept as it is and the
+  closing message says so.
+- **D. The sixth work session (F4):** approved, on
+  `claude-bridge/claude-fable-5-2` at high, for the five things listed
+  under D.
+
+Nothing is read into the answer beyond those four points. The roadmap
+update stays a recommendation, for the owner to start separately.
+
+**Minimum sufficiency.** One short sitting inside the paths of the
+earlier fix sittings, and plan notes. No operation, rule or adapter is
+added. C changes one adopted safety clause, as held text with its
+clause shown, and only for the caller's own clean checkout.
+**Roadmap impact:** none new.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- `C/design.md`: D1 (one row for F4); D5 (a subsection for the owner's
+  confirmations and decision after Change Review round 1); D8 (F4 and
+  its stop); the Effect envelope (five becomes six); the sitting names
+  in "The plain-language pass", the Documentation Plan and Risks.
+- `C/proposal.md`: before-and-after notes in "Why", "What Changes"
+  item 4, "Outcome and burden" and "Pending real-use proof"; "Impact"
+  (six work sessions, and the roadmap route); "Answers after the audit".
+- `C/tasks.md`: a new section 7, for F4 and the closing checks on its
+  text.
+- `C/sittings/f4-review-fixes.md`: new, on F3's frame and paths.
+- Unchanged: the eight decisions, the boundaries, the write paths, the
+  evidence labels, the audit, and every other sitting file.
+- **Return:** Plan Review in this session, then Change Execute resumes
+  at task 7.1, and its delivery returns to Change Review as round 2,
+  `bounded`.
