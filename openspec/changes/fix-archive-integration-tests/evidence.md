@@ -32,3 +32,7 @@ Run alone: 14 tests pass, file 24 s (was 147 s) on the loaded host; longest test
 ## 3.2 default-branch-integration rebuild
 
 Run alone: 17 tests pass, file 25 s (was 154 s) on the loaded host; longest test 6.6 s. Levers: template copies, shell `git`/`gh`/`paseo` stand-ins, the 100 s test split into six named tests on fresh fixtures (idempotence/drift/policy; conflict and default race; released cleanup journeys; push read-back; imported default and hidden paths; active source and enhancement; startup protection). Template fix found on the way: a copied index has stale file times, so `gitFixture` refreshes it (`update-index --refresh`) or the command's caller-state check sees a changed index. Changes of intent: the success-only teardown of recoverable worktrees is gone (the fixture copy is always removed by `t.after`); the later "default-unrelated is preserved" assertion after the enhancement merge is covered where the default is advanced (imported test).
+
+## 3.3 openspec-archive-rehearsal rebuild
+
+Run alone: 42 tests pass, file 70 s (93.6 s for the 49 tests measured just before on the same host, 159 s in the loaded task 0.1 profile); longest test 6.1 s. Levers: Decision 3 merges (see `evidence/claims.md`); AE-7 deleted as a duplicate of `integration-check` AE-3 after confirming `rehearse()` passes `ref` and `tree` to `runCheck` (rehearsal.mjs:465). No template: the file's fixtures have no remote.

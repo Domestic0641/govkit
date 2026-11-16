@@ -421,12 +421,23 @@ test('invalid evidence claims fail closed even without raw whitespace findings',
 });
 
 
-test('optional EOF correction changes only disposable eligible terminal bytes', async t => {
+test('optional EOF correction changes only disposable eligible terminal bytes, refuses ambiguous Markdown boundaries, and digests the original bytes', async t => {
   const root = await fixture(t);
+  // One rehearsal covers the eligible spec and the four ambiguous boundaries,
+  // which differ only in input: each lives in its own untouched spec.
+  const ambiguous = ['hard break  ', '    indented code', '```\ncode\n```', '~~~\ncode'];
+  const eligiblePath = 'openspec/specs/untouched/spec.md';
   await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
-  await writeFile(join(root, 'openspec/specs/untouched/spec.md'), accepted + '\n');
+  await writeFile(join(root, eligiblePath), accepted + '\n');
+  const ambiguousPaths = [];
+  for (const [index, suffix] of ambiguous.entries()) {
+    const path = `openspec/specs/ambiguous-${index}/spec.md`;
+    ambiguousPaths.push(path);
+    await mkdir(join(root, `openspec/specs/ambiguous-${index}`), { recursive: true });
+    await writeFile(join(root, path), accepted + '\n' + suffix + '\n\n');
+  }
   git(root, ['add', '.']);
-  git(root, ['commit', '-qm', 'Surplus spec EOF']);
+  git(root, ['commit', '-qm', 'Surplus spec EOF and meaningful boundaries']);
   const before = await snapshot(root);
   const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
   assert.equal(output.status, 'passed', JSON.stringify(output));
@@ -437,9 +448,17 @@ test('optional EOF correction changes only disposable eligible terminal bytes', 
     assert.ok(original.subarray(0, corrected.length).equals(corrected));
     assert.match(original.subarray(corrected.length).toString(), /^\n+$/);
   }
+  // EOF correction refuses ambiguous Markdown: hard break, indented code, backtick fence, tilde fence.
+  for (const [index, path] of ambiguousPaths.entries()) {
+    assert.equal(output.corrections.some(item => item.path === path), false, `no correction for ${JSON.stringify(ambiguous[index])}`);
+  }
+  // syncedSpecs digests retain bytes before optional EOF normalization.
+  const correction = output.corrections.find(item => item.path === eligiblePath);
+  assert.ok(correction);
+  assert.equal(output.syncedSpecs[eligiblePath], createHash('sha256').update(Buffer.from(correction.original, 'base64')).digest('hex'));
+  assert.notEqual(output.syncedSpecs[eligiblePath], createHash('sha256').update(Buffer.from(correction.corrected, 'base64')).digest('hex'));
   assert.deepEqual(await snapshot(root), before);
 });
-
 
 test('EOF retry re-prepares the same roadmap overlay and restores entry state after failure', async t => {
   const root = await roadmapFixture(t);
@@ -476,21 +495,6 @@ test('EOF retry re-prepares the same roadmap overlay and restores entry state af
   assert.equal(git(root, ['diff', '--cached']), '');
   assert.deepEqual({ ...afterRestore, index: null }, { ...restored, index: null });
 });
-
-
-for (const suffix of ['hard break  ', '    indented code', '```\ncode\n```', '~~~\ncode']) {
-  test(`EOF correction refuses ambiguous Markdown: ${JSON.stringify(suffix)}`, async t => {
-    const root = await fixture(t);
-    await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
-    await writeFile(join(root, 'openspec/specs/untouched/spec.md'), accepted + '\n' + suffix + '\n\n');
-    git(root, ['add', '.']);
-    git(root, ['commit', '-qm', 'Meaningful boundary']);
-    const before = await snapshot(root);
-    const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
-    assert.equal(output.corrections?.length || 0, 0);
-    assert.deepEqual(await snapshot(root), before);
-  });
-}
 
 
 test('standalone final checker preserves quarantine and rechecks trusted evidence after later edits', async t => {
@@ -575,30 +579,15 @@ test('forced archive divergence is detected and restored from the accepted commi
   assert.deepEqual(await snapshot(root), before);
 });
 
-test('syncedSpecs digests retain bytes before optional EOF normalization', async t => {
-  const root = await fixture(t);
-  const path = 'openspec/specs/untouched/spec.md';
-  await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
-  await writeFile(join(root, path), accepted + '\n');
-  git(root, ['add', '.']);
-  git(root, ['commit', '-qm', 'Surplus EOF']);
-  const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
-  assert.equal(output.status, 'passed', JSON.stringify(output));
-  const correction = output.corrections.find(item => item.path === path);
-  assert.ok(correction);
-  assert.equal(output.syncedSpecs[path], createHash('sha256').update(Buffer.from(correction.original, 'base64')).digest('hex'));
-  assert.notEqual(output.syncedSpecs[path], createHash('sha256').update(Buffer.from(correction.corrected, 'base64')).digest('hex'));
-});
-
 // These real merge trees protect against accidentally treating semantic or
 // indentation changes as Completion-owned formatting.
 for (const example of [
-  { name: 'Markdown trailing tab', path: 'note.md', left: 'same\t\n', right: 'same \n', classification: 'whitespace' },
+  { name: 'Markdown trailing tab', path: 'note.md', left: 'same\t\n', right: 'same \n', classification: 'whitespace', rehearse: true },
   { name: 'generated output', path: '.openspec-kit/docs/generated/canary.html', left: 'left\n', right: 'right\n', classification: 'generated' },
   { name: 'accepted spec meaning', path: specPath, left: 'left\n', right: 'right\n', classification: 'judgment' },
   { name: 'Markdown indentation', path: 'note.md', left: ' same\n', right: '  same\n', classification: 'judgment' },
   { name: 'YAML indentation', path: 'note.yaml', left: ' key: value\n', right: '  key: value\n', classification: 'judgment' },
-  { name: 'Markdown hard break', path: 'note.md', left: 'same  \n', right: 'same\n', classification: 'judgment' },
+  { name: 'Markdown hard break', path: 'note.md', left: 'same  \n', right: 'same\n', classification: 'judgment', rehearse: true },
   { name: 'captured evidence', path: 'openspec/changes/canary-change/evidence/report.md', left: 'same\t\n', right: 'same \n', classification: 'judgment' },
 ]) {
   test(`conflict classification: ${example.name}, without repository writes`, async t => {
@@ -622,7 +611,7 @@ for (const example of [
     assert.deepEqual(output.resolution, [{ path: example.path, class: example.classification }]);
     assert.equal(output.mechanical, example.classification !== 'judgment');
     assert.deepEqual(await snapshot(root), before);
-    if (example.path !== specPath) {
+    if (example.rehearse) { // the full rehearsal repeats the classification for one mechanical and one judgment case
       const rehearsal = await rehearse(root, 'canary-change', 'target');
       assert.equal(rehearsal.status, 'merge-conflict', JSON.stringify(rehearsal));
       assert.deepEqual(rehearsal.resolution, output.resolution);
@@ -808,16 +797,23 @@ test('spec combination: comparison archive failure identifies its phase', async 
 });
 
 
-test('blocking whitespace hints distinguish captured evidence, correctable specs and delivery defects', async t => {
+test('whitespace hints: blocking findings name captured evidence, correctable specs and change Markdown, and delivery defects are not hinted', async t => {
   const root = await fixture(t, modified.replace('The system SHALL preserve behavior.', 'The system SHALL preserve behavior.\t'));
   git(root, ['branch', 'target']);
   const capture = 'openspec/changes/canary-change/evidence/install-tty.log';
-  await mkdir(join(root, 'openspec/changes/canary-change/evidence'), { recursive: true });
+  const change = join(root, 'openspec/changes/canary-change');
+  const source = name => `openspec/changes/canary-change/${name}`;
+  await mkdir(join(change, 'evidence'), { recursive: true });
   await writeFile(join(root, capture), 'captured\r\n');
   await writeFile(join(root, 'source.txt'), 'delivery  \n');
-  git(root, ['add', '.']);
-  git(root, ['commit', '-qm', 'Whitespace label inputs']);
+  await writeFile(join(change, 'design.md'), `${await readFile(join(change, 'design.md'), 'utf8')}\n`);
+  await writeFile(join(change, 'proposal.md'), `${await readFile(join(change, 'proposal.md'), 'utf8')}Trailing spaces.  x\nSpaces.   \n`);
+  await writeFile(join(change, 'fence.md'), 'text\n```\ncode\n\n');
+  await writeFile(join(change, 'break.md'), 'line  \n\n');
+  await writeFile(join(change, 'evidence/notes.md'), 'captured\n\n');
+  await commitAll(root, 'Whitespace label inputs');
   const before = await snapshot(root);
+  // Blocking whitespace hints distinguish captured evidence, correctable specs and delivery defects.
   const bare = cli(root);
   assert.equal(bare.code, 1);
   assert.equal(bare.output.status, 'whitespace-failed');
@@ -827,27 +823,7 @@ test('blocking whitespace hints distinguish captured evidence, correctable specs
   assert.deepEqual(findings.find(item => item.path === specPath).hint, { kind: 'completion-correctable' });
   assert.equal(findings.find(item => item.path === 'source.txt').hint, undefined);
   assert.ok(findings.every(item => item.disposition === 'blocking'));
-  const qualified = cli(root, ['--preserved-evidence', capture]);
-  assert.equal(qualified.code, 1);
-  assert.equal(qualified.output.status, 'whitespace-failed');
-  assert.ok(qualified.output.whitespace.findings.filter(item => item.path.endsWith('/evidence/install-tty.log'))
-    .every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
-  assert.deepEqual(await snapshot(root), before);
-});
-
-test('surplus terminal blank lines in change Markdown are correctable; evidence, trailing spaces, fences and hard breaks are not', async t => {
-  const root = await fixture(t);
-  git(root, ['branch', 'target']);
-  const change = join(root, 'openspec/changes/canary-change');
-  const source = name => `openspec/changes/canary-change/${name}`;
-  await mkdir(join(change, 'evidence'), { recursive: true });
-  await writeFile(join(change, 'design.md'), `${await readFile(join(change, 'design.md'), 'utf8')}\n`);
-  await writeFile(join(change, 'proposal.md'), `${await readFile(join(change, 'proposal.md'), 'utf8')}Trailing spaces.  x\nSpaces.   \n`);
-  await writeFile(join(change, 'fence.md'), 'text\n```\ncode\n\n');
-  await writeFile(join(change, 'break.md'), 'line  \n\n');
-  await writeFile(join(change, 'evidence/notes.md'), 'captured\n\n');
-  await commitAll(root, 'Change Markdown whitespace inputs');
-  const findings = cli(root).output.whitespace.findings;
+  // Surplus terminal blank lines in change Markdown are correctable; evidence, trailing spaces, fences and hard breaks are not.
   const named = name => findings.filter(item => item.path.endsWith(`/${name}`));
   const eof = name => named(name).find(item => item.message === 'new blank line at EOF.');
   assert.deepEqual(eof('design.md').hint, { kind: 'completion-correctable', sourcePath: source('design.md') });
@@ -857,9 +833,15 @@ test('surplus terminal blank lines in change Markdown are correctable; evidence,
   assert.equal(eof('fence.md').hint, undefined);
   assert.equal(eof('break.md').hint, undefined);
   assert.deepEqual(eof('notes.md').hint, { kind: 'preserved-evidence-candidate', sourcePath: source('evidence/notes.md') });
-  const qualified = cli(root, ['--preserved-evidence', source('evidence/notes.md')]).output.whitespace.findings
-    .filter(item => item.path.endsWith('/evidence/notes.md'));
-  assert.ok(qualified.length && qualified.every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
+  // Qualified evidence is accepted as preserved and loses its hint.
+  const qualified = cli(root, ['--preserved-evidence', capture, '--preserved-evidence', source('evidence/notes.md')]);
+  assert.equal(qualified.code, 1);
+  assert.equal(qualified.output.status, 'whitespace-failed');
+  for (const suffix of ['/evidence/install-tty.log', '/evidence/notes.md']) {
+    const own = qualified.output.whitespace.findings.filter(item => item.path.endsWith(suffix));
+    assert.ok(own.length && own.every(item => item.disposition === 'preserved-evidence' && item.hint === undefined), suffix);
+  }
+  assert.deepEqual(await snapshot(root), before);
 });
 
 const passingCheck = 'version: 1\ncommand: [node, -e, process.exit(0)]\n';
@@ -941,36 +923,6 @@ test('the checked tree is the merged tree when T is ahead and the real repositor
   assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
   assert.equal(output.integrationCheck.targetCommit, targetTip);
   assert.notEqual(output.integrationCheck.treeId, git(root, ['rev-parse', 'HEAD^{tree}']));
-  assert.deepEqual(await snapshot(root), before);
-  assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
-  assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);
-});
-
-test('AE-7 a declared check that clones the checked worktree passes the practice gate', async t => {
-  const root = await fixture(t);
-  await mkdir(join(root, 'scripts'), { recursive: true });
-  await writeFile(join(root, 'scripts/check.mjs'), [
-    "import {execFileSync} from 'node:child_process';",
-    "import {mkdtempSync, rmSync} from 'node:fs';",
-    "import {tmpdir} from 'node:os';",
-    "import {join} from 'node:path';",
-    "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();",
-    "const clone = mkdtempSync(join(tmpdir(), 'osgk-ae7-clone-'));",
-    "try {",
-    "  execFileSync('git', ['clone', '--local', '--no-hardlinks', '.', clone], {stdio: 'ignore'});",
-    "  const cloned = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: clone, encoding: 'utf8'}).trim();",
-    "  if (cloned !== head) process.exit(9);",
-    "} finally { rmSync(clone, {recursive: true, force: true}); }",
-  ].join('\n') + '\n');
-  await mkdir(join(root, '.osgk'), { recursive: true });
-  await writeFile(join(root, '.osgk/integration-check.yaml'), 'version: 1\ncommand: [node, scripts/check.mjs]\n');
-  await commitAll(root, 'Declared check that clones the check');
-  const before = await snapshot(root);
-  const output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
-  assert.equal(output.status, 'passed', JSON.stringify(output.integrationCheck));
-  assert.equal(output.integrationCheck.status, 'pass');
-  // The checked worktree's HEAD is the real commit, so a --local clone works.
-  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
   assert.deepEqual(await snapshot(root), before);
   assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
   assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);

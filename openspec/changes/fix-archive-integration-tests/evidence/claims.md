@@ -63,4 +63,15 @@ as each file is rebuilt and finalised in task 6.1. Source lines are the base lin
 
 ## Outcome
 
-(filled in as files are rebuilt)
+### openspec-archive-rehearsal.test.mjs (49 tests before, 42 after)
+
+- AE-7 deleted (Decision 4). `rehearse()` calls `runCheck({root, ref: targetCommit, tree: treeId, ...})` (`.openspec-kit/bin/openspec-archive-rehearsal.mjs:465`), the same ref-plus-supplied-tree route that `tests/integration-check.test.mjs` "AE-3 a supplied tree sits on the real ref and a local clone of the checked worktree succeeds" (line 292) runs, including the `git clone --local` of the checked worktree. The snapshot-unchanged and no-leftover-worktree claims stay in "the checked tree is the merged tree when T is ahead" (same assertions as AE-7's). No assertion was moved.
+- Merged: the four `EOF correction refuses ambiguous Markdown` cases, `syncedSpecs digests retain bytes...` and `optional EOF correction...` are one test with one `rehearse()`. The four ambiguous boundaries live in four separate untouched specs of one tree, and each is asserted not corrected by name; the digest assertions are unchanged.
+- Merged: `blocking whitespace hints...` and `surplus terminal blank lines...` are one test and two `cli()` runs instead of four (bare, and both captured files qualified at once); every original assertion is kept.
+- Reduced: of the seven `conflict classification` tests, all seven keep their `checkTree` assertions; only "Markdown trailing tab" (mechanical) and "Markdown hard break" (judgment) also run the full `rehearse()`. The other five no longer repeat the rehearsal's `resolution`/`mechanical` comparison, which `rehearse()` takes from the same `checkTree` result.
+- Kept unchanged: every other test.
+
+### openspec-archive-transaction.test.mjs
+
+(task 3.4)
+
