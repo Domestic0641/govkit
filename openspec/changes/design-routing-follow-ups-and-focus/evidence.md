@@ -1435,3 +1435,35 @@ duration: 20424ms
   Change Complete's gate. This commit changes only `C/evidence.md`, so
   `matchesCheckpoint(4f6dd5ef, HEAD)` holds (checked after the commit
   with `.openspec-kit/lib/integration-check.mjs`).
+
+## 14. Owner answers after Change Review round 4 (design D11)
+
+- **Authority.** The owner answered for-owner Q1 to Q15, added two
+  directions and answered "Ok approve" (2026-11-16) to the planner's
+  readings and route. D8's last-cycle rule is waived for this one
+  answers-and-fixes pass: recorded as **waived**, not passed (`C/findings.md`,
+  "Owner answers and correction route (round 4)"; design D8 and D11).
+- **The commit.** `eb10e4d5`, made by the planner with no sitting. Paths:
+  `C/{design,proposal,findings,tasks}.md`, `W/drafts/routing.md`,
+  `W/drafts/routing.mapping.md`, `W/drafts/complete.md` (closing message
+  only) and `W/conversion/routing/for-owner.md`.
+- **Checks on `eb10e4d5`:**
+  - Byte identity: `python3 -I C/live-check/apparatus/run-3/extract-rules.py
+    W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md`
+    exits 0. The rules a session always carries are unchanged.
+  - Locator check (`evidence/cr2/locator-check.py`, unchanged; output
+    [`evidence/cr4/locator-check-eb10e4d5.txt`](evidence/cr4/locator-check-eb10e4d5.txt)):
+    433 rows, 0 empty cells, 395 item locators and 383 leads resolve,
+    **0 failures**.
+  - Workspace checks: `node bin/check-mapping.mjs <ledger>` and
+    `--strict`, from W, for all seven ledgers: every output is
+    byte-identical to `evidence/cr3/check-mapping/`, so the §12.5
+    difference is unchanged and nothing new appears.
+  - `drafts/complete.md` against `2a15af7a`: still two D5.5 hunks
+    (2 insertions, 1 deletion).
+  - Ledgers and drift register untouched against `2a15af7a`.
+  - `openspec validate design-routing-follow-ups-and-focus --strict`:
+    valid. `git diff --check`: clean.
+  - Practice archive (`openspec-archive-rehearsal.mjs --target-ref main`):
+    `passed`.
+- **Not run:** live tests (owner decision A stands); no new sitting.
