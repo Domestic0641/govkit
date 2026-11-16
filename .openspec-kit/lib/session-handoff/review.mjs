@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
@@ -16,7 +16,15 @@ export const REVIEWER_FLAGS = Object.freeze(['--no-extensions', '--extension', n
 export const REVIEW_LABEL = 'paseo-session: contained (pi-reviewer)';
 const OPEN = '<<<OSGK-REVIEW-RESULT'; const CLOSE = 'OSGK-REVIEW-RESULT>>>';
 const BRIDGE_ENTRY = '.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts';
-const CEILING_SECONDS = 600; const MAX_RESULT = 256 * 1024;
+const MAX_RESULT = 256 * 1024;
+// One call waits at most WAIT_SECONDS (less FINISH_RESERVE_SECONDS for collection and cleanup) so it fits the 660 s Bash limit;
+// a review keeps running across calls until it ends, stalls (STALL_SECONDS without log growth) or reaches OVERALL_SECONDS.
+// The size probe reads the whole log, so the buffer must hold a 60-minute log.
+const REVIEW_MAX_BUFFER = 256 * 1024 * 1024;
+export const WAIT_SECONDS = 600; export const POLL_INTERVAL_SECONDS = 60; export const STALL_SECONDS = 300;
+export const OVERALL_SECONDS = 3600; export const FINISH_RESERVE_SECONDS = 45;
+const SESSION_ID = /^[A-Za-z0-9-]{1,64}$/;
+const POLL_COMMAND = id => `node .openspec-kit/bin/session-handoff.mjs review-poll --session ${id}`;
 
 /** Configured read-only check (owner option B): no probe record, versions or digests. */
 export function checkReviewerProfile(config, home = homedir()) {
@@ -108,7 +116,97 @@ export function coverageRefusal({ coverage, ownerRequest }) {
   return null;
 }
 
-/** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
+/** Wait for the reviewer within one call's budget. Progress is the byte length of its log; the text is never kept. */
+export async function awaitReview(state, { run, now = Date.now, budgetDeadline, onProgress }) {
+  for (;;) {
+    const at = now();
+    if (at - state.startedAt >= OVERALL_SECONDS * 1000) return { outcome: 'overall' };
+    const left = Math.floor((budgetDeadline - at) / 1000);
+    if (left < 1) return { outcome: 'pending' };
+    const seconds = Math.min(POLL_INTERVAL_SECONDS, left);
+    const { status } = JSON.parse(await run(['wait', state.sessionId, '--timeout', String(seconds), '--json'], (seconds + 5) * 1000));
+    if (status === 'idle') return { outcome: 'done' };
+    if (status !== 'timeout' && status !== 'running') return { outcome: 'failed' };
+    let size = null;
+    try { size = Buffer.byteLength(String(await run(['logs', state.sessionId], 15_000))); } catch { /* unknown size: below */ }
+    const observed = now();
+    // An unreadable log is unknown, not flat: it records no growth and does not run the stall clock (the overall limit still bounds the review).
+    if (size === null) state.lastGrowthAt = observed;
+    else if (size > state.lastSize) { state.lastSize = size; state.lastGrowthAt = observed; }
+    await onProgress?.(state);
+    if (observed - state.startedAt >= WAIT_SECONDS * 1000 && observed - state.lastGrowthAt >= STALL_SECONDS * 1000) return { outcome: 'stalled' };
+  }
+}
+
+/** Private state outside every worktree, so the repository post-check never sees it. */
+export function reviewStateRoot(env = process.env) {
+  return join(env.XDG_STATE_HOME || join(env.HOME ?? homedir(), '.local', 'state'), 'osgk', 'reviews');
+}
+const ensureStateRoot = async root => { await mkdir(root, { recursive: true, mode: 0o700 }); await chmod(root, 0o700); };
+async function saveState(root, state) {
+  const path = join(root, `${state.sessionId}.json`); const temp = `${path}.tmp`;
+  await writeFile(temp, JSON.stringify(state), { mode: 0o600 }); await chmod(temp, 0o600); await rename(temp, path);
+}
+/** Delete a finished review's state file and private diff directory (only paths inside the state root). */
+async function discardState(root, state) {
+  await rm(join(root, `${state.sessionId}.json`), { force: true });
+  const diff = state.diffDirectory ? resolve(state.diffDirectory) : null;
+  if (diff && diff.startsWith(resolve(root) + sep)) await rm(diff, { recursive: true, force: true });
+}
+/** The helper enforces limits only while a call runs, so a later call removes state and diffs of reviews nobody polled. */
+async function sweepAbandoned(root, nowMs) {
+  let names;
+  try { names = await readdir(root); } catch { return; }
+  const stale = at => nowMs - at > (OVERALL_SECONDS + WAIT_SECONDS) * 1000;
+  for (const name of names) {
+    const path = join(root, name);
+    try {
+      let state = null;
+      if (name.endsWith('.json')) { try { state = JSON.parse(await readFile(path, 'utf8')); } catch { /* use the file time */ } }
+      if (state && typeof state.startedAt === 'number') { if (stale(state.startedAt)) await discardState(root, { ...state, sessionId: name.slice(0, -5) }); }
+      else if (stale((await stat(path)).mtimeMs)) await rm(path, { recursive: true, force: true });
+    } catch { /* another call removed it */ }
+  }
+}
+
+/** Packet, selection, attempts and admission come from the caller's view, so a poll reports exactly what start would. */
+function reviewResult(view, status, reason, details = {}) {
+  const { packet, contract, selection, attempts, skipped, needsPublication } = view;
+  return handoffResult('paseo-review', status, reason, packet,
+    { selection, attempts, ...(skipped ? { admission: skipped } : {}), ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
+      askBeforePublication: Boolean(needsPublication) }) });
+}
+
+/** Every post-launch exit ends the session and runs the post-check; either failure overrides success. */
+async function finishReview({ id, before, cwd, run, snapshot }, result, status, reason, details = {}) {
+  let ended = id ? true : null;
+  if (id) { try { await run(['stop', id]); await run(['archive', id]); } catch { ended = false; } }
+  let check;
+  try { check = compareSnapshots(before, await snapshot(cwd)); }
+  catch { return result('refused', 'review-post-check-unavailable', { sessionId: id ?? null, cleanup: ended }); }
+  const facts = { sessionId: id ?? null, cleanup: ended, postCheck: check.status, limitation: check.limitation };
+  if (check.status !== 'completed') return result('refused', 'review-post-check-failed', { ...facts, differences: check.differences });
+  if (!ended) return result('refused', 'review-cleanup-failed', facts);
+  return result(status, reason, { ...facts, ...details });
+}
+
+/** Turn a finished wait into the review's final result. */
+async function concludeReview(awaited, state, { run, finish }) {
+  if (awaited.outcome === 'overall') return finish('ambiguous', 'review-timeout');
+  if (awaited.outcome !== 'done') return finish('ambiguous', 'review-stalled');
+  const collected = validateReviewResult(String(await run(['logs', state.sessionId, '--filter', 'text'], 15_000)), state.tail);
+  if (collected.reason) return finish('refused', collected.reason);
+  const { text, validation } = collected;
+  const flagged = validation.problems.length > 0;
+  return finish('completed', flagged ? 'review-collected-with-warnings' : 'review-collected', {
+    intake: reviewIntake({ reviewKind: state.kind, change: state.change, checkpoint: state.checkpoint, flagged }), workspaceId: state.workspaceId, label: REVIEW_LABEL,
+    requested: state.requested, observed: state.observed, review: text, validation });
+}
+
+const pendingResult = (state, now) => handoffResult('paseo-review', 'pending', 'review-running', '', {
+  sessionId: state.sessionId, elapsedSeconds: Math.floor((now() - state.startedAt) / 1000), logBytes: state.lastSize, poll: POLL_COMMAND(state.sessionId) });
+
+/** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. A review still on track at the call budget is left running (pending). */
 export async function startReview(options) {
   const { coverage, round, ownerDecision, ownerRequest } = options;
   const requested = typeof ownerRequest === 'string' && ownerRequest.trim().length > 0;
@@ -134,18 +232,18 @@ export async function startReview(options) {
   }
   const { repository, change, branch, checkpoint, choice, needsPublication, feedback, reviewKind, baseline,
     platform = process.platform, env = process.env } = options;
+  const now = options.now ?? Date.now;
+  const stateRoot = options.stateRoot ?? reviewStateRoot(env);
   let { model, thinking } = options;
   let selection; let attempts = [];
   const readContract = options.readContract ?? readStage1Contract;
   let contract = repository ? readContract(repository) : null;
   let identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline });
-  let diffDirectory = null;
+  let diffDirectory = null; let keepState = false;
   // The external fallback carries the same packet as the local route.
   let packet = composeReviewPacket(contract, identity, feedback);
   let skipped = null;
-  const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
-    { selection, attempts, ...(skipped ? { admission: skipped } : {}), ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
-      askBeforePublication: Boolean(needsPublication) }) });
+  const result = (status, reason, details = {}) => reviewResult({ packet, contract, selection, attempts, skipped, needsPublication }, status, reason, details);
   if (choice === 'external') return result('fallback', 'external-choice');
   if (choice !== 'local' || (model && !thinking) || (thinking && !model)) return result('refused', 'local-choice-and-pair-required');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
@@ -166,25 +264,14 @@ export async function startReview(options) {
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+    { encoding: 'utf8', env, timeout, maxBuffer: REVIEW_MAX_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }));
   const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
   if (admission.status === 'refused') return result('refused', admission.reason, { admission });
   if (reportsAdmission(admission)) skipped = admission;
+  await sweepAbandoned(stateRoot, now());
   const snapshot = options.snapshot ?? snapshotRepository;
-  let id; let workspace; let before; let deadline;
-  const remaining = () => Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
-  /** Every post-launch exit ends the session and runs the post-check; either failure overrides success. */
-  const finish = async (status, reason, details = {}) => {
-    let ended = id ? true : null;
-    if (id) { try { await run(['stop', id]); await run(['archive', id]); } catch { ended = false; } }
-    let check;
-    try { check = compareSnapshots(before, await snapshot(workspace.cwd)); }
-    catch { return result('refused', 'review-post-check-unavailable', { sessionId: id ?? null, cleanup: ended }); }
-    const facts = { sessionId: id ?? null, cleanup: ended, postCheck: check.status, limitation: check.limitation };
-    if (check.status !== 'completed') return result('refused', 'review-post-check-failed', { ...facts, differences: check.differences });
-    if (!ended) return result('refused', 'review-cleanup-failed', facts);
-    return result(status, reason, { ...facts, ...details });
-  };
+  let id; let workspace; let before;
+  const finish = (status, reason, details) => finishReview({ id, before, cwd: workspace?.cwd, run, snapshot }, result, status, reason, details);
   try {
     const checkout = (options.inspectCheckout ?? inspectGitCheckout)(repository);
     const trees = (options.inspectWorktrees ?? inspectRegisteredWorktrees)(checkout.repositoryRoot);
@@ -195,7 +282,9 @@ export async function startReview(options) {
     if (!contract) return result('fallback', 'stage1-contract-unavailable');
     if (baseline) {
       try {
-        diffDirectory = await mkdtemp(join(tmpdir(), 'osgk-review-diff-'));
+        // The diff outlives a pending start, so it lives in the private state root rather than the temporary directory.
+        await ensureStateRoot(stateRoot);
+        diffDirectory = await mkdtemp(join(stateRoot, 'diff-'));
         const diffPath = await (options.writeDiff ?? writeReviewDiff)({ cwd: targets[0].cwd, baseline, checkpoint, directory: diffDirectory });
         identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline, diffPath });
         packet = composeReviewPacket(contract, identity, feedback);
@@ -210,10 +299,11 @@ export async function startReview(options) {
     workspace = resolved.workspace;
     if (workspace.title !== branch || workspace.isolation !== 'worktree') return result('refused', 'workspace-identity-mismatch');
     before = await snapshot(workspace.cwd);
-    deadline = Date.now() + CEILING_SECONDS * 1000;
+    // This call's budget is counted from before launch; the reserve leaves room for collection, cleanup and the snapshot walk.
+    const budgetDeadline = now() + (WAIT_SECONDS - FINISH_RESERVE_SECONDS) * 1000;
     const boundedRun = (args, timeout = 30_000) => {
-      if (Date.now() >= deadline) throw new Error('review-timeout');
-      return run(args, Math.min(timeout, Math.max(1, deadline - Date.now())));
+      if (now() >= budgetDeadline) throw new Error('review-timeout');
+      return run(args, Math.min(timeout, Math.max(1, budgetDeadline - now())));
     };
     const launched = await launchSession({ run: boundedRun, provider: 'pi-reviewer', model, thinking,
       workspaceId: workspace.workspaceId, cwd: workspace.cwd, kind: 'Review', change });
@@ -231,20 +321,56 @@ export async function startReview(options) {
       await writeFile(path, packet, { mode: 0o600 });
       await run(['send', id, '--prompt-file', path, '--no-wait']);
     } finally { await rm(directory, { recursive: true, force: true }); }
-    try { const wait = remaining(); await run(['wait', id, '--timeout', String(wait), '--json'], wait * 1000); }
-    catch { return await finish('ambiguous', 'review-timeout'); }
-    if (Date.now() >= deadline) return await finish('ambiguous', 'review-timeout');
-    const collected = validateReviewResult(String(await run(['logs', id, '--filter', 'text'], remaining() * 1000)), tail);
-    if (collected.reason) return await finish('refused', collected.reason);
-    const { text, validation } = collected;
-    const flagged = validation.problems.length > 0;
-    return await finish('completed', flagged ? 'review-collected-with-warnings' : 'review-collected', { intake: reviewIntake({ reviewKind, change, checkpoint, flagged }), workspaceId: workspace.workspaceId, label: REVIEW_LABEL,
-      requested: { provider: 'pi-reviewer', model, thinking }, observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking },
-      review: text, validation });
+    const sentAt = now();
+    const state = { sessionId: id, kind: reviewKind, change, branch, checkpoint, baseline: baseline ?? null, repository, workspaceCwd: workspace.cwd,
+      workspaceId: workspace.workspaceId, requested: { provider: 'pi-reviewer', model, thinking },
+      observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking }, packet, contract: true, selection, attempts,
+      admission: skipped, needsPublication: Boolean(needsPublication), tail, startedAt: sentAt, lastSize: 0, lastGrowthAt: sentAt, before, diffDirectory };
+    const awaited = await awaitReview(state, { run, now, budgetDeadline });
+    if (awaited.outcome === 'pending') { await saveState(stateRoot, state); keepState = true; return pendingResult(state, now); }
+    return await concludeReview(awaited, state, { run, finish });
   } catch (error) {
     if (id) return await finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
     return result('fallback', 'paseo-operation-failed', { sessionId: null, diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
   } finally {
-    if (diffDirectory) await rm(diffDirectory, { recursive: true, force: true });
+    if (diffDirectory && !keepState) await rm(diffDirectory, { recursive: true, force: true });
   }
+}
+
+/** Continue a pending review: wait within this call's budget, then collect, end and post-check against the saved snapshot. */
+export async function pollReview(options) {
+  const { sessionId, repository, branch, change, env = process.env } = options;
+  const now = options.now ?? Date.now;
+  const refuse = (reason, details) => handoffResult('paseo-review', 'refused', reason, '', details);
+  if (typeof sessionId !== 'string' || !SESSION_ID.test(sessionId)) {
+    return refuse('review-session-invalid', { received: typeof sessionId === 'string' ? sessionId.slice(0, 80) : null, accepted: 'the sessionId from the pending result (letters, digits and hyphens)',
+      recovery: 'Pass --session with the exact sessionId from the pending result.' });
+  }
+  const stateRoot = options.stateRoot ?? reviewStateRoot(env);
+  await sweepAbandoned(stateRoot, now());
+  let state;
+  try { state = JSON.parse(await readFile(join(stateRoot, `${sessionId}.json`), 'utf8')); } catch { state = null; }
+  if (!state || state.sessionId !== sessionId || state.branch !== branch || state.change !== change || state.repository !== repository) {
+    return refuse('review-session-unknown', { received: sessionId,
+      recovery: 'No pending review with this id exists for this worktree (it may have finished or been removed). Do not start another reviewer; report this and stop.' });
+  }
+  const launcher = options.launcher ?? resolvePaseoLauncher({ env });
+  if (!options.run && !launcher.executable) return refuse('launcher-unavailable', { recovery: launcher.error });
+  const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
+    { encoding: 'utf8', env, timeout, maxBuffer: REVIEW_MAX_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }));
+  const snapshot = options.snapshot ?? snapshotRepository;
+  const budgetDeadline = now() + (WAIT_SECONDS - FINISH_RESERVE_SECONDS) * 1000;
+  const result = (status, reason, details = {}) => reviewResult({ packet: state.packet, contract: state.contract, selection: state.selection,
+    attempts: state.attempts, skipped: state.admission, needsPublication: state.needsPublication }, status, reason, details);
+  const finish = (status, reason, details) => finishReview({ id: state.sessionId, before: state.before, cwd: state.workspaceCwd, run, snapshot }, result, status, reason, details);
+  let final;
+  try {
+    const awaited = await awaitReview(state, { run, now, budgetDeadline, onProgress: current => saveState(stateRoot, current) });
+    if (awaited.outcome === 'pending') return pendingResult(state, now);
+    final = await concludeReview(awaited, state, { run, finish });
+  } catch (error) {
+    final = await finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
+  }
+  await discardState(stateRoot, state);
+  return final;
 }
