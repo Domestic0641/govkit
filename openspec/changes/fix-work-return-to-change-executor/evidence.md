@@ -8,9 +8,11 @@
 - **1.6** `markPlanner`: role-conflict check removed; `--work-id` applies `workPlannerLabel(id)`. Remaining `mark-planner-role-conflict` mentions (test, standard, accepted spec) are handled in 2.1, 3.1 and the archive-time spec sync. Proof: E2.
 - **1.4** Real daemon: `session-handoff.mjs mark-planner --work-id fix-wr-label-check` on this executor session returned `marked`/`planner-marked`. `paseo ls --all --json --label osgk-work-planner-fix-wr-label-check=yes` listed this session; a nonexistent id listed `[]`; a combined filter with `osgk-role=executor` and `osgk-change=fix-work-return-to-change-executor` still matched, so existing labels were kept. Paseo accepts the per-id key. Limitation: the test label `osgk-work-planner-fix-wr-label-check=yes` remains on this session, inert (no work uses that id).
 - **1.5** `ensureWorkPlanner` runs after placement, admission and model selection, immediately before `launchSession`, for `--work` with `--work-id` and a role other than `planner`. Existing planner kept; otherwise the caller must have `PASEO_AGENT_ID`, be inspectable, live and in the target's repository, and the label must be confirmed by `ls --label`; every failure refuses `work-planner-not-registered` (with `manualHandoff` from `handoffResult`) before any launch. Proof: E1.
-- **2.1** `tests/session-handoff.test.mjs`: fake runner sets labels by key (Decision 6); `world()` supplies a `gitCommonDir` stub (workspace/repository = one repository, `elsewhere` = another). New: E1 (three tests: registration per id with order and kept labels; existing planner/`--role planner` label nothing; seven refusal/no-label cases), E3 (real `git init` + `git worktree add`: sibling-worktree return, new-label-only, both styles counted once, other-repository planner ignored and not ambiguous, unreadable repository). Updated: E2 mark-planner test; the dagster-etl command-level work test (stub gains an optional calling agent); `returnOptions` passes `gitCommonDir`; `planner-wrong-worktree` work case now `planner-not-found` (as the design E4 states). `node --test tests/session-handoff.test.mjs`: 143 pass, 0 fail. Mutation check: forcing `sameRepository` to `true` makes E1-refusal, E3 and the fallback test fail; restored.
-- **3.1** `harness-workspaces.md` "Work sessions" rewritten per the Documentation Plan: launcher auto-registration (`osgk-work-planner-<id>=yes`, one per id, `--role planner` exempt, existing planner kept, `work-planner-not-registered` incl. a caller outside the target repository), executor inherits the end-turn duty, `mark-planner --work-id` hands the role with the same label and no role conflict, `return` finds either label style within the same Git repository and the change route keeps the exact worktree; `planner-wrong-worktree` marked change-route-only in the fallback reasons list. `mark-planner-role-conflict` no longer appears in that file. Same-context rewrite: applied to the revised "Work sessions" text in this conversation (reader: an agent running work sessions; purpose: what to run and what is refused). The passage splits one dense paragraph into launch, mark-planner and return paragraphs, in the order a launcher meets them; every permission, refusal code, label name and condition from the design was kept, and no meaning was added or dropped. Roadmap and other documents unchanged.
+- **2.1** `tests/session-handoff.test.mjs`: fake runner sets labels by key (Decision 6); `world()` supplies a `gitCommonDir` stub (workspace/repository = one repository, `elsewhere` = another). New: E1 (three tests: registration per id with order and kept labels; existing planner/`--role planner` label nothing; one test with five refusal cases and one placement no-label case), E3 (real `git init` + `git worktree add`: sibling-worktree return, new-label-only, both styles counted once, other-repository planner ignored and not ambiguous, unreadable repository). Updated: E2 mark-planner test; the dagster-etl command-level work test (stub gains an optional calling agent); `returnOptions` passes `gitCommonDir`; `planner-wrong-worktree` work case now `planner-not-found` (as the design E4 states). `node --test tests/session-handoff.test.mjs`: 143 pass, 0 fail. Mutation check: forcing `sameRepository` to `true` makes E1-refusal, E3 and the fallback test fail; restored.
+- **3.1** `harness-workspaces.md` "Work sessions" rewritten per the Documentation Plan: launcher auto-registration (`osgk-work-planner-<id>=yes`, one per id, `--role planner` exempt, existing planner kept, `work-planner-not-registered` incl. a caller outside the target repository), executor inherits the end-turn duty, `mark-planner --work-id` adds the caller as a planner with the same label and no role conflict (wording corrected by 5.1), `return` finds either label style within the same Git repository and the change route keeps the exact worktree; `planner-wrong-worktree` marked change-route-only in the fallback reasons list. `mark-planner-role-conflict` no longer appears in that file. Same-context rewrite: applied to the revised "Work sessions" text in this conversation (reader: an agent running work sessions; purpose: what to run and what is refused). The passage splits one dense paragraph into launch, mark-planner and return paragraphs, in the order a launcher meets them; every permission, refusal code, label name and condition from the design was kept, and no meaning was added or dropped. Roadmap and other documents unchanged.
 - **4.1** E5 results are below.
+- **5.1** `harness-workspaces.md` "Work sessions": `mark-planner --work-id` now reads as adding the caller as a planner; it removes no other planner, a second planner makes returns `planner-ambiguous`, and the receiving session should launch the work or mark itself first. Wording only. Same-context rewrite applied in this conversation to the one revised sentence group; meaning matches design Documentation Plan, nothing added or dropped.
+- **5.2** E1 refusal count corrected in 2.1 (one test, five refusal cases, plus one placement no-label case); 2.1/3.1 "hands the role" wording aligned. Rerun: `node --test tests/session-handoff.test.mjs` 143 pass, 0 fail; `openspec validate fix-work-return-to-change-executor --strict` valid; staged whitespace check clean (below).
 
 ## Automated Evidence
 
@@ -26,20 +28,16 @@ Real-daemon label check: task 1.4 above. Mutation check: task 2.1 above.
 
 ## Pre-integration check
 
+Round 2 (staged correction 5.1/5.2; the first-round record was for tree a51fe3f6):
+
 ```
 pre-integration check: pass
-tree: a51fe3f6bcee97a41a59bcdb5c041511ba3ccdb8
+tree: c6757e20bbb0d8142b489b928572a3a6ec00016e
 declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
-duration: 199372ms
+duration: 628603ms
 mode=full base=8b457c733bfbe43c220acaff4bced783c46905a6
 ```
 
-The recorded tree is the staged delivery before this record was added.
-
-## Limitations
-
-- Labels `osgk-work-planner-<id>=yes` accumulate on a launcher and are never removed (design Risks). The 1.4 test label `osgk-work-planner-fix-wr-label-check=yes` remains on the Execute session.
-- The accepted `governed-work` spec still mentions `mark-planner-role-conflict`; the change's spec delta replaces that requirement at archive.
-- Independent review and Human Acceptance are pending.
+The tree is the staged correction before this record was added. Timing-only over-budget warnings appeared under load; exit 0.

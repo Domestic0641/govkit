@@ -664,10 +664,14 @@ cannot be inspected or runs outside the target workspace's Git repository, an
 unconfirmed label, or a failed lookup), the helper starts nothing and refuses
 with `work-planner-not-registered` and `manualHandoff`. `--role planner` starts
 a planner session and does not label the caller.
-`mark-planner --work-id <id>` hands the role to the calling session: it adds
+`mark-planner --work-id <id>` adds the calling session as a planner: it adds
 the same label on any branch, with no role conflict, for a session whose cwd is
-the current worktree. Existing planners labelled `osgk-work=<id>` and
-`osgk-role=planner` keep working.
+the current worktree. It does not remove any other planner, so marking a second
+session for an id that already has a registered planner (for example the
+launcher) makes returns `planner-ambiguous`. A session that should receive the
+return should launch the work itself, or mark itself before any launch.
+Existing planners labelled `osgk-work=<id>` and `osgk-role=planner` keep
+working.
 
 A worker then runs
 `node .openspec-kit/bin/session-handoff.mjs return --work-id <id> --packet-file <f> [--approval "<owner words>"]`.

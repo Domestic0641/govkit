@@ -23,5 +23,5 @@
 
 ## 5. Change Review round 1 corrections
 
-- [ ] 5.1 In `.openspec-kit/standards/harness-workspaces.md` "Work sessions", replace "`mark-planner --work-id <id>` hands the role to the calling session" with the corrected Documentation Plan wording (design, Documentation Plan, `mark-planner` bullet): it adds the caller as a planner, does not remove others, a second planner makes returns `planner-ambiguous`, and the receiving session should launch the work or mark itself first. Wording only; no code change.
-- [ ] 5.2 In `evidence.md` task 2.1, correct the E1 refusal count to what the tests contain (one test with five refusal cases plus one placement no-label case). Record 5.1 and 5.2 and rerun `node --test tests/session-handoff.test.mjs`, strict validation and the staged whitespace check.
+- [x] 5.1 In `.openspec-kit/standards/harness-workspaces.md` "Work sessions", replace "`mark-planner --work-id <id>` hands the role to the calling session" with the corrected Documentation Plan wording (design, Documentation Plan, `mark-planner` bullet): it adds the caller as a planner, does not remove others, a second planner makes returns `planner-ambiguous`, and the receiving session should launch the work or mark itself first. Wording only; no code change.
+- [x] 5.2 In `evidence.md` task 2.1, correct the E1 refusal count to what the tests contain (one test with five refusal cases plus one placement no-label case). Record 5.1 and 5.2 and rerun `node --test tests/session-handoff.test.mjs`, strict validation and the staged whitespace check.
