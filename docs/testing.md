@@ -163,8 +163,10 @@ file has no size, because no tests run.
 ### One test run at a time per host
 
 `runTests` holds one host-wide lock, `/tmp/host-test.lock`, for the whole run,
-so `./osgk-test`, the pre-integration check and the practice archive never
-overlap on this host. The fast tier waits behind an integration run too. The
+so `./osgk-test`, the pre-integration check and the practice archive do not
+overlap on this host when run from checkouts that include this runner. Other
+projects and older checkouts are not coordinated. The fast tier waits behind
+an integration run too. The
 lock is taken after the static check and size refusal, before the lane timer
 starts, so waiting does not count toward lane time.
 
@@ -183,6 +185,9 @@ starts, so waiting does not count toward lane time.
   `flock not found; running without the host test lock` and runs without
   coordination. If the lock cannot be taken for another reason it prints
   `the host test lock could not be taken (<reason>); running without it`.
+- **Holder line limits:** for a run started with `--ref` (such as the
+  pre-integration check), the note shows the temporary worktree path and `HEAD`
+  rather than the original checkout and branch.
 - **Timeout:** the wait still counts against the 900 s integration-check
   timeout, which is unchanged.
 

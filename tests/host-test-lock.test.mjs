@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -17,6 +17,10 @@ function cleanEnv() {
   return env;
 }
 
+// The busy-wait and parent-death cases need a real flock; skip them visibly
+// where it is missing (the marker and missing-flock cases always run).
+const flockSkip = spawnSync('flock', ['--version']).status === 0 ? false : 'flock is not available on this host';
+
 function withLockPath(body) {
   return async () => {
     const dir = mkdtempSync(join(tmpdir(), 'host-test-lock-'));
@@ -24,7 +28,7 @@ function withLockPath(body) {
   };
 }
 
-test('a busy lock prints the holder line, waits for release and reports the wait', withLockPath(async (lockPath) => {
+test('a busy lock prints the holder line, waits for release and reports the wait', {skip: flockSkip}, withLockPath(async (lockPath) => {
   const holderEnv = cleanEnv();
   const holder = await acquireHostTestLock({lockPath, env: holderEnv, cwd: '/holder/checkout', write() {}});
   assert.equal(holder.status, 'held');
@@ -63,7 +67,16 @@ test('a missing flock warns and runs uncoordinated', withLockPath(async (lockPat
   assert.equal(env.OSGK_HOST_TEST_LOCK, undefined);
 }));
 
-test('the lock is released when the holding process is killed', withLockPath(async (lockPath) => {
+test('a lock that cannot be taken warns and runs uncoordinated', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const lines = [];
+  const env = cleanEnv();
+  const result = await acquireHostTestLock({lockPath: join(lockPath, 'missing-dir', 'lock'), env, write: (text) => lines.push(text)});
+  assert.equal(result.status, 'uncoordinated');
+  assert.match(lines.join(''), /the host test lock could not be taken \(flock exited \d+\); running without it/);
+  assert.equal(env.OSGK_HOST_TEST_LOCK, undefined);
+}));
+
+test('the lock is released when the holding process is killed', {skip: flockSkip}, withLockPath(async (lockPath) => {
   const child = spawn(process.execPath, ['--input-type=module', '-e',
     `import {acquireHostTestLock} from ${JSON.stringify(modulePath)};
      const r = await acquireHostTestLock({lockPath: ${JSON.stringify(lockPath)}, env: {}, write() {}});

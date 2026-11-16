@@ -18,7 +18,7 @@ Added "One test run at a time per host" to docs/testing.md after "How the entry 
 ## 5.1 Verification
 - `./osgk-test`: exit 0 (lane 2.5 s of 15 s).
 - First `./osgk-test --integration` failed 12 files with `ERR_MODULE_NOT_FOUND` for `@earendil-works/pi-coding-agent`: the worktree had no `node_modules`. Cause: unprepared worktree, not the change. Ran the README's documented source-worktree setup (`npm install --ignore-scripts --package-lock=false --no-audit --no-fund`; gitignored, pinned devDependency, no tracked change). This was the only install.
-- Rerun `./osgk-test --integration`: exit 0 (load average 2.36 at start; lane on the line above).
+- Rerun `./osgk-test --integration`: exit 0 (load average 2.36 at start; lane 110.0 s, recorded in evidence/lane-remeasure.md).
 - `openspec validate host-test-lock --strict`: valid.
 
 ## 5.2 Two-run demo
@@ -26,6 +26,15 @@ Recorded in evidence/two-run-demo.md: holder line, `waited 2 s`, lane 2.1 s for 
 
 ## 5.3 Lane re-measure
 Recorded in evidence/lane-remeasure.md: lane 120.2 s at load 0.92 (1-min); not below ~100 s, so a roadmap follow-up is recorded. No budget changed.
+
+## Round 1 corrections (RF1–RF4)
+- **RF1:** the busy-wait, parent-death and new could-not-be-taken cases skip visibly (`flock is not available on this host`) when `flock --version` fails; marker and missing-`flock` cases stay unconditional.
+- **RF2:** `docs/testing.md` states that `--ref` runs (such as the pre-integration check) show the temporary worktree path and `HEAD` in the holder line. Note contents unchanged.
+- **RF3:** the "never overlap" claim is limited to checkouts that include this runner; other projects and older checkouts are stated as not coordinated.
+- **RF4:** new case `a lock that cannot be taken warns and runs uncoordinated` (lock path under a missing directory; asserts `uncoordinated`, the warning line and no marker). §5.1 now points at `evidence/lane-remeasure.md`.
+- `node --test tests/host-test-lock.test.mjs`: 5 pass, 0 skipped.
+- `./osgk-test`: exit 0 (lane 2.1 s of 15 s). `./osgk-test --integration`: exit 0 (load 0.37 at start; lane 113.4 s of 120 s). `openspec validate host-test-lock --strict`: valid.
+- Same-context rewrite: the two `docs/testing.md` edits are single sentences drawn from RF2/RF3; no meaning change beyond the findings.
 
 ## Pre-integration check
 `./osgk integration-check run` on the staged delivery (tree 416be89e73f6187517767620156ce83f1cd64951, before this record):
@@ -37,3 +46,13 @@ command: ["node","scripts/pre-integration-check.mjs"]
 pre-integration check: mode=full base=b6a4ecc3a919cdb326c070a75d21355d028cce46 (docs/testing.md is outside the untested paths)
 ```
 Lane in that run: 114.7 s of 120 s.
+
+## Pre-integration check (round 1 corrections)
+`./osgk integration-check run` on the staged correction (tree 0b51104b99f7275c8113a16443d616445dc485bf, before this record):
+```
+pre-integration check: pass
+tree: 0b51104b99f7275c8113a16443d616445dc485bf
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+```
+Lane in the first of two runs: 118.1 s of 120 s (the run was repeated only to capture the result lines).
