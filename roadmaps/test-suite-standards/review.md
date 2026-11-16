@@ -2,10 +2,20 @@
 
 ## Current result
 
-Stable after the 2026-11-16 host lock future ideas addition; see the last
-review below.
+Under review: Item 3f (shared host lock contract), added 2026-11-16.
 
 ## History and authority
+
+- **Item 3f (owner, 2026-11-16):** after session evidence showed 670 s and
+  748 s lock waits behind dagster completion checks and a hand-wrapped
+  single-file `flock` run, the owner approved fix 1 (only heavy runs take
+  the lock) as one shared contract, chose "A" (roadmap item before change
+  `host-test-lock-contract`), then gave "approve." to the presented Item 3f
+  (heavy runs only, per-group holds, one blocking wait rule, helper not Kit
+  payload), publication after stable review with branch removal, and release
+  of `change/fix-work-return-to-change-executor`, `change/host-test-lock`,
+  `change/kit-test-contract` and `change/runner-file-timeout`. Packet scan:
+  no active improvement packet concerns the host lock; none used.
 
 - **Future ideas (owner, 2026-11-16):** after Change Complete of
   `host-test-lock` (archived `2026-11-16-host-test-lock`, main

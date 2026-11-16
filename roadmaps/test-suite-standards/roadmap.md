@@ -7,7 +7,7 @@ to split Item 3 and drop large tests from OSGK, then after a strategy review
 to bound each change's total test cost, and later that day to add a host
 test lock (Item 3e) and CI as the long-term direction (Item 5), then after
 a Fable 5.2 review to move the lock into the shared runner and split Items
-4 and 5.
+4 and 5, and later that day to add a shared host lock contract (Item 3f).
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -85,6 +85,8 @@ flowchart LR
     I3c --> I4a[4a. Kit contract as guidance]
     I3c --> I5a[5a. Report-only CI on main]
     I4a --> I4b[4b. Kit timeout ceiling and disposal]
+    I3e --> I3f[3f. Shared host lock contract]
+    I4a --> I3f
     I3e --> I5b[5b. Lifecycle uses CI results]
     I5a --> I5b
     D[dagster-etl audit] -.-> I4b
@@ -313,8 +315,42 @@ Every part:
   or status command, and no coordination across hosts. It does not stop
   other load on the host (other projects, installs, agents). It is removed
   or kept only as a local fallback when Item 5b lands.
+- **Replaced in part:** Item 3f replaces the "whole run, fast tier too"
+  rule with heavy runs only and per-group holds.
 - **Next usable state:** Test runs from different checkouts on this host
   no longer overlap, and a waiting run says what it is waiting for.
+
+#### Item 3f - shared host lock contract
+
+- **Status:** Proposed (owner, 2026-11-16).
+- **Why:** Item 3e's lock is shared by OSGK and dagster-etl, but each wrote
+  its own rules. On 2026-11-16 a dagster `release --completion-check` held
+  the lock for 12–34 min per run, so other runs waited 670 s and 748 s, and a
+  single-file pytest from another change, hand-wrapped in `flock`, queued
+  behind it.
+- **Outcome:** One host lock contract in
+  `.openspec-kit/standards/testing-and-evidence.md`, beside Item 4a's
+  contract, that every project on the host follows:
+  1. **Heavy runs only.** The change lane, the integration check and
+     completion or slow-lane checks take the lock. Fast tiers, single files
+     and ad-hoc runs do not, and agents do not wrap commands in `flock` by
+     hand.
+  2. **Short holds.** A check made of several test groups takes the lock per
+     group, not for the whole check, so waiting runs start between groups.
+     No automatic expiry.
+  3. **One wait rule.** Every project waits by blocking; no polling loops.
+  4. **Unchanged:** the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker
+     and the warning when `flock` is missing.
+  OSGK's runner and `docs/testing.md` follow it: the fast tier stops taking
+  the lock.
+- **Dependencies:** Items 3e and 4a (both done).
+- **Boundaries:** The contract only. The lock helper is not Kit payload;
+  each project changes its own runner (dagster-etl in its paused
+  `kit-upgrade-and-host-lock` change). Still no queue, status command or
+  cross-host coordination; Item 5b may still remove the lock.
+- **Next usable state:** A fast or single-file run never waits on the host
+  lock, and no run holds it for longer than one test group.
+- **Delivered by:** change `host-test-lock-contract`.
 
 ### Item 4 - kit-test-standard
 
