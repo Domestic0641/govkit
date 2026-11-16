@@ -419,3 +419,30 @@ Accepted as findings:
   `effectively-new`, with an isolated Stage 1.
 - **CR5:** moot. The correction makes a new checkpoint and a new
   pre-integration record. Task 8.6 ticks before it runs the check (corrected at CR-R2 Plan Review, RF5) (FI1).
+
+## Round 3 (2026-11-16)
+
+### Preflight
+
+- **Provenance:** automatic. Change Execute (`0e3e8e85`) returned the
+  CR-R2 delivery to this planner. Checkpoint `9e058577`, which is delivery
+  `ae8f2ede` plus the pre-integration result only.
+- **Pre-integration check:** passes on tree `f2350bf4`, and
+  `matchesCheckpoint` is true.
+- **Placement:** this planner's worktree, on branch
+  `change/design-routing-follow-ups-and-focus`, worktree clean. The
+  integration base is `e0bc7ef2`, which equals `main`.
+- **Round count:** this is the first round after the owner's CR-R2
+  direction ("Approve" to decisions 1–6), so the count restarts at 1.
+- **Coverage: `effectively-new`, by the owner's yes.** CR-R2 decision 5
+  said "Round 3 runs `effectively-new` with an isolated Stage 1" (see
+  "Owner decision and correction route (CR-R2)" above). The correction
+  replaces the follow-up mechanism of outcome 4 and the framing of
+  outcomes 2 and 5 (D9 and its clause table).
+- **Scope:** the whole target against the integration base
+  `e0bc7ef2`.
+- **Terminal rule (D8):** no further correction cycle runs. A blocking
+  defect goes to the owner with D8's choices.
+- **Stage 1:** isolated and read-only. Role `planner` for `--kind change`:
+  `claude-bridge/claude-opus-5-5`, high, the pair this change has used for
+  Change Review Stage 1.
