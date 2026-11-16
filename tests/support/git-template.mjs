@@ -61,6 +61,8 @@ export function gitFixture(t) {
   cpSync(source.work, work, { recursive: true });
   // The copied config still names the template's remote in the section key.
   run(work, ['config', '--rename-section', `url.${source.remote}`, `url.${remote}`]);
+  // The copy has new file times, so the first status would rewrite the index; do it now.
+  run(work, ['update-index', '-q', '--refresh']);
   return { dir, remote, work, base: run(work, ['rev-parse', 'HEAD']) };
 }
 

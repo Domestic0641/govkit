@@ -6,6 +6,29 @@ import {tmpdir} from 'node:os';
 import {join, resolve, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {guardedPush, parseIntegrationArgs} from '../.openspec-kit/lib/integrate.mjs';
+import {gitFixture, run as gitRun, realGit, writeGitStandIn} from './support/git-template.mjs';
+
+// Stand-ins for the tools around Git, as shell scripts: the commands under
+// test start them many times per call, and a Node script paid a Node start for
+// each (evidence/profile.md). Git itself is real; see tests/support/git-template.mjs.
+function script(tools, name, body) { mkdirSync(tools, {recursive: true}); const file = join(tools, name); writeFileSync(file, `#!/bin/sh\n${body}\n`); chmodSync(file, 0o700); }
+const paseoStandIn = tools => script(tools, 'paseo', "echo '[]'");
+const REPO = '{"full_name":"example/fixture","default_branch":"main","allow_merge_commit":true,"delete_branch_on_merge":false}';
+// 'ok': an unprotected default; 'restricted': a pull-request rule and branch protection;
+// 'race': 'ok', but the second repository-policy read first moves the default (push of raceT from caller).
+function ghStandIn(tools, kind, {count, raceT, caller} = {}) {
+  const rules = kind === 'restricted' ? '[[{"type":"pull_request","parameters":{"allowed_merge_methods":["merge"]}}]]' : '[[]]';
+  const branch = kind === 'restricted' ? '{"name":"main","protected":true}' : '{"name":"main","protected":false}';
+  const race = kind === 'race' ? `if [ "$e" = /repos/example/fixture ]; then n=0; [ -f '${count}' ] && n=$(cat '${count}'); n=$((n+1)); echo $n > '${count}'; if [ $n -eq 2 ]; then '${realGit}' -C '${caller}' push origin ${raceT}:refs/heads/main || exit 1; fi; fi` : '';
+  script(tools, 'gh', `for a in "$@"; do e=$a; done
+${race}
+case "$e" in
+  */rules/branches/main) echo '${rules}';;
+  */branches/main) echo '${branch}';;
+  ${kind === 'restricted' ? `*/protection) echo '{"required_pull_request_reviews":{}}';;` : ''}
+  *) echo '${REPO}';;
+esac`);
+}
 const sha = 'a'.repeat(40);
 const args = ['--branch','improvement/example','--tip',sha,'--base',sha,'--expected-default',sha,'--path','improvements/example/improvement.md'];
 test('integration accepts exact facts and rejects unsafe inputs before effects', () => {
@@ -35,36 +58,28 @@ test('root dispatcher supplies help and versioned refusal, not updater fallback'
   assert.equal(result.schema,'osgk-integrate/v1'); assert.equal(result.publication,'not-attempted');
 });
 
-test('real root command integrates a scoped tip without disturbing caller checkout', () => {
-  const dir = mkdtempSync(join(tmpdir(),'osgk-integration-test-'));
-  const remote = join(dir,'remote.git'), caller = join(dir,'caller'), tools = join(dir,'tools');
+// One fixture per test: the template copy, the three stand-ins, and `command`, which runs the real root command.
+function scene(t) {
+  const fx = gitFixture(t), dir = fx.dir, tools = join(dir,'tools');
   mkdirSync(tools);
-  const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
-  run(dir,['init','--bare','--initial-branch=main',remote]);
-  run(dir,['clone',remote,caller]);
-  writeFileSync(join(caller,'base'),'base\n'); run(caller,['add','.']); run(caller,['commit','-m','base']);
-  const B=run(caller,['rev-parse','HEAD']); run(caller,['push','origin','main']);
-  run(caller,['remote','set-url','origin','https://github.com/example/fixture.git']);
-  run(caller,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+  writeGitStandIn(tools); ghStandIn(tools,'ok'); paseoStandIn(tools);
+  const command = (target,branch,tip,base,T,path,extra=[],cwd) => JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',target,'--branch',branch,'--tip',tip,'--base',base,'--expected-default',T,'--path',path,'--json',...extra],{encoding:'utf8',cwd,env:{...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH}}).stdout).result;
+  return {fx, dir, tools, remote: fx.remote, caller: fx.work, run: gitRun, B: fx.base, releaseFile: join(dir,'release.json'), command};
+}
+
+test('real root command integrates a scoped tip, repeats idempotently, and stops on drift, a moved source and a restricted policy', t => {
+  const fx = gitFixture(t), dir = fx.dir, remote = fx.remote, caller = fx.work, tools = join(dir,'tools');
+  mkdirSync(tools);
+  const run = gitRun;
+  const B = fx.base;
   run(caller,['checkout','-b','improvement/test']); writeFileSync(join(caller,'approved'),'approved\n');
   run(caller,['add','approved']);run(caller,['commit','-m','approved']);const H=run(caller,['rev-parse','HEAD']);
   writeFileSync(join(caller,'untracked'),'preserve');
   const status=run(caller,['status','--porcelain=v1']);
-  const gitBinary=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
   // Supply only the external repository identity; all ref/worktree operations
   // still execute real Git against the disposable local bare remote.
-  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
-if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
-else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
-`);chmodSync(join(tools,'git'),0o700);
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1); let value;
-if(endpoint.endsWith('/rules/branches/main'))value=[[]];
-else if(endpoint.endsWith('/branches/main'))value={name:'main',protected:false};
-else value={full_name:'example/fixture',default_branch:'main',allow_merge_commit:true,delete_branch_on_merge:false};
-console.log(JSON.stringify(value));
-`);chmodSync(join(tools,'gh'),0o700);
+  writeGitStandIn(tools);chmodSync(join(tools,'git'),0o700);
+  ghStandIn(tools,'ok');chmodSync(join(tools,'gh'),0o700);
   const r=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/test','--tip',H,'--base',B,'--expected-default',B,'--path','approved','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
   const result=JSON.parse(r.stdout).result; assert.equal(result.status,'integrated',JSON.stringify(result));
   assert.equal(r.status,0,r.stderr); assert.equal(result.publication,'verified');
@@ -83,14 +98,15 @@ console.log(JSON.stringify(value));
 
   const limited=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/test','--tip',H,'--base',B,'--expected-default',M,'--path','wrong','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
   assert.equal(JSON.parse(limited.stdout).result.status,'already-integrated'); // No new effects remain relative to qualified T.
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[{type:'pull_request',parameters:{allowed_merge_methods:['merge']}}]]:endpoint.endsWith('/branches/main')?{name:'main',protected:true}:endpoint.endsWith('/protection')?{required_pull_request_reviews:{}}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);
+  ghStandIn(tools,'restricted');
   const restricted=JSON.parse(invoke().stdout).result;assert.equal(restricted.status,'stopped');assert.match(restricted.reason,/policy pull-request/u);assert.equal(restricted.recoverableWorktree,null);
   assert.equal(run(remote,['rev-parse','main']),M);
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);
+  ghStandIn(tools,'ok');
+});
+
+test('a conflicting default leaves a recoverable worktree, and a default that moves before publication is not overwritten', t => {
+  const {fx, dir, tools, remote, caller, run, B} = scene(t);
+  const M = B;
   run(caller,['checkout','-b','improvement/conflict',B]);writeFileSync(join(caller,'base'),'topic conflict\n');run(caller,['add','base']);run(caller,['commit','-m','topic conflict']);
   const conflictH=run(caller,['rev-parse','HEAD']);
   run(caller,['checkout','-b','default-update',M]);writeFileSync(join(caller,'base'),'default conflict\n');run(caller,['add','base']);run(caller,['commit','-m','default conflict']);
@@ -98,29 +114,21 @@ const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith(
   const conflict=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/conflict','--tip',conflictH,'--base',B,'--expected-default',advanced,'--path','base','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
   const recovery=JSON.parse(conflict.stdout).result;assert.equal(recovery.status,'stopped');assert.equal(recovery.publication,'not-attempted');assert.ok(recovery.recoverableWorktree);
   assert.match(run(recovery.recoverableWorktree,['status','--porcelain=v1']),/UU base/u);assert.equal(run(remote,['rev-parse','main']),advanced);assert.equal(run(caller,['rev-parse','HEAD']),conflictH);
-  // Simulate a client failure after a completed real push. Read-back, not a
-  // second push, must establish the published result.
   run(caller,['checkout','-b','improvement/ambiguous',advanced]);writeFileSync(join(caller,'ambiguous'),'value\n');run(caller,['add','ambiguous']);run(caller,['commit','-m','ambiguous']);const ambiguousH=run(caller,['rev-parse','HEAD']);
-
   // Move default at the second policy inspection, after merge preparation.
   run(caller,['checkout','-b','race-default',advanced]);run(caller,['commit','--allow-empty','-m','race default']);const raceT=run(caller,['rev-parse','HEAD']);run(caller,['checkout','improvement/ambiguous']);
   const policyCount=join(dir,'policy-count');
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const fs=require('node:fs');const {spawnSync}=require('node:child_process');const endpoint=process.argv.at(-1);
-if(endpoint==='/repos/example/fixture'){const n=fs.existsSync(${JSON.stringify(policyCount)})?Number(fs.readFileSync(${JSON.stringify(policyCount)},'utf8'))+1:1;fs.writeFileSync(${JSON.stringify(policyCount)},String(n));if(n===2){const r=spawnSync(${JSON.stringify(gitBinary)},['-C',${JSON.stringify(caller)},'push','origin',${JSON.stringify(raceT+':refs/heads/main')}]);if(r.status!==0)process.exit(1);}}
-console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);
+  ghStandIn(tools,'race',{count:policyCount,raceT,caller});
   const raceArgs=['integrate','--target',caller,'--branch','improvement/ambiguous','--tip',ambiguousH,'--base',advanced,'--expected-default',advanced,'--path','ambiguous','--json'];
   const raced=JSON.parse(spawnSync(resolve('osgk'),raceArgs,{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}}).stdout).result;
   assert.equal(raced.status,'stopped');assert.match(raced.reason,/default moved before publication/u);assert.ok(raced.recoverableWorktree);assert.equal(run(remote,['rev-parse','main']),raceT);
-  // The new caller-qualified default is used only by a new explicit invocation.
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);
+});
 
+test('a released source is removed after a verified integration, for each reviewed packet family', t => {
+  const {fx, dir, tools, remote, caller, run, B: raceT} = scene(t);
   const releasedPath=join(dir,'released-source');run(caller,['worktree','add','-b','improvement/released',releasedPath,raceT]);writeFileSync(join(releasedPath,'released'),'released\n');run(releasedPath,['add','released']);run(releasedPath,['commit','-m','released']);const releasedH=run(releasedPath,['rev-parse','HEAD']);
   const releaseFile=join(dir,'release.json');writeFileSync(releaseFile,JSON.stringify({repository:realpathSync(caller),commonDirectory:realpathSync(join(caller,'.git')),operationId:'integration-fixture',candidates:[{branch:'improvement/released',worktreePath:realpathSync(releasedPath),expectedLocalTip:releasedH,expectedRemoteTip:null,sourceKind:'same-operation',creationIdentity:'fixture-created-source',endOfUse:true,provenance:'fixture creator end of use',operationId:'integration-fixture'}]}));
-  writeFileSync(join(tools,'paseo'),'#!/usr/bin/env node\nconsole.log("[]");\n');chmodSync(join(tools,'paseo'),0o700);
+  paseoStandIn(tools);chmodSync(join(tools,'paseo'),0o700);
   const cleanResult=JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/released','--tip',releasedH,'--base',raceT,'--expected-default',raceT,'--path','released','--release-file',releaseFile,'--operation-id','integration-fixture','--json'],{encoding:'utf8',env:{...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH}}).stdout).result;
   assert.equal(cleanResult.status,'integrated',JSON.stringify(cleanResult));assert.equal(cleanResult.cleanup.candidates[0].local,'removed');assert.equal(existsSync(releasedPath),false);
   let afterClean=cleanResult.mergeTip;
@@ -130,22 +138,31 @@ const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith(
     const journey=JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch',branch,'--tip',tip,'--base',afterClean,'--expected-default',afterClean,'--path',path,'--release-file',releaseFile,'--operation-id','integration-fixture','--json'],{encoding:'utf8',env:{...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH}}).stdout).result;
     assert.equal(journey.status,'integrated',JSON.stringify(journey));assert.equal(run(remote,['show','-s','--format=%P',journey.mergeTip]),afterClean+' '+tip);assert.equal(journey.cleanup.candidates[0].local,'removed');assert.equal(existsSync(source),false);assert.equal(run(remote,['show',journey.mergeTip+':'+path]),'approved fixture substance');afterClean=journey.mergeTip;
   }
+});
+
+test('a push that reports failure after the real push is resolved by read-back, not a second push', t => {
+  const {fx, dir, tools, remote, caller, run, B: advanced} = scene(t);
+  run(caller,['checkout','-b','improvement/ambiguous',advanced]);writeFileSync(join(caller,'ambiguous'),'value\n');run(caller,['add','ambiguous']);run(caller,['commit','-m','ambiguous']);const ambiguousH=run(caller,['rev-parse','HEAD']);
+  const afterClean = advanced;
   const pushLog=join(dir,'push-count');
-  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const fs=require('node:fs');const args=process.argv.slice(2);
-if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
-else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});if(args.includes('push')){fs.appendFileSync(${JSON.stringify(pushLog)},'push\\n');process.exit(1);}process.exit(r.status??1);}
-`);
+  writeGitStandIn(tools,{after:`case " $* " in *" push "*) echo push >> '${pushLog}'; exit 1;; esac`});
   const uncertain=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/ambiguous','--tip',ambiguousH,'--base',advanced,'--expected-default',afterClean,'--path','ambiguous','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
   const resolved=JSON.parse(uncertain.stdout).result;assert.equal(resolved.status,'integrated',JSON.stringify(resolved));assert.equal(resolved.publication,'verified');assert.equal(readFileSync(pushLog,'utf8'),'push\n');
-  const latest=resolved.mergeTip;
+});
+
+test('a topic that imports the newer default integrates; hidden unapproved paths are refused', t => {
+  const {fx, dir, tools, remote, caller, run, B: latest, command} = scene(t);
   const importedPath=join(dir,'imported');run(caller,['worktree','add','-b','improvement/imported',importedPath,latest]);writeFileSync(join(importedPath,'topic-approved'),'topic');run(importedPath,['add','topic-approved']);run(importedPath,['commit','-m','topic']);
   const defaultPath=join(dir,'new-default');run(caller,['worktree','add','-b','default-import-test',defaultPath,latest]);writeFileSync(join(defaultPath,'default-unrelated'),'default');run(defaultPath,['add','default-unrelated']);run(defaultPath,['commit','-m','default']);const newT=run(defaultPath,['rev-parse','HEAD']);run(defaultPath,['push','origin','HEAD:main']);
   run(importedPath,['merge','--no-ff','--no-edit',newT]);const importedH=run(importedPath,['rev-parse','HEAD']);
-  const command=(target,branch,tip,base,T,path,extra=[],cwd)=>JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',target,'--branch',branch,'--tip',tip,'--base',base,'--expected-default',T,'--path',path,'--json',...extra],{encoding:'utf8',cwd,env:{...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH}}).stdout).result;
   const imported=command(caller,'improvement/imported',importedH,latest,newT,'topic-approved');assert.equal(imported.status,'integrated',JSON.stringify(imported));assert.equal(run(remote,['show','main:default-unrelated']),'default');
   const hiddenPath=join(dir,'hidden');run(caller,['worktree','add','-b','improvement/hidden',hiddenPath,imported.mergeTip]);writeFileSync(join(hiddenPath,'unapproved'),'bad');run(hiddenPath,['add','unapproved']);run(hiddenPath,['commit','-m','unapproved']);run(hiddenPath,['rm','unapproved']);run(hiddenPath,['commit','-m','hide unapproved']);writeFileSync(join(hiddenPath,'only-approved'),'okay');run(hiddenPath,['add','only-approved']);run(hiddenPath,['commit','-m','approved']);const hiddenH=run(hiddenPath,['rev-parse','HEAD']);
   const hidden=command(caller,'improvement/hidden',hiddenH,imported.mergeTip,imported.mergeTip,'only-approved');assert.equal(hidden.status,'stopped');assert.match(hidden.reason,/approved paths/u);assert.equal(hidden.publication,'not-attempted');
+});
+
+test('a dirty active source checkout is preserved, and a topic merged with a newer default integrates', t => {
+  const {fx, dir, tools, remote, caller, run, B: base, releaseFile, command} = scene(t);
+  const imported = {mergeTip: base};
   const sourcePath=join(dir,'active-source');run(caller,['worktree','add','-b','improvement/active-source',sourcePath,imported.mergeTip]);writeFileSync(join(sourcePath,'source-approved'),'safe');run(sourcePath,['add','source-approved']);run(sourcePath,['commit','-m','active source']);const activeH=run(sourcePath,['rev-parse','HEAD']);
   writeFileSync(releaseFile,JSON.stringify({repository:realpathSync(caller),commonDirectory:realpathSync(join(caller,'.git')),operationId:'source-fixture',candidates:[{branch:'improvement/active-source',worktreePath:realpathSync(sourcePath),expectedLocalTip:activeH,expectedRemoteTip:null,sourceKind:'owner-release',provenance:'fixture exact release cannot waive current protection',operationId:'source-fixture'}]}));
   writeFileSync(join(sourcePath,'caller-staged'),'preserve staged');run(sourcePath,['add','caller-staged']);writeFileSync(join(sourcePath,'source-approved'),'dirty caller content');const activeIndex=readFileSync(run(sourcePath,['rev-parse','--absolute-git-dir'])+'/index');const activeStatus=run(sourcePath,['status','--porcelain=v1']);
@@ -154,8 +171,12 @@ else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});if(
   const enhancementPath=join(dir,'published-enhancement');run(caller,['worktree','add','-b','improvement/published-enhancement',enhancementPath,activeH]);
   // Both parents now belong to default; the newer default must be the comparison.
   run(enhancementPath,['merge','--no-ff','--no-edit',enhancementT]);assert.equal(run(enhancementPath,['show','-s','--format=%P','HEAD']),activeH+' '+enhancementT);assert.match(run(enhancementPath,['diff','--name-only',activeH,'HEAD']),/default-after-source/u);writeFileSync(join(enhancementPath,'enhancement-approved'),'new enhancement');run(enhancementPath,['add','enhancement-approved']);run(enhancementPath,['commit','-m','enhancement']);const enhancementH=run(enhancementPath,['rev-parse','HEAD']);
-  const enhancement=command(caller,'improvement/published-enhancement',enhancementH,activeH,enhancementT,'enhancement-approved');assert.equal(enhancement.status,'integrated',JSON.stringify(enhancement));assert.equal(run(remote,['show','main:default-unrelated']),'default');assert.equal(run(remote,['show','main:default-after-source']),'preserve newer default');
-  // Neutral cleanup launched from released A with --target B still protects A.
+  const enhancement=command(caller,'improvement/published-enhancement',enhancementH,activeH,enhancementT,'enhancement-approved');assert.equal(enhancement.status,'integrated',JSON.stringify(enhancement));assert.equal(run(remote,['show','main:default-after-source']),'preserve newer default');
+});
+
+test('cleanup launched from the released source checkout still protects that checkout', t => {
+  const {fx, dir, tools, remote, caller, run, B, releaseFile, command} = scene(t);
+  const enhancement = {mergeTip: B};
   const startupPath=join(dir,'startup-source');run(caller,['worktree','add','-b','improvement/startup-source',startupPath,enhancement.mergeTip]);writeFileSync(join(startupPath,'startup-approved'),'safe');run(startupPath,['add','startup-approved']);run(startupPath,['commit','-m','startup source']);const startupH=run(startupPath,['rev-parse','HEAD']);
   writeFileSync(releaseFile,JSON.stringify({repository:realpathSync(caller),commonDirectory:realpathSync(join(caller,'.git')),operationId:'startup-fixture',candidates:[{branch:'improvement/startup-source',worktreePath:realpathSync(startupPath),expectedLocalTip:startupH,expectedRemoteTip:null,sourceKind:'owner-release',provenance:'fixture exact release cannot waive startup protection',operationId:'startup-fixture'}]}));
   writeFileSync(join(startupPath,'startup-staged'),'preserve staged');run(startupPath,['add','startup-staged']);writeFileSync(join(startupPath,'startup-approved'),'dirty startup content');
@@ -163,40 +184,16 @@ else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});if(
   const startup=command(caller,'improvement/startup-source',startupH,enhancement.mergeTip,enhancement.mergeTip,'startup-approved',['--release-file',releaseFile,'--operation-id','startup-fixture'],startupPath);
   assert.equal(startup.status,'integrated',JSON.stringify(startup));assert.equal(startup.cleanup.startupCheckout,realpathSync(startupPath));assert.equal(startup.cleanup.candidates[0].local,'retained');assert.match(startup.cleanup.candidates[0].reason,/current primary/u);
   assert.equal(run(startupPath,['rev-parse','HEAD']),startupH);assert.equal(run(caller,['rev-parse','improvement/startup-source']),startupH);assert.equal(readFileSync(join(startupPath,'startup-approved'),'utf8'),'dirty startup content');assert.deepEqual(readFileSync(run(startupPath,['rev-parse','--absolute-git-dir'])+'/index'),startupIndex);assert.equal(run(startupPath,['status','--porcelain=v1']),startupStatus);assert.equal(run(caller,['worktree','list','--porcelain']),startupTrees);
-  // Success-only teardown: failed runs retain their exact diagnostic fixture.
-  for(const path of [recovery.recoverableWorktree,raced.recoverableWorktree]){
-    if(run(path,['status','--porcelain=v1']).includes('UU '))run(path,['merge','--abort']);
-    run(caller,['worktree','remove',path]);rmdirSync(dirname(path));
-  }
-  rmSync(dir,{recursive:true});
-
-
-
-
-
 });
 
-test('integrate cleans a declared branch family only when --eligible-prefix names it', () => {
-  const dir = mkdtempSync(join(tmpdir(),'osgk-integration-prefix-'));
-  const remote = join(dir,'remote.git'), caller = join(dir,'caller'), tools = join(dir,'tools');
+test('integrate cleans a declared branch family only when --eligible-prefix names it', t => {
+  const fx = gitFixture(t), dir = fx.dir, remote = fx.remote, caller = fx.work, tools = join(dir,'tools');
   mkdirSync(tools);
-  const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
-  run(dir,['init','--bare','--initial-branch=main',remote]);
-  run(dir,['clone',remote,caller]);
-  writeFileSync(join(caller,'base'),'base\n'); run(caller,['add','.']); run(caller,['commit','-m','base']);
-  let T=run(caller,['rev-parse','HEAD']); run(caller,['push','origin','main']);
-  run(caller,['remote','set-url','origin','https://github.com/example/fixture.git']);
-  run(caller,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
-  const gitBinary=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
-  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
-if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
-else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
-`);chmodSync(join(tools,'git'),0o700);
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);chmodSync(join(tools,'gh'),0o700);
-  writeFileSync(join(tools,'paseo'),'#!/usr/bin/env node\nconsole.log("[]");\n');chmodSync(join(tools,'paseo'),0o700);
+  const run = gitRun;
+  let T = fx.base;
+  writeGitStandIn(tools);chmodSync(join(tools,'git'),0o700);
+  ghStandIn(tools,'ok');chmodSync(join(tools,'gh'),0o700);
+  paseoStandIn(tools);chmodSync(join(tools,'paseo'),0o700);
   const releaseFile=join(dir,'release.json'),env={...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH};
   const integrate=(branch,extra)=>{
     const source=join(dir,branch.replace('/','-'));run(caller,['worktree','add','-b',branch,source,T]);writeFileSync(join(source,branch.replace('/','-')),'content');run(source,['add','.']);run(source,['commit','-m',branch]);const tip=run(source,['rev-parse','HEAD']);
@@ -213,51 +210,31 @@ const endpoint=process.argv.at(-1);console.log(JSON.stringify(endpoint.endsWith(
   rmSync(dir,{recursive:true,force:true});
 });
 
-test('command-local verifier refuses a different advertised old tip', () => {
-  const dir=mkdtempSync(join(tmpdir(),'osgk-push-test-'));
-  const run=(cwd,args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
-  const remote=join(dir,'remote.git'),caller=join(dir,'caller');
-  run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,caller]);
-  run(caller,['commit','--allow-empty','-m','base']);const B=run(caller,['rev-parse','HEAD']);run(caller,['push','origin','main']);
+test('command-local verifier refuses a different advertised old tip', t => {
+  const fx=gitFixture(t),{remote,work:caller}=fx,run=gitRun,B=fx.base;
+  run(caller,['remote','set-url','origin',remote]);
   run(caller,['commit','--allow-empty','-m','candidate']);const H=run(caller,['rev-parse','HEAD']);
   const refused=guardedPush(caller,'origin',{localRef:H,localTip:H,remoteRef:'refs/heads/main',oldTip:'0'.repeat(40)});
   assert.notEqual(refused.status,0);assert.equal(run(remote,['rev-parse','main']),B);
   const accepted=guardedPush(caller,'origin',{localRef:H,localTip:H,remoteRef:'refs/heads/main',oldTip:B});
-  assert.equal(accepted.status,0,accepted.stderr);assert.equal(run(remote,['rev-parse','main']),H);rmSync(dir,{recursive:true});
+  assert.equal(accepted.status,0,accepted.stderr);assert.equal(run(remote,['rev-parse','main']),H);
 });
 
-test('integration advances a clean primary default without changing the separate caller', () => {
-  const dir = mkdtempSync(join(tmpdir(),'osgk-integration-test-'));
-  const remote = join(dir,'remote.git'), primary = join(dir,'primary'), caller = join(dir,'caller'), tools = join(dir,'tools');
+test('integration advances a clean primary default without changing the separate caller', t => {
+  const fx = gitFixture(t), dir = fx.dir, remote = fx.remote, primary = fx.work, caller = join(dir,'caller'), tools = join(dir,'tools');
   mkdirSync(tools);
-  const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
-  run(dir,['init','--bare','--initial-branch=main',remote]);
-  run(dir,['clone',remote,primary]);
-  writeFileSync(join(primary,'base'),'base\n'); run(primary,['add','.']); run(primary,['commit','-m','base']);
-  const B=run(primary,['rev-parse','HEAD']); run(primary,['push','origin','main']);
-  run(primary,['remote','set-url','origin','https://github.com/example/fixture.git']);
-  run(primary,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+  const run = gitRun;
+  const B = fx.base;
   run(primary,['worktree','add','-b','improvement/test',caller]);
   writeFileSync(join(primary,'untracked'),'primary preserve');
   writeFileSync(join(caller,'approved'),'approved\n');
   run(caller,['add','approved']);run(caller,['commit','-m','approved']);const H=run(caller,['rev-parse','HEAD']);
   writeFileSync(join(caller,'untracked'),'preserve');
   const status=run(caller,['status','--porcelain=v1']);
-  const gitBinary=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
   // Supply only the external repository identity; all ref/worktree operations
   // still execute real Git against the disposable local bare remote.
-  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
-if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
-else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
-`);chmodSync(join(tools,'git'),0o700);
-  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
-const endpoint=process.argv.at(-1); let value;
-if(endpoint.endsWith('/rules/branches/main'))value=[[]];
-else if(endpoint.endsWith('/branches/main'))value={name:'main',protected:false};
-else value={full_name:'example/fixture',default_branch:'main',allow_merge_commit:true,delete_branch_on_merge:false};
-console.log(JSON.stringify(value));
-`);chmodSync(join(tools,'gh'),0o700);
+  writeGitStandIn(tools);chmodSync(join(tools,'git'),0o700);
+  ghStandIn(tools,'ok');chmodSync(join(tools,'gh'),0o700);
   const r=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/test','--tip',H,'--base',B,'--expected-default',B,'--path','approved','--json'],{cwd:caller,encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
   const result=JSON.parse(r.stdout).result; assert.equal(result.status,'integrated',JSON.stringify(result));
   assert.equal(r.status,0,r.stderr); assert.equal(result.publication,'verified');
@@ -273,21 +250,10 @@ console.log(JSON.stringify(value));
 
 for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
   test(`completion lineage: ${mode}`, t => {
-    const dir = mkdtempSync(join(tmpdir(), 'osgk-completion-integration-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
-    const remote = join(dir, 'remote.git'), caller = join(dir, 'caller'), tools = join(dir, 'tools');
+    const fx = gitFixture(t), dir = fx.dir, remote = fx.remote, caller = fx.work, tools = join(dir, 'tools');
     mkdirSync(tools);
-    const run = (cwd, args) => {
-      const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
-      assert.equal(r.status, 0, r.stderr);
-      return r.stdout.trim();
-    };
-    run(dir, ['init', '--bare', '--initial-branch=main', remote]);
-    run(dir, ['clone', remote, caller]);
-    writeFileSync(join(caller, 'base'), 'base\n');
-    run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'B']);
-    const B = run(caller, ['rev-parse', 'HEAD']);
-    run(caller, ['push', 'origin', 'main']);
+    const run = gitRun;
+    const B = fx.base;
     run(caller, ['checkout', '-b', 'change/completion-fixture']);
     mkdirSync(join(caller, 'openspec/changes/completion-fixture'), { recursive: true });
     writeFileSync(join(caller, 'openspec/changes/completion-fixture/tasks.md'), 'accepted tasks\n');
@@ -320,20 +286,10 @@ for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
     const paths = mode === 'net paths only'
       ? ['delivery', 'openspec/changes/archive/completion-fixture/tasks.md']
       : report.paths;
-    const gitBinary = spawnSync('which', ['git'], { encoding: 'utf8' }).stdout.trim();
-    run(caller, ['remote', 'set-url', 'origin', 'https://github.com/example/fixture.git']);
-    run(caller, ['config', 'url.' + remote + '.insteadOf', 'https://github.com/example/fixture.git']);
-    writeFileSync(join(tools, 'git'), `#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
-if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
-else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
-`);
-    writeFileSync(join(tools, 'gh'), `#!/usr/bin/env node
-const endpoint=process.argv.at(-1);
-console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',default_branch:'main',allow_merge_commit:true,delete_branch_on_merge:false}));
-`);
+    writeGitStandIn(tools);
+    ghStandIn(tools,'ok');
     chmodSync(join(tools, 'git'), 0o700); chmodSync(join(tools, 'gh'), 0o700);
-    writeFileSync(join(tools, 'paseo'), '#!/usr/bin/env node\nconsole.log("[]");\n');
+    paseoStandIn(tools);
     chmodSync(join(tools, 'paseo'), 0o700);
     const releaseFile = join(dir, 'release.json');
     writeFileSync(releaseFile, JSON.stringify({ repository: realpathSync(caller), commonDirectory: realpathSync(join(caller, '.git')), operationId: 'completion-fixture', candidates: [{ branch: 'change/completion-fixture', worktreePath: null, expectedLocalTip: C, expectedRemoteTip: null, sourceKind: 'owner-release', provenance: 'fixture owner releases archived branch', operationId: 'completion-fixture' }] }));

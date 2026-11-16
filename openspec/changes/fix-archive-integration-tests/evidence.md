@@ -28,3 +28,7 @@
 ## 3.1 branch-cleanup rebuild
 
 Run alone: 14 tests pass, file 24 s (was 147 s) on the loaded host; longest test ~3 s. Levers: shared template, `sh` stand-ins for `git`/`paseo`, in-process `cleanupBranches` for most cases, the two long tests split into named tests. Original kept at `/tmp/prof/branch-cleanup.orig.mjs` (not committed; `git show HEAD:tests/branch-cleanup.test.mjs` is the original).
+
+## 3.2 default-branch-integration rebuild
+
+Run alone: 17 tests pass, file 25 s (was 154 s) on the loaded host; longest test 6.6 s. Levers: template copies, shell `git`/`gh`/`paseo` stand-ins, the 100 s test split into six named tests on fresh fixtures (idempotence/drift/policy; conflict and default race; released cleanup journeys; push read-back; imported default and hidden paths; active source and enhancement; startup protection). Template fix found on the way: a copied index has stale file times, so `gitFixture` refreshes it (`update-index --refresh`) or the command's caller-state check sees a changed index. Changes of intent: the success-only teardown of recoverable worktrees is gone (the fixture copy is always removed by `t.after`); the later "default-unrelated is preserved" assertion after the enhancement merge is covered where the default is advanced (imported test).

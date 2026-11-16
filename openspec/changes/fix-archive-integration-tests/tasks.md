@@ -15,7 +15,7 @@
 ## 3. Rebuild the files
 
 - [x] 3.1 Rebuild `tests/branch-cleanup.test.mjs` with the Decision 2 levers from the profile: in-process `cleanupBranches` calls for refusal and parsing cases, a cheaper Git stand-in where Git is not under test, the template where it is, and its two long tests split. Verify: the file passes alone with `node --import ./tests/support/git-isolation.mjs --test <file>`, with every test under 10 s and the file under 60 s (the lane check is in 6.1, after 4.1 unpauses the file).
-- [ ] 3.2 Rebuild `tests/default-branch-integration.test.mjs` with the Decision 2 levers from the profile, splitting any test over 10 s. Verify: same run-alone check.
+- [x] 3.2 Rebuild `tests/default-branch-integration.test.mjs` with the Decision 2 levers from the profile, splitting any test over 10 s. Verify: same run-alone check.
 - [ ] 3.3 Rebuild `tests/openspec-archive-rehearsal.test.mjs` with the Decision 3 levers (no template; merge parametrised cases; test classification, end-of-file and whitespace-hint logic on inner functions); resolve AE-7 per Decision 4 (delete, or move the missing assertion to `tests/integration-check.test.mjs`), comparing AE-7 with AE-3 and with the rehearsal test at lines 920-947; merge or delete duplicate `rehearse()` claims. Verify: same run-alone check; AE-7 outcome recorded in `evidence/claims.md`.
 - [ ] 3.4 Update `tests/openspec-archive-transaction.test.mjs` per Decision 5. Verify: same run-alone check.
 - [ ] 3.5 Where a file cannot meet 60 s (expected for the Git files), apply the Decision 6 fallback and record it; each new file gets the `git-isolation` first import. Fix any real defect found in scope or capture it as an improvement. Verify: recorded in `evidence/claims.md`.
