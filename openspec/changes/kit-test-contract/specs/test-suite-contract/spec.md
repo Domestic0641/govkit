@@ -1,7 +1,11 @@
+## Purpose
+
+Define the test-suite contract in the Kit's testing standard: which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.
+
 ## ADDED Requirements
 
 ### Requirement: The testing standard defines which test-suite limits a project declares
-The Kit's testing standard SHALL define a test-suite contract with these parts: test sizes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget, the limits list, the only-down rule, running the change lane on the lowest supported runtime, and failure reporting.
+The Kit's testing standard SHALL define a test-suite contract with these parts: test sizes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget, the limits list, the only-down rule, running the change lane on the lowest runtime version the project supports, and failure reporting.
 
 #### Scenario: A project adopts the contract
 - **WHEN** a project's agent reads the standard to set up test limits
@@ -46,8 +50,8 @@ The contract SHALL state that an ordinary change may only lower or remove limits
 - **THEN** the contract allows the raise
 
 ### Requirement: The contract is guidance that the project enforces
-The contract SHALL be guidance only. Each project SHALL enforce it with its own runner or checks. The standard SHALL NOT set a Kit timeout ceiling, add a Change Complete rule, dispose of large tests or define a slow-lane result record.
+The section SHALL state that the contract is guidance, that each project enforces it with its own runner or check, and that no Kit workflow checks it.
 
-#### Scenario: A project declares a long integration-check timeout
-- **WHEN** a project's integration-check declaration has a `timeout` above any number the contract shows as an example
-- **THEN** nothing in this contract makes the declaration invalid or stops completion
+#### Scenario: A project reads who enforces the contract
+- **WHEN** a project's agent reads the contract
+- **THEN** it finds that the project's own runner or check enforces it and that no Kit workflow checks it

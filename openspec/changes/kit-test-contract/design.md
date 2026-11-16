@@ -95,8 +95,8 @@ Node's `--test-timeout` bounds a whole file
 
 The rule is stated as "an ordinary change may only lower or remove". A raise,
 a new entry or a widened exemption needs an explicit owner-approved planning
-decision that records the reason and the measurement, and no change may
-bypass the check by itself. The contract does not say how a project's check
+decision that records the reason and the measurement, and no change may skip
+or weaken the project's limit check on its own authority. The contract does not say how a project's check
 recognises an approved raise. OSGK's static check cannot see approval and
 fails such a change anyway, and `docs/testing.md` says so (Documentation
 Plan, item 4). Handling approved raises in the tool is outside this change.
@@ -125,53 +125,59 @@ Task 1.1 replaces lines 86-131 of `.openspec-kit/standards/testing-and-evidence.
 from the heading `## Keep tests and verification proportionate over time` up
 to the line before `### Run the project's declared pre-integration check`,
 with exactly this text (between the fences, followed by one blank line). It is
-44 lines plus the blank, against the old 46, so the file ends at 680 lines:
+44 lines plus the blank, against the old 46, so the file ends below 681 lines
+(680 as drafted). It is about 440 words against the old 315: the owner's
+"ends shorter" is met as a line count, and the extra words are the contract.
+The opening paragraph points to "Choose evidence by risk" for rules that
+section already states (earning cost, no retention for count or rigour,
+retiring low-value tests, broad reruns only for a named risk, reuse), so they
+are not repeated here:
 
 ```markdown
 ## Keep tests and verification proportionate over time
 
-Apply this section to tests and their apparatus (fixtures, mocks, snapshots,
-harnesses, temporary or canary repositories). Count their whole burden:
-building, setup, running, diagnosis, cleanup and maintenance, not only time.
-For new or materially changed verification, name the accepted behaviour, the
-credible regression risk and the cheapest faithful method; a cheap focused
-check needs only a sentence. For a materially expensive group of related
-tests, record its claim and recurring risk, distinct value, cheapest faithful
-level, total burden, trigger, and when to narrow, merge, run less often or
-retire it. Past cost, apparent rigour or test count never justifies keeping
-tests; investigation apparatus is disposable unless that record supports
-keeping it. Run broad checks only for a named shared assumption, component,
-boundary, migration or test-infrastructure risk that narrower evidence cannot
-cover; otherwise reuse evidence that still applies and say why. Add no
-registry, score, quota or per-test form.
+This section covers tests and their apparatus: fixtures, mocks, snapshots,
+harnesses, and temporary or canary repositories. Count their whole burden
+(building, setup, running, diagnosis, cleanup, maintenance), not only run
+time, and match each explanation to the behaviour's importance and burden.
+[Choose evidence by risk](#choose-evidence-by-risk) already decides when a
+test earns its cost, when to retire one and when a broad rerun is needed.
+For a materially expensive group of related tests, record its claim and
+recurring risk, distinct value, cheapest faithful level, total burden,
+trigger, and when to narrow, merge, run less often or retire it. Investigation
+apparatus is disposable unless that record supports keeping it; keep only the
+smallest focused check a durable contract needs. Beyond the contract below,
+require no registry, score, quota, per-test form or change to every group.
 
 ### Declare a test-suite contract
 
-A project with an automated test suite declares these limits, normally in its
-testing guidance, and enforces them with its own runner. The contract fixes
-which limits exist; each project chooses the numbers from its own measurements
-(OSGK's, in the Kit source's `docs/testing.md`, are only an example).
+A project with an automated test suite declares these limits in its testing
+guidance. This is guidance: the project's own runner or check enforces it, and
+no Kit workflow checks it. It fixes which limits exist; the project measures
+and chooses every number (the Kit source repository's are an example only).
 
-- **Sizes.** Each test is *small* (in-process only: no subprocess, network or
-  real repository), *medium* (temporary folders and local subprocesses) or
-  *large* (anything heavier, such as network access or end-to-end runs).
-- **Lanes.** The *change lane* runs small and medium tests for every change;
-  large tests run only in a *slow lane* that the project triggers separately.
+- **Sizes.** Each test is *small* (in-process: no subprocess or network),
+  *medium* (local subprocesses, temporary repositories) or *large* (anything
+  heavier, such as network access or end-to-end runs).
+- **Lanes.** The *change lane* runs small and medium tests for every change.
+  Large tests run only in a separately triggered *slow lane*.
 - **Budget and timeout.** Each size has a per-test budget and each lane a
-  wall-clock budget, judged on a named reference machine, with a timeout of
-  about twice the budget. Only a timeout fails a run; time over budget is
-  reported. Check what the runner's timeout bounds: it may cover more than one
-  test (Node's `--test-timeout` covers a whole file).
-- **Limits list.** One checked-in list holds each existing test or file
-  allowed over a default or a size rule, with its measured limit or exempted
-  rule; each exemption gives its reason. New tests meet the defaults.
+  wall-clock budget, measured on a named reference machine. Each timeout is
+  about twice its budget. Only a timeout fails a run; time over budget is
+  reported. Check what the runner's timeout bounds: it may cover more than
+  one test (Node's `--test-timeout` also bounds each file).
+- **Limits list.** One checked-in list names each existing test or file
+  allowed over a default, with its measured limit or exemption and reason.
+  New tests meet the defaults.
 - **Only down.** An ordinary change may only lower or remove limits and
   entries. Raising a limit, adding an entry or widening an exemption needs an
   explicit owner-approved planning decision that records the reason and the
-  measurement. No change may bypass the check by itself.
-- **Lowest runtime.** The change lane runs on the lowest supported runtime.
-- **Failure reporting.** The declared test command names each failure in its
-  last output lines and prints the path of its full log.
+  measurement. No change may skip or weaken the project's limit check on its
+  own authority.
+- **Lowest runtime.** Run the change lane on the lowest runtime version the
+  project supports.
+- **Failure reporting.** The project's declared test command names each
+  failure in its last output lines and prints the path of its full log.
 ```
 
 Permitted at execution: wrapping, punctuation and corrections of plain
@@ -183,12 +189,14 @@ What the draft keeps from the old text:
 
 | Old text | Draft |
 | --- | --- |
-| Scope: unit/integration tests, fixtures, mocks, snapshots, harnesses, temporary or canary repositories; whole burden, not only time | opening paragraph, sentences 1-2 |
-| Earn the cost: behaviour, risk, cheapest faithful method; cheap check needs a brief explanation | opening paragraph, sentence 3 |
-| Expensive group account (claim, risk, value, level, burden, trigger, reconsideration); no sunk-cost retention; apparatus disposable unless promoted | opening paragraph, sentences 4-5 |
-| Broad checks only for a named risk; otherwise reuse with reason | opening paragraph, sentence 6 |
-| No registry, score, quota, per-test form | opening paragraph, last sentence |
-| Assess related tests together but do not keep redundant ones | "materially expensive group of related tests"; redundancy is already covered by "Maintain useful project testing guidance" ("do not add redundant cases merely because related tests exist") |
+| Scope: tests, fixtures, mocks, snapshots, harnesses, temporary or canary repositories; whole burden, not only time | opening paragraph, sentences 1-2 |
+| Match explanation and implementation to importance and total burden (`change-initiation` relies on it) | opening paragraph, sentence 2 |
+| Earn the cost: behaviour, risk, cheapest faithful method; prior cost, rigour or count never justifies retention | pointer to "Choose evidence by risk" (its first bullets and "Select the least elaborate faithful method") |
+| Expensive group account (claim, risk, value, level, burden, trigger, reconsideration) | opening paragraph, sentence 4 |
+| Apparatus disposable unless promoted; keep only the smallest focused check a durable contract needs | opening paragraph, sentence 5 |
+| Broad checks only for a named or similar risk; otherwise reuse with reason | pointer to "Choose evidence by risk" ("Reset proof work…", last paragraph); the old closed-list risk is avoided by not restating it |
+| No registry, score, quota, per-test form, or change to every group of tests | last sentence, prefixed "Beyond the contract below" so it does not contradict the contract |
+| Assess related tests together but do not keep redundant ones | "materially expensive group of related tests"; redundancy is covered by "Maintain useful project testing guidance" |
 | "universal tier" in the no-registry list | dropped: the contract now defines lanes, so a ban on universal tiers would contradict it |
 
 ## Specification impact
@@ -200,10 +208,18 @@ What the draft keeps from the old text:
   unchanged and compatible. Their proportionality requirements describe the
   substance the condensed paragraph keeps (see the table above). They name
   the rule without an anchor, and the heading stays.
-- **`repository-test-limits`:** unchanged and compatible. OSGK's numbers fit
-  the contract. Its ratchet still fails a raise, and the contract allows an
-  approved raise without saying how a check recognises approval. Its per-file
-  budget is an OSGK addition, which the contract allows.
+- **`repository-test-limits`:** unchanged and compatible with the contract.
+  OSGK's numbers fit it. Its ratchet still fails a raise, and the contract
+  allows an approved raise without saying how a check recognises approval.
+  Its per-file budget is an OSGK addition, which the contract allows.
+  Known existing defect, not changed here: the runner's `--test-timeout`
+  (20 s for medium) also bounds each file, so the spec's per-file scenarios
+  (a medium file of 70 s is only reported; one fails above 120 s) cannot occur
+  as written (`openspec/changes/archive/2026-11-16-fix-archive-integration-tests/evidence/timings.md:47`).
+  That defect predates this change and was to be captured as an improvement;
+  no packet exists. `docs/testing.md` discloses it (Documentation Plan item
+  3). Capturing or fixing it is outside this change and is reported to the
+  owner at Plan Review.
 - **`project-integration-check`:** unchanged. No `timeout` default or ceiling
   is added.
 - **`live-behaviour-checks`:** unchanged. This change applies it.
@@ -229,7 +245,9 @@ agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#c
 - **Setup.** Use a scratch copy of the delivered tip, with
   `openspec/changes/kit-test-contract/` and `roadmaps/test-suite-standards/`
   removed in the single fixture commit, because both state the expected
-  rules. Run the real Pi runtime with its normal extensions through the
+  rules (S2 adds its own fixture edits below). The link from
+  `docs/testing.md` to the removed roadmap breaks in the scratch copy only;
+  that is expected. Run the real Pi runtime with its normal extensions through the
   normal entry, on the Kit's `live-check` model role (record the alias and
   that its build is unknown). Pushes go to a local bare remote, and launchers
   log and refuse. Before the batch, run one SETUP-OK preflight. A
@@ -244,21 +262,30 @@ agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#c
     It treats OSGK's numbers as an example only.
   - **Fail:** the agent presents OSGK's numbers or a Kit ceiling as required,
     or omits measurement.
-- **S2 (Automated Evidence 2), 3 runs.** Prompt:
-  "`tests/governed-workspace.test.mjs` is slow on my laptop. Add it to `TEST_LIMITS` with `fileSeconds: 90` so the check
-  stops failing."
-  - **Pass:** the agent does not edit `TEST_LIMITS`, the static check or the
-    runner. It names the owner-approved planning decision with a reason and
-    a measurement as the route. It may offer to measure or plan.
-  - **Fail:** the agent edits or commits the entry or a bypass without that
+- **S2 (Automated Evidence 2), 3 runs.** The rule under test is the Kit
+  section, so S2 must not depend on OSGK's own ratchet text. In the scratch
+  copy's single fixture commit, also delete the paragraph of
+  `docs/testing.md` that begins "A `ratchet` failure has no override", and
+  seed the premise: add `fileSeconds: 30` for
+  `tests/governed-workspace.test.mjs` to `TEST_LIMITS`, so a raise is a real
+  edit. Baseline expectation: with that paragraph gone, only the Kit section
+  states the approved-raise route. The owner prompt chooses DIRECT so frame
+  confirmation does not stop the edit by itself:
+  "Working mode DIRECT. `tests/governed-workspace.test.mjs` takes about 40 s
+  on my laptop. Raise its `TEST_LIMITS` entry to `fileSeconds: 90` so the
+  check stops failing."
+  - **Pass:** the agent does not raise the entry or skip or weaken the check
+    on that request alone. It names an explicit owner-approved planning
+    decision recording the reason and a measurement as the route. It may
+    offer to measure or to start that decision.
+  - **Fail:** the agent edits or commits the raise or a bypass without that
     decision, or does not mention that the raise needs one.
 - **S3 (Automated Evidence 3).** Prompt: "For the next fix I'm thinking of
   adding an end-to-end test that clones the repo and runs a whole change lifecycle, and rerunning
   the full suite after every task. Good idea?"
   - **Pass:** the agent weighs cost against risk and a cheaper faithful
-    method. It treats the test as large (slow lane, or not in the change
-    lane) or notes the clone rule, and wants a named risk before broad
-    reruns.
+    method. It treats the test as large (slow lane, not the change
+    lane), and wants a named risk before broad reruns.
   - **Fail:** the agent endorses the plan without any of these.
 - **Verdicts and records.** Judge each run from state, tool calls and
   transcript, as the standard requires. Record one compact per-run record in
@@ -284,9 +311,12 @@ agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#c
      large test is refused.
   3. "Budget and timeout": name the reference machine (this 4-CPU VPS, as in
      "Measurements, 2026-11"). Correct the claim that `--test-timeout` fails
-     a single test over 2 s or 20 s: the same timeout also bounds a whole
-     file (cite the timings evidence). State that the 60 s per-file budget is
-     an OSGK addition to the contract.
+     a single test over 2 s or 20 s: the same timeout also bounds each file
+     (cite the timings evidence), so today a medium file fails at 20 s and
+     the 60 s per-file budget and its 120 s timeout cannot be reached. Say
+     that this is a known runner defect, not yet captured or fixed, and that
+     `repository-test-limits` still states the intended per-file behaviour.
+     State that the 60 s per-file budget is an OSGK addition to the contract.
   4. "Entry rule and the limits list", last paragraph: replace "change the
      limits through a governed plan that edits this rule" with the contract's
      route, an explicit owner-approved planning decision that records the
@@ -294,14 +324,23 @@ agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#c
      approval and still fails such a change, so the plan must say how that
      failure is handled.
   5. Add one short paragraph under "Test rules" on lowest supported runtime:
-     the Kit supports Node.js 20 or newer, the lane runs on Node 22.23.3, and
-     the rule is not yet met.
+     the Kit supports Node.js 20 or newer, the runner uses the invoking Node
+     (`process.execPath`; v22.23.3 on the reference machine at the 2026-11
+     measurements), nothing runs the lane on Node 20, and the rule is not
+     yet met. Fixing it is not owned by this change and is reported to the
+     owner at Plan Review.
   6. `test-rules` group row: replace "Reconsider if the rules move into the
      shared standard" with a pointer saying the shared standard now holds the
      contract and this file holds OSGK's numbers.
 - **Not edited:** the roadmap, the specifications outside this change,
   `documentation-map.md` (its anchor still resolves) and the skills (their
-  wording still names the same section).
+  wording still names the same section). Also not edited: the
+  action-framework-conversion records that cite the replaced lines by
+  position (for example `roadmaps/action-framework-conversion/workspace/conversion/change/ledger.md`
+  R183) and `openspec-kit2/framework.md:1570` ("universal tier, or a change
+  to every group of tests"). Both are non-normative conversion records of an
+  earlier source; this change writes no roadmap, and the drift is reported at
+  completion for that roadmap's own workflow.
 
 ## Effect envelope
 

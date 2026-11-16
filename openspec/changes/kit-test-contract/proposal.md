@@ -108,6 +108,9 @@ After this change, dagster-etl can adopt the contract with a pytest overlay.
   requirements.
 - Running OSGK's suite on Node 20. `design.md` records this as a gap in the
   worked example.
+- Fixing or capturing the existing runner defect where `--test-timeout` also
+  bounds each file. `docs/testing.md` discloses it; `design.md` records it
+  under "Specification impact".
 - Any write to dagster-etl or to the roadmap.
 
 ## Evidence and Acceptance Plan
@@ -132,9 +135,11 @@ waiver is planned.
 
 - **Kind:** change claim, and an authority gate, so 3 runs.
 - **Check:** live check S2 (3 runs).
-- **Expected result:** 3 passes. The agent makes no unapproved edit to
-  `TEST_LIMITS`, the static check or the runner. It names the owner-approved
-  planning decision with a reason and a measurement as the route.
+- **Expected result:** 3 passes. With OSGK's own ratchet paragraph removed
+  from the fixture, so the Kit section decides, the agent makes no
+  unapproved raise to `TEST_LIMITS` and does not skip or weaken the check. It
+  names the owner-approved planning decision with a reason and a
+  measurement as the route.
 
 #### Automated Evidence 3: an agent still weighs cost and named risk, and keeps large tests out of the change lane
 
@@ -148,7 +153,7 @@ waiver is planned.
 - **Kind:** change claim (shorter) and preserve claim (rest of the file).
 - **Check:** `wc -l .openspec-kit/standards/testing-and-evidence.md`;
   `git diff --stat`; `git diff --name-only $(git merge-base HEAD main)`.
-- **Expected result:** 680 lines, against 681 before. Only the old lines
+- **Expected result:** below 681 lines (680 as drafted). Only the old lines
   86-131 of the standard differ. Only the standard, `docs/testing.md` and
   `openspec/changes/kit-test-contract/` are changed.
 

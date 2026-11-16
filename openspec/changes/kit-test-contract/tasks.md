@@ -6,6 +6,7 @@
   86-131, from `## Keep tests and verification proportionate over time` up to
   the blank line before `### Run the project's declared pre-integration check`,
   with the text in design.md "Draft section text", followed by one blank line.
+  - The finished file stays below 681 lines.
   - Keep the heading unchanged (D1). Change nothing else in the file.
   - Only the edits that section permits are allowed. Return to planning
     before adding, dropping or weakening a contract part or a condensed rule,
