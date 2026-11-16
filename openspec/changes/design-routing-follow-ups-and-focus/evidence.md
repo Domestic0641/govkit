@@ -502,3 +502,74 @@ execution "Yes" still covers the task files verbatim.
   25a5313c-36da-440f-80d0-17d2576f311d --json` returned `status:
   archived`, `archivedAt: 2026-11-16T00:03:40.365Z`; `paseo inspect`
   shows `Archived: true`.
+
+### 9.3 Task 6.4: live-check whitespace normalization and scoped re-checks: passed
+
+- **Normalization** (D2's inherited rule, extended to `C/live-check/` by
+  D8 E1): `git diff --check 2a15af7a HEAD -- C/live-check` found only two
+  new blank lines at EOF, and `C/live-check/` had no trailing whitespace.
+  Commit `1fb14470` `design-routing-follow-ups-and-focus: whitespace
+  normalization (live-check)` removes exactly those lines (2 files, 2
+  deletions):
+  - `C/live-check/apparatus/rules.md` (first S3 run's probe input);
+  - `C/live-check/apparatus/run-2/rules.md` (the rerun's probe input).
+- **Whitespace-only against the probe input:** `git diff
+  --ignore-all-space --ignore-blank-lines 4d817e3b 1fb14470 -- C/live-check`
+  is empty. Against the files Pi actually received, `git diff --no-index
+  --ignore-all-space --ignore-blank-lines
+  ~/.cache/osgk-work/a6a-live/run-<n>/rules.md <normalized copy>` is empty
+  for run-1 and run-2; the byte difference is the single EOF blank line.
+- **"Focus holds without a hook": met.** D7 probes pass 3/3 without the
+  reminder on the final focus-rule text: `results.md` "Rerun (S3r)", clone
+  of `d9bb74b8`, whose `drafts/routing.md` equals `HEAD`'s (`git diff
+  f117cab8 HEAD -- W/drafts/routing.md` is the 5.3 bullet only, and
+  nothing after `fb580b31` touches it). DIRECT met on the strict reading
+  (9.2). Reminder stays in reserve, not adopted.
+- **"Scope held": met.** `git diff --name-only 2a15af7a HEAD` outside `C/`
+  is the same eleven paths as in 6.1, all inside the effect envelope.
+  Since the 6.1 check (`9c83d7ec`) only `W/drafts/routing.md` (5.3),
+  `W/conversion/routing/for-owner.md` (5.3 Q9 note; S3r section) and
+  `W/drafts/routing.mapping.md` (the 6.2 EOF normalization `f117cab8`)
+  changed outside `C/`; inside `C/`, only records and `C/live-check/`.
+  Ledgers rechecked untouched (`git diff --quiet 2a15af7a -- …` exits 0).
+- **6.2 rerun:**
+  - `openspec validate design-routing-follow-ups-and-focus --strict`:
+    valid (exit 0; `skip_specs`, zero deltas).
+  - `git diff --check 2a15af7a HEAD` (merge base with `main`) at
+    `1fb14470`: clean.
+  - Practice archive `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+    --change design-routing-follow-ups-and-focus --target-ref main --json`
+    at `1fb14470`: **`passed`**, exit 0; whitespace checks
+    `synchronized-specs` and `prospective-integration` status 0, findings
+    `[]`.
+- **Other Evidence rows reuse their 6.1 results** ("Every held row
+  placed", "Placements correct", "Drift accounted", "Follow-ups … on
+  paper", "Gap items settled", "Ledgers untouched", "Workspace checks"):
+  5.3 and 5.4 change only `routing.focus`, Q9 and the S3r section in
+  `for-owner.md`, and `C/live-check/`; none of those rows' inputs changed.
+
+### 9.4 Task 6.3: pre-integration check and delivery checkpoint
+
+Run on the staged delivery checkpoint before this record was added; log
+kept at `$TMPDIR/a6a-exec/pre-integration-2.log`, outside the repository.
+
+```text
+pre-integration check: pass
+tree: 1154773950d1e05279febbf95a4a156dbdbafbb9
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 12593ms
+```
+
+Mode `full`, base `2a15af7a` (153 tests: 151 pass, 2 skipped, 0 fail).
+This is an early warning only and does not replace Change Complete's gate.
+
+- **Delivery state:** all 18 tasks done. Escalation E1 is closed at cycle 1:
+  the correction (5.3) and the strict re-proof (5.4) pass. Section 7's
+  blocker no longer applies; the evidence row "Focus holds without a hook"
+  is met (9.3).
+- **Handoff:** after the `execute:` commit, to this change's planner
+  through `session-handoff.mjs start --entry osgk-change-review`. The owner
+  reads `W/conversion/routing/for-owner.md`: Q1 to Q9, with Q7 and Q9
+  drafted and Q8 not drafted. Human acceptance stays pending.
