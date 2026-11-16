@@ -26,63 +26,75 @@ lifecycle routes.
 
 ## Decisions
 
-### 1. A separate planner label: `osgk-work-planner=<id>`
+### 1. A per-id planner label: `osgk-work-planner-<id>=yes`
 
-Add `export const workPlannerLabel = id => \`osgk-work-planner=${id}\``. It is a
-distinct key, so it coexists with `osgk-change` and `osgk-role` on the same
-agent. `closableRole` and the change route never read it, so `close-source`
-and change returns are unaffected.
+Paseo labels are key=value pairs and `paseo agent update --label` adds or
+*sets* a label, so a second value for the same key replaces the first. A fixed
+key such as `osgk-work-planner=<id>` would let a session be planner for only
+one work id, and each new launch would silently drop the earlier id. So the
+work id goes in the key: add
+`export const workPlannerLabel = id => \`osgk-work-planner-${id}=yes\``.
+One session can then hold planner labels for several ids, alongside
+`osgk-change` and `osgk-role`. `closableRole` and the change route never read
+it, so `close-source` and change returns are unaffected. Work ids already
+match `[A-Za-z0-9._-]`, which task 1.4 confirms Paseo accepts in a label key.
 
 Rejected: relabelling the executor `osgk-role=planner` (breaks `close-source`
-and change returns); a multi-valued role label (Paseo labels are single-valued).
+and change returns); a fixed-key label (one id per session, silent
+overwrite).
 
-### 2. Planner lookup over both label styles
+### 2. Planner lookup over both label styles, limited to the repository
 
-Add `findWorkPlanners(run, id)`: `findLabelledAgents(run, [workPlannerLabel(id)])`
-plus `findLabelledAgents(run, workLabels(id, 'planner'))`, deduplicated by agent
-id. `deliverToPlanner` takes a `find` function (or a precomputed list) instead
-of only `labels`, so the change route passes its existing lookup unchanged and
-the work route passes `findWorkPlanners`. The "exactly one" rule then applies
-to the deduplicated list.
+Add `findWorkPlanners(run, id, repositoryCwd, gitCommonDir)`: the agents from
+`findLabelledAgents(run, [workPlannerLabel(id)])` plus
+`findLabelledAgents(run, workLabels(id, 'planner'))`, deduplicated by agent
+id, then **filtered to agents whose cwd is in the same Git repository as
+`repositoryCwd`** (Decision 3). Filtering happens before counting, so a
+planner with the same work id in another repository is ignored rather than
+causing `planner-ambiguous`.
 
-### 3. Same repository for work returns only
+`deliverToPlanner` takes a `find` function instead of only `labels`. The change
+route passes its existing lookup and keeps the exact-worktree check
+(`sameDirectory`, `planner-wrong-worktree`). The work route passes
+`findWorkPlanners` filtered to the returning cwd's repository and needs no
+further directory check. The "exactly one" rule applies to the filtered list.
+A work planner in another repository is therefore reported as
+`planner-not-found`; `planner-wrong-worktree` is no longer produced by the
+work route.
 
-Add a `scope` parameter to `deliverToPlanner`: `'worktree'` (default; change
-route, existing `sameDirectory`) or `'repository'` (work route). For
-`'repository'`, compare the realpaths of
-`git -C <dir> rev-parse --path-format=absolute --git-common-dir` for the
-planner's cwd and the returning cwd. Any error or mismatch keeps the existing
-reason `planner-wrong-worktree` (no new reason; the spec scenario names it).
-Implement as `sameRepository(a, b, gitCommonDir = defaultGitCommonDir)` with
-`gitCommonDir` injectable through options for unit tests;
-`defaultGitCommonDir` uses `execFileSync('git', …)` with `expandHome`.
+### 3. Same repository by Git common directory
+
+Add `sameRepository(a, b, gitCommonDir = defaultGitCommonDir)`.
+`defaultGitCommonDir(dir)` runs `git -C <dir> rev-parse --git-common-dir`
+(no `--path-format`, which needs Git 2.31+), resolves a relative result
+against `dir`, and returns its `realpath`. Two directories are the same
+repository when both resolve and the results are equal. Any error means "not
+the same repository". `gitCommonDir` is injectable through options for unit
+tests; `expandHome` applies to agent cwds.
 
 Rejected: trusting any cwd (would send to an unrelated repository's session);
-agent-id addressing from the packet (larger, and the owner chose the simplest
-route).
+agent-id addressing from the packet (lets a worker name any agent as target).
 
 ### 4. Auto-registration in `start --work --work-id`
 
 In `startLifecycle`, when `work && options.workId && options.role !== 'planner'`,
-after `startProblems` and before admission or placement (so a refusal starts
-nothing), run `ensureWorkPlanner({ run, workId, env })`:
+run `ensureWorkPlanner` **after placement, admission and model selection,
+immediately before `launchSession`**, so a start refused for any other reason
+leaves no label. With `target` the placed workspace cwd:
 
-1. `findWorkPlanners`; on error → refuse `work-planner-not-registered`.
-2. If any planner is found (including the caller), do nothing. This keeps an
-   existing project planner in charge; more than one is reported later by
+1. `findWorkPlanners(run, workId, target)`; on error → refuse.
+2. If any planner is found (including the caller), label nothing. This keeps
+   an existing project planner in charge; more than one is reported later by
    `return` as `planner-ambiguous`, as today.
-3. Otherwise, if `env.PASEO_AGENT_ID` is missing → refuse.
+3. Otherwise refuse when `env.PASEO_AGENT_ID` is missing, when the caller
+   cannot be inspected, or when the caller's cwd is not in the same Git
+   repository as `target` (a return from there could never reach it).
 4. `run(['agent', 'update', id, '--json', '--label', workPlannerLabel(workId)])`,
    then confirm with `listLabelled`. Any failure or unconfirmed label → refuse.
 
-The refusal uses the normal `result('refused', 'work-planner-not-registered')`,
-which carries `manualHandoff`. The executor must confirm, from the test stub
-and the Paseo CLI help (`paseo agent update --help`), that `--label` adds a
-label and keeps the agent's others, as `markPlanner` already assumes. If it
-replaces them, stop and return to planning.
-
-The `returnToWorkPlanner` fallback start passes `role: 'planner'`, so it is
-exempt and unchanged.
+Every refusal is `result('refused', 'work-planner-not-registered')`, which
+carries `manualHandoff`, and starts nothing. The `returnToWorkPlanner`
+fallback start passes `role: 'planner'`, so it is exempt and unchanged.
 
 ### 5. `mark-planner --work-id`
 
@@ -92,11 +104,22 @@ stay. Change `mark-planner` (no `--work-id`) is unchanged. The reason
 `mark-planner-role-conflict` is no longer produced; delete it from code, tests
 and docs.
 
+### 6. Test stub models label replacement
+
+Change the fake runner's `agent update` handler
+(`tests/session-handoff.test.mjs`, around line 1377) to set labels by key:
+a new `key=value` replaces any existing label with the same key. This makes
+the tests able to catch a same-key overwrite. Its `ls --label` filter must
+keep matching on the full `key=value` pair.
+
 ## Risks / Trade-offs
 
 - **Non-Paseo launchers now fail closed** without a registered planner. This is
   the requested behaviour; the refusal names the reason and includes the manual
   handoff.
+- **Labels accumulate.** A session keeps one label per work id it launched;
+  nothing removes them. They are inert once the work is done, and archived
+  sessions are ignored.
 - **Stale planner labels.** An archived planner is ignored (lookup inspects
   `Archived`). A live but unrelated planner from an earlier run keeps
   receiving returns; that is existing behaviour for `osgk-work` labels.
@@ -107,15 +130,19 @@ and docs.
 Edit `.openspec-kit/standards/harness-workspaces.md` only:
 
 - "Work sessions" (line 646 onward): replace the `mark-planner` sentence with
-  the auto-registration rule (launcher labelled `osgk-work-planner=<id>`,
+  the auto-registration rule (launcher labelled `osgk-work-planner-<id>=yes`,
   `--role planner` exempt, existing planner kept, refusal
-  `work-planner-not-registered`); describe `mark-planner --work-id` as handing
+  `work-planner-not-registered`, including a launcher outside the target's
+  repository); state that the launching session, including a change
+  executor, is the planner and must end its turn after launching and wait for
+  the return, under the existing consumer contract; describe
+  `mark-planner --work-id` as handing
   the role to the calling session with the same label, with no role conflict;
   state that `return` finds either label style and accepts a planner in any
   worktree of the same Git repository, while the change route keeps the exact
   worktree.
-- "Return to the planner" (around line 626, reasons list): note that
-  `planner-wrong-worktree` for a work return means "another repository".
+- "Return to the planner" (around line 626, reasons list): keep
+  `planner-wrong-worktree` as a change-route reason only.
 - Line 697 (`mark-planner` labels only the calling agent): keep; add nothing
   else.
 
@@ -128,20 +155,25 @@ the unit tests (E1–E4). No live agent run is planned.
 All Paseo calls use the existing fake runner in `tests/session-handoff.test.mjs`.
 
 - **E1 Auto-registration** (new test): a work start with `--work-id` and no
-  planner labels the caller `osgk-work-planner=job-1`, keeps its existing
-  labels, then launches; with an existing planner, labels nothing; with
-  `--role planner`, labels nothing; with no `PASEO_AGENT_ID`, unconfirmed
-  label, or failed lookup, refuses `work-planner-not-registered`, has
+  planner labels the caller `osgk-work-planner-job-1=yes`, keeps its existing
+  labels, then launches; a second start for `job-2` from the same caller adds
+  `osgk-work-planner-job-2=yes` and keeps the `job-1` label; with an existing
+  planner in the same repository, labels nothing; with `--role planner`,
+  labels nothing; with no `PASEO_AGENT_ID`, a caller outside the target's
+  repository, an unconfirmed label, a failed lookup, or a refusal from
+  placement or admission (no label written), refuses `work-planner-not-registered`, has
   `manualHandoff`, and issues no `run`.
 - **E2 mark-planner** (update the existing test at line 2405): `--work-id`
-  labels the caller `osgk-work-planner=job-1`; an executor or planner of a
+  labels the caller `osgk-work-planner-job-1=yes`; an executor or planner of a
   change gains the label and keeps `osgk-change`/`osgk-role`.
 - **E3 Cross-worktree return** (new test): build a real temporary Git repo
   with `git init` and `git worktree add`; a planner in the main worktree
   receives a return from the linked worktree; a planner in a separate
-  `git init` repo yields `planner-wrong-worktree`. Also a planner found under
-  `osgk-work-planner` only, and one carrying both label styles counts once.
-- **E4 Regression:** the change-route `planner-wrong-worktree` case (line 1469)
+  `git init` repo is ignored (`planner-not-found`), and one there with the
+  same id does not make a planner here ambiguous. Also a planner found under
+  the new label only, and one carrying both label styles counts once.
+- **E4 Regression:** the stub change (Decision 6) keeps all existing tests
+  passing; and the change-route `planner-wrong-worktree` case (line 1469)
   and all existing work-return tests pass unchanged except label expectations
   named in E2.
 - **E5 Suites:** `node --test tests/session-handoff.test.mjs`, the full suite

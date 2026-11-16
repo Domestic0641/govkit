@@ -64,12 +64,17 @@ flexible orchestration", and confirmed this plan with "approve.":
    available for handing the role to another session and now uses the new
    label, so it no longer conflicts.
 
+Plan Review round 1 corrected the label spelling to `osgk-work-planner-<id>=yes`
+(one label per work id, because Paseo replaces a label with the same key) and
+limited the planner lookup to the current repository. The outcome is unchanged.
+
 Confirmation authorizes these planning writes and, once Plan Review returns the
 plan stable, Change Execute.
 
 ## What Changes
 
-- `paseo.mjs`: auto-registration in `start --work --work-id`; new label in
+- `paseo.mjs`: auto-registration in `start --work --work-id` (label
+  `osgk-work-planner-<id>=yes`, one per work id; see design Decision 1); new label in
   `mark-planner --work-id` without the role conflict; the work return looks up
   both label styles and accepts a planner in the same Git repository.
 - `tests/session-handoff.test.mjs`: tests for each behaviour.

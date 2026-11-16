@@ -3,15 +3,15 @@
 ## 1. Helper
 
 - [ ] 1.1 In `.openspec-kit/lib/session-handoff/paseo.mjs`, add `workPlannerLabel` and `findWorkPlanners` exactly as design Decisions 1 and 2.
-- [ ] 1.2 Change `deliverToPlanner` to take a planner lookup and a `scope` (`'worktree'` default, `'repository'`), and add `sameRepository` with an injectable `gitCommonDir`, as design Decisions 2 and 3. The change route keeps its current lookup and `'worktree'` scope.
-- [ ] 1.3 In `returnToWorkPlanner`, use `findWorkPlanners` and `scope: 'repository'`. Leave the `planner-not-found` fallback start unchanged.
-- [ ] 1.4 Confirm that `paseo agent update --label` adds a label and keeps others (stub and `paseo agent update --help`). If it replaces labels, stop and return to planning.
-- [ ] 1.5 Add `ensureWorkPlanner` to `startLifecycle` as design Decision 4, before admission and placement; refuse with `work-planner-not-registered`.
-- [ ] 1.6 In `markPlanner`, remove the role-conflict check and apply `osgk-work-planner=<id>` for `--work-id`, as design Decision 5.
+- [ ] 1.2 Add `sameRepository` with an injectable `gitCommonDir` (version-independent `rev-parse --git-common-dir`), make `findWorkPlanners` filter to the repository before counting, and change `deliverToPlanner` to take a planner lookup, as design Decisions 2 and 3. The change route keeps its current lookup and exact-worktree check.
+- [ ] 1.3 In `returnToWorkPlanner`, use `findWorkPlanners` for the returning cwd's repository. Leave the `planner-not-found` fallback start unchanged.
+- [ ] 1.4 Confirm that Paseo accepts `osgk-work-planner-<id>=yes` as a label (key with the work-id characters) and that `ls --label` filters on it. Use only the helper's own `mark-planner --work-id` on this executor session against a real daemon, then `paseo ls --label`. If Paseo rejects the key, stop and return to planning.
+- [ ] 1.5 Add `ensureWorkPlanner` to `startLifecycle` as design Decision 4, immediately before `launchSession`; refuse with `work-planner-not-registered`.
+- [ ] 1.6 In `markPlanner`, remove the role-conflict check and apply `osgk-work-planner-<id>=yes` for `--work-id`, as design Decision 5.
 
 ## 2. Tests
 
-- [ ] 2.1 Add E1 and E3 tests and update the E2 test in `tests/session-handoff.test.mjs`; keep E4 cases passing. Update existing work-start tests that now need a registered planner or a caller identity, without weakening what they assert.
+- [ ] 2.1 Change the fake runner as design Decision 6. Add E1 and E3 tests and update the E2 test in `tests/session-handoff.test.mjs`; keep E4 cases passing. Update existing work-start tests that now need a registered planner or a caller identity, without weakening what they assert.
 
 ## 3. Documentation
 
