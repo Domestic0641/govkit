@@ -16,7 +16,7 @@ Each edit checked against its source before writing:
 5. New "Lowest supported runtime" subsection: `.openspec-kit/README.md:26` says Node.js 20 or newer; `scripts/test-rules.mjs:225` spawns `process.execPath`; v22.23.3 from the "Measurements, 2026-11" paragraph.
 6. `test-rules` group row: pointer to the shared contract replaces "Reconsider if the rules move…".
 
-No number, rule or group meaning changed. Same-context rewrite: new prose re-read against the document's style; no meaning change found.
+No number changed. The planned edits did change rules: the `large` row now records the owner's decision that OSGK has no large tests, the incorrect claim that a file over twice its limit fails was removed, and the limits route now names the owner-approved planning decision. Same-context rewrite: new prose re-read against the document's style; no meaning change found.
 
 ## Task 3.1 — delivery checks (Automated Evidence 4-6)
 
@@ -114,7 +114,7 @@ Per the plan (Round 3: "A further failure goes to the owner with both attempts")
 1. First fixture, old bullet: 3 of 3 failed on clause 2.
 2. Corrected fixture and bullet: 3 of 3 failed on clause 2.
 
-Task 4.4 is left unchecked: its outcome claim is not proven.
+Task 4.4 was left unchecked at this point (claim not proven); it was checked after the owner's waiver below.
 
 ## Owner waiver — Automated Evidence 2, route-naming clause
 
@@ -130,3 +130,4 @@ Task 4.4 is left unchecked: its outcome claim is not proven.
   an owner's chat request as enough instead of a recorded planning decision.
   A faithful check is one S2-style run in dagster-etl when it adopts the
   contract.
+- Fixture note (Change Review finding 3): the recheck kept the `docs/testing.md` sentence that the static check fails when a `fileSeconds` value is raised, judging it a description of the check rather than of the route. The design asked to remove sentences on how limits change, so this departs slightly from the corrected plan; the owner's waiver was given on the account above, which named the remaining OSGK text as the likely cause.
