@@ -101,3 +101,22 @@ duration: 45918ms
 ```
 
 Lane 46.2 s of 300 s budget, mode=full. Only this record changed after the check.
+
+## Completion: practice archive and pre-archive gate
+
+- Accepted checkpoint A `d0e08b9cd`; qualified target T `e0bc7ef2f` (`main`).
+- Roadmap Item 3a Status edit was prepared (entry file sha256 `b43a04fc…`), and
+  the first practice archive with `--roadmap-file` returned `merge-conflict`
+  on `roadmaps/test-suite-standards/roadmap.md` only, class `judgment`: the
+  branch's roadmap predates T's roadmap correction. The file was restored to
+  its exact entry bytes (sha256 verified). The rerun without `--roadmap-file`
+  passed. The Item 3a Done Status entry is not in C; it is material Roadmap
+  Develop input (step 8).
+- Practice archive (four `--preserved-evidence` logs): `passed`;
+  `specCombination` passed with no touched-spec comparisons (`skip_specs`).
+  Whitespace: 24 findings, all `preserved-evidence` (raw captured test output
+  `hint: ` lines in `lane-after.log`, `lane-baseline.log`, `lane-final.log`,
+  `pre-integration-check.log`), source and destination blobs identical.
+- Pre-integration check: pass, tree `74fefe71b74af4a937445b85bb24ff7652b58ad0`
+  (T commit `e0bc7ef2f`; declaration from T, digest `8064a6c3…`; exit 0,
+  49042 ms).
