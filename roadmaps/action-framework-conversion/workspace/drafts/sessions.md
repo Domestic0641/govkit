@@ -16,9 +16,9 @@ always
 Encourage: the owner works on a target in one session, which holds the conversation and asks every question. Prevent: two sessions planning the same target, a decision that lives only in a conversation, or a finished result that nobody reads.
 
 **Statement:**
-**One session.** Each idea and each change has at most one planner session at a time. It is the session in which the owner works on that target. Every action of the target whose Profile is `planner` and whose Context is `same` runs in it, whichever session took the route that leads there.
+**One session.** Each idea and each change has at most one planner session at a time. It is the session in which the owner works on that target. Every action of the target whose Profile is `planner` and whose Context is `same` runs in it, even when another session took the route that leads to the action.
 
-**Which session it is.** A target's planner session is the open session whose label names the target and whose profile is `planner`. It is found from the target's commits, each of which records the session that made it, and it is confirmed by that session's own label (command `session`, `find`). Nothing else records it.
+**Which session it is.** A target's planner session is the open session whose label names the target and whose profile is `planner`. It is found from the target's commits: each commit records the session that made it. The session's own label then confirms it (command `session`, `find`). Nothing else records it.
 
 **An idea has one too.** An idea's planner session is labelled `target: idea <slug>`, as a change's is labelled `target: change <name>`. An idea has no worktree, so its planner session runs in the project's primary checkout.
 
@@ -29,15 +29,15 @@ Encourage: the owner works on a target in one session, which holds the conversat
 - A route or a return finds no planner session open for the target, and starts a fresh one (`sessions.route-kinds`, "Return to the planner session").
 - A route starts a fresh session for a planner action, as for a correction classed effectively new. The fresh session becomes the planner session, and the older one is closed.
 
-**Never two.** Before an action command writes a label for a target, it looks for the target's planner session. If another open session holds that place, do not start the work here. Tell the owner that session's name, so that they can open it from the harness's list of sessions. If the owner says to continue here, this session becomes the planner session and the other one is closed.
+**Never two.** Before an action command writes a label for a target, it looks for the target's planner session. If another open session is already the target's planner session, do not start the work here. Tell the owner that session's name, so that they can open it from the harness's list of sessions. If the owner says to continue here, this session becomes the planner session and the other one is closed.
 
 **A session the owner opens by hand.** It is a new session with no label (`routing.focus`, "No label"), and it becomes a planner session only in one of the four ways above. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there, in that session. It starts no further session for the same purpose.
 
 **Only the planner session talks with the owner.** A worker, a reviewer or an executor never asks the owner anything. What they need and what they produce reaches the owner through the planner session (`sessions.owner-questions`).
 
-**At each owner message.** When another session is working on the target, read what the target's sessions have committed since your own last commit before you answer (`sessions.waiting`, "Picking up a result").
+**At each owner message.** When another session is working on the target, do this before you answer: read what the target's sessions have committed since your own last commit (`sessions.waiting`, "Picking up a result").
 
-**A long session.** A planner session lasts as long as its target, and the harness will compact its conversation. Keep every decision in the records and read it from the repository (preamble `context-rules`). Never rely on the conversation to carry one.
+**A long session.** A planner session lasts as long as its target. Along the way the harness shortens its conversation (compaction), and detail is lost. Keep every decision in the records and read it from the repository (preamble `context-rules`). Never rely on the conversation to carry one.
 
 **No state line.** Write no line of state at the end of a reply. The session's label is its name in the harness's own list of sessions (command `session`, `label`).
 
@@ -70,7 +70,7 @@ Encourage: every route moves the work to the session it belongs in, and the owne
 | Context `same`, Profile `planner`, and this session is the target's planner session | continue here |
 | Context `same`, Profile `planner`, and this session is a planner session while the target has none open | continue here; this session becomes the target's planner session |
 | Context `same`, Profile `planner`, taken from any other session | return to the target's planner session |
-| none: the route ends in an outcome, or goes to the routing layer | continue here |
+| No target action: the route ends in an outcome, or goes to the routing layer | continue here |
 
 **A fresh session returns to its caller.** A fresh session returns in one of two ways:
 
@@ -87,7 +87,7 @@ Encourage: every route moves the work to the session it belongs in, and the owne
 
 The session that returned never waits for a reply.
 
-**What a packet holds.** A packet routes a session and briefs it on nothing. It names the target, the action, the route's commit and the approval the start rests on (command `session`, "The packet"). The receiving session reads everything else from the repository, and takes its authority from its own action and the records (preamble `context-rules`).
+**What a packet holds.** A packet tells a session what to enter, and explains nothing more. It names the target, the action, the route's commit and the approval the start rests on (command `session`, "The packet"). The receiving session reads everything else from the repository, and takes its authority from its own action and the records (preamble `context-rules`).
 
 **When a session has finished.** A session that has returned, or that has taken its route, has finished. A worker is closed by the session that started it, once that session has read the result. Any other fresh session closes itself as its last act (command `session`, `close`). No route closes a planner session, except the older one that a fresh planner replaces.
 
@@ -108,14 +108,14 @@ Encourage: the owner answers every question in one place, sees exactly what was 
 **Statement:**
 **Do not ask, and do not wait.** A session that is not the target's planner session never asks the owner anything and never waits for an answer. When it needs the owner's decision, permission or direction, it first finishes whatever it safely can without the answer. Then:
 
-- A worker returns the need with its result. It writes the exact question, word for word as the owner should read it, with what the question bears on and what was tried.
+- A worker returns the need with its result. It writes the exact question, word for word as the owner should read it, with what the question is about and what was tried.
 - A session that runs a whole action, such as an executor, takes the blocked route. Its blocker entry gives the same exact question as what would unblock it, and names the session that asks (preamble `blocked-route`).
 
-**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. The planner session asks it at a step whose stop permits. Any other caller puts it in its own blocker entry, unchanged, and names the worker's session.
+**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. The planner session asks it at a step that may stop for the owner. Any other caller puts it in its own blocker entry, unchanged, and names the worker's session.
 
 **Quote it.** The question is asked in the target's planner session, at the stop of the action it is routed to (schema §4, "Where a step may stop"). That stop quotes the question exactly as the records hold it, and names the session that asked: its profile, its action and its name. Put your own recommendation after the quotation, never inside it. When several questions are waiting, ask them at one stop (`owner.requests`).
 
-**Record the answer in the owner's words.** The entry that the stop's action commits holds the answer in the owner's words, in its header's `authority`.
+**Record the answer in the owner's words.** The action that asked writes the answer in the owner's words, in the `authority` line of the entry it commits.
 
 **The answer reaches the next worker from the records.** The session that asked has finished, and nothing is sent to it. The next session that does the work receives the answer as an open item, which its action command pastes from the records (preamble `open-items`). Do not retell the answer in a packet or in a task text.
 
@@ -163,7 +163,9 @@ No setting covers authority. A launch setting never implies an approval of meani
 
 **Record the approval once.** Pass the owner's words to `start` once, as they were said. Where the setting needs no words for a covered launch, the packet says so and names the owner act that covers it. Ask the owner for a launch yes only when no act in the table covers the launch.
 
-**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's. A session for governed work is labelled at its start with its target and action. A session for work that is not governed has no label until it gets its own (`routing.focus`). Either way, the new session runs its own admission and inherits no authority.
+**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's.
+
+**The new session's label.** A session for governed work is labelled at its start with its target and action. A session for work that is not governed has no label until it gets its own (`routing.focus`). Either way, the new session runs its own admission and inherits no authority.
 
 **Where a session runs.** A session for a change runs in the change's worktree. A session for an idea runs in the project's primary checkout, and only while that checkout is on the default branch. Any other place is named in the launch, and is checked before the packet is delivered (command `session`, "What `start` does").
 
@@ -221,12 +223,12 @@ Encourage: a short result is collected in the same turn, a long one never holds 
 
 **A long session: end your turn.** For a session started for a whole action, such as execution, do not wait. Tell the owner in a few lines what was launched: the session's name, its model, what it will do and what will come back. Then end the turn. The session's result is the commit of the route it takes, so it is in the records whether or not anything is delivered.
 
-**Picking up a result.** The planner session picks the result up in one of two ways. The first is a convenience, and the work never depends on it:
+**Picking up a result.** The planner session picks the result up in one of two ways. Never count on the first:
 
 1. The harness delivers the return, and the planner session starts the target action from the packet.
 2. At the owner's next message, the planner session reads what the target's sessions have committed since its own last commit (`osgk session find`, then the records). It starts the action that the newest route names before it answers anything that depends on the result.
 
-A delivered result and a picked-up result are the same commit. An action that the records show has already started is not started again.
+Both ways lead to the same commit. Do not start an action that the records show has already started.
 
 **Say what is running.** While another session is working on the target, say so in one line when the owner writes, with that session's name. Then answer.
 
@@ -307,7 +309,7 @@ Each one is removed only on the owner's answer. The answer releases exactly what
 - Untracked files.
 - Anything outside this repository.
 
-**When the list is shown.** If the integrating action has a stop for the owner before its route, as `change.complete` has its acceptance stop, take the inventory before that stop and show the list with the stop's own question. The answers are recorded there, and the cleanup applies them after the integration is verified. The stop's own answer does not wait for them: an item the owner leaves unanswered stays. Anything found only afterwards is listed in the closing message. So is the whole list of an integration that has no owner stop.
+**When the list is shown.** If the action that integrates stops for the owner before its route, as `change.complete` does at its acceptance stop, take the inventory before that stop. Show the list with the stop's own question. The answers are recorded there, and the cleanup applies them after the integration is verified. The stop does not wait for these answers: an item the owner leaves unanswered stays. The closing message lists anything that is found only afterwards. When the action has no owner stop, the closing message carries the whole list.
 
 **A later answer.** The owner's reply to a list in a closing message is an ordinary owner message. Apply each answer through the same commands: `branch-cleanup` for a branch or a worktree, with the owner's words as the release; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea. An item the owner does not answer stays, and is listed again at the next cleanup.
 
@@ -338,7 +340,7 @@ Encourage: something that belongs to another repository is raised there, under t
 
 **It is a planner session there.** The new session is a planner session of the other repository, for the idea it is given, and it enters that repository's own `idea.intent`. It takes no authority, label or rule from this session. Nothing returns here: this session does not wait for it, read it or close it. Tell the owner its name and where it runs.
 
-**No qualified checkout.** When this host has no qualified checkout of that repository, start nothing. Give the owner the text, with the sensitive detail removed, to carry there themselves.
+**No qualified checkout.** When this host has no qualified checkout of that repository, start nothing. Give the owner the text, with the sensitive detail removed, to take there themselves.
 
 **Do not switch.** Do not switch this session to the other repository to do the work there.
 
@@ -418,7 +420,7 @@ It restates no scope, tasks, procedure or plan content. The identity of the hand
 
 Whenever nothing started, it also returns the packet as text that the owner can use to start the session by hand.
 
-**`return`.** `osgk session return` sends one packet to a session that already exists. No other operation does that. Given a target, it goes to that target's planner session. Given none, it goes to the session that started the caller, for a session outside the actions. The packet names the route's commit, which holds the result. It finds the session from the target's commits, wherever that session's worktree is, and not from the caller's directory. It sends once and waits for no reply. It returns one of:
+**`return`.** `osgk session return` sends one packet to a session that already exists. No other operation does that. With a target, it goes to that target's planner session. With no target, it goes to the session that started the caller; this is for a session outside the actions. The packet names the route's commit, which holds the result. It finds the session from the target's commits, wherever that session's worktree is, and not from the caller's directory. It sends once and waits for no reply. It returns one of:
 
 - `delivered`: the session received the packet.
 - `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role.
@@ -436,7 +438,7 @@ It sends the session nothing. A call that was interrupted is run again, and cont
 
 **`read`.** `osgk session read` reads one session without changing it. It takes a reference. It returns the state, the label, the profile, the name, the place, the session that started it, the pair and, when the turn has ended, the last reply. It also returns where the session's own record is, so that the caller can see what the session actually did.
 
-**`find`.** `osgk session find` lists a target's sessions. It takes a target. It reads the session trailers of the target's commits, and asks the adapter for each session's state and label as they are now. It returns each session with its profile, the actions and commits it made, its state and its label. It names the target's planner session: the open session whose label names the target and whose profile is `planner`. When there is none, or more than one, it says so. A session that has committed nothing yet is listed only where the adapter can list sessions by their stored label; elsewhere, only the session that started it knows it.
+**`find`.** `osgk session find` lists a target's sessions. It takes a target. It reads the session trailers of the target's commits, and asks the adapter for each session's state and label as they are now. It returns each session with its profile, the actions and commits it made, its state and its label. It names the target's planner session: the open session whose label names the target and whose profile is `planner`. When there is none, or more than one, it says so. A session that has committed nothing yet is listed only when the adapter can list sessions by their stored label. When it cannot, only the session that started it knows it.
 
 **`label`.** `osgk session label` reads and writes the label of the calling session. `osgk session-label` (command `session-label`) runs through it:
 
@@ -454,7 +456,7 @@ OPERATE · <operation>
 
 A session with no label keeps the name the harness gave it, or the title it was started with. The name is built only from the label, the profile and the title. It carries no approval words and no note. The name is where the owner sees what a session is working on.
 
-**`close`.** `osgk session close` stops a session and marks it closed: its state becomes `closed`, and its name gains `closed · ` at the front. It never deletes a session's files. It takes a reference, or none, to close the calling session once its turn ends. It closes a session only when one of these is true:
+**`close`.** `osgk session close` stops a session and marks it closed: its state becomes `closed`, and its name gains `closed · ` at the front. It never deletes a session's files. It takes a reference. With none, it closes the calling session once its turn ends. It closes a session only when one of these is true:
 
 - the caller started it;
 - it is a worker's or an executor's session of the caller's own target, named by that target's commits;

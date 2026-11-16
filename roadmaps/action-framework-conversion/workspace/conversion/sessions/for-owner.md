@@ -9,7 +9,7 @@ Six questions are at the end. Each is drafted as recommended, so a yes to all ch
 ### 1. You start work on an idea or a change
 
 - **You** open a session and say what you want to work on. Or you open the session that already works on it, from your harness's list of sessions.
-- **The agent** makes that session the one planner session for that idea or change. If another open session already has that place, it does not start a second. It tells you that session's name.
+- **The agent** makes that session the planner session for that idea or change: the one session you talk to about it. If another open session is already its planner session, the agent does not start a second. It tells you that session's name.
 - **You see** one session for each idea or change. Its name in the list says what it is working on, for example `change add-export · review.planning · planner`. Replies no longer end with a state line.
 
 ### 2. A worker needs something from you
@@ -111,7 +111,7 @@ It says that what you decide "at review.dispose's stop" comes back as an open it
 
 **Conflicts with the confirmed meaning.** None was found. Four departures from the roadmap's words or from today's kit are listed in `drafts/sessions.mapping.md`, "Departures". Two are Q1 and Q2 above. The other two need no answer unless one is wrong:
 
-- **D3.** Today a Roadmap Develop or Improvement Capture session gets no label. Here a session for an idea is that idea's planner session and has a label, as point 1 of the design requires.
+- **D3.** Today a Roadmap Develop or Improvement Capture session gets no label. Here a session for an idea is that idea's planner session and has a label, as the settled design requires.
 - **D4.** The command `session-launch` keeps its name and its heading. Its text is replaced, and 85 ledger rows that name it still resolve.
 
 ## Owner answers

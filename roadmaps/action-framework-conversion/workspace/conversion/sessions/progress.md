@@ -13,7 +13,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 | 3. Mapping and held text | done | `S1 mapping` |
 | 4. Rows and mentions | done | `S1 rows` |
 | 5. Owner sheet and status | done | `S1 owner sheet` |
-| 6. Plain-language pass | not started | |
+| 6. Plain-language pass | done | `S1 plain language` |
 | 7. Check and hand off | not started | |
 
 ### Step 1: drift
@@ -62,3 +62,22 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
   - "Owner answers": empty.
 - **Drafted as recommended:** all six questions. A yes to all changes nothing in the drafts.
 - **Status:** `W/STATUS.md` has one new section, "Sessions, launches and cleanup drafted (2026-11, roadmap item A6b)", after the A6a section, with the sitting table and the state after S1. Nothing else in that file changed.
+
+### Step 6: plain-language pass
+
+Each target was read again in the order below, after the owner sheet and the STATUS section were written. Each passage was compared with a simpler wording, and the simpler one was kept only where it said the same thing.
+
+- **Leaked notes:** one, in `sessions.waiting` › "Picking up a result": "The first is a convenience, and the work never depends on it" explained the design. It now reads as an instruction, "Never count on the first", and the reason is choice 8 of the mapping. No other design, planning or review note was found in rule, command or held text.
+- **One paragraph split:** `sessions.launches` › "A session outside a route" held nine sentences on two subjects. Its last three sentences are now the paragraph "The new session's label". The locators of rows R274, R2324 and DR7 name both paragraphs.
+- **No meaning changed,** so no question was added to `for-owner.md`.
+- **Cross-references:** every `sessions.<rule>` › "paragraph" and command `session` › "paragraph" named in `rows.md`, `mentions.md`, the mapping, the drafts, the owner sheet and the STATUS section resolves to a paragraph of `drafts/sessions.md`, and every `H-S<n>` is between 1 and 22 (checked by script after the pass).
+
+#### Rewrite coverage
+
+| Target | Sitting | Simplified or kept | Passages changed | Reason when kept |
+|---|---|---|---|---|
+| Rule and command text of `drafts/sessions.md` (nine Statements; the Definition and Effects of `session`) | S1 | simplified | 18: 13 in the rules' Statements, 3 in the command's Definition, 1 table line, 1 paragraph split | |
+| Held replacement text (`drafts/sessions.mapping.md`, H-S1 to H-S22) | S1 | simplified | 1: the release sentence of H-S9, with its line in the clause table | The other replacement text is unchanged. 22 of its clauses are adopted text kept word for word, which the clause tables require, and the new sentences were already short and held no note |
+| Prose of `drafts/sessions.mapping.md` (the tables of ids and locators are not prose) | S1 | simplified | 4: the note on the note-only rows, the Why of H-S1, the Why of H-S22 and drafting choice 12 | |
+| `conversion/sessions/for-owner.md` | S1 | simplified | 2: scenario 1 now says what a planner session is; departure D3 no longer cites a point number | |
+| The A6b section of `W/STATUS.md` | S1 | kept | 0 | Each sentence states one fact with its file, its id or its count. Each rewrite that was tried either dropped one of those or was no shorter |
