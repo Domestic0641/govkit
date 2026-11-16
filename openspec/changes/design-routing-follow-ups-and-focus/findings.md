@@ -415,7 +415,7 @@ Accepted as findings:
 - **Packet:** design D9 holds the changed and preserved meaning. The
   surfaces to rewrite are design D9's list, from RF2. The new sittings are
   R2, S2r and the conditional R2f (design D1 and D8). The checks and the
-  handoff are tasks 8.1 to 8.8. Change Review round 3 follows, coverage
+  handoff are tasks 8.1 to 8.7 (corrected at CR-R2 Plan Review, RF5). Change Review round 3 follows, coverage
   `effectively-new`, with an isolated Stage 1.
 - **CR5:** moot. The correction makes a new checkpoint and a new
-  pre-integration record. Task 8.7 ticks before it runs the check (FI1).
+  pre-integration record. Task 8.6 ticks before it runs the check (corrected at CR-R2 Plan Review, RF5) (FI1).

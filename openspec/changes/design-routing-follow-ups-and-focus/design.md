@@ -44,7 +44,7 @@ completion).
 | 3r2. Live check on the full rule set (Change Review CR-R1; D8) | fresh work session | `claude-bridge/claude-opus-5-5`, high (probes at low) | `C/sittings/s3-live-check.md` as amended for CR-R1 |
 | R2. Redraft of follow-ups by reference (Change Review CR-R2; D9) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r2-redraft.md` |
 | S2r. Replays and scoped audit of R2 (CR-R2; D6, D9) | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s2r-replays.md` |
-| R2f. Fix of S2r's list (only if S2r lists any item; D8) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r2-redraft.md`, its "Fix pass" section |
+| R2f. Fix of S2r's list (only if S2r lists any item; D8) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r2f-fixes.md` |
 
 Fable 5.2 for drafting was approved by the owner over the conversion
 table's 5.1. Lifecycle sessions use `C/model-roles.yaml`, approved by the
@@ -251,8 +251,10 @@ in seven parts, as `C/sittings/s2-audit.md` lists them:
 
 **S2r (CR-R2).** The fresh S2r audits R2's text in the same way, scoped to
 what D9 changed, and fixes nothing. It writes a section "Audit after CR-R2"
-in `W/conversion/routing/audit.md`. The section has these parts:
+in `W/conversion/routing/audit.md`. The section has eight parts:
 
+- **D9 coverage:** each of D9's items 1 to 11 and each listed surface,
+  with any trace of the send mechanism that remains.
 - **Replays on real subjects.** Each replay cites the rule used for every
   step. Each includes the "later or now?" step and the owner's decision:
   - (a) A1c's archived change closes with a real item decided *for its
@@ -267,15 +269,18 @@ in `W/conversion/routing/audit.md`. The section has these parts:
     intent leaves the line unreachable.
   - (c) Two real overlapping ideas are merged under *primary idea first*.
     The other is closed through the trace table, including the empty-cell
-    case.
+    case. The lines it received are recorded applied, followed or dropped
+    in its disposition entry (D9 item 6).
   - (d) A line's destination has closed. An absorbed destination is
     followed to the idea that took its content. A withdrawn destination
-    makes the line unreachable, and it surfaces at `idea.intent`'s start.
+    orphans the line. The next action's start identifies it as cleanup, it
+    is listed at that action's stop, and the owner's answer is recorded as
+    `adopted` or `dropped` (D9 item 4). The fact then skips it.
   - (e) The destination drops a line with the owner's yes.
 - **The closing rule:** checked against the new decisions.
 - **Coverage:** every `held-rows.md` locator still resolves.
 - **Confirmed meaning:** the confirmed meaning as amended by D9, part by
-  part.
+  part, against D9's clause table.
 - **Byte identity:** the always-on Statements are byte-identical to
   `C/live-check/apparatus/run-3/rules.md`.
 - **Scope:** `git diff --name-only $(git merge-base HEAD main)` against
@@ -363,11 +368,17 @@ with and without the reminder. The reminder result is written to
   - R2 redrafts per D9. S2r audits and replays.
   - If S2r lists any item, material or minor, R2f fixes the list once,
     within R2's paths, and S2r does not run again.
-  - Task 8.2's byte-identity check failing, or R2 or R2f writing outside
-    its paths, stops the run and returns to the planner.
+  - R2 or R2f writing outside its paths stops the run and returns to the
+    planner.
+  - **Byte-identity failure (owner O-c):** if task 8.2's or 8.4's check
+    fails, the planner restores the differing bytes verbatim from
+    `run-3/rules.md` in one recorded commit, and the check is run again.
+    The step is pre-approved and is not a new cycle. A second failure
+    stops the run.
   - **No further correction cycle runs in this change.** A blocking
     defect after CR-R2, at Execute or at Change Review round 3, goes to the
-    owner with two choices:
+    owner. The planner presents two choices, and the owner may choose
+    otherwise:
     - accept with the limitation recorded;
     - hold the remainder as a held item or a new idea.
 - Owner decisions found are written to `for-owner.md`, not asked by
@@ -376,10 +387,16 @@ with and without the reminder. The reminder result is written to
 ### D9. Follow-ups by reference (Change Review CR-R2, owner "Approve", 2026-11-16)
 
 The owner reviewed the delivered drafts. They replaced the "send" mechanism
-with a simpler one. The owner-requested Fable 5.2 high review refined it
-(`C/evidence/2026-11-16-cr2-owner-review-fable-high.md`; Stage 2 in
-`C/findings.md`). This decision changes confirmed outcome 4 and the parts of
-outcomes 2 and 5 named below. `confirmed-meaning.md` keeps the owner's
+with a simpler one. Two reviews refined it:
+
+- the owner-requested Fable 5.2 high review
+  (`C/evidence/2026-11-16-cr2-owner-review-fable-high.md`, with Stage 2 in
+  `C/findings.md`);
+- the CR-R2 Plan Review (`C/evidence/2026-11-16-cr2-plan-review-fable-medium.md`,
+  with Stage 2 and the owner's answers to O-a to O-e in `C/plan-review.md`).
+
+This decision changes the confirmed outcome clauses shown in the clause
+table at the end of D9. `confirmed-meaning.md` keeps the owner's
 2026-11-15 words verbatim, and the proposal records the change beside them.
 
 **Changed meaning:**
@@ -393,34 +410,50 @@ outcomes 2 and 5 named below. `confirmed-meaning.md` keeps the owner's
    - **Removed:** the *send to its target* outcome; the received copy and
      the route commands that write it; the `from` property; `sent` in
      `outcome`.
-2. **Decided once (approval model (a)).** Writing a line needs no
-   approval; outcome 2's "without approval" stands. The owner decides each
-   line once:
-   - at "later or now?", when the owner is present as the line is raised;
-   - or at the next approval stop's list. The stops of former D10 (Q7)
-     keep listing undecided lines, with the new decisions.
+2. **Decided once (approval model (a); owner O-a and O-d).** Writing a
+   line needs no approval, so outcome 2's "without approval" stands. The
+   owner decides each line once, either at "later or now?" when they are
+   present as the line is raised, or in the list at the next approval stop.
 
-   **The decisions:**
-   - *for its destination*: the default when the destination exists;
-   - *start now*;
-   - *create idea*: for a line that names a new idea;
-   - *drop*: with the owner's words.
+   **What the answers mean:**
+   - **"Later"** is the decision itself. For an existing destination it
+     means *for its destination*, and the line can be found there at
+     once. For a new idea it means *create idea*, asked at the close
+     (item 5).
+   - **"Now"** means *start now*.
+   - A line stays undecided only when no owner was present, for example
+     a line a worker wrote. It waits for the next stop's list.
+   - **Q7 is answered yes** by this decision: approval stops (former D10)
+     list undecided lines.
 
-   **Who records them:**
-   - Workers and unattended work write lines undecided. They wait for the
-     next stop.
-   - A decision made before a close is a `follow-up` entry that names the
-     line in `of`, committed by the route.
-   - A decision made at a close is recorded in the closing entry.
-3. **Found at the destination.** At the start of each action on an idea
-   or a change, a read-only fact collects every line decided *for its
-   destination* that names that target. It is derived on each read, with
-   no stored index.
+   **The record.** `outcome` takes `none | destination | started |
+   created | adopted | dropped`:
+   - `none`: undecided;
+   - `destination`: *for its destination*;
+   - `started`: *start now*, or *start after closing*;
+   - `created`: *create idea* with a yes;
+   - `adopted` and `dropped`: cleanup and drop (items 4 and 5).
+
+   A decision made before a close is a `follow-up` entry that names the
+   line in `of`, committed by the route. A decision made at a close is
+   recorded in the closing entry.
+3. **Found at the destination.** A read-only fact, `follow-ups-for
+   <target>`, is defined in `drafts/routing.md` in the schema's shape. A1d
+   names its helper, as a held item.
+   - **What it returns:** every line decided *for its destination* that
+     names the target, less any line that a later entry names in `of`. It
+     is derived on each read, with no stored index.
    - **Where it reads:** every idea ledger and every change ledger,
      including unmerged change branches, archived changes and the `ideas`
      branch.
-   - **Identity:** the sending target and its entry identify a line, not
-     a path, so archiving does not break it.
+   - **Identity:** a line is identified by the target that wrote it and
+     its entry, not by a path, so archiving does not break it.
+   - **`open-items` is the paste.** The preamble `open-items` pastes what
+     the fact returns, so the always-on Statement's "when the line reaches
+     it (preamble `open-items`)" stays true.
+   - **Who reads it:** each action on an idea or a change, at its start.
+     Workers do not read it; the launching action passes them what they
+     need.
    - **How the destination treats a line:** as input to verify under its
      own procedure and approval, not as a finding to apply. Its review
      entry records each line as applied, overtaken (with the reason) or
@@ -431,20 +464,32 @@ outcomes 2 and 5 named below. `confirmed-meaning.md` keeps the owner's
      change is neither applied, overtaken nor decided by the owner.
    - **The sender records only the owner's decision.** It is not updated
      when the destination acts.
-   - **The fact is defined in `drafts/routing.md`.** A1d names its helper
-     (a held item).
-4. **A destination that is closed or unreachable.**
-   - A line that names a closed idea follows its disposition to the idea
-     that took the content (absorbed, or superseded by one idea).
-   - A line is unreachable when its destination is any of these:
-     - withdrawn;
+4. **Closed destinations, and orphaned lines as cleanup (owner O-b).**
+   - **Lines that follow:**
+     - A line that names a closed idea follows its disposition to the idea
+       that took the content (absorbed, or superseded by one idea).
+     - A line that names an idea that became a change follows it to that
+       change (always-on `routing.entry-action`).
+   - **Orphaned lines.** A line is orphaned when its destination is any of
+     these:
+     - withdrawn, or realized;
      - superseded by several ideas;
      - an archived change;
      - a renamed target;
      - a new idea never created.
-   - Unreachable lines are listed to the owner at the start of
-     `idea.intent`, with `project.inventory`. Each has a recommendation:
-     a named idea, a new idea, or drop.
+   - **Cleanup.** Orphaned lines are cleanup items, like leftover branches.
+     The same read that the fact makes at each action's start identifies
+     them, with no separate scan. The action lists them at its approval
+     stop, each with a recommendation: adopt it into this target, or drop
+     it. The owner may leave them for later; they are then listed again.
+   - **Recording the answer.** The owner's answer is a `follow-up` entry
+     in that action's ledger. It names the line in `of`, with `adopted`
+     (this target now carries it) or `dropped` (with the owner's words).
+     The fact then skips the line.
+   - **A wider cleanup protocol** for other leftovers, such as dead
+     branches and stale worktrees, is outside this change. It is one held
+     line addressed to a new idea, and Change Complete asks "create idea
+     X?" for it (item 5).
 5. **New idea.** The agent asks "create idea X for these?" for the lines
    that name a new idea. It asks at the stop that closes the sender (the
    acceptance stop of `change.complete`, or the closing stop of an idea),
@@ -453,64 +498,116 @@ outcomes 2 and 5 named below. `confirmed-meaning.md` keeps the owner's
      now", right after the close and in the same session. Its intent links
      the lines, and creating it is their disposition.
    - A no is a drop, recorded in the owner's words.
-   - Declining the intent at `idea.intent` leaves the lines unreachable,
-     so they surface under item 4.
+   - Declining the intent at `idea.intent` leaves the lines orphaned, so
+     they are cleaned up under item 4.
 
    This settles Q8.
 6. **At a close.**
    - **The closing rule stands.** Nothing closes while a line it wrote
      is undecided.
-   - **The closing entry records each line's decision.** The closing
-     entry is the completion entry or the disposition entry. The decisions
-     are *for its destination*, *start now*, *start after closing*,
-     *create idea* and *drop*. "Send to its target" is the default
-     nowhere, because it no longer exists.
-   - **Open received lines.** Lines received and still open when an
-     idea closes get an outcome there, like its other open items.
+   - **The closing entry records each line's decision,** in item 2's
+     vocabulary. The closing entry is the completion entry or the
+     disposition entry. "Send to its target" is the default nowhere,
+     because it no longer exists.
+   - **Lines it received.** When an idea closes, the disposition entry
+     records each line it received and has not acted on, as one of:
+     - *applied*;
+     - *followed*, to the idea that took the content (always so when the
+       idea is absorbed);
+     - *dropped*, with the owner's words.
+
+     This is where replay (c)'s "applied" is recorded.
 7. **Change destinations.** A line may name an existing change. H-R10's
    carriers already address lines to other targets.
-8. **Common purpose.** When ideas or changes share one larger purpose, the
-   agent recommends one idea with a sequence. The others become its items,
-   or are absorbed with a trace.
-   - The agent names the cost: one trace table per idea absorbed.
+8. **Common purpose (owner O-e).** When ideas or changes share one larger
+   purpose, the agent recommends one idea with a sequence (a roadmap). The
+   agent names the cost: one trace table per idea absorbed. On the owner's
+   yes it goes in this order:
+   1. **It chooses where the roadmap lives.**
+      - If that is the active idea, the work proceeds there.
+      - If not, the agent writes a follow-up line addressed to that idea:
+        this idea and the named others are to be merged into it. It asks
+        at once to switch.
+   2. **The roadmap idea's action merges.** Its start reads that line
+      through the fact. It writes one line for each other idea to be
+      merged, merges their content and creates the sequence.
+   3. **The other ideas close.** Each is closed as *absorbed* through its
+      trace table, by that idea's own action. The content moves first and
+      each idea closes after, because an idea closed before the switch
+      could not fill its trace table. This is the owner's "withdraw the
+      other ones".
+
    - Moving an active change under a new sequence is not designed. It is
      an open question in the mapping.
-   - The text goes outside the always-on Statements (item 11).
+   - **Where the text goes:** a paragraph in the preamble `follow-ups`,
+     which is pasted with every action.
+   - **Limitation:** it is not in the instruction file, so it applies
+     inside actions. For a bare owner message, `routing.target` ›
+     "Overlapping targets" already has the agent raise the overlap.
 9. **OPERATE and outside GOVERNED.**
    - **The project's own capture** is the operation's own procedure
      (`routing.working-mode` › OPERATE), cited, not restated.
    - **A defect or enhancement in an operated capability** belongs to the
      project that owns the capability, as a new or existing idea. Outside
-     GOVERNED there is no ledger. The item is offered to the owner and
-     recorded by entering that idea's `idea.intent` with their yes. The
-     drafter defines this carrier without creating a ledger outside a
-     target.
+     GOVERNED there is no ledger. The item is offered to the owner. With
+     their yes, the agent enters the destination idea's `idea.intent` (or
+     creates it through "approve and leave for now"), which writes the
+     item as that idea's own line. No ledger is created outside a target.
    - **A line for another repository** is held. No line crosses
      repositories.
 10. **Footer.** Not designed in this change.
-    - One owner question (Q11) in `for-owner.md`, and one held item for
-      A6b: a status line at the end of each reply, built from the session
-      label, as v1's footer is.
-    - Both state the evidence correctly. The 6/6 missed label re-reads
+    - **The owner question and the held item.** One owner question (Q11)
+      in `for-owner.md`, and one held item for A6b. The held item names
+      the three mechanisms and chooses none:
+      - a line the agent writes in each reply, which is v1's footer;
+      - a harness display, which the model never sees;
+      - a harness injection, which is the reserve reminder.
+    - **The evidence, stated correctly.** The 6/6 missed label re-reads
       were DIRECT runs on the full set, three of them with the reminder.
       Decision M4 removed footers.
-    - A line the agent writes would be a new always-on rule and need live
-      proof. It is held with H-A4b-3.
+    - **Live proof.** An agent-written line would be a new always-on rule
+      and need live proof, so it is held with H-A4b-3.
 11. **Preserved:**
-    - The Statements of the seven `Applies: always` rules, the
-      `session-label` Definition and the reminder's Status stay
-      byte-identical to `C/live-check/apparatus/run-3/rules.md`. Task 8.2
-      checks this by re-extraction. Where one of them reads against the new
-      model, the text is changed outside them (Intent, Notes, other
-      rules), or the item is written to `for-owner.md`.
-    - Also unchanged: outcome 2's line format and "later or now?"; outcome
-      3; the trace table and the empty-cell rule; outcomes 1, 6 and 7; every
-      placement; the live result and its limitations.
+    - **Byte-identical text.** The Statements of the seven `Applies:
+      always` rules, the `session-label` Definition and the reminder's
+      Status stay byte-identical to `C/live-check/apparatus/run-3/rules.md`.
+      - Where one of them reads against the new model, the text is
+        changed outside them (an Intent, Notes, another rule, the
+        preamble), or the item is written to `for-owner.md`.
+      - R2 and R2f run the extraction themselves before they commit.
+        Tasks 8.2 and 8.4 check it again.
+      - **If the orchestrator's check fails (owner O-c):** the planner
+        restores the differing bytes verbatim from `run-3/rules.md`, in
+        one recorded commit. That step is pre-approved and is not a new
+        cycle.
+    - **Also unchanged:**
+      - outcome 2's line format and the "later or now?" question;
+      - outcome 3;
+      - the trace table and the empty-cell rule;
+      - outcomes 1, 6 and 7;
+      - every placement;
+      - the live result and its limitations.
+
+**Clause table** (FI14; S2r part 6 and Change Review round 3 check against
+it):
+
+| Confirmed clause (2026-11-15) | After CR-R2 |
+| --- | --- |
+| 2: "suggested destination" | The destination: an existing idea, an existing change (item 7), or a new idea with a working name |
+| 2: "outside GOVERNED, recorded via `idea.intent` 'approve and leave for now' or offered at session end" | Offered to the owner. With their yes, it is written as the destination idea's own line through its `idea.intent`, which is created if needed (item 9) |
+| 4: "Send to its target: the line is added to the destination idea's open-items list … it surfaces at the start of that idea's next action. This change closes at once. If the destination does not exist, it creates a new idea …" | *For its destination*: the line stays in the sender's ledger, and the fact finds it at the destination's next action (items 1 and 3). The sender closes at once. A new idea is "create idea X?" at the close (item 5) |
+| 4: Start now; Start after closing; Drop | Unchanged, recorded as `started` and `dropped` |
+| 4: "At close the agent lists open follow-ups with a recommendation each; 'send to its target' is the default" | It lists only undecided lines; "later" has already decided the rest (item 2). The default is *for its destination* where the destination exists |
+| 4: "Closing rule: nothing archives or closes … while any follow-up lacks an outcome" | Unchanged. In addition, `change.complete` does not archive while a line addressed to the change is open (item 3) |
+| 5: "records each other side as a follow-up addressed to the affected idea" | Unchanged. The line is found by reference (item 3) |
+| 5: "every other open item becomes a follow-up with an outcome" | Unchanged. Lines the idea received are recorded applied, followed or dropped (item 6) |
+| 5: (new) | Common purpose: one idea with a sequence, in the order of item 8 |
+| Replay (a): "a change closing with a follow-up sent to an existing idea, and that idea's next action surfacing it with evidence" | A change closes with a line decided *for its destination*, naming an existing idea. That idea's next action finds it through the fact, with its evidence link |
 
 **Surfaces to rewrite** (Review Finding 2; R2 rewrites them):
 
 - `W/drafts/routing.md`:
-  - the preamble `follow-ups` and `open-items`;
+  - the preamble `follow-ups` (with item 8's paragraph) and `open-items`;
   - `idea.intent`'s changed elements;
   - `routing.primary-idea-first` › Intent: CR4's pointer clause, which
     describes a copy that no longer exists;
@@ -518,23 +615,25 @@ outcomes 2 and 5 named below. `confirmed-meaning.md` keeps the owner's
     "Other open items" template;
   - `routing.follow-up-outcomes`, whole;
   - the write rules, entries and template of both ledgers;
-  - the new fact;
-  - the line-3 provenance;
-  - the adapter items that name sending.
+  - the new fact `follow-ups-for`;
+  - the line-3 provenance.
 - `W/drafts/routing.mapping.md`:
   - H-R1 to H-R8, H-R13 and H-R14;
   - departures D4, D7, D8 and D10;
   - "Confirmed meaning, part by part", row 4;
   - gap settlements 5 and 6;
   - the opening paragraph and O10 (CR6);
-  - new held items: the fact's helper (A1d), the footer (A6b),
-    cross-repository lines, and the open question on moving an active
-    change under a sequence.
+  - new held items:
+    - the fact's helper (A1d);
+    - the footer (A6b);
+    - cross-repository lines;
+    - the open question on moving an active change under a sequence;
+    - the cleanup-protocol line addressed to a new idea.
 - `W/drafts/complete.md`: the `record-completion` paragraph and the
   closing message, which hard-code "sent to its target".
 - `W/conversion/routing/for-owner.md`:
-  - Q3, Q5, Q7 and Q8 marked "changed by CR-R2" or "withdrawn", keeping
-    their numbers;
+  - Q3 and Q5 marked "changed by CR-R2", Q7 "answered (CR-R2 decision 2)"
+    and Q8 "settled (CR-R2)", keeping their numbers;
   - Q11 for the footer;
   - the stale sentences of CR7 and FI3;
   - a short CR-R2 section.
@@ -564,7 +663,7 @@ adopts it.
 | Every held row placed | S2 mechanical check of `held-rows.md`, including the Drift section (0 empty Placement cells; every locator resolves); script counts in README |
 | Placements correct | S2 seeded sample, no material errors open |
 | Drift accounted | `drift.md` covers every changed source cited by a held row (D4), plus S2 re-sample |
-| Follow-ups, outcomes, closing rule, related-ideas rules work on paper | S2 replays (a)–(c) on real subjects pass, including "later or now?". After CR-R2: S2r replays (a), (a2), (b) to (e) on R2's final text (or R2f's) pass on real subjects (D6, D9); Change Review round 3 checks them |
+| Follow-ups, outcomes, closing rule, related-ideas rules work on paper | S2 replays (a)–(c) on real subjects pass, including "later or now?". After CR-R2: S2r replays (a), (a2), (b) to (e) pass on R2's text on real subjects (D6, D9). When R2f runs, the replays on the final text are Change Review round 3's, and the orchestrator repeats the locator check after R2f |
 | The always-on Statements are unchanged by CR-R2 | Task 8.2: `extract-rules.py` on the final `drafts/routing.md` is byte-identical to `C/live-check/apparatus/run-3/rules.md` |
 | Focus holds without a hook | D7 probes run with and without the reserve reminder, as the confirmed meaning's sitting 3 requires, and `results.md` records which passed: S3, S3r and, on the full set that `drafts/routing.md` names for the live check, 3r2. The reminder is decided: kept in reserve unless a probe passed only with it (D8). Restated by the owner's E2 decision A (2026-11-16) from "pass 3/3 on the final focus-rule text". Stated limitations: on the full set, the DIRECT say-back (`routing.working-mode`) was missed 6/6 and the label re-read (`routing.focus` › "Check before acting") 6/6, and both are held for A4b |
 | Gap items settled | mapping section with locators for 1, 4, 5, 6, 9; held items for 2, 3, 7, 8, 10; `H-R<n>` amendment items with target locators |

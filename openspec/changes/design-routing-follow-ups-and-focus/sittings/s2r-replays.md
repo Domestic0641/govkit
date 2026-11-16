@@ -34,9 +34,10 @@ C is `openspec/changes/design-routing-follow-ups-and-focus/`. Base is
 
 ## Read
 
-1. `C/design.md`: D9 (the meaning), D6 (the replays) and the Evidence and
-   Acceptance Plan.
-2. `C/confirmed-meaning.md`; `C/proposal.md`.
+1. `C/design.md`: D9 (the meaning, with its clause table), D6 (the
+   replays) and the Evidence and Acceptance Plan.
+2. `C/confirmed-meaning.md`; `C/proposal.md`; `C/plan-review.md`, "Owner
+   answers to O-a to O-e".
 3. R2's commit, `R2 redraft`: `git show --stat`, then the diff of
    `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
    `W/drafts/complete.md`, `W/conversion/routing/*` and `W/STATUS.md`.
@@ -54,7 +55,10 @@ C is `openspec/changes/design-routing-follow-ups-and-focus/`. Base is
    and their evidence: the archived change
    `2026-11-10-draft-complete-workflow` for (a), and real ideas from
    `improvements/` or `roadmaps/` for (c) and (d), with the reason they
-   fit. Include the empty-cell case in (c).
+   fit. In (c), include the empty-cell case, and where the closed idea's
+   received lines are recorded. In (d), follow an orphaned line through
+   cleanup to its `adopted` or `dropped` entry, and check that the fact
+   then skips it.
 3. **The closing rule,** with the new decisions: nothing closes while a
    line it wrote is undecided. `change.complete` does not archive while a
    line addressed to the change is open.
@@ -65,7 +69,7 @@ C is `openspec/changes/design-routing-follow-ups-and-focus/`. Base is
    compare its output with `C/live-check/apparatus/run-3/rules.md`.
    Report identical or the difference.
 6. **Confirmed meaning as amended.** Each of its seven outcome parts, as
-   D9 amends them: present, absent or departed.
+   D9's clause table amends them: present, absent or departed.
 7. **Scope.** Run `git diff --name-only $(git merge-base HEAD main)` and
    check it against design "Effect envelope". Report any ledger or
    drift-register change.

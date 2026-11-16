@@ -47,14 +47,21 @@ design that assumed a classifying hook.
     existing change or a new idea. It is found there by reference, after
     the owner has decided it once, and no copy is sent.
   - *Send to its target* becomes *for its destination*. A line for a new
-    idea is decided as *create idea*, at the closing stop.
+    idea is decided as *create idea*, at the closing stop, or earlier when
+    the owner says "now".
+  - "Later" is the owner's decision. Lines whose destination has gone
+    are cleanup items. They are identified by the ordinary read at each
+    action's start and adopted or dropped there (CR-R2 Plan Review, owner
+    O-a and O-b).
   - When work shares a larger purpose, the agent recommends one idea with
-    a sequence.
+    a sequence. It chooses where the roadmap lives, switches there through
+    a follow-up line, merges the others in, and closes them as absorbed
+    (owner O-e).
   - The footer becomes an owner question and a held item.
   - The always-on rules stay exactly as live-tested.
   - This is the last correction cycle of the change.
 
-  Design D9 holds the exact meaning. `confirmed-meaning.md` keeps the
+  Design D9 holds the exact meaning, with a before-and-after clause table. `confirmed-meaning.md` keeps the
   2026-11-15 words verbatim. The roadmap text is reconciled at Change
   Complete, with the strain on A4b's boundary from held items H-A4b-3 and
   H-A4b-4 (owner-requested review, Review Finding 4).

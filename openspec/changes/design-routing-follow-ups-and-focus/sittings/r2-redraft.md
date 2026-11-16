@@ -1,4 +1,4 @@
-# R2: redraft follow-ups by reference (Claude Fable 5.2, high), with the conditional fix pass R2f
+# R2: redraft follow-ups by reference (Claude Fable 5.2, high)
 
 ## Your frame and limits
 
@@ -44,17 +44,19 @@ You may write only these:
 
 ## Read first
 
-1. `C/design.md` D9: the meaning you draft, with its list of surfaces to
-   rewrite. D5 and D6 give context.
+1. `C/design.md` D9: the meaning you draft, with its clause table and its
+   list of surfaces to rewrite. D5 and D6 give context.
 2. `C/confirmed-meaning.md`: the 2026-11-15 meaning, which D9 changes in
    part.
-3. `C/evidence/2026-11-16-cr2-owner-review-fable-high.md` and `C/findings.md`
-   (its sections "Owner-requested review …" and "Owner decision and
-   correction route (CR-R2)").
+3. `C/evidence/2026-11-16-cr2-owner-review-fable-high.md`; `C/findings.md`
+   from "## Round 2" to the end (CR4 to CR7, the owner-requested review and
+   the CR-R2 route); and `C/plan-review.md`, "Owner answers to O-a to O-e".
 4. `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, the delivered
    paragraph in `W/drafts/complete.md`,
    `W/conversion/routing/for-owner.md`, and `K/schema/action-schema.md` for
    the shape.
+5. `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py` beside
+   it: the bytes you must not change, and the check.
 
 ## The one hard limit
 
@@ -74,6 +76,17 @@ that cannot work, write the conflict to `for-owner.md` and leave the
 Statement as it is. The orchestrator checks this by re-extraction, and any
 difference stops the run.
 
+**Check it yourself before you commit:**
+
+```sh
+python3 -I openspec/changes/design-routing-follow-ups-and-focus/live-check/apparatus/run-3/extract-rules.py \
+  roadmaps/action-framework-conversion/workspace/drafts/routing.md \
+  | cmp - openspec/changes/design-routing-follow-ups-and-focus/live-check/apparatus/run-3/rules.md
+```
+
+It must exit 0. If it does not, put the differing bytes back as they are
+in `rules.md` and run it again before you commit.
+
 ## Work (R2)
 
 1. **Redraft.** Redraft every surface D9 lists so that the drafts carry
@@ -81,8 +94,8 @@ difference stops the run.
    - **Define the fact of D9 item 3** in `drafts/routing.md`, in the
      schema's shape: a read-only fact, derived on each read, its inputs and
      what it returns.
-   - **Place the common-purpose text (item 8)** outside the always-on
-     Statements.
+   - **Place the common-purpose text (item 8)** as a paragraph in the
+     preamble `follow-ups`, in item 8's order, with its limitation.
    - **Keep every item `draft`.**
    - **Keep the held-item style.** Each change to adopted text or to
      another draft is a held item `H-R<n>` with its exact text and target
@@ -94,8 +107,8 @@ difference stops the run.
    - Add O10 for Q10.
    - Mark O3, O5, O7 and O8 with what CR-R2 did to them.
 3. **`for-owner.md`.**
-   - Mark Q3, Q5, Q7 and Q8 "changed by CR-R2" or "withdrawn", keeping
-     their numbers.
+   - Mark Q3 and Q5 "changed by CR-R2", Q7 "answered (CR-R2 decision 2)"
+     and Q8 "settled (CR-R2)", keeping their numbers.
    - Add Q11, the footer, with D9 item 10's evidence stated exactly.
    - Fix the stale sentences named in the review's Feedback Item 3 and in
      CR7.
@@ -104,12 +117,5 @@ difference stops the run.
 4. **Locators and status.** Fix every `held-rows.md` locator that cites
    rewritten text. Update `W/STATUS.md` with A6a's state.
 5. **Record and commit.** Record in `progress.md` each D9 item and each
-   surface you changed, with the item it serves. Commit `R2 redraft`.
-
-## Fix pass (R2f, only when the orchestrator launches it)
-
-Read the remediation list in the "Audit after CR-R2" section of
-`W/conversion/routing/audit.md`. Fix every item, material and minor, within
-the paths above and under the hard limit, or write it to `for-owner.md`
-with the reason. Do not reopen what the audit judged correct. Record each
-fix in `progress.md`. Commit `R2f fixes`.
+   surface you changed, with the item it serves. Run the check above.
+   Commit `R2 redraft`.

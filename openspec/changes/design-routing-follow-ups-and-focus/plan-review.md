@@ -873,7 +873,8 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
   `e0bc7ef2`, after merge `ddc0fc68`.
 - **Readiness:**
   - Strict validation passes.
-  - 32 tasks: 30 done (§1 to §7, from before CR-R2), and 8.1 to 8.7 open.
+  - 30 tasks: 23 done (§1 to §7, from before CR-R2), and 8.1 to 8.7 open
+    (corrected at Stage 2, RF5).
   - The practice archive reports `passed`, with no findings.
 - **Coverage:** `effectively-new`.
   - Why: D9 is new design meaning, and R2 and S2r are new task files that
@@ -965,3 +966,81 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
 - **Route:** Change Update in this session, after the owner answers O-a
   to O-e. Then a bounded return to Plan Review, because the corrections
   are exact and listed.
+
+### Owner answers to O-a to O-e (2026-11-16)
+
+- **O-b (owner's words):** "orphaned follow-ups should be part of like a
+  cleanup protocol, just like, you know, dead branches and things like
+  that that have been left. They can just be identified and disposed …
+  and they should be identified through normal processes."
+- **O-a:** "Agree with your recommendation about later."
+- **O-e (owner's words, on merging ideas into a roadmap):** the agent
+  chooses where the roadmap will live. If that is the active idea, it
+  proceeds. If not, it records a follow-up to the target idea saying this
+  idea and others are to be merged into it, and asks at once to switch.
+  The target idea's action reads that follow-up automatically, records
+  follow-ups for any other ideas to be merged, merges them, creates the
+  roadmap (the sequence), and the other ideas are then withdrawn.
+- **O-c, O-d and the mechanics:** "And I agree with the other
+  recommendations."
+- **Planner's reading, applied in the Change Update below:**
+  - **O-b.**
+    - Orphaned lines are cleanup items. They are found by the ordinary
+      read of lines that every action already makes, with no separate scan.
+    - Each one is put to the owner at the approval stop of the action that
+      found it, with a recommendation.
+    - The owner's answer (adopted, or dropped) is recorded in that
+      action's ledger.
+    - A general cleanup protocol for other leftovers, such as dead branches
+      and stale worktrees, is outside this change. It is recorded as a held
+      item addressed to a new idea and settled at Change Complete.
+  - **O-e.**
+    - The owner's sequence becomes the common-purpose paragraph.
+    - "Withdrawn" is carried out as closing each other idea as
+      *absorbed*, with its trace table, by that idea's own action. The
+      owner's sequence and the rule agree: the content moves to the roadmap
+      idea first, then each other idea is closed.
+    - If the current idea were withdrawn before the switch, its trace
+      table could not be filled. "Switch first, close after" is therefore
+      the order.
+
+### Change Update after O-a to O-e (this session)
+
+- **Design:** D9 rewritten.
+  - Item 2: O-a, O-d, the record vocabulary.
+  - Item 3: the fact `follow-ups-for`, which `open-items` pastes, with
+    workers not reading it.
+  - Item 4: closed destinations, and orphaned lines as cleanup (O-b),
+    with a held line for a wider cleanup protocol.
+  - Item 6: received lines at an idea's close.
+  - Item 8: the owner's merge order (O-e) in the preamble `follow-ups`.
+  - Item 9: the carrier outside GOVERNED.
+  - Item 10: the footer held item, mechanism-neutral.
+  - Item 11: the self-check and the restore step (O-c).
+  - A clause table for outcomes 2, 4 and 5 and replay (a).
+  - The adapter bullet is removed.
+- **Elsewhere in the design:**
+  - D1: R2f uses `C/sittings/r2f-fixes.md`.
+  - D6: S2r has eight parts; replay (c) records received lines; replay
+    (d) follows cleanup.
+  - D8: the restore path, and the two choices as the planner's
+    presentation.
+  - The Evidence row: the replays when R2f runs.
+- **Proposal:** "or earlier on 'now'", O-a and O-b, O-e, and the clause
+  table.
+- **Task files:**
+  - `r2-redraft.md`: no Fix pass; reads "Round 2" onward, the owner's
+    answers, `rules.md` and the script; runs the check before
+    committing; Q statuses set.
+  - New `r2f-fixes.md`: fix only the list.
+  - `s2r-replays.md`: the clause table, replays (c) and (d).
+- **Tasks:**
+  - 8.1 lists `r2f-fixes.md`.
+  - 8.2 and 8.4 carry the O-c restore.
+  - 8.4 repeats the locator check after R2f.
+  - 8.5 states which text each check runs on.
+  - 8.7 records the tick limitation.
+- **Records (RF5):** `C/findings.md`'s task numbers, and the task count
+  above.
+- **Return:** bounded Plan Review round 2 in this session. The corrections
+  are exact and listed here.
