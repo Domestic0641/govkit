@@ -98,7 +98,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 
 ## 9. Change Review round 3 revision (owner "Approve", 2026-11-16; `C/findings.md`, `C/plan-review.md`; design D10; D8 waived for this one revision)
 
-- [ ] 9.1 Record in `C/evidence.md` §13:
+- [x] 9.1 Record in `C/evidence.md` §13:
   - the round 3 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r3-redraft.md`, `C/sittings/s3a-audit.md`, `C/sittings/pl-plain-language.md` and `C/sittings/r3f-fixes.md` with their D1 pairs;
   - the owner's waiver of D8's last-cycle rule for this one revision, and the terminal rule after it;
   - the separate ask before each launch, recorded as waived, not passed.

@@ -1131,3 +1131,43 @@ duration: 17286ms
   Change Complete's gate. This commit changes only `C/evidence.md`, so
   `matchesCheckpoint(f2350bf4, HEAD)` holds (checked after the commit
   with `.openspec-kit/lib/integration-check.mjs`).
+
+## 13. Change Review round 3 revision (D10)
+
+Execute orchestrator session: Pi, `claude-bridge/claude-opus-5-5`, medium,
+started from `aeb395f2` (Plan Review stable at `be926c2d`). The previous
+executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
+`close-source` (`status: closed`, `source-closed`).
+
+### 13.1 Task 9.1: round 3 start state: passed
+
+- **Work-launch task text approved verbatim before launch: passed.**
+  `C/plan-review.md`, "Execution authority (round 3 revision)": to "Shall
+  I start execution of the plan at `be926c2d`?", the owner answered
+  **"Yes"** (2026-11-16). The question stated that a yes approves Execute
+  for tasks 9.1 to 9.8, the sittings R3, S3a, PL and the conditional R3f
+  with D1's pairs and no live testing, the task files verbatim at reviewed
+  commit `be926c2d`, and the handoff to Change Review round 4 with an
+  isolated Stage 1 (Opus 5.5 high). Task files and blobs at `be926c2d`
+  (unchanged at `aeb395f2`):
+  - `C/sittings/r3-redraft.md` `b7eeeff4`: R3,
+    `claude-bridge/claude-fable-5-2`, high;
+  - `C/sittings/s3a-audit.md` `0310ac9c`: S3a,
+    `claude-bridge/claude-opus-5-5`, high;
+  - `C/sittings/pl-plain-language.md` `ef23cd9e`: PL,
+    `claude-bridge/claude-fable-5-2`, high;
+  - `C/sittings/r3f-fixes.md` `34ef9fbc`: R3f (conditional),
+    `claude-bridge/claude-fable-5-2`, high.
+- **D8 last-cycle rule: waived by the owner for this one revision only**
+  (design D8, "Change Review round 3"; `C/plan-review.md`). The terminal
+  rule applies again after it: a blocking defect at Execute or at Change
+  Review round 4 goes to the owner, to accept with the limitation recorded
+  or to hold. No further correction cycle runs without a new owner waiver.
+- **Separate ask before each launch: waived, not passed.** The owner's
+  "Yes" answered a question that waived it; the launch setting is
+  ask-on-escalation.
+- **Start state:** worktree clean on
+  `change/design-routing-follow-ups-and-focus` at `aeb395f2`. Integration
+  base `git merge-base HEAD main` is `e0bc7ef2`. The byte-identity check
+  (`extract-rules.py W/drafts/routing.md | cmp - run-3/rules.md`) exits 0
+  before R3. `openspec validate --strict` reports valid.
