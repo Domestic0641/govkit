@@ -65,6 +65,34 @@ design that assumed a classifying hook.
   2026-11-15 words verbatim. The roadmap text is reconciled at Change
   Complete, with the strain on A4b's boundary from held items H-A4b-3 and
   H-A4b-4 (owner-requested review, Review Finding 4).
+- **Change to the confirmed meaning (Change Review round 3; owner
+  "Approve", 2026-11-16).** The owner read the round 3 drafts and replaced
+  how follow-ups are kept and found. An owner-requested Fable 5.2 high
+  review recommended the change. The owner waived the last-cycle rule for
+  this one revision.
+  - **One project follow-up list.** Each follow-up is one small file on the
+    `ideas` branch, with a one-line summary, origin, destination, status
+    and a short analysis note. A helper with five commands writes and lists
+    them. This replaces CR-R2's "follow-ups by reference" (CR-R2 decision
+    1). It also crosses A6a's original "no engine, store or index"
+    boundary: the files are primary records, like `ideas/`, and the owner
+    approved the crossing.
+  - **When the agent asks.** A follow-up the owner raised is noted and
+    reported. One the agent raised is asked at the next stop as one list.
+    A new idea is always confirmed. "Later or now?" is no longer asked
+    every time.
+  - **Kit ideas** are raised in the kit repository through its own routing,
+    after asking and removing sensitive detail.
+  - **During execution,** the orchestrator checks for new follow-ups at
+    each task boundary and takes the blocked route into review.
+  - **Orphaned follow-ups** are listed only at cleanup moments and
+    cancelled directly.
+  - **Wording.** "Follow-up" replaces "line". Leaked design and review notes
+    are removed from the rules, which a fresh Fable session checks.
+  - **The always-on rules stay as live-tested.** Three passages that read
+    against the new design are held for A4b (H-A4b-5).
+
+  Design D10 holds the exact meaning, with an amended clause table.
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):
@@ -154,3 +182,9 @@ design "Specification impact").
     one conditional fix pass, with no live run.
   - **Removed:** the send mechanism and its copies, which is simpler than
     the delivered design.
+- **Round 3 (owner, 2026-11-16):**
+  - **Added:** one redraft sitting, one fresh audit-and-replay sitting, one
+    fresh plain-language check (owner request), and one conditional fix
+    pass, with no live run.
+  - **Removed:** follow-up ledger entries, the outcome vocabulary, the
+    derived fact and hop following. Five helper commands replace them.

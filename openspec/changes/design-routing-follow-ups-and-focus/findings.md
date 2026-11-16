@@ -601,3 +601,53 @@ a new idea". It needs no waiver. The reviewer's three conditions apply:
 - the meaning of the "latest admitted action" comment;
 - whether the follow-up direction (FI3 to FI8) is the starting brief of
   the new item.
+
+#### Owner decision and correction route (CR-R3, 2026-11-16)
+
+- **The owner's question.** The owner asked whether completing with a
+  follow-up design known to be wrong was being proposed. The planner said
+  yes: that was the effect of split option A, because the drafts would
+  keep the text unmarked. It withdrew option A.
+- **The owner's next question.** The owner asked "Why can't we just revise
+  the follow-up design? … it's almost done". The planner agreed and
+  recommended revising here.
+- **The owner's decision:** "Approve", to the four points put:
+  1. **D8 is waived for one revision** of the follow-up design in this
+     change. The same terminal rule applies after it: a later blocking
+     defect goes to the owner to accept or hold, with no further cycle.
+  2. **The new direction replaces CR-R2 decision 1** (follow-ups by
+     reference). It consists of:
+     - the minimal project follow-up list;
+     - the analysis note;
+     - the owner's ask rule;
+     - kit ideas raised in the kit repository;
+     - a check at each task boundary during execution;
+     - orphans listed only at cleanup moments, with direct cancel;
+     - the wording fixes.
+
+     It crosses A6a's "no engine, store or index" boundary, as stated to
+     the owner.
+  3. **The always-on sentences hit by the direction** are held for A4b,
+     with no live run (decision A stands):
+     - `routing.primary-idea-first` › "The other sides";
+     - `routing.feedback`, for another target;
+     - "Latest admitted action".
+  4. **"Latest admitted action" takes reading (i).** "Latest" means the
+     action furthest along the target's workflow that its records admit
+     now, not the most recent in time. One clarifying sentence goes
+     outside the Statement.
+- **The owner's added request:** "ask fable to make sure the hard to
+  [understand] and planning notes do not leak into the rules and to
+  identify any that did leak in for rewrite or removal". This is carried
+  out as a fresh Fable 5.2 high sitting, L1, over every rule text in the
+  routing drafts. Its list goes to the fix pass.
+- **Correction class:** it changes protected meaning, is owner-approved,
+  and stays in this change.
+- **Route:** Change Update in this session, then Plan Review. Then one
+  execution with these sittings:
+  - R3, the redraft;
+  - S3a, audit and replays;
+  - L1, the leak and plain-language check;
+  - R3f, a fix pass only if a list is non-empty.
+
+  Then Change Review round 4.

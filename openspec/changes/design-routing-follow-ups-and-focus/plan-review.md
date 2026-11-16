@@ -1099,3 +1099,20 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
   - the handoff to Change Review round 3, with an isolated Stage 1.
 - **Separate launch asks:** waived, not passed. The launch setting is
   ask-on-escalation.
+
+## Change Review round 3 return (owner-approved revision)
+
+- **Source:** `C/findings.md`, "Owner comments after round 3, and the
+  owner-requested review" and "Owner decision and correction route
+  (CR-R3)". The owner approved the revision here with D8 waived for it.
+- **Change Update (this session):**
+  - `design.md`: D10 added; D9 marked as amended by D10; D1 rows for R3,
+    S3a, L1 and R3f; D6 sections S3a and L1; the D8 waiver and terminal
+    rule; Evidence rows; the effect envelope.
+  - `proposal.md`: the round 3 change to the confirmed meaning, with both
+    departures, and Minimum sufficiency.
+  - New task files `C/sittings/r3-redraft.md`, `s3a-audit.md`,
+    `l1-plain-language.md` and `r3f-fixes.md`.
+  - `tasks.md` section 9, tasks 9.1 to 9.8.
+- **Next:** Plan Review preflight, then an isolated Stage 1 at the model
+  pair the owner chooses.
