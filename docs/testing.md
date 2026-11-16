@@ -41,7 +41,7 @@ every ordinary case added within an unchanged group.
 | `governance-fact-catalog` | Protect the governance fact catalog: unique facts with complete contracts, explicit consumer selections, a stable generated catalog whose check mode detects drift, and branch-target observation of only safe active markers. | Reads the catalog, runs the generator's check as a subprocess and builds one temporary folder for the branch-target case; no network. Medium burden. | Run for catalog, fact or generator changes. It proves catalog shape and drift detection, not that each fact's supplier is correct. |
 | `line-endings` | Protect the shared line-ending helpers: CR LF conversion, line splitting, final-newline removal and line-ending classification on LF, CR LF, mixed and lone-CR input. | Pure functions on inline strings; no file, Git or process. Low burden. | Run for changes to `.openspec-kit/lib/line-endings.mjs`. It proves the helpers, not the repository line-ending policy (see the platform group). |
 | `local-residue` | Protect local-residue removal: only exactly contained or verified-merged work qualifies, and dirty, occupied, divergent, recovery-bearing, released-workspace-pending or racing state is kept or cancelled. | Pure functions on inline records; no Git or process. Low burden. | Run for changes to `.openspec-kit/lib/local-residue.mjs`. It proves the decisions on records, not live Git or Paseo state. |
-| `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, and refusal of unsized files. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. Reconsider if the rules move into the shared standard. |
+| `test-rules` | Protect the test rules themselves: every static rule, the limits ratchet and its base cases, per-file limit and timeout outcomes, refusal of unsized files, and failure lines. | Pure functions called with inline inputs; no repository fixture, subprocess or Git. Under a second. | Run for changes to `scripts/test-rules.mjs` or the sizes and limits in `scripts/test-inventory.mjs`. It proves the rule logic, not that `osgk-test` or the pre-integration check wire it in; the real runs of those commands show that. Reconsider if the rules move into the shared standard. |
 
 ## Test rules
 
@@ -148,6 +148,17 @@ runs nothing) any selected file without a size, runs one `node --test` per
 size with that size's timeout, and prints each file's time against its limit and
 the lane line. Every file of the selected tier or suite runs; no file is skipped
 except by the pre-integration check's documented skip mode.
+
+After the lane line the runner prints one line per failing test, such as
+`test-rules: failed: tests/a.test.mjs: "test name"`, and one for any size group
+that exits non-zero without a failing test, such as
+`test-rules: failed: medium run exited with status 1; no failing test was reported`.
+The runner's last line is `test-rules: full output: <directory>`, a directory under the
+system temporary directory (`osgk-test-logs/`) holding `small.log` and
+`medium.log` with each run's full output, including every failure's error
+details. Open that log for the details. The newest 20 run directories are kept
+and older ones are removed. No log is created when the static check fails or a
+file has no size, because no tests run.
 
 ### Audit, 2026-11
 

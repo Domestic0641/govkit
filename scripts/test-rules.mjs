@@ -5,7 +5,7 @@
 // docs/testing.md ("Test rules"). Sizes and recorded limits live in
 // scripts/test-inventory.mjs.
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -63,6 +63,20 @@ export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS
   if (timedOut) failed = true;
   lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${laneBudget} s budget, ${timeout} s timeout${timedOut ? ' (over timeout)' : over ? ' (over budget)' : ''}`);
   return {failed, lines, laneOver: over};
+}
+
+// Name what failed, for the lines printed after the timing lines. `entries`
+// are the reporter's lines; `groupResults` are `{size, status}` per size group
+// run, where `status` is the exit code (or a signal or spawn-error text). A
+// failing entry gets one line; a group that did not exit 0 and contributed no
+// failing entry gets its own, so a crash or an early exit is never silent.
+export function failureLines({entries, groupResults, sizes = TEST_SIZES}) {
+  const lines = entries.filter((entry) => entry.passed === false).map((entry) => `failed: ${entry.file}: "${entry.name}"`);
+  for (const {size, status} of groupResults) {
+    if (status === 0 || entries.some((entry) => entry.passed === false && sizes[entry.file] === size)) continue;
+    lines.push(`failed: ${size} run exited with status ${status}; no failing test was reported`);
+  }
+  return lines;
 }
 
 // ---- static check (pure) ----
@@ -159,6 +173,16 @@ function printProblems(problems) {
   for (const {file, rule} of problems) process.stderr.write(`test-rules: ${rule}${file ? `: ${file}` : ''}\n`);
 }
 
+const LOG_RUNS_KEPT = 20;
+
+// Keep the newest `keep` run directories (names sort by UTC time). Errors are
+// ignored: another run may be pruning at the same time.
+function pruneRunLogs(logRoot, keep = LOG_RUNS_KEPT) {
+  try {
+    for (const name of readdirSync(logRoot).sort().slice(0, -keep)) rmSync(join(logRoot, name), {recursive: true, force: true});
+  } catch { /* nothing to prune */ }
+}
+
 // Shared runner. Runs the static check, refuses files without a size, runs
 // one `node --test` per size with that size's per-test timeout, then checks
 // file times and prints the lane total. Returns the exit code.
@@ -174,10 +198,14 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     return 1;
   }
   const dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
+  const logRoot = join(tmpdir(), 'osgk-test-logs');
+  const logDir = join(logRoot, `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
+  mkdirSync(logDir, {recursive: true});
   const started = performance.now();
   let failed = false;
   try {
     const entries = [];
+    const groupResults = [];
     for (const size of ['small', 'medium']) {
       const group = runnable.filter((file) => TEST_SIZES[file] === size);
       if (!group.length) continue;
@@ -186,9 +214,11 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
       process.stdout.write(`test-rules: running ${group.length} ${size} file(s), ${timeout / 1000} s timeout per test\n`);
       const args = [...preload.flatMap((path) => ['--import', path]), '--test', `--test-timeout=${timeout}`,
         '--test-reporter=spec', '--test-reporter-destination=stdout',
+        '--test-reporter=spec', `--test-reporter-destination=${join(logDir, `${size}.log`)}`,
         `--test-reporter=${join(root, 'scripts', 'test-timing-reporter.mjs')}`, `--test-reporter-destination=${timingFile}`, ...group];
       const result = spawnSync(process.execPath, args, {cwd, stdio: 'inherit'});
       if (result.error || result.status !== 0) failed = true;
+      groupResults.push({size, status: result.error ? `error ${result.error.code ?? result.error.message}` : result.status ?? `signal ${result.signal}`});
       try {
         for (const line of readFileSync(timingFile, 'utf8').split('\n').filter(Boolean)) {
           const entry = JSON.parse(line);
@@ -200,7 +230,12 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     const report = evaluateTimings({files: runnable, entries, laneSeconds, laneBudget});
     for (const line of report.lines) process.stdout.write(`test-rules: ${line}\n`);
     if (report.failed) failed = true;
-  } finally { rmSync(dir, {recursive: true, force: true}); }
+    for (const line of failureLines({entries, groupResults})) process.stdout.write(`test-rules: ${line}\n`);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+    process.stdout.write(`test-rules: full output: ${logDir}\n`);
+    pruneRunLogs(logRoot);
+  }
   return failed ? 1 : 0;
 }
 
