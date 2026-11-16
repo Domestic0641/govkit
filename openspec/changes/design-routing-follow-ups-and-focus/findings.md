@@ -858,3 +858,11 @@ Every finding is accepted as non-blocking:
 **Terminal rule (D8).** No blocking defect. The remedies are further edits, so they need a new owner waiver. The planner recommends one last wording pass, applied by the planner in one commit with the mechanical checks and no further review session, because the fixes are wording and one held item inside D12. The alternative is to accept with RF1 to RF3 recorded as limitations carried to A4b.
 
 **Status: stable,** with no blocking finding. Human Acceptance is held for the owner's choice and reading.
+
+## Owner answer after the bounded review of D12
+
+**Asked:** (a) one last wording pass, the planner fixing Review Findings 1 to 3 in one commit with the same checks and no further review session, needing one more waiver of D8's last-cycle rule; or (b) accept with the three findings recorded as limitations for A4b. The planner recommended (a).
+
+**Owner answer:** "approve."
+
+**Recorded as:** (a). A fourth, narrow waiver of D8's last-cycle rule, recorded as "waived", not "passed". The wording pass is design D12, "After the review of D12". No review session follows it, by the owner's choice: the pass is checked mechanically only, and that is a limitation the owner accepted with (a). The governance note (proposed ideas that never align build up) is now stated in the sheet's "Limits".

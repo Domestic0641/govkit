@@ -109,7 +109,9 @@ design that assumed a classifying hook.
   when it is noted, and the template opens with it. A follow-up for a new
   idea not yet created is a proposed idea: never orphaned, and brought
   forward only when it aligns with what the owner wants to work on, at
-  the points where work is already compared with related targets.
+  the points where work is already compared with related targets. A
+  last wording pass, after the review of that direction, closes its
+  three smaller findings (owner "approve", no review session).
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):

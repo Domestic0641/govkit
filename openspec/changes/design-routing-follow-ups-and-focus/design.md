@@ -464,6 +464,11 @@ with and without the reminder. The reminder result is written to
   one commit, runs the same checks, and launches one isolated review of
   that commit only (Opus 5.5 high). The terminal rule applies again
   after this pass.
+- **After the bounded review of D12 (owner "approve", 2026-11-16): a
+  fourth, narrow waiver** for one wording pass. The planner applies that
+  review's Review Findings 1 to 3 itself, in one commit, with the
+  mechanical checks and no review session (D12, "After the review of
+  D12").
 - Owner decisions found are written to `for-owner.md`, not asked by
   sittings.
 
@@ -1172,6 +1177,26 @@ H-R9, H-R14, H-R16, H-R17, H-R19, H-L1, C3-4, departure D7, O8, O17, the
 confirmed-meaning row 4); `W/drafts/complete.md` (the closing message
 only); `W/conversion/routing/for-owner.md`. The rules a session always
 carries stay byte-identical.
+
+**After the review of D12.** The bounded review of D12
+(`evidence/2026-11-16-cr6-d12-bounded-opus-high.md`) found no blocking
+defect and three smaller ones. The owner chose a last wording pass by the
+planner ("approve", 2026-11-16), with no review session. It applies:
+
+- RF1: held item H-R20 gives `review.planning`'s `objective-sound` and
+  `solution-follows` the comparison with aligned proposed ideas; an
+  isolated plan review's launching step passes them to the worker
+  (preamble `follow-ups` › "Workers"); the rule cites `review.planning`.
+- RF2: an item that an existing proposed idea covers names it by its
+  working name and joins it; the question says "This joins the proposed
+  idea <name>"; `for` governs after `point`, and the body is not
+  rewritten.
+- RF3: "Before a close" carries "or to the sequence itself"; "Choose the
+  primary target" excepts an item for another repository; a proposed
+  idea is an *open* follow-up everywhere; noting brings forward only the
+  proposed idea that covers the item; the owner can redirect a "Noted for
+  X" item; the sheet's opening and "Limits" and mapping O5 name D12, and
+  "Limits" states that proposed ideas that never align build up.
 
 ## Specification impact
 
