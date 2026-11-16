@@ -204,3 +204,13 @@ test-rules: full output: /tmp/osgk-test-logs/2026-11-16T16-45-21-317Z-3610128
   roadmap write and no material strategic consequence; no Roadmap Develop
   handoff.
 - Paseo workspace and worktree are retained.
+
+## Completion: pre-integration check before integration (step 11)
+
+- X (practice checked tree) `afafe429b37a35ee4f7ef0774100fa48b7e6f300`;
+  integrated tree I `c169056eaefbe964c359dfa4ff2a356d4a45e128`
+  (`git merge-tree --write-tree T C` with C = `dd82639604f0c471e89d38444b9521105ff211ad`);
+  T = `2f451f5426327985a17b26eb5b09e469a06e13d1`; declaration digest `8064a6c3...d41d`.
+- `./osgk integration-check run --ref <throwaway> --practice <saved JSON>`:
+  `pre-integration check: reused from afafe429b37a35ee4f7ef0774100fa48b7e6f300`,
+  reason `only-evidence-differs`. This is a reuse, not a fresh pass on I.
