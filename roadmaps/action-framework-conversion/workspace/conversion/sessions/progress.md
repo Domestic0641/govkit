@@ -93,6 +93,13 @@ Each target was read again in the order below, after the owner sheet and the STA
 | Prose of `drafts/sessions.mapping.md` that F2 changed (the opening; three notes on the rows; "Items F2 changed"; the note with H-S24 (c) and H-S25 (c); the opening of H-S29; clauses 3 and 5 of the table for H-S9 and clause 5 of the table for H-S10; the list of kinds above the route table; drafting choices 2 and 25; two lines of "Held for others") | F2 | simplified | 3: one sentence of the note with H-S24 (c); the reason of clause 3 for H-S9; one sentence of the opening of H-S29 | |
 | `conversion/sessions/for-owner.md`, above "Owner answers" (the opening; the A8 line of the table; the planner's reading of the seven reasons; "What was written"; scenarios 1, 3, 5 and 7; one line of "What you no longer do by hand"; one line added to N2) | F2 | kept | 0 | Each change is one or two short sentences in the sheet's own words, and names no rule or file. "Owner answers" is untouched, as the task requires |
 | The A6b section of `W/STATUS.md` (the last two lines of the sitting table; "State after F2", with the new paragraph on the audit and its fixes) | F2 | kept | 0 | Each sentence states one fact with its item, its file or its count, as S1's and F1's did |
+| Rule and command text of `drafts/sessions.md` that F3 changed (`sessions.planner-session` › "Where planner actions run", "A change's commands run in its worktree", "An idea has one too" and "How a session becomes one"; `sessions.launches` › "Where a session runs"; `sessions.from-a-follow-up` › "What the call does"; `sessions.waiting` › "Say what is running, and how far it is"; `sessions.cleanup` › "From where", "The sessions in a worktree that is removed" and "The target's own planner session"; command `session` › "No list of sessions", "`start`", "What `start` checks first", "`return`", "`find` with no target: the overview", "`label`" and "`close`") | F3 | kept | 0 | Each paragraph was written as an instruction, with one condition to a sentence, and was read again after the sheet was written. No shorter wording kept every condition. No leaked note was found: each reason is in the mapping's drafting choices 26 to 35, and each source is in a Kit source field |
+| `drafts/sessions.md`, the opening paragraph, four Kit source fields and `# Harness adapters` (its opening; two new lines in the Pi table and two in the Claude Code table; "Paseo", with its marks, its two tables and "The two gaps, and the fallback") | F3 | simplified | 2: the opening paragraph and the Kit source field of command `session` no longer name Paseo, because the name belongs under `# Harness adapters` | The table lines are kept: each gives one command and one mark, and a shorter line would drop one of them |
+| Held replacement text that F3 changed (`drafts/sessions.mapping.md`: H-S4, sentence 6; H-S7, sentences 2 and 3) | F3 | kept | 0 | H-S4 changes one phrase, and H-S7 changes three words and adds one sentence. Every other word is adopted text kept as it stands |
+| Prose of `drafts/sessions.mapping.md` that F3 changed (the opening; five lines of "Draft items"; the note on SD8; "Items F3 changed"; the note above the held items; the Why of H-S4; the opening of "Clause tables", and 22 lines of its tables; one line of the settlement; drafting choices 26 to 35; departure D7; four lines of "Held for others"; "Held note for the roadmap"; one line of the inputs not taken) | F3 | simplified | 2: the opening of "Clause tables" now says which marks a clause that was placed again carries; clause 1 of the table for H-S10 says who dropped the word "plain-Git", where it had "goes with it" | |
+| `conversion/sessions/rows.md` (the locators of SD8 and R2359) and `conversion/sessions/mentions.md` (six reasons) | F3 | kept | 0 | Each locator names one place, and each reason adds one sentence that names where the Paseo part is now carried |
+| `conversion/sessions/for-owner.md`, above "Owner answers" (the opening; "What changed after the audit", which is new; two lines of "Resume, branch or fresh"; scenarios 1, 4, 5 and 7; three lines of "What you no longer do by hand"; "Questions for the owner", with N1 and N2 moved to the answered questions; the conflicts and the departures) | F3 | simplified | 3: "the runtime" and "an adapter" are explained at the top; the reading of the condition names its one limit, an idea's helpers; "The difference from today" says that the planner sessions are told apart by their names | |
+| The A6b section of `W/STATUS.md` (two lines added to the sitting table; "State after F3", with a new paragraph on the owner's answers after the audit, and the paragraphs on the drafts, the held text, the clauses, the rows, the departures, the audit and what is open) | F3 | kept | 0 | Each sentence states one fact with its file, its id or its count, as the earlier sittings' did |
 
 ### Step 7: check and hand off
 
@@ -408,3 +415,127 @@ Until the answer, the cleanup's guard keeps a worktree that a running session us
 - The front-end check (`--drafts-problems`) starts a local server, which this sitting may not do. The orchestrator repeats it.
 - The new line of the Claude Code table was written from `claude --help` and `claude logs --help` (2.1.321). Nothing was run against a session.
 - `openspec-kit2/`, the kit, the other drafts and the drafted templates were read and not edited. Each change that one of them needs is a held item.
+
+## Sitting F3 (the owner's answers after the audit; Claude Fable 5.2, high; 2026-11-16)
+
+Started at `a5e56886`, on `change/design-planner-session-and-launches`, with a clean worktree and no `F3 owner decisions` commit present. F3 applies the points of design D5, "Owner's answers after the audit". They are settled, and F3 did not reopen them. The audit does not run again (design D8).
+
+| Step | State | Commit |
+|---|---|---|
+| 1. N2: where the planner session works; replays (c) and (e) | done | `F3 owner decisions` |
+| 2. The owner's condition, its five points | done | `F3 owner decisions` |
+| 3. N1: no passage says otherwise | done | `F3 owner decisions` |
+| 4. The mapping, `rows.md` and `mentions.md` | done | `F3 owner decisions` |
+| 5. The owner's sheet | done | `F3 owner decisions` |
+| 6. Passages read again; "Rewrite coverage" | done | `F3 owner decisions` |
+| 7. The STATUS section | done | `F3 owner decisions` |
+| 8. Check | done | `F3 owner decisions` |
+| 9. This section and the handoff note | done | `F3 owner decisions` |
+
+- **Read:** the confirmed meaning in full; design D5 ("Owner's answers after the audit") and D8; the change's `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)", in full; `audit.md`, replays (c) and (e), part 7 and part 10; `drafts/sessions.md` in full; `drafts/sessions.mapping.md` (the opening, "Draft items", the held items, the clause tables, the route table's text, the drafting choices, the departures and "Held for others"); `for-owner.md`, `rows.md`, `mentions.md` and this file in full; `drift.md` (SD8 and the passages on Paseo); the A6b section of `W/STATUS.md`; the check's script.
+- **Sources read for the Paseo tables and the lines on each harness's own list:**
+  - today's kit: `.openspec-kit/lib/session-handoff/paseo.mjs`, `launch.mjs` and `review.mjs`; `.openspec-kit/bin/paseo-workspace.mjs`; `.openspec-kit/lib/branch-cleanup.mjs`; `integrate.mjs`; `.openspec-kit/standards/harness-workspaces.md`;
+  - Paseo 0.11.2: the help text of `paseo run`, `import`, `workspace`, `agent`, `ls`, `send`, `wait`, `inspect`, `logs`, `archive` and `stop`. Only help text was read. No command was run against a session, and no workspace was made;
+  - the facts that the change's planner checked ("Facts checked for the requirement" in the same section of `plan-review.md`): the 120 titled workspaces on this repository's primary checkout, and what Paseo's code does with a session's workspace and folder. F3 did not read Paseo's code again;
+  - Pi 1.5.2: `sessions.md`, `cli.md` and `keybindings.md` of its installed documentation;
+  - Claude Code 2.1.321: `claude --help`.
+- **Other text read:** `openspec-kit2/framework.md` (`idea.intent`; `change.propose`, step `write-meaning`; `worktree`; `integrate`; `branch-cleanup`); `W/drafts/routing.md` (`session-label` and `routing.focus`); the roadmap's lines on Paseo.
+
+### The result for each point of D5
+
+| Point | Result | Where |
+|---|---|---|
+| N2, item 1: the planner session stays in the main checkout, and no second one starts | applied | `sessions.planner-session` › "Where planner actions run", its last two sentences |
+| N2, item 2: it runs each command for the change inside the change's worktree, and the records are written only there | applied | `sessions.planner-session` › "A change's commands run in its worktree"; `sessions.waiting` › "Say what is running, and how far it is" |
+| N2, item 3: the placement check looks at where a write lands | applied | The same paragraph, its last sentence; H-S7, sentences 2 and 3, with clauses 2 and 15 of its table |
+| N2, item 4: the integration and the final cleanup run from the main checkout | applied, with one consequence held | `sessions.cleanup` › "From where". The consequence: today's cleanup does not fast-forward the checkout that it is called from. It is in the mapping's "Held for others" ("The local default branch") and on the owner's sheet |
+| N2, item 5: every other session of a change runs in its worktree, and the cleanup says what becomes of it | applied | `sessions.launches` › "Where a session runs"; `sessions.cleanup` › "The sessions in a worktree that is removed" |
+| N2, item 6: the affected texts | applied | The three rules above. H-S7 needed a word: "the process is in" could be read as the session's own place. A search found five more passages that assumed the planner session sits in the worktree, and each is fixed: `sessions.from-a-follow-up` › "What the call does"; command `session` › "`start`", "What `start` checks first" and "`return`"; and H-S4, sentence 6 |
+| Condition, point 1: the name says what a session is for | applied | All three checks hold, and each is now said. Set at an idea's first step: `sessions.planner-session` › "An idea has one too". Follows into the change: "How a session becomes one". Told apart in one checkout: command `session` › "`label`". Under the Paseo adapter, renaming an agent that already runs is documented and not proven. Under Claude Code the name cannot follow, and its table says so |
+| Condition, point 2: the main checkout's list stays short | applied, with one limit | `sessions.cleanup` › "The target's own planner session". The list is the one that comes with the completion's question (`sessions.cleanup` › "When the list is shown", unchanged). The limit: an idea has no worktree, so an idea's workers also run in the main checkout while they work (drafting choice 28) |
+| Condition, point 3: one overview, by idea and change | applied | Command `session` › "`find` with no target: the overview" and "No list of sessions"; the line "`find` (the overview)" of each adapter's table. No operation and no stored list are added |
+| Condition, point 4: said plainly where a harness's own list falls short | applied | The line "The harness's own list" of the Pi table and of the Claude Code table; the owner's sheet, "Without Paseo". Neither list meets the condition by itself: the names say what each session is for, nothing is grouped by target, and Pi's list keeps closed sessions. Paseo's list meets it, with one part unproven (the Paseo layout, L4) |
+| Condition, point 5: the layout, as a requirement that names no harness | applied | `sessions.launches` › "Where a session runs", the three things asked of the owner's display |
+| Point 5: the adapter is a setting, and no adapter's titles or labels are read as the record | applied | `# Harness adapters`, its first two paragraphs |
+| Point 5: the table "Paseo" | applied | `# Harness adapters`, "Paseo": 25 lines for the operations and 7 for the layout, each with a mark. The two named gaps are `branch` and L4, and the fallback for L4 is below the tables |
+| Point 5: rows and clauses placed again | applied | Row SD8 is `drafted` again (`rows.md`; the mapping, "Rows by draft item"). Six clauses are placed again in the clause tables: clause 10 of `session-launch`; clauses 5 and 6 of the `worktree` Definition; clause 2 of the `worktree` Effects, the only one that S1 had retired; clause 3 of the `branch-cleanup` Definition; and clause 1 of the `branch-cleanup` Effects. The nine replaced lines of adopted text stay replaced (`mentions.md`: 9 replaced, 22 background) |
+| Point 5: the held note for the roadmap | applied | The mapping, "Held note for the roadmap: Paseo, and the control panel": the eight messages word for word, and the three notes |
+| Point 5: the departure | applied | The mapping, departure D7 |
+| Point 5: nothing is built, and the control panel is not designed | applied | Nothing was built or run. The panel is named only as the later item |
+| Point 5: Paseo is named only in the adapters section, the held note, the departure and the owner's sheet | applied to the rule and command text; wider in the working files | No rule, no command text and no held replacement text names a harness, and the check's `neutral` test passes. The mapping, `rows.md`, `mentions.md`, the STATUS section and this file name Paseo where a locator points at the Paseo tables (drafting choice 35). Kit source fields named Paseo before F3, for today's kit, and still do |
+| N1: the approval of the meaning covers the plan's choice of model | applied | No draft text changed: a search of the drafts and the mapping found no passage that says otherwise. The mapping's two lines that waited for the owner's answer now give it (H-S29, the table of passages that stand; "Held for others"). The owner's sheet has N1 among the answered questions |
+
+**No point is "not applied".** Three results carry a remark, and Change Review should read them: N2, item 4 (the local default branch); the condition's point 2 (an idea's workers); and the naming of Paseo in the working files. No point was sent to `for-owner.md` as a new question, because none needed a change to a decision, an outcome part, a boundary or an earlier owner answer.
+
+**Replays (c) and (e), against the text.**
+
+- **(c), step 4.** The planner session stays in the primary checkout. Once `change.execute` has made the worktree, the planner actions that follow (`review.delivery`, `review.dispose` and `change.complete`) run their commands inside it (`sessions.planner-session` › "A change's commands run in its worktree"). H-S7's check passes those commands, and still refuses a write to the change that would land in the primary checkout. No continuation is launched. The gap is closed.
+- **(e), the second gap.** `change.complete` runs in the planner session, in the primary checkout, and so do the integration and the cleanup (`sessions.cleanup` › "From where"). Of the three sessions that the replay finds in the worktree, the two that are running keep the worktree, and both are reported. The idle one was today's second planner session, which the design no longer has. An idle session of another kind is closed if it is the change's own finished session, and is otherwise listed ("The sessions in a worktree that is removed"). The gap is closed. The replays were read against the text, and the audit was not run again.
+
+### Check
+
+`node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`, run from the worktree root on the final text before the commit, exited 0 with this output:
+
+```json
+{
+  "mergeBase": "137ebaa38e99b4caf87b705976ca4f1d8f2d5a80",
+  "checked": {
+    "rows": 34,
+    "mentions": 31,
+    "changedSources": 30,
+    "changedPaths": 29
+  },
+  "failures": {
+    "rows": [],
+    "mentions": [],
+    "neutral": [],
+    "drift": [],
+    "scope": []
+  }
+}
+```
+
+More checks, by script:
+
+- Every `sessions.<rule>` › "paragraph" and every command `session` › "paragraph" on a line that F3 wrote resolves to a paragraph of `drafts/sessions.md`, and every `H-S<n>` is between 1 and 30.
+- Every table of the draft, the mapping, `rows.md`, `mentions.md`, the sheet, the STATUS file and this file has the same number of cells in each line.
+- Each changed file ends with exactly one newline.
+- In `for-owner.md`, the text under "Owner answers" as it stood at `a5e56886` is unchanged byte for byte, and the eight new messages follow it. Each message is the same, character for character, as in `plan-review.md`.
+- The front end's check of the drafts was repeated without its server, by a script that calls the same parser and the same check (`openspec-kit2/bin/lib/framework.mjs`). It gives 8 actions and 5 problems, as before F3, and none of the five is in `drafts/sessions.md`.
+
+**Done-when, point by point:**
+
+- Every point of D5 has a result in the table above.
+- The owner's sheet has no open question that the owner has answered: "Open" says "None", and N1 and N2 are under "Answered after the audit".
+- `--check` exits 0.
+- `git diff --name-only a5e56886` lists seven files, all permitted: `W/STATUS.md`, `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, and `for-owner.md`, `mentions.md`, `progress.md` and `rows.md` of this folder. `drift.md` did not need a change: it describes what changed in today's kit, and gives no row's home. `audit.md`, `README.md` and `sources.md` were not edited.
+
+### Handoff note (F3)
+
+**State.** F3 is complete in one commit on `change/design-planner-session-and-launches`, `F3 owner decisions`. Nothing was built, launched, pushed or published. No other session was started, messaged or stopped, no server was started, nothing was run against a session, and no workspace was made. `C/tasks.md` and `C/evidence.md` were not touched. No commit was amended.
+
+**Every point of D5 is applied.** None is reported as not applied, so nothing goes back to the owner under design D8. Three results carry a remark (the table above).
+
+**New held items.** No new `H-S<n>` item was needed: the last one is still H-S30. H-S4 and H-S7 are changed. The roadmap note changes no text that A4b adopts, so it has no `H-S<n>` number: it is in the mapping's "Held for others", as D5 asks, under the heading "Held note for the roadmap". "Held for others" has two new lines and two changed ones. New: the Paseo adapter and its two gaps (the runtime), and the roadmap note (the roadmaps, in their own lanes). Changed: the local default branch (A4b and the runtime), which takes the place of the line that waited for the owner's answer on N2; and the plan's marks, with the owner's answer on N1.
+
+**Decisions that Change Review should judge.** Each is inside D5, and each goes a little beyond its words:
+
+1. **The words of H-S7.** "the process is in" becomes "the command itself runs in", and one sentence is added (drafting choice 27). D5 allows a word here "if the adopted sentence needs" one.
+2. **An idea's workers run in the main checkout** (choice 28). D5's point 2 says that only planner sessions sit there. An idea has no worktree, and the draft ran an idea's sessions in the primary checkout before F3. The workers are closed when their result has been read, so only planner sessions stay open there. The owner's sheet says so, as a limit of the reading.
+3. **An idle session in a worktree that is removed** (choice 29). D5 names finished sessions and running ones. For an idle session that the cleanup may not close, F3 chose: the worktree goes, the session's record stays, and the session is listed.
+4. **The local default branch.** With the integration run from the main checkout, the adopted clause of `branch-cleanup` leaves that checkout's default branch behind. F3 did not change the clause. It is held for A4b, and the owner's sheet names it as a consequence.
+5. **What "underway" means in the overview** (choice 31), and that the status is the action that the last recorded route leads to.
+6. **Where the label is stored under the Paseo adapter** (choice 32): in the provider's own session, with a copy in Paseo's labels and titles that is used only to show a session and to list candidates.
+7. **The workspace follows the planner session** (choice 33): its title is renamed when an idea becomes a change, because Paseo's help text shows no command that moves an agent into another workspace. A session that the owner opened beside another target's planner session stays where it is.
+8. **In the layout, the worktree has no workspace of its own** (choice 34), and has one only in the fallback.
+9. **Three lines beyond the two named gaps are new or only documented,** and are marked so: looking for a target's workspace by its title (L2), renaming a workspace (L3) and archiving a finished target's workspace (L7). Until L7 is proven, the owner archives that workspace.
+10. **SD8 and the six clauses** are placed in the Paseo tables, and the replacement text still names no harness. No clause's replacement text changed for this.
+11. **The line of the confirmed meaning** that D5 corrects is given, before and after, in departure D7 and on the owner's sheet. `C/confirmed-meaning.md` is outside what F3 may write.
+12. **Paseo is named in the working files as a locator** (choice 35).
+
+**Limits of this sitting.**
+
+- The audit was not run again, as D8 says. Replays (c) and (e) were read against the new text and not repeated in full.
+- Nothing in the Paseo tables was run. A line marked "Proven by today's kit" was read in the kit's code as a command that the kit runs today. A line marked "Read in Paseo's code" rests on the planner's reading in `plan-review.md`.
+- The front end's check (`--drafts-problems`) starts a local server, which this sitting may not do. The orchestrator repeats it. The front end's parser shows `## Paseo` among the commands, as it already shows `## Pi`: both are headings under `# Harness adapters`, and neither adds a problem.
+- `openspec-kit2/`, the kit, the other drafts, the roadmaps and `C/` were read and not edited. Each change that one of them needs is a held item.

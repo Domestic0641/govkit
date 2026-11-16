@@ -1,13 +1,15 @@
 # For the owner: sessions, launches and cleanup (A6b)
 
-Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). An independent audit then listed twelve items. A fix session (the same model, the same day) fixed eleven of them and brought this sheet into line. Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
+Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). An independent audit then listed twelve items. A fix session (the same model, the same day) fixed eleven of them. The twelfth needed your choice. You gave it the same day, with your direction on Paseo, and a last session (the same model, the same day) applied both and brought this sheet into line. Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
 
-Three things are for you:
+Two things are for you:
 
-- **Two readings by the planner**, in "What changed after your read". Your words did not spell them out. Say so if either is wrong.
-- **Two open questions**, N1 and N2, under "Questions for the owner". N2 came from the audit. It is the one item of the audit that was not fixed, because it needs your choice. Your six earlier questions are answered.
+- **Four readings by the planner.** Two are in "What changed after your read", and two in "What changed after the audit". Your words did not spell them out. Say so if any is wrong.
+- **Two parts that are not yet proven in Paseo.** They are in "What changed after the audit", with what you would see if the second one fails.
 
-Two words used below. **A4b** is the later step that adopts this design into the framework's text; until then this is draft text. **Held text** is replacement wording that this change writes for A4b to apply, because this change may not edit the framework itself.
+No question is open. N1 and N2 are answered, and so are your six earlier questions.
+
+Four words used below. **A4b** is the later step that adopts this design into the framework's text; until then this is draft text. **Held text** is replacement wording that this change writes for A4b to apply, because this change may not edit the framework itself. **The runtime** is the later work that builds the software for this design. An **adapter** is the part of that software that speaks to one harness: Pi, Claude Code or Paseo. The rules are the same whichever adapter is used.
 
 ## What changed after your read
 
@@ -45,7 +47,7 @@ You answered in three messages. They are kept word for word under "Owner answers
 - **A reading by the planner: what counts as "a technical constraint or an issue".** Seven reasons: the next step needs another profile or other permissions, as a read-only reviewer does; the step must be independent of the earlier conversation, as an isolated review is; another model is named for it; the session is closed or cannot be reached; its context is spent; it was off track; or several units run at once. Your words give the principle and not the list. This is a reading.
 - **Two things you decided earlier stay.** Execution runs in a session of its own. An isolated review is always fresh.
 - **One consequence.** An executor that gets work back, after a question was answered or after a review asked for rework, now carries on in its own session when that session is still open and was on track. Your earlier answer on execution had it start fresh each time.
-- **Not proven.** Resuming an idle session and branching one are both documented for Pi, and neither was run here. When neither can be done, a fresh session reads the records. The design works with that alone.
+- **Not proven.** Under Paseo, sending more work to a waiting session uses the command that today's kit already uses to deliver a task, and branching is one of the two parts that are not yet proven ("What changed after the audit"). For Pi alone, both are documented and neither was run here. When neither can be done, a fresh session reads the records. The design works with that alone.
 
 ### Execution
 
@@ -61,13 +63,73 @@ A profile says what a session is for and what it may do: a planner talks with yo
 
 A profile never fixes a model. The model comes from the plan, from a sequence that you prescribe or approve, or from your own words. The profile's usual model is used only when none of them names one. So an ordinary change can execute on a cheaper model, and for a complex one you can name a stronger model for execution and another for planning. You said that separating the choice of model from the profile can come later: this sentence keeps the way open, and nothing more is designed.
 
+## What changed after the audit
+
+The audit left one item for you: where your planner session for a change works once execution has started (N2). You answered it, with a condition, and then settled what part Paseo plays. Your eight messages are kept word for word under "Owner answers", as messages 4 to 11. You also approved the other open question (N1).
+
+### Where your planner session works
+
+- **Your answer:** it stays where it is.
+- **Now:** the session in which you discussed the idea is the change's planner session for the whole life of the change. It works in the project's main checkout and never moves. No second planner session starts when you approve a change or when execution starts.
+- **The change's own folder** (its worktree) is made when execution starts. From then on, your planner session runs every command for the change inside that folder, and the change's records are written only there. The check on where a write lands still refuses a write to the change that would land in the main checkout.
+- **Every other session of a change** works in the change's folder: the executor, its workers and the reviewers.
+- **An idea has no folder of its own.** So the short-lived helpers of an idea's steps, such as research workers, also work in the main checkout. Each is closed when its result has been read.
+- **At the end,** the integration and the cleanup run from the main checkout, so removing the change's folder takes nothing away from your session. The change's finished sessions in that folder are closed first. A session that is still working there keeps the folder, and you are told.
+- **One consequence to know.** Today's cleanup does not update the checkout that it is run from. The closing message may therefore tell you that the main checkout's own default branch still has to be brought up to date. Whether the cleanup may do that itself in this case is left to A4b. It is recorded in the mapping, under "Held for others".
+
+### How you see which idea or change a session is for
+
+Your condition, in your words: "as long we can visually see wich changes/ideas a given session relates to. and its not just a huge list of items in main checkout." Your requirement: "each idea/change is listed in a workspace and i can click and see the planning agent and its underlying sessions/subagents, to track everyhting happening."
+
+- **Paseo keeps running your sessions.** Nothing that you rely on in Paseo is lost: the live view, the approvals, voice, the app, and the relay that your remote Windows commands use.
+- **Each idea and each change is one workspace,** in the project of its repository, with the idea's or the change's name as its title. A click on it shows its planning session and, under that, the sessions that it started.
+- **Every session's name starts with what it is for:** the idea or the change, then the step, then the profile. For example `idea export-formats · idea.research · planner`, and later `change add-export · review.planning · planner`. The name is set at an idea's first step. It follows the session when the idea becomes a change, and so does the workspace's title. Two sessions in the main checkout are told apart by their names alone.
+- **The list stays short.** There is one workspace for each idea or change that is underway. Finished workers, reviewers and executors are closed by the session that started them, or by the cleanup. When a change is finished, the list of leftovers that comes with the acceptance question names the change's planning session and proposes to close it. It is closed only on your yes. A closed session leaves Paseo's list, and its record is kept.
+- **The overview.** One command, `osgk session find` with no idea or change named, lists the ideas and changes that are underway in the repository. Each entry shows: the repository; the name, and whether it is an idea or a change; its status, which is the step it has reached; and its planning session's name, whether it is working or waiting, and its last reply. With an idea or a change named, the command lists the sessions under it. The list is put together afresh each time, from the commits, the records and the sessions' labels, and nothing stores it. In Paseo you see the same thing as the list of workspaces, so you do not need to run the command.
+- **The difference from today.** Today a change's sessions are grouped under the change's worktree: when you approve a change, a second planner session starts there, and the workspace is the worktree. In the design, your planner session never leaves the main checkout, and the planner sessions there are told apart by their names. The workspace belongs to the idea or the change and not to a folder, and it exists from the idea's first step, before any worktree.
+
+### What the design changes in how Paseo is used
+
+- **No rule and no command names Paseo.** Paseo is one of three adapters of the session interface, beside Pi and Claude Code, and it is the one that your installation uses. Which adapter an installation uses is a setting. The kit can run without Paseo.
+- **The record is never in Paseo.** What a session did is read from the commits and the change's records. Paseo's titles and labels only show it.
+- **The rules of this design hold under Paseo as under any adapter:** one planner session for each idea or change; a session that is resumed, where today a fresh one starts at every handoff; and execution that follows your approval of the meaning.
+- **The session tree is kept.** Today's kit cuts the link between a session and the session that started it, right after the start. The design keeps it, so that you see a change's sessions under its planning session.
+- **Your remark** that Paseo's orchestration feels "clunky and error prone" is recorded for the runtime. It builds the adapter from today's helper, keeps today's recovery rules, and says what it improves.
+
+### Two parts are not yet proven
+
+- **Copying a conversation into a new session (a branch).** Paseo's help text shows no command for it. Until a way is proven, a session is carried on by resuming it, and a reset starts fresh from the records. What you lose until then is the change of model in the middle of one conversation.
+- **Showing a change's other sessions in the change's workspace while they work in the change's folder.** Paseo's command line has both options, and its code places a session that way. Nobody has run it. **If it fails,** the executor, the workers and the reviewers show in the workspace of the change's worktree, as today, and the title of the planning workspace names it. The change then has two entries in your list, and its folder is kept after the integration, as today. You are told which of the two holds.
+
+Every other line of the Paseo tables is a command that today's kit already runs, or one that Paseo's help text shows. The runtime builds the adapter and proves these parts before cutover. One smaller point: archiving a finished idea's or change's workspace is in Paseo's help text and not proven, so until it is, you archive that workspace yourself.
+
+### Without Paseo
+
+If a harness's own list were all you had, your condition would be met only in part:
+
+- **Pi's own list** shows each session by its name, and can search, sort and show named sessions only. It does not group sessions by idea or change, it does not show a session under the one that started it, and it shows no state. It keeps closed sessions in the list, marked `closed`. So the names would tell you what each session is for, and the list would still grow.
+- **Claude Code's own list** shows names and can search. Its help text shows no grouping, and no way to rename a running session, so a name could not follow an idea into its change. No Claude Code adapter is built.
+
+### The full control panel
+
+It stays with its later item, after cutover, and is not designed here. Until then, Paseo's list of workspaces is your list. Your messages on the panel are recorded word for word for that item and for the roadmap, with three notes:
+
+- the roadmap's "After cutover the kit does not use Paseo" becomes "no rule depends on Paseo; it is one adapter";
+- the runtime builds the Paseo adapter first, and proves the two parts above;
+- the runtime carries today's recovery rules, and says what it improves.
+
+### Two readings by the planner
+
+- **How your condition is read.** As five points: the name says what a session is for; the main checkout's list stays short; one overview by idea and change; where a harness falls short, this sheet says so; and Paseo runs your sessions as one adapter, with a workspace for each idea and each change. Your words gave the condition and the requirement, and not these five points. One limit: only planning sessions stay open in the main checkout, but an idea's short-lived helpers also work there while they run, because an idea has no folder of its own. This is a reading, and you may change it.
+- **How your requirement is met.** One workspace for each idea and each change; the planning session in it for the whole life of the idea or change; every other session under the session that started it; and the fallback above if that last part fails. This is a reading too, and you may change it.
+
 ## How it works for you
 
 ### 1. You start work on an idea or a change
 
-- **You** open a session and say what you want to work on. Or you open the session that already works on it, from your harness's list of sessions.
+- **You** open a session and say what you want to work on. Or you open the idea's or the change's workspace in Paseo, which holds the session that already works on it.
 - **The agent** makes that session the planner session for that idea or change: the one session you talk to about it. If another open session is already its planner session, the agent does not start the work. It tells you that session's name. It takes the work over only when you say so and name the session to close.
-- **You see** one session for each idea or change. Its name in the list says what it is working on, for example `change add-export · review.planning · planner`. Replies no longer end with a state line.
+- **You see** one workspace for each idea or change, with its planning session in it. The session's name says what it is working on, for example `change add-export · review.planning · planner`. Replies no longer end with a state line.
 
 ### 2. A worker needs something from you
 
@@ -85,12 +147,12 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 
 - **You** answer "now" when a follow-up is noted.
 - **The agent** starts a new planner session for that follow-up's idea or change, in one step. Usually it starts fresh, with the follow-up's note as what it reads first. When the conversation itself is what the new session needs, it starts as a branch: a copy of this conversation. The session you are in keeps its own work either way. If the follow-up's idea or change already has a planner session, nothing is started, and you are told its name.
-- **You see** the new session's name, and you open it from the list when you want. Your "now" is the approval, so you are not asked again, except under `always-ask`.
+- **You see** the new session's name. It has a workspace of its own, which you open when you want. Your "now" is the approval, so you are not asked again, except under `always-ask`.
 
 ### 5. An execution takes hours
 
 - **You** approved the change's meaning. That also approved its execution, so you are not asked again. To see the plan first, say "plan only" when you approve the meaning. The reviewed plan then waits until you say to start it, and it is not reviewed a second time if it has not changed.
-- **The agent** starts the executor's session once the plan has passed review. It tells you in a few lines what was started, shows you the preview of what you will later check, and ends its turn. The executor hands tasks to workers, checks their results and commits. When it has finished, its result is in the records.
+- **The agent** starts the executor's session once the plan has passed review. Your planner session stays where it is. The executor works in the change's own folder, and shows under your planning session. It tells you in a few lines what was started, shows you the preview of what you will later check, and ends its turn. The executor hands tasks to workers, checks their results and commits. When it has finished, its result is in the records.
 - **You see** one of two things. If your harness can deliver the result to the planner session, that session carries on by itself to the review of the delivery. If it cannot, the planner session reads the result when you next write to it, and carries on then. If you write while the executor is still running, the planner session first tells you how far it is: the tasks done and still open, and the last commit.
 
 ### 6. You want a particular sequence of sessions and models
@@ -101,9 +163,9 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 
 ### 7. A change is accepted and integrated
 
-- **You** accept the change. With that question you also get a short list of other leftovers, each with a recommendation. You answer the ones you want to.
+- **You** accept the change. With that question you also get a short list of other leftovers, each with a recommendation. The list also names this change's planning session and proposes to close it, now that the change is finished. You answer the ones you want to.
 - **The agent**, once the integration is verified, removes the change's branch (local and remote) and its worktree, whichever session made them, and its own scratch folders. When a completion publishes nothing, the remote copy of the branch is left as it is, and reported. It closes the change's own finished worker sessions, and no other session without your answer. From the list, it removes only what you named. The list covers other merged branches, worktrees whose branch is gone or merged, open sessions of closed targets, orphaned follow-ups, and proposed ideas that nothing took up.
-- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. Anything that a running session still uses is kept and reported; where your own session works at that moment is question N2 below. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
+- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. Anything that a running session still uses is kept and reported. Your own session is not affected: it works in the main checkout, and the cleanup runs from there. It is closed only if you said yes to that. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
 
 ### 8. Something belongs to another repository
 
@@ -117,6 +179,7 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 - **Carry a worker's question to the planner, or your answer back.** The planner session settles the question or brings it to you, and carries your answer to the session that does the work. Your answer is also in the records, in your words.
 - **Approve execution a second time.** Your approval of the meaning covers it.
 - **Tell sessions apart by "Plan #3" and "Work #2".** Each session's name says its target, its action and its profile.
+- **Move to a second planner session when you approve a change.** The session in which you discussed the idea carries on.
 - **Open a session for a follow-up and paste the context in.** One step does it.
 - **Read a state line at the end of every reply.**
 - **Start Roadmap Develop to sweep old branches.** The list of leftovers comes with every integration.
@@ -132,23 +195,26 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 - A yes before a session is started in another repository.
 - A yes to each launch, if your setting is `always-ask`.
 - Your answers to the list of leftovers, for whatever you want removed.
-- Opening a session from your harness's own list, by its name. There is no panel that shows all sessions together.
-- **A message to the planner session after a long execution, unless your harness delivers the result.** This is not yet proven in Pi. Until it is, the planner session picks the result up when you next write to it.
+- Opening an idea's or a change's workspace in Paseo, to work in its planning session. The full control panel comes later.
+- **A message to the planner session after a long execution, when the result could not be delivered.** Under Paseo, today's kit already delivers a result to a planner session that is waiting. When that session is busy, or the delivery fails, it picks the result up when you next write to it. For Pi alone, delivery is not yet proven.
 
 ## Questions for the owner
 
 ### Open
 
-**N1. After execution follows your approval of the meaning, what covers the plan's choice of model for each task?**
-In your earlier answer on how execution chooses its models, the plan marks each task with its context and its executor level, and "the owner's execution approval covers them". There is no separate execution approval now. The plan is written after you approve the meaning, so you do not see those marks before execution starts, unless you said "plan only".
-*Recommendation: your approval of the meaning covers them,* like the rest of the reviewed plan. Plan Review checks the marks. The preview that you get when execution starts shows them, so you can stop the execution if a level is not what you want. The alternative is that the meaning you approve names the highest executor level, and a plan that needs more comes back to you.
-*Where:* the draft follows the recommendation (`sessions.launches`, "Who approves which launch" and "The model"). The earlier answer itself is applied later, by A4b and the change that designs the executor levels.
+None.
 
-**N2. Where does your planner session for a change work once execution has started?** *(Added by the audit, S2.)*
-Today, when you approve a change, a second planner session starts in the change's own working folder (its worktree), and the first one ends. The design keeps one session instead: the session in which you discussed the idea carries on as the change's planner session. That session works in the project's main checkout. The change's worktree is made only when execution starts. From then on, the change's records may be written only inside that worktree, and the main checkout is refused. Your planner session reviews the delivery and asks you for acceptance, and both steps write those records. The design does not say how your session works in the worktree. It also does not say what happens to a session working in the worktree when the integration removes the worktree.
-*Recommendation: your planner session stays where it is, and runs each command for the change inside the change's worktree.* Nothing moves and no second session starts, so "one planner session per change" holds. The final cleanup then runs from the main checkout, so removing the worktree stops no session's work. The alternative is that a copy of your planner session (a branch) starts in the worktree when execution starts, and takes over. Under your rule on closing planner sessions, that needs your yes, naming the old session, at every change, unless you make an exception for this case.
-*After the audit's fixes:* this is the one item that was not fixed. Either answer changes how you work, so it waits for you.
-*Where:* audit item SA-4 (`conversion/sessions/audit.md`, part 10); `sessions.planner-session` › "Where planner actions run"; `sessions.launches` › "Where a session runs"; held item H-S7.
+### Answered after the audit (2026-11-16)
+
+**N1. After execution follows your approval of the meaning, what covers the plan's choice of model for each task?**
+In your earlier answer on how execution chooses its models, the plan marks each task with its context and its executor level, and "the owner's execution approval covers them". There is no separate execution approval now.
+*Your answer: approved as recommended* ("approve second question"). Your approval of the meaning covers the marks, like the rest of the reviewed plan. Plan Review checks them. The preview that you get when execution starts shows them, so you can stop the execution if a level is not what you want. A stronger model than the one the meaning names still needs your approval.
+*Done:* the draft already read it this way, and no passage says otherwise (`sessions.launches`, "Who approves which launch" and "The model"). The marks themselves are added to the plan by later steps, A4b and the change that designs the executor levels. The note held for those steps now says that the preview must show each task's mark.
+
+**N2. Where does your planner session for a change work once execution has started?** *(Added by the audit.)*
+The design keeps one planner session for each change, in the project's main checkout. The change's worktree is made when execution starts, and from then on the change's records may be written only inside it. The draft did not say how your session works there, or what happens to a session in a worktree that the integration removes.
+*Your answer: it stays where it is,* "as long we can visually see wich changes/ideas a given session relates to. and its not just a huge list of items in main checkout." You then chose to keep Paseo as what runs your sessions, with one workspace for each idea and each change.
+*Done:* "What changed after the audit", above. The rules say where each kind of session works, how your planner session reaches the change's folder, from where the cleanup runs and what becomes of the sessions in a folder that is removed (`sessions.planner-session`, "Where planner actions run" and "A change's commands run in its worktree"; `sessions.launches`, "Where a session runs"; `sessions.cleanup`; held item H-S7). The audit's last open item, SA-4, is closed with this.
 
 ### Answered at your read (2026-11-16)
 
@@ -170,12 +236,13 @@ Today, when you approve a change, a second planner session starts in the change'
 **Q6. May one sentence of the execute draft's purpose be changed?**
 *Your answer: fine.* *Done:* it stays held text for A4b.
 
-**Conflicts with the confirmed meaning.** None was found, as you corrected it on 2026-11-16. Six departures from the roadmap's words or from today's kit are listed in `drafts/sessions.mapping.md`, "Departures":
+**Conflicts with the confirmed meaning.** One line of it is corrected by your choice after the audit. *Before:* "After cutover you open sessions from the harness's own list, by label. There is no multi-session panel until the after-cutover item." *After:* after cutover you see and work in the sessions in Paseo, one workspace for each idea and each change. Paseo is one adapter of the engine, and no rule depends on it. No other conflict was found. Seven departures from the roadmap's words or from today's kit are listed in `drafts/sessions.mapping.md`, "Departures":
 
 - **A return that waits in the records** (Q2) and **an executor profile** (Q1): you agreed to both.
 - **A session for an idea gets a label**, and **the command `session-launch` keeps its name** while its text is replaced: you agreed to both ("D3, agree. D4, fine").
 - **A branch is designed now.** The roadmap's item said that a context-carrying fork is added only if a real case shows the need. Your second and third messages reverse that.
 - **The held text for execution lies outside the roadmap's A6b item.** It is there on your direction.
+- **Paseo stays, as one adapter.** The roadmap said "After cutover the kit does not use Paseo", and its A6b item had Pi as the only adapter designed in full. Your messages 8 to 11 change that.
 
 The roadmap's own text is brought into line when this change completes.
 
@@ -211,4 +278,53 @@ also noting that "branching" allows me to change models partway through a sessio
 2 - this is not just after a stop. this is any time there is a routing between actions where there is a decision related to session context reset.  i imagine resuming is better in general, unless there is a technical cosntraint or issue . generally we dont need to fork one session in to mulitples.
 3. yes
 approve.
+~~~~
+
+**Message 4, 2026-11-16,** from "Owner's answer (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+ok 1 - as long we can visually see wich changes/ideas a given session relates to. and its not just a huge list of items in main checkout. this is a big change from teh paseo system though.
+approve second question.
+~~~~
+
+**Message 5, 2026-11-16,** from "Owner's further direction (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+ideally i just see a list of the ideas/changes underway, with its current satus, and the agent's attus/latest state, and then i can click into any one that i want to interact with.. i also want to be able to see the underlying sessions/agents as well if i want.
+~~~~
+
+**Message 6, 2026-11-16,** from "Owner's further direction (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+to be clear: this would be a paseo plugin or something to provide this control panel.
+~~~~
+
+**Message 7, 2026-11-16,** from "Owner's third message on the panel (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+and this would be organized by REPO - > TARGET -> Planner session + drillthrough to other sessions.
+~~~~
+
+**Message 8, 2026-11-16,** from "Owner's fourth message: Paseo is how the owner works (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+but i can't use this tool without some kind of control panel. i dont use CLI tools directly. i use paseo so i would need at least to see the sessions in paseo workspaces.
+~~~~
+
+**Message 9, 2026-11-16,** from "Owner's direction on Paseo (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+No, my direction, that's not my direction, um or that set of context. My direction is actually that um. To the passio is not the driver of session orchestration like it currently is, where we use passio CLI to orchestrate sessions, but we use The underlying harness to orchestrate the sessions, but then there would be a passio projection or controller. layer on top that the user uses to interact with the underlying session orchestration engine which is adapted for Py and Claude.
+~~~~
+
+**Message 10, 2026-11-16,** from "Owner's question: keep Paseo as the engine? (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+OR is it better to keep paseo as the orchestration engine? but optimize it to work as per the specs? My concern is that i rely on paseo as my development environment and i dont want to lose functionality. for example i use paseo plugin as mcp server for remote command execution on windows hosts.
+~~~~
+
+**Message 11, 2026-11-16,** from "Owner's choice: A, with a requirement (2026-11-16)" in `C/plan-review.md`, section "Execute escalation: SA-4 not fixed (design D8)":
+
+~~~~text
+my requierment is that each idea/change is listed in a workspace and i can click and see the planning agent and its underlying sessions/subagents, to track everyhting happening. hoping we can adapt paseo to meet this requirement. sounds like A is the best option. I do find paseo orhcestratino clunky and error prone but maybe thats just the current implementaiton, although it has improved slowly as we worked on it.
 ~~~~
