@@ -25,3 +25,16 @@ in this session, coverage `bounded`, then Plan Review Preflight.
 
 Minimum sufficiency: no work added beyond the confirmed outcome; F1 makes an
 already-required static rule explicit.
+
+## Round 2 (Change Update return, coverage bounded, context-integrated Stage 1)
+
+- Baseline `d09914a95`; result `7b08324e7` (`update:`). Changed: `proposal.md`,
+  `design.md`, `tasks.md`; `skip_specs: true` kept (no accepted behaviour
+  contract changes).
+- Practice archive: `passed` against `origin/main` (`78da07fd4`); strict
+  validation valid.
+- Stage 1: F1-F5 corrections present where the dispositions say; no new
+  scope, effect or protected-meaning change; tasks keep exact file, line and
+  check references so Execute need not rediscover them.
+- Stage 2: no findings. **Stable.** The owner's "Approve" (2026-11-16)
+  covers Change Execute.
