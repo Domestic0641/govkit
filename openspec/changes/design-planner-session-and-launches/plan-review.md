@@ -970,3 +970,97 @@ Complete, in its own lane. No roadmap file is edited here.
   conversion workspace) and its framing stay.
 - **Return:** Plan Review in this session, then Change Execute resumes
   at task 3.2.
+
+### Plan Review of the correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`41a9751c`, `update:
+  … owner corrections at the early read (C1-C3, Q1; A3, A8, A10, A11)`).
+  Predecessor `387f7b2d`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `41a9751c`; worktree clean.
+- **Readiness:** `ready`. `isPlanningComplete: true`; `openspec validate
+  --strict` passes; 16 tasks, 7 done. `skip_specs: true` holds: the
+  outcome is still workspace draft text and held text, with no delta
+  files and no accepted requirement changed. The evidence labels are
+  unchanged in number and order.
+- **Script:** `--check` at `41a9751c` exits 0 in all five sections, on
+  S1's text.
+- **Practice archive:** `whitespace-failed`, with the same one finding as
+  in this section's first Preflight (the blank line that ends S1's
+  `for-owner.md`). It is a defect of delivered text, not of the plan.
+  Task 3.2 appends to that file, and the practice archive must pass at
+  task 6.4. It is not waived.
+- **Count:** this section is an Execute escalation and is outside the
+  round count. The correction is the owner's, so it uses none of the
+  blocker's correction cycles.
+- **Coverage:** `bounded`. The correction adds to the design and
+  restates one part of it. The result and its framing stay. **Rigor:**
+  Focused. **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).** Each confirmed item was checked
+against the corrected files:
+
+- **C1:** design D5, "Owner corrections", C1 items 1 to 6, with the
+  owner's words on settling a question without the owner and on never
+  changing the core issue or the facts; the proposal's correction
+  section, "What Changes" and "Outcome and burden"; F1 step 1; the
+  audit's replay (a), which adds A6a's escalation E1 as the real case of
+  a question the planner settled itself.
+- **C2:** design D5, C2 items 1 to 11: every route where the context
+  could be reset, resume as the default, the reset list, fresh or
+  branch, the one-line record, the considerations of each action, the
+  two earlier decisions that stay, the reworded second route kind, the
+  two interface additions and the fallback. F1 steps 1 and 2; the
+  audit's replays (a), (b), (c) and (g), and its part 8.
+- **C3:** design D5, C3 items 1 to 5, with the six passages named; F1
+  steps 1 and 2; the audit's replay (f) and its part 6, which searches
+  for a passage that still depends on a separate approval.
+- **Q1:** design D5; F1 steps 1 and 2.
+- **A3, A8, A10 and A11:** design D5, "Text changes"; F1 step 1; the
+  audit's part 9, which judges the always-on part.
+- **The plan around them:** design D6 records what happened at the
+  read; D7 part 5 reads the confirmed meaning as corrected; D8's stops
+  and the Risks are brought into line; tasks 3.2 and 3.3 name the
+  owner's three messages, F1's three commits and its checks; Automated
+  Evidence 5 lists replays (a) to (g), and Automated Evidence 6 covers
+  the corrections.
+- **Unchanged, as confirmed:** the eight decisions, the boundaries, the
+  write paths, the sittings and their models, and the effect envelope.
+  `C/confirmed-meaning.md`, `C/model-roles.yaml`, the script and the
+  task files of S1 and F2 are not edited.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `41a9751c`.
+
+**Acceptance preview** (the labels that changed; the others are as in
+round 3):
+
+| Label | Preview |
+|---|---|
+| Automated Evidence 5: The design works on paper for real cases | The audit's part 4, replays (a) to (g) |
+| Automated Evidence 6: The confirmed meaning and the held items are covered | The audit's parts 5 and 8, read with the owner's corrections, with each item of C1 to C3, Q1 and the four text changes |
+| Human Acceptance 1: The owner accepts the session design | After Change Review. The owner's sheet then also shows "What changed after your read" and the planner's two readings |
+
+**Execution authority.** Given. The owner's "approve" of 2026-11-16
+confirmed the correction, and that confirmation also covers execution of
+the corrected plan once Plan Review returns it stable. The owner did not
+withhold it.
+
+- **Reviewed commit:** `41a9751c`.
+- **Task files** at that commit: `C/sittings/f1-owner-answers.md` and
+  `s2-audit.md` as corrected; `s1-drafting.md` and `f2-audit-fixes.md`
+  unchanged since `78031551`. S1 has run.
+- **Model pairs:** design D1, unchanged.
+
+### Result
+
+**Prerequisite supplied; plan corrected and stable at `41a9751c`.** The
+owner's read is done. Its three messages are in "Owner's answers",
+"Owner's reply to the proposed correction" and "Owner's confirmation"
+above, word for word. Every answer is sorted, and no meaning change is
+left open: C1, C2 and C3 are confirmed and written into the plan, and
+Q1 is answered. Change Execute resumes at task 3.2 in a fresh session.
