@@ -1,0 +1,14 @@
+# Change Review findings: runner-file-timeout
+
+## Round 1 (automatic, coverage new, isolated Stage 1)
+
+- **Delivery:** `7f910f7` against baseline `0daed30`; entry automatic from Change Execute.
+- **Stage 1:** isolated reviewer `claude-bridge/claude-opus-5-5`, medium, `paseo-session: contained (pi-reviewer)`, session `2cc8dad9`. Result collected by the helper (markers and Limitations found, no validation problems); repository post-check completed (cannot detect pushes or writes outside the worktree).
+- **Pre-integration record:** `evidence.md` records `pass` at tree `1d2f347`; `matchesCheckpoint(tree, 7f910f7, {change})` returned true. `.osgk/integration-check.yaml` is unchanged from base.
+- **Reviewer summary:** delivery matches design Decisions 1-2, tasks 1-4 and the Documentation Plan; raw E2/E3 output supports `evidence.md`; `skip_specs: true` holds; no scope growth.
+
+### Stage 2 dispositions
+
+- **Review Finding 1 (docs do not say how a file stopped by Node is reported):** accepted as an implementation (documentation) correction inside the plan. The change's job includes making `docs/testing.md` describe real runner output (E4). Correction: add one sentence to "Budget and timeout" saying that a file Node stops appears as a failed entry named after the file path and judged against the per-test timeout, with the file's own line possibly within its limit; the cancelled test's name is in Node's spec output and the full log. No reporting-code change (that would need a plan decision). Proof: the sentence matches `evidence/real-runner.md` Case 2. Route: Change Execute under the existing execution authority, then a bounded Change Review round 2.
+- **Review Finding 2 (proposal item 4 says "three" split-reason entries):** not corrected. `plan-review.md` Round 1 records the fourth entry as within the confirmed meaning; the proposal remains the owner-confirmed text. Nonblocking.
+- **Observations** (worst case up to twice the lane timeout before the after-run lane check; lanes over budget within timeout under host load; Node 20 not checked): nonblocking, consistent with the stated non-goals and limitations.
