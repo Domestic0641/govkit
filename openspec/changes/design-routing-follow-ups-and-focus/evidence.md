@@ -573,3 +573,22 @@ This is an early warning only and does not replace Change Complete's gate.
   through `session-handoff.mjs start --entry osgk-change-review`. The owner
   reads `W/conversion/routing/for-owner.md`: Q1 to Q9, with Q7 and Q9
   drafted and Q8 not drafted. Human acceptance stays pending.
+
+## 10. Change Review round 1 corrections (CR-R1)
+
+Resumed in a fresh Execute session (worker, `claude-bridge/claude-opus-5-5`,
+medium) at `1a08b4f5`, plan `c0b45437` stable after the CR-R1 Plan Review.
+Authority: the owner's execution "Yes" and the 2026-11-16 "Approve"
+(option 1) in `C/plan-review.md`. The separate ask before each launch is
+still waived, not passed. Close of the older executor session
+`da05eb38-4074-49f7-98f0-5d56dcf0dee9`: `status: closed`, `reason:
+source-closed`.
+
+### 10.1 Task 7.1: CR4 pointer clause: passed
+
+- Commit `d904c023` `A6a CR4: primary-idea-first pointer clause`. Its diff
+  is one line in `W/drafts/routing.md` (line 292, `routing.primary-idea-first`
+  › Intent): the given sentence is appended after "…left as it was." Nothing
+  else changed.
+- The clause is in the Intent, not the Statement, so it is not part of the
+  live-check `rules.md` set.
