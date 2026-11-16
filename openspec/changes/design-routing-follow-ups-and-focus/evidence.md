@@ -1414,3 +1414,24 @@ findings, and `specCombination` is `passed`.
   the plan's accepted limitation.
 - The pre-integration check then runs on that commit, and its result is
   appended below in a commit that changes only `C/evidence.md`.
+
+- **Pre-integration check:** `./osgk integration-check run --ref
+  f079f52d` on the checkpoint commit `f079f52d` (tree `4f6dd5ef`), before
+  this record was added. The log is kept at `/tmp/a6a-r3/pic.log`,
+  outside the repository.
+
+```text
+pre-integration check: pass
+tree: 4f6dd5ef6b744b51180a152e78f0660dcb1bf616
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 20424ms
+```
+
+  Mode `full`, base `e0bc7ef2` (selected because
+  `C/model-roles.yaml` changes kit behaviour). 115 tests: 113 pass, 2
+  skipped, 0 fail. This is an early warning only; it does not replace
+  Change Complete's gate. This commit changes only `C/evidence.md`, so
+  `matchesCheckpoint(4f6dd5ef, HEAD)` holds (checked after the commit
+  with `.openspec-kit/lib/integration-check.mjs`).
