@@ -88,3 +88,16 @@ duration: 70848ms
 Rehearsal tests rebuilt (15 files to 12; only AE-7 deleted). Measured with `./osgk-test --integration`: total 98.4 s (target about 100 s, met), rehearsal group 53.6 s (guidance 40 s), lane 43.0 s (guidance about 40 s). The owner waived the group and lane guidance; they are recorded as waived, not passed (`evidence/timings.md`).
 
 pre-integration check (`./osgk integration-check run` after the rework): pass, exit 0, mode=full, lane 44.4 s of 300 s budget, base 3cbdd96e6bea993e274ce614b26f0f15cdd75e9c.
+
+CR6: the earlier `03de06aa` block above predates the CR5 changes. The check was rerun on the final tree (commit after the `timings.md` waiver-source citation; the first attempt on the uncommitted edit failed with `dirty-checkout` and ran no tests). Full result block:
+
+```
+pre-integration check: pass
+tree: 5492a67d1cf1b266ee98f20c700915babe4ea186
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 45918ms
+```
+
+Lane 46.2 s of 300 s budget, mode=full. Only this record changed after the check.
