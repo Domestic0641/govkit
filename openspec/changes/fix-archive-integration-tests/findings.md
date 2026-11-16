@@ -94,3 +94,18 @@ defect, not an acceptance item.
   tree and records its full result block (status, tree, declaration,
   command, exit), with `evidence/` final first. It also cites this round's
   owner waiver as the waiver source in `evidence/timings.md`.
+
+## Round 4 (CR6 correction return, coverage bounded, context-integrated Stage 1)
+
+- Entry: automatic. Baseline `aa5cb4a7b`; delivered `25a9b4f15`, clean.
+  Changed: `evidence.md`, `evidence/timings.md` only.
+- CR6 resolved: `evidence.md` records `pre-integration check: pass` for
+  tree `5492a67d`. `matchesCheckpoint` reports a match with `25a9b4f15`.
+  `.osgk/integration-check.yaml` is unchanged.
+- The CR5 waiver in `evidence/timings.md` now cites the Round 3 owner
+  waiver.
+- The practice archive passes with the four `--preserved-evidence` logs.
+  Strict validation passes.
+- Stage 2: no open finding. Every acceptance criterion is met or waived by
+  the owner. Remaining Human Acceptance item: the deleted-claim table (one
+  deletion, AE-7).
