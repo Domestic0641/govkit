@@ -245,3 +245,9 @@ The recorded tree is the staged correction before this record was added.
 - `--compare-synced` against the saved passing rehearsal: `passed` (no archive divergence).
 - The active change path no longer exists; `openspec validate --specs --strict` passes. No link rewrites were needed.
 - Paseo workspace `wks_615adcc7b9d7d9b9` is retained (ordinary completion does not archive it).
+
+### Integration recheck (step 11)
+
+- T unchanged at `d2d3a56731aa29957e86fec8f6633d0d1f3423bf`; the three target commits touch only `roadmaps/test-suite-standards/`, with no overlap with this change; no incoming links to the retired active path.
+- Pre-integration check on integrated tree I = `8749a59f42c385a497dd7c0574960060ede7ccca` (X = rehearsal tree `40da78dcf216c1c5f87209841454130f265ae076`): `./osgk integration-check run` on a throwaway two-parent commit, exit 0 (pass).
+- Route: publishing (`balanced`); `./osgk integrate` creates M, publishes and cleans up.
