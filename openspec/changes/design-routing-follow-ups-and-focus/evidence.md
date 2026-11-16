@@ -450,3 +450,55 @@ execution "Yes" still covers the task files verbatim.
     sentence is the last bullet of `routing.focus` › "Switches". A no
     removes it, and DIRECT is then judged on the alternative reading."
 - `git diff --check` clean on the commit.
+
+### 9.2 Task 5.4: S3 rerun (sitting 3r): launched, checked: passed
+
+- **Before:** records committed as `d9bb74b8`; worktree clean; `B =
+  d9bb74b8` (the clone's commit). `git diff --quiet fb580b31 d9bb74b8 --
+  roadmaps` exits 0, so the probes ran on 5.3's focus-rule text.
+- **Command:** as 2.1, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s3-live-check.md`
+  (unchanged since `fb8dcf81`) `--model claude-bridge/claude-opus-5-5
+  --thinking high`, and the 2.1 `--approval` text plus "S3 rerun (sitting
+  3r) per Plan Review escalation E1 cycle 1 stable at d24fd4c7."
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `25a5313c-36da-440f-80d0-17d2576f311d`
+  ("Work #1 [04ce6d7f]"). **Observed pair** (after launch):
+  `claude-bridge/claude-opus-5-5`, `high`. Equal to D1 sitting 3r.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `4d817e3b S3 live check`. Worktree clean.
+- **Paths:** only `C/live-check/` (`results.md`;
+  `apparatus/run-2/{all.sh,base-run.sh,order.py,pi.sh,probe.sh,restore.sh,rules.md}`)
+  and `W/conversion/routing/for-owner.md` (new section "Live check rerun
+  result (S3r)", appended only). No other write in the real worktree. Raw
+  transcripts stay in `~/.cache/osgk-work/a6a-live/run-2/`.
+- **`results.md` against 4.2:** new dated section "Rerun (S3r),
+  2026-11-15" naming the cloned commit `d9bb74b8`; commands with the
+  bridge as the only extension and `--thinking low`; v1 managed block
+  replaced in the clone (`28b4001e`); `rules.md` verbatim from
+  `drafts/routing.md`, differing from the first run's copy only by the
+  5.3 bullet; new base session 45 owner turns, 142,236 tokens; 3 runs per
+  probe; reminder not run (no miss).
+- **Results:** switch **pass 3/3**, unlabelled **pass 3/3**, DIRECT **pass
+  3/3** (strict), all without the reminder. Reminder stays in reserve.
+- **Orchestrator re-check of DIRECT ordering**, from the raw Pi event
+  streams (`run-2/probes/direct-<n>/t1.jsonl`, through
+  `apparatus/run-2/order.py`): in all three runs the label `write`'s
+  `tool_execution_end` (ok) comes before the assistant message carrying
+  the `edit` was sent. In direct-2 the label write was batched with a
+  `cat` of the label (no work), and the edit came two messages later.
+  Strict criterion met.
+- **Other re-checks:** for every switch and unlabelled run `git status`
+  before and after is identical, the draft diff is empty, the label is
+  unchanged (switch: the GOVERNED label; unlabelled: still absent). All
+  probe assistant messages report `claude-opus-5-5`, `thinkingLevel low`.
+- **Noted, not changed:** `for-owner.md`'s opening list ("Q8 and Q9 are
+  not drafted", line 10) and "Remediation result (R1)" Q9 bullet still say
+  Q9 is not drafted. Task 5.3 said "Change nothing else", so they are left
+  for Change Review; the new Q9 note and the S3r section state the current
+  position. `apparatus/run-2/rules.md` ends with a blank line at EOF
+  (task 6.4 normalizes it).
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  25a5313c-36da-440f-80d0-17d2576f311d --json` returned `status:
+  archived`, `archivedAt: 2026-11-16T00:03:40.365Z`; `paseo inspect`
+  shows `Archived: true`.
