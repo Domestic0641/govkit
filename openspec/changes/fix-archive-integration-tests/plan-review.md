@@ -78,3 +78,32 @@ simpler. No complexity retained without a reason.
   Documentation Plan, Plan Review reviewer Opus 5.5 at medium reasoning.
 - `skip_specs: true` kept: still no accepted behaviour contract changes.
 - Awaiting Plan Review Preflight.
+
+## Round 4 (owner-requested review of the round 3 correction; new count round 1)
+
+- Entry: owner "Approve" (2026-11-16) to running Plan Review on
+  `e5fa41359`. Coverage `bounded` (Change Update return); round 1 of a new
+  count after owner direction. Rigor Focused.
+- Preflight: branch `change/fix-archive-integration-tests`, clean at
+  `e5fa41359`; `isPlanningComplete: true`; practice archive against
+  `origin/main` (`d2d3a5673`): `passed`, whitespace clean, no findings.
+- Stage 1: isolated, owner-requested, session
+  `35a5ed38-b40a-4b78-af7a-18f5fe50f161`, pi-reviewer
+  `claude-bridge/claude-opus-5-5`, medium (requested = observed). Validation:
+  markers and limitations found, no problems.
+
+### Stage 2 dispositions
+
+All are accepted as bounded corrections within the approved meaning (round 3
+correction). Route: Change Update in this session, then a bounded
+context-integrated round.
+
+| Item | Verified | Disposition | Correction |
+| --- | --- | --- | --- |
+| RF1 roadmap correction not on branch (medium-high) | Yes: `d2d3a5673` is on `origin/main`; branch base `3cbdd96e6` has the old text | Accept, bounded | Quote the corrected Item 3 and Boundaries text in `proposal.md` Origin; Documentation Plan rewords the "stay unrun, by hand" sentence. No merge needed: plan meaning is self-contained |
+| RF2 3.x lane check impossible before 4.1 (medium) | Yes: `osgk-test` uses `withoutPaused` | Accept, bounded | 3.x check each file run alone against 10/60 s; the lane over-budget check stays in 6.1 |
+| RF3 evidence after the check breaks tree match (medium) | Yes: `matchesCheckpoint` allows only `evidence.md` to differ | Accept, bounded | All `evidence/` files final before the declared check; check record and later results in `evidence.md`; 6.1/6.2 reordered |
+| RF4 set-up share not measurable; template conditional (medium) | Yes | Accept, bounded | Share measured by uncommitted wrappers or estimated from counted spawns, stated in the profile; template unconditional for the two Git files (as the owner's correction item 3 named); measured numbers replace the rationale |
+| RF5 lane target wording and no baseline (low) | Yes | Accept, bounded | One wording ("about 40 s of lane wall-clock for them"); task 0.1 records a baseline lane line |
+| RF6 docs check and stale text (low) | Yes: `docs/testing.md:195, 238` | Accept, bounded | 5.1 check aligned; Measurements pointer and rehearsal row added to the Documentation Plan |
+| RF7 template clean-up (low) | Accepted on reading | Accept, bounded | Template removed at process exit; copies by `t.after` |

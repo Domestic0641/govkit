@@ -22,7 +22,20 @@ checks the operations Change Complete relies on. This is Item 3a of the
   strategy review decisions (session `4dd1b55d`), then "Approve both" to
   publishing the roadmap correction `d2d3a5673` and updating this plan. The
   correction adds timing first, per-file levers, a narrower template and the
-  100 s target.
+  100 s target. The roadmap text it relies on is on `origin/main`, not on
+  this branch's base (`3cbdd96e6`). Quoted here so Execute need not look
+  elsewhere:
+  - Item 3 "Every part": each part "lists its files' claims by reading them
+    first, and may time its own files once inside its change to find where
+    the time goes"; it "chooses each file's fix from where its time goes:
+    calling code in-process for refusal and parsing cases, cheaper Git
+    stand-ins, fewer `openspec` or CLI calls, and real Git set-up only where
+    it is the behaviour under test"; its time share is "about 100 s of file
+    time for 3a", stated both as summed file time and as lane wall-clock.
+  - Boundaries: "Each paused file stays paused, and is not run by hand, until
+    the Item 3 part that owns it fixes or deletes it; that part may time it
+    inside its change."
+
 - Improvement packet scan: no packet is used by this plan. No packet is
   written or dispositioned.
 - Owner context, not in scope: the owner asked why the suite runs about four
@@ -54,7 +67,7 @@ Time target, in both units: about 100 s of summed file time for the four
 files (guidance: rehearsal about 40 s, cleanup 20 s, integration 25 s,
 transaction 15 s), and about 40 s of lane wall-clock, since files run in
 parallel and the slowest sets it. Today they sum to about 260 s (measured
-again in task 1).
+again in task 0.1).
 
 ## Capabilities
 
