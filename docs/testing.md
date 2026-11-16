@@ -160,6 +160,35 @@ details. Open that log for the details. The newest 20 run directories are kept
 and older ones are removed. No log is created when the static check fails or a
 file has no size, because no tests run.
 
+### One test run at a time per host
+
+`runTests` holds one host-wide lock, `/tmp/host-test.lock`, for the whole run,
+so `./osgk-test`, the pre-integration check and the practice archive never
+overlap on this host. The fast tier waits behind an integration run too. The
+lock is taken after the static check and size refusal, before the lane timer
+starts, so waiting does not count toward lane time.
+
+- **Holder note:** the holder writes `/tmp/host-test.lock.note` (checkout,
+  branch, start time). A run that finds the lock busy prints
+  `waiting for the host test lock held by <checkout> (<branch>) since <time>`
+  (or `held by an unknown run` when there is no readable note), waits, and then
+  prints `waited N s for the host test lock`.
+- **Holder process:** a separate `flock` process holds the lock, so test
+  children never inherit it. It is released when the run ends or dies,
+  including by SIGKILL.
+- **Marker:** a run that holds the lock sets `OSGK_HOST_TEST_LOCK=held` for its
+  children. A nested run that sees it does not wait again. Tests of the lock
+  remove the marker from their environment.
+- **Warnings:** where `flock` is missing (for example Windows) the run prints
+  `flock not found; running without the host test lock` and runs without
+  coordination. If the lock cannot be taken for another reason it prints
+  `the host test lock could not be taken (<reason>); running without it`.
+- **Timeout:** the wait still counts against the 900 s integration-check
+  timeout, which is unchanged.
+
+This is a stopgap until roadmap Item 5b. It adds no queue order, position,
+estimate or status command.
+
 ### Audit, 2026-11
 
 The `audit-tests` change checked all 23 files then in the suite against these rules, their

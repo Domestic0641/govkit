@@ -10,6 +10,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
+import {acquireHostTestLock} from './host-test-lock.mjs';
 import {TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -197,13 +198,18 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     process.stderr.write('test-rules: files without a size are never run; no tests were run\n');
     return 1;
   }
-  const dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
-  const logRoot = join(tmpdir(), 'osgk-test-logs');
-  const logDir = join(logRoot, `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
-  mkdirSync(logDir, {recursive: true});
-  const started = performance.now();
+  let lock;
   let failed = false;
+  let dir;
+  let logRoot;
+  let logDir;
   try {
+    lock = await acquireHostTestLock({cwd});
+    dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
+    logRoot = join(tmpdir(), 'osgk-test-logs');
+    logDir = join(logRoot, `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
+    mkdirSync(logDir, {recursive: true});
+    const started = performance.now();
     const entries = [];
     const groupResults = [];
     for (const size of ['small', 'medium']) {
@@ -232,9 +238,12 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     if (report.failed) failed = true;
     for (const line of failureLines({entries, groupResults})) process.stdout.write(`test-rules: ${line}\n`);
   } finally {
-    rmSync(dir, {recursive: true, force: true});
-    process.stdout.write(`test-rules: full output: ${logDir}\n`);
-    pruneRunLogs(logRoot);
+    lock?.release();
+    if (dir) rmSync(dir, {recursive: true, force: true});
+    if (logDir) {
+      process.stdout.write(`test-rules: full output: ${logDir}\n`);
+      pruneRunLogs(logRoot);
+    }
   }
   return failed ? 1 : 0;
 }

@@ -65,6 +65,7 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/osgk-release-bundle.test.mjs',
   'tests/integration-check.test.mjs',
   'tests/session-handoff.test.mjs',
+  'tests/host-test-lock.test.mjs',
 ]);
 
 export const ALL_TEST_FILES = Object.freeze([...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]);
@@ -141,6 +142,7 @@ export const TEST_SIZES = Object.freeze({
   'tests/osgk-release-bundle.test.mjs': 'medium',
   'tests/pre-integration-selection.test.mjs': 'medium',
   'tests/target-creation-check.test.mjs': 'medium',
+  'tests/host-test-lock.test.mjs': 'medium',
 });
 
 // Recorded exceptions for files that existed before the limits. An entry may
