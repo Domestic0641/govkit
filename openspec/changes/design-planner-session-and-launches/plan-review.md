@@ -518,3 +518,72 @@ find no row for either. Correction:
 
 RF6 routes to Change Update in this session. It keeps the confirmed
 meaning, so no owner question is needed. Round 3 then reviews the result.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** Change Update return in this session (`78031551`, `update:
+  … plan review round 2 correction (RF6: S2 rewrite rows)`). Predecessor
+  `0abd71cc`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `78031551`; worktree clean.
+- **Readiness:** `ready`. `isPlanningComplete: true`; `openspec validate
+  --strict` passes; 16 tasks; `skip_specs: true` holds.
+- **Practice archive:** `passed`; no paths; spec combination `passed`.
+- **Model profiles:** `session-handoff.mjs profile` resolves, all from the
+  change layer and all on `claude-bridge`:
+  - `--entry osgk-change-execute` to `worker`, Opus 5.5 medium;
+  - `--entry osgk-change-complete` to `completer`, Opus 5.5 medium;
+  - `--kind change` to `change-reviewer`, Opus 5.5 high;
+  - `--entry osgk-change-review` to `planner`, Fable 5.2 high.
+
+  No `anthropic/` model is named in the change.
+- **Count:** round 3 of the current count (the limit). **Coverage:**
+  `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated.
+
+### Stage 1 (context-integrated)
+
+RF6 is realized in design D5 ("The plain-language pass") and D7 (closing
+paragraph), task 4.2, and `s2-audit.md` (its limits and its last step).
+The correction touched nothing else. No new defect.
+
+### Stage 2
+
+No item needs disposition. **The plan is stable** at `78031551`.
+
+### Acceptance preview
+
+| Label (proposal, "Evidence and Acceptance Plan") | Preview |
+|---|---|
+| Automated Evidence 1: Every row has a home | `--check` › `rows` on the final text, for 34 rows and every `SD<n>` row; the audit's parts 1 and 2 |
+| Automated Evidence 2: The drift is accounted for | `--check` › `drift`: 30 changed sources named, and no changed kit file outside the list; the audit's part 3 |
+| Automated Evidence 3: Every mention has a disposition and every replaced passage a clause table | `--check` › `mentions`: 31 lines, the 9 adopted or drafted ones `replaced`; the audit's part 6, with ledger samples for three commands |
+| Automated Evidence 4: The interface is harness-neutral and the adapter table is complete | `--check` › `neutral`; the audit's part 7, with each Pi locator opened |
+| Automated Evidence 5: The design works on paper for real cases | The audit's part 4, replays (a) to (e) on the named cases |
+| Automated Evidence 6: The confirmed meaning and the held items are covered | The audit's parts 5 and 8 |
+| Automated Evidence 7: Scope held and the front end works | `--check` › `scope`; `check-framework.mjs` (41 `ok`); `check-server.mjs` (`0 problems`); the draft list gains no problem |
+| Automated Evidence 8: Each sitting is recorded and the plan is valid | `C/evidence.md` per sitting; `openspec validate --strict` |
+| Human Acceptance 1: The owner accepts the session design | After Change Review. The owner reads `for-owner.md`, part 10 of `audit.md` and the last fix note. Acceptance is not inferred. The early read (design D6) is input to the drafts, not acceptance |
+
+### Execution authority
+
+**Given with the protected meaning.** The owner's "approve" of 2026-11-16
+answered a message that says: "Change Execute starts automatically once
+Plan Review returns the plan stable, unless you say 'plan only'"
+(`C/confirmed-meaning.md`, "What 'approve' starts"). The owner did not
+say "plan only". The message also names the sittings, their models and
+the paths execution may write.
+
+- **Reviewed commit:** `78031551`.
+- **Task files** at that commit: `C/sittings/s1-drafting.md`,
+  `f1-owner-answers.md`, `s2-audit.md` and `f2-audit-fixes.md`. The
+  planner wrote them from the confirmed meaning, and each launch declares
+  them as agent-written (design D2).
+- **Model pairs:** design D1.
+- **Per-launch question:** none is asked. The launch setting is
+  `ask-on-escalation`, and the confirmed plan names every launch.
+- **No unmet dependency:** A6a is archived.
+- **Next:** the planner starts Change Execute in a new session through
+  the helper. The owner's early read returns to this planner as an
+  Execute escalation (design D6).
