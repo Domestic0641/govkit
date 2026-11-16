@@ -16,3 +16,13 @@
 
 No delivery defect. Human Acceptance 1 (owner reads the section) is pending
 and is not inferred.
+
+## Owner acceptance
+
+- Human Acceptance 1: **accepted**. Owner, 2026-11-16: "approve and
+  complete." in reply to the request to read the delivered section and
+  reply "accept". Change Review result: ready for Change Complete.
+- Reported to the owner for later decision, not captured here: the
+  dagster-etl S2-style check, the runner per-file timeout defect, the Node 20
+  gap, conversion-record drift, a floor for small suites, and the change lane
+  running 137–156 s against its 120 s budget.
