@@ -44,4 +44,4 @@ delivery returns here as round 2 (bounded).
   (limitation, evidence.md §4.2).
 - **Limitations accepted in review:** F3 (no lock against concurrent polls);
   an abandoned review keeps running until Paseo ends it.
-- **Owner decision:** pending.
+- **Owner decision:** `passed` — owner "Accept and complete" (2026-11-16), accepting the delivery with the listed limitations and approving Change Complete.
