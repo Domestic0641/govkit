@@ -2,7 +2,7 @@
 
 ## Current result
 
-Stable at `7f251dd46` after the 2026-11-16 correction splitting Item 3.
+Strategy-review correction under review (2026-11-16).
 
 ## History and authority
 
@@ -49,6 +49,18 @@ Stable at `7f251dd46` after the 2026-11-16 correction splitting Item 3.
   `d98a183a-2136-4d86-98dc-4c1d48536170`. Accepted: OSGK never exercises its
   own slow-lane record or large-test disposal. No publication or cleanup
   release was given with it.
+
+- **Strategy-review correction (owner, 2026-11-16):** after learning a change
+  runs the full suite about four times, the owner asked for "an overall
+  strategy review of this roadmap and the plan for 3a ... against the goal of
+  a usable, effective development workflow with proportional and effective
+  tests". Fable 5.2 medium reviewed it read-only (work session
+  `4dd1b55d-1f1e-43b5-9694-273d1dcd5ef8`). The owner replied "Approve all" to
+  four decisions: (1) this correction, with new Item 3a2 "run each tree once";
+  (2) about 5 minutes of full test runs per change and a 120 s lane after 3c;
+  (3) reuse on by default with a per-project opt-out; (4) update the 3a plan
+  to match before any build. Publication and branch release follow the
+  earlier pattern only if separately approved.
 
 ## Improvement scan
 
