@@ -1214,3 +1214,53 @@ executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
   337e6fea-9a39-4aa0-86b0-333b0ee9a67d --json` returned `status: archived`,
   `archivedAt: 2026-11-16T13:22:21.879Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 13.3 Task 9.3: S3a audit and replays: launched, checked: passed
+
+- **Before:** records committed as `3be7d943`; worktree clean; `B =
+  3be7d943`.
+- **Command:** as 13.2, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s3a-audit.md
+  --model claude-bridge/claude-opus-5-5 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `b8760cdb-b930-41d9-9089-632cbd4044f1`
+  ("Work #1 [c3e38a77]"); requested `pi`, `claude-bridge/claude-opus-5-5`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-opus-5-5`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned idle (1 call).
+- **Commits after `B`:** one, `be9edc31 S3a audit`. Worktree clean.
+- **Paths:** `git diff --numstat 3be7d943 HEAD`: only
+  `W/conversion/routing/audit.md` (+235), `W/conversion/routing/progress.md`
+  (+23, one note) and `W/conversion/routing/for-owner.md` (+17, the
+  appended section "Audit after round 3 (S3a)" with Q12). Additions only.
+- **`audit.md`, "Audit after round 3":** all eight parts. Results:
+  1. D10 coverage.
+  2. Replays (a) to (g) on real subjects (the archived A1c change and the
+     idea `action-framework` for (a); real targets throughout, with
+     constructed wording marked). All pass, except that replay (b) step 5
+     ends correctly through a blocked route that D10 item 5 does not
+     intend (AR3-1). Replay (e) has a precision gap at step 5 (AR3-3).
+  3. Closing rule and guard: holds.
+  4. Locators: all 433 `held-rows.md` rows resolve (0 failures, after
+     S3a patched its script for the duplicate id `follow-ups`, preamble
+     and information item); 526 lead references resolve.
+  5. Byte identity: identical (19299 bytes).
+  6. Confirmed meaning as D10's clause table amends it: seven parts
+     present or departed with approval.
+  7. Scope: 84 paths since the merge base, all inside the effect
+     envelope; ledgers and drift register untouched; `check-mapping`
+     differs from 1.3 only by the merge-attributed line recorded in §12.5.
+  8. Remediation list: **1 material** (AR3-1: a follow-up that
+     `change.propose` pointed at the change counts as new at the first
+     task boundary and causes a false blocked route; it needs the owner's
+     decision, for-owner Q12, recommendation option 2) and **3 minor**
+     (AR3-2: where `point` keeps the owner's words; AR3-3: which route
+     carries "not accepted" for a follow-up; AR3-4: the template line
+     "## Trace" parsed as a stray rule). The list is non-empty, so R3f
+     runs under D8 (task 9.5), after PL.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  b8760cdb-b930-41d9-9089-632cbd4044f1 --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T13:48:58.431Z`; `paseo ls --all -g --json` shows
+  it `closed`.
