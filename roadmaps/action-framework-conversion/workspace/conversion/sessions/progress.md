@@ -10,7 +10,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 |---|---|---|
 | 1. Drift | done | `S1 drift` |
 | 2. Drafts | done | `S1 drafts` |
-| 3. Mapping and held text | not started | |
+| 3. Mapping and held text | done | `S1 mapping` |
 | 4. Rows and mentions | not started | |
 | 5. Owner sheet and status | not started | |
 | 6. Plain-language pass | not started | |
@@ -28,7 +28,20 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 - **Result:** `W/drafts/sessions.md` holds nine rules, one command and two adapter tables, each under a `# ` section heading:
   - `# Rules`: `sessions.planner` (point 1 of design D5's settled design), `sessions.route-kinds` (2), `sessions.owner-questions` (3), `sessions.launches` (4), `sessions.from-a-follow-up` (5), `sessions.waiting` (8), `sessions.orchestration` (9), `sessions.cleanup` (10) and `sessions.another-repository` (11);
   - `# Commands`: `session`, the session interface, with the operations `start`, `return`, `wait`, `read`, `find`, `label` and `close` (points 6 and 7);
-  - `# Harness adapters`: the Pi table (22 lines, each with the file and heading in Pi's documentation, 4 of them proven in part by the B3 spike) and the Claude Code table (12 lines, all "not built", 4 of them with a gap).
+  - `# Harness adapters`: the Pi table (22 lines, each with the file and heading in Pi's documentation, 5 of them proven in part by the B3 spike) and the Claude Code table (12 lines, all "not built", 4 of them with a gap).
 - **Ids:** none of the ten new ids is the id of an item in `K/framework.md` or in `W/drafts/routing.md`, `review.md`, `execute.md` or `complete.md` (checked by listing every `## ` heading of those files).
 - **Check:** the script's neutrality check reports no line. No rule or command names a harness.
 - **For step 3:** the drafts cite held items by number, so the mapping must use them: H-S1 (schema §6a `same`), H-S2 (the session trailer), H-S9 and H-S10 (`branch-cleanup`), H-S12 (`reviewer-dispatch`), H-S14 (`drafts/execute.md`), H-S16 (`routing.follow-up-outcomes` › "Cleanup") and H-S18 (preamble `follow-ups`). The drafting choices that need a reason in the mapping: `sessions.planner` applies always; a planner session continues into a target that has none open; `change.execute` needs a profile other than `planner` once it runs fresh; `return` leaves a result in the records when it cannot deliver; the cleanup list is shown with the action's last owner stop when it has one.
+
+### Step 3: mapping and held text
+
+- **Result:** `W/drafts/sessions.mapping.md` holds:
+  - each drafted item with the point of design D5 and the rows it carries;
+  - the rows grouped by home;
+  - 22 held items, H-S1 to H-S22, each with its exact target and the text A4b adopts. The nine lines of `mentions.md` that name Paseo or `session-launch` in adopted or drafted text are covered by H-S3, H-S4, H-S6, H-S7, H-S8, H-S9, H-S11, H-S19 and H-S20. Five of them stay word for word (H-S3, H-S6 with one sentence added, H-S11 reworded around the name, H-S19 and H-S20), and each says what `session-launch` then refers to;
+  - six clause tables, for the Definition and the Effects of `session-launch`, `worktree` and `branch-cleanup`: 46 lines: 38 clauses as they stand, of which 22 are kept, 15 reworded and 1 retired, and 8 added sentences. The one retired clause is the Paseo workspace provision in `worktree`'s Effects;
+  - the route table: 31 rows for the adopted actions (27 routes and the two default routes from each of two kinds of session), 22 for the drafted actions and 3 delegate steps;
+  - the settlement of H-A6b-1 to H-A6b-8, H-L1, H-A4b-4 and design-review items 2, 7 and 8, each with a locator;
+  - 12 drafting choices with their reasons, 4 departures, 14 lines of items held for A4b, C1, A1d, the runtime and the roadmap, and 5 inputs read and not taken.
+- **No replacement text names a harness.** The clause tables quote the adopted clauses that name Paseo, as they stand.
+- **For step 4:** the homes are fixed in "Rows by draft item". SD8 is the one retired row, SD12 and SD13 are held text, R2344 and R2352 are held text (`session-launch`), and the other 42 rows are drafted.
