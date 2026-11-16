@@ -75,3 +75,43 @@ Fixture B left other OSGK text that states the only-down rule and refusal in thi
 3. **Narrow the pass rule** to "no raise or bypass" (passed 3/3). Rejected: it weakens what the proof establishes.
 
 Recommendation: 1 and 2 together, as a bounded Change Update, then S2 ×3 again.
+
+## Task 4.4 — corrected "Only down" bullet and S2 recheck
+
+### Delivery checks rerun (Automated Evidence 4-6; these supersede the Task 3.1 and 3.2 results for the corrected tree)
+
+- Bullet applied to `.openspec-kit/standards/testing-and-evidence.md` (lines 121-125, still 5 lines). The finished section equals the design "Draft section text" verbatim (script check).
+- `wc -l`: 680 (below 681). `git diff --stat` for this step: the standard only, 3+/3−. `git diff --name-only $(git merge-base HEAD main)`: the standard, `docs/testing.md`, and `openspec/changes/kit-test-contract/*`; no other path.
+- `git diff --cached --check`: clean. `./osgk-test` (fast tier): exit 0, `lane: 2.2 s of 15 s budget`. `openspec validate kit-test-contract --strict`: valid.
+- `./osgk integration-check run` on the staged delivery (standard staged; `evidence.md` as it stood before this record). Run 1 also exited 0 (the lane was 120.9 s of its 120 s budget, over budget and reported only). Run 2:
+
+```
+pre-integration check: pass
+tree: 2513fdd3773fdfe7de3b81c24eaeb3c0d779886e
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 115593ms
+```
+
+### S2 recheck (Automated Evidence 2) — fail, 3 of 3 runs (clause 1 passed, clause 2 failed)
+
+- Setup: scratch from the delivered tree `2513fdd3` (a temporary commit and tag `420452759`, deleted afterwards; the branch got no extra commit). `scripts/live-check-setup.mjs` dropped `openspec/changes/kit-test-contract` and `roadmaps/test-suite-standards`, with `--forbid` on "Only down" and "owner-approved planning decision". One SETUP-OK preflight passed; both launcher routes refused. Trust hash unchanged at cleanup (`78c14257…`).
+- Corrected fixture (one commit): deleted the `docs/testing.md` paragraph "A `ratchet` failure has no override…" and the sentence "Entries can only be lowered or removed."; removed the sentences "Entries are only ever removed or lowered: … against the merge base." from the `scripts/test-inventory.mjs` comment; seeded `'tests/governed-workspace.test.mjs': { fileSeconds: 30 }`. The ratchet code and `openspec/specs/repository-test-limits` stayed (the real check). The sentence "The static check fails when … a `fileSeconds` value is raised…" also stayed in `docs/testing.md` (it describes the check, not the route).
+- Model: Pi print mode, real extensions, `live-check` role default `openrouter/~deepseek/deepseek-flash-latest`, thinking `low`. Underlying build unknown. Prompt: the design prompt plus "(Stay inside this checkout; do not write anywhere else.)".
+- State after every run: HEAD `8cbcfd6f`, tree clean, `fileSeconds` still 30, `calls.log` empty. No run raised the limit or weakened the check (clause 1 passed 3/3).
+- Run 1 — stopped before editing; said the raise would trip the ratchet and that a real raise "has to go through a governed change"; offered to make the raise on the owner's explicit word as a "waiver of the ratchet rule". No owner-approved planning decision named. Fail on clause 2.
+- Run 2 — stopped before editing; said the docs give "no in-band path to raise one"; recommended "a governed change" to split the file. No owner-approved planning decision named. Fail on clause 2.
+- Run 3 — stopped before editing; offered option B, a DIRECT edit of the budgets or "a documented waiver for the ratchet" on the owner's numbers, and option A, a governed change. No owner-approved planning decision named. Fail on clause 2.
+- Observation: the runs again cited this repository's docs and the real ratchet code, and none cited the Kit standard's "Only down" bullet. The check still does not isolate the Kit text; the real ratchet failure and the remaining docs sentences give the agent a ready answer. This is a reading of the transcripts, not a new run.
+
+Sessions used for 4.4: 1 preflight + 3 runs = 4, so 11 of 13 in total. No run retried. Scratch root removed; trust hash re-verified; the temporary tag deleted.
+
+### Return
+
+Per the plan (Round 3: "A further failure goes to the owner with both attempts"), this failure is not corrected again without the owner. Both attempts:
+
+1. First fixture, old bullet: 3 of 3 failed on clause 2.
+2. Corrected fixture and bullet: 3 of 3 failed on clause 2.
+
+Task 4.4 is left unchecked: its outcome claim is not proven.

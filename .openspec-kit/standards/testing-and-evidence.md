@@ -119,10 +119,10 @@ and chooses every number (the Kit source repository's are an example only).
   allowed over a default, with its measured limit or exemption and reason.
   New tests meet the defaults.
 - **Only down.** An ordinary change may only lower or remove limits and
-  entries. Raising a limit, adding an entry or widening an exemption needs an
+  entries. To raise a limit, add an entry or widen an exemption, first get an
   explicit owner-approved planning decision that records the reason and the
-  measurement. No change may skip or weaken the project's limit check on its
-  own authority.
+  measurement. Until then, make no such edit and do not skip or weaken the
+  project's limit check.
 - **Lowest runtime.** Run the change lane on the lowest runtime version the
   project supports.
 - **Failure reporting.** The project's declared test command names each
