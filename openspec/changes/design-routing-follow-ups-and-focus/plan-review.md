@@ -702,3 +702,83 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
   DIRECT criterion, and 3r2 then passes without a rerun. The re-read item
   is the same as above.
 - **Status:** waiting for the owner's choice. No Change Update has started.
+
+### E2 Stage 1 (owner-requested, isolated, read-only)
+
+- **Owner request (2026-11-16):** "Should this go to fable for review or
+  are you highly confident ? We risk getting into a loop of failed live
+  tests". Then: "Use fable medium . And also ask fable whether more live
+  tests are likely to provide evidence truly needed for success of the
+  current  change".
+- **Dispatch:**
+  `session-handoff.mjs start --kind plan --coverage bounded --round 1
+  --owner-request … --model claude-bridge/claude-fable-5-2 --thinking
+  medium --feedback-file` (the owner's two messages, verbatim).
+- **Session:** `c65c1a54-74f0-4215-aea2-7789ca8c0018`.
+  - Requested and observed: `pi-reviewer`,
+    `claude-bridge/claude-fable-5-2`, `medium`.
+  - Status `completed`. Validation clean (11788 bytes). Cleanup true;
+    post-check `completed`. Not flagged, so usable as returned.
+- **Result:**
+  - Feedback Item 1: the loop risk is supported; confidence is medium.
+  - Feedback Item 2: more live tests are "mostly no" needed.
+  - Review Findings 1 to 6:
+    1. The bounded-stop option is missing.
+    2. S3r3's pass criterion has no fixed judging rule for a partial
+       say-back.
+    3. The plan edits are unnamed, and the reuse is an assumption.
+    4. The series of corrections has no overall bound.
+    5. Wording risks in 7.2a.
+    6. The focus row would overstate the result without the re-read
+       limitation.
+  - Limitations: the reviewer read no raw transcripts and ran no
+    commands.
+
+### E2 Stage 2
+
+- **Feedback Item 2 and Finding 1: accepted. The recommendation changes.**
+  - The confirmed meaning (procedure, sitting 3) requires the probes, a
+    reminder rerun on failure, and a record of which passed. Its stated
+    purpose is to decide the reserve reminder.
+  - That is decided: switch and unlabelled passed 27/27 without the
+    reminder, and no probe ever passed only with it.
+  - The 3/3 gate is the plan's own Evidence row, which the owner approved
+    and can restate.
+  - A further DIRECT run would test prompt wording in a simulated harness,
+    and its transfer to A4b and A6b is weak: S3r's pass did not survive
+    the full set.
+  - E1's assessment called this route a protected-meaning change. That is
+    corrected here: it changes the owner-approved Evidence and Acceptance
+    Plan, which is still the owner's decision.
+  - **New recommendation: stop live testing.**
+- **Findings 2 to 4:** accepted as conditions on any rerun the owner still
+  wants:
+  - a single judging point (pre-edit text) with a stated rule for a
+    partial say-back, fixed before launch;
+  - a named task-file amendment and edits to D1, D7, D8 and the Evidence
+    row, with the fork and reuse recorded as assumptions;
+  - a terminal rule: any miss is recorded and goes to the owner, with no
+    further launch.
+- **Finding 5:** accepted for Q10's text. The sheet says that with a yes
+  already given, the say-back is a notice, not a basis for consent. It
+  cites both of today's kit passages.
+- **Finding 6:** accepted. Whichever option is chosen, the restated row
+  and the sheet carry the label re-read miss (6/6 full-set DIRECT runs) as
+  a limitation of the claim.
+- **Owner options:**
+  - **A. Stop (recommended).**
+    - Record S3, S3r and 3r2 as the live result: focus routing held,
+      reminder not needed, DIRECT say-back missed 6/6 and label re-read
+      missed 6/6 on the full set.
+    - Restate the row: probes run, reminder decided, misses recorded as
+      limitations.
+    - Leave the DIRECT bullet as drafted. Q10 decides it at acceptance.
+    - Add held A4b items: live proof of the chosen DIRECT wording, and the
+      `session-label` write showing the label it replaces.
+    - Drop task 7.2's rerun. Tasks 7.3 to 7.5 proceed. No launch.
+  - **B.** Keep the say-back and rerun DIRECT once, under the conditions
+    above.
+  - **C.** Drop the say-back for a request that already gives the exact
+    scope. This changes the bullet and the DIRECT criterion; 3r2 then
+    passes without a rerun.
+- **Status:** waiting for the owner. No Change Update has started.
