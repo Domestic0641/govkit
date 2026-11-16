@@ -86,3 +86,10 @@ New or revised durable text (the testing standard's pre-integration bullet and *
 - Link inventory: the archived change has no repository-relative Markdown link needing a rewrite; no incoming links or executable dependencies to the active path exist.
 - Roadmap effect: only the Item 3a2 Status line (Done, linking this archive). Material strategy input for Roadmap Develop: none beyond the Done edit; the action-framework-conversion workspace's "never reused" quote is reported as input, nothing written.
 - Retained: the Paseo workspace `wks_27a809276ee9446d` and worktree stay (ordinary completion).
+
+## Change Complete: pre-integration gate (step 11)
+
+- pre-integration check: reused from `ab7ace61db1a69f1eb76ad0d97a5b7a863ed120b` (reason `only-evidence-differs`; not a pass on the integrated tree).
+- X (practice tree) = `ab7ace61db1a69f1eb76ad0d97a5b7a863ed120b`; I (tree of completion commit `52e5a3377`, before this record) = `e14695888e9e39fa5c2c89b3c055dff0539a3fde`; T = `203b2f084c9d5b82d9d3162b6d3b8a110e4193d0`. Declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` from T; the change branch declaration is the same file. Command: `./osgk integration-check run --ref <throwaway commit of I with parents T and C> --practice /tmp/rt1/rehearsal.json`.
+- This record and the step 9 section are the only evidence edits after I; they stay under the archived `evidence.md`, which the reuse rule allows.
+- T was unchanged (`main` = `origin/main` = `203b2f084`); no used improvement packet; no mechanical merge was needed.
