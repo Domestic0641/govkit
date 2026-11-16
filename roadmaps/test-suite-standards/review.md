@@ -2,8 +2,8 @@
 
 ## Current result
 
-Pending review of the 2026-11-16 host-lock and CI correction (Items 3e and 5).
-Previous stable checkpoint: `d22e704e9`.
+Stable after the 2026-11-16 host-lock and CI correction (Items 3e and 5); see
+the review below.
 
 ## History and authority
 
@@ -158,3 +158,19 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; `area-based-test-selection` stays active;
   no packet effects.
+
+## Review 2026-11-16 host lock and CI (checkpoint `f58532efa`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Items 3e
+  and 5, Deferred, sequence diagram, rationale); Verification rigor;
+  context-integrated.
+- **Improvement scan:** no active packet covers a host lock or CI;
+  `features/area-based-test-selection` unchanged. No packet effects.
+- **Findings:** one wording defect: Item 3e sits under Item 3, whose
+  "Every part" paused-test rules do not apply to it. Corrected with one
+  sentence in Item 3e's status; meaning unchanged.
+- **Checks:** objective, dependencies (3e none beyond done 3c; 5 after 3e,
+  independent of 4), boundaries, Item 4's boundary unchanged, links and
+  diagram consistent with the approved correction.
+- **Result:** stable. Not published; no publication or cleanup release was
+  given.

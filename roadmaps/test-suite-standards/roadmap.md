@@ -271,7 +271,8 @@ Every part:
 
 #### Item 3e - one test run at a time per host
 
-- **Status:** Proposed.
+- **Status:** Proposed. Not a paused-test part: the "Every part" rules
+  above do not apply to it.
 - **Outcome:** The `osgk-test` entry point runs the tests under `flock` on
   one lock file in the system temp directory, shared by every checkout on
   the host. If the lock is free, the run starts as today. If it is busy, the
