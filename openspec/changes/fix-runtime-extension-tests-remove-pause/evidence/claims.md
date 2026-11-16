@@ -172,3 +172,11 @@ Notes on `G` rows:
 
 None. Both files passed at `a73ff9cef`, no test was out of date with accepted behaviour, and the split
 changed no assertion. No kit code was changed and no improvement packet is proposed.
+
+## Correction round 1 note
+
+Owner decision (a), 2026-11-16, kept every claim: no row changes disposition. Test-body edits are set-up only,
+and are listed per test in `evidence/profile.md` ("Correction round 1"). The one removed call: the first
+`establish(governed)` in `matching resume/reload can continue; new/fork/tree remain fresh`, superseded by the
+next call and read by no assertion. `pi-extension` rows are unchanged; only its shared header moved to
+`tests/support/pi-extension-fixture.mjs`.

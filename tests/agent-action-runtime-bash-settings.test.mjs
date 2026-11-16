@@ -19,7 +19,7 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('shell settings: persisted selection follows public trust/precedence and refreshes current context',async(t)=>{
  await withShellSettings(t,async({globalShell,projectShell,set})=>{
@@ -185,8 +185,9 @@ test('private verifier reports finite established causes without inventing compl
   ['result',JSON.stringify({schema:'wrong'}),'completion-mismatch','completion',true],
   ['result',{oversize:true},'invalid-transport-file','completion',true],
  ];
+ const session=sharedPrelude(h=>h.call('establish',semantic('direct')));
  for(const [field,value,cause,phase,present]of cases){
-  const h=harness();await h.call('establish',semantic('direct'));
+  const {h}=await session();
   const body=`import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import {readdir,readFile,writeFile} from 'node:fs/promises';import {join} from 'node:path';
 await beginConfirmationAttempt(process.cwd());

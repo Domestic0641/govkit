@@ -19,14 +19,14 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('confirmation continuity: oversize compact entry with a failing command is a native failure and adopts no state',async(t)=>{
  if(process.platform==='win32'){t.skip('60 KB CLI argument exceeds Windows process command-line limit');return;}
  const large={workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}};
+ const session=sharedPrelude(async h=>assert.ifError((await h.call('establish',semantic('direct'))).error));
  for(const [branch,returnedFailure] of [['thrown (Pi 0.84.4)',false],['returned (Pi 1.x)',true]]) await t.test(branch,async()=>{
-  const h=harness({returnedFailure});
-  assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const {h}=await session({returnedFailure});
   const before=h.manager.getBranch().filter(e=>e.customType==='osgk.action').length;
   const failed=await h.call('establish',large,{suffix:'; false'});
   assert.ok(failed.error,branch+': the chained failure must surface as a thrown tool error');
@@ -65,6 +65,7 @@ test('confirmation continuity: unrecorded changed determination leaves surviving
 });
 
 test('confirmation continuity: overflow and discovery failures cannot revive an old frame',async(t)=>{
+ const session=sharedPrelude(async h=>assert.ifError((await h.call('establish',semantic('direct'))).error));
  const flood=`node -e "process.stdout.write('x'.repeat(100000))"`;
  const change='./osgk governance.confirm-frame establish --mode read-only';
  const incomplete=`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd()); process.stdout.write('x'.repeat(100000))"`;
@@ -75,7 +76,7 @@ test('confirmation continuity: overflow and discovery failures cannot revive an 
   ['ordinary overflow output',flood,'direct',false],
   ['ordinary overflow error',flood+'; exit 7','direct',false],
  ]) await t.test(name,async()=>{
-  const h=harness();assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const {h}=await session();
   const faults={discovery,discoveryFailures:0,overflowReads:0,directories:new Set(),outputPaths:new Set()};
   let observed;
   fsFaults.continuity=faults;

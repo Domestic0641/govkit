@@ -19,7 +19,7 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('inspection namespace help and parser refusals preserve otherwise qualified native history',async()=>{
  const h=harness();await h.call('establish',semantic('direct'));
@@ -41,8 +41,9 @@ test('inspection namespace help and parser refusals preserve otherwise qualified
 });
 
 test('native interruption distinguishes seconds timeout and abort before and after a private attempt',async(t)=>{
+ const session=sharedPrelude(h=>h.call('establish',semantic('direct')));
  for(const interruption of ['abort','timeout'])for(const attempted of [false,true]) {
-  const h=harness();await h.call('establish',semantic('direct'));
+  const {h}=await session();
   const controller=new AbortController();
   const begin=`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd())"; printf 'attempt-ready\\n'; `;
   const command=(attempted?begin:'')+'exec sleep 30';

@@ -45,7 +45,7 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
 });
 
 test('matching resume/reload can continue; new/fork/tree remain fresh',async()=>{
- const h=harness();await h.call('establish',semantic('governed'));await h.call('establish',semantic('direct'));
+ const h=harness();await h.call('establish',semantic('direct'));
  const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
  h.events.get('session_tree')({}, h.ctx);const tree=await h.call();assert.match(tree.result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'resume'}, h.ctx);

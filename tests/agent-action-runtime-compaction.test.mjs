@@ -19,7 +19,7 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('manual recovery requires exact outgoing result and retained source binding after retirement',async()=>{
  const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'});h.events.get('session_start')({reason:'startup'},h.ctx);
@@ -54,9 +54,10 @@ test('current-state binding rejects modified, duplicated or errored outgoing res
 });
 
 test('new validated mode, including uncertain recording, must remain visible rather than old state',async()=>{
+ const session=sharedPrelude(async h=>{h.events.get('session_start')({reason:'startup'},h.ctx);assert.ifError((await h.call('establish',semantic('governed'))).error);});
  for(const outcome of [false,true,'after']) {
-  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});h.events.get('session_start')({reason:'startup'},h.ctx);
-  assert.ifError((await h.call('establish',semantic('governed'))).error);await beforeTurn(h,'Synthetic approved mode change');
+  let fail=false;const {h}=await session({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
+  await beforeTurn(h,'Synthetic approved mode change');
   fail=true;const current=await h.call('establish',semantic('operate'));assert.ifError(current.error);
   const messages=h.manager.buildSessionContext().messages;
   const continued=(await h.events.get('context')({messages},h.ctx)).messages;
@@ -96,10 +97,13 @@ test('native compaction fails closed unless the single native record and every o
   'delivery entry missing':{cause:'retained-entry-missing',records:1,results:1,errored:false,setup(h){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>e.customType!=='osgk.cgf-delivery');}},
  };
  const original=await readFile(path,'utf8');
+ // The lost-result variant establishes differently; every other variant shares one real establish.
+ const session=sharedPrelude(async h=>{h.events.get('session_start')({reason:'startup'},h.ctx);const state=await h.call('establish',semantic('governed'));assert.ifError(state.error);return state;});
  for(const [name,variant] of Object.entries(variants)) {
-  const h=harness();
+  const shared=!variant.options;
+  const {h,value}=shared?await session():{h:harness()};
   try {
-   const state=await compacted(h,variant.options);await variant.setup?.(h,state);
+   const state=await compacted(h,variant.options,shared?value:null);await variant.setup?.(h,state);
    const branch=h.manager.getBranch();
    assert.equal(branch.filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id).length,variant.records,name);
    const results=branch.filter(e=>e.message?.role==='toolResult'&&e.message.toolCallId===state.id);

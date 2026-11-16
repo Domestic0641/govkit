@@ -214,3 +214,59 @@ None: both files pass at `a73ff9cef`. No test was out of date and no kit defect 
 | 0.62 | pass | Automated Evidence 2: a changed fact definition renders new-session in the headline and details |
 | 1.98 | pass | Automated Evidence 2: re-establishment recovers with the fault still in place |
 | 0.26 | pass | Automated Evidence 1: cut-off rules after the marker warn and continue |
+
+## Correction round 1 (Change Review F1): the 15 call-heavy tests, one by one
+
+Owner decision (a), 2026-11-16: assess each of the 15 call-heavy tests and, where earlier `confirm-frame`
+calls only build state that the test does not claim, set that state up once (Decision 1: one shared fixture
+or result across cases that differ only in input). Every claim is kept; no body assertion was removed.
+
+Mechanism: `sharedPrelude(prelude)` in `tests/support/native-fixture.mjs`. The first case runs the prelude on
+its own live adapter and copies the session file right after it; each later case reopens a copy of that
+file with its own harness options (fault injection, `returnedFailure`) and a `startup` event. A case that
+claims the establishing adapter's own in-memory state, or that differs in what it establishes, keeps its own
+live prelude. Evidence that the reopened copy carries the prelude state: the `overflow`, `unrelated errors`
+and `verifier` cases assert the prior `direct` state (or its absence after an unresolved attempt) on the
+reopened copy and pass.
+
+Times are the per-test seconds from running the nine affected files together with
+`--test-concurrency=1` before and after, on the same host (single runs, so about +-0.3 s noise).
+
+| # | Test (file) | Before s | After s | What changed, or why each kept call is a claim step |
+| --- | --- | --- | --- | --- |
+| 1 | matching resume/reload can continue; new/fork/tree remain fresh (`agent-action-runtime`) | 2.89 | 2.39 | Removed the first `establish(governed)`: the next call `establish(direct)` supersedes it and no assertion reads it. The 10 remaining calls are claim steps: each `continue` call after a `resume`, `reload`, `new`, `fork`, `session_tree` and `session_before_fork` event is the observation, and the two `establish(operate)` calls build the state those events act on. |
+| 2 | injected and manual confirmation have exact semantic parity (`-bash`) | 2.60 | 2.63 | Unchanged. For each of five modes the `establish` builds the baseline state whose manual and injected renderings are compared, so it is the claim's input; the manual call and `beforeTurn` are its two sides. The `fresh` mode already makes no establish call. |
+| 3 | in-turn validation retires stale private preparation (`-bash-turns`) | 2.93 | 2.43 | The `establish(governed)` and `session_start` run once (`sharedPrelude`); the three outcome cases reopen it. Per outcome the `beforeTurn`, the retrieval call and the `establish(operate)` stay: the private preparation is in-memory adapter state, and the operate call is the validated transition under test. |
+| 4 | fresh manual recovery retires failure guidance (`-bash-turns`) | 3.05 | 2.50 | Same shared `establish(governed)`. Kept per outcome: the refused `establish` and the manual full call, which are the recovery steps. |
+| 5 | native compaction fails closed unless the single native record and every other check qualify (`-compaction`) | 3.68 | 1.46 | Nine of ten variants alter the record or context after the same governed establish; they share one real establish. `one errored result` establishes with a lost result, so it keeps its own. Per variant the `beforeTurn` and native compaction stay (the retained delivery entry is part of what is altered). |
+| 6 | new validated mode, including uncertain recording, must remain visible (`-compaction`) | 1.86 | 1.31 | Shared `establish(governed)`; the per-outcome `establish(operate)` under injected append failure is the claim. |
+| 7 | admitted standalone and obscured canonical outcomes remain correlated (`-confirmation`) | 3.42 | 2.56 | The baseline `establish(direct)` is shared by the five command shapes. Per shape the command and the following `continue` call stay: they are the correlation claim. |
+| 8 | multiple and incomplete attempts prevent obsolete state across reopen (`-failures`) | 2.02 | 1.80 | Shared baseline `establish(direct)`. The retained and reopened `continue` calls stay (the claim). |
+| 9 | unrelated errors preserve exact state in retained and reopened adapters (`-failures`) | 2.16 | 1.94 | The two `direct` cases share one establish (its result is the comparison value). The `governed` case differs and keeps its own. Retained and reopened calls stay. |
+| 10 | chained failing command is a native failure and adopts no state (`-failures`) | 3.64 | 3.48 | The two "with an earlier frame" cases share the baseline. The four failing `establish`es and the eight retained or reopened `continue` calls, one `beforeTurn` each, are all the claim; little is prelude. |
+| 11 | oversize compact entry with a failing command (`-overflow`) | 1.60 | 1.38 | The thrown and returned cases share the baseline; the failing oversize `establish` and the `continue` call stay. |
+| 12 | overflow and discovery failures cannot revive an old frame (`-overflow`) | 4.13 | 3.18 | Five cases share the baseline `establish(direct)`. Per case the command, and the retained and reopened `continue` calls that prove no old frame is revived, stay. |
+| 13 | inspection namespace help and parser refusals preserve otherwise qualified native history (`-bash-interruption`) | 3.19 | 3.15 | Unchanged: one prelude already; each of the 8 refused or help commands is followed by a `continue` call that proves history is preserved after that command. Each is a claim step. |
+| 14 | native interruption distinguishes seconds timeout and abort (`-bash-interruption`) | 3.19 | 2.46 | Four cases share the baseline. The rest is waiting: the two attempted-timeout cases need a 2 s timeout to let the private attempt start first, so the time is the apparatus of the claim. |
+| 15 | private verifier reports finite established causes (`-bash-settings`) | 4.89 | 3.17 | Eight cases share the baseline `establish(direct)`. Per case the crafted verifier command (a Node process that loads the kit library) and the `continue` call that proves no state is invented stay. |
+
+Sum of the 15: 45.2 s before, 35.8 s after (about 9 s saved). Remaining cost is real `./osgk` runs that each
+carry a claim, plus start-up (next paragraph).
+
+Limitation of the shared prelude: in every shared case after the first, the "retained" adapter was rebuilt from
+the session file at a `startup` event, not kept alive from the establish. The first case in each group keeps the
+live path, and the resume path is itself a claim of tests 1 and `-history`. No case that claims the establishing
+adapter's in-memory state was shared (tests 2, 3 and 4 keep `beforeTurn` live).
+
+Start-up, not the 15 tests, is now the larger share of summed file time: each of the 12 `native-fixture` files
+takes about 2.1 s before its first test (the Pi SDK import is about 1.2 s alone; copying the kit and `git init`
+are about 0.1 s), against a bare test file at 0.13 s. A file must stay a separate process (the per-file wall limit
+rules out merging files again), so this cost cannot be shared inside this change.
+
+## Correction round 1 (Change Review F2): `pi-extension` header and fixture
+
+The four `pi-extension` files repeated a 65-line header (temporary-root cleanup, Pi dependency search, jiti
+loader, extension import, harness) and `recoveryFixture`/`DIVERGED`/`unavailable` appeared twice. They now come
+from `tests/support/pi-extension-fixture.mjs`. The Pi SDK and the extension load on first use, so the files
+that never use them no longer import them. Alone: `pi-extension` 2.4 s, `-delivery` 5.3 s, `-recovery` 6.4 s,
+`-restoration` 8.0 s, all pass, same tests and bodies.

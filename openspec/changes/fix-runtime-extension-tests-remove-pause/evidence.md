@@ -76,16 +76,52 @@ Acceptance. `openspec validate fix-runtime-extension-tests-remove-pause --strict
 `roadmaps/test-suite-standards/{roadmap,review}.md` still link `docs/testing.md#paused-heavy-tests`,
 a section this change removed; that strategy reconciliation belongs to Completion.
 
-## Pre-integration check record (Execute step 11)
+## Correction round 1 (Change Review round 1; owner decision (a), 2026-11-16)
+
+Implementation-only, under the existing execution authority; plan, specifications and tasks unchanged
+(all tasks stay complete). Findings: `findings.md`.
+
+- **F1** (levers): each of the 15 call-heavy tests assessed one by one; the `confirm-frame` call that only
+  built unclaimed state is now set up once through `sharedPrelude` (`tests/support/native-fixture.mjs`),
+  per design Decision 1. 15 tests: 45.2 s before, 35.8 s after. Per-test change or reason each kept call is
+  a claim step: `evidence/profile.md`, "Correction round 1". No claim, assertion or `TEST_LIMITS` entry was
+  removed or added; no kit runtime change.
+- **F2**: the repeated `pi-extension` header, harness and `recoveryFixture` moved to
+  `tests/support/pi-extension-fixture.mjs`; the Pi SDK and the extension load on first use. Four files pass
+  alone with the same tests (`pi-extension` 2.4 s, `-delivery` 5.3 s, `-recovery` 6.4 s, `-restoration` 8.0 s).
+- **F6**: the blank line at EOF in `tests/pi-extension-recovery.test.mjs` is gone (the file was rewritten from
+  the shared fixture); `git diff --check $(git merge-base HEAD main)` is clean.
+- `docs/testing.md`: the two group rows name the shared prelude and the `pi-extension` fixture module and the
+  action-runtime per-file time reads about 7-10 s.
+- Re-measure (`evidence/timings.md`): fast `lane: 2.1 s of 15 s budget, 30 s timeout`; integration
+  `lane: 118.1 s of 120 s budget, 240 s timeout` (no over-budget line; first delivery 120.2 s); summed file
+  time about 123 s alone and 129.5 s in the lane against the about 60 s target (first delivery about 130 s and
+  165 s); lane share about 51.5 s for the two original files and their splits after `session-handoff`'s
+  14.1 s is shown separately (65.6 s in all against the 52.5 s baseline).
+- **Remaining miss, for Human Acceptance:** summed file time stays about twice the 60 s target. Per-test reason:
+  each remaining `./osgk` call in the 15 tests is a claim step (`evidence/profile.md`), and start-up of the
+  12 Pi-fixture files (about 2.1 s each, Pi SDK import about 1.2 s) accounts for about 25 s of the sum. Neither
+  can fall further without a faster `confirm-frame` or fewer, larger files (both out of scope; the whole-file
+  20 s timeout under lane load requires the split).
+- Limitation: in the shared-prelude cases after the first of each group the "retained" adapter is reopened
+  from the session file, not kept from the establish (`evidence/profile.md`).
+
+## Pre-integration check record (Execute step 11, after correction round 1)
 
 ```
 pre-integration check: pass
-tree: 0fee9104ef61c229d54dc2135e64fee32a2b7586
+tree: 56e54043a07b1be532f4e496a3bac27f17485eba
 declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
-duration: 122858ms
-lane: 122.6 s of 120 s budget, 240 s timeout (over budget)
+duration: 120741ms
+lane: 120.5 s of 120 s budget, 240 s timeout (over budget)
 ```
 
-The lane overrun (122-139 s across runs, machine load dependent) is over budget, within the timeout.
+The recorded tree is the staged correction before this record was added. The full-suite lane is 115.5-120.5 s
+over two runs of this check (machine load dependent); the 120.5 s run is 0.5 s over budget and well within the
+240 s timeout, so it is reported, not failed. Strict validation:
+`openspec validate fix-runtime-extension-tests-remove-pause --strict` valid; `git diff --check` against the
+merge base clean; `node scripts/test-rules.mjs --check` passes.
+
+Earlier record (first delivery, tree `0fee9104e`: pass, lane 122.6 s) is superseded by this one.

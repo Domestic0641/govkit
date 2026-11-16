@@ -19,7 +19,7 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('uncertain recording after native compaction delivers its failure notice and no reminder',async()=>{
  const h=harness({appendFailure:type=>type==='osgk.action'?'after':false});const state=await compacted(h);
@@ -55,12 +55,13 @@ test('qualified manual recovery clears missing-state failure without reviving an
 
 test('confirmation continuity: admitted standalone and obscured canonical outcomes remain correlated',async(t)=>{
  const establish='./osgk governance.confirm-frame establish --mode read-only';
+ const session=sharedPrelude(async h=>assert.ifError((await h.call('establish',semantic('direct'))).error));
  for(const [name,command] of [
   ['standalone',establish],['extra output',establish+'; printf extra'],
   ['redirection',establish+' > /dev/null'],['unchanged tee',establish+' | tee /dev/null'],
   ['indirect',"sh -c '"+establish+"' > /dev/null"],
  ]) await t.test(name,async()=>{
-  const h=harness();assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const {h}=await session();
   const observed=await continuityCommand(h,command);assert.ifError(observed.error);
   assert.equal(observed.actions.length,1);assert.equal(observed.actions[0].data.result.determination.workingMode,'read-only');
   assert.equal(observed.result.details.osgk.historyRecorded,true);assert.equal(observed.result.details.osgk.historyDurability,'unknown');

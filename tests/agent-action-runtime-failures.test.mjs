@@ -19,14 +19,15 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('confirmation continuity: multiple and incomplete attempts prevent obsolete state across reopen',async(t)=>{
+ const session=sharedPrelude(async h=>assert.ifError((await h.call('establish',semantic('direct'))).error));
  for(const [name,command] of [
   ['multiple','./osgk governance.confirm-frame establish --mode read-only; ./osgk governance.confirm-frame establish --mode operate'],
   ['interrupted',`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd()); process.exit(7)"`],
  ]) await t.test(name,async()=>{
-  const h=harness();await h.call('establish',semantic('direct'));
+  const {h}=await session();
   const result=await continuityCommand(h,command);assert.ok(result.error);assert.match(result.error.message,/attempt-unresolved/);assert.equal(result.actions.length,0);
   assert.ok(h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'));
   const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
@@ -35,8 +36,10 @@ test('confirmation continuity: multiple and incomplete attempts prevent obsolete
 });
 
 test('confirmation continuity: unrelated errors preserve exact state in retained and reopened adapters',async(t)=>{
+ const sessions={};
  for(const [mode,command] of [['direct','exit 1'],['direct','exit 7'],['governed',"printf 'no-match\n' | grep '^absent$'"]]) await t.test(mode+' '+command,async()=>{
-  const h=harness();const first=await h.call('establish',semantic(mode));assert.ifError(first.error);
+  sessions[mode]??=sharedPrelude(async h=>{const first=await h.call('establish',semantic(mode));assert.ifError(first.error);return first;});
+  const {h,value:first}=await sessions[mode]();
   const failed=await continuityCommand(h,command);assert.ok(failed.error);assert.match(failed.error.message,/Command exited with code/);assert.equal(failed.actions.length,0);
   const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
   for(const adapter of [h,reopened]) {const next=await adapter.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.deepEqual(next.record.result.state,first.record.result.state);}
@@ -52,10 +55,10 @@ test('nativeFailureOf: returned isError becomes an error, success and thrown fai
 });
 
 test('confirmation continuity: chained failing command is a native failure and adopts no state',async(t)=>{
+ const prior=sharedPrelude(async h=>assert.ifError((await h.call('establish',semantic('direct'))).error));
  const branches=[['thrown (Pi 0.84.4)',false],['returned (Pi 1.x)',true]];
- for(const [branch,returnedFailure] of branches) for(const prior of [false,true]) await t.test(`${branch}, ${prior?'with':'without'} an earlier frame`,async()=>{
-  const h=harness({returnedFailure});
-  if(prior)assert.ifError((await h.call('establish',semantic('direct'))).error);
+ for(const [branch,returnedFailure] of branches) for(const hasPrior of [false,true]) await t.test(`${branch}, ${hasPrior?'with':'without'} an earlier frame`,async()=>{
+  const h=hasPrior?(await prior({returnedFailure})).h:harness({returnedFailure});
   const failed=await h.call('establish',semantic('read-only'),{suffix:'; false'});
   assert.ok(failed.error,branch+': the chained failure must surface as a thrown tool error');
   assert.match(failed.error.message,/The bash command failed, so the working state is not confirmed/,branch);

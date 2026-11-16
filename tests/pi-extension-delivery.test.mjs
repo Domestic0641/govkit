@@ -1,71 +1,15 @@
 import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { cp, access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
-import test, { after } from 'node:test';
-import { createRequire } from 'node:module';
-
-const tempRoots = new Set();
-const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
-
-const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
-const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
-const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
-
-const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
-const commonGitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
-const dependencyRoots = [
-  join(process.cwd(), 'node_modules'),
-  join(dirname(commonGitDir), 'node_modules'),
-  join(dirname(process.execPath), 'node_modules'),
-  join(homedir(), '.pi', 'agent', 'git', 'github.com', 'Domestic0641', 'openspec-governance-kit', 'node_modules'),
-];
-let dependencyRoot;
-for (const candidate of dependencyRoots) {
-  try {
-    const installed = join(candidate, '@earendil-works', 'pi-coding-agent', 'package.json');
-    await access(installed);
-    createRequire(installed).resolve('jiti');
-    dependencyRoot = candidate;
-    break;
-  } catch {}
-}
-assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
-const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
-const typeboxRoot = existsSync(join(dependencyRoot, 'typebox')) ? join(dependencyRoot, 'typebox') : join(localPi, 'node_modules', 'typebox');
-const { SettingsManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
-const jitiEntry = createRequire(join(localPi, 'package.json')).resolve('jiti');
-const { createJiti } = await import(pathToFileURL(join(dirname(jitiEntry), 'jiti.mjs')).href);
-const jiti = createJiti(import.meta.url, { alias: { '@earendil-works/pi-coding-agent': localPi, typebox: join(typeboxRoot, 'build/index.mjs') } });
-const { createOsgkExtension } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
-
-function harness() {
-  const tools = new Map(); const handlers = new Map();
-  const ready = createOsgkExtension()({
-    registerTool(value) { assert(!tools.has(value.name)); tools.set(value.name, value); },
-    on(event, handler) { handlers.set(event, [...(handlers.get(event) ?? []), handler]); },
-  });
-  const beforeStart = async (systemPrompt, cwd = process.cwd()) => {
-    await ready;
-    // Progress is the first hook; Governance preparation is independently tested.
-    return handlers.get('before_agent_start')[0]({ systemPrompt }, { cwd });
-  };
-  return { beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; } };
-}
-
+import test from 'node:test';
+import { mkdtemp, source, piSdk, loadExtension } from './support/pi-extension-fixture.mjs';
 
 test('authorized source edits retain Governance context through continued work and both adoption paths', async () => {
-  const { SessionManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
-  const { registerActionBash } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+  const { SessionManager } = await piSdk();
+  const { registerActionBash } = await loadExtension();
   for (const adoption of ['ordinary', 'steering']) {
     const root = await mkdtemp(join(tmpdir(), 'osgk-source-edit-'));
     try {
@@ -137,8 +81,8 @@ test('authorized source edits retain Governance context through continued work a
 
 // Native-session regression fixture: actual confirmation transport and Pi history, no model.
 test('served target refusals preserve qualified state and later valid establish survives', async () => {
-  const { SessionManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
-  const { registerActionBash } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+  const { SessionManager } = await piSdk();
+  const { registerActionBash } = await loadExtension();
   for (const sequence of ['valid-refused-next', 'refused-valid-next']) {
     const root = await mkdtemp(join(tmpdir(), 'osgk-refusal-state-'));
     for (const path of ['.openspec-kit', '.agents', 'AGENTS.md', 'osgk']) await cp(path, join(root, path), { recursive: true });

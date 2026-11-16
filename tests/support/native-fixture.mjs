@@ -128,6 +128,26 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null,proje
    return {id,result,error,record:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data};
  }};
 }
+// Cases that differ only in the command or the injected fault share one real prelude. The first case keeps the live
+// adapter and copies its session file right after the prelude; later cases reopen that copy with their own harness
+// options and a startup event, so the prelude's `confirm-frame` call runs once. Use it only where the prelude builds
+// state the cases do not claim; a case that claims the establishing adapter's own in-memory state stays live.
+function sharedPrelude(prelude) {
+ let copy=null,value;
+ const copyOf=source=>{
+  const file=join(fixture,'sessions-'+nextSerial(),'prelude.jsonl');
+  fs.mkdirSync(dirname(file),{recursive:true});fs.copyFileSync(source,file);return file;
+ };
+ return async(options={}) => {
+  if(copy) {
+   const h=harness({...options,existingManager:SessionManager.open(copyOf(copy))});
+   h.events.get('session_start')({reason:'startup'},h.ctx);
+   return {h,value};
+  }
+  const h=harness(options);value=await prelude(h);copy=copyOf(h.manager.getSessionFile());
+  return {h,value};
+ };
+}
 async function beforeTurn(h, prompt = 'Synthetic owner direction') {
  const prepared = await h.events.get('before_agent_start')({prompt}, h.ctx);
  assert.equal(prepared,undefined,'CGF must not return a persistent chat message');
@@ -141,9 +161,10 @@ function assistantQuestion(h, text = 'Which target should I use?', stopReason = 
 }
 const count=(h,type)=>h.manager.getBranch().filter(e=>e.customType===type).length;
 const reminderOnly=messages=>messages.filter(m=>String(JSON.stringify(m.content)).includes('Governance context for this response'));
-async function compacted(h,options={}) {
- h.events.get('session_start')({reason:'startup'},h.ctx);
- const state=await h.call('establish',semantic('governed'),options);assert.ifError(state.error);
+// `established` is a governed `establish` result already in this session, from `sharedPrelude`.
+async function compacted(h,options={},established=null) {
+ if(!established)h.events.get('session_start')({reason:'startup'},h.ctx);
+ const state=established??await h.call('establish',semantic('governed'),options);assert.ifError(state.error);
  if(options.lostResult)h.manager.appendMessage({role:'toolResult',toolCallId:state.id,toolName:'bash',content:[{type:'text',text:'Synthetic errored result'}],isError:true,timestamp:Date.now()});
  await beforeTurn(h,'Continue with current scope');
  const user=h.manager.getBranch().findLast(e=>e.message?.role==='user');
@@ -179,4 +200,4 @@ async function withShellSettings(t,run) {
 }
 // Line-ending tolerance: each migrated reader gives the LF result for CR LF input.
 const crlf=text=>text.replaceAll('\n','\r\n');
-export {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf};
+export {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf};

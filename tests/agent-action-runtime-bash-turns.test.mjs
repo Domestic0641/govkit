@@ -19,14 +19,13 @@ import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-a
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import {root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
+import {sharedPrelude,root,fixture,isolatedAgentDir,capturedCalls,fsFaults,piRoot,dependencyLinkType,registerActionBash,confirmationFailureDetails,nativeFailureOf,SessionManager,SettingsManager,createBashTool,getAgentDir,loadedSystemPrompt,semantic,returnedFailureBash,harness,beforeTurn,assistantQuestion,nextSerial,count,reminderOnly,compacted,continuityCommand,withShellSettings,assertUnavailable,UNAVAILABLE,crlf} from './support/native-fixture.mjs';
 
 test('in-turn validation retires stale private preparation before the next request',async()=>{
  const observations=[];
+ const session=sharedPrelude(async h=>{h.events.get('session_start')({reason:'startup'}, h.ctx);assert.ifError((await h.call('establish',semantic('governed'))).error);});
  for(const outcome of [false,true,'after']) {
-  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
-  h.events.get('session_start')({reason:'startup'}, h.ctx);
-  assert.ifError((await h.call('establish',semantic('governed'))).error);
+  let fail=false;const {h}=await session({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
   const prepared=await beforeTurn(h,'Synthetic explicit OPERATE transition; no model.');
   assert.match(prepared.message.content,/governance.continue-frame/);
   const receipts=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length;
@@ -61,11 +60,10 @@ test('valid oversize determination retires preparation without claiming reusable
 });
 
 test('fresh manual recovery retires failure guidance without validating a determination',async()=>{
+ const session=sharedPrelude(async h=>{h.events.get('session_start')({reason:'startup'},h.ctx);assert.ifError((await h.call('establish',semantic('governed'))).error);});
  for(const outcome of [false,true,'after']) {
   let failReceipt=false,failAction=false;
-  const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'&&failReceipt?true:type==='osgk.action'&&failAction?outcome:false});
-  h.events.get('session_start')({reason:'startup'},h.ctx);
-  assert.ifError((await h.call('establish',semantic('governed'))).error);
+  const {h}=await session({appendFailure:type=>type==='osgk.cgf-delivery'&&failReceipt?true:type==='osgk.action'&&failAction?outcome:false});
   failReceipt=true;assertUnavailable((await beforeTurn(h)).message.content,'osgk-automatic-preparation-unavailable');
   failReceipt=false;failAction=true;
   const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
