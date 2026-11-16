@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { parseRunArgs, runIntegrationCheckCli } from '../.openspec-kit/bin/integration-check.mjs';
 import {
   cleanOutputTail,
   digestDeclaration,
@@ -43,11 +44,14 @@ function cleanup(dir) {
 
 test('AE-1 a valid declaration is accepted with default and explicit timeouts', () => {
   const parsed = parseDeclaration('version: 1\ncommand: [node, scripts/check.mjs]\n');
-  assert.deepEqual(parsed, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 900 } });
+  assert.deepEqual(parsed, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 900, reusePracticePass: true } });
   const explicit = parseDeclaration('version: 1\ncommand:\n  - node\n  - scripts/check.mjs\ntimeout: 42\n');
-  assert.deepEqual(explicit, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 42 } });
+  assert.deepEqual(explicit, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 42, reusePracticePass: true } });
   const quoted = parseDeclaration('version: 1\ncommand: ["node --version"]\n');
-  assert.deepEqual(quoted, { ok: true, declaration: { version: 1, command: ['node --version'], timeoutSeconds: 900 } });
+  assert.deepEqual(quoted, { ok: true, declaration: { version: 1, command: ['node --version'], timeoutSeconds: 900, reusePracticePass: true } });
+  const optOut = parseDeclaration('version: 1\ncommand: [node]\nreuse-practice-pass: false\n');
+  assert.equal(optOut.ok, true);
+  assert.equal(optOut.declaration.reusePracticePass, false);
 });
 
 test('AE-1 malformed declarations are refused with a reason', () => {
@@ -62,6 +66,7 @@ test('AE-1 malformed declarations are refused with a reason', () => {
     ['version: 1\ncommand: [node]\ntimeout: 3601\n', /bad-timeout/u],
     ['version: 1\ncommand: [node]\ntimeout: 1.5\n', /bad-timeout/u],
     ['version: 1\ncommand: [node]\ntimeout: soon\n', /bad-timeout/u],
+    ['version: 1\ncommand: [node]\nreuse-practice-pass: maybe\n', /bad-reuse-practice-pass/u],
     ['version: 1\ncommand: [node\n', /unparseable-yaml/u],
     ['a: b: c\n', /unknown-key:a|unparseable-yaml/u],
   ];
@@ -388,4 +393,115 @@ test('AE-3 a declaration absent from the named commit reports none-declared inst
     assert.equal(supplied.declarationFrom, declared);
     assert.equal((await runCheck({ root: dir, ref: declared })).status, 'pass');
   } finally { cleanup(dir); }
+});
+
+// --- Reusing a practice pass (run-each-tree-once) ---------------------------
+
+const ARCHIVE = 'openspec/changes/archive/2026-01-01-demo';
+const CHECK_SCRIPT = "import {writeFileSync} from 'node:fs';\nwriteFileSync(process.env.MARKER, 'ran');\n";
+
+// T (declaration + source), P (practice tree: T plus the archived evidence) and
+// I (integrated tree: P with different evidence). Returns helpers to build the
+// saved practice JSON from P and a throwaway two-parent commit for any tree.
+function reuseFixture(declarationText = declaration(['node', 'scripts/check.mjs'])) {
+  const dir = repository();
+  const marker = join(dir, '..', `${dir.split('/').pop()}-marker`);
+  put(dir, '.osgk/integration-check.yaml', declarationText);
+  put(dir, 'scripts/check.mjs', CHECK_SCRIPT);
+  put(dir, 'src/a.txt', 'a\n');
+  const t = commit(dir, 'T');
+  git(dir, 'checkout', '-q', '-b', 'practice');
+  put(dir, `${ARCHIVE}/evidence.md`, 'practice evidence\n');
+  const p = commit(dir, 'P');
+  git(dir, 'checkout', '-q', '-b', 'integrated');
+  put(dir, `${ARCHIVE}/evidence.md`, 'final evidence\n');
+  put(dir, `${ARCHIVE}/evidence/x.txt`, 'captured\n');
+  const i = commit(dir, 'I');
+  const listing = (commitId) => git(dir, 'ls-tree', '-r', '-z', '--full-tree', commitId).split('\0').filter(Boolean).map((row) => {
+    const [head, path] = row.split('\t');
+    const [mode, , blob] = head.split(' ');
+    return { path, mode, blob };
+  });
+  const bytes = execFileSync('git', ['cat-file', 'blob', `${t}:.osgk/integration-check.yaml`], { cwd: dir });
+  const practice = (overrides = {}) => ({ integrationCheck: {
+    status: 'pass', treeId: git(dir, 'rev-parse', `${p}^{tree}`), targetCommit: t, change: 'demo',
+    runs: [{ declarationDigest: digestDeclaration(bytes), status: 'pass' }], checkedTree: listing(p), ...overrides } });
+  const throwaway = (treeCommit) => git(dir, 'commit-tree', `${treeCommit}^{tree}`, '-p', t, '-p', p, '-m', 'throwaway');
+  const run = (ref, saved) => runCheck({ root: dir, ref, practice: saved, env: { ...process.env, MARKER: marker } });
+  return { dir, marker, t, p, i, practice, throwaway, run, listing };
+}
+
+test('AE-8 a matching practice pass is reused: status reused, no command, exit 0, CLI says reused from', async () => {
+  const f = reuseFixture();
+  try {
+    const record = await f.run(f.throwaway(f.i), f.practice());
+    assert.equal(record.status, 'reused', JSON.stringify(record));
+    assert.equal(record.reusedFrom, f.practice().integrationCheck.treeId);
+    assert.equal(record.reason, 'only-evidence-differs');
+    assert.equal(record.treeId, git(f.dir, 'rev-parse', `${f.i}^{tree}`));
+    assert.equal(existsSync(f.marker), false, 'no command may run on reuse');
+    assert.equal(exitCodeForStatus('reused'), 0);
+    assert.equal((await f.run(f.throwaway(f.p), f.practice())).reason, 'identical-tree');
+
+    const saved = join(f.dir, '..', `${f.dir.split('/').pop()}-practice.json`);
+    writeFileSync(saved, JSON.stringify(f.practice()));
+    const written = [];
+    const original = process.stdout.write;
+    process.stdout.write = (chunk) => { written.push(String(chunk)); return true; };
+    try {
+      await runIntegrationCheckCli(['run', '--ref', f.throwaway(f.i), '--practice', saved], f.dir);
+    } finally { process.stdout.write = original; process.exitCode = 0; rmSync(saved, { force: true }); }
+    const text = written.join('');
+    assert.match(text, /pre-integration check: reused from /u);
+    assert.doesNotMatch(text, /check: pass/u);
+    assert.equal(parseRunArgs(['--ref', 'x', '--practice', 'y']).practice, 'y');
+    assert.throws(() => parseRunArgs(['--practice', 'y']), /practice-requires-ref/u);
+  } finally { cleanup(f.dir); rmSync(f.marker, { force: true }); }
+});
+
+test('AE-8 every unmet reuse condition runs the check and names the first failed one', async () => {
+  const f = reuseFixture();
+  try {
+    const good = f.practice().integrationCheck;
+    const listing = good.checkedTree;
+    const unreadable = join(f.dir, 'missing.json');
+    const srcChanged = (() => {
+      git(f.dir, 'checkout', '-q', 'integrated');
+      put(f.dir, 'src/a.txt', 'changed\n');
+      return commit(f.dir, 'I with source change');
+    })();
+    const otherChange = (() => {
+      put(f.dir, 'openspec/changes/archive/2026-01-01-demo2/evidence.md', 'other\n');
+      return commit(f.dir, 'I with another change\'s evidence');
+    })();
+    const cases = [
+      ['practice-unreadable', f.i, unreadable],
+      ['practice-unreadable', f.i, { integrationCheck: { ...good, checkedTree: undefined } }],
+      ['practice-unverified', f.i, f.practice({ checkedTree: listing.slice(1) })],
+      ['practice-not-passed', f.i, f.practice({ status: 'fail' })],
+      ['target-changed', f.i, f.practice({ targetCommit: f.p })],
+      ['declaration-changed', f.i, f.practice({ runs: [{ declarationDigest: 'f'.repeat(64) }] })],
+      ['tree-differs:src/a.txt', srcChanged, f.practice()],
+      [`tree-differs:openspec/changes/archive/2026-01-01-demo2/evidence.md`, otherChange, f.practice()],
+    ];
+    for (const [reason, treeCommit, saved] of cases) {
+      rmSync(f.marker, { force: true });
+      const record = await f.run(f.throwaway(treeCommit), saved);
+      assert.equal(record.status, 'pass', `${reason}: ${JSON.stringify(record)}`);
+      assert.deepEqual(record.reuse, { applied: false, reason });
+      assert.equal(existsSync(f.marker), true, `${reason}: the check must run`);
+    }
+    // Without --practice nothing changes: no reuse field.
+    assert.equal((await runCheck({ root: f.dir, ref: f.throwaway(f.i), env: { ...process.env, MARKER: f.marker } })).reuse, undefined);
+  } finally { cleanup(f.dir); rmSync(f.marker, { force: true }); }
+});
+
+test('AE-8 a declaration that opts out is never reused', async () => {
+  const f = reuseFixture(`${declaration(['node', 'scripts/check.mjs'])}reuse-practice-pass: false\n`);
+  try {
+    const record = await f.run(f.throwaway(f.i), f.practice());
+    assert.equal(record.status, 'pass', JSON.stringify(record));
+    assert.deepEqual(record.reuse, { applied: false, reason: 'opted-out' });
+    assert.equal(existsSync(f.marker), true);
+  } finally { cleanup(f.dir); rmSync(f.marker, { force: true }); }
 });
