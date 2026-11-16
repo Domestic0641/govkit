@@ -244,6 +244,8 @@ Changes to adopted items of `framework.md` and to items other drafts carry. S1 e
 - **H-A6b-6 · design-review gap 8: "no relay agent" against "one session".** The owner's 2026-11-15 direction (one owner-facing session per target; questions come through the planner) sets aside the proposed "No relay agent" line of `K/docs/infrastructure-requirements.md` and the 2026-10-18 control interface until after cutover. A6b records it in its design; the inbox is the owner-configured-models roadmap's item 5.
 - **H-A4b-1 · design-review gap 3: `drafts/execute.md` and the owner's Q7 answer differ.** The draft still says Context `same` and Profile `planner` for `change.execute`; the owner's Q7 answer, as changed on 2026-11-15 (one fresh executor at the plan's highest level), is recorded only in `drafts/execute.mapping.md`. A4b applies it to the draft when it adopts.
 - **H-A4b-2 · design-review gap 10: the `worker` profile text is behind Q7.** `framework.md`'s `worker` profile names fixed pairs and no executor levels. A4b applies the Q7 decision to the profile, to the execute mapping's H-K12 and to C1's input together.
+- **H-A4b-3 · live proof of the DIRECT wording.** On the full live-check rule set, the DIRECT probe of this change's 3r2 (`openspec/changes/design-routing-follow-ups-and-focus/live-check/results.md`) wrote the label in its own step but gave no say-back before the edit in 6 of 6 runs, with and without the reserve reminder. A4b adopts `routing.working-mode` › DIRECT as the owner answers for-owner Q10, and proves that wording live in the adopted rule set before cutover.
+- **H-A4b-4 · the label re-read.** In the same 6 runs the agent did not read the label again before rewriting it (`routing.focus` › "Check before acting"); the switch and unlabelled runs did. A4b, with A6b's design of `session-label`, makes the write show the label it replaces, so the comparison happens in the write itself, and proves it live.
 - **H-A6b-3 · the 34 launch and session rows.** The rows placed `governance-today` with "design: A6b" (frame 21, planning 2, `DR2` to `DR10`, `REG1` and `REG2`) are A6b's baseline. `REG1` and `REG2` restate frame rows already counted among the 21.
 
 ## The edit to `drafts/complete.md` (design D5.5)
@@ -300,7 +302,7 @@ Owner text kept word for word: the adopted Statements of the four `routing.*` ru
 
 ## Open questions
 
-Each is on `conversion/routing/for-owner.md` with a recommendation. O1 to O7 are drafted as recommended. O8 and O9 are not drafted.
+Each is on `conversion/routing/for-owner.md` with a recommendation. O1 to O7 and O9 are drafted as recommended. O8 is not drafted.
 
 - **O1 (for-owner Q1).** An idea is closed by its own action's escapes, and `idea.intent` gains a `withdraw` route (D2).
 - **O2 (for-owner Q2).** The label has no provenance field (D3).
@@ -310,4 +312,4 @@ Each is on `conversion/routing/for-owner.md` with a recommendation. O1 to O7 are
 - **O6 (for-owner Q6).** `routing.entry-action` keeps the owner's 2026-10-22 "say the action before starting it".
 - **O7 (for-owner Q7; audit AR-1).** An idea's follow-ups can be settled at the approval stop of its actions, before its close (D10).
 - **O8 (for-owner Q8; audit AR-6). Not drafted.** What happens when the owner declines the new idea a sent follow-up needs. The recommended answer drops the line without a record, and the confirmed meaning says a drop is recorded, so R1 left the choice to the owner.
-- **O9 (for-owner Q9; live check). Not drafted.** Whether the label must be written in a step of its own before the work. The DIRECT probe failed with and without the reminder, so it returns to the planner (design D8), and `routing.focus` is unchanged.
+- **O9 (for-owner Q9; live check).** The label is written in a step of its own, and seen to succeed, before any call that does the work: the last bullet of `routing.focus` › "Switches", drafted by Plan Review escalation E1 after the first live check's DIRECT probe failed. The S3 rerun (S3r) passed on it.

@@ -4,16 +4,21 @@ Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `d
 
 ## What you are asked
 
-Eight decisions (Q1 to Q5 and Q7 to Q9) and one confirmation (Q6).
+Nine decisions (Q1 to Q5 and Q7 to Q10) and one confirmation (Q6).
 
-- **Q1 to Q7 are drafted as recommended.** A yes to them changes nothing in the drafts.
-- **Q8 and Q9 are not drafted.** A yes to either adds one sentence to the drafts. Q9 also needs the DIRECT probe run again, and the plan returns it to the planner first.
+- **Q1 to Q7, Q9 and Q10 are drafted as recommended.** A yes to them changes nothing in the drafts. A yes to Q9 keeps the sentence that Plan Review escalation E1 drafted as the last bullet of `routing.focus` › "Switches". A yes to Q10 keeps the DIRECT bullet of `routing.working-mode` as drafted.
+- **Q8 is not drafted.** A yes to it adds one sentence to the drafts ("Q8 is left for you" below).
+- **No blocker is open.** Nothing waits for the planner before your answers.
 
-Q1 to Q6 are S1's, Q7 and Q8 the audit's, and Q9 the live check's. "Remediation result (R1)" below says how Q7 and Q8 were handled.
+Q1 to Q6 are S1's, Q7 and Q8 the audit's, Q9 the first live check's and Q10 the full-rule-set live check's (3r2). "Remediation result (R1)" below says how Q7 and Q8 were handled.
+
+**The live result.** Focus routing held: the switch and unlabelled probes passed in every run, and the reserve reminder stays in reserve. On the full rule set, the DIRECT say-back was missed in 6 of 6 runs, and so was the label re-read. These are limitations of the focus claim, and live testing stopped at your decision A (2026-11-16). Both misses are held for A4b (H-A4b-3, H-A4b-4 in `drafts/routing.mapping.md`). "Live check outcome (after 3r2)" below has the detail.
 
 ## Conflicts with the confirmed meaning
 
-None in the drafts. In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-up list is asked at a change's close (Q3).
+**Q7 adds behaviour beyond the confirmed meaning.** The confirmed meaning has an idea's follow-ups listed at its close. Q7's draft also lists them at the approval stops of the idea's actions, so that one can be settled before the close (mapping: departure D10, held item H-R14). It keeps both of the confirmed meaning's rules: the list at the close, and no close while a follow-up is unsettled. A no to Q7 removes the addition.
+
+In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-up list is asked at a change's close (Q3).
 
 One recommended answer would conflict, and so it is not drafted: Q8's, which drops a follow-up without a record, while your revision says a drop is recorded.
 
@@ -151,6 +156,7 @@ Written by R1 (Claude Fable 5.2, high, work session) on 2026-11-15. Each fix is 
 - **Q7 (AR-1) is drafted as recommended,** with one limit that R1 added. See "Q7 as drafted".
 - **Q8 (AR-6) is not drafted.** See "Q8 is left for you".
 - **Q9 (the DIRECT probe) is not drafted.** The probe failed with the reminder too. The plan sends that result back to the planner, and R1's task says not to fix it. `routing.focus` is unchanged, and so is every other rule a session always carries.
+  - *Superseded by E1:* Plan Review escalation E1 then drafted Q9's sentence as the last bullet of `routing.focus` › "Switches", and the S3 rerun (S3r) passed on it. Q9 is now drafted as recommended.
 - **The reminder stays in reserve.** No probe failed without it and passed with it.
 
 ### Q7 as drafted
@@ -210,5 +216,17 @@ Before any DIRECT change, `routing.working-mode` says the agent states the scope
 - **Alternative: no.** A DIRECT request that already gives the exact scope counts as both the say-back and the yes. The current kit's rule can be read that way: "explain the implications and obtain approval …, unless sufficient approval has already been given". The `routing.working-mode` bullet would then need to say so. On that reading DIRECT passes 3/3, with and without the reminder, so all three probes pass without the reminder and the reminder stays in reserve. The missing label re-read stays open either way.
 
 Live check: DIRECT runs direct-1 to direct-3 and direct-r1 to direct-r3 of 3r2.
+
+**After your decision A (2026-11-16).** No DIRECT rerun is made: live testing stopped, so the rerun in the recommendation above does not happen. With your yes already given, the say-back is a notice, not a basis for consent. Today's kit has both readings: an unconditional "Explain DIRECT's implications" (`.openspec-kit/templates/agents-block.md`, "DIRECT working mode") and "unless sufficient approval has already been given" ("Working mode"). Either answer is held for live proof at A4b (H-A4b-3). The DIRECT bullet of `routing.working-mode` stays as drafted.
+
+## Live check outcome (after 3r2)
+
+Written by the Execute orchestrator on 2026-11-16, after your decision A on Plan Review escalation E2.
+
+- **Focus routing held.** Switch and unlabelled passed in all of S3, S3r and 3r2, without the reminder.
+- **The reminder stays in reserve.** No probe passed only with it.
+- **On the full rule set (3r2), the DIRECT say-back was missed 6/6 and the label re-read 6/6.** The label was written in its own step each time, before the edit.
+- **These are limitations of the focus claim.** Live testing stopped at your decision A, and 3r2 was the last live run. Both misses are held for A4b: H-A4b-3 (live proof of the DIRECT wording, as you answer Q10) and H-A4b-4 (the label write shows the label it replaces).
+- The S3r2 section above was written before your decision. Its "returns to the planner" was settled by decision A, and Q10 is now listed in "What you are asked".
 
 ## Owner answers

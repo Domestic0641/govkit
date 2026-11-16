@@ -68,11 +68,14 @@ contradict a decision.
 ## Next step
 
 **A6a, change `design-routing-follow-ups-and-focus`: the planner and the
-owner's answers.** S1, S2, S3 and R1 are done. Every held routing row is
-placed and the drafts are in `drafts/routing.md`. The audit's findings are
-fixed or with the owner. The live focus check's DIRECT probe failed with and
-without the reserve reminder, so under design D8 that result returns to the
-planner. The owner's questions Q1 to Q9 are in
+owner's answers.** S1, S2, S3, R1, E1, S3r, CR4 and 3r2 are done. Every
+held routing row is placed and the drafts are in `drafts/routing.md`. The
+audit's findings are fixed or with the owner. Live result: focus routing
+held, and the reserve reminder stays in reserve. On the full rule set (3r2)
+the DIRECT say-back was missed 6/6 and the label re-read 6/6; these are
+limitations of the focus claim, held for A4b (H-A4b-3, H-A4b-4), and live
+testing stopped at the owner's decision A (2026-11-16). No blocker is open.
+Next: Change Review round 2, then the owner's answers to Q1 to Q10 in
 `conversion/routing/for-owner.md`. The paragraph below is the earlier next
 step, for A1c, which is complete.
 
@@ -498,6 +501,9 @@ nothing under `openspec-kit2/` changed except one path cite in
 | S2 audit | Claude Opus 5.5 high | `conversion/routing/audit.md` | done, `S2 audit`: 9 findings, 5 material |
 | S3 live focus check | Claude Opus 5.5 high (probes at low) | `live-check/results.md` in the change folder | done, `S3 live check`: switch and unlabelled passed 3/3; DIRECT failed 0/3 with and without the reminder |
 | R1 remediation | Claude Fable 5.2 high | the audit's nine findings | done, `R1 remediation` |
+| E1 correction | Execute orchestrator | `routing.focus` › "Switches": the label written in a step of its own | done, `fb580b31` |
+| S3r live check rerun | Claude Opus 5.5 high (probes at low) | rerun on E1's text, focus rules only | done, `4d817e3b`: switch, DIRECT and unlabelled passed 3/3 without the reminder |
+| 3r2 full-rule-set rerun | Claude Opus 5.5 high (probes at low) | rerun on CR4's text, every rule a session always carries | done, `90700122`: DIRECT 0/3 strict (say-back); live testing stopped, owner decision A |
 
 State after S1:
 
@@ -535,6 +541,25 @@ State after R1 (it replaces the lines above where they differ):
   at base.
 - Open for the owner: Q1 to Q9 of `conversion/routing/for-owner.md`. Q1 to
   Q7 are drafted as recommended. Q8 and Q9 are not drafted.
+
+State after E1 and CR-R1 (it replaces the lines above where they differ):
+
+- E1: Q9's sentence is the last bullet of `routing.focus` › "Switches"
+  (`fb580b31`), and the S3 rerun passed on it 3/3 in all three probes.
+- CR4: the pointer clause in `routing.primary-idea-first` › Intent
+  (`d904c023`). It is not part of the live-check rule set.
+- 3r2, on every rule a session always carries: switch and unlabelled
+  passed 3/3; DIRECT failed 0/3 strict, with and without the reminder,
+  because the say-back was missed. The label re-read was also missed in
+  the same 6 runs.
+- Live result: focus routing held, and the reminder stays in reserve. The
+  say-back and label re-read misses are limitations of the focus claim.
+  Live testing stopped at the owner's decision A (2026-11-16).
+- Held items for A4b: H-A4b-3 (live proof of the DIRECT wording) and
+  H-A4b-4 (the label write shows the label it replaces) are new.
+- Open for the owner: Q1 to Q10 of `conversion/routing/for-owner.md`. Q1
+  to Q7, Q9 and Q10 are drafted as recommended. Q8 is not drafted. No
+  blocker is open.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
