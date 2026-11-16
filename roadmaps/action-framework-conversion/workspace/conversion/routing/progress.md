@@ -595,3 +595,26 @@ R3 is complete: one commit, `R3 redraft`. R3 ticked no task, wrote no evidence f
 - **For the planner, unchanged.** Frame and review `check-mapping` outputs differ from the base files by the one problem that came with the merge of `main`.
 - **Owner questions open:** Q1 to Q6 and Q9 to Q11. Q3 and Q5 are restated for D10. Q7 and Q8 are replaced by D10. Six drafting choices are put to the owner for correction only.
 - **New for A4b:** H-R16 to H-R18, H-A4b-5 and H-A4b-6. **Revised for A1d:** H-A1d-1. **New for A6b:** H-A6b-8. **Withdrawn (D10):** H-R4 and H-X1.
+
+## Sitting S3a: audit after round 3 (Claude Opus 5.5, high, work session, 2026-11-16)
+
+### Handoff note (S3a)
+
+S3a is complete: one commit, `S3a audit`. It changed three files: `audit.md` (the new section "Audit after round 3"), `for-owner.md` (the new section "Audit after round 3 (S3a)" with Q12, placed before "Owner answers") and this note. S3a fixed nothing, ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Clean.** These parts have no finding:
+  - D10 coverage: items 1 to 11, the clause table and every surface, with D9 traces only in history and in the held always-on wording;
+  - closing rule and guard;
+  - byte identity (identical, 19299 bytes);
+  - confirmed meaning (seven parts present, or departed with approval);
+  - scope (84 paths, all inside the Effect envelope; no ledger or register change).
+- **Locators:** 433 rows, 0 failures, once the script merges the two items with id `follow-ups`; 526 lead references and 18 single-quoted ones resolve. One parser finding (AR3-4).
+- **Replays (a) to (g)** were run on real subjects: A1c and `action-framework`; the owner's O-b cleanup protocol (H-L1); `area-based-test-selection` with `test-suite-standards`; the withdrawn Windows handoffs packet; this change with the poll change; `kit-work-return-across-worktrees`; `2026-11-15-test-rules`. All pass on paper. (b) step 5 meets AR3-1, and (e) step 5 meets AR3-3.
+- **Remediation: 4 items,** so R3f runs after PL (task 9.5, `C/sittings/r3f-fixes.md`).
+  - Material: AR3-1 (a follow-up that the change's own proposal pointed at it counts as new at the first task boundary, so the executor takes a false blocked route). It needs the owner's answer to Q12 before R3f changes it.
+  - Minor: AR3-2 (where `point` keeps the owner's words; the closing message's next steps), AR3-3 (the route a "not accepted" follow-up takes), AR3-4 (the "## Trace" template line parses as a stray rule; older than R3).
+- **R3's judgments.** All twelve are stated in the drafts. Judgment 5 (the first task boundary comes before the first unit) makes AR3-1 bite at once, but AR3-1 comes from D10 item 5's definition of "new", not from the judgment. The other eleven hold.
+- **For the planner.**
+  - Q12 is new in `for-owner.md`. "What you are asked" there still lists Q1 to Q11 only, and S3a did not edit it.
+  - Frame and review `check-mapping` outputs still differ from the base files by the one problem that came with the merge of `main`.
+- **For PL.** No plain-language finding is reported here. The three reconciling sentences and H-A4b-6 are as R3 left them.

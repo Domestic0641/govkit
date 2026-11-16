@@ -353,4 +353,21 @@ Written by the Execute orchestrator on 2026-11-16, after your decision A on Plan
 - **These are limitations of the focus claim.** Live testing stopped at your decision A, and 3r2 was the last live run. Both misses are held for A4b: H-A4b-3 (live proof of the DIRECT wording, as you answer Q10) and H-A4b-4 (the label write shows the label it replaces).
 - The S3r2 section above was written before your decision. R2 brought its stale sentences up to date on 2026-11-16: the result did not return to the planner for a rerun, and Q10 is listed in "What you are asked".
 
+## Audit after round 3 (S3a)
+
+Written by the S3a auditor (Claude Opus 5.5, high, work session) on 2026-11-16. The audit is in `audit.md`, "Audit after round 3". It found one item that needs your decision (AR3-1). The other three are minor fixes for R3f.
+
+### Q12. Should a follow-up that a change's plan already covers stop its execution?
+
+**What happens now.** An idea's follow-ups can become part of a change. At `change.propose`, you agree which follow-ups the change covers, and they are pointed at the change. During execution, the executor checks for new follow-ups at each task boundary. Under your round 3 decision, a follow-up is new unless `review.dispose` has already named it. So at the first task boundary, those planned follow-ups count as new. The executor stops before any work, records a blocker, and goes to `review.dispose`. `review.dispose` finds that nothing needs changing, names them, and execution resumes.
+
+**What it costs.** Nothing is lost. But every change that takes follow-ups from its idea gets one false stop and one extra `review.dispose` run, unless a plan-review correction happened to dispose them first.
+
+**Options.**
+
+1. **Keep it as decided.** The drafts and this file say the extra stop is a known cost.
+2. **A follow-up that the change's own `change.propose` pointed at it is not new.** The follow-up's file already records the pointing in its `note`, so nothing new is stored. The note line must then name the action that pointed it.
+
+**Recommendation:** 2. It keeps the executor's stop for follow-ups that really appear during execution, which is the case your comment on execution was about.
+
 ## Owner answers
