@@ -277,3 +277,108 @@ dispositioned.
   empty; nothing here is accepted design. A4b adopts and applies the
   answers.
 - **Result:** pending. It is not inferred.
+
+## Owner-requested review of round 2 and the owner's feedback (2026-11-16)
+
+- **Request:** "I want you to route all of these findings and feedback items
+  to Fable High, Fable 5.2 High for review."
+- **Packet:** `evidence/2026-11-16-cr2-owner-review-packet.md`. It holds
+  CR5 to CR7, the replays, the owner's points B1 to B6, the owner's
+  simplification of follow-ups, and the planner's restatement of it.
+- **Session:** `6aabc007-4c43-4fec-afc5-8753e42ab328`, `pi-reviewer`,
+  `claude-bridge/claude-fable-5-2`, thinking high, isolated, baseline
+  `2a15af7a`. Read-only.
+- **Interruption and resumption:**
+  - This checkout's helper stopped and archived the session at its fixed
+    600-second ceiling. The session had finished checking and was drafting
+    its report.
+  - The owner directed: "Look at the session record and resume it.
+    Unacceptable to lose it. The timeout issue was fixed subsequently in
+    osgk".
+  - The planner resumed the session with one `paseo send` asking for the
+    final report, then waited with `paseo wait`. This is an owner-directed
+    exception to the helper-only send rule, recorded as "waived", not
+    "passed".
+  - The helper's post-check did not run. The planner checked instead that
+    the worktree was clean, with no new commit, at `6cb42c18`.
+- **Result:** `evidence/2026-11-16-cr2-owner-review-fable-high.md`. It has
+  14 Feedback Items, Review Findings 1 to 4 and a Limitations section.
+
+### Stage 2
+
+The reviewer's evidence citations were spot-checked against the files.
+
+Accepted as findings:
+
+- **FI1 (CR5).**
+  - The tick-order cause recurs.
+  - A correction makes the waiver moot. The waiver is asked only if the
+    owner accepts the current drafts.
+- **FI2, FI3 (CR6, CR7).** The fixes are folded into any Execute pass:
+  - O10 and the mapping's opening paragraph;
+  - three more stale sentences in `for-owner.md`.
+- **FI4 (replays).**
+  - Round 2's verdict carries the limitation: a planner walk-through of
+    the final text, not D6's real-subject replay.
+  - Replay (c) leaves unstated where "applied" is recorded.
+- **FI5.** Change destinations are needed in any case. H-R10 already
+  addresses lines to other targets.
+- **FI7.**
+  - Outside GOVERNED there is no carrier for a line to an existing idea.
+  - There is a cross-repository case.
+  - The project's own capture is already `routing.working-mode` ›
+    OPERATE.
+- **FI8.** The sender still records the owner's decision and its own
+  close. It is not updated when the destination acts.
+- **FI9.**
+  - Recommend consolidation for a common purpose.
+  - Name the cost: one trace table per absorbed idea.
+  - Hold the moving of an active change under a sequence.
+- **FI10.** The planner's footer reasoning overstated the live result.
+  - The 6/6 label-re-read misses were DIRECT runs only, three of them
+    with the reminder.
+  - The footer reopens decision M4.
+  - Treat it as an owner question with a held item, not a design in this
+    pass.
+- **FI11.** The simplification is sound. Its seven undefined points are
+  accepted as the scope any correction must settle:
+  - the closing rule;
+  - where the read looks;
+  - which actions collect lines;
+  - verification at the destination;
+  - unreachable lines;
+  - who owns the fact;
+  - work outside GOVERNED.
+- **FI12.** Ask "create idea X?" at the acceptance stop, so that a no is a
+  recorded drop. The intent's links are the match.
+- **FI13.** Approval of each line when written, as restated, is not
+  recommended. It conflicts with confirmed outcome 2 and loses lines where
+  no owner is present. The alternative is for the owner to decide each line
+  once, after which it surfaces. The choice is the owner's.
+- **FI14.** A correction inside this change is the right route, since A4b
+  is adoption only.
+  - The plan shows before and after per clause.
+  - It has a terminal rule: this is the last correction cycle.
+  - The scope is trimmed as listed.
+- **RF1.** "No live test" holds only if the always-on Statements stay
+  byte-identical to `run-3/rules.md`, checked by re-extraction.
+  Otherwise the owner agrees a restated limitation.
+- **RF2.** The full list of surfaces that hard-code "send" goes into the
+  Change Update and the task file. It includes:
+  - `complete.md`, `design.md` and the sittings' replay (a);
+  - `routing.primary-idea-first` › Intent (CR4);
+  - `routing.close-with-a-trace`;
+  - the mapping's departures and settlements;
+  - `STATUS.md`.
+- **RF3.** Round 3 adds the new replay cases on real subjects. The
+  recommended coverage is `effectively-new`, so Stage 1 runs isolated.
+- **RF4.** The strain on A4b's boundary from H-A4b-3 and H-A4b-4 is
+  carried to the roadmap reconciliation at Change Complete.
+
+**Result:** no correction is routed yet. Owner decisions are needed on:
+
+- the simplification with its refinements;
+- the approval model;
+- the footer;
+- the always-on Statements;
+- the terminal rule and round 3 coverage.
