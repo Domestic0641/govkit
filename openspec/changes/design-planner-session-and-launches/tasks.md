@@ -57,13 +57,14 @@ audit and fix work, and never tick these tasks.
   - A `returned` or `launched` result ends this Execute session with the helper's report. If the handoff cannot start, return its manual packet.
 - [ ] 3.2 In the Execute session that Plan Review starts after the read, copy the owner's answers into the sheet.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: owner's read (design D6)" with the owner's answers word for word, the sorting of each one (no change, text change or meaning change) and a result, and that no meaning change is left open there. Otherwise stop (design D8).
-  - Copy the answers word for word into "Owner answers" of `W/conversion/sessions/for-owner.md`, with the date. Change nothing else.
+  - Copy the owner's three messages of that section word for word, in order, into "Owner answers" of `W/conversion/sessions/for-owner.md`, each with its date and the subsection it comes from ("Owner's answers", "Owner's reply to the proposed correction", "Owner's confirmation"). Change nothing else.
   - Commit `A6b owner read: answers`, and record the commit in `C/evidence.md`.
-- [ ] 3.3 If the planner sorted any answer as a text change, launch F1 per design D2 (`C/sittings/f1-owner-answers.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F1 not needed" with the reason. Expected from F1:
-  - one commit `F1 owner answers`, with paths inside S1's list;
-  - the script with `--check` exits 0, and `check-server.mjs` ends with `0 problems`;
-  - F1's handoff note in `progress.md` names each answer and where it was applied, and its rows are in the "Rewrite coverage" table;
-  - the note names no conflict with the confirmed meaning. A named conflict is a stop (design D8).
+- [ ] 3.3 If the planner sorted any answer as a text change or a meaning change, launch F1 per design D2 (`C/sittings/f1-owner-answers.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F1 not needed" with the reason. At the read of 2026-11-16 the planner sorted four text changes and three confirmed meaning changes, so F1 runs. Expected from F1:
+  - commits `F1 rules`, `F1 held text` and, last, `F1 owner answers`, with paths inside S1's list;
+  - the script with `--check` exits 0; from K, `check-framework.mjs` exits 0 with 41 `ok` lines and `check-server.mjs` ends with `0 problems`;
+  - the script with `--drafts-problems`, saved as `C/evidence/drafts-problems-after-f1.txt`. A difference from the base file is recorded and is not a stop, because S2 reads the file;
+  - F1's handoff note in `progress.md` names each of the owner's points A1 to A12 and where it was applied, and its rows are in the "Rewrite coverage" table;
+  - the note names no conflict with the confirmed meaning as corrected (design D5, "Owner corrections at the early read"). A named conflict is a stop (design D8).
 
 ## 4. Independent audit (S2)
 

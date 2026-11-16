@@ -36,10 +36,11 @@ Four words are used throughout:
 ## Goals and non-goals
 
 **Goals:** the eight outcome parts and the eight decisions of the confirmed
-meaning, drafted in the schema's shape; a home for each of the 34 rows and
-for each drift statement; replacement text, held for A4b, for every
-adopted or drafted passage that names Paseo or `session-launch`; and the
-adapter table.
+meaning, as the owner corrected them at the early read (D5), drafted in
+the schema's shape; a home for each of the 34 rows and for each drift
+statement; replacement text, held for A4b, for every adopted or drafted
+passage that names Paseo or `session-launch`, and for the passages that
+ask for a separate execution approval; and the adapter table.
 
 **Non-goals:** any build or live run; an inbox, session graph or stored
 session index; a Claude Code adapter; any edit to the kit, `AGENTS.md`, K,
@@ -59,7 +60,7 @@ never `anthropic/` unless the owner names it.
 | 0. Collection | Execute orchestrator, script | none | `C/bin/collect-session-inputs.mjs` |
 | S1. Drafting, with the plain-language pass | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/s1-drafting.md` |
 | The owner's early read | the planner, with the owner | (the planner's) | D6 |
-| F1. Owner's answers (only if an answer changes the text; D6) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f1-owner-answers.md` |
+| F1. Owner's answers and corrections (only if an answer changes the text; it does: D5, D6) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f1-owner-answers.md` |
 | S2. Audit and paper replays | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s2-audit.md` |
 | F2. Fix of the audit's list (only if it has an item; D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f2-audit-fixes.md` |
 
@@ -336,7 +337,9 @@ sources and the notes about what the design is not go in the mapping.
 
 These points are settled by the confirmed meaning and the roadmap item.
 S1 drafts them and does not reopen them. Each names the held item it
-settles.
+settles. The owner corrected points 3, 5 and 6 at the early read, and
+added to others: see "Owner corrections at the early read" below, which
+prevails.
 
 1. **One planner session per target.** Every action with Profile
    `planner` and Context `same` runs in the target's planner session. The
@@ -346,12 +349,13 @@ settles.
    design-review item 2.
 2. **Three route kinds.** Every route says one of: continue here; start a
    fresh session, which returns to its caller; or return to the target's
-   planner session.
+   planner session. (Corrected: C2, item 8.)
 3. **Questions come through the planner.** A worker or executor that
    needs the owner returns blocked, with its exact question, and does not
    wait. The planner quotes the question at a stop and names the session
    that asked. The owner's answer reaches the next worker in the owner's
-   words, from the records. Settles H-A6b-5 and design-review item 7. The
+   words, from the records. (Corrected: C1 and C2.) Settles H-A6b-5 and
+   design-review item 7. The
    older "no relay agent" line is set aside until after cutover, and the
    inbox is item 5 of the owner-configured-models roadmap (H-A6b-6,
    design-review item 8).
@@ -363,13 +367,14 @@ settles.
    taken "now" into a fresh planner session for its destination. That
    session is found later from the idea's commits and their trailers. A
    fork that carries the conversation is added only if a real case shows
-   that the conversation was the needed input. Settles H-A6b-1.
+   that the conversation was the needed input. (Corrected: C2, items 4
+   and 9.) Settles H-A6b-1.
 6. **The session interface.** One interface in the `osgk` helper covers
    what depends on the harness: start a session with its profile, model
    and label; send a return; wait for or read a result; find a target's
    sessions; read or write the label; and close. No operation names a
    harness. There is no stored session index: sessions are found from
-   commits and their trailers.
+   commits and their trailers. (Added to: C2, item 10, and A8.)
 7. **The footer (decision 1).** The agent writes no state line in each
    reply. The session's label is stored with the session and shown as its
    name in the harness's own session list. A written line is added only if
@@ -420,10 +425,181 @@ settles.
     no qualified checkout, the owner gets a sanitized handoff to carry
     themselves. Settles H-A6b-8.
 
+#### Owner corrections at the early read (2026-11-16)
+
+The owner read S1's walk-through and changed the design in four places.
+The owner's words, the planner's sorting of them (A1 to A12) and the
+confirmation are in `C/plan-review.md`, "Execute escalation: owner's read
+(design D6)". The points below are settled. F1 drafts them and does not
+reopen them. Where one differs from points 1 to 11 above, it replaces
+them.
+
+**C1. Questions come through the planner, in the planner's words**
+(replaces the second and third sentences of point 3).
+
+1. A worker or executor never asks the owner. It writes its exact
+   question into the records with what it returns.
+2. **The planner may settle the question itself, without the owner.**
+   The owner calls this a key pathway. The planner does so when the
+   answer lies inside what the owner has already approved and inside the
+   planner's own authority. It records its answer, and that the planner
+   gave it.
+3. A question that needs the owner's authority goes to the owner: an
+   approval, a change of meaning, an effect outside the approved
+   envelope, or a choice that is the owner's to make.
+4. The planner brings such a question in its own words. It adds the
+   context and perspective that the worker may lack: what is being asked,
+   what it implies and what it means in practice. It may recommend. It
+   may correct an assumption of the worker's, and says that it does.
+5. The planner never changes the core issue or the facts. It presents
+   them in the most complete, clear, accurate and actionable way.
+6. The owner's exact answer is recorded in the owner's words. The planner
+   may brief the worker in its own words, and the recorded answer stays
+   the authority.
+
+Items 2 and 3 are the planner's reading of where the line lies. The
+owner's sheet says so.
+
+**C2. One shared rule for the session context** (replaces "does not
+wait" and "the next worker" in point 3, and the last sentence of
+point 5).
+
+1. **Where it applies.** At every route between actions where the
+   session context could be reset: whether the target action runs in a
+   session that already holds the work's context, or in a new one. It is
+   not only for the moment after a question.
+2. **Resume is the default.** The work continues in the session that
+   already holds its context. For a planner action that is the target's
+   planner session (point 1). For work that goes back to an executor or
+   a worker, it is that session, when it is still open.
+3. **A reset needs a technical constraint or an issue.** The shared list:
+   - the target action needs another profile or other permissions, as a
+     read-only reviewer does;
+   - the action must be independent of the earlier conversation, as an
+     isolated review is;
+   - another model is named for it;
+   - the session is closed or cannot be reached, or the harness cannot
+     deliver into it;
+   - its context is spent;
+   - it was off track;
+   - several units run at once.
+
+   The list is the planner's reading of "a technical constraint or
+   issue". The owner's sheet says so.
+4. **Two ways to reset.**
+   - *Fresh:* a new session starts from the records alone. This is the
+     usual reset.
+   - *Branch:* a new session starts from a copy of the idle session's
+     conversation, and the original is left as it was. It is for the
+     case where the conversation itself is needed and the same session
+     cannot continue, for example because another model is named. A
+     branch carries the work on. It is not a way to turn one session into
+     several that do the same work.
+5. **The record.** When the choice is not the default, the session that
+   makes it records the choice and its reason in one line.
+6. **Considerations for each action.** Each action whose incoming routes
+   carry this choice adds its own short considerations to the shared
+   rule. F1 finds these actions from the route table of the mapping. For
+   an adopted or already drafted action, the considerations are held
+   text for A4b.
+7. **Earlier decisions stay.** Two contexts are already fixed by the
+   owner, and the rule gives their reasons without reopening them:
+   execution runs in its own session (owner, 2026-11-09: another profile
+   and its own model), and an isolated review is fresh (independence).
+8. **The three route kinds stay** (point 2). The second kind is reworded
+   from "start a fresh session" to "hand the work to another session,
+   which returns to its caller". This rule settles whether that session
+   is resumed, branched or fresh.
+9. **Changing the model partway.** A branch on another model makes it
+   possible to carry one conversation on with a different model. This
+   change designs the mechanism only. Which model runs which step stays
+   with the default pattern and the agreed orchestration (point 9).
+10. **The interface gains two things** (adds to point 6): sending a
+    message to a session that its caller started, and starting a session
+    as a branch of another. Each has a Pi entry and a Claude Code entry
+    in the adapter tables.
+11. **Limits.** Resuming an idle session and branching one are
+    documented for Pi (`cli.md`, "Sessions": `--session`, `--fork`, with
+    `--model` at start; `sessions.md`, "Choose how to branch") and are
+    not proven here. When neither can be done, a fresh session reads the
+    records. The design must work with that fallback alone.
+
+This reverses the roadmap's line that a fork is added "only if a real
+case shows" the need. The mapping records it as a departure.
+
+**C3. Execution follows the approval of the meaning** (a new point).
+
+1. The owner's approval of a change's meaning also approves its
+   execution, inside the approved effects. Execution starts by itself
+   once the plan passes review, when every review finding was fixed
+   inside the approved meaning.
+2. The owner can say "plan only" at the approval. The reviewed plan is
+   then held until the owner starts it.
+3. A finding that needs a change of meaning comes back to the owner. The
+   owner's approval of that correction again covers execution.
+4. This is today's kit behaviour. The adopted text of the new framework
+   asks for a separate execution approval, so F1 writes held replacement
+   text, each with its clause table, for:
+   - `change.propose`, step 5 (`K/framework.md`): "execution is approved
+     separately once the plan passes";
+   - `review.planning`, step 8 `execute-now-or-hold`, and the routes
+     "plan passed" and "hold" that it decides (`K/framework.md`);
+   - the same step as drafted in `W/drafts/review.md`, with its
+     acceptance preview, which stays;
+   - the rule paragraph "Permission to act is not permission to
+     continue" (`K/framework.md`), for its sentence that a passed plan
+     stops before execution;
+   - the sentence "One request for a spanning correction"
+     (`K/framework.md`), which names the execution approval;
+   - the row "The approved plan, or the execution approval" of the launch
+     table in `sessions.launches`, which F1 edits in the draft itself.
+5. F1 searches the adopted and drafted text for any other passage that
+   depends on a separate execution approval, and lists each one it finds
+   with a held item or a reason.
+
+This lies outside the roadmap's A6b item. The mapping records it as a
+departure.
+
+**Q1. The executor has its own profile** (adds to point 4). The answer
+is yes: held item H-S21 stays. A profile says what a session is for and
+what it may do. It never fixes a model. The model comes from the plan,
+an agreed orchestration or the owner's words, and from the profile's
+role only when none of them names one. F1 adds that sentence to the
+launch rule and to the executor profile's held text.
+
+**Text changes** (inside the confirmed meaning):
+
+- **A3, status of a long execution** (adds to point 8). When the owner
+  writes while an executor is running, the planner session reports its
+  progress from what the executor has committed: the tasks done and
+  open in the task ledger, and the last commit. There is no live feed.
+- **A8, no overlapping sessions** (adds to points 4 and 6). Before a
+  session starts, the start operation looks for an open session with
+  the same target, action and profile. It starts no second one, and
+  names the one it found. Units that a plan or an agreed orchestration
+  runs in parallel are the exception.
+- **A10, closing other sessions** (adds to points 1 and 10). A session
+  closes without asking only its own finished worker sessions. Taking
+  over from another planner session, or replacing an older planner
+  session, needs the owner's explicit yes that names it. Until then the
+  work is not started here.
+- **A11, the always-on rule** (adds to point 1). Only the parts of the
+  planner rule that apply outside any action stay in the text every
+  session carries. The rest is shown with the actions that need it. F1
+  splits the rule and keeps the always-on part as short as it can.
+- **Q2, Q3, Q4, Q6, D3 and D4** stand as S1 drafted them.
+
+**Not part of this change:** the owner's future idea that the planner
+assigns a model from how much judgment and detail a task needs (A4).
+The mapping lists it under "Held for others".
+
 #### Left to drafting
 
 S1 decides these, inside the settled design, and records each choice with
-its reason in the mapping:
+its reason in the mapping. F1 does the same for the owner's corrections:
+the id and wording of the context rule, which actions carry their own
+considerations, and what the two new interface operations take and
+return.
 
 - the ids, titles and wording of the rules and commands, checked against
   the ids already in `K/framework.md` and the drafts;
@@ -446,7 +622,8 @@ recommendation and says so.
 
 1. **`W/drafts/sessions.md`.** It starts with a one-paragraph note of its
    origin and holds, in this order:
-   - the rules for points 1 to 5 and 8 to 11;
+   - the rules for points 1 to 5 and 8 to 11, and, after F1, the rule
+     for the session context (C2);
    - one new command: the session interface, with its operations (points
      6 and 7). Commands that `K/framework.md` already has
      (`session-launch`, `worktree`, `branch-cleanup` and `model-roles`)
@@ -479,7 +656,11 @@ recommendation and says so.
        `routing.follow-up-outcomes` › "Cleanup" in `W/drafts/routing.md`,
        and its adapter item A7;
      - the two mentions of `session-launch` in `W/drafts/review.md` and
-       `W/drafts/review.mapping.md`.
+       `W/drafts/review.mapping.md`;
+     - after F1: the passages of C3, item 4; the considerations of each
+       adopted or drafted action that faces the context choice (C2,
+       item 6); and any change that the context rule needs in
+       `K/schema/action-schema.md` §6a.
 
      Every line that names Paseo or `session-launch` in adopted or
      drafted text is covered by one of these items (9 lines at
@@ -608,8 +789,8 @@ existing rules and adds none:
      only after that Plan Review returns the plan stable.
 5. **Execute resumes.** Its orchestrator copies the answers word for word
    from `C/plan-review.md` into "Owner answers" of `for-owner.md` and
-   commits them. It launches F1 when any answer is a text change, and
-   otherwise records "F1 not needed".
+   commits them. It launches F1 when any answer is a text change or a
+   confirmed meaning change, and otherwise records "F1 not needed".
 
 The kit already keeps an Execute escalation section outside Plan Review's
 round count. The escalation uses no correction cycle, because the plan is
@@ -618,8 +799,17 @@ not corrected.
 F1 applies the answers and nothing else. It also brings the walk-through
 and the questions up to date, so that no position from before the answers
 remains as current. An answer that F1 finds in conflict with the confirmed
-meaning is not applied: F1 says so in its handoff note, and the
-orchestrator escalates it (D8).
+meaning as corrected is not applied: F1 says so in its handoff note, and
+the orchestrator escalates it (D8).
+
+**What happened at the read (2026-11-16).** The owner answered in three
+messages. Three answers changed the confirmed meaning (C1, C2 and C3),
+and the owner confirmed the correction with "approve". Change Update
+wrote it into D5, "Owner corrections at the early read", and Plan Review
+returned the corrected plan stable (`C/plan-review.md`). F1 therefore
+applies the text changes and the corrections together, from D5. The
+orchestrator copies all three of the owner's messages into "Owner
+answers".
 
 The read is input to the drafts. It is not acceptance: Human Acceptance 1
 comes after Change Review.
@@ -627,7 +817,9 @@ comes after Change Review.
 ### D7. Sitting 2: audit and paper replays
 
 S2 is a fresh session that has not seen S1 or F1. It fixes nothing. It
-writes `W/conversion/sessions/audit.md` in ten parts:
+audits the text as F1 left it, against the confirmed meaning as the owner
+corrected it (D5). It writes `W/conversion/sessions/audit.md` in ten
+parts:
 
 1. **Rows, mechanical.** The `rows` section of the script's `--check`, and
    every Locator opened: it resolves to an item of the drafts, an `H-S<n>`
@@ -644,28 +836,36 @@ writes `W/conversion/sessions/audit.md` in ten parts:
    - **(a) A question through the planner.** A6a's Execute escalation E2
      (`plan-review.md`, "Execute escalation E2", and `evidence.md` §10.2,
      §10.3 and §11, in the archived A6a change): the executor returns
-     blocked with its
-     exact question; the planner quotes it at a stop and names the session;
-     the owner's decision A reaches the next worker in the owner's words,
-     from the records.
+     blocked, with its exact question in the records; the planner decides
+     that the question needs the owner, and brings it in its own words
+     without changing the issue or the facts; the owner's decision A is
+     recorded in the owner's words; and the context rule settles whether
+     the executor resumes or a new one starts, with the reason. The same
+     replay takes A6a's escalation E1 (`plan-review.md`, "Execute
+     escalation E1") as the case that the planner settled itself,
+     without the owner.
    - **(b) A fresh review.** A6a's isolated Change Review Stage 1 of round
      3 (`evidence/2026-11-16-cr3-stage1-opus-high.md` in the archived A6a
      change): it launches with no manual step, with the model the plan
      names, and its result returns to the planner session, which waits in
-     its turn.
+     its turn. The context rule gives the reason that the review is
+     fresh.
    - **(c) A follow-up taken now.** This change's own start (`C/proposal.md`,
      "Session trace"): the owner's "ok start a6b." in A6a's planner
      session becomes, in one step, a fresh planner session for the new
      target, with its label, and that session is found later from the
      target's commits. The replay names each step that today needed and
-     the design removes.
+     the design removes. It also says what the context rule chooses for
+     the continuation planner, which today read the source session's
+     conversation: fresh or a branch, and why.
    - **(d) An orchestrated sequence.** A6a's 14 sittings (the table in
      design D1 of the archived A6a change, and their launch records in its
      `evidence.md`): the sequence is written as an agreed orchestration
      under the four limits, and each sitting is traced through the
      interface's operations, from start to close, with nothing missing.
-     A6a's escalations E1 and E2 are replayed as departures that return to
-     the owner.
+     For A6a's escalations E1 and E2, the replay says whether each was a
+     departure from the agreed sequence, which returns to the owner, or
+     a question the planner could settle.
    - **(e) Cleanup.** Against A6a's completion (`evidence.md` §17 in the
      archived A6a change, and the Git history of its integration) and
      against the roadmap publication of 2026-11-16
@@ -680,13 +880,33 @@ writes `W/conversion/sessions/audit.md` in ten parts:
      records only the sessions whose working directory is this
      repository or one of its worktrees. For any other session it gives
      a count only, with no title, path or id.
-5. **Confirmed meaning.** Each of the eight outcome parts, each of the
-   eight decisions and each boundary against the drafts: present as
-   confirmed, absent, or departed.
+   - **(f) Execution follows the approval of the meaning.** This change's
+     own path (`C/plan-review.md`, round 3, "Execution authority", and the
+     launch that followed) against the held text of C3: the meaning
+     approval, the reviewed plan, and execution starting with no second
+     question. Then one constructed case where the owner says "plan
+     only", and one where a finding needs a change of meaning. The
+     replay says that both are constructed.
+   - **(g) The context choice across a lifecycle.** The routes of A6a's
+     lifecycle after its plan passed, taken from the archived A6a
+     `plan-review.md` and `evidence.md`: its escalations, its Change
+     Review rounds and the Execute sessions that followed them, up to its
+     completion. For each route where the session context could be
+     reset, the replay gives what the rule chooses (resume, branch or
+     fresh), the reason, and the action's own considerations.
+5. **Confirmed meaning, as corrected.** Each of the eight outcome parts,
+   each of the eight decisions and each boundary against the drafts,
+   read with the owner's corrections of D5: present as confirmed, absent,
+   or departed. Then each item of C1, C2 and C3, Q1, and each text
+   change (A3, A8, A10 and A11): present as settled, absent, or
+   departed.
 6. **Replacements.** The `mentions` section of `--check`. Every clause
    table is checked against the Definition or Effects it replaces: no
    clause is missing, no kept condition is lost in the replacement, and no
-   replacement text names a harness. For
+   replacement text names a harness. This includes the passages of C3.
+   The audit also searches the adopted and drafted text for a passage
+   that still depends on a separate execution approval and has no held
+   item. For
    each replaced command, a seeded sample of one in ten of the ledger
    rows whose Destination names it is read: `command:session-launch` (85
    rows), `command:worktree` (57) and `command:branch-cleanup` (39). Each
@@ -701,10 +921,15 @@ writes `W/conversion/sessions/audit.md` in ten parts:
    and 8: settled with a locator, or recorded with an owner and reason.
    The route table: every route of `change.execute`, `review.delivery`
    and `idea.intent` has one kind, and so does a seeded sample of one in
-   five of the others.
+   five of the others. For each of those routes where the session
+   context could be reset, the target action has its considerations for
+   the context rule, in the draft or as held text.
 9. **Scope and the owner's answers.** The `scope` section of `--check`.
-   Each answer under "Owner answers" is found applied in the drafts, and
-   the walk-through agrees with the drafts.
+   Each of the owner's points A1 to A12 (`C/plan-review.md`, "Sorting of
+   the answers", with the owner's two later messages) is found applied
+   in the drafts as D5 settles it, and the walk-through agrees with the
+   drafts. The always-on part of the planner rule is judged: does it
+   hold only what applies outside any action?
 10. **List of items.** Each item is labelled material or minor, and by
     kind. A leaked note or an unexplained term in rule text is a minor
     item.
@@ -739,12 +964,13 @@ note.
   pass (task 6.2); an owner's read whose section in `C/plan-review.md` is
   missing,
   has no result, or leaves a meaning change open, when execution resumes;
-  and an owner answer that conflicts with the confirmed meaning.
+  and an owner answer that conflicts with the confirmed meaning as
+  corrected.
 - **Owner decisions** found by a sitting are written to `for-owner.md`.
   Sittings never ask.
 - **Roles stay separate.** The orchestrator writes no draft wording. S2
-  fixes nothing. F1 applies only the owner's answers, and F2 only the
-  audit's list.
+  fixes nothing. F1 applies only the owner's answers and corrections, and
+  F2 only the audit's list.
 
 ## Specification impact
 
@@ -836,6 +1062,16 @@ S2 re-reads.
   Execute escalation, which keeps the kit's rule that Execute does not
   return decisions to the owner. It is also the pattern this change
   designs.
+- **F1 carries more than a fix.** The owner's corrections add a rule,
+  two interface operations and held text for several actions. F1 runs on
+  the drafting model, commits in steps and can be relaunched once from
+  its commits (D2). The audit checks all of it.
+- **Resuming and branching a session are unproven in Pi.** The context
+  rule must work with a fresh session alone, and the audit's replays (a)
+  and (g) check that it does.
+- **C3 changes text of the planning actions, outside the A6b item.** It
+  is held text only. A4b adopts it with the rest, and its live test
+  covers it.
 - **One sitting holds the whole design.** The rows are few (34), but the
   design work is new. S1 commits after each step and can be relaunched
   once from its commits (D2).

@@ -65,6 +65,38 @@ sessions. Three things are open:
     `features/guard-bulk-rewrite-commands` and
     `features/live-check-design-lessons`.
 
+## Correction to the confirmed meaning (owner, 2026-11-16)
+
+At the early read the owner changed the confirmed meaning in three
+places and answered the open question. The owner's words, the planner's
+sorting and the owner's "approve" are in
+[`plan-review.md`](plan-review.md), "Execute escalation: owner's read
+(design D6)". `confirmed-meaning.md` keeps the first confirmation word
+for word. The full corrected text is design D5, "Owner corrections at
+the early read".
+
+- **C1. Questions come through the planner, in the planner's words.**
+  The planner may settle a worker's question itself. When a question
+  goes to the owner, the planner presents it in its own words, with
+  context and a recommendation, and never changes the core issue or the
+  facts. This replaces "questions quoted through the planner".
+- **C2. One shared rule for the session context.** At every route
+  between actions where the context could be reset, resume is the
+  default. A reset needs a technical constraint or an issue, and is
+  fresh or a branch. Each action that faces the choice adds its own
+  considerations. This replaces "the worker that asked never resumes",
+  and reverses the roadmap's line that a fork is added only if a real
+  case shows the need.
+- **C3. Execution follows the approval of the meaning,** as in today's
+  kit. This adds held replacement text for the planning actions, which
+  lies outside the roadmap's A6b item.
+- **Q1.** The executor has its own profile, and a profile never fixes a
+  model.
+
+The approval also covers execution of the corrected plan. The owner did
+not withhold it. The two roadmap departures are recorded in the mapping
+and reconciled at Change Complete, in the roadmap's own lane.
+
 ## What Changes
 
 Design text only, in the conversion workspace, in the action schema's shape.
@@ -75,7 +107,7 @@ No kit behaviour changes. A4b adopts the text into `K/framework.md` later.
    roadmap's A6b item:
    - one planner session per target;
    - the three route kinds;
-   - questions quoted through the planner;
+   - questions through the planner (as corrected: C1);
    - launches with no manual steps;
    - a new planner session from a follow-up in one step;
    - the harness-neutral session interface, with Pi as its first adapter;
@@ -96,6 +128,12 @@ No kit behaviour changes. A4b adopts the text into `K/framework.md` later.
    (design D5): the footer, what cleanup covers, a session in another
    repository, the four orchestration limits, waiting for a result, one
    change, the early read, and the models.
+6. **A shared rule for the session context** (C2), with two additions to
+   the interface: a message to a session its caller started, and a start
+   as a branch of another session.
+7. **Held replacement text so that execution follows the approval of the
+   meaning** (C3), for the passages of the planning actions that ask for
+   a separate execution approval.
 
 ## Capabilities
 
@@ -152,6 +190,14 @@ None. No accepted OpenSpec requirement changes, so `.openspec.yaml` sets
 - **Dropped:** a separate plain-language sitting (the pass is inside
   drafting), any live check (the runtime's), a converter sitting, and a
   second audit (Change Review checks the final text).
+- **Added at the early read** (owner, 2026-11-16): the context rule with
+  its two interface additions, and the held text of C3. Both are the
+  owner's direction. They are done here because F1 runs in any case and
+  the audit checks them with the rest. A separate change for C3 would
+  cost a second lifecycle and would leave this draft's launch rules
+  disagreeing with the planning actions. No sitting is added. The
+  owner's future idea of assigning models by judgment and detail is
+  routed elsewhere and not designed here.
 - **Simpler alternatives the owner declined.** Splitting into two changes,
   as the roadmap allows, costs a second full lifecycle and leaves routes
   that point at an undesigned interface. Skipping the early read is simpler
@@ -196,10 +242,12 @@ must not shift back is written down and checked early:
 - **Where the owner starts:** in a target's planner session, opened from
   the harness's own session list by its label.
 - **What the system does:** starts, labels, finds, waits for and closes
-  every other session; carries a worker's question to the planner word for
-  word; and cleans up at each integration.
-- **What needs the owner:** approvals, answers to quoted questions, and the
-  cleanup answers for the leftovers the design lists for them.
+  every other session; carries a worker's question to the planner, which
+  settles it or brings it to the owner in its own words; and cleans up
+  at each integration.
+- **What needs the owner:** approvals, answers to the questions the
+  planner brings, and the cleanup answers for the leftovers the design
+  lists for them.
 - **What must not come back to the owner:** copying packets, finding
   session ids, and removing branches, worktrees or sessions by hand.
 
@@ -262,12 +310,16 @@ agent reads changes (design, "Agent-behaviour surfaces").
 
 - **Check:** the audit's replays (design D7, part 4), each step citing the
   rule or operation it uses:
-  - (a) A6a's executor question reaches the owner through the planner;
+  - (a) A6a's executor question reaches the owner through the planner,
+    and a question that the planner settled itself;
   - (b) a real fresh review launches and returns;
   - (c) this change's own start, as a follow-up taken now;
   - (d) A6a's 14 sittings, traced through the interface;
   - (e) cleanup, against A6a's completion and the 2026-11-16 roadmap
-    publication.
+    publication;
+  - (f) execution following the approval of the meaning, on this
+    change's own path and two constructed cases;
+  - (g) the context choice at each route of A6a's lifecycle.
 - **Expected result:** each replay completes with no step missing from the
   design. A gap is an item on the audit's list, fixed by the fix sitting or
   returned to the planner (design D8).
@@ -275,11 +327,12 @@ agent reads changes (design, "Agent-behaviour surfaces").
 #### Automated Evidence 6: The confirmed meaning and the held items are covered
 
 - **Check:** the audit's parts 5 and 8 (design D7): the eight outcome
-  parts, the eight decisions and the boundaries against the drafts; and
-  H-A6b-1 to H-A6b-8, H-L1 and design-review items 2, 7 and 8 against the
-  mapping.
-- **Expected result:** every part and decision is present as confirmed, or
-  recorded as a departure for the owner. Every held item is settled with a
+  parts, the eight decisions and the boundaries against the drafts, read
+  with the owner's corrections; each item of C1, C2, C3 and Q1 and each
+  text change of the early read; and H-A6b-1 to H-A6b-8, H-L1 and
+  design-review items 2, 7 and 8 against the mapping.
+- **Expected result:** every part, decision and correction is present as
+  settled, or recorded as a departure for the owner. Every held item is settled with a
   locator, or recorded with its owner and reason.
 
 #### Automated Evidence 7: Scope held and the front end works

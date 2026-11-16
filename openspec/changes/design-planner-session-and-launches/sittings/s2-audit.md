@@ -40,15 +40,21 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
 
 ## Read
 
-1. `C/confirmed-meaning.md`, `C/proposal.md` and `C/design.md` (D3 to D8).
+1. `C/confirmed-meaning.md`, `C/proposal.md` (with "Correction to the
+   confirmed meaning") and `C/design.md` (D3 to D8). In D5, "Owner
+   corrections at the early read" prevails over points 1 to 11. Then
+   `C/plan-review.md`, the section "Execute escalation: owner's read
+   (design D6)", for the owner's three messages and the sorting table A1
+   to A12.
 2. The roadmap item A6b and the Source direction entries of 2026-11-15
    and 2026-11-16 in `roadmaps/action-framework-conversion/roadmap.md`.
 3. The sources the drafting sitting read, from its list in
    `W/conversion/sessions/progress.md`.
 4. The work: every file of `W/conversion/sessions/`,
    `W/drafts/sessions.md` and `W/drafts/sessions.mapping.md`.
-5. `C/evidence/drafts-problems-base.txt` and
-   `C/evidence/drafts-problems-after-s1.txt`.
+5. `C/evidence/drafts-problems-base.txt`,
+   `C/evidence/drafts-problems-after-s1.txt` and, when it exists,
+   `C/evidence/drafts-problems-after-f1.txt`.
 
 Use `W/conversion/routing/audit.md` as a model for the form.
 
@@ -78,27 +84,37 @@ one section of it.
    - **(a) A question through the planner.** A6a's Execute escalation E2:
      `openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/plan-review.md`,
      "Execute escalation E2", and §10.2, §10.3 and §11 ("Resume after
-     E2") of that change's `evidence.md`. Show the executor returning blocked with its exact
-     question, the planner quoting it at a stop and naming the session,
-     and the owner's decision A reaching the next worker in the owner's
-     words, from the records.
+     E2") of that change's `evidence.md`. Show the executor returning
+     blocked, with its exact question in the records; the planner
+     deciding that the question needs the owner, and bringing it in its
+     own words without changing the issue or the facts; the owner's
+     decision A recorded in the owner's words; and the context rule
+     settling whether the executor resumes or a new one starts, with the
+     reason. Then take A6a's escalation E1 (the same `plan-review.md`,
+     "Execute escalation E1") as the case that the planner settled
+     itself: show why it did not need the owner, and what was recorded.
    - **(b) A fresh review.** A6a's isolated Change Review Stage 1 of
      round 3: `evidence/2026-11-16-cr3-stage1-opus-high.md` in the same
      archived change, with its launch record in that change's
      `evidence.md`. Show the launch with no manual step and the plan's
      model, the planner waiting in its turn, and the result returning to
-     the planner session.
+     the planner session. Give the reason the context rule has for the
+     review being fresh.
    - **(c) A follow-up taken now.** This change's own start:
      `C/proposal.md`, "Session trace". Show the owner's "ok start a6b."
      becoming, in one step, a fresh planner session for the new target,
      with its label, and that session being found later from the target's
      commits. Name each step that today needed and the design removes.
+     Say what the context rule chooses for the continuation planner,
+     which today read the source session's conversation: fresh or a
+     branch, and why.
    - **(d) An orchestrated sequence.** A6a's 14 sittings: the table in
      design D1 of the archived A6a change, and their launch records in
      its `evidence.md`. Write the sequence as an agreed orchestration
      under the four limits. Trace each sitting through the interface's
-     operations, from start to close. Replay A6a's escalations E1 and E2
-     as departures that return to the owner.
+     operations, from start to close. For A6a's escalations E1 and E2,
+     say whether each was a departure from the agreed sequence, which
+     returns to the owner, or a question the planner could settle.
    - **(e) Cleanup.** First against A6a's completion (§17 of the archived
      change's `evidence.md`, and `git log` of its integration into
      `main`). Then against the roadmap publication of 2026-11-16 (the two
@@ -114,15 +130,38 @@ one section of it.
      constructed. Remove nothing. Record only the sessions whose working
      directory is this repository or one of its worktrees. For any other
      session, give a count only, and copy no title, path or id.
-5. **Confirmed meaning.** For each of the eight outcome parts, each of
-   the eight decisions and each line of "Not included" in
-   `C/confirmed-meaning.md`: present as confirmed, absent, or departed,
-   with the locator.
+   - **(f) Execution follows the approval of the meaning.** This change's
+     own path: `C/plan-review.md`, round 3, "Execution authority", and
+     the launch that followed (`C/evidence.md`, section 1). Replay it
+     against the held text of C3: the meaning approval, the reviewed
+     plan, and execution starting with no second question. Then replay
+     two cases that you construct, and say that they are constructed:
+     the owner says "plan only"; and a review finding needs a change of
+     meaning.
+   - **(g) The context choice across a lifecycle.** The routes of A6a's
+     lifecycle after its plan passed, from the archived A6a
+     `plan-review.md` and `evidence.md`: its escalations, its Change
+     Review rounds and the Execute sessions that followed them, up to
+     its completion. For each route where the session context could be
+     reset, give what the context rule chooses (resume, branch or
+     fresh), the reason, and the action's own considerations. Check that
+     every choice still works when resuming and branching cannot be
+     done, with a fresh session alone.
+5. **Confirmed meaning, as corrected.** For each of the eight outcome
+   parts, each of the eight decisions and each line of "Not included" in
+   `C/confirmed-meaning.md`, read with the owner's corrections: present
+   as confirmed, absent, or departed, with the locator. Then for each
+   numbered item of C1, C2 and C3, for Q1, and for each text change (A3,
+   A8, A10 and A11) in design D5, "Owner corrections at the early read":
+   present as settled, absent, or departed, with the locator.
 6. **Replacements.** The `mentions` section. For each replaced Definition
    or Effects, compare the mapping's clause table with the text it
    replaces in `K/framework.md` or the draft: list any clause that is
    missing, any kept condition that the replacement text lost, and any
-   replacement text that names a harness. Then,
+   replacement text that names a harness. This includes the passages of
+   C3. Search `K/framework.md` and `W/drafts/` for a passage that still
+   depends on a separate execution approval and has no held item, and
+   list each one. Then,
    for each of `command:session-launch` (85 rows), `command:worktree`
    (57) and `command:branch-cleanup` (39), take a sample of one in ten
    of the ledger rows whose Destination names it
@@ -140,12 +179,17 @@ one section of it.
    and reason. In the route table, check every route of `change.execute`,
    `review.delivery` and `idea.intent`, and a sample of one in five of
    the other routes by a seed you name: each has exactly one kind, and
-   the kind is right.
-9. **Scope and the owner's answers.** The `scope` section. Each answer
-   under "Owner answers" in `for-owner.md` is found applied in the
-   drafts, or its absence is listed. "How it works for you" agrees with
-   the drafts. Any problem in `C/evidence/drafts-problems-after-s1.txt`
-   that the base file lacks is listed.
+   the kind is right. For each of those routes where the session context
+   could be reset, check that the target action has its considerations
+   for the context rule, in the draft or as held text.
+9. **Scope and the owner's answers.** The `scope` section. Each of the
+   owner's points A1 to A12 is found applied in the drafts as design D5
+   settles it, or its absence is listed. "How it works for you" and
+   "What changed after your read" agree with the drafts, and the two
+   readings by the planner are shown there as readings. Judge the
+   always-on part of the planner rule: does it hold only what applies
+   outside any action? Any problem in the latest of the
+   `drafts-problems` files that the base file lacks is listed.
 10. **List of items.** Number every item found above. Label each material
     or minor, and by kind (row, drift, replay gap, meaning, replacement,
     interface, held item, route, scope, wording). A leaked design or
