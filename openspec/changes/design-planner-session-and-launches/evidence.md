@@ -913,3 +913,50 @@ added. **Result: waived, not passed.**
 - **Risk carried:** the suite's result on this tree is not shown. Change
   Complete's pre-archive gate still runs the declared check and is not
   waived; on a loaded host it may time out the same way.
+
+## Change Review round 2
+
+Change Review ran on the delivery checkpoint `cbe724a7` (round 2,
+coverage `bounded`, Stage 1 and Stage 2 in the planner session). Its
+record is in [`findings.md`](findings.md), "Round 2". **Result: stable;
+no finding.** Human Acceptance 1 is presented to the owner.
+
+Checks repeated by the planner session at `cbe724a7`, with a clean
+worktree:
+
+- `openspec instructions apply … --json`: 20 of 20, `all_done`.
+  `openspec validate … --strict`: valid.
+- `node C/bin/collect-session-inputs.mjs --check`: exit 0; `rows` 34,
+  `mentions` 31, `changedSources` 30, `changedPaths` 33; no failure in
+  any of the five sections.
+- From `openspec-kit2/`: `check-framework.mjs` with 41 `ok` lines;
+  `check-server.mjs` ends with `0 problems`.
+- `git diff --check <merge base> HEAD`: no finding.
+- The practice archive: `passed`, no paths.
+- `git diff --name-only d141cde7 cbe724a7`: only files under
+  `roadmaps/action-framework-conversion/workspace/` and this change's
+  directory. `.osgk/integration-check.yaml`: no difference from the
+  base.
+- F4's diff (`a93a4dbd..e7176e33`) was read in full for the two draft
+  files, the owner's sheet and the A6b section of `W/STATUS.md`, with
+  F4's handoff note.
+
+**Automated Evidence, as verified at this round:**
+
+| Label | Result | Basis |
+|---|---|---|
+| Automated Evidence 1: Every row has a home | passed | `--check`, section `rows` |
+| Automated Evidence 2: The drift is accounted for | passed | `--check`, section `drift`; section 6.3 |
+| Automated Evidence 3: Every mention has a disposition and every replaced passage a clause table | passed | `--check`, section `mentions`; the reworded clause 2 of `branch-cleanup` read at this round |
+| Automated Evidence 4: The interface is harness-neutral and the adapter table is complete | passed | `--check`, section `neutral`; round 1's reviewer checked the Paseo lines marked "proven by today's kit" against the kit |
+| Automated Evidence 5: The design works on paper for real cases | passed, with a limit | the audit's replays (a) to (g) on F1's text; replays (c) and (e) read again on the final text at this round. The text of F2, F3 and F4 was reviewed, and not replayed by an audit |
+| Automated Evidence 6: The confirmed meaning and the held items are covered | passed, with the same limit | the audit's parts 5 and 8; every point of D5 after the audit reported as applied by F3 and F4, and checked in rounds 1 and 2 |
+| Automated Evidence 7: Scope held and the front end works | passed | `--check`, section `scope`; the two front-end checks; `drafts-problems-after-f4.txt` identical to the base |
+| Automated Evidence 8: Each sitting is recorded and the plan is valid | passed | sections 1 to 7 above; strict validation |
+
+**Pre-integration check:** waived by the owner, not passed (see
+"Pre-integration check after F4: waived by the owner").
+
+**Limitations.** No command of the design was run live. Nothing was
+run against a session, in Pi or in Paseo. The planner session did not
+re-read the 61 Pi locators or the ledger samples.

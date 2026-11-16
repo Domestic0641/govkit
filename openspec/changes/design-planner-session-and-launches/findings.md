@@ -275,3 +275,144 @@ whole or in part. Human Acceptance is not opened.
 - I did not assess the A6b rules other than the N2 and Paseo text against the 34 rows or the ledger samples. I relied on the audit for those.
 - I did not verify that planning writes on the default branch in the main checkout already exist in adopted text, which bears on Finding 2(b).
 - Two non-material items are not raised: S1's known wrong sentence about `changedPaths` in `progress.md` is still there, and the STATUS "Next." line is stale.
+
+## Owner's answer after round 1 (2026-11-16)
+
+The owner answered the four points that the planner put to them with
+"approve." The words, what they confirm, the correction and the stable
+plan are in `C/plan-review.md`, "Change Review round 1: possible plan
+change". Review Finding 1 is closed by that explicit answer: the
+meaning as corrected after the audit and the fifth work session now
+read "confirmed by the owner", and the sixth work session was approved
+before it ran.
+
+## Round 2 (2026-11-16)
+
+### Preflight
+
+- **Entry:** automatic. Change Execute's third session returned its
+  delivery at `cbe724a7` ("Delivery for Change Review round 2
+  (bounded)"). Provenance: `automatic`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; delivered tip `cbe724a7`; worktree clean. Governance frame
+  unchanged.
+- **State:** the apply instructions report 20 of 20 tasks done,
+  `all_done`; `openspec validate --strict` passes.
+- **Plan:** stable at `ac74e31a`.
+- **Count:** round 2. It is the first round after the owner's approval
+  of the correction, so it starts a new count.
+- **Coverage:** `bounded`: a delivery returned after a review
+  correction. **Rigor:** Focused. **Stage 1:** context-integrated, in
+  this session; no helper call.
+- **Review baseline:** `d141cde7`, the delivery that round 1 reviewed.
+  Since then the delivery changed in three commits: `e7176e33` (F4),
+  `d8af6996` and `cbe724a7` (the orchestrator's records). Paths: the
+  two draft files, the owner's sheet, `progress.md`, the A6b section of
+  `W/STATUS.md`, and the change's `tasks.md`, `evidence.md` and one
+  evidence file. Nothing else.
+
+### Stage 1 (context-integrated)
+
+The whole diff of F4 was read, with the passages around it, against
+design D5, "After Change Review round 1".
+
+- **A and B (the owner's confirmations).** Applied. The owner's sheet
+  has a part "What changed after the review of the delivery"; it
+  records both confirmations, shows the layout as confirmed, and keeps
+  as readings only what the owner did not confirm. Message 12 is under
+  "Owner answers", word for word, with the question it answers.
+- **C (the main checkout after an integration).** Applied, items 1 to 4.
+  Held item H-S10 keeps the adopted clause word for word and adds one
+  sentence for the caller's own checkout, with the owner's two
+  conditions. Clause 2 of its table is marked reworded, with the text
+  before and after and the reason. `sessions.cleanup` ("From where" and
+  "Report") says the same, the held row is closed as decided, and the
+  sheet's "One consequence to know" gives the decision. Every other
+  guard is unchanged.
+- **D item 1 (sessions that share the main checkout).** Applied. One
+  row in "Held for others" and a note below the table. The note names
+  the two cases, gives for each what the adopted text already says,
+  with its place, and lists what is left to decide. It decides nothing
+  and adds no rule.
+- **D item 2 (the owner's sheet).** Applied. "What the design still
+  asks of you" is now two lists, and it holds the three steps that
+  Review Finding 3 named and four more that the sheet stated elsewhere.
+  "No question is open" is replaced by a true sentence that names the
+  one matter left undecided.
+- **D item 3 (the route for the roadmaps).** Applied, in the held note,
+  in departure D7 and on the sheet.
+- **D item 4 (two stale lines).** Applied. S1's sentence has a dated
+  note beside it and is not rewritten; the "Next." line is current.
+- **F4's twelve decisions** (`progress.md`, "Handoff note (F4)") were
+  each judged. All are inside D5. Four go beyond its words and are
+  sound: the caller's own checkout is not asked to be "idle", because
+  the caller is at work in it; "clean" and "idle" are not defined
+  further, because that is part of what is left to decide; the held
+  item for A4b has no `H-S<n>` number, because it gives no text to
+  adopt; and the sheet lists four more steps so that it agrees with
+  itself.
+- **The paper replays (c) and (e)** were read again against the final
+  text of `sessions.planner-session` and `sessions.cleanup`. Each
+  planner action after the worktree exists has a place to run. The
+  cleanup runs from the main checkout, closes the change's finished
+  sessions before it removes the worktree, keeps a worktree that a
+  session in a turn still uses, and brings the main checkout up to date
+  when it is clean.
+- **Round 1's responses** are each realized: Finding 1 by the owner's
+  explicit answer; Finding 2 (a) by C; Finding 2 (b) by the held item;
+  Finding 3 by the sheet and by four dated notes in the proposal;
+  Finding 4 by the route in the proposal's "Impact", the held note and
+  the departure.
+
+No new defect was found.
+
+**Nonblocking, recorded.**
+
+- "State after F3" in the A6b section of `W/STATUS.md` is F3's record,
+  and three of its statements are older than F4. The "Next." line
+  below it names each one. It is left as a record.
+- What holds when several sessions work in the main checkout at once is
+  undecided, on purpose, and held for A4b. It is a real open point of
+  the design, and the owner's sheet says so.
+
+### Stage 2
+
+No item needs disposition or correction. **The delivery is stable at
+`cbe724a7`.**
+
+- **`skip_specs`:** holds. No accepted requirement or scenario is
+  changed, and there are no delta files.
+- **Pre-integration record:** **waived by the owner, not passed.** The
+  record in `C/evidence.md` ("Pre-integration check after F4: waived by
+  the owner") gives two failed runs, both on 20 s file timeouts under
+  host load with no assertion failure, and the owner's words "skp the
+  tests waive". The last passing record is for the tree of `d141cde7`;
+  since then only workspace files and this change's own files changed,
+  and no kit code or test. `.osgk/integration-check.yaml` is unchanged
+  since the base. Change Complete's own gate is not waived.
+- **What the result means for the confirmed outcome.** The design text
+  for sessions, launches and cleanup is complete for A4b to adopt, as
+  the owner corrected it. It is draft text and held text: nothing is
+  built, and nothing was run live. Five things stay open by design, and
+  the owner's sheet names each:
+  1. three parts of the Paseo adapter are not proven: copying a
+     conversation into a new session; showing a session in a workspace
+     other than its folder's, which has a named fallback; and archiving
+     a finished workspace;
+  2. most of the Pi adapter is documented and not proven here;
+  3. what holds when several sessions work in the main checkout at once
+     is undecided, and held for A4b;
+  4. up to three steps can still fall to the owner by hand;
+  5. three roadmaps still say that the kit uses no Paseo after cutover,
+     until the owner starts a roadmap update.
+- **Automated Evidence 1 to 8:** verified by the planner session on the
+  final text (`C/evidence.md`, "Change Review round 2"). Labels 5 and 6
+  hold with one stated limit: the audit replayed the text as F1 left
+  it, and the text of F2, F3 and F4 was read by Change Review and not
+  replayed.
+
+### Human Acceptance
+
+- **Human Acceptance 1: The owner accepts the session design.** Open.
+  Presented to the owner with this round's result. Its result is
+  recorded here once the owner answers.
