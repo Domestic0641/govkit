@@ -2151,3 +2151,73 @@ clause shown, and only for the caller's own clean checkout.
 - **Return:** Plan Review in this session, then Change Execute resumes
   at task 7.1, and its delivery returns to Change Review as round 2,
   `bounded`.
+
+### Plan Review of the correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`ac74e31a`, `update: …
+  corrections after Change Review round 1 (owner approve to A-D); fix
+  sitting F4`). Predecessor `dfcf6cb2`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `ac74e31a`; worktree clean.
+- **Readiness:** `ready`. `openspec validate --strict` passes; 20 tasks,
+  17 done (section 7 is new). `skip_specs: true` holds. The evidence
+  labels are unchanged.
+- **Script:** `--check` exits 0 in all five sections, on F3's text.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** the four review findings, cycle 1. **Coverage:** `bounded`:
+  the correction adds one decided clause, one held item and plan notes,
+  and corrects the owner's sheet. It replaces neither the result nor its
+  framing. **Rigor:** Focused. **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).** Each accepted response of
+`C/findings.md`, "Round 1", was checked against the corrected plan:
+
+- **Review Finding 1:** the owner's explicit "approve." is recorded word
+  for word with the question it answers. Design D5, "After Change Review
+  round 1", A and B, state what it confirms; the proposal says the
+  same; F4 step 5 records it on the owner's sheet and stops calling the
+  layout a reading.
+- **Review Finding 2 (a):** D5, C items 1 to 4; F4 step 1 (H-S10, its
+  clause 2 shown before and after, the cleanup rule, and the held row
+  closed as decided).
+- **Review Finding 2 (b):** D5, D item 1; F4 step 2, which names the two
+  cases, decides nothing and adds no rule.
+- **Review Finding 3:** the proposal carries four dated notes ("Why",
+  "What Changes" item 4, "Outcome and burden", "Pending real-use
+  proof"); F4 step 5 makes the sheet's list complete and checks it
+  against "What you no longer do by hand".
+- **Review Finding 4:** the proposal's "Impact" names the three roadmaps
+  and the route; F4 step 3 writes the route in the held note and the
+  departure. No roadmap is edited.
+- **The two small lines:** F4 step 4. S1's record is annotated, and not
+  rewritten.
+- **The plan around them:** design D1 (one row), D8 (F4 and its stop),
+  the Effect envelope (six work sessions, with the provenance of the
+  fifth and the sixth); tasks 7.1 to 7.3; the task file on F3's frame
+  and write paths.
+- **Unchanged:** the eight decisions, the boundaries, the write paths,
+  the audit, `C/confirmed-meaning.md`, the script and the other sitting
+  files.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `ac74e31a`.
+
+**Acceptance preview.** The labels are unchanged. Human Acceptance 1
+follows Change Review round 2, on the sheet as F4 leaves it.
+
+**Execution authority.** **Given,** explicitly: the owner's "approve."
+of 2026-11-16 to points A to D, of which D is the sixth work session.
+
+- **Reviewed commit:** `ac74e31a`.
+- **Task file** at that commit: `C/sittings/f4-review-fixes.md`.
+- **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
+
+### Result
+
+**Plan corrected and stable at `ac74e31a`.** Change Execute resumes at task
+7.1 in a fresh session. Its delivery returns to Change Review as round
+2, `bounded`, in this planner session.
