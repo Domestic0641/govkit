@@ -56,3 +56,42 @@ launch record into `C/evidence.md` with that sitting's check.
 Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in `C/evidence.md`.
 - [x] 7.4 Delivery checks, scoped. D2's whitespace normalization for `C/live-check/` as in 6.4 (recorded as whitespace-only against the probe input); re-check the Evidence rows "Focus holds without a hook" (as restated by E2 decision A, with its stated limitations) and "Scope held"; `openspec validate design-routing-follow-ups-and-focus --strict`; the checkpoint whitespace check against `git merge-base HEAD main`; the practice archive (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change design-routing-follow-ups-and-focus --target-ref main --json`), which must report `passed`; and the pre-integration check on the staged checkpoint. Record that the other Evidence rows reuse their 6.1 results. Record all in `C/evidence.md`.
 - [x] 7.5 Checkpoint delivery and hand off to Change Review round 2 through `session-handoff.mjs start --entry osgk-change-review`.
+
+## 8. Change Review round 2 correction (CR-R2; `C/findings.md`, `C/plan-review.md`; design D9; last correction cycle, D8)
+
+- [ ] 8.1 Record in `C/evidence.md` §12:
+  - the CR-R2 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r2-redraft.md` and `C/sittings/s2r-replays.md` with their D1 pairs;
+  - the merge of `main` (`ddc0fc68`), and the integration base `git merge-base HEAD main` (`e0bc7ef2`);
+  - the separate ask before each launch, recorded as waived, not passed.
+- [ ] 8.2 Launch R2 per D2 (`C/sittings/r2-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
+  - one commit, `R2 redraft`, with paths only from the task file's list;
+  - the byte-identity check passes: `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0;
+  - `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+
+  Any difference, or a write outside the paths, stops the run (D8). Archive R2 per D2, and record in `C/evidence.md`.
+- [ ] 8.3 Launch S2r per D2 (`C/sittings/s2r-replays.md`, `claude-bridge/claude-opus-5-5`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
+  - one commit, `S2r audit`;
+  - changes only to `W/conversion/routing/audit.md`, one note in `progress.md`, and appended owner questions in `for-owner.md`;
+  - the section "Audit after CR-R2" with all eight parts, including replays (a), (a2) and (b) to (e) on real subjects.
+
+  Archive S2r per D2, and record in `C/evidence.md`.
+- [ ] 8.4 If S2r's remediation list has any item, material or minor, launch R2f per D2 (`C/sittings/r2-redraft.md`, its "Fix pass" section, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R2f fixes`, then repeat 8.2's path, ledger and byte-identity checks. S2r does not run again. Otherwise record "not triggered". Archive R2f if launched, and record in `C/evidence.md`.
+- [ ] 8.5 Delivery checks, scoped.
+  - Check each Evidence row that CR-R2 affects, recording it in `C/evidence.md` §12. Every check runs on the final text:
+    - "Follow-ups … work on paper": S2r's replays.
+    - "The always-on Statements are unchanged by CR-R2": 8.2's check.
+    - "Every held row placed": S2r part 4.
+    - "Scope held": from the merge base.
+    - "Ledgers untouched".
+    - "Workspace checks": check-mapping output unchanged against 1.3.
+  - Record that the other rows reuse their 6.1 and 7.4 results.
+  - Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`.
+  - Run the practice archive (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change design-routing-follow-ups-and-focus --target-ref main --json`). It must report `passed`.
+- [ ] 8.6 Checkpoint (FI1: after the pre-integration check, nothing but `C/evidence.md` changes).
+  - Tick 8.1 to 8.7 and commit them, with every record except the pre-integration result.
+  - Run the pre-integration check on that commit.
+  - Append its result to `C/evidence.md` only, and commit.
+  - Confirm that `matchesCheckpoint` is true for the check's tree and `HEAD`.
+- [ ] 8.7 Hand off to Change Review round 3 through `session-handoff.mjs start --entry osgk-change-review`. Note:
+  - the owner's decision 5: coverage `effectively-new`, with an isolated Stage 1;
+  - D8's rule that no further correction cycle runs in this change.

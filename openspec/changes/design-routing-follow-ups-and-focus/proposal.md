@@ -40,6 +40,24 @@ design that assumed a classifying hook.
   cited source that changed, and any new routing statement it finds is
   placed like a held row (design D4). The intent is unchanged.
   `confirmed-meaning.md` keeps the owner's words verbatim.
+- **Change to the confirmed meaning (Change Review CR-R2; owner "Approve",
+  2026-11-16).** The owner read the delivered drafts and replaced the
+  send mechanism of outcome 4.
+  - A follow-up names its destination, which may be an existing idea, an
+    existing change or a new idea. It is found there by reference, after
+    the owner has decided it once, and no copy is sent.
+  - *Send to its target* becomes *for its destination*. A line for a new
+    idea is decided as *create idea*, at the closing stop.
+  - When work shares a larger purpose, the agent recommends one idea with
+    a sequence.
+  - The footer becomes an owner question and a held item.
+  - The always-on rules stay exactly as live-tested.
+  - This is the last correction cycle of the change.
+
+  Design D9 holds the exact meaning. `confirmed-meaning.md` keeps the
+  2026-11-15 words verbatim. The roadmap text is reconciled at Change
+  Complete, with the strain on A4b's boundary from held items H-A4b-3 and
+  H-A4b-4 (owner-requested review, Review Finding 4).
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):
@@ -76,6 +94,9 @@ behaviour changes; A4b adopts the drafts into `framework.md` later.
    the commit, with no parked state.
 4. **Follow-up outcomes.** Each follow-up gets one of: *start now*, *start
    after closing*, *send to its target* (default), or *drop* (owner yes).
+   Changed by CR-R2 (design D9): *for its destination* (default) replaces
+   *send to its target*, a line for a new idea is decided as *create idea*,
+   and the destination finds its lines by reference.
    Nothing archives or closes while a follow-up lacks an outcome. This lives
    in `change.complete`'s `record-completion` and closing message, and in
    closing an idea.
@@ -121,3 +142,8 @@ design "Specification impact").
   source the held rows cite, not three files. Otherwise "every held row
   placed" would be measured against stale sources. Nothing is removed.
 - **Removed:** a separate converter sitting; the related-ideas action.
+- **CR-R2 (owner, 2026-11-16):**
+  - **Added:** one redraft sitting, one fresh audit-and-replay sitting, and
+    one conditional fix pass, with no live run.
+  - **Removed:** the send mechanism and its copies, which is simpler than
+    the delivered design.

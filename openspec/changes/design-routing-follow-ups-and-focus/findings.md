@@ -382,3 +382,40 @@ Accepted as findings:
 - the footer;
 - the always-on Statements;
 - the terminal rule and round 3 coverage.
+
+### Owner decision and correction route (CR-R2)
+
+- **Owner decision (2026-11-16):** "Approve". This answers the six
+  decisions put after the owner-requested review, and each is taken as
+  recommended:
+  1. Adopt the follow-up simplification with its refinements (FI5, FI8,
+     FI9, FI11, FI12).
+  2. Approval model (a): a line is written without approval, the owner
+     decides it once, and only then can its destination find it (FI13).
+  3. Footer: one owner question and one held item. It is not designed here
+     (FI10).
+  4. The always-on Statements stay byte-identical to the tested set, so no
+     live test is needed (RF1).
+  5. CR-R2 is the last correction cycle. Round 3 runs `effectively-new`
+     with an isolated Stage 1 (FI14, RF3).
+  6. Merge `main` into the change branch before any further launch, for
+     the review-poll fix (`c6d209f5`).
+- **Decision 6 done:** merge commit `ddc0fc68`, no-ff, with no conflicts.
+  - The new integration base is `git merge-base HEAD main` = `e0bc7ef2`.
+  - From `2a15af7a` to `e0bc7ef2`, `main` changed nothing under W, K or
+    C. It changed five kit review-dispatch passages: the `review-poll`
+    route, a 60-minute overall limit and a 5-minute stall limit.
+  - Requalified: frame, scope and authority are unchanged. Evidence rows
+    that diffed from `2a15af7a` now diff from the merge base (design,
+    Evidence and Acceptance Plan).
+- **Correction class:** a plan correction that changes protected meaning,
+  approved by the owner. It stays in this change, because A4b is adoption
+  only (FI14). It goes to Change Update in this session, then to Plan
+  Review. Plan Review records the coverage it chooses.
+- **Packet:** design D9 holds the changed and preserved meaning. The
+  surfaces to rewrite are design D9's list, from RF2. The new sittings are
+  R2, S2r and the conditional R2f (design D1 and D8). The checks and the
+  handoff are tasks 8.1 to 8.8. Change Review round 3 follows, coverage
+  `effectively-new`, with an isolated Stage 1.
+- **CR5:** moot. The correction makes a new checkpoint and a new
+  pre-integration record. Task 8.7 ticks before it runs the check (FI1).

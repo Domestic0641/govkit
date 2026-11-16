@@ -816,3 +816,53 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
   Execution resumes at 7.2 (record only) in a fresh Change Execute
   session. Its delivery goes to Change Review round 2, which also runs the
   paper replays (a) to (c) on the final text (`findings.md`, CR3).
+
+## Change Review return CR-R2 (Plan Review Stage 2)
+
+- **Entry:** Change Review round 2 (`C/findings.md`). The owner read the
+  delivered drafts and gave feedback on follow-ups, related ideas, OPERATE
+  capture and the footer.
+  - At the owner's request ("route all of these findings and feedback
+    items to Fable High"), the round 2 findings and that feedback were
+    reviewed by Fable 5.2 high, in session `6aabc007`.
+  - The helper's 600-second ceiling stopped the session. At the owner's
+    direction it was resumed with one `paseo send`, which is recorded as
+    waived, not passed.
+  - Its result is in `C/evidence/2026-11-16-cr2-owner-review-fable-high.md`.
+    Stage 2 is in `C/findings.md`.
+- **Owner decision (2026-11-16):** "Approve" to the six decisions in
+  `C/findings.md`, "Owner decision and correction route (CR-R2)", each as
+  recommended:
+  1. follow-ups by reference, with the refinements;
+  2. approval model (a);
+  3. the footer as an owner question and a held item;
+  4. the always-on Statements kept byte-identical, with no live test;
+  5. CR-R2 as the last correction cycle, with round 3 `effectively-new`
+     and an isolated Stage 1;
+  6. a merge of `main`.
+
+  This changes protected meaning (confirmed outcome 4, and parts of 2
+  and 5) on the owner's direct approval. It adds sittings R2, S2r and the
+  conditional R2f. Both task files are new and are approved only with the
+  execution yes after Plan Review.
+- **Merge done (decision 6):** `ddc0fc68`, no-ff, with no conflicts. The
+  integration base is now `e0bc7ef2`.
+- **Change Update applied in this session:**
+  - Design: new D9, the changed and preserved meaning and the surfaces to
+    rewrite.
+  - D1 has rows for R2, S2r and R2f.
+  - D2 has the `review-poll` note.
+  - D6 has S2r's parts and replays (a), (a2), (b) to (e).
+  - D8 has the CR-R2 trigger and the rule that this is the last
+    correction cycle.
+  - The Evidence rows add the byte-identity row and diff scope from the
+    merge base.
+  - The envelope and the Documentation Plan are updated, and so are the
+    design's introduction and D5.3 and D5.5, which point to D9.
+  - Proposal: the change to the confirmed meaning, item 4's note and the
+    minimum-sufficiency entry.
+  - New task files: `C/sittings/r2-redraft.md`, `C/sittings/s2r-replays.md`.
+  - Tasks 8.1 to 8.7. In 8.6, the tick comes before the pre-integration
+    check (FI1).
+  - `confirmed-meaning.md` is not edited. `skip_specs` stays true: the
+    outcome is still draft text, and no accepted requirement changes.
