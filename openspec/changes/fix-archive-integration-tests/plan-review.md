@@ -31,3 +31,25 @@ Plan Review Preflight.
 Minimum sufficiency: no work added beyond the confirmed outcome. The
 template keeps its approved shape and drops linked worktrees, which makes it
 simpler. No complexity retained without a reason.
+
+## Round 2 (Change Update return, coverage bounded, context-integrated Stage 1)
+
+- Baseline `a96b8f172`; result `c195cdd30` (`update:`). Changed paths:
+  `design.md`, `proposal.md`, `tasks.md` only; `skip_specs: true` kept
+  (still no accepted behaviour contract changed).
+- Preflight confirmed bounded coverage: the result corrects F1-F7 in place.
+  It does not replace the plan or its framing.
+- Stage 1 (presiding session): each F1-F7 correction is present in the
+  design and in the tasks that implement it. The named commands exist
+  (`./osgk-test --integration`, `scripts/pre-integration-check.mjs`,
+  `scripts/test-rules.mjs --check`). Unaffected decisions are unchanged. No
+  new defect was found.
+- Stage 2: no item needs disposition. `openspec validate --strict` passes;
+  the staged whitespace check against the merge base is clean.
+- Acceptance preview. Automated Evidence: the three entry-point runs, no
+  over-budget line for the returned files, `test-rules --check` with
+  `TEST_LIMITS` unchanged, strict validation. Human Acceptance: the owner
+  accepts the deleted-claim table and sees the time result against the 90 s
+  target.
+- Result: **stable**. The execution authority is the owner's "Ok approve"
+  (2026-11-16) to the confirmed meaning (`proposal.md`, Origin).
