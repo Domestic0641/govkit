@@ -102,7 +102,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - the round 3 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r3-redraft.md`, `C/sittings/s3a-audit.md`, `C/sittings/pl-plain-language.md` and `C/sittings/r3f-fixes.md` with their D1 pairs;
   - the owner's waiver of D8's last-cycle rule for this one revision, and the terminal rule after it;
   - the separate ask before each launch, recorded as waived, not passed.
-- [ ] 9.2 Launch R3 per D2 (`C/sittings/r3-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
+- [x] 9.2 Launch R3 per D2 (`C/sittings/r3-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
   - one commit, `R3 redraft`, with paths only from the task file's list;
   - the byte-identity check passes: `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0;
   - `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.

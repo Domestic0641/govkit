@@ -1171,3 +1171,46 @@ executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
   base `git merge-base HEAD main` is `e0bc7ef2`. The byte-identity check
   (`extract-rules.py W/drafts/routing.md | cmp - run-3/rules.md`) exits 0
   before R3. `openspec validate --strict` reports valid.
+
+### 13.2 Task 9.2: R3 redraft: launched, checked: passed
+
+- **Before:** records committed as `7a8e4bd7`; worktree clean; `B =
+  7a8e4bd7`.
+- **Command:**
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/design-routing-follow-ups-and-focus/sittings/r3-redraft.md --model claude-bridge/claude-fable-5-2 --thinking high --task-source owner --approval "Yes (owner, 2026-11-16, execution of the design-routing-follow-ups-and-focus round 3 revision after Plan Review stable at be926c2d), approving the task files at be926c2d; per-launch ask waived: the launch setting is ask-on-escalation and the owner's approval covers each sitting launch."
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `337e6fea-9a39-4aa0-86b0-333b0ee9a67d`
+  ("Work #1 [31ab2eea]") in workspace `wks_3dd3f096a007f886`; requested
+  `pi`, `claude-bridge/claude-fable-5-2`, `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned idle (1 call).
+- **Commits after `B`:** one, `399b2972 R3 redraft`. Worktree clean.
+- **Paths:** `git diff --name-only 7a8e4bd7 HEAD` lists only
+  `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+  `W/drafts/complete.md`, `W/conversion/routing/for-owner.md`,
+  `W/conversion/routing/progress.md` and `W/STATUS.md`, all in the task
+  file's list. `held-rows.md` is unchanged; R3 reports that it kept the
+  lead phrases and rule id its eight affected locators cite (S3a part 4
+  checks this).
+- **Byte identity:** `python3 -I C/live-check/apparatus/run-3/extract-rules.py
+  W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits
+  0. No restore was needed.
+- **Ledgers untouched:** `git diff --quiet 2a15af7a --
+  W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+- **`progress.md`:** R3's record lists each D10 item and changed surface,
+  twelve "Judgments for the audit to test", and the carriers each replay
+  needs.
+- **R3's report, noted for S3a:** in its closing summary R3 says its own
+  locator script found 36 references in earlier sittings' historical
+  sections of `progress.md` that point to paragraphs no longer present. R3
+  left that history unchanged, although its `progress.md` text says every
+  reference resolves. The `held-rows.md` locators are S3a part 4's check.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  337e6fea-9a39-4aa0-86b0-333b0ee9a67d --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T13:22:21.879Z`; `paseo ls --all -g --json` shows
+  it `closed`.
