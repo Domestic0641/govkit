@@ -18,20 +18,20 @@ audit and fix work, and never tick these tasks.
 
 ## 1. Start state and collected inputs
 
-- [ ] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
+- [x] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
   - `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`.
   - `node .openspec-kit/bin/session-handoff.mjs profile` resolves the lifecycle roles to design D1's table (`--entry osgk-change-execute`, `--entry osgk-change-complete`, `--kind plan`, `--kind change`).
   - The worktree is clean on `change/design-planner-session-and-launches`.
-- [ ] 1.2 Record the execution authority in `C/evidence.md`:
+- [x] 1.2 Record the execution authority in `C/evidence.md`:
   - the owner's "approve" of 2026-11-16 to the protected meaning (`C/confirmed-meaning.md`);
   - Plan Review's stable result, with its reviewed commit (`C/plan-review.md`);
   - the four task files in `C/sittings/` at that commit, with their D1 pairs;
   - that no question is asked before each launch, and why (design D2).
-- [ ] 1.3 Record the base checks.
+- [x] 1.3 Record the base checks.
   - From K, `node bin/check-framework.mjs`. Expected: exit 0 with 41 `ok` lines.
   - From K, `node bin/check-server.mjs`. Expected: the last line is `0 problems`.
   - The script with `--drafts-problems`, saved as `C/evidence/drafts-problems-base.txt`. Expected: 8 actions and 5 problems.
-- [ ] 1.4 Run the script with no option (design D3), and commit `A6b sitting 0: session inputs`. Expected:
+- [x] 1.4 Run the script with no option (design D3), and commit `A6b sitting 0: session inputs`. Expected:
   - `README.md`, `rows.md`, `mentions.md` and `sources.md` in `W/conversion/sessions/`;
   - the counts of design D3 (34 rows, 31 mentions, 37 sources of which 30 changed, no changed kit file outside the list, 26 archived changes), or each difference recorded.
 
