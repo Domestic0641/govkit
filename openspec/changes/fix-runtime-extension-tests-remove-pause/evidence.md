@@ -1,0 +1,91 @@
+# Evidence: fix-runtime-extension-tests-remove-pause
+
+Execute started at `a73ff9cef` (base `e44abcbbe`). OpenSpec 1.14.1; `openspec doctor --json` healthy.
+
+## Task 0.1 Profile
+
+`evidence/profile.md`: every reported test of both files has a time and a result (128 + 23, all pass).
+Baselines: `./osgk-test` 14.8 s; `./osgk-test --integration` 52.5 s. Readiness note: the worktree had no
+`node_modules`, so an ignored symlink to the primary checkout's pinned install (same Pi 0.84.4) was
+created; nothing was installed.
+
+## Task 1.1 Claims inventory
+
+`evidence/claims.md`: 151 rows (128 action-runtime tests including 22 subtests, 23 `pi-extension`).
+One table, reviewable as a whole, so Decision 3's stop does not apply.
+
+## Task 2.1 `tests/pi-extension.test.mjs`
+
+Measured 18.1 s alone, 23/23 pass, slowest test 1.98 s (limits 10 s and 60 s), so the profile calls for
+no rebuild; the file is unchanged. Its two Governance-delivery tests overlap the action-runtime suite
+in machinery only (`evidence/claims.md`, rows marked `G`), so none is merged.
+
+## Task 2.2 `tests/agent-action-runtime.test.mjs`
+
+Alone it took 84.1 s (over 60 s) with 128/128 passing. Per Decision 3 it was split by claim group, with
+every test body moved unchanged. A first three-way split (59/42/27 tests, 26-32 s each) passed alone but
+failed in the integration lane: `node --test` runs files in parallel and a medium file's whole wall time
+must stay under the 20 s per-test timeout, and 30 s files took 34-37 s under that load. It was split
+further into 12 files of 9-13 s alone (about 8-10 s of test time each): `agent-action-runtime`,
+`-bash`, `-bash-interruption`, `-bash-settings`, `-bash-turns`, `-compaction`, `-confirmation`,
+`-failures`, `-history`, `-overflow`, `-routing` and `-targets`. Each file's slice keeps its original
+order. The shared fixture and harness moved to `tests/support/native-fixture.mjs`; the module-level fault
+variables became one exported `fsFaults` object and `++serial` became `nextSerial()`. Counts alone:
+9, 9, 2, 8, 8, 5, 12, 13, 13, 12, 11, 26 (the file counts include subtests, 128 in all as before).
+Per-test mapping: `evidence/claims.md` names the original file; the group each test went to is the
+file whose name matches its claim group.
+
+`tests/pi-extension.test.mjs` also exceeded 20 s under lane load (18 s alone, 37 s in the lane), so
+it was split too, bodies unchanged, into `pi-extension` (11 tests), `-delivery` (2), `-recovery` (5)
+and `-restoration` (5), 23 in all as before. The three new files repeat the shared header; the
+`recoveryFixture` helper is repeated in `-recovery` and `-restoration`.
+
+Limitation: the split does not reduce summed file time (about 130 s of node time for the 16 files, from
+repeated start-up of about 2 s each, against about 60 s targeted); the cost is 244 real `./osgk` Bash
+calls, each a claim step. Reported for Human Acceptance.
+
+## Task 2.3 Defects
+
+None found (`evidence/claims.md`).
+
+## Task 3.2 Lane budgets
+
+`BUDGETS.lane` 120, new `BUDGETS.fastLane` 15, passed as `laneBudget` through `evaluateTimings`,
+`runTests` and `osgk-test` (`--integration` uses 120). `session-handoff` moved to the integration tier.
+`node --test tests/test-rules.test.mjs`: 25/25 pass, with new cases for 130 s (over budget) and
+241 s (over timeout) at 120/240, fast tier 20 s and 31 s at 15/30, the stale-size and stale-limit
+missing-file cases and the no-pause scan case.
+
+## Task 3.1 Pause removed
+
+All new files are `medium` in `TEST_SIZES` and in `INTEGRATION_TEST_FILES`; no `TEST_LIMITS` entry.
+`scripts/paused-tests.mjs` deleted; `osgk-test`, `scripts/pre-integration-check.mjs` and
+`scripts/test-rules.mjs` no longer reference it. `node scripts/test-rules.mjs --check` passes.
+
+## Task 4.1 Documentation
+
+`docs/testing.md`: paused section and `OSGK_RUN_HEAVY` text removed; lane figures read 15/30 and
+120/240; group rows cover the split files and the `session-handoff` tier.
+
+## Task 5.2 Full check
+
+`node scripts/pre-integration-check.mjs` (mode=full, base e44abcbbe): rc 0, all pass.
+`test-rules: lane: 130.9 s of 120 s budget, 240 s timeout (over budget)` (the full suite adds the
+fast tier to the integration files). Over budget only, within the 240 s timeout. Reported for Human
+Acceptance. `openspec validate fix-runtime-extension-tests-remove-pause --strict`: valid.
+`roadmaps/test-suite-standards/{roadmap,review}.md` still link `docs/testing.md#paused-heavy-tests`,
+a section this change removed; that strategy reconciliation belongs to Completion.
+
+## Pre-integration check record (Execute step 11)
+
+```
+pre-integration check: pass
+tree: 0fee9104ef61c229d54dc2135e64fee32a2b7586
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 122858ms
+lane: 122.6 s of 120 s budget, 240 s timeout (over budget)
+```
+
+The lane overrun (122-139 s across runs, machine load dependent) is over budget, within the timeout.

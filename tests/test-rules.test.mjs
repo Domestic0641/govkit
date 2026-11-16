@@ -13,7 +13,7 @@ const REASON = 'the exempted pattern is the behaviour under test';
 
 const A = 'tests/a.test.mjs';
 const B = 'tests/b.test.mjs';
-const clean = {files: [A], paused: [], read: () => 'export {};', sizes: {[A]: 'small'}, limits: {}, baseLimits: 'absent'};
+const clean = {files: [A], read: () => 'export {};', sizes: {[A]: 'small'}, limits: {}, baseLimits: 'absent'};
 const rules = (overrides) => checkTestRules({...clean, ...overrides}).map(({file, rule}) => `${file}:${rule}`);
 
 test('a clean small file passes', () => assert.deepEqual(rules({}), []));
@@ -23,11 +23,10 @@ test('no-size, large-size and stale-size', () => {
   assert.deepEqual(rules({sizes: {[A]: 'large'}}), [`${A}:large-size`]);
   assert.deepEqual(rules({sizes: {[A]: 'huge'}}), [`${A}:large-size`]);
   assert.deepEqual(rules({sizes: {[A]: 'small', [B]: 'small'}}), [`${B}:stale-size`]);
-  assert.deepEqual(rules({files: [A, B], paused: [B], sizes: {[A]: 'small', [B]: 'small'}}), [`${B}:stale-size`]);
 });
 
-test('a paused file needs no size and is not scanned', () => {
-  assert.deepEqual(rules({files: [A, B], paused: [B], read: (f) => (f === B ? `import 'node:${CHILD}'; ${TEST_FLAG}` : '')}), []);
+test('every present file is scanned: there is no pause', () => {
+  assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, read: (f) => (f === B ? `import {x} from 'node:${CHILD}'; ${TEST_FLAG}` : '')}), [`${B}:small-spawn`, `${B}:nested-runner`]);
 });
 
 test('small-spawn: child_process and Git isolation, medium allowed, exemption honoured', () => {
@@ -89,10 +88,9 @@ test('ratchet: an entry with only exempt raised above the 60 s default is raised
   assert.deepEqual(rules({limits: {[A]: {fileSeconds: 61}}, baseLimits: {[A]: {exempt: [CLONE_RULE]}}}), [`${A}:ratchet`]);
 });
 
-test('stale-limit: an entry for a missing or paused file is flagged', () => {
+test('stale-limit: an entry for a missing file is flagged', () => {
   const limits = {[B]: {fileSeconds: 10}};
   assert.deepEqual(rules({limits}), [`${B}:stale-limit`]);
-  assert.deepEqual(rules({files: [A, B], paused: [B], limits}), [`${B}:stale-limit`]);
   assert.deepEqual(rules({files: [A, B], sizes: {[A]: 'small', [B]: 'small'}, limits}), []);
 });
 
@@ -113,7 +111,8 @@ test('fileLimit: size default, measured limit', () => {
   assert.equal(fileLimit(A, 'small', {}), 60);
   assert.equal(fileLimit(A, 'medium', {}), 60);
   assert.equal(fileLimit(A, 'medium', {[A]: {fileSeconds: 12}}), 12);
-  assert.equal(BUDGETS.lane, 300);
+  assert.equal(BUDGETS.lane, 120);
+  assert.equal(BUDGETS.fastLane, 15);
   assert.equal(TIMEOUT_FACTOR, 2);
 });
 
@@ -123,7 +122,7 @@ const evaluate = (entries, extra = {}) => evaluateTimings({files: [A], sizes: {[
 test('timings: within budget passes silently', () => {
   const result = evaluate([timing(A, 5)]);
   assert.equal(result.failed, false);
-  assert.deepEqual(result.lines, ['tests/a.test.mjs: 5.0 s of 60 s', 'lane: 10.0 s of 300 s budget, 600 s timeout']);
+  assert.deepEqual(result.lines, ['tests/a.test.mjs: 5.0 s of 60 s', 'lane: 10.0 s of 120 s budget, 240 s timeout']);
 });
 
 test('timings: file over budget but within timeout is reported, not failed', () => {
@@ -153,20 +152,36 @@ test('timings: test over budget is reported; over twice the budget fails', () =>
   assert.equal(evaluate([timing(A, 1.5)], {sizes: {[A]: 'small'}}).failed, false);
 });
 
-test('timings: lane line forms; fails only over the 600 s timeout', () => {
+test('timings: change-lane line forms; fails only over the 240 s timeout', () => {
   const lane = (laneSeconds) => evaluate([timing(A, 1)], {laneSeconds});
-  assert.equal(TIMEOUT_FACTOR * BUDGETS.lane, 600);
+  assert.equal(TIMEOUT_FACTOR * BUDGETS.lane, 240);
   const within = lane(10);
   assert.equal(within.failed, false);
-  assert.equal(within.lines.at(-1), 'lane: 10.0 s of 300 s budget, 600 s timeout');
-  const over = lane(320);
+  assert.equal(within.lines.at(-1), 'lane: 10.0 s of 120 s budget, 240 s timeout');
+  const over = lane(130);
   assert.equal(over.failed, false);
   assert.equal(over.laneOver, true);
-  assert.equal(over.lines.at(-1), 'lane: 320.0 s of 300 s budget, 600 s timeout (over budget)');
-  assert.equal(lane(600).failed, false);
-  const timedOut = lane(601);
+  assert.equal(over.lines.at(-1), 'lane: 130.0 s of 120 s budget, 240 s timeout (over budget)');
+  assert.equal(lane(240).failed, false);
+  const timedOut = lane(241);
   assert.equal(timedOut.failed, true);
-  assert.equal(timedOut.lines.at(-1), 'lane: 601.0 s of 300 s budget, 600 s timeout (over timeout)');
+  assert.equal(timedOut.lines.at(-1), 'lane: 241.0 s of 120 s budget, 240 s timeout (over timeout)');
+});
+
+test('timings: fast-tier lane has its own 15 s budget and 30 s timeout', () => {
+  const lane = (laneSeconds) => evaluate([timing(A, 1)], {laneSeconds, laneBudget: BUDGETS.fastLane});
+  assert.equal(TIMEOUT_FACTOR * BUDGETS.fastLane, 30);
+  const within = lane(10);
+  assert.equal(within.failed, false);
+  assert.equal(within.lines.at(-1), 'lane: 10.0 s of 15 s budget, 30 s timeout');
+  const over = lane(20);
+  assert.equal(over.failed, false);
+  assert.equal(over.laneOver, true);
+  assert.equal(over.lines.at(-1), 'lane: 20.0 s of 15 s budget, 30 s timeout (over budget)');
+  assert.equal(lane(30).failed, false);
+  const timedOut = lane(31);
+  assert.equal(timedOut.failed, true);
+  assert.equal(timedOut.lines.at(-1), 'lane: 31.0 s of 15 s budget, 30 s timeout (over timeout)');
 });
 
 test('timings: a file with no timing is named and its limit unchecked', () => {
@@ -175,8 +190,8 @@ test('timings: a file with no timing is named and its limit unchecked', () => {
   assert.match(result.lines[0], /no timing recorded for tests\/a\.test\.mjs/);
 });
 
-test('selectRunnable refuses files without a size, paused ones included', () => {
+test('selectRunnable refuses files without a size', () => {
   const sizes = {[A]: 'small'};
   assert.deepEqual(selectRunnable([A, B], sizes), {runnable: [A], refused: [B]});
-  assert.deepEqual(selectRunnable(['tests/pi-extension.test.mjs']).refused, ['tests/pi-extension.test.mjs']);
+  assert.deepEqual(selectRunnable(['tests/not-a-listed-file.test.mjs']).refused, ['tests/not-a-listed-file.test.mjs']);
 });
