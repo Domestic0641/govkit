@@ -81,3 +81,4 @@ duration: 61365ms
 - Real archive: `openspec-native archive --json --yes` archived as `2026-11-16-fix-updater-preflight-handoff-tests`, `specsUpdated: false` (`skip_specs: true`). `--compare-synced` against the saved practice JSON: passed, no divergent paths.
 - Links: the change has no repository-relative Markdown links, so none were rewritten. The two plain-text mentions in `docs/testing.md` are not links.
 - Paseo workspace retained.
+- pre-integration check: reused from `fc29f1083c5c61fbcf5b9930dc4d0f7050ae5ce4` (not a fresh pass). Integrated tree I `a2df6e32d868ff6953caa20c18e6e79de726bbea` (T `78da07fd4` is an ancestor of C), reason `only-evidence-differs`; declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` unchanged. Checked tree X = `fc29f1083c5c61fbcf5b9930dc4d0f7050ae5ce4`. T unmoved at `78da07fd4`.
