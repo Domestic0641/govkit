@@ -18,7 +18,6 @@ import {spawnSync} from 'node:child_process';
 import {existsSync, readdirSync, realpathSync} from 'node:fs';
 import {basename, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {withoutPaused} from './paused-tests.mjs';
 import {runTests} from './test-rules.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -87,10 +86,10 @@ async function main() {
 
   const tests = selection.mode === 'skip'
     ? SKIP_MODE_TESTS
-    : withoutPaused(readdirSync(join(root, 'tests'))
+    : readdirSync(join(root, 'tests'))
       .filter((name) => name.endsWith('.test.mjs'))
       .sort()
-      .map((name) => `tests/${name}`));
+      .map((name) => `tests/${name}`);
 
   let failed = false;
   if (await runTests({files: tests, failOnUnresolvedBase: true}) !== 0) {

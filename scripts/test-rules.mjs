@@ -10,7 +10,6 @@ import {tmpdir} from 'node:os';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
-import {PAUSED_TEST_FILES} from './paused-tests.mjs';
 import {TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -18,11 +17,13 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 // Seconds. A test is judged against its size's `test` budget; a file against
 // its size's `file` budget unless TEST_LIMITS gives it a measured limit; the
 // lane is the wall-clock total of one entry point's runs: reported over its
-// budget, failed over TIMEOUT_FACTOR x the budget.
+// budget, failed over TIMEOUT_FACTOR x the budget. The change lane (integration
+// tier, or the full pre-integration run) and the fast tier have their own budgets.
 export const BUDGETS = Object.freeze({
   small: Object.freeze({test: 1, file: 60}),
   medium: Object.freeze({test: 10, file: 60}),
-  lane: 300,
+  lane: 120,
+  fastLane: 15,
 });
 export const TIMEOUT_FACTOR = 2;
 const RULES = ['clone', 'nested-runner', 'small-spawn'];
@@ -37,7 +38,7 @@ export function fileLimit(path, size, limits = TEST_LIMITS) {
 // repository-relative `file`. Only a test or file over TIMEOUT_FACTOR x its
 // budget sets `failed`, and so does a lane total over TIMEOUT_FACTOR x its
 // budget; a time over budget is only reported.
-export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS, entries, laneSeconds}) {
+export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS, entries, laneSeconds, laneBudget = BUDGETS.lane}) {
   const lines = [];
   let failed = false;
   for (const file of files) {
@@ -56,11 +57,11 @@ export function evaluateTimings({files, sizes = TEST_SIZES, limits = TEST_LIMITS
     else if (total > limit) lines.push(`over budget: ${file} took ${total.toFixed(1)} s, limit ${limit} s`);
     else lines.push(`${file}: ${total.toFixed(1)} s of ${limit} s`);
   }
-  const over = laneSeconds > BUDGETS.lane;
-  const timeout = BUDGETS.lane * TIMEOUT_FACTOR;
+  const over = laneSeconds > laneBudget;
+  const timeout = laneBudget * TIMEOUT_FACTOR;
   const timedOut = laneSeconds > timeout;
   if (timedOut) failed = true;
-  lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${BUDGETS.lane} s budget, ${timeout} s timeout${timedOut ? ' (over timeout)' : over ? ' (over budget)' : ''}`);
+  lines.push(`lane: ${laneSeconds.toFixed(1)} s of ${laneBudget} s budget, ${timeout} s timeout${timedOut ? ' (over timeout)' : over ? ' (over budget)' : ''}`);
   return {failed, lines, laneOver: over};
 }
 
@@ -73,24 +74,23 @@ const RE_CLONE = /\bgit\s+clone\b|['"]clone['"]/;
 // baseLimits: the merge base's TEST_LIMITS; 'absent' when the base has no
 // TEST_LIMITS export (the ratchet is being set up: every entry is accepted);
 // null when the base could not be resolved.
-export function checkTestRules({files, paused = PAUSED_TEST_FILES, read, sizes = TEST_SIZES, limits = TEST_LIMITS, baseLimits}) {
+export function checkTestRules({files, read, sizes = TEST_SIZES, limits = TEST_LIMITS, baseLimits}) {
   const problems = [];
   const add = (file, rule) => problems.push({file, rule});
   const exempt = (file, rule) => limits[file]?.exempt?.includes(rule) === true;
-  const unpaused = files.filter((file) => !paused.includes(file));
-  for (const file of unpaused) {
+  for (const file of files) {
     const size = sizes[file];
     if (size === undefined) add(file, 'no-size');
     else if (size !== 'small' && size !== 'medium') add(file, 'large-size');
   }
-  for (const file of Object.keys(sizes)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-size');
-  for (const file of unpaused) {
+  for (const file of Object.keys(sizes)) if (!files.includes(file)) add(file, 'stale-size');
+  for (const file of files) {
     const text = read(file);
     if (sizes[file] === 'small' && RE_SPAWN.test(text) && !exempt(file, 'small-spawn')) add(file, 'small-spawn');
     if (RE_NESTED.test(text) && !exempt(file, 'nested-runner')) add(file, 'nested-runner');
     if (RE_CLONE.test(text) && !exempt(file, 'clone')) add(file, 'clone');
   }
-  for (const file of Object.keys(limits)) if (!files.includes(file) || paused.includes(file)) add(file, 'stale-limit');
+  for (const file of Object.keys(limits)) if (!files.includes(file)) add(file, 'stale-limit');
   for (const [file, entry] of Object.entries(limits)) {
     if ((entry.exempt ?? []).length && !(typeof entry.reason === 'string' && entry.reason.trim())) add(file, 'exempt-no-reason');
   }
@@ -162,7 +162,7 @@ function printProblems(problems) {
 // Shared runner. Runs the static check, refuses files without a size, runs
 // one `node --test` per size with that size's per-test timeout, then checks
 // file times and prints the lane total. Returns the exit code.
-export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase}) {
+export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase, laneBudget = BUDGETS.lane}) {
   const problems = await staticCheck({cwd, resolveBase});
   const fatal = problems.filter((p) => p.rule !== 'ratchet-base-unresolved' || failOnUnresolvedBase);
   for (const problem of problems) if (!fatal.includes(problem)) process.stderr.write('test-rules: warning: ratchet-base-unresolved; the limits ratchet was not checked\n');
@@ -197,7 +197,7 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
       } catch { /* no timing: reported by evaluateTimings */ }
     }
     const laneSeconds = (performance.now() - started) / 1000;
-    const report = evaluateTimings({files: runnable, entries, laneSeconds});
+    const report = evaluateTimings({files: runnable, entries, laneSeconds, laneBudget});
     for (const line of report.lines) process.stdout.write(`test-rules: ${line}\n`);
     if (report.failed) failed = true;
   } finally { rmSync(dir, {recursive: true, force: true}); }
