@@ -31,7 +31,7 @@ The static check SHALL fail when a small test file imports `child_process` or th
 - **THEN** the static check fails
 
 ### Requirement: Both entry points enforce the rules
-`./osgk-test` and `scripts/pre-integration-check.mjs` SHALL run the static check before the tests, run tests with the size timeouts, check each file's time against its limit, and check the lane wall-clock total against its budget and timeout. Neither entry point SHALL skip a test file.
+`./osgk-test` and `scripts/pre-integration-check.mjs` SHALL run the static check before the tests, run tests with the size timeouts, check each file's time against its limit, and check the lane wall-clock total against its budget and timeout.
 
 #### Scenario: Static check fails
 - **WHEN** the static check fails

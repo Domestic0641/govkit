@@ -16,7 +16,7 @@
 
 ## 3. Return the files and remove the pause
 
-- [ ] 3.1 Add each returned or split file as `medium` in `TEST_SIZES` and in `INTEGRATION_TEST_FILES`; add no `TEST_LIMITS` entry. Delete `scripts/paused-tests.mjs` and remove the pause from `osgk-test`, `scripts/pre-integration-check.mjs` and `scripts/test-rules.mjs` (Decision 4). Verify: `node scripts/test-rules.mjs --check` passes; `git diff` shows `TEST_LIMITS` unchanged; the grep in the Evidence and Acceptance Plan finds nothing.
+- [ ] 3.1 Add each returned or split file as `medium` in `TEST_SIZES` and in `INTEGRATION_TEST_FILES`; add no `TEST_LIMITS` entry. Delete `scripts/paused-tests.mjs` and remove the pause from `osgk-test`, `scripts/pre-integration-check.mjs`, `scripts/test-rules.mjs` and the `scripts/test-inventory.mjs` comments (Decision 4). Verify: `node scripts/test-rules.mjs --check` passes; `git diff` shows `TEST_LIMITS` unchanged; the scoped grep in the Evidence and Acceptance Plan finds nothing.
 - [ ] 3.2 Set `BUDGETS.lane` to 120, add the 15 s fast-tier lane budget and wire it through `evaluateTimings`, `runTests` and `osgk-test`; move `session-handoff` to `INTEGRATION_TEST_FILES` and any further file Decision 4 requires; update `tests/test-rules.test.mjs` (Decision 4). Verify: `node --test tests/test-rules.test.mjs` passes and covers each modified spec scenario.
 
 ## 4. Documentation
@@ -25,5 +25,5 @@
 
 ## 5. Verification
 
-- [ ] 5.1 Run each returned file alone, `./osgk-test` and `./osgk-test --integration`; record per-file times, lane lines and any tier moves beside the task 0.1 baselines in `evidence/timings.md`, with summed file time against about 60 s. Finalize `evidence/claims.md`. Verify: all pass, no over-budget line names the returned files, every `evidence/` file is final.
+- [ ] 5.1 Run each returned file alone, `./osgk-test` and `./osgk-test --integration`; record per-file times, lane lines and any tier moves beside the task 0.1 baselines in `evidence/timings.md`, with summed file time against about 60 s and the lane wall-clock share computed as the design states. Finalize `evidence/claims.md`. Verify: all pass, no over-budget line names the returned files, every `evidence/` file is final.
 - [ ] 5.2 With `evidence/` final, run `node scripts/pre-integration-check.mjs` (full suite) and record its result and lane line in `evidence.md`; run `openspec validate fix-runtime-extension-tests-remove-pause --strict`. Verify: both pass, and nothing outside `evidence.md` changes after the check.

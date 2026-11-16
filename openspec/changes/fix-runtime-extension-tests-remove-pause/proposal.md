@@ -58,8 +58,10 @@ Task 0.1 re-measures them.
   and any other fast-tier file that keeps the fast lane over 15 s moves too.
 - `docs/testing.md` is updated to match.
 
-Time target: about 60 s of summed file time for the two files. A miss is
-reported at Human Acceptance, not treated as a failure.
+Time target: about 60 s of summed file time for the two files, with their
+lane wall-clock share also reported (design Evidence and Acceptance Plan).
+As in Items 3a and 3b, a miss is reported at Human Acceptance, not treated
+as a failure.
 
 ## Capabilities
 

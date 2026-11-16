@@ -83,7 +83,9 @@ the Windows-only cases; roadmap writes.
      (both then select every file of the tier or suite).
    - In `scripts/test-rules.mjs`, drop `checkTestRules`'s `paused` parameter
      and every `paused` filter; `stale-size` and `stale-limit` then mean a
-     missing file only. Update the header comments.
+     missing file only. Update the header comments there and the
+     `TEST_SIZES` comment in `scripts/test-inventory.mjs` ("every unpaused
+     file", "A paused file has no size and is never run").
    - `BUDGETS.lane` becomes 120; add a fast-tier lane budget of 15 s (for
      example `BUDGETS.fastLane`). `evaluateTimings` and `runTests` take the
      lane budget to judge against (default: the change lane); `osgk-test`
@@ -124,15 +126,24 @@ the Windows-only cases; roadmap writes.
   returned files, and print lane lines with the new figures;
   `node scripts/test-rules.mjs --check` passes with `TEST_LIMITS` unchanged;
   `tests/test-rules.test.mjs` covers the spec scenarios for both lane
-  budgets and stale entries; `grep -rn "paused-tests\|OSGK_RUN_HEAVY\|withoutPaused\|PAUSED_TEST_FILES"`
-  outside `openspec/changes/archive/` and `roadmaps/` finds nothing;
+  budgets and stale entries; `grep -rn "paused-tests\|OSGK_RUN_HEAVY\|withoutPaused\|PAUSED_TEST_FILES" scripts osgk-test tests docs .openspec-kit README.md`
+  finds nothing (`openspec/specs/repository-test-limits/spec.md` is
+  rewritten by archive sync at Change Complete; this change's own artifacts,
+  the archive and `roadmaps/` keep their historical text);
   `openspec validate fix-runtime-extension-tests-remove-pause --strict`
   passes; `node scripts/pre-integration-check.mjs` passes (full suite).
-- Time: summed file time for the two files against about 60 s, the fast
-  lane against 15 s, the integration lane and the full pre-integration lane
-  against 120 s, recorded in `evidence/timings.md` beside the task 0.1
-  baselines. A miss of a budget within its timeout is reported at Human
-  Acceptance and does not stop delivery.
+- Time: the roadmap Item 3 share for this part is stated both ways and
+  recorded in `evidence/timings.md` beside the task 0.1 baselines: summed
+  file time for the two files (and any split files) against about 60 s, and
+  their lane wall-clock share, taken as the `./osgk-test --integration` lane
+  after the change minus the task 0.1 integration baseline, with
+  `session-handoff`'s move (and any other tier move) shown as a separate
+  line. Also recorded: the fast lane against 15 s, and the integration lane
+  and full pre-integration lane against 120 s. As in Items 3a and 3b, whose
+  owner-approved plans and acceptances treated their shares as targets, and
+  as the owner's confirmation here ("target about 60 s"), a share miss is
+  reported at Human Acceptance and does not stop delivery; only a timeout
+  fails.
 - Retention: these remain repository-shaped fixtures protecting the action
   runtime and Pi extension; group purposes stay as in `docs/testing.md`
   unless a row's claims change.
