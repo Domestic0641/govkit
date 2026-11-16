@@ -151,3 +151,26 @@ The shared runner used by `./osgk-test` and `scripts/pre-integration-check.mjs` 
 #### Scenario: No tests started
 - **WHEN** the static check fails or a selected file has no size, so no tests run
 - **THEN** the runner creates no log and prints no log location
+
+### Requirement: Test runs on one host do not overlap
+The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each run, through a holder process that test processes do not inherit. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. Where `flock` is unavailable the runner SHALL warn and run without the lock.
+
+#### Scenario: Lock busy
+- **WHEN** another run holds the lock
+- **THEN** the run prints one line naming that run's checkout, branch and start time from `/tmp/host-test.lock.note`, waits, and after it starts reports how many seconds it waited
+
+#### Scenario: Wait not counted
+- **WHEN** a run waits 60 s for the lock and its tests take 100 s
+- **THEN** the lane total is about 100 s
+
+#### Scenario: Nested run
+- **WHEN** a run starts with `OSGK_HOST_TEST_LOCK=held`
+- **THEN** it does not wait for the lock, because its parent run already holds it
+
+#### Scenario: Holder dies
+- **WHEN** the process holding the lock is killed
+- **THEN** the lock is released and a waiting run starts
+
+#### Scenario: No flock
+- **WHEN** `flock` is not installed
+- **THEN** the run prints one warning and runs the tests without the lock

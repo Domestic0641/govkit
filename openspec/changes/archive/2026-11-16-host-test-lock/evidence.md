@@ -56,3 +56,14 @@ declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 ```
 Lane in the first of two runs: 118.1 s of 120 s (the run was repeated only to capture the result lines).
+
+## Human acceptance
+Owner, 2026-11-16, in planner session `01a1e572`: "ok accept the current lock. and save these as future improvement ideas in the roadmap." Accepted delivery checkpoint A = `d104e3d53` (Change Review round 2, no findings). Ideas raised before acceptance (agent-decided recovery of a stuck holder, start-and-check background runs, pid and log path in the note) are routed to Roadmap Develop, not this change.
+
+## Completion
+- Target T = `b6a4ecc3a` (origin/main, unchanged since the planning base).
+- Origin item Status edit prepared from T: roadmap `test-suite-standards` Item 3e, whole Status list item replaced by `- **Status:** Done; [host-test-lock](../../openspec/changes/archive/2026-11-16-host-test-lock/).`; file at T and on this branch were identical before the edit.
+- Incoming links to the active change path: none. Outbound links in the change: none.
+- Practice archive (`--run-integration-check --roadmap-file roadmaps/test-suite-standards/roadmap.md`, T `b6a4ecc3a`): passed. integrationCheck: pass, tree `e8056e2f6bf3fd3d17f90b779a729b89be334ab2`, declaration from T (digest `8064a6c3…`), exit 0, 118.3 s. Saved rehearsal JSON: `~/.cache/osgk/host-test-lock-rehearsal.json`.
+- Real archive: `openspec-native archive host-test-lock --json --yes` succeeded as `2026-11-16-host-test-lock`; 1 requirement added to `repository-test-limits` ("Test runs on one host do not overlap"); no warnings. Compare-synced against the saved rehearsal: passed. `openspec validate --specs --strict`: 28 passed. No link rewrites needed.
+- Strategy reconciliation: Item 3e is Done. Material Roadmap Develop input: the lane re-measure follow-up (110–120 s, not below ~100 s; CPU-time limits undecided) and the owner's new ideas (agent-decided recovery of a stuck lock holder, start-and-check background test runs, pid and log path in the lock note and waiting line, a no-overlap test of two real runs). These go beyond Item 3e's "no status command" boundary.
