@@ -1064,3 +1064,107 @@ owner's read is done. Its three messages are in "Owner's answers",
 above, word for word. Every answer is sorted, and no meaning change is
 left open: C1, C2 and C3 are confirmed and written into the plan, and
 Q1 is answered. Change Execute resumes at task 3.2 in a fresh session.
+
+## Execute escalation: SA-4 not fixed (design D8)
+
+Outside the round count. Per-blocker count: **SA-4, cycle 1** (a new
+blocker; the earlier escalation in `C/evidence.md` was the planned
+owner's read).
+
+### Preflight
+
+- **Entry:** automatic. The helper returned Change Execute's packet to
+  this planner session, with the note "Execute escalation: SA-4 not
+  fixed (design D8)", at `c99b2570`. The escalation is recorded in
+  `C/evidence.md`, section 5.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `c99b2570`; worktree clean. Governance frame unchanged.
+  `main` is at `818866f4`, ahead of the base through other work that
+  touches none of this change's paths.
+- **Plan:** unchanged since `41a9751c`. `openspec validate --strict`
+  passes. 12 of 16 tasks are done; 6.1 to 6.4 remain.
+- **Delivery so far** (from `C/evidence.md`, sections 3 to 5):
+  - The owner's three messages were copied into the sheet (`29a62a25`).
+  - F1 ran once on Fable 5.2 high and made its three commits.
+  - S2, a fresh session on Opus 5.5 high, wrote the audit in one commit.
+    Its part 10 lists 12 items: 4 material (SA-1 to SA-4) and 8 minor.
+  - F2 ran once on Fable 5.2 high. It fixed 11 items and found the audit
+    wrong on none. It did not fix SA-4, and put it to the owner as
+    question N2.
+  - On F2's text: the script's `--check` exits 0 in all five sections;
+    `check-framework.mjs` gives 41 `ok`; `check-server.mjs` gives
+    `0 problems`; the draft list is the same as at base.
+- **Practice archive:** `passed`, with no paths. The earlier whitespace
+  finding is gone.
+
+### Assessment
+
+**The item.** SA-4 (material, a gap that replays (c) and (e) exposed).
+The draft keeps one planner session for a change: the session in which
+the owner discussed the idea carries on, in the project's main checkout.
+The change's worktree is made when execution starts, and from then on
+the change's records may be written only inside it. The planner's later
+actions (reviewing the delivery, settling findings, completing the
+change) write those records. The draft does not say how the planner
+session works in the worktree, nor what becomes of a session in a
+worktree that the integration removes.
+
+**Why it is the owner's.** Design D8 sends a material item that F2 did
+not fix to the owner, and no further sitting runs without the owner's
+decision. The plan has no sitting left to apply an answer: its four
+work sessions have run. A fifth changes the effect envelope, which is
+protected meaning. So the planner does not settle this one itself.
+
+**The two answers,** as S2 and F2 set them out, checked against the
+drafts and the adopted text:
+
+1. *The planner session stays in the main checkout* and runs each
+   command for the change inside the change's worktree. Nothing moves,
+   and no second session starts. The placement check then looks at where
+   a write lands, not at where the session sits. The integration and the
+   final cleanup run from the main checkout, so removing the worktree
+   stops no session's work. It changes four texts:
+   `sessions.planner-session` › "Where planner actions run";
+   `sessions.launches` › "Where a session runs"; `sessions.cleanup`; and
+   held item H-S7.
+2. *A branch of the planner session starts in the worktree* when
+   execution starts, and takes over. The old session must then be
+   closed, which under the owner's rule (A10) needs a yes that names it,
+   at every change, unless this case is excepted. The new session's
+   worktree is removed at the integration, so the closing steps must run
+   from somewhere else. It changes the same rules and the launch table.
+
+**The planner's view.** Answer 1 follows what the owner already decided:
+one planner session per target, resume unless a technical constraint
+forces a reset, and no planner session closed without an explicit yes.
+The worktree is not such a constraint when commands can run inside it.
+Its risk is a write that lands in the main checkout by mistake. The
+guard is the placement check on every write to the change, and A4b's
+live test before cutover covers it. If that test fails, it comes back as
+a correction.
+
+**N1 is also open** on the owner's sheet (what covers the plan's choice
+of model for each task, now that execution follows the meaning
+approval). The draft follows the recommendation. It is put to the owner
+with N2, so that one sitting can close both.
+
+### Proposed correction (pending the owner)
+
+- **N2:** answer 1, as recommended.
+- **N1:** as recommended: the approval of the meaning covers the plan's
+  model marks, Plan Review checks them, and the preview at the start of
+  execution shows them. A stronger model than the one named still needs
+  the owner's approval.
+- **One more fix sitting, F3,** on `claude-bridge/claude-fable-5-2` at
+  high, to apply the two answers to the texts named above and bring the
+  owner's sheet up to date. It writes only the paths F2 may write.
+  - *Effect envelope:* "up to four work sessions" becomes "up to five".
+    Nothing else in the envelope changes.
+  - *After it:* the audit does not run again. The orchestrator repeats
+    the mechanical checks, and Change Review checks the final text.
+  - *If F3 reports the item not fixed, or a check fails:* it comes back
+    to the owner, and no further sitting runs.
+- **Coverage of the correction:** `bounded`.
+- **Sequence after the owner's yes:** Change Update in this session
+  (design D1, D8 and the Effect envelope; tasks; one new task file),
+  Plan Review in this session, then Change Execute resumes with F3.
