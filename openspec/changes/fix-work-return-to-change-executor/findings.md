@@ -11,3 +11,11 @@
 | 2. `evidence.md` says seven E1 refusal cases; the test has six. | low | Implementation (evidence accuracy) | Accepted | New executor, task 5.2 |
 
 Correction coverage: bounded. Protected outcome unchanged. Note for the owner: the confirmed meaning said `mark-planner --work-id` "stays available for handing the role to another session"; it now adds a planner rather than transferring the role.
+
+## Round 2 (automatic from Change Execute; coverage bounded; context-integrated Stage 1)
+
+- **Delivery:** `2ad29ba1`, after round 1 corrections (tasks 5.1, 5.2). No code or test change since `a1b8c44a`; round 1 code review and E1–E5 behaviour proof stand.
+- **Stage 1:** the `harness-workspaces.md` "Work sessions" diff now says `mark-planner --work-id` adds a planner, removes none, a second planner makes returns `planner-ambiguous`, and the receiving session should launch or mark itself first. That matches the corrected Documentation Plan. The `evidence.md` count is corrected.
+- **Independent checks:** `node --test tests/session-handoff.test.mjs` 143 pass, 0 fail; `openspec validate fix-work-return-to-change-executor --strict` valid.
+- **Findings:** none. Delivery stable; ready for acceptance.
+- **Human Acceptance:** none planned (acceptance by Change Review of E1–E5); `not applicable`. Owner note carried: `mark-planner --work-id` adds a planner rather than transferring the role.
