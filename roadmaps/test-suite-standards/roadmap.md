@@ -3,16 +3,19 @@
 Status: Proposed — owner direction (2026-11-12); revised 2026-11-15 from the
 testing and CI review (revision 2, owner decisions in its section 8), and
 corrected on 2026-11-15 after Item 2 to match its delivery, and on 2026-11-16
-to split Item 3 and drop large tests from OSGK.
+to split Item 3 and drop large tests from OSGK, then after a strategy review
+to bound each change's total test cost.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
 
 The owner and agents can develop without the tests getting in the way. Every
 test has a size, and each size has a time limit that a tool enforces. The
-everyday change check fits within 5 minutes. OSGK has no large tests: every
-claim is proved by a small or medium test or deleted openly. The paused tests come back only once each is
-fixed to fit the rules or deleted. The Kit then ships one small, platform-neutral test-suite standard that
+everyday change check fits within 5 minutes, and a change's full test runs
+together take at most about 5 minutes when no review fix round is needed.
+OSGK has no large tests: every claim is proved by a small or medium test or
+deleted openly. The paused tests come back only once each is fixed to fit the
+rules or deleted. The Kit then ships one small, platform-neutral test-suite standard that
 hosted projects can adopt.
 
 The audience is the project owner and the agents that write and run tests,
@@ -72,7 +75,8 @@ so the rules here have numbers and automatic checks.
 flowchart LR
     I1[1. Rules with numbers] --> I2[2. Audit every test]
     I2 --> I3a[3a. Git template; archive and integration tests]
-    I3a --> I3b[3b. Updater, preflight, session handoff]
+    I3a --> I3a2[3a2. Run each tree once]
+    I3a2 --> I3b[3b. Updater, preflight, session handoff]
     I3b --> I3c[3c. Pi extension, action runtime; remove pause]
     I3c --> I4[4. Kit test-suite standard]
     D[dagster-etl audit] -.-> I4
@@ -92,6 +96,10 @@ does not come back last. 3c holds the two files whose claims overlap and the
 hardest rebuild (`agent-action-runtime`), and removes the pause mechanism.
 If 3b's claim list proves too long, `session-handoff` may become its own part.
 
+Item 3a2 sits between 3a and 3b. It edits the archive-rehearsal and
+integration-check helpers, whose tests 3a brings back, and it cuts a full
+run from every later change, including 3b and 3c themselves.
+
 Item 4 waits for Item 3, because it edits the
 integration-check helper whose tests are paused, and for dagster-etl's audit,
 which tests the draft rules on a real suite.
@@ -110,6 +118,10 @@ other projects.
 
 Rejected alternatives:
 
+- **Reusing a pass only when the tree id is identical.** Change Complete
+  writes its gate record into `evidence.md` before the final gate, so the
+  final tree always differs from the practice tree (for example
+  `2026-11-15-audit-tests`); exact-id reuse would almost never apply.
 - **One change for all of Item 3.** Too large to review safely for the Kit's
   riskiest operations.
 - **A slow lane in this roadmap (option (b)).** More to build and run, with no
@@ -159,16 +171,21 @@ Item 3 is delivered in three sequenced parts, each its own change.
 
 Every part:
 
-- lists its files' claims by reading them first, since the paused files are
-  not run beforehand;
+- lists its files' claims by reading them first, and may time its own files
+  once inside its change to find where the time goes;
 - rebuilds each file within the rules or deletes it, so no protected claim is
   lost silently, and records deleted claims in a table in its change evidence;
 - returns each fixed file to the tests in the same change: out of
   `PAUSED_TEST_FILES`, with a size;
 - adds no `TEST_LIMITS` entry (the ratchet refuses one), so returning files
   meet the default limits;
-- has a target share of the 300 s change lane; module load time counts only
-  in the lane total;
+- meets its time share, stated both as the sum of its files' times and as
+  lane wall-clock time (files run in parallel): about 100 s of file time for
+  3a, 40 s for 3b and 60 s for 3c; module load time counts only in the lane
+  total;
+- chooses each file's fix from where its time goes: calling code in-process
+  for refusal and parsing cases, cheaper Git stand-ins, fewer `openspec` or
+  CLI calls, and real Git set-up only where it is the behaviour under test;
 - fixes a real defect found during a rebuild within its scope, or captures it
   as an improvement;
 - updates the paused table, the coverage-gap paragraph and the group rows in
@@ -177,23 +194,45 @@ Every part:
 #### Item 3a - shared Git template; archive and integration tests
 
 - **Status:** Proposed.
-- **Outcome:** One shared Git template in a `tests/support` module replaces
-  per-test bare remotes, clones and worktrees. The plan decides whether it is
-  built once per run or once per file, and it works when a file runs on its
-  own. `branch-cleanup`, `default-branch-integration`,
+- **Outcome:** The four files are timed first, and each gets the fix its
+  time calls for. One shared Git template in a `tests/support` module, built
+  once per file and working when a file runs on its own, replaces per-test
+  bare remotes and clones where they are the cost (`default-branch-integration`
+  and `branch-cleanup`). `branch-cleanup`, `default-branch-integration`,
   `openspec-archive-transaction` and `openspec-archive-rehearsal` are rebuilt
   or deleted. The rehearsal's AE-7 clone claim moves to
   `integration-check.test.mjs` or is deleted as a duplicate of AE-3.
 - **Dependencies:** Item 2.
 - **Next usable state:** Archiving and integration are tested again in the
-  change lane, on the shared template.
+  change lane.
+
+#### Item 3a2 - run each tree once
+
+- **Status:** Proposed.
+- **Outcome:** Change Complete's final gate reuses the practice archive's
+  pass instead of running the full check again, only when all of these hold:
+  the practice run passed; the integration target is unchanged; the check
+  declarations are byte-identical; and the integrated tree differs from the
+  practice tree only in this change's archived `evidence.md` and `evidence/`
+  paths. Anything else runs the check again. The record says "reused from" the
+  practice tree, never "pass" on the integrated one. Reuse is on by default; a
+  project can turn it off in its check declaration, for example when its tests
+  read change evidence. The practice archive keeps the file listing of the
+  tree it checked so the difference can be computed. The testing standard,
+  the Change Complete skill and the affected spec change with it.
+- **Dependencies:** Item 3a (the rehearsal tests must run again first).
+- **Boundaries:** Execute's run and each review fix round still run in full;
+  the practice archive is never replaced by Execute's result, because the
+  archive move and spec sync change what is tested.
+- **Next usable state:** A change without fix rounds runs the full check
+  twice (Execute and practice archive), not four times.
 
 #### Item 3b - updater, preflight and session handoff
 
 - **Status:** Proposed.
 - **Outcome:** `osgk-updater`, `openspec-preflight` and `session-handoff` are
   rebuilt or deleted, using the 3a template where they need Git.
-- **Dependencies:** Item 3a.
+- **Dependencies:** Item 3a2.
 - **Next usable state:** Updates, preflight and session handoff are tested
   again in the change lane.
 
@@ -203,7 +242,9 @@ Every part:
 - **Outcome:** `pi-extension` and `agent-action-runtime` are rebuilt or
   deleted, with their overlapping claims listed together. The pause mechanism
   (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is removed, with a
-  `repository-test-limits` spec change.
+  `repository-test-limits` spec change. The lane budget drops from 300 s to
+  120 s (timeout 240 s), and the fast tier gets its own limit of about 15 s;
+  files over it, such as `session-handoff`, move to the integration tier.
 - **Dependencies:** Item 3b.
 - **Next usable state:** No paused tests and no large tests; the whole suite
   runs in the change lane.
@@ -240,17 +281,21 @@ Every part:
 ## Deferred
 
 Added only when measurements show a need: a budget command, a host lock,
-tree-keyed reuse, plan-template fields and review checks. The
+plan-template fields and review checks. The
 [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
-improvement is decided after Item 2, leaning towards running the whole
-change lane if it fits 5 minutes.
+improvement is decided after Item 3c, from its measurements, leaning towards
+running the whole change lane if it fits 120 s.
 
 ## Boundaries
 
 - The roadmap authorizes no implementation; each item needs its own governed
   change.
 - Each paused file stays paused, and is not run by hand, until the Item 3
-  part that owns it fixes or deletes it.
+  part that owns it fixes or deletes it; that part may time it inside its
+  change.
 - A change that reduces test cost must not depend on running the costly
   tests.
-- Live agent runs and review-round cost are out of scope.
+- Live agent runs are out of scope. Review rounds count towards the
+  per-change cost, but this roadmap does not change how many there are.
+- Every review of this roadmap or its changes asks: what does one change
+  cost end to end?

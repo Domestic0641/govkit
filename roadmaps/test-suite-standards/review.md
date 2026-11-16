@@ -2,7 +2,7 @@
 
 ## Current result
 
-Stable at `7f251dd46` after the 2026-11-16 correction splitting Item 3.
+Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
 
 ## History and authority
 
@@ -49,6 +49,18 @@ Stable at `7f251dd46` after the 2026-11-16 correction splitting Item 3.
   `d98a183a-2136-4d86-98dc-4c1d48536170`. Accepted: OSGK never exercises its
   own slow-lane record or large-test disposal. No publication or cleanup
   release was given with it.
+
+- **Strategy-review correction (owner, 2026-11-16):** after learning a change
+  runs the full suite about four times, the owner asked for "an overall
+  strategy review of this roadmap and the plan for 3a ... against the goal of
+  a usable, effective development workflow with proportional and effective
+  tests". Fable 5.2 medium reviewed it read-only (work session
+  `4dd1b55d-1f1e-43b5-9694-273d1dcd5ef8`). The owner replied "Approve all" to
+  four decisions: (1) this correction, with new Item 3a2 "run each tree once";
+  (2) about 5 minutes of full test runs per change and a 120 s lane after 3c;
+  (3) reuse on by default with a per-project opt-out; (4) update the 3a plan
+  to match before any build. Publication and branch release follow the
+  earlier pattern only if separately approved.
 
 ## Improvement scan
 
@@ -108,3 +120,23 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   part. Links resolve; `git diff --check` is clean.
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; no packet effects.
+
+## Review 2026-11-16 (strategy-review correction, checkpoint `d22e704e9`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (outcome,
+  sequence and diagram, rejected alternatives, Item 3 rules, 3a outcome, new
+  3a2, 3b dependency, 3c lane limits, Deferred, Boundaries, this record);
+  Focused rigor; context-integrated.
+- **Stage 1:** each of the four owner decisions appears once and matches the
+  review's recommendation: per-change budget in the outcome; 3a2 between 3a
+  and 3b with the narrow reuse conditions, opt-out and record wording; time
+  shares in both units; 120 s lane and fast-tier limit in 3c; tree-keyed reuse
+  removed from Deferred; area-based selection after 3c. 3b now depends on
+  3a2; the diagram matches. End-to-end cost question: a change without fix
+  rounds runs two full runs after 3a2; with the 3c lane at 120 s that is at
+  most 4 minutes, inside the 5-minute outcome. The 300 s figure remains only
+  as today's Item 2 rule, which 3c lowers. Links resolve; `git diff --check`
+  is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; `area-based-test-selection` stays active;
+  no packet effects.
