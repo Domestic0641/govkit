@@ -782,3 +782,19 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
     scope. This changes the bullet and the DIRECT criterion; 3r2 then
     passes without a rerun.
 - **Status:** waiting for the owner. No Change Update has started.
+- **Owner decision (2026-11-16):** "A". Stop live testing; record the
+  misses as limitations.
+- **Change Update applied in this session:**
+  - **D8:** the E2 entry ("no further live run"). E1's whitespace sentence
+    is moved back under E1, where CR-R1's insertion had split it.
+  - **Evidence row restated:** probes run with and without the reminder,
+    `results.md` records which passed, and the reminder is decided. The
+    say-back and label re-read misses are stated limitations, held for A4b.
+  - **Task 7.2:** done once checked, archived and recorded; no further
+    launch.
+  - **Task 7.3:** adds the live result and limitations, Q10's
+    notice-not-consent paragraph with both kit passages, and held items
+    H-A4b-3 (live proof of the DIRECT wording) and H-A4b-4 (the label
+    write shows the label it replaces). It also sets STATUS.md's 3r2 row.
+  - **Task 7.4:** re-checks the restated row.
+  - **Unchanged:** the S3 task file and the envelope. No launch is added.

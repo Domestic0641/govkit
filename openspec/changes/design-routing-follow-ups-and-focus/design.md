@@ -297,16 +297,22 @@ with and without the reminder. The reminder result is written to
 - **Escalation E1 (Plan Review, DIRECT probe ordering).** The one S3 rerun
   (sitting 3r) may also be triggered by a Plan Review escalation correction
   to the focus-rule text. The orchestrator applies that text verbatim (task
-  5.3), then reruns S3 on its commit (task 5.4).
+  5.3), then reruns S3 on its commit (task 5.4). D2's inherited whitespace
+  normalization (blank lines at end of file and trailing whitespace only)
+  also covers `C/live-check/` (task 6.4), recorded as whitespace-only
+  against the probe input.
 - **Change Review CR-R1 (full rule set).** S3 and S3r carried only
   `routing.focus`, the reminder and `session-label`, not the full set that
   `drafts/routing.md` names for the live check. With the owner's approval
   (2026-11-16), the S3 task file names that set exactly, and sitting 3r2
   runs once on it (task 7.2), with the DIRECT follow-up `Yes` turn. A
-  failure returns to the planner. D2's inherited whitespace
-  normalization (blank lines at end of file and trailing whitespace only)
-  also covers `C/live-check/` (task 6.4), recorded as whitespace-only
-  against the probe input.
+  failure returns to the planner.
+- **Escalation E2 (owner decision A, 2026-11-16): no further live run.**
+  3r2's DIRECT probe missed the say-back 6/6. Under the owner's decision,
+  3r2 is the last live run of this change. S3, S3r and 3r2 together are
+  the live result. Its misses are recorded as limitations of the focus
+  claim. Live proof of the chosen DIRECT wording, and the label re-read
+  fix, are held for A4b (task 7.3).
 - A second material failure after R1 returns to the planner.
 - Owner decisions found are written to `for-owner.md`, not asked by
   sittings.
@@ -335,7 +341,7 @@ adopts it.
 | Placements correct | S2 seeded sample, no material errors open |
 | Drift accounted | `drift.md` covers every changed source cited by a held row (D4), plus S2 re-sample |
 | Follow-ups, outcomes, closing rule, related-ideas rules work on paper | S2 replays (a)–(c) on real subjects pass, including "later or now?" |
-| Focus holds without a hook | D7 probes pass 3/3 on the final focus-rule text, with `rules.md` holding the full set that `drafts/routing.md` names for the live check (S3r2; the commit named in `results.md`), or pass with the reserve reminder and the draft marks it adopted (D8) |
+| Focus holds without a hook | D7 probes run with and without the reserve reminder, as the confirmed meaning's sitting 3 requires, and `results.md` records which passed: S3, S3r and, on the full set that `drafts/routing.md` names for the live check, 3r2. The reminder is decided: kept in reserve unless a probe passed only with it (D8). Restated by the owner's E2 decision A (2026-11-16) from "pass 3/3 on the final focus-rule text". Stated limitations: on the full set, the DIRECT say-back (`routing.working-mode`) was missed 6/6 and the label re-read (`routing.focus` › "Check before acting") 6/6, and both are held for A4b |
 | Gap items settled | mapping section with locators for 1, 4, 5, 6, 9; held items for 2, 3, 7, 8, 10; `H-R<n>` amendment items with target locators |
 | Scope held | `git diff --name-only 2a15af7a` within the effect envelope |
 | Ledgers untouched | `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0 |
