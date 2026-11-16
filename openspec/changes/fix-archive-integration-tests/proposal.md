@@ -31,8 +31,10 @@ checks the operations Change Complete relies on. This is Item 3a of the
   each test.
 - `tests/branch-cleanup.test.mjs`, `tests/default-branch-integration.test.mjs`,
   `tests/openspec-archive-rehearsal.test.mjs` and
-  `tests/openspec-archive-transaction.test.mjs` are rebuilt on the template,
-  with long tests split, and returned to the run: removed from
+  `tests/openspec-archive-transaction.test.mjs` are rebuilt (the two Git
+  files on the template, the rehearsal on a once-per-file fixture, the
+  transaction file only where a test exceeds 10 s), with long tests or files
+  split, and returned to the run: removed from
   `PAUSED_TEST_FILES`, given size `medium` in `TEST_SIZES`, kept in
   `INTEGRATION_TEST_FILES`.
 - The rehearsal's AE-7 test is deleted as a duplicate of integration-check
