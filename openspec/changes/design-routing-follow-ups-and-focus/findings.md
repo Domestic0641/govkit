@@ -837,3 +837,24 @@ check as "another target"; in `review.planning` the comparison with
 other ideas and changes is `objective-sound` and `solution-follows`,
 which D12 names. `idea.propose-sequence` was not among the read-back's
 points, so D12 removes D11's review of proposed ideas there.
+
+## Bounded review of D12 (round 6)
+
+### Stage 1 (isolated)
+
+- **Session:** `e6c5cf68-c95d-47e2-8119-a400eb9b9d2e`, `claude-bridge/claude-opus-5-5`, high. Coverage `bounded`, owner-requested, round 6 under the owner's decision recorded above.
+- **Result:** `C/evidence/2026-11-16-cr6-d12-bounded-opus-high.md`. No blocking finding; Review Findings 1 to 3, all non-blocking. The review of D11's findings: RF2 to RF7 resolved; RF1 resolved except one paragraph (RF3 below). Replays (b) and (h) pass, and an unrelated idea's stops do not show the proposed idea; (j) passes only by an unstated convention (RF2).
+- **Reviewer limitation:** no shell. The planner's checks on `f7551dbb` are in `C/evidence.md` §15.
+
+### Stage 2
+
+Every finding is accepted as non-blocking:
+
+- **RF1:** accepted. `routing.follow-up-outcomes` names `review.planning` as a place where proposed ideas are compared, but no held item gives A4b the text for `objective-sound` and `solution-follows`. An isolated plan review's worker is shown no follow-ups. The remedy is held item H-R20, with the launching step passing the aligned proposed ideas to the worker.
+- **RF2:** accepted. When an existing proposed idea covers an item, the text does not say how to target it. The remedy is to say that it is targeted by its working name (`new idea: <its name>`), that the question says it "joins the proposed idea <name>", and that `for` governs after `point`.
+- **RF3:** accepted. Six wording gaps: open-items "Before a close" lacks "or to the sequence itself"; "Choose the primary target" lacks the exception for another repository; a proposed idea has two definitions; "when a follow-up is noted" does not say what is brought forward; "Noted for X" gives the owner no stated way to redirect; and three framing passages (the sheet's opening and "Limits", mapping O5) lag behind D12.
+- **Governance note:** accepted as information for the owner. Proposed ideas that never align are never shown again after their raising target's closing message, so they accumulate. This follows the owner's direction. The held cleanup-protocol follow-up (H-L1) is where tidying them could be designed.
+
+**Terminal rule (D8).** No blocking defect. The remedies are further edits, so they need a new owner waiver. The planner recommends one last wording pass, applied by the planner in one commit with the mechanical checks and no further review session, because the fixes are wording and one held item inside D12. The alternative is to accept with RF1 to RF3 recorded as limitations carried to A4b.
+
+**Status: stable,** with no blocking finding. Human Acceptance is held for the owner's choice and reading.
