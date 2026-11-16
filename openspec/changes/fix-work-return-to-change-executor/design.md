@@ -136,8 +136,12 @@ Edit `.openspec-kit/standards/harness-workspaces.md` only:
   repository); state that the launching session, including a change
   executor, is the planner and must end its turn after launching and wait for
   the return, under the existing consumer contract; describe
-  `mark-planner --work-id` as handing
-  the role to the calling session with the same label, with no role conflict;
+  `mark-planner --work-id` as adding the calling session as a planner with
+  the same label, with no role conflict; state that it does not remove other
+  planners, so marking a second session for an id that already has a
+  registered planner (for example the launcher) makes returns
+  `planner-ambiguous`, and that a session which should receive the return
+  should be the one that launches the work, or mark itself before any launch;
   state that `return` finds either label style and accepts a planner in any
   worktree of the same Git repository, while the change route keeps the exact
   worktree.

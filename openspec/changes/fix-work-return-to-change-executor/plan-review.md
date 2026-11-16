@@ -59,3 +59,8 @@ the next round: `bounded`, context-integrated Stage 1.
 - Execution authority: the owner's "approve." on the confirmed plan covers
   Change Execute once this review returns the plan stable (proposal,
   Confirmed meaning).
+
+## Round 3 (from Change Review round 1, finding 1)
+
+- **Coverage:** bounded; Stage 1 in this session.
+- **Disposition:** plan defect accepted. The Documentation Plan's `mark-planner` bullet is corrected to describe adding a planner, the resulting `planner-ambiguous`, and how to avoid it; task 5.1 and 5.2 added. Behaviour, spec and evidence plan unchanged. Plan stable.
