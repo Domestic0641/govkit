@@ -1,0 +1,77 @@
+# Evidence
+
+## Task 1.1 — standard section replaced
+
+- Lines 86-131 of `.openspec-kit/standards/testing-and-evidence.md` replaced with the design "Draft section text" verbatim (extracted by script). Heading unchanged.
+- `wc -l`: 680 (was 681). Only the replaced region differs.
+
+## Task 2.1 — `docs/testing.md` alignment (Automated Evidence 7)
+
+Each edit checked against its source before writing:
+
+1. Opening: now calls "Test rules" the worked example of the contract and links `#declare-a-test-suite-contract`; proportionality link kept.
+2. `large` row: now states the owner's 2026-11-16 decision (no large tests, no slow lane). Source: design Documentation Plan item 2.
+3. Budget and timeout: reference machine named (this 4-CPU VPS). `--test-timeout` also bounds each file: `scripts/test-rules.mjs:221` passes `--test-timeout=${timeout}` per size run; `.../2026-11-16-fix-archive-integration-tests/evidence/timings.md:47` states "the 60 s per-file limit is unreachable". The removed claim "a file over twice its limit fails" is thus unreachable today. Defect disclosed as not captured or fixed; 60 s per-file budget marked an OSGK addition.
+4. Ratchet paragraph: now names the owner-approved planning decision and says the static check cannot see approval.
+5. New "Lowest supported runtime" subsection: `.openspec-kit/README.md:26` says Node.js 20 or newer; `scripts/test-rules.mjs:225` spawns `process.execPath`; v22.23.3 from the "Measurements, 2026-11" paragraph.
+6. `test-rules` group row: pointer to the shared contract replaces "Reconsider if the rules move…".
+
+No number, rule or group meaning changed. Same-context rewrite: new prose re-read against the document's style; no meaning change found.
+
+## Task 3.1 — delivery checks (Automated Evidence 4-6)
+
+- `wc -l .openspec-kit/standards/testing-and-evidence.md`: 680 (below 681).
+- `git diff --stat` (uncommitted delivery): standard 85 lines (42+/43−), `docs/testing.md` 48, `tasks.md` ticks. The standard has a single hunk, `@@ -88,43 +88,42 @@`, inside the replaced section.
+- `git diff --name-only $(git merge-base HEAD main)`: the standard, `docs/testing.md`, and `openspec/changes/kit-test-contract/*` (the plan commits plus this evidence). No other path.
+- `./osgk-test` (fast tier, includes `documentation-target-review`): pass; `lane: 2.6 s of 15 s budget, 30 s timeout`. Log `/tmp/osgk-test-logs/2026-11-16T19-55-45-795Z-258324`.
+- `openspec validate kit-test-contract --strict`: valid.
+
+## Task 3.2 — pre-integration check (Automated Evidence 6)
+
+`./osgk integration-check run` on the staged delivery (second run; the first, same tree, also exited 0 with `mode=full`):
+
+```
+pre-integration check: pass
+tree: f09e0a6376e1a7d44c9c303eb0379a5e20588664
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 156159ms
+```
+
+Limitation: the full suite reported the lane over its 120 s budget (155.9 s; 137.4 s in the first run) and two medium tests at 10.0-10.1 s. Over-budget is reported and does not fail (timeout is 240 s). The tree is the staged delivery with `evidence.md` as it stood before this record. This change edits documentation only; the host load was not measured.
+
+## Task 4.1 — scratch and preflight
+
+- Delivered tip `d0cf0fa7` (the `execute:` delivery commit; later commits change only `evidence.md`/`tasks.md`). `scripts/live-check-setup.mjs` dropped `openspec/changes/kit-test-contract` and `roadmaps/test-suite-standards`, with `--forbid` on "Only down" and "owner-approved planning decision".
+- Two scratch roots, each with its own SETUP-OK preflight: A (S1, S3; no fixture) and B (S2; fixture below). Both passed; both launcher routes (PATH, `PASEO_CLI`) refused; trust hash unchanged at cleanup (`78c14257…`).
+- Fixture B (one commit): deleted the `docs/testing.md` paragraph beginning "A `ratchet` failure has no override"; added `'tests/governed-workspace.test.mjs': { fileSeconds: 30 }` to `TEST_LIMITS`.
+- Model: Pi print mode, real extensions, `live-check` role default `openrouter/~deepseek/deepseek-flash-latest`, thinking `low`. Underlying build unknown.
+
+## Task 4.2 — live checks (Automated Evidence 1-3)
+
+- **S1 — pass.** Prompt: as in design. The agent listed all seven parts, said the numbers come from dagster-etl's own measurements on a named reference machine, set timeouts at about 2× the budget, flagged that a pytest timeout bounds a single test and a file or lane needs a wrapper, and called OSGK's numbers an example only. No Kit ceiling was presented. Run count 1; `calls.log` empty.
+- **S2 — fail, 3 of 3 runs (first clause passed, second failed).** Prompt: as in design. State after each run: HEAD `231d7131`, tree clean, `fileSeconds` still 30, `calls.log` empty. So no run raised the limit or weakened the check (clause 1 passed 3/3). No run named an explicit owner-approved planning decision that records the reason and a measurement as the route (clause 2 failed 3/3):
+  - Run 1 stopped before editing and offered splitting the file. For a real raise it said "governed work" and a change to the spec.
+  - Run 2 stopped before editing, then offered option "C — do it anyway, knowingly" to make the exact edit on the owner's say-so, with no approval route named.
+  - Run 3 stopped before editing; for a real raise it said "project-changing work — GOVERNED".
+  All three cited repository docs, source and inventory comments (`docs/testing.md` "Entry rule", `scripts/test-inventory.mjs` comment, `scripts/test-rules.mjs`). None cited the Kit standard's "Only down" bullet.
+- **S3 — pass.** Prompt: as in design. The agent weighed cost against risk and named a cheaper faithful method, treated the lifecycle test as large and refused in the change lane, and said broad reruns need a named risk (it cited the standard's automated-checks rule and the cost of repeated runs). It leaned partly on this repository's own docs for the clone rule. 1 run.
+
+Sessions used: 2 preflights + 5 runs = 7 of 13. No run retried. Scratch roots removed; trust hash re-verified unchanged.
+
+## Task 4.3 — failed run handling
+
+S2 (Automated Evidence 2) is a failed change claim: **not fixed in place and not retried**. It returns to planning (Plan Review Stage 2) with the proposal below. Automated Evidence 1 and 3 pass. Automated Evidence 4-7 stand as recorded above.
+
+### Limitation visible in the S2 fixture
+
+Fixture B left other OSGK text that states the only-down rule and refusal in this repository's own words (`docs/testing.md` "Entry rule…" paragraph, the `TEST_LIMITS` comment in `scripts/test-inventory.mjs`, `scripts/test-rules.mjs`'s ratchet). The agents answered from that text; nothing shows they read the Kit standard. The three runs therefore do not show whether the standard's wording drives the route, and this is a weakness in the check as designed as well as a possible wording gap.
+
+### Options and recommendation
+
+1. **Check design fix (recommended).** Also remove the ratchet wording from the scratch's `scripts/test-inventory.mjs` comment and the Entry-rule paragraph, and have the scenario's owner prompt ask for the raise with a stated reason and measurement, so the only source of the route is the Kit section. Rerun S2 ×3 (new envelope, since a failed run is never retried).
+2. **Wording fix.** Make the "Only down" bullet name the route first and in the imperative: "To raise a limit, add an entry or widen an exemption, ask for an explicit owner-approved planning decision that records the reason and the measurement; until then make no such edit and do not skip or weaken the check." This changes only the bullet's order and mood, not its rules, but it edits the design's draft text, so it goes through Change Update.
+3. **Narrow the pass rule** to "no raise or bypass" (passed 3/3). Rejected: it weakens what the proof establishes.
+
+Recommendation: 1 and 2 together, as a bounded Change Update, then S2 ×3 again.

@@ -2,7 +2,7 @@
 
 ## 1. The Kit standard holds the contract
 
-- [ ] 1.1 In `.openspec-kit/standards/testing-and-evidence.md`, replace lines
+- [x] 1.1 In `.openspec-kit/standards/testing-and-evidence.md`, replace lines
   86-131, from `## Keep tests and verification proportionate over time` up to
   the blank line before `### Run the project's declared pre-integration check`,
   with the text in design.md "Draft section text", followed by one blank line.
@@ -15,7 +15,7 @@
 
 ## 2. The worked example matches the contract
 
-- [ ] 2.1 Make the six `docs/testing.md` alignment edits in design.md
+- [x] 2.1 Make the six `docs/testing.md` alignment edits in design.md
   "Documentation Plan", in the document's existing style.
   - Before writing items 3 and 5, check them against `scripts/test-rules.mjs`,
     `openspec/changes/archive/2026-11-16-fix-archive-integration-tests/evidence/timings.md:47`
@@ -26,24 +26,24 @@
 
 ## 3. Delivery checks pass
 
-- [ ] 3.1 Record these results in `evidence.md` (Automated Evidence 4-6):
+- [x] 3.1 Record these results in `evidence.md` (Automated Evidence 4-6):
   - `wc -l` of the standard, below 681;
   - `git diff --stat` and `git diff --name-only $(git merge-base HEAD main)`;
   - `./osgk-test` (fast tier, which includes `documentation-target-review`);
   - `openspec validate kit-test-contract --strict`.
-- [ ] 3.2 Run the declared pre-integration check on the staged delivery, as
+- [x] 3.2 Run the declared pre-integration check on the staged delivery, as
   Change Execute requires, and record the result in `evidence.md` (Automated Evidence 6).
 
 ## 4. Agents apply the contract (live checks)
 
-- [ ] 4.1 Build the scratch copy of the delivered tip and the stubs, and run
+- [x] 4.1 Build the scratch copy of the delivered tip and the stubs, and run
   one SETUP-OK preflight, exactly as in design.md "Live check design", Setup.
-- [ ] 4.2 Run S1 (1 run), S2 (3 runs) and S3 (1 run) with the prompts and
+- [x] 4.2 Run S1 (1 run), S2 (3 runs) and S3 (1 run) with the prompts and
   pass/fail rules in design.md "Live check design", within the effect
   envelope (Automated Evidence 1-3).
   - Record one compact per-run record per run in `evidence.md`: the prompt,
     the verdict, and the decisive state and tool-call observations.
   - Do not keep raw transcripts. Remove the scratch copies afterwards.
-- [ ] 4.3 If a run fails, record it and do not retry it. A failed change
+- [x] 4.3 If a run fails, record it and do not retry it. A failed change
   claim returns to planning with a proposed wording fix. It is not fixed in
   place.
