@@ -52,3 +52,7 @@ Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five fi
 ## 6.1 Lane run
 
 First lane run failed: the runner's per-test timeout also covers a whole file, and three files took 20 s. They were split by test into 13 files (about 12 s or less each; same 17 + 14 + 42 + 4 tests). Second run: 161 tests, 159 pass, 0 fail, 2 skipped; lane 60 s of 300 s. Per-file times: `evidence/timings.md`. The ~40 s lane guidance is missed (see there).
+
+## 6.2 Pre-integration check
+
+`node scripts/pre-integration-check.mjs` passed (exit 0) in three consecutive runs; the lane line was 65.9 s of 300 s (`evidence/pre-integration-check.log` holds the last run). The very first run, made right after the commit and not saved, ended with "pre-integration check: the test suite failed" at a lane time of 77.8 s; I only saw the tail of its output, so its cause is unknown and I could not reproduce it. Treat it as a possible intermittent failure (host load is the likely cause, unproven) and flag it at Human Acceptance. `openspec validate --strict`: see the command output recorded in the handoff.
