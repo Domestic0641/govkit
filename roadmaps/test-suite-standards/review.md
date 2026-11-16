@@ -2,7 +2,7 @@
 
 ## Current result
 
-Strategy-review correction under review (2026-11-16).
+Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
 
 ## History and authority
 
@@ -120,3 +120,23 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   part. Links resolve; `git diff --check` is clean.
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; no packet effects.
+
+## Review 2026-11-16 (strategy-review correction, checkpoint `d22e704e9`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (outcome,
+  sequence and diagram, rejected alternatives, Item 3 rules, 3a outcome, new
+  3a2, 3b dependency, 3c lane limits, Deferred, Boundaries, this record);
+  Focused rigor; context-integrated.
+- **Stage 1:** each of the four owner decisions appears once and matches the
+  review's recommendation: per-change budget in the outcome; 3a2 between 3a
+  and 3b with the narrow reuse conditions, opt-out and record wording; time
+  shares in both units; 120 s lane and fast-tier limit in 3c; tree-keyed reuse
+  removed from Deferred; area-based selection after 3c. 3b now depends on
+  3a2; the diagram matches. End-to-end cost question: a change without fix
+  rounds runs two full runs after 3a2; with the 3c lane at 120 s that is at
+  most 4 minutes, inside the 5-minute outcome. The 300 s figure remains only
+  as today's Item 2 rule, which 3c lowers. Links resolve; `git diff --check`
+  is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; `area-based-test-selection` stays active;
+  no packet effects.
