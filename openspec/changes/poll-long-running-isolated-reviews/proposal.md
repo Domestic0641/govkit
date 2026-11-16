@@ -58,8 +58,9 @@ All active packets under `improvements/` were compared with this outcome.
     `start` does today, then stops/archives and runs the post-check;
   - **on track** (still running, log grew within the last 5 minutes): returns
     `pending` again;
-  - **stalled** (no log growth for 5 minutes, or idle without a result, or
-    failed): stops/archives and reports `review-stalled`;
+  - **stalled** (after the first 600 s, no log growth for 5 minutes; or the
+    session failed): stops/archives and reports `review-stalled`. An idle
+    session with no result stays `review-result-unlocated`, as today;
   - **overall limit** (60 minutes since start): stops/archives and reports
     `review-timeout`.
 - `pending` replies carry only status, elapsed time and log size, never log
@@ -91,7 +92,8 @@ None.
 - Docs: `openspec/specs/governed-review/spec.md` (via delta),
   `.openspec-kit/standards/review-and-response.md`,
   `.openspec-kit/standards/isolated-agent-profiles.md`,
-  `.openspec-kit/standards/harness-workspaces.md`, the review-dispatch notes in
+  the `osgk-native-timeout` recovery text in
+  `.openspec-kit/pi/package/extensions/index.ts`, the review-dispatch notes in
   `osgk-plan-review`, `osgk-change-review` and `osgk-change-execute` skills, and
   `docs/testing.md` (session-handoff group row).
 - No new dependency, setting or service. Lifecycle (non-review) `start` calls

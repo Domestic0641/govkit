@@ -61,8 +61,8 @@ Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` sema
 - **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
-- **WHEN** the reviewer has not finished 60 minutes after the review started, across `start` and any `review-poll` calls
-- **THEN** the helper ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
+- **WHEN** a `start` or `review-poll` call runs at or after 60 minutes from the review's start and the reviewer has not finished
+- **THEN** that call ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
 
 #### Scenario: A project has a web extension
 - **WHEN** Stage 1 begins in a host with independently selected web tools
@@ -96,11 +96,11 @@ Selection SHALL grant no mutation authority.
 - **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
-- **WHEN** the reviewer has not finished 60 minutes after the review started, across `start` and any `review-poll` calls
-- **THEN** the helper ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
+- **WHEN** a `start` or `review-poll` call runs at or after 60 minutes from the review's start and the reviewer has not finished
+- **THEN** that call ends the session, runs the post-check and reports `review-timeout` with the elapsed time; no partial result is admitted
 
 #### Scenario: Reviewer stalls
-- **WHEN** during a poll the reviewer's log has not grown for 5 minutes, or the session is idle without a located result, or the session has failed
+- **WHEN** during a `review-poll` call the reviewer's log has not grown for 5 minutes, or the session has failed
 - **THEN** the helper ends the session, runs the post-check and reports `review-stalled` with the elapsed time; no partial result is admitted
 
 ### Requirement: The local reviewer runs one bounded session
@@ -161,6 +161,14 @@ result, and that polling is not a retry.
 #### Scenario: Poll names a session the helper did not start
 - **WHEN** `review-poll` names a session for which the helper holds no private review state written by its own `start`
 - **THEN** it refuses with `review-session-unknown` and makes no Paseo call
+
+#### Scenario: No stall before the first wait ends
+- **WHEN** the reviewer's log does not grow during `start`'s 600-second wait
+- **THEN** `start` does not end it for lack of progress; it returns `pending` if the reviewer is still running
+
+#### Scenario: Session id is malformed
+- **WHEN** `review-poll --session` contains characters other than letters, digits and hyphens
+- **THEN** it refuses with `review-session-invalid` and reads no file and makes no Paseo call
 
 #### Scenario: A poll call is interrupted
 - **WHEN** a `review-poll` call is killed before it returns

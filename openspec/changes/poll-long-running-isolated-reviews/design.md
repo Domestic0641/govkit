@@ -28,7 +28,11 @@ limits; lifecycle (non-review) launches; the future `review.worker`.
 
 In `review.mjs`: `WAIT_SECONDS = 600` (per call, replaces `CEILING_SECONDS`),
 `POLL_INTERVAL_SECONDS = 60`, `STALL_SECONDS = 300`,
-`OVERALL_SECONDS = 3600`. Fixed constants, no setting. Tests inject a clock
+`OVERALL_SECONDS = 3600`, `FINISH_RESERVE_SECONDS = 45`. Each call's wait
+budget is `WAIT_SECONDS - FINISH_RESERVE_SECONDS` counted from the call's own
+start (for `start`, from before launch, as `review.mjs:213` does today), so
+launch, the pre-send wait, collection, stop/archive and the snapshot walk all
+fit inside the 660 s Bash limit. Fixed constants, no setting. Tests inject a clock
 (`now`) and the existing `run` stub so they need no real waiting.
 
 *Alternative rejected:* one 60-minute call — breaks the 660 s Bash limit and
@@ -37,8 +41,8 @@ lets a stalled reviewer hold the presiding session for an hour.
 ### D2. Shared wait loop
 
 Extract one function `awaitReview(state, { run, now, budgetSeconds })` used by
-both `start` (after send) and `review-poll`. It loops until `budgetSeconds`
-(600) or the overall limit is reached:
+both `start` (after send) and `review-poll`. It loops until the call's
+budget (D1) or the overall limit is reached:
 
 1. `paseo wait <id> --timeout <min(60, remaining)> --json`. A wait that
    returns an idle/finished status means the reviewer is done. A wait that
@@ -49,17 +53,27 @@ both `start` (after send) and `review-poll`. It loops until `budgetSeconds`
    (`tests/session-handoff.test.mjs` around line 1372) and records them in
    the evidence; where `wait` alone is ambiguous, one `paseo inspect <id>` call
    decides.
-2. While running, measure progress as the byte length of
-   `paseo logs <id> --filter text` output (length only; the text is not kept or
-   returned). If it grew, record `lastSize` and `lastGrowthAt = now`.
+2. While running, measure progress as the byte length of the reviewer's
+   `paseo logs <id>` output (length only; the text is not kept or returned).
+   Task 1.1 decides which `paseo logs` filter to use: one whose output grows
+   with tool calls as well as written text, so a reviewer that is reading
+   files counts as progressing. If no filter shows tool activity, use the
+   unfiltered log and record that. The 5-minute stall threshold is a chosen
+   bound, not a measured gap; the evidence records the observed gaps from the
+   live check as information for any later tuning. If it grew, record `lastSize` and `lastGrowthAt = now`.
 3. Outcomes:
-   - **done** → collect with the existing `validateReviewResult(log, tail)`;
-     its refusals (`review-result-unlocated`, `-empty`, `-oversized`) and
-     warnings stay as today. An idle session with no located result is
-     `review-result-unlocated` handled as today.
-   - **failed**, or `now - lastGrowthAt >= STALL_SECONDS` → `review-stalled`
-     (status `ambiguous`, like today's timeout, so the external-reviewer
-     fallback packet is returned).
+   - **done** (idle) → collect with the existing
+     `validateReviewResult(log, tail)`; its refusals
+     (`review-result-unlocated`, `-empty`, `-oversized`) and warnings stay as
+     today. An idle session with no located result is therefore
+     `review-result-unlocated` (status `refused`), exactly as today; it is
+     not a stall. The proposal and spec use this same classification.
+   - **failed** session → `review-stalled` (status `ambiguous`, so the
+     external-reviewer fallback packet is returned).
+   - **no progress:** only when `now - startedAt >= WAIT_SECONDS` (that is,
+     in a `review-poll` call, never inside `start`) and
+     `now - lastGrowthAt >= STALL_SECONDS` → `review-stalled`. A reviewer is
+     therefore never ended for lack of progress before today's 600 s.
    - `now - startedAt >= OVERALL_SECONDS` → `review-timeout` (status
      `ambiguous`).
    - per-call budget used and still on track → `pending`.
@@ -74,13 +88,18 @@ both `start` (after send) and `review-poll`. It loops until `budgetSeconds`
 `~/.local/state/osgk/reviews` (outside every worktree, so the post-check is
 unaffected). Contents: `sessionId`, the review identity fields (kind, change,
 branch, checkpoint, baseline), `workspaceCwd`, `workspaceId`, requested and
-observed pair, `tail` (end-marker search anchor), `startedAt`, `lastSize`,
-`lastGrowthAt`, and the pre-review `before` snapshot. The file is rewritten
+observed pair, the frozen `packet` text exactly as sent (so the fallback
+packet, including any feedback, is never rebuilt), `selection`, `attempts`,
+`admission` (when reported), `needsPublication`, `tail` (end-marker search
+anchor), `startedAt`, `lastSize`, `lastGrowthAt`, and the pre-review
+`before` snapshot. The file is rewritten
 (write-to-temp then rename) after each progress observation, so a killed
 poll loses at most one interval. It is deleted after `finish()` reaches a
 final result.
 
-`review-poll --session <id>` reads only that file. A missing, unreadable or
+`--session` must match `^[A-Za-z0-9-]{1,64}$` before it is used in a path;
+anything else refuses with `review-session-invalid` and no file or Paseo
+access. `review-poll --session <id>` reads only that file. A missing, unreadable or
 mismatched file (wrong `sessionId`, or worktree/branch differs from the
 caller's derived target) refuses with `review-session-unknown` before any
 Paseo call. It never sends to the session.
@@ -89,6 +108,13 @@ The delivery diff file (`writeReviewDiff`) must outlive `start` while the
 review is pending: move its private directory under the same state root
 (`<stateRoot>/<sessionId>.diff/`) and delete it in `finish()` alongside the
 state file, instead of in `start`'s `finally`.
+
+**Abandoned state (F6).** The helper can enforce limits only while a call
+runs. On every `start` and `review-poll`, before its own work, the helper
+deletes state files and diff directories in the state root whose `startedAt`
+is more than `OVERALL_SECONDS + WAIT_SECONDS` old. It makes no Paseo call for
+them; a reviewer whose presiding agent stopped polling keeps running until
+Paseo ends it. That is recorded as a limitation in `review-and-response.md`.
 
 *Alternative rejected:* keeping state only in the Paseo session title or
 labels — not private and cannot hold the snapshot.
@@ -102,15 +128,23 @@ labels — not private and cannot hold the snapshot.
   no-packet statuses). No log text.
 - Final results from `review-poll` have exactly the shape `start` returns
   today (same `intake`, `review`, `validation`, `postCheck`, `cleanup`,
-  fallback packet on failure). The fallback packet is rebuilt from the saved
-  identity fields with the existing `composeReviewPacket` and
-  `readStage1Contract(workspaceCwd)`.
+  fallback packet on failure). The fallback packet is the saved frozen
+  `packet`, and `selection`, `attempts`, `admission` and `needsPublication`
+  come from the state file, so `result()` produces the same fields.
 
 ### D5. CLI
 
 `review-poll` becomes a new operation in `index.mjs` `OPERATIONS` and the bin
 parser, with `--session` as its only option; it derives the target from the
-cwd like `start`. USAGE gains `| review-poll --session <id> (after a pending
+cwd like `start`. Wiring that the current code needs:
+
+- add `'--session': 'sessionId'` to `FLAGS` in the bin;
+- `labelOf` returns `paseo-review` for operation `review-poll`;
+- in `sessionHandoff`, route `paseo-review` + `review-poll` to `pollReview`
+  before the `paseo-start-only` guard, which still refuses every other
+  non-`start` `paseo-review` operation;
+- `review-poll` without `--session` is a whole-call problem with a
+  `correctedCommand`, like other missing values. USAGE gains `| review-poll --session <id> (after a pending
 review start; waits up to 600 s per call)` and the closing sentence becomes:
 "start blocks until it finishes (a review waits up to 600 s); run it with a
 Bash time limit of at least 660 s. A review start may return pending: run the
@@ -125,7 +159,12 @@ The review-dispatch places (`review-and-response.md:329`, the
 `osgk-plan-review`, `osgk-change-review` and `osgk-change-execute` skill
 notes) add: "If it returns `pending`, run the returned `review-poll` command
 with the same time limit until it returns a final result. Polling is not a
-retry; never start another reviewer for that review." The two non-review
+retry; never start another reviewer for that review. Do not change anything
+in the worktree (no edits, staging or commits) until the final result: the
+repository post-check compares it with its state before the review. If a
+`review-poll` call is killed by its time limit, run the same `review-poll`
+command again." The sentence is copied intentionally into each of the four
+places, which are kept in sync. The two non-review
 notes in `harness-workspaces.md` (lines ~464 and ~678) are unchanged, since
 lifecycle starts never return `pending`.
 
@@ -134,21 +173,32 @@ lifecycle starts never return `pending`.
 to 60 minutes through `start` and `review-poll`, ends a reviewer whose log has
 not grown for 5 minutes (`review-stalled`), and stops at 60 minutes
 (`review-timeout`). Their lists of failures that admit no partial result add
-stall.
+stall. `review-and-response.md` also records the limitation that an
+abandoned review keeps running until Paseo ends it, and that its private
+state is deleted by a later helper call.
+
+`.openspec-kit/pi/package/extensions/index.ts` (`osgk-native-timeout`, line
+~67): keep "Do not rerun it" for `start`, and add that a killed
+`session-handoff.mjs review-poll` is the exception: rerun the same
+`review-poll` command, which continues from saved state and starts nothing.
 
 ## Risks / Trade-offs
 
 - [Log size may not grow while the model is thinking for more than 5 minutes]
   → 5 minutes is far above observed gaps; a false stall gives today's
   outcome (external fallback), never a wrong result.
+- [The presiding agent changes the worktree between polls] → the post-check
+  fails and the review is discarded; D6 tells it not to, and a test shows the
+  failure is reported as `review-post-check-failed`.
 - [Two polls for one session run at once] → each reads and rewrites state;
   the first to finish deletes state and the second then sees the session
   stopped and reports through `finish()` or refuses with
   `review-session-unknown`. No reviewer is started or sent anything. No lock
   is added.
 - [Presiding agent stops polling] → the reviewer runs on until Paseo ends it;
-  the state file remains. The instructions require polling to a final result.
-  Recorded as a limitation, not engineered around.
+  its state and diff are deleted by a later helper call (D3). The
+  instructions require polling to a final result. The running reviewer is
+  recorded as a limitation, not engineered around.
 - [`paseo wait` semantics differ from the stub] → D2 step 1 requires checking
   the real CLI before relying on it.
 
@@ -167,7 +217,12 @@ Rollback is reverting the change.
 | Poll returns `pending` while log grows | New test: growing log sizes across intervals |
 | Stall → `review-stalled`, session stopped/archived, no partial result | New tests: flat log for 300 s; failed session |
 | Overall limit → `review-timeout` | New test: clock past 3600 s |
-| Unknown session refused before any Paseo call | New test: no state file / mismatched target, `run` never called |
+| Unknown or malformed session refused before any Paseo call | New tests: no state file, mismatched target, and a `--session` with `/` or `..`; `run` never called and no file outside the state root read |
+| Poll result has the same fields and fallback packet as `start` | New test: start with feedback → pending → poll fails; `manualHandoff` equals the frozen packet and `selection`/`attempts` match |
+| No stall before 600 s; idle without result stays `review-result-unlocated` | New tests: flat log for 400 s inside `start` → `pending`, not stalled; idle with no markers → `refused`/`review-result-unlocated` |
+| Each call fits 660 s | New test: injected clock shows `start` (counted from before launch) and a poll return within `WAIT_SECONDS` |
+| Abandoned state is deleted | New test: stale state and diff older than the limit removed on the next call, no Paseo call for them |
+| Worktree change between polls is reported | New test: snapshot differs at final poll → `review-post-check-failed` |
 | Interrupted poll continues | New test: state saved mid-loop, fresh poll resumes with same `startedAt` |
 | Spec and plan valid | `openspec validate poll-long-running-isolated-reviews --strict` |
 | Whole suite | `./osgk-test` (fast lane) passes; `node scripts/test-rules.mjs --check` exits 0 |
@@ -177,8 +232,12 @@ New tests extend the existing `session-handoff` group (small, injected
 commands, no subprocess); `docs/testing.md`'s group row gains "review polling,
 stall and overall limit". No new test file, so no size entry changes.
 
-Agent-behaviour surfaces: the review-dispatch notes (D6) change behaviour and
-are covered by the live check above. The two unchanged
+Agent-behaviour surfaces: the review-dispatch notes (D6) and the
+`osgk-native-timeout` recovery text change behaviour and are covered by the
+live check above; the timeout text only acts when a poll is killed, which the
+live check is unlikely to hit, so its proof is the extension's existing tests
+plus a test that the new text names `review-poll`, recorded as mechanical
+proof. The two unchanged
 `harness-workspaces.md` lifecycle notes: no behaviour change expected.
 
 ## Effect envelope
@@ -202,6 +261,8 @@ are covered by the live check above. The two unchanged
   add the D6 pending sentence after the existing time-limit sentence.
 - `.openspec-kit/bin/session-handoff.mjs` USAGE per D5.
 - `docs/testing.md`: session-handoff group row per the Evidence plan.
+- `.openspec-kit/pi/package/extensions/index.ts`: `osgk-native-timeout` fix
+  text per D6.
 - `.openspec-kit/standards/harness-workspaces.md`: no change (D6).
 
 ## Specification impact
