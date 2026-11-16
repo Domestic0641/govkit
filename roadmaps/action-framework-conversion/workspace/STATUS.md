@@ -755,10 +755,10 @@ are in `drafts/sessions.mapping.md`. No ledger, nothing under
 | S1 drafting | Claude Fable 5.2 high | drift, drafts, mapping and held text, rows and mentions, owner sheet, plain-language pass | done, `S1 drift` to `S1 done` (7 commits) |
 | The owner's early read | the planner, with the owner | `conversion/sessions/for-owner.md` | done, 2026-11-16: three messages, kept word for word under "Owner answers" |
 | F1 owner's answers | Claude Fable 5.2 high | the owner's corrections and answers, applied to the drafts, the mapping and the owner's sheet | done, `F1 rules`, `F1 held text`, `F1 owner answers` |
-| S2 audit and paper replays | Claude Opus 5.5 high | `conversion/sessions/audit.md` | not started |
-| F2 audit fixes | Claude Fable 5.2 high | only if the audit lists an item | not started |
+| S2 audit and paper replays | Claude Opus 5.5 high | `conversion/sessions/audit.md` | done, `S2 audit` (`57a88843`): 12 items, 4 material and 8 minor |
+| F2 audit fixes | Claude Fable 5.2 high | the audit's 12 items | done, `F2 fixes`: 11 fixed; 1 material item, SA-4, not fixed and put to the owner |
 
-State after F1:
+State after F2:
 
 - **The owner's read.** The owner changed the design in four places and
   asked for four smaller changes (the change's `design.md`, D5, "Owner
@@ -774,8 +774,8 @@ State after F1:
     explicit yes, and a shorter always-on rule.
 - **Drift.** All 30 changed source files are listed in `drift.md`. 10 of
   the 34 rows cite text that has since changed, and A6a had marked each
-  one. 13 new statements are rows `SD1` to `SD13`. F1 changed nothing
-  here.
+  one. 13 new statements are rows `SD1` to `SD13`. F1 and F2 changed
+  nothing here.
 - **Drafts.** `drafts/sessions.md` holds eleven rules, one command and
   two adapter tables:
   - the rules `sessions.planner`, which is always-on and has four short
@@ -788,7 +788,7 @@ State after F1:
     `start`, `branch`, `send`, `return`, `wait`, `read`, `find`, `label`
     and `close`;
   - the adapter tables for Pi (27 lines, each with the place in Pi's
-    documentation) and for Claude Code (15 lines, not built). Resuming
+    documentation) and for Claude Code (16 lines, not built). Resuming
     an idle session and branching one are documented for Pi and not
     proven here. The design works with a fresh session alone.
 - **Held text.** 30 items, H-S1 to H-S30, each with its exact target and
@@ -798,7 +798,9 @@ State after F1:
     and the sentences of other drafts that this design changes;
   - H-S23 to H-S29 make execution follow the approval of the meaning:
     `change.propose`, `review.planning` as adopted and as drafted, three
-    shared rules, and thirteen smaller passages that a search found;
+    shared rules, and eighteen smaller passages that a search found.
+    Five of the eighteen are the drafted copy of the example files in
+    `drafts/templates/`, which F2 added;
   - H-S30 gives each of thirteen actions its own considerations for the
     context rule.
 
@@ -812,10 +814,12 @@ State after F1:
   in the mapping's route table: continue here, hand the work to another
   session, or return to the target's planner session. Each also has its
   default under the context rule (resume, branch or fresh) and the
-  reason.
+  reason. A correction classed effectively new goes to a new planner
+  session, which is a case of the third kind.
 - **Rows.** 47 rows have a home: 42 drafted, 4 held text, 1 retired. The
   31 mentions have a disposition: 9 replaced, 22 background. F1 moved
-  eight locators and no home.
+  eight locators and no home. F2 reworded four locators (R2311h, R2362,
+  SD7 and SD8) and changed no home.
 - **A6a's held items.** H-A6b-1 to H-A6b-8, H-L1 and H-A4b-4 are settled,
   and so are items 2, 7 and 8 of the 2026-11-15 design review. Each has a
   locator in the mapping.
@@ -824,15 +828,38 @@ State after F1:
   designed now, and the held text for execution lies outside the
   roadmap's A6b item. The roadmap is reconciled when the change
   completes.
+- **The audit and its fixes.** The audit (`conversion/sessions/audit.md`)
+  listed 12 items. F2 fixed 11 of them, and each result is in
+  `conversion/sessions/progress.md`, "Sitting F2":
+  - SA-1: held text for the drafted copy of the example files (H-S29,
+    items 14 to 18);
+  - SA-2: cleanup changes nothing remote on the local-only route (H-S10);
+  - SA-3: cleanup removes the integrated branch and its worktree,
+    whichever session created them (H-S9; `sessions.cleanup`);
+  - SA-5 to SA-12: where the owner's word to start a held plan is
+    recorded; a transition never approves a session outside it; an unset
+    `origin/HEAD`; a session whose wait ended badly is closed; one line
+    of the Claude Code table; the kind of a route to a new planner
+    session; and two wordings of the owner's sheet.
+
+  **One material item is not fixed: SA-4.** The drafts do not say where
+  a change's planner session works once the change's worktree exists,
+  or from where the last cleanup runs. Either answer changes how the
+  owner works, so it is question N2 on the owner's sheet.
 - **Check.** `collect-session-inputs.mjs --check` exits 0.
-- **Open for the owner.** One new question, N1, in
-  `conversion/sessions/for-owner.md`: what covers the plan's choice of
-  model for each task, now that execution follows the approval of the
-  meaning. It is drafted as recommended. The sheet also sets out two
+- **Open for the owner.** Two questions in
+  `conversion/sessions/for-owner.md`. N1: what covers the plan's choice
+  of model for each task, now that execution follows the approval of the
+  meaning. It is drafted as recommended. N2, from the audit: where a
+  change's planner session works once execution has started. It is not
+  drafted, and has a recommendation. The sheet also sets out two
   readings by the planner, which the owner may correct: when the planner
   may answer a worker's question itself, and what counts as a technical
   constraint or an issue. Q1 to Q6 are answered.
-- **Next.** S2, the audit and the paper replays.
+- **Next.** The orchestrator repeats the check and the front-end checks
+  on F2's text. SA-4 is a material item that is not fixed, so it goes to
+  the planner and the owner before any further sitting (the change's
+  `design.md`, D8). Change Review checks the final text.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

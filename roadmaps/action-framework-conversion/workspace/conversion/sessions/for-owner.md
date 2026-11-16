@@ -1,11 +1,11 @@
 # For the owner: sessions, launches and cleanup (A6b)
 
-Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
+Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). An independent audit then listed twelve items. A fix session (the same model, the same day) fixed eleven of them and brought this sheet into line. Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
 
-Two things are for you:
+Three things are for you:
 
 - **Two readings by the planner**, in "What changed after your read". Your words did not spell them out. Say so if either is wrong.
-- **One new question**, N1, under "Questions for the owner". Your six earlier questions are answered.
+- **Two open questions**, N1 and N2, under "Questions for the owner". N2 came from the audit. It is the one item of the audit that was not fixed, because it needs your choice. Your six earlier questions are answered.
 
 Two words used below. **A4b** is the later step that adopts this design into the framework's text; until then this is draft text. **Held text** is replacement wording that this change writes for A4b to apply, because this change may not edit the framework itself.
 
@@ -22,7 +22,7 @@ You answered in three messages. They are kept word for word under "Owner answers
 | A5 | Execution should start by itself after you approve the meaning, as in today's kit | Done: see "Execution" below, and scenario 5 |
 | A6 | Should the executor have its own profile? You asked for a plainer explanation, and want the choice of model kept apart from the profile | You said yes. The explanation is under "The executor's profile" below. The launch rule now says that a profile never fixes a model |
 | A7 | A result that the planner session cannot take at once waits in the records: agreed | Stays as drafted |
-| A8 | Safeguards against several sessions doing the same work | Before any session starts, the start operation looks for an open session with the same target, step and role. If it finds one, it starts nothing and names it. Units that a plan or an agreed sequence runs in parallel are the exception |
+| A8 | Safeguards against several sessions doing the same work | Before any session starts, the start operation looks for an open session with the same target, step and profile. If it finds one, it starts nothing and names it. Units that a plan or an agreed sequence runs in parallel are the exception |
 | A9 | The list of leftovers comes with the acceptance question: agreed | Stays as drafted |
 | A10 | Other sessions are closed only cautiously, with explicit approval | A session closes without asking only its own finished worker sessions. Taking a target over from another planner session, or replacing a planner session, needs your explicit yes that names that session. Until then the work is not started in the new session (scenario 1) |
 | A11 | Keep always-on only what is essential | The planner rule is split. Four short paragraphs stay in the text that every session always carries: one planner session for each target; never two; what to do when you write while another session is working; and no state line. The rest is shown only with the steps that need it |
@@ -42,7 +42,7 @@ You answered in three messages. They are kept word for word under "Owner answers
 - **Changing the model partway.** A branch on another model carries one conversation on with a different model. This design gives the mechanism only. Which model runs which step is still set by the usual pattern, or by a sequence that you prescribe or approve.
 - **Each step adds its own considerations.** Thirteen steps can be reached with this choice open, and each has a few sentences of its own: for example, when an executor that gets work back should carry on, and when a fresh one is better.
 - **The record.** When the choice is not the default, it is recorded in one line with its reason.
-- **A reading by the planner: what counts as "a technical constraint or an issue".** Seven reasons: the next step needs another role or other permissions, as a read-only reviewer does; the step must be independent of the earlier conversation, as an isolated review is; another model is named for it; the session is closed or cannot be reached; its context is spent; it was off track; or several units run at once. Your words give the principle and not the list. This is a reading.
+- **A reading by the planner: what counts as "a technical constraint or an issue".** Seven reasons: the next step needs another profile or other permissions, as a read-only reviewer does; the step must be independent of the earlier conversation, as an isolated review is; another model is named for it; the session is closed or cannot be reached; its context is spent; it was off track; or several units run at once. Your words give the principle and not the list. This is a reading.
 - **Two things you decided earlier stay.** Execution runs in a session of its own. An isolated review is always fresh.
 - **One consequence.** An executor that gets work back, after a question was answered or after a review asked for rework, now carries on in its own session when that session is still open and was on track. Your earlier answer on execution had it start fresh each time.
 - **Not proven.** Resuming an idle session and branching one are both documented for Pi, and neither was run here. When neither can be done, a fresh session reads the records. The design works with that alone.
@@ -52,7 +52,7 @@ You answered in three messages. They are kept word for word under "Owner answers
 - **Before** (the new framework's adopted text): after the plan passed review, you were asked once more to approve execution or to hold.
 - **Now** (as in today's kit): your approval of a change's meaning also approves its execution, inside the effects you approved. Execution starts by itself once the plan has passed review, when every review finding was fixed inside the approved meaning. Say "plan only" when you approve the meaning, and the reviewed plan is held until you start it. A finding that needs a change of meaning comes back to you, and your approval of that correction again covers execution.
 - **What stays.** The preview of what you will later check at acceptance is still shown to you, when execution starts. It asks nothing. You can stop a running execution at any time.
-- **What was written.** Held text for the five passages of the framework that asked for the second approval, and for one more rule and thirteen smaller passages that a search found. Each larger passage has a table that shows what became of every clause.
+- **What was written.** Held text for the five passages of the framework that asked for the second approval, and for one more rule and eighteen smaller passages that a search found. Five of the eighteen were added after the audit: they are a second copy of the example files, which the first search had left out. Each larger passage has a table that shows what became of every clause.
 - **Beyond the roadmap.** This held text is outside the roadmap's A6b item. It is recorded as a departure, on your direction.
 
 ### The executor's profile
@@ -67,7 +67,7 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 
 - **You** open a session and say what you want to work on. Or you open the session that already works on it, from your harness's list of sessions.
 - **The agent** makes that session the planner session for that idea or change: the one session you talk to about it. If another open session is already its planner session, the agent does not start the work. It tells you that session's name. It takes the work over only when you say so and name the session to close.
-- **You see** one session for each idea or change. Its name in the list says what it is working on, for example `change add-export M-BM-7 review.planning M-BM-7 planner`. Replies no longer end with a state line.
+- **You see** one session for each idea or change. Its name in the list says what it is working on, for example `change add-export · review.planning · planner`. Replies no longer end with a state line.
 
 ### 2. A worker needs something from you
 
@@ -78,7 +78,7 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 ### 3. A plan or a delivery gets a fresh review
 
 - **You** do nothing.
-- **The agent** starts a reviewer session that can read but not write, waits for it in the same turn, checks what it actually did, closes it and carries on with its findings. A review is always a fresh session, so that it is independent of the conversation it reviews. A review usually takes minutes. It is stopped after an hour.
+- **The agent** starts a reviewer session that can read but not write, waits for it in the same turn, checks what it actually did, closes it and carries on with its findings. A review is always a fresh session, so that it is independent of the conversation it reviews. A review usually takes minutes. It is stopped after an hour. A review that stalls or fails is closed too, and nothing of its partial result is used.
 - **You see** the review's result in the same reply. If your launch setting is `always-ask`, you are asked for a yes first.
 
 ### 4. You say "now" to a follow-up
@@ -89,7 +89,7 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 
 ### 5. An execution takes hours
 
-- **You** approved the change's meaning. That also approved its execution, so you are not asked again. To see the plan first, say "plan only" when you approve the meaning.
+- **You** approved the change's meaning. That also approved its execution, so you are not asked again. To see the plan first, say "plan only" when you approve the meaning. The reviewed plan then waits until you say to start it, and it is not reviewed a second time if it has not changed.
 - **The agent** starts the executor's session once the plan has passed review. It tells you in a few lines what was started, shows you the preview of what you will later check, and ends its turn. The executor hands tasks to workers, checks their results and commits. When it has finished, its result is in the records.
 - **You see** one of two things. If your harness can deliver the result to the planner session, that session carries on by itself to the review of the delivery. If it cannot, the planner session reads the result when you next write to it, and carries on then. If you write while the executor is still running, the planner session first tells you how far it is: the tasks done and still open, and the last commit.
 
@@ -102,8 +102,8 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 ### 7. A change is accepted and integrated
 
 - **You** accept the change. With that question you also get a short list of other leftovers, each with a recommendation. You answer the ones you want to.
-- **The agent**, once the integration is verified, removes what the change itself made: its branch (local and remote), its worktree and its own scratch folders. It closes the change's own finished worker sessions, and no other session without your answer. From the list, it removes only what you named. The list covers other merged branches, worktrees whose branch is gone or merged, open sessions of closed targets, orphaned follow-ups, and proposed ideas that nothing took up.
-- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
+- **The agent**, once the integration is verified, removes the change's branch (local and remote) and its worktree, whichever session made them, and its own scratch folders. When a completion publishes nothing, the remote copy of the branch is left as it is, and reported. It closes the change's own finished worker sessions, and no other session without your answer. From the list, it removes only what you named. The list covers other merged branches, worktrees whose branch is gone or merged, open sessions of closed targets, orphaned follow-ups, and proposed ideas that nothing took up.
+- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. Anything that a running session still uses is kept and reported; where your own session works at that moment is question N2 below. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
 
 ### 8. Something belongs to another repository
 
@@ -116,7 +116,7 @@ A profile never fixes a model. The model comes from the plan, from a sequence th
 - **Copy a handoff between sessions.** A route moves the work to the right session, or returns to the planner session, by itself. You get the text to start a session by hand only when a start is refused or impossible.
 - **Carry a worker's question to the planner, or your answer back.** The planner session settles the question or brings it to you, and carries your answer to the session that does the work. Your answer is also in the records, in your words.
 - **Approve execution a second time.** Your approval of the meaning covers it.
-- **Tell sessions apart by "Plan #3" and "Work #2".** Each session's name says its target, its action and its role.
+- **Tell sessions apart by "Plan #3" and "Work #2".** Each session's name says its target, its action and its profile.
 - **Open a session for a follow-up and paste the context in.** One step does it.
 - **Read a state line at the end of every reply.**
 - **Start Roadmap Develop to sweep old branches.** The list of leftovers comes with every integration.
@@ -147,6 +147,7 @@ In your earlier answer on how execution chooses its models, the plan marks each 
 **N2. Where does your planner session for a change work once execution has started?** *(Added by the audit, S2.)*
 Today, when you approve a change, a second planner session starts in the change's own working folder (its worktree), and the first one ends. The design keeps one session instead: the session in which you discussed the idea carries on as the change's planner session. That session works in the project's main checkout. The change's worktree is made only when execution starts. From then on, the change's records may be written only inside that worktree, and the main checkout is refused. Your planner session reviews the delivery and asks you for acceptance, and both steps write those records. The design does not say how your session works in the worktree. It also does not say what happens to a session working in the worktree when the integration removes the worktree.
 *Recommendation: your planner session stays where it is, and runs each command for the change inside the change's worktree.* Nothing moves and no second session starts, so "one planner session per change" holds. The final cleanup then runs from the main checkout, so removing the worktree stops no session's work. The alternative is that a copy of your planner session (a branch) starts in the worktree when execution starts, and takes over. Under your rule on closing planner sessions, that needs your yes, naming the old session, at every change, unless you make an exception for this case.
+*After the audit's fixes:* this is the one item that was not fixed. Either answer changes how you work, so it waits for you.
 *Where:* audit item SA-4 (`conversion/sessions/audit.md`, part 10); `sessions.planner-session` › "Where planner actions run"; `sessions.launches` › "Where a session runs"; held item H-S7.
 
 ### Answered at your read (2026-11-16)

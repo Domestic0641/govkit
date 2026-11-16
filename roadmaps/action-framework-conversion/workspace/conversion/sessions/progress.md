@@ -88,6 +88,11 @@ Each target was read again in the order below, after the owner sheet and the STA
 | The A6b section of `W/STATUS.md`, from the sitting table's third line to "Next" | F1 | kept | 0 | Each sentence states one fact with its file, its id or its count, as S1's did |
 | `conversion/sessions/audit.md`, part 10 (list of items) | S2 | kept | 0 | Written plain at the first draft, and read once more for plainness. Each item already says what is wrong, where, and what would fix it, with its locator; no shorter wording kept all three |
 | `conversion/sessions/for-owner.md`, "Questions for the owner": the added question N2 | S2 | kept | 0 | One question added, written plain at the first draft. It explains the problem without file names, and puts the locators only on its "Where" line |
+| Rule and command text of `drafts/sessions.md` that F2 changed (`sessions.route-kinds` › "Which session the work is handed to"; `sessions.launches` › "Who approves which launch", the sentence after the table; `sessions.waiting` › "When a short wait ends badly"; `sessions.cleanup` › "Removed without asking" and "Every removal is guarded"; command `session` › "What `start` checks first", "`close`" and the Effects; one new line of the Claude Code table) | F2 | simplified | 1: in "When a short wait ends badly", three sentences in an order that was hard to follow are now two | The other new sentences each state one instruction or one condition, and none holds a note. The reasons are in the Kit source fields and in the mapping |
+| Held replacement text that F2 changed or added (`drafts/sessions.mapping.md`: H-S9, H-S10, and H-S29, items 5, 6 and 14 to 18) | F2 | kept | 0 | The changed sentences of H-S9 and H-S10 each state one condition. Item 5 is three short sentences. Items 6 and 14 to 18 are example text and one Notes sentence, in the words that items 6 and 9 to 13 already use for the first copy |
+| Prose of `drafts/sessions.mapping.md` that F2 changed (the opening; three notes on the rows; "Items F2 changed"; the note with H-S24 (c) and H-S25 (c); the opening of H-S29; clauses 3 and 5 of the table for H-S9 and clause 5 of the table for H-S10; the list of kinds above the route table; drafting choices 2 and 25; two lines of "Held for others") | F2 | simplified | 3: one sentence of the note with H-S24 (c); the reason of clause 3 for H-S9; one sentence of the opening of H-S29 | |
+| `conversion/sessions/for-owner.md`, above "Owner answers" (the opening; the A8 line of the table; the planner's reading of the seven reasons; "What was written"; scenarios 1, 3, 5 and 7; one line of "What you no longer do by hand"; one line added to N2) | F2 | kept | 0 | Each change is one or two short sentences in the sheet's own words, and names no rule or file. "Owner answers" is untouched, as the task requires |
+| The A6b section of `W/STATUS.md` (the last two lines of the sitting table; "State after F2", with the new paragraph on the audit and its fixes) | F2 | kept | 0 | Each sentence states one fact with its item, its file or its count, as S1's and F1's did |
 
 ### Step 7: check and hand off
 
@@ -299,3 +304,107 @@ Started at `9812654d`, on `change/design-planner-session-and-launches`, with a c
 - **Material items.** SA-1: the drafted templates in `W/drafts/templates/` still ask for a separate execution approval, with no held item. SA-2: H-S10 deletes the remote branch on the local-only route. SA-3: H-S9 keeps the change's own branch, against decision 2. SA-4: where the change's planner session works once the worktree exists.
 - **For the owner.** One question added to `for-owner.md`: N2, for SA-4, with a recommendation. The sheet's opening still says "One new question, N1"; this sitting could append only under "Questions for the owner", so the fix sitting should update the opening.
 - **Limits.** Read-only commands only. The listing commands of replay (e) were `git branch -a --merged main`, `git branch -a --no-merged main`, `git worktree list` and `paseo ls --all --json`, and `pi --version` and `claude --version` were run. No session was started, sent to or closed. Sessions outside this repository are given only as a count (34).
+
+## Sitting F2 (the audit's list; Claude Fable 5.2, high; 2026-11-16)
+
+Started at `73baa882`, on `change/design-planner-session-and-launches`, with a clean worktree and no `F2 fixes` commit present. F2 fixes the items of the audit's part 10 (`audit.md`), under design D8. The audit does not run again.
+
+| Step | State | Commit |
+|---|---|---|
+| 1. Each item checked against the text and its sources, and fixed or not | done | `F2 fixes` |
+| 2. Passages read again; "Rewrite coverage" | done | `F2 fixes` |
+| 3. The owner's sheet and the STATUS section | done | `F2 fixes` |
+| 4. Check, this section and the handoff note | done | `F2 fixes` |
+
+- **Read:** the confirmed meaning in full; design D5 to D8; `audit.md` in full; this file, with the handoff notes of S1, F1 and S2; `for-owner.md`; `drafts/sessions.md` and `drafts/sessions.mapping.md` in full; `rows.md` (the rows the items name), `mentions.md` and `drift.md` (SD7 and SD8); the check's script.
+- **Sources read for the items:**
+  - SA-1: every file of `W/drafts/templates/` and of `openspec-kit2/templates/`, searched for the word patterns of H-S29 and compared copy against copy; `W/drafts/review.md`, `review.planning` and `review.dispose`; `W/drafts/review.mapping.md`, "Drafted templates".
+  - SA-2 and SA-3: `openspec-kit2/framework.md`, `branch-cleanup`; `.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`; ledger rows complete R90b and frame R515; `.agents/skills/osgk-roadmap-develop/SKILL.md` (the release file); the confirmed meaning, decision 2.
+  - SA-4: `openspec-kit2/framework.md`, `change.propose` (step `write-meaning`) and `worktree`.
+  - SA-5: `openspec-kit2/framework.md`, preamble `record-header` and the `change-ledger` item; `W/drafts/routing.md`, `routing.entry-action`; `W/drafts/review.md`, `review.planning`, step `read-plan`.
+  - SA-6: `openspec/specs/governed-work/spec.md` ("Non-change launches need an explicit owner request or offer yes"); `.openspec-kit/standards/harness-workspaces.md#Who approves which launch`.
+  - SA-7: the same spec, scenario "origin/HEAD is unset".
+  - SA-8: `.openspec-kit/standards/review-and-response.md#Freeze a contained packet`; `.openspec-kit/lib/session-handoff/review.mjs`.
+  - SA-9: `claude --version` (2.1.321), `claude --help` and `claude logs --help`.
+
+### The result for each item of the audit's list
+
+| # | Weight | Result | Where, or why |
+|---|---|---|---|
+| SA-1 | material | fixed | `drafts/sessions.mapping.md`, H-S29: items 14 to 18 give replacement text for every passage that the audit names in `W/drafts/templates/`. Item 18 gives `review-disposition.md` its own wording. The table of passages that stand now names the drafted copy of `change-ledger/review.md` too. One passage more was found while the item was checked: the Notes sentence of `review.dispose`, "Rework needs the recorded execution approval of the plan it corrects" (`W/drafts/review.md:285`). The audit read it as covered by item 6, which quoted only the step's sentence. It is now the second passage of item 6 |
+| SA-2 | material | fixed | H-S10, sentence 1, and clause 5 of its table: the remote copy is deleted "except on `change.complete`'s local-only route, which makes no remote query and changes nothing remote". `drafts/sessions.md`, `sessions.cleanup` › "Every removal is guarded" says the same, and that the remote copy is reported as kept |
+| SA-3 | material | fixed | H-S9, sentences 4 and 6, and clauses 3 and 5 of its table: the operation's own release covers the integrated branch and that branch's worktree, whichever session created them, and a branch or worktree that neither release covers is preserved. `sessions.cleanup` › "Removed without asking" no longer says "what it created itself". Two wordings differ from the audit's proposal. "The integrated branch" stands where it has "the integrated change's branch", because the rule holds for every integrating route. "That neither release covers" stands where it keeps "did not create", because a change's branch is itself made by another session, the executor's |
+| SA-4 | material | **sent to `for-owner.md`: not fixed** | The audit is right: the drafts do not say where a change's planner session works once the change's worktree exists, or from where the last cleanup runs. Both ways to settle it change how the owner works. One leaves the owner's session in the main checkout. The other starts a second session at every change, and so needs the owner's yes each time, or an exception to the owner's rule on closing planner sessions. That is the owner's choice, and it is not one of the points that D5 leaves to drafting. It is question N2 on the sheet, which S2 wrote with a recommendation. F2 checked N2 against the drafts as they now stand, added a line that says it is not fixed, and put it in the sheet's opening. The mapping records it under "Held for others", with the texts that follow the answer |
+| SA-5 | minor | fixed, in another place than the audit proposed | H-S29, item 5, now says three things: the owner's word enters `review.planning` again; the review entry that it commits records the owner's words as its authority; and an unchanged plan is not reviewed again. H-S24 (c), H-S25 (c) and drafting choice 25 explain it. The audit proposed to record the word on the origin entry, beside "plan only". The change ledger is append-only and its entries are never edited (`openspec-kit2/framework.md`, `change-ledger`), so the word cannot be added there. The review entry's authority line is the record that the adopted text already gives (preamble `record-header`) |
+| SA-6 | minor | fixed | `sessions.launches` › "Who approves which launch", one sentence after the table: entering an action or approving a route never covers a session outside any route. The locators of R2311h and R2362 in `rows.md` name it. The audit's own words for the row, "for the same target", were not used: some routes rightly cross targets, from an idea to its change and back |
+| SA-7 | minor | fixed | The recovery is now carried as a sentence: command `session` › "What `start` checks first", its last paragraph, with one sentence in the Effects, because the recovery writes a local Git reference. SD8's locator in `rows.md` and the note in the mapping name it. SD8's Home stays `retired`, for its two sentences on Paseo's records |
+| SA-8 | minor | fixed | `sessions.waiting` › "When a short wait ends badly": the caller closes a session whose wait ended badly or was given up. Command `session` › "`close`" allows it: its first condition, and a second exception to "does not close a running session". The helper's private state and diff are an adapter's own, held for the runtime (mapping, "Held for others"). SD7's locator in `rows.md` names all three |
+| SA-9 | minor | fixed | `drafts/sessions.md`, the Claude Code table: one line for `wait`, "See that a session has stalled", marked "Not built; gap". The table now has 16 lines |
+| SA-10 | minor | fixed | `sessions.route-kinds` › "Which session the work is handed to": a reset of a planner action's context is the third kind, with a new planner session, and no longer follows the second. The mapping's route table says "a new planner session" in six rows, and its list of kinds explains it. The audit names eleven rows. Only six have the effectively-new case (the rows for `idea.propose-sequence` › sequence written and single change, and for `review.dispose` › revise objective and revise meaning, as adopted and as drafted). Four of the other five say "here, or planner". The fifth says "another session" for `change.execute`, which does return to its caller. Those five stand |
+| SA-11 | minor | fixed | `for-owner.md`, scenario 1: the label example reads `change add-export · review.planning · planner` |
+| SA-12 | minor | fixed | `for-owner.md`: "profile" in the A8 line of the table and in "What you no longer do by hand", and in a third place that the audit did not name, the first of the seven reasons ("another profile or other permissions") |
+
+**One material item is not fixed: SA-4.** It waits for the owner's answer to N2. The other three material items, SA-1 to SA-3, are fixed. All eight minor items are fixed. No item was found wrong.
+
+### Check
+
+`node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`, run from the worktree root on the final text before the commit, exited 0 with this output:
+
+```json
+{
+  "mergeBase": "137ebaa38e99b4caf87b705976ca4f1d8f2d5a80",
+  "checked": {
+    "rows": 34,
+    "mentions": 31,
+    "changedSources": 30,
+    "changedPaths": 27
+  },
+  "failures": {
+    "rows": [],
+    "mentions": [],
+    "neutral": [],
+    "drift": [],
+    "scope": []
+  }
+}
+```
+
+Three more checks, by script:
+
+- Every `sessions.<rule>` › "paragraph" and every command `session` › "paragraph" that F2 wrote resolves to a paragraph of `drafts/sessions.md`, and every `H-S<n>` is between 1 and 30.
+- Every table of the draft, the mapping, `rows.md`, the sheet and this file has the same number of cells in each line.
+- "Owner answers" in `for-owner.md` is the same byte for byte as at `73baa882`.
+
+**Done-when, point by point:**
+
+- Every item of the audit's list has one of the three results in the table above.
+- `--check` exits 0.
+- `git diff --name-only 73baa882` lists six files, all permitted: `W/STATUS.md`, `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, and `for-owner.md`, `progress.md` and `rows.md` of this folder. `mentions.md` and `drift.md` did not need a change: no held item or clause that `mentions.md` cites was renumbered. `audit.md` was not edited.
+
+### Handoff note (F2)
+
+**State.** F2 is complete in one commit on `change/design-planner-session-and-launches`, `F2 fixes`. Nothing was built, launched, pushed or published, and no other session was started, messaged or stopped. No server was started. `C/tasks.md` and `C/evidence.md` were not touched. No commit was amended.
+
+**A material item is not fixed.** SA-4 is material and is not fixed. Under design D8 it goes to the planner, which takes it to the owner, and no further sitting runs in this change without the owner's decision. The owner's question is N2 in `for-owner.md`, with S2's recommendation: the planner session stays in the main checkout and runs each command for the change inside the change's worktree. The texts that follow the answer:
+
+| Answer to N2 | Text that changes |
+|---|---|
+| The recommendation: the planner session stays, and runs the change's commands in the worktree | `sessions.planner-session` › "Where planner actions run" (where the session works, and how its commands reach the worktree); `sessions.launches` › "Where a session runs" (the planner session is the exception to "a session for a change runs in the change's worktree"); `sessions.cleanup` (the last cleanup runs from the primary checkout); H-S7 (a word on a session that works from another checkout, if the adopted sentence needs one) |
+| The alternative: a branch of the planner session starts in the worktree and takes over | `sessions.planner-session` › "How a session becomes one" and "Taking over or replacing" (the owner's yes at every change, or an exception to it); `sessions.launches` › "Who approves which launch", first row; `sessions.cleanup` (what becomes of the sessions in a worktree that is removed); H-S7 |
+
+Until the answer, the cleanup's guard keeps a worktree that a running session uses, and reports it (`sessions.cleanup` › "Every removal is guarded").
+
+**Decisions that Change Review should judge.** Each is inside the confirmed meaning and D5, and each goes a little beyond the audit's own words:
+
+1. **SA-1, one passage more.** The Notes sentence of `review.dispose` was not on the audit's list. It is in H-S29, item 6, because H-S29 says that every passage which depends on a separate approval has a replacement.
+2. **SA-3, a wider release.** The operation's own release now covers the integrated branch whichever session created it. Today's creator release covers only what the same operation created (drift row SD11: a roadmap branch that another session made needs the owner's release). Decision 2 removes the integrated branch without asking, with no such condition, and D5 says the same. The guards stay.
+3. **SA-5, the place of the record.** The review entry's authority line, and not the origin entry.
+4. **SA-7 and SA-8, two additions to the interface.** `start` and `branch` may record the remote's default branch locally. `close` may close a running session that its caller started for a delegate step, once the wait for it ended badly or was given up. Both are today's kit behaviour: the helper records `origin/HEAD`, and it stops a reviewer at every exit of a call.
+5. **SA-10, the third kind.** A new planner session is a case of "return to the target's planner session", so that there are still exactly three kinds.
+
+**Limits of this sitting.**
+
+- The audit was not run again, as D8 says. The paper replays were not repeated on the fixed text.
+- The front-end check (`--drafts-problems`) starts a local server, which this sitting may not do. The orchestrator repeats it.
+- The new line of the Claude Code table was written from `claude --help` and `claude logs --help` (2.1.321). Nothing was run against a session.
+- `openspec-kit2/`, the kit, the other drafts and the drafted templates were read and not edited. Each change that one of them needs is a held item.
