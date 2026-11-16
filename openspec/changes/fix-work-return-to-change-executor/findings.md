@@ -19,3 +19,4 @@ Correction coverage: bounded. Protected outcome unchanged. Note for the owner: t
 - **Independent checks:** `node --test tests/session-handoff.test.mjs` 143 pass, 0 fail; `openspec validate fix-work-return-to-change-executor --strict` valid.
 - **Findings:** none. Delivery stable; ready for acceptance.
 - **Human Acceptance:** none planned (acceptance by Change Review of E1–E5); `not applicable`. Owner note carried: `mark-planner --work-id` adds a planner rather than transferring the role.
+- **Owner acceptance (2026-11-16):** "ok approve and complete." Delivery `cb72d721` accepted and completion approved.
