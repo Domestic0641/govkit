@@ -208,3 +208,15 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   dagster-etl's audit; 5b after 5a and 3e); Item 4's boundary unchanged; no
   packet effects.
 - **Result:** stable.
+
+## Review 2026-11-16 host lock future ideas (checkpoint `e2eca4278`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (new
+  "Host lock: future ideas" section, Deferred pointer, history entry);
+  Verification rigor; context-integrated.
+- **Improvement scan:** no active packet covers the host lock;
+  `features/area-based-test-selection` unchanged. No packet effects.
+- **Checks:** the six ideas, their concerns and the open lane follow-up
+  match the approved preview; no item, sequence, dependency or boundary
+  changed; the in-page anchor resolves; `git diff --check` is clean.
+- **Stage 2:** no finding. Stable.
