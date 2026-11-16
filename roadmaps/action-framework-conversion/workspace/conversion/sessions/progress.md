@@ -11,7 +11,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 | 1. Drift | done | `S1 drift` |
 | 2. Drafts | done | `S1 drafts` |
 | 3. Mapping and held text | done | `S1 mapping` |
-| 4. Rows and mentions | not started | |
+| 4. Rows and mentions | done | `S1 rows` |
 | 5. Owner sheet and status | not started | |
 | 6. Plain-language pass | not started | |
 | 7. Check and hand off | not started | |
@@ -45,3 +45,10 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
   - 12 drafting choices with their reasons, 4 departures, 14 lines of items held for A4b, C1, A1d, the runtime and the roadmap, and 5 inputs read and not taken.
 - **No replacement text names a harness.** The clause tables quote the adopted clauses that name Paseo, as they stand.
 - **For step 4:** the homes are fixed in "Rows by draft item". SD8 is the one retired row, SD12 and SD13 are held text, R2344 and R2352 are held text (`session-launch`), and the other 42 rows are drafted.
+
+### Step 4: rows and mentions
+
+- **Result:** every row of `rows.md` has a Home and a Locator: the 34 collected rows and `SD1` to `SD13`, 47 in all. 42 are `drafted`, 4 are `held-text` (R2344, R2352, SD12, SD13) and 1 is `retired` (SD8). None is `carried` or `after-cutover`.
+- **Mentions:** every one of the 31 lines of `mentions.md` has a Disposition and a locator or reason. The 9 lines in adopted and drafted text are `replaced`, each with its `H-S<n>` item. The 22 lines in background documents are `background`, each with what the line describes and who owns a later edit. None is `kept`.
+- **No other cell changed:** each changed line differs from the collected line only in its last two cells (checked against the previous commit, 47 lines of `rows.md` and 31 of `mentions.md`).
+- **Check:** `collect-session-inputs.mjs --check` reports no failure for rows, mentions, neutrality, drift or scope.
