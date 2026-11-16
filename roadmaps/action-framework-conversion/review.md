@@ -5,6 +5,41 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Cleanup at every integration in A6b (2026-11-16)
+
+- **Source:** after the A6a reconciliation, the owner said H-L1, the held
+  cleanup-protocol follow-up, "needs to live in a roadmap related to the
+  planning and implementation of the osgk action framework … otherwise will
+  get lost". They approved A6b as its home ("sounds good"), widened it:
+  whenever a branch is integrated, dead branches and other debris should be
+  cleaned up, built into the new action framework, not only after Roadmap
+  Develop as today. They left the exact placement to the agent.
+- **Base:** `main` at `f29344d3`. No cleanup candidates beyond this
+  roadmap's own branch.
+- **Changes in `roadmap.md`:**
+  - **A6b:** a new outcome part, "Cleanup at every integration": every
+    route that integrates a branch ends with cleanup of the integrated
+    branch, its worktree and other leftovers, removing what is released
+    and listing the rest for the owner; it is also a third moment for
+    orphaned follow-ups, amending A6a's two-moment rule, and covers
+    proposed ideas that never align. New input: H-L1, A6a's cleanup
+    moments and today's cleanup rules. New proof: a paper replay against
+    a real completion and a real roadmap publication.
+  - **The cutover line:** adds cleanup at every integration to the design
+    needed before cutover.
+- **Why A6b:** the leftovers come from the sessions, launches and
+  worktrees A6b designs; A4b adopts only; the runtime roadmap builds from
+  the adopted design.
+- **Review (Verification, context-integrated):** checked the new lines
+  against H-L1 in `routing.mapping.md`, the "Cleanup" paragraph of
+  `drafts/routing.md` (two moments only), and the section "Assess and clean
+  integrated residue" of the operations standard. Checked that no Status,
+  Dependencies or heading changed and that links resolve. One finding,
+  fixed before this record: the first wording said today's kit cleans up
+  "mainly in Roadmap Develop", which overstated it, since `integrate`
+  already removes a released integrated branch; it now says the sweep of
+  other leftovers runs there. Stable.
+
 ## A6a completion reconciliation (2026-11-16)
 
 - **Source:** Change Complete for `design-routing-follow-ups-and-focus`

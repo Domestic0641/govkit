@@ -148,6 +148,7 @@ work must be finished here before it.
   - the session label, and a fresh planner session from a follow-up;
   - automatic route launches through one launch interface, with one
     owner-facing planner session per target;
+  - cleanup of dead branches and other leftovers at every integration;
 - the answers to the owner's open questions (A3).
 
 **After cutover, under the revised
@@ -618,6 +619,20 @@ where the two meet.
     behind one small adapter in the session helper, with Pi as the only
     implementation. The design names nothing only Pi has, so a Claude Code
     adapter can be added later beside it.
+  - **Cleanup at every integration** (A6a's held item H-L1, widened by the
+    owner on 2026-11-16). In today's kit the sweep of other leftovers runs
+    in Roadmap Develop. In the new framework, every route that integrates a branch
+    into the default branch, whatever its target, ends with cleanup: the
+    integrated branch and its worktree, and the dead branches, stale
+    worktrees, ended sessions and other leftovers found then. What the
+    owner has released, or what the operation itself created and finished
+    with, is removed; everything else is listed for the owner with a
+    recommendation, and the owner's answer is applied. The same cleanup is
+    a third moment for `osgk follow-up list --orphaned`, so A6b amends
+    A6a's rule that lists orphaned follow-ups at two moments only. It also
+    covers proposed ideas that never align with any
+    work. The design decides which leftovers are covered, and starts from
+    today's `osgk branch-cleanup` and its release rules.
 - **Inputs:**
   - A6a's design, with its held items H-A6b-1 to H-A6b-8 in
     `workspace/drafts/routing.mapping.md`. Among them, H-A6b-7 is the
@@ -636,6 +651,10 @@ where the two meet.
     and
     [`optimize-harness-context-compaction`](../../improvements/features/optimize-harness-context-compaction/)
     (the planner session is long-lived), read as inputs and left in place;
+  - held item H-L1 in `workspace/drafts/routing.mapping.md` and A6a's
+    cleanup moments (`routing.follow-up-outcomes` › "Cleanup"), with
+    today's cleanup rules in `.openspec-kit/standards/operations-and-handoffs.md`
+    ("Assess and clean integrated residue");
   - the escalation rules of the owner-configured models roadmap;
   - the runtime's B3 spike on commit trailers and sessions.
 - **Why here:** It depends on A6a's routes and follow-ups, and on the helper
@@ -662,6 +681,10 @@ where the two meet.
     one step, and that session is found from the idea's commits.
   - The adapter boundary is listed, and nothing in the design outside it
     names something only Pi has.
+  - Replayed on paper against a real change's completion and a real
+    roadmap's publication, the cleanup at integration removes the
+    integrated branch and the leftovers the owner released, and lists every
+    other dead branch, stale worktree and orphaned follow-up for the owner.
 
 ### A1d. Account for every mechanical step and code-held behaviour
 
