@@ -55,8 +55,19 @@ You may write only these:
 4. `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, the delivered
    paragraph in `W/drafts/complete.md`,
    `W/conversion/routing/for-owner.md`, and `K/schema/action-schema.md` for
-   the shape, including how a helper is defined.
-5. `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py` beside
+   the shape (§8, §8a, and how a helper is defined).
+5. The sources your held items cite, so that each has exact text and a
+   target locator:
+   - `W/drafts/execute.md` (the blocked route and its condition, and the
+     Notes on re-entry);
+   - `W/drafts/review.md` (`review.dispose` and its `read-open-items`
+     step);
+   - in `K/framework.md`, the preamble `open-items` and the actions
+     `change.propose` and `idea.propose-sequence`;
+   - `W/conversion/routing/held-rows.md` and `progress.md`, which you
+     update;
+   - `C/findings.md`, the items C3-1 to C3-4 (search for "C3-1").
+6. `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py` beside
    it: the bytes you must not change, and the check.
 
 ## The one hard limit
@@ -101,7 +112,10 @@ rule text as plain instructions to the agent:
   `:42`, `:50` twice, `:124` at `50b00870`), and say the same thing plainly
   where it is still needed.
 
-A fresh session (L1) checks this after you, over every rule text.
+A fresh session (PL) checks this after you, over every rule text and the
+sections of `for-owner.md` you write. The reconciling sentences of D10
+item 4 are intended: list each one in the mapping as a reconciliation, so
+that PL judges only its wording.
 
 ## Work (R3)
 
@@ -127,6 +141,9 @@ A fresh session (L1) checks this after you, over every rule text.
 3. **`for-owner.md`.**
    - Restate Q3 and Q5 for D10, and mark Q7 and Q8 "replaced by D10",
      keeping their numbers.
+   - Rewrite, or mark "replaced by D10", every passage D10's surface list
+     names for this file, so that the sheet describes one design.
+   - Add the session-label answer D10's surface list gives.
    - Add a short section "Project follow-up list (round 3)" that states
      the two departures and the always-on gap (D10 item 10) in plain
      words.

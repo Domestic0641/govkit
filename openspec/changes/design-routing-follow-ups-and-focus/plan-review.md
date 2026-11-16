@@ -1137,3 +1137,112 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
   answered "Appprve". This is read as yes to the isolated,
   `effectively-new` Stage 1 with the pair `claude-bridge/claude-fable-5-2`,
   medium, in place of the role default (low).
+
+### Round 3 revision: Plan Review Stage 1 (isolated, effectively new)
+
+- **Session:** `b0031ee0-e62d-4a0f-8c22-6ec33e8a4ede`. The observed pair
+  was `claude-bridge/claude-fable-5-2`, medium. Baseline `50b00870`,
+  reviewed tip `5dfc8416`.
+- **Helper result:** `completed`, `review-collected`. The post-check was
+  `completed`.
+- **Result:** `C/evidence/2026-11-16-cr3-plan-review-fable-medium.md`. It
+  holds Feedback Items 1 to 7 and Review Findings 1 to 12: three material,
+  seven exactness, two minor.
+
+### Round 3 revision: Plan Review Stage 2
+
+All findings are accepted. Each correction is listed below and applied in
+the Change Update that follows, within the owner's approved direction. No
+new owner meaning is needed.
+
+- **Feedback Items 1, 2, 4, 6, 7:** the verdicts are accepted. Their
+  defects are the Review Findings below.
+- **RF1 (material), "new since the last check":** D10 item 5 states the
+  rule:
+  - A follow-up is new unless a review disposition entry in the change
+    ledger already names its id. `review.dispose` names the ids it
+    disposed.
+  - The held text for `drafts/execute.md` also amends the blocked route's
+    condition, "only when no safe in-scope work remains".
+  - Replay (e) includes the resume, and checks that the follow-up does not
+    trigger again.
+- **RF2 (material), the commit of cleanup answers:** the reviewer's first
+  remedy is taken.
+  - Orphans are listed at `change.complete`'s acceptance stop, before the
+    archive, so the `archived` route commits the answers.
+  - At an idea's close, the close route commits them.
+  - No separate cleanup operation exists until the held cleanup protocol
+    adds one with its own route.
+- **RF3 (material), the owner sheet:** the remaining passages of the old
+  design are added to D10's surfaces and to R3 step 3, each rewritten or
+  marked "replaced by D10". These include:
+  - the opening paragraph;
+  - "Follow-ups by reference (CR-R2)", including line 40;
+  - "Fixes after the audit (R2f)";
+  - N10 and N11;
+  - "Conflicts with the confirmed meaning";
+  - "Q7 and Q8 after CR-R2".
+
+  PL (formerly L1) also checks the sheet's rewritten sections for plain
+  language.
+- **RF4:** D9 item 11's "Also unchanged" list is amended. D10's clause
+  table replaces D9's, with rows added for "5: (new) Common purpose" and
+  "4: At close …".
+- **RF5:** R3's read list adds:
+  - `W/drafts/execute.md` and `W/drafts/review.md`;
+  - the `K/framework.md` items `open-items`, `change.propose` and
+    `idea.propose-sequence`;
+  - `held-rows.md` and `progress.md`;
+  - `C/findings.md` C3-1 to C3-4.
+- **RF6:** D10 item 1 settles the shape.
+  - **The file:** an Information item `follow-ups`. Each file is one entry
+    with the §8a record header: `entry` is the id, `kind` is `follow-up`,
+    and `idea` or `change` with `action` give the origin. It adds `for`,
+    `status` and `note`, and its body is the analysis note.
+  - **The paste:** a thin fact `follow-ups.open`, observed by `osgk
+    follow-up list --for <target>` and pasted by the action command
+    (invariant 10).
+  - **H-R13** is revised to name the producing step: a conditional record
+    of every action, committed by its route.
+  - **H-R15** is revised to define the thin fact.
+- **RF7:** one line each in D10:
+  - `change.propose` points only the follow-ups the change's scope covers,
+    with the owner's yes at its approval stop.
+  - A "no" to the ask is `drop` with the owner's words.
+  - The guard offers drop, `point` elsewhere, or not accepted to
+    `review.dispose`.
+  - Follow-ups written by an action that ends without a route commit are
+    reported by the next action under "Governed commits". How the helper
+    makes them visible is held for A1d.
+- **RF8:** H-A4b-5 adds two candidates: `routing.owner-messages` ›
+  "New requests and switches" with `routing.focus` › "Check before acting",
+  and `routing.feedback` › "During execution". D10 gives the reconciling
+  sentences for the preamble:
+  - For a merge's other sides, "later or now?" means item 3's ask.
+  - Feedback about another target is noted, and only a request to work on
+    it now is a switch.
+  - During execution, `review.dispose` decides what a new follow-up
+    touches.
+
+  R3 lists them in the mapping, and PL is told they are intended. R3f
+  updates the gap statement.
+- **RF9:** the sitting is renamed PL to avoid H-L1, with task file
+  `C/sittings/pl-plain-language.md`.
+  - Its write list includes `for-owner.md`.
+  - It reads `complete.md` through the `R3 redraft` diff.
+  - Its findings on the always-on set go to a separate held item,
+    H-A4b-6 (wording), apart from H-A4b-5 (meaning).
+- **RF10:** the risk is accepted as stated in D8.
+  - R3f records the before and after text of every PL rewrite in
+    `progress.md`.
+  - Task 9.8's handoff names the two checks round 4 owes.
+  - Replays add (g), a worker-raised item with no owner present and a
+    "no". Replay (b) extends to the idea becoming a change.
+  - Running PL before S3a is not taken: it would cost a second
+    conditional fix pass.
+- **RF11:** the Documentation Plan adds the round 3 line with the new
+  `plain-language.md`. The Evidence cell names task 9.2 or 9.5.
+- **RF12:** D10 item 3 says the origin's closing message lists what it
+  raised. R3 puts the session-label answer on the owner sheet:
+  - mode and target are written on entry and on an approved switch;
+  - `action` is rewritten at each new action, not at each step.

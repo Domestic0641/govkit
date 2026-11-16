@@ -1,7 +1,7 @@
 # R3f: fix the lists after the R3 redraft (Claude Fable 5.2, high)
 
 You are the fix pass. R3 has redrafted the text, S3a has audited it and
-L1 has checked its plain language. **Do not redraft.** Fix only the items
+PL has checked its plain language. **Do not redraft.** Fix only the items
 on their two lists.
 
 ## Your frame and limits
@@ -50,13 +50,13 @@ You may write only these:
 
 1. `W/conversion/routing/audit.md`, the section "Audit after round 3":
    S3a's findings and its remediation list.
-2. `W/conversion/routing/plain-language.md`: L1's list. Apply each
-   disposition as given, with L1's replacement text, unless it would
+2. `W/conversion/routing/plain-language.md`: PL's list. Apply each
+   disposition as given, with PL's replacement text, unless it would
    change meaning; then write the item to `for-owner.md` with the reason.
-   A "hold for A4b" item goes into H-A4b-5's proposed text.
+   A "hold for A4b" item goes into held item H-A4b-6's proposed text.
 3. `C/design.md` D10, with its clause table: the meaning the text must
    carry.
-4. The commits `R3 redraft`, `S3a audit` and `L1 plain-language check`.
+4. The commits `R3 redraft`, `S3a audit` and `PL plain-language check`.
 5. The files the lists name, in full.
 6. `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py` beside
    it: the bytes you must not change, and the check.
@@ -93,13 +93,17 @@ in `rules.md` and run it again before you commit.
 ## Work (R3f)
 
 1. **Fix both lists.** Fix every item on S3a's remediation list and every
-   item on L1's list, within the paths above and under the hard limit. If
+   item on PL's list, within the paths above and under the hard limit. If
    you cannot fix an item, write it to `for-owner.md` with the reason.
 2. **Stay inside the lists.** Do not reopen what the audit judged correct,
    and do not redraft beyond the items. New text you write follows the same
-   plain-language rule L1 applied.
+   plain-language rule PL applied.
 3. **Record and commit.**
-   - Record each fix in `progress.md`, with the list item it closes.
+   - Record each fix in `progress.md`, with the list item it closes. For
+     each PL rewrite or removal, record the text before and after, so that
+     Change Review round 4 can check that the meaning did not change.
+   - If you add to H-A4b-5 or H-A4b-6, update the statement of the
+     always-on gap in `for-owner.md` to match.
    - Fix any `held-rows.md` locator your fixes move.
    - Run the check above.
    - Commit `R3f fixes`.

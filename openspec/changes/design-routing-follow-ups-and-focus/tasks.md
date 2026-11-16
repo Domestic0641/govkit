@@ -99,7 +99,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 ## 9. Change Review round 3 revision (owner "Approve", 2026-11-16; `C/findings.md`, `C/plan-review.md`; design D10; D8 waived for this one revision)
 
 - [ ] 9.1 Record in `C/evidence.md` §13:
-  - the round 3 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r3-redraft.md`, `C/sittings/s3a-audit.md`, `C/sittings/l1-plain-language.md` and `C/sittings/r3f-fixes.md` with their D1 pairs;
+  - the round 3 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r3-redraft.md`, `C/sittings/s3a-audit.md`, `C/sittings/pl-plain-language.md` and `C/sittings/r3f-fixes.md` with their D1 pairs;
   - the owner's waiver of D8's last-cycle rule for this one revision, and the terminal rule after it;
   - the separate ask before each launch, recorded as waived, not passed.
 - [ ] 9.2 Launch R3 per D2 (`C/sittings/r3-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
@@ -111,20 +111,20 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 - [ ] 9.3 Launch S3a per D2 (`C/sittings/s3a-audit.md`, `claude-bridge/claude-opus-5-5`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
   - one commit, `S3a audit`;
   - changes only to `W/conversion/routing/audit.md`, one note in `progress.md`, and appended owner questions in `for-owner.md`;
-  - the section "Audit after round 3" with all eight parts, including replays (a) to (f) on real subjects.
+  - the section "Audit after round 3" with all eight parts, including replays (a) to (g) on real subjects.
 
   Archive S3a per D2, and record in `C/evidence.md`.
-- [ ] 9.4 Launch L1 per D2 (`C/sittings/l1-plain-language.md`, `claude-bridge/claude-fable-5-2`, high) as a new session, after S3a is archived. Record as in 2.1, then wait and check per D2. Expected:
-  - one commit, `L1 plain-language check`;
+- [ ] 9.4 Launch PL per D2 (`C/sittings/pl-plain-language.md`, `claude-bridge/claude-fable-5-2`, high) as a new session, after S3a is archived. Record as in 2.1, then wait and check per D2. Expected:
+  - one commit, `PL plain-language check`;
   - changes only to the new `W/conversion/routing/plain-language.md`, one note in `progress.md`, and appended owner questions in `for-owner.md`;
   - every listed passage has a locator, its exact words, a kind and a disposition.
 
-  Archive L1 per D2, and record in `C/evidence.md`.
-- [ ] 9.5 If S3a's remediation list or L1's list has any item, launch R3f per D2 (`C/sittings/r3f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R3f fixes`. Then repeat 9.2's path, ledger and byte-identity checks, and repeat S3a part 4's mechanical locator check on the final text. S3a and L1 do not run again, so the replays and the plain-language check on R3f's text are Change Review round 4's. Otherwise record "not triggered". Archive R3f if launched, and record in `C/evidence.md`.
+  Archive PL per D2, and record in `C/evidence.md`.
+- [ ] 9.5 If S3a's remediation list or PL's list has any item, launch R3f per D2 (`C/sittings/r3f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R3f fixes`. Then repeat 9.2's path, ledger and byte-identity checks, and repeat S3a part 4's mechanical locator check on the final text. S3a and PL do not run again, so the replays and the plain-language check on R3f's text are Change Review round 4's. Otherwise record "not triggered". Archive R3f if launched, and record in `C/evidence.md`.
 - [ ] 9.6 Delivery checks, scoped.
   - Check each Evidence row that round 3 affects, recording it in `C/evidence.md` §13. Every check except the replays and the plain-language list runs on the final text:
     - "Follow-ups work on paper after D10": S3a's replays, on R3's text. When R3f ran, record that the replays on the final text are round 4's.
-    - "Rule text carries no leaked notes and reads plainly": each L1 item fixed, held in H-A4b-5, or in `for-owner.md` with the reason.
+    - "Rule text carries no leaked notes and reads plainly": each PL item fixed (with its before and after text in `progress.md`), held in H-A4b-6, or in `for-owner.md` with the reason.
     - "The always-on Statements are unchanged by CR-R2 and round 3": 9.2's check, or 9.5's when R3f ran.
     - "Every held row placed": S3a part 4, or 9.5's repeat when R3f ran.
     - "Scope held": from the merge base.
@@ -140,4 +140,5 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - Confirm that `matchesCheckpoint` is true for the check's tree and `HEAD`.
 - [ ] 9.8 Hand off to Change Review round 4 through `session-handoff.mjs start --entry osgk-change-review`. 9.8 is ticked in 9.7, before the handoff runs; this is an accepted limitation. If the handoff fails, record its manual packet in `C/evidence.md`. Note:
   - coverage `effectively-new`, with an isolated Stage 1;
-  - D8's terminal rule after this revision.
+  - D8's terminal rule after this revision;
+  - when R3f ran, the two checks round 4 owes on the final text: the replays (a) to (g), and the plain-language check, with R3f's before and after record in `progress.md`.

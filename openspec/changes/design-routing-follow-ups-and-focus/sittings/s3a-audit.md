@@ -52,7 +52,7 @@ C is `openspec/changes/design-routing-follow-ups-and-focus/`. Base is
    Report any trace of D9 items 1 to 6 that remains: a follow-up ledger
    entry, the outcome vocabulary, the fact `follow-ups-for`, hop
    following, or "line" used for a follow-up.
-2. **Paper replays on real subjects** (D6, "S3a"). For each of (a) to (f),
+2. **Paper replays on real subjects** (D6, "S3a"). For each of (a) to (g),
    cite the draft rule or helper verb used for every step, including who
    raised the item, whether the agent asked or told, and the owner's
    decision. Name the real subjects and their evidence: the archived
@@ -76,7 +76,7 @@ C is `openspec/changes/design-routing-follow-ups-and-focus/`. Base is
 8. **Remediation list,** each item labelled material or minor, and by
    kind.
 
-Plain-language and leaked-note findings belong to L1, which runs
+Plain-language and leaked-note findings belong to PL, which runs
 separately; report them only where they change meaning.
 
 Change no file except `audit.md`, one handoff note in

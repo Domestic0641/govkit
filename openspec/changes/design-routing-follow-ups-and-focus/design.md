@@ -47,8 +47,8 @@ completion).
 | R2f. Fix of S2r's list (only if S2r lists any item; D8) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r2f-fixes.md` |
 | R3. Redraft as a project follow-up list (Change Review round 3; D10) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r3-redraft.md` |
 | S3a. Replays and scoped audit of R3 (round 3; D6, D10) | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s3a-audit.md` |
-| L1. Leaked notes and plain language (owner request, round 3; D10 item 9) | fresh work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/l1-plain-language.md` |
-| R3f. Fix of S3a's and L1's lists (only if either lists any item; D8) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r3f-fixes.md` |
+| PL. Leaked notes and plain language (owner request, round 3; D10 item 9) | fresh work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/pl-plain-language.md` |
+| R3f. Fix of S3a's and PL's lists (only if either lists any item; D8) | work session in the drafting role | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r3f-fixes.md` |
 
 Fable 5.2 for drafting was approved by the owner over the conversion
 table's 5.1. Lifecycle sessions use `C/model-roles.yaml`, approved by the
@@ -304,7 +304,8 @@ owner's decision:
   verifies it and marks it `done`.
 - (b) The owner raises a follow-up for a new idea. It is confirmed when
   written, listed as a candidate at `idea.intent`, and pointed at the idea
-  when the idea is created.
+  when the idea is created. Later the idea becomes a change, and
+  `change.propose` points the follow-ups that the change covers.
 - (c) Two real overlapping ideas are merged under *primary idea first*.
   The closed idea's open follow-ups are marked done, dropped or pointed in
   its trace table, including the empty-cell case.
@@ -313,19 +314,33 @@ owner's decision:
   It is not listed at an ordinary action's start.
 - (e) During execution a new `open` follow-up for the change appears. The
   orchestrator finishes the unit, checkpoints and takes the blocked route
-  to `review.dispose`. `change.complete`'s guard is checked.
+  to `review.dispose`. Execution resumes, and the disposed follow-up does
+  not trigger again. `change.complete`'s guard is checked, with its three
+  answers.
 - (f) A hosted project's agent notices a kit problem. It asks, removes
   sensitive detail, and switches to the kit repository or gives a
   sanitized manual handoff. Nothing is written to this project's list.
+- (g) A worker returns an item with no owner present. It is written
+  `unconfirmed`, listed at the next owner stop, and the owner says no. It
+  is dropped with the owner's words.
 
-**L1 (round 3, owner request).** A fresh Fable 5.2 high session, which has
-not seen R3, checks every rule text in `drafts/routing.md`, the changed
-paragraph of `drafts/complete.md` and the held items' proposed text for
-leaked design, planning or review notes and for text that is hard to
-follow. It covers the always-on set too; findings there go to H-A4b-5. It
-fixes nothing, and writes `W/conversion/routing/plain-language.md` with a
-disposition for each passage: remove, rewrite (with text), move (with the
-place) or hold for A4b.
+**PL (round 3, owner request).** A fresh Fable 5.2 high session, which has
+not seen R3, checks for leaked design, planning or review notes and for
+text that is hard to follow in:
+- every rule text in `drafts/routing.md`;
+- the paragraphs of `drafts/complete.md` that the `R3 redraft` commit
+  changed;
+- the held items' proposed text;
+- the sections of `for-owner.md` that R3 wrote or rewrote, for plain
+  language only.
+
+It covers the always-on set too; findings there go to H-A4b-6. R3's
+reconciling sentences (D10 item 4) are intended, and PL judges only their
+wording. It fixes nothing, and writes `W/conversion/routing/plain-language.md`
+with a disposition for each passage: remove, rewrite (with text), move
+(with the place) or hold for A4b.
+
+PL is not named L1, to avoid confusion with the held item H-L1.
 
 ### D7. Sitting 3: live focus check in Pi
 
@@ -423,10 +438,10 @@ with and without the reminder. The reminder result is written to
     - hold the remainder as a held item or a new idea.
 - **Change Review round 3 (owner "Approve", 2026-11-16): D8's
   last-cycle rule is waived for one revision** of the follow-up design
-  (D10). R3 redrafts. S3a audits and replays, and L1 checks plain
+  (D10). R3 redrafts. S3a audits and replays, and PL checks plain
   language; neither fixes.
   - If either list has any item, R3f fixes both once, within R3's paths.
-    S3a and L1 do not run again, so the replays and the plain-language
+    S3a and PL do not run again, so the replays and the plain-language
     check on R3f's text are Change Review round 4's.
   - R3 or R3f writing outside its paths stops the run and returns to the
     planner.
@@ -719,15 +734,29 @@ The owner approved two departures, which the proposal records:
    `follow-ups/<id>.md`, on the `ideas` branch.
    - **The id:** `<yyyy-mm-dd>-<short-slug>`, with `-2`, `-3` and so on
      added on a clash.
-   - **Header fields:**
-     - `summary`: one line.
-     - `origin`: the target and action that raised it. Outside GOVERNED,
-       the mode and the session.
-     - `for`: an existing idea, an existing change, or `new idea:
-       <working name>`.
-     - `status`: `unconfirmed`, `open`, `done` or `dropped`.
-     - `note`: what took it, for `done`; the owner's words, for `dropped`;
-       or one line per re-point.
+   - **Shape (schema §8 and §8a; Plan Review RF6):** an Information item
+     `follow-ups`, Category record, Location `ideas:follow-ups/<id>.md`.
+     Each file is one entry. Its header is the §8a record header, with
+     `entry` set to the id, `kind` set to `follow-up` and `record` set to
+     `follow-ups`.
+     - **Origin:** the header's `idea` or `change`, with its `action`.
+       Outside GOVERNED, its `session`, and the mode in `source`.
+     - **`summary`:** one line.
+     - **`authority`:** the owner's words when the owner raised or
+       confirmed it.
+     - **Three fields added:**
+       - `for`: an existing idea, an existing change, or `new idea:
+         <working name>`;
+       - `status`: `unconfirmed`, `open`, `done` or `dropped`;
+       - `note`: what took it, for `done`; the owner's words, for
+         `dropped`; or one line per re-point.
+   - **Producing step:** the preamble `follow-ups` states it once as a
+     conditional record of every action. It is written through the helper
+     and committed by the action's route. H-R13 is revised to say this.
+   - **The paste:** a thin fact `follow-ups.open`, observed by `osgk
+     follow-up list --for <target>` and pasted by the action command
+     (schema invariant 10). H-R15 is revised to define it in place of the
+     derived join.
    - **Body:** the analysis note, written at the time by the agent that saw
      the issue, under fixed headings:
      - **What happened**;
@@ -740,7 +769,8 @@ The owner approved two departures, which the proposal records:
    - **Removed from the drafts:**
      - the `follow-up` ledger entries and their template;
      - the `outcome` vocabulary;
-     - the fact `follow-ups-for` and its derived join;
+     - the fact `follow-ups-for` and its derived join (the thin fact
+       `follow-ups.open` replaces it);
      - the following of closed destinations.
 
      No ledger holds a follow-up.
@@ -759,8 +789,13 @@ The owner approved two departures, which the proposal records:
    action that wrote or changed it commits it to the `ideas` branch, so
    `routing.focus` › "Governed commits" holds unchanged.
 
+   **An action that ends without a route commit:** the follow-ups it wrote
+   stay uncommitted. The next action reports them as a finding under
+   `routing.focus` › "Governed commits", and the owner decides.
+
    **Held for A1d:** how the helper writes the `ideas` branch without
-   checking it out, and publication of that branch under the repository
+   checking it out, how it makes uncommitted follow-up files visible to
+   the next action, and publication of that branch under the repository
    policy.
 3. **When the agent asks (the owner's rule).**
    - **The owner raised it.** The owner's message contains the item, or
@@ -778,8 +813,11 @@ The owner approved two departures, which the proposal records:
      `unconfirmed`, and it is listed at the next owner stop.
    - **A standing instruction** holds for the session and the named target.
      It is not stored.
+   - **A "no"** to the ask is `drop`, with the owner's words.
    - **The closing rule:** nothing closes while a follow-up it raised is
      `unconfirmed`. The closing stop lists them with one yes.
+   - **The closing message** of the origin lists the follow-ups it raised,
+     with their destinations (Plan Review RF12).
 4. **At the destination.**
    - **At start:** each action on a target starts with `list --for
      <target>`. The preamble `open-items` pastes the result.
@@ -787,10 +825,13 @@ The owner approved two departures, which the proposal records:
      not a finding to apply. It runs `done` with what took it, `drop` with
      the owner's yes and words, or leaves it `open`.
    - **The guard:** `change.complete` does not archive while a follow-up
-     for the change is `open`. The owner may drop it at the acceptance
-     stop.
-   - **An idea that becomes a change:** `change.propose`'s route points the
-     idea's open follow-ups at the change.
+     for the change is `open`. At the acceptance stop the owner may drop
+     it, `point` it elsewhere, or answer "not accepted", which sends it to
+     `review.dispose`.
+   - **An idea that becomes a change:** at `change.propose`'s approval
+     stop, with the owner's yes, its route points at the change the idea's
+     open follow-ups that the change's scope covers. The rest stay with the
+     idea, which stays open for the other items of a sequence.
    - **Closing an idea:** absorbed, superseded or withdrawn, it settles
      every open follow-up for it. Each is marked `done`, `dropped` in the
      owner's words, or pointed (`point`) to where the content went, in the
@@ -800,29 +841,47 @@ The owner approved two departures, which the proposal records:
      (owner-raised: noted and reported). "Now" is the switch.
      - This goes in the `follow-ups` preamble.
      - The matching `routing.feedback` sentence is held for A4b.
+   - **Reconciling sentences** (Plan Review RF8). The preamble `follow-ups`
+     carries these three, so that the always-on text and D10 agree inside
+     actions. R3 lists them in the mapping as intended reconciliations:
+     - For the other sides of a merge, "later or now?" means item 3's ask:
+       note and report if the owner raised it, and ask if the agent did.
+       "Start now?" applies only when waiting costs work.
+     - Feedback about another target is noted as a follow-up. Only a
+       request to work on that target now is a switch, under
+       `routing.owner-messages` › "New requests and switches".
+     - During execution, `review.dispose` decides what a new follow-up
+       touches (item 5). The orchestrator does not judge it.
 5. **During execution.** Workers never read follow-ups.
    - At each task boundary the Execute orchestrator runs `list --for
      <change>`.
-   - If an `open` follow-up is new since the last check, it finishes the
-     unit, checkpoints, and takes `change.execute`'s existing blocked route
-     to `review.dispose`.
+   - **New:** an `open` follow-up for the change is new unless a review
+     disposition entry in the change ledger already names its id.
+     `review.dispose` names the ids it disposed. No other state is kept.
+   - If one is new, the orchestrator finishes the unit, checkpoints, and
+     takes `change.execute`'s existing blocked route to `review.dispose`.
    - `review.dispose` decides the effect:
      - A follow-up that changes the plan is corrected before execution
        resumes.
      - One that concerns only the delivery waits for `review.delivery`, and
        execution resumes.
    - The text for `drafts/execute.md` is a held item `H-R<n>`, with its
-     exact text and locator.
+     exact text and locator. It also amends the blocked route's condition,
+     "only when no safe in-scope work remains", for this case.
+   - On re-entry, `change.execute` runs whole (`execute.md`, Notes). A
+     follow-up already disposed is not new, so it does not trigger again.
 6. **Cleanup moments only.** `list --orphaned` returns open follow-ups
    whose destination will never be worked on: a closed idea, an archived
    change, a name that matches no target, or a new idea never created
    after its origin closed.
-   - **When it runs:**
-     - at `change.complete` after the merge;
-     - when an idea closes or its sequence is realized;
-     - in a cleanup operation.
+   - **When it runs** (Plan Review RF2):
+     - at `change.complete`'s acceptance stop, before the archive, so that
+       the `archived` route commits the answers;
+     - when an idea closes or its sequence is realized, so that the close
+       route commits them.
 
-     It does not run at each action's start.
+     It does not run at each action's start. There is no separate cleanup
+     operation until the held cleanup protocol adds one with its own route.
    - **What the owner sees:** each item, with a recommendation.
    - **The owner's answer** is applied directly to the file: `drop` with
      their words, or `point`. Nothing is written in an unrelated target's
@@ -859,14 +918,21 @@ The owner approved two departures, which the proposal records:
      means the action furthest along the target's workflow that its
      records admit now, not the action run most recently.
 10. **Always-on text held for A4b.** The always-on set stays byte-identical
-    to `run-3/rules.md`, with decision A and no live run. Three passages
-    that read against D10 are listed in one held item, H-A4b-5, with
-    proposed text. A4b's live proof covers them with H-A4b-3 and H-A4b-4.
+    to `run-3/rules.md`, with decision A and no live run. Passages that
+    read against D10 are listed in one held item, H-A4b-5, with proposed
+    text. A4b's live proof covers them with H-A4b-3 and H-A4b-4.
     - `routing.primary-idea-first` › "The other sides": "Raise each with
       'later or now?'", "when the line reaches it", "carries it out".
     - `routing.feedback`: feedback about another target.
     - "Latest admitted action": the clarification, if it should move into
       the Statement.
+    - Candidates (Plan Review RF8): `routing.owner-messages` › "New
+      requests and switches", with `routing.focus` › "Check before
+      acting"; and `routing.feedback` › "During execution".
+
+    PL's findings on the wording of the always-on set (leaked notes, hard
+    words) go to a separate held item, H-A4b-6, so that A4b receives
+    meaning conflicts and wording apart.
 
     Where an always-on sentence now says less than D10, the preamble
     governs inside actions. `for-owner.md` states the gap.
@@ -878,8 +944,10 @@ The owner approved two departures, which the proposal records:
     - **Item 9:** outside GOVERNED, the item is offered to the owner. With
       their yes, it is added through the destination idea's `idea.intent`.
     - **Item 10:** unchanged.
-    - **Item 11:** unchanged. The byte-identity check and the O-c restore
-      apply.
+    - **Item 11:** the byte-identity check and the O-c restore apply, to
+      R3 and R3f. Its "Also unchanged" list loses "outcome 2's line format
+      and the 'later or now?' question", which items 1 and 3 replace. The
+      rest of the list stands.
     - **Carried items:**
       - C3-1 (the card for `review.dispose` lists follow-ups as an input)
         becomes a held item with its text.
@@ -887,8 +955,8 @@ The owner approved two departures, which the proposal records:
       - C3-3 stays offered at acceptance.
       - C3-4 becomes moot.
 
-**Clause table** (D9's rows as amended. S3a and Change Review round 4
-check against it.)
+**Clause table.** This table replaces D9's. S3a and Change Review round 4
+check against it.
 
 | Confirmed clause (2026-11-15) | After D10 |
 | --- | --- |
@@ -902,6 +970,8 @@ check against it.)
 | 4: closing rule | Nothing closes while a follow-up it raised is `unconfirmed`. `change.complete` does not archive while a follow-up for the change is `open` (items 3 and 4) |
 | 5: "records each other side as a follow-up addressed to the affected idea" | Unchanged, as a follow-up file (always-on wording held, item 10) |
 | 5: "every other open item becomes a follow-up with an outcome" | Each open follow-up for the closing idea is done, dropped or pointed (item 4) |
+| 4: "At close the agent lists open follow-ups …" | The closing stop lists unconfirmed follow-ups the target raised, with one yes. The closing message lists what it raised and where (item 3) |
+| 5 (new, CR-R2): common purpose | Unchanged in order, D9 item 8, with follow-up files in place of lines (item 11) |
 | Replay (a) | A change raises a follow-up for an existing idea. That idea's next action lists it with its analysis note and settles it |
 
 **Surfaces to rewrite** (R3):
@@ -928,7 +998,7 @@ check against it.)
   - new held items:
     - `drafts/execute.md`'s task-boundary check;
     - the `review.dispose` input (C3-1);
-    - H-A4b-5;
+    - H-A4b-5 and H-A4b-6;
     - the helper and the `ideas` branch writes (A1d);
   - the departures, the part-by-part rows, the gap settlements and the
     open questions.
@@ -939,6 +1009,18 @@ check against it.)
   - Q7 and Q8 marked "replaced by D10";
   - a short D10 section stating the two departures and the
     always-on gap;
+  - each passage that explains the replaced design, rewritten or marked
+    "replaced by D10" (Plan Review RF3):
+    - the opening paragraph;
+    - "Follow-ups by reference (CR-R2)", including line 40, "Common
+      purpose applies inside actions";
+    - "Fixes after the audit (R2f)";
+    - notes N10 and N11;
+    - "Conflicts with the confirmed meaning";
+    - "Q7 and Q8 after CR-R2";
+  - the session-label answer (Plan Review RF12): mode and target are
+    written on entry and on an approved switch, and `action` is rewritten
+    at each new action, not at each step;
   - "What you are asked" brought up to date.
 - **Also:** `progress.md`, `STATUS.md`, and the `held-rows.md` locators
   that cite rewritten text.
@@ -967,9 +1049,9 @@ adopts it.
 | Placements correct | S2 seeded sample, no material errors open |
 | Drift accounted | `drift.md` covers every changed source cited by a held row (D4), plus S2 re-sample |
 | Follow-ups, outcomes, closing rule, related-ideas rules work on paper | S2 replays (a)–(c) on real subjects pass, including "later or now?". After CR-R2: S2r replays (a), (a2), (b) to (e) pass on R2's text on real subjects (D6, D9). When R2f runs, the replays on the final text are Change Review round 3's, and the orchestrator repeats the locator check after R2f |
-| Follow-ups work on paper after D10 | S3a replays (a) to (f) on real subjects pass on R3's text (D6). When R3f runs, the replays on the final text are Change Review round 4's, and the orchestrator repeats the locator check after R3f |
-| Rule text carries no leaked notes and reads plainly (owner request) | L1's list in `plain-language.md`, every item fixed by R3f, held in H-A4b-5, or written to `for-owner.md` with the reason |
-| The always-on Statements are unchanged by CR-R2 and round 3 | Task 8.2: `extract-rules.py` on the final `drafts/routing.md` is byte-identical to `C/live-check/apparatus/run-3/rules.md` |
+| Follow-ups work on paper after D10 | S3a replays (a) to (g) on real subjects pass on R3's text (D6). When R3f runs, the replays on the final text are Change Review round 4's, and the orchestrator repeats the locator check after R3f |
+| Rule text carries no leaked notes and reads plainly (owner request) | PL's list in `plain-language.md`, every item fixed by R3f (with before and after text in `progress.md`), held in H-A4b-6, or written to `for-owner.md` with the reason |
+| The always-on Statements are unchanged by CR-R2 and round 3 | Task 8.2, and for round 3 task 9.2 (or 9.5 when R3f runs): `extract-rules.py` on the final `drafts/routing.md` is byte-identical to `C/live-check/apparatus/run-3/rules.md` |
 | Focus holds without a hook | D7 probes run with and without the reserve reminder, as the confirmed meaning's sitting 3 requires, and `results.md` records which passed: S3, S3r and, on the full set that `drafts/routing.md` names for the live check, 3r2. The reminder is decided: kept in reserve unless a probe passed only with it (D8). Restated by the owner's E2 decision A (2026-11-16) from "pass 3/3 on the final focus-rule text". Stated limitations: on the full set, the DIRECT say-back (`routing.working-mode`) was missed 6/6 and the label re-read (`routing.focus` › "Check before acting") 6/6, and both are held for A4b |
 | Gap items settled | mapping section with locators for 1, 4, 5, 6, 9; held items for 2, 3, 7, 8, 10; `H-R<n>` amendment items with target locators |
 | Scope held | `git diff --name-only 2a15af7a` within the effect envelope; after the CR-R2 merge, `git diff --name-only $(git merge-base HEAD main)` |
@@ -986,7 +1068,7 @@ Writes: `W/conversion/routing/**`; `W/drafts/routing.md`,
 or drift-register edit (RF3). Launches: S1, S2, S3, R1 and the conditional
 S3 rerun as work sessions, and S3r2 (Change Review CR-R1, owner approval
 2026-11-16), and R2, S2r and the conditional R2f (Change Review CR-R2, owner
-"Approve", 2026-11-16), and R3, S3a, L1 and the conditional R3f (Change
+"Approve", 2026-11-16), and R3, S3a, PL and the conditional R3f (Change
 Review round 3, owner "Approve", 2026-11-16), on D1's pairs; Plan Review, Execute and Change Review sessions via
 `session-handoff.mjs`. Local runs: the D3 script; `pi` probes in
 `~/.cache/osgk-work/a6a-live/` (a scratch clone, its `AGENTS.md` edit and
@@ -1005,6 +1087,10 @@ requires for lifecycle checkpoints; no Windows host.
 - CR-R2 (D9): `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
   `W/drafts/complete.md`, `W/conversion/routing/{for-owner,progress,audit,held-rows}.md`
   and `W/STATUS.md` are revised; no new document.
+- Round 3 (D10): the same set is revised. One new working document,
+  `W/conversion/routing/plain-language.md`, holds PL's list for R3f and
+  round 4. `audit.md` keeps the audit, and `for-owner.md` keeps the owner's
+  questions.
 - Deferred to completion: roadmap A6a text reconciled with the owner's
   2026-11-15 decision and the other departures the proposal lists (Change
   Complete's roadmap lane).
