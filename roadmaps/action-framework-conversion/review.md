@@ -5,6 +5,48 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A6a completion reconciliation (2026-11-16)
+
+- **Source:** Change Complete for `design-routing-follow-ups-and-focus`
+  (archived at
+  `openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`,
+  merged as `main@ab64a629`) recorded material differences between the
+  accepted delivery and A6a's roadmap text (its `evidence.md` §17.6). The
+  owner said "approve." to the proposed reconciliation, to listing H-X2 as
+  an open question after cutover, to publication after a stable review and
+  to releasing the listed merged branches, then "please clean up as well
+  thanks".
+- **Base:** `main` at `ab64a629`. Step 0's cleanup removed seven merged
+  branches the owner released: `change/audit-tests`,
+  `change/fix-archive-integration-tests`,
+  `change/fix-runtime-extension-tests-remove-pause`,
+  `change/fix-updater-preflight-handoff-tests`,
+  `change/poll-long-running-isolated-reviews`, `change/run-each-tree-once`
+  and the old `roadmap/action-framework-conversion` at `e1264680`, which
+  this update recreated from the base.
+- **Changes in `roadmap.md`:**
+  - **The cutover line:** the A6a bullets name the project follow-up list
+    and the two related-ideas rules in place of the operations across
+    related ideas and the content-trace rule. "Also after cutover" adds
+    H-X2, moving an active change under a new sequence, as an open
+    question for the runtime's idea-relationship build.
+  - **A6a:** a "Delivered differently" note lists the owner's decisions
+    that replaced parts of its text (departures D1, D6, D10, D12 and D13
+    of `workspace/drafts/routing.mapping.md`, the footer moved to A6b and
+    the live tests held for A4b).
+  - **A6b:** its inputs name the held items H-A6b-1 to H-A6b-8, with the
+    owner's footer answer (H-A6b-7).
+  - **A1d:** "Steps to helpers" takes H-A1d-1, the `osgk follow-up`
+    helper's implementation.
+  - **A4b:** takes the held items H-R1 to H-R20, H-A4b-1 to H-A4b-6 and
+    C3-1 to C3-3, and the owner's Q14 answer. Its "adoption only" boundary
+    admits the two held live proofs (H-A4b-3, H-A4b-4), and its final
+    drift sweep places requirements that reached `main` after the ledgers,
+    such as the two "not in ledger" lines A6a recorded.
+- **A6a status:** marked Done by Change Complete in the merged commit.
+- **Not a roadmap edit:** H-L1, the cleanup protocol for leftovers, is
+  offered to the owner as a new improvement through Improvement Capture.
+
 ## Simplest design: A6 split into A6a and A6b (2026-11-15)
 
 - **Source:** the owner asked which item comes next, how kit updates since

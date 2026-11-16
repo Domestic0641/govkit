@@ -140,9 +140,10 @@ work must be finished here before it.
 - all thirteen actions drafted, reviewed and adopted into `framework.md`;
 - a design for routing and idea relationships (A6a and A6b) that covers:
   - the adapter between the actions and today's Governance routing;
-  - follow-ups and the next steps offered at completion;
-  - the operations across related ideas;
-  - the content-trace rule;
+  - follow-ups, kept in one project follow-up list, and the next steps
+    offered at completion;
+  - the related-ideas rules, *primary idea first* and *close with a
+    trace*;
   - focus without a hook, in all four working modes;
   - the session label, and a fresh planner session from a follow-up;
   - automatic route launches through one launch interface, with one
@@ -161,7 +162,11 @@ work must be finished here before it.
 That roadmap is revised separately, after this one and the runtime roadmap
 exist.
 
-**Also after cutover:** domain packs, captured separately as an improvement.
+**Also after cutover:**
+
+- domain packs, captured separately as an improvement;
+- moving an active change under a new sequence (A6a's held item H-X2), an
+  open question for the runtime's idea-relationship build.
 
 ## Principles
 
@@ -456,6 +461,28 @@ where the two meet.
 ### A6a. Design routing, follow-ups, related ideas and focus
 
 - **Status:** Done; [design-routing-follow-ups-and-focus](../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).
+- **Delivered differently (owner decisions, 2026-11-15 and 2026-11-16).**
+  The delivered design is in `workspace/drafts/routing.md` and
+  `workspace/drafts/routing.mapping.md` ("Departures"). It differs from
+  the outcome below in these ways:
+  - There is no related-ideas planner action. Two rules replace it:
+    *primary idea first* and *close with a trace*.
+  - Follow-ups are files in one project list, `follow-ups/` on the
+    `ideas` branch, written through the helper `osgk follow-up`. Each has
+    exactly one primary target (a new idea, an existing idea or an
+    existing change) and an analysis note. The owner approved that this
+    list crosses the "no new engine, store or state machine" boundary
+    below: each file is the follow-up itself, nothing indexes it, and its
+    status is its only state.
+  - A follow-up for a new idea not yet created is a proposed idea. It is
+    brought forward only where planning finds it aligned with the work,
+    and it is never orphaned.
+  - Held rows are placed one of four ways, not three: `superseded` is the
+    fourth.
+  - The trace table is a closing rule for an idea, not a review step.
+  - The footer is not designed here; A6b decides it (held item H-A6b-7).
+  - Live testing stopped on the owner's decision. The DIRECT say-back and
+    the label re-read are held for A4b (H-A4b-3, H-A4b-4).
 - **Outcome:** One agreed design, drafted as actions and rules in the
   schema's shape, for the owner's scenarios of 2026-11-15. A6a and A6b
   together replace the earlier item A6; a reference to A6 in the source
@@ -592,7 +619,12 @@ where the two meet.
     implementation. The design names nothing only Pi has, so a Claude Code
     adapter can be added later beside it.
 - **Inputs:**
-  - A6a's design;
+  - A6a's design, with its held items H-A6b-1 to H-A6b-8 in
+    `workspace/drafts/routing.mapping.md`. Among them, H-A6b-7 is the
+    footer: whether a session shows its state in each turn, and how. The
+    owner answered that A6b decides it, starting from the harness display;
+    an agent-written line is added only if A4b's live test shows the label
+    is not kept in view without one;
   - the [2026-11-15 design review](evidence/2026-11-15-simplest-design-review.md),
     section 3 items 2 (`same` once Execute runs fresh) and 7 (where an
     executor's owner question is asked);
@@ -639,7 +671,12 @@ where the two meet.
   - **Steps to helpers.** Every step in the thirteen actions and the A6a
     and A6b designs that reads or writes by fixed procedure is named to an existing
     kit command, a fact and the helper that reads it, an existing H item in
-    `openspec-kit2/docs/rule-mechanics.md`, or a new H item.
+    `openspec-kit2/docs/rule-mechanics.md`, or a new H item. This
+    includes A6a's held item H-A1d-1, the implementation of the helper
+    `osgk follow-up`: writing a follow-up file for the `ideas` branch from
+    a checkout on another branch, making follow-ups that are written but
+    not yet committed visible to the next action, and publishing the
+    `ideas` branch under the repository's publication policy.
   - **Code to design.** Every guard, hook, failure code with its recovery
     class, and rule held only in code, in the kit's Pi extension and
     `.openspec-kit/lib/`, gets a home in the design: a rule, a helper, a
@@ -696,12 +733,24 @@ where the two meet.
   `change.write` and the `worker` profile. The executor-level rule is
   revisited after the runtime's B5. It updates
   the helper list in `rule-mechanics.md` from A1d's inventory.
+  From A6a it adopts the held items in `workspace/drafts/routing.mapping.md`
+  with their exact text: H-R1 to H-R20, H-A4b-1 to H-A4b-6 (the two
+  borderline omissions of H-A4b-6 stand) and the carried items C3-1 to
+  C3-3. It applies the owner's answer to Q14: "roadmap" and "improvement"
+  end at cutover, so A4b removes the sentence of `routing.target` that
+  names them.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6a, A6b, A1d.
 - **Boundaries:**
-  - Adoption only, with no new design.
+  - Adoption only, with no new design, except the two live proofs A6a
+    held for it: the DIRECT wording (H-A4b-3) and the label re-read
+    (H-A4b-4), each proved live in the adopted rule set before cutover.
   - A final drift sweep runs for every ledger from its own recorded base to
-    A4b's base, so the adopted text matches the kit at cutover.
+    A4b's base, so the adopted text matches the kit at cutover. It also
+    places the accepted requirements that reached `main` after the ledgers
+    were written, such as the two A6a recorded as "not in ledger"
+    (`governed-review`, "A running local review is polled until it ends",
+    and `change-completion`, "A reused result is recorded as reused").
   - The front end shows every view, and `/drafts` is either reworked or
     deliberately retired, never left broken.
 - **Primary real-use proof:** Every `routing-layer:<topic>` row in every
