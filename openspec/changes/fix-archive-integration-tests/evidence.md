@@ -53,6 +53,10 @@ Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five fi
 
 First lane run failed: the runner's per-test timeout also covers a whole file, and three files took 20 s. They were split by test into 13 files (about 12 s or less each; same 17 + 14 + 42 + 4 tests). Second run: 161 tests, 159 pass, 0 fail, 2 skipped; lane 60 s of 300 s. Per-file times: `evidence/timings.md`. The ~40 s lane guidance is missed (see there).
 
-## 6.2 Pre-integration check
+## 6.2 Pre-integration check and final layout
 
-`node scripts/pre-integration-check.mjs` passed (exit 0) in three consecutive runs; the lane line was 65.9 s of 300 s (`evidence/pre-integration-check.log` holds the last run). The very first run, made right after the commit and not saved, ended with "pre-integration check: the test suite failed" at a lane time of 77.8 s; I only saw the tail of its output, so its cause is unknown and I could not reproduce it. Treat it as a possible intermittent failure (host load is the likely cause, unproven) and flag it at Human Acceptance. `openspec validate --strict`: see the command output recorded in the handoff.
+Two `./osgk integration-check run` attempts failed ("the test suite failed") on a loaded host (load average about 6 from other sessions): files of 10-12 s alone exceeded the 20 s whole-file timeout. A first, unsaved `node scripts/pre-integration-check.mjs` run also failed once without a visible cause (tail only); later runs of that script passed three times. Fix: split the files again so each is 7.5 s or less alone (see `evidence/timings.md`, `evidence/claims.md` "Final file layout").
+
+Final: `./osgk integration-check run` on the committed tree (HEAD before this record) printed `pre-integration check: pass`, `mode=full base=3cbdd96e6bea993e274ce614b26f0f15cdd75e9c`, lane 57.6 s of 300 s (`evidence/integration-check-final.log`). `openspec validate fix-archive-integration-tests --strict`: valid.
+
+Limitations: timings depend on host load; the ~40 s lane guidance and the 100 s summed-file target are missed in parallel lane timing (see `evidence/timings.md`) and go to Human Acceptance. Possible intermittent failure at lower margins is not excluded.
