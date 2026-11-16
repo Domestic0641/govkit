@@ -984,3 +984,52 @@ executor `65654424-12fd-41d8-ad0c-a3227039d6d0` was closed with
   547bf97e-bf0d-40d8-8bcb-f80f93a82a69 --json` returned `status: archived`,
   `archivedAt: 2026-11-16T05:58:05.444Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 12.4 Task 8.4: R2f fixes: launched, checked: passed
+
+- **Trigger:** S2r's remediation list has 7 items (AR2-1 and AR2-2
+  material; AR2-3 to AR2-7 minor), so R2f runs once under D8.
+- **Before:** records committed as `874d2c5f`; worktree clean; `B =
+  874d2c5f`.
+- **Command:** as 12.2, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/r2f-fixes.md
+  --model claude-bridge/claude-fable-5-2 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `76c87ed9-bda0-4904-a849-065f834ff4aa`
+  ("Work #1 [f796ada3]"); requested `pi`, `claude-bridge/claude-fable-5-2`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `995b96c9 R2f fixes`. Worktree clean.
+- **8.2's checks, repeated on the final text:**
+  - Paths: `git diff --name-only 874d2c5f HEAD` lists only
+    `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+    `W/conversion/routing/for-owner.md` (a new information-only
+    subsection, "Fixes after the audit (R2f)"),
+    `W/conversion/routing/progress.md` and `W/STATUS.md`, all in the task
+    file's list.
+  - Byte identity: `extract-rules.py W/drafts/routing.md | cmp -
+    run-3/rules.md` exits 0. No restore was needed.
+  - Ledgers untouched: `git diff --quiet 2a15af7a --
+    W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+- **S2r part 4's mechanical locator check, repeated on the final text**
+  (orchestrator script
+  [`evidence/cr2/locator-check.py`](evidence/cr2/locator-check.py),
+  output
+  [`evidence/cr2/locator-check-995b96c9.txt`](evidence/cr2/locator-check-995b96c9.txt)):
+  433 rows (held 384, note-only 36, drift 11, register 2), 0 empty
+  Placement or Draft locator cells. 395 `drafts/<file> › <item>` locators
+  resolve to an item heading, and 383 quoted leads resolve to a bold lead
+  in that item or to the item's heading title (Adapter `A1` to `A7`).
+  **0 failures.** A negative control, with one lead changed to a missing
+  one, reports exactly that row.
+- **R2f's report:** every item fixed (AR2-1 to AR2-7), none sent to the
+  owner; three judgments recorded in `progress.md` for Change Review to
+  test. S2r does not run again (D8). The replays on R2f's text are
+  Change Review round 3's.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  76c87ed9-bda0-4904-a849-065f834ff4aa --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T06:05:02.919Z`; `paseo ls --all -g --json` shows
+  it `closed`.

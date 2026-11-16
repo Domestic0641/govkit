@@ -75,7 +75,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - the section "Audit after CR-R2" with all eight parts, including replays (a), (a2) and (b) to (e) on real subjects.
 
   Archive S2r per D2, and record in `C/evidence.md`.
-- [ ] 8.4 If S2r's remediation list has any item, material or minor, launch R2f per D2 (`C/sittings/r2f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R2f fixes`. Then repeat 8.2's path, ledger and byte-identity checks, and repeat S2r part 4's mechanical locator check on the final text. S2r does not run again, so the replays on R2f's text are Change Review round 3's. Otherwise record "not triggered". Archive R2f if launched, and record in `C/evidence.md`.
+- [x] 8.4 If S2r's remediation list has any item, material or minor, launch R2f per D2 (`C/sittings/r2f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R2f fixes`. Then repeat 8.2's path, ledger and byte-identity checks, and repeat S2r part 4's mechanical locator check on the final text. S2r does not run again, so the replays on R2f's text are Change Review round 3's. Otherwise record "not triggered". Archive R2f if launched, and record in `C/evidence.md`.
 - [ ] 8.5 Delivery checks, scoped.
   - Check each Evidence row that CR-R2 affects, recording it in `C/evidence.md` §12. Every check except the replays runs on the final text:
     - "Follow-ups … work on paper": S2r's replays, on R2's text. When R2f ran, record that the replays on the final text are round 3's.
