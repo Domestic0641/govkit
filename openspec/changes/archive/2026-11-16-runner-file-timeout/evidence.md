@@ -102,3 +102,9 @@ The lane was over budget but within its timeout, so it printed and did not fail.
 - `--compare-synced /tmp/rft/rehearsal.json`: `passed`, no divergent paths.
 - Link inventory: no repository-relative Markdown links or images in the change; none rewritten. No incoming links to the active path. Origin Status edit: no-op (standalone).
 - Paseo workspace and worktree `runner-file-timeout` retained (ordinary completion).
+
+## Completion: pre-integration check before integration
+
+- T unchanged at `818866f4b1ca78b893076e10b3e42833641873aa` (ancestor of C, so no merge). Integrated tree I = C's tree `84dd6208de7ee22b58b484412c643718364b9f12`.
+- `./osgk integration-check run --ref <throwaway two-parent commit> --practice /tmp/rft/rehearsal.json`: `pre-integration check: reused from 67861c5ea98162ab0c440c05081a78952ce63ed9` (X), reason `only-evidence-differs`; declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`. Reused, not a fresh pass; the rehearsal run on X recorded `pass`.
+- Used improvement packets: none. Cleanup and integration results are reported in the completion handoff, not here.
