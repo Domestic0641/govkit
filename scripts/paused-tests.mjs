@@ -6,10 +6,7 @@
 // docs/testing.md ("Paused heavy tests") and roadmaps/test-suite-standards/.
 export const PAUSED_TEST_FILES = Object.freeze([
   'tests/agent-action-runtime.test.mjs',
-  'tests/osgk-updater.test.mjs',
-  'tests/openspec-preflight.test.mjs',
   'tests/pi-extension.test.mjs',
-  'tests/session-handoff.test.mjs',
 ]);
 
 export const RUN_HEAVY = process.env.OSGK_RUN_HEAVY === '1';

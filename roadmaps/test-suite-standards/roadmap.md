@@ -229,7 +229,7 @@ Every part:
 
 #### Item 3b - updater, preflight and session handoff
 
-- **Status:** Proposed.
+- **Status:** Done; [fix-updater-preflight-handoff-tests](../../openspec/changes/archive/2026-11-16-fix-updater-preflight-handoff-tests/).
 - **Outcome:** `osgk-updater`, `openspec-preflight` and `session-handoff` are
   rebuilt or deleted, using the 3a template where they need Git.
 - **Dependencies:** Item 3a2.
