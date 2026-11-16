@@ -107,3 +107,27 @@ context-integrated round.
 | RF5 lane target wording and no baseline (low) | Yes | Accept, bounded | One wording ("about 40 s of lane wall-clock for them"); task 0.1 records a baseline lane line |
 | RF6 docs check and stale text (low) | Yes: `docs/testing.md:195, 238` | Accept, bounded | 5.1 check aligned; Measurements pointer and rehearsal row added to the Documentation Plan |
 | RF7 template clean-up (low) | Accepted on reading | Accept, bounded | Template removed at process exit; copies by `t.after` |
+
+## Round 5 (Change Update return, coverage bounded, context-integrated Stage 1)
+
+- Baseline `e5fa41359`; result `74942a93d` (`update:`). Changed paths:
+  `proposal.md`, `design.md`, `tasks.md`, `plan-review.md`; `skip_specs: true`
+  kept.
+- Preflight: clean branch; practice archive against `origin/main`: `passed`,
+  no findings; whitespace against the merge base clean; strict validation
+  passes.
+- Stage 1 (presiding session): RF1-RF7 are each present in the artifacts and
+  the tasks that implement them. Task 6.2 names
+  `scripts/pre-integration-check.mjs`, the declared check. Unaffected decisions
+  (AE-7, fallback, no `TEST_LIMITS` entry, claims table, reviewer choice) are
+  unchanged. No new defect.
+- Stage 2: nothing to disposition.
+- Acceptance preview. Automated Evidence: profile and baseline lane line;
+  run-alone checks; the lane run with no over-budget line for the returned
+  files; `test-rules --check` with `TEST_LIMITS` unchanged; the declared
+  check recorded in `evidence.md`; strict validation. Human Acceptance: the
+  owner accepts the deleted-claim table and sees summed file time against
+  about 100 s and lane wall-clock against about 40 s.
+- Result: **stable**. Execution authority: owner "Ok approve" to the
+  confirmed meaning and "Approve both" to this correction (`proposal.md`,
+  Origin).
