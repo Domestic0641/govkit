@@ -76,7 +76,7 @@ audit and fix work, and never tick these tasks.
 
 ## 5. Audit list fixed (F2, only if the list has an item)
 
-- [ ] 5.1 If part 10 of `audit.md` lists any item, launch F2 per design D2 (`C/sittings/f2-audit-fixes.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F2 not needed". Expected from F2:
+- [x] 5.1 If part 10 of `audit.md` lists any item, launch F2 per design D2 (`C/sittings/f2-audit-fixes.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Otherwise record "F2 not needed". Expected from F2:
   - one commit `F2 fixes`, with paths inside S1's list;
   - in `progress.md`, each listed item marked fixed, with its place; or not fixed because the audit is wrong, with the reason; or sent to `for-owner.md`, with the reason;
   - F2's rows in the "Rewrite coverage" table;

@@ -341,3 +341,103 @@ three confirmed meaning changes (C1 to C3), with Q1 answered.
   `paseo archive cd59fafc-aa4b-4930-97a0-11fc49beb460 --json` returned
   `archived` at 2026-11-16T20:49:51Z; `paseo inspect` confirms
   `Archived: true`.
+
+## 5. Audit list fixed (F2)
+
+### 5.1 F2: the audit's list
+
+F2 runs: part 10 of `audit.md` lists 12 items.
+
+- **Before (D2 step 1):** records committed as `73baa882`
+  "design-planner-session-and-launches: execute S2 recorded; records
+  before F2"; worktree clean. **B = `73baa882`.**
+- **Command** (Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/f2-audit-fixes.md \
+    --model claude-bridge/claude-fable-5-2 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); task file as reviewed at 41a9751c"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `741ebeef-3821-4f4f-a1cf-b4a641ec4d5f`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-fable-5-2` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-fable-5-2`, thinking `high`, cwd this worktree.
+  Matches D1. No per-launch question was asked (see 1.2).
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B:** one, `8e6898e6` F2 fixes. As expected.
+- **Files** (`git diff --name-only 73baa882 8e6898e6`): `W/STATUS.md`,
+  `W/conversion/sessions/{for-owner,progress,rows}.md`,
+  `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`. All inside
+  S1's list; `audit.md` unchanged. Every `W/STATUS.md` hunk lies inside
+  the A6b section. "Owner answers" is byte-identical.
+- **Worktree:** clean. `git diff --check 73baa882 8e6898e6`: no finding.
+- **`progress.md`:** each of SA-1 to SA-12 has one result ("The result
+  for each item of the audit's list" and "Handoff note (F2)"); F2's five
+  rows are in "Rewrite coverage". The note says the audit was found
+  wrong on no item, and names five fixes that go a little beyond the
+  audit's words, for Change Review.
+  - **Fixed:** SA-1, SA-2, SA-3 (material); SA-5 to SA-12 (minor).
+  - **Not fixed, sent to `for-owner.md`:** **SA-4 (material)**, as owner
+    question N2, because either answer changes how the owner works.
+- **`--check`:** exit 0; `rows` 34, `mentions` 31, `changedSources` 30,
+  `changedPaths` 27; no failure in any of the five sections.
+- **Front end:** from K, `check-framework.mjs` exit 0 with 41 `ok`;
+  `check-server.mjs` exit 0, last line `0 problems`.
+- **`--drafts-problems`:** identical to the base file (8 actions, 5
+  problems). Saved as
+  [`evidence/drafts-problems-final.txt`](evidence/drafts-problems-final.txt).
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive 741ebeef-3821-4f4f-a1cf-b4a641ec4d5f --json` returned
+  `archived` at 2026-11-16T21:06:33Z; `paseo inspect` confirms
+  `Archived: true`.
+- **Result:** a material item that F2 reports as not fixed (SA-4). Under
+  design D8 and task 5.1 it goes to the planner, and no further sitting
+  runs. See "Execute escalation: SA-4 not fixed (design D8)" below.
+
+### Execute escalation: SA-4 not fixed (design D8)
+
+- **Blocker:** audit item SA-4 (material, replay gap): the drafts never
+  say where a change's planner session works once the change's worktree
+  exists, nor what happens to a session working in the worktree when the
+  integration removes it. F2 did not fix it and sent it to the owner as
+  question N2 in `W/conversion/sessions/for-owner.md` ("Questions for the
+  owner" › "Open"), with S2's recommendation. Design D8: "a material
+  item that F2 reports as not fixed … goes to the planner, which takes it
+  to the owner, and no further sitting runs in this change without the
+  owner's decision." It is a planned stop, not a failed attempt; no
+  correction was tried, because the orchestrator writes no draft wording
+  and F2 runs once.
+- **State of the text:** `8e6898e6` "F2 fixes". All checks pass (5.1).
+  The other 11 items are fixed. Until N2 is answered,
+  `sessions.cleanup` › "Every removal is guarded" keeps a worktree that a
+  running session uses, and reports it.
+- **What each answer changes:** the table in `progress.md`, "Handoff
+  note (F2)": the recommendation (the planner session stays in the main
+  checkout and runs the change's commands inside the worktree) touches
+  `sessions.planner-session`, `sessions.launches`, `sessions.cleanup` and
+  H-S7; the alternative (a branch of the planner session takes over in
+  the worktree) touches those rules plus the launch-approval table.
+- **No independent work remains.** Tasks 6.1 to 6.4 record the sitting
+  table, the rewrite reconciliation, Automated Evidence 1 to 8 and the
+  closing checks on the final text. The final text depends on the
+  answer to N2, and on whether a further sitting runs.
+- **Options for the planner:**
+  1. Bring N2 to the owner. If the answer changes the drafts, the plan
+     has no sitting left to apply it (F2 runs once), so a bounded Change
+     Update adds one fix sitting for the texts named above, and Plan
+     Review returns the plan before Execute resumes.
+  2. Judge that N2 may stay open on the owner's sheet for Human
+     Acceptance 1, as N1 does, and resume Execute at task 6.1 on the
+     current text. A material item then stays open into Change Review.
+- **Recommendation:** option 1. SA-4 is material, and D8 sends it to
+  the owner before any further sitting. S2's recommendation is a small
+  change of four named texts.
+- **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
+  osgk-plan-review --note "Execute escalation: SA-4 not fixed (design
+  D8)"`, run after this record is committed.
