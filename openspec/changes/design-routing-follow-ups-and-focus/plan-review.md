@@ -1044,3 +1044,43 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
   above.
 - **Return:** bounded Plan Review round 2 in this session. The corrections
   are exact and listed here.
+
+### CR-R2 Plan Review round 2 (bounded, presiding session)
+
+- **Placement:** tip `d69fa9f4` plus this record. Integration base
+  `e0bc7ef2`.
+- **Corrections checked against round 1:** each Stage 1 item has its
+  correction in place.
+  - FI1: the fact feeds `open-items`.
+  - FI2: received lines (item 6), workers, the clause table.
+  - FI3: points 1 to 6.
+  - FI4: tasks 8.4, 8.5 and 8.7.
+  - FI5: the adapter bullet is removed; S2r has eight parts.
+  - FI6: Q7, D8's presentation, the footer, "now".
+  - RF1: `r2f-fixes.md`.
+  - RF2 and RF3: D9 item 4.
+  - RF4: D8, D9 item 11, and the self-check in both task files.
+  - RF5: the records.
+- **Owner answers carried exactly:**
+  - O-a: D9 item 2.
+  - O-b: D9 item 4. Orphaned lines are identified by the ordinary read,
+    with no separate scan. The wider protocol is a held line.
+  - O-c: D8, D9 item 11, tasks 8.2 and 8.4.
+  - O-d: D9 item 2.
+  - O-e: D9 item 8, in the owner's order, with "withdraw" carried out as
+    closing as *absorbed*.
+- **One term fixed in this round:** D6 replay (b) said "unreachable"; it
+  now says "orphaned (D9 item 4)".
+- **Checks:**
+  - Strict validation is valid.
+  - The extraction from the current drafts is byte-identical to
+    `run-3/rules.md`. The check works on this tree, so R2's check can run.
+  - The whitespace check passes, and the practice archive reports
+    `passed`.
+- **New limitation, accepted:** orphaned lines are listed at each action's
+  stop until the owner answers. A repository with many orphans repeats
+  them. This follows the owner's "identified through normal processes".
+  The wider cleanup idea may refine it.
+- **Result:** stable. No material finding is open. The plan is ready for
+  the owner's execution yes, which also approves `r2-redraft.md`,
+  `s2r-replays.md` and `r2f-fixes.md` verbatim at the reviewed commit.

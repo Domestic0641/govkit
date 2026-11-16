@@ -266,7 +266,7 @@ in `W/conversion/routing/audit.md`. The section has eight parts:
     `change.complete`'s guard is checked.
   - (b) A line names a new idea. At the acceptance stop, "create idea X?"
     gets a yes, and once a no that is recorded as a drop. A declined
-    intent leaves the line unreachable.
+    intent leaves the line orphaned (D9 item 4).
   - (c) Two real overlapping ideas are merged under *primary idea first*.
     The other is closed through the trace table, including the empty-cell
     case. The lines it received are recorded applied, followed or dropped
