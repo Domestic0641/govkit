@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, fileLimit, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
 
 // Forbidden patterns are assembled so this file does not itself match them.
 const quoted = (text) => `'${text}'`;
@@ -194,4 +194,20 @@ test('selectRunnable refuses files without a size', () => {
   const sizes = {[A]: 'small'};
   assert.deepEqual(selectRunnable([A, B], sizes), {runnable: [A], refused: [B]});
   assert.deepEqual(selectRunnable(['tests/not-a-listed-file.test.mjs']).refused, ['tests/not-a-listed-file.test.mjs']);
+});
+
+test('failureLines: a failing entry is named; passing entries are ignored', () => {
+  const entries = [{file: A, name: 'ok', passed: true}, {file: A, name: 'bad one', passed: false}, {file: B, name: 'bad two', passed: false}];
+  assert.deepEqual(failureLines({entries, groupResults: [{size: 'small', status: 1}], sizes: {[A]: 'small', [B]: 'small'}}), [`failed: ${A}: "bad one"`, `failed: ${B}: "bad two"`]);
+  assert.deepEqual(failureLines({entries: [{file: A, name: 'ok', passed: true}], groupResults: [{size: 'small', status: 0}], sizes: {[A]: 'small'}}), []);
+});
+
+test('failureLines: a group that exits non-zero with no failing entry gets its own line', () => {
+  assert.deepEqual(failureLines({entries: [{file: A, name: 'ok', passed: true}], groupResults: [{size: 'small', status: 0}, {size: 'medium', status: 1}], sizes: {[A]: 'small'}}),
+    ['failed: medium run exited with status 1; no failing test was reported']);
+  assert.deepEqual(failureLines({entries: [], groupResults: [{size: 'small', status: 'error ENOENT'}], sizes: {}}), ['failed: small run exited with status error ENOENT; no failing test was reported']);
+});
+
+test('failureLines: a group with a failing entry gets no extra line', () => {
+  assert.deepEqual(failureLines({entries: [{file: A, name: 'bad', passed: false}], groupResults: [{size: 'small', status: 1}], sizes: {[A]: 'small'}}), [`failed: ${A}: "bad"`]);
 });

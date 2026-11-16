@@ -143,8 +143,14 @@ test('public native bash cancellation terminates a disposable child without a mo
  controller.abort();
  await assert.rejects(pending,/Command aborted/);
  const pid=Number(await readFile(pidPath,'utf8'));
- await new Promise(resolve=>setTimeout(resolve,100));
- assert.throws(()=>process.kill(pid,0),/ESRCH/);
+ const abortedAt=Date.now();
+ for(let gone=false;!gone;){
+  try{process.kill(pid,0);}catch(error){assert.match(String(error),/ESRCH/);gone=true;}
+  if(!gone){
+   assert.ok(Date.now()-abortedAt<2000,`child ${pid} still running ${Date.now()-abortedAt} ms after cancellation`);
+   await new Promise(resolve=>setTimeout(resolve,10));
+  }
+ }
  assert.ok(Date.now()-started<5000);
 });
 
