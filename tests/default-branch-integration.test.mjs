@@ -352,27 +352,15 @@ test('completion path report: ambiguous ancestry is read-only', () => {
     assert.deepEqual(snapshot(), before);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
-test('completion path report: bracket file names are reported as literal paths', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'osgk-bracket-paths-'));
-  const run = (args, cwd = join(dir, 'work')) => {
-    const output = spawnSync('git', args, { cwd, encoding: 'utf8' });
-    assert.equal(output.status, 0, output.stderr);
-    return output.stdout.trim();
-  };
-  try {
-    run(['init', '-q', '--bare', '-b', 'main', 'remote.git'], dir);
-    run(['clone', '-q', 'remote.git', 'work'], dir);
-    run(['checkout', '-qb', 'main']);
-    writeFileSync(join(dir, 'work', 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
-    const B = run(['rev-parse', 'HEAD']);
-    run(['push', '-q', 'origin', 'main']);
-    run(['checkout', '-qb', 'change/bracket-fixture']);
-    mkdirSync(join(dir, 'work', 'jobs'));
-    writeFileSync(join(dir, 'work', 'jobs', 'Table[Column].json'), '{}'); run(['add', '.']); run(['commit', '-qm', 'bracket']);
-    const C = run(['rev-parse', 'HEAD']);
-    const output = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', B, '--json'], { cwd: join(dir, 'work'), encoding: 'utf8' });
-    const result = JSON.parse(output.stdout);
-    assert.equal(result.status, 'ok', output.stdout);
-    assert.deepEqual(result.paths, ['jobs/Table[Column].json']);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+test('completion path report: bracket file names are reported as literal paths', t => {
+  const fx = gitFixture(t), work = fx.work, B = fx.base;
+  const run = args => gitRun(work, args);
+  run(['checkout', '-qb', 'change/bracket-fixture']);
+  mkdirSync(join(work, 'jobs'));
+  writeFileSync(join(work, 'jobs', 'Table[Column].json'), '{}'); run(['add', '.']); run(['commit', '-qm', 'bracket']);
+  const C = run(['rev-parse', 'HEAD']);
+  const output = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', B, '--json'], { cwd: work, encoding: 'utf8' });
+  const result = JSON.parse(output.stdout);
+  assert.equal(result.status, 'ok', output.stdout);
+  assert.deepEqual(result.paths, ['jobs/Table[Column].json']);
 });

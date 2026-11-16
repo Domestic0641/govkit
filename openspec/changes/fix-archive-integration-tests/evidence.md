@@ -40,3 +40,7 @@ Run alone: 42 tests pass, file 70 s (93.6 s for the 49 tests measured just befor
 ## 3.4 transaction and 3.5 fallback
 
 Transaction file 5.9 s (was 39.5 s). The rehearsal file was 70 s after the merges (over the 60 s default), so Decision 6 was applied: split into two files of 41 s and 35 s with shared fixtures in `tests/support/rehearsal-fixture.mjs`. All new files import `git-isolation` first. No defect found in scope. No `TEST_LIMITS` entry.
+
+## 4.1 Unpause
+
+Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five files (the four plus `openspec-archive-rehearsal-roadmap-evidence`) as `medium` in `TEST_SIZES` and the new file to `INTEGRATION_TEST_FILES`. `TEST_LIMITS` unchanged (`git diff` shows no change). `node scripts/test-rules.mjs --check`: "static check passed". The bracket-path test in `default-branch-integration` used `git clone`, which the clone rule rejects, so it now uses the template.

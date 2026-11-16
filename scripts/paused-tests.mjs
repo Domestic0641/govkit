@@ -6,13 +6,9 @@
 // docs/testing.md ("Paused heavy tests") and roadmaps/test-suite-standards/.
 export const PAUSED_TEST_FILES = Object.freeze([
   'tests/agent-action-runtime.test.mjs',
-  'tests/openspec-archive-rehearsal.test.mjs',
-  'tests/branch-cleanup.test.mjs',
-  'tests/default-branch-integration.test.mjs',
   'tests/osgk-updater.test.mjs',
   'tests/openspec-preflight.test.mjs',
   'tests/pi-extension.test.mjs',
-  'tests/openspec-archive-transaction.test.mjs',
   'tests/session-handoff.test.mjs',
 ]);
 

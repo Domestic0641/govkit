@@ -22,7 +22,7 @@
 
 ## 4. Return the files
 
-- [ ] 4.1 Remove the four files from `PAUSED_TEST_FILES`; add each of them, and any file split from them, as `medium` in `TEST_SIZES` and to `INTEGRATION_TEST_FILES`; add no `TEST_LIMITS` entry. Verify: `node scripts/test-rules.mjs --check` passes and `git diff` shows `TEST_LIMITS` unchanged.
+- [x] 4.1 Remove the four files from `PAUSED_TEST_FILES`; add each of them, and any file split from them, as `medium` in `TEST_SIZES` and to `INTEGRATION_TEST_FILES`; add no `TEST_LIMITS` entry. Verify: `node scripts/test-rules.mjs --check` passes and `git diff` shows `TEST_LIMITS` unchanged.
 
 ## 5. Documentation
 
