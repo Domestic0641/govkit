@@ -95,3 +95,10 @@ The lane was over budget but within its timeout, so it printed and did not fail.
 - `openspec-archive-rehearsal.mjs --change runner-file-timeout --target-ref T --run-integration-check --json`: `passed`, whitespace findings none, `skip_specs: true` (no spec deltas).
 - `integrationCheck`: status `pass`, tree `67861c5ea98162ab0c440c05081a78952ce63ed9`, T `818866f4b1ca`, declaration from T digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 176288 ms. Pre-integration check: passed (rehearsal).
 - Saved rehearsal JSON (outside the repository): `/tmp/rft/rehearsal.json`.
+
+## Completion: archive result
+
+- `openspec-native.mjs archive runner-file-timeout --json --yes`: archived as `openspec/changes/archive/2026-11-16-runner-file-timeout`, `specsUpdated: false` (`skip_specs: true`), no warnings. The active path no longer exists.
+- `--compare-synced /tmp/rft/rehearsal.json`: `passed`, no divergent paths.
+- Link inventory: no repository-relative Markdown links or images in the change; none rewritten. No incoming links to the active path. Origin Status edit: no-op (standalone).
+- Paseo workspace and worktree `runner-file-timeout` retained (ordinary completion).
