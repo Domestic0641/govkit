@@ -2,15 +2,16 @@
 
 Status: Proposed — owner direction (2026-11-12); revised 2026-11-15 from the
 testing and CI review (revision 2, owner decisions in its section 8), and
-corrected on 2026-11-15 after Item 2 to match its delivery.
+corrected on 2026-11-15 after Item 2 to match its delivery, and on 2026-11-16
+to split Item 3 and drop large tests from OSGK.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
 
 The owner and agents can develop without the tests getting in the way. Every
 test has a size, and each size has a time limit that a tool enforces. The
-everyday change check fits within 5 minutes. Large tests run in a slow lane,
-never in the development loop. The paused tests come back only once each is
+everyday change check fits within 5 minutes. OSGK has no large tests: every
+claim is proved by a small or medium test or deleted openly. The paused tests come back only once each is
 fixed to fit the rules or deleted. The Kit then ships one small, platform-neutral test-suite standard that
 hosted projects can adopt.
 
@@ -55,8 +56,9 @@ so the rules here have numbers and automatic checks.
   (in-process work; temporary folders, Git and subprocesses; new environments
   and whole-world runs), not by lines.
 - **Change lane:** small and medium tests; the everyday check a change runs.
-- **Slow lane:** large tests; runs on a schedule and before release or risky
-  integration, never in a change's own completion check.
+- **Slow lane:** a Kit-standard term (Item 4) for large tests that run on a
+  schedule and before release or risky integration, never in a change's own
+  completion check. OSGK has no large tests and so no slow lane.
 - **Slow-lane result record:** commit, pass or fail, duration, machine and
   known-failure list. Platform-neutral: whatever runs the lane writes it, and
   consumers read only the record.
@@ -69,25 +71,49 @@ so the rules here have numbers and automatic checks.
 ```mermaid
 flowchart LR
     I1[1. Rules with numbers] --> I2[2. Audit every test]
-    I2 --> I3[3. Fix or delete each paused test]
-    I3 --> I4[4. Kit test-suite standard]
+    I2 --> I3a[3a. Git template; archive and integration tests]
+    I3a --> I3b[3b. Updater, preflight, session handoff]
+    I3b --> I3c[3c. Pi extension, action runtime; remove pause]
+    I3c --> I4[4. Kit test-suite standard]
     D[dagster-etl audit] -.-> I4
 ```
 
 Rules come first so neither the audit nor the rebuilt tests recreate the
 problem. The audit comes before the paused-test decisions because the change
-lane must fit its limit first. Item 4 waits for Item 3, because it edits the
+lane must fit its limit first.
+
+Item 3 is split in three because its 9 files hold about 370 tests in
+about 7,700 lines and cover the Kit's riskiest operations; one change would
+mean one very large review. 3a comes first because Change Complete itself relies on
+archiving and integration, so later parts complete on tested operations, and
+because its two slowest files are the template's main users. 3b's files build
+the same Git set-up, and session handoff runs on every lifecycle move, so it
+does not come back last. 3c holds the two files whose claims overlap and the
+hardest rebuild (`agent-action-runtime`), and removes the pause mechanism.
+If 3b's claim list proves too long, `session-handoff` may become its own part.
+
+Item 4 waits for Item 3, because it edits the
 integration-check helper whose tests are paused, and for dagster-etl's audit,
 which tests the draft rules on a real suite.
 
 The owner decided on 2026-11-15 not to re-enable any paused test until it is
 fixed. The earlier Item 0 (run the paused files as a slow lane) and the
-manual pre-release run were removed. Until Item 3 lands, no check covers
+manual pre-release run were removed. Until the Item 3 part that owns them lands, no check covers
 archiving, integration, the updater or session handoff; the owner accepted
 that risk.
 
-Rejected alternative:
+On 2026-11-16 the owner chose no large tests for OSGK (option (a)) over
+adding a slow lane to this roadmap. The problem is tests that run too long,
+and splitting them fixes it. Accepted cost: OSGK never exercises its own
+slow-lane result record or large-test disposal, which Item 4 defines for
+other projects.
 
+Rejected alternatives:
+
+- **One change for all of Item 3.** Too large to review safely for the Kit's
+  riskiest operations.
+- **A slow lane in this roadmap (option (b)).** More to build and run, with no
+  claim that needs it.
 - **Shipping the Kit standard now.** Its 10-minute ceiling would immediately
   make dagster-etl's `timeout: 3600` invalid and stop every completion there.
 
@@ -129,17 +155,58 @@ Rejected alternative:
 
 ### Item 3 - fix-paused-tests
 
+Item 3 is delivered in three sequenced parts, each its own change.
+
+Every part:
+
+- lists its files' claims by reading them first, since the paused files are
+  not run beforehand;
+- rebuilds each file within the rules or deletes it, so no protected claim is
+  lost silently, and records deleted claims in a table in its change evidence;
+- returns each fixed file to the tests in the same change: out of
+  `PAUSED_TEST_FILES`, with a size;
+- adds no `TEST_LIMITS` entry (the ratchet refuses one), so returning files
+  meet the default limits;
+- has a target share of the 300 s change lane; module load time counts only
+  in the lane total;
+- fixes a real defect found during a rebuild within its scope, or captures it
+  as an improvement;
+- updates the paused table, the coverage-gap paragraph and the group rows in
+  `docs/testing.md`.
+
+#### Item 3a - shared Git template; archive and integration tests
+
 - **Status:** Proposed.
-- **Outcome:** Each paused file's claims are listed, then the file is rebuilt
-  within the rules or deleted, so no protected claim is lost silently. The
-  paused files are judged against the rules, as Item 2 did for the unpaused
-  ones. Per-test bare remotes, clones and worktrees give way to one Git
-  template per session copied per test, because the heavy Git set-up is all in
-  these files. The pause mechanism (`scripts/paused-tests.mjs` and
-  `OSGK_RUN_HEAVY`) is removed. A paused file runs again only in its fixed form.
+- **Outcome:** One shared Git template in a `tests/support` module replaces
+  per-test bare remotes, clones and worktrees. The plan decides whether it is
+  built once per run or once per file, and it works when a file runs on its
+  own. `branch-cleanup`, `default-branch-integration`,
+  `openspec-archive-transaction` and `openspec-archive-rehearsal` are rebuilt
+  or deleted. The rehearsal's AE-7 clone claim moves to
+  `integration-check.test.mjs` or is deleted as a duplicate of AE-3.
 - **Dependencies:** Item 2.
-- **Next usable state:** No paused tests; large tests live only in the slow
-  lane.
+- **Next usable state:** Archiving and integration are tested again in the
+  change lane, on the shared template.
+
+#### Item 3b - updater, preflight and session handoff
+
+- **Status:** Proposed.
+- **Outcome:** `osgk-updater`, `openspec-preflight` and `session-handoff` are
+  rebuilt or deleted, using the 3a template where they need Git.
+- **Dependencies:** Item 3a.
+- **Next usable state:** Updates, preflight and session handoff are tested
+  again in the change lane.
+
+#### Item 3c - Pi extension, action runtime; remove the pause
+
+- **Status:** Proposed.
+- **Outcome:** `pi-extension` and `agent-action-runtime` are rebuilt or
+  deleted, with their overlapping claims listed together. The pause mechanism
+  (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is removed, with a
+  `repository-test-limits` spec change.
+- **Dependencies:** Item 3b.
+- **Next usable state:** No paused tests and no large tests; the whole suite
+  runs in the change lane.
 
 ### Item 4 - kit-test-standard
 
@@ -163,7 +230,7 @@ Rejected alternative:
     project.
   - Upgrade notes name the migration step for projects declaring a larger
     `timeout`.
-- **Dependencies:** Item 3 (its helper tests must be fixed first);
+- **Dependencies:** Item 3c (its helper tests must be fixed first);
   dagster-etl's audit (its Phase 2).
 - **Boundaries:** Released once. The Kit defines the lane and the record, not
   where the lane runs.
@@ -182,8 +249,8 @@ change lane if it fits 5 minutes.
 
 - The roadmap authorizes no implementation; each item needs its own governed
   change.
-- The paused files stay paused, and are not run by hand, until Item 3 fixes
-  or deletes each one.
+- Each paused file stays paused, and is not run by hand, until the Item 3
+  part that owns it fixes or deletes it.
 - A change that reduces test cost must not depend on running the costly
   tests.
 - Live agent runs and review-round cost are out of scope.
