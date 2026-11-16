@@ -218,3 +218,66 @@ medium), started by Plan Review's launch at `4c6dc1a6`.
   The blank line that ended the file (noted in 2.2) now separates the
   heading from the first message, so `git diff --check` finds nothing.
 - **Commit:** `29a62a25` "A6b owner read: answers".
+
+### 3.3 F1: owner's answers and corrections
+
+F1 runs: the planner sorted four text changes (A3, A8, A10, A11) and
+three confirmed meaning changes (C1 to C3), with Q1 answered.
+
+- **Before (D2 step 1):** records committed as `9812654d`
+  "design-planner-session-and-launches: execute records before F1";
+  worktree clean. **B = `9812654d`.**
+- **Command** (Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/f1-owner-answers.md \
+    --model claude-bridge/claude-fable-5-2 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); task file as reviewed at 41a9751c"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `b78b827a-42d0-44da-8d51-f8504e36e916`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-fable-5-2` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-fable-5-2`, thinking `high`, cwd this worktree.
+  Matches D1. No per-launch question was asked (see 1.2).
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B**, in order: `ab943899` F1 rules, `914cfafc` F1 held
+  text, `bf296a76` F1 owner answers (last). As expected.
+- **Files** (`git diff --name-only 9812654d bf296a76`): `W/STATUS.md`,
+  `W/conversion/sessions/{for-owner,progress,rows}.md`,
+  `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`. All inside
+  F1's list (and S1's). Every `W/STATUS.md` hunk lies inside the A6b
+  section. "Owner answers" of `for-owner.md` is byte-identical to
+  `29a62a25`, and is still the file's last part.
+- **Worktree:** clean. `git diff --check 9812654d bf296a76`: no finding.
+- **`--check`:** exit 0; `rows` 34, `mentions` 31, `changedSources` 30,
+  `changedPaths` 25; no failure in any of the five sections.
+- **Front end:** from K, `check-framework.mjs` exit 0 with 41 `ok`;
+  `check-server.mjs` exit 0, last line `0 problems`.
+- **`--drafts-problems`:** identical to the base file (8 actions, 5
+  problems). Saved as
+  [`evidence/drafts-problems-after-f1.txt`](evidence/drafts-problems-after-f1.txt).
+- **Handoff note** (`progress.md`, "Handoff note (F1)"): names each of
+  A1 to A12 and where it was applied; none is left unapplied (A4 is
+  recorded, not designed, as D5 says). F1's four rows are in "Rewrite
+  coverage" (the rule text, the held text, the mapping's prose, the
+  sheet above "Owner answers", and the A6b section of `W/STATUS.md`,
+  kept).
+- **Conflict with the confirmed meaning as corrected:** none named. The
+  note lists five drafting decisions for S2 to judge: A3 reports the
+  ledger's ticks rather than "committed" work; `change.execute` becomes
+  `Context: same` with profile `executor`, which changes the last clause
+  of the owner's Q7 answer of 2026-11-09 and is shown on the sheet;
+  `send` reaches a session its caller started; step 8 of
+  `review.planning` also holds for an unmet recorded dependency; and one
+  new owner question, N1. The orchestrator does not judge them. They are
+  listed here for S2 (part 5) and Change Review.
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive b78b827a-42d0-44da-8d51-f8504e36e916 --json` returned
+  `archived` at 2026-11-16T20:25:14Z; `paseo inspect` confirms
+  `Archived: true`.
