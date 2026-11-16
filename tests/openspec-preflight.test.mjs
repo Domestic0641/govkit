@@ -470,7 +470,7 @@ async function createFixture(version, options = {}) {
   const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1', requiredOpenSpecVersion: '1.8.0' }; // Explicit older-kit fixture, independent of the source pin.
   delete legacyConfig.runtimeDescriptor;
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
-  const program = `#!/usr/bin/env node
+  const nodeProgram = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');
 const fixtureRoot = process.env.OSGK_FIXTURE_ROOT || ${JSON.stringify(root)};
@@ -501,6 +501,9 @@ if (command === 'templates' && ${JSON.stringify(options.driftExecutable ?? false
 }
 console.log(JSON.stringify(values[command] ?? values.instructions));
 `;
+  // Off Windows the fake is a shell script: the Node form paid a Node start for each of the
+  // 10 to 20 probes of every preflight run. Both print the same responses.
+  const program = process.platform === 'win32' ? nodeProgram : shellProgram(root, version, options);
   if (process.platform === 'win32') {
     const names = options.driftExecutable ? ['openspec-a', 'openspec-b'] : ['openspec-a'];
     for (const name of names) {
@@ -517,6 +520,55 @@ console.log(JSON.stringify(values[command] ?? values.instructions));
     await writeFile(join(root, 'bin', 'openspec'), program, { mode: 0o755 });
   }
   return root;
+}
+
+// Shell form of the fake `openspec` for non-Windows hosts. The responses are computed here as
+// the same JSON the Node form prints; the fixture root is read from OSGK_FIXTURE_ROOT at run time.
+function shellProgram(root, version, options) {
+  const ROOT = '\u0000ROOT\u0000';
+  const templateSource = options.templateSource ?? 'package';
+  const values = {
+    status: { changeName: 'x', schemaName: 'spec-driven', isPlanningComplete: true, artifactPaths: {}, actionContext: {}, artifacts: [], root: options.incompleteStatusRoot ? {} : { path: ROOT, source: 'nearest' } },
+    instructions: { changeName: 'x', schemaName: 'spec-driven', contextFiles: {}, progress: {}, tasks: [], state: 'ready', instruction: 'x', root: {} },
+    show: { id: 'x', deltaCount: 0, deltas: [] },
+    doctor: options.malformedContract === 'doctor' ? { root: { path: 'x' }, status: [] }
+      : { root: { path: options.doctorRoot ?? ROOT, healthy: options.doctorHealthy ?? true }, status: options.wrongTypeContract === 'doctor' ? {} : options.doctorStatus ?? [] },
+    context: { root: { path: options.contextRoot ?? ROOT, role: 'openspec_root' }, status: [] },
+    list: options.malformedContract === 'list' ? {} : options.wrongTypeContract === 'list' ? { changes: {} }
+      : { changes: options.existingChange ? [{ name: options.existingChange }] : [] },
+    schemas: options.wrongTypeContract === 'schemas' ? {}
+      : [{ name: 'spec-driven', artifacts: options.wrongTypeContract === 'schema-artifacts' ? {} : ['proposal', 'specs', 'design', 'tasks'], source: options.schemaSource ?? 'package' }],
+    templates: {
+      proposal: options.wrongTypeContract === 'templates' ? [] : { path: 'proposal.md', source: templateSource },
+      specs: { path: 'spec.md', source: templateSource }, design: { path: 'design.md', source: templateSource }, tasks: { path: 'tasks.md', source: templateSource },
+    },
+  };
+  const quote = (text) => `'${text.replaceAll("'", "'\\''")}'`;
+  // A shell word that prints the JSON, with the fixture root spliced in from "$R".
+  const word = (json) => json.split(JSON.stringify(ROOT).slice(1, -1)).map(quote).join('"$R"');
+  const cases = Object.entries(values).map(([name, value]) => `  ${name}) printf '%s\\n' ${word(JSON.stringify(value))};;`).join('\n');
+  const active = join(root, 'bin', 'openspec');
+  const invalid = options.invalidJsonCommand ? `if [ "$c" = ${quote(options.invalidJsonCommand)} ]; then echo '{'; exit 0; fi\n` : '';
+  const failing = options.failingCommand ? `if [ "$c" = ${quote(options.failingCommand)} ]; then echo 'probe failed' >&2; exit 2; fi\n` : '';
+  const drift = options.driftExecutable ? `if [ "$c" = templates ]; then rm -rf ${quote(active)}; ln -s openspec-b ${quote(active)}; fi\n` : '';
+  const log = options.callLog ? `if [ "$2" != --help ] && [ "$c" != --version ]; then echo "$c" >> ${quote(options.callLog)}; fi\n` : '';
+  return `#!/bin/sh
+c="$1"
+R="\${OSGK_FIXTURE_ROOT:-${root}}"
+${log}if [ "$c" = --version ]; then echo ${quote(version)}; exit 0; fi
+if [ "$2" = --help ]; then
+  if [ "$c" = ${quote(options.missingCommand ?? '')} ]; then echo 'Usage: openspec'; else echo "Usage: openspec $c"; fi
+  exit 0
+fi
+if [ "$c" = new ] && [ "$2" = change ]; then
+  case "$3" in ''|[!a-z]*|*[!a-z0-9-]*) echo 'invalid change name' >&2; exit 2;; esac
+  printf '%s' "$3" > "$R/scaffold-name"; echo scaffolded; exit 0
+fi
+${failing}${invalid}${drift}case "$c" in
+${cases}
+  *) printf '%s\\n' ${word(JSON.stringify(values.instructions))};;
+esac
+`;
 }
 
 function invoke(fixture, options = {}) {

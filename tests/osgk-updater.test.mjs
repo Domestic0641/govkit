@@ -7,6 +7,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { writeGitStandIn } from './support/git-template.mjs';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
@@ -586,27 +587,24 @@ test('upgrade recognition and transformation use verified default rather than to
  const root=await mkdtemp(join(tmpdir(),'osgk-default-base-'));t.after(()=>rm(root,{recursive:true,force:true}));
  const target=join(root,'target'),remote=join(root,'remote.git'),bundle=join(root,'bundle');
  const git=(cwd,args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8'}).trim();
- execFileSync('git',['init','--bare','--initial-branch=main',remote]);execFileSync('git',['clone',remote,target]);
+ execFileSync('git',['init','-q','--bare','--initial-branch=main',remote]);execFileSync('git',['init','-q','--initial-branch=main',target]);git(target,['remote','add','origin',remote]);
  await put(target,'.openspec-kit/a.txt','old');await put(target,'AGENTS.md',`prefix\n${block}\nsuffix\n`);await put(target,'.openspec-kit/install-state.json',JSON.stringify(state()));
  git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','default']);const T=git(target,['rev-parse','HEAD']);git(target,['push','origin','main']);
  git(target,['remote','set-url','origin','https://github.com/example/fixture.git']);git(target,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
  // Existing topology intentionally requires a real GitHub-shaped endpoint. The
  // external URL observation is supplied by a small process shim, as in the CLI
  // integration fixture; all objects and worktrees remain real local Git.
- const tools=join(root,'tools');await mkdir(tools);const binary=execFileSync('which',['git'],{encoding:'utf8'}).trim();const shim=join(tools,'git');
- await writeFile(shim,`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');else{const r=spawnSync(${JSON.stringify(binary)},args,{stdio:'inherit'});process.exit(r.status??1);}
-`);await chmod(shim,0o700);
+ const tools=join(root,'tools');writeGitStandIn(tools);
  git(target,['checkout','-b','topic']);await put(target,'.openspec-kit/a.txt','topic managed bytes');await put(target,'topic-only','unrelated');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','topic']);const H=git(target,['rev-parse','HEAD']);
  await put(bundle,'.openspec-kit/a.txt','new');await put(bundle,'.openspec-kit/templates/agents-block.md',`${block}\n`);
  const oldPath=process.env.PATH;process.env.PATH=tools+':'+oldPath;
- const worktreeCalls=join(root,'worktree-calls');const ordinaryShim=await readFile(shim,'utf8');
- await writeFile(shim,ordinaryShim.replace("else{const r=spawnSync",`else{if(args.includes('worktree')&&args.includes('add'))require('node:fs').appendFileSync(${JSON.stringify(worktreeCalls)},'add\\n');const r=spawnSync`));
+ const worktreeCalls=join(root,'worktree-calls');
+ writeGitStandIn(tools,{before:`w=0;ad=0;for a in "$@";do [ "$a" = worktree ]&&w=1;[ "$a" = add ]&&ad=1;done;if [ $w = 1 ]&&[ $ad = 1 ];then echo add>>'${worktreeCalls}';fi`});
  let prepared;try{
    await assert.rejects(prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),approvedScope:{base:'0'.repeat(40),approvedPaths:[]},bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-drift-proof'}),error=>error.code==='approved-default-moved');
    await assert.rejects(readFile(worktreeCalls),/ENOENT/);
    prepared=await prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-default-proof'});
- }finally{process.env.PATH=oldPath;await writeFile(shim,ordinaryShim);}
+ }finally{process.env.PATH=oldPath;writeGitStandIn(tools);}
  t.after(()=>rm(prepared.worktree,{recursive:true,force:true}));assert.equal(prepared.base,T);assert.equal(git(target,['rev-parse','HEAD']),H);
  assert.equal(git(prepared.worktree,['show','HEAD:.openspec-kit/a.txt']),'new');assert.equal(git(prepared.worktree,['ls-tree','--name-only','HEAD','topic-only']),'');
  await writeFile(join(tools,'gh'),`#!/usr/bin/env node
@@ -637,12 +635,9 @@ test('real updater entry approves once before install and integrates with cleanu
  const target=join(root,'target'),remote=join(root,'remote.git'),bundle=join(root,'bundle'),tools=join(root,'tools');await mkdir(tools);
  const env={XDG_CONFIG_HOME:join(root,'config-home')},hostPath=join(root,'config-home/osgk/model-roles.yaml');
  const git=(cwd,args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8'}).trim();
- execFileSync('git',['init','--bare','--initial-branch=main',remote]);execFileSync('git',['clone',remote,target]);await put(target,'project.txt','preserve');await put(target,'openspec/config.yaml','schema: spec-driven\n');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','base']);const T=git(target,['rev-parse','HEAD']);git(target,['push','origin','main']);
+ execFileSync('git',['init','-q','--bare','--initial-branch=main',remote]);execFileSync('git',['init','-q','--initial-branch=main',target]);git(target,['remote','add','origin',remote]);await put(target,'project.txt','preserve');await put(target,'openspec/config.yaml','schema: spec-driven\n');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','base']);const T=git(target,['rev-parse','HEAD']);git(target,['push','origin','main']);
  git(target,['remote','set-url','origin','https://github.com/example/fixture.git']);git(target,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
- const binary=execFileSync('which',['git'],{encoding:'utf8'}).trim();
- await put(tools,'git',`#!/usr/bin/env node
-const {spawnSync}=require('node:child_process');const a=process.argv.slice(2);if(a.includes('get-url'))console.log('https://github.com/example/fixture.git');else{const r=spawnSync(${JSON.stringify(binary)},a,{stdio:'inherit'});process.exit(r.status??1);}
-`,true);
+ writeGitStandIn(tools);
  await put(tools,'gh',`#!/usr/bin/env node
 const e=process.argv.at(-1);console.log(JSON.stringify(e.includes('/rules/branches/')?[[]]:e.includes('/branches/')?{name:decodeURIComponent(e.split('/branches/')[1]),protected:false}:e.includes('/pulls?')?[]:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
 `,true);await put(tools,'paseo','#!/usr/bin/env node\nconsole.log("[]");\n',true);await put(tools,'openspec','#!/bin/sh\nif [ "$1" = "--version" ]; then echo 1.8.0; fi\n',true);

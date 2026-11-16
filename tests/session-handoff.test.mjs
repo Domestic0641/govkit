@@ -1965,9 +1965,8 @@ async function commandFixture({ worktree = true } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'osgk-cmd-'));
   const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();
   const primary = join(root, 'project'); const remote = join(root, 'remote.git');
-  git(root, 'init', '--bare', '-b', 'main', remote);
-  git(root, 'clone', remote, primary);
-  git(primary, 'checkout', '-b', 'main');
+  git(root, 'init', '-q', '--bare', '-b', 'main', remote);
+  git(root, 'init', '-q', '-b', 'main', primary); git(primary, 'remote', 'add', 'origin', remote);
   await mkdir(join(primary, '.openspec-kit/config'), { recursive: true });
   for (const file of ['model-roles.yaml', 'session-admission.yaml']) {
     await writeFile(join(primary, '.openspec-kit/config', file), await readFile(join('.openspec-kit/config', file), 'utf8'));
