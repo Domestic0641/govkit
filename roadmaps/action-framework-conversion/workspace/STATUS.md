@@ -901,9 +901,27 @@ State after F3:
   fast-forward the checkout that it is called from, so the primary
   checkout's default branch may be left behind after an integration
   (the mapping, "Held for others").
-- **Next.** The orchestrator repeats the check and the front-end checks
-  on F3's text. The audit does not run again (the change's `design.md`,
-  D8). Change Review checks the final text.
+- **Next.** Change Review round 1 made four findings, and the owner
+  answered the planner's four points with "approve." (the change's
+  `design.md`, D5, "After Change Review round 1"). F4 applied them
+  (`conversion/sessions/progress.md`, "Sitting F4"). Three statements
+  of "State after F3" above are older than that:
+  - the cleanup now brings the primary checkout's default branch up to
+    date itself, when it runs from that checkout and the checkout is
+    clean and on the default branch (H-S10; `sessions.cleanup`), so
+    that consequence is settled;
+  - the layout of one workspace for each idea and each change is the
+    owner's confirmed meaning, and the owner's sheet shows three
+    readings by the planner, where it had four;
+  - what holds when several sessions share the primary checkout is held
+    for A4b, undecided (the mapping, "Held for others").
+
+  The orchestrator repeats the check and the front-end checks on F4's
+  text. No audit runs again (the change's `design.md`, D8). Change
+  Review round 2 then checks the changed text, in the planner session.
+  This change edits no roadmap: the route for the three roadmaps that
+  the last departure changes is a Roadmap Develop update, which the
+  owner starts (the mapping, departure D7).
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

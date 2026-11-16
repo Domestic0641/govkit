@@ -1,13 +1,14 @@
 # For the owner: sessions, launches and cleanup (A6b)
 
-Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). An independent audit then listed twelve items. A fix session (the same model, the same day) fixed eleven of them. The twelfth needed your choice. You gave it the same day, with your direction on Paseo, and a last session (the same model, the same day) applied both and brought this sheet into line. Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
+Written by the drafting session (Claude Fable 5.2, high) on 2026-11-16, in change `design-planner-session-and-launches`, as the short read you asked for before the audit. Brought up to date with your answers by the session that applied them (the same model, the same day). An independent audit then listed twelve items. A fix session (the same model, the same day) fixed eleven of them. The twelfth needed your choice. You gave it the same day, with your direction on Paseo, and a further session (the same model, the same day) applied both and brought this sheet into line. An independent review of the finished delivery then made four findings. The planner put four points to you, and you answered them with "approve." the same day. One more session (the same model, the same day) applied that answer and corrected this sheet. Everything above "Owner answers" describes the design as it stands now. The full text is in `drafts/sessions.md`, and the reasons are in `drafts/sessions.mapping.md`. Nothing is built, and nothing here was run live.
 
-Two things are for you:
+Three things are for you:
 
-- **Four readings by the planner.** Two are in "What changed after your read", and two in "What changed after the audit". Your words did not spell them out. Say so if any is wrong.
+- **Three readings by the planner.** Two are in "What changed after your read", and one in "What changed after the audit". Your words did not spell them out. Say so if any is wrong. A fourth, the layout of the workspaces, is no longer a reading: you confirmed it.
 - **Two parts that are not yet proven in Paseo.** They are in "What changed after the audit", with what you would see if the second one fails.
+- **The steps that stay with you.** "What the design still asks of you", near the end, lists every one. One more step belongs to this change and not to the design: a roadmap update, which you start. It is at the end of "Questions for the owner", with the departures.
 
-No question is open. N1 and N2 are answered, and so are your six earlier questions.
+No question is waiting for your answer. N1 and N2 are answered, and so are your six earlier questions and the four points after the review of the delivery. One matter is left undecided on purpose, for a later step: what holds when several sessions work in the main checkout at the same time. It is in "What changed after the review of the delivery".
 
 Four words used below. **A4b** is the later step that adopts this design into the framework's text; until then this is draft text. **Held text** is replacement wording that this change writes for A4b to apply, because this change may not edit the framework itself. **The runtime** is the later work that builds the software for this design. An **adapter** is the part of that software that speaks to one harness: Pi, Claude Code or Paseo. The rules are the same whichever adapter is used.
 
@@ -75,7 +76,7 @@ The audit left one item for you: where your planner session for a change works o
 - **Every other session of a change** works in the change's folder: the executor, its workers and the reviewers.
 - **An idea has no folder of its own.** So the short-lived helpers of an idea's steps, such as research workers, also work in the main checkout. Each is closed when its result has been read.
 - **At the end,** the integration and the cleanup run from the main checkout, so removing the change's folder takes nothing away from your session. The change's finished sessions in that folder are closed first. A session that is still working there keeps the folder, and you are told.
-- **One consequence to know.** Today's cleanup does not update the checkout that it is run from. The closing message may therefore tell you that the main checkout's own default branch still has to be brought up to date. Whether the cleanup may do that itself in this case is left to A4b. It is recorded in the mapping, under "Held for others".
+- **One consequence to know.** Today's cleanup does not update the checkout that it is run from, and in this design it is run from the main checkout. So the main checkout's own default branch, the project's main line, would stay behind after every integration. You decided what happens (2026-11-16). The cleanup brings it up to date itself when two things hold: the main checkout is clean, which means that it holds no uncommitted changes, and it is on the default branch. When either fails, the cleanup leaves the main checkout as it is. The closing message then says so, with the reason and what is left to do, and bringing the main checkout up to date is left to you.
 
 ### How you see which idea or change a session is for
 
@@ -118,10 +119,21 @@ It stays with its later item, after cutover, and is not designed here. Until the
 - the runtime builds the Paseo adapter first, and proves the two parts above;
 - the runtime carries today's recovery rules, and says what it improves.
 
-### Two readings by the planner
+### One reading by the planner, and one that you confirmed
 
-- **How your condition is read.** As five points: the name says what a session is for; the main checkout's list stays short; one overview by idea and change; where a harness falls short, this sheet says so; and Paseo runs your sessions as one adapter, with a workspace for each idea and each change. Your words gave the condition and the requirement, and not these five points. One limit: only planning sessions stay open in the main checkout, but an idea's short-lived helpers also work there while they run, because an idea has no folder of its own. This is a reading, and you may change it.
-- **How your requirement is met.** One workspace for each idea and each change; the planning session in it for the whole life of the idea or change; every other session under the session that started it; and the fallback above if that last part fails. This is a reading too, and you may change it.
+- **How your condition is read.** As five points: the name says what a session is for; the main checkout's list stays short; one overview by idea and change; where a harness falls short, this sheet says so; and Paseo runs your sessions as one adapter, with a workspace for each idea and each change. Your words gave the condition and the requirement, and not these five points. One limit: only planning sessions stay open in the main checkout, but an idea's short-lived helpers also work there while they run, because an idea has no folder of its own. This is a reading, and you may change it. Its fifth point is no longer one: you confirmed it, with the layout below.
+- **How your requirement is met: confirmed.** One workspace for each idea and each change; the planning session in it for the whole life of the idea or change; every other session under the session that started it; and the fallback above if that last part fails. This was the planner's reading of your requirement. You confirmed it on 2026-11-16, so it is now part of the meaning that you approved.
+
+## What changed after the review of the delivery
+
+An independent review of the finished delivery made four findings. The planner then put four points to you, lettered A to D. You answered all four with one word, "approve.", which is kept under "Owner answers" as message 12.
+
+- **A. You confirmed the meaning as it was corrected after the audit.** It has four parts: where your planner session works; Paseo as one adapter; the layout of the workspaces; and that your approval of the meaning covers the plan's choice of model for each task. The planner had written this correction into the plan after your last message, without showing it back to you for an explicit yes. It now has that yes.
+- **The layout is confirmed, and is no longer a reading.** One workspace for each idea and each change, titled with it. Its planning session is in it. Every other session of the idea or change is shown in the same workspace, under the session that started it. If that last part fails its live test, the other sessions show in the workspace of the change's worktree, as today.
+- **B. You confirmed the fifth work session,** after it had run. It is the session that applied your answers after the audit. The planner had started it on your choice of option A, because you had not said "hold".
+- **C. The cleanup brings the main checkout up to date itself,** when it runs from there and the main checkout is clean and on the default branch. Otherwise it leaves the main checkout as it is and tells you why, and the step is yours ("Where your planner session works", "One consequence to know"). This rewords one clause of the cleanup command, which until now updated the main checkout only when the cleanup ran from another folder. Every other safeguard of the cleanup stays.
+- **D. A sixth work session** applied these points and corrected this sheet.
+- **One matter is left undecided, on purpose.** Several sessions can work in the main checkout at the same time: the planning session of every open idea and change, an idea's short-lived helpers, and each integration and cleanup. Planning sessions already shared the main checkout before your answers. The design does not yet say what holds in two cases: two sessions record their work there at the same moment; or an integration or a cleanup finds another session's unsaved work there. Both cases are written down for A4b, with what the adopted text already says about each (`drafts/sessions.mapping.md`, "Held for others"). Nothing is asked of you now.
 
 ## How it works for you
 
@@ -165,7 +177,7 @@ It stays with its later item, after cutover, and is not designed here. Until the
 
 - **You** accept the change. With that question you also get a short list of other leftovers, each with a recommendation. The list also names this change's planning session and proposes to close it, now that the change is finished. You answer the ones you want to.
 - **The agent**, once the integration is verified, removes the change's branch (local and remote) and its worktree, whichever session made them, and its own scratch folders. When a completion publishes nothing, the remote copy of the branch is left as it is, and reported. It closes the change's own finished worker sessions, and no other session without your answer. From the list, it removes only what you named. The list covers other merged branches, worktrees whose branch is gone or merged, open sessions of closed targets, orphaned follow-ups, and proposed ideas that nothing took up.
-- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. Anything that a running session still uses is kept and reported. Your own session is not affected: it works in the main checkout, and the cleanup runs from there. It is closed only if you said yes to that. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
+- **You see** a closing message that says, for each item, whether it was removed or kept, and why. What you did not answer stays and is listed again next time. An unmerged branch is only listed. Anything that a running session still uses is kept and reported. The message also says whether the main checkout was brought up to date. If it had to be left as it was, the message says why, and what is left to do. Your own session is not affected: it works in the main checkout, and the cleanup runs from there. It is closed only if you said yes to that. No session's files are deleted: a closed session is stopped and marked closed. Untracked files and anything outside the repository are not touched.
 
 ### 8. Something belongs to another repository
 
@@ -177,32 +189,48 @@ It stays with its later item, after cutover, and is not designed here. Until the
 
 - **Copy a handoff between sessions.** A route moves the work to the right session, or returns to the planner session, by itself. You get the text to start a session by hand only when a start is refused or impossible.
 - **Carry a worker's question to the planner, or your answer back.** The planner session settles the question or brings it to you, and carries your answer to the session that does the work. Your answer is also in the records, in your words.
-- **Approve execution a second time.** Your approval of the meaning covers it.
+- **Approve execution a second time.** Your approval of the meaning covers it, unless you said "plan only".
 - **Tell sessions apart by "Plan #3" and "Work #2".** Each session's name says its target, its action and its profile.
 - **Move to a second planner session when you approve a change.** The session in which you discussed the idea carries on.
 - **Open a session for a follow-up and paste the context in.** One step does it.
 - **Read a state line at the end of every reply.**
 - **Start Roadmap Develop to sweep old branches.** The list of leftovers comes with every integration.
 - **Close finished worker sessions.** The session that started them closes them.
-- **Switch checkout to raise something in another repository.**
+- **Switch checkout to raise something in another repository,** when this machine has a verified checkout of it. Without one, you get the cleaned text to take there yourself.
 
-**What the design still asks of you:**
+**What the design still asks of you.** Every step that this sheet leaves to you is in one of the two lists below.
 
-- Your approvals, as now: the meaning, which also starts execution once the plan has passed review, and the acceptance. No launch setting replaces them.
+Your decisions, as now:
+
+- Your approvals: the meaning, which also starts execution once the plan has passed review, and the acceptance. No launch setting replaces them.
+- Your word to start the reviewed plan, if you said "plan only" when you approved the meaning.
 - Your answers to the questions that the planner brings you.
-- A yes that names the session, before a planner session is closed or replaced by another.
+- A yes that names the session, before a planner session is closed or replaced by another. This includes the planning session of a finished idea or change, which the list of leftovers proposes to close.
 - A yes before an orchestration that the agent designed is used, and a yes to any departure from it.
 - A yes before a session is started in another repository.
 - A yes to each launch, if your setting is `always-ask`.
+- Your "now", when you want a follow-up started at once.
 - Your answers to the list of leftovers, for whatever you want removed.
+
+Steps that you take yourself:
+
 - Opening an idea's or a change's workspace in Paseo, to work in its planning session. The full control panel comes later.
 - **A message to the planner session after a long execution, when the result could not be delivered.** Under Paseo, today's kit already delivers a result to a planner session that is waiting. When that session is busy, or the delivery fails, it picks the result up when you next write to it. For Pi alone, delivery is not yet proven.
+- Starting a session by hand, from the text that you are given, when a start was refused or is impossible.
+- Taking the cleaned text to another repository yourself, when this machine has no verified checkout of it.
+- **Bringing the main checkout up to date, when the cleanup had to leave it as it was.** That happens when the main checkout was not clean, or was not on the default branch. The closing message tells you so, with the reason.
+- **Archiving the workspace of a finished idea or change in Paseo yourself,** until archiving it from the kit is proven.
+- **Removing a change's folder that was kept after the integration, only if the fallback for the layout holds.** A workspace of its own then holds the folder, so the cleanup keeps it and reports it, and removing it is left to you, as today ("Two parts are not yet proven").
 
 ## Questions for the owner
 
 ### Open
 
-None.
+None is waiting for your answer. One matter is left undecided for a later step, A4b, and is not asked of you now: what holds when several sessions work in the main checkout at the same time ("What changed after the review of the delivery").
+
+### Answered after the review of the delivery (2026-11-16)
+
+The planner put four points to you, lettered A to D, and asked for "approve" or for what to change. *Your answer:* "approve." (message 12 under "Owner answers"). The four points, and what was done for each, are in "What changed after the review of the delivery": A, the meaning as it was corrected after the audit; B, the fifth work session; C, how the main checkout is brought up to date after an integration; and D, a sixth work session to apply them.
 
 ### Answered after the audit (2026-11-16)
 
@@ -236,7 +264,7 @@ The design keeps one planner session for each change, in the project's main chec
 **Q6. May one sentence of the execute draft's purpose be changed?**
 *Your answer: fine.* *Done:* it stays held text for A4b.
 
-**Conflicts with the confirmed meaning.** One line of it is corrected by your choice after the audit. *Before:* "After cutover you open sessions from the harness's own list, by label. There is no multi-session panel until the after-cutover item." *After:* after cutover you see and work in the sessions in Paseo, one workspace for each idea and each change. Paseo is one adapter of the engine, and no rule depends on it. No other conflict was found. Seven departures from the roadmap's words or from today's kit are listed in `drafts/sessions.mapping.md`, "Departures":
+**Conflicts with the confirmed meaning.** One line of it is corrected by your choice after the audit. *Before:* "After cutover you open sessions from the harness's own list, by label. There is no multi-session panel until the after-cutover item." *After:* after cutover you see and work in the sessions in Paseo, one workspace for each idea and each change. Paseo is one adapter of the engine, and no rule depends on it. You confirmed the corrected line on 2026-11-16 (message 12). No other conflict was found. Seven departures from the roadmap's words or from today's kit are listed in `drafts/sessions.mapping.md`, "Departures":
 
 - **A return that waits in the records** (Q2) and **an executor profile** (Q1): you agreed to both.
 - **A session for an idea gets a label**, and **the command `session-launch` keeps its name** while its text is replaced: you agreed to both ("D3, agree. D4, fine").
@@ -244,7 +272,7 @@ The design keeps one planner session for each change, in the project's main chec
 - **The held text for execution lies outside the roadmap's A6b item.** It is there on your direction.
 - **Paseo stays, as one adapter.** The roadmap said "After cutover the kit does not use Paseo", and its A6b item had Pi as the only adapter designed in full. Your messages 8 to 11 change that.
 
-The roadmap's own text is brought into line when this change completes.
+The roadmap's item for this design is brought into line when this change completes. The last departure also changes sentences in three roadmaps: this one, the runtime roadmap, and item 7 of the roadmap on owner-configured models, which is the control panel. This change edits no roadmap. The route is a roadmap update (Roadmap Develop), which you start. The planner recommends it right after this change, before the runtime builds its session work.
 
 ## Owner answers
 
@@ -327,4 +355,10 @@ OR is it better to keep paseo as the orchestration engine? but optimize it to wo
 
 ~~~~text
 my requierment is that each idea/change is listed in a workspace and i can click and see the planning agent and its underlying sessions/subagents, to track everyhting happening. hoping we can adapt paseo to meet this requirement. sounds like A is the best option. I do find paseo orhcestratino clunky and error prone but maybe thats just the current implementaiton, although it has improved slowly as we worked on it.
+~~~~
+
+**Message 12, 2026-11-16,** from "Owner's answer (2026-11-16)" in `C/plan-review.md`, section "Change Review round 1: possible plan change". It answers the planner's question: "Reply 'approve' to say yes to A, B, C as recommended and D. Otherwise tell me which to change. I will not start anything on a partial or unclear answer this time." The four points, as the planner put them: A, the meaning as corrected after the audit; B, the fifth work session; C, the main checkout after an integration, as recommended; D, one more fix session, the sixth work session.
+
+~~~~text
+approve.
 ~~~~

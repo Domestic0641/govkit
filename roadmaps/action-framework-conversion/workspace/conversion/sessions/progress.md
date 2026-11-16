@@ -100,6 +100,12 @@ Each target was read again in the order below, after the owner sheet and the STA
 | `conversion/sessions/rows.md` (the locators of SD8 and R2359) and `conversion/sessions/mentions.md` (six reasons) | F3 | kept | 0 | Each locator names one place, and each reason adds one sentence that names where the Paseo part is now carried |
 | `conversion/sessions/for-owner.md`, above "Owner answers" (the opening; "What changed after the audit", which is new; two lines of "Resume, branch or fresh"; scenarios 1, 4, 5 and 7; three lines of "What you no longer do by hand"; "Questions for the owner", with N1 and N2 moved to the answered questions; the conflicts and the departures) | F3 | simplified | 3: "the runtime" and "an adapter" are explained at the top; the reading of the condition names its one limit, an idea's helpers; "The difference from today" says that the planner sessions are told apart by their names | |
 | The A6b section of `W/STATUS.md` (two lines added to the sitting table; "State after F3", with a new paragraph on the owner's answers after the audit, and the paragraphs on the drafts, the held text, the clauses, the rows, the departures, the audit and what is open) | F3 | kept | 0 | Each sentence states one fact with its file, its id or its count, as the earlier sittings' did |
+| Rule text of `drafts/sessions.md` that F4 changed (`sessions.cleanup` › "From where", its last two sentences, and "Report", its last sentence) | F4 | simplified | 2: in "From where", the new sentence no longer begins "Run from the primary checkout" and no longer says "itself", because the paragraph's first sentence already says from where the cleanup runs; in "Report", the new sentence is shorter | |
+| `drafts/sessions.md`, the opening paragraph (one sentence added) and the Kit source field of `sessions.cleanup` (three sentences added) | F4 | kept | 0 | Each sentence states one fact with its source or its place. Each shorter wording that was tried dropped one of them |
+| Held replacement text that F4 changed (`drafts/sessions.mapping.md`: H-S10, sentence 2) | F4 | kept | 0 | One sentence. It gives the two conditions in the owner's words, "clean and on the default branch", and the means in the adopted clause's word, a fast-forward. "Run from the primary checkout" is needed here, because the Effects cover both callers. As two sentences it read no more easily, and the clause table cites it as one. Every other word of H-S10 is as it was |
+| Prose of `drafts/sessions.mapping.md` that F4 changed (the opening; the short names; one sentence below "Draft items"; "Items F4 changed"; one sentence above the held items; the opening of "Clause tables"; clause 2 of the table for H-S10, and the sentence numbers of clauses 3, 4, 6 and 7; the last paragraph of departure D7; three rows of "Held for others"; "The route" in the held note for the roadmap; "Sessions that share the primary checkout: the two cases") | F4 | simplified | 1: in the two cases, "No removal is made of anything that" became "The cleanup removes nothing that" | The other new sentences each give one fact with its place, or one question that is left to decide. Clause 2 keeps its three parts, before, after and why, because the task asks for all three in the table |
+| `conversion/sessions/for-owner.md`, above "Owner answers" (the opening; "Three things are for you", and the line after it; "One consequence to know"; "One reading by the planner, and one that you confirmed"; "What changed after the review of the delivery", which is new; two sentences in scenario 7; two lines of "What you no longer do by hand"; "What the design still asks of you"; under "Questions for the owner", "Open" and "Answered after the review of the delivery"; the conflict with the confirmed meaning, and the sentences on the roadmaps) | F4 | simplified | 3: "One consequence to know" names the two conditions one after the other, where one sentence held both with an explanation inside it; point C of the new part is one sentence with a pointer, where it repeated "One consequence to know"; the line on the kept folder says who removes it | Under "Owner answers", message 12 is appended, and messages 1 to 11 are untouched, as the task requires |
+| The A6b section of `W/STATUS.md` (the "Next." line) | F4 | kept | 0 | Each sentence states one fact with its place, as the earlier sittings' did. The three older statements are a list, so that each can be found |
 
 ### Step 7: check and hand off
 
@@ -125,6 +131,8 @@ Each target was read again in the order below, after the owner sheet and the STA
 ```
 
 It was run again after this section was written, with the same result except `changedPaths`.
+
+*Note added by F4, 2026-11-16: the sentence above is wrong. The two runs gave the same output, `changedPaths` included (the change's `evidence.md`, section 2.2). S1's record is left as it was written.*
 
 **Done-when, point by point:**
 
@@ -538,4 +546,110 @@ More checks, by script:
 - The audit was not run again, as D8 says. Replays (c) and (e) were read against the new text and not repeated in full.
 - Nothing in the Paseo tables was run. A line marked "Proven by today's kit" was read in the kit's code as a command that the kit runs today. A line marked "Read in Paseo's code" rests on the planner's reading in `plan-review.md`.
 - The front end's check (`--drafts-problems`) starts a local server, which this sitting may not do. The orchestrator repeats it. The front end's parser shows `## Paseo` among the commands, as it already shows `## Pi`: both are headings under `# Harness adapters`, and neither adds a problem.
+- `openspec-kit2/`, the kit, the other drafts, the roadmaps and `C/` were read and not edited. Each change that one of them needs is a held item.
+
+## Sitting F4 (the corrections after Change Review round 1; Claude Fable 5.2, high; 2026-11-16)
+
+Started at `a93a4dbd`, on `change/design-planner-session-and-launches`, with a clean worktree and no `F4 review fixes` commit present. F4 applies the points of design D5, "After Change Review round 1". They are settled, and F4 did not reopen them. No audit runs again (design D8).
+
+| Step | State | Commit |
+|---|---|---|
+| 1. C: the main checkout after an integration | done | `F4 review fixes` |
+| 2. D1: sessions that share the primary checkout | done | `F4 review fixes` |
+| 3. D3: the route for the roadmaps | done | `F4 review fixes` |
+| 4. D4: two small stale lines | done | `F4 review fixes` |
+| 5. D2: the owner's sheet | done | `F4 review fixes` |
+| 6. The mapping, `rows.md` and `mentions.md` | done; the last two needed no change | `F4 review fixes` |
+| 7. Passages read again; "Rewrite coverage" | done | `F4 review fixes` |
+| 8. Check | done | `F4 review fixes` |
+| 9. This section and the handoff note | done | `F4 review fixes` |
+
+- **Read:** design D5 ("Owner's answers after the audit" and "After Change Review round 1"), "The files", "The plain-language pass" and D8; the change's `findings.md`, "Round 1", Stage 2 and the reviewer's four findings as returned; the change's `plan-review.md`, "Change Review round 1: possible plan change", in full; this file ("Sitting F3" with its handoff note, S1's step 7 and the coverage table) and `for-owner.md` in full; `drafts/sessions.md` (the opening, `sessions.planner-session`, `sessions.cleanup`, and `# Harness adapters` with the layout and the fallback); `drafts/sessions.mapping.md` (the opening, "Draft items", "Items F3 changed", H-S9 and H-S10 with their clause tables, the drafting choices, "Departures", "Held for others" and the held note for the roadmap); `rows.md`, `mentions.md` and `drift.md`, searched for every passage that F4 changes; the A6b section of `W/STATUS.md`; the change's `tasks.md`, section 7, its `evidence.md`, section 2.2, and its `proposal.md`, "Impact"; the check's script.
+- **Adopted and drafted text read for the held row on shared sessions:** in `openspec-kit2/framework.md`: `change.propose` (step 6 and its routes), `branch-cleanup`, `integrate`, `integrate-paths`, `admission`, `worktree`, `owner.authority`, `planning.unique-meaning`, the fact `git.changes` and the helper `git-changes`; `openspec-kit2/schema/action-schema.md`, §1, §6b and §7; `W/drafts/complete.mapping.md`, H-K1 to H-K4. `framework.md`, the schema, `runtime.md` and the drafts `complete.md`, `routing.md`, `execute.md` and `review.md` were searched for words on sessions that work at the same time, on uncommitted changes and on staging.
+- **Today's kit read:** `.openspec-kit/lib/branch-cleanup.mjs` (the update of the local default branch); `.openspec-kit/lib/integrate.mjs` (the merge in a temporary worktree); `.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`, steps 4 and 5; `.agents/skills/osgk-change-complete/SKILL.md`, its lines on the roadmap.
+
+### The result for each point of D5
+
+| Point | Result | Where |
+|---|---|---|
+| A: the meaning as corrected after the audit is confirmed by the owner, and the sheet says that the layout is confirmed | applied | `for-owner.md`: the opening; "Three things are for you"; "One reading by the planner, and one that you confirmed"; "What changed after the review of the delivery", point A and the layout; "Answered after the review of the delivery"; the conflict with the confirmed meaning; message 12. One remark: the reading of the owner's condition as five points is still shown as a reading, apart from its fifth point (the handoff note, decision 6) |
+| B: the fifth work session is confirmed by the owner | applied | `for-owner.md`: "What changed after the review of the delivery", point B; message 12 |
+| C, item 1: run from the primary checkout, the cleanup brings that checkout's default branch up to date itself, if the checkout is clean and on the default branch | applied | The mapping, H-S10, sentence 2; `sessions.cleanup` › "From where", its last two sentences |
+| C, item 2: otherwise the checkout is kept, and the closing message says so and says what is left to do | applied | H-S10, sentence 2: kept, and reported with the reason. `sessions.cleanup` › "Report", its last sentence: the reason, and what is left to do |
+| C, item 3: the clause is reworded in H-S10 and marked, with the reason; every other guard stays | applied | The mapping, "Clause tables", `branch-cleanup` · Effects, clause 2: reworded, with the text before and after and the owner's answer. The adopted clause's own words are kept, and one sentence is added. Clauses 1 and 3 to 7 are unchanged; four of them moved by one sentence number. H-S9 is unchanged |
+| C, item 4: `sessions.cleanup`, the row on the local default branch, and the owner's sheet | applied | `sessions.cleanup` › "From where" and "Report", with its Kit source; the mapping, "Held for others", the row on the local default branch, closed as decided with the date and the place of the new text; `for-owner.md`, "One consequence to know", and one sentence pair in scenario 7 |
+| D, item 1: a held item for A4b on sessions that share the primary checkout | applied | The mapping, "Held for others": the row "Sessions that share the primary checkout", for A4b with the complete drafts, and below the table "Sessions that share the primary checkout: the two cases". Each case has what the adopted text gives, with its place, and what is left to decide. Nothing is decided and no rule is added. It has no `H-S<n>` number (the handoff note, decision 3) |
+| D, item 2: the owner's sheet | applied | `for-owner.md`, "What the design still asks of you": two lists, 16 lines. The three steps that D5 names are there, and four more that the sheet states elsewhere. Two lines of "What you no longer do by hand" are qualified so that the two lists agree. The line "No question is open" is replaced, because it was not true as written (the handoff note, decision 5). The confirmations of A and B are recorded, and the layout is no longer called a reading |
+| D, item 3: the route for the roadmaps | applied | The mapping: "Held note for the roadmap", "The route"; departure D7, its last paragraph; the row on the roadmap in "Held for others". Also on the owner's sheet (the handoff note, decision 9). No roadmap is edited |
+| D, item 4: two small stale lines | applied | This file, S1's step 7: a dated note beside the sentence, and S1's record is not rewritten. `W/STATUS.md`, the A6b section: the "Next." line |
+
+**No point is "not applied".** Nothing goes back to the owner under design D8. No point needed a change to one of the eight decisions, an outcome part, a boundary or an earlier answer of the owner, so nothing was added under "Open" on the owner's sheet as a question.
+
+### Check
+
+`node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`, run from the worktree root on the final text before the commit, exited 0 with this output:
+
+```json
+{
+  "mergeBase": "137ebaa38e99b4caf87b705976ca4f1d8f2d5a80",
+  "checked": {
+    "rows": 34,
+    "mentions": 31,
+    "changedSources": 30,
+    "changedPaths": 32
+  },
+  "failures": {
+    "rows": [],
+    "mentions": [],
+    "neutral": [],
+    "drift": [],
+    "scope": []
+  }
+}
+```
+
+More checks, by script:
+
+- Every `sessions.<rule>` › "paragraph" on a line that F4 wrote resolves to a paragraph of `drafts/sessions.md`, and every `H-S<n>` on those lines is between 1 and 30.
+- Every table of the draft, the mapping, the sheet, the STATUS file and this file has the same number of cells in each line.
+- Each changed file ends with exactly one newline.
+- In `for-owner.md`, the text under "Owner answers" as it stood at `a93a4dbd` is unchanged byte for byte, and message 12 follows it. The message is the same, character for character, as in `plan-review.md`, and so is the planner's question.
+- F4 added no sentence that names Paseo to the draft, the mapping or the STATUS section. It names Paseo on the owner's sheet, and in this file where it reports on the sheet.
+- The front end's parser (`openspec-kit2/bin/lib/framework.mjs`, called without its server) reads `drafts/sessions.md` with the same items and fields as at `a93a4dbd`, and its check gives the same result for the file before and after.
+
+**Done-when, point by point:**
+
+- Every point of D5, "After Change Review round 1", has one of the two results in the table above.
+- The owner's sheet lists every step that it leaves to the owner, in "What the design still asks of you".
+- `--check` exits 0.
+- `git diff --name-only a93a4dbd` lists five files, all permitted: `W/STATUS.md`, `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, and `for-owner.md` and `progress.md` of this folder. `rows.md`, `mentions.md` and `drift.md` needed no change: no row's home or locator and no mention's disposition depends on the changed text, and the paragraph "Report" that row SD11 names is still there. `audit.md`, `README.md` and `sources.md` were not edited.
+
+### Handoff note (F4)
+
+**State.** F4 is complete in one commit on `change/design-planner-session-and-launches`, `F4 review fixes`. Nothing was built, launched, pushed or published. No other session was started, messaged or stopped, and no server was started. `C/tasks.md`, `C/evidence.md` and `C/findings.md` were not touched. No commit was amended.
+
+**Every point of D5, "After Change Review round 1", is applied:** A, B, C items 1 to 4, and D items 1 to 4. None is reported as not applied.
+
+**Held items.** No new `H-S<n>` item: the last one is still H-S30. H-S10 is changed. "Held for others" has one row closed (the local default branch), one new row (sessions that share the primary checkout) and one changed row (the roadmap, which now names the route).
+
+**Decisions that Change Review should judge.** Each is inside D5, and each goes a little beyond its words:
+
+1. **The words of H-S10.** The adopted clause is kept word for word, and one sentence is added for the caller's own checkout. The sentence asks the owner's two conditions, clean and on the default branch, and not "idle", which the adopted clause asks of a checkout that is not the caller: the caller is itself at work in its own checkout. The sentence says "brings that checkout's default branch up to date itself, by a fast-forward", so that the means stays the adopted clause's.
+2. **"Clean" and "idle" are not defined.** They are the adopted clause's words. What they ask when other sessions work in the same checkout is one of the things left to decide, so F4 wrote no reading of them into H-S10 or its clause table.
+3. **The held item of D, item 1, is a row with a note below the table, and has no `H-S<n>` number.** An `H-S<n>` item gives text that A4b adopts, and this one decides nothing and gives none. F3 did the same for the roadmap. The row alone would have been one very long cell.
+4. **What the note says is left to decide.** Three questions for the first case and five for the second. They are F4's reading of what the adopted text leaves open, and they are questions only. The note also states two facts about today's kit, marked as today's: where today's helper makes the merge, and what today's command counts as not clean.
+5. **"No question is open" is replaced on the owner's sheet.** No question waits for the owner's answer, and the sheet now says that. It also names the one matter that is left undecided, for A4b, because the reviewer's finding was that the sheet called everything settled when it was not.
+6. **One reading stays a reading.** Point A names four parts: where the planner session works, Paseo as one adapter, the layout, and the models for tasks. The first four points of the planner's reading of the owner's condition (the name, the short list, the overview, and saying where a harness falls short) are not among them. The sheet therefore still shows that reading as one, says that its fifth point is confirmed, and counts three readings where it had four.
+7. **Four more steps are in the list of what is left to the owner,** beside the three that D5 names: the owner's word to start a plan held with "plan only"; the owner's "now" for a follow-up; starting a session by hand when a start was refused or is impossible; and taking the cleaned text to another repository when this machine has no checkout of it. Each was already stated elsewhere on the sheet. The line on closing a planner session now also names the finished target's own.
+8. **Two parts of the sheet changed that D5 does not name,** so that the sheet agrees with itself: scenario 7 says that the closing message reports on the main checkout, and "Questions for the owner" has a short part for the answer after the review of the delivery.
+9. **The route for the roadmaps is also on the owner's sheet.** D5 names the held note. The sheet said that the roadmap's own text is brought into line when this change completes, which left out a step that the owner starts. It now names the roadmap update, as a step of this change and not of the design.
+10. **What is left to do, in `sessions.cleanup` › "Report".** The rule says what: bring the default branch up to date once the checkout is clean and on the default branch. It does not say who. The owner's sheet gives the step to the owner, as D5 does.
+11. **In `W/STATUS.md`, only the "Next." line changed.** "State after F3" is F3's record. Three of its statements are older than F4, and the "Next." line names them. The orchestrator adds F4's row to the sitting table (task 7.2).
+12. **"The roadmap is reconciled at Change Complete" stays** in departures D5, D6 and D7 and in "Held for others". The route that F4 added stands beside it: the completion brings the A6b item into line, and the Roadmap Develop update carries the changed sentences into the three roadmaps.
+
+**Limits of this sitting.**
+
+- No audit ran, as D8 says, and no replay was repeated.
+- Nothing was run against a session, and nothing in the cleanup was run. The clause for the caller's own checkout is held text, and the runtime builds it.
+- The front end's check (`--drafts-problems`) starts a local server, which this sitting may not do. The orchestrator repeats it.
 - `openspec-kit2/`, the kit, the other drafts, the roadmaps and `C/` were read and not edited. Each change that one of them needs is a held item.
