@@ -652,4 +652,108 @@ that need them. Choosing it would be a text change for F1.
 
 ### Owner's answers
 
-Pending.
+The owner answered on 2026-11-16, in this planner session. The message is
+kept word for word. Two trailing spaces at line ends were removed, and
+nothing else.
+
+~~~~text
+It quotes the question word for word, says which session asked, and gives its own recommendation after the quotation.=> we dont need to be so strict. teh planner is free to paraphrase and editorialize. it is accountable  and can use judgment in how to manage up on bhealf of its subagents. of course priority would be to preserve accurate effective communication.
+The worker that asked does not resume: a new one takes over and reads the records.=> Is this always the best practice. The decision about contex freshness should be about what context does the executor to be most efective and token efficient. if the executor is reay to rpoceed pending a small question then starting fresh culd be hugely wasteful. but if the executor was going on a tangent and was off base, maybe fresh context makes sense.
+An execution takes hours=> would be great to be able to see status update (task ledger update that the executor is supposed to be emitteing anyway).
+
+FUTURE IDEA- I will want to develop a planner capability to assess the nuance and complexity of a task to assign the right model... eg tasks requirement highly nuananced judgment + but low detail/compelxity may be fable low. OR tasks requiring nuanced judgment + average detail /complexity may be opus medium.... tasks with nuanced ugment and extremy detail - opus high ,,, thats a future idea that i want to impleemnt but will come later.,
+
+i actually liketo seee execution happen automatically after meaning approval as slong as plan review findings can be impleemnted within the scope of approved meaning. i want to revert that to reflect current kit behaviour.Yeah, so we need, regarding question one, I think we need to decouple the profiles from the model selection because, and context, because what if, like normally I would want the executor to be like a Sonnet medium, and maybe it will delegate to either delegate within context to itself, like as the execution worker, or it could delegate to a fresh context haiku worker. But if it's an exceptionally complex change, and I ask it to use Opus low for execution and Opus medium or high for planning, like that should be possible. So, and that kind of speaks to my idea of separating the model selection criteria from the profile. But I really don't want to overcomplicate things out of the gate. I think that can be a later addition. So tell me how to. So what maybe just tell me more about your recommendation. I don't know what A4B is, or Q7 and so on. You're just using codes. Agree Q2, agree with recommendation Q3. And by the way, Q2, like we should have some safeguards so that we don't have multiple overlapping sessions doing the same things, which I've seen happen. Q3, I agree, yes. Q4, agree with the recommendation. We should only close other sessions very cautiously with explicit approval. Q5, Q5, I agree that we should... Focus the always on on only what's essential and the rest should be only shown when needed. Q6, fine. D3, agree. D4, fine.
+~~~~
+
+### Sorting of the answers
+
+Each answer is sorted as design D6 says: no change, text change, or
+meaning change. The labels A1 to A12 are this record's.
+
+| | The owner's point | Sorted as | Why |
+|---|---|---|---|
+| A1 | The planner need not quote a worker's question word for word. It may paraphrase and add its own view, and it is accountable for accurate communication | **Meaning change** | Outcome part 3 of the confirmed meaning is "questions quoted through the planner", and design D5 point 3 settles the quotation |
+| A2 | Whether the worker that asked resumes, or a fresh one takes over, is a judgment about what makes the work most effective and cheapest in tokens | **Meaning change** | Design D5 point 3 settles that the worker "does not wait" and that the answer reaches "the next worker". The interface then also needs a way to send the answer to a session that is still open |
+| A3 | During a long execution the owner wants to see a status update from the task ledger | Text change | Inside decision 5. The planner session can report progress from what the executor has committed, at the owner's message |
+| A4 | Future idea: the planner assesses how much judgment and detail a task needs, and assigns the model | No change | The owner says it comes later. It is recorded here and is not part of this change. Nothing in the drafts blocks it |
+| A5 | Execution should start by itself after the meaning approval, provided Plan Review's findings can be fixed inside the approved meaning. Revert to the current kit's behaviour | **Meaning change** | The adopted text of the new framework asks for a separate execution approval (`K/framework.md`: `change.propose` step 5, "execution is approved separately"; `review.planning` step 8, `execute-now-or-hold`). Reversing it needs held replacement text for passages that the confirmed outcome does not cover, and it goes beyond the roadmap's A6b item |
+| A6 | Q1 (an `executor` profile): the owner asks for a plainer explanation, and wants profiles kept apart from model choice, as a later addition | **Open** | Not answered yet. The planner explains and asks again |
+| A7 | Q2: agreed | No change | |
+| A8 | With Q2: safeguards so that several sessions do not do the same work at once | Text change | Inside outcome part 4. The start operation and the launch rule gain a check for an open session with the same target, action and profile |
+| A9 | Q3: agreed | No change | |
+| A10 | Q4: agreed. Other sessions are closed only cautiously, with explicit approval | Text change | Inside decision 2, which removes without asking only a session's own finished workers. Taking over from another planner session asks for an explicit yes to close it, and so does replacing an older planner session |
+| A11 | Q5: keep always-on only what is essential, and show the rest when needed | Text change | The shorter option of the planner's note |
+| A12 | Q6, D3 and D4: agreed | No change | |
+
+### Result
+
+**Not yet stable for execution.** Three answers are meaning changes (A1,
+A2 and A5), and Q1 is open (A6). Under design D6 step 4, the meaning
+changes go through the protected-planning confirmation, Change Update
+and Plan Review before Change Execute is launched again. The text
+changes (A3, A8, A10 and A11) are F1's work once execution resumes.
+
+### Proposed correction (pending the owner)
+
+Presented to the owner on 2026-11-16 for confirmation, with a plain
+explanation of Q1.
+
+**C1. Questions come through the planner, in the planner's words (A1).**
+- *Before:* the planner quotes the worker's question word for word,
+  names the session that asked, and puts its recommendation after the
+  quotation. The answer is never retold to the worker.
+- *After:* the worker still writes its exact question into the records.
+  The planner presents it in its own words. It may combine questions,
+  add context and give its view, and it is accountable for giving the
+  owner an accurate picture. The owner's answer is still recorded in the
+  owner's words. The planner may brief the worker in its own words, and
+  the recorded answer stays the authority.
+
+**C2. Resume or fresh is a judgment (A2).**
+- *Before:* the worker that asked never resumes. A new one takes over
+  and reads the records.
+- *After:* the session that started the worker decides, by what makes
+  the work most effective for the fewest tokens. It resumes the same
+  session with the answer when that session was on track and needed only
+  the answer. It starts a fresh one when the session was off track, when
+  its context is spent, or when the answer changes the task. It records
+  the choice and the reason in one line. A worker still never asks the
+  owner directly. The interface gains sending a message to a session
+  that its caller started. Delivering a message into an idle session is
+  unproven in Pi, as waking a planner session is. When it cannot be
+  done, a fresh session reads the records.
+
+**C3. Execution follows the meaning approval (A5).**
+- *Before* (adopted text of the new framework): after the plan passes
+  review, the owner is asked once more to approve execution or to hold.
+- *After* (as in today's kit): the owner's approval of the meaning also
+  approves execution inside the approved effects. Execution starts by
+  itself once the plan passes review, when every review finding was
+  fixed inside the approved meaning. The owner can say "plan only" at
+  the approval to hold. A finding that needs a meaning change comes back
+  to the owner, and that approval again covers execution.
+- *How:* held replacement text for A4b, each with its clause table, for
+  `change.propose` step 5, `review.planning` step 8 and its routes, the
+  rule text at `K/framework.md` that says a passed plan stops before
+  execution, the "spanning correction" sentence, step 8 as drafted in
+  `W/drafts/review.md`, and the launch table of `sessions.launches`.
+  This goes beyond the roadmap's A6b item and is recorded as a
+  departure.
+
+**What stays.** The other outcome parts, the eight decisions, the
+boundaries, the write paths, the models and the effect envelope. No
+sitting is added. F1 was conditional and now runs. The audit checks the
+corrected design, and its replay (a) follows C1 and C2.
+
+**Affected plan surfaces:** `C/proposal.md` (a section recording the
+correction, "What Changes" and "Outcome and burden"); `C/design.md` D5
+(points 3, 4 and 6, and a new point for C3), D6, D7 (part 4(a), part 5
+and part 6) and D8; `C/sittings/f1-owner-answers.md` and
+`C/sittings/s2-audit.md`. `C/confirmed-meaning.md` keeps the owner's
+first confirmation word for word.
+
+**Sequence after the owner's yes:** Change Update in this session
+(coverage `bounded`: the result and its framing stay), Plan Review in
+this session, then Change Execute resumes at task 3.2 without another
+question.
