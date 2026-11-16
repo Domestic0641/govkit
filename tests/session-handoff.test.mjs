@@ -1374,7 +1374,13 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     }
     if (args[0] === 'wait') return JSON.stringify({ status: agents.get(args[1])?.Status === 'running' ? 'timeout' : 'idle' });
     if (args[0] === 'archive') agents.get(args[1]).Archived = true;
-    if (args[0] === 'agent' && args[1] === 'update') agents.get(args[2]).labels.push(...args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : [])));
+    if (args[0] === 'agent' && args[1] === 'update') {
+      // Paseo sets a label by key: a new key=value replaces any existing label with the same key.
+      const target = agents.get(args[2]);
+      for (const pair of args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : []))) {
+        target.labels = [...target.labels.filter(l => l.split('=')[0] !== pair.split('=')[0]), pair];
+      }
+    }
     return '{}';
   };
   const profiles = await profilesFrom({ version: 1, 'launch-approval': profile, roles: {
@@ -1384,7 +1390,9 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     checkpoint: 'abc', entry, profiles, approval: approval ?? { ownerWords: 'yes' },
     readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
     checkAdmission: admit, launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
-    inspectWorktrees: () => [{ cwd: workspace, branch: `change/${change}`, checkpoint: 'abc' }], run, ...extra };
+    inspectWorktrees: () => [{ cwd: workspace, branch: `change/${change}`, checkpoint: 'abc' }], run,
+    // The temporary directories are not Git repositories: the workspace and repository form one repository, `elsewhere` another.
+    gitCommonDir: dir => (dir === elsewhere || dir.startsWith(`${elsewhere}/`) ? 'repo-elsewhere' : 'repo-main'), ...extra };
   return { options, calls, sends, agents, workspace, elsewhere, labelled, start: more => sessionHandoff('start', { ...options, ...more }),
     clean: () => rm(root, { recursive: true, force: true }) };
 }
@@ -1953,8 +1961,9 @@ if (args[0] === 'project') out(state.projects);
 else if (args[0] === 'workspace') out(state.workspaces);
 else if (args[0] === 'provider' && args[1] === 'ls') out([{ provider: 'pi', status: 'available' }]);
 else if (args[0] === 'provider') out([{ id: 'claude-bridge/claude-opus-5-5', thinkingOptionIds: ['low', 'medium'] }]);
-else if (args[0] === 'ls') out([]);
+else if (args[0] === 'ls') out(state.callerCwd && args.includes('--label') && readFileSync(process.env.STUB_LOG, 'utf8').includes('"agent","update"') ? [{ id: 'caller' }] : []);
 else if (args[0] === 'run') out({ agentId: 'new' });
+else if (args[0] === 'inspect' && args[1] === 'caller') out({ Id: 'caller', Archived: false, Cwd: state.callerCwd, Provider: 'pi', Status: 'running' });
 else if (args[0] === 'inspect') {
   const last = runs().at(-1).args;
   out({ Id: 'new', Archived: false, Cwd: state.workspaces.find(w => w.workspaceId === last[last.indexOf('--workspace') + 1]).cwd, Provider: 'pi', Model: 'claude-bridge/claude-opus-5-5', Thinking: 'low' });
@@ -2302,9 +2311,16 @@ test('the dagster-etl work form launches under ask-on-escalation on the job appr
     const cwd = await addForeignWorkspace(f);
     const task = join(f.root, 'task.txt'); await writeFile(task, 'Run the job.');
     const args = ['start', '--work', '--task-file', task, '--model', 'claude-bridge/claude-opus-5-5', '--thinking', 'low', '--workspace', cwd, '--approval', 'job approved: nightly etl', '--work-id', 'job-1'];
-    const result = await withCommandEnv(f, () => main(args, f.primary));
+    // The launching agent runs in the target's repository, so it becomes the work's planner just before the launch.
+    const state = JSON.parse(await readFile(join(f.root, 'state.json'), 'utf8'));
+    await writeFile(join(f.root, 'state.json'), JSON.stringify({ ...state, callerCwd: cwd }));
+    const result = await withCommandEnv(f, () => { process.env.PASEO_AGENT_ID = 'caller'; return main(args, f.primary); });
     assert.equal(result.status, 'launched', JSON.stringify(result));
     assert((await sentOf(f)).startsWith('Work session approval: "job approved: nightly etl"'));
+    const names = (await f.calls()).map(c => c.args[0]);
+    const update = (await f.calls()).find(c => c.args[0] === 'agent');
+    assert.deepEqual(update.args, ['agent', 'update', 'caller', '--json', '--label', 'osgk-work-planner-job-1=yes']);
+    assert(names.indexOf('agent') < names.indexOf('run'));
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
 
@@ -2377,11 +2393,11 @@ const workPlanner = (extra = {}) => ({ labels: ['osgk-work=job-1', 'osgk-role=pl
 const workStart = (w, more = {}) => w.start({ entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high', ...more });
 
 test('work launches with --work-id carry osgk-work labels and never osgk-change', async () => {
-  const w = await world({});
+  const w = await world({ exec: {} });
   try {
     assert.equal((await workStart(w, { workId: 'job-1' })).status, 'launched');
     assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-work=job-1', 'osgk-role=worker']);
-    const w2 = await world({});
+    const w2 = await world({ exec: {} });
     try {
       const reviewer = await workStart(w2, { workId: 'job-1', role: 'reviewer', model: undefined, thinking: undefined,
         profiles: await profilesFrom({ ...profileBase, roles: { reviewer: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } }) });
@@ -2402,26 +2418,133 @@ test('work launches with --work-id carry osgk-work labels and never osgk-change'
   } finally { await w.clean(); }
 });
 
-test('mark-planner --work-id labels the caller off a change branch and refuses change-role sessions', async () => {
+const touched = w => w.calls.filter(args => ['run', 'agent'].includes(args[0])).map(args => args[0]);
+
+test('E1: a work start registers the launcher as planner per work id, just before the launch', async () => {
+  const w = await world({ exec: executor() });
+  try {
+    assert.equal((await workStart(w, { workId: 'job-1' })).status, 'launched');
+    assert.deepEqual(w.calls.find(args => args[0] === 'agent'), ['agent', 'update', 'exec', '--json', '--label', 'osgk-work-planner-job-1=yes']);
+    assert.deepEqual(touched(w), ['agent', 'run']);
+    assert.deepEqual(w.agents.get('exec').labels, ['osgk-change=x', 'osgk-role=executor', 'osgk-work-planner-job-1=yes']);
+    // A second id adds its own label and keeps the first (the per-id key, not one fixed key).
+    assert.equal((await workStart(w, { workId: 'job-2' })).status, 'launched');
+    assert.deepEqual(w.agents.get('exec').labels,
+      ['osgk-change=x', 'osgk-role=executor', 'osgk-work-planner-job-1=yes', 'osgk-work-planner-job-2=yes']);
+    // Relaunching for a registered id labels nothing more.
+    const updates = w.calls.filter(args => args[0] === 'agent').length;
+    assert.equal((await workStart(w, { workId: 'job-1' })).status, 'launched');
+    assert.equal(w.calls.filter(args => args[0] === 'agent').length, updates);
+  } finally { await w.clean(); }
+});
+
+test('E1: an existing planner in the repository, or --role planner, labels nothing', async () => {
+  for (const [name, seed, more] of [
+    ['either label style: old', () => ({ exec: {}, wp: workPlanner() }), {}],
+    ['either label style: new', () => ({ exec: {}, wp: { labels: ['osgk-work-planner-job-1=yes'] } }), {}],
+    ['the caller itself', () => ({ exec: { labels: ['osgk-work-planner-job-1=yes'] } }), {}],
+    ['--role planner', () => ({}), { role: 'planner', model: undefined, thinking: undefined, env: { PASEO_AGENT_ID: undefined } }],
+  ]) {
+    const w = await world(seed);
+    try {
+      const { env, ...rest } = more;
+      const profiles = rest.role ? await profilesFrom({ ...profileBase, roles: { planner: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } }) : undefined;
+      const result = await workStart(w, { workId: 'job-1', ...rest, ...(profiles ? { profiles } : {}), ...(env ? { env: { ...w.options.env, ...env } } : {}) });
+      assert.equal(result.status, 'launched', `${name} ${JSON.stringify(result)}`);
+      assert(!w.calls.some(args => args[0] === 'agent'), name);
+    } finally { await w.clean(); }
+  }
+});
+
+test('E1: no planner can be registered, so the start refuses with the manual handoff and launches nothing', async () => {
+  const cases = [
+    ['no PASEO_AGENT_ID', () => ({ exec: {} }), { env: { PASEO_AGENT_ID: undefined } }, {}],
+    ['caller outside the target repository', ({ elsewhere }) => ({ exec: { Cwd: elsewhere } }), {}, {}],
+    ['caller unknown', () => ({}), {}, {}],
+    ['label not confirmed', () => ({ exec: {} }), {}, { noLabel: true }],
+    ['lookup fails', () => ({ exec: {} }), {}, { lookupFails: true }],
+  ];
+  for (const [name, seed, more, flags] of cases) {
+    const w = await world(seed);
+    const run = async args => {
+      if (flags.noLabel && args[0] === 'agent') return '{}';
+      if (flags.lookupFails && args[0] === 'ls') throw Error('daemon down');
+      return w.options.run(args);
+    };
+    try {
+      const { env, ...rest } = more;
+      const result = await workStart(w, { workId: 'job-1', run, ...rest, ...(env ? { env: { ...w.options.env, ...env } } : {}) });
+      assert.equal(result.status, 'refused', `${name} ${JSON.stringify(result)}`); assert.equal(result.reason, 'work-planner-not-registered', name);
+      assert(result.manualHandoff, name);
+      assert(!w.calls.some(args => args[0] === 'run'), name); assert.equal(w.sends.length, 0, name);
+    } finally { await w.clean(); }
+  }
+  // A start refused by placement leaves no label.
+  const placed = await world({ exec: {} });
+  try {
+    const result = await workStart(placed, { workId: 'job-1', inspectWorktrees: () => [] });
+    assert.equal(result.reason, 'packet-checkpoint-or-worktree-mismatch');
+    assert(!placed.calls.some(args => args[0] === 'agent')); assert.deepEqual(placed.agents.get('exec').labels, []);
+  } finally { await placed.clean(); }
+});
+
+test('E3: a work return reaches a planner in another worktree of the same Git repository only', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-repo-'));
+  const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, '-c', 'user.email=t@example.invalid', '-c', 'user.name=T', ...args], { encoding: 'utf8' });
+  const main = join(root, 'main'); const linked = join(root, 'linked'); const other = join(root, 'other');
+  git(root, 'init', '-q', '-b', 'main', main); git(main, 'commit', '--allow-empty', '-q', '-m', 'm');
+  git(main, 'worktree', 'add', '-q', '-b', 'side', linked);
+  git(root, 'init', '-q', '-b', 'main', other);
+  const w = await world({ worker: { Cwd: linked }, wp: workPlanner({ Cwd: main }),
+    both: { labels: ['osgk-work-planner-job-9=yes', 'osgk-work=job-9', 'osgk-role=planner'], Cwd: main },
+    elsewhere1: { labels: ['osgk-work-planner-job-7=yes'], Cwd: other }, mine7: { labels: ['osgk-work-planner-job-7=yes'], Cwd: main } });
+  const real = { gitCommonDir: undefined };
+  try {
+    const opts = (more = {}) => returnOptions(w, { repository: linked, ...real, ...more });
+    // Old labels, planner in the main worktree, caller in a linked one.
+    let result = await returnToWorkPlanner(opts());
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.sessionId, 'wp');
+    // The new label alone, and an agent carrying both styles counts once.
+    for (const id of ['job-7', 'job-9']) {
+      w.sends.length = 0;
+      result = await returnToWorkPlanner(opts({ workId: id }));
+      assert.equal(result.status, 'returned', `${id} ${JSON.stringify(result)}`); assert.equal(result.sessionId, id === 'job-7' ? 'mine7' : 'both');
+    }
+    // A planner in a separate repository is ignored: not found, and it never makes a local planner ambiguous (job-7 above).
+    w.agents.delete('mine7'); w.sends.length = 0;
+    result = await returnToWorkPlanner(opts({ workId: 'job-7' }));
+    assert.equal(result.status, 'fallback'); assert.equal(result.reason, 'planner-not-found'); assert.equal(w.sends.length, 0);
+    // Its repository cannot be read: not counted either.
+    result = await returnToWorkPlanner(opts({ workId: 'job-1', repository: join(root, 'missing') }));
+    assert.equal(result.reason, 'planner-not-found');
+  } finally { await w.clean(); await rm(root, { recursive: true, force: true }); }
+});
+
+test('mark-planner --work-id adds the per-id planner label to the caller and keeps change labels', async () => {
   const w = await world(({ elsewhere }) => ({ me: {}, away: { Cwd: elsewhere }, exec: executor(), plan: planner() }));
   const mark = (id, more = {}) => markPlanner({ workId: 'job-1', repository: w.workspace, platform: 'linux', env: { PASEO_AGENT_ID: id },
     launcher: { executable: '/stub' }, run: w.options.run, ...more });
   try {
     const marked = await mark('me');
     assert.equal(marked.status, 'marked', JSON.stringify(marked));
-    assert.deepEqual(w.agents.get('me').labels, ['osgk-work=job-1', 'osgk-role=planner']);
+    assert.deepEqual(w.agents.get('me').labels, ['osgk-work-planner-job-1=yes']);
     assert.equal((await mark('away')).reason, 'mark-planner-wrong-worktree');
+    // A change's executor or planner gains the label and keeps its change role (no role conflict any more).
     for (const id of ['exec', 'plan']) {
-      const refused = await mark(id, { change: 'x' });
-      assert.equal(refused.reason, 'mark-planner-role-conflict', id);
-      assert(!w.agents.get(id).labels.includes('osgk-work=job-1'), id);
+      const result = await mark(id, { change: 'x' });
+      assert.equal(result.status, 'marked', `${id} ${JSON.stringify(result)}`);
+      assert.deepEqual(w.agents.get(id).labels.slice(0, 2), ['osgk-change=x', `osgk-role=${id === 'exec' ? 'executor' : 'planner'}`]);
+      assert(w.agents.get(id).labels.includes('osgk-work-planner-job-1=yes'), id);
     }
+    assert.equal((await mark('me')).status, 'marked'); // idempotent
+    assert.deepEqual(w.agents.get('me').labels, ['osgk-work-planner-job-1=yes']);
   } finally { await w.clean(); }
 });
 
 const returnOptions = (w, more = {}) => ({ workId: 'job-1', packetText: 'Result: blocked on X.', repository: w.workspace, platform: 'linux',
   env: { PASEO_AGENT_ID: 'worker' }, launcher: { executable: '/stub' }, run: w.options.run, profiles: w.options.profiles,
-  inspectCheckout: () => ({ repositoryRoot: w.workspace }), readSource: w.options.readSource, checkAdmission: admit, inspectWorktrees: w.options.inspectWorktrees, ...more });
+  inspectCheckout: () => ({ repositoryRoot: w.workspace }), readSource: w.options.readSource, checkAdmission: admit, inspectWorktrees: w.options.inspectWorktrees,
+  gitCommonDir: w.options.gitCommonDir, ...more });
 
 test('return sends once to the idle labelled planner and starts nothing', async () => {
   const w = await world({ worker: {}, wp: workPlanner(), other: executor() });
@@ -2456,7 +2579,8 @@ test('return fallbacks: only planner-not-found with approval starts one fresh pl
     ['planner-ambiguous', () => ({ worker: {}, a: workPlanner(), b: workPlanner() })],
     ['planner-busy', () => ({ worker: {}, a: workPlanner({ Status: 'running' }) })],
     ['planner-provider-mismatch', () => ({ worker: {}, a: workPlanner({ Provider: 'claude' }) })],
-    ['planner-wrong-worktree', ({ elsewhere }) => ({ worker: {}, a: workPlanner({ Cwd: elsewhere }) })],
+    // A planner in another repository is not this work's planner (it was `planner-wrong-worktree` when the route compared worktrees).
+    ['planner-not-found', ({ elsewhere }) => ({ worker: {}, a: workPlanner({ Cwd: elsewhere }) })],
   ];
   const profiles = await profilesFrom({ ...profileBase, roles: { planner: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } });
   for (const [reason, seed] of cases) {
