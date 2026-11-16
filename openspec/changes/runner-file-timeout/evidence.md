@@ -1,0 +1,52 @@
+# Evidence: runner-file-timeout
+
+## 1.1 groupTimeout helper
+
+`groupTimeout` added to `scripts/test-rules.mjs` below `fileLimit`, as design Decision 1. Proof: E1 (task 2.1).
+
+## 1.2 runTests use
+
+`runTests` computes `laneTimeout`, uses `groupTimeout` for `--test-timeout` (ms), prints the Decision 2 progress line, and the comment above it is updated. No other runner lines changed (`git diff scripts`). `node --check` passes; behaviour proof: E1, E2, E3.
+
+## E1 unit (task 2.1)
+
+Test "group timeout is the largest file timeout capped at the lane timeout" in `tests/test-rules.test.mjs`: default 120; `fileSeconds: 90` -> 180; lane cap 30 -> 30; 150 s entry with cap 240 -> 240. `node --test tests/test-rules.test.mjs`: 29 pass, 0 fail.
+
+## 3.1 docs/testing.md
+
+Edited per the design Documentation Plan: Budget and timeout (per-test timeout checked after the run; group file timeout), Known runner defect paragraph removed (lane-line sentence kept), "How the entry points run" wording, `test-rules` row, and the four split-reason entries (`branch-cleanup`, `agent-action-runtime`, `openspec-archive-rehearsal`, `pi-extension`). The "small-test timeout catches the cost" sentence is unchanged. Wording only. Same-context rewrite: the edited passages were reread and reconciled with design Decision 2 and the Documentation Plan; no meaning beyond the plan was added. Match with E2 output: see E4 below.
+
+## E2 real runner (task 4.1)
+
+Both cases met acceptance; commands, output and cleanup check in `evidence/real-runner.md`. Medium file passed at 24 s (was stopped at 20 s before); small slow test named by the after-run check; `laneBudget: 2` stopped the hung file at 4.0 s with `file timeout 4 s`, named, exit 1.
+
+## E3 full runs (task 4.2)
+
+Environment note: the worktree has no gitignored `node_modules`, so a first `./osgk-test --integration` run failed on `Cannot find package '@earendil-works/pi-coding-agent'` in the twelve `agent-action-runtime*` files (environment, not the change). For the reruns, a temporary symlink `node_modules` -> the main checkout's ignored `node_modules` was used (local, no install, no network) and removed afterwards.
+
+- `./osgk-test` (fast tier): exit 0. Progress lines `running 11 small file(s), file timeout 30 s` and `running 5 medium file(s), file timeout 30 s` (lane cap); `lane: 2.6 s of 15 s budget, 30 s timeout`.
+- `./osgk-test --integration` (with the link): exit 0. `running 47 medium file(s), file timeout 120 s; per-test timeout 20 s checked from recorded times`; `lane: 149.2 s of 120 s budget, 240 s timeout (over budget)`. Over budget but within the timeout, which prints and does not fail. The lane budget excess is host load/timing on this run and is not caused by the runner change; lane time on the base was not remeasured here (limitation).
+- `node scripts/pre-integration-check.mjs` on the committed state: exit 0 in `mode=skip` ("only untested paths changed" relative to base, because the code is uncommitted at this point); the two-file small run printed `file timeout 120 s`, lane 0.3 s. This does not exercise the delivery; the staged-delivery `./osgk integration-check run` below is the real pre-integration record.
+
+## E1 and E4 results
+
+- E1: `node --test tests/test-rules.test.mjs`: 29 pass, 0 fail (above).
+- E4: the edited `docs/testing.md` passages (per-size group file timeout, 120 s default, lane cap, hung test runs until the group timeout, after-run per-test check) match the E2 output in `evidence/real-runner.md` (`file timeout 120 s`, `file timeout 4 s`, Node stop at 4.0 s, after-run `over timeout` naming).
+
+## Pre-integration check (staged delivery, before this record)
+
+Run with the temporary `node_modules` link (removed afterwards).
+
+```
+pre-integration check: pass
+tree: 1d2f34743c6abafb45089da14f9294a9845deb0b
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 138743ms
+output tail:
+test-rules: lane: 138.4 s of 120 s budget, 240 s timeout (over budget)
+pre-integration check: mode=full base=818866f4b1ca78b893076e10b3e42833641873aa (docs/testing.md is outside the untested paths)
+```
+
+The lane was over budget (but within its timeout) in the full runs, so it printed and did not fail. Base lane time was not remeasured; this change only alters the Node timeout, not test work.

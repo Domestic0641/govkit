@@ -35,6 +35,13 @@ export function fileLimit(path, size, limits = TEST_LIMITS) {
   return limits[path]?.fileSeconds ?? BUDGETS[size].file;
 }
 
+// Seconds for one size group's `--test-timeout`, which Node applies to each
+// whole file: the largest file timeout in the group, capped at the lane timeout.
+export function groupTimeout({files, size, laneTimeout, limits = TEST_LIMITS}) {
+  const longest = Math.max(...files.map((file) => fileLimit(file, size, limits) * TIMEOUT_FACTOR));
+  return Math.min(longest, laneTimeout);
+}
+
 // Compare timing lines with budgets. `entries` are the reporter's lines with
 // repository-relative `file`. Only a test or file over TIMEOUT_FACTOR x its
 // budget sets `failed`, and so does a lane total over TIMEOUT_FACTOR x its
@@ -185,8 +192,9 @@ function pruneRunLogs(logRoot, keep = LOG_RUNS_KEPT) {
 }
 
 // Shared runner. Runs the static check, refuses files without a size, runs
-// one `node --test` per size with that size's per-test timeout, then checks
-// file times and prints the lane total. Returns the exit code.
+// one `node --test` per size with that group's file timeout (Node applies
+// `--test-timeout` to each whole file), then checks test, file and lane times
+// from the recorded timings and prints the lane total. Returns the exit code.
 export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase, laneBudget = BUDGETS.lane}) {
   const problems = await staticCheck({cwd, resolveBase});
   const fatal = problems.filter((p) => p.rule !== 'ratchet-base-unresolved' || failOnUnresolvedBase);
@@ -212,13 +220,14 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     const started = performance.now();
     const entries = [];
     const groupResults = [];
+    const laneTimeout = laneBudget * TIMEOUT_FACTOR;
     for (const size of ['small', 'medium']) {
       const group = runnable.filter((file) => TEST_SIZES[file] === size);
       if (!group.length) continue;
-      const timeout = BUDGETS[size].test * TIMEOUT_FACTOR * 1000;
+      const timeout = groupTimeout({files: group, size, laneTimeout});
       const timingFile = join(dir, `${size}.jsonl`);
-      process.stdout.write(`test-rules: running ${group.length} ${size} file(s), ${timeout / 1000} s timeout per test\n`);
-      const args = [...preload.flatMap((path) => ['--import', path]), '--test', `--test-timeout=${timeout}`,
+      process.stdout.write(`test-rules: running ${group.length} ${size} file(s), file timeout ${timeout} s; per-test timeout ${BUDGETS[size].test * TIMEOUT_FACTOR} s checked from recorded times\n`);
+      const args = [...preload.flatMap((path) => ['--import', path]), '--test', `--test-timeout=${timeout * 1000}`,
         '--test-reporter=spec', '--test-reporter-destination=stdout',
         '--test-reporter=spec', `--test-reporter-destination=${join(logDir, `${size}.log`)}`,
         `--test-reporter=${join(root, 'scripts', 'test-timing-reporter.mjs')}`, `--test-reporter-destination=${timingFile}`, ...group];

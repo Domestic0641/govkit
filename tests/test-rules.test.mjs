@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, groupTimeout, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
 
 // Forbidden patterns are assembled so this file does not itself match them.
 const quoted = (text) => `'${text}'`;
@@ -114,6 +114,15 @@ test('fileLimit: size default, measured limit', () => {
   assert.equal(BUDGETS.lane, 120);
   assert.equal(BUDGETS.fastLane, 15);
   assert.equal(TIMEOUT_FACTOR, 2);
+});
+
+test('group timeout is the largest file timeout capped at the lane timeout', () => {
+  const B = 'tests/b.test.mjs';
+  const group = (limits, laneTimeout, files = [A, B]) => groupTimeout({files, size: 'small', laneTimeout, limits});
+  assert.equal(group({}, 240), 120);
+  assert.equal(group({[B]: {fileSeconds: 90}}, 240), 180);
+  assert.equal(group({}, 30), 30);
+  assert.equal(group({[B]: {fileSeconds: 150}}, 240), 240);
 });
 
 const timing = (file, seconds, name = 't') => ({file, name, durationMs: seconds * 1000, passed: true});
