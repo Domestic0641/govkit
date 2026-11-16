@@ -458,6 +458,12 @@ with and without the reminder. The reminder result is written to
   review of that commit only (Opus 5.5 high). The terminal rule applies
   again after this pass: a blocking defect in it goes to the owner, to
   accept with the limitation recorded or to hold.
+- **After the bounded review of D11 (owner "approve", 2026-11-16): a
+  third, narrow waiver** for one pass (D12). The planner applies the
+  owner's direction and that review's Review Findings 1 to 7 itself, in
+  one commit, runs the same checks, and launches one isolated review of
+  that commit only (Opus 5.5 high). The terminal rule applies again
+  after this pass.
 - Owner decisions found are written to `for-owner.md`, not asked by
   sittings.
 
@@ -1096,6 +1102,76 @@ H-R5, H-R6, H-R9, H-R14, H-R16, H-R17, new H-R19, H-A4b-6, H-A6b-7,
 departures D6 and D7, O4, O5, O11, O13 to O17); `W/drafts/complete.md`
 (the closing message only); `W/conversion/routing/for-owner.md`. The
 rules a session always carries stay byte-identical.
+
+### D12. Owner direction after the bounded review of D11 (owner "approve", 2026-11-16)
+
+After the bounded review of D11 (`evidence/2026-11-16-cr5-d11-bounded-opus-high.md`),
+the owner gave two directions. The planner read them back as the
+numbered points below, and the owner answered "approve". This amends
+D10 and D11.
+
+1. **One primary target.** Every follow-up has exactly one primary
+   target, the target that receives it: a new idea, an existing idea or
+   an existing change. It is never left undecided. Before adding a
+   follow-up, the agent checks the existing ideas and changes and the
+   proposed ideas; if one covers the item, that is the primary target,
+   otherwise it is a new idea. The owner confirms it when asked about
+   the follow-up, and the question names it. Related targets are context
+   only and do not receive it. `for` holds the primary target.
+2. **The template opens with the primary target.** The analysis note has
+   nine headings: Primary target (its kind, its name, and one line on
+   why it is this target and not a related one); then D11 item 7's eight,
+   with "Related targets" marked context only.
+3. **Workers suggest; the receiving action decides.** A worker suggests
+   the primary target and writes "not checked" under "Related targets"
+   and for why no existing idea or change covers a new idea. The action
+   that receives the return decides the primary target and completes
+   those headings (Review Finding 5).
+4. **Proposed ideas.** A follow-up whose primary target is a new idea not
+   yet created is a proposed idea. It is never orphaned: it stays
+   proposed until it is taken in, made into an idea or dropped. This
+   amends D10 item 6 (Review Finding 3).
+5. **Brought forward only when aligned.** Proposed ideas are compared
+   with what the owner says they want to work on, and only those that
+   align, connect or overlap are brought forward. The comparison runs
+   only where an action already compares the work with related targets:
+   `idea.intent` (`read-context`, `review-objective`), `change.propose`
+   (`review-solution`, moved from D11's `what-solution`),
+   `review.planning` (`objective-sound`, `solution-follows`, where an
+   unmanaged overlap is a finding), and when a follow-up is noted.
+   Unrelated proposed ideas are not shown at a stop. `idea.propose-sequence`
+   no longer reviews them (it still takes one in on the owner's word).
+   This replaces D11 item 8's review at every planning stop.
+6. **Overlap options.** For an aligned proposed idea that overlaps the
+   work: take it in; keep it separate, with the boundary stated; or drop
+   it, with the owner's words. "Merge" is removed, because a proposed
+   idea has no idea to close. An overlap whose boundary the records
+   already state is not raised again unless something changed; taking in
+   one kept separate revises that boundary (Review Findings 3 and 5).
+7. **Review Findings 1, 2, 4, 6 and 7 of the review of D11.**
+   - RF1: at `change.propose` the proposal and design, not the plan, take
+     a follow-up, and the design names each id it takes, as a link (no
+     copy, so D11 item 5 holds). The sequence exception also covers a
+     follow-up for the sequence itself.
+   - RF2: "Closing an idea" and close-with-a-trace "Other open items"
+     point none of an idea's follow-ups at the change it became.
+   - RF4: `change.write` runs `done` for a follow-up for the change that
+     its plan takes. D11 item 4 settles AR3-1 for an idea's follow-ups;
+     this settles the rest.
+   - RF6: the sheet's Q5 answer says "when a change or an idea closes".
+   - RF7: stale passages on the sheet and in the mapping are updated,
+     H-L1 has the nine headings, O17 is corrected, H-R19's sentence is
+     fixed.
+
+**Surfaces.** `W/drafts/routing.md` (preamble `follow-ups` and
+`open-items`, `idea.intent`, `routing.close-with-a-trace` › "Other open
+items", `routing.follow-up-outcomes`, information `follow-ups` and its
+template, helper `follow-up`); `W/drafts/routing.mapping.md` (rows of
+`follow-ups`, `idea.intent` and `routing.follow-up-outcomes`; H-R1, H-R6,
+H-R9, H-R14, H-R16, H-R17, H-R19, H-L1, C3-4, departure D7, O8, O17, the
+confirmed-meaning row 4); `W/drafts/complete.md` (the closing message
+only); `W/conversion/routing/for-owner.md`. The rules a session always
+carries stay byte-identical.
 
 ## Specification impact
 

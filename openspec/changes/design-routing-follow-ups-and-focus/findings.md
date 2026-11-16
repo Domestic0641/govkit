@@ -802,3 +802,38 @@ Every finding is accepted as non-blocking:
 **Terminal rule (D8).** No blocking defect. The remedies are further edits, so under D8 they need a new owner waiver. The planner recommends one more narrow pass, applied by the planner in one commit with the mechanical checks and a bounded re-check in this session (no new session), and the owner's answer on RF3 part 1. The alternative is to accept with RF1 to RF7 recorded as limitations carried to A4b.
 
 **Status: stable,** with no blocking finding. Human Acceptance is held for the owner's choice and reading.
+
+## Owner direction after the bounded review of D11
+
+**Owner's words (2026-11-16, verbatim):**
+
+> re the follow up items and the template. there should be a clear and unambiguous determination of a NEW IDEA or EXISTING IDEA/CHANGE; with a primary target. related targets is ok but my sense is that we need aprimary target that will receive the follow up directly.
+>
+> decision 3 - a proposed new idea that has not yet been taken up is a proposed idea./proto-idea. when any new idea  is propsoed these should be scanned for alignemnt/overloap with what the user states the want to work on. They should only be brought forward if there is alignment. and that alignment should be assessed at any time during planning/plan review where connections between an idea and related targets are assessed. but we shouldnt stop at evey planning stop to review unrelated propsoed ideas....
+
+**Read-back.** The planner read this back in four points: (1) one
+primary target per follow-up, decided at noting, confirmed with the
+owner, opening the template, related targets context only, workers
+suggest and the receiving action decides; (2) a proposed idea, never
+orphaned, compared with what the owner wants to work on and brought
+forward only when aligned, only where work is already compared with
+related targets (`idea.intent`, `change.propose`'s solution review, plan
+review, and noting), unrelated ones not shown, a settled boundary not
+asked again, Q5's proposal kept, "merge" replaced by "drop"; (3) Review
+Findings 1, 2 and 4 to 7 fixed in the same pass; (4) one commit, the
+same checks, one isolated review (Opus 5.5 high), then Human Acceptance
+after the owner reads the drafts. The read-back said its approval is
+also the waiver for this pass.
+
+**Owner answer:** "approve."
+
+**Recorded as:** the readings approved; design D12 holds them, and its
+item 4 is the owner's answer to the planner's Decision 1 (RF3 part 1).
+A third, narrow waiver of D8's last-cycle rule, recorded as "waived",
+not "passed". The terminal rule applies again after it.
+
+**Precision recorded by the planner.** The read-back named plan review's
+check as "another target"; in `review.planning` the comparison with
+other ideas and changes is `objective-sound` and `solution-follows`,
+which D12 names. `idea.propose-sequence` was not among the read-back's
+points, so D12 removes D11's review of proposed ideas there.

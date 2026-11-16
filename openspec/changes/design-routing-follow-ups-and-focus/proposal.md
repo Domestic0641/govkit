@@ -103,6 +103,13 @@ design that assumed a classifying hook.
   follow-ups and proposed new ideas; planning reviews the proposed new
   ideas for alignment and overlap; superseded means overtaken by other
   work; and "roadmap" and "improvement" end at cutover.
+- **Owner direction after the review of those answers ("approve",
+  2026-11-16).** Applied under a third, narrow waiver; design D12 holds
+  it. Every follow-up has one primary target that receives it, decided
+  when it is noted, and the template opens with it. A follow-up for a new
+  idea not yet created is a proposed idea: never orphaned, and brought
+  forward only when it aligns with what the owner wants to work on, at
+  the points where work is already compared with related targets.
 - **Improvement packet scan.** All ten active packets were read by name and
   purpose.
   - Cited only, left in place (no disposition):
