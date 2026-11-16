@@ -81,6 +81,11 @@ Each target was read again in the order below, after the owner sheet and the STA
 | Prose of `drafts/sessions.mapping.md` (the tables of ids and locators are not prose) | S1 | simplified | 4: the note on the note-only rows, the Why of H-S1, the Why of H-S22 and drafting choice 12 | |
 | `conversion/sessions/for-owner.md` | S1 | simplified | 2: scenario 1 now says what a planner session is; departure D3 no longer cites a point number | |
 | The A6b section of `W/STATUS.md` | S1 | kept | 0 | Each sentence states one fact with its file, its id or its count. Each rewrite that was tried either dropped one of those or was no shorter |
+| Rule and command text of `drafts/sessions.md` that F1 changed (the Statements of `sessions.planner`, `sessions.planner-session`, `sessions.route-kinds`, `sessions.context` and `sessions.owner-questions`; the changed paragraphs of the six other rules; the Definition and Effects of `session`; the eight new adapter lines) | F1 | simplified | 3: one leaked note in `sessions.context` › "Changing the model partway" ("This rule does not settle which model runs which step"), now an instruction; one sentence of `sessions.route-kinds` › "Which session the work is handed to"; one explaining clause removed from `branch` | |
+| Held replacement text that F1 changed or added (`drafts/sessions.mapping.md`: H-S1, H-S2, H-S4, H-S5, H-S13, H-S14, H-S17, H-S18, H-S19, H-S21, H-S22 and H-S23 to H-S30) | F1 | simplified | 1: the paragraph of `review.planning` in H-S30 (f) | The other replacement text is unchanged by the pass. Much of it is adopted text kept word for word, which the clause tables require, and the new sentences held no note |
+| Prose of `drafts/sessions.mapping.md` that F1 changed (the opening, the notes on the rows, the Why of each changed held item, the notes with H-S29, the text around the route table, drafting choices 2, 4, 5 and 13 to 25, the departures, "Held for others", "Inputs read and not taken") | F1 | simplified | 1: a note on the marks, said twice, is now said once, above the clause tables | |
+| `conversion/sessions/for-owner.md`, above "Owner answers" | F1 | simplified | 3: the opening names the two sessions in plain words, where it had "S1" and "F1"; the same in Q5; and the recommendation of N1 no longer claims a safeguard that the draft does not have | "Owner answers" is untouched, as the task requires |
+| The A6b section of `W/STATUS.md`, from the sitting table's third line to "Next" | F1 | kept | 0 | Each sentence states one fact with its file, its id or its count, as S1's did |
 
 ### Step 7: check and hand off
 
@@ -162,7 +167,7 @@ Started at `9812654d`, on `change/design-planner-session-and-launches`, with a c
 |---|---|---|
 | 1. Rules and the interface | done | `F1 rules` |
 | 2. Held text and the mapping | done | `F1 held text` |
-| 3. The owner's sheet, the pass and the check | not started | |
+| 3. The owner's sheet, the pass and the check | done | `F1 owner answers` |
 
 ### Step 1: rules and the interface
 
@@ -191,8 +196,93 @@ Started at `9812654d`, on `change/design-planner-session-and-launches`, with a c
   - **Q1.** H-S21: the executor profile's Model field carries the sentences that a profile never fixes a model. Its Context is now `same`, with the reason in the item.
   - **Held items brought into line with step 1:** H-S4 and H-S5 with their two clause tables (`session-launch` now settles the session and calls `send` and `branch`), H-S13 and H-S14 (b) (no quotation), H-S17, H-S18 (a), H-S19 and H-S22 (a).
   - **Departures.** D1 and D2 are marked as answered by the owner. D5 (a branch is designed now) and D6 (the held text of C3 lies outside the roadmap's A6b item) are new.
-  - **Held for others.** The owner's future idea (A4) is there in the owner's words, with "Not designed here", and so is the owner's example of a different model for each planning step. Three lines are new for A4b and the runtime, and one for the plan's marks, which is question N1 for the owner.
+  - **Held for others.** The owner's future idea (A4) is there in the owner's words, with "Not designed here", and so is the owner's example of a different model for each planning step. Two lines are new, one for A4b and one for the runtime, and one more is for the plan's marks, which is question N1 for the owner.
   - **Draft items and rows.** "Draft items" has a row for each of the two new rules and a last column with the owner's point. "Items F1 drafted" lists each drafted and held item of F1 with the owner's point it carries. Thirteen drafting choices are new (13 to 25).
 - **Rows and mentions.** Eight locators of `rows.md` changed, and no other cell (checked line by line against the previous commit): R2311b, R2376b, R982, R985, DR6 and DR8 now name `sessions.planner-session`; R274 and DR2 name `send` beside `return`. No home changed. `mentions.md` is unchanged: every held item and clause number that it cites is the same.
 - **Check:** the script's `--check` reports no failure after this step. Every table of the mapping, the draft and `rows.md` has the same number of cells in each line (checked by script).
 - **For step 3:** the owner's sheet needs a new question, N1 (the plan's marks for each task's context and executor level, after C3). The handoff note must name two things for the audit: drafting choice 22 (progress is read from the task ledger in the worktree, where design D5 says "committed"), and choice 14 (`change.execute` is `same` with the profile `executor`).
+
+### Step 3: the owner's sheet, the pass and the check
+
+- **The owner's sheet.** `for-owner.md` is brought up to date above "Owner answers", which is unchanged byte for byte (compared with the previous commit).
+  - A new first part, "What changed after your read": a table with each of the owner's points, A1 to A12, and what was done; then "Questions", "Resume, branch or fresh", "Execution" and "The executor's profile". The planner's two readings are set out there, each under its own lead and each called a reading: when the planner may answer a question itself, and what counts as a technical constraint or an issue.
+  - "How it works for you" still has eight scenarios. Scenarios 1, 2, 4 and 5 are rewritten, and 3, 6, 7 and 8 each gain a sentence. No position from before the answers remains as current: the quotation, "the worker that asked does not resume", "you approve the execution" and "continue here" as a take-over are gone.
+  - "Questions for the owner" has one open question, N1, with a recommendation, and Q1 to Q6 marked as answered, each with the owner's answer and what was done. The six departures are listed with the owner's word on each.
+- **The STATUS section.** The sitting table marks the owner's read and F1 as done, and "State after S1" is now "State after F1". Nothing outside the A6b section changed.
+- **The plain-language pass.** Every passage that F1 changed was read again after the sheet and the STATUS section were written: the rule and command text, the held text, the mapping's prose, the sheet and the STATUS section. Five rows are added to "Rewrite coverage" above, with F1 as the sitting. One leaked note was found in rule text and made an instruction. No meaning changed in the pass.
+- **Cross-references.** Every `sessions.<rule>` › "paragraph" and every command `session` › "paragraph" named in the draft, the mapping, `rows.md`, `mentions.md`, the sheet, the STATUS section and F1's part of this file resolves to a paragraph of `drafts/sessions.md`, and every `H-S<n>` is between 1 and 30 (checked by script). The check found one stale reference, in `sessions.from-a-follow-up` › "Found later", which now names `sessions.planner-session`.
+- **Check.** `node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`, run from the worktree root on the final text before the commit, exited 0 with this output:
+
+```json
+{
+  "mergeBase": "137ebaa38e99b4caf87b705976ca4f1d8f2d5a80",
+  "checked": {
+    "rows": 34,
+    "mentions": 31,
+    "changedSources": 30,
+    "changedPaths": 25
+  },
+  "failures": {
+    "rows": [],
+    "mentions": [],
+    "neutral": [],
+    "drift": [],
+    "scope": []
+  }
+}
+```
+
+**Done-when, point by point:**
+
+- Every item of design D5, "Owner corrections at the early read", is drafted: C1 (items 1 to 6), C2 (items 1 to 11), C3 (items 1 to 5), Q1, A3, A8, A10 and A11. None is left unapplied.
+- Every passage of C3, item 4, has a held item with a clause table: H-S23, H-S24, H-S25, H-S26 and H-S27. The sixth, the launch table's row, is edited in the draft. The search of item 5 gave H-S28, with a clause table, and H-S29.
+- Every action that faces the context choice has its considerations: the thirteen actions in H-S30, and five rules of the draft.
+- `--check` exits 0.
+- `git diff --name-only 9812654d` lists six files, all permitted: `W/STATUS.md`, `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, and `for-owner.md`, `progress.md` and `rows.md` of this folder. `mentions.md` and `drift.md` did not need a change.
+
+### Handoff note (F1)
+
+**State.** F1 is complete in three commits on `change/design-planner-session-and-launches`: `F1 rules`, `F1 held text` and `F1 owner answers`. Nothing was built, launched, pushed or published, and no other session was started, messaged or stopped. `C/tasks.md` and `C/evidence.md` were not touched. No commit was amended.
+
+**The owner's points, and where each was applied.**
+
+| Point | Applied in |
+|---|---|
+| A1 (C1): questions in the planner's words; the planner may settle a question itself | `sessions.owner-questions`, rewritten (items 1 to 6); H-S13; H-S14 (b); the sheet, "Questions" and scenario 2 |
+| A2 (C2): one rule for the session context | `sessions.context` (items 1 to 7, 9 and 11); `sessions.route-kinds` (item 8); command `session` › "`branch`" and "`send`", with five Pi lines and three Claude Code lines (items 10 and 11); H-S1, H-S2, H-S4, H-S5 and H-S30 (item 6); the route table's last column and "Actions that face the context choice"; departure D5 |
+| A3: status of a long execution | `sessions.waiting` › "Say what is running, and how far it is"; `sessions.planner` › "At each owner message"; scenario 5 |
+| A4: the future idea | Not designed, as D5 says. The mapping, "Held for others", in the owner's words |
+| A5 (C3): execution follows the approval of the meaning | `sessions.launches` › "Who approves which launch" (second row) and "Execution follows the approval of the meaning"; H-S23 to H-S29, with six clause tables; departure D6; scenario 5 |
+| A6 (Q1): the executor's profile; a profile never fixes a model | `sessions.launches` › "The model"; H-S21; the sheet, "The executor's profile" |
+| A7 (Q2 agreed) | No change. Departure D1 is marked as answered |
+| A8: no overlapping sessions | `sessions.launches` › "No second session for the same work"; command `session` › "What `start` checks first" and `--unit`; "`branch`" |
+| A9 (Q3 agreed) | No change |
+| A10: closing other sessions | `sessions.planner` › "Never two"; `sessions.planner-session` › "Taking over or replacing"; `sessions.route-kinds` › "A new planner session" and "When a session has finished"; `sessions.context` › "A branch carries the work on"; `sessions.cleanup` › "Removed without asking"; command `session` › "`close`" |
+| A11: the always-on rule | `sessions.planner` (always-on, four paragraphs) and `sessions.planner-session` (pasted); drafting choice 4 |
+| A12 (Q6, D3 and D4 agreed) | No change. H-S14 records the owner's "fine" |
+
+**No point is left unapplied.**
+
+**Conflicts with the confirmed meaning as corrected.** None was found. Five drafting decisions are named here because the audit should judge them:
+
+1. **A3 says "committed".** Design D5 has the planner report "what the executor has committed". Under schema §1 an action commits only at its route, so a running executor has committed nothing of its present run. The draft reports what the executor has recorded: the ticks of the task ledger as `plan.progress` reads them in the worktree, and its last commit (drafting choice 22).
+2. **`change.execute` is `same` with the profile `executor`.** S1 held `Context: fresh`. C2, item 2, resumes an executor that gets work back, and `fresh` would forbid that (H-S21; drafting choice 14). It changes the last clause of the owner's Q7 answer, point 1, and the sheet tells the owner so ("One consequence").
+3. **`send` reaches an existing session.** Today's kit, and rows R274, R2324 and DR2, allow a send to an existing session only as the return to the planner. C2, item 10, adds `send` to a session that its caller started (the mapping, "Notes on the rows").
+4. **Step 8 also holds for an unmet recorded dependency.** The step no longer asks, so it must name every case of hold. Today's kit and the draft's own Notes name this one (the clause tables for H-S24 and H-S25, "added").
+5. **One new owner question, N1.** The owner's Q7 answer of 2026-11-09 has the "execution approval" cover the plan's marks for each task. After C3 the draft reads them as covered by the approval of the meaning. The sheet asks the owner, with that reading as the recommendation.
+
+**For S2 (audit and paper replays).**
+
+- **Replay (a).** `sessions.owner-questions` › "Settle it yourself when you may" is the rule for A6a's escalation E1, and "What goes to the owner" and "Bring it in your own words" for E2. "After the answer", with H-S30 (g), settles whether the executor resumes.
+- **Replay (b).** `sessions.context` › "Two contexts are fixed", and H-S30 (j).
+- **Replay (c).** `sessions.from-a-follow-up` › "Fresh, or a branch". Today's continuation planner read the source session's conversation; the rule chooses fresh from the follow-up's note, and a branch only when the conversation itself is needed.
+- **Replay (f).** H-S23, H-S24, H-S25 and H-S29, item 5 (the owner's word that starts a plan held as "plan only").
+- **Replay (g).** The route table's last column, and H-S30.
+- **The search of C3, item 5.** H-S29 names the files and the seven word patterns. The example files under `openspec-kit2/templates/examples/` are in it; the background documents of `openspec-kit2/docs/` are listed and not redrafted.
+- **Sentence numbers in the clause tables for H-S4, H-S24 and H-S25** count the sentences of the replacement text as held.
+
+**Limits of this sitting.**
+
+- The eight new adapter lines were written from Pi 1.5.2's installed documentation and from `claude --help` (2.1.321). `pi --version` and `claude --version` were the only harness commands run. No session was resumed or branched.
+- `cli.md` does not show `--fork` and `--model` together. It lists what `--fork` cannot be combined with, and `--model` is not among them. The Pi line says so.
+- The other drafts and `openspec-kit2/` were read and not edited. Each change that one of them needs is a held item.

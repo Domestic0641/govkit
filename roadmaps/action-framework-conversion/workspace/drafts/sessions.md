@@ -93,7 +93,7 @@ Encourage: every route moves the work to the session it belongs in, and the owne
 | Any other Profile, such as `executor`, `worker` or `reviewer`; or Context `fresh` or `fork` | hand the work to another session |
 | No target action: the route ends in an outcome, or goes to the routing layer | continue here |
 
-**Which session the work is handed to.** The kind says only that the work moves. `sessions.context` settles which session receives it: the session that already holds the work, which is the default; a branch of that session; or a fresh one. The same rule may reset the context of a planner action that the table would continue or return. The route then hands the work to another session, as the second kind does.
+**Which session the work is handed to.** The kind says only that the work moves. `sessions.context` settles which session receives it: the session that already holds the work, which is the default; a branch of that session; or a fresh one. The same rule may also reset the context of a planner action. The route then hands the work to a new session, as the second kind does, whatever the table gives.
 
 **A session returns to its caller.** A session that was handed work returns in one of two ways:
 
@@ -163,7 +163,7 @@ Nothing else is a reason.
 
 **Two contexts are fixed.** Execution runs in a session of its own and never in the planner session, because it has another profile and its own model. When the work comes back to it, that session is resumed like any other. An isolated review is always fresh, because it must be independent of the earlier conversation. Do not choose otherwise for either.
 
-**Changing the model partway.** A branch may run on another model than the session it copies. That carries one conversation on with a different model. This rule does not settle which model runs which step: that comes from the default pattern or from an agreed orchestration (`sessions.orchestration`).
+**Changing the model partway.** A branch may run on another model than the session it copies. That carries one conversation on with a different model. Take the model for each step from the default pattern or from an agreed orchestration (`sessions.orchestration`), never from this rule.
 
 **When neither can be done.** Resuming and branching both depend on the harness. When a session can be neither resumed nor branched, start a fresh one, which reads the records. Every action can be entered in that way, because every decision is in the records (preamble `context-rules`).
 
@@ -290,7 +290,7 @@ Encourage: a follow-up the owner wants started now gets its own planner session 
 
 **The owner's "now" is the approval.** It is a request to start that session, so ask for no second yes. Under `always-ask`, state the launch and its pair first (`sessions.launches`, "The launch setting").
 
-**Found later.** Nothing returns from the new session to this one. Tell the owner the new session's name, so that they can open it. Later it is found as its target's planner session, from the target's commits (`sessions.planner`, "Which session it is").
+**Found later.** Nothing returns from the new session to this one. Tell the owner the new session's name, so that they can open it. Later it is found as its target's planner session, from the target's commits (`sessions.planner-session`, "Which session it is").
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 5); roadmap item A6b ("A new session from a follow-up": one step, a fresh planner session, found later from the idea's commits and their trailers; Pi's context-carrying fork only if a real case shows that the conversation itself was the needed input). The owner reversed that last line at the early read (owner, 2026-11-16; design D5, C2): a branch is designed now, and "Fresh, or a branch" says when it is used (mapping, departure D5). Settles A6a's held item H-A6b-1 (`drafts/routing.mapping.md`); the changed sentence of preamble `follow-ups`, "Start now", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` (today an owner-requested session through the helper's non-change form, into the default Paseo workspace). The lookup from commits rests on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`).
@@ -471,6 +471,7 @@ draft
 - `--from-follow-up <id>`, in place of the target, the action and the task (`sessions.from-a-follow-up`);
 - `--replaces <reference>`, for a session that the new one replaces;
 - `--unit <name>`, when a plan or an agreed orchestration runs several units of one action at once;
+- the reason, when the start resets a session context (`sessions.context`, "Record a reset"). It is stored with the session;
 - `--wait`, to wait for the result in the same call, and `--ceiling <minutes>`, the longest the session may run.
 
 **What `start` checks first.** It checks the whole call before it does anything. A refusal starts nothing, and lists every problem with its fix and a corrected call. It refuses:
@@ -519,7 +520,7 @@ Whenever nothing started, it also returns the packet as text that the owner can 
 **`branch`.** `osgk session branch` starts one session from a copy of another session's conversation, and delivers its packet. The conversation of the session it copies is left as it was. It takes:
 
 - the reference of the session to copy. That session is the caller itself, or a session that the caller started and that is `idle`. A copy of the caller is taken when the caller's turn ends;
-- everything that `start` takes, except the profile, which is that of the session it copies. The pair may be another one: this is how one conversation is carried on with a different model;
+- everything that `start` takes, except the profile, which is that of the session it copies. The pair may differ from that session's;
 - `--replaces <reference>`, naming the session it copies, when the branch takes that session's work over.
 
 It checks everything that `start` checks and refuses in the same way. A branch that would do the same work as the session it copies, without replacing it, is an overlap and is refused. It stores with the new session the reference of the session it copied. It returns what `start` returns, and one result more: `cannot-branch`, with the reason, when the harness cannot copy the session. Nothing has started then, and the caller starts a fresh session (`sessions.context`, "When neither can be done").
