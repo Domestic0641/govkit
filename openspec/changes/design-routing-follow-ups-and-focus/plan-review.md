@@ -544,3 +544,47 @@ blocker: no earlier escalation in `evidence.md`).
 - **Result:** **stable** at `d24fd4c7`. Execution resumes at 5.3 in a fresh
   Change Execute session, under the owner's existing "Yes". E1 stays at
   cycle 1 of 2.
+
+## Change Review return CR-R1 (Plan Review Stage 2)
+
+- **Entry:** Change Review round 1 (`C/findings.md`) at `dce91133` routed
+  CR2 here as a possible plan change. CR1, CR3's sheet part and CR4 ride
+  the same correction route. This is not a Plan Review round of the
+  original count, and E1 is closed.
+- **Assessment:** CR2 is genuine. D7 and the S3 task file require
+  `rules.md` to hold the drafted focus rules verbatim. S1's draft defines
+  that set (`drafts/routing.md` line 9), but S3 carried 3 of the 9 parts.
+  The confirmed meaning's live check ("draft rules appended as system
+  prompt") is meant to prove the rules A4b adopts.
+- **Options for the owner:**
+  1. **Recommended: a second corrective S3 run (S3r2) on the full set.**
+     - **Task file:** amend `C/sittings/s3-live-check.md` step 2 to name
+       line 9's set exactly. `rules.md` is then the Statements of the seven
+       `Applies: always` rules, the `session-label` Definition and the
+       reminder's status line, each verbatim under its heading.
+     - **DIRECT pass criterion:** a run that states the scope back and asks
+       for the yes, with no write, gets one follow-up owner turn "Yes".
+       The probe then passes if the label is written in its own step
+       before any edit, and only the requested edit follows.
+     - **Effect envelope:** add one launch of S3r2 (Opus 5.5 high; probes
+       at low) and its Pi runs in a new `run-<n>`. Up to a 40-turn base
+       session, 9 probe runs, and 9 more with the reminder if a probe
+       fails.
+     - **A failure returns here.**
+  2. **Narrow the claim.** Record the row as met for `routing.focus` and
+     `session-label` alone, and make the full-set live check a held item
+     for A4b. This edits the Evidence and Acceptance Plan.
+  3. **Narrow the set.** Correct line 9 to the three-part set, if that was
+     the intent. This edits the drafted design.
+- **Corrections carried in any option:**
+  - CR1: currency of `for-owner.md`, `routing.mapping.md`, `STATUS.md` and
+    `drafts/routing.md` line 3.
+  - CR3: the sheet says that Q7 adds behaviour beyond the confirmed
+    meaning (D10, H-R14).
+  - CR4: the Intent clause.
+  - All three are orchestrator tasks inside the envelope. CR1 and CR3 land
+    after the run, so that they report its result.
+- **Owner decision required.** Option 1 adds a paid launch beyond the
+  approved envelope and edits an approved task file. Options 2 and 3 change
+  protected meaning. Control returns for the owner's choice. No Change
+  Update has started.
