@@ -903,3 +903,43 @@ executor `65654424-12fd-41d8-ad0c-a3227039d6d0` was closed with
   `change/design-routing-follow-ups-and-focus` at `9ac9ee59`. The
   byte-identity check (`extract-rules.py W/drafts/routing.md | cmp -
   run-3/rules.md`) exits 0 before R2.
+
+### 12.2 Task 8.2: R2 redraft: launched, checked: passed
+
+- **Before:** records committed as `6535041a`; worktree clean; `B =
+  6535041a`.
+- **Command:**
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/design-routing-follow-ups-and-focus/sittings/r2-redraft.md --model claude-bridge/claude-fable-5-2 --thinking high --task-source owner --approval "approve. (owner, 2026-11-16, execution of the design-routing-follow-ups-and-focus CR-R2 correction after Plan Review stable at 62961db0), approving the task files at 62961db0; per-launch ask waived: the launch setting is ask-on-escalation and the owner's approval covers each sitting launch."
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `7815c124-b760-4462-b6bf-ac6e2d4dca6b`
+  ("Work #1 [c2a693e6]") in workspace `wks_3dd3f096a007f886`; requested
+  `pi`, `claude-bridge/claude-fable-5-2`, `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle` (1 call).
+- **Commits after `B`:** one, `16fb2afd R2 redraft`. Worktree clean.
+- **Paths:** `git diff --name-only 6535041a HEAD` lists only
+  `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+  `W/drafts/complete.md`, `W/conversion/routing/for-owner.md`,
+  `W/conversion/routing/progress.md` and `W/STATUS.md`, all in the task
+  file's list. `held-rows.md` is unchanged: R2 reports that it kept the
+  lead phrases the locators cite (S2r part 4 checks this).
+- **Byte identity:** `python3 -I C/live-check/apparatus/run-3/extract-rules.py
+  W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits
+  0. No restore was needed.
+- **Ledgers untouched:** `git diff --quiet 2a15af7a --
+  W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+- **`progress.md`:** R2's record lists each D9 item and each changed
+  surface, plus "Judgments for the audit to test" for S2r.
+- **R2's report, noted for 8.5:** `check-mapping` on the frame and review
+  ledgers shows one extra problem each against `C/evidence/base/`. R2
+  attributes it to a `governed-review` spec requirement that came in with
+  the merge of `main`, before R2. Task 8.5 checks this.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  7815c124-b760-4462-b6bf-ac6e2d4dca6b --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T05:34:46.756Z`; `paseo ls --all -g --json` shows
+  it `closed`.

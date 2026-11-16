@@ -63,7 +63,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - the CR-R2 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r2-redraft.md`, `C/sittings/s2r-replays.md` and `C/sittings/r2f-fixes.md` with their D1 pairs;
   - the merge of `main` (`ddc0fc68`), and the integration base `git merge-base HEAD main` (`e0bc7ef2`);
   - the separate ask before each launch, recorded as waived, not passed.
-- [ ] 8.2 Launch R2 per D2 (`C/sittings/r2-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
+- [x] 8.2 Launch R2 per D2 (`C/sittings/r2-redraft.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Record as in 2.1, then wait and check per D2. Expected:
   - one commit, `R2 redraft`, with paths only from the task file's list;
   - the byte-identity check passes: `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0;
   - `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
