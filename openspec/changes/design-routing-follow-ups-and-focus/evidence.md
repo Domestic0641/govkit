@@ -1264,3 +1264,44 @@ executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
   b8760cdb-b930-41d9-9089-632cbd4044f1 --json` returned `status: archived`,
   `archivedAt: 2026-11-16T13:48:58.431Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 13.4 Task 9.4: PL plain-language check: launched, checked: passed
+
+- **Before:** S3a archived (13.3); records committed as `7d3c7c8d`;
+  worktree clean; `B = 7d3c7c8d`.
+- **Command:** as 13.2, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/pl-plain-language.md
+  --model claude-bridge/claude-fable-5-2 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `49a63dbf-6323-49f5-9cad-1da1c3f0144e`
+  ("Work #1 [6e13eb64]"); requested `pi`, `claude-bridge/claude-fable-5-2`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned idle (1 call).
+- **Commits after `B`:** one, `ceeb641d PL plain-language check`. Worktree
+  clean.
+- **Paths:** `git diff --numstat 7d3c7c8d HEAD`: only the new
+  `W/conversion/routing/plain-language.md` (+255),
+  `W/conversion/routing/progress.md` (+29, one note) and
+  `W/conversion/routing/for-owner.md` (+68, the appended section
+  "Plain-language check (PL)" with Q13 to Q15). Additions only.
+- **The list:** 88 passages: A (`drafts/routing.md`, may change now) 42,
+  B (`drafts/complete.md`) 2, C (held items' text) 8, D (the always-on
+  set, held for A4b in H-A4b-6) 26, E (`for-owner.md`) 10. 16 are leaked
+  notes; 72 are hard to understand or not an instruction. A mechanical
+  check of every table row (orchestrator, inline Python over the file)
+  found each with a locator, exact words in «», a kind and a disposition
+  (part D states its single disposition, "hold for A4b (H-A4b-6)", for
+  every row, with proposed text). 0 rows incomplete.
+- **Owner questions:** Q13 (the evidence of a follow-up taken up), Q14
+  ("roadmap" and "improvement" after cutover) and Q15 (the "Adapter"
+  list, given a clean-break cutover). PL records an owner comment made
+  during the sitting ("Why is there an adaptor. This will be implemented
+  in a clean break.") as the source of Q15; the orchestrator did not
+  relay it.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  49a63dbf-6323-49f5-9cad-1da1c3f0144e --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T14:12:24.073Z`; `paseo ls --all -g --json` shows
+  it `closed`.

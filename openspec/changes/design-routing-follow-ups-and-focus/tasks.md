@@ -114,7 +114,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - the section "Audit after round 3" with all eight parts, including replays (a) to (g) on real subjects.
 
   Archive S3a per D2, and record in `C/evidence.md`.
-- [ ] 9.4 Launch PL per D2 (`C/sittings/pl-plain-language.md`, `claude-bridge/claude-fable-5-2`, high) as a new session, after S3a is archived. Record as in 2.1, then wait and check per D2. Expected:
+- [x] 9.4 Launch PL per D2 (`C/sittings/pl-plain-language.md`, `claude-bridge/claude-fable-5-2`, high) as a new session, after S3a is archived. Record as in 2.1, then wait and check per D2. Expected:
   - one commit, `PL plain-language check`;
   - changes only to the new `W/conversion/routing/plain-language.md`, one note in `progress.md`, and appended owner questions in `for-owner.md`;
   - every listed passage has a locator, its exact words, a kind and a disposition.
