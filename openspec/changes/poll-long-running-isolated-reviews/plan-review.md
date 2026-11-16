@@ -43,3 +43,13 @@ meaning. Route: Change Update in this session. Expected coverage: `bounded`.
 
 Reviewer limitation on the checkpoint mismatch: the record named the
 pre-record commit; corrected above to the reviewed commit `625590a8`.
+
+## Round 2
+
+- **Entry:** automatic, Change Update return. **Coverage:** bounded.
+  **Rigor:** Verification, context-integrated Stage 1 in this session.
+- **Checked:** each F1–F9 correction is present in design, spec, proposal and
+  tasks with its proof; one leftover "600 s budget" in Task 2.1 aligned with
+  D1. Strict validation passes; `isPlanningComplete: true`; practice archive
+  `passed`. Effect envelope unchanged.
+- **Result:** no remaining findings. Plan **stable**.
