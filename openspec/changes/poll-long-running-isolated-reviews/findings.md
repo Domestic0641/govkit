@@ -19,3 +19,29 @@
 Both corrections are within the reviewed plan, bounded, and use the Change
 Execute authority from the owner's "Approve all - standalone". The next
 delivery returns here as round 2 (bounded).
+
+## Round 2
+
+- **Entry:** automatic, delivery return. **Checkpoint:** `255dc9709` (prior `efbb205c6`, baseline `3cbdd96e6`).
+- **Coverage:** bounded; context-integrated Stage 1 over the changed surfaces
+  (`review.mjs`, the two standards, the new test) and dependent proof.
+- **F1:** resolved. 256 MiB `REVIEW_MAX_BUFFER` in both `run` wrappers; an
+  unreadable size read records no growth and does not advance the stall clock;
+  the 60-minute limit still bounds it. New test passes.
+- **F2:** resolved. Both standards say `review-stalled` covers a failed or
+  missing session in `start` or a poll; consistent with the spec.
+- **Checks (this session):** `node --test tests/session-handoff.test.mjs`
+  139 pass / 0 fail; `openspec validate --strict` valid; pre-integration
+  record `pass`, tree `5915bfd6e` matches the checkpoint via
+  `matchesCheckpoint` (true); `.osgk/integration-check.yaml` unchanged since base.
+- **Result:** no remaining findings. Delivery **stable**.
+
+### Human Acceptance
+
+- **Outcome:** a reviewer still working at ten minutes keeps running and is
+  polled; a stalled one or one past 60 minutes is ended. Proven by tests
+  that simulate time passing; the live pending path was not exercised
+  (limitation, evidence.md §4.2).
+- **Limitations accepted in review:** F3 (no lock against concurrent polls);
+  an abandoned review keeps running until Paseo ends it.
+- **Owner decision:** pending.
