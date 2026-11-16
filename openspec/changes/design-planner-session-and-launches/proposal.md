@@ -97,6 +97,26 @@ The approval also covers execution of the corrected plan. The owner did
 not withhold it. The two roadmap departures are recorded in the mapping
 and reconciled at Change Complete, in the roadmap's own lane.
 
+### Answers after the audit (owner, 2026-11-16)
+
+The audit left one material item for the owner, and the owner's sheet
+held one more open question. The owner answered both
+(`C/plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)").
+
+- **Before:** the design did not say where a change's planner session
+  works once the change's worktree exists.
+  **After:** it stays in the project's main checkout and runs the
+  change's commands inside the worktree. The owner's condition: a
+  session's name shows which idea or change it is for, and the main
+  checkout does not end up with one long list. Design D5 gives the
+  planner's reading of that condition.
+- **Before:** it was open what covers the plan's choice of model for
+  each task, now that there is no separate execution approval.
+  **After:** the approval of the meaning covers it.
+- **One more fix sitting, F3,** applies the two answers. The owner
+  approved up to four work sessions; F3 is the fifth, and it runs only
+  on the owner's yes to it.
+
 ## What Changes
 
 Design text only, in the conversion workspace, in the action schema's shape.
@@ -163,8 +183,9 @@ None. No accepted OpenSpec requirement changes, so `.openspec.yaml` sets
 - **Writes:** `W/conversion/sessions/` (new), `W/drafts/sessions.md` and
   `W/drafts/sessions.mapping.md` (new), `W/STATUS.md` (one new section), and
   this change folder.
-- **Sessions:** up to four work sessions on the models of design D1, and the
-  lifecycle sessions the kit routes.
+- **Sessions:** up to five work sessions on the models of design D1 (four
+  approved with the meaning; the fifth, F3, only on the owner's yes), and
+  the lifecycle sessions the kit routes.
 - **Publication policy:** `balanced` (root `AGENTS.md`). Nothing is pushed
   beyond that policy's checkpoints. No Windows host is used.
 - **Runtime items:** none is built from this text yet. The runtime roadmap's

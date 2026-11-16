@@ -63,6 +63,7 @@ never `anthropic/` unless the owner names it.
 | F1. Owner's answers and corrections (only if an answer changes the text; it does: D5, D6) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f1-owner-answers.md` |
 | S2. Audit and paper replays | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s2-audit.md` |
 | F2. Fix of the audit's list (only if it has an item; D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f2-audit-fixes.md` |
+| F3. The owner's answers after the audit (added on 2026-11-16; runs only on the owner's yes to a fifth work session; D5, D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f3-owner-decisions.md` |
 
 Lifecycle sessions use `C/model-roles.yaml`, which the helper reads for
 this change:
@@ -93,7 +94,8 @@ source.
 **Approval.** The owner's confirmation of the protected meaning names the
 sittings and their models, and approves execution once Plan Review returns
 the plan stable (`C/confirmed-meaning.md`, "What 'approve' starts"). The
-planner wrote the four task files in `C/sittings/` from that confirmation.
+planner wrote the four task files in `C/sittings/` from that confirmation,
+and a fifth, for F3, from the owner's answers after the audit (D5).
 They are part of the plan that Plan Review reviews, and each launch
 declares them as agent-written (`--task-source agent`). No separate
 question is asked before a launch: the launch setting is
@@ -593,6 +595,78 @@ launch rule and to the executor profile's held text.
 assigns a model from how much judgment and detail a task needs (A4).
 The mapping lists it under "Held for others".
 
+#### Owner's answers after the audit (2026-11-16)
+
+F2 fixed eleven of the audit's twelve items. It left one for the owner:
+where a change's planner session works once execution has started
+(audit item SA-4, question N2 on the owner's sheet). The owner answered
+it, with a condition, and also answered the sheet's other open question
+(N1). The owner's words and the planner's reading are in
+`C/plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)".
+The points below are settled. F3 drafts them and does not reopen them.
+
+**N2. The planner session stays in the main checkout.**
+
+1. A change's planner session is the session in which the owner
+   discussed the idea. It stays in the project's main checkout for the
+   whole life of the change. It does not move, and no second planner
+   session starts for the worktree.
+2. Once the change's worktree exists, the planner session runs each
+   command that reads or writes the change inside that worktree. The
+   change's records are still written only there.
+3. The placement check looks at where a write lands, not at where the
+   session sits. A write to the change that would land in the main
+   checkout is still refused.
+4. The integration and the final cleanup run from the main checkout. So
+   removing the worktree stops no planner session's work.
+5. Every other session of a change runs in the change's worktree, as
+   drafted. The cleanup says what becomes of such a session when its
+   worktree is removed: the operation's own finished worker sessions are
+   closed, as drafted, and the guard keeps a worktree that a running
+   session still uses, and reports it.
+6. The affected texts are `sessions.planner-session` › "Where planner
+   actions run"; `sessions.launches` › "Where a session runs";
+   `sessions.cleanup`; and held item H-S7, if the adopted sentence needs
+   a word on a session that works from another checkout.
+
+**The owner's condition on N2.** In the owner's words: "as long we can
+visually see wich changes/ideas a given session relates to. and its not
+just a huge list of items in main checkout." The planner reads it as
+the four points below. They are a reading: the owner's sheet shows them
+as one, and the owner may change them at acceptance.
+
+1. **The name says what a session is for.** Every session's name in the
+   harness's own list starts with its target, then the action and the
+   profile, as S1 drafted (command `session`, `label`). F3 checks three
+   things and fixes what fails: the name is set at an idea's first step;
+   it follows when an idea becomes a change; and two planner sessions in
+   the main checkout are told apart by the name alone.
+2. **The main checkout's list stays short.** Only planner sessions sit
+   there, one for each open idea or change. When a target is finished,
+   the completion's question on leftovers names the target's planner
+   session and proposes to close it. On the owner's yes it is marked
+   closed. No planner session is closed without that yes (A10).
+3. **One view by target.** `osgk session find` with no target lists the
+   open sessions grouped by target. It reads labels and commits, and
+   keeps no list of its own. For each adapter, the draft says what the
+   harness's own list can show (search, sorting, named sessions only),
+   and marks what is documented and not proven.
+4. **Said plainly where it falls short.** If a harness's own list cannot
+   meet the condition, the owner's sheet says so and names what is
+   missing.
+
+The owner also remarked that this is a big change from the Paseo
+system. The sheet says the difference plainly: today a change's
+sessions are grouped under the change's worktree; in the design, the
+planner sessions sit in the main checkout and are told apart by name.
+
+**N1. The approval of the meaning covers the plan's choice of model for
+each task.** Plan Review checks the marks, and the preview at the start
+of execution shows them. A stronger model than the one the meaning
+names still needs the owner's approval. The draft already follows this.
+F3 moves N1 to the answered questions, and corrects any passage that
+says otherwise.
+
 #### Left to drafting
 
 S1 decides these, inside the settled design, and records each choice with
@@ -724,8 +798,8 @@ each target, whether it was simplified or kept as written, and the reason
 when it was kept. A6a's check found 16 leaked notes in 88 passages, which
 is why the pass is planned.
 
-F1 and F2 re-read every passage they change in any of these targets, and
-add their rows to the same table. S2 re-reads part 10 of its audit and
+F1, F2 and F3 re-read every passage they change in any of these targets,
+and add their rows to the same table. S2 re-reads part 10 of its audit and
 the questions it adds to the owner's sheet, and adds a row for each. The
 orchestrator records the
 reconciliation in `C/evidence.md` (task 6.2). This is the same-context
@@ -948,6 +1022,14 @@ note.
   does not run again: the orchestrator repeats the script's `--check` and
   the front-end checks on F2's text, and Change Review checks the final
   text.
+- **F3.** The owner's answers after the audit (D5) are applied once, by
+  F3, within S1's paths. F3 runs only on the owner's yes to a fifth work
+  session, which the Effect envelope needs. F3 fixes only what those
+  answers name. The audit does not run again after it: the orchestrator
+  repeats the script's `--check` and the front-end checks on F3's text,
+  and Change Review checks the final text. If F3 reports an answer as
+  not applied, or a check fails on its text, that goes to the planner,
+  which takes it to the owner, and no further sitting runs.
 - **A second material failure comes back to the owner.** After F2, any of
   these goes to the planner, which takes it to the owner, and no further
   sitting runs in this change without the owner's decision: a material
@@ -969,8 +1051,9 @@ note.
 - **Owner decisions** found by a sitting are written to `for-owner.md`.
   Sittings never ask.
 - **Roles stay separate.** The orchestrator writes no draft wording. S2
-  fixes nothing. F1 applies only the owner's answers and corrections, and
-  F2 only the audit's list.
+  fixes nothing. F1 applies only the owner's answers and corrections,
+  F2 only the audit's list, and F3 only the owner's answers after the
+  audit.
 
 ## Specification impact
 
@@ -998,13 +1081,16 @@ All effects are on this VPS. No Windows host is used.
 - **Local delivery** inside the approved paths: `W/conversion/sessions/**`,
   `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, `W/STATUS.md`
   (the A6b section) and `C/**`.
-- **Paid model calls: the sittings.** Up to four work sessions in this
-  worktree, on D1's pairs: S1, S2, and F1 and F2 when needed.
+- **Paid model calls: the sittings.** Up to five work sessions in this
+  worktree, on D1's pairs: S1, S2, F1 and F2 when needed, and F3. The
+  owner approved four with the protected meaning. The fifth, F3, was
+  added after the audit and runs only on the owner's yes to it
+  (`C/plan-review.md`, "Execute escalation: SA-4 not fixed").
   - *Purpose:* drafting, the owner's answers, the audit and its fixes.
   - *Limits:* each sitting writes only the paths its task file names. It
     launches, messages or stops no other agent, starts no server, and
     never pushes or publishes. No token budget is set. The spend is
-    bounded by the number of sittings (four, each with at most one
+    bounded by the number of sittings (five, each with at most one
     relaunch) and by the time limit below.
   - *Recovery:* each sitting holds its task file and its pair fixed. The
     helper's launch recovery allows 3 calls. An interrupted sitting may be
@@ -1042,8 +1128,8 @@ The design is stated once, in `W/drafts/sessions.md`. The mapping, the
 owner's sheet and the status section point to it and do not restate its
 rules. The documentation requirements apply to the two draft files, the
 owner's sheet and the A6b section of `W/STATUS.md`. The plain-language
-pass (D5) is their rewrite: S1 runs it last, over all of them; F1 and F2
-re-read the passages they change; and task 6.2 records the reconciliation.
+pass (D5) is their rewrite: S1 runs it last, over all of them; F1, F2
+and F3 re-read the passages they change; and task 6.2 records the reconciliation.
 The other working records are tables and notes for the sittings and the
 reviewers. They get no separate pass, except part 10 of the audit, which
 S2 re-reads.
@@ -1075,8 +1161,8 @@ S2 re-reads.
 - **One sitting holds the whole design.** The rows are few (34), but the
   design work is new. S1 commits after each step and can be relaunched
   once from its commits (D2).
-- **No second audit.** F2's text is checked mechanically and by Change
-  Review, not replayed again. The owner chose this, and a second material
+- **No second audit.** The text of F2 and F3 is checked mechanically and
+  by Change Review, not replayed again. The owner chose this, and a second material
   failure comes back to them.
 - **After cutover the owner opens sessions from the harness's own list,
   by label.** There is no multi-session panel until the after-cutover
