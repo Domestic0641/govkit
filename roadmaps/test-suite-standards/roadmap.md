@@ -339,8 +339,9 @@ Every part:
      group, not for the whole check, so waiting runs start between groups.
      No automatic expiry.
   3. **One wait rule.** Every project waits by blocking; no polling loops.
-  4. **Unchanged:** the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker
-     and the warning when `flock` is missing.
+  4. **Unchanged:** the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker,
+     the warning when `flock` is missing, and waiting never counting toward
+     lane or group time, including waits between a check's groups.
   OSGK's runner and `docs/testing.md` follow it: the fast tier stops taking
   the lock.
 - **Dependencies:** Items 3e and 4a (both done).

@@ -2,7 +2,8 @@
 
 ## Current result
 
-Under review: Item 3f (shared host lock contract), added 2026-11-16.
+Stable after the 2026-11-16 Item 3f (shared host lock contract) addition;
+see the Item 3f review below.
 
 ## History and authority
 
@@ -230,3 +231,23 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   match the approved preview; no item, sequence, dependency or boundary
   changed; the in-page anchor resolves; `git diff --check` is clean.
 - **Stage 2:** no finding. Stable.
+
+## Item 3f review (2026-11-16)
+
+- **Entry:** automatic from Authoring commit `a363b3de2`; coverage bounded
+  (Item 3f, its diagram edges, the Item 3e note, the status line); Focused
+  rigor; context-integrated.
+- **Checked:** consistency with Item 3e's rejected options (no queue, no
+  status command, no new install: 3f adds none), Item 4a's boundary (helper
+  not Kit payload: kept), Item 4b (timeout ceiling untouched), the owner's
+  no-expiry decision and "one run per host" (kept: per-group holds never let
+  two runs overlap), and dependency order (3e, 4a done).
+- **Finding 1 (accepted, corrected):** per-group holds let a check wait
+  again between groups; the item did not say those waits stay outside time
+  limits. Corrected by naming Item 3e's wait-not-counted rule under
+  "Unchanged", including waits between groups. Recheck: no other text
+  affected.
+- **Noted, no correction:** a check's wall-clock grows when others run
+  between its groups; that is the intended trade and its command timeout is
+  for the change's plan to address.
+- **Result:** stable.
