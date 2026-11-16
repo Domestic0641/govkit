@@ -1366,3 +1366,43 @@ executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
   7bc5fe9b-8272-4675-b220-d93d6dcb0d11 --json` returned `status: archived`,
   `archivedAt: 2026-11-16T14:27:20.003Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 13.6 Task 9.6: scoped delivery checks: passed, with the attributed difference of §12.5
+
+Final text: `252316c8` (R3f). Every check except the replays and the
+plain-language list runs on it.
+
+| Evidence row (round 3 affects it) | Result | Proof |
+| --- | --- | --- |
+| Follow-ups work on paper after D10 | **met on R3's text; final text pending round 4** | S3a's replays (a) to (g) on real subjects ran on R3's text (`399b2972`). All pass; replay (b) step 5 ends by an unintended blocked route (AR3-1) and replay (e) has a precision gap (AR3-3) (13.3). R3f fixed AR3-3. AR3-1 waits for the owner (Q12). R3f ran, so under D8 the replays on the final text are Change Review round 4's. |
+| Rule text carries no leaked notes and reads plainly | **met, with four items waiting for the owner** | PL's 88 items (13.4): A 41 fixed with before and after text in `progress.md`, A17 in `for-owner.md` (Q13), A37 fixed in its opening, the rest in `for-owner.md` (Q15); B 2 and C 8 fixed; D 25 held in H-A4b-6 and D21 in H-A4b-5 (D11 and D16 also in `for-owner.md`, Q14 and Q15); E 10 fixed (13.5). The plain-language check on R3f's text is Change Review round 4's. |
+| The always-on Statements are unchanged by CR-R2 and round 3 | **met** | 9.5's repeat: `extract-rules.py W/drafts/routing.md \| cmp - run-3/rules.md` exits 0 at `252316c8`. |
+| Every held row placed | **met** | 9.5's repeat of S3a part 4 on the final text: 433 rows, 0 empty cells, 0 unresolved locators (13.5). |
+| Scope held | **met** | `git diff --name-only e0bc7ef2 HEAD` (merge base): 86 paths, all inside the effect envelope (`C/**`, `W/conversion/routing/**`, `W/drafts/{routing,routing.mapping,complete}.md`, `W/STATUS.md`, and the one cite in `K/docs/roadmap-as-idea.md`, 2 lines). `drafts/complete.md` differs from the base in its two D5.5 hunks only. |
+| Ledgers untouched | **met** | `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0, and the same from `e0bc7ef2` exits 0. |
+| Workspace checks | **met for this change's work; the §12.5 difference remains** | `node bin/check-mapping.mjs <ledger>` and `--strict`, from W, all seven ledgers at `1064d136` (outputs [`evidence/cr3/check-mapping/`](evidence/cr3/check-mapping/)): change-initiate, planning, change, execute and complete byte-identical to 1.3's `evidence/base/`. Frame (16 → 17) and review (0 → 1) differ from it only by the line attributed in §12.5 to the merge of `main`, and are byte-identical to CR-R2's HEAD outputs (`evidence/cr2/check-mapping/`). |
+
+**Other rows** ("Every held row placed" before CR-R2, "Placements
+correct", "Drift accounted", "Focus holds without a hook", "Gap items
+settled", and "Follow-ups … work on paper" for CR-R2) reuse their 6.1,
+7.4 and 8.5 results. Round 3 changed no held-row placement, drift record
+or live-check file. The always-on set is byte-identical, and S3a part 1
+covers the gap settlements R3 revised.
+
+**Validation and whitespace:**
+
+- `openspec validate design-routing-follow-ups-and-focus --strict`:
+  `Change 'design-routing-follow-ups-and-focus' is valid` (`skip_specs`
+  info only).
+- Checkpoint whitespace check against `git merge-base HEAD main`
+  (`e0bc7ef2`): `git diff --check e0bc7ef2 HEAD` and the staged form both
+  exit 0 with no output. No normalization was needed.
+
+**Practice archive:**
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+design-routing-follow-ups-and-focus --target-ref main --json` reports
+**`passed`** on source `a4a0b27c` (the check outputs above committed
+first, since the tool reads sources from `HEAD`), target `e44abcbb`
+(`main`'s current tip). Both checks (`synchronized-specs` and
+`prospective-integration`) return status 0, the whitespace check has no
+findings, and `specCombination` is `passed`.
