@@ -56,3 +56,34 @@ The lane was over budget (but within its timeout) in the full runs, so it printe
 - Edit: one sentence added to `docs/testing.md` "Budget and timeout": a file Node stops appears as a failed entry named after the file path, judged against the per-test timeout, with the file's own line possibly within its limit; the cancelled test's name is in Node's spec output and the full log. Documentation only; no code change.
 - E4 proof: the sentence matches `evidence/real-runner.md` Case 2 (`✖ tests/tmp-hung.test.mjs (4002.97ms)` with `'test timed out after 4000ms'`, then `over timeout` naming the file at 4.0 s against a 2 s timeout).
 - Check: `./osgk integration-check run --ref` on the correction commit (tree `26486eb`, with the temporary `node_modules` link, removed afterwards) ran `mode=full`; output tail showed `lane: 184.0 s of 120 s budget, 240 s timeout (over budget)` (within timeout, not a failure) and no failed lines. The `pass`/exit header was cut off by `tail`, so exit status was not captured directly; this is a limitation. The tree recorded here is of the commit before this evidence edit.
+
+## Change Review round 2 correction (Review Finding 3)
+
+No code or docs changed. `./osgk integration-check run` was rerun on the current delivery (HEAD `03ccc85`, clean worktree, tree `48709503bc9132fb7a8a8b6f9f9c14dfe3a09854`), with full headers captured (no `tail`). `node_modules` is created by the check and is untracked/ignored.
+
+Run 1: **fail**, exit 1. One medium-lane failure, `tests/session-handoff.test.mjs` "format warnings preserve text and the frozen external handoff" (`ambiguous` instead of `completed`), in a file this change does not touch. Cause believed: load sensitivity (lane 163.3 s against a 120 s budget). Check: that test alone passed 3 of 3 times. Header:
+
+```
+pre-integration check: fail
+tree: 48709503bc9132fb7a8a8b6f9f9c14dfe3a09854
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 1
+duration: 172646ms
+reason: exit-code:1
+output tail:
+```
+
+Run 2 (same tree, unchanged worktree): **pass**, exit 0. Full header:
+
+```
+pre-integration check: pass
+tree: 48709503bc9132fb7a8a8b6f9f9c14dfe3a09854
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 150298ms
+output tail:
+```
+
+The lane was over budget but within its timeout, so it printed and did not fail. Run 1 is kept as a recorded intermittent failure; it is not described as passing. The unrelated session-handoff test appears load-sensitive and is outside this change.
