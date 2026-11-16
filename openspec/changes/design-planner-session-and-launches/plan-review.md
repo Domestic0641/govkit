@@ -1993,3 +1993,104 @@ interface with one workspace for each idea and change, and said yes to
 the fifth work session. Every message is recorded above, word for word.
 No meaning change is left open. Change Execute resumes at task 5.2 in a
 fresh session.
+
+## Change Review round 1: possible plan change
+
+Outside the round count of Plan Review: it continues Change Review
+round 1 (`C/findings.md`, "Round 1", "Route"). Per-blocker count: the
+four review findings, cycle 1.
+
+### Preflight
+
+- **Entry:** Change Review Stage 2 in this session, at `d141cde7`, with
+  its record committed after it.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; worktree clean.
+- **Plan:** stable at `aef93267`; delivered in full (17 of 17 tasks).
+
+### Assessment
+
+The findings are assessed in `C/findings.md`. What they need from the
+plan and from the owner:
+
+1. **Two confirmations that were owed and not asked plainly** (Review
+   Finding 1): the meaning as corrected after the audit, with the
+   planner's readings; and the fifth work session, which ran.
+2. **One decision** (Review Finding 2 (a)): how the main checkout is
+   brought up to date after an integration that runs from it.
+3. **Text that only a sitting may write** (Review Findings 2 and 3): the
+   decision of point 2 as held text with its clause; a held item for
+   sessions that share the main checkout; the corrected list on the
+   owner's sheet; the route in the held note; and two small stale
+   lines.
+4. **Plan text** (Review Findings 3 and 4): before-and-after notes in
+   the proposal, and the roadmap route in its "Impact".
+
+### Proposed correction (pending the owner; nothing is written into the plan before the owner's explicit answer)
+
+**A. The meaning as corrected after the audit, for an explicit yes or a
+revision.**
+
+- *Where the planner session works.* The session in which the owner
+  discussed an idea stays the change's planner session, in the main
+  checkout, for the whole life of the change. It runs the change's
+  commands inside the change's worktree. The integration and the
+  cleanup run from the main checkout.
+- *Paseo.* Before: "After cutover you open sessions from the harness's
+  own list, by label. There is no multi-session panel until the
+  after-cutover item." After: the owner sees and works in the sessions
+  in Paseo. Paseo is one adapter of the session interface, beside Pi
+  and Claude Code, and the one the owner's installation uses. No rule
+  or command text names it, and the record of what a session did is
+  never in Paseo.
+- *The layout* (the planner's reading of the owner's requirement). One
+  workspace for each idea and each change, titled with it. Its planner
+  session is in it. Every other session of the target is shown in the
+  same workspace, under the session that started it. If that last part
+  fails its live test, the other sessions show in the change's worktree
+  workspace, as today.
+- *Models for tasks.* The approval of the meaning covers the plan's
+  choice of model for each task. A stronger model than the one named
+  still needs the owner.
+
+**B. The fifth work session,** which ran on the owner's choice of A
+without "hold": the owner's explicit confirmation.
+
+**C. The main checkout after an integration.** Recommended: when the
+integration and the cleanup run from the main checkout, the cleanup
+brings that checkout's default branch up to date itself, if the
+checkout is clean and on the default branch. If it is not, the checkout
+is kept as it is and the closing message says so, as for any other
+checkout today. The alternative is to leave today's clause as it is, so
+that the owner or the planner session updates the main checkout after
+each integration.
+
+**D. One more fix sitting, F4,** on `claude-bridge/claude-fable-5-2` at
+high. It is the sixth work session, where the envelope says five. It
+writes only the paths the earlier fix sittings may write:
+
+- C as held text, with its clause in the clause table;
+- a held item for A4b on sessions that share the main checkout: two
+  sessions staging or committing there at once, and an integration that
+  finds another session's unsaved work;
+- the owner's sheet: the list of what the design still asks of the
+  owner, the line "No question is open", and the confirmations of A
+  and B;
+- the route for the roadmaps in the held note;
+- the two small stale lines.
+
+Change Review round 2 then runs in this session, `bounded`, with no new
+reviewer. If F4 reports a point as not applied or a check fails, it
+comes back to the owner and no further sitting runs.
+
+**E. Plan text,** by Change Update in this session: before-and-after
+notes in the proposal ("Why", "What Changes" item 4, "Outcome and
+burden", "Pending real-use proof"); the roadmap route in "Impact";
+design D1, D5, D8 and the Effect envelope for F4; one task; one task
+file.
+
+**Roadmaps.** Not part of this change: the planner recommends that the
+owner start a Roadmap Develop update after it, for this roadmap, the
+runtime roadmap and item 7 of the owner-configured models roadmap.
+
+**Coverage of the correction:** `bounded`.
