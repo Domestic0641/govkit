@@ -1700,3 +1700,13 @@ Develop run for `action-framework-conversion` after integration:
 - **Other limitations carried** are those listed in `findings.md`, "Human
   Acceptance (2026-11-16)", and the new `not in ledger` line of 17.2 for
   A4b's complete ledger.
+
+### 17.7 Pre-integration check on the integrated tree (I): waived
+
+C `2d8632f5`. T `04dc4bb6` is unchanged since the practice archive and is
+not an ancestor of C, so I is `git merge-tree --write-tree T C`,
+conflict-free: `582a8a45cbafee9684af167341a3765890b5777f`. X was
+`5af83779`; T is `04dc4bb6`. The check was not run on I: the owner's
+waiver of 17.4 covers it. **pre-integration check: waived** for I, not
+passed. This record is committed after I was computed, so the tree that
+integrates differs from I only in this file.
