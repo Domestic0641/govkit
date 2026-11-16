@@ -2,7 +2,7 @@
 
 ## Context
 
-See `proposal.md` for why. The files differ (verified at `a96b8f172`):
+See `proposal.md` for why. The files differ (read at `a96b8f172`):
 
 - `branch-cleanup` (4 tests, 83 s) and `default-branch-integration` (79 s)
   build a bare remote, clones and linked worktrees per test, then call the
@@ -13,11 +13,11 @@ See `proposal.md` for why. The files differ (verified at `a96b8f172`):
 - `openspec-archive-transaction` (16 s) runs no Git; its cost is
   `openspec archive` spawns.
 
-Speed levers per file: the two Git files use the template and splitting;
-the rehearsal shares one fixture and merges or deletes duplicate `rehearse()`
-claims; the transaction file only splits a test over 10 s. The template
-saves set-up spawns but not the calls under test, so Decision 6 is an
-expected path, not a rare one.
+These whole-file times are from the pause record. Where the time goes inside
+each file is not yet measured, so task 1 times each file once, per test,
+inside this change (the roadmap Boundaries allow the owning part to do so).
+Decisions 2-3 choose each file's levers from that profile.
+
 Limits: size `medium` is 10 s per test and 60 s per file
 (`scripts/test-rules.mjs`); `TEST_LIMITS` must gain no entry. Module load
 time counts only in the lane total.
@@ -25,36 +25,57 @@ time counts only in the lane total.
 ## Goals / Non-Goals
 
 **Goals:** every claim in the four files kept or openly deleted; each file
-meets the default medium limits; together about 90 s.
+meets the default medium limits; about 100 s of summed file time.
 
 **Non-Goals:** a cross-process or once-per-run cache; changing kit behaviour
-other than fixing a real defect a rebuild finds.
+other than fixing a real defect a rebuild finds; run-once reuse (Item 3a2).
 
 ## Decisions
 
-1. **Template built once per file, copied per test.** New
-   `tests/support/git-template.mjs` builds the template lazily on first use, in
+0. **Profile first.** Before any rebuild, run each file once with
+   `node --import ./tests/support/git-isolation.mjs --test <file>` and record
+   each test's time, and for the slow ones what it spends time on (set-up
+   spawns, calls under test, `openspec` spawns), in `evidence/profile.md`.
+   This is the only run of the paused files before their rebuild.
+1. **Template, for the two Git files only.** New
+   `tests/support/git-template.mjs` is used by `default-branch-integration`
+   and `branch-cleanup`, where per-test bare remotes and clones are the cost.
+   It builds the template lazily on first use, in
    a temporary folder, and each test receives its own copy (`fs` copy). It
    works when a file runs alone. Build with `git init` and `push`, not clone:
    a bare remote, a base commit and a working repository. After copying,
    rewrite absolute paths in the copied Git config: the remote URLs, and
    the `url.<remote>.insteadOf` section, whose key holds the path (rename
-   it). The template holds no linked worktrees; a test adds the worktrees it
-   needs after copying. Extra checkouts (such as a second publisher) are built
+   it). The template holds no linked worktrees, because copied worktrees
+   would need `git worktree repair`; a test adds the worktrees it needs
+   after copying. Extra checkouts (such as a second publisher) are built
    by the module with `git init` plus `fetch`, never `git clone`: the
    `RE_CLONE` static rule applies, and no clone is hidden in `tests/support/`
    either. The module follows the `git-isolation` rules (see
    `docs/testing.md`, "Git fixtures").
+   The rehearsal gets no template: its fixture is already one `git init` and
+   one commit.
    *Rejected:* once per run, which needs a cross-process cache and lock.
-   *Baseline compared:* per-test `git init` without a shared template;
-   rejected because the roadmap item requires the template and repeated
-   bare-remote, clone and push is the dominant set-up cost.
-2. **Split long tests.** Split `branch-cleanup`'s two long tests, and any
-   `default-branch-integration` test over 10 s, into smaller tests, each on
-   its own copy. Each former check stays as a named assertion.
-3. **Rehearsal fixture** (one `git init` repository, no remote) is built
-   once per file and copied per test, the same way. Duplicate `rehearse()`
-   claims across tests are merged or openly deleted.
+   *Baseline compared:* per-test set-up without a shared template. Task 1
+   records its measured share of each Git file's time; the template is kept
+   for a file only if set-up is a material share there, and the measured
+   numbers replace this rationale in `evidence/profile.md`.
+2. **Per-file levers for the Git files**, chosen from the profile:
+   - refusal and parsing cases call the code in-process (for example the
+     exported `cleanupBranches` in `.openspec-kit/lib/branch-cleanup.mjs`)
+     instead of spawning the CLI on a real repository;
+   - a cheaper Git stand-in than the Node shim where the test checks how
+     Git is called, not Git's behaviour;
+   - real Git set-up (on the template) only where Git is the behaviour under
+     test;
+   - long sequential tests are split into smaller tests, each on its own
+     copy, and each former check stays as a named assertion.
+3. **Rehearsal levers**, chosen from the profile: fewer `openspec` and CLI
+   invocations. Merge parametrised cases into one test that shares a
+   `rehearse()` result where the cases differ only in input; test
+   classification, end-of-file and whitespace-hint logic on the inner
+   functions directly instead of through a full `rehearse()`. Duplicate
+   `rehearse()` claims are merged or openly deleted.
 4. **AE-7.** Delete the rehearsal's AE-7 test as a duplicate of
    integration-check AE-3. The executor first confirms that `rehearse()`
    passes the same tree to the declared check that AE-3 covers. If it does
@@ -62,9 +83,11 @@ other than fixing a real defect a rebuild finds.
    (already exempt for clones). The claims table compares AE-7 with AE-3
    (`integration-check.test.mjs:292`) and with the rehearsal test at lines
    920-947 (snapshot and worktree clean-up).
-5. **Archive transaction.** Split the first (five-archive) test if it exceeds
-   10 s; otherwise leave the file unchanged. It runs no Git, so the
-   template does not apply.
+5. **Archive transaction.** It runs no Git, so the template does not apply.
+   From the profile, cut `openspec archive` spawns where a test checks
+   only parsing or refusal (in-process call), and split the first
+   (five-archive) test if it exceeds 10 s. Otherwise leave the file
+   unchanged.
 6. **Fallback.** A file that cannot meet 60 s may be split into two files
    under default limits, or duplicate claims deleted openly. Expect to use
    this for the Git files. Never add a `TEST_LIMITS` entry. A new file gets a
@@ -73,8 +96,9 @@ other than fixing a real defect a rebuild finds.
 
 ## Evidence and Acceptance Plan
 
-- Claims inventory: before rebuilding, list each file's claims by reading it
-  (the files are not run beforehand). Keep an evidence table in
+- Profile: `evidence/profile.md` holds the task 1 per-test times and the
+  set-up share per Git file, and the levers chosen per file.
+- Claims inventory: before rebuilding, list each file's claims by reading it. Keep an evidence table in
   `evidence/claims.md`: claim, file/test, kept, merged or deleted, reason.
 - Mechanical: `./osgk-test --integration`, `node
   scripts/pre-integration-check.mjs`, and each file alone with `node --import
@@ -90,8 +114,11 @@ other than fixing a real defect a rebuild finds.
   `docs/testing.md`, "Direct integration and cleanup".
 - Agent-behaviour surfaces: none changed; `docs/testing.md` edits are
   descriptive (no behaviour change expected).
-- Time target: about 90 s for the four files (or their splits) in the lane
-  run. It is a target, not a limit: a miss is reported with the measurements
+- Time target, in both units: about 100 s of summed file time for the four
+  files (or their splits) in the lane run (guidance: rehearsal about 40 s,
+  cleanup 20 s, integration 25 s, transaction 15 s), and about 40 s of lane
+  wall-clock added, since files run in parallel and the slowest sets it.
+  Both are recorded from the lane run. It is a target, not a limit: a miss is reported with the measurements
   at Human Acceptance and does not stop delivery.
 - Human Acceptance: the owner accepts the deleted-claim table and sees the
   time result.

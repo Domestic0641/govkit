@@ -12,29 +12,37 @@ checks the operations Change Complete relies on. This is Item 3a of the
 
 - Roadmap: `roadmaps/test-suite-standards/roadmap.md`, Item 3a ("shared Git
   template; archive and integration tests"), with the "Every part" rules of
-  Item 3. Review state: Item 3 split review stable (commit `c566b455f`). Base
-  `origin/main` `3cbdd96e6`. Dependency Item 2 is delivered.
+  Item 3, as corrected after the strategy review (`origin/main`
+  `d2d3a5673`). Earlier review state: Item 3 split review stable (commit
+  `c566b455f`), base `3cbdd96e6`. Dependency Item 2 is delivered.
 - Owner confirmation: "Ok approve" (2026-11-16, planner session
   `d98a183a`) to the protected-meaning preview, with time target option (a)
   about 90 s and Plan Review reviewer Opus 5.5 at medium reasoning.
+- Plan correction (2026-11-16): owner "Approve all" to the Fable 5.2
+  strategy review decisions (session `4dd1b55d`), then "Approve both" to
+  publishing the roadmap correction `d2d3a5673` and updating this plan. The
+  correction adds timing first, per-file levers, a narrower template and the
+  100 s target.
 - Improvement packet scan: no packet is used by this plan. No packet is
   written or dispositioned.
 - Owner context, not in scope: the owner asked why the suite runs about four
-  times per change. Reusing results by tree id (the roadmap's Deferred
-  "tree-keyed reuse") is a separate Change Complete change, to be queued later
-  through a roadmap correction.
+  times per change. That is now roadmap Item 3a2 ("run each tree once"), a
+  separate change after this one.
 
 ## What Changes
 
+- First, each of the four files is timed once, per test, inside this change,
+  to find where the time goes.
 - New `tests/support/git-template.mjs`: a Git fixture (bare remote, base
   commit, working repository) built once per test file, lazily, and copied for
-  each test.
+  each test. Only `default-branch-integration` and `branch-cleanup` use it.
 - `tests/branch-cleanup.test.mjs`, `tests/default-branch-integration.test.mjs`,
   `tests/openspec-archive-rehearsal.test.mjs` and
-  `tests/openspec-archive-transaction.test.mjs` are rebuilt (the two Git
-  files on the template, the rehearsal on a once-per-file fixture, the
-  transaction file only where a test exceeds 10 s), with long tests or files
-  split, and returned to the run: removed from
+  `tests/openspec-archive-transaction.test.mjs` are rebuilt, each with the
+  fix its measured time calls for: in-process calls for refusal and parsing
+  cases, a cheaper Git stand-in, fewer `openspec` or CLI calls, and real Git
+  set-up only where it is the behaviour under test. Files that still miss a
+  limit are split. They are returned to the run: removed from
   `PAUSED_TEST_FILES`, given size `medium` in `TEST_SIZES`, kept in
   `INTEGRATION_TEST_FILES`.
 - The rehearsal's AE-7 test is deleted as a duplicate of integration-check
@@ -42,8 +50,11 @@ checks the operations Change Complete relies on. This is Item 3a of the
   `tests/integration-check.test.mjs`.
 - `docs/testing.md` is updated for the four returned files.
 
-Time target: the four files together use about 90 s of the 300 s change lane
-(today about 260 s alone).
+Time target, in both units: about 100 s of summed file time for the four
+files (guidance: rehearsal about 40 s, cleanup 20 s, integration 25 s,
+transaction 15 s), and about 40 s of lane wall-clock, since files run in
+parallel and the slowest sets it. Today they sum to about 260 s (measured
+again in task 1).
 
 ## Capabilities
 
@@ -68,4 +79,5 @@ requirements to four more files. The pause mechanism stays until Item 3c.
 ## Out of scope
 
 The other five paused files (Items 3b and 3c), removing the pause mechanism,
-roadmap edits, area-based test selection, and tree-keyed result reuse.
+roadmap edits, area-based test selection, and tree-keyed result reuse
+(Item 3a2).

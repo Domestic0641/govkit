@@ -53,3 +53,28 @@ simpler. No complexity retained without a reason.
   target.
 - Result: **stable**. The execution authority is the owner's "Ok approve"
   (2026-11-16) to the confirmed meaning (`proposal.md`, Origin).
+
+## Round 3 (owner-directed correction after strategy review)
+
+- Authority: owner "Approve all" to the Fable 5.2 strategy review decisions
+  (session `4dd1b55d`), then "Approve both" (2026-11-16) to publishing the
+  roadmap correction (`origin/main` `d2d3a5673`) and updating this plan. The
+  earlier build (`ce5262a`) was stopped by the owner and is not on this branch.
+- Correction applied by Change Update from base `4ce6fe22d`:
+  1. new first task 0.1 and Decision 0: time each file once, per test,
+     inside this change, into `evidence/profile.md`;
+  2. Decisions 2-3 replaced with per-file levers chosen from the profile
+     (in-process calls such as `cleanupBranches`, a cheaper Git stand-in,
+     fewer `openspec`/CLI calls in the rehearsal);
+  3. template only for `default-branch-integration` and `branch-cleanup`;
+     rehearsal fixture template dropped; no linked worktrees (copies would
+     need `git worktree repair`);
+  4. baseline rationale now rests on the task 0.1 measured set-up share;
+  5. target in both units: about 100 s summed file time (rehearsal ~40,
+     cleanup ~20, integration ~25, transaction ~15 as guidance) and about
+     40 s lane wall-clock.
+- Kept: AE-7 deletion with the `rehearse()` check (Decision 4), split-file
+  fallback (Decision 6), no `TEST_LIMITS` entry, deleted-claim table,
+  Documentation Plan, Plan Review reviewer Opus 5.5 at medium reasoning.
+- `skip_specs: true` kept: still no accepted behaviour contract changes.
+- Awaiting Plan Review Preflight.
