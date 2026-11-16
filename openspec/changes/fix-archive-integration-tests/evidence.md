@@ -82,3 +82,9 @@ duration: 70848ms
 ```
 
 `openspec validate fix-archive-integration-tests --strict`: valid. Only this record changed after the check. Rewrite reconciliation: the revised `docs/testing.md` sentences and the new `timings.md` text were reread for meaning against the evidence; no meaning changed.
+
+## CR5 rework
+
+Rehearsal tests rebuilt (15 files to 12; only AE-7 deleted). Measured with `./osgk-test --integration`: total 98.4 s (target about 100 s, met), rehearsal group 53.6 s (guidance 40 s), lane 43.0 s (guidance about 40 s). The owner waived the group and lane guidance; they are recorded as waived, not passed (`evidence/timings.md`).
+
+pre-integration check (`./osgk integration-check run` after the rework): pass, exit 0, mode=full, lane 44.4 s of 300 s budget, base 3cbdd96e6bea993e274ce614b26f0f15cdd75e9c.
