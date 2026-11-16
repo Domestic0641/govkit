@@ -1116,3 +1116,24 @@ meaning; the rest are plan mechanics within decisions 1 to 6.
   - `tasks.md` section 9, tasks 9.1 to 9.8.
 - **Next:** Plan Review preflight, then an isolated Stage 1 at the model
   pair the owner chooses.
+
+### Round 3 revision: Plan Review preflight
+
+- **Placement:** tip `7fbf3aef`, worktree clean. The integration base is
+  `e0bc7ef2`.
+- **Readiness:**
+  - Strict validation passes.
+  - 38 tasks: 30 done (§1 to §8), and 9.1 to 9.8 open.
+  - The practice archive reports `passed`.
+- **Coverage:** `effectively-new`.
+  - Why: D10 is new design meaning. R3, S3a, L1 and R3f are new task files
+    that sittings run verbatim.
+  - So Stage 1 is isolated, round 1 of this revision's plan review, with
+    baseline `50b00870` (Change Review round 3 Stage 2). The diff from it
+    covers the owner's comments packet, the owner-requested review and the
+    plan update.
+- **Owner decision on coverage and reviewer (2026-11-16):** the planner
+  proposed Fable 5.2 medium for an isolated plan review, and the owner
+  answered "Appprve". This is read as yes to the isolated,
+  `effectively-new` Stage 1 with the pair `claude-bridge/claude-fable-5-2`,
+  medium, in place of the role default (low).
