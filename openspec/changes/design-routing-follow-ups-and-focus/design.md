@@ -39,6 +39,7 @@ completion).
 | 3. Live focus check | fresh work session | `claude-bridge/claude-opus-5-5`, high (it drives probes run at low) | `C/sittings/s3-live-check.md` |
 | 4. Remediation (only on D8's trigger) | work session in the drafting role (S1's pair; S1 itself is archived after its check and cannot be messaged) | `claude-bridge/claude-fable-5-2`, high | `C/sittings/r1-remediation.md` |
 | 3r. Live check rerun (only if R1 changes focus-rule text; D8) | fresh work session | `claude-bridge/claude-opus-5-5`, high (probes at low) | `C/sittings/s3-live-check.md`, unchanged |
+| 3r2. Live check on the full rule set (Change Review CR-R1; D8) | fresh work session | `claude-bridge/claude-opus-5-5`, high (probes at low) | `C/sittings/s3-live-check.md` as amended for CR-R1 |
 
 Fable 5.2 for drafting was approved by the owner over the conversion
 table's 5.1. Lifecycle sessions use `C/model-roles.yaml`, approved by the
@@ -296,7 +297,13 @@ with and without the reminder. The reminder result is written to
 - **Escalation E1 (Plan Review, DIRECT probe ordering).** The one S3 rerun
   (sitting 3r) may also be triggered by a Plan Review escalation correction
   to the focus-rule text. The orchestrator applies that text verbatim (task
-  5.3), then reruns S3 on its commit (task 5.4). D2's inherited whitespace
+  5.3), then reruns S3 on its commit (task 5.4).
+- **Change Review CR-R1 (full rule set).** S3 and S3r carried only
+  `routing.focus`, the reminder and `session-label`, not the full set that
+  `drafts/routing.md` names for the live check. With the owner's approval
+  (2026-11-16), the S3 task file names that set exactly, and sitting 3r2
+  runs once on it (task 7.2), with the DIRECT follow-up `Yes` turn. A
+  failure returns to the planner. D2's inherited whitespace
   normalization (blank lines at end of file and trailing whitespace only)
   also covers `C/live-check/` (task 6.4), recorded as whitespace-only
   against the probe input.
@@ -328,7 +335,7 @@ adopts it.
 | Placements correct | S2 seeded sample, no material errors open |
 | Drift accounted | `drift.md` covers every changed source cited by a held row (D4), plus S2 re-sample |
 | Follow-ups, outcomes, closing rule, related-ideas rules work on paper | S2 replays (a)–(c) on real subjects pass, including "later or now?" |
-| Focus holds without a hook | D7 probes pass 3/3 on the final focus-rule text (the commit named in `results.md`), or pass with the reserve reminder and the draft marks it adopted (D8) |
+| Focus holds without a hook | D7 probes pass 3/3 on the final focus-rule text, with `rules.md` holding the full set that `drafts/routing.md` names for the live check (S3r2; the commit named in `results.md`), or pass with the reserve reminder and the draft marks it adopted (D8) |
 | Gap items settled | mapping section with locators for 1, 4, 5, 6, 9; held items for 2, 3, 7, 8, 10; `H-R<n>` amendment items with target locators |
 | Scope held | `git diff --name-only 2a15af7a` within the effect envelope |
 | Ledgers untouched | `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0 |
@@ -342,7 +349,8 @@ Writes: `W/conversion/routing/**`; `W/drafts/routing.md`,
 `W/drafts/routing.mapping.md`; `W/drafts/complete.md` (D5.5 only);
 `W/STATUS.md`; one cite in `K/docs/roadmap-as-idea.md`; `C/**`. No ledger
 or drift-register edit (RF3). Launches: S1, S2, S3, R1 and the conditional
-S3 rerun as work sessions, on D1's pairs; Plan Review, Execute and Change Review sessions via
+S3 rerun as work sessions, and S3r2 (Change Review CR-R1, owner approval
+2026-11-16), on D1's pairs; Plan Review, Execute and Change Review sessions via
 `session-handoff.mjs`. Local runs: the D3 script; `pi` probes in
 `~/.cache/osgk-work/a6a-live/` (a scratch clone, its `AGENTS.md` edit and
 commit, and paid model calls at Opus 5.5 low: one long session plus up to

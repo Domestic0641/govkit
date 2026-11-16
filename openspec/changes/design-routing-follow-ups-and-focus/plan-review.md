@@ -588,3 +588,14 @@ blocker: no earlier escalation in `evidence.md`).
   approved envelope and edits an approved task file. Options 2 and 3 change
   protected meaning. Control returns for the owner's choice. No Change
   Update has started.
+- **Owner decision (2026-11-16):** "Approve", given in answer to the
+  options above. It is read as the recommended option 1. It covers the S3
+  task-file amendment, sitting 3r2 with its Pi runs, and the CR1, CR3 and
+  CR4 corrections.
+- **Change Update applied in this session:**
+  - `C/sittings/s3-live-check.md` step 2 names line 9's full set. The
+    DIRECT criterion has the `Yes` follow-up turn and strict ordering.
+  - D1 has a 3r2 row. D8 has the CR-R1 trigger. The Evidence row names the
+    full set. The envelope adds S3r2.
+  - Tasks 7.1 to 7.5: CR4 clause, 3r2, CR1 and CR3 currency, scoped
+    checks, and handoff to Change Review round 2.
