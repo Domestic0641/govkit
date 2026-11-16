@@ -1,0 +1,62 @@
+## MODIFIED Requirements
+
+### Requirement: The declared check runs on the prospective merged tree before the real archive
+After the practice archive passes and before the real archive, Change Complete SHALL run the practice archive helper with `--run-integration-check`, which runs the declared check on the tree of the default tip `T` merged with the change branch plus the practice archive, and reports the checked tree id, the `T` commit id, the declaration digests, the change name and the checked tree's listing (path, mode and blob of every file). Complete SHALL save that JSON output to a file outside the repository for the pre-integration step. Every run SHALL pass or be exactly waived.
+
+#### Scenario: Check passes on the merged tree
+- **WHEN** the practice archive passes and the declared check passes on the merged tree
+- **THEN** the helper reports the tree id, the `T` commit id, the declaration digests, the change name, the tree listing and `pass`, and Complete records them in the active `evidence.md`, saves the JSON, and may perform the real archive
+
+#### Scenario: Default branch is ahead
+- **WHEN** `T` is not an ancestor of the change branch
+- **THEN** the helper checks the merged tree, not the change branch's own tree
+
+#### Scenario: Nothing declared
+- **WHEN** neither `T` nor the change branch declares a check
+- **THEN** the helper reports `none-declared` and Complete records `pre-integration check: none declared` and continues
+
+#### Scenario: Earlier practice check failed
+- **WHEN** any earlier practice check does not pass
+- **THEN** the helper runs no declared command and reports the earlier failure unchanged
+
+#### Scenario: Real repository is untouched
+- **WHEN** the helper finishes, whatever the result
+- **THEN** the real repository has no new ref, worktree or temporary file, and the temporary object store is removed
+
+#### Scenario: Declarations that run
+- **WHEN** the check runs
+- **THEN** the helper runs the declaration found in `T` (using `--declaration-from T`) and, when the change branch holds a different or newly added declaration, also that one
+
+#### Scenario: Checked tree is applied on top of the real target commit
+- **WHEN** the helper builds the checked tree
+- **THEN** it checks out `T` in a detached worktree and replaces that worktree's index and files with the merged tree read from its temporary object store, so the checked `HEAD` is the real commit `T`, creates no commit and no ref, and runs the check there
+
+#### Scenario: Declared check that clones the checkout
+- **WHEN** the declared check clones the checked worktree with `git clone --local`
+- **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
+
+### Requirement: Completion checks the exact tree integration will produce
+After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL check the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL call the helper with `--ref` on a throwaway two-parent commit of that tree and `--practice` naming the saved practice JSON, and SHALL record the tree id. The helper decides reuse under the project-integration-check reuse requirement: Complete SHALL record a `reused` result as `pre-integration check: reused from <practice tree id>` with the integrated tree id and the reason, and SHALL NOT describe it as a pass on the integrated tree. Any other result is a run on the integrated tree, recorded with the helper's stated reason that reuse did not apply. When the saved JSON is unavailable, Complete SHALL still pass its expected path, and the helper runs the check.
+
+#### Scenario: Check passes on the integrated tree
+- **WHEN** reuse does not apply and the declared check passes on the prospective integrated tree
+- **THEN** Complete records the result with the tree id and the reason reuse did not apply, and proceeds to route selection
+
+#### Scenario: Practice pass reused
+- **WHEN** the helper reports `reused` for every declaration it would run
+- **THEN** Complete records `pre-integration check: reused from <practice tree id>` with the integrated tree id and reason, never `pass`, and proceeds to route selection
+
+#### Scenario: Default branch has moved
+- **WHEN** `T` is not an ancestor of `C`
+- **THEN** Complete checks the merged prospective tree rather than `C`'s tree
+
+### Requirement: The integration-step rerun is a separate result
+The result of the check at the pre-integration step SHALL stand on its own. Only a pre-archive `pass` MAY carry over, and only as a `reused` result decided by the helper; a pre-archive waiver SHALL NOT carry over. Change Complete SHALL integrate only a tree whose pre-integration-step result passed, was reused, or was exactly waived.
+
+#### Scenario: Rerun fails after the archive
+- **WHEN** the rerun at the pre-integration step fails
+- **THEN** Complete treats the change as archived with a failing check and follows the archived-failure recovery requirement
+
+#### Scenario: Earlier waiver does not carry over
+- **WHEN** the pre-archive result was waived and the pre-integration-step run fails
+- **THEN** that failure needs a new exact waiver naming its own tree id
