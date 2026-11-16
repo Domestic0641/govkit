@@ -37,8 +37,8 @@ audit and fix work, and never tick these tasks.
 
 ## 2. Drafted session design (S1)
 
-- [ ] 2.1 Launch S1 per design D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record the command, the helper's result, the session id and the observed pair.
-- [ ] 2.2 Wait and check per design D2, then archive S1 and record in `C/evidence.md`. Expected:
+- [x] 2.1 Launch S1 per design D2 (`C/sittings/s1-drafting.md`, `claude-bridge/claude-fable-5-2`, high). Record the command, the helper's result, the session id and the observed pair.
+- [x] 2.2 Wait and check per design D2, then archive S1 and record in `C/evidence.md`. Expected:
   - commits `S1 drift`, `S1 drafts`, `S1 mapping`, `S1 rows`, `S1 owner sheet`, `S1 plain language` and, last, `S1 done`;
   - `W/drafts/sessions.md` with a `# Harness adapters` section, and `W/drafts/sessions.mapping.md`;
   - in `W/conversion/sessions/`: `drift.md`, filled `rows.md` and `mentions.md`, `for-owner.md` with the four parts of design D6, and `progress.md` with its "Rewrite coverage" table (design D5);
@@ -50,7 +50,7 @@ audit and fix work, and never tick these tasks.
 
 ## 3. Owner's read applied
 
-- [ ] 3.1 Escalate the owner's read to the planner (design D6). Tasks 3.2 onward need the owner's answers, which Change Execute may not ask for.
+- [x] 3.1 Escalate the owner's read to the planner (design D6). Tasks 3.2 onward need the owner's answers, which Change Execute may not ask for.
   - Record the escalation in `C/evidence.md` under "Execute escalation: owner's read (design D6)": the unmet condition, the path of `W/conversion/sessions/for-owner.md` and its commit, and that no independent work remains.
   - Tick this task and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
   - Run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --note "Execute escalation: owner's read (design D6)"`.

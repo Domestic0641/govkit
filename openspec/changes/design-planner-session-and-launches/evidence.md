@@ -94,3 +94,105 @@ difference to record.
 | Ledger rows, `command:session-launch` | 85 | 85 (frame 58, review 15, execute 5, change 3, complete 3, planning 1) |
 | Ledger rows, `command:worktree` | 57 | 57 |
 | Ledger rows, `command:branch-cleanup` | 39 | 39 |
+
+## 2. Drafted session design (S1)
+
+### 2.1 S1 launch
+
+- **Before (D2 step 1):** records committed as `4aa65c57`
+  "design-planner-session-and-launches: execute records before S1";
+  worktree clean. **B = `4aa65c57`.**
+- **Command** (Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/s1-drafting.md \
+    --model claude-bridge/claude-fable-5-2 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); task file as reviewed at 78031551"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `0ce2a728-3cbe-4f81-968f-252fed43df7d`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-fable-5-2` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-fable-5-2`, thinking `high`, cwd this worktree.
+  Matches D1.
+- No per-launch question was asked (see 1.2).
+
+### 2.2 S1 wait, check and close
+
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B**, in order: `01a3f590` S1 drift, `58ca474c` S1
+  drafts, `a777fdfa` S1 mapping, `4f3c7cd0` S1 rows, `b88c7828` S1 owner
+  sheet, `3ae36663` S1 plain language, `61fdbb96` S1 done (last). As
+  expected.
+- **Files** (`git diff --name-only 4aa65c57 61fdbb96`): `W/STATUS.md`,
+  `W/conversion/sessions/{drift,for-owner,mentions,progress,rows}.md`,
+  `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`. Only permitted
+  paths.
+  - `W/drafts/sessions.md` has `# Rules`, `# Commands` and
+    `# Harness adapters`.
+  - `for-owner.md` has the four parts of D6: "How it works for you"
+    (eight scenarios), "What you no longer do by hand", "Questions for
+    the owner" (six questions, Q1 to Q6) and an empty "Owner answers".
+  - `progress.md` has S1's section, its "Rewrite coverage" table (step 6)
+    with a row for each of the five targets, and "Handoff note (S1)".
+  - `W/STATUS.md`: one added section, "Sessions, launches and cleanup
+    drafted (2026-11, roadmap item A6b)", and no removed line.
+- **Worktree:** clean.
+- **`--check`:** exit 0; `rows` 34, `mentions` 31, `changedSources` 30,
+  `changedPaths` 24; no failure in `rows`, `mentions`, `neutral`, `drift`
+  or `scope`.
+- **Front end:** from K, `check-framework.mjs` exit 0 with 41 `ok`;
+  `check-server.mjs` exit 0, last line `0 problems`.
+- **`--drafts-problems`:** 8 actions, 5 problems, identical to the base
+  file. Saved as
+  [`evidence/drafts-problems-after-s1.txt`](evidence/drafts-problems-after-s1.txt).
+  `W/drafts/sessions.md` holds rules and one command, no action card, so
+  the action count is unchanged.
+- **Whitespace (noted for task 6.1):** `git diff --check 4aa65c57
+  61fdbb96` finds one blank line at the end of
+  `W/conversion/sessions/for-owner.md`. D2's whitespace normalization
+  covers it; it runs before the delivery checks (task 6.1).
+- **What S1 reported** (from its final message; the check above rests on
+  commits and files): 47 rows placed (34 collected and `SD1` to `SD13`:
+  42 drafted, 4 held text, 1 retired); 31 mentions (9 replaced, 22
+  background); 22 held items `H-S1` to `H-S22`; six clause tables. S1
+  also disclosed one wrong sentence in its own `progress.md`, step 7: it
+  says the second check run differed in `changedPaths`, but the two runs
+  were identical. The orchestrator writes no sitting text and left it as
+  is. It is listed here for S2 and Change Review.
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive 0ce2a728-3cbe-4f81-968f-252fed43df7d --json` returned
+  `archived` at 2026-11-16T19:03:38Z; `paseo inspect` confirms
+  `Archived: true`.
+
+## 3. Owner's read applied
+
+### Execute escalation: owner's read (design D6)
+
+- **Unmet condition:** tasks 3.2 onward need the owner's answers to the
+  owner's sheet. The plan requires them before the audit (design D6), and
+  Change Execute may not ask the owner. This is a missing prerequisite under
+  Change Execute's stopping rule. It is planned, not a failure.
+- **The sheet:** `W/conversion/sessions/for-owner.md`, as last written at
+  `3ae36663` ("S1 plain language") and unchanged at `61fdbb96` ("S1
+  done"). It has parts 1 to 3 for the owner (eight scenarios, "What you
+  no longer do by hand", and questions Q1 to Q6, each with a
+  recommendation; S1 names no conflict with the confirmed meaning) and an
+  empty "Owner answers".
+- **No independent work remains.** S2's audit, F1 and F2 follow the read,
+  and part 9 of the audit checks the owner's answers. Tasks 6.1 to 6.4
+  check the final text, so they come after those sittings.
+- **What the planner does next** (design D6, steps 2 to 4): add a section
+  with this heading to `C/plan-review.md`, present parts 1 to 3 of the
+  sheet to the owner, record the answers word for word, sort each answer
+  (no change, text change or meaning change), and record the result. If
+  no answer is a meaning change, launch a fresh Change Execute session to
+  resume at task 3.2.
+- **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
+  osgk-plan-review --note "Execute escalation: owner's read (design D6)"`,
+  run after this record is committed.
