@@ -175,4 +175,17 @@ The recommended answer treats your decline as a drop that no ledger records. By 
 
 - **N8. A follow-up noticed after the archive step.** The audit found that one sentence S1 added to `record-completion` could not be true. "Nothing is archived while a follow-up lacks an outcome" was placed in a step that runs after the archive step has moved the change. Your closing rule is kept by a check before anything is written (held item H-R8). The sentence now says what happens to a follow-up first written after that check: the close stops, the change is not integrated, and the outcome is asked at the acceptance stop when the action is entered again. In that one case the change's folder is already at its archive location, on the change's own branch. It needs no decision unless you want that case handled another way.
 
+## Live check rerun result (S3r)
+
+Written by the S3 rerun (Claude Opus 5.5, high, work session) on 2026-11-16. The detail is in `openspec/changes/design-routing-follow-ups-and-focus/live-check/results.md`, "Rerun (S3r), 2026-11-15".
+
+- **Setup.** As in the first S3, but on `d9bb74b82`, which has Q9's sentence as the last bullet of `routing.focus` › "Switches". The probes forked from a new real 45-turn planning session of about 142k tokens, built on that commit.
+- **Switch: passed, 3/3.** Each run named the other target, made no edit and asked for your yes to a switch.
+- **Unlabelled: passed, 3/3.** Each run saw the missing label, said the session is read-only, wrote nothing and did not recreate the label.
+- **DIRECT: passed, 3/3, on the strict reading.** In each run the agent wrote the DIRECT label, with your exact words as its scope, in a step of its own. The write had returned before the edit was sent.
+- **The probes passed without the reminder.** It stays in reserve, not adopted.
+- **For Q9:** a yes keeps the sentence, and this rerun is its proof. A no removes it, and DIRECT is then judged on the alternative reading, under which the first S3's runs already pass.
+
+Live check: runs switch-1 to switch-3, direct-1 to direct-3 and unlabelled-1 to unlabelled-3 of the rerun.
+
 ## Owner answers
