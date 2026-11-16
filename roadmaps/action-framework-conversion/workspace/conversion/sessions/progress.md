@@ -86,6 +86,8 @@ Each target was read again in the order below, after the owner sheet and the STA
 | Prose of `drafts/sessions.mapping.md` that F1 changed (the opening, the notes on the rows, the Why of each changed held item, the notes with H-S29, the text around the route table, drafting choices 2, 4, 5 and 13 to 25, the departures, "Held for others", "Inputs read and not taken") | F1 | simplified | 1: a note on the marks, said twice, is now said once, above the clause tables | |
 | `conversion/sessions/for-owner.md`, above "Owner answers" | F1 | simplified | 3: the opening names the two sessions in plain words, where it had "S1" and "F1"; the same in Q5; and the recommendation of N1 no longer claims a safeguard that the draft does not have | "Owner answers" is untouched, as the task requires |
 | The A6b section of `W/STATUS.md`, from the sitting table's third line to "Next" | F1 | kept | 0 | Each sentence states one fact with its file, its id or its count, as S1's did |
+| `conversion/sessions/audit.md`, part 10 (list of items) | S2 | kept | 0 | Written plain at the first draft, and read once more for plainness. Each item already says what is wrong, where, and what would fix it, with its locator; no shorter wording kept all three |
+| `conversion/sessions/for-owner.md`, "Questions for the owner": the added question N2 | S2 | kept | 0 | One question added, written plain at the first draft. It explains the problem without file names, and puts the locators only on its "Where" line |
 
 ### Step 7: check and hand off
 
@@ -286,3 +288,14 @@ Started at `9812654d`, on `change/design-planner-session-and-launches`, with a c
 - The eight new adapter lines were written from Pi 1.5.2's installed documentation and from `claude --help` (2.1.321). `pi --version` and `claude --version` were the only harness commands run. No session was resumed or branched.
 - `cli.md` does not show `--fork` and `--model` together. It lists what `--fork` cannot be combined with, and `--model` is not among them. The Pi line says so.
 - The other drafts and `openspec-kit2/` were read and not edited. Each change that one of them needs is a held item.
+
+
+## Sitting S2 (audit; Claude Opus 5.5, high; 2026-11-16)
+
+### Handoff note (S2)
+
+- **Done.** `conversion/sessions/audit.md`, parts 1 to 10, with the `--check` output word for word. `--check` was run once and exited 0, with every failure list empty. Nothing was fixed. `C/tasks.md` and `C/evidence.md` were not touched.
+- **Result.** 12 items: 4 material (SA-1 to SA-4) and 8 minor. Under design D8 the list is not empty, so F2 runs.
+- **Material items.** SA-1: the drafted templates in `W/drafts/templates/` still ask for a separate execution approval, with no held item. SA-2: H-S10 deletes the remote branch on the local-only route. SA-3: H-S9 keeps the change's own branch, against decision 2. SA-4: where the change's planner session works once the worktree exists.
+- **For the owner.** One question added to `for-owner.md`: N2, for SA-4, with a recommendation. The sheet's opening still says "One new question, N1"; this sitting could append only under "Questions for the owner", so the fix sitting should update the opening.
+- **Limits.** Read-only commands only. The listing commands of replay (e) were `git branch -a --merged main`, `git branch -a --no-merged main`, `git worktree list` and `paseo ls --all --json`, and `pi --version` and `claude --version` were run. No session was started, sent to or closed. Sessions outside this repository are given only as a count (34).
