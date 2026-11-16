@@ -1499,3 +1499,35 @@ duration: 20424ms
   - Practice archive (`openspec-archive-rehearsal.mjs --target-ref main`):
     `passed`.
 - **Not run:** live tests (owner decision A stands); no new sitting.
+
+## 16. Wording pass after the review of D12
+
+- **Authority.** After the bounded review of D12 found no blocking defect
+  and three smaller ones, the owner chose the planner's recommended last
+  wording pass with no review session ("approve", 2026-11-16). D8's
+  last-cycle rule is waived for this one pass: recorded as **waived**,
+  not passed (`C/findings.md`, "Owner answer after the bounded review of
+  D12"; design D8 and D12, "After the review of D12").
+- **The commit.** `68aba8e5`, made by the planner with no sitting. Paths:
+  `C/{design,proposal,findings,tasks}.md`, `W/drafts/routing.md`,
+  `W/drafts/routing.mapping.md` and `W/conversion/routing/for-owner.md`.
+- **Checks on `68aba8e5`:**
+  - Byte identity: `extract-rules.py W/drafts/routing.md | cmp -
+    rules.md` exits 0.
+  - Locator check (output
+    [`evidence/cr7/locator-check-68aba8e5.txt`](evidence/cr7/locator-check-68aba8e5.txt)):
+    433 rows, 0 empty cells, 395 item locators and 383 leads resolve,
+    **0 failures**.
+  - Workspace checks: `node bin/check-mapping.mjs <ledger>` and
+    `--strict`, from W, for all seven ledgers: 14 of 14 outputs
+    byte-identical to `evidence/cr3/check-mapping/`.
+  - `drafts/complete.md` against `2a15af7a`: still 2 insertions and 1
+    deletion (unchanged by this pass).
+  - No conversion ledger or drift register path changed against
+    `2a15af7a`.
+  - `openspec validate design-routing-follow-ups-and-focus --strict`:
+    valid. `git diff --check`: clean.
+  - Practice archive (`openspec-archive-rehearsal.mjs --target-ref main`):
+    `passed`.
+- **Not run, by the owner's choice:** a review session of this pass. Live
+  tests are not run (owner decision A).

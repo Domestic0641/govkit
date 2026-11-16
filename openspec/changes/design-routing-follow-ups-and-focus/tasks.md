@@ -159,4 +159,4 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 ## 12. Wording pass after the review of D12 (owner "approve", 2026-11-16; `C/findings.md`; design D12, "After the review of D12"; D8 waived for this one pass)
 
 - [x] 12.1 The planner applies Review Findings 1 to 3 of the review of D12 to `W/drafts/routing.md`, `W/drafts/routing.mapping.md` and `W/conversion/routing/for-owner.md`, with the records, in one commit.
-- [ ] 12.2 The same checks on that commit, recorded in `C/evidence.md` §16. No review session follows, by the owner's choice.
+- [x] 12.2 The same checks on that commit, recorded in `C/evidence.md` §16. No review session follows, by the owner's choice.
