@@ -36,3 +36,20 @@ Correction scope for Change Execute:
    120 s budget in `evidence/timings.md`; rerun the declared pre-integration check last.
 Any remaining miss is reported at Human Acceptance with its per-test reason. No `TEST_LIMITS` entry,
 no claim deletion, no kit runtime change (a `confirm-frame` speed-up is out of scope).
+
+## Round 2 (Execute correction return, coverage bounded, context-integrated Stage 1)
+
+- Delivery: `2754cd293` (parent `ea744d242`). Provenance: automatic Execute return after owner decision (a).
+- Presiding checks: whitespace check against base clean (F6 closed); test-rules static check passes; strict
+  validation valid; pre-integration record `pass`, tree `56e54043a` matches the delivery (`matchesCheckpoint`
+  true); fast tier re-run `lane: 2.4 s of 15 s budget`.
+- F1: per-test assessment recorded in `evidence/profile.md` ("Correction round 1"). The only removed
+  assertions are set-up `establish` calls moved into `sharedPrelude`; no claim assertion removed. 15 tests
+  45.2 s to 35.8 s. Closed as addressed; remaining miss reported at Human Acceptance.
+- F2: header and helpers in `tests/support/pi-extension-fixture.mjs`. Closed.
+- F4: integration lane 118.1 s (within 120 s); full pre-integration lane 115.5-120.5 s. Report-only.
+- No new defect. Result: ready for Human Acceptance.
+
+### Human Acceptance (pending owner)
+- Claims table (`evidence/claims.md`): all 151 claims kept, none deleted or merged.
+- Time result: summed file time about 123 s alone against about 60 s (not met); lane share about 51.5 s.
