@@ -675,3 +675,47 @@ added.
 - **Limitation:** the lane is over its 120 s budget (a report, not a
   failure), and a loaded host can push these files past their timeout
   again, so Change Complete's gate may need a quiet host.
+
+## Change Review round 1
+
+Change Review ran on the delivery checkpoint `d141cde7` (round 1,
+coverage `new`, isolated Stage 1 on `claude-bridge/claude-opus-5-5` at
+high, Stage 2 in the planner session). Its record and its one finding
+entry are in [`findings.md`](findings.md), "Round 1". **Result: not
+stable**; four findings accepted in whole or in part; Human Acceptance
+not opened.
+
+Checks repeated by the planner session at `d141cde7`, with a clean
+worktree:
+
+- `openspec status --change design-planner-session-and-launches --json`:
+  complete. `openspec instructions apply … --json`: 17 of 17,
+  `all_done`. `openspec validate … --strict`: valid.
+- `node C/bin/collect-session-inputs.mjs --check`: exit 0; `rows` 34,
+  `mentions` 31, `changedSources` 30, `changedPaths` 30; no failure in
+  any of the five sections.
+- From `openspec-kit2/`: `check-framework.mjs` exit 0 with 41 `ok` lines;
+  `check-server.mjs` ends with `0 problems`.
+- `git diff --check <merge base> HEAD`: no finding.
+- The practice archive
+  (`openspec-archive-rehearsal.mjs --change … --target-ref main --json`):
+  `passed`, no paths.
+- **Owner's messages:** each of the eleven owner messages of 2026-11-16
+  that the planner kept outside the repository is found word for word
+  in a fenced block of "Owner answers" in the owner's sheet, and every
+  fenced block there is found word for word in `C/plan-review.md`.
+- **Pre-integration record:** `matchesCheckpoint("93ed53dc…",
+  "d141cde7…", { change })` from `.openspec-kit/lib/integration-check.mjs`
+  returns `true`. `.osgk/integration-check.yaml` has no difference
+  between the base and the delivered tip.
+- **Automated Evidence 1 to 8:** the recorded results in section 6.3
+  agree with the checks above where a check is mechanical (1, 3, 4, 7
+  and 8). Labels 5 and 6 rest on the audit and on the records of F2 and
+  F3. Findings 2 and 3 concern text written after the audit, so labels
+  5 and 6 are **not confirmed for that text** until the correction of
+  round 1 is reviewed.
+
+**Limitations.** The isolated reviewer had no shell and read parts of
+the working records only (its own list is in `findings.md`). The
+planner session did not re-read the 61 Pi locators or the ledger
+samples.
