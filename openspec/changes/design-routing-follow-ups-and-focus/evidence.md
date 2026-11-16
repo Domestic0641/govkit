@@ -1531,3 +1531,90 @@ duration: 20424ms
     `passed`.
 - **Not run, by the owner's choice:** a review session of this pass. Live
   tests are not run (owner decision A).
+
+## 17. Change Complete
+
+Run by an osgk-change-complete session (role `completer`,
+`claude-bridge/claude-opus-5-5` medium) on 2026-11-16, launched through
+the session helper under ask-on-escalation. The owner's words are
+"approve and complete." (`C/findings.md`, "Human Acceptance
+(2026-11-16)"). A is the accepted checkpoint `fd80603e`. T is `main`
+(equal to `origin/main`) at `04dc4bb6`. The base is `e0bc7ef2`, the
+change's last merge of `main`.
+
+### 17.1 Completion guards
+
+- **Diagnostics:** OpenSpec preflight `ready`, 1.14.1; `openspec status`
+  planning complete; `openspec instructions apply` `all_done`, 47 of 47
+  tasks; `openspec validate design-routing-follow-ups-and-focus --strict`
+  valid (`skip_specs`, zero deltas). Worktree clean at A on
+  `change/design-routing-follow-ups-and-focus`.
+- **Review and acceptance:** the bounded review of D12 (round 6) is
+  stable with no blocking finding and covers `f7551dbb`. The wording pass
+  `68aba8e5` that followed it had the mechanical checks only (§16) and no
+  review session, by the owner's choice; D8's last-cycle rule is
+  recorded as waived for it, not passed. `5100d446` and A add only
+  records. Human Acceptance passed by the owner's words; the plan names
+  no separate acceptance labels. The limitations accepted with it are
+  listed in that entry and carried below (17.5).
+- **Specs:** `skip_specs: true`, with no `specs/` folder. The accepted
+  specs are unchanged.
+- **Links:** the change folder's Markdown files hold 12 relative links,
+  all inside the folder; none is outbound, so none needs rewriting. No
+  file outside the change folder links to the active change path. Seven
+  lines in W (`conversion/routing/README.md`, `held-rows.md` and
+  `progress.md` once each, `for-owner.md` three times, and
+  `drafts/routing.mapping.md` H-A4b-3) name the active path as code
+  spans, including one command line for `C/bin/collect-routing-rows.mjs`. They are historical
+  references in delivered files, not links or live dependencies, and stay
+  as written (as at A1c's completion).
+- **Overlap:** T changes 109 paths since the base (four archived test and
+  integration-check changes, the `change-completion`,
+  `project-integration-check` and `repository-test-limits` specs, kit
+  scripts, tests and `roadmaps/test-suite-standards/roadmap.md`). None is
+  among this change's 106 paths; no W, C or `openspec-kit2/` path and not
+  `roadmaps/action-framework-conversion/roadmap.md`, which is identical at
+  A and T. `git merge-tree --write-tree main HEAD` is conflict-free (tree
+  `4f950283`).
+- **Used packets:** none (proposal, "Improvement packet scan": two cited
+  only and left in place, the rest unrelated).
+- **Publication policy:** `balanced`.
+
+### 17.2 Checks after integrating `main` (merged tree)
+
+The handoff asked for the delivery checks again after `main` is
+integrated. They ran on the conflict-free merged tree `4f950283`, checked
+out from a throwaway commit `b8314558` (parents T and A, no ref) in a
+temporary worktree outside the repository. No merge was added to the
+branch; the integration itself is step 12's merge.
+
+- **Byte identity:** `python3 -I C/live-check/apparatus/run-3/extract-rules.py
+  W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md`
+  exits 0.
+- **Locator check** (`evidence/cr2/locator-check.py`, unchanged; output
+  [`evidence/complete/locator-check-merged-04dc4bb6.txt`](evidence/complete/locator-check-merged-04dc4bb6.txt)):
+  byte-identical to `evidence/cr7/locator-check-68aba8e5.txt`: 433 rows,
+  0 empty cells, 395 item locators and 383 leads resolve, 0 failures.
+- **Workspace checks:** `node bin/check-mapping.mjs <ledger>` and
+  `--strict`, from W, for all seven ledgers: 12 of 14 outputs
+  byte-identical to `evidence/cr3/check-mapping/`. The two `complete`
+  outputs differ by one line each, the same line:
+  `not in ledger: openspec/specs/change-completion/spec.md#Requirement: A
+  reused result is recorded as reused` (0 → 1 problems).
+  - **Attribution:** the requirement came with T's archive of
+    `run-each-tree-once` (`52e5a337`). `main` alone, at `04dc4bb6`, shows
+    the same line; the change branch at A gives output byte-identical to
+    `evidence/cr3/`. It is a new accepted requirement for A4b's complete
+    ledger to place, not an effect of this change, like the §12.5 line.
+- **Validation:** `openspec validate design-routing-follow-ups-and-focus
+  --strict`: valid.
+
+### 17.3 Origin item status
+
+- Item A6a in `roadmaps/action-framework-conversion/roadmap.md`, read at T
+  (`git show 04dc4bb6:…`).
+- The edit unit is the one-line `- **Status:** Proposed.` item (line
+  458). It becomes
+  `- **Status:** Done; [design-routing-follow-ups-and-focus](../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).`
+- Entry state: the file was clean at HEAD, with bytes equal to T's
+  (sha256 `8e44016532bf8e5e6721e38cb076141d8b0c7b993d192df34da08b7c0bf1676b`).
