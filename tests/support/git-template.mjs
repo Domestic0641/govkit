@@ -79,7 +79,7 @@ export function checkout(fixture, name) {
 // A `git` on PATH that answers `remote get-url` with FIXTURE_URL and otherwise
 // runs the real Git. It is a shell script because the commands under test run
 // Git dozens of times per call and a Node script here paid a Node start for
-// each (see openspec/changes/fix-archive-integration-tests/evidence/profile.md).
+// each (see openspec/changes/archive/2026-11-16-fix-archive-integration-tests/evidence/profile.md).
 // `before` and `after` are shell snippets: `before` runs ahead of the real Git
 // (it may `exit`); `after` runs once it has finished and sees its exit code
 // in `$status`.

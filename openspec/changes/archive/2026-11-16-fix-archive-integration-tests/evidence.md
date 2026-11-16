@@ -120,3 +120,23 @@ Lane 46.2 s of 300 s budget, mode=full. Only this record changed after the check
 - Pre-integration check: pass, tree `74fefe71b74af4a937445b85bb24ff7652b58ad0`
   (T commit `e0bc7ef2f`; declaration from T, digest `8064a6c3…`; exit 0,
   49042 ms).
+
+## Completion: archive and links
+
+- Real archive: `openspec-native archive --json --yes` succeeded once;
+  archived as `2026-11-16-fix-archive-integration-tests`, `specsUpdated:
+  false` (`skip_specs: true`, no accepted-spec changes). No warnings.
+- `--compare-synced` against the saved passing rehearsal: `passed`. The active
+  change no longer exists.
+- Link rewrites: the change's own Markdown has no repository-relative links to
+  rewrite. Two incoming path references to `evidence/profile.md` now point at
+  the archive: `docs/testing.md` (also drops "which moves to the archive with
+  the change") and the comment in `tests/support/git-template.mjs`.
+- Roadmap: the Item 3a Done Status entry is **not** in C (merge-conflict with
+  T's corrected roadmap, recorded above). Roadmap Develop input: Item 3a in
+  `roadmaps/test-suite-standards/roadmap.md` at T is `Proposed.`; set it to
+  `Done; [fix-archive-integration-tests](../../openspec/changes/archive/2026-11-16-fix-archive-integration-tests/).`
+  Owner context: the runner file-timeout defect (`scripts/test-rules.mjs:187`)
+  belongs to Item 3c through a separate Improvement Capture.
+- Time-result limits: the rehearsal-group (53.6 s vs 40 s) and lane (43.0 s vs
+  40 s) guidance were waived by the owner (Round 3), not passed.
