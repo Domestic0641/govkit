@@ -866,3 +866,19 @@ Not counted in the round limit. Per-blocker count: **E2, cycle 1**.
     check (FI1).
   - `confirmed-meaning.md` is not edited. `skip_specs` stays true: the
     outcome is still draft text, and no accepted requirement changes.
+
+### CR-R2 return: Plan Review preflight
+
+- **Placement:** tip `8f54509f`, worktree clean. The integration base is
+  `e0bc7ef2`, after merge `ddc0fc68`.
+- **Readiness:**
+  - Strict validation passes.
+  - 32 tasks: 30 done (§1 to §7, from before CR-R2), and 8.1 to 8.7 open.
+  - The practice archive reports `passed`, with no findings.
+- **Coverage:** `effectively-new`.
+  - Why: D9 is new design meaning, and R2 and S2r are new task files that
+    sittings run verbatim.
+  - So Stage 1 is isolated: role `plan-reviewer` (Fable 5.2 low, per
+    `C/model-roles.yaml`), round 1 of this correction's plan review, with
+    baseline `ddc0fc68` (the merge).
+  - The review's packet lists the round 2 records made before the merge.
