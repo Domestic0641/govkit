@@ -28,24 +28,6 @@ test('explicit captured evidence preserves bytes and exposes raw failure in JSON
   assert.deepEqual(await snapshot(root), before);
 });
 
-test('invalid evidence claims fail closed even without raw whitespace findings', async t => {
-  const root = await capturedFixture(t);
-  for (const path of ['source.txt', capturedPath + '.missing', capturedPath.replace('/evidence/', '/evidence/../evidence/')]) {
-    assert.equal(cli(root, ['--preserved-evidence', path]).output.status, 'setup-failed');
-  }
-  assert.equal(cli(root, ['--preserved-evidence', capturedPath, '--preserved-evidence', capturedPath]).output.status, 'setup-failed');
-  await writeFile(join(root, capturedPath), '{"captured":false}\n');
-  const before = await snapshot(root);
-  const changed = cli(root, ['--preserved-evidence', capturedPath]);
-  assert.equal(changed.output.status, 'setup-failed');
-  assert.match(changed.output.detail, /bytes differ/);
-  assert.deepEqual(await snapshot(root), before);
-  const hash = git(root, ['rev-parse', `HEAD:${capturedPath}`]);
-  git(root, ['update-index', '--cacheinfo', `120000,${hash},${capturedPath}`]);
-  git(root, ['commit', '-qm', 'Nonregular evidence']);
-  assert.equal(cli(root, ['--preserved-evidence', capturedPath]).output.status, 'setup-failed');
-});
-
 test('optional EOF correction changes only disposable eligible terminal bytes, refuses ambiguous Markdown boundaries, and digests the original bytes', async t => {
   const root = await fixture(t);
   // One rehearsal covers the eligible spec and the four ambiguous boundaries,

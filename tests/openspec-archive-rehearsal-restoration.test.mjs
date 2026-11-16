@@ -1,0 +1,61 @@
+import './support/git-isolation.mjs';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cp, mkdtemp, mkdir, readdir, readFile, rm, writeFile, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { specPath, accepted, requirement, added, modified, git, fixture, bytes, snapshot, crlf, mixedFix, mixedText, commitAll, rehearsalCli, cli } from './support/rehearsal-fixture.mjs';
+import test from 'node:test';
+import { checkTree, rehearse, compareSynced, rehearseFromRef } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
+import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
+
+test('post-merge divergence restoration preserves target spec truth against saved rehearsal', async t => {
+  const root = await fixture(t);
+  const generated = '.openspec-kit/docs/generated/prearchive.html';
+  await mkdir(join(root, generated, '..'), { recursive: true });
+  await writeFile(join(root, generated), 'base\n');
+  git(root, ['add', '.']); git(root, ['commit', '-qm', 'Common base']);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-qb', 'target']);
+  const targetSpec = accepted.replace('preserve behavior.', 'preserve target behavior.');
+  await writeFile(join(root, specPath), targetSpec);
+  await writeFile(join(root, generated), 'target\n');
+  git(root, ['add', '.']); git(root, ['commit', '-qm', 'Target spec truth and projection']);
+  const T = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '--detach', base]);
+  await writeFile(join(root, generated), 'accepted\n');
+  git(root, ['add', '.']); git(root, ['commit', '-qm', 'Accepted A']);
+  const A = git(root, ['rev-parse', 'HEAD']);
+  const conflict = await rehearse(root, 'canary-change', T);
+  assert.equal(conflict.status, 'merge-conflict', JSON.stringify(conflict));
+  assert.deepEqual(conflict.resolution, [{ path: generated, class: 'generated' }]);
+  assert.equal(conflict.mechanical, true);
+  assert.equal(spawnSync('git', ['merge', '--no-commit', '--no-ff', T], { cwd: root }).status, 1);
+  // A fixed projection stands in for generation, as in the recovery walkthrough.
+  await writeFile(join(root, generated), 'regenerated\n');
+  git(root, ['add', generated]); git(root, ['commit', '-qm', 'Verified pre-archive merge']);
+  const P = git(root, ['rev-parse', 'HEAD']);
+  assert.equal(checkTree(root, P, T).status, 'passed');
+  const rehearsal = await rehearse(root, 'canary-change', T);
+  assert.equal(rehearsal.status, 'passed', JSON.stringify(rehearsal));
+  const outside = await mkdtemp(join(tmpdir(), 'osgk-merged-restoration-'));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  const saved = join(outside, 'rehearsal.json');
+  await writeFile(saved, JSON.stringify(rehearsal));
+  const archive = runRuntime(resolveRuntime({ root }), ['archive', 'canary-change', '--json', '--yes'], { cwd: root });
+  assert.equal(archive.status, 0, archive.stdout + archive.stderr);
+  await writeFile(join(root, specPath), (await readFile(join(root, specPath), 'utf8')) + 'x');
+  const compare = () => spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--compare-synced', saved, '--json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(JSON.parse(compare().stdout).status, 'archive-divergence');
+  for (const [source, expected] of [[P, 'passed'], [A, 'archive-divergence']]) {
+    const out = join(outside, source);
+    const restored = spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--source-ref', source, '--write-specs', out, '--json'], { cwd: root, encoding: 'utf8' });
+    assert.equal(restored.status, 0, restored.stdout + restored.stderr);
+    await cp(join(out, specPath), join(root, specPath));
+    assert.equal(JSON.parse(compare().stdout).status, expected);
+    const bytes = await readFile(join(root, specPath), 'utf8');
+    assert.equal(bytes.includes('preserve target behavior.'), source === P);
+    assert.ok(bytes.includes('### Requirement: Added behavior'));
+  }
+});
