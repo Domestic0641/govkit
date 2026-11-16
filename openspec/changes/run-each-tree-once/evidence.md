@@ -42,3 +42,29 @@ New or revised durable text (the testing standard's pre-integration bullet and *
 ## Pre-integration check (step 11)
 
 `./osgk integration-check run` on the staged delivery (tree `1b4c102488750f2adc442dbcd075077c79225949`, before this record): `status: pass`, exit 0, 48654 ms, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, command `node scripts/pre-integration-check.mjs` (`mode=full`, base `203b2f084`).
+
+## Change Review round 1 (automatic, coverage new)
+
+- Delivery checkpoint `7bed57ebc`, baseline `4d54a1b87`. Isolated Stage 1
+  (pi-reviewer, claude-bridge/claude-opus-5-5): no behaviour defect; three
+  record/proof findings.
+- Stage 2 re-ran: the two test files (20 pass, 0 fail), `test-rules --check`
+  (pass), strict validation (valid); all tasks complete.
+- Pre-integration record: `matchesCheckpoint(1b4c1024…, 7bed57ebc,
+  {change})` = true; `.osgk/integration-check.yaml` unchanged since base.
+- Finding 1 (accepted, record clarification): in task 5.2's "Final context"
+  line, `4d54a1b87` is **C** (the change tip used for the observation), not
+  the throwaway commit id; the throwaway's parents were **T** `203b2f084`
+  and **C** `4d54a1b87`. The observed base `203b2f084` stands.
+- Finding 2 (accepted, record clarification): the section headed
+  "Pre-integration check (step 11)" is Execute's gate run on its staged
+  delivery, not Change Complete step 11. Complete must not treat it as step
+  11's result.
+- Finding 3 (proof gap closed by observation): `./osgk integration-check run
+  --ref HEAD --practice <missing file>` printed `reuse: not applied
+  (practice-unreadable)` then ran the check (`pass`). No test asserts the line;
+  accepted as low risk (single branch).
+- Carried to Change Complete: report the action-framework-conversion roadmap
+  effect (design Risks) as roadmap input; write no roadmap.
+- Result: acceptance ready. Human Acceptance: none planned beyond the owner's
+  completion approval.
