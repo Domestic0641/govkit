@@ -1406,3 +1406,11 @@ first, since the tool reads sources from `HEAD`), target `e44abcbb`
 (`main`'s current tip). Both checks (`synchronized-specs` and
 `prospective-integration`) return status 0, the whitespace check has no
 findings, and `specCombination` is `passed`.
+
+### 13.7 Task 9.7: checkpoint (FI1)
+
+- 9.1 to 9.8 are ticked and committed with every record except the
+  pre-integration result. 9.8 is ticked before its handoff runs, which is
+  the plan's accepted limitation.
+- The pre-integration check then runs on that commit, and its result is
+  appended below in a commit that changes only `C/evidence.md`.

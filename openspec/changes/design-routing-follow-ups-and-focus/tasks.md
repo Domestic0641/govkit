@@ -133,12 +133,12 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - Record that the other rows reuse their 6.1, 7.4 and 8.5 results.
   - Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`.
   - Run the practice archive (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change design-routing-follow-ups-and-focus --target-ref main --json`). It must report `passed`.
-- [ ] 9.7 Checkpoint (FI1: after the pre-integration check, nothing but `C/evidence.md` changes).
+- [x] 9.7 Checkpoint (FI1: after the pre-integration check, nothing but `C/evidence.md` changes).
   - Tick 9.1 to 9.8 and commit them, with every record except the pre-integration result.
   - Run the pre-integration check on that commit.
   - Append its result to `C/evidence.md` only, and commit.
   - Confirm that `matchesCheckpoint` is true for the check's tree and `HEAD`.
-- [ ] 9.8 Hand off to Change Review round 4 through `session-handoff.mjs start --entry osgk-change-review`. 9.8 is ticked in 9.7, before the handoff runs; this is an accepted limitation. If the handoff fails, record its manual packet in `C/evidence.md`. Note:
+- [x] 9.8 Hand off to Change Review round 4 through `session-handoff.mjs start --entry osgk-change-review`. 9.8 is ticked in 9.7, before the handoff runs; this is an accepted limitation. If the handoff fails, record its manual packet in `C/evidence.md`. Note:
   - coverage `effectively-new`, with an isolated Stage 1;
   - D8's terminal rule after this revision;
   - when R3f ran, the two checks round 4 owes on the final text: the replays (a) to (g), and the plain-language check, with R3f's before and after record in `progress.md`.
