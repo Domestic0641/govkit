@@ -53,3 +53,9 @@ no claim deletion, no kit runtime change (a `confirm-frame` speed-up is out of s
 ### Human Acceptance (pending owner)
 - Claims table (`evidence/claims.md`): all 151 claims kept, none deleted or merged.
 - Time result: summed file time about 123 s alone against about 60 s (not met); lane share about 51.5 s.
+
+### Human Acceptance result
+- Owner: "accept and complete. confirmed frame is being retired in the future anyway." (2026-11-16).
+- Claims table: passed (owner accepted). Time result: passed with the 60 s target miss accepted; no
+  follow-up improvement recorded, because the owner notes `confirm-frame` is to be retired.
+- Completion approved by the same answer.
