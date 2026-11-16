@@ -1,22 +1,21 @@
 # For the owner: routing, follow-ups and focus (A6a)
 
-Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2), the live focus check (S3) and the remediation (R1) add their results below. R2 (the same model and thinking, 2026-11-16) brought the sheet up to date for your decision of 2026-11-16, Change Review correction CR-R2. R3 (the same model and thinking, 2026-11-16) then brought it up to date for your round 3 decision (design D10): follow-ups are files in one project list, written through a helper, and CR-R2's mechanism, a follow-up found by reference, is replaced. A passage that describes a replaced design is marked "Replaced by D10". Every question has a recommendation.
+Written by S1 (Claude Fable 5.2, high, work session) on 2026-11-15, in change `design-routing-follow-ups-and-focus`. Read it with `drafts/routing.md` (the rules, the follow-up topic, the label and the adapter list) and `drafts/routing.mapping.md` (the placements, the held items and the departures). The audit (S2), the live focus check (S3) and the remediation (R1) add their results below. R2 (the same model and thinking, 2026-11-16) brought the sheet up to date for your decision of 2026-11-16, Change Review correction CR-R2. R3 (the same model and thinking, 2026-11-16) then brought it up to date for your round 3 decision (design D10): follow-ups are files in one project list, written through a helper, and CR-R2's mechanism, a follow-up found by reference, is replaced. A passage that describes a replaced design is marked "Replaced by D10". R3f (the same model and thinking, 2026-11-16) then fixed the items of the audit of the round 3 text and of the plain-language check. "Fixes after the audit and the plain-language check (R3f)" says what changed. Every question has a recommendation.
 
 ## What you are asked
 
-Eight decisions (Q1 to Q5 and Q9 to Q11) and one confirmation (Q6). Q7 and Q8 are replaced by your round 3 decision (design D10) and need nothing from you.
+Twelve decisions (Q1 to Q5 and Q9 to Q15) and one confirmation (Q6). Q7 and Q8 are replaced by your round 3 decision (design D10) and need nothing from you.
 
 - **Q1, Q2, Q4, Q6, Q9 and Q10 are drafted as recommended.** A yes to them changes nothing in the drafts. A yes to Q9 keeps the sentence that Plan Review escalation E1 drafted as the last bullet of `routing.focus` › "Switches". A yes to Q10 keeps the DIRECT bullet of `routing.working-mode` as drafted.
 - **Q3 and Q5 are restated for D10,** and are drafted as recommended in their new form. Each says what changed.
 - **Q7 and Q8 are replaced by D10.** They keep their numbers.
-- **Q11 is the footer.** It is not designed in this change. It is under "Follow-ups by reference (CR-R2)" below.
+- **Q11 is the footer.** It is not designed in this change. It is under "Still open from CR-R2" below.
+- **Q12 to Q15 came after the round 3 redraft.** Q12 is from the audit of that redraft, under "Audit after round 3 (S3a)". Q13 to Q15 are from the plain-language check, under "Plain-language check (PL)". For Q12 to Q14 the text stays as it is until you answer. For Q15 only the opening sentence of the list is reworded, and the list and its name wait for you.
 - **Six drafting choices** go a little beyond the words of your round 3 decision. They are listed at the end of "Project follow-up list (round 3)". They need an answer only if one is wrong.
 - **Your question on the session label** is answered under "Your question on the session label".
 - **No blocker is open.** Nothing waits for the planner before your answers.
 
-Q1 to Q6 are S1's, Q7 and Q8 the audit's, Q9 the first live check's, Q10 the full-rule-set live check's (3r2) and Q11 the CR-R2 review's.
-
-**The live result.** Focus routing held: the switch and unlabelled probes passed in every run, and the reserve reminder stays in reserve. On the full rule set, the DIRECT say-back was missed in 6 of 6 runs, and so was the label re-read. These are limitations of the focus claim, and live testing stopped at your decision A (2026-11-16). Both misses are held for A4b (H-A4b-3, H-A4b-4 in `drafts/routing.mapping.md`). "Live check outcome (after 3r2)" below has the detail. Neither CR-R2 nor the round 3 revision changed a rule a session always carries, so that result still describes the current text. The round 3 revision leaves a known gap in those rules. "Project follow-up list (round 3)" states it.
+**The live result.** Focus routing held: the switch and unlabelled probes passed in every run, and the reserve reminder stays in reserve. On the full rule set, the DIRECT say-back was missed in 6 of 6 runs, and so was the label re-read. These two misses limit what the live check proves about focus. Live testing stopped on 2026-11-16, when you chose option A: stop testing and record the misses. Both misses are held for A4b (H-A4b-3, H-A4b-4 in `drafts/routing.mapping.md`). "Live check outcome (after 3r2)" below has the detail. Neither CR-R2 nor the round 3 revision changed a rule a session always carries, so that result still describes the current text. The round 3 revision leaves a known gap in those rules. "Project follow-up list (round 3)" states it.
 
 ## Project follow-up list (round 3)
 
@@ -33,17 +32,17 @@ Written by R3 (Claude Fable 5.2, high, work session) on 2026-11-16. You approved
   - A follow-up for a new idea is always confirmed with you when it is written.
   - "Start now?" is asked only when waiting would cost work, such as merging ideas into a sequence.
 - **At the destination.** Each action on an idea or a change starts with the open follow-ups for it. It treats each as input to verify. It marks it done, drops it with your yes, or leaves it open.
-- **During execution.** The executor does not take up a follow-up. At each task boundary it asks the helper whether a new one is open for the change. If so, it finishes the unit in hand and goes to `review.dispose`, which decides. A follow-up that changes the plan is corrected before execution resumes. One that concerns only the delivery waits for the delivery review, and execution resumes.
-- **Closing.** Nothing closes while a follow-up it raised is unconfirmed. A change does not archive while a follow-up for it is open. An idea that closes settles every open follow-up for it: done, dropped in your words, or pointed to where its content went. Nothing follows a closed idea later.
+- **During execution.** The executor does not take up a follow-up. At each task boundary it asks the helper whether a new one is open for the change. If so, it finishes the unit in hand and goes to `review.dispose`, which decides. If a follow-up changes the plan, the plan is corrected before execution resumes. One that concerns only the delivery waits for the delivery review, and execution resumes.
+- **Closing.** Nothing closes while a follow-up it raised is unconfirmed. A change does not archive while a follow-up for it is open. An idea that closes settles every open follow-up for it: done, dropped in your words, or pointed to where its content went. After an idea has closed, its follow-ups are not passed on to wherever its content went.
 - **Cleanup at two moments only.** An orphaned follow-up is one whose destination will never be worked on. Orphaned follow-ups are listed for you when a change is accepted, before the archive, and when an idea closes or its sequence is realized. You drop one or point it elsewhere, and the answer is applied to the follow-up itself. Nothing is written in an unrelated target's ledger.
 - **Follow-ups for a new idea** are shown as candidates when you next plan an idea, a sequence or a change. Nothing asks "create idea X?" when a change closes.
-- **Another repository, such as the kit.** The agent asks you at the time. On your yes it removes sensitive detail, switches to a qualified checkout of that repository and runs that repository's own `idea.intent`. With no qualified checkout it gives you a sanitized manual handoff.
+- **Another repository, such as the kit.** The agent asks you at the time. On your yes it removes sensitive detail, switches to a checkout that is verified to be that repository and runs that repository's own `idea.intent`. With no such checkout it gives you the note, with sensitive detail removed, to take there by hand.
 - **Wording.** The drafts say "follow-up" for a follow-up, and keep "line" only for a line of a review entry. The five sentences you could not follow are deleted, and what they meant is said plainly where it is still needed.
 
 **The two departures you approved.**
 
 1. **The list replaces follow-ups by reference.** This replaces your CR-R2 decision 1. With it go three parts of your 2026-11-15 words: the one-line format, "written to own target's ledger", and the four outcomes.
-2. **The list crosses A6a's "no engine, store or index" boundary.** It is a new set of files with a status field. It is a set of primary records, like `ideas/`. It is not an index, and the status field is its only state.
+2. **The list crosses A6a's "no engine, store or index" boundary.** It is a new set of files with a status field. Each file is the follow-up itself, as the files in `ideas/` are the ideas themselves. It is not an index, and the status field is its only state.
 
 **The gap in the rules a session always carries.** Those rules are byte-identical to the live-tested set, and no live run follows. So R3 did not change them. Some of their passages read against the new design:
 
@@ -57,6 +56,7 @@ What this means in practice:
 - **Inside an action,** the follow-up text pasted with every action says how to read those passages, so the new design governs.
 - **Outside an action,** only the always-on text applies. A session may then still ask "later or now?" each time, and it may ask for a switch when you give feedback about another target.
 - **A4b closes the gap.** Held item H-A4b-5 gives proposed text for each passage. A4b proves it live, together with H-A4b-3 and H-A4b-4.
+- **Wording, kept apart from meaning.** The plain-language check found 26 passages in the same rules that are hard to follow or carry a design note. Changing them changes no meaning. One is the "later or now?" paragraph that H-A4b-5 already holds. Held item H-A4b-6 lists the other 25 for A4b, each with proposed text. Two of them wait for your answer first: Q14 and Q15.
 
 **Limits you should know.**
 
@@ -94,7 +94,17 @@ Four parts of CR-R2 stand:
 - a follow-up may be for a change;
 - the common-purpose order: choose where the roadmap lives and switch there, merge, then close each other idea as absorbed;
 - an item noticed outside GOVERNED is offered to you and, with your yes, added through the destination idea's `idea.intent`;
-- the footer question, Q11, below.
+- the footer question, Q11, under "Still open from CR-R2" below.
+
+### Fixes after the audit (R2f)
+
+**Replaced by D10.** R2f fixed seven audit items in the CR-R2 follow-up text. D10 replaced that text, so six of the fixes no longer describe the drafts.
+
+One still holds. For common purpose, when the idea being worked on has nothing committed yet, no follow-up is added, and the roadmap idea's action is entered with what was said.
+
+## Still open from CR-R2
+
+The footer question and the notes below come from Change Review correction CR-R2. Your round 3 decision did not settle them, except where a note says "Replaced by D10".
 
 ### Q11. Should a session show its state in each turn, and how?
 
@@ -121,13 +131,7 @@ Mapping: held item H-A6b-7, open question O11.
 - **N9. Moving an active change under a new sequence is not designed.** The common-purpose merge takes in ideas. A change's origin entry cannot be rewritten, so an active change stays where it is (mapping: H-X2, O12). It needs a decision only when the case arises.
 - **N10. Replaced by D10.** A follow-up for another repository was held here. It is now designed: see "Another repository" in "Project follow-up list (round 3)". Only how a session is started in the other repository is still held, for A6b (mapping: H-A6b-8).
 - **N11. Your wider cleanup protocol** (dead branches, stale worktrees and other leftovers) is outside this change. It is held as one follow-up for a new idea, "cleanup protocol for leftovers" (mapping: H-L1). You raised it, so nothing asks "create idea X?" for it. Change Complete offers it to you under today's kit.
-- **N12. Work held for A4b strains its boundary.** A4b is "adoption only, with no new design". H-A4b-3 and H-A4b-4 ask it for live proof, and H-A4b-5 and H-A4b-6 ask it for new wording in the rules a session always carries. The planner carries this to the roadmap reconciliation at completion.
-
-### Fixes after the audit (R2f)
-
-**Replaced by D10.** R2f fixed seven audit items in the CR-R2 follow-up text. D10 replaced that text, so six of the fixes no longer describe the drafts.
-
-One still holds. For common purpose, when the idea being worked on has nothing committed yet, no follow-up is added, and the roadmap idea's action is entered with what was said.
+- **N12. The work held for A4b is more than A4b's scope allows.** A4b is "adoption only, with no new design". H-A4b-3 and H-A4b-4 ask it for live proof, and H-A4b-5 and H-A4b-6 ask it for new wording in the rules a session always carries. H-A4b-6 now lists 25 passages. The planner carries this to the roadmap reconciliation at completion.
 
 ## Conflicts with the confirmed meaning
 
@@ -141,7 +145,7 @@ One still holds. For common purpose, when the idea being worked on has nothing c
 
 **The "no engine, store or index" boundary is crossed,** with your approval. "Project follow-up list (round 3)" states it.
 
-In two places the confirmed meaning says what must happen but not which element carries it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-ups are asked at a change's close (Q3).
+In two places the confirmed meaning says what must happen but not which part of the framework does it, and the drafts had to choose one: who closes an idea (Q1), and where the follow-ups are asked at a change's close (Q3).
 
 **Q7 and Q8 conflict with nothing now.** D10 replaced the mechanisms they asked about.
 
@@ -251,7 +255,7 @@ Written by S2 (Claude Opus 5.5, high, fresh work session) on 2026-11-15. The det
 
 The audit found that a follow-up answered "later" waited for the close of the target that wrote it (AR-1). Under D10 the question does not arise. Once a follow-up is open, its destination sees it at that target's next action, whatever the target that raised it does.
 
-Audit: AR-1. Mapping: its own departure D10, which is numbered apart from design D10.
+Audit: AR-1. Mapping: departure D10 in the mapping's own list. It is not design D10: the two lists are numbered separately.
 
 ### Q8. What happens if you decline the new idea that a follow-up needs?
 
@@ -370,6 +374,13 @@ Written by the S3a auditor (Claude Opus 5.5, high, work session) on 2026-11-16. 
 
 **Recommendation:** 2. It keeps the executor's stop for follow-ups that really appear during execution, which is the case your comment on execution was about.
 
+**Not changed by R3f (2026-11-16).** You have not answered yet, and option 2 changes what your round 3 decision says. So the fix pass left the drafts as they are, which is option 1 in effect. If you choose option 2, two sentences change:
+
+- the check in `change.execute` (mapping, held item H-R17): "An open follow-up is new unless a review disposition entry in the change ledger already names its id" gains ", or its `note` says that this change's own `change.propose` pointed it at the change";
+- the helper's `point` (command `follow-up`): the line it adds to `note` names the action that pointed the follow-up.
+
+Mapping: open question O14, and the last line of H-R17.
+
 ## Plain-language check (PL)
 
 Written by PL (Claude Fable 5.2, high, fresh work session) on 2026-11-16. The list is in `plain-language.md`. PL fixed nothing.
@@ -379,7 +390,7 @@ Written by PL (Claude Fable 5.2, high, fresh work session) on 2026-11-16. The li
 - **What waits for A4b:** 26 passages in the rules a session always carries. Those rules cannot change in this change, so the passages go to held item H-A4b-6 with proposed text.
 - **What needs you:** three choices, Q13 to Q15. In each, plain words would change the meaning, so PL proposes no text. Until you answer, each passage stays as it is.
 
-"What you are asked" at the top of this file was written before the audit and this check. It does not list Q12 to Q15 yet.
+"What you are asked" at the top of this file now lists Q12 to Q15. R3f added them.
 
 ### Q13. What does an action do with the evidence of a follow-up it takes up?
 
@@ -392,7 +403,7 @@ The draft says of a follow-up: "its evidence becomes a supplied report" (preambl
 
 **Recommendation:** 1. It is the smaller rule, and it fits your round 3 decision that evidence is kept as links and never as copies. Option 2 is the literal reading of today's sentence, for ideas only.
 
-Plain-language list: A17.
+Plain-language list: A17. R3f left the sentence as drafted. Mapping: open question O15.
 
 ### Q14. After cutover, do "roadmap" and "improvement" stay in use as names?
 
@@ -405,7 +416,7 @@ Plain-language list: A17.
 
 Either way nothing changes in this change. The sentence is in the rules a session always carries, so it is held for A4b.
 
-Plain-language list: D11.
+Plain-language list: D11. Mapping: held item H-A4b-6 (D11), open question O16.
 
 ### Q15. Should the "Adapter" list stay, now that cutover is a clean break?
 
@@ -436,6 +447,25 @@ Its opening sentence still says the actions "run under" today's routing. That is
 
 **Recommendation:** 1. It removes the wrong statement now, and leaves the larger move to the item that adopts the text.
 
-Plain-language list: A37, A24 and D16.
+**Done by R3f (2026-11-16).** The opening sentence of the list is reworded as the first point of option 1 says. It now reads: "What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions." Two rule texts also pointed at "Adapter A4". That pointer is now in their source notes, so the rules read without the list. The list itself, its name and the pointer "(Adapter A2)" are unchanged and wait for your answer.
+
+Plain-language list: A37, A24 and D16. Mapping: open question O17.
+
+## Fixes after the audit and the plain-language check (R3f)
+
+Written by R3f (Claude Fable 5.2, high, work session) on 2026-11-16. R3f fixed the items on the two lists and redrafted nothing else. `conversion/routing/progress.md`, "Sitting R3f", lists each fix, with the text before and after each rewording.
+
+- **The audit's four items.**
+  - Fixed: where the helper keeps your words when you confirm a follow-up, so that the closing message can find the ones you said to take up next (AR3-2).
+  - Fixed: which route carries a follow-up you answer "not accepted" at the acceptance stop (AR3-3).
+  - Fixed: a template line that the checker read as a rule of its own (AR3-4).
+  - Not fixed: AR3-1. It needs your answer to Q12.
+- **The plain-language list, 88 passages.**
+  - 61 are reworded as the check proposed: 41 in `drafts/routing.md`, 2 in `drafts/complete.md`, 8 in the text held for A4b and 10 in this file.
+  - 25 are in the rules a session always carries. Those rules cannot change in this change, so the passages are listed for A4b in held item H-A4b-6, each with proposed text.
+  - 1 was already held for A4b (H-A4b-5), and 1 waits for your answer to Q13.
+- **No rewording was refused.** R3f judged that none of the proposed texts changes the meaning. One of them states a check that the earlier text only implied: `record-completion` now says "Look again now" for a follow-up that appeared after the first check. Change Review round 4 compares each text before and after.
+- **Rules a session always carries: not changed.** They are still byte-identical to the live-tested set.
+- **What still needs you:** Q12 to Q15, with Q1 to Q6 and Q9 to Q11 as before.
 
 ## Owner answers

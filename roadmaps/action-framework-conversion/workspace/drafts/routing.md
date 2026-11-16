@@ -1,6 +1,6 @@
 # Drafts: routing
 
-Drafts for routing, follow-ups, related ideas and focus (roadmap item A6a), in `framework.md`'s format. Drafted by S1 of change `design-routing-follow-ups-and-focus` (Claude Fable 5.2 high, 2026-11-15) from the rows the conversion ledgers hold as `routing-layer:<topic>` (`conversion/routing/held-rows.md`), the owner's decisions of 2026-11-15 (roadmap source direction) and the change's confirmed meaning. The row-to-item mapping is `drafts/routing.mapping.md`. R1 of the same change (the same model and thinking, 2026-11-15) corrected the drafts for the audit's items AR-1 to AR-5 and AR-7 to AR-9 (`conversion/routing/audit.md`; `conversion/routing/progress.md` lists each fix). Plan Review escalation E1 (2026-11-16) added the last bullet of `routing.focus` › "Switches" (the label written in a step of its own). R2 and R2f of the same change (the same model and thinking, 2026-11-16) redrafted the follow-up text for Change Review correction CR-R2 (the change's design D9: follow-ups by reference) and fixed the seven items of the audit after it. R3 of the same change (the same model and thinking, 2026-11-16) replaced that follow-up text for the owner's decision of 2026-11-16 after Change Review round 3 (the change's design D10): each follow-up is one file in the project's follow-up list on the `ideas` branch, written and changed through the helper `osgk follow-up`, and no ledger holds a follow-up. R3 also rewrote in plain instructions the rule text the owner could not follow (`conversion/routing/progress.md` lists each change). R2, R2f and R3 changed no Statement of a rule marked `Applies: always`, and neither the Definition of `session-label` nor the status line of `routing.focus-reminder`, nor any of their heading lines. Nothing here is accepted design; every item is `draft`, and A4b adopts.
+Drafts for routing, follow-ups, related ideas and focus (roadmap item A6a), in `framework.md`'s format. Drafted by S1 of change `design-routing-follow-ups-and-focus` (Claude Fable 5.2 high, 2026-11-15) from the rows the conversion ledgers hold as `routing-layer:<topic>` (`conversion/routing/held-rows.md`), the owner's decisions of 2026-11-15 (roadmap source direction) and the change's confirmed meaning. The row-to-item mapping is `drafts/routing.mapping.md`. R1 of the same change (the same model and thinking, 2026-11-15) corrected the drafts for the audit's items AR-1 to AR-5 and AR-7 to AR-9 (`conversion/routing/audit.md`; `conversion/routing/progress.md` lists each fix). Plan Review escalation E1 (2026-11-16) added the last bullet of `routing.focus` › "Switches" (the label written in a step of its own). R2 and R2f of the same change (the same model and thinking, 2026-11-16) redrafted the follow-up text for Change Review correction CR-R2 (the change's design D9: follow-ups by reference) and fixed the seven items of the audit after it. R3 of the same change (the same model and thinking, 2026-11-16) replaced that follow-up text for the owner's decision of 2026-11-16 after Change Review round 3 (the change's design D10): each follow-up is one file in the project's follow-up list on the `ideas` branch, written and changed through the helper `osgk follow-up`, and no ledger holds a follow-up. R3 also rewrote in plain instructions the rule text the owner could not follow (`conversion/routing/progress.md` lists each change). R3f of the same change (the same model and thinking, 2026-11-16) fixed the items of the audit after round 3 and of the plain-language check (`conversion/routing/audit.md`; `conversion/routing/plain-language.md`), and redrafted nothing else. R2, R2f, R3 and R3f changed no Statement of a rule marked `Applies: always`, and neither the Definition of `session-label` nor the status line of `routing.focus-reminder`, nor any of their heading lines. Nothing here is accepted design; every item is `draft`, and A4b adopts.
 
 **What the routing layer is.** It is not an action and has no card. It is the agent applying the `routing.*` rules below to an owner message, in whatever session the message arrives. Adopted routes and rules name two destinations in it. `governance.routing` is `routing.target`, then `routing.primary-idea-first` when several ideas are touched, then `routing.entry-action`. `feedback.routing` is `routing.feedback`.
 
@@ -19,59 +19,59 @@ draft
 Anything noticed that belongs to another target is noted as a follow-up: one small file in the project's follow-up list, written through `osgk follow-up`, confirmed by the owner, and shown to its destination at the start of that target's next action.
 
 **Statement:**
-**What a follow-up is.** A follow-up is something noticed during work that belongs to another target: an existing idea, an existing change, or a new idea with a working name. Each follow-up is one file in the project's follow-up list (information `follow-ups`). It has a one-line summary, where it came from, the target it is for, a status and an analysis note. Noting a follow-up switches no target, runs no other action and adds nothing to this target's scope.
+**What a follow-up is.** A follow-up is something noticed during work that belongs to another target: an existing idea, an existing change, or a new idea with a working name. Each follow-up is one file in the project's follow-up list (information `follow-ups`). It has a one-line summary, where it came from, the target it is for, a status and an analysis note. The target it is for is called its destination. Noting a follow-up switches no target, runs no other action and adds nothing to this target's scope.
 
 **Write it at the time.** Add the follow-up when you notice the item, with `osgk follow-up add`, and write its analysis note yourself, from what you saw. The note has five headings: what happened; the evidence, as links to a commit, file or entry and never as copies; the likely cause; a possible fix; and what you did not check. The helper writes the file, and the route this action leaves by commits it.
 
-**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. It is `open` at once. Tell the owner in one sentence, "Noted for X: …", and carry on. The owner may answer "drop" or "now". An instruction to note such items holds for this session and for the target the owner named. It is not stored.
+**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. It is `open` at once. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and for the target the owner named. It is not stored.
 
 **You raised it.** When the item comes from your own work, or from a review finding that belongs to another target, add the follow-up without the owner's words. It is `unconfirmed`, and its destination does not see it yet.
 
 **Asking.** At this action's next stop, ask about every unconfirmed follow-up in one list with one question: "May I note these for X?" Ask at once only when the item cannot wait. For a yes, run `osgk follow-up point` with the destination, which makes the follow-up `open`. For a no, run `osgk follow-up drop` with the owner's words.
 
-**A new idea.** A follow-up for a new idea needs the owner's yes to the new idea when it is written, whoever raised it. Unless the owner's message already asks for a new idea, add the follow-up as `unconfirmed` and ask in the same reply: "This looks like a new idea, <working name>. May I note it for that?" Once confirmed, it waits in the list as a candidate for planning (`routing.follow-up-outcomes`, "New-idea follow-ups").
+**A new idea.** When you write a follow-up for a new idea, get the owner's yes that it is for a new idea, whoever raised the item. Unless the owner's message already asks for a new idea, add the follow-up as `unconfirmed` and ask in the same reply: "This looks like a new idea, <working name>. May I note it for that?" Once confirmed, it waits in the list as a candidate for planning (`routing.follow-up-outcomes`, "New-idea follow-ups").
 
 **Start now.** Do not ask "later or now?" for every follow-up. Ask "start now?" only when waiting would cost work, as when ideas are to be merged into one sequence. When the owner answers "now", that is a request to work on the follow-up's target now, and it is routed as a new request (`routing.owner-messages`, "New requests and switches").
 
-**The other sides of a merge.** For each other side of a merge or a split (`routing.primary-idea-first`, "The other sides"), "later or now?" means the asking above: note and report a follow-up the owner raised, and ask before noting one you raised. Ask "start now?" only when waiting would cost work.
+**The other sides of a merge.** For each other side of a merge or a split (`routing.primary-idea-first`, "The other sides"), "later or now?" means what "The owner raised it", "You raised it" and "Asking" say. If the owner raised the other side, add the follow-up and tell the owner. If you raised it, add it as `unconfirmed` and ask. Ask "start now?" only when waiting would cost work.
 
 **Feedback about another target.** Owner feedback about a target other than the one being worked on is a follow-up for that target. The owner raised it, so add it and report it. Only a request to work on that target now is a switch (`routing.owner-messages`, "New requests and switches").
 
 **No owner present.** A session with no owner to ask, such as an executor, adds each follow-up as `unconfirmed`. The owner is asked about it at the next stop where they are present.
 
-**Workers.** A worker does not run the helper and never reads follow-ups. It puts each item in its return: the one-line summary, the target it suggests and the analysis note under the same five headings. The action that receives the return adds the follow-ups, as `unconfirmed`. The action that launches a worker passes it what it needs.
+**Workers.** A worker does not run the helper and never reads follow-ups. It puts each item in its return: the one-line summary, the target it suggests and the analysis note under the same five headings. The action that receives the return adds the follow-ups, as `unconfirmed`. The action that launches a worker tells it what it needs to know from the follow-ups.
 
 **At the destination.** Each action on an idea or a change starts with the open follow-ups for its target and treats each one as input to verify (preamble `open-items`).
 
-**During execution.** While a change is being executed, the orchestrator checks at each task boundary for a new follow-up for the change. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`. `review.dispose` decides what the follow-up touches. The orchestrator does not judge it.
+**During execution.** While a change is being executed, the orchestrator (the session that runs `change.execute`) checks for a new follow-up for the change at each task boundary: before it hands out the first unit, and each time it has verified the units in hand. Step `plan-executable` of `change.execute` says which follow-ups are new. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`. `review.dispose` decides what the follow-up touches. The orchestrator does not judge it.
 
 **Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY runs no action, so no route can commit a follow-up. Offer the item to the owner, and say that it is lost as project context unless it is recorded. With the owner's yes, enter the `idea.intent` of the idea the item belongs to, or create that idea through "approve and leave for now". That action adds the follow-up for the idea, as `open`, with the session and the mode in which the item was noticed, and its route commits it.
 
-**In OPERATE.** An operation that is the project's own way of capturing such items follows its own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability, as a new or an existing idea. Offer it to the owner as "Outside GOVERNED" says.
+**In OPERATE.** When the operation you are running is itself the project's way of capturing such items, follow that operation's own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability, as a new or an existing idea. Offer it to the owner as "Outside GOVERNED" says.
 
 **Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. Instead:
 
-1. Ask the owner at the time.
+1. When you notice the item, ask the owner whether to raise it in that repository.
 2. On a yes, remove sensitive detail from the analysis note.
-3. Switch to a qualified checkout of the other repository and run that repository's own `idea.intent` with the note. For the Governance Kit, that is today's improvement route.
-4. With no qualified checkout, give the owner a sanitized manual handoff.
+3. Switch to a checkout that is verified to be the other repository (a qualified checkout), and run that repository's own `idea.intent` with the note. Until the Governance Kit runs these actions, use its Improvement Capture workflow (`osgk-improvement-capture`).
+4. If there is no such checkout, give the owner the note, with the sensitive detail removed, to take there by hand (a sanitized manual handoff).
 
 **Excluded work.** Useful work the current target leaves out (optional, deferred or unrelated) is noted as a follow-up. An observation or finding never adds itself to the active scope, and it becomes an idea only through `idea.intent` and the owner's approval there.
 
-**Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence (a roadmap) in their place, and name the cost: one trace table for each idea absorbed. The merge takes in ideas only. An active change stays under the idea its origin entry names. On the owner's yes, go in this order:
+**Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence (a roadmap) in their place, and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). The merge takes in ideas only. An active change stays under the idea its origin entry names. On the owner's yes, go in this order:
 
-1. **Where the roadmap lives.** Choose the idea that will hold the roadmap and say which. If it is the idea being worked on, the work proceeds there. If not, add a follow-up for that idea, saying that this idea and the named others are to be merged into it. The owner's yes to the recommendation makes it `open`. Then ask at once to switch, because waiting costs work. If the idea being worked on has nothing committed yet, add no follow-up: enter the roadmap idea's action with what was said (`routing.primary-idea-first`; Adapter A4).
-2. **The roadmap idea's action merges.** It starts with that follow-up among its open items, or with what was said when none was added. It adds one follow-up for each other idea to be merged, merges their content and creates the sequence.
+1. **Where the roadmap lives.** Choose the idea that will hold the roadmap and say which. If it is the idea being worked on, the work proceeds there. If not, add a follow-up for that idea, saying that this idea and the named others are to be merged into it. The owner's yes to the recommendation makes it `open`. Then ask at once to switch, because waiting costs work. If the idea being worked on has nothing committed yet, add no follow-up: enter the roadmap idea's action with what you and the owner said about the merge (`routing.primary-idea-first`).
+2. **The roadmap idea's action merges.** It starts with that follow-up among its open items, or with what you and the owner said when none was added. It adds one follow-up for each other idea to be merged, merges their content and creates the sequence.
 3. **The other ideas close.** Each is closed as absorbed, with its trace table, by that idea's own action (`routing.close-with-a-trace`). Move the content first and close each idea after. An idea closed before its content has moved cannot fill its trace table.
 
-**Cleanup.** A follow-up whose destination will never be worked on is listed for the owner at two cleanup moments only, and not at each action's start (`routing.follow-up-outcomes`, "Cleanup").
+**Cleanup.** A follow-up whose destination will never be worked on is listed for the owner at two cleanup moments only (`routing.follow-up-outcomes`, "Cleanup").
 
-**Before a close.** Nothing closes while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
+**Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
 
-**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. No action lists this among its Records. The helper writes the file, and the route the action leaves by commits it to the `ideas` branch. If an action ends without a route's commit, its follow-ups stay uncommitted: the next action reports them as a finding (`routing.focus`, "Governed commits"), and the owner decides.
+**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper writes the file, and the route the action leaves by commits it to the `ideas` branch, even though the action's Records do not name it. If an action ends without a route's commit, its follow-ups stay uncommitted: the next action reports them as a finding (`routing.focus`, "Governed commits"), and the owner decides what to do with them.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The record is stated once here and not in each action's Records, as the blocker entry of the default blocked route is (mapping, held item H-R13). "The other sides of a merge", "Feedback about another target" and "During execution" each carry one sentence that makes a rule every session carries agree with design D10 inside an action (mapping, "Reconciling sentences"). The common-purpose paragraph is pasted with every action and is not in the instruction file; moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
+Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). "The other sides of a merge", "Feedback about another target" and "During execution" each carry one sentence that makes a rule every session carries agree with design D10 inside an action (mapping, "Reconciling sentences"). The common-purpose paragraph is pasted with every action and is not in the instruction file; moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Adapter A4 describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
 
 ## open-items · Open items addressed to this action
 
@@ -79,10 +79,10 @@ Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirme
 draft
 
 **Summary:**
-The paragraphs added to the adopted topic: the open follow-ups for this target, shown at the start of each action and treated as input to verify.
+The open follow-ups for this target, shown at the start of each action and treated as input to verify.
 
 **Statement:**
-**Follow-ups for this target.** The open items also hold the open follow-ups for the action's target (fact `follow-ups.open`): each with its id, its one-line summary, where it came from and its analysis note. The command pastes them at the start of every action on the idea or the change, under their own header line, apart from the lines `review.dispose` routed here. A follow-up that is `unconfirmed` is not shown. The three workers (`research.execute`, `execute.worker`, `review.worker`) are shown none: the action that launches a worker passes it what it needs.
+**Follow-ups for this target.** The open items also hold the open follow-ups for the action's target (fact `follow-ups.open`): each with its id, its one-line summary, where it came from and its analysis note. The command pastes them at the start of every action on the idea or the change, under a heading of their own, separate from the review lines that `review.dispose` routed here. A follow-up that is `unconfirmed` is not shown. The three workers (`research.execute`, `execute.worker`, `review.worker`) are shown none: the action that launches a worker tells it what it needs to know from them.
 
 **What to do with one.** Treat a follow-up for this target as input to verify, not as a finding to apply. Take it up within this action's own procedure and approval: its evidence becomes a supplied report, and a change to the objective, the sequence or the plan is developed and approved here. Then settle it with the helper:
 
@@ -90,7 +90,7 @@ The paragraphs added to the adopted topic: the open follow-ups for this target, 
 - run `osgk follow-up drop` with the owner's words, when the owner agrees that it is not needed;
 - or leave it `open` and say so. It is shown again at the target's next action.
 
-**During execution.** `change.execute` does not take up a follow-up for its change. A new one goes to `review.dispose` by the blocked route (preamble `follow-ups`, "During execution"). `review.dispose` verifies it as it verifies a finding. A follow-up that changes the plan is corrected before execution resumes, and the action that makes the correction runs `done`. One that concerns only the delivery stays `open` for `review.delivery`, and execution resumes.
+**During execution.** `change.execute` does not take up a follow-up for its change. A new one goes to `review.dispose` by the blocked route (preamble `follow-ups`, "During execution"). `review.dispose` verifies it as it verifies a finding. When a follow-up changes the plan, the plan is corrected before execution resumes, and the action that makes the correction runs `done`. One that concerns only the delivery stays `open` for `review.delivery`, and execution resumes.
 
 **Before a close.** A change is not archived while a follow-up for it is `open`. An idea settles every open follow-up for it before it closes (`routing.follow-up-outcomes`, "The closing rule" and "Closing an idea").
 
@@ -293,7 +293,7 @@ draft
 always
 
 **Intent:**
-Encourage: work enters the latest admitted action, which is the action furthest along the target's workflow that its records admit now, on the owner's direction, and continues where it stands. Prevent: work started by repository state or by the agent's own choice, an action chosen because it was the one run most recently, or an action restarted because its name was recorded at entry.
+Encourage: on the owner's direction, work enters the latest admitted action and continues where it stands; "latest" means the action furthest along the target's workflow that its records admit now. Prevent: work started by repository state or by the agent's own choice, an action chosen because it was the one run most recently, or an action restarted because its name was recorded at entry.
 
 **Statement:**
 **Latest admitted action.** Enter the latest admitted action of the target's workflow; enter another admitted action only when the owner asks. Choose the action from what the owner wants to do with the target (Adapter A2). When several items of a sequence are admitted, offer the earliest and let the owner pick another. A closed idea admits nothing: new work is a new idea, and an idea that became a change is routed as that change.
@@ -335,7 +335,7 @@ draft
 always
 
 **Intent:**
-Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side noted as a follow-up for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was.
+Encourage: a request that touches several ideas is worked in one of them, which the agent names, and what the request means for each other idea is noted as a follow-up for that idea. Prevent: one action writing into several ideas, or content taken from another idea while that idea is left unchanged.
 
 **Statement:**
 **Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes. Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated, and record the candidates compared and the reason for each judgment in the action's review entry. Nothing about the relationships is stored anywhere else.
@@ -369,11 +369,18 @@ pasted
 Encourage: an idea is closed only when every part of it is shown to live somewhere or to be dropped with the owner's approval. Prevent: content lost because the idea that held it was absorbed, withdrawn or superseded.
 
 **Statement:**
-**What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change took its content), withdrawn, or superseded (one or more ideas replace it). The idea's own action writes it, by the withdraw or route elsewhere escape at its approval stop (`idea.intent`, `change.propose`), and the route's command commits it.
+**What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change took its content), withdrawn, or superseded (one or more ideas replace it). The idea's own action writes it when the owner chooses **withdraw** or **route elsewhere** at its approval stop (`idea.intent`, `change.propose`). These two options are called the escapes. The route's command commits it.
 
-**Primary first, then close.** The table can be filled only after the target that takes the content has committed it. So the content moves first, in the primary idea's own action, and the closing comes to this idea as a follow-up for it. This idea's own action shows that follow-up at its start and carries out the close (preamble `open-items`). Once the primary's route has committed the content, offer this idea's action as the next step. A route elsewhere taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: routing enters no action (Adapter A4).
+**Primary first, then close.** The trace table (next paragraph) can be filled only after the target that takes the content has committed it. So the content moves first, in the primary idea's own action, and the closing comes to this idea as a follow-up for it. This idea's own action shows that follow-up at its start and carries out the close (preamble `open-items`). Once the primary's route has committed the content, offer this idea's action as the next step. A **route elsewhere** taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: nothing is left to route, so no other action is entered.
 
-**The trace table.** Closing needs a filled trace table in that entry. It has one row for every part of the idea, taken from the headings of the idea's templates: the objective, the boundaries, each done item, each measure of success, each open question, the evidence at hand and each research report; and for a sequence its objective, its evidence and constraints, the simpler alternative considered, each item, its decisions and rejected paths, and its revision triggers. A part the idea does not have gets no row: an idea without a sequence has no sequence rows, and evidence at hand that reads "none" has none. The sequence's "Owner approval" heading has no row either, because it records an approval, which stays in the idea's history, and holds no content to move. Against each row the table gives where the part now lives, as a target and a commit, or "dropped, owner approved".
+**The trace table.** Closing needs a filled trace table in that entry. The table has one row for every part of the idea. The parts are the headings of the idea's templates:
+
+- for the intent and the research: the objective, the boundaries, each done item, each measure of success, each open question, the evidence at hand and each research report;
+- for a sequence: its objective, its evidence and constraints, the simpler alternative considered, each item, its decisions and rejected paths, and its revision triggers.
+
+A part the idea does not have gets no row. An idea without a sequence has no sequence rows, and evidence at hand that reads "none" has no row. The sequence's "Owner approval" heading gets no row either: it records an approval, which stays in the idea's history, and holds no content to move.
+
+Against each row, write where the part now lives, as a target and a commit, or "dropped, owner approved".
 
 **Empty cells.** Any empty cell keeps the idea open: the closing route is not taken. "Dropped, owner approved" is written only for a part the owner approved dropping at this stop, where the whole table is shown.
 
@@ -387,34 +394,34 @@ This holds for every closing outcome. An idea that becomes a change, or whose se
 
 **Fully used.** An idea whose whole content another target took is closed this way, as absorbed. An idea used in part stays open and is rewritten to what remains.
 
-The trace table, as the disposition template carries it (held item H-R5 of the mapping):
+- The trace table, as the disposition template carries it:
 
-```markdown
-## Trace
-One row per part of the idea, from the headings of its intent, its research and its sequence. A part the idea does not have gets no row. No cell is left empty.
+  ```markdown
+  ## Trace
+  One row per part of the idea, from the headings of its intent, its research and its sequence. A part the idea does not have gets no row. No cell is left empty.
 
-| Part | Where it now lives |
-|---|---|
-| Objective | <target> @ <commit>, or "dropped, owner approved" |
-| Boundaries | |
-| Done 1: <claim> | |
-| Success 1: <measure> | |
-| Question 1: <question> | |
-| Evidence at hand | |
-| Research report <n>: <title> | |
-| Sequence objective | |
-| Sequence evidence and constraints | |
-| Simpler alternative considered | |
-| Item <n>: <short name> | |
-| Sequence decisions and rejected paths | |
-| Revision triggers | |
+  | Part | Where it now lives |
+  |---|---|
+  | Objective | <target> @ <commit>, or "dropped, owner approved" |
+  | Boundaries | |
+  | Done 1: <claim> | |
+  | Success 1: <measure> | |
+  | Question 1: <question> | |
+  | Evidence at hand | |
+  | Research report <n>: <title> | |
+  | Sequence objective | |
+  | Sequence evidence and constraints | |
+  | Simpler alternative considered | |
+  | Item <n>: <short name> | |
+  | Sequence decisions and rejected paths | |
+  | Revision triggers | |
 
-## Other open items
-Each open follow-up for this idea, by its id: done (what took it), pointed (the idea or change it is now for), or dropped with the owner's words. Each unconfirmed follow-up this idea raised, by its id: confirmed (the target it is for) or dropped with the owner's words. Each open review line: the id of the follow-up it became, or dropped with the owner's words. "none" when there are none. Required for every closing outcome.
-```
+  ## Other open items
+  Each open follow-up for this idea, by its id: done (what took it), pointed (the idea or change it is now for), or dropped with the owner's words. Each unconfirmed follow-up this idea raised, by its id: confirmed (the target it is for) or dropped with the owner's words. Each open review line: the id of the follow-up it became, or dropped with the owner's words. "none" when there are none. Required for every closing outcome.
+  ```
 
 **Kit source:**
-Owner revision, 2026-11-15 (confirmed meaning, outcome 5, *close with a trace*); "Primary first, then close" and "Other open items" as the owner changed them on 2026-11-16 after Change Review round 3 (the change's design D10, item 4); `evidence/2026-11-15-simplest-design-review.md` Q2 ("Content-trace rule, made checkable"). `templates/idea/intent.md`, `templates/idea/sequence.md` and the research report entry give the rows: every heading of the two templates except the sequence's "Owner approval". Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). Held rows: `drafts/routing.mapping.md`.
+Owner revision, 2026-11-15 (confirmed meaning, outcome 5, *close with a trace*); "Primary first, then close" and "Other open items" as the owner changed them on 2026-11-16 after Change Review round 3 (the change's design D10, item 4); `evidence/2026-11-15-simplest-design-review.md` Q2 ("Content-trace rule, made checkable"). `templates/idea/intent.md`, `templates/idea/sequence.md` and the research report entry give the rows: every heading of the two templates except the sequence's "Owner approval". Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). The template block is held item H-R5 of the mapping. Adapter A4 describes the route elsewhere path ("Primary first, then close"). Held rows: `drafts/routing.mapping.md`.
 
 ## routing.follow-up-outcomes · Settling follow-ups
 
@@ -425,28 +432,28 @@ draft
 pasted
 
 **Intent:**
-Encourage: the owner confirms each follow-up once, without a question for every item, and nothing closes with a follow-up unsettled. Prevent: a change or an idea closed with a follow-up nobody confirmed, or a follow-up left for a target that will never be worked on.
+Encourage: the owner is asked about follow-ups as one list with one question, confirms each of them only once, and nothing closes with a follow-up unsettled. Prevent: a change or an idea closed with a follow-up nobody confirmed, or a follow-up left for a target that will never be worked on.
 
 **Statement:**
-**At a stop.** With the stop's own question, list the unconfirmed follow-ups this target raised (`osgk follow-up list --origin <target>` shows them), grouped by the target each is for, and ask one question: "May I note these for X?" One yes confirms them all: run `osgk follow-up point` for each, which makes it `open`. The owner may answer any one differently: another target is `point` to that target, and a no is `drop` with the owner's words. A follow-up that is already `open` is not asked about again.
+**At a stop.** With the stop's own question, list the unconfirmed follow-ups this target raised (`osgk follow-up list --origin <target>` shows them), grouped by the target each is for, and ask one question: "May I note these for X?" One yes confirms them all: run `osgk follow-up point` for each, which makes it `open`. The owner may answer any one differently. If they name another target, run `point` with that target. If they say no, run `drop` with their words. A follow-up that is already `open` is not asked about again.
 
-**The closing rule.** Nothing archives or closes, a change or an idea, while a follow-up it raised is `unconfirmed`. The stop that closes it asks about them as "At a stop" says, and none is left when the stop is passed. `change.complete` also does not archive while a follow-up for the change is `open`.
+**The closing rule.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed`. The stop that closes it asks about them as "At a stop" says, and none is left when the stop is passed. `change.complete` also does not archive while a follow-up for the change is `open`.
 
 **Follow-ups for a closing change.** At `change.complete`'s acceptance stop, list each follow-up for the change that is still `open`. The owner answers each one: drop it, in their words; point it at another idea or change; or "not accepted", which sends the follow-up to `review.dispose` with that answer. A follow-up that appears after `ready-to-archive` has checked stops the close: the action leaves by its blocked route, and the owner is asked at the acceptance stop on re-entry.
 
-**An idea that becomes a change.** At `change.propose`'s approval stop, list the open follow-ups for the idea and say which of them the change's scope covers. With the owner's yes, point those at the change once it is written, and the route commits them. The rest stay with the idea when it stays open, as an idea with a sequence does for its other items. When the approval closes the idea, settle the rest as "Closing an idea" says.
+**An idea that becomes a change.** At `change.propose`'s approval stop, list the open follow-ups for the idea and say which of them the change's scope covers. With the owner's yes, point those at the change once it is written, and the route commits them. The rest stay with the idea if the idea stays open. An idea with a sequence stays open for the other items of its sequence. When the approval closes the idea, settle the rest as "Closing an idea" says.
 
-**Closing an idea.** An idea that closes, as absorbed, superseded or withdrawn, settles every open follow-up for it at the stop that closes it. For each one, run `done`, when the close itself carries it out; `drop`, with the owner's words; or `point`, to the idea or change that took the content. Record each in the "Other open items" of the trace table (`routing.close-with-a-trace`). An idea that closes because it became a change, or because its sequence is realized, settles them the same way.
+**Closing an idea.** An idea that closes, as absorbed, superseded or withdrawn, settles every open follow-up for it at the stop that closes it. For each one, run `done`, when the close itself carries it out; `drop`, with the owner's words; or `point`, to the idea or change that took the content. Record each in the "Other open items" section of the disposition entry (`routing.close-with-a-trace`). An idea that closes because it became a change, or because its sequence is realized, settles them the same way.
 
-**Orphaned follow-ups.** A follow-up is orphaned when it is `open` and its destination will never be worked on: a closed idea, an archived change, a name that matches no idea or change, or a new idea never created after the target that raised it closed. Nothing follows a closed idea to where its content went, so a follow-up left for a closed idea is orphaned.
+**Orphaned follow-ups.** A follow-up is orphaned when it is `open` and its destination will never be worked on. That is so when its destination is a closed idea, an archived change, a name that matches no idea or change, or a new idea that still does not exist after the target that raised the follow-up has closed. A follow-up left for a closed idea is orphaned even when another target took that idea's content: it does not move to that target by itself.
 
-**Cleanup.** List the orphaned follow-ups for the owner at two moments only: at `change.complete`'s acceptance stop, before the archive; and at the stop that closes an idea or confirms its sequence realized. Do not list them at any other action's start.
+**Cleanup.** List the orphaned follow-ups for the owner at two moments only: at `change.complete`'s acceptance stop, before the archive; and at the stop that closes an idea or confirms its sequence realized. Do not list them at any other time, such as the start of an action.
 
 **A cleanup answer.** Run `osgk follow-up list --orphaned` and show the owner each one with a recommendation: drop it, or point it at a target that will take it. Apply the answer to the follow-up itself: `drop` with the owner's words, or `point`. The route that archives or closes commits the answers. Write nothing about them in this target's ledger. One the owner leaves unanswered stays `open` and is listed at the next cleanup.
 
 **New-idea follow-ups.** `osgk follow-up list --new-idea` gives the open follow-ups for a new idea. Show them as candidates when planning: at `idea.intent`, `idea.propose-sequence` and `change.propose`. One that the idea, the sequence or the change being planned takes is pointed at it, with the owner's yes. Creating an idea for one points the follow-up at that idea. Do not ask "create idea X?" when the target that raised it closes.
 
-**At the close.** The closing message of a change or an idea lists every follow-up it raised, numbered, each with the target it is for (`osgk follow-up list --origin <target>`). Put first, as next steps, those the owner said to take up once this closes, each with the action that would take it. The owner's reply is an ordinary owner message, and each step taken enters its ordinary action.
+**At the close.** The closing message of a change or an idea lists every follow-up it raised, numbered, each with the target it is for (`osgk follow-up list --origin <target>`). Put first, as next steps, those the owner said to take up once this closes, each with the action that would take it. Find what the owner said in each follow-up's `authority`, which `list` returns. The owner's reply is an ordinary owner message. Each next step the owner chooses is started through its ordinary action.
 
 **Kit source:**
 Owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 after Change Review round 3 (the change's design D10, items 3, 4, 6 and 7, with its clause table). D10 replaces the decisions and the `outcome` values of Change Review correction CR-R2 (design D9, items 1 to 6). The rule keeps its id, so that the steps and held rows that cite it still resolve; its title was "Follow-up outcomes". `evidence/2026-11-15-simplest-design-review.md` Q3. v1 text it replaces: `.agents/skills/osgk-change-complete/SKILL.md#Stop and next action`, `.agents/skills/osgk-roadmap-develop/SKILL.md#Stop and return`. Cited by `change.complete` (`record-completion`, D5.5 edit in `drafts/complete.md`) and `idea.intent` (`approve-and-pursue-now`), and by held items H-R6, H-R7 and H-R14 `change.propose` (`approve-meaning`), `change.complete` (`owner-acceptance`) and `idea.propose-sequence` (`approve-sequence`). Starting a session for a follow-up the owner wants started now is A6b's to design (held item H-A6b-1 of the mapping). Held rows: `drafts/routing.mapping.md`.
@@ -524,7 +531,7 @@ record
 draft
 
 **Definition:**
-The project's follow-up list: one small file for each thing noticed that belongs to another target. Each file is the follow-up itself, with where it came from, the target it is for, its status and the analysis note written when it was noticed. A target's actions read the follow-ups that are for it (fact `follow-ups.open`), and the owner settles the rest at a close or at cleanup. Nothing else stores or indexes a follow-up, and `status` is its only state.
+The project's follow-up list: one small file for each thing noticed that belongs to another target. Each file is the follow-up itself, with where it came from, the target it is for, its status and the analysis note written when it was noticed. A target's actions read the follow-ups that are for it (fact `follow-ups.open`). The owner settles those that no target's action reads, at a close or at cleanup. Store a follow-up nowhere else and build no index of follow-ups: `status` is its only state.
 
 **Location:**
 `ideas` branch, `follow-ups/<id>.md`, one file for each follow-up. The id is `<yyyy-mm-dd>-<short-slug>`, with `-2`, `-3` and so on added when the id is taken.
@@ -534,7 +541,7 @@ Written and changed only through helper `follow-up`. The route of the action tha
 Each file is one entry. It opens with the record header (preamble `record-header`): `entry` is the id, `kind` is `follow-up` and `record` is `follow-ups`. The header's `idea` or `change`, with its `action`, says where the follow-up came from. For an item noticed outside GOVERNED, `session` says which session noticed it and `source` names the mode. `summary` is the follow-up in one line. `authority` holds the owner's words when the owner raised or confirmed it.
 Three properties follow the header. `for` is an existing idea, an existing change, or `new idea: <working name>`. `status` is `unconfirmed`, `open`, `done` or `dropped`. `note` says what took the follow-up, for `done`; holds the owner's words, for `dropped`; and gains one line each time the follow-up is pointed at another target.
 The body is the analysis note, written when the item was noticed, by the agent that saw it, under five fixed headings: What happened; Evidence, as links to a commit, file or entry and never as copies; Likely cause; Possible fix; Not checked.
-A follow-up is `unconfirmed` until the owner has raised or confirmed it, and `open` from then on. `done` and `dropped` end it, and it keeps its file.
+A follow-up the owner raised is `open` from the start. One the agent raised is `unconfirmed` until the owner confirms it, and `open` from then on. `done` and `dropped` end it, and it keeps its file.
 
 **Entries:**
 - **follow-up**
@@ -543,9 +550,9 @@ A follow-up is `unconfirmed` until the owner has raised or confirmed it, and `op
   - Properties: for, status, note
 
 **Kit source:**
-Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, item 1, in the shape Plan Review finding RF6 gave it; the analysis note is the owner's first comment and question 3 of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The list replaces the `follow-up` ledger entries and their `outcome` values. It is a set of primary records, like `ideas/`, and it crosses roadmap item A6a's "no engine, store or index" boundary with the owner's approval (mapping, departure D13).
+Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, item 1, in the shape Plan Review finding RF6 gave it; the analysis note is the owner's first comment and question 3 of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The list replaces the `follow-up` ledger entries and their `outcome` values. It is a set of primary records, like `ideas/`, and it crosses roadmap item A6a's "no engine, store or index" boundary with the owner's approval (mapping, departure D13). The template block below is held item H-R16 of the mapping.
 
-- The follow-up file, as the template `templates/follow-ups/follow-up.md` carries it (held item H-R16):
+- The follow-up file, as the template `templates/follow-ups/follow-up.md` carries it:
 
   ```markdown
   entry: <id: yyyy-mm-dd-short-slug>
@@ -580,7 +587,7 @@ Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-
 ## idea-ledger · Idea ledger
 
 **Write rules:**
-Disposition entry, added. The `outcome` is one of withdrawn, became, absorbed, superseded, realized. Every disposition entry carries the "Other open items" section (`routing.close-with-a-trace`, "Other open items"): how each open follow-up for the idea was settled, the owner's answer for each unconfirmed follow-up the idea raised, and what became of each open review line. A withdrawn, absorbed or superseded entry also carries the trace table (`routing.close-with-a-trace`) and is written by the withdraw or route elsewhere route of the idea's own action. A became entry and a realized entry are written by the routes the adopted text gives them (`change.propose`'s meaning written, `change.complete`'s archived) and need no trace.
+**Disposition entry.** The `outcome` is one of withdrawn, became, absorbed, superseded, realized. Every disposition entry carries the "Other open items" section (`routing.close-with-a-trace`, "Other open items"): how each open follow-up for the idea was settled, the owner's answer for each unconfirmed follow-up the idea raised, and what became of each open review line. A withdrawn, absorbed or superseded entry also carries the trace table (`routing.close-with-a-trace`) and is written by the **withdraw** or **route elsewhere** route of the idea's own action. A became entry and a realized entry are written by the routes that already write them (`change.propose`'s **meaning written**, `change.complete`'s **archived**) and need no trace.
 
 # Facts
 
@@ -620,17 +627,17 @@ draft
 
 **What `add` fills in.** It writes the record header from the session's label: the target and the action that noticed the item, or the session and the mode outside GOVERNED. It returns the id: the date and the slug, with `-2`, `-3` and so on added when the id is taken.
 
-**`list`.** `osgk follow-up list` returns follow-ups, each with its id, its summary, where it came from, the target it is for, its status and its analysis note. It takes a filter:
+**`list`.** `osgk follow-up list` returns follow-ups, each with its id, its summary, where it came from, the target it is for, its status, the owner's words in `authority` and its analysis note. It takes a filter:
 
 - `--for <target>`: the open follow-ups for that idea or change;
 - `--origin <target>`: every follow-up that target raised, whatever its status;
 - `--new-idea`: the open follow-ups for a new idea;
 - `--unconfirmed`: the unconfirmed follow-ups;
-- `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, a name that matches no idea or change, or a new idea never created after the target that raised the follow-up closed.
+- `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, a name that matches no idea or change, or a new idea that still does not exist after the target that raised the follow-up has closed.
 
-**`point`.** `osgk follow-up point <id> <destination>` takes the owner's words, because it needs the owner's yes. It sets `for` to the destination and makes the follow-up `open`. Run with the destination the follow-up already names, it confirms an unconfirmed follow-up. Run with another destination, it points the follow-up there and adds one line to `note`.
+**`point`.** `osgk follow-up point <id> <destination>` takes the owner's words, because it needs the owner's yes. It sets `for` to the destination and makes the follow-up `open`. When the follow-up was `unconfirmed`, it also writes the owner's words in `authority`. Run with the destination the follow-up already names, it confirms an unconfirmed follow-up. Run with another destination, it points the follow-up there and adds one line to `note`.
 
-**`done`.** `osgk follow-up done <id>` takes what took the item: the target, with the entry or the commit. It sets `status` to `done` and writes that in `note`.
+**`done`.** `osgk follow-up done <id>` takes the target that carried the item out, with the entry or the commit that did so. It sets `status` to `done` and writes them in `note`.
 
 **`drop`.** `osgk follow-up drop <id>` takes the owner's words. It sets `status` to `dropped` and writes the words in `note`.
 
@@ -681,7 +688,7 @@ Owner, 2026-11-15 (confirmed meaning, outcome 6: "one session label written by a
 
 # Adapter
 
-What today's Governance routing must be given at cutover so that the thirteen actions run under it. Each item names the draft text that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in v1.
+What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions. Each item names the draft text that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in today's kit (v1).
 
 ## A1 · Target kinds
 
@@ -702,24 +709,31 @@ The entry table that replaces today's entry routes (`routing.entry-action`, "Lat
 | Review a completed delivery | existing change | `review.delivery` | `osgk-change-review` |
 | Accept and archive | existing change | `change.complete` | `osgk-change-complete` |
 
-Not entered on owner direction (`routing.entry-action`, "Not owner entries"): `change.write`, `review.dispose`, `research.execute`, `execute.worker`, `review.worker`. Today's `osgk-change-update` has no entry: a plan correction reaches `change.write` by `review.dispose`'s correct plan route. An idea for another repository, such as a Governance Kit improvement noticed in a project, is raised in that repository through its own `idea.intent` (preamble `follow-ups`, "Another repository").
+Not entered on owner direction (`routing.entry-action`, "Not owner entries"): `change.write`, `review.dispose`, `research.execute`, `execute.worker`, `review.worker`. Today's `osgk-change-update` has no entry: a plan correction reaches `change.write` by the **correct plan** route of `review.dispose`. An idea for another repository, such as a Governance Kit improvement noticed in a project, is raised in that repository through its own `idea.intent` (preamble `follow-ups`, "Another repository").
 
 ## A3 · Owner feedback
 
-Owner feedback on drafted or approved work is written as an open review line and sent to `review.dispose` (`routing.feedback`). This is the `feedback.routing` the adopted text names. Feedback about a target other than the one being worked on is noted as a follow-up for that target (preamble `follow-ups`, "Feedback about another target").
+Owner feedback on drafted or approved work is written as an open review line and sent to `review.dispose` (`routing.feedback`). The adopted text of `framework.md` calls this `feedback.routing`. Feedback about a target other than the one being worked on is noted as a follow-up for that target (preamble `follow-ups`, "Feedback about another target").
 
 ## A4 · Route elsewhere
 
-The route elsewhere escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. It is carried out by `routing.primary-idea-first`: the existing target is the primary, and its ordinary action is entered with what was passed. The idea that was routed is the other side. When it has committed records, its closing is a follow-up for it, and its own action closes it with a trace once the primary has committed what it took (`routing.close-with-a-trace`). When the routed idea then takes route elsewhere again, with its trace complete, the route writes the disposition. That is the closing case: the primary already holds the content, so routing reports the close, naming the target and the commit, and enters no action. When nothing was written, nothing is recorded.
+The **route elsewhere** escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. `routing.primary-idea-first` carries it out:
+
+1. The existing target is the primary. Its ordinary action is entered with the intent and research that were passed.
+2. The idea that was routed is the other side. If it has committed records, a follow-up for it says that it is to be closed.
+3. Once the primary has committed what it took, the routed idea's own action closes it with a trace (`routing.close-with-a-trace`). It takes **route elsewhere** again, now with its trace complete, and that route writes the disposition.
+4. This second **route elsewhere** has nothing left to route, because the primary already holds the content. Routing reports the close, names the target and the commit, and enters no action.
+
+If nothing was written for the routed idea, nothing is recorded.
 
 ## A5 · Withdraw
 
-The withdraw escape closes the idea as withdrawn, with a trace when it has committed records (`routing.close-with-a-trace`). Before anything is written it records nothing, as adopted. For an overlap with an item of another idea's sequence, the split the owner approves is carried out as `routing.primary-idea-first` says: each side is a follow-up for the idea it affects.
+The **withdraw** escape closes the idea as withdrawn, with a trace when it has committed records (`routing.close-with-a-trace`). Before anything is written it records nothing, as the adopted text of `framework.md` already has it. For an overlap with an item of another idea's sequence, the split the owner approves is carried out as `routing.primary-idea-first` says: each side is a follow-up for the idea it affects.
 
 ## A6 · The label in place of the frame
 
-At cutover the session label takes the place of the confirmed frame and its submission (`routing.focus`, command `session-label`). The per-message delivery of instructions, the within-turn reminder and the session binding are not carried (owner, 2026-11-15 and 2026-10-28).
+At cutover the session label takes the place of the confirmed frame and its submission (`routing.focus`, command `session-label`). The per-message delivery of instructions, the within-turn reminder and the session binding are not carried.
 
 ## A7 · Launches
 
-Session launches, the planner session and new sessions are today's helper's until roadmap item A6b designs them. Starting a session for a follow-up the owner wants started now depends on that design (mapping, held item H-A6b-1), and so does starting one in another repository (held item H-A6b-8).
+Until roadmap item A6b designs them, today's session helper still handles session launches, the planner session and new sessions. Starting a session for a follow-up the owner wants started now depends on that design (mapping, held item H-A6b-1), and so does starting one in another repository (held item H-A6b-8).

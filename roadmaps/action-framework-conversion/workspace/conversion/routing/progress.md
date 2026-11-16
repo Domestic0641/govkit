@@ -647,3 +647,1157 @@ PL is complete: one commit, `PL plain-language check`. It changed three files: t
   - Q13 to Q15 are new in `for-owner.md`. "What you are asked" there still lists Q1 to Q11 only (E1).
   - H-A4b-6 would hold 25 wording items for A4b, which adds to note N12 on A4b's boundary.
 - **Checks.** A script outside the repository (`~/.cache/osgk-work/pl/verify.py` and `lines.py`) found every quoted passage in its source file, word for word, and on the line the locator names. `git diff --check` is clean.
+
+## Sitting R3f: fixes after the audit and the plain-language check (Claude Fable 5.2, high, work session, 2026-11-16)
+
+R3f ran because the audit after round 3 lists four items (`audit.md`, "Audit after round 3", part 8) and the plain-language check lists 88 passages (`plain-language.md`). It started at `2a5ac1746` and made one commit, `R3f fixes`. It fixed the two lists and redrafted nothing else.
+
+### Sources read
+
+- `conversion/routing/audit.md`, "Audit after round 3", whole: the coverage table, the seven replays and the remediation list.
+- `conversion/routing/plain-language.md`, whole: parts A to E, the longer replacement texts and the passages with no finding.
+- The change's `design.md`, D10 with its clause table and surface list; `sittings/r3f-fixes.md`.
+- The commits `R3 redraft` (`399b29729`), `S3a audit` (`be9edc319`) and `PL plain-language check` (`ceeb641d8`).
+- `drafts/routing.md`, `drafts/routing.mapping.md` and `for-owner.md`, whole; the two follow-up passages and the routes of `drafts/complete.md`; `held-rows.md` for the locators into text R3f changed.
+- `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py`.
+- Read only, for the wording of two fixes: `drafts/review.md` and `K/framework.md` (the Write rules of `idea-ledger`), and K's parser `K/bin/lib/framework.mjs`, which was run and not edited.
+
+### Each audit item
+
+| Item | Weight | Result | What changed, and where |
+|---|---|---|---|
+| AR3-1 | material | not fixed: it waits for the owner (for-owner Q12) | No draft text. Mapping: one line at the end of H-R17 and open question O14 record that it is open. `for-owner.md`: Q12 says the drafts are unchanged, and gives the two sentences that option 2 would change. |
+| AR3-2 | minor | fixed | `drafts/routing.md`: command `follow-up` › "`point`" and "`list`"; `routing.follow-up-outcomes` › "At the close". |
+| AR3-3 | minor | fixed | Mapping: H-R7, the text of `owner-acceptance` and a new line for the route **not accepted**. |
+| AR3-4 | minor | fixed | `drafts/routing.md`: the template block of `routing.close-with-a-trace` is inside a list item, indented. Mapping: H-R5 says that the indent is the draft's only. |
+
+How each fix works:
+
+- **AR3-1.** The owner has not answered Q12. Option 2 changes which follow-ups count as new, which design D10 item 5 defines, so R3f could not draft it. The drafts therefore still do what the audit describes: a follow-up that the change's own `change.propose` pointed at it counts as new at the first task boundary. The cost is one blocked route and one extra `review.dispose` run. Nothing is lost.
+- **AR3-2.** `point` now writes the owner's words in `authority` when the follow-up was `unconfirmed`. That covers a confirm for the same destination and a confirm that names another one. `list` returns `authority` with the other fields. "At the close" tells the agent to find what the owner said there. The Write rules already say that `authority` holds the owner's words "when the owner raised or confirmed it", and the template says the same, so neither changed.
+- **AR3-3.** H-R7 says that a "not accepted" on a follow-up is a no to the acceptance ask. The action leaves by the **not accepted** route, which `owner-acceptance` → no already decides, and the open line that route writes names the follow-up's id. A second held line gives the exact addition to the route's Information. `review.dispose` then reads the open line and the follow-up itself (H-R18, `read-open-items`).
+- **AR3-4.** The block is indented under "- The trace table, as the disposition template carries it:", as R3 did for the follow-up template. K's parser now lists no rule `Trace`, and `routing.close-with-a-trace` keeps its Kit source ("Checks" below).
+
+Text before and after, for each audit fix:
+
+- **AR3-2** · `drafts/routing.md`, `routing.follow-up-outcomes` › "At the close", the next steps.
+
+  Before:
+
+  > Put first, as next steps, those the owner said to take up once this closes, each with the action that would take it.
+
+  After:
+
+  > Put first, as next steps, those the owner said to take up once this closes, each with the action that would take it. Find what the owner said in each follow-up's `authority`, which `list` returns.
+
+- **AR3-2** · `drafts/routing.md`, command `follow-up` › "`list`", first sentence.
+
+  Before:
+
+  > `osgk follow-up list` returns follow-ups, each with its id, its summary, where it came from, the target it is for, its status and its analysis note.
+
+  After:
+
+  > `osgk follow-up list` returns follow-ups, each with its id, its summary, where it came from, the target it is for, its status, the owner's words in `authority` and its analysis note.
+
+- **AR3-2** · `drafts/routing.md`, command `follow-up` › "`point`".
+
+  Before:
+
+  > It sets `for` to the destination and makes the follow-up `open`. Run with the destination the follow-up already names,
+
+  After:
+
+  > It sets `for` to the destination and makes the follow-up `open`. When the follow-up was `unconfirmed`, it also writes the owner's words in `authority`. Run with the destination the follow-up already names,
+
+- **AR3-4** · `drafts/routing.mapping.md`, H-R5, after the sentence that adds the two sections.
+
+  Before:
+
+  > Add the sections "## Trace" and "## Other open items" exactly as drafted under `routing.close-with-a-trace`. R3 redrafted
+
+  After:
+
+  > Add the sections "## Trace" and "## Other open items" exactly as drafted under `routing.close-with-a-trace`. The draft indents that block inside a list item, only so that the checker's parser does not read "## Trace" as an item; the template's own lines start at the margin. R3 redrafted
+
+- **AR3-3** · `drafts/routing.mapping.md`, H-R7, step `owner-acceptance`, text, the second list.
+
+  Before:
+
+  > or answers 'not accepted', which sends it to `review.dispose` ('Follow-ups for a closing change'). Third,
+
+  After:
+
+  > or answers 'not accepted', which sends it to `review.dispose` ('Follow-ups for a closing change'). A 'not accepted' on a follow-up is a no to this ask: the action leaves by the not accepted route, and the open line that route writes names the follow-up's id. Third,
+
+- **AR3-3** · `drafts/routing.mapping.md`, H-R7, a new line for the route (added after the Ref line).
+
+  Before:
+
+  > - Ref: add rule `routing.follow-up-outcomes`; helpers `follow-up`.
+  > - Text, "**Last item of a sequence:**"
+
+  After:
+
+  > - Ref: add rule `routing.follow-up-outcomes`; helpers `follow-up`.
+  > - Route **not accepted**, Information: after "an open line with what the owner did not accept and why" add ", naming the id of each follow-up the owner answered 'not accepted'". Added by R3f for audit AR3-3: the route is decided by `owner-acceptance` → no, and a "not accepted" on a follow-up is that no.
+  > - Text, "**Last item of a sequence:**"
+
+- **AR3-1** · `drafts/routing.mapping.md`, H-R17, a new last line (the item is not fixed: it records the open question).
+
+  Before:
+
+  > - The blocked route's commit is the checkpoint design D10 names: it carries the evidence entries and the ticks of the units finished before it.
+
+  After:
+
+  > - The blocked route's commit is the checkpoint design D10 names: it carries the evidence entries and the ticks of the units finished before it.
+  > - Open (audit AR3-1; for-owner Q12; open question O14). A follow-up that this change's own `change.propose` pointed at it (H-R6, `write-meaning`) is `open` for the change, and no review disposition entry names it. So it counts as new at the first task boundary, and the executor takes the blocked route for scope the owner approved in the plan. The text above follows design D10 item 5 word for word. R3f did not change it, because which follow-ups count as new is the owner's decision.
+
+- **AR3-1** · `for-owner.md`, Q12, a new last paragraph (the item is not fixed).
+
+  Before:
+
+  > **Recommendation:** 2. It keeps the executor's stop for follow-ups that really appear during execution, which is the case your comment on execution was about.
+
+  After:
+
+  > **Recommendation:** 2. It keeps the executor's stop for follow-ups that really appear during execution, which is the case your comment on execution was about.
+  >
+  > **Not changed by R3f (2026-11-16).** You have not answered yet, and option 2 changes what your round 3 decision says. So the fix pass left the drafts as they are, which is option 1 in effect. If you choose option 2, two sentences change:
+  >
+  > - the check in `change.execute` (mapping, held item H-R17): "An open follow-up is new unless a review disposition entry in the change ledger already names its id" gains ", or its `note` says that this change's own `change.propose` pointed it at the change";
+  > - the helper's `point` (command `follow-up`): the line it adds to `note` names the action that pointed the follow-up.
+  >
+  > Mapping: open question O14, and the last line of H-R17.
+
+- **AR3-4, A26** · `drafts/routing.md`, `routing.close-with-a-trace`, the template block at the end of the Statement.
+
+  Before:
+
+  > The trace table, as the disposition template carries it (held item H-R5 of the mapping):
+
+  After:
+
+  > - The trace table, as the disposition template carries it:
+
+  The fenced block under that line, from "```markdown" to the closing fence, is the same text, with each line that is not empty indented by two spaces. No word of the template changed.
+
+### The plain-language list
+
+| Part | Passages | Result |
+|---|---|---|
+| A. `drafts/routing.md` | 42 | 41 applied with PL's text. A17 is not changed: it waits for the owner (Q13). A37 is applied to the opening only, as its disposition says; the list and its name wait for Q15 |
+| B. `drafts/complete.md` | 2 | both applied |
+| C. Held items' text in the mapping | 8 | all applied. C3 also changed the Kit source of preamble `follow-ups`, as PL's row says |
+| D. The rules a session always carries | 26 | none changed. 25 are copied into held item H-A4b-6 with their proposed text; D21 is already in H-A4b-5 (a). D11 waits for Q14 and D16 for Q15 |
+| E. `for-owner.md` | 10 | all applied |
+
+No replacement was refused. R3f read each one against the text it replaces and against design D10, and found no change of meaning. The points where a reader could disagree are under "Judgments for Change Review round 4 to test".
+
+Three dispositions moved a note and did not delete it:
+
+- **A24.** The pointer "Adapter A4" left two Statements. It is now in the Kit source of preamble `follow-ups` and of `routing.close-with-a-trace`.
+- **A26.** The citations "held item H-R5 of the mapping" and "held item H-R16" left the lines above the two template blocks. They are now in the Kit source of `routing.close-with-a-trace` and of information `follow-ups`.
+- **A41.** The citation "(owner, 2026-11-15 and 2026-10-28)" left Adapter A6. It is now in the mapping, "Placement rule", the `superseded` row.
+
+Three rewordings changed a quote elsewhere, as PL said they would:
+
+- **A4:** the first row of the mapping's "Reconciling sentences".
+- **A35:** H-R3 names the passage by its lead, now "Disposition entry.".
+- **B1:** the `record-completion` row of the mapping's "The edit to `drafts/complete.md`", which summarizes the paragraph.
+
+Text before and after, for each rewrite or removal, in the order of PL's list. A passage that carries two items is listed once, under the first:
+
+- **A1** · `drafts/routing.md`, preamble `follow-ups` › "What a follow-up is".
+
+  Before:
+
+  > It has a one-line summary, where it came from, the target it is for, a status and an analysis note. Noting a follow-up
+
+  After:
+
+  > It has a one-line summary, where it came from, the target it is for, a status and an analysis note. The target it is for is called its destination. Noting a follow-up
+
+- **A2** · `drafts/routing.md`, preamble `follow-ups` › "The owner raised it".
+
+  Before:
+
+  > The owner may answer "drop" or "now". An instruction to note such items
+
+  After:
+
+  > If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items
+
+- **A3** · `drafts/routing.md`, preamble `follow-ups` › "A new idea".
+
+  Before:
+
+  > A follow-up for a new idea needs the owner's yes to the new idea when it is written, whoever raised it.
+
+  After:
+
+  > When you write a follow-up for a new idea, get the owner's yes that it is for a new idea, whoever raised the item.
+
+- **A4** · `drafts/routing.md`, preamble `follow-ups` › "The other sides of a merge".
+
+  Before:
+
+  > **The other sides of a merge.** For each other side of a merge or a split (`routing.primary-idea-first`, "The other sides"), "later or now?" means the asking above: note and report a follow-up the owner raised, and ask before noting one you raised. Ask "start now?" only when waiting would cost work.
+
+  After:
+
+  > **The other sides of a merge.** For each other side of a merge or a split (`routing.primary-idea-first`, "The other sides"), "later or now?" means what "The owner raised it", "You raised it" and "Asking" say. If the owner raised the other side, add the follow-up and tell the owner. If you raised it, add it as `unconfirmed` and ask. Ask "start now?" only when waiting would cost work.
+
+- **A4** · `drafts/routing.mapping.md`, "Reconciling sentences", the first row (the quote follows the reworded sentence).
+
+  Before:
+
+  > "later or now?" means the asking above: note and report a follow-up the owner raised, and ask before noting one you raised. Ask "start now?" only when waiting would cost work." |
+
+  After:
+
+  > "later or now?" means what "The owner raised it", "You raised it" and "Asking" say. If the owner raised the other side, add the follow-up and tell the owner. If you raised it, add it as `unconfirmed` and ask. Ask "start now?" only when waiting would cost work." |
+
+- **A5** · `drafts/routing.md`, preamble `follow-ups` › "Workers".
+
+  Before:
+
+  > The action that launches a worker passes it what it needs.
+
+  After:
+
+  > The action that launches a worker tells it what it needs to know from the follow-ups.
+
+- **A5** · `drafts/routing.md`, preamble `open-items` › "Follow-ups for this target".
+
+  Before:
+
+  > are shown none: the action that launches a worker passes it what it needs.
+
+  After:
+
+  > are shown none: the action that launches a worker tells it what it needs to know from them.
+
+- **A6** · `drafts/routing.md`, preamble `follow-ups` › "During execution".
+
+  Before:
+
+  > While a change is being executed, the orchestrator checks at each task boundary for a new follow-up for the change. When there is one,
+
+  After:
+
+  > While a change is being executed, the orchestrator (the session that runs `change.execute`) checks for a new follow-up for the change at each task boundary: before it hands out the first unit, and each time it has verified the units in hand. Step `plan-executable` of `change.execute` says which follow-ups are new. When there is one,
+
+- **A7** · `drafts/routing.md`, preamble `follow-ups` › "In OPERATE".
+
+  Before:
+
+  > An operation that is the project's own way of capturing such items follows its own procedure (`routing.working-mode`, "OPERATE").
+
+  After:
+
+  > When the operation you are running is itself the project's way of capturing such items, follow that operation's own procedure (`routing.working-mode`, "OPERATE").
+
+- **A8** · `drafts/routing.md`, preamble `follow-ups` › "Another repository", the four steps.
+
+  Before:
+
+  > 1. Ask the owner at the time.
+  > 2. On a yes, remove sensitive detail from the analysis note.
+  > 3. Switch to a qualified checkout of the other repository and run that repository's own `idea.intent` with the note. For the Governance Kit, that is today's improvement route.
+  > 4. With no qualified checkout, give the owner a sanitized manual handoff.
+
+  After:
+
+  > 1. When you notice the item, ask the owner whether to raise it in that repository.
+  > 2. On a yes, remove sensitive detail from the analysis note.
+  > 3. Switch to a checkout that is verified to be the other repository (a qualified checkout), and run that repository's own `idea.intent` with the note. Until the Governance Kit runs these actions, use its Improvement Capture workflow (`osgk-improvement-capture`).
+  > 4. If there is no such checkout, give the owner the note, with the sensitive detail removed, to take there by hand (a sanitized manual handoff).
+
+- **A9** · `drafts/routing.md`, preamble `follow-ups` › "Common purpose", the opening.
+
+  Before:
+
+  > and name the cost: one trace table for each idea absorbed. The merge takes in ideas only.
+
+  After:
+
+  > and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). The merge takes in ideas only.
+
+- **A9, A24** · `drafts/routing.md`, preamble `follow-ups` › "Common purpose", step 1.
+
+  Before:
+
+  > enter the roadmap idea's action with what was said (`routing.primary-idea-first`; Adapter A4).
+
+  After:
+
+  > enter the roadmap idea's action with what you and the owner said about the merge (`routing.primary-idea-first`).
+
+- **A9** · `drafts/routing.md`, preamble `follow-ups` › "Common purpose", step 2.
+
+  Before:
+
+  > or with what was said when none was added.
+
+  After:
+
+  > or with what you and the owner said when none was added.
+
+- **A10** · `drafts/routing.md`, preamble `follow-ups` › "Cleanup".
+
+  Before:
+
+  > is listed for the owner at two cleanup moments only, and not at each action's start (`routing.follow-up-outcomes`, "Cleanup").
+
+  After:
+
+  > is listed for the owner at two cleanup moments only (`routing.follow-up-outcomes`, "Cleanup").
+
+- **A11** · `drafts/routing.md`, `routing.follow-up-outcomes` › "Cleanup".
+
+  Before:
+
+  > Do not list them at any other action's start.
+
+  After:
+
+  > Do not list them at any other time, such as the start of an action.
+
+- **A12** · `drafts/routing.md`, preamble `follow-ups` › "Before a close".
+
+  Before:
+
+  > **Before a close.** Nothing closes while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
+
+  After:
+
+  > **Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
+
+- **A12** · `drafts/routing.md`, `routing.follow-up-outcomes` › "The closing rule".
+
+  Before:
+
+  > **The closing rule.** Nothing archives or closes, a change or an idea, while a follow-up it raised is `unconfirmed`.
+
+  After:
+
+  > **The closing rule.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed`.
+
+- **A13** · `drafts/routing.md`, preamble `follow-ups` › "In every action".
+
+  Before:
+
+  > No action lists this among its Records. The helper writes the file, and the route the action leaves by commits it to the `ideas` branch.
+
+  After:
+
+  > The helper writes the file, and the route the action leaves by commits it to the `ideas` branch, even though the action's Records do not name it.
+
+- **A14** · `drafts/routing.md`, preamble `follow-ups` › "In every action".
+
+  Before:
+
+  > the next action reports them as a finding (`routing.focus`, "Governed commits"), and the owner decides.
+
+  After:
+
+  > the next action reports them as a finding (`routing.focus`, "Governed commits"), and the owner decides what to do with them.
+
+- **A15** · `drafts/routing.md`, preamble `open-items`, Summary.
+
+  Before:
+
+  > The paragraphs added to the adopted topic: the open follow-ups for this target, shown at the start of each action and treated as input to verify.
+
+  After:
+
+  > The open follow-ups for this target, shown at the start of each action and treated as input to verify.
+
+- **A16** · `drafts/routing.md`, preamble `open-items` › "Follow-ups for this target".
+
+  Before:
+
+  > under their own header line, apart from the lines `review.dispose` routed here.
+
+  After:
+
+  > under a heading of their own, separate from the review lines that `review.dispose` routed here.
+
+- **A17** · `for-owner.md`, Q13, a new last line (the item waits for the owner).
+
+  Before:
+
+  > Plain-language list: A17.
+
+  After:
+
+  > Plain-language list: A17. R3f left the sentence as drafted. Mapping: open question O15.
+
+- **A18** · `drafts/routing.md`, preamble `open-items` › "During execution".
+
+  Before:
+
+  > A follow-up that changes the plan is corrected before execution resumes, and the action that makes the correction runs `done`.
+
+  After:
+
+  > When a follow-up changes the plan, the plan is corrected before execution resumes, and the action that makes the correction runs `done`.
+
+- **A19** · `drafts/routing.md`, `routing.entry-action`, Intent.
+
+  Before:
+
+  > Encourage: work enters the latest admitted action, which is the action furthest along the target's workflow that its records admit now, on the owner's direction, and continues where it stands. Prevent:
+
+  After:
+
+  > Encourage: on the owner's direction, work enters the latest admitted action and continues where it stands; "latest" means the action furthest along the target's workflow that its records admit now. Prevent:
+
+- **A20** · `drafts/routing.md`, `routing.primary-idea-first`, Intent.
+
+  Before:
+
+  > Encourage: a request that touches several ideas is worked in one of them, named aloud, with every other side noted as a follow-up for its own idea. Prevent: one action writing into several ideas, or another idea's content used and left as it was.
+
+  After:
+
+  > Encourage: a request that touches several ideas is worked in one of them, which the agent names, and what the request means for each other idea is noted as a follow-up for that idea. Prevent: one action writing into several ideas, or content taken from another idea while that idea is left unchanged.
+
+- **A21** · `drafts/routing.md`, `routing.close-with-a-trace` › "What closing is".
+
+  Before:
+
+  > The idea's own action writes it, by the withdraw or route elsewhere escape at its approval stop (`idea.intent`, `change.propose`), and the route's command commits it.
+
+  After:
+
+  > The idea's own action writes it when the owner chooses **withdraw** or **route elsewhere** at its approval stop (`idea.intent`, `change.propose`). These two options are called the escapes. The route's command commits it.
+
+- **A22, A23, A24** · `drafts/routing.md`, `routing.close-with-a-trace` › "Primary first, then close", last two sentences.
+
+  Before:
+
+  > A route elsewhere taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: routing enters no action (Adapter A4).
+
+  After:
+
+  > A **route elsewhere** taken before the content has moved writes no disposition. One taken afterwards writes it and ends there: nothing is left to route, so no other action is entered.
+
+- **A22, A35** · `drafts/routing.md`, information `idea-ledger`, Write rules, last two sentences.
+
+  Before:
+
+  > is written by the withdraw or route elsewhere route of the idea's own action. A became entry and a realized entry are written by the routes the adopted text gives them (`change.propose`'s meaning written, `change.complete`'s archived) and need no trace.
+
+  After:
+
+  > is written by the **withdraw** or **route elsewhere** route of the idea's own action. A became entry and a realized entry are written by the routes that already write them (`change.propose`'s **meaning written**, `change.complete`'s **archived**) and need no trace.
+
+- **A22** · `drafts/routing.md`, Adapter A2, the paragraph under the table.
+
+  Before:
+
+  > a plan correction reaches `change.write` by `review.dispose`'s correct plan route.
+
+  After:
+
+  > a plan correction reaches `change.write` by the **correct plan** route of `review.dispose`.
+
+- **A22** · `drafts/routing.md`, Adapter A5, first sentence.
+
+  Before:
+
+  > The withdraw escape closes the idea as withdrawn,
+
+  After:
+
+  > The **withdraw** escape closes the idea as withdrawn,
+
+- **A23** · `drafts/routing.md`, `routing.close-with-a-trace` › "Primary first, then close", first sentence.
+
+  Before:
+
+  > **Primary first, then close.** The table can be filled only after the target that takes the content has committed it.
+
+  After:
+
+  > **Primary first, then close.** The trace table (next paragraph) can be filled only after the target that takes the content has committed it.
+
+- **A24** · `drafts/routing.md`, preamble `follow-ups`, Kit source (the pointer moved from "Common purpose", step 1).
+
+  Before:
+
+  > moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12).
+
+  After:
+
+  > moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Adapter A4 describes the route elsewhere path ("Common purpose", step 1).
+
+- **A25** · `drafts/routing.md`, `routing.close-with-a-trace` › "The trace table".
+
+  Before:
+
+  > **The trace table.** Closing needs a filled trace table in that entry. It has one row for every part of the idea, taken from the headings of the idea's templates: the objective, the boundaries, each done item, each measure of success, each open question, the evidence at hand and each research report; and for a sequence its objective, its evidence and constraints, the simpler alternative considered, each item, its decisions and rejected paths, and its revision triggers. A part the idea does not have gets no row: an idea without a sequence has no sequence rows, and evidence at hand that reads "none" has none. The sequence's "Owner approval" heading has no row either, because it records an approval, which stays in the idea's history, and holds no content to move. Against each row the table gives where the part now lives, as a target and a commit, or "dropped, owner approved".
+
+  After:
+
+  > **The trace table.** Closing needs a filled trace table in that entry. The table has one row for every part of the idea. The parts are the headings of the idea's templates:
+  >
+  > - for the intent and the research: the objective, the boundaries, each done item, each measure of success, each open question, the evidence at hand and each research report;
+  > - for a sequence: its objective, its evidence and constraints, the simpler alternative considered, each item, its decisions and rejected paths, and its revision triggers.
+  >
+  > A part the idea does not have gets no row. An idea without a sequence has no sequence rows, and evidence at hand that reads "none" has no row. The sequence's "Owner approval" heading gets no row either: it records an approval, which stays in the idea's history, and holds no content to move.
+  >
+  > Against each row, write where the part now lives, as a target and a commit, or "dropped, owner approved".
+
+- **A26, A24** · `drafts/routing.md`, `routing.close-with-a-trace`, Kit source (the two citations moved out of the Statement).
+
+  Before:
+
+  > Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). Held rows: `drafts/routing.mapping.md`.
+
+  After:
+
+  > Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). The template block is held item H-R5 of the mapping. Adapter A4 describes the route elsewhere path ("Primary first, then close"). Held rows: `drafts/routing.mapping.md`.
+
+- **A26** · `drafts/routing.md`, information `follow-ups`, Kit source (the citation moved from the line above the template).
+
+  Before:
+
+  > with the owner's approval (mapping, departure D13).
+
+  After:
+
+  > with the owner's approval (mapping, departure D13). The template block below is held item H-R16 of the mapping.
+
+- **A26** · `drafts/routing.md`, information `follow-ups`, the line above the template.
+
+  Before:
+
+  > - The follow-up file, as the template `templates/follow-ups/follow-up.md` carries it (held item H-R16):
+
+  After:
+
+  > - The follow-up file, as the template `templates/follow-ups/follow-up.md` carries it:
+
+- **A27** · `drafts/routing.md`, `routing.follow-up-outcomes`, Intent.
+
+  Before:
+
+  > Encourage: the owner confirms each follow-up once, without a question for every item, and nothing closes with a follow-up unsettled. Prevent:
+
+  After:
+
+  > Encourage: the owner is asked about follow-ups as one list with one question, confirms each of them only once, and nothing closes with a follow-up unsettled. Prevent:
+
+- **A28** · `drafts/routing.md`, `routing.follow-up-outcomes` › "At a stop".
+
+  Before:
+
+  > The owner may answer any one differently: another target is `point` to that target, and a no is `drop` with the owner's words.
+
+  After:
+
+  > The owner may answer any one differently. If they name another target, run `point` with that target. If they say no, run `drop` with their words.
+
+- **A29** · `drafts/routing.md`, `routing.follow-up-outcomes` › "An idea that becomes a change".
+
+  Before:
+
+  > The rest stay with the idea when it stays open, as an idea with a sequence does for its other items.
+
+  After:
+
+  > The rest stay with the idea if the idea stays open. An idea with a sequence stays open for the other items of its sequence.
+
+- **A30** · `drafts/routing.md`, `routing.follow-up-outcomes` › "Closing an idea".
+
+  Before:
+
+  > Record each in the "Other open items" of the trace table (`routing.close-with-a-trace`).
+
+  After:
+
+  > Record each in the "Other open items" section of the disposition entry (`routing.close-with-a-trace`).
+
+- **A31** · `drafts/routing.md`, `routing.follow-up-outcomes` › "Orphaned follow-ups".
+
+  Before:
+
+  > **Orphaned follow-ups.** A follow-up is orphaned when it is `open` and its destination will never be worked on: a closed idea, an archived change, a name that matches no idea or change, or a new idea never created after the target that raised it closed. Nothing follows a closed idea to where its content went, so a follow-up left for a closed idea is orphaned.
+
+  After:
+
+  > **Orphaned follow-ups.** A follow-up is orphaned when it is `open` and its destination will never be worked on. That is so when its destination is a closed idea, an archived change, a name that matches no idea or change, or a new idea that still does not exist after the target that raised the follow-up has closed. A follow-up left for a closed idea is orphaned even when another target took that idea's content: it does not move to that target by itself.
+
+- **A31** · `drafts/routing.md`, command `follow-up` › "`list`", the `--orphaned` filter.
+
+  Before:
+
+  > - `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, a name that matches no idea or change, or a new idea never created after the target that raised the follow-up closed.
+
+  After:
+
+  > - `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, a name that matches no idea or change, or a new idea that still does not exist after the target that raised the follow-up has closed.
+
+- **A32** · `drafts/routing.md`, `routing.follow-up-outcomes` › "At the close", last sentence.
+
+  Before:
+
+  > The owner's reply is an ordinary owner message, and each step taken enters its ordinary action.
+  >
+  > **Kit source:**
+
+  After:
+
+  > The owner's reply is an ordinary owner message. Each next step the owner chooses is started through its ordinary action.
+  >
+  > **Kit source:**
+
+- **A33** · `drafts/routing.md`, information `follow-ups`, Definition.
+
+  Before:
+
+  > A target's actions read the follow-ups that are for it (fact `follow-ups.open`), and the owner settles the rest at a close or at cleanup. Nothing else stores or indexes a follow-up, and `status` is its only state.
+
+  After:
+
+  > A target's actions read the follow-ups that are for it (fact `follow-ups.open`). The owner settles those that no target's action reads, at a close or at cleanup. Store a follow-up nowhere else and build no index of follow-ups: `status` is its only state.
+
+- **A34** · `drafts/routing.md`, information `follow-ups`, Write rules.
+
+  Before:
+
+  > A follow-up is `unconfirmed` until the owner has raised or confirmed it, and `open` from then on.
+
+  After:
+
+  > A follow-up the owner raised is `open` from the start. One the agent raised is `unconfirmed` until the owner confirms it, and `open` from then on.
+
+- **A35** · `drafts/routing.md`, information `idea-ledger`, Write rules, the lead.
+
+  Before:
+
+  > Disposition entry, added. The `outcome` is one of
+
+  After:
+
+  > **Disposition entry.** The `outcome` is one of
+
+- **A35** · `drafts/routing.mapping.md`, H-R3, the passage named by its lead.
+
+  Before:
+
+  > Write rules: add the passage "Disposition entry, added." exactly as drafted.
+
+  After:
+
+  > Write rules: add the passage "Disposition entry." exactly as drafted.
+
+- **A36** · `drafts/routing.md`, command `follow-up` › "`done`".
+
+  Before:
+
+  > `osgk follow-up done <id>` takes what took the item: the target, with the entry or the commit. It sets `status` to `done` and writes that in `note`.
+
+  After:
+
+  > `osgk follow-up done <id>` takes the target that carried the item out, with the entry or the commit that did so. It sets `status` to `done` and writes them in `note`.
+
+- **A37** · `drafts/routing.md`, Adapter, the opening.
+
+  Before:
+
+  > What today's Governance routing must be given at cutover so that the thirteen actions run under it. Each item names the draft text that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in v1.
+
+  After:
+
+  > What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions. Each item names the draft text that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in today's kit (v1).
+
+- **A37** · `for-owner.md`, Q15, a new last paragraph (what R3f did under PL's disposition).
+
+  Before:
+
+  > Plain-language list: A37, A24 and D16.
+
+  After:
+
+  > **Done by R3f (2026-11-16).** The opening sentence of the list is reworded as the first point of option 1 says. It now reads: "What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions." Two rule texts also pointed at "Adapter A4". That pointer is now in their source notes, so the rules read without the list. The list itself, its name and the pointer "(Adapter A2)" are unchanged and wait for your answer.
+  >
+  > Plain-language list: A37, A24 and D16. Mapping: open question O17.
+
+- **A38** · `drafts/routing.md`, Adapter A3.
+
+  Before:
+
+  > This is the `feedback.routing` the adopted text names.
+
+  After:
+
+  > The adopted text of `framework.md` calls this `feedback.routing`.
+
+- **A39 (with A22)** · `drafts/routing.md`, Adapter A4, whole.
+
+  Before:
+
+  > The route elsewhere escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. It is carried out by `routing.primary-idea-first`: the existing target is the primary, and its ordinary action is entered with what was passed. The idea that was routed is the other side. When it has committed records, its closing is a follow-up for it, and its own action closes it with a trace once the primary has committed what it took (`routing.close-with-a-trace`). When the routed idea then takes route elsewhere again, with its trace complete, the route writes the disposition. That is the closing case: the primary already holds the content, so routing reports the close, naming the target and the commit, and enters no action. When nothing was written, nothing is recorded.
+
+  After:
+
+  > The **route elsewhere** escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. `routing.primary-idea-first` carries it out:
+  >
+  > 1. The existing target is the primary. Its ordinary action is entered with the intent and research that were passed.
+  > 2. The idea that was routed is the other side. If it has committed records, a follow-up for it says that it is to be closed.
+  > 3. Once the primary has committed what it took, the routed idea's own action closes it with a trace (`routing.close-with-a-trace`). It takes **route elsewhere** again, now with its trace complete, and that route writes the disposition.
+  > 4. This second **route elsewhere** has nothing left to route, because the primary already holds the content. Routing reports the close, names the target and the commit, and enters no action.
+  >
+  > If nothing was written for the routed idea, nothing is recorded.
+
+- **A40** · `drafts/routing.md`, Adapter A5, second sentence.
+
+  Before:
+
+  > Before anything is written it records nothing, as adopted. For an overlap
+
+  After:
+
+  > Before anything is written it records nothing, as the adopted text of `framework.md` already has it. For an overlap
+
+- **A41** · `drafts/routing.md`, Adapter A6 (the citation moved to the mapping, "Placement rule").
+
+  Before:
+
+  > the within-turn reminder and the session binding are not carried (owner, 2026-11-15 and 2026-10-28).
+
+  After:
+
+  > the within-turn reminder and the session binding are not carried.
+
+- **A41** · `drafts/routing.mapping.md`, "Placement rule", the `superseded` row (the citation moved from Adapter A6).
+
+  Before:
+
+  > The statement's own subject is a mechanism the owner's 2026-11-15 decisions drop: the per-message delivery of instructions and the within-turn reminder |
+
+  After:
+
+  > The statement's own subject is a mechanism the owner's 2026-11-15 decisions drop: the per-message delivery of instructions and the within-turn reminder. Adapter A6 says that these, and the session binding, are not carried (owner, 2026-11-15 and 2026-10-28) |
+
+- **A42** · `drafts/routing.md`, Adapter A7, first sentence.
+
+  Before:
+
+  > Session launches, the planner session and new sessions are today's helper's until roadmap item A6b designs them.
+
+  After:
+
+  > Until roadmap item A6b designs them, today's session helper still handles session launches, the planner session and new sessions.
+
+- **B1** · `drafts/routing.mapping.md`, "The edit to `drafts/complete.md`", the `record-completion` row (the summary follows the reworded paragraph).
+
+  Before:
+
+  > one paragraph after "… are the command's report and the verified refs.": the entry records no follow-up, and no ledger holds one; the owner has answered the follow-ups at the acceptance stop (the unconfirmed ones the change raised; the open ones for the change), and the helper has applied each answer to the follow-up's own file, which the archived route commits; `ready-to-archive` has checked both kinds before anything was written; a follow-up of either kind that appeared after that check takes the blocked route, and its answer is asked at the acceptance stop on re-entry (R1,
+
+  After:
+
+  > one paragraph after "… are the command's report and the verified refs.": record no follow-up in the entry; the owner has answered the follow-ups at the acceptance stop (the unconfirmed ones the change raised; the open ones for the change), and the helper has applied each answer to the follow-up's own file, which the archived route commits; `ready-to-archive` has checked both kinds before anything was written; the step looks again, and a follow-up of either kind that appeared after that check takes the blocked route, and its answer is asked at the acceptance stop on re-entry (R1,
+
+- **B1** · `drafts/routing.mapping.md`, "The edit to `drafts/complete.md`", the `record-completion` row, its history.
+
+  Before:
+
+  > R3, design D10: the entry no longer records a decision for each follow-up) |
+
+  After:
+
+  > R3, design D10: the entry no longer records a decision for each follow-up; R3f, plain-language item B1: the paragraph reworded as instructions, with the second look stated) |
+
+- **B1** · `drafts/complete.md`, `change.complete`, step `record-completion`, the paragraph on follow-ups.
+
+  Before:
+
+  > The entry records no follow-up, and no ledger holds one (preamble `follow-ups`, `drafts/routing.md`). The owner has answered the follow-ups at the acceptance stop, as rule `routing.follow-up-outcomes` says: the unconfirmed follow-ups the change raised, each confirmed for its target or dropped; and the open follow-ups for the change, each dropped in the owner's words, pointed at another idea or change, or answered "not accepted". The helper `osgk follow-up` has applied each answer to the follow-up's own file, and the archived route commits those files with the completion. `ready-to-archive` has checked, before anything was written, that no follow-up the change raised was unconfirmed and that no follow-up for the change was open. A follow-up of either kind that is found when this step is reached appeared after that check. The archived route is then not taken: the action leaves by the blocked route, which commits the archived state as it is, and the missing answer is an owner question for the acceptance stop on re-entry, under `recovery.archived-change`.
+
+  After:
+
+  > Record no follow-up in the entry (preamble `follow-ups`, `drafts/routing.md`). By this step the owner has answered the follow-ups at the acceptance stop, as rule `routing.follow-up-outcomes` says. The unconfirmed follow-ups the change raised are each confirmed for their target or dropped. The open follow-ups for the change are each dropped in the owner's words, pointed at another idea or change, or answered "not accepted". The helper `osgk follow-up` has applied each answer to the follow-up's own file, and the archived route commits those files with the completion. `ready-to-archive` checked, before anything was written, that no follow-up the change raised was unconfirmed and that no follow-up for the change was open. Look again now: a follow-up of either kind that is found at this step appeared after that check. If one is found, do not take the archived route. Leave by the blocked route, which commits the archived state as it is. The missing answer is then an owner question for the acceptance stop on re-entry, under `recovery.archived-change`.
+
+- **B2** · `drafts/complete.md`, `change.complete`, Notes, the closing message.
+
+  Before:
+
+  > The owner's reply is an ordinary owner message, and each step taken enters its ordinary action (`routing.follow-up-outcomes`, "At the close").
+
+  After:
+
+  > The owner's reply is an ordinary owner message. Each next step the owner chooses is started through its ordinary action (`routing.follow-up-outcomes`, "At the close").
+
+- **C1** · `drafts/routing.mapping.md`, H-R6, step `approve-meaning`, text.
+
+  Before:
+
+  > add "Either escape closes the idea when it is taken with the trace table of `routing.close-with-a-trace` complete, shown here with every cell filled, and every open follow-up for the idea settled. A route elsewhere taken before the other target has the content writes no disposition: the closing comes back as a follow-up for this idea. With its question the stop lists the unconfirmed follow-ups the idea raised, as one list with one question; the open follow-ups for the idea, saying which of them the change's scope covers, to be pointed at the change once it is written; and the follow-ups for a new idea that the change would take (`routing.follow-up-outcomes`, 'At a stop', 'An idea that becomes a change' and 'New-idea follow-ups'). When approving closes the idea, with the disposition became, the open follow-ups the change does not cover are settled here too, and the orphaned follow-ups are listed, each with a recommendation ('Closing an idea' and 'Cleanup'). When the idea stays open, as an idea with a sequence does until the sequence is realized, the follow-ups the change does not cover stay with the idea."
+
+  After:
+
+  > add "Either escape closes the idea, but only when the trace table of `routing.close-with-a-trace` is shown here with every cell filled and every open follow-up for the idea is settled. A route elsewhere taken before the other target has the content writes no disposition: the closing comes back as a follow-up for this idea. With its question the stop lists three things (`routing.follow-up-outcomes`, 'At a stop', 'An idea that becomes a change' and 'New-idea follow-ups'). First, the unconfirmed follow-ups the idea raised, as one list with one question. Second, the open follow-ups for the idea, saying which of them the change's scope covers; those are pointed at the change once it is written. Third, the follow-ups for a new idea that the change would take. When approving closes the idea, with the disposition became, the open follow-ups the change does not cover are settled here too, and the orphaned follow-ups are listed, each with a recommendation ('Closing an idea' and 'Cleanup'). When the idea stays open, as an idea with a sequence does until the sequence is realized, the follow-ups the change does not cover stay with the idea."
+
+- **C2** · `drafts/routing.mapping.md`, H-R11, helper `admission`, Definition.
+
+  Before:
+
+  > becomes "It checks that the records admit the action and the write for the target the action is run for (the target, the owner's direction to enter and the approvals they rest on); no session label, and no entry merely naming the action, supplies admission, and a label grants no effect beyond the action's own definition. When admission passes,
+
+  After:
+
+  > becomes "It checks that the records admit the action and the write for the target the action is run for: the target, the owner's direction to enter and the approvals they rest on. No session label supplies admission, and neither does an entry that merely names the action. A label grants no effect beyond the action's own definition. When admission passes,
+
+- **C3** · `drafts/routing.md`, preamble `follow-ups`, Kit source.
+
+  Before:
+
+  > The record is stated once here and not in each action's Records, as the blocker entry of the default blocked route is (mapping, held item H-R13).
+
+  After:
+
+  > Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13).
+
+- **C3** · `drafts/routing.mapping.md`, H-R13, the text for schema §5.
+
+  Before:
+
+  > One sentence for A4b and C1 to place in §5: "A follow-up is a conditional record of every action, stated once in the preamble (`follow-ups`) and not listed in each action's Records, as the blocker entry is: the action writes or changes the file through helper `follow-up`, and its terminal route commits it to the `ideas` branch."
+
+  After:
+
+  > Two sentences for A4b and C1 to place in §5: "Like the blocker entry, a follow-up is a conditional record of every action that is stated once in the preamble (`follow-ups`) and is listed in no action's Records. The action writes or changes the file through helper `follow-up`, and its terminal route commits it to the `ideas` branch."
+
+- **C4** · `drafts/routing.mapping.md`, H-R17, step `plan-executable`, text.
+
+  Before:
+
+  > Do not take a new follow-up up, do not judge what it touches,
+
+  After:
+
+  > Do not take up a new follow-up, do not judge what it touches,
+
+- **C5** · `drafts/routing.mapping.md`, H-R18, step `verify-each-finding`, text.
+
+  Before:
+
+  > One that concerns only the delivery reaches nothing here: it stays open for `review.delivery`,
+
+  After:
+
+  > One that concerns only the delivery needs no correction here: it stays open for `review.delivery`,
+
+- **C6** · `drafts/routing.mapping.md`, H-A4b-5 (a), proposed text.
+
+  Before:
+
+  > Note and report one the owner raised, and ask before noting one you raised (preamble `follow-ups`). Ask \"start now?\" only when waiting would cost work.
+
+  After:
+
+  > If the owner raised it, add the follow-up and tell the owner. If you raised it, add it as `unconfirmed` and ask (preamble `follow-ups`). Ask \"start now?\" only when waiting would cost work.
+
+- **C7** · `drafts/routing.mapping.md`, H-A4b-5 (c), proposed text.
+
+  Before:
+
+  > the first sentence becomes: "Enter the latest admitted action of the target's workflow, which is the action furthest along the workflow that the target's records admit now and not the action run most recently; enter another admitted action only when the owner asks."
+
+  After:
+
+  > the first sentence becomes three: "Enter the latest admitted action of the target's workflow. That is the action furthest along the workflow that the target's records admit now, not the action run most recently. Enter another admitted action only when the owner asks."
+
+- **C8** · `drafts/routing.mapping.md`, H-R12, at the end.
+
+  Before:
+
+  > The names `governance.routing` and `feedback.routing` in adopted routes and rules stay as they are; the draft's opening says what each means.
+
+  After:
+
+  > The names `governance.routing` and `feedback.routing` in adopted routes and rules stay as they are; the draft's opening says what each means. A4b places the paragraph "What the routing layer is" from the draft's opening in `framework.md`, with the rules, so that these names are explained where the rules are read.
+
+- **E1** · `for-owner.md`, "What you are asked", the count.
+
+  Before:
+
+  > Eight decisions (Q1 to Q5 and Q9 to Q11) and one confirmation (Q6).
+
+  After:
+
+  > Twelve decisions (Q1 to Q5 and Q9 to Q15) and one confirmation (Q6).
+
+- **E1** · `for-owner.md`, "What you are asked", the Q11 line, with a new line for Q12 to Q15.
+
+  Before:
+
+  > - **Q11 is the footer.** It is not designed in this change. It is under "Follow-ups by reference (CR-R2)" below.
+
+  After:
+
+  > - **Q11 is the footer.** It is not designed in this change. It is under "Still open from CR-R2" below.
+  > - **Q12 to Q15 came after the round 3 redraft.** Q12 is from the audit of that redraft, under "Audit after round 3 (S3a)". Q13 to Q15 are from the plain-language check, under "Plain-language check (PL)". For Q12 to Q14 the text stays as it is until you answer. For Q15 only the opening sentence of the list is reworded, and the list and its name wait for you.
+
+- **E1** · `for-owner.md`, "Follow-ups by reference (CR-R2)", the pointer to Q11.
+
+  Before:
+
+  > - the footer question, Q11, below.
+
+  After:
+
+  > - the footer question, Q11, under "Still open from CR-R2" below.
+
+- **E1** · `for-owner.md`, "Plain-language check (PL)", the sentence on "What you are asked".
+
+  Before:
+
+  > "What you are asked" at the top of this file was written before the audit and this check. It does not list Q12 to Q15 yet.
+
+  After:
+
+  > "What you are asked" at the top of this file now lists Q12 to Q15. R3f added them.
+
+- **E2** · `for-owner.md`, "What you are asked", the sentence on where each question came from (removed).
+
+  Before:
+
+  > - **No blocker is open.** Nothing waits for the planner before your answers.
+  >
+  > Q1 to Q6 are S1's, Q7 and Q8 the audit's, Q9 the first live check's, Q10 the full-rule-set live check's (3r2) and Q11 the CR-R2 review's.
+
+  After:
+
+  > - **No blocker is open.** Nothing waits for the planner before your answers.
+
+- **E3** · `for-owner.md`, "What you are asked", "The live result".
+
+  Before:
+
+  > These are limitations of the focus claim, and live testing stopped at your decision A (2026-11-16).
+
+  After:
+
+  > These two misses limit what the live check proves about focus. Live testing stopped on 2026-11-16, when you chose option A: stop testing and record the misses.
+
+- **E4** · `for-owner.md`, "Project follow-up list (round 3)", "During execution".
+
+  Before:
+
+  > A follow-up that changes the plan is corrected before execution resumes. One that concerns only the delivery waits for the delivery review, and execution resumes.
+
+  After:
+
+  > If a follow-up changes the plan, the plan is corrected before execution resumes. One that concerns only the delivery waits for the delivery review, and execution resumes.
+
+- **E5** · `for-owner.md`, "Project follow-up list (round 3)", "Closing".
+
+  Before:
+
+  > Nothing follows a closed idea later.
+
+  After:
+
+  > After an idea has closed, its follow-ups are not passed on to wherever its content went.
+
+- **E6** · `for-owner.md`, "Project follow-up list (round 3)", "Another repository".
+
+  Before:
+
+  > On your yes it removes sensitive detail, switches to a qualified checkout of that repository and runs that repository's own `idea.intent`. With no qualified checkout it gives you a sanitized manual handoff.
+
+  After:
+
+  > On your yes it removes sensitive detail, switches to a checkout that is verified to be that repository and runs that repository's own `idea.intent`. With no such checkout it gives you the note, with sensitive detail removed, to take there by hand.
+
+- **E7** · `for-owner.md`, "The two departures you approved", 2.
+
+  Before:
+
+  > It is a set of primary records, like `ideas/`. It is not an index,
+
+  After:
+
+  > Each file is the follow-up itself, as the files in `ideas/` are the ideas themselves. It is not an index,
+
+- **E8** · `for-owner.md`, "Notes from CR-R2", N12.
+
+  Before:
+
+  > - **N12. Work held for A4b strains its boundary.** A4b is "adoption only, with no new design". H-A4b-3 and H-A4b-4 ask it for live proof, and H-A4b-5 and H-A4b-6 ask it for new wording in the rules a session always carries.
+
+  After:
+
+  > - **N12. The work held for A4b is more than A4b's scope allows.** A4b is "adoption only, with no new design". H-A4b-3 and H-A4b-4 ask it for live proof, and H-A4b-5 and H-A4b-6 ask it for new wording in the rules a session always carries. H-A4b-6 now lists 25 passages.
+
+- **E9** · `for-owner.md`, "Conflicts with the confirmed meaning".
+
+  Before:
+
+  > says what must happen but not which element carries it
+
+  After:
+
+  > says what must happen but not which part of the framework does it
+
+- **E10** · `for-owner.md`, Q7, the mapping line.
+
+  Before:
+
+  > Mapping: its own departure D10, which is numbered apart from design D10.
+
+  After:
+
+  > Mapping: departure D10 in the mapping's own list. It is not design D10: the two lists are numbered separately.
+
+- **E1** · `for-owner.md`, structure. The sections "### Q11. Should a session show its state in each turn, and how?" and "### Notes from CR-R2" moved from under "## Follow-ups by reference (CR-R2)" to a new section, "## Still open from CR-R2", which follows "### Fixes after the audit (R2f)". Their text is unchanged, apart from N12 (E8). One sentence opens the new section:
+
+  > The footer question and the notes below come from Change Review correction CR-R2. Your round 3 decision did not settle them, except where a note says "Replaced by D10".
+
+### Part D: the list in H-A4b-6
+
+- **D1 to D26 (D21 excepted)** · `drafts/routing.mapping.md`, H-A4b-6, filled.
+
+  Before:
+
+  > - **H-A4b-6 · the wording of the always-on set.** New (R3, design D10 item 10). It holds the findings of the plain-language check (sitting PL of the change) on the Statements of the seven `Applies: always` rules, the `session-label` Definition and the reminder's Status: design or review notes that leaked into them, and hard words. R3 leaves it empty: the check runs after R3, and its list is added here. It is kept apart from H-A4b-5 so that A4b receives conflicts of meaning and findings on wording separately.
+
+  After:
+
+  > - **H-A4b-6 · the wording of the always-on set.** New (R3, design D10 item 10). R3 left it empty, and R3f filled it from part D of the plain-language check (sitting PL of the change; `conversion/routing/plain-language.md`). It holds that check's findings on the Statements of the seven `Applies: always` rules, the `session-label` Definition and the reminder's Status: design or review notes that leaked into them, and hard words. Those passages are byte-identical to the live-tested set, so they are not changed here. Each entry gives the passage as it stands, the finding, and proposed text that keeps the meaning. A4b adopts the proposed text, or its own, and proves the adopted set live with H-A4b-3 and H-A4b-4. The list is kept apart from H-A4b-5 so that A4b receives conflicts of meaning and findings on wording separately. The entries keep the check's numbers, D1 to D26. D21 (`routing.primary-idea-first` › "The other sides") has no entry, because H-A4b-5 (a) already holds that paragraph with proposed text. That leaves 25 entries. D11 waits for the owner's answer to for-owner Q14, and D16 for Q15.
+
+  Under that paragraph are the 25 entries, D1 to D20 and D22 to D26. Each gives the locator, the passage as it stands ("Now"), the finding and the proposed text, taken from part D of `plain-language.md`.
+
+- **H-A4b-6** · `for-owner.md`, "The gap in the rules a session always carries", a new last point (the statement follows what R3f added to H-A4b-6).
+
+  Before:
+
+  > - **A4b closes the gap.** Held item H-A4b-5 gives proposed text for each passage. A4b proves it live, together with H-A4b-3 and H-A4b-4.
+
+  After:
+
+  > - **A4b closes the gap.** Held item H-A4b-5 gives proposed text for each passage. A4b proves it live, together with H-A4b-3 and H-A4b-4.
+  > - **Wording, kept apart from meaning.** The plain-language check found 26 passages in the same rules that are hard to follow or carry a design note. Changing them changes no meaning. One is the "later or now?" paragraph that H-A4b-5 already holds. Held item H-A4b-6 lists the other 25 for A4b, each with proposed text. Two of them wait for your answer first: Q14 and Q15.
+
+- **D11** · `for-owner.md`, Q14, a new last line.
+
+  Before:
+
+  > Plain-language list: D11.
+
+  After:
+
+  > Plain-language list: D11. Mapping: held item H-A4b-6 (D11), open question O16.
+
+### Provenance sentences and the open questions of the mapping
+
+R3f named itself in the opening paragraph of three files, and added O14 to O17 to the open questions of the mapping:
+
+- **R3f** · `drafts/routing.md`, the opening paragraph (the draft's provenance).
+
+  Before:
+
+  > R3 also rewrote in plain instructions the rule text the owner could not follow (`conversion/routing/progress.md` lists each change). R2, R2f and R3 changed no Statement
+
+  After:
+
+  > R3 also rewrote in plain instructions the rule text the owner could not follow (`conversion/routing/progress.md` lists each change). R3f of the same change (the same model and thinking, 2026-11-16) fixed the items of the audit after round 3 and of the plain-language check (`conversion/routing/audit.md`; `conversion/routing/plain-language.md`), and redrafted nothing else. R2, R2f, R3 and R3f changed no Statement
+
+- **R3f** · `drafts/routing.mapping.md`, the opening paragraph.
+
+  Before:
+
+  > departures D4, D7, D8, D10 and D11 and the new D12 and D13, rows 2, 4 and 5 of the confirmed meaning, gap settlements 5 and 6, and the open questions.
+
+  After:
+
+  > departures D4, D7, D8, D10 and D11 and the new D12 and D13, rows 2, 4 and 5 of the confirmed meaning, gap settlements 5 and 6, and the open questions. R3f of the same change (the same model and thinking, 2026-11-16) fixed the items of the audit after round 3 (AR3-2 to AR3-4; AR3-1 waits for the owner, open question O14) and of the plain-language check (`conversion/routing/plain-language.md`) in `drafts/routing.md` and `drafts/complete.md`, and here: the `superseded` row of the placement rule, the held text of H-R3, H-R5 to H-R7, H-R11 to H-R13, H-R17 and H-R18, the proposed text of H-A4b-5 (a) and (c), the list in H-A4b-6, the first reconciling sentence, the `record-completion` row of the edit to `drafts/complete.md`, and the open questions O14 to O17.
+
+- **AR3-1, A17, D11, A37** · `drafts/routing.mapping.md`, "Open questions", the opening.
+
+  Before:
+
+  > O13 lists the drafting choices of R3 that go beyond D10's words.
+
+  After:
+
+  > O13 lists the drafting choices of R3 that go beyond D10's words. O14 to O17 came from the audit after round 3 and the plain-language check, and none is decided.
+
+- **AR3-1, A17, D11, A37** · `drafts/routing.mapping.md`, "Open questions", four new entries.
+
+  Before:
+
+  > 6. `review.dispose` may reject a follow-up as wrong or no longer needed. It then stays `open` until the owner drops it, at the latest at the acceptance stop of `change.complete` (H-R18).
+
+  After:
+
+  > 6. `review.dispose` may reject a follow-up as wrong or no longer needed. It then stays `open` until the owner drops it, at the latest at the acceptance stop of `change.complete` (H-R18).
+  > - **O14 (for-owner Q12; audit AR3-1). Not decided.** Whether a follow-up that the change's own `change.propose` pointed at it counts as new at the first task boundary of its execution. The drafts follow design D10 item 5 as written, so it does (H-R17).
+  > - **O15 (for-owner Q13; plain-language item A17). Not decided.** What an action does with the evidence of a follow-up it takes up. The sentence "its evidence becomes a supplied report" stays as drafted (preamble `open-items` › "What to do with one").
+  > - **O16 (for-owner Q14; plain-language item D11). Not decided.** Whether "roadmap" and "improvement" stay in use as names after cutover. The sentence is in a rule every session carries (H-A4b-6, D11).
+  > - **O17 (for-owner Q15; plain-language items A37, A24 and D16). Not decided.** Whether the "Adapter" list stays, now that cutover is a clean break. R3f reworded its opening and moved the pointer "Adapter A4" out of two rule texts into their Kit sources. The list, its name, the `adapter` placement of 358 held rows and the pointer "(Adapter A2)" in `routing.entry-action` are unchanged.
+
+- **R3f** · `for-owner.md`, the opening paragraph.
+
+  Before:
+
+  > A passage that describes a replaced design is marked "Replaced by D10". Every question has a recommendation.
+
+  After:
+
+  > A passage that describes a replaced design is marked "Replaced by D10". R3f (the same model and thinking, 2026-11-16) then fixed the items of the audit of the round 3 text and of the plain-language check. "Fixes after the audit and the plain-language check (R3f)" says what changed. Every question has a recommendation.
+
+### Judgments for Change Review round 4 to test
+
+1. **B1, "Look again now".** PL's text states a check that the earlier paragraph only implied by "is found when this step is reached". R3f applied it as given. PL's note under Text B1 says what to do if round 4 reads it as a change of meaning: the original sentence goes back, and the rest of the rewrite stands.
+2. **A35, a bold lead.** PL's replacement sets "Disposition entry." in bold. The other Write rules of the ledger items start with a plain lead ("Review disposition entry. Written by …" in `drafts/review.md`). R3f applied PL's text as given. A4b may set it plain when it merges H-R3.
+3. **A37, before Q15 is answered.** PL's disposition is "rewrite the opening; for the owner (Q15) on the list and its name". R3f reworded the opening and left the heading, the seven items' numbers and every pointer to them. The new opening says that cutover is a straight replacement, which is the owner's comment of 2026-11-16 and item A6 of the same list. If the owner answers Q15 with option 3 (keep as drafted), the earlier opening is in the record above.
+4. **AR3-2, when `point` writes `authority`.** The audit's fix says "when it confirms". R3f wrote "when the follow-up was `unconfirmed`", so that a confirm which also names another destination is covered ("At a stop": "If they name another target, run `point` with that target"). A `point` on a follow-up that is already `open` adds its line to `note`, as before.
+5. **AR3-3, "a no to this ask".** The audit's fix names the route. R3f also said why that route is the right one: `drafts/complete.md` decides **not accepted** by `owner-acceptance` → no, and the owner answers the follow-ups in the same ask (H-R7). So one "not accepted" follow-up sends the whole acceptance to `review.dispose`, even if the owner would accept the delivery. The rule `routing.follow-up-outcomes` › "Follow-ups for a closing change" is unchanged.
+6. **AR3-1, recorded and not drafted.** R3f chose neither option. It did not add the "known cost" sentence of option 1 to a draft either, because that would record a decision the owner has not made. The open state is in H-R17's last line, O14 and for-owner Q12.
+7. **The mapping's open questions O14 to O17.** They are new entries for Q12 to Q15, so that the mapping's list of open questions matches `for-owner.md`. They decide nothing.
+
+### Other files
+
+- `drafts/routing.mapping.md`: one sentence in the opening names R3f. The other changes are the ones listed above.
+- `held-rows.md`: not changed. No bold lead that a locator names was renamed or removed. The lead "Disposition entry, added." was plain text and no locator named it. The mechanical check found 0 failures before and after.
+- `for-owner.md`: the ten E items; Q12 to Q15 added to "What you are asked"; the statement of the gap in the rules a session always carries, for H-A4b-6; what R3f did or did not do under Q12, Q13, Q14 and Q15; and a new section, "Fixes after the audit and the plain-language check (R3f)", before "Owner answers".
+- `STATUS.md`: the A6a paragraph under "Next step", the sitting table's S3a, PL and R3f rows, and a list "State after R3f".
+
+Not edited: `K/**`, `drafts/execute.md`, `drafts/review.md`, every ledger, the drift register, `drift.md`, `README.md`, `audit.md`, `plain-language.md`, `held-rows.md`, `C/**`.
+
+### Checks
+
+Run at the end of R3f, before the commit. The scripts are outside the repository (`~/.cache/osgk-work/r3f/`, with S3a's and R3's scripts reused unchanged).
+
+- **Byte identity.** `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0. The seven always-on Statements, the `session-label` Definition, the reminder's Status and their heading lines are byte-identical to the live-tested set.
+- **Edits applied by exact match.** A script applied each edit only where its "before" text occurred exactly once in the file, and wrote the before and after texts recorded above from the same data. It also checked that every passage quoted in H-A4b-6 as "Now" is in `drafts/routing.md` word for word.
+- **Parser (AR3-4).** K's parser, run read-only through S3a's `parse.mjs`, lists the ten `routing.*` rules and no rule `Trace`. `routing.close-with-a-trace` has its Kit source again. Before R3f the stray rule `Trace` held it.
+- **Held rows.** S3a's patched `coverage.mjs`: 433 rows, 0 failures, and its output is byte-identical before and after R3f.
+- **Lead references.** S3a's `refs.mjs` over the three drafts, `held-rows.md` and `for-owner.md`: 554 checked, 0 unresolved (527 before R3f; the new ones are in H-A4b-6 and the open questions). S3a's `sq.mjs`: 18 single-quoted leads, 0 unresolved. R3's `locators.py`: 565 checked, 0 unresolved.
+- **Workspace checks.** `node bin/check-mapping.mjs <ledger>` and `--strict`, from W, for all seven ledgers: every output is byte-identical to the output on the tree before R3f, which is byte-identical to R3's. Frame and review still show the one problem more than their base files that came with the merge of `main`.
+- **Ledgers.** `git diff --quiet 2a15af7a -- 'W/conversion/*/ledger.md' W/conversion/drift/register.md` exits 0, and so does the same command against `git merge-base HEAD main`.
+- **Scope.** R3f changed six files, all on its list: `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md`, `W/STATUS.md`, and `for-owner.md` and `progress.md` under `W/conversion/routing/`. `drafts/complete.md` differs in the same two passages as before, and in nothing else.
+- **Whitespace.** `git diff --check` is clean.
+
+### Handoff note (R3f)
+
+R3f is complete: one commit, `R3f fixes`. R3f ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Always-on text: not changed.** The extraction check exits 0.
+- **Audit items.** AR3-2, AR3-3 and AR3-4 are fixed. AR3-1 is not: it waits for the owner's answer to Q12, and the drafts still follow design D10 item 5 as written.
+- **Plain-language list.** 61 passages are reworded with PL's text (A 41, B 2, C 8, E 10). 25 passages of the rules a session always carries are in H-A4b-6 with proposed text, and D21 stays in H-A4b-5 (a). A17 waits for Q13.
+- **For Change Review round 4.** The replays and the plain-language check on R3f's text are its work (audit part 8; task 9.5). The text before and after each rewording is in this section. The seven judgments above are where R3f chose a reading.
+- **For the orchestrator.** `held-rows.md` did not change, so the placements are as S3a found them. The locator and byte checks above are the ones task 9.5 repeats.
+- **For the planner.**
+  - Owner questions open: Q1 to Q6 and Q9 to Q15. Q12 (AR3-1) is the only one behind a material audit finding.
+  - H-A4b-6 now holds 25 wording items for A4b, which adds to for-owner note N12 on A4b's boundary.
+  - Frame and review `check-mapping` outputs still differ from the base files by the one problem that came with the merge of `main`.

@@ -67,9 +67,9 @@ contradict a decision.
 
 ## Next step
 
-**A6a, change `design-routing-follow-ups-and-focus`: the audit and the
-plain-language check of the round 3 redraft.** S1, S2, S3, R1, E1, S3r,
-CR4, 3r2, R2, S2r, R2f and R3 are done. Every held routing row is placed
+**A6a, change `design-routing-follow-ups-and-focus`: Change Review round 4
+of the round 3 text.** S1, S2, S3, R1, E1, S3r, CR4, 3r2, R2, S2r, R2f, R3,
+S3a, PL and R3f are done. Every held routing row is placed
 and the drafts are in `drafts/routing.md`. On 2026-11-16, after Change
 Review round 3, the owner replaced follow-ups by reference (CR-R2) with a
 project follow-up list (design D10 of the change). Each follow-up is one
@@ -83,11 +83,15 @@ focus routing held, and the reserve reminder stays in reserve. On the
 full rule set (3r2) the DIRECT say-back was missed 6/6 and the label
 re-read 6/6; these are limitations of the focus claim, held for A4b
 (H-A4b-3, H-A4b-4), and live testing stopped at the owner's decision A
-(2026-11-16). No blocker is open. Next: S3a, which audits R3's text and
-replays it on paper; PL, the plain-language check; R3f, only if either
-lists an item; then Change Review round 4, and the owner's answers to Q1
-to Q6 and Q9 to Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
-earlier next step, for A1c, which is complete.
+(2026-11-16). S3a audited R3's text and replayed it on paper: four
+findings, one of them material (AR3-1). PL checked its plain language and
+listed 88 passages. R3f fixed AR3-2 to AR3-4, reworded 61 passages as PL
+proposed, and listed 25 passages of the rules a session always carries
+for A4b (H-A4b-6). AR3-1 waits for the owner's answer to Q12. No blocker
+is open. Next: the orchestrator's checks of R3f; then Change Review round
+4, which replays R3f's text and checks its rewordings; and the owner's
+answers to Q1 to Q6 and Q9 to Q15 in `conversion/routing/for-owner.md`.
+The paragraph below is the earlier next step, for A1c, which is complete.
 
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1, R2 and R3 are done. R3 restructured `archive-change` into three
@@ -519,6 +523,9 @@ nothing under `openspec-kit2/` changed except one path cite in
 | S2r audit after CR-R2 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after CR-R2" | done, `S2r audit`: 7 findings, 2 material; locators, byte identity and scope clean |
 | R2f fixes | Claude Fable 5.2 high | the audit's seven findings | done, `R2f fixes`: all seven fixed; no rule a session always carries changed |
 | R3 redraft | Claude Fable 5.2 high | round 3: the project follow-up list (design D10) | done, `R3 redraft`; no rule a session always carries changed |
+| S3a audit after round 3 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after round 3" | done, `S3a audit`: 4 findings, 1 material (AR3-1, for the owner); replays (a) to (g) pass on paper; locators, byte identity and scope clean |
+| PL plain-language check | Claude Fable 5.2 high | `conversion/routing/plain-language.md` | done, `PL plain-language check`: 88 passages, 16 with a leaked note; 3 owner questions (Q13 to Q15) |
+| R3f fixes | Claude Fable 5.2 high | the audit's four findings and the plain-language list | done, `R3f fixes`: AR3-2 to AR3-4 fixed, AR3-1 waits for Q12; 61 passages reworded, 25 held for A4b (H-A4b-6); no rule a session always carries changed |
 
 State after S1:
 
@@ -693,6 +700,40 @@ State after R3 (it replaces the two lists above where they differ):
   D10. Q7 and Q8 are replaced by D10. Six drafting choices are listed
   for correction only (`conversion/routing/for-owner.md`, "Project
   follow-up list (round 3)").
+
+State after R3f (it adds to the list above, and replaces it where they
+differ):
+
+- R3f fixed the two lists made on R3's text and redrafted nothing else:
+  the audit after round 3 (S3a, four items) and the plain-language check
+  (PL, 88 passages). `conversion/routing/progress.md`, "Sitting R3f",
+  has the text before and after each rewording.
+- Audit: AR3-2 (the helper's `point` keeps the owner's words in
+  `authority`, and `list` returns them), AR3-3 (a follow-up answered
+  "not accepted" leaves by the **not accepted** route, H-R7) and AR3-4
+  (the trace template no longer parses as a rule) are fixed. AR3-1 is
+  not: a follow-up that a change's own proposal pointed at it still
+  counts as new at the first task boundary of its execution. It waits for
+  the owner's answer to Q12.
+- Plain language: 61 passages reworded with PL's text, 41 in
+  `drafts/routing.md`, 2 in `drafts/complete.md`, 8 in the held items and
+  10 in `for-owner.md`. One (A17) waits for Q13.
+- Rules a session always carries: unchanged, and still byte-identical to
+  the live-tested set. H-A4b-6 now lists 25 of their passages for A4b,
+  each with proposed text that changes wording only. H-A4b-5 still holds
+  the passages that read against design D10.
+- The "Adapter" list: its opening now says that cutover is a straight
+  replacement. The list, its name and the `adapter` placement are
+  unchanged and wait for Q15.
+- Held items for A4b: the text of H-R3, H-R5 to H-R7, H-R11 to H-R13,
+  H-R17 and H-R18 changed, in wording or by the audit's fixes. No held
+  item was added or withdrawn.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R3f changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q15. Q12 to Q15 are new since
+  R3: Q12 from the audit, and Q13 to Q15 from the plain-language check.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
