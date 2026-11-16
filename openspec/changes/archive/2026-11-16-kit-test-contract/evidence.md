@@ -149,3 +149,9 @@ Task 4.4 was left unchecked at this point (claim not proven); it was checked aft
 - Link rewrite: `design.md` line 243, `../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live` → `../../../../.openspec-kit/…` (one level deeper). Other links: none repository-relative. Textual (non-link) mentions of `openspec/changes/kit-test-contract/` left as historical record.
 - Roadmap effect: Item 4a Status set to Done (only roadmap write).
 - Roadmap reconciliation: Item 4a Done only; Item 4b depends on Item 4a and dagster-etl's audit and stays Proposed. No changed priority, sequence, dependency, boundary or objective; not every item is Done. No Roadmap Develop input.
+
+## Change Complete — pre-integration record
+
+- **X** (practice tree): `d343968b84850b435f5457a8fb722fe8173892b8`, result pass (above). **T**: `d5169edb95c3202901e513aac0412c3fb154c7cf`, unchanged and an ancestor of the completion commit, so **I** equals the completion commit's tree.
+- Gate on **I** (completion commit `6c27e4a3d`, tree `778c8e28587a964e9ac7e88bf2bb6d2316c0e654`, throwaway merge commit with parents **T** and the completion commit, no ref): `pre-integration check: pass`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0. The helper ran the check (it was not reused); the lane took 127.6 s of its 120 s budget (over budget, reported only).
+- This record is appended after that check and changes only this `evidence.md`.
