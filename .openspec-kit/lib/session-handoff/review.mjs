@@ -19,6 +19,8 @@ const BRIDGE_ENTRY = '.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts';
 const MAX_RESULT = 256 * 1024;
 // One call waits at most WAIT_SECONDS (less FINISH_RESERVE_SECONDS for collection and cleanup) so it fits the 660 s Bash limit;
 // a review keeps running across calls until it ends, stalls (STALL_SECONDS without log growth) or reaches OVERALL_SECONDS.
+// The size probe reads the whole log, so the buffer must hold a 60-minute log.
+const REVIEW_MAX_BUFFER = 256 * 1024 * 1024;
 export const WAIT_SECONDS = 600; export const POLL_INTERVAL_SECONDS = 60; export const STALL_SECONDS = 300;
 export const OVERALL_SECONDS = 3600; export const FINISH_RESERVE_SECONDS = 45;
 const SESSION_ID = /^[A-Za-z0-9-]{1,64}$/;
@@ -125,10 +127,12 @@ export async function awaitReview(state, { run, now = Date.now, budgetDeadline, 
     const { status } = JSON.parse(await run(['wait', state.sessionId, '--timeout', String(seconds), '--json'], (seconds + 5) * 1000));
     if (status === 'idle') return { outcome: 'done' };
     if (status !== 'timeout' && status !== 'running') return { outcome: 'failed' };
-    let size = state.lastSize;
-    try { size = Buffer.byteLength(String(await run(['logs', state.sessionId], 15_000))); } catch { /* an unreadable log counts as no growth */ }
+    let size = null;
+    try { size = Buffer.byteLength(String(await run(['logs', state.sessionId], 15_000))); } catch { /* unknown size: below */ }
     const observed = now();
-    if (size > state.lastSize) { state.lastSize = size; state.lastGrowthAt = observed; }
+    // An unreadable log is unknown, not flat: it records no growth and does not run the stall clock (the overall limit still bounds the review).
+    if (size === null) state.lastGrowthAt = observed;
+    else if (size > state.lastSize) { state.lastSize = size; state.lastGrowthAt = observed; }
     await onProgress?.(state);
     if (observed - state.startedAt >= WAIT_SECONDS * 1000 && observed - state.lastGrowthAt >= STALL_SECONDS * 1000) return { outcome: 'stalled' };
   }
@@ -260,7 +264,7 @@ export async function startReview(options) {
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+    { encoding: 'utf8', env, timeout, maxBuffer: REVIEW_MAX_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }));
   const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
   if (admission.status === 'refused') return result('refused', admission.reason, { admission });
   if (reportsAdmission(admission)) skipped = admission;
@@ -353,7 +357,7 @@ export async function pollReview(options) {
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!options.run && !launcher.executable) return refuse('launcher-unavailable', { recovery: launcher.error });
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+    { encoding: 'utf8', env, timeout, maxBuffer: REVIEW_MAX_BUFFER, stdio: ['ignore', 'pipe', 'pipe'] }));
   const snapshot = options.snapshot ?? snapshotRepository;
   const budgetDeadline = now() + (WAIT_SECONDS - FINISH_RESERVE_SECONDS) * 1000;
   const result = (status, reason, details = {}) => reviewResult({ packet: state.packet, contract: state.contract, selection: state.selection,

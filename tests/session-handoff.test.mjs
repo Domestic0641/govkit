@@ -2558,6 +2558,17 @@ test('awaitReview ends a flat log only after the first 600 s, never earlier in a
   assert.equal((await awaitReview(growing, { run: grow, now: moving.now, budgetDeadline: callBudget(moving) })).outcome, 'pending');
 });
 
+test('log-read failures alone never end a working reviewer as stalled', async () => {
+  const clk = clock();
+  const late = reviewState(clk, { startedAt: clk.now() - 540_000, lastGrowthAt: clk.now() - 540_000, lastSize: 4 });
+  const run = async args => {
+    if (args[0] === 'wait') { clk.advance(Number(args[3])); return JSON.stringify({ status: 'running' }); }
+    throw new Error('stdout maxBuffer length exceeded');
+  };
+  assert.equal((await awaitReview(late, { run, now: clk.now, budgetDeadline: callBudget(clk) })).outcome, 'pending');
+  assert.equal(late.lastSize, 4);
+});
+
 test('awaitReview reports idle as done, other statuses as failed, and the overall limit', async () => {
   const clk = clock();
   const statusRun = status => async args => (args[0] === 'wait' ? JSON.stringify({ agentId: 'new-review', status }) : '');

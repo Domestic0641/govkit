@@ -120,7 +120,7 @@ no Governance setup. Missing external evidence is a reported limitation, not
 permission to widen its tools.
 
 Local isolated review uses [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery),
-waits up to 60 minutes across `start` and `review-poll` (ending a reviewer whose log has not grown for 5 minutes, or one still running at 60 minutes), collects one final
+waits up to 60 minutes across `start` and `review-poll` (ending a reviewer whose log has not grown for 5 minutes or whose session failed or is missing, as `review-stalled`, or one still running at 60 minutes), collects one final
 advisory result and stops/archives. Label successful evidence
 `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after
 collection; reject mutations, unlocated, empty or oversized output, timeout, stall or

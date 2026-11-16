@@ -355,7 +355,7 @@ handoff. Ask before any required push.
 
 The local reviewer writes nothing and returns one labeled advisory result within
 up to 60 minutes through `start` and `review-poll`, then stops/archives; never resume it or send follow-up work.
-A reviewer whose log has not grown for 5 minutes (after the first 600 s) ends as `review-stalled`, and one still
+A reviewer whose log has not grown for 5 minutes (after the first 600 s), or whose session failed or is missing in `start` or a poll, ends as `review-stalled`, and one still
 running at 60 minutes ends as `review-timeout`; neither admits a partial result. An abandoned review (its presiding agent
 stopped polling) keeps running until Paseo ends it; a later helper call deletes its private state and diff.
 Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the

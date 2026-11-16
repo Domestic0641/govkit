@@ -210,3 +210,21 @@ Staged whitespace check against the base `3cbdd96e6`: clean.
   packet; unfiltered log used for progress; unknown `wait` statuses count as
   failed.
 - Not done by Execute: independent review, Human Acceptance, the live check.
+
+## Change Review round 1 corrections (F1, F2)
+
+- **F1:** `review.mjs` size probe now uses a 256 MiB buffer (`REVIEW_MAX_BUFFER`) in both `run` wrappers. An unreadable log is "unknown": it records no growth and resets the stall clock; the 60-minute overall limit still bounds the review. New test `log-read failures alone never end a working reviewer as stalled` passes.
+- **F2:** `review-and-response.md` and `isolated-agent-profiles.md` now say `review-stalled` also covers a failed or missing session in `start` or a poll. No reason code or spec change.
+- **F3:** recorded limitation only (concurrent polls unlocked; design Risks).
+- Checks: `node --test tests/session-handoff.test.mjs` 139 pass; `./osgk-test` exit 0; `node scripts/test-rules.mjs --check` passed; `openspec validate --strict` valid.
+
+```text
+pre-integration check: pass
+tree: 5915bfd6eb08e71073cfdb1476101cbca6cfcf28
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 14444ms
+```
+
+The recorded tree is the staged correction before this record was added.
