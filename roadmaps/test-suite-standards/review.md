@@ -2,7 +2,7 @@
 
 ## Current result
 
-Correction splitting Item 3 under review (2026-11-16).
+Stable at `7f251dd46` after the 2026-11-16 correction splitting Item 3.
 
 ## History and authority
 
@@ -90,8 +90,21 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; no packet effects.
 
-## Review 2026-11-16 (Item 3 split, checkpoint pending)
+## Review 2026-11-16 (Item 3 split, checkpoint `7f251dd46`)
 
 - **Preflight:** automatic entry from Authoring; bounded coverage (outcome
   paragraph, Terms, sequence and diagram, Item 3 parts, Item 4 dependency,
   boundaries, this record); Verification rigor; context-integrated.
+- **Stage 1:** checked every point of the approved brief. The outcome,
+  Terms and Item 3 no longer place OSGK tests in a slow lane; the remaining
+  "slow lane" uses are the Kit-standard term, Item 4 and the recorded
+  decisions. 3a, 3b and 3c each have an outcome, dependencies and a next
+  usable state; the shared rules list covers claims by reading, deleted-claim
+  tables, return with a size, no new `TEST_LIMITS` entry, the 300 s share,
+  module load time, defects and `docs/testing.md`. The AE-7 move, the
+  template's per-run or per-file decision and the `repository-test-limits`
+  spec change are in their parts. The diagram matches the items; Item 4's
+  content is unchanged and depends on 3c; the pause boundary applies part by
+  part. Links resolve; `git diff --check` is clean.
+- **Stage 2:** no finding needs a correction. Stable.
+- **Improvement scan:** unchanged; no packet effects.
