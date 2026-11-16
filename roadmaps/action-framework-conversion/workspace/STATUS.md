@@ -67,6 +67,32 @@ contradict a decision.
 
 ## Next step
 
+**A6a, change `design-routing-follow-ups-and-focus`: Change Review round 4
+of the round 3 text.** S1, S2, S3, R1, E1, S3r, CR4, 3r2, R2, S2r, R2f, R3,
+S3a, PL and R3f are done. Every held routing row is placed
+and the drafts are in `drafts/routing.md`. On 2026-11-16, after Change
+Review round 3, the owner replaced follow-ups by reference (CR-R2) with a
+project follow-up list (design D10 of the change). Each follow-up is one
+file in `follow-ups/` on the `ideas` branch, with an analysis note. It is
+written through the helper `osgk follow-up`, confirmed by the owner, and
+shown to its destination at the start of that target's next action. R3
+redrafted the follow-up text for it and changed no rule a session always
+carries. Some passages of those rules read against the new design; they
+are held for A4b with proposed text (H-A4b-5). Live result, unchanged:
+focus routing held, and the reserve reminder stays in reserve. On the
+full rule set (3r2) the DIRECT say-back was missed 6/6 and the label
+re-read 6/6; these are limitations of the focus claim, held for A4b
+(H-A4b-3, H-A4b-4), and live testing stopped at the owner's decision A
+(2026-11-16). S3a audited R3's text and replayed it on paper: four
+findings, one of them material (AR3-1). PL checked its plain language and
+listed 88 passages. R3f fixed AR3-2 to AR3-4, reworded 61 passages as PL
+proposed, and listed 25 passages of the rules a session always carries
+for A4b (H-A4b-6). AR3-1 waits for the owner's answer to Q12. No blocker
+is open. Next: the orchestrator's checks of R3f; then Change Review round
+4, which replays R3f's text and checks its rewordings; and the owner's
+answers to Q1 to Q6 and Q9 to Q15 in `conversion/routing/for-owner.md`.
+The paragraph below is the earlier next step, for A1c, which is complete.
+
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
 S2, S3, R1, R2 and R3 are done. R3 restructured `archive-change` into three
 steps and two rules on the owner's feedback of 2026-11-10, layout only, and
@@ -467,6 +493,247 @@ Counts:
 
 HANDOFF item 32, and item 34's A1c part, are marked with their locators;
 item 34's helper stays C2's.
+
+## Routing, follow-ups and focus drafted (2026-11, roadmap item A6a)
+
+Change `design-routing-follow-ups-and-focus`, base `2a15af7a`. The rows the
+ledgers hold as `routing-layer:<topic>` are collected in
+`conversion/routing/held-rows.md` and each has a placement there. The
+design is drafted in `drafts/routing.md`: the final `routing.*` rules, the
+`follow-ups` preamble topic, the project follow-up list with its helper
+`osgk follow-up`, the rule for settling follow-ups and the closing rule,
+the two related-ideas rules with the trace table,
+`idea.intent`'s "approve and leave for now", the focus rules, the command
+`session-label`, the reserve reminder (held) and the adapter list. The mapping, the held items
+and the departures are in `drafts/routing.mapping.md`. No ledger and
+nothing under `openspec-kit2/` changed except one path cite in
+`docs/roadmap-as-idea.md`; adoption is A4b's.
+
+| Sitting | Model | Work | State |
+| --- | --- | --- | --- |
+| 0 row collection | script | `held-rows.md`, `README.md` | done, `c26e6908` |
+| S1 drafting | Claude Fable 5.2 high | drift, placement, drafts, gaps, owner sheet | done, `S1 drift` to `S1 done` (11 commits) |
+| S2 audit | Claude Opus 5.5 high | `conversion/routing/audit.md` | done, `S2 audit`: 9 findings, 5 material |
+| S3 live focus check | Claude Opus 5.5 high (probes at low) | `live-check/results.md` in the change folder | done, `S3 live check`: switch and unlabelled passed 3/3; DIRECT failed 0/3 with and without the reminder |
+| R1 remediation | Claude Fable 5.2 high | the audit's nine findings | done, `R1 remediation` |
+| E1 correction | Execute orchestrator | `routing.focus` › "Switches": the label written in a step of its own | done, `fb580b31` |
+| S3r live check rerun | Claude Opus 5.5 high (probes at low) | rerun on E1's text, focus rules only | done, `4d817e3b`: switch, DIRECT and unlabelled passed 3/3 without the reminder |
+| 3r2 full-rule-set rerun | Claude Opus 5.5 high (probes at low) | rerun on CR4's text, every rule a session always carries | done, `90700122`: DIRECT 0/3 strict (say-back); live testing stopped, owner decision A |
+| R2 redraft | Claude Fable 5.2 high | CR-R2: follow-ups by reference (design D9) | done, `R2 redraft`; no rule a session always carries changed |
+| S2r audit after CR-R2 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after CR-R2" | done, `S2r audit`: 7 findings, 2 material; locators, byte identity and scope clean |
+| R2f fixes | Claude Fable 5.2 high | the audit's seven findings | done, `R2f fixes`: all seven fixed; no rule a session always carries changed |
+| R3 redraft | Claude Fable 5.2 high | round 3: the project follow-up list (design D10) | done, `R3 redraft`; no rule a session always carries changed |
+| S3a audit after round 3 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after round 3" | done, `S3a audit`: 4 findings, 1 material (AR3-1, for the owner); replays (a) to (g) pass on paper; locators, byte identity and scope clean |
+| PL plain-language check | Claude Fable 5.2 high | `conversion/routing/plain-language.md` | done, `PL plain-language check`: 88 passages, 16 with a leaked note; 3 owner questions (Q13 to Q15) |
+| R3f fixes | Claude Fable 5.2 high | the audit's four findings and the plain-language list | done, `R3f fixes`: AR3-2 to AR3-4 fixed, AR3-1 waits for Q12; 61 passages reworded, 25 held for A4b (H-A4b-6); no rule a session always carries changed |
+
+State after S1:
+
+- Rows: 433 placed, none empty. 384 held, 36 note-only, 11 drift rows and
+  the drift register's 2 mentions. `adapter` 358, `governance-today` 67
+  (34 of them "design: A6b"), `superseded` 8, `after-cutover` 0.
+- Drift from `64424a6f` to `2a15af7a`: 10 cited source files changed, 12
+  held rows stale, 11 new statements (`conversion/routing/drift.md`).
+- Held items for A4b: H-R1 to H-R13, with exact text. For A6b: H-A6b-1 to
+  H-A6b-6. For A4b from the design review: H-A4b-1, H-A4b-2.
+- Departures: D1 to D9. D1 is the owner's 2026-11-15 decision that replaces
+  the roadmap's related-ideas action with two rules.
+- `drafts/complete.md`: `record-completion`'s text and the closing message
+  only (design D5.5).
+- `check-mapping` for all seven ledgers gives the same output as at base:
+  change-initiate 436 problems, planning 7, frame 16, change 0, review 0,
+  execute 0, complete 0.
+- Open for the owner: Q1 to Q6 of `conversion/routing/for-owner.md`.
+
+State after R1 (it replaces the lines above where they differ):
+
+- Audit findings: AR-2 to AR-5 and AR-7 to AR-9 are fixed in the drafts.
+  AR-1 is drafted as its question Q7 recommends. AR-6 is not drafted and
+  waits for the owner's answer to Q8.
+- Live check: the reserve reminder stays held in reserve. The DIRECT
+  probe's failure is the owner's question Q9 and returns to the planner.
+  R1 changed no rule a session always carries, so the focus rules the
+  probes ran on are the current text.
+- Held items for A4b: H-R1 to H-R14 (H-R14 is new). Departures: D1 to D10
+  (D10 is new).
+- Rows: still 433 placed, with the same placements. Three locators were
+  made more exact (frame R2153a and R2361, complete R74b).
+- `drafts/complete.md`: one sentence of `record-completion`'s added
+  paragraph was replaced. `check-mapping complete` gives the same output as
+  at base.
+- Open for the owner: Q1 to Q9 of `conversion/routing/for-owner.md`. Q1 to
+  Q7 are drafted as recommended. Q8 and Q9 are not drafted.
+
+State after E1 and CR-R1 (it replaces the lines above where they differ):
+
+- E1: Q9's sentence is the last bullet of `routing.focus` › "Switches"
+  (`fb580b31`), and the S3 rerun passed on it 3/3 in all three probes.
+- CR4: the pointer clause in `routing.primary-idea-first` › Intent
+  (`d904c023`). It is not part of the live-check rule set.
+- 3r2, on every rule a session always carries: switch and unlabelled
+  passed 3/3; DIRECT failed 0/3 strict, with and without the reminder,
+  because the say-back was missed. The label re-read was also missed in
+  the same 6 runs.
+- Live result: focus routing held, and the reminder stays in reserve. The
+  say-back and label re-read misses are limitations of the focus claim.
+  Live testing stopped at the owner's decision A (2026-11-16).
+- Held items for A4b: H-A4b-3 (live proof of the DIRECT wording) and
+  H-A4b-4 (the label write shows the label it replaces) are new.
+- Open for the owner: Q1 to Q10 of `conversion/routing/for-owner.md`. Q1
+  to Q7, Q9 and Q10 are drafted as recommended. Q8 is not drafted. No
+  blocker is open.
+
+State after CR-R2 and R2 (it replaces the lines above where they differ):
+
+- The owner's decision of 2026-11-16 (Change Review correction CR-R2;
+  design D9): a follow-up line stays in the ledger that wrote it, the
+  owner decides it once, and its destination finds it by reference.
+  *Send to its target*, the received copy and the `from` property are
+  removed.
+- `drafts/routing.md`, redrafted: the preamble `follow-ups` (with the
+  common-purpose paragraph) and `open-items`; `idea.intent`'s changed
+  elements; `routing.primary-idea-first` › Intent;
+  `routing.close-with-a-trace` › "Primary first, then close" and "Other
+  open items"; `routing.follow-up-outcomes`, whole; the write rules,
+  entries and template of both ledgers; the new fact `follow-ups-for`.
+- Rules a session always carries: unchanged. Their extraction is
+  byte-identical to the live-tested set
+  (`live-check/apparatus/run-3/rules.md` in the change folder). No live
+  run follows.
+- Held items for A4b: H-R1 to H-R15. H-R15, the fact, is new; H-R1 to
+  H-R8, H-R13 and H-R14 are revised. New held items from CR-R2: H-A1d-1
+  (the fact's helper), H-A6b-7 (the footer), H-X1 (a line for another
+  repository), H-X2 (moving an active change under a sequence) and H-L1
+  (a held follow-up line for a wider cleanup protocol, addressed to a new
+  idea).
+- Departures: D1 to D11. D11, follow-ups by reference, is new; D4, D7, D8
+  and D10 are revised.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: still 433 placed, with the same placements. Every locator
+  resolves, and none needed a change.
+- `check-mapping`: R2 changed no output. Change-initiate, planning,
+  change, execute and complete match the base files. Frame and review each
+  show one problem more than their base files, in the tree before R2 as
+  after it: a requirement of `openspec/specs/governed-review/spec.md`
+  that came with the merge of `main` (`ddc0fc68`) and is in no ledger.
+- Open for the owner: Q1 to Q6 and Q9 to Q11. Q3 and Q5 were changed by
+  CR-R2, Q7 is answered and Q8 is settled. Q11, the footer, is new and
+  not designed here.
+
+State after R2f (it adds to the list above):
+
+- The audit after CR-R2 (S2r) listed seven items, AR2-1 to AR2-7, two
+  material. R2f fixed all seven in `drafts/routing.md` and mirrored them
+  in the mapping (H-R2, H-R15, departures D8 and D11). None needed an
+  owner decision.
+- A line follows a closed idea to the idea or change that took its
+  content, and is orphaned once that change is archived (AR2-1).
+- A line routed to `review.dispose` is resolved by its review
+  disposition entry: accepted or narrowed as applied, rejected as
+  overtaken as overtaken. Any other rejection is a drop and needs the
+  owner's words. A line is routed once (AR2-2).
+- The fact's wording (AR2-3), the record of "later" on a line naming a
+  new idea (AR2-4), the four stops that list orphaned lines (AR2-5),
+  evidence after an archive (AR2-6) and common purpose for an idea with
+  no ledger (AR2-7) are stated in the rule text.
+- Rules a session always carries: unchanged. Their extraction is still
+  byte-identical to the live-tested set.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R2f changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q11, as before.
+
+State after R3 (it replaces the two lists above where they differ):
+
+- The owner's decision of 2026-11-16 after Change Review round 3 (design
+  D10): a project follow-up list replaces follow-ups by reference. It
+  replaces design D9 items 1 to 6. Items 7 to 11 of D9 stand, as D10
+  item 11 amends them.
+- One follow-up is one file, `follow-ups/<id>.md` on the `ideas` branch,
+  with a one-line summary, where it came from, the target it is for, a
+  status (`unconfirmed`, `open`, `done`, `dropped`) and an analysis note.
+  No ledger holds a follow-up. The fact `follow-ups-for`, the `outcome`
+  values and the following of closed destinations are removed.
+- The helper `osgk follow-up` (`add`, `list`, `point`, `done`, `drop`)
+  writes the files, and the action's route commits them. Its
+  implementation is A1d's (H-A1d-1).
+- The owner is asked by one rule. A follow-up the owner raised is noted
+  and reported. One the agent raised is `unconfirmed` until the owner
+  says yes to one list with one question at the action's next stop. A
+  new idea is always confirmed. "Start now?" is asked only when waiting
+  would cost work.
+- A destination's actions start with its open follow-ups and verify each.
+  `change.execute` checks at each task boundary and goes to
+  `review.dispose`. Nothing closes with an unconfirmed follow-up it
+  raised, and a change does not archive with an open follow-up for it.
+  Orphaned follow-ups are listed at two cleanup moments only. Follow-ups
+  for a new idea are planning candidates. An item for another repository
+  is raised in that repository.
+- `drafts/routing.md`, redrafted: the preamble `follow-ups` and
+  `open-items`, whole; `idea.intent`'s changed elements; the Intents of
+  `routing.owner-messages`, `routing.working-mode`, `routing.entry-action`
+  and `routing.primary-idea-first`; `routing.close-with-a-trace` ›
+  "Primary first, then close" and "Other open items";
+  `routing.follow-up-outcomes`, whole, now titled "Settling follow-ups";
+  the new information item `follow-ups`, the new fact `follow-ups.open`
+  and the new command `follow-up`; Adapter A2, A3, A4, A5 and A7.
+- Rules a session always carries: unchanged. Their extraction is still
+  byte-identical to the live-tested set, and no live run follows. The
+  passages that read against D10 are held for A4b with proposed text
+  (H-A4b-5), and three sentences in the preamble `follow-ups` say how to
+  read them inside an action.
+- Held items for A4b: H-R1 to H-R18. H-R4 is withdrawn (D10). H-R16 (the
+  follow-up list and its template), H-R17 (`change.execute`'s check at
+  each task boundary) and H-R18 (follow-ups as an input of
+  `review.dispose`) are new, and so are H-A4b-5 and H-A4b-6 (the wording
+  of the always-on set, for PL's findings). H-A6b-8 (a session in another
+  repository) is new. H-A1d-1 is revised, and H-X1 is withdrawn (D10).
+- Departures: D1 to D13. D12 (the list replaces follow-ups by reference)
+  and D13 (the list crosses A6a's "no engine, store or index" boundary)
+  are new, and the owner approved both. D7 and D8 are withdrawn, D11 is
+  replaced by D12, and D4 and D10 are revised.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R3 changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q11. Q3 and Q5 are restated for
+  D10. Q7 and Q8 are replaced by D10. Six drafting choices are listed
+  for correction only (`conversion/routing/for-owner.md`, "Project
+  follow-up list (round 3)").
+
+State after R3f (it adds to the list above, and replaces it where they
+differ):
+
+- R3f fixed the two lists made on R3's text and redrafted nothing else:
+  the audit after round 3 (S3a, four items) and the plain-language check
+  (PL, 88 passages). `conversion/routing/progress.md`, "Sitting R3f",
+  has the text before and after each rewording.
+- Audit: AR3-2 (the helper's `point` keeps the owner's words in
+  `authority`, and `list` returns them), AR3-3 (a follow-up answered
+  "not accepted" leaves by the **not accepted** route, H-R7) and AR3-4
+  (the trace template no longer parses as a rule) are fixed. AR3-1 is
+  not: a follow-up that a change's own proposal pointed at it still
+  counts as new at the first task boundary of its execution. It waits for
+  the owner's answer to Q12.
+- Plain language: 61 passages reworded with PL's text, 41 in
+  `drafts/routing.md`, 2 in `drafts/complete.md`, 8 in the held items and
+  10 in `for-owner.md`. One (A17) waits for Q13.
+- Rules a session always carries: unchanged, and still byte-identical to
+  the live-tested set. H-A4b-6 now lists 25 of their passages for A4b,
+  each with proposed text that changes wording only. H-A4b-5 still holds
+  the passages that read against design D10.
+- The "Adapter" list: its opening now says that cutover is a straight
+  replacement. The list, its name and the `adapter` placement are
+  unchanged and wait for Q15.
+- Held items for A4b: the text of H-R3, H-R5 to H-R7, H-R11 to H-R13,
+  H-R17 and H-R18 changed, in wording or by the audit's fixes. No held
+  item was added or withdrawn.
+- `drafts/complete.md`: the same two passages, reworded.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R3f changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q15. Q12 to Q15 are new since
+  R3: Q12 from the audit, and Q13 to Q15 from the plain-language check.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

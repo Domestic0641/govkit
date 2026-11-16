@@ -455,7 +455,7 @@ where the two meet.
 
 ### A6a. Design routing, follow-ups, related ideas and focus
 
-- **Status:** Proposed.
+- **Status:** Done; [design-routing-follow-ups-and-focus](../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).
 - **Outcome:** One agreed design, drafted as actions and rules in the
   schema's shape, for the owner's scenarios of 2026-11-15. A6a and A6b
   together replace the earlier item A6; a reference to A6 in the source

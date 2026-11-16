@@ -1,0 +1,1 @@
+rows 433 kinds {'held': 384, 'note-only': 36, 'drift': 11, 'register': 2} empty Placement/locator cells 0 item locators 395 bold leads 383 failures 0
