@@ -168,7 +168,7 @@ alone, and the 23 files of the enforced lane run (`tests/test-rules.test.mjs`
 added) about 12 s, with Node start-up included. The slowest single
 test took 5.3 s. No unpaused file is near its 60 s budget, so the limits list has
 no time limits. The 2026-11-12 rise to 520 s was mostly the paused files; their
-times are in [Paused heavy tests](#paused-heavy-tests) below and were not re-run. Still unknown is the per-file
+times for the five still paused are in [Paused heavy tests](#paused-heavy-tests) below and were not re-run; the per-test times of the four that came back, before the change, are in the `fix-archive-integration-tests` change's `evidence/profile.md`. Still unknown is the per-file
 split of the 175 s figure from 2026-11-02. The per-file tables and raw output
 are in the `test-rules` change's `evidence.md` and `evidence/measurement/`,
 which move with the change when it is archived.
@@ -176,30 +176,28 @@ which move with the change when it is archived.
 ## Paused heavy tests
 
 On 2026-11-12 the owner paused every test file that took more than 10 s on its
-own (DIRECT), because the full suite had become the main cost of every change:
+own (DIRECT), because the full suite had become the main cost of every change.
+Four of the nine (`openspec-archive-rehearsal`, `branch-cleanup`,
+`default-branch-integration` and `openspec-archive-transaction`) were sped up
+and run again by the `fix-archive-integration-tests` change; five stay paused:
 
 | File | Time alone |
 | --- | --- |
 | `tests/agent-action-runtime.test.mjs` | 144 s |
-| `tests/openspec-archive-rehearsal.test.mjs` | 83 s |
-| `tests/branch-cleanup.test.mjs` | 83 s |
-| `tests/default-branch-integration.test.mjs` | 79 s |
 | `tests/osgk-updater.test.mjs` | 32 s |
 | `tests/openspec-preflight.test.mjs` | 24 s |
 | `tests/pi-extension.test.mjs` | 19 s |
-| `tests/openspec-archive-transaction.test.mjs` | 16 s |
 | `tests/session-handoff.test.mjs` | 13 s |
 
 [`scripts/paused-tests.mjs`](../scripts/paused-tests.mjs) lists them.
 `./osgk-test` and the pre-integration check skip them and print how many they
-skipped. The owner decided on 2026-11-15 that they stay unrun, by hand or on a
-schedule, until the
+skipped. The owner decided on 2026-11-15 that they stay out of the lane until the
 [test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
-fixes or deletes each one. They have no size, so the
+fixes or deletes each one; the part of the roadmap that owns a file may time it
+once, by hand, to plan that work. They have no size, so the
 [test runner](#how-the-entry-points-run) refuses them.
 
-While they are paused, no check covers the agent action runtime, archive
-rehearsal and transaction, default-branch integration, branch cleanup, the
+While they are paused, no check covers the agent action runtime, the
 updater, OpenSpec preflight, the Pi extension or session handoff. Review
 changes to those areas with that gap in mind.
 
@@ -213,6 +211,8 @@ A test that reads a skip-list folder from the real repository, rather than a tem
 
 A test file that runs git imports `./support/git-isolation.mjs` as its first import, and `osgk-test` preloads it. The helper removes inherited repository-location variables such as `GIT_DIR` and gives git a temporary global fixture identity. Without it, a fixture's `git init` can reinitialise a real repository named by an inherited `GIT_DIR`, and a later `git config` or commit then writes into that repository. Never write identity with `git config user.*`; rely on the helper's identity, or pass `-c user.name=… -c user.email=…` for one command. `tests/git-isolation.test.mjs` checks both rules. Its scan sees only direct git spawns, so a file that runs git only through kit modules relies on the `osgk-test` preload.
 
+`tests/support/git-template.mjs` builds a bare remote, a base commit and a working repository once per test process and gives each test a copy (`gitFixture(t)`), with the remote URL and its `insteadOf` section rewritten to the copy's own remote. It is used by `tests/default-branch-integration.test.mjs` and `tests/branch-cleanup.test.mjs`. The template has no linked worktrees and is built without cloning; a test that needs a second checkout of the remote uses `checkout()` (`init` plus `fetch`). It also writes the `git` stand-in the commands under test find on `PATH`: a shell script, not a Node script, because those commands run Git dozens of times per call and a Node start for each dominated both files (`openspec/changes/fix-archive-integration-tests/evidence/profile.md`, which moves to the archive with the change).
+
 ## Direct integration and cleanup
 
 The shared command tests protect exact approved inputs, non-force publication,
@@ -223,7 +223,8 @@ are production inputs, not test-only safety booleans. Use disposable
 Git repositories and a local bare remote for actual ref and worktree effects;
 replace only external policy observations at the existing process boundary.
 Run this group when CLI, Git integration, cleanup or caller contracts change.
-It does not prove live GitHub policy, arbitrary owner assertions, external
+Its fixtures are copies of the Git template above; the `git`, `gh` and `paseo`
+stand-ins are shell scripts. It does not prove live GitHub policy, arbitrary owner assertions, external
 filesystem non-use or native Windows behavior. Consolidate fixtures when a
 smaller production boundary proves the same risk.
 
@@ -235,7 +236,7 @@ smaller production boundary proves the same risk.
 | `guidance-evaluation-harness` | Protect the accepted evaluation matrix, provenance, aggregation, adapter arguments, and golden evaluator results. | Registered JSON, temporary projections, subprocess adapters, and golden outputs. Maintenance is material. | Run for evaluation, adapter, aggregation, or release changes. Retire with the capability or when a smaller production boundary covers the calculations. |
 | `openspec-feature-policy` | Protect `skip_specs`, conflicts, nested tasks, and scenario preservation against supported OpenSpec. | Short-lived isolated OpenSpec repositories and the real runtime. Repository shape and setup are necessary. | Run for OpenSpec policy, preflight, runtime, or release changes. Keep outside ordinary fast verification; narrow if OpenSpec exposes a smaller stable policy API. |
 | `openspec-archive-transaction` | Protect synchronization, warnings, collisions, rollback, partial-state recovery, and cross-device failure. | Bounded temporary repositories and the real transaction. Filesystem state is necessary; setup and diagnosis are material. | Run for archive, OpenSpec, transaction, or release changes. Narrow only if upstream supplies equivalent transactional proof. |
-| `openspec-archive-rehearsal` | Detect full prospective integration whitespace before archive; protect exact captured-evidence bytes, bounded spec-EOF correction and terminal blank lines in change Markdown, strict validation and conflict stops. Detect post-archive spec divergence and verify restoration from committed inputs; classify conflicts as eligible whitespace, generated output or judgment without repository writes. | Small temporary Git repositories and the real pinned runtime exercise archive moves, attributes, merge trees, object quarantine, digest comparison and rehearsal/export from a commit; historical replay uses disposable external clones and records unavailable cases as not replayable; runtime startup makes this an integration check. | Run for rehearsal, archive, Completion or Plan Review changes. It proves classification mechanics, not agent judgment. It cannot certify later unseen completion edits; recheck the actual final tree. Narrow or retire the fixture if upstream offers a faithful dry-run archive. |
+| `openspec-archive-rehearsal` | Detect full prospective integration whitespace before archive; protect exact captured-evidence bytes, bounded spec-EOF correction and terminal blank lines in change Markdown, strict validation and conflict stops. Detect post-archive spec divergence and verify restoration from committed inputs; classify conflicts as eligible whitespace, generated output or judgment without repository writes. | Small temporary Git repositories and the real pinned runtime exercise archive moves, attributes, merge trees, object quarantine, digest comparison and rehearsal/export from a commit; runtime startup makes this an integration check. | Run for rehearsal, archive, Completion or Plan Review changes. The file is split in two (`openspec-archive-rehearsal` and `openspec-archive-rehearsal-roadmap-evidence`) so each stays inside the default file budget, sharing `tests/support/rehearsal-fixture.mjs`. A declared check that clones the checked worktree is protected by `integration-check`, which the rehearsal passes the same ref and tree. It proves classification mechanics, not agent judgment. It cannot certify later unseen completion edits; recheck the actual final tree. Narrow or retire the fixture if upstream offers a faithful dry-run archive. |
 | `openspec-runtime` | Protect exact metadata/receipt identity, LF hash inputs, contained CLI paths, native Windows store ACL refusal and explicit Node argv/cwd/status/abort. | Small temporary metadata/transport fixtures plus scratch-only native Windows ACL operations; no npm or model. Windows needs the declared PowerShell ACL host prerequisite. These real host/process checks belong in integration, not ordinary fast feedback. Real-package setup and native SDK/installer behavior are separate delivery evidence. | Run for resolver/descriptor/runner/privacy changes; narrow duplicated identity controls when covered at admission. Windows file-symlink controls still need privileges and remain explicit skips; native junction checks cover directory escapes without enabling privileges. Fixture success does not prove fresh loading or complete installation. |
 | `openspec-preflight` | Protect runtime identity, Doctor and structured contracts, Windows launchers, ambiguity handling, Paseo applicability and the admitted-placement gate, and fail-closed diagnosis. | Many subprocess and temporary-project cases, including temporary Git worktrees and a fake `paseo`; setup and execution are a major suite cost. | Run for runtime, preflight, platform, launcher, Paseo applicability, or release changes. Reconsider the Paseo cases if the placement check moves to a smaller shared boundary. Narrow if OpenSpec provides a smaller stable admission API. |
 | `pi-extension` | Protect Bash-only registration, progress guidance, bundled entry/source identity, minimum stable version, consumer integrity, portable read-only preflight and bounded legacy inventory. Governance delivery is also exercised by the native action-runtime suite. | Native dependency aliases and bounded temporary consumer-state roots; no live model or network installer. | Run for Pi extension, source guard, compatibility or release changes. Fixtures do not prove ordinary discovery, project trust, live host loading or model compliance; reconsider when Pi exposes a smaller stable conformance boundary. |

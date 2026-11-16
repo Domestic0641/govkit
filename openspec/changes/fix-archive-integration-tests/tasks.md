@@ -26,7 +26,7 @@
 
 ## 5. Documentation
 
-- [ ] 5.1 Update `docs/testing.md` per the design's Documentation Plan. Group rows also cover any file split from the four. Verify: the paused table lists five files; "Git fixtures" names the template and its two users; the "unrun" sentence, the Measurements pointer and the rehearsal group row are updated as the Documentation Plan says.
+- [x] 5.1 Update `docs/testing.md` per the design's Documentation Plan. Group rows also cover any file split from the four. Verify: the paused table lists five files; "Git fixtures" names the template and its two users; the "unrun" sentence, the Measurements pointer and the rehearsal group row are updated as the Documentation Plan says.
 
 ## 6. Verification
 

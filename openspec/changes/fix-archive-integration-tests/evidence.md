@@ -44,3 +44,7 @@ Transaction file 5.9 s (was 39.5 s). The rehearsal file was 70 s after the merge
 ## 4.1 Unpause
 
 Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five files (the four plus `openspec-archive-rehearsal-roadmap-evidence`) as `medium` in `TEST_SIZES` and the new file to `INTEGRATION_TEST_FILES`. `TEST_LIMITS` unchanged (`git diff` shows no change). `node scripts/test-rules.mjs --check`: "static check passed". The bracket-path test in `default-branch-integration` used `git clone`, which the clone rule rejects, so it now uses the template.
+
+## 5.1 Documentation
+
+`docs/testing.md`: paused table lists five files; intro names the four that came back; the coverage-gap paragraph names the remaining areas; the "stay unrun" sentence now allows the owning part to time a file once; the Measurements pointer names `evidence/profile.md`; "Git fixtures" describes `tests/support/git-template.mjs` and its two users; the "Direct integration and cleanup" paragraph notes template copies and shell stand-ins; the rehearsal row drops "historical replay uses disposable external clones", states the split and points to `integration-check` for the clone claim.
