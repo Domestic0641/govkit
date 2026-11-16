@@ -1388,3 +1388,28 @@ the roadmap puts it.
 - Unchanged: everything else, including the Effect envelope as written
   at `7ed7ad84` (five work sessions, the fifth only on the owner's yes).
 - **Return:** Plan Review in this session.
+
+### Owner's third message on the panel (2026-11-16)
+
+It arrived while the section above was being recorded. Word for word:
+
+~~~~text
+and this would be organized by REPO - > TARGET -> Planner session + drillthrough to other sessions.
+~~~~
+
+**What it adds.** The panel has three levels: the repository, then the
+idea or change, then that target's planner session, with the other
+sessions reached from it. It does not mention the fifth work session.
+
+**Its place in the reading.** Point 3's overview already gives the two
+lower levels: one entry per idea or change with its planner session,
+and the sessions underneath on request. The repository level is the
+panel's: the kit's commands run in one repository, and a panel puts
+several side by side. So two things are added:
+
+- to point 3: each entry of the overview names its repository, so that
+  a panel can group by it without reading anything else;
+- to point 5: the held note for the panel's item records this message
+  too, with the three levels.
+
+The correction packet above stands, with these two additions.
