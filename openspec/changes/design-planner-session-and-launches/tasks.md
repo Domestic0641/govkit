@@ -85,7 +85,7 @@ audit and fix work, and never tick these tasks.
   - the script with `--drafts-problems`, saved as `C/evidence/drafts-problems-final.txt`.
 
   A material item that F2 reports as not fixed, or a failed check, goes to the planner, and no further sitting runs (design D8).
-- [ ] 5.2 Launch F3 per design D2 (`C/sittings/f3-owner-decisions.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Launch it only when the section "Execute escalation: SA-4 not fixed (design D8)" of `C/plan-review.md` records the owner's yes to the fifth work session; without it, stop and escalate. In the launch approval, name the owner's answers after the audit and that yes, and the reviewed commit of the task file. Expected from F3:
+- [x] 5.2 Launch F3 per design D2 (`C/sittings/f3-owner-decisions.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Launch it only when the section "Execute escalation: SA-4 not fixed (design D8)" of `C/plan-review.md` records the owner's yes to the fifth work session; without it, stop and escalate. In the launch approval, name the owner's answers after the audit and that yes, and the reviewed commit of the task file. Expected from F3:
   - one commit `F3 owner decisions`, with paths inside S1's list, and `audit.md` unchanged;
   - "Owner answers" in `for-owner.md` gains each owner message recorded in that section of `C/plan-review.md`, word for word, and the earlier messages there are byte-identical;
   - in `progress.md`, one result for each point of design D5, "Owner's answers after the audit" (N2 items 1 to 6, the five points of the condition, and N1): applied, with the place; or not applied, with the reason;
@@ -98,7 +98,7 @@ audit and fix work, and never tick these tasks.
 
 ## 6. Delivery checked
 
-- [ ] 6.1 Complete the sitting table of the A6b section in `W/STATUS.md` with facts only: one row for each sitting that ran or was not needed, with its model, commits and result. Run design D2's whitespace normalization if the checkpoint whitespace check finds a defect it covers. Commit, and record in `C/evidence.md`.
+- [x] 6.1 Complete the sitting table of the A6b section in `W/STATUS.md` with facts only: one row for each sitting that ran or was not needed, with its model, commits and result. Run design D2's whitespace normalization if the checkpoint whitespace check finds a defect it covers. Commit, and record in `C/evidence.md`.
 - [ ] 6.2 Record the rewrite reconciliation in `C/evidence.md` (design D5, "The plain-language pass"). For each durable writing target, name the sitting that ran the pass and its rows in the "Rewrite coverage" table of `progress.md`. The targets are `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, `W/conversion/sessions/for-owner.md`, the A6b section of `W/STATUS.md`, and part 10 of `W/conversion/sessions/audit.md`. A target that a sitting changed after its last recorded pass is a stop (design D8). Design D2's whitespace normalization does not count as a change, and the rows task 6.1 adds to the sitting table are facts in a table that need no pass.
 - [ ] 6.3 Check Automated Evidence 1 to 8 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where no sitting changed the text after an earlier check, say which earlier result is reused.
 - [ ] 6.4 Run the closing checks and record each result:

@@ -441,3 +441,86 @@ F2 runs: part 10 of `audit.md` lists 12 items.
 - **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
   osgk-plan-review --note "Execute escalation: SA-4 not fixed (design
   D8)"`, run after this record is committed.
+
+### 5.2 F3: the owner's answers after the audit
+
+- **Prerequisite:** `C/plan-review.md`, "Execute escalation: SA-4 not
+  fixed (design D8)", records the owner's answers to N2 and N1, the
+  choice of Paseo as one adapter with one workspace for each idea and
+  change, and the owner's yes to the fifth work session ("Owner's
+  answer", "Owner's choice: A, with a requirement"; "Execution
+  authority: Given"). The plan is stable at `aef93267`; the task file is
+  unchanged between `aef93267` and `a5e56886`.
+- **Before (D2 step 1):** no uncommitted records; worktree clean.
+  **B = `a5e56886`.**
+- **Command** (Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/f3-owner-decisions.md \
+    --model claude-bridge/claude-fable-5-2 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); owner's answers after the audit (N2, N1, Paseo as one adapter with one workspace for each idea and change) and the owner's yes to the fifth work session F3, recorded in C/plan-review.md section Execute escalation: SA-4 not fixed (design D8); task file as reviewed at aef93267"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `4aaca598-1a37-492a-9852-f959344b5f7b`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-fable-5-2` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-fable-5-2`, thinking `high`, cwd this worktree.
+  Matches D1. No per-launch question was asked (see 1.2).
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B:** one, `4c3ea0c6` F3 owner decisions. As expected.
+- **Files** (`git diff --name-only a5e56886 4c3ea0c6`): `W/STATUS.md`,
+  `W/conversion/sessions/{for-owner,mentions,progress,rows}.md`,
+  `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`. All inside
+  S1's list; `audit.md` unchanged. Every `W/STATUS.md` hunk lies inside
+  the A6b section (lines 738 to 907).
+- **Owner answers:** the section at B is byte-identical as a prefix of
+  the section at `4c3ea0c6`. All eight owner messages quoted in the
+  plan-review section are present word for word.
+- **Worktree:** clean. `git diff --check a5e56886 4c3ea0c6`: no finding.
+- **`progress.md`:** "Sitting F3" › "The result for each point of D5"
+  gives a result and place for N2 items 1 to 6, the five points of the
+  condition, the parts of point 5, and N1. **No point is "not
+  applied".** F3's seven rows are in "Rewrite coverage". Remarks for
+  Change Review, as F3 states them:
+  - N2 item 4: today's `branch-cleanup` does not fast-forward the
+    checkout it is called from; held for A4b and named on the sheet.
+  - Condition point 2: an idea has no worktree, so its workers also run
+    in the main checkout while they work; stated as a limit.
+  - Naming Paseo: no rule, command text or held replacement text names a
+    harness (`neutral` passes); the mapping, `rows.md`, `mentions.md`,
+    the STATUS section and `progress.md` name Paseo where a locator
+    points at the Paseo tables.
+  - F3's handoff note lists twelve decisions for Change Review to judge.
+- **`--check`:** exit 0; `rows` 34, `mentions` 31, `changedSources` 30,
+  `changedPaths` 29; no failure in any of the five sections.
+- **Front end** (run by the orchestrator; F3 may not start a server):
+  from K, `check-framework.mjs` exit 0 with 41 `ok`; `check-server.mjs`
+  exit 0, last line `0 problems`.
+- **`--drafts-problems`:** identical to the base file (8 actions, 5
+  problems). Saved as
+  [`evidence/drafts-problems-after-f3.txt`](evidence/drafts-problems-after-f3.txt).
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive 4aaca598-1a37-492a-9852-f959344b5f7b --json` returned
+  `archived` at 2026-11-16T22:37:25Z; `paseo inspect` confirms
+  `Archived: true`.
+- **Result:** F3 passed its check. No further sitting runs.
+
+## 6. Delivery checked
+
+### 6.1 Sitting table
+
+- The A6b section of `W/STATUS.md` already had one row for each sitting
+  and each owner's read (0, S1, early read, F1, S2, F2, answers after the
+  audit, F3; every planned sitting ran, so no row says "not needed").
+  The orchestrator added facts only to the "State" column: the commit ids
+  of S1 (first and last), the owner-read copy commit `29a62a25`, F1's
+  three commits, F2's commit, F3's commit with its result, and "check
+  passed" for each sitting that passed D2 step 5. No other text changed.
+- **Whitespace:** `git diff --check $(git merge-base HEAD main)` on the
+  workspace and change paths: no finding, so D2's whitespace
+  normalization did not run.

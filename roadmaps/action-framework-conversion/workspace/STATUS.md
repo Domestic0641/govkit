@@ -752,13 +752,13 @@ are in `drafts/sessions.mapping.md`. No ledger, nothing under
 | Sitting | Model | Work | State |
 | --- | --- | --- | --- |
 | 0 collection | script | `rows.md`, `mentions.md`, `sources.md`, `README.md` | done, `cb2d6f87` |
-| S1 drafting | Claude Fable 5.2 high | drift, drafts, mapping and held text, rows and mentions, owner sheet, plain-language pass | done, `S1 drift` to `S1 done` (7 commits) |
-| The owner's early read | the planner, with the owner | `conversion/sessions/for-owner.md` | done, 2026-11-16: three messages, kept word for word under "Owner answers" |
-| F1 owner's answers | Claude Fable 5.2 high | the owner's corrections and answers, applied to the drafts, the mapping and the owner's sheet | done, `F1 rules`, `F1 held text`, `F1 owner answers` |
+| S1 drafting | Claude Fable 5.2 high | drift, drafts, mapping and held text, rows and mentions, owner sheet, plain-language pass | done, `S1 drift` (`01a3f590`) to `S1 done` (`61fdbb96`), 7 commits; check passed |
+| The owner's early read | the planner, with the owner | `conversion/sessions/for-owner.md` | done, 2026-11-16: three messages, kept word for word under "Owner answers" (`A6b owner read: answers`, `29a62a25`) |
+| F1 owner's answers | Claude Fable 5.2 high | the owner's corrections and answers, applied to the drafts, the mapping and the owner's sheet | done, `F1 rules` (`ab943899`), `F1 held text` (`914cfafc`), `F1 owner answers` (`bf296a76`); check passed |
 | S2 audit and paper replays | Claude Opus 5.5 high | `conversion/sessions/audit.md` | done, `S2 audit` (`57a88843`): 12 items, 4 material and 8 minor |
-| F2 audit fixes | Claude Fable 5.2 high | the audit's 12 items | done, `F2 fixes`: 11 fixed; 1 material item, SA-4, not fixed and put to the owner |
-| The owner's answers after the audit | the planner, with the owner | questions N2 and N1 of `conversion/sessions/for-owner.md`, and what part Paseo plays | done, 2026-11-16: eight messages, kept word for word under "Owner answers" |
-| F3 owner's answers after the audit | Claude Fable 5.2 high | those answers, applied to the drafts, the mapping, the rows, the mentions and the owner's sheet | done, `F3 owner decisions` |
+| F2 audit fixes | Claude Fable 5.2 high | the audit's 12 items | done, `F2 fixes` (`8e6898e6`): 11 fixed; 1 material item, SA-4, not fixed and put to the owner; check passed |
+| The owner's answers after the audit | the planner, with the owner | questions N2 and N1 of `conversion/sessions/for-owner.md`, and what part Paseo plays | done, 2026-11-16: eight messages, kept word for word under "Owner answers" by F3 |
+| F3 owner's answers after the audit | Claude Fable 5.2 high | those answers, applied to the drafts, the mapping, the rows, the mentions and the owner's sheet | done, `F3 owner decisions` (`4c3ea0c6`): every point applied, none not applied; check passed |
 
 State after F3:
 
