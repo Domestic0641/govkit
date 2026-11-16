@@ -1,7 +1,20 @@
+## ADDED Requirements
+
+### Requirement: A reused result is recorded as reused
+Change Complete SHALL record a `reused` result as `pre-integration check: reused from <practice tree id>` with the integrated tree id and the reason, and SHALL NOT describe it as a pass on the integrated tree. For any other result it SHALL record the run with the helper's stated reason that reuse did not apply. An unavailable saved JSON SHALL NOT stop Complete; the helper then runs the check.
+
+#### Scenario: Reuse recorded
+- **WHEN** the helper reports `reused`
+- **THEN** `evidence.md` says `reused from <practice tree id>` with the integrated tree id and reason, and never `pass` for that tree
+
+#### Scenario: Reuse did not apply
+- **WHEN** the helper runs the check because a condition failed
+- **THEN** `evidence.md` records the run's result and the stated reason
+
 ## MODIFIED Requirements
 
 ### Requirement: The declared check runs on the prospective merged tree before the real archive
-After the practice archive passes and before the real archive, Change Complete SHALL run the practice archive helper with `--run-integration-check`, which runs the declared check on the tree of the default tip `T` merged with the change branch plus the practice archive, and reports the checked tree id, the `T` commit id, the declaration digests, the change name and the checked tree's listing (path, mode and blob of every file). Complete SHALL save that JSON output to a file outside the repository for the pre-integration step. Every run SHALL pass or be exactly waived.
+After the practice archive passes and before the real archive, Change Complete SHALL run the practice archive helper with `--run-integration-check`, which checks the tree of `T` merged with the change branch plus the practice archive and reports the tree id, `T`'s commit id, the declaration digests, the change name and the tree's listing (path, mode, blob). Complete SHALL save that JSON outside the repository. Every run SHALL pass or be exactly waived.
 
 #### Scenario: Check passes on the merged tree
 - **WHEN** the practice archive passes and the declared check passes on the merged tree
@@ -36,7 +49,7 @@ After the practice archive passes and before the real archive, Change Complete S
 - **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
 
 ### Requirement: Completion checks the exact tree integration will produce
-After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL check the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL call the helper with `--ref` on a throwaway two-parent commit of that tree and `--practice` naming the saved practice JSON, and SHALL record the tree id. The helper decides reuse under the project-integration-check reuse requirement: Complete SHALL record a `reused` result as `pre-integration check: reused from <practice tree id>` with the integrated tree id and the reason, and SHALL NOT describe it as a pass on the integrated tree. Any other result is a run on the integrated tree, recorded with the helper's stated reason that reuse did not apply. When the saved JSON is unavailable, Complete SHALL still pass its expected path, and the helper runs the check.
+After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL check the prospective integrated tree: `C`'s tree when `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL call the helper with `--ref` on a throwaway two-parent commit of that tree and `--practice` naming the saved practice JSON, which the helper may reuse under the project-integration-check reuse requirement, and SHALL record the tree id.
 
 #### Scenario: Check passes on the integrated tree
 - **WHEN** reuse does not apply and the declared check passes on the prospective integrated tree

@@ -31,7 +31,7 @@ Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a 
 - **THEN** the declaration is invalid
 
 ### Requirement: The helper reports one result record
-The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, a SHA-256 digest of the declaration, the exit code when one exists, the duration, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. A `reused` record SHALL also name `reusedFrom`, the practice tree id. The helper SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
+The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, any exit code, the duration, a reason when not `pass`, `reusedFrom` when `reused`, and the last at most 40 lines or 4000 characters of output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
 
 #### Scenario: Passing record
 - **WHEN** the command passes
