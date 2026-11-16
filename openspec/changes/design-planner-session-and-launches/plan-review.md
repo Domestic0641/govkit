@@ -846,3 +846,127 @@ records.
 first planned: a new rule, two interface additions with their adapter
 entries, and held text for the actions concerned. The audit checks all
 of it.
+
+### Owner's confirmation
+
+The owner replied on 2026-11-16, in this planner session, to the refined
+correction and its closing line ("Reply 'approve' to accept 1 and 2 as
+written here, and 3 and Q1 as recommended"). The message is kept word
+for word. One trailing space at a line end was removed, and nothing
+else.
+
+~~~~text
+1 also the planner may dispose of the question itself without consultation with the owner. thats a KEY pathway as well.
+2 - this is not just after a stop. this is any time there is a routing between actions where there is a decision related to session context reset.  i imagine resuming is better in general, unless there is a technical cosntraint or issue . generally we dont need to fork one session in to mulitples.
+3. yes
+approve.
+~~~~
+
+**What it confirms.**
+
+- **C1,** as refined, with one addition: the planner may settle a
+  worker's question itself, without the owner.
+- **C2,** as refined, with three changes: the rule covers every route
+  between actions where the session context could be reset, not only
+  the moment after a stop; resuming is the default, and a reset needs a
+  technical constraint or an issue; and a branch is not for turning one
+  session into several.
+- **C3:** "yes".
+- **Q1:** yes, by "approve" to the closing line.
+- **Execution:** the confirmation of a protected-meaning correction also
+  confirms execution of the corrected plan once Plan Review returns it
+  stable. The owner did not withhold it.
+
+**Two readings by the planner,** which the owner's words do not spell
+out. Each is drafted as read, is shown again on the owner's sheet, and
+is open to the owner at Human Acceptance:
+
+1. *When the planner may answer itself.* It may when the answer lies
+   inside what the owner has already approved and inside the planner's
+   own authority. A question that needs the owner's authority still goes
+   to the owner: an approval, a change of meaning, an effect outside the
+   approved envelope, or a choice that is the owner's to make. This is
+   how today's kit lets Plan Review settle an Execute escalation.
+2. *What counts as a technical constraint or an issue.* The target
+   action needs another profile or other permissions; the action must be
+   independent of the earlier conversation, as an isolated review is;
+   another model is named; the session is closed, or cannot be reached;
+   its context is spent; it was off track; or several units run at once.
+   The owner's earlier decisions that fix a context stay, with these as
+   their reasons: execution runs in its own session (owner, 2026-11-09),
+   and an isolated review is fresh.
+
+### Confirmed correction
+
+The full text is design D5, "Owner corrections at the early read". In
+short:
+
+- **C1.** A worker never asks the owner. It writes its exact question
+  into the records. The planner settles the question itself when it may
+  (reading 1), and records that it did. Otherwise it brings the question
+  to the owner in its own words, with the context, implications and
+  practical meaning, its recommendation, and any correction of the
+  worker's assumptions. It never changes the core issue or the facts.
+  The owner's exact answer is recorded.
+- **C2.** One shared rule settles the session context at every route
+  between actions where it could be reset. Resume is the default. A
+  reset needs a technical constraint or an issue (reading 2). A reset is
+  fresh from the records, or a branch when the conversation is needed
+  and the same session cannot continue, for example on another model. A
+  branch carries the work on and does not multiply a session. Each
+  action that faces the choice adds its own considerations. The
+  interface gains a message to a session its caller started, and a start
+  as a branch.
+- **C3.** The owner's approval of the meaning also approves execution,
+  which starts by itself once the plan passes review, when every finding
+  was fixed inside the approved meaning. "Plan only" holds it.
+- **Q1.** The executor has its own profile. A profile never fixes a
+  model.
+- **Text changes:** A3, A8, A10 and A11 of the sorting table.
+
+**Minimum sufficiency, reapplied.**
+
+- *Baseline:* the plan as reviewed at `78031551`, with F1 applying text
+  changes only.
+- *Added:* one rule (the context choice), two additions to the
+  interface with their adapter entries, held text for the actions that
+  face the choice, and held text for six passages so that execution
+  follows the meaning approval. Each is the owner's direction of
+  2026-11-16.
+- *Why here:* F1 runs now in any case, and the audit that follows checks
+  the additions with the rest. A separate change for C3 would cost a
+  second lifecycle, and would leave the launch rules of this draft
+  disagreeing with the planning actions.
+- *Routed elsewhere:* the owner's future idea of assigning models by
+  judgment and detail (A4), and which model runs which planning step.
+  Neither is designed here.
+- *Unchanged:* the sittings, their models, the write paths and the
+  effect envelope.
+
+**Roadmap impact.** Two departures from the words of the roadmap's A6b
+item: a branch is designed now, not "only if a real case shows the
+need"; and the held text of C3 lies outside the item. Both are the
+owner's direction. They are recorded in the proposal and in the
+mapping's "Departures", and the roadmap is reconciled at Change
+Complete, in its own lane. No roadmap file is edited here.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- **Target and authority:** change `design-planner-session-and-launches`;
+  the owner's answers, reply and "approve" above.
+- **Protected-meaning effect:** outcome part 3 is restated (C1); a
+  context rule and its two interface additions are added, and the "fork
+  only if" line is reversed (C2); held text for the execution approval
+  is added to the outcome (C3); the executor profile is accepted (Q1).
+  The eight decisions, the boundaries, the write paths, the models and
+  the effect envelope are unchanged.
+- **Affected paths:** `C/proposal.md`, `C/design.md`, `C/tasks.md`,
+  `C/sittings/f1-owner-answers.md` and `C/sittings/s2-audit.md`.
+  `C/confirmed-meaning.md` keeps the first confirmation word for word.
+- **Validation:** `openspec validate --strict`; the script's `--check`
+  (it must still exit 0 on S1's text); whitespace against the merge
+  base; `skip_specs` reassessed.
+- **Coverage:** `bounded`. The result (one session design in the
+  conversion workspace) and its framing stay.
+- **Return:** Plan Review in this session, then Change Execute resumes
+  at task 3.2.
