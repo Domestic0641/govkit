@@ -1,0 +1,450 @@
+# Plan Review: design-planner-session-and-launches
+
+Short names: W is `roadmaps/action-framework-conversion/workspace/`, K is
+`openspec-kit2/`, C is this change folder.
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in this planner session
+  (checkpoint `00a57a2c`, `initiate: design-planner-session-and-launches
+  first plan`).
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3` (merge base with `main`); tip `00a57a2c`; worktree clean.
+  `main` and `origin/main` are at `b6a4ecc3`, one roadmap publication for
+  `test-suite-standards` ahead of the base. It touches none of this
+  change's inputs. Governance frame: GOVERNED, target
+  `design-planner-session-and-launches`, entry `osgk-change-initiate`.
+- **Planner mark:** `session-handoff.mjs mark-planner` returned `marked`
+  for agent `d31c2ea8-54f0-4eb8-8a3c-50cf4444836e`.
+- **Readiness:** `ready`.
+  - `openspec status`: `isPlanningComplete: true` (proposal, design and
+    tasks done; specs skipped).
+  - `skip_specs: true`, with no delta files.
+  - `openspec validate --strict` passes.
+  - The CLI tracks 15 tasks.
+  - One Evidence and Acceptance Plan, in the proposal, with labels
+    Automated Evidence 1 to 8 and Human Acceptance 1 in order. One
+    Documentation Plan and one Effect envelope, in the design.
+  - Delta applicability: no delta. Accepted owners checked in the other
+    direction: none is affected, because the outcome is workspace draft
+    text.
+- **Practice archive:** `passed`; no paths; spec combination `passed`
+  (source `00a57a2c`, target `main`).
+- **Count:** round 1 of the current count.
+- **Coverage and rigor:** `new`; Focused.
+  - *Scope:* non-normative draft text in the conversion workspace, plus
+    change-local records.
+  - *Risk and reversibility:* no runtime, permission or distributed-kit
+    effect. Every write can be reverted.
+  - *Complexity:* the sitting dispatch, a planned stop for the owner's
+    read, and a change-local script.
+  - *Uncertainty:* what Pi provides beyond session creation. The plan
+    records it as a limit.
+  - *Alternatives:* the owner settled the consequential ones in the eight
+    decisions.
+- **Stage 1:** isolated and read-only, on the change overlay's
+  `plan-reviewer` pair.
+
+### Stage 1 (isolated)
+
+- **Session:** `paseo-session: contained (pi-reviewer)`,
+  `af6ed7e1-a1c3-4e66-a89e-eb4b144111bf`.
+- **Selection:** role `plan-reviewer`, tier default, source `model-role`,
+  layer `change`. Requested and observed: `pi-reviewer`,
+  `claude-bridge/claude-opus-5-5`, thinking `high`. One attempt, `started`.
+- **Helper result:** `completed` (`review-collected`); cleanup done;
+  repository post-check `completed`. Validation: markers and limitations
+  found, 13,726 bytes, no problems. The post-check cannot detect pushes,
+  writes outside the reviewed worktree, or changes to other branches,
+  worktrees or the stash.
+- **Usability:** usable. The result has no flags. Its limitations (nothing
+  was run, no diff was read) are covered by the local checks below.
+- **Findings:** five (Review Findings 1 to 5; RF1 to RF5 below). The
+  result is kept word for word at the end of this round.
+
+### Local checks (Stage 2)
+
+- **RF1.** The kit has no route named for a planned owner read. It does
+  have the parts:
+  - Change Execute stops the affected tasks for "a missing prerequisite
+    that no in-envelope readiness work can supply", and escalates to Plan
+    Review Stage 2 when no safe work remains
+    (`.agents/skills/osgk-change-execute/SKILL.md`, steps 3 and 4).
+  - Plan Review receives an Execute escalation in the planner session,
+    adds a section naming it, and may return "one exact owner decision".
+    When the plan is stable and its confirmed execution authority covers
+    it, Plan Review launches Change Execute without another owner question
+    (`.agents/skills/osgk-plan-review/SKILL.md`, "Stage 2" and "Stop and
+    return").
+  - Execute escalation sections are outside the round count (the same
+    skill, Preflight step 3).
+- **RF2.** In the script, a line in adopted or drafted text must be
+  `replaced` only when it names Paseo. All 9 such lines name Paseo or
+  `session-launch`:
+  - `K/framework.md`: 2411 (`branch-cleanup`, Paseo), 2514 (`model-roles`,
+    `session-launch`), 2675 (the `session-launch` heading), 2684
+    (`session-launch` Definition, Paseo), 2690 (its Kit source line), 2718
+    and 2721 (`worktree`, Paseo);
+  - `W/drafts/review.md:102` and `W/drafts/review.mapping.md:24`
+    (`session-launch`).
+
+  The confirmed meaning says "every adopted or drafted passage that names
+  Paseo or `session-launch`". The plan is narrower than that.
+- **RF3.** Diffs between `64424a6f` and `137ebaa3`, which the reviewer
+  could not run:
+  - 37 non-test files changed under `.openspec-kit/`, `.agents/skills/`,
+    `openspec/specs/`, `.pi/` and `AGENTS.md`.
+  - 27 of them have a diff line that names a launch, session or cleanup
+    word (`paseo`, `session-handoff`, `planner session`, `work session`,
+    `launch`, `review-poll`, `branch-cleanup`, `close-source`,
+    `mark-planner`, `paseo wait` or `worktree`).
+  - 18 of the 27 are in the plan's list. Nine are not:
+
+    | File | Lines added / removed |
+    |---|---|
+    | `openspec/specs/governed-review/spec.md` | 58 / 8 |
+    | `.openspec-kit/standards/review-and-response.md` | 8 / 5 |
+    | `AGENTS.md` | 2 / 2 |
+    | `.openspec-kit/lib/integrate.mjs` | 11 / 6 |
+    | `openspec/specs/agent-action-runtime/spec.md` | 46 / 66 |
+    | `.openspec-kit/docs/governance-confirmation.md` | 18 / 14 |
+    | `.agents/skills/osgk-change-execute/SKILL.md` | 16 / 16 |
+    | `.agents/skills/osgk-plan-review/SKILL.md` | 1 / 1 |
+    | `.agents/skills/osgk-change-review/SKILL.md` | 1 / 1 |
+
+  - The other files the reviewer names are unchanged in the range: the
+    `change-execution`, `plan-review`, `change-review`,
+    `toolkit-installation` and `toolkit-upgrade` specs. The ledgers
+    already read them at `64424a6f`, so they carry no drift.
+- **RF4.** Change Execute step 7 asks for the same-context rewrite over
+  every materially new or revised durable writing target, with its
+  reconciliation recorded. In the plan, S1 writes the owner's sheet (step
+  6) after the plain-language pass (step 5), and no task records the
+  reconciliation.
+- **RF5.**
+  - (a) The script's `neutral` section skips every line before the second
+    `# ` heading. The existing drafts keep every item under a `# ` section
+    (`W/drafts/routing.md`: `# Preamble`, `# Rules`, `# Commands`, `#
+    Adapter`), but the plan does not require that of the new draft.
+  - (c) The archived A6a `evidence.md` has §10.2 (the failed sitting),
+    §10.3 (the escalation) and §11 "Resume after E2 (owner decision A)".
+  - (e), (g) Confirmed in the design and in the script's header.
+- **Reviewer limitations.** `start --work` without `--workspace` or
+  `--work-id`, observed with `paseo wait` under a 3,400 s Bash limit, is
+  how A6a's 14 sittings ran (the archived A6a `evidence.md`). Both
+  `claude-bridge` models appear in `paseo provider models pi`. The
+  planning figures the reviewer could not verify come from the script's
+  `--dry-run` at the base.
+
+### Stage 2 dispositions
+
+Each item is a Plan Review finding, routed to Change Update in this
+session. Expected coverage: `bounded`, because no correction replaces the
+result or its framing. No correction changes protected meaning: RF2 and
+RF3 restore it, and the others keep it. No owner question is needed.
+
+**RF1 — the owner's read needs a kit route (material; accepted; within
+meaning).** The owner confirmed the read itself (decision 7, and "How it
+runs" step 3). The plan must carry it on existing kit rules, with no rule
+of its own. Correction:
+- **Execute side** (design D6, tasks 3.1 and 3.2). After S1 passes, the
+  next tasks need the owner's answers, which the confirmed plan requires
+  before the audit and which Change Execute may not ask for. That is a
+  missing prerequisite under Change Execute step 3. No independent work
+  remains, because the audit follows the read. The orchestrator records
+  the escalation in `C/evidence.md` ("Execute escalation: owner's read
+  (design D6)"), with the unmet condition, the sheet's path and its
+  commit. It checkpoints and escalates under step 4 with
+  `--entry osgk-plan-review`.
+- **Plan Review side** (design D6). The planner handles it as an Execute
+  escalation under Plan Review Stage 2. It adds a section "Execute
+  escalation: owner's read (design D6)" to `C/plan-review.md` with:
+  1. its Preflight;
+  2. the question put to the owner, which is parts 1 to 3 of the sheet.
+     This is the one exact owner decision that Plan Review returns;
+  3. the owner's answers, word for word;
+  4. the disposition of each answer: no change, text change or meaning
+     change;
+  5. the result.
+- **Result and restart.**
+  - With no meaning change, the result is "prerequisite supplied; plan
+    unchanged and stable at `<commit>`". Plan Review then launches Change
+    Execute under its "Stop and return" rule, on the plan's confirmed
+    execution authority.
+  - A meaning change goes through the protected-planning confirmation,
+    Change Update and Plan Review before that launch.
+- **Counting.** The design no longer states an exemption of its own. An
+  Execute escalation section is outside the round count by the kit's
+  rule. The escalation uses no correction cycle, because the plan is not
+  corrected.
+- **Affected:** design D6, D8 and Risks; tasks 3.1 and 3.2.
+
+**RF2 — `session-launch` mentions (material; accepted; restores confirmed
+meaning).** Correction:
+- The script's `mentions` section fails when a line in adopted or drafted
+  text names Paseo or `session-launch` and is not `replaced`.
+- Every one of the 9 lines gets a held item `H-S<n>`. Design D5 drops "if
+  they change" for the two mentions in `W/drafts/review.md` and
+  `W/drafts/review.mapping.md`, and adds the heading and Kit source line
+  of `session-launch` (lines 2675 and 2690) to its held item.
+- When a passage stays correct word for word, because the name it uses
+  survives, its held item gives the passage as it stands after adoption
+  and says what the name now refers to.
+- `kept` is never used for a line that names Paseo or `session-launch` in
+  adopted or drafted text.
+- **Affected:** the script (the check and the README vocabulary); design
+  D3 and D5; Automated Evidence 3; `s1-drafting.md` steps 3 and 4.
+
+**RF3 — source list (material; accepted in part; restores confirmed
+meaning).** The confirmed outcome covers "every statement the source
+changes add". Correction:
+- **Criterion** (design D4). The list holds every source that one of the
+  34 rows cites; the cleanup helpers; and every non-test kit file that
+  changed between `64424a6f` and the base and whose diff names a launch,
+  session or cleanup word. The kit files are those under `.openspec-kit/`,
+  `.agents/skills/`, `openspec/specs/` and `.pi/`, and `AGENTS.md`. The
+  words are those of the local check above.
+- **Nine files are added** (the table above). The list then has 37 files.
+- **The script repeats the scan** and reports any changed kit file that
+  matches the words and is not in the list: in `--dry-run`, in
+  `sources.md`, and in the `drift` section of `--check`, where a match is
+  a failure. It reports none at the base.
+- **Not accepted:** adding the five unchanged specs. They have no drift,
+  and the ledgers already carry their statements. Design D4 says so.
+- **Counts refreshed** from `--dry-run` in design D3, the proposal
+  ("Facts refined at planning") and Automated Evidence 2.
+- **Affected:** the script; design D3, D4 and D7 part 3; the proposal;
+  task 1.4; `s2-audit.md` part 3.
+
+**RF4 — rewrite coverage (material; accepted; within meaning).**
+Correction:
+- **S1.** The owner's sheet and the STATUS section are written before the
+  plain-language pass, which becomes the last drafting step. The pass
+  covers every rule and command text, every held replacement text, the
+  mapping's prose, the owner's sheet and the A6b section of
+  `W/STATUS.md`. S1 records a "Rewrite coverage" table in `progress.md`:
+  each target, and whether it was simplified or kept as written, with the
+  reason.
+- **F1 and F2** re-read every passage they change in any of those
+  targets, and add their rows to the table.
+- **S2** re-reads part 10 of `audit.md` and the questions it adds to the
+  sheet, and says so in its handoff note.
+- **The orchestrator** records the execution-owned reconciliation in
+  `C/evidence.md` (new task 6.2): for each durable writing target, the
+  sitting that ran the pass and its coverage rows. The rows it adds to
+  the STATUS sitting table are facts in a table, with no prose.
+- **Affected:** design D5, D7 and the Documentation Plan; tasks 2.2 and
+  6.2 (new; the later tasks are renumbered); all four sitting files.
+
+**RF5 — minor gaps (minor; all accepted; within meaning).**
+- **(a)** The `neutral` section also fails when an item heading (`## `)
+  comes before the first section heading, so no rule can sit in the
+  skipped opening note. Design D3 and S1 say that every item sits under a
+  `# ` section, as in the other drafts.
+- **(b)** The audit samples one in ten of the ledger rows of each
+  replaced command: `session-launch` (85), `worktree` (57) and
+  `branch-cleanup` (39). Design D7 part 6; `s2-audit.md` part 6.
+- **(c)** Replay (a) cites §10.2, §10.3 and §11 of the archived A6a
+  `evidence.md`. Design D7 part 4; `s2-audit.md` part 4.
+- **(d)** Human Acceptance 1 names its inputs: the sheet, part 10 of
+  `W/conversion/sessions/audit.md`, and the fix sitting's handoff note in
+  `progress.md`.
+- **(e)** Design D2's whitespace normalization also covers `W/STATUS.md`.
+- **(f)** Replay (e) records only the sessions whose working directory is
+  this repository or one of its worktrees. For others it gives a count
+  only, with no title, path or id. Design D7 part 4; `s2-audit.md` part 4.
+- **(g)** The script's header cites design D3 for `--check`.
+
+### Roadmap impact
+
+None. No finding changes the A6b item, its sequence or its dependencies.
+
+### Checkpoint action
+
+- **Entry and owner:** automatic entry; the plan is Change Initiate's
+  mutation, at `00a57a2c` (`initiate:`).
+- **Identity:** reviewed. The isolated Stage 1 used `00a57a2c` as its
+  target, so that commit is preserved and not amended.
+- **Action:** this record is a successor commit with the `review:`
+  prefix. The corrections follow as one `update:` successor, and round 2
+  as a further `review:` successor.
+
+### Correction packet (to Change Update, this session, bounded)
+
+- **Target and authority:** change `design-planner-session-and-launches`;
+  Stage 2 dispositions RF1 to RF5 above, under the owner's confirmed
+  protected meaning (`C/confirmed-meaning.md`).
+- **Protected-meaning effect:** none changed. RF2 and RF3 restore the
+  confirmed wording ("names Paseo or `session-launch`"; "every statement
+  the source changes add"). The effect envelope is unchanged: the same
+  four sittings, pairs and paths.
+- **Affected paths:** `C/proposal.md`, `C/design.md`, `C/tasks.md`,
+  `C/sittings/{s1-drafting,f1-owner-answers,s2-audit,f2-audit-fixes}.md`
+  and `C/bin/collect-session-inputs.mjs`. `C/confirmed-meaning.md` and
+  `C/model-roles.yaml` are not edited.
+- **Validation:** `openspec validate --strict`; the script's `--dry-run`
+  for the refreshed counts; the changed checks run on made-up files in a
+  scratch clone; whitespace against the merge base; `skip_specs`
+  reassessed.
+- **Return:** Plan Review round 2, `bounded`, context-integrated in this
+  session.
+
+### Stage 1 result as returned
+
+~~~~text
+# Plan Review Stage 1: design-planner-session-and-launches
+
+**Target and checkpoint:** `change/design-planner-session-and-launches@00a57a2c`, change folder `openspec/changes/design-planner-session-and-launches/`. The review read the proposal, design, tasks, confirmed meaning, model overlay, all four sitting task files and the collection script. It also read their primary sources: the A6b roadmap item, A6a's held rows and mapping, `K/framework.md`, the kit's model-roles defaults and loader, the session-handoff CLI, the Change Execute and Plan Review skills, the A6a archive and the accepted specs.
+
+**Supplied human input:** none beyond the review instruction. There are no Feedback Items.
+
+**What checked out:**
+- **Origin and authority.** The origin, the roadmap trace, the protected meaning kept word for word, and the authority for execution after a stable Plan Review are all coherent.
+- **Model overlay.** The overlay is valid under the loader in `profiles.mjs`:
+  - no workflow appears twice;
+  - `plan-reviewer` inherits `stage-1-plan-review` from the kit;
+  - `stage-1-change-review` moves cleanly from the planner role to `change-reviewer`.
+- **CLI forms.** The launch forms in D2 and task 3.1 match `session-handoff.mjs`: `--task-source`, `--note`, and the approval rule under `ask-on-escalation`.
+- **Counts checked by hand:**
+  - 34 rows: frame 21, planning 2, drift 9, register 2;
+  - 7 lines in `K/framework.md` that name Paseo, `session-launch` or `session-handoff`, 4 of them Paseo at lines 2411, 2684, 2718 and 2721;
+  - 2 mentions in the drafts;
+  - 10 improvement packets.
+- **Front-end check.** The server that `--drafts-problems` starts accepts `--kit` and excludes `*.mapping.md`.
+
+The material findings and limitations follow.
+
+---
+
+## Review Finding 1: The planned owner read uses the escalation route, and nothing in the kit sanctions that use
+
+- **Source:** Stage 1.
+- **Target:** design D6; tasks 3.1 and 3.2; design "Risks"; proposal "Outcome and burden".
+- **Claim:** The early read is carried as a Change Execute → Plan Review handoff with the note "planned owner read". Plan Review then records an "Owner read" section "not counted as a review round or an escalation cycle". The planner then starts a fresh Change Execute "under the execution authority the plan already has". The kit defines neither this entry nor this exemption:
+  - **Change Execute** (`.agents/skills/osgk-change-execute/SKILL.md` step 4) enters Plan Review only "when recovery stops, or a fix would go outside the plan or its envelope".
+  - **Plan Review** (`.agents/skills/osgk-plan-review/SKILL.md`, the "Change Execute escalations only" bullet and "Stop and return") defines its entries from Execute as escalations and Change Review findings. Its round and cycle rules and its stable-plan relaunch are tied to those entries.
+  - **No precedent:** no archived change uses a planned mid-execution owner read through this route.
+
+  The owner's decision 7 approves the read itself, but not this route, its counting exemption, or the restart of Execute without a recorded Plan Review result.
+- **Affected surfaces:** D6, tasks 3.1 and 3.2, D8 (stops), and `C/plan-review.md` (its future format).
+- **Evidence:** the skill passages above, and `confirmed-meaning.md` decision 7 and "How it runs" step 3.
+- **Confidence:** medium. The kit may tolerate this as "one exact owner decision", but the plan cites no rule for it.
+- **Suggested remedy:** the plan should do one of two things:
+  - name the kit rule that allows a plan-defined owner stop through this route, with the exact `plan-review.md` record and checkpoint, and how the second Execute launch states its approval source;
+  - or frame the handoff as an ordinary Execute escalation, dispositioned under Plan Review's existing rules.
+
+  Either way, say what Plan Review records as its result before Execute resumes.
+- **Permission supplied or preserved:** none new. The plan's authority stays as confirmed.
+
+## Review Finding 2: The mechanical check narrows "every passage that names Paseo or `session-launch`" to Paseo only
+
+- **Source:** Stage 1.
+- **Target:** the protected meaning against D3 (`--check` › `mentions`), D5 item 4 (disposition `kept`), D5 item 2 ("if they change"), and Automated Evidence 3.
+- **Claim:** The confirmed meaning promises "replacement text for every adopted or drafted passage that names Paseo or `session-launch`". The plan forces `replaced` only for lines that name Paseo. A line that names only `session-launch` may be `kept`, and the script only enforces `replaced` when the patterns include Paseo. At least 5 of the 9 adopted or drafted lines name `session-launch` without Paseo:
+  - `K/framework.md` lines 2514, 2675 and 2690;
+  - `W/drafts/review.md:102`;
+  - `W/drafts/review.mapping.md:24`.
+
+  This narrowing is not listed in "Facts refined at planning" and is not given to the owner as an interpretation.
+- **Affected surfaces:** the `mentions` check in the script, D5 items 2 and 4, Automated Evidence 3, and S1 step 4.
+- **Evidence:** in the script, `check()` › `mentions` applies `/paseo/.test(m.patterns) && disposition !== 'replaced'`. The grep results are listed above.
+- **Confidence:** medium-high that the plan narrows the wording. Whether that narrowing is what the owner meant is undetermined.
+- **Suggested remedy:** do one of two things:
+  - require `replaced` (or a recorded owner-approved exception) for every adopted or drafted line that names `session-launch`, and enforce it in `--check`;
+  - or record the narrower reading in "Facts refined at planning" as an interpretation for the owner to confirm.
+- **Permission supplied or preserved:** none. A narrower reading of protected meaning needs the owner's confirmation.
+
+## Review Finding 3: The drift and baseline source list leaves out launch, wait and return sources that changed in the range
+
+- **Source:** Stage 1.
+- **Target:** D4's fixed source list (the `SOURCES` array in the script); proposal "Facts refined at planning"; Automated Evidence 2.
+- **Claim:** The list is built from what the 34 rows cite plus some cleanup sources. The claim "drift for every source A6b reads" holds only for that list. Launch, session and wait behaviour that changed after `64424a6f` also lives in files outside it:
+  - **Changed inside the range:** archived change `2026-11-16-poll-long-running-isolated-reviews` changed the isolated reviewer's wait: a 60-minute overall limit, `review-poll` and a stall rule. It touched:
+    - `openspec/specs/governed-review/spec.md`;
+    - `.openspec-kit/standards/review-and-response.md`;
+    - the review-dispatch notes in the skills `osgk-plan-review`, `osgk-change-review` and `osgk-change-execute`.
+
+    None of these is in the list. Only the code files (`review.mjs`, `index.mjs`, `session-handoff.mjs`) are.
+  - **Not checked against the range:** other specs carry lifecycle launch and cleanup statements:
+    - `change-execution`, `plan-review` and `change-review` (helper handoffs);
+    - `toolkit-installation` and `toolkit-upgrade` (branch-cleanup after integration).
+
+  The interface's "wait for or read a result" operation, replay (b) and the "cleanup at every integration" point all depend on these. The script's `citedOutsideList` check can only catch sources that rows cite, so it cannot find these gaps.
+- **Affected surfaces:** D4, the script's `SOURCES` and `drift` check, S1's "Read first" item 9 (the baseline), D7 part 3, and Automated Evidence 2.
+- **Evidence:**
+  - `openspec/changes/archive/2026-11-16-poll-long-running-isolated-reviews/proposal.md` "Impact";
+  - `openspec/specs/governed-review/spec.md` around line 2161;
+  - `toolkit-installation/spec.md:351` and `toolkit-upgrade/spec.md:239`.
+- **Confidence:** medium. Exact diffs between `64424a6f` and `137ebaa3` could not be run.
+- **Suggested remedy:** do one of two things:
+  - add the launch, wait, return and cleanup sources the design reads to `SOURCES`, at minimum the governed-review spec, `review-and-response.md`, the three lifecycle skills, and the toolkit-installation and toolkit-upgrade specs;
+  - or state the exclusion criterion and record the omitted files as limits.
+
+  Then refresh the counts.
+- **Permission supplied or preserved:** stays inside the confirmed outcome ("every statement the source changes add").
+
+## Review Finding 4: No complete same-context rewrite covers the new durable writing, including the owner's sheet
+
+- **Source:** Stage 1.
+- **Target:** the Documentation Plan; D5 "The plain-language pass"; S1 steps 5 and 6; `tasks.md`.
+- **Claim:** The Documentation Plan says the documentation requirements apply to the two draft files and the owner's sheet, and that "S1's plain-language pass is their rewrite". That claim fails in three ways:
+  - **Order:** the pass runs at S1 step 5, but the owner's sheet (`for-owner.md`) is written afterwards, at step 6. The sheet is the artifact for the early read and for Human Acceptance 1.
+  - **Coverage:** the pass covers only rule, command and held replacement text. It does not cover the mapping's other content, the sheet, or the STATUS section.
+  - **Reconciliation:** Change Execute step 7 requires the same-context rewrite for every materially new durable writing target, with "execution-owned target reconciliation" recorded. No task records that reconciliation, and the orchestrator "writes no draft wording".
+
+  F1 and F2 re-read only the passages they change.
+- **Affected surfaces:** the Documentation Plan, S1 steps 5 and 6, F1 and F2 steps 4 and 5, and tasks 2.2 and 6.2.
+- **Evidence:** `.agents/skills/osgk-change-execute/SKILL.md` step 7; the S1 task file's step order.
+- **Confidence:** high.
+- **Suggested remedy:**
+  - have the producing sitting run the rewrite over the sheet (and the mapping's reader-facing parts) after writing them, recording passage coverage;
+  - add a task that records the execution-owned reconciliation in `C/evidence.md`;
+  - or narrow the Documentation Plan's claim and state why each excluded surface needs no rewrite.
+- **Permission supplied or preserved:** stays within the plan's writes.
+
+## Review Finding 5: Minor proof and precision gaps
+
+- **Source:** Stage 1. **Confidence:** high for each; each is minor on its own.
+- **(a) The `neutral` check exempts more than it claims.** It exempts every line before the second `# ` heading, not just "the opening note". If S1 puts rules before a second H1, Automated Evidence 4 passes without checking them. S1's task doesn't mention this structural dependence. *Remedy:* exempt only the paragraph(s) after the title, or fail when the rule and command sections are not separate H1 sections.
+- **(b) Ledger rows are sampled for only one of the three replaced commands.** Only the 85 `command:session-launch` ledger rows are sampled (D7 part 6). The Definitions of `worktree` (57 rows) and `branch-cleanup` (39 rows) are also replaced but get no ledger sample. *Remedy:* sample those too, or state why the clause tables are enough.
+- **(c) Replay (a) cites the wrong section.** D7 part 4(a) cites `evidence.md` §10.2. The record of decision A reaching the next worker is §11 ("Resume after E2"), which neither D7 nor S2 cites.
+- **(d) Human Acceptance 1 relies on an undefined artifact.** It says "with the audit's summary", but no summary artifact or location is defined.
+- **(e) Whitespace normalization misses `W/STATUS.md`.** D2's normalization covers only `W/conversion/sessions/` and the two drafts. A whitespace defect in `W/STATUS.md`, which the orchestrator writes in task 6.1, becomes a stop.
+- **(f) Replay (e) may commit foreign session details.** It writes the output of `paseo ls --all --json` into the committed `audit.md`, and that output can include sessions of other repositories. Decision 3's "sensitive detail removed" principle suggests limiting the record to this repository's leftovers.
+- **(g) Wrong reference in the script.** The header comment of `collect-session-inputs.mjs` cites "design D6" for `--check`; it should be D3.
+- **Permission supplied or preserved:** none needed.
+
+---
+
+## Limitations
+
+- **Read-only review; nothing was run.** Not run:
+  - the collection script (any mode);
+  - `check-framework.mjs` and `check-server.mjs`;
+  - `openspec validate`;
+  - `session-handoff.mjs profile`;
+  - any `git diff` or `git log`.
+
+  So these planning figures are unverified:
+  - 41 `ok` lines from `check-framework.mjs`;
+  - 8 actions and 5 problems at base;
+  - 31 mentions in total, 22 of them background (only the 9 adopted or drafted lines were counted by hand);
+  - 28 sources, of which 21 changed and 7 changed since `2a15af7a`;
+  - 26 archived changes;
+  - 85, 57 and 39 ledger rows;
+  - the claim that `citedOutsideList` is empty.
+- **Drift not established.** No diff between `64424a6f`, `2a15af7a` and `137ebaa3` could be read, so Review Finding 3 is based on archived change records, not on actual diffs.
+- **Not opened:**
+  - the bodies of the harness-workspaces "Work sessions" and "Return to the planner" sections;
+  - the Pi documentation directory and the B3 spike report;
+  - A6a's design D1 sitting table;
+  - `W/STATUS.md`;
+  - the owner-configured-models roadmap.
+- **Planning-time claims taken on the plan's word:**
+  - the scratch-clone run of the script;
+  - that `start --work` without `--workspace` or `--work-id` lands in this worktree and can be observed with `paseo wait`.
+- **Host environment not checked:** whether the `claude-bridge` models are available, and whether a Bash time limit of 3400 s is permitted.
+- **Out of scope for Stage 1:** whether the owner meant the narrower reading in Review Finding 2, and whether the kit tolerates the route in Review Finding 1, are judgments for Stage 2 or the owner.
+~~~~
