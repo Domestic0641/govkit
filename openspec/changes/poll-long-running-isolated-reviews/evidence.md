@@ -170,6 +170,15 @@ Consequences for the design (D2):
 - Evidence entry exists; the observed outcome belongs to the Change Review
   record, which is not written by Execute.
 
+### 4.2 result (Change Review round 1)
+
+The presiding agent ran `session-handoff.mjs start --kind change --coverage new
+--round 1 --baseline 3cbdd96e…` from the planner session under the new
+instructions. The reviewer (session `28cc90e5…`) finished inside the first
+wait: `completed` / `review-collected`, post-check `completed`. The `pending`
+and `review-poll` path was **not exercised live**; this is a limitation, not a
+pass. That path's proof is the injected-clock tests in §1.2–2.2.
+
 ## Pre-integration check (before the `execute:` commit)
 
 ```text
