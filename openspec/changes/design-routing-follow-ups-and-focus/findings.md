@@ -531,3 +531,20 @@ Complete records them in the roadmap reconciliation.
 - the owner answers or accepts Q1–Q6 and Q9–Q11 as drafted;
 - the owner accepts with C3-1 to C3-4 and the workspace-checks limitation
   stated.
+
+### Owner comments after round 3, and the owner-requested review (2026-11-16)
+
+- **Hold:** Human Acceptance is on hold. After round 3's result, the owner
+  sent comments on the drafts and then questions for a reviewer. Both are
+  verbatim in Parts A and C of the packet,
+  `C/evidence/2026-11-16-cr3-owner-comments-packet.md`.
+  - The comments cover, among other things, evidence with analysis,
+    "later or now?", kit ideas, follow-ups during execution, the word
+    "lines", orphan cleanup and manageability.
+- **Planner's responses:** Part B of the same packet holds the planner's
+  responses and initial recommendations. The leaning is split option A.
+- **The owner's request:** "Route to fable 5.2 for the next review round."
+  Thinking is high, the level the planner recommended in its question,
+  which the owner did not change.
+- **Status:** feedback only. It grants no correction authority, and
+  dispositions follow the reviewer's result.
