@@ -2,10 +2,21 @@
 
 ## Current result
 
-Stable after the 2026-11-16 host lock future ideas addition; see the last
-review below.
+Stable after the 2026-11-16 Item 3f (shared host lock contract) addition;
+see the Item 3f review below.
 
 ## History and authority
+
+- **Item 3f (owner, 2026-11-16):** after session evidence showed 670 s and
+  748 s lock waits behind dagster completion checks and a hand-wrapped
+  single-file `flock` run, the owner approved fix 1 (only heavy runs take
+  the lock) as one shared contract, chose "A" (roadmap item before change
+  `host-test-lock-contract`), then gave "approve." to the presented Item 3f
+  (heavy runs only, per-group holds, one blocking wait rule, helper not Kit
+  payload), publication after stable review with branch removal, and release
+  of `change/fix-work-return-to-change-executor`, `change/host-test-lock`,
+  `change/kit-test-contract` and `change/runner-file-timeout`. Packet scan:
+  no active improvement packet concerns the host lock; none used.
 
 - **Future ideas (owner, 2026-11-16):** after Change Complete of
   `host-test-lock` (archived `2026-11-16-host-test-lock`, main
@@ -220,3 +231,23 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
   match the approved preview; no item, sequence, dependency or boundary
   changed; the in-page anchor resolves; `git diff --check` is clean.
 - **Stage 2:** no finding. Stable.
+
+## Item 3f review (2026-11-16)
+
+- **Entry:** automatic from Authoring commit `a363b3de2`; coverage bounded
+  (Item 3f, its diagram edges, the Item 3e note, the status line); Focused
+  rigor; context-integrated.
+- **Checked:** consistency with Item 3e's rejected options (no queue, no
+  status command, no new install: 3f adds none), Item 4a's boundary (helper
+  not Kit payload: kept), Item 4b (timeout ceiling untouched), the owner's
+  no-expiry decision and "one run per host" (kept: per-group holds never let
+  two runs overlap), and dependency order (3e, 4a done).
+- **Finding 1 (accepted, corrected):** per-group holds let a check wait
+  again between groups; the item did not say those waits stay outside time
+  limits. Corrected by naming Item 3e's wait-not-counted rule under
+  "Unchanged", including waits between groups. Recheck: no other text
+  affected.
+- **Noted, no correction:** a check's wall-clock grows when others run
+  between its groups; that is the intended trade and its command timeout is
+  for the change's plan to address.
+- **Result:** stable.
