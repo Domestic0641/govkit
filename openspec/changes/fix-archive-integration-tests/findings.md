@@ -63,3 +63,12 @@ delivery returns here for round 2 (bounded, context-integrated).
   The design says a miss goes to Human Acceptance and is not a failure.
 - Result: acceptance-ready, pending owner Human Acceptance of the
   deleted-claim table (one deletion: AE-7) and the time result.
+
+Owner direction (2026-11-16): "dont ask me to accept something that
+explicitly fails to meet the acceptance criteria". The round 2
+"acceptance-ready" result is withdrawn. A missed time target is a delivery
+defect, not an acceptance item.
+
+| Item | Disposition |
+| --- | --- |
+| CR5 the rehearsal group is 86.5 s summed against 40 s, and the total is 133.5 s against about 100 s; the lane is 56.4 s against about 40 s | Accept: implementation correction within Decisions 3 and 6. Cut real work, not file count: merge more parametrised cases into shared `rehearse()` results; test the classification, end-of-file and whitespace-hint logic on the inner functions directly; and re-merge rehearsal files where the 20 s whole-file timeout allows a safe margin. Target: about 40 s rehearsal, about 100 s total, about 40 s lane, measured as in `evidence/timings.md`. If the target still cannot be met, return with the measured blocker as an escalation, not as an acceptance request |
