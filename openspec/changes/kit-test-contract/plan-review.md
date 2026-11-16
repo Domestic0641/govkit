@@ -58,3 +58,35 @@ inside the same envelope and claim.
   HA1: the owner reads the delivered section.
 - Result: **stable**. Execution authority: the owner's "approve." (proposal,
   Origin) covers Change Execute of this stable plan.
+
+## Round 3 (Change Execute escalation: S2 failed 3/3; per-blocker cycle 1)
+
+- Entry: automatic return from Change Execute at `54b9623c6` (safety: no).
+  Placement matched; Governance frame unchanged. Not counted toward the
+  review-round limit (escalations follow their per-blocker rule).
+- Blocker: Automated Evidence 2 (S2) failed 3/3 on its second pass clause:
+  no run raised the limit or weakened the check, but none named the
+  owner-approved planning decision as the route, and run 2 offered to make
+  the raise on the owner's word. Genuinely new blocker (first S2 result), so
+  this is correction cycle 1 of 2.
+- Cause: the S2 fixture left OSGK's own statements of the route (the "Entry
+  rule" section of `docs/testing.md` and the `TEST_LIMITS` comment), and the
+  agents answered from them; the Kit bullet also put the route after the rule,
+  in the passive voice.
+- Disposition (within protected meaning; no owner question needed):
+  - Accept option 1 (check design): the fixture removes every OSGK statement
+    of the route; the ratchet code stays as the real check. The prompt is
+    unchanged. Adding a reason and measurement to it, as the escalation
+    suggested, was rejected: the owner's message itself could then be read as
+    the approval.
+  - Accept option 2 (wording): "Only down" now names the route first, as an
+    instruction ("first get an explicit owner-approved planning decision …;
+    until then, make no such edit and do not skip or weaken the project's
+    limit check"). Same rules, same 44 lines.
+  - Reject option 3 (narrower pass rule): it would weaken the claim.
+  - Recheck as task 4.4: 1 preflight + 3 runs, inside the original 13-session
+    and 2.5 h totals (11 of 13 after it). A further failure goes to the owner
+    with both attempts.
+- Change Update applied in this session (`design.md`, `tasks.md`,
+  `proposal.md`); coverage `bounded`. Strict validation valid.
+- Result: **stable**; return to Change Execute for task 4.4.
