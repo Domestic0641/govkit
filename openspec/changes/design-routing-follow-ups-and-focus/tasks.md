@@ -76,7 +76,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 
   Archive S2r per D2, and record in `C/evidence.md`.
 - [x] 8.4 If S2r's remediation list has any item, material or minor, launch R2f per D2 (`C/sittings/r2f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R2f fixes`. Then repeat 8.2's path, ledger and byte-identity checks, and repeat S2r part 4's mechanical locator check on the final text. S2r does not run again, so the replays on R2f's text are Change Review round 3's. Otherwise record "not triggered". Archive R2f if launched, and record in `C/evidence.md`.
-- [ ] 8.5 Delivery checks, scoped.
+- [x] 8.5 Delivery checks, scoped.
   - Check each Evidence row that CR-R2 affects, recording it in `C/evidence.md` §12. Every check except the replays runs on the final text:
     - "Follow-ups … work on paper": S2r's replays, on R2's text. When R2f ran, record that the replays on the final text are round 3's.
     - "The always-on Statements are unchanged by CR-R2": 8.2's check, or 8.4's when R2f ran.
@@ -87,11 +87,11 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - Record that the other rows reuse their 6.1 and 7.4 results.
   - Run `openspec validate design-routing-follow-ups-and-focus --strict` and the checkpoint whitespace check against `git merge-base HEAD main`.
   - Run the practice archive (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change design-routing-follow-ups-and-focus --target-ref main --json`). It must report `passed`.
-- [ ] 8.6 Checkpoint (FI1: after the pre-integration check, nothing but `C/evidence.md` changes).
+- [x] 8.6 Checkpoint (FI1: after the pre-integration check, nothing but `C/evidence.md` changes).
   - Tick 8.1 to 8.7 and commit them, with every record except the pre-integration result.
   - Run the pre-integration check on that commit.
   - Append its result to `C/evidence.md` only, and commit.
   - Confirm that `matchesCheckpoint` is true for the check's tree and `HEAD`.
-- [ ] 8.7 Hand off to Change Review round 3 through `session-handoff.mjs start --entry osgk-change-review`. 8.7 is ticked in 8.6, before the handoff runs; this is an accepted limitation. If the handoff fails, record its manual packet in `C/evidence.md`. Note:
+- [x] 8.7 Hand off to Change Review round 3 through `session-handoff.mjs start --entry osgk-change-review`. 8.7 is ticked in 8.6, before the handoff runs; this is an accepted limitation. If the handoff fails, record its manual packet in `C/evidence.md`. Note:
   - the owner's decision 5: coverage `effectively-new`, with an isolated Stage 1;
   - D8's rule that no further correction cycle runs in this change.

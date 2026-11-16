@@ -1033,3 +1033,80 @@ executor `65654424-12fd-41d8-ad0c-a3227039d6d0` was closed with
   76c87ed9-bda0-4904-a849-065f834ff4aa --json` returned `status: archived`,
   `archivedAt: 2026-11-16T06:05:02.919Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 12.5 Task 8.5: scoped delivery checks: passed, with one attributed difference
+
+Final text: `995b96c9` (R2f). Every check except the replays runs on it.
+
+| Evidence row (CR-R2 affects it) | Result | Proof |
+| --- | --- | --- |
+| Follow-ups, outcomes, closing rule, related-ideas rules work on paper | **met on R2's text; final text pending round 3** | S2r's replays (a), (a2) and (b) to (e) on real subjects ran on R2's text (`16fb2afd`). All pass except (a2), which became AR2-2 and was fixed by R2f (12.3, 12.4). R2f ran, so under D8 the replays on the final text are Change Review round 3's. |
+| The always-on Statements are unchanged by CR-R2 | **met** | 8.4's repeat: `extract-rules.py W/drafts/routing.md \| cmp - run-3/rules.md` exits 0 at `995b96c9`. |
+| Every held row placed | **met** | 8.4's repeat of S2r part 4 on the final text: 433 rows, 0 empty cells, 0 unresolved locators (12.4). |
+| Scope held | **met** | `git diff --name-only e0bc7ef2 HEAD` (merge base): 72 paths, all inside the effect envelope. Outside C, K changes only the one cite in `K/docs/roadmap-as-idea.md`. |
+| Ledgers untouched | **met** | `git diff --quiet 2a15af7a -- W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0, and the same from `e0bc7ef2` exits 0. |
+| Workspace checks | **met for this change's work; one difference from 1.3, caused by the approved merge** | See below. |
+
+**Workspace checks, in detail.** `node bin/check-mapping.mjs <ledger>`
+and `--strict`, from W, for all seven ledgers at HEAD:
+
+- change-initiate, planning, change, execute and complete: byte-identical
+  to task 1.3's `evidence/base/` files.
+- frame and review: one extra problem each, the same line in both:
+  `not in ledger: openspec/specs/governed-review/spec.md#Requirement: A
+  running local review is polled until it ends` (frame 16 → 17 problems,
+  review 0 → 1). Outputs:
+  [`evidence/cr2/check-mapping/`](evidence/cr2/check-mapping/).
+- **Attribution.** The requirement came with the merge of `main`
+  (`ddc0fc68`, owner decision 6; `c6d209f5` added `review-poll`). The check
+  was run on exported trees:
+  - at `3f607917` (before the merge), all 14 outputs are byte-identical to
+    1.3;
+  - at `ddc0fc68` (after the merge, before R2), frame and review show the
+    extra line;
+  - at HEAD, all 14 outputs are byte-identical to `ddc0fc68`'s.
+
+  So R2, S2r and R2f change no check output. The ledgers are untouched.
+  The new kit requirement is not yet in any conversion ledger; mapping it
+  belongs to the ledger owners, not to this change, whose envelope forbids
+  ledger edits.
+- **Limitation, stated for Change Review.** The row's literal wording,
+  "unchanged against the base counts recorded in task 1", no longer holds
+  for frame and review after the approved merge. It holds against the
+  post-merge tree. The plan did not foresee this; the Evidence row's
+  "Ledgers untouched" note covered ledgers only. R2 and S2r also reported
+  it.
+
+**Other rows** ("Placements correct", "Drift accounted", "Focus holds
+without a hook", "Gap items settled") reuse their 6.1 and 7.4 results.
+CR-R2 changed no held-row placement, drift record or live-check file.
+`routing.focus`'s Statement is byte-identical, and S2r part 1 covers the
+gap settlements R2 revised.
+
+**Validation and whitespace:**
+
+- `openspec validate design-routing-follow-ups-and-focus --strict`:
+  `Change 'design-routing-follow-ups-and-focus' is valid` (`skip_specs`
+  info only).
+- Checkpoint whitespace check against `git merge-base HEAD main`
+  (`e0bc7ef2`): `git diff --check e0bc7ef2 HEAD` and the staged form both
+  exit 0 with no output. No normalization was needed.
+
+**Practice archive:**
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+design-routing-follow-ups-and-focus --target-ref main --json` reports
+**`passed`** on source `fd286662`, target `e0bc7ef2`. Both checks pass
+(`synchronized-specs` and `prospective-integration` status 0), the
+whitespace check has no findings, and `specCombination` is `passed`. The
+first run reported `setup-failed` because the new `evidence/cr2/` files
+were not yet committed (the tool reads sources from `HEAD`). The records
+were committed as `fd286662` and the tool was run again. That was a setup
+condition, not a finding.
+
+### 12.6 Task 8.6: checkpoint (FI1)
+
+- 8.1 to 8.7 are ticked and committed with every record except the
+  pre-integration result. 8.7 is ticked before its handoff runs, which is
+  the plan's accepted limitation.
+- The pre-integration check then runs on that commit, and its result is
+  appended below in a commit that changes only `C/evidence.md`.
