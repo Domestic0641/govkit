@@ -339,3 +339,25 @@ R2 is complete: one commit, `R2 redraft`. R2 ticked no task, wrote no evidence f
   - (e): preamble `open-items` › "What the action does with one".
 - **Owner questions open:** Q1 to Q6 and Q9 to Q11. Q11, the footer, is new and not designed.
 - **New for A4b:** H-R15. **New for A1d:** H-A1d-1. **New for A6b:** H-A6b-7. **Unowned:** H-X1, H-X2 and the held line H-L1.
+
+## Sitting S2r: audit after CR-R2 (Claude Opus 5.5, high, work session, 2026-11-16)
+
+### Handoff note (S2r)
+
+S2r is complete: one commit, `S2r audit`. It changed `audit.md` (the new section "Audit after CR-R2") and this note, and nothing else. S2r fixed nothing, ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Clean.** These parts have no finding:
+  - D9's surfaces;
+  - locators (433 rows, 0 failures);
+  - byte identity (identical, 19299 bytes);
+  - scope (72 paths, all inside the Effect envelope; no ledger or register change).
+- **Replays (a) to (e)** were run on real targets: A1c, the poll change, H-L1, `area-based-test-selection` with `test-suite-standards`, three closed packets and `cross-platform-line-endings`. Each passes on paper, except (a2), where the guard holds but resolution fails.
+- **Remediation: 7 items**, so R2f runs (task 8.4, `C/sittings/r2f-fixes.md`).
+  - Material: AR2-1 (a line followed to a change is lost) and AR2-2 (a line routed to `review.dispose` is never resolved).
+  - Minor: AR2-3 to AR2-7.
+  - None needs an owner decision. Nothing was added to `for-owner.md`.
+- **R2's judgments.**
+  - Judgment 1 is stated only in part. "At each approval stop" lists only lines whose destination exists, but no draft says the line stays `none` (AR2-4).
+  - Judgment 5 is in the mapping, not in the rule text (AR2-5).
+  - The other six judgments hold.
+- **For the planner.** After the merge of `main`, `check-mapping` frame and review report one problem more than the base files. The Evidence and Acceptance Plan row "output unchanged against the base counts" therefore no longer holds word for word (audit part 7).
