@@ -651,3 +651,38 @@ a new idea". It needs no waiver. The reviewer's three conditions apply:
   - R3f, a fix pass only if a list is non-empty.
 
   Then Change Review round 4.
+
+## Round 4 (2026-11-16)
+
+### Preflight
+
+- **Provenance:** automatic. Change Execute (`4bfe5596`) returned the
+  round 3 revision delivery to this planner.
+  - Checkpoint `f079f52d` (tree `4f6dd5ef`).
+  - HEAD `d9484aa1` adds only the pre-integration record to
+    `C/evidence.md`. `matchesCheckpoint` is true.
+- **Re-run here:**
+  - the byte-identity check (identical);
+  - the ledgers (untouched since `2a15af7a`);
+  - `main` = `e44abcbb`, with merge-base `e0bc7ef2`. `main` has moved
+    since the integration base, so it is not merged here. Integration
+    belongs to Change Complete.
+- **Placement:** this planner's worktree, on branch
+  `change/design-routing-follow-ups-and-focus`, worktree clean.
+- **Round count:** the first Change Review round after the owner's
+  round 3 revision approval, so the count restarts at 1. It is named
+  "round 4" for continuity with D8 and the task files.
+- **Coverage:** `effectively-new`, by the owner's yes. The execution
+  question the owner answered "Yes" named "the handoff to Change Review
+  round 4, with an isolated Stage 1 (Opus 5.5 high)" (`C/plan-review.md`,
+  "Execution authority (round 3 revision)").
+- **Scope:** the whole target against `e0bc7ef2`. Particular weight goes
+  to the two checks D8 assigns to this round on R3f's text:
+  - the replays (a) to (g);
+  - the plain-language before and after record.
+- **Terminal rule (D8):** applies after this revision. A blocking defect
+  goes to the owner to accept with the limitation recorded or to hold.
+- **Open owner questions in the delivery:** Q12 (AR3-1, material, not
+  fixed) and Q13 to Q15.
+- **Stage 1:** isolated and read-only, with role `planner`, at
+  `claude-bridge/claude-opus-5-5`, high.
