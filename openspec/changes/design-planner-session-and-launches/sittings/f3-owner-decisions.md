@@ -59,7 +59,8 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    audit" say how the confirmed meaning now reads.
 2. `C/plan-review.md`, section "Execute escalation: SA-4 not fixed
    (design D8)" in full: the owner's messages word for word, and the
-   planner's reading of the owner's condition.
+   planner's reading of the owner's condition, as revised there after
+   the owner's messages on the control panel.
 3. `W/conversion/sessions/audit.md`, part 10, item SA-4, and the replays
    (c) and (e) of part 4 that exposed it.
 4. `W/conversion/sessions/progress.md`, above all "Handoff note (F2)",
@@ -87,13 +88,19 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    into line. Check replays (c) and (e) of the audit against your text:
    each planner action after the worktree exists has a place to run, and
    the last cleanup removes no worktree that a session still needs.
-2. **The owner's condition** (D5, the four points). Check the three
+2. **The owner's condition** (D5, the five points). Check the three
    things point 1 names, and fix what fails. Draft point 2 in the
    completion's question on leftovers and in `sessions.cleanup`. Draft
-   point 3 in the command `session` and in both adapter tables. For
-   point 4, judge honestly from the documentation whether each harness's
-   own list meets the condition, and say on the owner's sheet what is
-   missing where it does not.
+   point 3, the overview, in the command `session` (`find` with no
+   target) and in both adapter tables: say where each field of an entry
+   comes from, and add no operation and no stored list. For point 4,
+   judge honestly from the documentation whether each harness's own
+   list meets the condition, and say on the owner's sheet what is
+   missing where it does not. For point 5, write the held note for the
+   control panel in the mapping's "Held for others", with the owner's
+   three messages on the panel word for word and the three notes. Do
+   not design the panel. Name Paseo only in that note and on the
+   owner's sheet, never in a rule or in the command text.
 3. **N1** (D5). Check that no passage says otherwise.
 4. Keep the mapping, `rows.md` and `mentions.md` true after each change.
    A new held item continues the `H-S<n>` numbering.
@@ -108,10 +115,13 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
      into line with the drafts. Add a short part for the answers after
      the audit. It says, in plain words: where the planner session
      works; how the owner sees which idea or change a session is for;
-     how the main checkout's list stays short; and the difference from
-     today's grouping of sessions under each change's worktree. Show the
-     planner's reading of the condition as a reading that the owner may
-     change.
+     how the main checkout's list stays short; the overview that lists
+     the ideas and changes underway, with what each entry shows; and the
+     difference from today's grouping of sessions under each change's
+     worktree. Say plainly that the control panel the owner described is
+     not part of this change, where it is recorded, and what the owner
+     has until it exists. Show the planner's reading of the condition as
+     a reading that the owner may change.
 6. Re-read every passage you changed, in the drafts, the held text, the
    mapping's prose, the owner's sheet and the STATUS section, for leaked
    notes and for anything hard to follow. Use plain words and explain
@@ -124,7 +134,7 @@ C is `openspec/changes/design-planner-session-and-launches/`. The base is
    and correct your files until it exits 0. End each file you change
    with exactly one newline.
 9. Add a row and a handoff note to `progress.md`. For each point of D5,
-   "Owner's answers after the audit" (N2 items 1 to 6, the four points
+   "Owner's answers after the audit" (N2 items 1 to 6, the five points
    of the condition, and N1), give one of: applied, with the place; or
    not applied, with the reason. Say plainly whether any point is not
    applied, and list any decision of yours that Change Review should

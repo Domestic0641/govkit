@@ -108,8 +108,12 @@ held one more open question. The owner answered both
   **After:** it stays in the project's main checkout and runs the
   change's commands inside the worktree. The owner's condition: a
   session's name shows which idea or change it is for, and the main
-  checkout does not end up with one long list. Design D5 gives the
-  planner's reading of that condition.
+  checkout does not end up with one long list. The owner's ideal is a
+  control panel, organized by repository, then target, then planner
+  session. The panel stays with its after-cutover item. This change
+  drafts the overview that a panel is built from, which is also the
+  owner's list, as text, until then. Design D5 gives the planner's
+  reading in five points.
 - **Before:** it was open what covers the plan's choice of model for
   each task, now that there is no separate execution approval.
   **After:** the approval of the meaning covers it.

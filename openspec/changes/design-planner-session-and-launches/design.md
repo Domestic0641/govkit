@@ -631,9 +631,15 @@ The points below are settled. F3 drafts them and does not reopen them.
 
 **The owner's condition on N2.** In the owner's words: "as long we can
 visually see wich changes/ideas a given session relates to. and its not
-just a huge list of items in main checkout." The planner reads it as
-the four points below. They are a reading: the owner's sheet shows them
-as one, and the owner may change them at acceptance.
+just a huge list of items in main checkout." The owner then described
+the ideal in three further messages (`C/plan-review.md`, "Owner's
+further direction" and "Owner's third message on the panel"): one list
+of the ideas and changes underway, each with its status and its agent's
+latest state; a click into the one to work in; the sessions underneath
+on request; organized by repository, then target, then planner session;
+and provided by "a paseo plugin or something". The planner reads all of
+it as the five points below. They are a reading: the owner's sheet
+shows them as one, and the owner may change them at acceptance.
 
 1. **The name says what a session is for.** Every session's name in the
    harness's own list starts with its target, then the action and the
@@ -646,14 +652,40 @@ as one, and the owner may change them at acceptance.
    the completion's question on leftovers names the target's planner
    session and proposes to close it. On the owner's yes it is marked
    closed. No planner session is closed without that yes (A10).
-3. **One view by target.** `osgk session find` with no target lists the
-   open sessions grouped by target. It reads labels and commits, and
-   keeps no list of its own. For each adapter, the draft says what the
-   harness's own list can show (search, sorting, named sessions only),
-   and marks what is documented and not proven.
+3. **One overview, by idea and change.** `osgk session find` with no
+   target returns one entry for each idea or change underway in the
+   repository. Each entry gives: the repository; the target's name and
+   kind; its current status, which is the step it has reached, read from
+   its records; and its planner session's name, state and last reply,
+   with the reference that opens it. With a target, `find` returns the
+   sessions underneath, as S1 drafted. The overview reads labels,
+   commits and records, and keeps no list of its own. It adds no
+   operation: it is composed from what `find` and `read` already return.
+   Until a panel exists, this is the owner's list, as text, and a
+   session is opened from the harness's own list by its name. For each
+   adapter, the draft says what the harness's own list can show (search,
+   sorting, named sessions only), and marks what is documented and not
+   proven.
 4. **Said plainly where it falls short.** If a harness's own list cannot
    meet the condition, the owner's sheet says so and names what is
    missing.
+5. **The panel is recorded for its own item, and not designed here.**
+   The roadmap places the project control panel after cutover, and the
+   confirmed meaning says that there is no multi-session panel until
+   that item. Both stay. The mapping's "Held for others" records the
+   owner's three messages on the panel word for word, for that item,
+   with three notes:
+   - the panel's three levels are the repository, the target, and the
+     target's planner session with the other sessions reached from it;
+   - a panel needs nothing beyond the overview of point 3 and the
+     interface's `find` and `read`, run in each repository;
+   - the owner names a Paseo plugin as one way to provide it, while the
+     confirmed meaning has the kit use no Paseo after cutover. Whether a
+     viewer outside the kit may be a Paseo plugin is for the panel's own
+     item to decide.
+
+   The rules and the command text of this change still name no harness.
+   The held note is in the mapping and on the owner's sheet only.
 
 The owner also remarked that this is a big change from the Paseo
 system. The sheet says the difference plainly: today a change's

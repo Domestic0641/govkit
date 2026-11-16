@@ -88,7 +88,7 @@ audit and fix work, and never tick these tasks.
 - [ ] 5.2 Launch F3 per design D2 (`C/sittings/f3-owner-decisions.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Launch it only when the section "Execute escalation: SA-4 not fixed (design D8)" of `C/plan-review.md` records the owner's yes to the fifth work session; without it, stop and escalate. In the launch approval, name the owner's answers after the audit and that yes, and the reviewed commit of the task file. Expected from F3:
   - one commit `F3 owner decisions`, with paths inside S1's list, and `audit.md` unchanged;
   - "Owner answers" in `for-owner.md` gains each owner message recorded in that section of `C/plan-review.md`, word for word, and the earlier messages there are byte-identical;
-  - in `progress.md`, one result for each point of design D5, "Owner's answers after the audit" (N2 items 1 to 6, the four points of the condition, and N1): applied, with the place; or not applied, with the reason;
+  - in `progress.md`, one result for each point of design D5, "Owner's answers after the audit" (N2 items 1 to 6, the five points of the condition, and N1): applied, with the place; or not applied, with the reason;
   - F3's rows in the "Rewrite coverage" table;
   - the script with `--check` exits 0;
   - from K, `check-framework.mjs` exits 0 with 41 `ok` lines, and `check-server.mjs` ends with `0 problems`;
