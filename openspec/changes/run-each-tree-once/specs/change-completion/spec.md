@@ -49,7 +49,7 @@ After the practice archive passes and before the real archive, Change Complete S
 - **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
 
 ### Requirement: Completion checks the exact tree integration will produce
-After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL check the prospective integrated tree: `C`'s tree when `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL call the helper with `--ref` on a throwaway two-parent commit of that tree and `--practice` naming the saved practice JSON, which the helper may reuse under the project-integration-check reuse requirement, and SHALL record the tree id.
+After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL check the prospective integrated tree: `C`'s tree when `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL call the helper with `--ref` on a throwaway two-parent commit of that tree and `--practice` naming the saved practice JSON, which the helper may reuse, and SHALL record the tree id.
 
 #### Scenario: Check passes on the integrated tree
 - **WHEN** reuse does not apply and the declared check passes on the prospective integrated tree
