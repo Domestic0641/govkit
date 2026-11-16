@@ -71,3 +71,13 @@ duration: 61365ms
 
 - `openspec validate fix-updater-preflight-handoff-tests --strict`: valid.
 - Documentation: `docs/testing.md` edits are short descriptive sentences revised for plain wording in place; no meaning beyond the measured fixture changes was added.
+
+## Completion
+
+- Authority: owner "Approve and complete" (2026-11-16), Human Acceptance and completion approval. Change Review round 1 (`findings.md`) is ready at accepted checkpoint A `acc80f02ee60da73fe65b20c0941536cd723cf9f`; no review blockers. Target T `78da07fd4ee841cd52c72eb8b9526cefc2c824a7`.
+- Roadmap: `roadmaps/test-suite-standards/roadmap.md` Item 3b Status set to Done with the archive link (prepared from T; entry state clean and identical to T).
+- Practice archive (`--target-ref T --run-integration-check --roadmap-file ...`): passed; whitespace checks clean; `skip_specs: true`, so no spec sync. Saved JSON: `/tmp/osgk-complete/rehearsal-saved.json`.
+- pre-integration check: pass, checked tree `fc29f1083c5c61fbcf5b9930dc4d0f7050ae5ce4`, T `78da07fd4ee841cd52c72eb8b9526cefc2c824a7`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 65008 ms.
+- Real archive: `openspec-native archive --json --yes` archived as `2026-11-16-fix-updater-preflight-handoff-tests`, `specsUpdated: false` (`skip_specs: true`). `--compare-synced` against the saved practice JSON: passed, no divergent paths.
+- Links: the change has no repository-relative Markdown links, so none were rewritten. The two plain-text mentions in `docs/testing.md` are not links.
+- Paseo workspace retained.
