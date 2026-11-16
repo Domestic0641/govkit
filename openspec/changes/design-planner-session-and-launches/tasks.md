@@ -127,7 +127,7 @@ reads for Human Acceptance 1.
   - add F4's row to the sitting table of the A6b section in `W/STATUS.md`, with facts only;
   - the rewrite reconciliation (as task 6.2) for each target F4 changed;
   - for each of Automated Evidence 1 to 8, say whether F4 changed anything it rests on, and check again those it did. Labels 5 and 6 name the text written after the audit as checked by Change Review, and not by the audit.
-- [ ] 7.3 Run the closing checks of task 6.4 again on the final text, and record each result.
+- [x] 7.3 Run the closing checks of task 6.4 again on the final text, and record each result.
 
 After 7.3, Change Execute closes under its own rules: the pre-integration
 check, the `execute:` checkpoint, and the handoff to Change Review, which

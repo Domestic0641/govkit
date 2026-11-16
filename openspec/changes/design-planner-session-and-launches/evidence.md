@@ -867,3 +867,49 @@ section of `W/STATUS.md`. It did not change `rows.md`, `mentions.md`,
   result and session id, the requested and observed pair (equal to
   design D1), one wait, the check and the archive. Strict validation is
   rerun in 7.3. **Pass.**
+
+### 7.3 Closing checks on the final text
+
+Run at `d8af6996` (the records of 7.1 and 7.2 committed; the final text is
+F4's `e7176e33` plus the sitting-table row).
+
+- `openspec validate design-planner-session-and-launches --strict`:
+  valid (`skip_specs` set; zero deltas accepted).
+- Checkpoint whitespace check against `git merge-base HEAD main`
+  (`137ebaa3`), committed and staged: no finding.
+- Practice archive, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change design-planner-session-and-launches --target-ref main --json`:
+  `passed`, with no paths. A first run, before the records were
+  committed, returned `setup-failed` for the then-untracked
+  `evidence/drafts-problems-after-f4.txt`; it passed once that file was
+  committed, with nothing else changed.
+
+### Pre-integration check after F4: waived by the owner
+
+Run on the staged delivery (tree `2e2a39ba`) before this record was
+added. **Result: waived, not passed.**
+
+- **First run: fail** (153.5 s, exit 1). Two files hit their 20 s file
+  timeout, with no assertion failure:
+  `tests/agent-action-runtime-failures.test.mjs` and
+  `tests/agent-action-runtime-history.test.mjs`. Run alone in this
+  session, both passed 26 of 26 in 10.5 s, so the cause was named as
+  host contention (load 4 to 5 on 4 cores).
+- **Correction 1:** wait until the 1-minute load fell below 3 (345 s),
+  then rerun the same check on the same tree. **Fail** (188.5 s, exit 1):
+  `agent-action-runtime-history`, `-routing` and `agent-action-runtime`
+  timed out at 20 s, with no assertion failure; the load rose to 7.7
+  during the run. Two dagster-etl `release --completion-check` pytest
+  runs in other worktrees were found to be loading the host.
+- **Correction 2** (wait until those runs ended and the load was below
+  3, then rerun once) was interrupted twice before the rerun. The first
+  wait could not end because its process pattern matched its own
+  command line; the owner noted it seemed stuck.
+- **Owner's waiver** (2026-11-16), word for word: "skp the tests waive".
+- **Delivery since the last pass:** since `d141cde7`, whose check passed
+  (tree `93ed53dc`), the delivery changes only files under
+  `roadmaps/action-framework-conversion/workspace/` and this change
+  directory, and no kit code or test.
+- **Risk carried:** the suite's result on this tree is not shown. Change
+  Complete's pre-archive gate still runs the declared check and is not
+  waived; on a loaded host it may time out the same way.
