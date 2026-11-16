@@ -289,8 +289,7 @@ Every part:
 
 #### Item 3e - one test run at a time per host
 
-- **Status:** Proposed. Not a paused-test part: the "Every part" rules
-  above do not apply to it.
+- **Status:** Done; [host-test-lock](../../openspec/changes/archive/2026-11-16-host-test-lock/).
 - **Outcome:** The shared runner (`runTests` in `scripts/test-rules.mjs`)
   runs the tests under `flock`, so `osgk-test`, the integration check and
   the practice archive are all covered. The lock is one fixed host-wide

@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import {spawn, spawnSync} from 'node:child_process';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+import {acquireHostTestLock} from '../scripts/host-test-lock.mjs';
+
+const modulePath = fileURLToPath(new URL('../scripts/host-test-lock.mjs', import.meta.url));
+
+// The runner sets OSGK_HOST_TEST_LOCK for every test process; remove it so
+// the lock logic is really exercised.
+function cleanEnv() {
+  const env = {...process.env};
+  delete env.OSGK_HOST_TEST_LOCK;
+  return env;
+}
+
+// The busy-wait and parent-death cases need a real flock; skip them visibly
+// where it is missing (the marker and missing-flock cases always run).
+const flockSkip = spawnSync('flock', ['--version']).status === 0 ? false : 'flock is not available on this host';
+
+function withLockPath(body) {
+  return async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'host-test-lock-'));
+    try { await body(join(dir, 'lock')); } finally { rmSync(dir, {recursive: true, force: true}); }
+  };
+}
+
+test('a busy lock prints the holder line, waits for release and reports the wait', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const holderEnv = cleanEnv();
+  const holder = await acquireHostTestLock({lockPath, env: holderEnv, cwd: '/holder/checkout', write() {}});
+  assert.equal(holder.status, 'held');
+  assert.equal(holderEnv.OSGK_HOST_TEST_LOCK, 'held');
+  const lines = [];
+  const waiterEnv = cleanEnv();
+  const pending = acquireHostTestLock({lockPath, env: waiterEnv, cwd: process.cwd(), write: (text) => lines.push(text)});
+  let settled = false;
+  pending.then(() => { settled = true; });
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  assert.equal(settled, false);
+  assert.match(lines.join(''), /waiting for the host test lock held by \/holder\/checkout \(.+\) since \d{4}-/);
+  holder.release();
+  holder.release();
+  const waiter = await pending;
+  assert.equal(waiter.status, 'held');
+  assert.ok(waiter.waitedSeconds >= 1);
+  assert.match(lines.join(''), /waited \d+ s for the host test lock/);
+  waiter.release();
+}));
+
+test('the marker skips the lock', withLockPath(async (lockPath) => {
+  const env = {OSGK_HOST_TEST_LOCK: 'held'};
+  const lines = [];
+  const result = await acquireHostTestLock({lockPath, env, flockCommand: 'no-such-flock', write: (text) => lines.push(text)});
+  assert.equal(result.status, 'nested');
+  assert.deepEqual(lines, []);
+}));
+
+test('a missing flock warns and runs uncoordinated', withLockPath(async (lockPath) => {
+  const lines = [];
+  const env = cleanEnv();
+  const result = await acquireHostTestLock({lockPath, env, flockCommand: 'no-such-flock-command', write: (text) => lines.push(text)});
+  assert.equal(result.status, 'uncoordinated');
+  assert.match(lines.join(''), /flock not found; running without the host test lock/);
+  assert.equal(env.OSGK_HOST_TEST_LOCK, undefined);
+}));
+
+test('a lock that cannot be taken warns and runs uncoordinated', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const lines = [];
+  const env = cleanEnv();
+  const result = await acquireHostTestLock({lockPath: join(lockPath, 'missing-dir', 'lock'), env, write: (text) => lines.push(text)});
+  assert.equal(result.status, 'uncoordinated');
+  assert.match(lines.join(''), /the host test lock could not be taken \(flock exited \d+\); running without it/);
+  assert.equal(env.OSGK_HOST_TEST_LOCK, undefined);
+}));
+
+test('the lock is released when the holding process is killed', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const child = spawn(process.execPath, ['--input-type=module', '-e',
+    `import {acquireHostTestLock} from ${JSON.stringify(modulePath)};
+     const r = await acquireHostTestLock({lockPath: ${JSON.stringify(lockPath)}, env: {}, write() {}});
+     console.log(r.status); setInterval(() => {}, 1000);`], {env: cleanEnv(), stdio: ['ignore', 'pipe', 'inherit']});
+  try {
+    const reported = await new Promise((resolve, reject) => {
+      let out = '';
+      child.stdout.on('data', (chunk) => { out += chunk; if (out.includes('\n')) resolve(out.trim()); });
+      child.on('close', () => reject(new Error(`child exited early: ${out}`)));
+    });
+    assert.equal(reported, 'held');
+    child.kill('SIGKILL');
+    const result = await acquireHostTestLock({lockPath, env: cleanEnv(), write() {}});
+    assert.equal(result.status, 'held');
+    result.release();
+  } finally { child.kill('SIGKILL'); }
+}));
