@@ -66,6 +66,7 @@ never `anthropic/` unless the owner names it.
 | S2. Audit and paper replays | fresh work session | `claude-bridge/claude-opus-5-5`, high | `C/sittings/s2-audit.md` |
 | F2. Fix of the audit's list (only if it has an item; D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f2-audit-fixes.md` |
 | F3. The owner's answers after the audit (added on 2026-11-16; runs only on the owner's yes to a fifth work session; D5, D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f3-owner-decisions.md` |
+| F4. The corrections after Change Review round 1 (added on 2026-11-16, on the owner's "approve" to a sixth work session; D5, D8) | work session | `claude-bridge/claude-fable-5-2`, high | `C/sittings/f4-review-fixes.md` |
 
 Lifecycle sessions use `C/model-roles.yaml`, which the helper reads for
 this change:
@@ -97,7 +98,9 @@ source.
 sittings and their models, and approves execution once Plan Review returns
 the plan stable (`C/confirmed-meaning.md`, "What 'approve' starts"). The
 planner wrote the four task files in `C/sittings/` from that confirmation,
-and a fifth, for F3, from the owner's answers after the audit (D5).
+and a fifth, for F3, from the owner's answers after the audit (D5), and
+a sixth, for F4, from the findings of Change Review round 1 and the
+owner's answers to them (D5).
 They are part of the plan that Plan Review reviews, and each launch
 declares them as agent-written (`--task-source agent`). No separate
 question is asked before a launch: the launch setting is
@@ -758,6 +761,70 @@ names still needs the owner's approval. The draft already follows this.
 F3 moves N1 to the answered questions, and corrects any passage that
 says otherwise.
 
+#### After Change Review round 1 (2026-11-16)
+
+The isolated review of the delivery made four findings (`C/findings.md`,
+"Round 1"). The planner put four lettered points to the owner, and the
+owner answered "approve." (`C/plan-review.md`, "Change Review round 1:
+possible plan change"). The points below are settled. F4 drafts them
+and does not reopen them.
+
+**A. The meaning as corrected after the audit is confirmed by the
+owner,** as "Owner's answers after the audit" above gives it, in four
+parts: where the planner session works; Paseo as one adapter; the
+layout; and the models for tasks. The layout was the planner's reading.
+It is now the owner's confirmed meaning, and the sheet says so.
+
+**B. The fifth work session (F3) is confirmed by the owner,** after it
+ran. The planner had taken it from the owner's choice of A without
+"hold".
+
+**C. The main checkout after an integration.**
+
+1. When the integration and the cleanup run from the primary checkout,
+   the cleanup brings that checkout's default branch up to date itself,
+   if the checkout is clean and on the default branch.
+2. If the checkout is not clean, or is on another branch, it is kept as
+   it is. The closing message says so, and says what is left to do.
+3. This rewords one adopted clause. Today `branch-cleanup` fast-forwards
+   a clean primary checkout only when that checkout is not the caller
+   (held item H-S10; clause 2 of its table, which F3 kept word for
+   word). F4 rewords it in H-S10 and marks clause 2 as reworded, with
+   the reason. Every other guard of the cleanup stays.
+4. F4 brings into line `sessions.cleanup` ("From where" and "Report"),
+   the mapping's "Held for others" row on the local default branch,
+   which is now decided, and the owner's sheet ("One consequence to
+   know").
+
+**D. What F4 writes besides C.**
+
+1. **A held item for A4b on sessions that share the primary checkout.**
+   The adopted framework already has the planning actions write a
+   change's records on the default branch, in the primary checkout,
+   until execution starts (`K/framework.md`, `change.propose`, step 6).
+   The owner's answer on N2 adds the integration and the cleanup there.
+   The held item names two cases and what the adopted text gives for
+   each: two sessions that stage or commit there at once; and an
+   integration or a cleanup that finds another session's unsaved work.
+   It says what is left to decide, and does not decide it.
+2. **The owner's sheet.** "What the design still asks of you" names
+   every step the sheet leaves to the owner elsewhere and that still
+   holds after C: archiving a finished workspace by hand until that is
+   proven; the change's folder being kept if the fallback for the
+   layout holds; and bringing the main checkout up to date when the
+   cleanup had to leave it. The line "No question is open" stays only
+   if it is true. The sheet records the owner's confirmations of A and
+   B, and no longer calls the layout a reading.
+3. **The route for the roadmaps,** in the held note: a Roadmap Develop
+   update, which the owner starts, for this roadmap, the runtime
+   roadmap, and item 7 of the owner-configured models roadmap. This
+   change edits no roadmap.
+4. **Two small stale lines:** the sentence in `progress.md` that says
+   S1's second check run differed in `changedPaths`
+   (`C/evidence.md`, section 2.2, says what is wrong with it), corrected
+   by a dated note beside it and not by rewriting S1's record; and the
+   "Next." line of the A6b section of `W/STATUS.md`.
+
 #### Left to drafting
 
 S1 decides these, inside the settled design, and records each choice with
@@ -892,7 +959,7 @@ each target, whether it was simplified or kept as written, and the reason
 when it was kept. A6a's check found 16 leaked notes in 88 passages, which
 is why the pass is planned.
 
-F1, F2 and F3 re-read every passage they change in any of these targets,
+F1, F2, F3 and F4 re-read every passage they change in any of these targets,
 and add their rows to the same table. S2 re-reads part 10 of its audit and
 the questions it adds to the owner's sheet, and adds a row for each. The
 orchestrator records the
@@ -1124,6 +1191,14 @@ note.
   and Change Review checks the final text. If F3 reports an answer as
   not applied, or a check fails on its text, that goes to the planner,
   which takes it to the owner, and no further sitting runs.
+- **F4.** The corrections after Change Review round 1 (D5) are applied
+  once, by F4, within S1's paths, on the owner's "approve" to a sixth
+  work session. F4 writes only what D5 names for it. No audit runs
+  after it: the orchestrator repeats the script's `--check` and the
+  front-end checks on F4's text, and Change Review round 2 checks the
+  changed text in the planner session. If F4 reports a point as not
+  applied, or a check fails on its text, that goes to the planner, which
+  takes it to the owner, and no further sitting runs.
 - **A second material failure comes back to the owner.** After F2, any of
   these goes to the planner, which takes it to the owner, and no further
   sitting runs in this change without the owner's decision: a material
@@ -1146,8 +1221,8 @@ note.
   Sittings never ask.
 - **Roles stay separate.** The orchestrator writes no draft wording. S2
   fixes nothing. F1 applies only the owner's answers and corrections,
-  F2 only the audit's list, and F3 only the owner's answers after the
-  audit.
+  F2 only the audit's list, F3 only the owner's answers after the
+  audit, and F4 only the corrections after Change Review round 1.
 
 ## Specification impact
 
@@ -1175,16 +1250,18 @@ All effects are on this VPS. No Windows host is used.
 - **Local delivery** inside the approved paths: `W/conversion/sessions/**`,
   `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, `W/STATUS.md`
   (the A6b section) and `C/**`.
-- **Paid model calls: the sittings.** Up to five work sessions in this
-  worktree, on D1's pairs: S1, S2, F1 and F2 when needed, and F3. The
-  owner approved four with the protected meaning. The fifth, F3, was
-  added after the audit and runs only on the owner's yes to it
-  (`C/plan-review.md`, "Execute escalation: SA-4 not fixed").
+- **Paid model calls: the sittings.** Up to six work sessions in this
+  worktree, on D1's pairs: S1, S2, F1 and F2 when needed, F3 and F4.
+  The owner approved four with the protected meaning. The fifth, F3,
+  was added after the audit; the owner confirmed it after it ran. The
+  sixth, F4, was added after Change Review round 1, on the owner's
+  "approve" (`C/plan-review.md`, "Execute escalation: SA-4 not fixed"
+  and "Change Review round 1: possible plan change").
   - *Purpose:* drafting, the owner's answers, the audit and its fixes.
   - *Limits:* each sitting writes only the paths its task file names. It
     launches, messages or stops no other agent, starts no server, and
     never pushes or publishes. No token budget is set. The spend is
-    bounded by the number of sittings (five, each with at most one
+    bounded by the number of sittings (six, each with at most one
     relaunch) and by the time limit below.
   - *Recovery:* each sitting holds its task file and its pair fixed. The
     helper's launch recovery allows 3 calls. An interrupted sitting may be
@@ -1222,8 +1299,9 @@ The design is stated once, in `W/drafts/sessions.md`. The mapping, the
 owner's sheet and the status section point to it and do not restate its
 rules. The documentation requirements apply to the two draft files, the
 owner's sheet and the A6b section of `W/STATUS.md`. The plain-language
-pass (D5) is their rewrite: S1 runs it last, over all of them; F1, F2
-and F3 re-read the passages they change; and task 6.2 records the reconciliation.
+pass (D5) is their rewrite: S1 runs it last, over all of them; F1, F2,
+F3 and F4 re-read the passages they change; and tasks 6.2 and 7.2
+record the reconciliation.
 The other working records are tables and notes for the sittings and the
 reviewers. They get no separate pass, except part 10 of the audit, which
 S2 re-reads.
@@ -1255,8 +1333,9 @@ S2 re-reads.
 - **One sitting holds the whole design.** The rows are few (34), but the
   design work is new. S1 commits after each step and can be relaunched
   once from its commits (D2).
-- **No second audit.** The text of F2 and F3 is checked mechanically and
-  by Change Review, not replayed again. The owner chose this, and a second material
+- **No second audit.** The text of F2, F3 and F4 is checked mechanically
+  and by Change Review, not replayed again. Change Review round 1 read
+  F2's and F3's text in an isolated session and found what F4 corrects. The owner chose this, and a second material
   failure comes back to them.
 - **The owner's installation keeps depending on Paseo.** The owner
   chose it, for what Paseo gives them. The rules name no harness, the

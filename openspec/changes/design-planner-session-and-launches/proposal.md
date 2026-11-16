@@ -15,7 +15,9 @@ sessions. Three things are open:
   `W/drafts/routing.mapping.md`.
 - **Adopted text still names Paseo.** `K/framework.md` names it in three
   commands (`session-launch`, `worktree` and `branch-cleanup`). The owner
-  wants no Paseo after cutover.
+  wants no Paseo after cutover. (Corrected after the audit: the owner
+  wants no rule to depend on Paseo, and keeps it as one adapter of the
+  session interface. See "Answers after the audit".)
 - **The sources have moved.** The ledgers read the kit at `64424a6f`. The
   launch, session and cleanup rules have changed since, across 26 archived
   changes.
@@ -126,6 +128,23 @@ held one more open question. The owner answered both
   approved up to four work sessions; F3 is the fifth, and it runs only
   on the owner's yes to it.
 
+### After Change Review round 1 (owner, 2026-11-16)
+
+The isolated review of the delivery made four findings (`C/findings.md`).
+The owner answered "approve." to four points (`C/plan-review.md`, "Change
+Review round 1: possible plan change"):
+
+- **Confirmed:** the meaning as corrected after the audit, including the
+  layout that had been the planner's reading; and the fifth work
+  session, after it ran.
+- **Before:** after an integration run from the main checkout, that
+  checkout's default branch stayed behind until someone updated it.
+  **After:** the cleanup brings it up to date itself when the checkout
+  is clean and on the default branch; otherwise it is kept, and the
+  closing message says so.
+- **One more fix sitting, F4,** the sixth work session, writes that and
+  corrects the owner's sheet. Change Review round 2 then checks it.
+
 ## What Changes
 
 Design text only, in the conversion workspace, in the action schema's shape.
@@ -152,7 +171,9 @@ No kit behaviour changes. A4b adopts the text into `K/framework.md` later.
    edited.
 4. **An adapter table.** For each interface operation it gives what Pi
    provides, with the place in Pi's documentation, and what a Claude Code
-   adapter would need.
+   adapter would need. (Added after the audit: tables for Paseo, the
+   adapter the owner's installation uses, from the commands today's kit
+   runs.)
 5. **The owner's eight decisions** of 2026-11-16, drafted as decided
    (design D5): the footer, what cleanup covers, a session in another
    repository, the four orchestration limits, waiting for a result, one
@@ -192,15 +213,24 @@ None. No accepted OpenSpec requirement changes, so `.openspec.yaml` sets
 - **Writes:** `W/conversion/sessions/` (new), `W/drafts/sessions.md` and
   `W/drafts/sessions.mapping.md` (new), `W/STATUS.md` (one new section), and
   this change folder.
-- **Sessions:** up to five work sessions on the models of design D1 (four
-  approved with the meaning; the fifth, F3, only on the owner's yes), and
-  the lifecycle sessions the kit routes.
+- **Sessions:** up to six work sessions on the models of design D1 (four
+  approved with the meaning; the fifth, F3, confirmed by the owner after
+  it ran; the sixth, F4, on the owner's "approve" after Change Review
+  round 1), and the lifecycle sessions the kit routes.
 - **Publication policy:** `balanced` (root `AGENTS.md`). Nothing is pushed
   beyond that policy's checkpoints. No Windows host is used.
 - **Runtime items:** none is built from this text yet. The runtime roadmap's
   item R builds the interface after A4b adopts it. Its own roadmap update is
   listed in `roadmaps/action-framework-conversion/review.md` and is not part
   of this change.
+- **Other roadmaps.** Keeping Paseo as an adapter changes what three
+  roadmaps say: this one ("After cutover the kit does not use Paseo",
+  and the A6b item's adapter lines), the runtime roadmap (its check that
+  no launch uses Paseo), and item 7 of the owner-configured models
+  roadmap (the control panel). This change edits none of them. The
+  route is a Roadmap Develop update, which the owner starts. The planner
+  recommends it right after this change, before the runtime builds its
+  session work.
 
 ## Minimum sufficiency
 
@@ -270,7 +300,8 @@ The design is about how the owner works after cutover, so the burden it
 must not shift back is written down and checked early:
 
 - **Where the owner starts:** in a target's planner session, opened from
-  the harness's own session list by its label.
+  the harness's own session list by its label. (Corrected after the
+  audit: in Paseo, in the workspace of the idea or the change.)
 - **What the system does:** starts, labels, finds, waits for and closes
   every other session; carries a worker's question to the planner, which
   settles it or brings it to the owner in its own words; and cleans up
@@ -280,6 +311,11 @@ must not shift back is written down and checked early:
   lists for them.
 - **What must not come back to the owner:** copying packets, finding
   session ids, and removing branches, worktrees or sessions by hand.
+  (After Change Review round 1: three steps can still fall to the
+  owner, and the sheet lists them. They are archiving a finished
+  workspace until that is proven in Paseo; the change's folder being
+  kept if the fallback for the layout holds; and bringing the main
+  checkout up to date when the cleanup had to leave it.)
 
 The early check is the owner's read of a short walk-through that starts
 where the owner starts (design D6). It comes after drafting and before the
@@ -417,3 +453,10 @@ created session files, on Pi 1.2.0; Pi is now 1.5.2), and waking an idle
 planner session from outside is unproven in Pi. A gap found when the
 runtime builds the interface comes back as a correction to the adopted
 text.
+
+Added after the audit, for the Paseo adapter: copying a conversation
+into a new session (a branch) has no proven command; showing a session
+in a workspace other than its folder's was read in Paseo's code and not
+run; and archiving a finished workspace is in Paseo's help text and not
+proven. The Paseo tables mark each, and the second has a named
+fallback.

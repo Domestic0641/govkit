@@ -110,3 +110,25 @@ After 6.4, Change Execute closes under its own rules: the pre-integration
 check, the `execute:` checkpoint, and the handoff to Change Review. The
 handoff names `W/conversion/sessions/for-owner.md` as the sheet the owner
 reads for Human Acceptance 1.
+
+## 7. Corrections after Change Review round 1
+
+- [ ] 7.1 Launch F4 per design D2 (`C/sittings/f4-review-fixes.md`, `claude-bridge/claude-fable-5-2`, high), wait and check, then archive and record. Before the launch, confirm that `C/plan-review.md`, "Change Review round 1: possible plan change", "Owner's answer", records the owner's "approve." to point D; without it, stop and escalate. In the launch approval, name that answer and the reviewed commit of the task file. Expected from F4:
+  - one commit `F4 review fixes`, with paths inside S1's list, and `audit.md` unchanged;
+  - "Owner answers" in `for-owner.md` gains the owner's answer of that section, word for word, with the question it answers, and the earlier messages there are byte-identical;
+  - in `progress.md`, one result for each point of design D5, "After Change Review round 1" (A, B, C items 1 to 4, and D items 1 to 4): applied, with the place; or not applied, with the reason;
+  - F4's rows in the "Rewrite coverage" table;
+  - the script with `--check` exits 0;
+  - from K, `check-framework.mjs` exits 0 with 41 `ok` lines, and `check-server.mjs` ends with `0 problems`;
+  - the script with `--drafts-problems`, saved as `C/evidence/drafts-problems-after-f4.txt`. A difference from the base file is recorded.
+
+  A point that F4 reports as not applied, or a failed check, goes to the planner, and no further sitting runs (design D8).
+- [ ] 7.2 Bring the records up to date on F4's text, and record each in `C/evidence.md`:
+  - add F4's row to the sitting table of the A6b section in `W/STATUS.md`, with facts only;
+  - the rewrite reconciliation (as task 6.2) for each target F4 changed;
+  - for each of Automated Evidence 1 to 8, say whether F4 changed anything it rests on, and check again those it did. Labels 5 and 6 name the text written after the audit as checked by Change Review, and not by the audit.
+- [ ] 7.3 Run the closing checks of task 6.4 again on the final text, and record each result.
+
+After 7.3, Change Execute closes under its own rules: the pre-integration
+check, the `execute:` checkpoint, and the handoff to Change Review, which
+runs round 2 in the planner session.
