@@ -238,3 +238,10 @@ The recorded tree is the staged correction before this record was added.
 - `openspec-archive-rehearsal.mjs --target-ref T --run-integration-check`: `passed`; whitespace findings none; `specCombination` passed (`openspec/specs/governed-review/spec.md` digest `bfd450d3…395eb2` matches).
 - integrationCheck: `pass`, tree `40da78dcf216c1c5f87209841454130f265ae076`, T `d2d3a5673`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `node scripts/pre-integration-check.mjs` exit 0.
 - No incoming links to the active-change path and no repository-relative links in the change files, so no link rewrites.
+
+### Real archive and verification (steps 6-7)
+
+- `openspec-native.mjs archive --json --yes`: archived as `openspec/changes/archive/2026-11-16-poll-long-running-isolated-reviews`; specs updated (`governed-review`: 1 added, 5 modified, 0 removed, 0 renamed); no warnings.
+- `--compare-synced` against the saved passing rehearsal: `passed` (no archive divergence).
+- The active change path no longer exists; `openspec validate --specs --strict` passes. No link rewrites were needed.
+- Paseo workspace `wks_615adcc7b9d7d9b9` is retained (ordinary completion does not archive it).
