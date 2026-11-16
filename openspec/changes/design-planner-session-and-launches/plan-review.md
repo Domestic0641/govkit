@@ -1922,3 +1922,74 @@ before cutover, where the layer on top did.
   the Effect envelope, the tasks, and every other file.
 - **Return:** Plan Review in this session, then Change Execute resumes
   at task 5.2.
+
+### Plan Review of the fourth correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`aef93267`, `update:
+  … Paseo as one adapter of the session interface; one workspace for
+  each idea and change`). Predecessor `aced3ff4`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `aef93267`; worktree clean.
+- **Readiness:** `ready`. `openspec validate --strict` passes; 17 tasks,
+  12 done. `skip_specs: true` holds. The evidence labels are unchanged.
+- **Script:** `--check` exits 0 in all five sections, on F2's text.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** SA-4, cycle 1 (the same correction, settled by the owner
+  before any sitting ran on it). **Coverage:** `bounded`. **Rigor:**
+  Focused. **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).**
+
+- **The owner's choice and requirement** are quoted in design D5, "The
+  owner's condition on N2", point 5, and each part of "Confirmed
+  correction" above has a place there: Paseo as a third adapter chosen
+  by a setting; the record never in Paseo; the layout as a requirement
+  that names no harness; how Paseo meets it; the two named gaps and the
+  fallback for the second; the rows placed again; the held note and the
+  departure.
+- **Agreement with the owner's answer on N2:** the planner session works
+  from the main checkout (items 1 to 4), and every other session works
+  in the change's worktree (item 5). Point 5 changes only where each is
+  shown.
+- **Two earlier sentences of the design** that said the opposite are
+  annotated as corrected: the Context's source direction, and the rule
+  that a clause existing only because of Paseo is retired.
+- **F3:** "Read first" 2 names the last word of this section and says
+  that the replaced reading is not to be drafted; item 6 names the
+  sources for the Paseo table; step 2 lists the seven things point 5
+  asks for; step 5 says it to the owner in the owner's terms.
+- **The script:** `neutral` exempts the adapters section, so the Paseo
+  table does not fail it. The home vocabulary allows a retired row to
+  be placed again.
+- **Risks:** two lines, on the dependence that stays and on a table
+  written after the audit.
+- **Unchanged since `ec97178d`:** N2 items 1 to 6, N1, points 1, 2 and
+  4, design D1 and D8, the Effect envelope, the tasks.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `aef93267`. It replaces `ec97178d` as the reviewed commit.
+
+**Acceptance preview.** The labels are as in the last preview. Human
+Acceptance 1 will also show: where the planner session works; Paseo as
+the adapter the owner uses; one workspace for each idea and change; the
+two parts not yet proven; and the planner's readings, as readings.
+
+**Execution authority.** **Given.** The owner's yes to the fifth work
+session is recorded in "Owner's choice: A, with a requirement" above.
+
+- **Reviewed commit:** `aef93267`.
+- **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
+- **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
+
+### Result
+
+**Prerequisite supplied; plan corrected and stable at `aef93267`.** The
+owner answered N2 and N1, chose Paseo as one adapter of the session
+interface with one workspace for each idea and change, and said yes to
+the fifth work session. Every message is recorded above, word for word.
+No meaning change is left open. Change Execute resumes at task 5.2 in a
+fresh session.
