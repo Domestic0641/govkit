@@ -238,7 +238,7 @@ Every part:
 
 #### Item 3c - Pi extension, action runtime; remove the pause
 
-- **Status:** Proposed.
+- **Status:** Done; [fix-runtime-extension-tests-remove-pause](../../openspec/changes/archive/2026-11-16-fix-runtime-extension-tests-remove-pause/).
 - **Outcome:** `pi-extension` and `agent-action-runtime` are rebuilt or
   deleted, with their overlapping claims listed together. The pause mechanism
   (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is removed, with a

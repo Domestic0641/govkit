@@ -125,3 +125,46 @@ over two runs of this check (machine load dependent); the 120.5 s run is 0.5 s o
 merge base clean; `node scripts/test-rules.mjs --check` passes.
 
 Earlier record (first delivery, tree `0fee9104e`: pass, lane 122.6 s) is superseded by this one.
+
+## Completion: practice archive (Change Complete step 5)
+
+- Authority: owner "accept and complete" (2026-11-16); A = `31ebd33f2755ae1002bb54412abeb55104ce031a`;
+  T = `e44abcbbe887543be51f69f78455a5fda61130f1` (local `main` and `origin/main` agree).
+- Origin item: `roadmaps/test-suite-standards/roadmap.md`, Item 3c. Preparation-entry file bytes equal T's
+  (clean `git diff main`). Edit unit: the single `- **Status:** Proposed.` line, replaced by
+  `- **Status:** Done; [fix-runtime-extension-tests-remove-pause](../../openspec/changes/archive/2026-11-16-fix-runtime-extension-tests-remove-pause/).`
+- Rehearsal 1 (`--run-integration-check --roadmap-file`): `integration-check-failed`, tree
+  `69a87ef6817909f72fa0fb66319f8c7e9768602d`, exit 1, lane `139.5 s of 120 s budget, 240 s timeout (over budget)`,
+  output tail ends `pre-integration check: the test suite failed`. The record keeps only the output tail, so the
+  failing test was not identified. The prepared roadmap edit was restored to T's bytes (clean status) and the
+  result saved at `~/.cache/osgk-complete-fix-runtime/rehearsal-1-fail.json`. The same check run directly in
+  this worktree passed (exit 0, lane 139.3 s, a loaded machine).
+- Rehearsal 2 (identical arguments and identical checked tree id `69a87ef…`): `passed`; `specCombination` passed
+  (`repository-test-limits/spec.md` merged = expected `442ec860a2c2…`); whitespace checks clean;
+  `integrationCheck` status `pass`, declaration `8064a6c3b1e4…` from T, exit 0, 127.4 s, lane
+  `122.8 s of 120 s budget, 240 s timeout (over budget)` (report-only, within timeout).
+  Saved passing JSON: `~/.cache/osgk-complete-fix-runtime/rehearsal-2-pass.json`.
+- Limitation: rehearsal 1 failed and rehearsal 2 passed on the same tree; the failure is unexplained and treated
+  as transient under machine load (the lane has shown 115-140 s depending on load). It is disclosed, not
+  claimed to be absent. pre-integration check: pass (rehearsal 2, tree `69a87ef…`).
+
+## Completion: archive result (Change Complete steps 6-9)
+
+- Real archive: `node .openspec-kit/bin/openspec-native.mjs archive fix-runtime-extension-tests-remove-pause --json --yes`
+  exit 0, no warnings. Archived as `openspec/changes/archive/2026-11-16-fix-runtime-extension-tests-remove-pause/`;
+  the active path no longer exists. `specsUpdated: true`; totals added 0, modified 4, removed 0, renamed 0
+  (all in `openspec/specs/repository-test-limits/spec.md`: no paused-file clauses; lane budget 120 s / 240 s; new
+  fast-tier 15 s / 30 s budget with two scenarios).
+- Comparison with the saved passing rehearsal (`--compare-synced`, rehearsal 2): `passed`, no divergence, no
+  spec-output correction needed.
+- `openspec validate --specs --strict`: 28 passed, 0 failed.
+- Link inventory: the change holds no Markdown link or image destination (the one Status line shown above is
+  inside a code span); incoming references to the change name in `docs/testing.md` are plain text. No link
+  rewrite applied.
+- Roadmap effect: only Item 3c's Status line in `roadmaps/test-suite-standards/roadmap.md` (Proposed -> Done with
+  the archive link). Strategy reconciliation: the Item 3c outcome (pause removed, 120 s lane, 15 s fast tier,
+  `session-handoff` moved) is delivered as planned; the owner accepted the summed-file-time miss (about 123 s
+  against about 60 s) with no follow-up; Item 4 now has its dependency Done, and the Deferred note on
+  `area-based-test-selection` ("decided after Item 3c, from its measurements") is now due. These are
+  consequences for the planner, recorded as input; no other roadmap field is written here.
+- Paseo workspace and worktree: retained (default for completion).
