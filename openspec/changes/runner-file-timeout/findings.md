@@ -18,3 +18,10 @@
 - **Delivery:** `313ae41` (correction for Round 1 Review Finding 1).
 - **Finding 1 correction:** verified. The added sentence in `docs/testing.md` "Budget and timeout" matches `evidence/real-runner.md` Case 2. No code changed.
 - **Review Finding 3 (pre-integration record incomplete):** `evidence.md` records the correction's `./osgk integration-check run` with tree `26486eb` (`matchesCheckpoint` against `313ae41`: true), but says its `pass`/exit header was not captured. A pre-integration record without a recorded `pass` is unresolved. Route: Change Execute reruns `./osgk integration-check run` on the current delivery and records the full result header (status, tree, exit) in `evidence.md`; no other change. Then bounded round 3.
+
+## Round 3 (bounded, in-session Stage 1)
+
+- **Delivery:** `34e440c`; only `evidence.md` changed since `03ccc85`.
+- **Review Finding 3:** resolved. `evidence.md` records two full `./osgk integration-check run` headers on tree `4870950`: run 1 `fail` (exit 1; `tests/session-handoff.test.mjs` "format warnings preserve text and the frozen external handoff", a file this change does not touch; it passed alone 3 of 3), run 2 `pass` (exit 0). `matchesCheckpoint(4870950, 34e440c, {change})`: true. The failed run is kept, not described as a pass.
+- **Observation (nonblocking, outside this change):** that session-handoff test appears load-sensitive; a candidate for separate improvement capture.
+- **Result:** stable. No open findings. Ready for Human Acceptance.
