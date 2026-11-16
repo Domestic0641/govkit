@@ -181,8 +181,9 @@ correct it.
   declaration's commit id and digest, and each run's record. Nothing in the real
   repository changes and the worktree and its metadata are removed.
 - At the pre-integration step: after the completion checkpoint `C`, Complete
-  computes the exact tree integration will produce and reruns the check there.
-  The pre-archive result is never reused (see **Rerun** below).
+  computes the exact tree integration will produce and runs the check there,
+  unless the helper reuses the pre-archive pass under the four conditions in
+  **Rerun** below.
 
 **Which workflow runs it.** Change Execute runs it on its staged delivery before
 its checkpoint and records the result in `evidence.md`; the recorded tree is the
@@ -206,13 +207,21 @@ recorded.
   the start.
 - After the real archive the recovery rule below applies.
 
-**Rerun.** The pre-archive result is not reused. At the pre-integration step
-Complete always reruns the declared check on the exact integrated tree, using a
-throwaway two-parent commit with no ref, and records both the pre-archive checked
-tree and the integrated tree with every run's result. Rerunning on the tree that
-will integrate costs one run and removes any need to prove that an earlier result
-still applies. Complete integrates only a tree whose runs all passed or whose
-failing result carries an exact waiver.
+**Rerun.** Complete saves the practice archive's JSON outside the repository
+and passes it to the helper (`--ref <throwaway> --practice <saved>`) at the
+pre-integration step, on a throwaway two-parent commit with no ref. The helper
+reports `reused` and runs nothing only when all four hold: the practice run
+passed (and its saved tree listing rebuilds its tree id); the integration target
+`T` is unchanged; the declaration digests are the same; and the integrated tree
+differs from the practice tree only in this change's archived `evidence.md` and
+`evidence/` files. Otherwise it runs the check on the integrated tree and states
+the first condition that failed. Only a pass is reused: a waiver never carries
+over. A project whose check reads change evidence, `HEAD`, history, refs, time or
+the environment sets `reuse-practice-pass: false` in its declaration. Complete
+records a reused result as `pre-integration check: reused from <practice tree
+id>` with the integrated tree id and the reason, never as a pass, and records any
+other result with the reason reuse did not apply. It integrates only a tree whose
+result passed, was reused or carries an exact waiver.
 
 **Waiver.** Only an exact owner override under the shared rule may continue past
 a failing check. The waiver names the change, the failing result, the checked

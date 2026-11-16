@@ -16,15 +16,20 @@ Add `.osgk/integration-check.yaml` to the project and commit it:
 version: 1
 command: [node, scripts/pre-integration-check.mjs]
 timeout: 900
+reuse-practice-pass: true
 ```
 
 - `version` must be `1`.
 - `command` is a non-empty list of argv strings, run directly with no shell.
   A project that needs several steps points `command` at its own script.
 - `timeout` is optional: positive whole seconds, default `900`, maximum `3600`.
+- `reuse-practice-pass` is optional: `true` (the default) or `false`. Set it to
+  `false` when the check reads change evidence, `HEAD`, history, refs, time or
+  the environment, or anything else that can differ between the practice run
+  and the final run. See [When the Kit runs it](#when-the-kit-runs-it).
 
 Any other key, a missing or wrong `version`, an empty or non-string `command`,
-or an out-of-range `timeout` makes the declaration invalid, and the helper
+an out-of-range `timeout`, or a `reuse-practice-pass` that is not a boolean makes the declaration invalid, and the helper
 reports `invalid-declaration` with the reason.
 
 ## What the result means
@@ -36,12 +41,15 @@ short sanitized output tail and a reason.
 | Status | Meaning |
 | --- | --- |
 | `pass` | The command exited `0` within its timeout. |
+| `reused` | A matching earlier pass stood for this tree; nothing ran. The record names `reusedFrom` and the reason. |
 | `fail` | Non-zero exit, timeout, start failure or a dirty checkout. |
 | `none-declared` | No declaration exists; nothing ran. Not a failure. |
 | `invalid-declaration` | The file is malformed; nothing ran. |
 
-The helper exits `0` for `pass` and `none-declared`, and non-zero otherwise.
-Only `pass` is a pass.
+The helper exits `0` for `pass`, `reused` and `none-declared`, and non-zero
+otherwise. Only `pass` is a pass: a `reused` result is recorded as `reused from
+<practice tree id>`, never as a pass on the new tree. When `--practice` is given
+and the check runs, the record also carries `reuse: {applied: false, reason}`.
 
 ## When the Kit runs it
 
@@ -53,12 +61,25 @@ Only `pass` is a pass.
      checks the tree the archive would integrate: the default tip `T` merged
      with the change branch plus the practice archive. It runs `T`'s declaration
      and, when the change branch holds a different or newly added declaration,
-     that one too, and reports the checked tree id, `T`'s commit id and each
-     declaration's digest. Nothing in the repository changes.
+     that one too, and reports the checked tree id, `T`'s commit id, each
+     declaration's digest, the change name and the checked tree's file listing
+     (path, mode, blob). Complete saves that JSON outside the repository.
+     Nothing in the repository changes.
   2. **At the pre-integration step.** After the completion checkpoint, Complete
-     recomputes the exact tree integration will produce and always reruns the
-     check there. The earlier result is never reused; rerunning on the tree that
-     will integrate is simpler than proving the first result still applies.
+     recomputes the exact tree integration will produce and runs
+     `./osgk integration-check run --ref <throwaway> --practice <saved JSON>`,
+     naming the rehearsal JSON it saved at step 1. The helper reports `reused`
+     and runs nothing only when the practice run passed (and its saved tree
+     listing rebuilds its tree id), the default tip `T` is unchanged, the
+     declaration digests are the same, no declaration sets
+     `reuse-practice-pass: false`, and the integrated tree differs from the
+     practice tree only in this change's archived `evidence.md` and `evidence/`
+     files. Otherwise it runs the check and states the first condition that
+     failed (`practice-unreadable`, `practice-unverified`, `practice-not-passed`,
+     `target-changed`, `declaration-changed`, `opted-out` or
+     `tree-differs:<path>`). A waiver is never reused. Reuse assumes the tree's
+     content is the check's only input, so a check that reads anything else
+     should opt out.
 - **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
   whose tree matches the delivered checkpoint apart from `evidence.md`, and
   flags any edit to the declaration. Review does not rerun the check.

@@ -470,7 +470,14 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       const decided = runs.map(run => run.status).filter(status => status !== 'none-declared');
       const status = decided.length === 0 ? 'none-declared'
         : decided.every(entry => entry === 'pass') ? 'pass' : decided.find(entry => entry !== 'pass');
-      output.integrationCheck = { status, treeId, targetCommit, runs };
+      const listed = git(repo, ['ls-tree', '-r', '-z', '--full-tree', treeId], env);
+      if (listed.error || listed.status !== 0) throw new Error('Cannot list the checked tree');
+      const checkedTree = listed.stdout.split('\0').filter(Boolean).map(row => {
+        const tab = row.indexOf('\t');
+        const [mode, , blob] = row.slice(0, tab).split(' ');
+        return { path: row.slice(tab + 1), mode, blob };
+      });
+      output.integrationCheck = { status, treeId, targetCommit, change, runs, checkedTree };
       if (status !== 'pass' && status !== 'none-declared') {
         output.status = 'integration-check-failed';
         output.paths = [];
@@ -493,6 +500,9 @@ const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --cha
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 full prospective integration whitespace and merging with T. A second quarantined
 archive onto T specs proves the merged touched specs combine with the accepted delta.
+With --run-integration-check the result's integrationCheck also carries change and
+checkedTree (path, mode, blob of the checked tree) so a later run can decide whether
+to reuse a pass (./osgk integration-check run --ref <commit> --practice <json>).
 Comparison archive failures retain their status and include specCombination.phase.
 --change <id> --compare-synced <rehearsal-json-path> instead compares current spec
 bytes with saved syncedSpecs digests, without writing files or requiring T.

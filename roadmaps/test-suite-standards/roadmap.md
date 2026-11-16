@@ -208,7 +208,7 @@ Every part:
 
 #### Item 3a2 - run each tree once
 
-- **Status:** Proposed.
+- **Status:** Done; [run-each-tree-once](../../openspec/changes/archive/2026-11-16-run-each-tree-once/).
 - **Outcome:** Change Complete's final gate reuses the practice archive's
   pass instead of running the full check again, only when all of these hold:
   the practice run passed; the integration target is unchanged; the check

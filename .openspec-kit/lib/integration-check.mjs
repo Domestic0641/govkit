@@ -14,6 +14,7 @@
 
 import {createHash, randomUUID} from 'node:crypto';
 import {spawn, spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -25,8 +26,8 @@ export const DEFAULT_TIMEOUT_SECONDS = 900;
 export const MAXIMUM_TIMEOUT_SECONDS = 3600;
 export const OUTPUT_TAIL_LINES = 40;
 export const OUTPUT_TAIL_CHARACTERS = 4000;
-const DECLARATION_KEYS = ['version', 'command', 'timeout'];
-const statusExitCodes = Object.freeze({pass: 0, 'none-declared': 0, fail: 1, 'invalid-declaration': 1});
+const DECLARATION_KEYS = ['version', 'command', 'timeout', 'reuse-practice-pass'];
+const statusExitCodes = Object.freeze({pass: 0, reused: 0, 'none-declared': 0, fail: 1, 'invalid-declaration': 1});
 
 export function exitCodeForStatus(status) {
   return statusExitCodes[status] ?? 1;
@@ -99,7 +100,9 @@ export function parseDeclaration(text) {
   if (typeof timeoutSeconds !== 'number' || !Number.isInteger(timeoutSeconds) || timeoutSeconds < 1 || timeoutSeconds > MAXIMUM_TIMEOUT_SECONDS) {
     return {ok: false, reason: 'bad-timeout'};
   }
-  return {ok: true, declaration: {version: 1, command: [...root.command], timeoutSeconds}};
+  if (root['reuse-practice-pass'] !== undefined && typeof root['reuse-practice-pass'] !== 'boolean') return {ok: false, reason: 'bad-reuse-practice-pass'};
+  const reusePracticePass = root['reuse-practice-pass'] === undefined ? true : root['reuse-practice-pass'];
+  return {ok: true, declaration: {version: 1, command: [...root.command], timeoutSeconds, reusePracticePass}};
 }
 
 export function cleanOutputTail(text) {
@@ -125,6 +128,8 @@ function recordResult(fields) {
     reason: fields.reason ?? null,
     ...(fields.ref ? {ref: fields.ref} : {}),
     ...(fields.declarationFrom ? {declarationFrom: fields.declarationFrom} : {}),
+    ...(fields.reusedFrom ? {reusedFrom: fields.reusedFrom} : {}),
+    ...(fields.reuse ? {reuse: fields.reuse} : {}),
   };
 }
 
@@ -228,6 +233,90 @@ function storeOptions(storeEnv) {
   return {entries: filtered, options: {env: {...process.env, ...filtered}}};
 }
 
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+}
+
+function readPractice(practice) {
+  let value = practice;
+  if (typeof practice === 'string') {
+    try { value = JSON.parse(readFileSync(practice, 'utf8')); } catch { return null; }
+  }
+  const check = value?.integrationCheck;
+  const isText = (item) => typeof item === 'string' && item.length > 0;
+  if (!check || typeof check !== 'object' || !isText(check.status) || !isText(check.treeId) || !isText(check.targetCommit)
+    || !isText(check.change) || !Array.isArray(check.runs) || !Array.isArray(check.checkedTree)) return null;
+  if (!check.checkedTree.every((row) => row && isText(row.path) && isText(row.mode) && isText(row.blob))) return null;
+  return check;
+}
+
+// True when the listing rebuilds the tree id. No blob objects are needed.
+function listingRebuildsTree(root, listing, treeId, options) {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-reuse-index-'));
+  try {
+    const env = {...(options.env ?? process.env), GIT_INDEX_FILE: join(directory, 'index')};
+    const input = listing.map((row) => `${row.mode} ${row.blob}\t${row.path}\0`).join('');
+    const loaded = git(root, ['update-index', '-z', '--index-info'], {...options, env, input});
+    if (loaded.error || loaded.status !== 0) return false;
+    const written = git(root, ['write-tree', '--missing-ok'], {...options, env});
+    return !written.error && written.status === 0 && written.stdout.trim() === treeId;
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+}
+
+function listTree(root, commit, options) {
+  const result = git(root, ['ls-tree', '-r', '-z', '--full-tree', commit], options);
+  if (result.error || result.status !== 0) return null;
+  const rows = new Map();
+  for (const entry of result.stdout.split('\0').filter(Boolean)) {
+    const tab = entry.indexOf('\t');
+    const [mode, , blob] = entry.slice(0, tab).split(' ');
+    rows.set(entry.slice(tab + 1), {mode, blob});
+  }
+  return rows;
+}
+
+/**
+ * Decide whether a passing practice-archive result may stand for `ref`.
+ * Returns `{reuse: true, reusedFrom, reason}` or `{reuse: false, reason}`; the
+ * first failed condition is the reason.
+ */
+export function decideReuse({root, ref, practice, options = {}}) {
+  const check = readPractice(practice);
+  if (check === null) return {reuse: false, reason: 'practice-unreadable'};
+  if (!listingRebuildsTree(root, check.checkedTree, check.treeId, options)) return {reuse: false, reason: 'practice-unverified'};
+  if (check.status !== 'pass') return {reuse: false, reason: 'practice-not-passed'};
+  const revision = (spec) => {
+    const result = git(root, ['rev-parse', '--verify', '--quiet', spec], options);
+    return !result.error && result.status === 0 ? result.stdout.trim() : null;
+  };
+  if (revision(`${ref}^1`) !== check.targetCommit) return {reuse: false, reason: 'target-changed'};
+  const declarations = [`${ref}^1`, `${ref}^2`].map((parent) => {
+    const resolved = revision(parent);
+    return resolved === null ? null : readDeclarationBytes(root, resolved, options);
+  }).filter((bytes) => bytes !== null);
+  const current = new Set(declarations.map(digestDeclaration));
+  const practiced = new Set(check.runs.map((run) => run?.declarationDigest).filter((digest) => typeof digest === 'string'));
+  if (current.size !== practiced.size || [...current].some((digest) => !practiced.has(digest))) return {reuse: false, reason: 'declaration-changed'};
+  for (const bytes of declarations) {
+    const parsed = parseDeclaration(bytes.toString('utf8'));
+    if (parsed.ok && parsed.declaration.reusePracticePass === false) return {reuse: false, reason: 'opted-out'};
+  }
+  const checked = new Map(check.checkedTree.map((row) => [row.path, {mode: row.mode, blob: row.blob}]));
+  const actual = listTree(root, ref, options);
+  if (actual === null) return {reuse: false, reason: 'tree-differs:unreadable'};
+  const evidencePath = new RegExp(`^openspec/changes/archive/\\d{4}-\\d{2}-\\d{2}-${escapeRegExp(check.change)}/(evidence\\.md|evidence/.+)$`, 'u');
+  const differing = [...new Set([...checked.keys(), ...actual.keys()])].sort().filter((path) => {
+    const a = checked.get(path);
+    const b = actual.get(path);
+    return !a || !b || a.mode !== b.mode || a.blob !== b.blob;
+  });
+  const outside = differing.find((path) => !evidencePath.test(path));
+  if (outside !== undefined) return {reuse: false, reason: `tree-differs:${outside}`};
+  return {reuse: true, reusedFrom: check.treeId, reason: differing.length === 0 ? 'identical-tree' : 'only-evidence-differs'};
+}
+
 /**
  * Run the project's declared pre-integration check.
  *
@@ -241,10 +330,13 @@ function storeOptions(storeEnv) {
  * holding objects that exist nowhere else; the worktree creation, the tree
  * placement, the declaration read and the command all run through it, and the
  * checked worktree keeps its own index. The caller owns that store and its
- * removal.
+ * removal. `practice` (a saved practice-archive JSON path or its parsed value;
+ * requires `ref`, not `tree`) lets a matching practice pass stand for the
+ * checked tree: see `decideReuse`.
  */
-export async function runCheck({root, ref, declarationFrom, tree, env = process.env, storeEnv} = {}) {
+export async function runCheck({root, ref, declarationFrom, tree, practice, env = process.env, storeEnv} = {}) {
   if (tree !== undefined && ref === undefined) throw new Error('tree-requires-ref');
+  if (practice !== undefined && (ref === undefined || tree !== undefined)) throw new Error('practice-requires-ref');
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
   const store = storeOptions(storeEnv);
   const commandEnv = store.entries ? {...env, ...store.entries} : env;
@@ -263,6 +355,14 @@ export async function runCheck({root, ref, declarationFrom, tree, env = process.
       const parsed = parseDeclaration(bytes.toString('utf8'));
       if (!parsed.ok) {
         return recordResult({...fields, status: 'invalid-declaration', treeId, declarationDigest: digestDeclaration(bytes), reason: parsed.reason});
+      }
+      if (practice !== undefined) {
+        const decision = decideReuse({root, ref: resolvedRef, practice, options: store.options ?? {}});
+        if (decision.reuse) {
+          return recordResult({...fields, status: 'reused', treeId, declarationDigest: digestDeclaration(bytes), command: parsed.declaration.command,
+            reusedFrom: decision.reusedFrom, reason: decision.reason});
+        }
+        fields.reuse = {applied: false, reason: decision.reason};
       }
       worktree = await prepareWorktree(root, store.options);
       gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);

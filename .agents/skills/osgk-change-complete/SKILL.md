@@ -312,7 +312,10 @@ with these exact values:
    When the gate passes, record `integrationCheck` and its tree id in the active
    `evidence.md` before the real archive; when its status is `none-declared`,
    record `pre-integration check: none declared` once instead. Then save the
-   passing rehearsal JSON outside the repository for the step 7 comparison. After that comparison passes, apply only the prequalified exact
+   last passing rehearsal JSON (after any retry or trim rerun) outside the
+   repository as one file, record its path once in the active `evidence.md`, and
+   use that same file for the step 7 comparison and as step 11's `--practice`
+   input. After that comparison passes, apply only the prequalified exact
    spec-output correction, checking its original bytes first. Report output
    drift as `archive-divergence` and follow step 7, not as a whitespace failure.
    Rerun strict
@@ -444,12 +447,20 @@ with these exact values:
     Then, before choosing the route, run the pre-integration gate. Compute the
     exact integrated tree **I**: **C**'s tree when **T** is an ancestor of **C**,
     otherwise the conflict-free `git merge-tree --write-tree T C` result. Step
-    5's result is never reused. Always rerun the check on **I**: wrap it in a
-    throwaway two-parent commit (`git commit-tree <tree> -p T -p C`) with no
-    ref, run `./osgk integration-check run --ref <throwaway>` on the declaration
-    found in **T**, and on **C**'s when it differs, and record that result as the
-    pre-integration result for **I**. Record **X** (step 5's checked tree),
-    **I**, **T** and every run's record. Every run must pass. When neither declares
+    5's result may be reused only by the helper. Wrap **I** in a throwaway
+    two-parent commit (`git commit-tree <tree> -p T -p C`) with no ref and run
+    `./osgk integration-check run --ref <throwaway> --practice <saved step 5
+    JSON>` on the declaration found in **T**, and on **C**'s when it differs. The
+    helper reuses the step 5 pass only when that pass is intact, **T** and the
+    declarations are unchanged, no declaration opts out, and **I** differs from
+    step 5's checked tree only in this change's archived `evidence.md` and
+    `evidence/`; a moved **T** (the post-archive mechanical merge) therefore
+    runs the check. For a `reused` result record `pre-integration check: reused
+    from <practice tree id>` with **I** and the reason, and never call it a pass.
+    For any other result record the run with the reason reuse did not apply. If
+    the saved JSON is unavailable, omit `--practice`; the helper then runs the
+    check. Record **X** (step 5's checked tree), **I**, **T** and every run's
+    record. Every result must be `pass`, `reused` or waived. When neither declares
     a check, record `pre-integration check: none declared` once and continue.
     A `fail` or `invalid-declaration` stops before any integration effect:
     record the full result, commit
@@ -461,7 +472,7 @@ with these exact values:
     override rule may continue; disclose the failure and risk, record
     `pre-integration check: waived`, and never describe the check as passed
     ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
-    Step 12 integrates only a tree whose pre-integration runs all passed or are covered by a recorded waiver.
+    Step 12 integrates only a tree whose pre-integration results all passed, were reused or are covered by a recorded waiver.
 12. Select the route only after step 11's rechecks and reconciliation:
     - **Publishing:** `balanced`, `always`, or `manual` with an exact remote
       grant. Invoke the shared command below; do not create **M**, push or
