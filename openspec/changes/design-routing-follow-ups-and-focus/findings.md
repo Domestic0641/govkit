@@ -866,3 +866,21 @@ Every finding is accepted as non-blocking:
 **Owner answer:** "approve."
 
 **Recorded as:** (a). A fourth, narrow waiver of D8's last-cycle rule, recorded as "waived", not "passed". The wording pass is design D12, "After the review of D12". No review session follows it, by the owner's choice: the pass is checked mechanically only, and that is a limitation the owner accepted with (a). The governance note (proposed ideas that never align build up) is now stated in the sheet's "Limits".
+
+## Human Acceptance (2026-11-16)
+
+This is the change's one authoritative acceptance entry. The earlier "Human Acceptance" section under round 1 recorded it as pending.
+
+- **Asked:** after the wording pass after the review of D12 (`68aba8e5`, checks at `5100d446`), the planner asked the owner to read the drafts and accept them. The reading list was `W/conversion/routing/for-owner.md` (the opening, "Limits" and "Owner answers") and `W/drafts/routing.md` ("Choose the primary target" and "Proposed ideas").
+- **Owner answer:** "approve and complete."
+- **Obligation:** the owner's acceptance of the delivery. That covers the drafts, the placements, the held items, `for-owner.md` with every question answered, the live result of S3, and the limitations stated below. The plan names no separate acceptance labels.
+- **Result: passed,** by the owner's explicit words. It is not inferred.
+- **Limitations accepted with it:**
+  - The follow-up design (D10 to D12) is checked on paper only. No live run follows it (owner decision A). The rules a session always carries are byte-identical to the tested set.
+  - The bounded reviews of D11 and D12 had no shell. The mechanical checks are the planner's own (`evidence.md` §14 to §16).
+  - The last wording pass after the review of D12 had the mechanical checks only and no review session, by the owner's choice.
+  - The helper `osgk follow-up` does not exist yet (H-A1d-1).
+  - Items are carried to A4b (C3-1 to C3-3, H-A4b-3 to H-A4b-6, the held items H-R1 to H-R20) and A6b. The two borderline H-A4b-6 omissions stand.
+  - Two workspace checks each show one merge-attributed "not in ledger" line (§12.5).
+  - Proposed ideas that never align build up. The held cleanup-protocol follow-up is where tidying them could be designed.
+- **Completion:** the same words approve Change Complete. Its launch through the session helper, with the completer role, is the next step.
