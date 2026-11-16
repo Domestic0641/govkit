@@ -240,7 +240,7 @@ What the draft keeps from the old text:
 The proposal's Evidence and Acceptance Plan lists the claims. This section
 holds the live-check design that Automated Evidence 1-3 use. No durable test is
 added, and all proof apparatus is change-local. The checks follow [Check
-agent behaviour live](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live).
+agent behaviour live](../../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live).
 
 - **Setup.** Use a scratch copy of the delivered tip, with
   `openspec/changes/kit-test-contract/` and `roadmaps/test-suite-standards/`

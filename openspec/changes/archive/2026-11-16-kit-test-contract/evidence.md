@@ -131,3 +131,21 @@ Task 4.4 was left unchecked at this point (claim not proven); it was checked aft
   A faithful check is one S2-style run in dagster-etl when it adopts the
   contract.
 - Fixture note (Change Review finding 3): the recheck kept the `docs/testing.md` sentence that the static check fails when a `fileSeconds` value is raised, judging it a description of the check rather than of the route. The design asked to remove sentences on how limits change, so this departs slightly from the corrected plan; the owner's waiver was given on the account above, which named the remaining OSGK text as the likely cause.
+
+## Change Complete — pre-archive record
+
+- Accepted checkpoint **A**: `4fc7db1f3be8105edf2f90037a013d97e5cba55c`. Target **T**: `main` at `d5169edb95c3202901e513aac0412c3fb154c7cf` (also the merge base).
+- Origin item: `roadmaps/test-suite-standards/roadmap.md`, "Item 4a - contract as guidance". Prepared edit: the single `- **Status:**` line (326) from `Proposed.` to `Done; [kit-test-contract](../../openspec/changes/archive/2026-11-16-kit-test-contract/).`, written from **T**'s file (preparation entry: file clean and identical to **T**).
+- Practice archive (`--target-ref T --run-integration-check --roadmap-file …`): `passed`. Merge tree `d343968b84850b435f5457a8fb722fe8173892b8`; whitespace findings none; `specCombination` passed (`openspec/specs/test-suite-contract/spec.md`, merged and expected digest `fe9e1256da094fefb310dcf6fe6462719c1449147bd9dfc07e910a8607a093ae`).
+- Pre-integration check (practice run): pass, tree `d343968b84850b435f5457a8fb722fe8173892b8`, **T** `d5169edb9`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 121241 ms. The lane ran over its 120 s budget; budget overruns are reported only (known; see findings.md).
+- Saved rehearsal JSON (outside the repository): `/tmp/rehearsal-kit-test-contract.json`.
+- Proposal labels: Automated Evidence 1–6 have terminal results above in this file (AE2 clause 2 waived by the owner, not passed); Human Acceptance 1 accepted (findings.md).
+- Paseo workspace and worktree for this change are retained by default.
+
+## Change Complete — archive record
+
+- Archive: `openspec/changes/archive/2026-11-16-kit-test-contract/` via `openspec-native.mjs archive kit-test-contract --json --yes` (once). Result: specs updated, added 4, modified 0, removed 0, renamed 0; no warnings. New accepted capability `openspec/specs/test-suite-contract/spec.md`.
+- `--compare-synced` against the saved rehearsal JSON: `passed` (no archive divergence).
+- Link rewrite: `design.md` line 243, `../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live` → `../../../../.openspec-kit/…` (one level deeper). Other links: none repository-relative. Textual (non-link) mentions of `openspec/changes/kit-test-contract/` left as historical record.
+- Roadmap effect: Item 4a Status set to Done (only roadmap write).
+- Roadmap reconciliation: Item 4a Done only; Item 4b depends on Item 4a and dagster-etl's audit and stays Proposed. No changed priority, sequence, dependency, boundary or objective; not every item is Done. No Roadmap Develop input.

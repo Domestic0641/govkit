@@ -323,7 +323,7 @@ Item 4 is delivered in two parts. On 2026-11-16 the owner replaced
 
 #### Item 4a - contract as guidance
 
-- **Status:** Proposed.
+- **Status:** Done; [kit-test-contract](../../openspec/changes/archive/2026-11-16-kit-test-contract/).
 - **Outcome:** A short test-suite contract in
   `.openspec-kit/standards/testing-and-evidence.md`, replacing the existing
   proportionality prose; the standard ends shorter than it started. It
