@@ -719,3 +719,151 @@ worktree:
 the working records only (its own list is in `findings.md`). The
 planner session did not re-read the 61 Pi locators or the ledger
 samples.
+
+## 7. Corrections after Change Review round 1
+
+### 7.1 F4: the corrections after Change Review round 1
+
+- **Prerequisite:** `C/plan-review.md`, "Change Review round 1: possible
+  plan change", "Owner's answer (2026-11-16)", records the owner's
+  "approve." to points A to D, of which D is the sixth work session F4.
+  The plan is stable at `ac74e31a`; the task file and `C/tasks.md` are
+  unchanged between `ac74e31a` and `a93a4dbd`. This Execute session was
+  started through the helper on the same approval; it closed the earlier
+  executor session `70f9bd9b` (`close-source`: `closed`).
+- **Before (D2 step 1):** no uncommitted records; worktree clean.
+  **B = `a93a4dbd`.**
+- **Command** (Bash time limit 700 s):
+
+  ```sh
+  node .openspec-kit/bin/session-handoff.mjs start --work \
+    --task-file openspec/changes/design-planner-session-and-launches/sittings/f4-review-fixes.md \
+    --model claude-bridge/claude-fable-5-2 --thinking high --task-source agent \
+    --approval "approve (owner, 2026-11-16, to the protected planning meaning of design-planner-session-and-launches, which names this sitting and its model and approves execution after stable Plan Review); owner's answer approve. to points A to D after Change Review round 1, of which D is the sixth work session F4, recorded in C/plan-review.md section Change Review round 1: possible plan change, Owner's answer; task file as reviewed at ac74e31a"
+  ```
+
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (classification `started`, no correction), session
+  `2a146fd4-d1f9-42bd-86fe-1208447a9c86`, workspace
+  `wks_4f060d5a5b5fa612`, requested `pi` /
+  `claude-bridge/claude-fable-5-2` / high.
+- **Observed pair** (`paseo inspect --json`): provider `pi`, model
+  `claude-bridge/claude-fable-5-2`, thinking `high`, cwd this worktree.
+  Matches D1. No per-launch question was asked (see 1.2).
+- **Wait:** one `paseo wait <id> --timeout 3300 --json`; it returned
+  `idle` within the first call. No relaunch.
+- **Commits after B:** one, `e7176e33` F4 review fixes. As expected.
+- **Files** (`git diff --name-only a93a4dbd e7176e33`): `W/STATUS.md`,
+  `W/conversion/sessions/{for-owner,progress}.md`, `W/drafts/sessions.md`,
+  `W/drafts/sessions.mapping.md`. All inside S1's list; `audit.md`,
+  `rows.md`, `mentions.md` and `drift.md` unchanged. The one
+  `W/STATUS.md` hunk (lines 904 to 924) lies inside the A6b section
+  (lines 738 to 925).
+- **Owner answers:** the "Owner answers" section at B is a byte-identical
+  prefix of the section at `e7176e33` (messages 1 to 11). Message 12,
+  "approve.", is appended word for word, with the planner's question it
+  answers and the four points.
+- **Worktree:** clean. `git diff --check a93a4dbd e7176e33`: no finding.
+- **`progress.md`:** "Sitting F4" › "The result for each point of D5"
+  gives a result and place for A, B, C items 1 to 4 and D items 1 to 4.
+  **No point is "not applied".** F4's six rows are in "Rewrite coverage"
+  (rows 29 to 34). Remarks for Change Review, as F4 states them in its
+  handoff note (twelve decisions), among them:
+  - the line "No question is open" is replaced: no question waits for the
+    owner, and one matter is left undecided for A4b (sessions that share
+    the main checkout);
+  - the reading of the owner's condition stays a reading apart from its
+    fifth point, because point A names four parts;
+  - the held item for D item 1 has no `H-S<n>` number, because it gives
+    A4b no text to adopt;
+  - the owner's sheet changed in a few places D5 does not name, so that it
+    agrees with itself;
+  - in `W/STATUS.md` only the "Next." line changed.
+- **`--check`:** exit 0; `rows` 34, `mentions` 31, `changedSources` 30,
+  `changedPaths` 32 (the two more than at `d141cde7` are the
+  change's own files added since: `C/findings.md` and
+  `C/sittings/f4-review-fixes.md`); no failure in any of the five
+  sections.
+- **Front end** (run by the orchestrator; F4 may not start a server):
+  from K, `check-framework.mjs` exit 0 with 41 `ok`; `check-server.mjs`
+  exit 0, last line `0 problems`.
+- **`--drafts-problems`:** identical to the base file (and to the file
+  after F3). Saved as
+  [`evidence/drafts-problems-after-f4.txt`](evidence/drafts-problems-after-f4.txt).
+- **Close:** `paseo ls --all --json` showed the session `idle`;
+  `paseo archive 2a146fd4-d1f9-42bd-86fe-1208447a9c86 --json` returned
+  `archived` at 2026-11-16T23:30:11Z; `paseo inspect` confirms
+  `Archived: true`.
+- **Result:** F4 passed its check. No further sitting runs.
+
+### 7.2 Records on F4's text
+
+**Sitting table.** One row added to the sitting table of the A6b section
+of `W/STATUS.md`, after F3's: "F4 corrections after Change Review round
+1", Claude Fable 5.2 high, done, `F4 review fixes` (`e7176e33`), every
+point applied, check passed. Facts only; no other line changed.
+`git diff --check` on it: no finding.
+
+**Rewrite reconciliation (as 6.2).** The "Rewrite coverage" table of
+`progress.md` now has 30 rows; F4's are 25 to 30. F4 changed four of the
+five targets; part 10 of `audit.md` is unchanged since `57a88843`.
+
+| Target | F4's passes (rows) | Last change to the target | Last pass covers it |
+|---|---|---|---|
+| `W/drafts/sessions.md` | 25 (rule text of `sessions.cleanup`), 26 (opening, Kit source) | `e7176e33` F4 review fixes | yes, F4 |
+| `W/drafts/sessions.mapping.md` | 27 (H-S10, sentence 2), 28 (prose, clause table, "Held for others", held note, D7) | `e7176e33` F4 review fixes | yes, F4 |
+| `W/conversion/sessions/for-owner.md` | 29 (above "Owner answers") | `e7176e33` F4 review fixes | yes, F4; message 12 is a verbatim owner message, which the pass does not rewrite |
+| The A6b section of `W/STATUS.md` | 30 (the "Next." line) | this task's sitting-table row; before that `e7176e33` | yes, F4; the table row is facts and needs no pass |
+| Part 10 of `W/conversion/sessions/audit.md` | none (not changed) | `57a88843` S2 audit | yes, S2 (6.2) |
+
+No target was changed by a sitting after its last recorded pass, so no
+stop under design D8. No whitespace normalization ran.
+
+**Automated Evidence 1 to 8: what F4 changed that each rests on.** F4
+changed `drafts/sessions.md` (the opening and `sessions.cleanup` only),
+`drafts/sessions.mapping.md`, `for-owner.md`, `progress.md` and the A6b
+section of `W/STATUS.md`. It did not change `rows.md`, `mentions.md`,
+`drift.md`, `audit.md` or any adapter table (`# Harness adapters`).
+
+- **Automated Evidence 1: Every row has a home.** Rests on the drafts
+  and the mapping, which F4 changed. Checked again: `--check` section
+  `rows`, no failure (34 rows). **Pass.**
+- **Automated Evidence 2: The drift is accounted for.** F4 changed
+  nothing it rests on (`drift.md` and the kit are unchanged). `--check`
+  section `drift`: no failure, 30 changed sources. The 6.3 result is
+  reused. **Pass.**
+- **Automated Evidence 3: Every mention has a disposition and every
+  replaced passage a clause table.** F4 reworded one replaced passage,
+  H-S10 (`branch-cleanup` Effects). Checked again: `--check` section
+  `mentions`, no failure (31 lines); the H-S10 clause table marks clause 2
+  **reworded**, with its text before and after and the owner's answer as
+  the reason, and the other clauses keep their marks. **Pass.** The audit
+  did not see this rewording; Change Review round 2 checks it.
+- **Automated Evidence 4: The interface is harness-neutral and the
+  adapter table is complete.** F4 changed rule text and held text.
+  Checked again: `--check` section `neutral`, no failure. The adapter
+  tables (from line 619 of `drafts/sessions.md`) are unchanged by F4, so
+  the 61 Pi references and the nine operations of 6.3 are reused.
+  **Pass.**
+- **Automated Evidence 5: The design works on paper for real cases.**
+  F4 changed the cleanup rule (`sessions.cleanup`, H-S10) and added the
+  held item on sessions that share the primary checkout, on which the
+  replays of an integration rest. The audit does not run again (design
+  D8). **This text, written after the audit, is checked by Change Review
+  round 2, not by the audit.** The earlier result of 6.3 stands for the
+  rest.
+- **Automated Evidence 6: The confirmed meaning and the held items are
+  covered.** F4 applied the owner's confirmations and decision after
+  Change Review round 1 (D5, A to D), closed one held row as decided and
+  added one held item; none is "not applied" (7.1). **This text, written
+  after the audit, is checked by Change Review round 2, not by the
+  audit.** The earlier result of 6.3 stands for the rest.
+- **Automated Evidence 7: Scope held and the front end works.** Checked
+  again on F4's text (7.1): `--check` section `scope`, no failure;
+  `check-framework.mjs` exit 0 with 41 `ok`; `check-server.mjs` `0
+  problems`; `--drafts-problems` identical to the base file. **Pass.**
+- **Automated Evidence 8: Each sitting is recorded and the plan is
+  valid.** F4 is recorded in 7.1 with the launch command, the helper's
+  result and session id, the requested and observed pair (equal to
+  design D1), one wait, the check and the archive. Strict validation is
+  rerun in 7.3. **Pass.**

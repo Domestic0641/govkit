@@ -759,6 +759,7 @@ are in `drafts/sessions.mapping.md`. No ledger, nothing under
 | F2 audit fixes | Claude Fable 5.2 high | the audit's 12 items | done, `F2 fixes` (`8e6898e6`): 11 fixed; 1 material item, SA-4, not fixed and put to the owner; check passed |
 | The owner's answers after the audit | the planner, with the owner | questions N2 and N1 of `conversion/sessions/for-owner.md`, and what part Paseo plays | done, 2026-11-16: eight messages, kept word for word under "Owner answers" by F3 |
 | F3 owner's answers after the audit | Claude Fable 5.2 high | those answers, applied to the drafts, the mapping, the rows, the mentions and the owner's sheet | done, `F3 owner decisions` (`4c3ea0c6`): every point applied, none not applied; check passed |
+| F4 corrections after Change Review round 1 | Claude Fable 5.2 high | the corrections the owner approved after Change Review round 1 ("approve." to points A to D), applied to the drafts, the mapping, the owner's sheet and this section | done, `F4 review fixes` (`e7176e33`): every point applied, none not applied; check passed |
 
 State after F3:
 
