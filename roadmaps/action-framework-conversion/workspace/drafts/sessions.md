@@ -1,6 +1,6 @@
 # Drafts: sessions
 
-Drafts for the planner session, the three route kinds, questions through the planner, launches, a new planner session from a follow-up, waiting, flexible orchestration, cleanup at every integration and a session in another repository, with the one new command, the session interface, and its adapter tables (roadmap item A6b), in `framework.md`'s format. Drafted by S1 of change `design-planner-session-and-launches` (Claude Fable 5.2 high, 2026-11-16) from the 34 launch and session rows A6a held for this item and the 13 statements found in the drift (`conversion/sessions/rows.md`, `conversion/sessions/drift.md`), the change's confirmed meaning with its eight decisions (owner, "approve", 2026-11-16), the roadmap's source direction of 2026-11-15 and 2026-11-16, and the design review of 2026-11-15 (Q4). Nothing here is built or was run live, and every item is `draft`. No item of `framework.md`, of `schema/action-schema.md` or of another draft is edited: the replacement text for each passage that names Paseo or `session-launch`, with its clause table, the route table, the settlement of A6a's held items and the reason for each drafting choice are in `drafts/sessions.mapping.md`. Harness names (Pi, Claude Code, Paseo) appear only in this paragraph, in Kit source fields and under `# Harness adapters`.
+Drafts for the planner session, the three route kinds, the session context, questions through the planner, launches, a new planner session from a follow-up, waiting, flexible orchestration, cleanup at every integration and a session in another repository, with the one new command, the session interface, and its adapter tables (roadmap item A6b), in `framework.md`'s format. Drafted by S1 of change `design-planner-session-and-launches` (Claude Fable 5.2 high, 2026-11-16) from the 34 launch and session rows A6a held for this item and the 13 statements found in the drift (`conversion/sessions/rows.md`, `conversion/sessions/drift.md`), the change's confirmed meaning with its eight decisions (owner, "approve", 2026-11-16), the roadmap's source direction of 2026-11-15 and 2026-11-16, and the design review of 2026-11-15 (Q4). Changed by F1 of the same change (Claude Fable 5.2 high, 2026-11-16) for the owner's answers at the early read, as the change's design D5 settles them ("Owner corrections at the early read"): questions in the planner's words, one rule for the session context with two additions to the interface, execution that follows the approval of the meaning, a profile that never fixes a model, and four smaller changes. Nothing here is built or was run live, and every item is `draft`. No item of `framework.md`, of `schema/action-schema.md` or of another draft is edited: the replacement text for each passage that names Paseo or `session-launch`, with its clause table, the route table, the settlement of A6a's held items and the reason for each drafting choice are in `drafts/sessions.mapping.md`. Harness names (Pi, Claude Code, Paseo) appear only in this paragraph, in Kit source fields and under `# Harness adapters`.
 
 # Rules
 
@@ -13,10 +13,33 @@ draft
 always
 
 **Intent:**
-Encourage: the owner works on a target in one session, which holds the conversation and asks every question. Prevent: two sessions planning the same target, a decision that lives only in a conversation, or a finished result that nobody reads.
+Encourage: the owner works on a target in one session, and that session knows what the target's other sessions have done. Prevent: two sessions planning the same target, another session closed without the owner's word, or a finished result that nobody reads.
 
 **Statement:**
-**One session.** Each idea and each change has at most one planner session at a time. It is the session in which the owner works on that target. Every action of the target whose Profile is `planner` and whose Context is `same` runs in it, even when another session took the route that leads to the action.
+**One session.** Each idea and each change has at most one planner session at a time: the session in which the owner works on that target. It is the open session whose label names the target and whose profile is `planner`.
+
+**Never two.** When the owner asks you to work on a target, and another open session is already that target's planner session, do not start the work here. Tell the owner that session's name, so that they can open it from the harness's list of sessions. Take the work over only on the owner's explicit yes that names that session (`sessions.planner-session`, "Taking over or replacing"). Until then, do not start the work here.
+
+**At each owner message.** When another session is working on your target, do this before you answer. Read what the target's sessions have recorded since your own last commit (`osgk session find`, then the records). If a result has come back, start the action that its route names (`sessions.waiting`, "Picking up a result"). If the session is still running, tell the owner in one line how far it is: its name, the tasks done and still open in the task ledger, and its last commit. There is no live feed.
+
+**No state line.** Write no line of state at the end of a reply. The session's label is its name in the harness's own list of sessions (command `session`, `label`).
+
+**Kit source:**
+Owner, 2026-11-15 (roadmap source direction: one owner-facing session per target); the change's confirmed meaning (owner, "approve", 2026-11-16: outcome part 1 and decision 1). Split by F1 on the owner's answer at the early read (owner, 2026-11-16: keep always-on only what is essential, and show the rest when needed): only the four paragraphs that apply outside any action stay here, and the rest is `sessions.planner-session`. "Never two" carries the owner's answer of the same day that another session is closed only with explicit approval; "At each owner message" carries the owner's wish to see the status of a long execution from the task ledger. Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Return to the planner` (the planner and executor labels kept in the local Paseo daemon, `mark-planner`) and `#Host memory admission` (the latest planner stays open and older ones close). Held rows: `drafts/sessions.mapping.md`.
+
+## sessions.planner-session · Finding, becoming and replacing the planner session
+
+**Status:**
+draft
+
+**Applies:**
+pasted
+
+**Intent:**
+Encourage: every planner action of a target runs in the one session that holds the owner's conversation about it, and that session is found without a list. Prevent: a planner action run in another session, a decision that lives only in a conversation, or a planner session closed without the owner's explicit word.
+
+**Statement:**
+**Where planner actions run.** Every action of the target whose Profile is `planner` and whose Context is `same` runs in the target's planner session, even when another session took the route that leads to the action.
 
 **Which session it is.** A target's planner session is the open session whose label names the target and whose profile is `planner`. It is found from the target's commits: each commit records the session that made it. The session's own label then confirms it (command `session`, `find`). Nothing else records it.
 
@@ -27,22 +50,20 @@ Encourage: the owner works on a target in one session, which holds the conversat
 - The owner directs a session to the target, and the action command writes its label (`routing.focus`, "Switches").
 - A planner session takes a route to a target that has no planner session open, such as the change that its idea has just become, or the idea that a correction goes back to. The session continues, and the action command rewrites its label for that target.
 - A route or a return finds no planner session open for the target, and starts a fresh one (`sessions.route-kinds`, "Return to the planner session").
-- A route starts a fresh session for a planner action, as for a correction classed effectively new. The fresh session becomes the planner session, and the older one is closed.
+- The session context is reset for a planner action, as for a correction classed effectively new: a fresh session, or a branch of the planner session, takes the work over (`sessions.context`). It is started only once the older planner session may be closed ("Taking over or replacing").
 
-**Never two.** Before an action command writes a label for a target, it looks for the target's planner session. If another open session is already the target's planner session, do not start the work here. Tell the owner that session's name, so that they can open it from the harness's list of sessions. If the owner says to continue here, this session becomes the planner session and the other one is closed.
+**Before a label is written.** Before an action command writes a label for a target, it looks for the target's planner session. If another open session is already the target's planner session, the work is not started here (`sessions.planner`, "Never two").
+
+**Taking over or replacing.** A planner session is closed in favour of another only on the owner's explicit yes that names it. This holds in two cases: the owner wants this session to take the target over from another planner session, or a fresh session or a branch is to replace the older planner session. A plain "continue here" does not name the other session: ask once, and give its name. Said in the session that is to be replaced, "this session" names it. Until the yes, do not start the work in the new session, and start no replacement. After the yes, the new session becomes the planner session and the older one is closed (command `session`, `close`).
 
 **A session the owner opens by hand.** It is a new session with no label (`routing.focus`, "No label"), and it becomes a planner session only in one of the four ways above. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there, in that session. It starts no further session for the same purpose.
 
 **Only the planner session talks with the owner.** A worker, a reviewer or an executor never asks the owner anything. What they need and what they produce reaches the owner through the planner session (`sessions.owner-questions`).
 
-**At each owner message.** When another session is working on the target, do this before you answer: read what the target's sessions have committed since your own last commit (`sessions.waiting`, "Picking up a result").
-
 **A long session.** A planner session lasts as long as its target. Along the way the harness shortens its conversation (compaction), and detail is lost. Keep every decision in the records and read it from the repository (preamble `context-rules`). Never rely on the conversation to carry one.
 
-**No state line.** Write no line of state at the end of a reply. The session's label is its name in the harness's own list of sessions (command `session`, `label`).
-
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction: one owner-facing session per target); the change's confirmed meaning (owner, "approve", 2026-11-16: outcome part 1 and decision 1); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 1 and its table, and section 3, item 2. Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Return to the planner` (the planner and executor labels kept in the local Paseo daemon, `mark-planner`), `#Work sessions` (the work identity, which the design review names as the label for an idea's planner) and `#Host memory admission` (the latest planner stays open and older ones close); `openspec/specs/roadmap-development/spec.md` (a fresh session the owner opens by hand). "A long session" takes the improvement packet `improvements/features/optimize-harness-context-compaction/` as input: the harness's own compaction is used and the kit adds none. Held rows: `drafts/sessions.mapping.md`.
+Owner, 2026-11-15 (roadmap source direction: one owner-facing session per target); the change's confirmed meaning (owner, "approve", 2026-11-16: outcome part 1); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 1 and its table, and section 3, item 2. These paragraphs were part of `sessions.planner` until F1 split that rule (owner, 2026-11-16, at the early read). "Taking over or replacing" is the owner's answer of the same day: another session is closed only cautiously, with explicit approval. Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Return to the planner` (the planner and executor labels kept in the local Paseo daemon, `mark-planner`), `#Work sessions` (the work identity, which the design review names as the label for an idea's planner) and `#Host memory admission` (the latest planner stays open and older ones close); `openspec/specs/roadmap-development/spec.md` (a fresh session the owner opens by hand). "A long session" takes the improvement packet `improvements/features/optimize-harness-context-compaction/` as input: the harness's own compaction is used and the kit adds none. Held rows: `drafts/sessions.mapping.md`.
 
 ## sessions.route-kinds · Three route kinds
 
@@ -59,25 +80,27 @@ Encourage: every route moves the work to the session it belongs in, and the owne
 **Three kinds.** When a route is taken, its command does exactly one of three things:
 
 1. **Continue here.** The target action runs in this session.
-2. **Start a fresh session.** The target action runs in a new session, which receives a packet and nothing of this conversation. When it has finished, its result returns to its caller.
+2. **Hand the work to another session, which returns to its caller.** The target action runs in a session other than this one, which receives a packet. When that session has finished, its result returns to its caller.
 3. **Return to the target's planner session.** The target action runs in the target's planner session, which receives a packet.
 
-**How the kind is settled.** The route's command settles the kind when the route is taken, from the target action's Context and Profile. The agent does not choose it.
+**How the kind is settled.** The route's command settles the kind when the route is taken, from the target action's Profile and Context and from the session that takes the route. The agent does not choose the kind.
 
 | The target action | Kind |
 |---|---|
-| Context `fresh` | start a fresh session |
-| Context `same`, Profile `planner`, and this session is the target's planner session | continue here |
-| Context `same`, Profile `planner`, and this session is a planner session while the target has none open | continue here; this session becomes the target's planner session |
-| Context `same`, Profile `planner`, taken from any other session | return to the target's planner session |
+| Profile `planner`, Context `same`, and this session is the target's planner session | continue here |
+| Profile `planner`, Context `same`, and this session is a planner session while the target has none open | continue here; this session becomes the target's planner session |
+| Profile `planner`, Context `same`, taken from any other session | return to the target's planner session |
+| Any other Profile, such as `executor`, `worker` or `reviewer`; or Context `fresh` or `fork` | hand the work to another session |
 | No target action: the route ends in an outcome, or goes to the routing layer | continue here |
 
-**A fresh session returns to its caller.** A fresh session returns in one of two ways:
+**Which session the work is handed to.** The kind says only that the work moves. `sessions.context` settles which session receives it: the session that already holds the work, which is the default; a branch of that session; or a fresh one. The same rule may reset the context of a planner action that the table would continue or return. The route then hands the work to another session, as the second kind does.
+
+**A session returns to its caller.** A session that was handed work returns in one of two ways:
 
 - A worker started by a delegate step has one route, its return. It returns its drafts to the session that started it, which is waiting for them (`sessions.waiting`).
-- A session started for a whole action, such as execution, has that action's routes. The commit of the route it takes is its result, and that route returns to the target's planner session, which started it.
+- A session that runs a whole action, such as execution, has that action's routes. The commit of the route it takes is its result, and that route returns to the target's planner session, which started it.
 
-**A fresh planner.** When the target action's Profile is `planner` and its Context is `fresh`, as for a correction classed effectively new, the fresh session becomes the target's planner session. The route's command closes the older one once the fresh one has started. Nothing returns to the older session.
+**A new planner session.** When the context is reset for a planner action, as for a correction classed effectively new, the new session takes the planner's work over. It is started only once the owner's explicit yes names the older planner session, which is then closed (`sessions.planner-session`, "Taking over or replacing"). The owner's yes to an effectively new correction is that yes when its question named the session. Otherwise the route's command asks for it, as part of the transition. Nothing returns to the older session.
 
 **Return to the planner session.** The route's command finds the target's planner session and delivers the packet once (command `session`, `return`). Then one of three things is true:
 
@@ -85,14 +108,67 @@ Encourage: every route moves the work to the session it belongs in, and the owne
 - No planner session was open. The command started a fresh one with the same packet, and that session is now the target's planner session.
 - The planner session is open but the packet could not be delivered now. The result stays in the records, and the planner session picks it up (`sessions.waiting`, "Picking up a result").
 
-The session that returned never waits for a reply.
+The session that returned does not wait for a reply: its turn ends.
 
 **What a packet holds.** A packet tells a session what to enter, and explains nothing more. It names the target, the action, the route's commit and the approval the start rests on (command `session`, "The packet"). The receiving session reads everything else from the repository, and takes its authority from its own action and the records (preamble `context-rules`).
 
-**When a session has finished.** A session that has returned, or that has taken its route, has finished. A worker is closed by the session that started it, once that session has read the result. Any other fresh session closes itself as its last act (command `session`, `close`). No route closes a planner session, except the older one that a fresh planner replaces.
+**When a session has finished.** A session that has returned, or that has taken its route, stays open and idle, because the work may come back to it (`sessions.context`). It has finished when its work needs it no more: a reviewer, once its result is read; a worker, once its unit is verified; an executor, once its change is integrated; and any session, once another session has taken its work over. The session that started it closes it then (command `session`, `close`), and the cleanup at an integration closes those that are left (`sessions.cleanup`). No route closes a planner session by itself: a planner session is closed only on the owner's explicit yes that names it.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 2); roadmap item A6b ("Every route says one of three things"); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 2 and its table. Schema §6 (routes carry no context or profile) and §6a (Context and Profile; the reworded `same` is held item H-S1 of the mapping). Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Return to the planner` (one send to the labelled planner through `paseo send`, with a fresh planner as the reported fallback) and `#Host memory admission` (`close-source`). The improvement packets `improvements/bugs/kit-work-return-across-worktrees/` (a return that crosses worktrees, and a return to oneself) and `improvements/features/title-close-and-resume-job-workers/` (K2: a replaced worker is closed) are inputs. Every route's kind: `drafts/sessions.mapping.md`, "Route table".
+Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 2); roadmap item A6b ("Every route says one of three things"); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 2 and its table. The second kind was reworded by F1 from "start a fresh session" on the owner's correction at the early read (owner, 2026-11-16; design D5, C2, item 8), and "A new planner session" and "When a session has finished" carry the owner's answer of the same day on closing other sessions. Schema §6 (routes carry no context or profile) and §6a (Context and Profile; the reworded `same` is held item H-S1 of the mapping). Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Return to the planner` (one send to the labelled planner through `paseo send`, with a fresh planner as the reported fallback) and `#Host memory admission` (`close-source`). The improvement packets `improvements/bugs/kit-work-return-across-worktrees/` (a return that crosses worktrees, and a return to oneself) and `improvements/features/title-close-and-resume-job-workers/` (K2: a replaced worker is closed) are inputs. Every route's kind and default: `drafts/sessions.mapping.md`, "Route table".
+
+## sessions.context · Resume, branch or fresh
+
+**Status:**
+draft
+
+**Applies:**
+pasted
+
+**Intent:**
+Encourage: work carries on in the session that already holds its context, so that nothing is read or worked out twice, and a session is reset only for a reason that can be named. Prevent: a fresh session started out of habit, a session that went off track carried on, or one session turned into several that do the same work.
+
+**Statement:**
+**Where it applies.** At every route between actions where the session context could be reset: wherever the target action could run either in a session that already holds the work's context, or in a new one. It applies after a question, a review or a correction, and at an ordinary next step alike. It applies in the same way when a delegate step hands a unit back to the worker that did it.
+
+**Resume is the default.** The work continues in the session that already holds its context:
+
+- a planner action runs in the target's planner session (`sessions.planner-session`);
+- work that goes back to an executor or to a worker goes to that session, when it is still open (command `session`, `send`).
+
+**A reset needs a technical constraint or an issue.** Start a new session only for one of these reasons:
+
+1. the target action needs another profile or other permissions, as a read-only reviewer does;
+2. the action must be independent of the earlier conversation, as an isolated review is;
+3. another model is named for it;
+4. the session is closed or cannot be reached, or nothing can be delivered into it;
+5. its context is spent;
+6. it was off track;
+7. several units run at once.
+
+Nothing else is a reason.
+
+**Two ways to reset.**
+
+- **Fresh.** A new session starts from the records alone (command `session`, `start`). This is the usual reset.
+- **Branch.** A new session starts from a copy of an idle session's conversation, and the original's conversation is left as it was (command `session`, `branch`). Use a branch only when the conversation itself is needed and the same session cannot continue, for example because another model is named.
+
+**A branch carries the work on.** A branch is never a way to turn one session into several that do the same work. When a branch takes over the work of the session it copies, that session does no more of it, and is closed once the branch has started. A planner session is closed in this way only on the owner's explicit yes that names it (`sessions.planner-session`, "Taking over or replacing").
+
+**Who settles it.** The route's command settles what the records and the sessions show: the target action's Profile and Context, a model that the plan or an agreed orchestration names, whether the session is open and can be reached, and units that run at once. You judge the rest when you take the route: whether the session's context is spent, whether it was off track, and whether the conversation itself is needed. When you judge that a reset is needed, name it to the route's command, as fresh or as a branch, with its reason.
+
+**Each action's considerations.** An action whose incoming routes carry this choice adds its own short considerations to this rule. They are shown with every route that leads to the action. Read them before you choose.
+
+**Record a reset.** When the choice is not the default, the choice and its reason are recorded in one line. The route's command writes the line in the route's commit, from what it settled or from what you named. For a unit that a delegate step hands back, write the line in the entry that records the unit. A reset that the target action's own Profile or Context requires needs no line: the action's fields are the record.
+
+**Two contexts are fixed.** Execution runs in a session of its own and never in the planner session, because it has another profile and its own model. When the work comes back to it, that session is resumed like any other. An isolated review is always fresh, because it must be independent of the earlier conversation. Do not choose otherwise for either.
+
+**Changing the model partway.** A branch may run on another model than the session it copies. That carries one conversation on with a different model. This rule does not settle which model runs which step: that comes from the default pattern or from an agreed orchestration (`sessions.orchestration`).
+
+**When neither can be done.** Resuming and branching both depend on the harness. When a session can be neither resumed nor branched, start a fresh one, which reads the records. Every action can be entered in that way, because every decision is in the records (preamble `context-rules`).
+
+**Kit source:**
+Owner, 2026-11-16, at the early read of this design, in three messages (change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: owner's read (design D6)"): the choice between a fresh and a resumed session is about what makes the work most effective and cheapest in tokens; one shared rule with considerations for each action, and branching an idle session as a further mechanism, which also allows a change of model partway; the rule holds at every routing between actions where the session context could be reset, resuming is better in general unless there is a technical constraint or an issue, and one session is not forked into several. Design D5, "Owner corrections at the early read", C2, items 1 to 11. The list of seven reasons is the planner's reading of "a technical constraint or issue", and the owner's sheet says so. Earlier decisions it keeps: execution runs in a session of its own (owner, 2026-11-09; `drafts/execute.mapping.md`, Q7, point 1), and an isolated review is fresh (`review.isolation`). Schema §6a (Context: `same`, `fresh`, `fork`) and §7 (the trailers of a route's commit), as held items H-S1 and H-S2 of the mapping reword and extend them. It reverses the line of roadmap item A6b that Pi's context-carrying fork is added only if a real case shows the need (mapping, departure D5). Baseline: today's kit starts a fresh session at every lifecycle handoff (`.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`). The improvement packet `improvements/features/title-close-and-resume-job-workers/` (K3: resuming an existing worker) is an input, now taken. Resuming and branching are documented for Pi and not proven here: `# Harness adapters` below. Each action's considerations: `drafts/sessions.mapping.md`, held item H-S30.
 
 ## sessions.owner-questions · Questions come through the planner
 
@@ -103,24 +179,34 @@ draft
 pasted
 
 **Intent:**
-Encourage: the owner answers every question in one place, sees exactly what was asked and by which session, and the answer reaches the work in the owner's own words. Prevent: a worker that waits for the owner, a question retold from memory, or an answer passed on in the planner's words.
+Encourage: a question that the planner can settle never reaches the owner; a question that needs the owner reaches them in one place, with what they need to decide it; and the answer is kept in the owner's own words. Prevent: a worker that asks the owner, a question whose issue or facts changed on the way, a decision of the owner's taken by the planner, or an answer that lives only in a briefing.
 
 **Statement:**
-**Do not ask, and do not wait.** A session that is not the target's planner session never asks the owner anything and never waits for an answer. When it needs the owner's decision, permission or direction, it first finishes whatever it safely can without the answer. Then:
+**A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what it returns:
 
-- A worker returns the need with its result. It writes the exact question, word for word as the owner should read it, with what the question is about and what was tried.
+- A worker returns the need with its result. It writes the question exactly as it means it, with what the question is about and what was tried.
 - A session that runs a whole action, such as an executor, takes the blocked route. Its blocker entry gives the same exact question as what would unblock it, and names the session that asks (preamble `blocked-route`).
 
-**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. The planner session asks it at a step that may stop for the owner. Any other caller puts it in its own blocker entry, unchanged, and names the worker's session.
+Its turn ends there. `sessions.context` settles whether it carries on later with the answer.
 
-**Quote it.** The question is asked in the target's planner session, at the stop of the action it is routed to (schema §4, "Where a step may stop"). That stop quotes the question exactly as the records hold it, and names the session that asked: its profile, its action and its name. Put your own recommendation after the quotation, never inside it. When several questions are waiting, ask them at one stop (`owner.requests`).
+**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. An executor answers what the plan and the records already settle. It puts anything else in its own blocker entry, unchanged, and names the worker's session.
 
-**Record the answer in the owner's words.** The action that asked writes the answer in the owner's words, in the `authority` line of the entry it commits.
+**Settle it yourself when you may.** In the planner session, first decide whether the question needs the owner. Settle it yourself, without the owner, when the answer lies inside what the owner has already approved and inside your own authority as the planner (`owner.authority`). Record your answer, the approval it rests on, and that the planner gave it and not the owner, in the entry you commit.
 
-**The answer reaches the next worker from the records.** The session that asked has finished, and nothing is sent to it. The next session that does the work receives the answer as an open item, which its action command pastes from the records (preamble `open-items`). Do not retell the answer in a packet or in a task text.
+**What goes to the owner.** A question that needs the owner's authority goes to the owner: an approval, a change of meaning, an effect outside the approved envelope, or a choice that is the owner's to make. Never settle one of these yourself.
+
+**Bring it in your own words.** Ask the owner in the target's planner session, at the stop of the action the question is routed to (schema §4, "Where a step may stop"). Present the question in your own words. Add the context and perspective that the worker may lack: what is being asked, what it implies and what it means in practice. You may recommend. You may correct an assumption of the worker's, and you say that you do. When several questions are waiting, ask them at one stop (`owner.requests`).
+
+**Never change the issue or the facts.** Present the core issue and the facts as they are, in the most complete, clear, accurate and actionable way. The worker's exact question stays in the records, with the session that asked.
+
+**Record the answer in the owner's words.** The action that asked writes the owner's exact answer, in the owner's words, in the `authority` line of the entry it commits.
+
+**Briefing the worker.** You may brief the session that does the work in your own words. The recorded answer stays the authority: that session reads it from the records, as an open item that its action command pastes (preamble `open-items`).
+
+**After the answer.** `sessions.context` settles whether the session that asked carries on or another takes over. A session that was on track and needed only the answer resumes with it. A fresh one takes over when the session that asked was off track, when its context is spent, or when it can no longer be reached.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction: questions come through the planner); the change's confirmed meaning (outcome part 3); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 3 ("Text implied": "an owner question in a blocker is quoted exactly at the stop that asks it, with the session it came from"), and section 3, items 7 and 8. Schema §4 ("Where a step may stop": a worker returns the need with its result, and `review.dispose` routes a blocker to the earliest action whose stop can ask it); preamble `blocked-route`; preamble `record-header` (`authority`). Settles A6a's held items H-A6b-5 and H-A6b-6 (`drafts/routing.mapping.md`). The two sentences of `drafts/execute.md` that name `review.dispose`'s stop are held item H-S14 of the mapping. Baseline: workers never talk to the owner (`framework.md`, profile `worker`; `drafts/execute.md`, `execute.worker`).
+Owner, 2026-11-15 (roadmap source direction: questions come through the planner); the change's confirmed meaning (outcome part 3), as the owner corrected it at the early read (owner, 2026-11-16, three messages; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: owner's read (design D6)"; design D5, "Owner corrections at the early read", C1, items 1 to 6): the planner need not quote, may add its own view and is accountable for accurate communication; it shares the context and perspective that the worker may lack, may recommend and may correct the source agent's assumptions, and does not modify the core issue or the facts; and it may dispose of the question itself without the owner, which the owner calls a key pathway. The line between what the planner settles and what goes to the owner is the planner's reading, and the owner's sheet says so; today's kit lets Plan Review settle an Execute escalation in the same way (`.agents/skills/osgk-plan-review/SKILL.md`). `evidence/2026-11-15-simplest-design-review.md` Q4, rule 3, and section 3, items 7 and 8. Schema §4 ("Where a step may stop": a worker returns the need with its result, and `review.dispose` routes a blocker to the earliest action whose stop can ask it); preamble `blocked-route`; preamble `record-header` (`authority`). Settles A6a's held items H-A6b-5 and H-A6b-6 (`drafts/routing.mapping.md`). The two sentences of `drafts/execute.md` that name `review.dispose`'s stop are held item H-S14 of the mapping. Baseline: workers never talk to the owner (`framework.md`, profile `worker`; `drafts/execute.md`, `execute.worker`).
 
 ## sessions.launches · Launches
 
@@ -134,24 +220,26 @@ pasted
 Encourage: a session the work needs starts by itself, in the right place, with the model that was agreed, under an approval the owner has already given. Prevent: a manual step the owner did not need to take, a session started around the interface, a substituted model, or an approval stretched to a launch it does not cover.
 
 **Statement:**
-**Only through the interface.** Start, reach, read and close sessions only through `osgk session` (command `session`). Never start a session in any other way. Never send anything to an existing session except through `return`. When a limit stops a start, report the limit and give the owner the packet, so that they can start the session by hand.
+**Only through the interface.** Start, reach, read and close sessions only through `osgk session` (command `session`). Never start a session in any other way. Never send anything to an existing session except through `return` and `send`. When a limit stops a start, report the limit and give the owner the packet, so that they can start the session by hand.
 
-**A route's launch asks nothing of the owner.** A route whose kind starts a session, or returns to one, does so in the route's command. The owner copies nothing, opens nothing and names no session.
+**A route's launch asks nothing of the owner.** A route that hands the work to another session, or returns to one, does so in the route's command. The owner copies nothing, opens nothing and names no session.
 
-**The model.** A session runs with the model and reasoning pair that the plan names for it, or that the agreed orchestration names (`sessions.orchestration`). Where neither names one, it runs with the pair of its profile's role (`model-roles`). A launch from a route does not ask the owner about the model. A session outside a route takes a pair the owner names, or a role. If the owner's choice is missing or unclear, ask once. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
+**The model.** A profile says what a session is for and what it may do. It never fixes a model. The model and reasoning pair comes from the plan, from an agreed orchestration (`sessions.orchestration`) or from the owner's words, and from the role of the session's profile (`model-roles`) only when none of them names one. A launch from a route does not ask the owner about the model. A session outside a route takes a pair the owner names, or a role. If the owner's choice is missing or unclear, ask once. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
 
 **Who approves which launch.** A launch rests on one owner act. Each act covers only the launches listed for it:
 
 | Owner act | Launches it covers |
 |---|---|
-| The approved meaning of a change | a fresh planner session for the change, when a route needs one |
-| The approved plan, or the execution approval | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
+| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
+| The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
 | An approved orchestration | every launch it names |
 | Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
 | A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
 | A yes to a stated launch, or an approved escalation | that launch |
 
 A session outside any route needs the owner's request or yes, or a plan or an orchestration that names it.
+
+**Execution follows the approval of the meaning.** The owner's approval of a change's meaning also approves its execution, inside the approved effects. So the launch of execution asks nothing more once the plan has passed review. It waits only while the owner's "plan only" holds the plan (`review.planning`, `execute-now-or-hold`).
 
 **The launch setting.** The project's `launch-approval` setting applies to every launch:
 
@@ -163,7 +251,9 @@ No setting covers authority. A launch setting never implies an approval of meani
 
 **Record the approval once.** Pass the owner's words to `start` once, as they were said. Where the setting needs no words for a covered launch, the packet says so and names the owner act that covers it. Ask the owner for a launch yes only when no act in the table covers the launch.
 
-**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's.
+**No second session for the same work.** Before it starts a session, `start` looks for an open session with the same target, action and profile. When it finds one, it starts nothing and names that session. Use that session, or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
+
+**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's. Such a session starts fresh, because no session holds its work yet. More work for a session that you started goes to that session (command `session`, `send`), under `sessions.context`.
 
 **The new session's label.** A session for governed work is labelled at its start with its target and action. A session for work that is not governed has no label until it gets its own (`routing.focus`). Either way, the new session runs its own admission and inherits no authority.
 
@@ -174,7 +264,7 @@ No setting covers authority. A launch setting never implies an approval of meani
 **Limits.** A session on another host is a limit: report it with the packet, and never reach that host through other tools. A place that does not exist yet, a host with too little memory and a pair that is not installed are limits too.
 
 **Kit source:**
-Owner, 2026-11-15 and 2026-11-16 (roadmap source direction; roadmap item A6b: "Route launches without manual owner steps … under `launch-approval`"); the change's confirmed meaning (outcome part 4). Baseline the launches match: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Who approves which launch`, `#Confirm the launch`, `#Bounded launch recovery`, `#Work transitions inside a stage`, `#Helper limits`; `.openspec-kit/templates/agents-block.md` (the managed block's session bullet: today every session starts through `session-handoff.mjs`, never by a direct `paseo run`, and `paseo send` is used only by the helper's return routes); `openspec/specs/governed-work/spec.md` (the launch requirements `conversion/sessions/drift.md` lists). The escalation rules are those of the roadmap `owner-configured-models-toward-automated-lifecycle-handoffs` ("No setting covers authority"; an escalation is never automatic); its `never-ask` setting and escalation ladder are its item 5, after cutover. `model-roles` (the pair, the tiers, no substitution) is adopted and is not redrafted. Held rows and drift rows: `drafts/sessions.mapping.md`, "Rows by draft item".
+Owner, 2026-11-15 and 2026-11-16 (roadmap source direction; roadmap item A6b: "Route launches without manual owner steps … under `launch-approval`"); the change's confirmed meaning (outcome part 4). Baseline the launches match: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Who approves which launch`, `#Confirm the launch`, `#Bounded launch recovery`, `#Work transitions inside a stage`, `#Helper limits`; `.openspec-kit/templates/agents-block.md` (the managed block's session bullet: today every session starts through `session-handoff.mjs`, never by a direct `paseo run`, and `paseo send` is used only by the helper's return routes); `openspec/specs/governed-work/spec.md` (the launch requirements `conversion/sessions/drift.md` lists). The escalation rules are those of the roadmap `owner-configured-models-toward-automated-lifecycle-handoffs` ("No setting covers authority"; an escalation is never automatic); its `never-ask` setting and escalation ladder are its item 5, after cutover. `model-roles` (the pair, the tiers, no substitution) is adopted and is not redrafted. "The model" carries the owner's answer at the early read that a profile never fixes a model; the second row of the table and "Execution follows the approval of the meaning" carry the owner's direction that execution starts by itself after the approval of the meaning, as in today's kit (`.openspec-kit/standards/planning-and-exploration.md#Add requirements for protected planning meaning`); and "No second session for the same work" carries the owner's wish for a safeguard against overlapping sessions (owner, 2026-11-16; design D5, "Owner corrections at the early read", Q1, C3 and A8). Held rows and drift rows: `drafts/sessions.mapping.md`, "Rows by draft item".
 
 ## sessions.from-a-follow-up · A new planner session from a follow-up
 
@@ -190,7 +280,9 @@ Encourage: a follow-up the owner wants started now gets its own planner session 
 **Statement:**
 **One step.** When the owner answers "now" to a follow-up (preamble `follow-ups`, "Start now"), do not switch this session to the follow-up's target. Run one call, `osgk session start --from-follow-up <id>`. It starts a fresh planner session for the follow-up's destination, with the follow-up as its input. This session carries on with its own target.
 
-**Before the call.** Make sure the follow-up's note says what the new session needs, because the new session receives the follow-up and nothing of this conversation. The owner's "now" also confirms a follow-up that is still `unconfirmed`: run `osgk follow-up point` with their words first.
+**Fresh, or a branch.** The new session works on another target, so this session cannot carry that work on itself. Start it fresh, from the follow-up's note: that is the usual reset (`sessions.context`). Start it as a branch of this session only when the conversation itself is what the new session needs and the note cannot carry it (`osgk session branch --from-follow-up <id>`). Either way this session keeps its own target and stays open.
+
+**Before the call.** Make sure the follow-up's note says what the new session needs, because a fresh session receives the follow-up and nothing of this conversation. The owner's "now" also confirms a follow-up that is still `unconfirmed`: run `osgk follow-up point` with their words first.
 
 **What the call does.** It reads the follow-up and takes from it the target and the entry action: `idea.intent` for a new or an existing idea, and for a change the latest action its records allow to start (`routing.entry-action`). It starts a planner session labelled for that target, in the place where that target's sessions run. The packet carries the follow-up: its id, its summary, the owner's words and its analysis note.
 
@@ -201,7 +293,7 @@ Encourage: a follow-up the owner wants started now gets its own planner session 
 **Found later.** Nothing returns from the new session to this one. Tell the owner the new session's name, so that they can open it. Later it is found as its target's planner session, from the target's commits (`sessions.planner`, "Which session it is").
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 5); roadmap item A6b ("A new session from a follow-up": one step, a fresh planner session, found later from the idea's commits and their trailers; Pi's context-carrying fork only if a real case shows that the conversation itself was the needed input). Settles A6a's held item H-A6b-1 (`drafts/routing.mapping.md`); the changed sentence of preamble `follow-ups`, "Start now", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` (today an owner-requested session through the helper's non-change form, into the default Paseo workspace). The lookup from commits rests on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`).
+Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 5); roadmap item A6b ("A new session from a follow-up": one step, a fresh planner session, found later from the idea's commits and their trailers; Pi's context-carrying fork only if a real case shows that the conversation itself was the needed input). The owner reversed that last line at the early read (owner, 2026-11-16; design D5, C2): a branch is designed now, and "Fresh, or a branch" says when it is used (mapping, departure D5). Settles A6a's held item H-A6b-1 (`drafts/routing.mapping.md`); the changed sentence of preamble `follow-ups`, "Start now", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` (today an owner-requested session through the helper's non-change form, into the default Paseo workspace). The lookup from commits rests on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`).
 
 ## sessions.waiting · Waiting for a session's result
 
@@ -230,12 +322,12 @@ Encourage: a short result is collected in the same turn, a long one never holds 
 
 Both ways lead to the same commit. Do not start an action that the records show has already started.
 
-**Say what is running.** While another session is working on the target, say so in one line when the owner writes, with that session's name. Then answer.
+**Say what is running, and how far it is.** When the owner writes while another session is working on the target, report that session's progress before you answer: its name, the tasks done and still open in the task ledger (fact `plan.progress`), and its last commit. Report only what the session has recorded. There is no live feed.
 
 **A session with no owner.** A session that runs a whole action and starts workers, such as an executor, waits for them in its turn with repeated `wait` calls, however long they take. It has no owner message to wait for.
 
 **Kit source:**
-The change's confirmed meaning, decision 5 (owner, "approve", 2026-11-16: for short sessions the planner waits in its turn; for long ones it ends its turn and the result is committed to the records; "The design must work without live delivery") and "What is uncertain" (waking an idle planner session from outside is unproven in Pi). Baseline: `.openspec-kit/standards/review-and-response.md#Freeze a contained packet`, `.openspec-kit/standards/isolated-agent-profiles.md` and `openspec/specs/governed-review/spec.md` (a running local review is polled with `review-poll` until it ends: ten minutes a call, a five-minute stall, sixty minutes in all, no partial result); `.openspec-kit/standards/harness-workspaces.md#Work sessions` ("The planner must end its turn after launching work and wait for the return without polling"). "Read what the session did" is the owner's general rule of 2026-11-09 in `drafts/execute.md` (`delegate-tasks`), restated here for every waiting session. Drift row SD7; the changed sentence of `reviewer-dispatch` is held item H-S12 of the mapping.
+The change's confirmed meaning, decision 5 (owner, "approve", 2026-11-16: for short sessions the planner waits in its turn; for long ones it ends its turn and the result is committed to the records; "The design must work without live delivery") and "What is uncertain" (waking an idle planner session from outside is unproven in Pi). Baseline: `.openspec-kit/standards/review-and-response.md#Freeze a contained packet`, `.openspec-kit/standards/isolated-agent-profiles.md` and `openspec/specs/governed-review/spec.md` (a running local review is polled with `review-poll` until it ends: ten minutes a call, a five-minute stall, sixty minutes in all, no partial result); `.openspec-kit/standards/harness-workspaces.md#Work sessions` ("The planner must end its turn after launching work and wait for the return without polling"). "Read what the session did" is the owner's general rule of 2026-11-09 in `drafts/execute.md` (`delegate-tasks`), restated here for every waiting session. "Say what is running, and how far it is" carries the owner's wish at the early read to see a status update from the task ledger during a long execution (owner, 2026-11-16; design D5, A3). Drift row SD7; the changed sentence of `reviewer-dispatch` is held item H-S12 of the mapping.
 
 ## sessions.orchestration · Flexible orchestration
 
@@ -249,7 +341,7 @@ pasted
 Encourage: the owner gets the sequence of sessions and models that suits the work, by prescribing it or by asking for one. Prevent: an orchestration that drops a record, an approval or a review; a sequence the owner never saw; a quiet departure from what was agreed; or a substituted model.
 
 **Statement:**
-**A default pattern.** The routes, the profiles and the models of the actions are a default pattern, not a fixed one. The model the plan names, the model tiers and the executor levels are parts of it. The default applies wherever the owner and an agreed orchestration say nothing.
+**A default pattern.** The routes, the profiles and the models of the actions are a default pattern, not a fixed one. The model the plan names, the model tiers, the executor levels and the default of `sessions.context` are parts of it. The default applies wherever the owner and an agreed orchestration say nothing.
 
 **The owner prescribes.** The owner may prescribe who does the work, in any detail: from naming one model for one session to laying out every part, with its session, its model and its order. Their words are the approval. Ask nothing more, unless something they prescribed is unclear or cannot be done.
 
@@ -264,9 +356,9 @@ Encourage: the owner gets the sequence of sessions and models that suits the wor
 
 **An unavailable model stops the work.** When a model that the orchestration names cannot be used, stop and tell the owner. Never substitute another.
 
-**Running it.** Start each session of the orchestration with `osgk session start`, with the pair and the task that the orchestration names. The approved orchestration covers those launches (`sessions.launches`, "Who approves which launch"). Wait as `sessions.waiting` says: a part that takes long is a long session. Commit each part's result before the next part starts, so that the sequence can be followed from the records.
+**Running it.** Start each session of the orchestration with `osgk session start`, with the pair and the task that the orchestration names. The approved orchestration covers those launches (`sessions.launches`, "Who approves which launch"). Where the orchestration names a part's session, that settles its context. Where it says nothing, `sessions.context` applies. A part that carries one conversation on with another model starts as a branch (`sessions.context`, "Changing the model partway"). Wait as `sessions.waiting` says: a part that takes long is a long session. Commit each part's result before the next part starts, so that the sequence can be followed from the records.
 
-**A project's own sessions.** A project that orchestrates work of its own, outside the actions, uses the same interface. Its planner session is labelled OPERATE with the operation's name. It starts its work sessions with `start`, and each of them returns to it with `return`, which goes to the session that started it.
+**A project's own sessions.** A project that orchestrates work of its own, outside the actions, uses the same interface. Its planner session is labelled OPERATE with the operation's name. It starts its work sessions with `start`, sends more work to one of them with `send`, and each of them returns to it with `return`, which goes to the session that started it.
 
 **Kit source:**
 Owner, 2026-11-16 (roadmap source direction, the three directions set while A6b was being started; roadmap item A6b, "Flexible orchestration"); the change's confirmed meaning, decision 4 (the four limits, with the two clarifications: "when you prescribe something in chat, your words are the approval; and an unavailable model stops the work and is never substituted"). The example the roadmap names is A6a's sittings table (`openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`). Parts of the default pattern: `model-roles` (tiers; no substitution), the owner's Q7 answer on executor levels (`drafts/execute.mapping.md`, Q7, held for A4b and C1). Baseline for "A project's own sessions": `.openspec-kit/standards/harness-workspaces.md#Work sessions` and `#Work transitions inside a stage` (the work identity, `mark-planner --work-id`, `return --work-id`), drift rows DR7 and DR8.
@@ -291,6 +383,8 @@ Encourage: every integration leaves the repository and the list of sessions tidy
 - that branch's worktree;
 - the operation's own scratch folders;
 - the operation's own finished worker sessions, which are closed.
+
+No other session is closed without the owner's answer that names it: not a session of another target, and not a planner session.
 
 **Listed with a recommendation.** The operation also looks for other leftovers. It lists each one for the owner, with what it is, why it looks finished and one recommendation: remove it, or keep it, with the reason. The leftovers it looks for are:
 
@@ -318,7 +412,7 @@ Each one is removed only on the owner's answer. The answer releases exactly what
 **Report.** The closing message reports every candidate as removed, or as kept with the command's own reason, and says what became of the local default branch.
 
 **Kit source:**
-Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held item H-L1 as the owner widened it); the change's confirmed meaning, decision 2 (the three classes, word for word). Baseline it starts from: today's `osgk branch-cleanup` and its release rules (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`: creator release for what the same operation created and finished with, owner release by exact branch); `.agents/skills/osgk-roadmap-develop/SKILL.md` (the entry inventory, the release question and the return's report: today the sweep of other leftovers runs only there; drift rows SD10 and SD11); `.openspec-kit/standards/harness-workspaces.md#Completion and retained workspaces`. It is a third moment for `osgk follow-up list --orphaned`: the amended paragraph of `routing.follow-up-outcomes`, "Cleanup", is held item H-S16 of the mapping. The replacement Definition and Effects of `branch-cleanup` are held items H-S9 and H-S10. Settles A6a's held item H-L1 (`drafts/routing.mapping.md`).
+Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held item H-L1 as the owner widened it); the change's confirmed meaning, decision 2 (the three classes, word for word). Baseline it starts from: today's `osgk branch-cleanup` and its release rules (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`: creator release for what the same operation created and finished with, owner release by exact branch); `.agents/skills/osgk-roadmap-develop/SKILL.md` (the entry inventory, the release question and the return's report: today the sweep of other leftovers runs only there; drift rows SD10 and SD11); `.openspec-kit/standards/harness-workspaces.md#Completion and retained workspaces`. It is a third moment for `osgk follow-up list --orphaned`: the amended paragraph of `routing.follow-up-outcomes`, "Cleanup", is held item H-S16 of the mapping. The replacement Definition and Effects of `branch-cleanup` are held items H-S9 and H-S10. "Removed without asking" carries the owner's answer at the early read that other sessions are closed only cautiously, with explicit approval (owner, 2026-11-16; design D5, A10). Settles A6a's held item H-L1 (`drafts/routing.mapping.md`).
 
 ## sessions.another-repository · A session in another repository
 
@@ -338,7 +432,7 @@ Encourage: something that belongs to another repository is raised there, under t
 
 **A qualified checkout on this host.** The session starts only in a checkout on this host that is verified, from Git, to be that repository (a qualified checkout). Run that repository's own `osgk session start`, from its primary checkout. That repository's rules then place, label and admit the session.
 
-**It is a planner session there.** The new session is a planner session of the other repository, for the idea it is given, and it enters that repository's own `idea.intent`. It takes no authority, label or rule from this session. Nothing returns here: this session does not wait for it, read it or close it. Tell the owner its name and where it runs.
+**It is a planner session there.** The new session is a planner session of the other repository, for the idea it is given, and it enters that repository's own `idea.intent`. It takes no authority, label or rule from this session. It starts fresh, from the cleaned text and nothing of this conversation, and is never started as a branch. Nothing returns here: this session does not wait for it, read it or close it. Tell the owner its name and where it runs.
 
 **No qualified checkout.** When this host has no qualified checkout of that repository, start nothing. Give the owner the text, with the sensitive detail removed, to take there themselves.
 
@@ -358,17 +452,17 @@ helper
 draft
 
 **Definition:**
-**What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has seven operations: `start`, `return`, `wait`, `read`, `find`, `label` and `close`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
+**What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has nine operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find`, `label` and `close`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 
 **No list of sessions.** The interface keeps no list or index of sessions. A target's sessions are found from the target's commits. What a session is (its label, its profile and the session that started it) is stored with the session itself.
 
-**A session's reference.** Each session has one reference, a text that the adapter issues and that only the adapter interprets. `start` issues it for a session it starts. A session that the owner opened by hand gets its reference when its label is first written. Every other operation takes a reference. The record header's `session` field holds it, and so does a trailer of each commit the session makes (schema §7).
+**A session's reference.** Each session has one reference, a text that the adapter issues and that only the adapter interprets. `start` and `branch` issue it for a session they start. A session that the owner opened by hand gets its reference when its label is first written. Every other operation takes a reference. The record header's `session` field holds it, and so does a trailer of each commit the session makes (schema §7).
 
 **A session's state.** `running`: the session is in a turn. `idle`: it is open and waiting. `closed`: it was stopped and marked closed, and its files are kept. `missing`: the adapter cannot find it.
 
 **`start`.** `osgk session start` starts one session and delivers its packet. It takes:
 
-- the profile (`planner`, `worker`, `reviewer` or another profile of the catalogue);
+- the profile (`planner`, `executor`, `worker`, `reviewer` or another profile of the catalogue);
 - the target and the action, for governed work, which become the session's label; or a short title, for a session that is not governed, which gets no label;
 - the model and reasoning pair, with where it comes from: the plan, an agreed orchestration, the owner's words or the profile's role. `model-roles` resolves and checks it;
 - the approval: the owner's words, once, or the owner act that covers the launch (`sessions.launches`, "Who approves which launch");
@@ -376,6 +470,7 @@ draft
 - the task text, for a session outside a route, with who wrote it;
 - `--from-follow-up <id>`, in place of the target, the action and the task (`sessions.from-a-follow-up`);
 - `--replaces <reference>`, for a session that the new one replaces;
+- `--unit <name>`, when a plan or an agreed orchestration runs several units of one action at once;
 - `--wait`, to wait for the result in the same call, and `--ceiling <minutes>`, the longest the session may run.
 
 **What `start` checks first.** It checks the whole call before it does anything. A refusal starts nothing, and lists every problem with its fix and a corrected call. It refuses:
@@ -384,6 +479,7 @@ draft
 - a pair that is unavailable, which is never substituted;
 - a launch that no approval covers under the project's setting;
 - a caller that is working on a different change from the one named;
+- a session that would overlap: an open session already has the same target, action and profile, and the call names no unit of its own. The refusal names the session it found. For the profile `planner` the action is not compared, because a target has one planner session. The check looks among the target's sessions as `find` lists them;
 - a place that does not exist, that is not a registered worktree or checkout of the expected repository, or that matches more than one;
 - a caller whose own reference cannot be read, because the new session records it as the session that started it;
 - a host with too little free memory for one more session. It measures memory only, and sets no limit on the number of sessions.
@@ -401,7 +497,7 @@ It derives the repository, the branch, the commit and the default branch from Gi
 
 If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`.
 
-**The packet.** `start` and `return` compose the packet from structured fields. The caller writes none of it, except a task text. It holds:
+**The packet.** `start`, `branch`, `send` and `return` compose the packet from structured fields. The caller writes none of it, except a task text. It holds:
 
 - the target and the action to enter;
 - the repository, the branch and the commit;
@@ -420,7 +516,26 @@ It restates no scope, tasks, procedure or plan content. The identity of the hand
 
 Whenever nothing started, it also returns the packet as text that the owner can use to start the session by hand.
 
-**`return`.** `osgk session return` sends one packet to a session that already exists. No other operation does that. With a target, it goes to that target's planner session. With no target, it goes to the session that started the caller; this is for a session outside the actions. The packet names the route's commit, which holds the result. It finds the session from the target's commits, wherever that session's worktree is, and not from the caller's directory. It sends once and waits for no reply. It returns one of:
+**`branch`.** `osgk session branch` starts one session from a copy of another session's conversation, and delivers its packet. The conversation of the session it copies is left as it was. It takes:
+
+- the reference of the session to copy. That session is the caller itself, or a session that the caller started and that is `idle`. A copy of the caller is taken when the caller's turn ends;
+- everything that `start` takes, except the profile, which is that of the session it copies. The pair may be another one: this is how one conversation is carried on with a different model;
+- `--replaces <reference>`, naming the session it copies, when the branch takes that session's work over.
+
+It checks everything that `start` checks and refuses in the same way. A branch that would do the same work as the session it copies, without replacing it, is an overlap and is refused. It stores with the new session the reference of the session it copied. It returns what `start` returns, and one result more: `cannot-branch`, with the reason, when the harness cannot copy the session. Nothing has started then, and the caller starts a fresh session (`sessions.context`, "When neither can be done").
+
+**`send`.** `osgk session send` sends one message to a session that the caller started, so that the session carries its work on (`sessions.context`). It takes the session's reference, and one of two things:
+
+- a route's packet, when a route hands the work back to that session. The command composes it as `start` does;
+- a text, such as a correction to a unit or a briefing on an answer, marked as the owner's words or the agent's.
+
+With `--wait`, it waits for the result in the same call. It sends once. It changes nothing of the session: its profile, its pair, its place and its label stay as they are. It returns one of:
+
+- `delivered`: the session received the message and started a turn. With `--wait`, it also gives the result, as `wait` returns it.
+- `not-delivered`, with the reason: the session is in a turn, is closed or missing, or the harness cannot deliver into it. Nothing was sent, and the caller resets the context (`sessions.context`).
+- `refused`: the caller did not start that session, or the call is badly formed.
+
+**`return`.** `osgk session return` sends one packet back up: to the target's planner session, or to the session that started the caller. `send` is the only other operation that sends to a session that already exists, and it goes the other way. With a target, it goes to that target's planner session. With no target, it goes to the session that started the caller; this is for a session outside the actions. The packet names the route's commit, which holds the result. It finds the session from the target's commits, wherever that session's worktree is, and not from the caller's directory. It sends once and waits for no reply. It returns one of:
 
 - `delivered`: the session received the packet.
 - `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role.
@@ -458,18 +573,20 @@ A session with no label keeps the name the harness gave it, or the title it was 
 
 **`close`.** `osgk session close` stops a session and marks it closed: its state becomes `closed`, and its name gains `closed · ` at the front. It never deletes a session's files. It takes a reference. With none, it closes the calling session once its turn ends. It closes a session only when one of these is true:
 
-- the caller started it;
-- it is a worker's or an executor's session of the caller's own target, named by that target's commits;
-- it is the older planner session that a fresh planner session of the same target replaces;
+- the caller started it, and it has finished (`sessions.route-kinds`, "When a session has finished");
+- it is a finished worker's or executor's session of the caller's own target, named by that target's commits;
+- it is a planner session, and the owner's explicit yes names it (`sessions.planner-session`, "Taking over or replacing");
 - the owner's answer at a cleanup names it (`sessions.cleanup`).
+
+The call passes the owner's words for the last two.
 
 It does not close a `running` session. The one exception is a route's command that stops a live execution (`execution-stop`). It returns `closed`, `already-closed`, `left` with the reason, or `refused`.
 
 **Effects:**
-`start` starts one session, and closes the session it replaces. `return` sends one packet, or starts one fresh planner session. `label` writes the calling session's label and name. `close` stops one session and marks it closed. `wait` stops a session that is still running at its ceiling, and is otherwise read-only. `read` and `find` are read-only. No operation writes to the repository, commits, pushes or deletes a session's files.
+`start` starts one session, and closes the session it replaces. `branch` starts one session from a copy of another's conversation, and closes the session it replaces. `send` sends one message to a session that the caller started. `return` sends one packet, or starts one fresh planner session. `label` writes the calling session's label and name. `close` stops one session and marks it closed. `wait` stops a session that is still running at its ceiling, and is otherwise read-only. `read` and `find` are read-only. No operation writes to the repository, commits, pushes or deletes a session's files.
 
 **Kit source:**
-Owner, 2026-11-15 and 2026-11-16 (roadmap item A6b, "A harness-neutral session interface": start a session with its profile, model and label; send a return; wait for or read a result; find a target's sessions; read or write the label; and close; "No stored session index"; "Nothing in the design depends on Paseo"); the change's confirmed meaning (outcome part 6, and decision 1 for `label`: the label is stored with the session and shown as its name in the harness's own session list). `label` settles A6a's held items H-A6b-2 and H-A6b-7, and returns the label it replaces as H-A4b-4 asks (`drafts/routing.mapping.md`). Baseline it replaces at cutover: `.openspec-kit/bin/session-handoff.mjs` and `.openspec-kit/lib/session-handoff/` (`start`, `close-source`, `mark-planner`, `return`, `review-poll`, with the Paseo CLI behind them); `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Bounded launch recovery`, `#Host memory admission`, `#Return to the planner`, `#Work sessions`; `openspec/specs/governed-work/spec.md` (the helper validates the whole call before any effect; it derives only values it can prove; only `close-source` and `return` address sessions the helper did not start; session titles are helper-built). The lookup from commits and the stored parent link rest on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`); the session trailer is held item H-S2 of the mapping. The improvement packets `improvements/features/title-close-and-resume-job-workers/` (K1: the profile in the name; K2: `--replaces`) and `improvements/bugs/kit-work-return-across-worktrees/` (`self`; a return found from commits, across worktrees) are inputs. How each operation maps to Pi, and what a Claude Code adapter would need: `# Harness adapters` below.
+Owner, 2026-11-15 and 2026-11-16 (roadmap item A6b, "A harness-neutral session interface": start a session with its profile, model and label; send a return; wait for or read a result; find a target's sessions; read or write the label; and close; "No stored session index"; "Nothing in the design depends on Paseo"); the change's confirmed meaning (outcome part 6, and decision 1 for `label`: the label is stored with the session and shown as its name in the harness's own session list). `label` settles A6a's held items H-A6b-2 and H-A6b-7, and returns the label it replaces as H-A4b-4 asks (`drafts/routing.mapping.md`). Baseline it replaces at cutover: `.openspec-kit/bin/session-handoff.mjs` and `.openspec-kit/lib/session-handoff/` (`start`, `close-source`, `mark-planner`, `return`, `review-poll`, with the Paseo CLI behind them); `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Bounded launch recovery`, `#Host memory admission`, `#Return to the planner`, `#Work sessions`; `openspec/specs/governed-work/spec.md` (the helper validates the whole call before any effect; it derives only values it can prove; only `close-source` and `return` address sessions the helper did not start; session titles are helper-built). The lookup from commits and the stored parent link rest on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`); the session trailer is held item H-S2 of the mapping. The improvement packets `improvements/features/title-close-and-resume-job-workers/` (K1: the profile in the name; K2: `--replaces`) and `improvements/bugs/kit-work-return-across-worktrees/` (`self`; a return found from commits, across worktrees) are inputs. `branch` and `send` were added by F1 for the session context (owner, 2026-11-16, at the early read; design D5, "Owner corrections at the early read", C2, item 10), the overlap check of `start` carries the owner's wish for a safeguard against overlapping sessions (A8), and the third condition of `close` carries the owner's answer that another session is closed only with explicit approval (A10). How each operation maps to Pi, and what a Claude Code adapter would need: `# Harness adapters` below.
 
 # Harness adapters
 
@@ -489,6 +606,11 @@ Pi 1.5.2. The files named are in Pi's installed documentation, `~/.local/share/n
 | `start` | Check that the session exists in the intended place | The session header's `id` and `cwd`, read from the session file | `session-format.md` › "File Location", "SessionHeader"; `json.md` › "Session header" | Finding a session's file by its id and reading its header: proven by B3. Comparing `cwd`: documented, not proven here |
 | `start` | Deliver the packet as the first message, in a process that outlives the caller | `pi -p "<packet>"`, which runs the prompt and exits; or `--mode rpc`, a long-lived process that takes more prompts; or the SDK's `session.prompt()` | `cli.md` › "Invocation and output"; `cli-integration.md` › "Print to stdout", "Control Pi with RPC"; `sdk.md` › "Prompting" | Documented, not proven here. Pi writes nothing to disk until the first message (B3) |
 | `start` | Refuse when the host has too little memory | Nothing. The adapter measures memory itself, as today's helper does | none | The adapter's own; not Pi's |
+| `start`, `branch` | Look for an open session with the same target, action and profile | As for `find`: the target's commits, then each session's stored label; and the SDK's session listing, for a session that has committed nothing | none (Git); `sdk.md` › "Session storage" | As for `find`: the lookup from commits is proven by B3; the listing is documented, not proven here |
+| `branch` | Start a session from a copy of an idle session's conversation, with a chosen reference, and leave the original as it was | `pi --fork <path\|id>`, which forks a session into a new session in the current directory, with `--session-id <id>` to choose the new id and `-p "<packet>"` to deliver the packet. The new session's header records the session it came from (`parentSession`) | `cli.md` › "Sessions" (`--fork`; "Combine it with `--fork` to choose the new ID"); `sessions.md` › "Continue or switch sessions" (the table of working directories; "The original stays unchanged") and "Choose how to branch"; `session-format.md` › "SessionHeader" | Documented, not proven here. B3 forked no session |
+| `branch` | Run the branch on another model and reasoning pair | `--model <provider/id>` and `--thinking <level>`, given at the start with `--fork`. For a session that the adapter's own process holds: the RPC command `clone`, then `set_model` and `set_thinking_level` | `cli.md` › "Models", "Sessions"; `rpc-commands.md` › "clone", "set_model", "set_thinking_level" | Documented, not proven here. `cli.md` lists what `--fork` cannot be combined with, and `--model` is not among them; it does not show the two together |
+| `send` | Deliver a message to an idle session that the caller started, so that it runs another turn | Open the session again and prompt it: `pi --session <path\|id> -p "<message>"`, which resumes the session in its working directory. For a session that the adapter's own process holds: the RPC command `prompt` | `cli.md` › "Sessions" (`--session`), "Invocation and output"; `rpc-commands.md` › "prompt" | Documented, not proven here. B3 did not continue a session |
+| `send` | Refuse to send into a session that is in a turn | For a session in the adapter's own process: the RPC command `get_state` (`isStreaming`); and `prompt` returns an error while the agent is streaming, unless a `streamingBehavior` is given. Otherwise the adapter's own knowledge of the process it started | `rpc-commands.md` › "get_state", "prompt" ("During streaming") | Documented, not proven here. For a session in a process the adapter did not start, Pi documents no way, and the operation returns `not-delivered` |
 | `return` | Deliver a packet to a session that no process has open | Open the session again and prompt it: `pi --session <id> -p "<packet>"`, or the SDK's `SessionManager` and `session.prompt()` | `cli.md` › "Sessions"; `sdk.md` › "Session storage", "Prompting" | Documented, not proven here. B3 did not continue a session |
 | `return` | Deliver a packet to a session that the adapter's own process holds | The RPC commands `prompt` and, while the session is in a turn, `follow_up` | `rpc.md` › "Run lifecycle"; `rpc-commands.md` › "prompt", "follow_up" | Documented, not proven here |
 | `return` | Deliver a packet to a session that the owner has open in a terminal | Only from inside that process: an extension calls `pi.sendUserMessage(content, { deliverAs: "followUp" })`. Pi documents no way to do it from outside the process, and no way to tell from outside whether a process has the session open | `extensions.md` › "pi.sendUserMessage(content, options?)" | Documented, not proven here. Without the extension the operation returns `left-in-records`, which the design allows for |
@@ -516,6 +638,9 @@ Claude Code 2.1.321. Not built: no Claude Code adapter is part of this design or
 | `start` | Store the label, the profile and the starting session with the session | Gap: `claude --help` shows a display name (`-n`, `--name`) and no other data stored with a session. The adapter would need a documented place for them, or would carry them in the name | Not built; gap |
 | `start` | Read the caller's own reference | Gap: `claude --help` shows no way for a command the session runs to learn its own session id. The adapter would need one from Claude Code's documentation | Not built; gap |
 | `start` | Check that the session exists in the intended place | `claude agents`, which lists background sessions; `--output-format json` on the first run | Not built |
+| `start`, `branch` | Look for an open session with the same target, action and profile | Git, as for every adapter, and `claude agents`, which lists background sessions. The stored label has the gap named above | Not built; gap as for the stored label |
+| `branch` | Start a session from a copy of another session's conversation, on a chosen model | `claude --resume <id> --fork-session -p "<packet>"`, which creates a new session id when it resumes, with `--model <model>` and `--effort <level>`. Gap: `claude --help` does not say whether `--session-id` chooses the id of the copy | Not built; gap |
+| `send` | Deliver a message to an idle session that the caller started | `claude --resume <id> -p "<message>"`; with `--bg`, the session continues in the background under the same id. Gap: when the session is already running, `--bg` starts a copy and says so, which the adapter would have to refuse | Not built; gap for a session that is in a turn, where the operation returns `not-delivered` |
 | `return` | Deliver a packet to a session that already exists | `claude --resume <id> -p "<packet>"`; with `--bg`, the session continues in the background. For a session open in a terminal, `claude --help` shows no way to deliver from outside | Not built; a gap for an open session, where the operation returns `left-in-records` |
 | `wait` | Know when a turn has ended, and read the last reply | `claude -p --output-format json` returns one result when the run ends; `--output-format stream-json` streams it; `claude logs <id>` prints a background session's recent output | Not built |
 | `read` | Read a session's state, name and last reply | `claude agents` and `claude logs <id>` | Not built |

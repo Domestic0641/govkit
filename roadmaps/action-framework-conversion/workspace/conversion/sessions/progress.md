@@ -153,3 +153,30 @@ It was run again after this section was written, with the same result except `ch
 - The Pi table was written from Pi 1.5.2's installed documentation and the B3 report. No Pi command was run.
 - The Claude Code table was written from `claude --help` (2.1.321) only. Its four gaps mean "not shown by `--help`", not "impossible".
 - The 30 changed sources were read as diffs between `64424a6f` and `137ebaa3`. `harness-workspaces.md` was read in full at the base. The other changed sources were not read in full.
+
+## Sitting F1 (the owner's answers and corrections; Claude Fable 5.2, high; 2026-11-16)
+
+Started at `9812654d`, on `change/design-planner-session-and-launches`, with a clean worktree and none of F1's commits present. F1 applies design D5, "Owner corrections at the early read": C1, C2, C3 and Q1, and the text changes A3, A8, A10 and A11.
+
+| Step | State | Commit |
+|---|---|---|
+| 1. Rules and the interface | done | `F1 rules` |
+| 2. Held text and the mapping | not started | |
+| 3. The owner's sheet, the pass and the check | not started | |
+
+### Step 1: rules and the interface
+
+- **Read:** the confirmed meaning and the proposal's "Correction to the confirmed meaning"; design D5 in full, D6, D7 and D8; `plan-review.md`, "Execute escalation: owner's read (design D6)", with the owner's three messages and the sorting A1 to A12; this file and S1's handoff note; `for-owner.md`, `drafts/sessions.md` and `drafts/sessions.mapping.md` in full; schema §1, §2, §3 (delegate), §4, §6, §6a, §6b and §7; `drafts/execute.md` (`change.execute`) and Q7 in its mapping; in `openspec-kit2/framework.md`: `change.propose`, `review.planning`, `owner.authority`, `owner.requests`, `owner.continue-or-stop`, the preamble topics `blocked-route`, `context-rules`, `record-header` and `open-items`, the `change-ledger` item and the profiles; `review.planning` and `review.dispose` in `drafts/review.md`; `.openspec-kit/standards/planning-and-exploration.md`, "Add requirements for protected planning meaning", and `.agents/skills/osgk-plan-review/SKILL.md`, "Stop and return"; Pi's installed documentation (`pi --version`: 1.5.2; `cli.md` › "Sessions", "Models", "Invocation and output"; `sessions.md` › "Continue or switch sessions", "Choose how to branch"; `rpc-commands.md` › "prompt", "follow_up", "set_model", "fork", "clone"; the fork and clone lines of `session-format.md`, `sdk.md` and `extensions.md`); `claude --version` (2.1.321) and `claude --help`.
+- **Result:** `drafts/sessions.md` now holds eleven rules, the command `session` with nine operations, and the two adapter tables.
+  - **C1.** `sessions.owner-questions` is rewritten: a worker never asks the owner and writes its exact question into the records; the planner settles the question itself when it may; a question that needs the owner's authority goes to the owner, in the planner's own words, with the core issue and the facts unchanged; the owner's exact answer is recorded; the planner may brief the worker.
+  - **C2.** The new rule `sessions.context` ("Resume, branch or fresh") carries items 1 to 11. The second route kind of `sessions.route-kinds` is "hand the work to another session, which returns to its caller", and "When a session has finished" no longer has a session close itself after its return. `sessions.owner-questions`, `sessions.launches`, `sessions.from-a-follow-up`, `sessions.orchestration` and `sessions.another-repository` each say what the context rule means for them.
+  - **The interface.** Command `session` gains `branch` and `send`, each with what it takes and returns. `start` gains the overlap check (A8) and `--unit`. The Pi table has five new lines and the Claude Code table three.
+  - **Q1.** `sessions.launches` › "The model" begins with the sentence that a profile never fixes a model.
+  - **C3.** The second row of the launch table is now "The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan", and the paragraph "Execution follows the approval of the meaning" follows the table.
+  - **A3.** `sessions.waiting` › "Say what is running, and how far it is", and `sessions.planner` › "At each owner message".
+  - **A8.** `sessions.launches` › "No second session for the same work", and command `session` › "What `start` checks first".
+  - **A10.** `sessions.planner` › "Never two"; `sessions.planner-session` › "Taking over or replacing"; `sessions.route-kinds` › "A new planner session" and "When a session has finished"; `sessions.cleanup` › "Removed without asking"; command `session` › "`close`".
+  - **A11.** `sessions.planner` stays always-on with four paragraphs: "One session", "Never two", "At each owner message" and "No state line". The other paragraphs are the new rule `sessions.planner-session`, which is pasted.
+- **Ids:** the two new ids, `sessions.context` and `sessions.planner-session`, are not ids of `openspec-kit2/framework.md` or of `drafts/routing.md`, `review.md`, `execute.md` or `complete.md` (checked against every `## ` heading of those files). The nearest are the preamble topic `context-rules` and the command `session-label`.
+- **Check:** the script's `--check` reports no failure after this step. No rule or command names a harness.
+- **For step 2:** the drafts cite two held items that do not exist yet: H-S30 (each action's considerations for `sessions.context`) and the extended H-S1 and H-S2 (schema §6a and the one-line record in the route's commit). These held texts quote a rule that changed and must change with it: H-S4 and H-S5 (`session-launch`), H-S13 (`blocked-route`), H-S14 (b), H-S17, H-S18 (a), H-S19 and H-S21. These locators of `rows.md` moved to `sessions.planner-session`: R2311b, R2376b, R982, R985, DR6 and DR8.
