@@ -33,3 +33,33 @@ fallback; the 22-file layout stays. The runner's file-timeout defect
 Item 3c, through Improvement Capture as separate work outside this change.
 Route: CR1, CR3 and CR4 go to a new executor (`osgk-change-execute`). Its
 delivery returns here for round 2 (bounded, context-integrated).
+
+## Round 2 (correction return, coverage bounded, context-integrated Stage 1)
+
+- Entry: automatic (Execute correction return). Baseline `c3e72135b`;
+  delivered `9efc302c8`, clean. Changed: `docs/testing.md`, `evidence.md`,
+  `evidence/timings.md`, `evidence/lane-final.log` (added),
+  `evidence/integration-check-final.log` (removed). No code, test or spec
+  change.
+- Stage 1 (presiding session):
+  - CR1 fixed: all 22 files listed; the sum is 133.5 s against the 100 s
+    target. By group: cleanup 17.7/20, integration 22.7/25, rehearsal 86.5/40,
+    transaction 6.6/15. Lane 56.4 s against the about 40 s guidance.
+  - CR3 fixed: all six template users and the support fixtures are named.
+  - CR4 fixed: 3.4/4.1 reconciled, the `/tmp` reference removed, and the
+    unexplained failure stated as a risk.
+  - The declared check passed on tree `03de06aa`, which differs from the
+    checkpoint only in `evidence.md`.
+  - `openspec validate --strict` and `test-rules --check` pass;
+    `TEST_LIMITS` is unchanged.
+- Practice archive: plain run `whitespace-failed`. The cause is trailing
+  spaces (`hint: ` lines) in the raw captured outputs
+  `evidence/lane-after.log`, `evidence/lane-baseline.log` and
+  `evidence/pre-integration-check.log`. With those three passed as
+  `--preserved-evidence` the run `passed`. Disposition: these are unedited
+  captured test output, qualified as preserved evidence. Change Complete must
+  pass the same three `--preserved-evidence` paths.
+- Stage 2: no new correction. The time targets are missed (summed and lane).
+  The design says a miss goes to Human Acceptance and is not a failure.
+- Result: acceptance-ready, pending owner Human Acceptance of the
+  deleted-claim table (one deletion: AE-7) and the time result.
