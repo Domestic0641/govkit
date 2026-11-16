@@ -173,9 +173,15 @@ All Paseo calls use the existing fake runner in `tests/session-handoff.test.mjs`
   same id does not make a planner here ambiguous. Also a planner found under
   the new label only, and one carrying both label styles counts once.
 - **E4 Regression:** the stub change (Decision 6) keeps all existing tests
-  passing; and the change-route `planner-wrong-worktree` case (line 1469)
-  and all existing work-return tests pass unchanged except label expectations
-  named in E2.
+  passing. The temporary `world()` directories are not Git repositories, so
+  `returnOptions` and the work-start helpers pass a `gitCommonDir` stub that
+  maps the workspace to one repository and `elsewhere` to another. The
+  change-route `planner-wrong-worktree` case (line 1469) passes unchanged.
+  Two existing work-return expectations change, and only these: the E2 label
+  expectations, and the work-route case at line 2459 (planner in
+  `elsewhere`), which now behaves as `planner-not-found` (manual handoff
+  without `--approval`; one fresh planner with it), because a planner in
+  another repository is not this work's planner.
 - **E5 Suites:** `node --test tests/session-handoff.test.mjs`, the full suite
   (`node scripts/test-rules.mjs`, as `docs/testing.md` describes), `openspec validate fix-work-return-to-change-executor --strict`,
   link checks and the staged whitespace check against the merge base.

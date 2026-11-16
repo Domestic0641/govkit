@@ -30,3 +30,32 @@ same-repository returns, existing planners kept, fail-closed start); they
 correct realization only. Correction class: bounded, within protected
 meaning; applied through Change Update in this session. Expected coverage of
 the next round: `bounded`, context-integrated Stage 1.
+
+## Round 2 (bounded, context-integrated)
+
+- **Coverage / rigor:** `bounded` / Focused; Stage 1 in this session, no helper
+  call. Checkpoint under review `7170145c`; practice archive `passed`.
+- **Inspection:** Round 1 corrections are present and consistent across the
+  proposal, design Decisions 1–6, spec delta, tasks and Evidence Plan. No
+  `osgk-work-planner=<id>` spelling remains outside the quoted confirmation
+  and the rejected-alternative text.
+- **Finding R2-1 (medium, accepted, bounded):** E4 said all existing
+  work-return tests pass unchanged, but (a) `world()` directories are not Git
+  repositories, so the new repository filter needs an injected `gitCommonDir`
+  in the existing tests, and (b) the work-route `planner-wrong-worktree` case
+  (test line 2459) now behaves as `planner-not-found`, so with `--approval`
+  it starts one fresh planner. That is consistent with the corrected spec (a
+  planner in another repository is not this work's planner) but must be
+  stated. Correction: E4 rewritten to name the stub and both changed
+  expectations. Outcome and protected meaning unchanged.
+- **Result:** after R2-1, no item needs disposition. Plan stable.
+
+### Acceptance preview
+
+- Automated Evidence: E1–E5 as in the design's Evidence and Acceptance Plan,
+  recorded in `evidence.md`. Task 1.4 makes one real-daemon label write on the
+  executor's own session through `mark-planner --work-id`.
+- Human Acceptance: none planned; acceptance is by Change Review of E1–E5.
+- Execution authority: the owner's "approve." on the confirmed plan covers
+  Change Execute once this review returns the plan stable (proposal,
+  Confirmed meaning).
