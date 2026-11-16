@@ -599,3 +599,25 @@ blocker: no earlier escalation in `evidence.md`).
     full set. The envelope adds S3r2.
   - Tasks 7.1 to 7.5: CR4 clause, 3r2, CR1 and CR3 currency, scoped
     checks, and handoff to Change Review round 2.
+
+### CR-R1 return: Plan Review (bounded, context-integrated)
+
+- **Placement:** tip `c0b45437`, worktree clean.
+- **Readiness:**
+  - `isPlanningComplete: true`; strict validation passes.
+  - 23 tasks: 18 done, 7.1 to 7.5 open.
+  - The practice archive reports `passed`, with no findings.
+- **Check:**
+  - The S3 task-file diff since `74e1acc9` changes only step 2 (line 9's
+    set, with its extraction boundaries) and the DIRECT criterion (strict
+    ordering and the `Yes` turn). The owner approved both on 2026-11-16.
+  - Step 1's phrase "it is `S1 done`, or `R1 remediation` on a rerun" does
+    not name 3r2's commit. Task 7.2 names it (7.1's commit), so this needs
+    no change.
+  - D1, D8, the Evidence row and the envelope agree with tasks 7.1 to 7.5.
+  - Models are unchanged.
+  - No new defect.
+- **Result:** stable at `c0b45437`. Execution resumes at 7.1 in a fresh
+  Change Execute session. Authority: the owner's execution "Yes" and the
+  2026-11-16 "Approve" for CR-R1. The separate ask before each launch is
+  waived, as before.
