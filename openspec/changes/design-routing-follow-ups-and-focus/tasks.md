@@ -153,5 +153,5 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 ## 11. Owner direction after the review of D11 (owner "approve", 2026-11-16; `C/findings.md`; design D12; D8 waived for this one pass)
 
 - [x] 11.1 The planner applies design D12 and Review Findings 1 to 7 of the review of D11 to `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/drafts/complete.md` (closing message only) and `W/conversion/routing/for-owner.md`, with D12 and the records, in one commit.
-- [ ] 11.2 Checks on that commit: byte identity of the always-on rules, the locator check, the workspace checks, `openspec validate --strict`, whitespace, and the practice archive. Record in `C/evidence.md` §15.
+- [x] 11.2 Checks on that commit: byte identity of the always-on rules, the locator check, the workspace checks, `openspec validate --strict`, whitespace, and the practice archive. Record in `C/evidence.md` §15.
 - [ ] 11.3 One isolated review of that commit only (`claude-bridge/claude-opus-5-5`, high), saved under `C/evidence/`, with Stage 2 in `C/findings.md`. The terminal rule applies: a blocking defect goes to the owner.
