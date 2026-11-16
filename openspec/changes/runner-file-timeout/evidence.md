@@ -87,3 +87,11 @@ output tail:
 ```
 
 The lane was over budget but within its timeout, so it printed and did not fail. Run 1 is kept as a recorded intermittent failure; it is not described as passing. The unrelated session-handoff test appears load-sensitive and is outside this change.
+
+## Completion: pre-archive rehearsal
+
+- Origin item Status edit: no-op (standalone change, no roadmap file).
+- Accepted checkpoint A = `02c179a610cd46182ec861839caba4d906133fa7`; target T = `818866f4b1ca78b893076e10b3e42833641873aa` (main, also the planning base). No mechanical merge.
+- `openspec-archive-rehearsal.mjs --change runner-file-timeout --target-ref T --run-integration-check --json`: `passed`, whitespace findings none, `skip_specs: true` (no spec deltas).
+- `integrationCheck`: status `pass`, tree `67861c5ea98162ab0c440c05081a78952ce63ed9`, T `818866f4b1ca`, declaration from T digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 176288 ms. Pre-integration check: passed (rehearsal).
+- Saved rehearsal JSON (outside the repository): `/tmp/rft/rehearsal.json`.
