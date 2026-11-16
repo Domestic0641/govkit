@@ -4,7 +4,10 @@ Status: Proposed — owner direction (2026-11-12); revised 2026-11-15 from the
 testing and CI review (revision 2, owner decisions in its section 8), and
 corrected on 2026-11-15 after Item 2 to match its delivery, and on 2026-11-16
 to split Item 3 and drop large tests from OSGK, then after a strategy review
-to bound each change's total test cost.
+to bound each change's total test cost, and later that day to add a host
+test lock (Item 3e) and CI as the long-term direction (Item 5), then after
+a Fable 5.2 review to move the lock into the shared runner and split Items
+4 and 5.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -78,8 +81,13 @@ flowchart LR
     I3a --> I3a2[3a2. Run each tree once]
     I3a2 --> I3b[3b. Updater, preflight, session handoff]
     I3b --> I3c[3c. Pi extension, action runtime; remove pause]
-    I3c --> I4[4. Kit test-suite standard]
-    D[dagster-etl audit] -.-> I4
+    I3c --> I3e[3e. One test run at a time per host]
+    I3c --> I4a[4a. Kit contract as guidance]
+    I3c --> I5a[5a. Report-only CI on main]
+    I4a --> I4b[4b. Kit timeout ceiling and disposal]
+    I3e --> I5b[5b. Lifecycle uses CI results]
+    I5a --> I5b
+    D[dagster-etl audit] -.-> I4b
 ```
 
 Rules come first so neither the audit nor the rebuilt tests recreate the
@@ -101,8 +109,8 @@ integration-check helpers, whose tests 3a brings back, and it cuts a full
 run from every later change, including 3b and 3c themselves.
 
 Item 4 waits for Item 3, because it edits the
-integration-check helper whose tests are paused, and for dagster-etl's audit,
-which tests the draft rules on a real suite.
+integration-check helper whose tests were paused. Item 4b also waits for
+dagster-etl's audit, which tests the ceiling on a real suite.
 
 The owner decided on 2026-11-15 not to re-enable any paused test until it is
 fixed. The earlier Item 0 (run the paused files as a slow lane) and the
@@ -126,8 +134,38 @@ Rejected alternatives:
   riskiest operations.
 - **A slow lane in this roadmap (option (b)).** More to build and run, with no
   claim that needs it.
-- **Shipping the Kit standard now.** Its 10-minute ceiling would immediately
-  make dagster-etl's `timeout: 3600` invalid and stop every completion there.
+- **Shipping the whole Kit standard now.** Its 10-minute ceiling would
+  immediately make dagster-etl's `timeout: 3600` invalid and stop every
+  completion there. Only the ceiling and disposal (4b) wait; the contract
+  text (4a) ships now so dagster-etl adopts it instead of writing its own.
+
+Item 3e and Item 5 were added on 2026-11-16. Test runs from different
+checkouts on this 4-CPU host overlapped: two integration checks for
+`fix-cancellation-test-race-and-failure-logging` failed with file timeouts
+at load averages of 6.5 to 8, with lanes of about 190 s, while clean runs of
+the same tree took 114–122 s. Item 3e is the smallest stopgap; Item 5 is the
+long-term direction. Item 3e does not wait for Item 4 or Item 5.
+
+The 2026-11-16 Fable 5.2 review (see the [review record](review.md)) found
+the lock was planned in `osgk-test`, while both failures came from the
+integration check, which calls the shared runner directly; the lock moved
+into the runner. It also found Item 4 blocked for weeks while dagster-etl
+would draft its own rules, and that CI on unpublished trees needs a
+publication decision that a report-only run does not. Items 4 and 5 were
+split accordingly. Lessons carried into Item 4a: only lane wall-clock time
+and per-test timeouts proved meaningful as budgets (summed file-time shares
+were missed or waived each time); naming failures in the last output lines
+plus a kept full log turned failed checks into named causes.
+
+Rejected for Item 3e:
+
+- **A queue in the test runner** (arrival order, queue position, wait
+  estimate, status command): about 150–250 lines of custom code that CI
+  later replaces.
+- **A single Node lock with periodic status lines:** smaller, but still more
+  than the owner needs, which is to see why a run is not moving.
+- **`task-spooler` or `pueue`:** a host install on every host, with a
+  fallback still needed where it is missing.
 
 ## Items
 
@@ -193,7 +231,7 @@ Every part:
 
 #### Item 3a - shared Git template; archive and integration tests
 
-- **Status:** Proposed.
+- **Status:** Done; [fix-archive-integration-tests](../../openspec/changes/archive/2026-11-16-fix-archive-integration-tests/).
 - **Outcome:** The four files are timed first, and each gets the fix its
   time calls for. One shared Git template in a `tests/support` module, built
   once per file and working when a file runs on its own, replaces per-test
@@ -249,42 +287,127 @@ Every part:
 - **Next usable state:** No paused tests and no large tests; the whole suite
   runs in the change lane.
 
+#### Item 3e - one test run at a time per host
+
+- **Status:** Proposed. Not a paused-test part: the "Every part" rules
+  above do not apply to it.
+- **Outcome:** The shared runner (`runTests` in `scripts/test-rules.mjs`)
+  runs the tests under `flock`, so `osgk-test`, the integration check and
+  the practice archive are all covered. The lock is one fixed host-wide
+  file, such as `/tmp/host-test.lock` (not the per-session temp directory,
+  and with no project name, so dagster-etl can share it). Child processes
+  do not inherit the lock (`flock -o` or equivalent), and a run that
+  already holds it passes a marker so nested runs do not wait again. If the lock is free, the run starts as today. If it is busy, the
+  run prints one line naming the run that holds it (checkout, branch, start
+  time, from a note the holder writes beside the lock) and then waits. When
+  it starts, it reports how long it waited, separately from run time, so
+  waiting is never counted against a time limit or mistaken for a hung
+  test. Waiting inside the integration check still counts against the
+  Kit's command timeout, so OSGK keeps its 900 s timeout while the lock
+  exists. Where `flock` is missing, such as on Windows, the run prints one
+  warning and runs without coordination. The lane is measured again once
+  runs no longer overlap; if a serialised lane on a quiet host is not below
+  about 100 s, a follow-up cuts or re-budgets it. Whether limits move to
+  CPU time is decided from those numbers.
+- **Dependencies:** None (Item 3c is done).
+- **Boundaries:** A stopgap. No queue order, queue position, wait estimate
+  or status command, and no coordination across hosts. It does not stop
+  other load on the host (other projects, installs, agents). It is removed
+  or kept only as a local fallback when Item 5b lands.
+- **Next usable state:** Test runs from different checkouts on this host
+  no longer overlap, and a waiting run says what it is waiting for.
+
 ### Item 4 - kit-test-standard
+
+Item 4 is delivered in two parts. On 2026-11-16 the owner replaced
+"released once" with this split so dagster-etl can adopt the contract now.
+
+#### Item 4a - contract as guidance
+
+- **Status:** Proposed.
+- **Outcome:** A short test-suite contract in
+  `.openspec-kit/standards/testing-and-evidence.md`, replacing the existing
+  proportionality prose; the standard ends shorter than it started. It
+  defines sizes, the change and slow lanes, the budget and timeout pair
+  stated in lane wall-clock time and per-test timeouts, ratchet semantics
+  (each limit may only go down, no override), the limits-list shape, the
+  lowest-supported-runtime rule, and a failure-reporting rule: the declared
+  command names its failures in its last output lines and prints a full-log
+  path. OSGK's `docs/testing.md` is the worked example. It notes that a
+  runner's timeout may bound more than one test (Node's bounds a whole
+  file), so projects check this before choosing numbers.
+- **Dependencies:** Item 3c.
+- **Boundaries:** Guidance only: no timeout ceiling and no Change Complete
+  enforcement. Projects enforce the contract with their own runner; OSGK's
+  Node tools are a design reference, not Kit payload.
+- **Next usable state:** dagster-etl's rules adopt the Kit contract with a
+  pytest overlay instead of drafting their own.
+
+#### Item 4b - timeout ceiling and large-test disposal
 
 - **Status:** Proposed; waits for dagster-etl's audit.
 - **Outcome:**
-  - A short test-suite contract in
-    `.openspec-kit/standards/testing-and-evidence.md`. It replaces the
-    existing proportionality prose, and the standard ends shorter than it
-    started. It defines sizes, the change and slow lanes, the budget and
-    timeout pair, the lowest-supported-runtime rule, large-test disposal and
-    the slow-lane result record.
   - The integration-check `timeout` gets a 5-minute default, a 10-minute
-    ceiling and a distinct timed-out result. Projects enforce per-test limits
-    with their own runner.
+    ceiling and a distinct timed-out result. Lock waiting is either taken
+    before the Kit starts its timer or stated as excluded from the ceiling.
   - Change Complete: a large test added by the change is deleted unless the
     plan named it as that route's one allowed large test; the evidence
-    records the commit that held it.
+    records the commit that held it. The slow-lane result record is defined.
   - Conditional parts: a project with no large tests needs no slow lane or
     result record. A project with no release process has no release rule.
     Size limits, the lane timeout and large-test disposal apply to every
     project.
   - Upgrade notes name the migration step for projects declaring a larger
     `timeout`.
-- **Dependencies:** Item 3c (its helper tests must be fixed first);
-  dagster-etl's audit (its Phase 2).
-- **Boundaries:** Released once. The Kit defines the lane and the record, not
-  where the lane runs.
+- **Dependencies:** Item 4a; dagster-etl's audit (its Phase 2).
+- **Boundaries:** The Kit defines the lane and the record, not where the
+  lane runs.
 - **Next usable state:** Hosted projects adopt one numeric, tool-enforced
   test standard through the normal upgrade.
 
+### Item 5 - ci
+
+Item 5 is the long-term direction, in two parts. GitHub Actions is the
+first candidate because the repository is on GitHub.
+
+#### Item 5a - report-only CI on main
+
+- **Status:** Proposed.
+- **Outcome:** A GitHub Actions run of the change lane on pushes to `main`
+  that reports only. It measures the suite on a hosted runner (private
+  repositories typically get 2 vCPU; confirm the size) and catches
+  host-dependent results. No lifecycle change.
+- **Dependencies:** None; runs alongside Item 3e.
+- **Next usable state:** Every published `main` has a CI result, and the
+  limits have numbers from a machine other than this host.
+
+#### Item 5b - lifecycle uses CI results
+
+- **Status:** Proposed; no design yet.
+- **Outcome:** OSGK's completion checks run in CI, so the result does not
+  depend on which host holds the checkout or what else it is running.
+- **Decisions its plan must make, from 5a's numbers:**
+  - GitHub-hosted runners or a self-hosted runner (a runner on this VPS
+    would not remove host contention);
+  - how the lifecycle's local checks (end of Execute, practice archive,
+    before integration) use a CI result when change branches are not yet
+    published, which touches the publication policy;
+  - whether Item 3e's lock is deleted or kept as the local fallback.
+- **Dependencies:** Item 5a; Item 3e only for the lock decision.
+  Independent of Item 4.
+- **Boundaries:** This repository's own CI. Item 4's boundary stays: the
+  Kit defines the lane and the record, not where the lane runs.
+- **Next usable state:** Completion checks give the same result from any
+  host.
+
 ## Deferred
 
-Added only when measurements show a need: a budget command, a host lock,
-plan-template fields and review checks. The
+Added only when measurements show a need: a budget command,
+plan-template fields and review checks. The host lock moved to Item 3e on
+2026-11-16 once the overlap failures above showed the need. The
 [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
-improvement is decided after Item 3c, from its measurements, leaning towards
-running the whole change lane if it fits 120 s.
+improvement is decided after Item 3e's re-measurement and Item 5a's
+numbers, leaning towards running the whole change lane if it fits 120 s.
 
 ## Boundaries
 

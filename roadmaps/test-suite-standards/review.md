@@ -2,7 +2,8 @@
 
 ## Current result
 
-Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
+Stable after the 2026-11-16 Fable review correction; see the last review
+below.
 
 ## History and authority
 
@@ -62,12 +63,40 @@ Stable at `d22e704e9` after the 2026-11-16 strategy-review correction.
   to match before any build. Publication and branch release follow the
   earlier pattern only if separately approved.
 
+- **Host-lock and CI correction (owner, 2026-11-16):** after two
+  integration checks failed under load from other checkouts, the owner
+  directed "ok lets work on the smallest solution to solve immediate
+  conflicts bewteen tests across checkouts. then long term strategy has to
+  be CI." (source planner session `76df9b37-3507-4a51-8052-3f2d4d61e2a7`).
+  Options presented: an in-runner queue, then a single Node lock, then
+  plain `flock`. The owner raised complexity, tech debt and hosts without
+  `flock`, and replied "approve" to `flock` with a waiting message and a
+  no-`flock` fallback (Item 3e), CI as Item 5, and the host lock removed
+  from Deferred. No publication or cleanup release was given.
+
+- **Fable review correction (owner, 2026-11-16):** the owner asked to route
+  the roadmap to Fable 5.2 medium to check the sequence and what it teaches
+  dagster-etl and the Kit standard (read-only work session
+  `c41c278d-834d-4ff8-a279-e3b2ed62e1e2`, reviewing `72220327d`). The planner
+  verified B1 (integration check calls `runTests` directly) and S6, and
+  recommended adopting B1, B2, S1, S2, S3, S4 with C1 and C2, S6 and C3, and
+  taking S5 to a dagster-etl roadmap session. The owner replied "approve",
+  covering adoption (including replacing "released once" with Items 4a and
+  4b), publication to `origin/main` with branch removal once stable, and a
+  dagster-etl roadmap session for S5.
+
 ## Improvement scan
 
 - `features/area-based-test-selection`: relevant; referenced in Deferred, not
   used. Stays active, unchanged.
 - All other active packets (`bugs/*`, other `features/*`): unrelated.
 - No packet effects.
+
+## Cleanup inventory (2026-11-16)
+
+No releasable candidates. Kept as Paseo-held worktrees:
+`change/design-routing-follow-ups-and-focus` and
+`change/fix-cancellation-test-race-and-failure-logging`.
 
 ## Cleanup inventory (2026-11-15)
 
@@ -140,3 +169,33 @@ No merged candidates. Kept: `change/design-routing-follow-ups-and-focus`
 - **Stage 2:** no finding needs a correction. Stable.
 - **Improvement scan:** unchanged; `area-based-test-selection` stays active;
   no packet effects.
+
+## Review 2026-11-16 host lock and CI (checkpoint `f58532efa`)
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Items 3e
+  and 5, Deferred, sequence diagram, rationale); Verification rigor;
+  context-integrated.
+- **Improvement scan:** no active packet covers a host lock or CI;
+  `features/area-based-test-selection` unchanged. No packet effects.
+- **Findings:** one wording defect: Item 3e sits under Item 3, whose
+  "Every part" paused-test rules do not apply to it. Corrected with one
+  sentence in Item 3e's status; meaning unchanged.
+- **Checks:** objective, dependencies (3e none beyond done 3c; 5 after 3e,
+  independent of 4), boundaries, Item 4's boundary unchanged, links and
+  diagram consistent with the approved correction.
+- **Result:** stable. Not published; no publication or cleanup release was
+  given.
+
+## Review 2026-11-16 Fable review correction
+
+- **Preflight:** automatic entry from Authoring; bounded coverage (Items 3a
+  status, 3e, 4a, 4b, 5a, 5b, sequence, Deferred); Verification rigor;
+  context-integrated. Stage 1 input: Fable findings from session `c41c278d`.
+- **Dispositions:** B1, B2, S1, S2, S3, S4, S6, C1, C2, C3 adopted as
+  recommended. S5 routed to dagster-etl's own roadmap; nothing written there
+  from this session.
+- **Checks:** every Item 4 and Item 5 reference names the right part;
+  diagram matches dependencies (3e, 4a, 5a after done 3c; 4b after 4a and
+  dagster-etl's audit; 5b after 5a and 3e); Item 4's boundary unchanged; no
+  packet effects.
+- **Result:** stable.
