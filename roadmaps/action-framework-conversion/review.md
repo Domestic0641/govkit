@@ -5,6 +5,40 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## The kit after cutover: harness-neutral sessions and flexible orchestration (2026-11-16)
+
+- **Source:** while A6b's Change Initiate was being started, the owner
+  said that the whole roadmap designs the kit after cutover; that Paseo
+  stays in use until cutover and not after ("I wanna have a Harness Neutral
+  session interface"); and that the framework must accommodate any
+  orchestrated sequence of agents and models that best meets an intent,
+  prescribed by the owner or designed by the agent ("we shouldn't be stuck
+  with a default pattern"). The owner approved the explained update ("that
+  all sounds good") and asked for a Fable review.
+- **Base:** `main` at `2f451f54`.
+- **Changes in `roadmap.md`:**
+  - **Source direction:** an "Owner, 2026-11-16" entry records the three
+    directions.
+  - **The cutover line:** launches go through one harness-neutral session
+    interface with Pi as its first adapter and no Paseo; flexible
+    orchestration is added. "Pi-native session creation" and the Paseo
+    panel spike leave the after-cutover list.
+  - **A6b, Outcome:** launches go through the session interface, with
+    today's handoffs as the baseline; "One small harness adapter" becomes
+    "A harness-neutral session interface" with its operations; a new part,
+    "Flexible orchestration".
+  - **A6b, Boundaries:** no dependence on any harness display; one
+    interface with Pi as the only adapter designed in full; design only,
+    with the interface's live proofs left to the runtime.
+  - **A6b, proof:** paper replays of real sessions from today's kit,
+    adding a real orchestrated sequence and a check that no operation names
+    Paseo or something only Pi has.
+- **Not edited: the runtime roadmap.** Its item R still describes the old
+  A6 and names Pi-native creation or the Paseo launcher as the backend.
+  Its own Roadmap Develop update, after A6b, makes R build the
+  harness-neutral interface with the Pi adapter and no Paseo after cutover,
+  and drops B6, the Paseo panel spike, from its after-cutover list.
+
 ## Cleanup at every integration in A6b (2026-11-16)
 
 - **Source:** after the A6a reconciliation, the owner said H-L1, the held
