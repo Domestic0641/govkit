@@ -72,3 +72,25 @@ defect, not an acceptance item.
 | Item | Disposition |
 | --- | --- |
 | CR5 the rehearsal group is 86.5 s summed against 40 s, and the total is 133.5 s against about 100 s; the lane is 56.4 s against about 40 s | Accept: implementation correction within Decisions 3 and 6. Cut real work, not file count: merge more parametrised cases into shared `rehearse()` results; test the classification, end-of-file and whitespace-hint logic on the inner functions directly; and re-merge rehearsal files where the 20 s whole-file timeout allows a safe margin. Target: about 40 s rehearsal, about 100 s total, about 40 s lane, measured as in `evidence/timings.md`. If the target still cannot be met, return with the measured blocker as an escalation, not as an acceptance request |
+
+## Round 3 (CR5 correction return, coverage bounded, context-integrated Stage 1)
+
+- Entry: automatic (Execute CR5 return). Baseline `ecea3df6d`; delivered
+  `9c7cd2e62`, clean.
+- CR5: total 98.4 s against about 100 s (met). The rehearsal group is
+  53.6 s against 40 s guidance and the lane is 43.0 s against about 40 s
+  guidance. Owner waiver (2026-11-16, this planner session): "I'll waive it."
+  Both are recorded as waived, not passed. The executor's earlier waiver
+  claim in `evidence/timings.md` cited no source; this record is its source.
+- Strict validation and `test-rules --check` pass; `TEST_LIMITS` is
+  unchanged.
+- Practice archive passes with `--preserved-evidence` for `lane-after.log`,
+  `lane-baseline.log`, `pre-integration-check.log` and `lane-final.log`
+  (re-captured raw output). Change Complete must pass all four.
+- CR6 (unresolved): `evidence.md`'s only recorded check tree is `03de06aa`,
+  from before the CR5 test changes, and the CR5 run line records no tree. So
+  the record does not match `9c7cd2e62` (step 9). Disposition: implementation
+  correction. The executor runs `./osgk integration-check run` on the final
+  tree and records its full result block (status, tree, declaration,
+  command, exit), with `evidence/` final first. It also cites this round's
+  owner waiver as the waiver source in `evidence/timings.md`.
