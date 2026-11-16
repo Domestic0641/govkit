@@ -934,8 +934,9 @@ The owner approved two departures, which the proposal records:
     words) go to a separate held item, H-A4b-6, so that A4b receives
     meaning conflicts and wording apart.
 
-    Where an always-on sentence now says less than D10, the preamble
-    governs inside actions. `for-owner.md` states the gap.
+    Where an always-on sentence says less than D10 or reads differently,
+    the preamble's reconciling sentences (item 4) govern inside actions.
+    `for-owner.md` states the gap.
 11. **D9 items kept, with changes.**
     - **Item 7:** `for` may name a change.
     - **Item 8:** the common-purpose paragraph keeps its order, with

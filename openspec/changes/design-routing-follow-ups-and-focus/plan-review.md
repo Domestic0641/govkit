@@ -1246,3 +1246,24 @@ new owner meaning is needed.
   raised. R3 puts the session-label answer on the owner sheet:
   - mode and target are written on entry and on an approved switch;
   - `action` is rewritten at each new action, not at each step.
+
+### Round 3 revision: Plan Review round 2 (bounded, presiding session)
+
+- **Scope:** the corrections for RF1 to RF12 at `f5cda833`, read against
+  each finding's remedy. They cover:
+  - D10;
+  - D1, D6, D8, the Evidence rows and the Documentation Plan;
+  - `tasks.md` §9;
+  - the four task files, with L1 renamed PL.
+- **Result:** each finding is carried. One residue was found and fixed in
+  this round. D10 item 10 still said that the preamble governs only where
+  an always-on sentence "says less". It now covers a sentence that reads
+  differently, through item 4's reconciling sentences (RF8).
+- **Checks:**
+  - strict validation passes;
+  - the practice archive at `f5cda833` reports `passed`;
+  - the whitespace check is clean;
+  - no `L1` remains for the sitting, and the replays are (a) to (g)
+    throughout.
+- **Status: stable.** Execution needs the owner's yes to the plan at the
+  commit that records this round.
