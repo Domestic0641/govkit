@@ -31,9 +31,10 @@ episodes are in the [review history](review-history/README.md).
     H-X2, moving an active change under a new sequence, as an open
     question for the runtime's idea-relationship build.
   - **A6a:** a "Delivered differently" note lists the owner's decisions
-    that replaced parts of its text (departures D1, D6, D10, D12 and D13
-    of `workspace/drafts/routing.mapping.md`, the footer moved to A6b and
-    the live tests held for A4b).
+    that replaced parts of its text (departures D1, D7, D12 and D13 of
+    `workspace/drafts/routing.mapping.md`, the four placements of its
+    "Placement rule", the trace table in `routing.close-with-a-trace`, the
+    footer moved to A6b and the live tests held for A4b).
   - **A6b:** its inputs name the held items H-A6b-1 to H-A6b-8, with the
     owner's footer answer (H-A6b-7).
   - **A1d:** "Steps to helpers" takes H-A1d-1, the `osgk follow-up`
@@ -44,6 +45,16 @@ episodes are in the [review history](review-history/README.md).
     drift sweep places requirements that reached `main` after the ledgers,
     such as the two "not in ledger" lines A6a recorded.
 - **A6a status:** marked Done by Change Complete in the merged commit.
+- **Review (Verification, context-integrated):** checked each added line
+  against its source: departures D1, D7, D12 and D13 and the placement rule
+  in `routing.mapping.md`; held items H-A6b-1 to H-A6b-8, H-A1d-1, H-R1 to
+  H-R20, H-A4b-1 to H-A4b-6, C3-1 to C3-3 and H-X2 there; for-owner Q14
+  and its answer (design D11); the two "not in ledger" lines in the
+  change's `evidence.md` (§12.5 and §17.2). Checked that no Status,
+  Dependencies or heading changed and that both files' relative links
+  resolve. One finding, fixed before this record: this entry first cited
+  departure D6 for the four placements; the placements come from the
+  placement rule, and D7 is the proposed-ideas departure. Stable.
 - **Not a roadmap edit:** H-L1, the cleanup protocol for leftovers, is
   offered to the owner as a new improvement through Improvement Capture.
 
