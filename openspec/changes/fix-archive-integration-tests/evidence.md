@@ -48,3 +48,7 @@ Removed the four files from `PAUSED_TEST_FILES` (five remain); added the five fi
 ## 5.1 Documentation
 
 `docs/testing.md`: paused table lists five files; intro names the four that came back; the coverage-gap paragraph names the remaining areas; the "stay unrun" sentence now allows the owning part to time a file once; the Measurements pointer names `evidence/profile.md`; "Git fixtures" describes `tests/support/git-template.mjs` and its two users; the "Direct integration and cleanup" paragraph notes template copies and shell stand-ins; the rehearsal row drops "historical replay uses disposable external clones", states the split and points to `integration-check` for the clone claim.
+
+## 6.1 Lane run
+
+First lane run failed: the runner's per-test timeout also covers a whole file, and three files took 20 s. They were split by test into 13 files (about 12 s or less each; same 17 + 14 + 42 + 4 tests). Second run: 161 tests, 159 pass, 0 fail, 2 skipped; lane 60 s of 300 s. Per-file times: `evidence/timings.md`. The ~40 s lane guidance is missed (see there).
