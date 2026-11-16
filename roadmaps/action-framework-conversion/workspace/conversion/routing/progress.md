@@ -361,3 +361,81 @@ S2r is complete: one commit, `S2r audit`. It changed `audit.md` (the new section
   - Judgment 5 is in the mapping, not in the rule text (AR2-5).
   - The other six judgments hold.
 - **For the planner.** After the merge of `main`, `check-mapping` frame and review report one problem more than the base files. The Evidence and Acceptance Plan row "output unchanged against the base counts" therefore no longer holds word for word (audit part 7).
+
+## Sitting R2f: fixes after the audit (Claude Fable 5.2, high, work session, 2026-11-16)
+
+R2f ran because the audit after CR-R2 lists seven items (`audit.md`, "Audit after CR-R2", part 8). It started at `874d2c5f2` and made one commit, `R2f fixes`. It fixed the list and redrafted nothing else.
+
+### Sources read
+
+- `conversion/routing/audit.md`, "Audit after CR-R2", whole: the coverage table, the six replays and the remediation list.
+- The change's `design.md`, D9 with its clause table and surface list.
+- The commits `R2 redraft` (`16fb2afd5`) and `S2r audit` (`76b3d1e21`).
+- `drafts/routing.md`, `drafts/routing.mapping.md` and the follow-up passages of `drafts/complete.md`; `drafts/review.md` › `review.dispose` › `verify-each-finding` and "Review disposition entry", read only, for AR2-2.
+- `C/live-check/apparatus/run-3/rules.md` and `extract-rules.py`.
+
+### Each audit item
+
+| Item | Weight | Result | What changed, and where |
+|---|---|---|---|
+| AR2-1 | material | fixed | `drafts/routing.md`: `routing.follow-up-outcomes` › "Closed destinations"; fact `follow-ups-for` › "Closed destinations" and "Orphaned lines". Mapping: H-R15 and departure D11. |
+| AR2-2 | material | fixed | `drafts/routing.md`: preamble `open-items` › "In an executing change"; fact › "Inputs" and "Later entries". Mapping: H-R2, H-R15 and departure D8. |
+| AR2-3 | minor | fixed | `drafts/routing.md`: fact › "What it returns" and "Later entries". Mapping: H-R15. |
+| AR2-4 | minor | fixed | `drafts/routing.md`: `routing.follow-up-outcomes` › "Recording a decision", the `none` line. |
+| AR2-5 | minor | fixed | `drafts/routing.md`: preamble `open-items` › "Orphaned lines"; `routing.follow-up-outcomes` › "Orphaned lines". Mapping: H-R2 and departure D11. |
+| AR2-6 | minor | fixed | `drafts/routing.md`: fact › "Identity". Mapping: H-R15. |
+| AR2-7 | minor | fixed | `drafts/routing.md`: preamble `follow-ups` › "Common purpose", steps 1 and 2. |
+
+How each fix works:
+
+- **AR2-1.** A line now follows a closed idea's disposition to the idea *or change* that took the content, and a line recorded as followed is returned for the idea or change it followed to. A line that has followed to a change is a line addressed to that change, so that change's guard covers it. Once that change is archived, the line is orphaned, and the orphaned list says "named or followed to".
+- **AR2-2.** `review.dispose`'s review disposition entry now resolves a line it disposes:
+  - accepted or narrowed resolves the line as applied, because the correction is routed;
+  - rejected as overtaken resolves it as overtaken, with the disposition's reason;
+  - any other rejection resolves nothing. It is a drop, which needs the owner's yes in their words and a `follow-up` entry `dropped`.
+
+  The action that reads a line routes it once. A line whose review line is open or already disposed is not routed again, and a resolved line is not pasted again. The fact reads the review disposition entries that dispose a review line naming a follow-up. `review.dispose` writes nothing new: its entry already names the review line it disposes, and that line names the follow-up in `of`.
+- **AR2-3.** "What it returns" subtracts "any line that a later entry resolves" and points to "Later entries". "Later entries" says the entry names the line "in `of` or in a disposition entry's 'Other open items'".
+- **AR2-4.** The `none` line of "Recording a decision" now says that a "later" on a line naming a new idea writes no entry, that the line is not listed at a stop before the close, and that "create idea X for these?" is asked at the closing stop. This is R2's judgment 1, moved from this file into the rule.
+- **AR2-5.** Both "Orphaned lines" paragraphs name the four stops that carry the list: `approve-and-pursue-now` (`idea.intent`), `approve-sequence` (`idea.propose-sequence`), `approve-meaning` (`change.propose`) and `owner-acceptance` (`change.complete`). An action without one of them pastes the orphaned lines and lists nothing.
+- **AR2-6.** "Identity" says that evidence naming a file inside the folder of the change that wrote the line is read at that folder's archive location once the change is archived, and that evidence naming a commit, an entry or a session does not move. The template's `evidence:` line is unchanged.
+- **AR2-7.** Step 1 of "Common purpose" says that an idea with no committed records has no ledger, so no line is written: the roadmap idea is the primary and its action is entered with what was said (`routing.primary-idea-first`; Adapter A4). Step 2 reads the line "or takes what was said when none was written".
+
+### Judgments for Change Review to test
+
+1. **AR2-2, a rejection that is not "overtaken".** The audit's fix reads "Rejected: overtaken, with the disposition's reason. A drop still needs the owner's words". `review.dispose` rejects a line either as overtaken or for another reason (`drafts/review.md` › `verify-each-finding`). R2f drafted only the first as resolving the line. Any other rejection would drop a line without the owner's words, which D9 item 3 does not allow. Such a line is not routed again. It is pasted until the owner drops it, at the latest in the acceptance list of `change.complete` (H-R7).
+2. **AR2-2, "verifies the line as it verifies a finding".** `verify-each-finding` says owner feedback is "accepted or narrowed, never rejected". A follow-up line is kept as owner feedback is, but it is input to verify, so `review.dispose` may reject it. The drafted sentence says so, and no card change is held for `review.dispose` (H-R2).
+3. **AR2-1, the guard.** R2f added that a line which has followed to a change is a line addressed to that change. `change.complete` therefore does not archive that change while the line is open ("The closing rule"; H-R8).
+
+### Other files
+
+- `drafts/routing.mapping.md`: one sentence in the opening names R2f; H-R2, H-R15 and departures D8 and D11 mirror the fixes. H-R2 and H-R15 adopt the drafted text "exactly as drafted", so their quoted text needed no change.
+- `drafts/routing.md`: one sentence in the opening names R2f.
+- `drafts/complete.md`: not changed. No item on the list names it.
+- `held-rows.md`: not changed. No locator cites a passage R2f changed, and no bold lead was renamed, added or removed.
+- `for-owner.md`: a short subsection "Fixes after the audit (R2f)" under "Follow-ups by reference (CR-R2)". No item needed an owner decision, and no conflict with an always-on Statement arose.
+- `STATUS.md`: the A6a paragraph under "Next step", the sitting table's S2r and R2f rows, and a list "State after R2f".
+
+Not edited: `K/**`, `drafts/execute.md`, `drafts/review.md`, every ledger, the drift register, `drift.md`, `README.md`, `audit.md`, `C/**`.
+
+### Checks
+
+Run at the end of R2f, before the commit:
+
+- **Byte identity.** `python3 -I C/live-check/apparatus/run-3/extract-rules.py W/drafts/routing.md | cmp - C/live-check/apparatus/run-3/rules.md` exits 0. The seven always-on Statements, the `session-label` Definition, the reminder's Status and their heading lines are byte-identical to the live-tested set.
+- **Locators.** A script (`~/.cache/osgk-work/r2f/locators.py`, outside the repository) read every `› "lead phrase"` reference in `held-rows.md`, the mapping, `drafts/routing.md` and `for-owner.md`: 446 checked, and every one names a bold lead that exists in `drafts/routing.md`. `held-rows.md` is unchanged, so its 433 rows and placements are as the audit found them.
+- **Workspace checks.** `node bin/check-mapping.mjs <ledger>` and `--strict`, from W, for all seven ledgers: every output is byte-identical to the output on the tree before R2f (`874d2c5f2`, exported to a scratch directory). Frame and review still show the one problem more than their base files that came with the merge of `main` (R2, "Checks").
+- **Ledgers.** `git diff --quiet 2a15af7a -- 'W/conversion/*/ledger.md' W/conversion/drift/register.md` exits 0, and so does the same command against `git merge-base HEAD main`.
+- **Scope.** R2f changed five files, all on its list: `W/drafts/routing.md`, `W/drafts/routing.mapping.md`, `W/STATUS.md`, and `for-owner.md` and `progress.md` under `W/conversion/routing/`.
+- **Whitespace.** `git diff --check` is clean.
+- **Wording.** Each new passage was redrafted once for plainer wording and compared with its first version. Three were changed: the resolution sentences of "In an executing change"; the new-idea sentence, which moved into the `none` line of "Recording a decision"; and the no-ledger sentence of "Common purpose", step 1. The rest were kept as first drafted.
+
+### Handoff note (R2f)
+
+R2f is complete: one commit, `R2f fixes`. R2f ticked no task, wrote no evidence file, launched or messaged no one and handed off to no one.
+
+- **Always-on text: not changed.** The extraction check exits 0.
+- **All seven items are fixed.** None went to the owner, and no conflict with an always-on Statement arose.
+- **For Change Review round 3.** The replays on R2f's text are its work (audit part 8). Replay (a2), step 5, and the two variants of replay (c) are the ones the fixes change. The three judgments above are where R2f chose between readings of the audit's fix.
+- **For the planner, unchanged.** Frame and review `check-mapping` outputs differ from the base files by the one problem that came with the merge of `main` (audit part 7).
+- **Owner questions open:** Q1 to Q6 and Q9 to Q11, as before.

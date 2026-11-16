@@ -70,6 +70,19 @@ Mapping: held item H-A6b-7, open question O11.
 - **N11. Your wider cleanup protocol** (dead branches, stale worktrees and other leftovers) is outside this change. It is held as one follow-up line addressed to a new idea, "cleanup protocol for leftovers" (mapping: H-L1). Change Complete will ask you "create idea X?" for it.
 - **N12. Work held for A4b strains its boundary.** A4b is "adoption only, with no new design", and H-A4b-3 and H-A4b-4 ask it for live proof. The planner carries this to the roadmap reconciliation at completion.
 
+### Fixes after the audit (R2f)
+
+Written by R2f (Claude Fable 5.2, high, work session) on 2026-11-16. The audit of R2's text (S2r) listed seven items, two of them material. All seven are fixed in the drafts, and none needs a decision from you. `conversion/routing/progress.md` lists each fix.
+
+What the fixes change in the summary above:
+
+- **A line can follow to a change.** When a change took a closed idea's content, the line follows to that change. It is orphaned once that change is archived.
+- **A line that touches an executing change's plan is settled by `review.dispose`.** Accepted or narrowed counts as applied. Rejected as overtaken counts as overtaken. Any other rejection is a drop, and it still needs your yes in your words.
+- **A "later" on a line that names a new idea records nothing.** The line waits for "create idea X for these?" at the close.
+- **The rule text now names the four stops** that list orphaned lines. This limit was already in "Limits you should know".
+- **Evidence inside an archived change's folder** is read at its archive location.
+- **Common purpose, for an idea with no records yet.** No line is written, because the idea has no ledger. The roadmap idea's action is entered with what was said.
+
 ## Conflicts with the confirmed meaning
 
 **CR-R2 changed the confirmed meaning itself.** Your 2026-11-15 words stay recorded as you gave them. Design D9's clause table shows each clause before and after: "send to its target" became "for its destination"; the destination may be a change; the list at a close holds only undecided lines; common purpose is new.

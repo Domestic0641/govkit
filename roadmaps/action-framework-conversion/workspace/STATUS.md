@@ -67,8 +67,8 @@ contradict a decision.
 
 ## Next step
 
-**A6a, change `design-routing-follow-ups-and-focus`: the audit of the
-CR-R2 redraft.** S1, S2, S3, R1, E1, S3r, CR4, 3r2 and R2 are done. Every
+**A6a, change `design-routing-follow-ups-and-focus`: Change Review round
+3.** S1, S2, S3, R1, E1, S3r, CR4, 3r2, R2, S2r and R2f are done. Every
 held routing row is placed and the drafts are in `drafts/routing.md`. On
 2026-11-16 the owner replaced the "send" mechanism (Change Review
 correction CR-R2, design D9 of the change): a follow-up is one line that
@@ -78,10 +78,11 @@ carries. Live result, unchanged: focus routing held, and the reserve
 reminder stays in reserve. On the full rule set (3r2) the DIRECT say-back
 was missed 6/6 and the label re-read 6/6; these are limitations of the
 focus claim, held for A4b (H-A4b-3, H-A4b-4), and live testing stopped at
-the owner's decision A (2026-11-16). No blocker is open. Next: the S2r
-audit and paper replays of R2's text; R2f only if the audit lists fixes;
-then Change Review round 3 and the owner's answers to Q1 to Q6 and Q9 to
-Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
+the owner's decision A (2026-11-16). S2r audited R2's text and listed
+seven items, two material; R2f fixed all seven and changed no rule a
+session always carries. No blocker is open. Next: Change Review round 3,
+which replays R2f's text on paper, and the owner's answers to Q1 to Q6
+and Q9 to Q11 in `conversion/routing/for-owner.md`. The paragraph below is the
 earlier next step, for A1c, which is complete.
 
 **A1c, change `draft-complete-workflow`: the owner's read of the drafts.** S1,
@@ -511,6 +512,8 @@ nothing under `openspec-kit2/` changed except one path cite in
 | S3r live check rerun | Claude Opus 5.5 high (probes at low) | rerun on E1's text, focus rules only | done, `4d817e3b`: switch, DIRECT and unlabelled passed 3/3 without the reminder |
 | 3r2 full-rule-set rerun | Claude Opus 5.5 high (probes at low) | rerun on CR4's text, every rule a session always carries | done, `90700122`: DIRECT 0/3 strict (say-back); live testing stopped, owner decision A |
 | R2 redraft | Claude Fable 5.2 high | CR-R2: follow-ups by reference (design D9) | done, `R2 redraft`; no rule a session always carries changed |
+| S2r audit after CR-R2 | Claude Opus 5.5 high | `conversion/routing/audit.md`, "Audit after CR-R2" | done, `S2r audit`: 7 findings, 2 material; locators, byte identity and scope clean |
+| R2f fixes | Claude Fable 5.2 high | the audit's seven findings | done, `R2f fixes`: all seven fixed; no rule a session always carries changed |
 
 State after S1:
 
@@ -604,6 +607,29 @@ State after CR-R2 and R2 (it replaces the lines above where they differ):
 - Open for the owner: Q1 to Q6 and Q9 to Q11. Q3 and Q5 were changed by
   CR-R2, Q7 is answered and Q8 is settled. Q11, the footer, is new and
   not designed here.
+
+State after R2f (it adds to the list above):
+
+- The audit after CR-R2 (S2r) listed seven items, AR2-1 to AR2-7, two
+  material. R2f fixed all seven in `drafts/routing.md` and mirrored them
+  in the mapping (H-R2, H-R15, departures D8 and D11). None needed an
+  owner decision.
+- A line follows a closed idea to the idea or change that took its
+  content, and is orphaned once that change is archived (AR2-1).
+- A line routed to `review.dispose` is resolved by its review
+  disposition entry: accepted or narrowed as applied, rejected as
+  overtaken as overtaken. Any other rejection is a drop and needs the
+  owner's words. A line is routed once (AR2-2).
+- The fact's wording (AR2-3), the record of "later" on a line naming a
+  new idea (AR2-4), the four stops that list orphaned lines (AR2-5),
+  evidence after an archive (AR2-6) and common purpose for an idea with
+  no ledger (AR2-7) are stated in the rule text.
+- Rules a session always carries: unchanged. Their extraction is still
+  byte-identical to the live-tested set.
+- Rows: 433 placed, with the same placements. Every locator resolves,
+  and `held-rows.md` did not change.
+- `check-mapping`: R2f changed no output.
+- Open for the owner: Q1 to Q6 and Q9 to Q11, as before.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
