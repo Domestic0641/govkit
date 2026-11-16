@@ -1258,3 +1258,62 @@ recorded.
   evidence labels, the audit, and every other sitting file.
 - **Return:** Plan Review in this session. Execution authority for F3 is
   given only by the owner's yes to the fifth work session.
+
+### Plan Review of the correction (bounded, context-integrated)
+
+**Preflight**
+
+- **Entry:** Change Update return in this session (`7ed7ad84`, `update:
+  … owner's answers after the audit (N2 with its condition, N1); fix
+  sitting F3`). Predecessor `d6fdda8b`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `7ed7ad84`; worktree clean.
+- **Readiness:** `ready`. `openspec validate --strict` passes; 17 tasks,
+  12 done (task 5.2 is new). `skip_specs: true` holds. The evidence
+  labels are unchanged in number and order.
+- **Script:** `--check` exits 0 in all five sections, on F2's text.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** SA-4, cycle 1. **Coverage:** `bounded`. **Rigor:** Focused.
+  **Stage 1:** context-integrated.
+
+**Stage 1 (context-integrated).** Each point was checked against the
+corrected files:
+
+- **N2:** design D5, "Owner's answers after the audit", items 1 to 6;
+  the proposal's "Answers after the audit"; F3 step 1, which also checks
+  the audit's replays (c) and (e) against the new text. Item 5 was
+  checked against the drafted cleanup (`W/drafts/sessions.md`,
+  `sessions.cleanup`) and agrees with it.
+- **The owner's condition:** design D5 quotes it and gives the four
+  points as the planner's reading; F3 step 2 drafts them, and step 5
+  shows them on the owner's sheet as a reading. Point 2 keeps the
+  owner's earlier answer that a planner session is closed only on a yes
+  that names it.
+- **N1:** design D5; F3 steps 3 and 5.
+- **F3:** design D1 (one row), D8 (its limits and its stop), the Effect
+  envelope (five work sessions, the fifth only on the owner's yes),
+  task 5.2 (launch only when that yes is recorded here, and what is
+  expected from F3), and the task file `C/sittings/f3-owner-decisions.md`
+  (F2's frame and write paths; one commit).
+- **The closing tasks** 6.1 to 6.4 need no change: they already cover
+  each sitting that ran and the final text.
+- **Unchanged:** the eight decisions, the boundaries, the write paths,
+  the audit, and the other sitting files.
+
+No defect was found.
+
+**Stage 2.** No item needs disposition. **The corrected plan is stable**
+at `7ed7ad84`.
+
+**Acceptance preview.** The labels are as in the last preview. Human
+Acceptance 1 will also show the answers after the audit, and the
+planner's reading of the owner's condition as a reading.
+
+**Execution authority.** **Withheld for F3.** The owner answered N2 and
+N1. The owner has not yet said yes to the fifth work session, which
+lies outside the approved effects. Change Execute is not relaunched
+until that yes is recorded in this section.
+
+- **Reviewed commit:** `7ed7ad84`.
+- **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
+- **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
