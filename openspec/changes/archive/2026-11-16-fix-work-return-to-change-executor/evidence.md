@@ -59,3 +59,16 @@ The tree is the staged correction before this record was added. Timing-only over
 - Roadmap: standalone change, no Status edit, no reconciliation input. Packet `kit-work-return-across-worktrees` stays active (partly used, as planned).
 - Pre-integration check: pass on tree c481afbe0b4d3973ec5a584557045e86d715caba (rehearsal); integration re-run recorded by the integrate command.
 - Paseo workspace and worktree retained.
+
+## Pre-integration check (integrated tree)
+
+```
+pre-integration check: pass
+X (rehearsal tree): c481afbe0b4d3973ec5a584557045e86d715caba
+I (integrated tree): a64da4d41275839e745a6820318386ea2e56f564  (T is an ancestor of C)
+T: 8b457c733bfbe43c220acaff4bced783c46905a6
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]  exit 0, 573894 ms
+```
+
+Run on a throwaway two-parent commit; the declaration is identical on T and the change. Not reused (I differs from X by the archive, spec sync and link rewrite). Timing-only over-budget warning for the lane under load. The completion checkpoint adds only this record to the checked tree.
