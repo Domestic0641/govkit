@@ -41,3 +41,22 @@ lifetime, runner wiring, tasks, spec delta and docs plan otherwise confirmed.
 
 Route: new Change Execute session for RF1–RF4; its delivery returns here for
 a bounded round 2.
+
+## Round 2 (bounded, context-integrated; checkpoint `6a7bbf0af`)
+
+- **Coverage:** RF1–RF4 corrections only (`tests/host-test-lock.test.mjs`,
+  `docs/testing.md`, `evidence.md`); rigor Verification.
+- **Checks:** the busy-wait, parent-death and new could-not-be-taken cases
+  skip with a reason when `flock --version` fails; the marker and
+  missing-`flock` cases stay unconditional; the new case expects
+  `uncoordinated`, the exact warning and no marker. The docs limit the
+  no-overlap claim to checkouts with this runner and state the `--ref`
+  holder-line limit (`--ref` is how the integration-check helper runs the
+  pre-integration command in a temporary worktree). The §5.1 reference is fixed.
+  Rerun here: `node --test tests/host-test-lock.test.mjs` 5 pass, 0 fail.
+  Executor evidence: `./osgk-test` and `--integration` exit 0 (lane 113.4 s),
+  strict validation valid.
+- **Result:** no findings. The delivery is ready for acceptance. Open
+  follow-ups, not part of this change: the integration lane is 110–120 s, not
+  below about 100 s (roadmap item); the note could name the originating change
+  for `--ref` runs (RF2).
