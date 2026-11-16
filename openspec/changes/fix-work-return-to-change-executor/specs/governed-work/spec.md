@@ -5,10 +5,10 @@ Only `close-source` and `return` SHALL address a session the helper did not star
 
 #### Scenario: Return addresses only the labelled planner
 - **WHEN** `return --work-id <id>` runs
-- **THEN** the only existing session it may send to is the one live agent labelled `osgk-work-planner=<id>`, or `osgk-work=<id>` and `osgk-role=planner`, whose cwd is in the same Git repository as the current worktree
+- **THEN** the only existing session it may send to is the one live agent labelled `osgk-work-planner=<id>`, or `osgk-work=<id>` and `osgk-role=planner`, counting an agent with both once, whose cwd shares the current worktree's Git common directory
 
 ### Requirement: Work identities label work sessions and their planner
-A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`) and never `osgk-change`. Before launching a work session with `--work-id <id>` and any role other than `planner`, the helper SHALL ensure a planner is registered for the identity: when no live agent carries `osgk-work-planner=<id>`, or `osgk-work=<id>` and `osgk-role=planner`, it SHALL label the calling agent `osgk-work-planner=<id>` and confirm the label; when the calling agent cannot be identified, labelled or confirmed, or the lookup fails, it SHALL start nothing and refuse with `work-planner-not-registered` and `manualHandoff`. `mark-planner --work-id <id>` SHALL label only the calling agent, non-archived in the current worktree on any branch, `osgk-work-planner=<id>`, leaving its other labels unchanged, including a change role label. `--work-id` SHALL be refused on lifecycle, review and non-change starts, and an invalid id before any Paseo command.
+A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never `osgk-change`. Before launching one with a role other than `planner`, the helper SHALL ensure a registered planner, labelling the caller `osgk-work-planner=<id>` if needed, or start nothing. `mark-planner --work-id <id>` SHALL add that label to the calling agent in the current worktree. It SHALL refuse `--work-id` on lifecycle, review and non-change starts.
 
 #### Scenario: Labelled work session
 - **WHEN** the helper launches `start --work --work-id job-1 --role reviewer`
@@ -39,11 +39,11 @@ A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `o
 - **THEN** it adds `osgk-work-planner=<id>` and the agent keeps its `osgk-change` and `osgk-role` labels
 
 #### Scenario: Work id on a lifecycle start
-- **WHEN** a lifecycle or review start passes `--work-id`
+- **WHEN** a lifecycle or review start passes `--work-id`, or any start passes an invalid id
 - **THEN** the helper refuses before any Paseo command
 
 ### Requirement: Work sessions return to their work identity's planner
-The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<owner words>"]`, which composes a work-return packet around the file text and delivers it to the one live agent labelled `osgk-work-planner=<id>`, or `osgk-work=<id>` and `osgk-role=planner`, counting an agent with both labels once. The planner's cwd SHALL be in the same Git repository as the current worktree (the same Git common directory); any worktree of that repository qualifies. It SHALL otherwise apply the change return route's planner checks, approval rules and single send through one shared function, and SHALL NOT wait, poll, retry or store session state.
+The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<owner words>"]`, which composes a work-return packet around the file text and delivers it to the identity's one registered planner in any worktree of the current Git repository. It SHALL otherwise apply the change return route's planner checks, approval rules and single send through one shared function, and SHALL NOT wait, poll, retry or store session state.
 
 #### Scenario: Planner is available
 - **WHEN** exactly one live, idle `pi` planner registered for the identity runs in a worktree of the current repository
