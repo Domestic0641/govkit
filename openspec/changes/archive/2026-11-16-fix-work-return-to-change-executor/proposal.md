@@ -32,7 +32,7 @@ The consumer change was blocked with only a manual handoff available.
   item is created or changed) and approved the standalone route
   ("standlaone route").
 - **Packet scan** (`improvements/`):
-  - [`bugs/kit-work-return-across-worktrees`](../../../improvements/bugs/kit-work-return-across-worktrees/improvement.md): **partly used** (reconciled in this checkpoint). This change takes
+  - [`bugs/kit-work-return-across-worktrees`](../../../../improvements/bugs/kit-work-return-across-worktrees/improvement.md): **partly used** (reconciled in this checkpoint). This change takes
     on its problem 2 (no cross-worktree work return). Problem 1 (self-return
     reported as `planner-busy`) stays in the packet; the owner left it out.
   - `features/title-close-and-resume-job-workers`: related, not used; unchanged.

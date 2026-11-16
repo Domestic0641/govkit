@@ -49,3 +49,13 @@ The tree is the staged correction before this record was added. Timing-only over
 - **Rehearsal:** `openspec-archive-rehearsal.mjs --run-integration-check` status `passed`; whitespace checks clean; `specCombination` passed for `openspec/specs/governed-work/spec.md` (digest 0d52921e40ed47035d40d1692b069fb216fccf5055ff532a3fcc0b1cecda8503). Saved JSON: `/tmp/osgk-fwr/rehearsal.json`.
 - **integrationCheck:** pass; checked tree `c481afbe0b4d3973ec5a584557045e86d715caba`; target `8b457c733bfbe43c220acaff4bced783c46905a6`; declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; `node scripts/pre-integration-check.mjs` exit 0 in 250579 ms.
 - **Review:** Round 2 found nothing; owner acceptance and completion approval recorded 2026-11-16. No review blockers; no waivers.
+
+## Completion: archive result
+
+- Real archive: `openspec-native.mjs archive --json --yes` archived as `2026-11-16-fix-work-return-to-change-executor`; accepted-spec sync updated `openspec/specs/governed-work/spec.md` (3 modified, 0 added/removed/renamed), no warnings.
+- `--compare-synced` against the saved rehearsal JSON: `passed`; `openspec validate --specs --strict`: 29 passed, 0 failed.
+- Active change path absent; present only at the archive path.
+- Link rewrite: `proposal.md` line 35 packet link now `../../../../improvements/bugs/kit-work-return-across-worktrees/improvement.md` (resolves). No other repository-relative links.
+- Roadmap: standalone change, no Status edit, no reconciliation input. Packet `kit-work-return-across-worktrees` stays active (partly used, as planned).
+- Pre-integration check: pass on tree c481afbe0b4d3973ec5a584557045e86d715caba (rehearsal); integration re-run recorded by the integrate command.
+- Paseo workspace and worktree retained.
