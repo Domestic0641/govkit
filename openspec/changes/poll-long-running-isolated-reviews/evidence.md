@@ -228,3 +228,13 @@ duration: 14444ms
 ```
 
 The recorded tree is the staged correction before this record was added.
+
+## Change Complete
+
+### Practice archive and pre-integration check (step 5)
+
+- Standalone change (no recorded roadmap origin item): roadmap Status edit is a no-op.
+- Accepted checkpoint A = `4783dfbdcbef81da861346336beacfccb287ce28`; target T = `d2d3a56731aa29957e86fec8f6633d0d1f3423bf` (origin/main; three roadmap-only commits under `roadmaps/test-suite-standards/`, no overlap with this change).
+- `openspec-archive-rehearsal.mjs --target-ref T --run-integration-check`: `passed`; whitespace findings none; `specCombination` passed (`openspec/specs/governed-review/spec.md` digest `bfd450d3…395eb2` matches).
+- integrationCheck: `pass`, tree `40da78dcf216c1c5f87209841454130f265ae076`, T `d2d3a5673`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `node scripts/pre-integration-check.mjs` exit 0.
+- No incoming links to the active-change path and no repository-relative links in the change files, so no link rewrites.
