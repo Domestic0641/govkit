@@ -1462,3 +1462,112 @@ Execute is not relaunched until that yes is recorded here.
 - **Reviewed commit:** `3fb7ff71`.
 - **Task file** at that commit: `C/sittings/f3-owner-decisions.md`.
 - **Model pair:** `claude-bridge/claude-fable-5-2`, high (design D1).
+
+### Owner's fourth message: Paseo is how the owner works (2026-11-16)
+
+Word for word:
+
+~~~~text
+but i can't use this tool without some kind of control panel. i dont use CLI tools directly. i use paseo so i would need at least to see the sessions in paseo workspaces.
+~~~~
+
+### What it means
+
+It does not say yes to the fifth work session. It says something larger:
+the owner does not use command-line tools directly, works through Paseo,
+and needs at least to see the sessions in Paseo workspaces. A text
+overview and "open it from the harness's own list" do not meet that.
+
+**It conflicts with the direction this change was planned on.** The
+planner does not settle this by itself.
+
+- The roadmap's source direction (owner, 2026-11-16,
+  `roadmaps/action-framework-conversion/roadmap.md`): "we can keep using
+  the Passio Harness, but once we cut over it to the new version I don't
+  wanna use it anymore. I wanna have a Harness Neutral session
+  interface." The roadmap's principle follows it: "After cutover the kit
+  does not use Paseo."
+- This change's confirmed meaning (`C/confirmed-meaning.md`): "After
+  cutover you open sessions from the harness's own list, by label. There
+  is no multi-session panel until the after-cutover item."
+
+### Facts checked (Paseo 0.11.2, from its own help text; nothing was run against a session)
+
+- Paseo shows three levels: a project (the repository), its workspaces,
+  and the agents in each workspace. `paseo workspace ls` lists 16
+  workspaces here, each with its project.
+- `paseo run` starts a session in a workspace with a title and labels.
+  Today's kit starts every session this way.
+- `paseo import <id> --provider <provider>` imports an existing provider
+  session as a Paseo agent. It is documented, and not proven here.
+- `paseo workspace create --isolation local --path <path> --title
+  <title>` makes a workspace on an existing folder.
+- `paseo plugin` manages plugins, so a panel as a Paseo plugin has a
+  place to live. No plugin is installed here.
+- The script's `neutral` check reads the rules and the command text
+  only. A third adapter table that names Paseo does not fail it.
+
+### Proposed correction (pending the owner)
+
+**One change of meaning: Paseo stays as the owner's display after
+cutover, as an adapter of the session interface.**
+
+- *Before:* after cutover the kit does not use Paseo. Sessions are
+  started by the harness itself (Pi first), and the owner opens them
+  from that harness's own list.
+- *After:* the rules and the command text still name no harness, and
+  everything still goes through the one session interface. Paseo
+  becomes a third adapter beside Pi and Claude Code, and it is the one
+  the owner's installation uses. Every session the kit starts is then a
+  Paseo agent in a Paseo workspace, as today. The kit's records never
+  depend on Paseo: what a session did is still found from the commits
+  and the change's records.
+- *What stays from the owner's direction:* the harness-neutral
+  interface; no rule that names Paseo; and a kit that also runs without
+  Paseo, through the Pi adapter.
+- *What is reversed:* "After cutover the kit does not use Paseo." It is
+  a departure from the roadmap, recorded like the two earlier ones and
+  reconciled in the roadmap's own lane. The runtime roadmap's check
+  that no launch uses Paseo is affected. Nothing has been built on it.
+
+**The owner's answer on N2 is kept** (the planner session stays in the
+main checkout). The planner does not reopen it. In Paseo it looks like
+this:
+
+- the repository's main workspace holds one planner session for each
+  open idea or change, and each one's title starts with its target;
+- each change's own workspace (its worktree) holds the change's other
+  sessions: the executor, the reviewers and the workers;
+- a finished change's planner session is archived on the owner's yes,
+  and its workspace goes with the worktree.
+
+This gives the three levels only in part: a change's planner session
+sits in the main workspace, not beside the change's other sessions.
+The alternative that gives all three levels in Paseo as it is today is
+answer 2 (the planner's conversation moves into the change's workspace
+when the worktree is made). It is named for the owner, and not
+recommended against the owner's own answer.
+
+**What the fix sitting (F3) then does, besides what the plan already
+gives it:**
+
+- adds the Paseo adapter table, from the commands today's kit already
+  runs (`.openspec-kit/lib/session-handoff/paseo.mjs`), marking each
+  line as proven by today's kit, documented, or a gap;
+- places again every row whose home is `retired` or `replaced` only
+  because Paseo was to go;
+- says in the rule on where a session runs which Paseo workspace each
+  kind of session appears in;
+- records the panel for its own item, now with Paseo plugins as a
+  place it can live.
+
+The nine replaced lines of adopted text stay replaced: the rules name no
+harness either way.
+
+**Still needed as well:** the owner's yes to the fifth work session.
+The audit does not run again; the mechanical checks and Change Review
+check the new text.
+
+**Coverage of the correction:** `bounded`. **Sequence after the owner's
+yes:** Change Update in this session, Plan Review in this session, then
+Change Execute resumes with F3.
