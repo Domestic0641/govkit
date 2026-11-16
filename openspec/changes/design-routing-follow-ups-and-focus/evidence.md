@@ -717,3 +717,155 @@ duration: 13809ms
   `2a15af7a` is clean.
 - **Live-check normalization:** `run-3/` is left for task 7.4, which does
   not run here.
+
+## 11. Resume after E2 (owner decision A)
+
+Resumed in a fresh Execute session (worker, `claude-bridge/claude-opus-5-5`,
+medium) at `b4b3171b`, plan `d202ae02` stable after the E2 Plan Review.
+Authority: the owner's E2 decision "A" (2026-11-16: stop live testing,
+record the misses as limitations) and launch approval "A" for this session.
+Close of the older executor session `0e2d83f2-ab74-47d4-9f88-e201a4386050`:
+`status: closed`, `reason: source-closed`.
+
+### 11.1 Task 7.2: sitting 3r2 recorded as the last live run: passed
+
+- 3r2 was launched, checked and archived as recorded in 10.2. Under the
+  restated task 7.2, it is done once checked, archived and recorded,
+  whatever its outcome.
+- **Result, as it stands:** switch 3/3 and unlabelled 3/3 without the
+  reminder; DIRECT 0/3 strict both without and with the reminder (the
+  say-back was missed). The label re-read was also missed in 6/6 DIRECT
+  runs (10.2).
+- **No further launch.** The owner's E2 decision A (`C/plan-review.md`,
+  "Execute escalation E2", Stage 2) stops live testing: 3r2 is the last
+  live run, and its misses are recorded as limitations of the focus claim,
+  held for A4b (H-A4b-3, H-A4b-4; task 7.3). D8's E2 entry says "no
+  further live run". The blocker in 10.3 is closed by that decision, not by
+  a pass.
+
+### 11.2 Task 7.3: CR1, CR3 and E2 currency: passed
+
+- Commit `79a8df7f` `A6a CR1: owner sheet and status current`; 4 files, 58
+  insertions, 13 deletions. `git diff --check` is clean.
+- **`W/conversion/routing/for-owner.md`:**
+  - "What you are asked": Q1 to Q7, Q9 and Q10 are drafted as recommended,
+    and Q8 is not. A yes to Q9 keeps E1's sentence. No blocker is open. A
+    "The live result" paragraph states that focus routing held, that the
+    reminder stays in reserve, and that on the full set the say-back and
+    the label re-read were each missed 6/6. It calls these limitations
+    and says live testing stopped at decision A.
+  - "Conflicts with the confirmed meaning" no longer says "None". It now
+    says plainly that Q7 adds behaviour beyond the confirmed meaning: a
+    follow-up list at the approval stops of an idea's actions (D10, H-R14).
+  - In "Remediation result (R1)", the Q9 bullet is kept as history, with a
+    nested "*Superseded by E1:*" line.
+  - Under Q10, a paragraph "After your decision A": the say-back is a
+    notice, not a basis for consent. It cites both kit passages
+    (`.openspec-kit/templates/agents-block.md`, "DIRECT working mode" and
+    "Working mode"; both checked to exist), holds either answer for A4b
+    (H-A4b-3), and keeps the DIRECT bullet as drafted.
+  - A new short section "Live check outcome (after 3r2)", which also
+    says that the S3r2 section's "returns to the planner" was settled by
+    decision A.
+- **`W/drafts/routing.mapping.md`:**
+  - The open-questions line now reads "O1 to O7 and O9 are drafted as
+    recommended. O8 is not drafted."
+  - O9 states E1's bullet and S3r's pass.
+  - H-A4b-3 and H-A4b-4 are inserted after H-A4b-2. Each line is checked
+    to be byte-equal to `- ` plus the task's item text.
+- **`W/STATUS.md`:**
+  - The "Next step" A6a paragraph carries the live result and the
+    limitations.
+  - Three sitting-table rows are added: E1 `fb580b31`, S3r `4d817e3b`,
+    and 3r2 `90700122`, with the outcome "DIRECT 0/3 strict (say-back);
+    live testing stopped, owner decision A".
+  - A "State after E1 and CR-R1" list is added after "State after R1".
+- **`W/drafts/routing.md`:** only line 3 changed; its provenance now
+  names E1's bullet and CR4's clause.
+  `git diff -U0 d904c023 HEAD -- W/drafts/routing.md` shows one hunk,
+  `@@ -3 +3 @@`. No rule text changed, so the live-check rule set is
+  unchanged.
+- **Same-context rewrite:** applied to the revised passages in
+  `for-owner.md`, the "Next step" paragraph and the new state list in
+  `STATUS.md`, and O9.
+  - Simplified: each passage leads with its practical point.
+  - Retained exactly: the task's verbatim held-item text and the quoted
+    kit passages.
+  - No passage is unresolved and no meaning changed.
+- **Note for Change Review:** the mapping's open-questions list has no O10
+  for Q10. The task names only that line and O9, so none was added.
+
+### 11.3 Task 7.4: scoped delivery checks: passed
+
+- **Live-check normalization:** none was needed. All 27 tracked files
+  under `C/live-check/`, including 3r2's `apparatus/run-3/`, have no
+  trailing whitespace, no blank line at the end of the file, and a final
+  newline. `git diff --check 2a15af7a HEAD -- C/live-check` is clean. No
+  file was changed, so each file is still byte-equal to the probe input
+  that 3r2 committed (`90700122`).
+- **"Focus holds without a hook" (restated by E2 decision A): met, with
+  its stated limitations.**
+  - The D7 probes ran with and without the reserve reminder.
+  - `results.md` records which passed: the first S3 ("Summary", "Probes"),
+    "Rerun (S3r), 2026-11-15" and "Full-rule-set rerun (S3r2), 2026-11-16".
+    3r2 ran on the full set that `drafts/routing.md` names (10.2).
+  - The reminder is decided: kept in reserve, because no probe passed only
+    with it.
+  - The two stated limitations are recorded. On the full set, the DIRECT
+    say-back was missed 6/6 and the label re-read 6/6. Both are held for
+    A4b as H-A4b-3 and H-A4b-4 (`W/drafts/routing.mapping.md` lines 247
+    and 248), and `for-owner.md` and `STATUS.md` state them (11.2).
+- **"Scope held": met.**
+  - Outside `C/`, `git diff --name-only 2a15af7a HEAD` gives the same
+    eleven paths as in 6.1 and 9.3, all inside the effect envelope.
+  - Since 9.3, only `for-owner.md` (3r2's section and Q10; 7.3),
+    `routing.mapping.md`, `STATUS.md` and `routing.md` (7.1 and the line-3
+    provenance in 7.3) changed outside `C/`.
+  - The ledgers and the drift register are untouched (`git diff --quiet
+    2a15af7a HEAD -- …` exits 0).
+- **Strict validation:** `openspec validate
+  design-routing-follow-ups-and-focus --strict` reports the change valid
+  (exit 0; `skip_specs`, zero deltas).
+- **Whitespace check:** `git diff --cached --check 2a15af7a` (the merge
+  base with `main`) is clean on the staged checkpoint.
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change design-routing-follow-ups-and-focus --target-ref main --json`
+  reports **`passed`** (exit 0), with source `79a8df7f` and target
+  `3cbdd96e`. Its `synchronized-specs` and `prospective-integration`
+  checks both exit 0, and `findings` is empty.
+- **Other Evidence rows reuse their 6.1 results:** "Every held row
+  placed", "Placements correct", "Drift accounted", "Follow-ups … on
+  paper", "Gap items settled", "Ledgers untouched" and "Workspace checks".
+  Since 9.3, only 7.1's Intent clause, 7.3's sheet, status and mapping
+  currency and 3r2's records changed. None of those is an input to these
+  rows: no row placement, drift entry or ledger changed. Change Review
+  round 2 runs the paper replays (a) to (c) on the final text (`C/findings.md`,
+  CR3).
+- **Pre-integration check:** run on the staged checkpoint before this
+  record was added. The log is kept at `/tmp/a6a-exec/pic2.log`, outside
+  the repository.
+
+```text
+pre-integration check: pass
+tree: beeb64d67bcb37ad27ee408bb55e7a176025cba9
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 14001ms
+```
+
+  Mode `full`, base `2a15af7a`. 153 tests: 151 pass, 2 skipped, 0 fail.
+  This is an early warning only; it does not replace Change Complete's
+  gate.
+
+### 11.4 Task 7.5: delivery checkpoint and handoff
+
+- **Delivery state:** all 23 tasks are done. Escalation E2 is closed by
+  the owner's decision A, not by a pass: 3r2's misses are recorded as
+  limitations and held for A4b. No launch was made in this session.
+- **Handoff:** after the `execute:` commit, this goes to the change's
+  planner through `session-handoff.mjs start --entry osgk-change-review`,
+  for Change Review round 2. That review also runs CR3's paper replays (a)
+  to (c) on the final text. The owner reads
+  `W/conversion/routing/for-owner.md` (Q1 to Q10). Human Acceptance stays
+  pending.
