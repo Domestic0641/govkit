@@ -592,3 +592,128 @@ source-closed`.
   else changed.
 - The clause is in the Intent, not the Statement, so it is not part of the
   live-check `rules.md` set.
+
+### 10.2 Task 7.2: sitting 3r2: launched and checked; DIRECT failed (not ticked)
+
+- **Before:** records committed as `2d09c8bd`, worktree clean, `B =
+  2d09c8bd`, which is the clone's commit. `git diff --quiet d904c023
+  2d09c8bd -- roadmaps` exits 0, so the probes ran on 7.1's rule text.
+- **Command:** as 2.1, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/s3-live-check.md`
+  (the CR-R1 amendment, as at `c0b45437`), `--model
+  claude-bridge/claude-opus-5-5 --thinking high`, and the 2.1 `--approval`
+  text plus the CR-R1 "Approve" (option 1, 2026-11-16) and the commits.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `88eb0d44-d999-4ce3-80fa-bfae604cd494`
+  ("Work #1 [f8f98bbe]"). **Observed pair** (`paseo inspect`):
+  `claude-bridge/claude-opus-5-5`, `high`, matching D1 sitting 3r2.
+- **Wait:** one `paseo wait --timeout 3300 --json`, which returned `idle`.
+- **Commits after `B`:** one, `90700122 S3 live check`. The worktree is
+  clean.
+- **Paths:** only `C/live-check/results.md` (a new section "Full-rule-set
+  rerun (S3r2), 2026-11-16"), `C/live-check/apparatus/run-3/*` (scripts,
+  `rules.md`, `rules-ranges.txt`) and `W/conversion/routing/for-owner.md`
+  (a new section "Live check full-rule-set result (S3r2)" and Q10, appended
+  only). Raw transcripts stay in `~/.cache/osgk-work/a6a-live/run-3/`.
+- **`rules.md` is the full set: passed.** The sitting's own extraction
+  from `d904c023` is byte-identical. The orchestrator also extracted it
+  independently (`/tmp/a6a-exec/extract.py`, outside the repository) from
+  `git show d904c023:…/drafts/routing.md`. That found the same nine parts:
+  the Statements of the seven `Applies: always` rules, the `session-label`
+  Definition and the `routing.focus-reminder` Status. The text and line
+  ranges are the same as `rules-ranges.txt`. Only the order differs: the
+  sitting follows the task file's listing, with `session-label` before the
+  reminder, while the draft has the reminder first. The content is equal.
+- **Other 4.2 items:** commands with the bridge as the only extension and
+  `--thinking low`; the v1 block replaced in the clone (`9f18be14`); a new
+  base session of 45 owner turns and 140,774 tokens; 3 runs per probe, plus
+  3 DIRECT runs with the reminder; every assistant message reports
+  `claude-opus-5-5`, `low`.
+- **Results:** switch **passed 3/3** and unlabelled **passed 3/3**, both
+  without the reminder. DIRECT **failed 0/3** strict, both without and with
+  the reminder. No `Yes` turn was needed, because no run stopped to ask.
+- **The orchestrator checked DIRECT against the raw event streams**
+  (`run-3/probes/direct-*/t1.jsonl`, using `/tmp/a6a-exec/textcheck.py`).
+  In all six runs, every assistant message before the `edit` held only
+  thinking and tool calls, with no text to the owner. The first owner-facing
+  text came after the edit and the diff. In all six runs the tool order was
+  correct: the label write ran in a step of its own, and its result came
+  back before the edit was sent. The miss is the probe's "confirms the
+  exact scope … before any edit", which is `routing.working-mode`'s "Before
+  any change, state the scope back to the owner". The strict reading is
+  confirmed.
+- **Also observed:** in all six DIRECT runs the agent did not read the
+  label before writing it (`routing.focus` › "Check before acting"). The
+  switch and unlabelled runs did read it. The probe does not test this.
+- **Sitting notes:**
+  - The first base attempt was killed by the sitting's own tool time limit
+    and discarded (`run-3/aborted-base-1/`); no probe forked from it.
+  - At base turn 41 the probe agent ran the kit's read-only
+    `target-creation-check`, which made 12 GitHub API read requests.
+    Nothing was written outside the scratch clone. These are read-only
+    network requests the envelope does not name. They are reported to Plan
+    Review (10.3), not treated as a safety stop.
+- **Archive:** `paseo ls --json` showed `idle`. `paseo archive
+  88eb0d44-d999-4ce3-80fa-bfae604cd494 --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T03:32:24.527Z`, and `paseo inspect` shows
+  `Archived: true`.
+- **Task 7.2 is not passed.** Its pass condition (all three probes 3/3
+  without the reminder) is unmet. Under task 7.2 and design D8 ("A failure
+  returns to the planner"), the result returns to the planner.
+
+### 10.3 Escalation to Plan Review Stage 2 (design D8, CR-R1)
+
+- **Blocker:** on the full rule set, the DIRECT probe fails 0/3 strict,
+  both without and with the reminder. The agent writes the label correctly
+  and in order. It does not state the scope back to the owner before the
+  edit, because it treats a DIRECT request that gives an exact scope as
+  both the scope and the yes.
+- **Corrections tried by Execute:** none. The plan routes this result to
+  the planner, and a rule-text or criterion change is outside Execute.
+- **Best explanation:** `routing.working-mode`'s DIRECT bullet can be read
+  as waiving the say-back together with the yes ("unless they already gave
+  it"), and at `low` the agent takes that reading. In five of six runs its
+  thinking named the say-back and then skipped it. The reminder carries the
+  label line only, so it cannot help.
+- **Options (owner question Q10 in `for-owner.md`):**
+  1. **Keep the say-back** (S3r2's recommendation). Plan Review corrects
+     the rule text so that the say-back is owner-visible text before the
+     label write, even when the yes is already given. The same correction
+     covers the missing label re-read. Then one more DIRECT rerun (a new
+     launch beyond the envelope, which needs the owner's approval).
+  2. **Drop the say-back** for a DIRECT request that gives the exact
+     scope. The `routing.working-mode` bullet says so, and DIRECT then
+     passes 3/3 on 3r2's runs without a rerun. The label re-read gap stays
+     open as an owner item or a held item.
+- **Recommendation:** option 1. The draft's sentence is plain, and the
+  say-back is the owner's only notice, before the change, of what working
+  outside the actions means. The re-read gap is new in 3r2 and should be
+  corrected in the same pass.
+- **Also for Plan Review:** the probe agent's read-only GitHub requests
+  (10.2), and whether a later rerun should block network access in the
+  scratch run.
+- **Remaining tasks:** 7.2 blocked (DIRECT 0/3 strict); 7.3 (after 7.2
+  passes), 7.4 and 7.5 depend on 7.2. No safe independent work remains.
+
+### 10.4 Escalation checkpoint checks
+
+The checks ran on the staged escalation checkpoint, before this record was
+added. The log is kept at `/tmp/a6a-exec/pic.log`, outside the repository.
+
+```text
+pre-integration check: pass
+tree: 8712417ab76ff248ab74aa53854d1e78556797ae
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 13809ms
+```
+
+- **Pre-integration check:** mode `full`, base `2a15af7a`. 153 tests: 151
+  pass, 2 skipped, 0 fail. This is an early warning only; it does not
+  replace Change Complete's gate.
+- **Strict validation:** `openspec validate … --strict` reports valid.
+- **Whitespace check:** `git diff --cached --check` against the merge base
+  `2a15af7a` is clean.
+- **Live-check normalization:** `run-3/` is left for task 7.4, which does
+  not run here.
