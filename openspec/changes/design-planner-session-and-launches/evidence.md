@@ -524,3 +524,154 @@ F2 runs: part 10 of `audit.md` lists 12 items.
 - **Whitespace:** `git diff --check $(git merge-base HEAD main)` on the
   workspace and change paths: no finding, so D2's whitespace
   normalization did not run.
+
+### 6.2 Rewrite reconciliation (design D5, "The plain-language pass")
+
+Rows are numbered in the order of the "Rewrite coverage" table in
+`W/conversion/sessions/progress.md` (24 rows). Each target's change
+history since base `137ebaa3` comes from `git log` on its path.
+
+| Target | Passes (sitting: rows) | Last change to the target | Last pass covers it |
+|---|---|---|---|
+| `W/drafts/sessions.md` | S1: 1; F1: 6; F2: 13; F3: 18, 19 | `4c3ea0c6` F3 owner decisions | yes, F3 |
+| `W/drafts/sessions.mapping.md` | S1: 2, 3; F1: 7, 8; F2: 14, 15; F3: 20, 21 | `4c3ea0c6` F3 owner decisions | yes, F3 |
+| `W/conversion/sessions/for-owner.md` | S1: 4; F1: 9; S2: 12; F2: 16; F3: 23 | `4c3ea0c6` F3 owner decisions | yes, F3 |
+| The A6b section of `W/STATUS.md` | S1: 5; F1: 10; F2: 17; F3: 24 | `6c612566`, task 6.1's sitting-table facts; before that `4c3ea0c6` | yes, F3; 6.1's table facts need no pass |
+| Part 10 of `W/conversion/sessions/audit.md` | S2: 11 | `57a88843` S2 audit | yes, S2 |
+
+- No target was changed by a sitting after its last recorded pass, so
+  no stop under design D8.
+- `for-owner.md` "Owner answers" was also changed by the orchestrator's
+  `29a62a25` and by F3: verbatim owner messages, which the pass does not
+  rewrite.
+- No whitespace normalization ran (6.1).
+
+### 6.3 Automated Evidence on the final text
+
+The final text is `4c3ea0c6` (F3 owner decisions); no sitting changed it
+after that, and task 6.1 added only facts to the STATUS sitting table.
+The script's `--check` on it (task 5.2, rerun by the orchestrator) gave
+`rows` 34, `mentions` 31, `changedSources` 30, `changedPaths` 29, with
+every failure list empty.
+
+#### Automated Evidence 1: Every row has a home
+
+- **Result: pass.** `--check` section `rows`: no failure, on the final
+  text. The audit judged every home (parts 1 and 2); its row items SA-6
+  and SA-7 were fixed by F2 (5.1), and F3 placed SD8 again as `drafted`
+  with a locator (5.2). No wrong home is open.
+
+#### Automated Evidence 2: The drift is accounted for
+
+- **Result: pass.** `--check` section `drift`: no failure; 30 changed
+  sources named in `drift.md`, no changed kit file outside the list. The
+  audit's drift item SA-8 was fixed by F2. `drift.md` was not changed by
+  F2 or F3, so the audit's part 3 result on it is reused.
+
+#### Automated Evidence 3: Every mention has a disposition and every replaced passage a clause table
+
+- **Result: pass.** `--check` section `mentions`: no failure; 31 lines,
+  9 replaced and 22 background. The audit's replacement items SA-1 and
+  SA-2 were fixed by F2. F3 placed six clauses again in the clause tables
+  and recorded each in the mapping (5.2, `progress.md`, "Sitting F3",
+  point 5); the audit did not rerun on them (design D8), so Change Review
+  checks those six lines.
+
+#### Automated Evidence 4: The interface is harness-neutral and the adapter table is complete
+
+- **Result: pass.** `--check` section `neutral`: no failure on the final
+  text, with the Paseo table inside `# Harness adapters`.
+- On the final text the orchestrator re-resolved every Pi documentation
+  reference in the Pi table: 61 file-and-heading references, all present
+  in Pi 1.5.2's installed `docs/` (the audit resolved 44 before F2 and F3
+  added lines). Each of the nine operations (`start`, `branch`, `send`,
+  `return`, `wait`, `read`, `find`, `label`, `close`) has at least one
+  line in the Pi, Claude Code and Paseo tables. The Claude Code table now
+  has a stall line (audit item SA-9, fixed by F2).
+
+#### Automated Evidence 5: The design works on paper for real cases
+
+- **Result: pass, with the audit's gaps closed after it.** The audit ran
+  replays (a) to (g) on `d6d18252` (part 4). Its gaps became items SA-2,
+  SA-3 and SA-5 (fixed by F2) and SA-4 (put to the owner as N2, answered,
+  and applied by F3). F3 read replays (c) and (e) against its text and
+  reports both gaps closed (`progress.md`, "Sitting F3", "Replays (c) and
+  (e), against the text"). The audit does not run again (design D8);
+  Change Review checks the final text.
+
+#### Automated Evidence 6: The confirmed meaning and the held items are covered
+
+- **Result: pass.** The audit's part 5 marks every outcome part,
+  decision and correction present, present as corrected, or departed
+  with a fault item; part 8 settles H-A6b-1 to H-A6b-8, H-L1 and
+  design-review items 2, 7 and 8, each with a place. The faults (SA-1 to
+  SA-3) were fixed by F2. The owner's answers after the audit are applied
+  point by point by F3, none "not applied"; the one line of the confirmed
+  meaning that D5 corrects is recorded as departure D7 and on the
+  owner's sheet. These are reused from the audit and from F3's record;
+  Change Review checks the final text.
+
+#### Automated Evidence 7: Scope held and the front end works
+
+- **Result: pass.**
+  - `--check` section `scope`: no failure on the final text
+    (`changedPaths` 29, all approved).
+  - From K, `check-framework.mjs`: exit 0, 41 `ok`. `check-server.mjs`:
+    exit 0, last line `0 problems` (5.2).
+  - `--drafts-problems`: 8 actions and the same 5 problems as the base
+    file (`evidence/drafts-problems-after-f3.txt` is identical to
+    `evidence/drafts-problems-base.txt`).
+
+#### Automated Evidence 8: Each sitting is recorded and the plan is valid
+
+- **Result: pass.** Every sitting ran (S1, F1, S2, F2, F3); none was "not
+  needed". Each record (2.1–2.2, 3.3, 4.1–4.2, 5.1, 5.2) names the launch
+  command, the helper's result and session id, the requested and
+  observed pair (equal to design D1), the number of waits (one each), the
+  check's result and the archive.
+  `openspec validate design-planner-session-and-launches --strict`:
+  valid.
+
+### 6.4 Closing checks
+
+- `openspec validate design-planner-session-and-launches --strict`:
+  valid (`skip_specs` set; zero deltas accepted).
+- Checkpoint whitespace check against `git merge-base HEAD main`
+  (`137ebaa3`), committed and staged: no finding.
+- Practice archive, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change design-planner-session-and-launches --target-ref main --json`:
+  `passed`, with no paths.
+
+## Pre-integration check
+
+Run on the staged delivery (tree `93ed53dc`) before this record was
+added.
+
+- **First run: fail.** 11 test files hit their 20 s file timeout, with no
+  assertion failure: the ten `tests/agent-action-runtime*.test.mjs` files
+  and `tests/session-handoff.test.mjs`; the lane took 190.8 s of its
+  240 s timeout. Load average was 7.6 on 4 cores, from work in other
+  worktrees. Run alone, in this session's environment,
+  `tests/agent-action-runtime-bash.test.mjs` passed 9 of 9 in 12.4 s, so
+  the environment was ruled out and host contention named as the cause.
+  The check has no concurrency setting, so the one correction was to
+  wait until the 1-minute load fell below 3 (after 420 s) and rerun the
+  same check on the same staged tree. No file changed.
+- **Second run, the result record:**
+
+  ```text
+  pre-integration check: pass
+  tree: 93ed53dcf176abad2e5f9689d02847e4f2114282
+  declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+  command: ["node","scripts/pre-integration-check.mjs"]
+  exit: 0
+  duration: 165184ms
+  output tail:
+  test-rules: lane: 164.9 s of 120 s budget, 240 s timeout (over budget)
+  test-rules: full output: /tmp/osgk-test-logs/2026-11-16T22-52-43-048Z-1519453
+  pre-integration check: mode=full base=137ebaa38e99b4caf87b705976ca4f1d8f2d5a80 (openspec/changes/design-planner-session-and-launches/model-roles.yaml changes kit behaviour)
+  ```
+
+- **Limitation:** the lane is over its 120 s budget (a report, not a
+  failure), and a loaded host can push these files past their timeout
+  again, so Change Complete's gate may need a quiet host.
