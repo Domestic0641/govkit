@@ -2,7 +2,7 @@ import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdtemp, writeFile, rm, readFile, utimes } from 'node:fs/promises';
-import { existsSync, statSync, readdirSync } from 'node:fs';
+import { existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -233,7 +233,7 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
       if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Archived: false, Cwd: workspace, Provider: 'pi-reviewer',
         Model: failure === 'pair' ? 'provider/default' : 'provider/model', Thinking: 'low' });
       if (args[0] === 'archive' && failure === 'cleanup') throw new Error('archive failed');
-      if (args[0] === 'send') sent = options.sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      if (args[0] === 'send') sent = options.sent = readFileSync(args[args.indexOf('--prompt-file') + 1], 'utf8');
       if (args[0] === 'logs' && args.length === 2 && options.logSize) return 'x'.repeat(options.logSize());
       if (args[0] === 'logs') {
         const body = failure === 'empty' ? ''
