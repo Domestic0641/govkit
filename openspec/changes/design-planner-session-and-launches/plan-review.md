@@ -448,3 +448,73 @@ The material findings and limitations follow.
 - **Host environment not checked:** whether the `claude-bridge` models are available, and whether a Bash time limit of 3400 s is permitted.
 - **Out of scope for Stage 1:** whether the owner meant the narrower reading in Review Finding 2, and whether the kit tolerates the route in Review Finding 1, are judgments for Stage 2 or the owner.
 ~~~~
+
+## Round 2
+
+### Preflight
+
+- **Entry:** Change Update return in this session (`0d8816dc`, `update:
+  … plan review round 1 corrections (RF1-RF5)`). Predecessor `7f04ee25`.
+- **Placement:** branch `change/design-planner-session-and-launches`; base
+  `137ebaa3`; tip `0d8816dc`; worktree clean.
+- **Readiness:** `ready`. `isPlanningComplete: true`; `openspec validate
+  --strict` passes; the CLI tracks 16 tasks (6.2 added). `skip_specs:
+  true` holds: the outcome is still workspace draft text, with no delta
+  files. The evidence labels and the two required sections are unchanged
+  in number and place.
+- **Practice archive:** `passed`; no paths; spec combination `passed`.
+- **Script:** `--dry-run` at `0d8816dc`: 34 rows; 31 mentions; 37 sources,
+  30 changed and 12 changed since `2a15af7a`; no changed kit file outside
+  the list; 26 archived changes. In a scratch clone, on made-up files,
+  the changed checks failed where they should:
+  - `mentions`: all 9 adopted or drafted lines failed when marked `kept`;
+  - `neutral`: an item heading before the first section heading failed,
+    and so did a harness name in a rule;
+  - `drift`: a file taken out of the list was reported by the scan.
+- **Count:** round 2 of the current count. **Coverage:** `bounded`: the
+  corrections keep the result and its framing. **Rigor:** Focused.
+  **Stage 1:** context-integrated, in this session.
+
+### Stage 1 (context-integrated)
+
+Each finding was checked against the corrected files:
+
+- **RF1:** design D6 (the five steps, each resting on a kit rule), D8
+  (the stop when the section is missing or has no result) and Risks;
+  tasks 3.1 and 3.2; `f1-owner-answers.md` reads the new section.
+- **RF2:** the script's `mentions` check and README vocabulary; design D3
+  and D5 (held items for all 9 lines; `kept` excluded); Automated
+  Evidence 3; the proposal's refined facts; `s1-drafting.md` steps 3
+  and 4.
+- **RF3:** the script's list (37 files), scan and `drift` check; design D3
+  and D4 (the criterion, and why unchanged files carry no drift); D7
+  part 3; the proposal's refined facts and Automated Evidence 2; task
+  1.4; `s2-audit.md` part 3.
+- **RF4:** design D5 "The plain-language pass" and the Documentation
+  Plan; `s1-drafting.md` steps 5 to 7; F1 and F2 step lists; tasks 2.2,
+  3.3, 5.1 and 6.2.
+- **RF5:** (a) the script and design D3 and D5; (b) design D7 part 6 and
+  `s2-audit.md` part 6; (c) and (f) design D7 part 4 and `s2-audit.md`
+  part 4; (d) Human Acceptance 1; (e) design D2; (g) the script's header.
+
+All are realized at execution fidelity. One newly exposed defect:
+
+**RF6 — S2's re-read is recorded in a different place from the others
+(minor; accepted; within meaning).** Task 6.2 reads each sitting's pass
+from the "Rewrite coverage" table in `progress.md`, and stops when a
+target changed after its last recorded pass. S2 changes two targets
+(part 10 of `audit.md`, and the questions it appends to `for-owner.md`)
+but records its re-read only in its handoff note. Task 6.2 would then
+find no row for either. Correction:
+- S2 adds two rows to the "Rewrite coverage" table, with S2 as the
+  sitting: one for part 10 of `audit.md` and one for the questions it
+  added to `for-owner.md`. Its permitted write to `progress.md` becomes
+  one handoff note and those rows.
+- **Affected:** design D5 ("The plain-language pass") and D7 (closing
+  paragraph); task 4.2; `s2-audit.md` (its limits and its last step).
+- **Coverage of the correction:** `bounded`; it stays in this session.
+
+### Stage 2
+
+RF6 routes to Change Update in this session. It keeps the confirmed
+meaning, so no owner question is needed. Round 3 then reviews the result.
