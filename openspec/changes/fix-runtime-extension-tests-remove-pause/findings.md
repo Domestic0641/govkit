@@ -18,3 +18,21 @@
 | F6 (presiding) checkpoint whitespace check against base fails: `tests/pi-extension-recovery.test.mjs:250` new blank line at EOF | Yes: `git diff --check $(git merge-base HEAD main)` | Implementation defect; one-line fix in any correction round, required before completion |
 
 Status: awaiting owner decision on F1.
+
+### Owner decision and route
+
+Owner chose (a) ("A", 2026-11-16): one more Execute correction round under the existing
+execution authority. Implementation-only correction, coverage `bounded` on return.
+
+Correction scope for Change Execute:
+1. F1: assess each of the 15 call-heavy tests (`evidence/profile.md`, about 45 s together) one by one.
+   Where earlier `confirm-frame` calls only build state that a test does not claim, set that state up
+   once (shared fixture or result) per design Decision 1. Keep every claim. Record per test in
+   `evidence/profile.md` what changed or why each kept call is a claim step.
+2. F2: move the repeated `pi-extension` header and `recoveryFixture` into `tests/support`.
+3. F6: remove the blank line at EOF in `tests/pi-extension-recovery.test.mjs`; `git diff --check
+   $(git merge-base HEAD main)` must be clean.
+4. Re-measure: files alone, both tiers, summed file time and lane share against the 60 s target and
+   120 s budget in `evidence/timings.md`; rerun the declared pre-integration check last.
+Any remaining miss is reported at Human Acceptance with its per-test reason. No `TEST_LIMITS` entry,
+no claim deletion, no kit runtime change (a `confirm-frame` speed-up is out of scope).
