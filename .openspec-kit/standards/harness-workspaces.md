@@ -623,7 +623,8 @@ returns the manual packet.
 
 Otherwise the helper starts a fresh labelled planner as before and adds
 `plannerFallback` with one reason: `planner-not-found`, `planner-ambiguous`,
-`planner-busy` (no waiting), `planner-wrong-worktree`,
+`planner-busy` (no waiting), `planner-wrong-worktree` (change route only; a work
+return accepts any worktree of the same repository),
 `planner-provider-mismatch`, `planner-lookup-failed`, or
 `fresh-planner-owner-request` when the start carries
 `--fresh-planner owner-request`. A returned packet is an automatic lifecycle
@@ -648,20 +649,42 @@ configures.
 A project that orchestrates its own work sessions can use the same route under a
 work identity it chooses. `start --work --work-id <id>` labels the session it
 starts `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never
-`osgk-change`, so change routes and `close-source` never see it. The planner
-labels itself with `mark-planner --work-id <id>` (any branch; it refuses a
-session that already carries a change role label with
-`mark-planner-role-conflict`). A worker then runs
+`osgk-change`, so change routes and `close-source` never see it.
+
+The session that launches the work is its planner. Before launching a worker
+(any role except `planner`), `start --work --work-id <id>` labels the calling
+session `osgk-work-planner-<id>=yes`, confirms it, and then launches. The id is
+in the label key because Paseo replaces a label with the same key, so one
+session can plan several work ids. The label leaves the caller's other labels
+alone, so a change executor keeps `osgk-role=executor` and `close-source` and
+the change routes are unaffected. An existing live planner for the id in the
+target workspace's repository is kept and nothing is labelled. If no planner is
+registered and the caller cannot be labelled (no `PASEO_AGENT_ID`, a caller that
+cannot be inspected or runs outside the target workspace's Git repository, an
+unconfirmed label, or a failed lookup), the helper starts nothing and refuses
+with `work-planner-not-registered` and `manualHandoff`. `--role planner` starts
+a planner session and does not label the caller.
+`mark-planner --work-id <id>` hands the role to the calling session: it adds
+the same label on any branch, with no role conflict, for a session whose cwd is
+the current worktree. Existing planners labelled `osgk-work=<id>` and
+`osgk-role=planner` keep working.
+
+A worker then runs
 `node .openspec-kit/bin/session-handoff.mjs return --work-id <id> --packet-file <f> [--approval "<owner words>"]`.
-The helper composes a work-return packet around the file text and delivers it
-through the same planner checks, `launch-approval` rules and single send as the
-change route. Only `planner-not-found` with `--approval` starts one fresh
+The helper composes a work-return packet around the file text and finds the
+planner by either label style, counting only agents whose cwd is in the same Git
+repository (same Git common directory) as the returning session, and an agent
+with both styles once. The planner may run in any worktree of that repository;
+a planner in another repository is not found. The helper then delivers through
+the change route's planner checks (exactly one, `pi`, idle), `launch-approval`
+rules and single send. The change route keeps its exact-worktree check. Only
+`planner-not-found` with `--approval` starts one fresh
 `planner` session (`plannerFallback: planner-not-found`); every other reason
 starts nothing and returns `manualHandoff`, so a return never starts a planner
 while one is found. Concurrent approved returns are not serialized: two that
-both find no planner can each start one. Consumer contract: the planner must end its turn after
-launching work and wait for the return without polling, because a busy planner
-is a reported fallback, never a wait.
+both find no planner can each start one. Consumer contract: the planner, including a change executor that launched the
+work, must end its turn after launching work and wait for the return without
+polling, because a busy planner is a reported fallback, never a wait.
 
 ### Work transitions inside a stage
 

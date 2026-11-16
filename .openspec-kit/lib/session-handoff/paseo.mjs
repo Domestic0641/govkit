@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { realpath } from 'node:fs/promises';
 import { mkdtemp, writeFile, rm, readFile as readText } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
@@ -27,6 +27,8 @@ const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role
 const WORK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 /** Labels of a project-chosen work identity; never `osgk-change`, so change routes cannot see these sessions. */
 export const workLabels = (id, role) => [`osgk-work=${id}`, `osgk-role=${role}`];
+/** The planner registration of a work identity. The id is in the key because Paseo replaces a label with the same key, so one session can plan several ids. */
+export const workPlannerLabel = id => `osgk-work-planner-${id}=yes`;
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
 export function readSourceSession(env = process.env) {
@@ -81,6 +83,21 @@ const SET_HEAD_FIX = 'git remote set-head origin --auto';
 const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
 const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
 
+/** The real path of a directory's Git common directory; null when it is not readable as a checkout. `--git-common-dir` works on every Git version. */
+export function defaultGitCommonDir(dir) {
+  try {
+    const out = execFileSync('git', ['-C', dir, 'rev-parse', '--git-common-dir'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 10_000 }).trim();
+    return out ? realpathSync(resolve(dir, out)) : null;
+  } catch { return null; }
+}
+/** Both directories resolve to the same Git common directory; any error means not the same repository. */
+export function sameRepository(a, b, gitCommonDir = defaultGitCommonDir) {
+  try {
+    const first = gitCommonDir(expandHome(a));
+    return Boolean(first) && first === gitCommonDir(expandHome(b));
+  } catch { return false; }
+}
+
 /** Label-filtered listing: the IDs of agents carrying every label in the list. Membership is proven only here, since inspect shows no labels. */
 async function listLabelled(run, labels) {
   const listed = JSON.parse(await run(['ls', '--all', '--json', ...labels.flatMap(pair => ['--label', pair])]));
@@ -99,19 +116,31 @@ export async function findLabelledAgents(run, labels) {
   return found;
 }
 
+/** Every live planner registered for this work id (either label style, an agent with both counted once) whose cwd is in the same Git repository as `repositoryCwd`. */
+export async function findWorkPlanners(run, id, repositoryCwd, gitCommonDir = defaultGitCommonDir) {
+  const byId = new Map();
+  for (const labels of [[workPlannerLabel(id)], workLabels(id, 'planner')]) {
+    for (const agent of await findLabelledAgents(run, labels)) byId.set(agent.id, agent);
+  }
+  return [...byId.values()].filter(agent => sameRepository(agent.cwd, repositoryCwd, gitCommonDir));
+}
+
 /** Every non-archived agent with this change's role label, as inspected. */
 export const findRoleAgents = (run, change, role) => findLabelledAgents(run, roleLabels(change, role));
 
-/** Send the packet to the one idle `pi` planner carrying these labels in this worktree; otherwise `{ fallback: <reason> }`. Sends once, never retries. */
-export async function deliverToPlanner({ run, labels, cwd, approval, launchApproval, packet }) {
+/**
+ * Send the packet to the one idle `pi` planner `find` returns; otherwise `{ fallback: <reason> }`. Sends once, never retries.
+ * With `cwd`, the planner must also run in exactly that worktree (the change route); the work route filters by repository inside `find`.
+ */
+export async function deliverToPlanner({ run, find, cwd, approval, launchApproval, packet }) {
   let planners;
-  try { planners = await findLabelledAgents(run, labels); }
+  try { planners = await find(); }
   catch { return { fallback: 'planner-lookup-failed' }; }
   if (planners.length === 0) return { fallback: 'planner-not-found' };
   if (planners.length > 1) return { fallback: 'planner-ambiguous' };
   const [planner] = planners;
   if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
-  if (!await sameDirectory(planner.cwd, cwd)) return { fallback: 'planner-wrong-worktree' };
+  if (cwd && !await sameDirectory(planner.cwd, cwd)) return { fallback: 'planner-wrong-worktree' };
   if (planner.status !== 'idle') return { fallback: 'planner-busy' };
   if ((await launchApproval()) === 'always-ask' && !approval?.ownerWords) {
     return { status: 'refused', reason: 'launch-confirmation-required', plannerId: planner.id };
@@ -318,12 +347,26 @@ export async function startLifecycle(options) {
   /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
   const returnToPlanner = async () => {
     const returnPacket = compose({ returning: true });
-    const outcome = await deliverToPlanner({ run, labels: roleLabels(change, 'planner'), cwd: placed.cwd, approval,
+    const outcome = await deliverToPlanner({ run, find: () => findLabelledAgents(run, roleLabels(change, 'planner')), cwd: placed.cwd, approval,
       launchApproval: async () => (await profilesOf()).launchApproval, packet: returnPacket });
     if (outcome.fallback) return outcome;
     packet = returnPacket;
     const { status, reason, ...details } = outcome;
     return { finished: result(status, reason, details) };
+  };
+  /** Make sure a planner is registered for this work id before the worker launches: keep an existing one, else label the calling agent. Returns a refusal result, or null. */
+  const ensureWorkPlanner = async target => {
+    const refuse = () => result('refused', 'work-planner-not-registered');
+    try {
+      if ((await findWorkPlanners(run, options.workId, target, options.gitCommonDir)).length) return null;
+      const caller = env.PASEO_AGENT_ID;
+      if (!caller) return refuse();
+      const observed = JSON.parse(await run(['inspect', caller, '--json']));
+      if (observed?.Id !== caller || observed.Archived !== false || !sameRepository(observed.Cwd, target, options.gitCommonDir)) return refuse();
+      const label = workPlannerLabel(options.workId);
+      await run(['agent', 'update', caller, '--json', '--label', label]);
+      return (await listLabelled(run, [label])).includes(caller) ? null : refuse();
+    } catch { return refuse(); }
   };
   let id;
   try {
@@ -374,6 +417,10 @@ export async function startLifecycle(options) {
       } catch { /* an unreadable listing names no previous session */ }
     }
     packet = compose({});
+    if (work && options.workId && options.role !== 'planner') {
+      const refusal = await ensureWorkPlanner(placed.cwd);
+      if (refusal) return refusal;
+    }
     const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
       cwd: workspace.cwd, kind: work ? 'Work' : kindForEntry(entry), change, paseoLabels: work && options.workId ? workLabels(options.workId, options.role ?? 'worker') : !nonChange && ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
     attempts = launched.attempts; id = launched.sessionId;
@@ -463,9 +510,7 @@ export async function markPlanner(options) {
   catch { return result('refused', 'mark-planner-unknown'); }
   if (observed?.Id !== agent || observed.Archived !== false) return result('refused', 'mark-planner-unknown');
   if (typeof observed.Cwd !== 'string' || !await sameDirectory(observed.Cwd, repository)) return result('refused', 'mark-planner-wrong-worktree');
-  // One osgk-role label cannot hold two roles, and work and change sessions stay disjoint.
-  if (workId && change && await closableRole(observed, change, repository, run)) return result('refused', 'mark-planner-role-conflict');
-  const labels = workId ? workLabels(workId, 'planner') : roleLabels(change, 'planner');
+  const labels = workId ? [workPlannerLabel(workId)] : roleLabels(change, 'planner');
   try {
     await run(['agent', 'update', agent, '--json', ...labels.flatMap(pair => ['--label', pair])]);
     if (!(await listLabelled(run, labels)).includes(agent)) return result('ambiguous', 'mark-planner-not-confirmed');
@@ -501,7 +546,7 @@ export async function returnToWorkPlanner(options) {
   const setting = profiles.launchApproval;
   packet = composeWorkReturnPacket({ workId, approval, setting, cwd, agent: env.PASEO_AGENT_ID, text: packetText, sourceSession: (options.readSource ?? readSourceSession)(env) });
   if (setting === 'always-external') return result('fallback', 'launch-approval-always-external');
-  const outcome = await deliverToPlanner({ run, labels: workLabels(workId, 'planner'), cwd, approval,
+  const outcome = await deliverToPlanner({ run, find: () => findWorkPlanners(run, workId, cwd, options.gitCommonDir), approval,
     launchApproval: async () => setting, packet });
   if (!outcome.fallback) { const { status, reason, ...details } = outcome; return result(status, reason, details); }
   if (outcome.fallback !== 'planner-not-found' || !approval?.ownerWords) return result('fallback', outcome.fallback);
