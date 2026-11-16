@@ -41,3 +41,11 @@ mode=full base=8b457c733bfbe43c220acaff4bced783c46905a6
 ```
 
 The tree is the staged correction before this record was added. Timing-only over-budget warnings appeared under load; exit 0.
+
+## Completion: practice archive
+
+- **Origin item:** standalone change; no roadmap Status edit (no-op).
+- **A:** 13f3709e8d5abe9a60aa778598311b3f5e53748c. **T:** 8b457c733bfbe43c220acaff4bced783c46905a6 (origin/main, freshly fetched; equals the change's merge base).
+- **Rehearsal:** `openspec-archive-rehearsal.mjs --run-integration-check` status `passed`; whitespace checks clean; `specCombination` passed for `openspec/specs/governed-work/spec.md` (digest 0d52921e40ed47035d40d1692b069fb216fccf5055ff532a3fcc0b1cecda8503). Saved JSON: `/tmp/osgk-fwr/rehearsal.json`.
+- **integrationCheck:** pass; checked tree `c481afbe0b4d3973ec5a584557045e86d715caba`; target `8b457c733bfbe43c220acaff4bced783c46905a6`; declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; `node scripts/pre-integration-check.mjs` exit 0 in 250579 ms.
+- **Review:** Round 2 found nothing; owner acceptance and completion approval recorded 2026-11-16. No review blockers; no waivers.
