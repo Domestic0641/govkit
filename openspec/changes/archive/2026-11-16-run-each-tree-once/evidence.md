@@ -68,3 +68,21 @@ New or revised durable text (the testing standard's pre-integration bullet and *
   effect (design Risks) as roadmap input; write no roadmap.
 - Result: acceptance ready. Human Acceptance: none planned beyond the owner's
   completion approval.
+
+## Change Complete: practice archive (steps 5-6)
+
+- A = `1d5bf7b301a318cbfc27b707ba17a28ad541436c`; T = `main` = `203b2f084c9d5b82d9d3162b6d3b8a110e4193d0` (equal to `origin/main`). Owner acceptance: the owner started Change Complete after Change Review round 1 ("acceptance ready"); no review blockers were recorded, so no waiver applies.
+- Origin item: `roadmaps/test-suite-standards/roadmap.md` Item 3a2. Preparation-entry file equals T's bytes (no diff against T). Prepared edit: the single `- **Status:**` line becomes `Done; [run-each-tree-once](../../openspec/changes/archive/2026-11-16-run-each-tree-once/).`
+- Practice archive with `--target-ref T --run-integration-check --roadmap-file roadmaps/test-suite-standards/roadmap.md`: `passed`; whitespace checks clean (no findings); `specCombination` passed for `change-completion` and `project-integration-check`.
+- `integrationCheck`: `status: pass`, checked tree `ab7ace61db1a69f1eb76ad0d97a5b7a863ed120b`, target `203b2f084`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` (from T; the change branch declaration is unchanged), 58.0 s. This section is Complete step 5's result.
+- Saved rehearsal JSON (outside the repository): `/tmp/rt1/rehearsal.json`.
+- Roadmap input for the action-framework-conversion roadmap: its workspace quotes the "never reused" rule (design Risks); reported, nothing written.
+
+## Change Complete: real archive (steps 6-9)
+
+- `openspec-native.mjs archive run-each-tree-once --json --yes`: success, no warnings; archived as `2026-11-16-run-each-tree-once`; specs updated (added 2, modified 7, removed 0, renamed 0) in `openspec/specs/change-completion/spec.md` and `openspec/specs/project-integration-check/spec.md`.
+- `--compare-synced /tmp/rt1/rehearsal.json`: `passed`, no divergent paths. No spec-output correction was needed.
+- `validate --specs --strict`: 28 passed, 0 failed. `git diff --cached --check`: clean.
+- Link inventory: the archived change has no repository-relative Markdown link needing a rewrite; no incoming links or executable dependencies to the active path exist.
+- Roadmap effect: only the Item 3a2 Status line (Done, linking this archive). Material strategy input for Roadmap Develop: none beyond the Done edit; the action-framework-conversion workspace's "never reused" quote is reported as input, nothing written.
+- Retained: the Paseo workspace `wks_27a809276ee9446d` and worktree stay (ordinary completion).
