@@ -1,0 +1,226 @@
+paused tests: skipped 4 heavy file(s); they stay unrun until they are fixed or deleted
+test-rules: running 21 medium file(s), 20 s timeout per test
+✔ a caller-declared family adds eligibility only; every other guard still decides removal (2081.963241ms)
+✔ local-only cleanup keeps the completion merge local and never publishes it (727.530348ms)
+✔ native ownership evidence is required and exact for a release without a Paseo launcher (908.65452ms)
+✔ creator-native ownership needs the creator end-of-use evidence (1294.516478ms)
+✔ --target never erases the real startup checkout (1075.898016ms)
+✔ published cleanup advances only a safe local default and never blocks on retention (3056.234888ms)
+✔ a Git fixture copy pushes to its own remote and cannot reach another copy or the template (99.349796ms)
+✔ cleanup bounds selectors, families and local-only mode (4.293904ms)
+✔ root cleanup help and refusal use the command contract (200.074519ms)
+✔ cleanup retains every candidate without a current exact release (1680.785718ms)
+✔ cleanup retains a released worktree that holds recovery state, a lock, a Paseo claim, or a current checkout (2015.139626ms)
+✔ cleanup retains a candidate whose worktree identity, tip or remote policy is not exact (2844.210062ms)
+✔ cleanup removes exactly the released manual merges and keeps the unmerged branch (2706.234411ms)
+✔ a ref that moves at the removal boundary is preserved and reported as a partial effect (1998.504934ms)
+✔ integrate cleans a declared branch family only when --eligible-prefix names it (1902.9882ms)
+✔ command-local verifier refuses a different advertised old tip (140.952228ms)
+✔ integration advances a clean primary default without changing the separate caller (2065.618029ms)
+✔ completion lineage: correct paths (2684.493009ms)
+✔ completion lineage: net paths only (552.434488ms)
+✔ completion lineage: conflict stop (663.920792ms)
+✔ completion path report: ambiguous ancestry is read-only (198.836312ms)
+✔ completion path report: bracket file names are reported as literal paths (150.935044ms)
+✔ a released source is removed after a verified integration, for each reviewed packet family (2683.360723ms)
+✔ a push that reports failure after the real push is resolved by read-back, not a second push (889.370653ms)
+✔ a topic that imports the newer default integrates; hidden unapproved paths are refused (1572.244991ms)
+✔ a dirty active source checkout is preserved, and a topic merged with a newer default integrates (2206.110175ms)
+✔ cleanup launched from the released source checkout still protects that checkout (903.480092ms)
+✔ integration accepts exact facts and rejects unsafe inputs before effects (4.593746ms)
+✔ root dispatcher supplies help and versioned refusal, not updater fallback (394.067723ms)
+✔ real root command integrates a scoped tip, repeats idempotently, and stops on drift, a moved source and a restricted policy (6720.881857ms)
+✔ a conflicting default leaves a recoverable worktree, and a default that moves before publication is not overwritten (963.462987ms)
+✔ one catalog has explicit non-overclaiming consumer selections (17.041695ms)
+✔ target-dependent facts remain catalogued without a separate Plan Review consumer (6.147434ms)
+✔ generated catalog is stable and check mode detects drift (1287.050596ms)
+✔ branch target checks only safe active markers and shares the branch observation (50.876204ms)
+Preparing worktree (new branch 'job/x')
+Preparing worktree (checking out 'change/x')
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Switched to a new branch 'change/x'
+To /tmp/osgk-handoff-7qAZvr/remote.git
+ * [new branch]      c6a01cef0301355155943d9de2a43046b7d90334 -> change/x
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+From /tmp/osgk-handoff-7qAZvr/remote
+ * [new branch]      change/x   -> origin/change/x
+To /tmp/osgk-handoff-7qAZvr/remote.git
+   c6a01ce..0af10b9  HEAD -> change/x
+From /tmp/osgk-handoff-7qAZvr/remote
+   c6a01ce..0af10b9  change/x   -> origin/change/x
+Preparing worktree (new branch 'change/y')
+✔ launcher resolution honors validated PASEO_CLI before PATH (3.379659ms)
+✔ Windows PATH resolution finds a cmd shim with native invocation (0.872725ms)
+✔ workspace inventory rejects malformed public JSON (0.872165ms)
+✔ branch-off command binds repository, base, new branch, slug and title (0.931285ms)
+✔ unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported (0.419922ms)
+✔ manual commands are exact on Linux and Windows (1.035166ms)
+﹣ rendered Windows cmd command transports branch-off arguments and spaced paths natively (0.141481ms) # SKIP
+✔ generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt (0.504283ms)
+✔ provisioning reuses exact state and admits qualified existing-branch routes (3.4785ms)
+✔ automatic provisioning calls create once and recognizes delayed success (1.84637ms)
+✔ pre-launch create failure preserves eligible manual fallback (0.619923ms)
+✔ fresh precheck stops when the default advances before creation (1.66029ms)
+✔ canonical branch preparation is read-only unless apply is selected (0.715204ms)
+✔ canonical branch preparation rejects wrong identity, tip, and checkpoint object (2.173372ms)
+✔ caller branch prefix is accepted, mismatched or defaulted by both library functions (0.831045ms)
+✔ branch prefix validation refuses unsafe segments (0.983686ms)
+✔ CLI --branch-prefix verifies a prefixed checkout and refuses unsafe prefixes before any effect (314.291037ms)
+✔ native Git preparation and placement require no Paseo launcher (133.331905ms)
+✔ creation inspection qualifies an alternate local default and preserves an existing branch (0.530203ms)
+✔ comparison inspection accepts recognized metadata and rejects a redirected path (1.576689ms)
+✔ new creation requires the exact comparison while legacy reuse does not (0.674204ms)
+✔ exact handoff push and fetch preserve the referenced checkpoint under a later remote tip (278.613038ms)
+✔ helper leaves the branch absent and delegates branch-off creation to Paseo (3438.614386ms)
+✔ default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree (815.774121ms)
+✔ duplicate primary records preserve one useful record and retain active ambiguity (0.734725ms)
+✔ project/workspace resolution admits only unique canonical membership (0.956285ms)
+✔ missing project creates once; ambiguous completion reconciles without retry (1.254887ms)
+✔ provisioning binds an explicit project without changing the remaining vector (0.212001ms)
+✔ preregistration freezes conditions, repetition, gates, and rerun policy (1.955091ms)
+✔ known calibration fixtures produce the required classifications (2.062772ms)
+✔ projection set comes from one immutable commit and changes only config (189.57122ms)
+✔ complete matrix rejects missing provenance and derives medians and variability (7.18688ms)
+✔ visibility and Verify adapters preserve action boundaries and Apply context files (0.643043ms)
+✔ fresh-session adapters are read-only, ephemeral, and condition-neutral (0.527162ms)
+✔ raw evaluator results are checked against separately stored golden expectations (3.67422ms)
+✔ AE-1 a valid declaration is accepted with default and explicit timeouts (4.573865ms)
+✔ AE-1 malformed declarations are refused with a reason (2.748056ms)
+✔ AE-2 exit 0 is pass, exit 3 is fail with its code and tail (173.003887ms)
+✔ AE-2 a timeout kills the command and reports fail (1052.894207ms)
+✔ AE-2 an unstartable command is a start failure, not a pass (63.985597ms)
+✔ AE-2 the output tail is capped and control characters are removed (0.656764ms)
+✔ AE-3 a dirty checkout is refused and nothing runs (68.230222ms)
+✔ AE-3 a staged declaration is read without --ref (102.096131ms)
+✔ AE-3 --ref runs in a detached worktree outside the repository and removes it (1397.500814ms)
+fatal: Needed a single revision
+✔ AE-3 --declaration-from reads another commit and the record names both (160.532858ms)
+✔ AE-4 no declaration reports none-declared, exits 0 and runs nothing (89.174818ms)
+✔ AE-5 the throwaway merge-tree commit selects the prospective integrated tree (133.898908ms)
+✔ AE-7 a recorded tree matches a checkpoint that differs only in the change's evidence.md (129.385043ms)
+✔ the declaration digest is the SHA-256 of the file bytes (0.394283ms)
+✔ AE-3 a supplied tree sits on the real ref and a local clone of the checked worktree succeeds (458.462923ms)
+✔ AE-3 a declaration absent from the named commit reports none-declared instead of a setup failure (240.327784ms)
+✔ explicit captured evidence preserves bytes and exposes raw failure in JSON and ordinary CLI (3632.213187ms)
+✔ invalid evidence claims fail closed even without raw whitespace findings (7356.212208ms)
+✔ optional EOF correction changes only disposable eligible terminal bytes, refuses ambiguous Markdown boundaries, and digests the original bytes (2324.832838ms)
+✔ spec combination: different requirements (2023.223272ms)
+✔ spec combination: same requirement (1365.797117ms)
+✔ spec combination: clean merge wrong result (1777.345818ms)
+✔ spec combination: comparison archive failure identifies its phase (1654.562011ms)
+✔ synced spec conflict with T stops without changing the real repository (1406.956706ms)
+✔ over-length MODIFIED requirement passes change validation but reports specs-invalid (1587.407675ms)
+✔ scenario loss reports archive-blocked and leaves the real repository unchanged (640.33014ms)
+✔ changed Purpose reports archive-warning and leaves the real repository unchanged (655.260864ms)
+✔ conflict classification: Markdown trailing tab, without repository writes (1565.310432ms)
+✔ conflict classification: generated output, without repository writes (308.179363ms)
+✔ conflict classification: accepted spec meaning, without repository writes (285.164354ms)
+✔ conflict classification: Markdown indentation, without repository writes (318.083818ms)
+✔ conflict classification: YAML indentation, without repository writes (302.850733ms)
+✔ conflict classification: Markdown hard break, without repository writes (1466.396638ms)
+✔ conflict classification: captured evidence, without repository writes (322.525363ms)
+✔ recovery walkthrough preserves A and C across divergence, whitespace and generated integration (3197.284596ms)
+✔ judgment conflict leaves recovery lineage unmerged (244.076884ms)
+✔ forced archive divergence is detected and restored from the accepted commit without repository effects (3722.652733ms)
+✔ post-merge divergence restoration preserves target spec truth against saved rehearsal (5502.778206ms)
+✔ EOF retry re-prepares the same roadmap overlay and restores entry state after failure (7537.622463ms)
+✔ standalone final checker preserves quarantine and rechecks trusted evidence after later edits (474.806015ms)
+✔ archive destination attributes cannot silently transform preserved evidence (1513.944224ms)
+✔ whitespace hints: blocking findings name captured evidence, correctable specs and change Markdown, and delivery defects are not hinted (2787.190823ms)
+✔ opt-in pre-archive check reports the merged tree, T and digests, and a failure leaves the change unarchived (7113.114529ms)
+✔ the checked tree is the merged tree when T is ahead and the real repository gains nothing (2284.02793ms)
+✔ selected uncommitted roadmap conflict participates in function and CLI rehearsal, but no-option keeps HEAD behavior (4216.307093ms)
+✔ selected roadmap passes while unrelated conflicting working-tree and index edits stay excluded (1954.792289ms)
+✔ roadmap input rejects missing, untracked, outside, duplicate and symlink selections without real effects (529.526481ms)
+✔ roadmap tracked only at T reaches add/add merge evaluation without touching the real repository (4490.542827ms)
+✔ nonregular HEAD source cannot fall through to regular T, and nonregular T is rejected (565.15836ms)
+✔ real CLI detects inherited archived JSON and non-spec branch whitespace before archive (1631.26372ms)
+✔ clean practice archive passes without changing specs, active change, refs, index or objects (1810.06868ms)
+✔ consistent LF or CR LF change artifacts pass the mixed-ending check (3526.544517ms)
+✔ a mixed change artifact returns archive-blocked with its path and the fix before the practice archive (271.627118ms)
+✔ a CR LF delta merged into an LF accepted spec leaves a consistent result that passes (2914.659016ms)
+✔ a mixed synchronized spec returns specs-invalid with its path and the fix (611.148537ms)
+✔ the source-ref rehearsal reports mixed artifacts and mixed synchronized specs the same way (747.67154ms)
+✔ skip_specs change without a specs folder rehearses to passed (1707.916269ms)
+✔ tree whitespace check reports the spec path and Git line diagnostic (157.4018ms)
+✔ OpenSpec archive transaction covers success, warnings, blocking, and retirement (3690.112751ms)
+✔ noninteractive diagnostics preserve flags and collision leaves no partial state (2673.135065ms)
+✔ qualified runtime contains snapshot rollback and partial-state recovery paths (6.725198ms)
+✔ injected cross-device move failure restores specs and active change (782.354014ms)
+✔ isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss (5425.960337ms)
+✔ known legacy contract remains legacy and malformed new identity refuses (2.303173ms)
+✔ descriptor exact pin and LF digests refuse disagreement (7.713324ms)
+✔ qualified generation requires exact receipt and contained CLI (61.453184ms)
+﹣ Windows store ACL rejects another principal without repairing existing access (0.148921ms) # SKIP
+✔ preflight consumer rejects exit-zero empty and partial reports (183.130464ms)
+✔ supplier launch failure is a result, not a missing-output exception (3.58262ms)
+✔ Node runner preserves cwd and failure status and aborts its child (104.486944ms)
+✔ generation directory link cannot escape the private store (16.533733ms)
+✔ descriptor directory link cannot escape configuration root (6.457076ms)
+✔ descriptor symlink cannot escape configuration root (6.927078ms)
+✔ finite predecessor catalog covers every promised identity reproducibly (746.541094ms)
+✔ historical manifest uses current bytes, modes, block, and no ancestry metadata (20.475715ms)
+✔ current manifest hashes the canonical marked block inside the archived template (802.907529ms)
+✔ release publication uses one platform-neutral immutable GitHub sequence (1.084006ms)
+✔ v1.13.0-shaped delayed attestation retries only the unfinished verification (0.735844ms)
+✔ exhausted attestation verification returns commands without repeating publication (1.104246ms)
+✔ non-attestation verification errors are rethrown on the first call (0.869165ms)
+✔ publication stops before creating a release when its source commit is not pushed (0.497323ms)
+✔ release command suggests patch minor and major tags from the latest canonical tag (1.84021ms)
+✔ prompted and explicit candidates propagate the canonical predecessor identity (1.474328ms)
+✔ canonical source uses its own builder and preserves a dirty caller on success and failure (779.505998ms)
+✔ release binding needs one coherent bundled source, not a package recommendation (61.552664ms)
+✔ bundled staged asset binds exact entry, implementation and guard bytes (88.863137ms)
+✔ bundled source rejects missing entry and mismatched entry before release construction (264.965641ms)
+✔ release ownership flags follow the tar implementation, not the host platform (1.016566ms)
+✔ release bundle preserves same-source Pi bytes without independent package pins (2347.320644ms)
+✔ release builder rejects invalid predecessor identities before writing a bundle (48.118309ms)
+✔ Linux and Windows launchers forward to the same Node entry points (0.496323ms)
+ℹ tests 161
+ℹ suites 0
+ℹ pass 159
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 59887.398431
+test-rules: tests/default-branch-integration.test.mjs: 8.1 s of 60 s
+test-rules: tests/branch-cleanup.test.mjs: 11.4 s of 60 s
+test-rules: tests/governance-fact-catalog.test.mjs: 1.4 s of 60 s
+test-rules: tests/governed-workspace.test.mjs: 5.0 s of 60 s
+test-rules: tests/guidance-evaluation-harness.test.mjs: 0.2 s of 60 s
+test-rules: tests/openspec-feature-policy.test.mjs: 5.4 s of 60 s
+test-rules: tests/openspec-archive-transaction.test.mjs: 7.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal.test.mjs: 11.7 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-roadmap-evidence.test.mjs: 13.4 s of 60 s
+test-rules: tests/default-branch-integration-removal.test.mjs: 8.3 s of 60 s
+test-rules: tests/default-branch-integration-lineage.test.mjs: 8.4 s of 60 s
+test-rules: tests/branch-cleanup-families.test.mjs: 9.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-captured-evidence.test.mjs: 13.3 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-eof-and-final.test.mjs: 9.5 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-conflicts.test.mjs: 12.3 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-divergence.test.mjs: 9.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-combination.test.mjs: 6.8 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-hints-and-check.test.mjs: 12.2 s of 60 s
+test-rules: tests/openspec-runtime.test.mjs: 0.4 s of 60 s
+test-rules: tests/osgk-release-bundle.test.mjs: 5.2 s of 60 s
+test-rules: tests/integration-check.test.mjs: 4.1 s of 60 s
+test-rules: lane: 60.0 s of 300 s budget, 600 s timeout
