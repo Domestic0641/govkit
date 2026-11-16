@@ -26,3 +26,10 @@ changes the lane limits; or
 (b) fix the runner in this change, so a file is bounded by its file limit,
 through a plan update and Plan Review, then re-merge files.
 Recommendation: (a).
+
+Owner decision (2026-11-16): "a". CR2 is accepted as the Decision 6
+fallback; the 22-file layout stays. The runner's file-timeout defect
+(`scripts/test-rules.mjs:187`) is to be captured as an improvement for
+Item 3c, through Improvement Capture as separate work outside this change.
+Route: CR1, CR3 and CR4 go to a new executor (`osgk-change-execute`). Its
+delivery returns here for round 2 (bounded, context-integrated).
