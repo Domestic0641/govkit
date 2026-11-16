@@ -443,7 +443,7 @@ Paseo entry behavior only through that shared procedure.
    prompt is needed. Execute never runs Change Review: it does not classify the
    review scope, select Stage 1, launch a reviewer, perform review, or decide
    that delivery is stable. The planner enters Change Review Preflight
-   ([Change Review](../osgk-change-review/SKILL.md#preflight)). `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
+   ([Change Review](../osgk-change-review/SKILL.md#preflight)). `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again.
 
 ## Correction boundary
 

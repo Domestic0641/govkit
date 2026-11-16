@@ -326,7 +326,7 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
 
 A refused or uncertain start is recovered as in [Owner-approved session launch](harness-workspaces.md#owner-approved-session-launch) step 4: correct and rerun only when `attempts` is empty, and check the session list for the marker before any other rerun.
 
-`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
+`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again.
 
 The helper refuses other coverage values (unless `--owner-request` carries the
 owner's words, which dispatches at any coverage of `new`, `bounded` or
@@ -349,12 +349,15 @@ contained Paseo `pi-reviewer` session through the session-handoff helper; extern
 returns the External Advisory packet. The owner choice or configured role selects the route and pair, not a mechanism.
 Only [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery) may retry a start. Native Codex has no local reviewer route. Missing or
 mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure,
-unlocated, empty or oversized output, timeout, cleanup failure or repository
+unlocated, empty or oversized output, timeout, stall, cleanup failure or repository
 post-check failure admits no partial result and returns the external-reviewer
 handoff. Ask before any required push.
 
 The local reviewer writes nothing and returns one labeled advisory result within
-the ten-minute ceiling, then stops/archives; never resume it or send follow-up work.
+up to 60 minutes through `start` and `review-poll`, then stops/archives; never resume it or send follow-up work.
+A reviewer whose log has not grown for 5 minutes (after the first 600 s) ends as `review-stalled`, and one still
+running at 60 minutes ends as `review-timeout`; neither admits a partial result. An abandoned review (its presiding agent
+stopped polling) keeps running until Paseo ends it; a later helper call deletes its private state and diff.
 Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the
 repository post-check, including its inability to detect pushes/external writes.
 Roadmap isolation returns only the manual or External Advisory frozen packet.

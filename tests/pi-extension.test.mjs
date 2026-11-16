@@ -519,6 +519,9 @@ test('every allowlisted and designed failure has an explicit recovery row', asyn
   assert.equal(timeout.recovery, 'owner-action');
   assert.doesNotMatch(timeout.fix, /possibly by the owner/);
   assert.match(timeout.fix, /Do not rerun/);
+  // A killed review-poll continues from saved state; a killed start is still never rerun.
+  assert.match(timeout.fix, /killed `session-handoff\.mjs review-poll`: rerun the same `review-poll` command/);
+  assert.match(timeout.fix, /never rerun `start`/);
   const abort = confirmationFailureDetails({ cause: 'native-interruption', attemptPresent: false, completionPresent: false });
   assert.equal(abort.code, 'osgk-native-interruption');
   assert.match(abort.fix, /possibly by the owner/);

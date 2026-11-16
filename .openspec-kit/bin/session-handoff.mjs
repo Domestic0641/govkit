@@ -16,13 +16,15 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | close-source --agent <id>'
   + ' | mark-planner [--work-id <id>]'
   + ' | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity\'s planner)'
+  + ' | review-poll --session <id> (after a pending review start; waits up to 600 s per call)'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>; --help prints this text'
-  + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.';
+  + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.'
+  + ' A review start may return pending: run the returned review-poll command under the same limit until a final result; polling is not a retry.';
 const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--owner-request': 'ownerRequest', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval': 'approval', '--note': 'note', '--role': 'role',
   '--workspace': 'workspace', '--task-source': 'taskSource', '--task-file': 'taskFile', '--tier': 'tier', '--agent': 'agent',
-  '--escalation-approval': 'escalationApproval', '--fresh-planner': 'freshPlanner', '--target': 'target', '--work-id': 'workId' };
+  '--escalation-approval': 'escalationApproval', '--fresh-planner': 'freshPlanner', '--target': 'target', '--work-id': 'workId', '--session': 'sessionId' };
 const RETIRED = new Set(['--approval-source', '--owner-words', '--handoff']);
 const REVIEW_VALUES = new Set(['--coverage', '--round', '--owner-decision', '--owner-request']);
 
@@ -77,6 +79,7 @@ function correctedCommand({ operation, work, order, problems }) {
     else if (has('--thinking') && !has('--model')) parts.push('--model', '"<model>"');
     else if (!has('--model') && !has('--role')) parts.push(...(work ? ['--role', '"<role>"'] : ['--model', '"<model>"', '--thinking', '"<thinking>"']));
   }
+  if (codes.has('session-required')) parts.push('--session', '"<id>"');
   if (codes.has('review-identity-missing') && !seen.has('--baseline')) parts.push('--baseline', '"<commit>"');
   if (codes.has('work-task-required-without-entry') && !seen.has('--task-file')) parts.push('--task-file', '"<file>"');
   if (codes.has('non-change-target-required') || codes.has('initiate-target-invalid')) parts.push('--target', '"<name>"');
@@ -88,7 +91,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
   if (args.some((arg, i) => (arg === '--help' || arg === '-h') && !(i > 0 && (Object.hasOwn(FLAGS, args[i - 1]) || RETIRED.has(args[i - 1]))))) return { status: 'help', usage: USAGE };
   const [operation, ...rest] = args;
   let packet = '';
-  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner', 'return'].includes(operation) ? 'paseo' : 'manual');
+  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (operation === 'review-poll' ? 'paseo-review' : kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner', 'return'].includes(operation) ? 'paseo' : 'manual');
   let implementation = 'manual';
   try {
     const work = rest.includes('--work');
@@ -130,6 +133,12 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
           checkpoint: derived.checkpoint, setting, identityExempt: Boolean(flags.workspace || (flags.entry === 'osgk-change-initiate' && flags.target !== undefined)) }));
       }
     }
+    if (operation === 'review-poll') {
+      if (flags.sessionId === undefined) problems.push({ field: '--session', code: 'session-required', fix: 'Pass --session with the sessionId from the pending result.' });
+      for (const key of Object.keys(flags).filter(name => !['sessionId', 'implementation'].includes(name))) {
+        problems.push({ field: Object.keys(FLAGS).find(flag => FLAGS[flag] === key), code: 'unknown-option', fix: 'review-poll takes only --session.' });
+      }
+    }
     if (problems.length) return await refuse(problems);
     if (operation === 'profile') {
       return await sessionHandoff('profile', { ...deriveTarget(cwd), entry: flags.entry, reviewKind: flags.reviewKind });
@@ -149,7 +158,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
     const workForm = ['mark-planner', 'return'].includes(operation) && flags.workId !== undefined;
     const derived = implementation === 'manual' ? {} : workForm ? { ...(() => { try { return deriveTarget(cwd); } catch { return {}; } })() } : deriveTarget(cwd);
-    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target', 'role', 'workspace', 'taskSource', 'workId']
+    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target', 'role', 'workspace', 'taskSource', 'workId', 'sessionId']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
