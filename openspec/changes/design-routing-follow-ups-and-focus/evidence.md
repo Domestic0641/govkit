@@ -1305,3 +1305,64 @@ executor `0e3e8e85-1116-4558-a94b-618e7f12ca24` was closed with
   49a63dbf-6323-49f5-9cad-1da1c3f0144e --json` returned `status: archived`,
   `archivedAt: 2026-11-16T14:12:24.073Z`; `paseo ls --all -g --json` shows
   it `closed`.
+
+### 13.5 Task 9.5: R3f fixes: launched, checked: passed
+
+- **Trigger:** S3a's remediation list has 4 items (AR3-1 material; AR3-2
+  to AR3-4 minor) and PL's list has 88 passages, so R3f runs once under D8.
+- **Before:** records committed as `2a5ac174`; worktree clean; `B =
+  2a5ac174`.
+- **Command:** as 13.2, with `--task-file
+  openspec/changes/design-routing-follow-ups-and-focus/sittings/r3f-fixes.md
+  --model claude-bridge/claude-fable-5-2 --thinking high` and the same
+  `--approval` text. A new session.
+- **Helper result:** `status: launched`, `reason: packet-delivered`, one
+  attempt (`started`), session `7bc5fe9b-8272-4675-b220-d93d6dcb0d11`
+  ("Work #1 [2daa65d9]"); requested `pi`, `claude-bridge/claude-fable-5-2`,
+  `high`.
+- **Observed pair** (inspect after launch and after idle):
+  `claude-bridge/claude-fable-5-2`, `high`, cwd this worktree. Equal to D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned idle (1 call).
+- **Commits after `B`:** one, `252316c8 R3f fixes`. Worktree clean.
+- **9.2's checks, repeated on the final text:**
+  - Paths: `git diff --name-only 2a5ac174 HEAD` lists only
+    `W/drafts/routing.md`, `W/drafts/routing.mapping.md`,
+    `W/drafts/complete.md`, `W/conversion/routing/for-owner.md`,
+    `W/conversion/routing/progress.md` and `W/STATUS.md`, all in the task
+    file's list. `held-rows.md` is unchanged.
+  - Byte identity: `extract-rules.py W/drafts/routing.md | cmp -
+    run-3/rules.md` exits 0. No restore was needed.
+  - Ledgers untouched: `git diff --quiet 2a15af7a --
+    W/conversion/*/ledger.md W/conversion/drift/register.md` exits 0.
+- **S3a part 4's mechanical locator check, repeated on the final text**
+  (the CR-R2 orchestrator script
+  [`evidence/cr2/locator-check.py`](evidence/cr2/locator-check.py),
+  unchanged; it joins every heading with the same id, so the duplicate id
+  `follow-ups` that S3a patched for resolves; output
+  [`evidence/cr3/locator-check-252316c8.txt`](evidence/cr3/locator-check-252316c8.txt)):
+  433 rows (held 384, note-only 36, drift 11, register 2), 0 empty
+  Placement or Draft locator cells; 395 item locators and 383 quoted leads
+  resolve. **0 failures.** A negative control on a temporary copy, with
+  planning R129e's lead "Excluded work" changed to a missing one, reports
+  exactly that row. `drafts/routing.md` no longer has a `## Trace` heading
+  (AR3-4).
+- **R3f's report** (`progress.md`, "Sitting R3f"):
+  - S3a's list: AR3-2, AR3-3 and AR3-4 fixed. **AR3-1 not fixed: it waits
+    for the owner's answer to for-owner Q12**, because option 2 changes
+    D10 item 5's meaning. The drafts still produce the extra blocked route
+    the audit describes; H-R17 and mapping open question O14 record it as
+    open.
+  - PL's list: A 41 of 42 applied with PL's text (A17 waits for Q13; A37
+    applied to the opening only, the rest waits for Q15); B 2 of 2; C 8 of
+    8; D none changed, 25 copied into H-A4b-6 and D21 already in H-A4b-5
+    (D11 waits for Q14, D16 for Q15); E 10 of 10. The text before and
+    after each rewrite or removal is in `progress.md`.
+  - R3f's own checks: lead references 554 checked, 0 unresolved;
+    `check-mapping` outputs byte-identical before and after R3f;
+    `git diff --check` clean.
+- **Under D8:** S3a and PL do not run again. The replays (a) to (g) and
+  the plain-language check on R3f's text are Change Review round 4's.
+- **Archive:** `paseo ls --json` showed `idle`; `paseo archive
+  7bc5fe9b-8272-4675-b220-d93d6dcb0d11 --json` returned `status: archived`,
+  `archivedAt: 2026-11-16T14:27:20.003Z`; `paseo ls --all -g --json` shows
+  it `closed`.

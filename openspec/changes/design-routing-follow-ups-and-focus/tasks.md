@@ -120,7 +120,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
   - every listed passage has a locator, its exact words, a kind and a disposition.
 
   Archive PL per D2, and record in `C/evidence.md`.
-- [ ] 9.5 If S3a's remediation list or PL's list has any item, launch R3f per D2 (`C/sittings/r3f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R3f fixes`. Then repeat 9.2's path, ledger and byte-identity checks, and repeat S3a part 4's mechanical locator check on the final text. S3a and PL do not run again, so the replays and the plain-language check on R3f's text are Change Review round 4's. Otherwise record "not triggered". Archive R3f if launched, and record in `C/evidence.md`.
+- [x] 9.5 If S3a's remediation list or PL's list has any item, launch R3f per D2 (`C/sittings/r3f-fixes.md`, `claude-bridge/claude-fable-5-2`, high) as a new session. Expect one commit, `R3f fixes`. Then repeat 9.2's path, ledger and byte-identity checks, and repeat S3a part 4's mechanical locator check on the final text. S3a and PL do not run again, so the replays and the plain-language check on R3f's text are Change Review round 4's. Otherwise record "not triggered". Archive R3f if launched, and record in `C/evidence.md`.
 - [ ] 9.6 Delivery checks, scoped.
   - Check each Evidence row that round 3 affects, recording it in `C/evidence.md` §13. Every check except the replays and the plain-language list runs on the final text:
     - "Follow-ups work on paper after D10": S3a's replays, on R3's text. When R3f ran, record that the replays on the final text are round 4's.
