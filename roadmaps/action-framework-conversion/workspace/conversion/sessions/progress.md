@@ -14,7 +14,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 | 4. Rows and mentions | done | `S1 rows` |
 | 5. Owner sheet and status | done | `S1 owner sheet` |
 | 6. Plain-language pass | done | `S1 plain language` |
-| 7. Check and hand off | not started | |
+| 7. Check and hand off | done | `S1 done` |
 
 ### Step 1: drift
 
@@ -38,7 +38,7 @@ Started at `4aa65c577`, on `change/design-planner-session-and-launches`, with a 
 - **Result:** `W/drafts/sessions.mapping.md` holds:
   - each drafted item with the point of design D5 and the rows it carries;
   - the rows grouped by home;
-  - 22 held items, H-S1 to H-S22, each with its exact target and the text A4b adopts. The nine lines of `mentions.md` that name Paseo or `session-launch` in adopted or drafted text are covered by H-S3, H-S4, H-S6, H-S7, H-S8, H-S9, H-S11, H-S19 and H-S20. Five of them stay word for word (H-S3, H-S6 with one sentence added, H-S11 reworded around the name, H-S19 and H-S20), and each says what `session-launch` then refers to;
+  - 22 held items, H-S1 to H-S22, each with its exact target and the text A4b adopts. The nine lines of `mentions.md` that name Paseo or `session-launch` in adopted or drafted text are covered by H-S3, H-S4, H-S6, H-S7, H-S8, H-S9, H-S11, H-S19 and H-S20. In five of them the name `session-launch` survives: H-S3, H-S19 and H-S20 word for word, H-S6 with one sentence added, and H-S11 with its sentence reworded. Each says what the name then refers to;
   - six clause tables, for the Definition and the Effects of `session-launch`, `worktree` and `branch-cleanup`: 46 lines: 38 clauses as they stand, of which 22 are kept, 15 reworded and 1 retired, and 8 added sentences. The one retired clause is the Paseo workspace provision in `worktree`'s Effects;
   - the route table: 31 rows for the adopted actions (27 routes and the two default routes from each of two kinds of session), 22 for the drafted actions and 3 delegate steps;
   - the settlement of H-A6b-1 to H-A6b-8, H-L1, H-A4b-4 and design-review items 2, 7 and 8, each with a locator;
@@ -81,3 +81,75 @@ Each target was read again in the order below, after the owner sheet and the STA
 | Prose of `drafts/sessions.mapping.md` (the tables of ids and locators are not prose) | S1 | simplified | 4: the note on the note-only rows, the Why of H-S1, the Why of H-S22 and drafting choice 12 | |
 | `conversion/sessions/for-owner.md` | S1 | simplified | 2: scenario 1 now says what a planner session is; departure D3 no longer cites a point number | |
 | The A6b section of `W/STATUS.md` | S1 | kept | 0 | Each sentence states one fact with its file, its id or its count. Each rewrite that was tried either dropped one of those or was no shorter |
+
+### Step 7: check and hand off
+
+`node openspec/changes/design-planner-session-and-launches/bin/collect-session-inputs.mjs --check`, run from the worktree root after the plain-language commit, exited 0 with this output:
+
+```json
+{
+  "mergeBase": "137ebaa38e99b4caf87b705976ca4f1d8f2d5a80",
+  "checked": {
+    "rows": 34,
+    "mentions": 31,
+    "changedSources": 30,
+    "changedPaths": 24
+  },
+  "failures": {
+    "rows": [],
+    "mentions": [],
+    "neutral": [],
+    "drift": [],
+    "scope": []
+  }
+}
+```
+
+It was run again after this section was written, with the same result except `changedPaths`.
+
+**Done-when, point by point:**
+
+- `--check` exits 0.
+- No Home, Locator, Disposition or reason is empty: 47 rows and 31 mentions are filled.
+- Every locator resolves to an item and paragraph of `drafts/sessions.md`, to an `H-S<n>` item of the mapping, or, for SD8, to the reason and the owner direction.
+- Every point of design D5's settled design is drafted: points 1 to 5 and 8 to 11 as the nine rules, in that order, and points 6 and 7 as the command `session`.
+- "Rewrite coverage" has a row for each of the five targets.
+- `git diff --name-only 4aa65c577..HEAD` lists eight files, all permitted: `W/STATUS.md`, `W/drafts/sessions.md`, `W/drafts/sessions.mapping.md`, and `drift.md`, `for-owner.md`, `mentions.md`, `progress.md` and `rows.md` of this folder.
+
+### Handoff note (S1)
+
+**State.** S1 is complete in seven commits on `change/design-planner-session-and-launches`, `S1 drift` to `S1 done`. The worktree is clean. Nothing was built, launched, pushed or published, and no other session was started, messaged or stopped. `C/tasks.md` and `C/evidence.md` were not touched.
+
+**What the orchestrator has.**
+
+- `W/drafts/sessions.md`: nine rules, the command `session`, and the adapter tables.
+- `W/drafts/sessions.mapping.md`: the held items H-S1 to H-S22, six clause tables, the route table, the settlements, twelve drafting choices, four departures and the items held for others.
+- `rows.md` and `mentions.md`, filled; `drift.md`; `for-owner.md`; this file.
+- One new section in `W/STATUS.md`. Its sitting table says S1 is done in seven commits.
+
+**For the owner's early read (design D6).** `for-owner.md` is ready. It has six questions, Q1 to Q6, and each is drafted as recommended. Two are departures from the roadmap's words: Q1 (an `executor` profile, held item H-S21) and Q2 (a return that waits in the records when the planner session cannot take it). An answer other than the recommendation changes these texts:
+
+| Question | Text that changes |
+|---|---|
+| Q1 | H-S21; `sessions.route-kinds` › "How the kind is settled" and "A fresh planner"; the "(Q7)" lines of the route table |
+| Q2 | `sessions.route-kinds` › "Return to the planner session"; command `session` › "`return`"; `sessions.waiting` › "Picking up a result"; H-S5 |
+| Q3 | `sessions.cleanup` › "When the list is shown" and "A later answer"; H-S9, first sentence; H-S16 (b) |
+| Q4 | `sessions.planner` › "Never two"; `sessions.from-a-follow-up` › "If the destination already has a planner session"; H-S22 (b) |
+| Q5 | the Applies field of `sessions.planner`, and where its three always-needed paragraphs go |
+| Q6 | H-S14 (a) |
+
+**For S2 (audit and paper replays).**
+
+- The route table has one line for each route as extracted from the files (27 adopted, 22 drafted) and four lines for the two default routes. The lines marked "(Q7)" assume that A4b has applied the owner's Q7 answer. Until then `change.execute` runs in the planner session, and those routes are "here".
+- The replays that need care:
+  - **The executor's question.** It rests on schema §4 as adopted: `review.dispose` routes the blocker to the earliest action whose stop can ask. The drafts add only the quoting and the naming of the session.
+  - **This session's own start from a follow-up.** `--from-follow-up` puts the follow-up's text in the packet, because the file may be uncommitted.
+  - **A6a's 14 sittings.** Each sitting is a session outside a route, started under an approved orchestration, and each is a long session for the waiting rule.
+  - **The 2026-11-16 roadmap publication.** Today's action set has one integrating route, `change.complete`'s. Whether the `ideas` branch is integrated or only published is A1d's.
+- Things S1 could not prove, all listed in the mapping under "Held for others": every line of the Pi table marked "documented, not proven here"; delivery of a return into a session the owner has open; the final name of the session trailer.
+
+**Limits of this sitting.**
+
+- The Pi table was written from Pi 1.5.2's installed documentation and the B3 report. No Pi command was run.
+- The Claude Code table was written from `claude --help` (2.1.321) only. Its four gaps mean "not shown by `--help`", not "impossible".
+- The 30 changed sources were read as diffs between `64424a6f` and `137ebaa3`. `harness-workspaces.md` was read in full at the base. The other changed sources were not read in full.
