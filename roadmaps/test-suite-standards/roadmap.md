@@ -406,7 +406,44 @@ plan-template fields and review checks. The host lock moved to Item 3e on
 2026-11-16 once the overlap failures above showed the need. The
 [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
 improvement is decided after Item 3e's re-measurement and Item 5a's
-numbers, leaning towards running the whole change lane if it fits 120 s.
+numbers, leaning towards running the whole change lane if it fits 120 s. Ideas beyond the host lock are listed under
+[Host lock: future ideas](#host-lock-future-ideas-not-scheduled).
+
+## Host lock: future ideas (not scheduled)
+
+On 2026-11-16 the owner accepted the host lock as delivered by Item 3e
+and asked to keep these ideas for later. They go beyond Item 3e's
+boundary (no queue, no status command), and Item 5b may remove the lock,
+so none is an item, has a place in the sequence or authorizes a change.
+
+1. **Start-and-check background runs.** A helper, for example
+   `scripts/test-job.mjs start -- <cmd>` and `check <id>`, lets an agent
+   start a run, do other work, and check whether it is waiting for the
+   lock, running (with the age of its last output), passed or failed.
+   Concerns: the run must be fully detached so agent-tool process cleanup
+   does not kill it; lifecycle skills that run the integration check would
+   need new instructions and live checks of agent behaviour.
+2. **Inspectable holder.** Add the holder's pid and log directory
+   (`/tmp/osgk-test-logs/...`) to `/tmp/host-test.lock.note` and to the
+   waiting line, so a waiting agent can read the holder's live log.
+3. **Agent-decided recovery of a stuck holder.** Never kill a holder
+   automatically: the owner rejected a fixed expiry because long legitimate
+   runs would be killed and their results lost. An agent judges progress
+   from the holder's log and kills only a truly stalled holder. Document
+   `fuser` and `kill`, and that the lock file is never deleted. Optional: a
+   bounded wait that reports instead of hanging.
+4. **Long one-off runs.** Run evaluations and live checks under the same
+   lock, with no time cap.
+5. **No-overlap proof test.** Two real processes take the lock, and the
+   test shows their start and end windows do not intersect.
+6. **Origin in the `--ref` holder line.** It shows the temporary worktree
+   and HEAD; it could name the change the run came from.
+
+Still open from Item 3e: the serialised integration lane took 110–120 s on
+a quiet host, not below about 100 s, so the follow-up that cuts or
+re-budgets it and the decision on CPU-time limits remain. One run per host
+stays the rule; `node --test` already runs files in parallel on 3 of the 4
+CPUs.
 
 ## Boundaries
 

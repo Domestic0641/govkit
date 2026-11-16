@@ -2,10 +2,19 @@
 
 ## Current result
 
-Stable after the 2026-11-16 Fable review correction; see the last review
-below.
+Stable after the 2026-11-16 host lock future ideas addition; see the last
+review below.
 
 ## History and authority
+
+- **Future ideas (owner, 2026-11-16):** after Change Complete of
+  `host-test-lock` (archived `2026-11-16-host-test-lock`, main
+  `46212c59d`): "ok accept the current lock. and save these as future
+  improvement ideas in the roadmap." The owner then gave "approve." to the
+  presented section (six unscheduled ideas plus the open lane follow-up),
+  publication after stable review with branch removal, and release of
+  `change/design-routing-follow-ups-and-focus` and
+  `change/fix-cancellation-test-race-and-failure-logging`.
 
 - **Direction (owner, 2026-11-12, DIRECT):** "disable all the tests longer
   than 10s in main branch via DIRECT action. Make sure this is easily
