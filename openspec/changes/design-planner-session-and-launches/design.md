@@ -545,7 +545,8 @@ is why the pass is planned.
 
 F1 and F2 re-read every passage they change in any of these targets, and
 add their rows to the same table. S2 re-reads part 10 of its audit and
-the questions it adds to the owner's sheet. The orchestrator records the
+the questions it adds to the owner's sheet, and adds a row for each. The
+orchestrator records the
 reconciliation in `C/evidence.md` (task 6.2). This is the same-context
 rewrite that Change Execute requires for new durable writing.
 
@@ -708,10 +709,11 @@ writes `W/conversion/sessions/audit.md` in ten parts:
     kind. A leaked note or an unexplained term in rule text is a minor
     item.
 
-S2 adds owner questions to `for-owner.md` and one handoff note to
-`progress.md`, and changes no other file. Before it commits, it re-reads
-part 10 and the questions it added, for plain wording, and says so in
-the note.
+S2 adds owner questions to `for-owner.md`, and changes no other file
+except `progress.md`. Before it commits, it re-reads part 10 and the
+questions it added, for plain wording. In `progress.md` it adds one row
+for each of the two to the "Rewrite coverage" table, and one handoff
+note.
 
 ### D8. Stops and fixes
 

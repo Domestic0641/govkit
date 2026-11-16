@@ -23,7 +23,8 @@ item A6b). Its Execute orchestrator launched you through the kit helper.
   The read-only listing commands of part 4(e) below are allowed.
 - **Write only these files,** all in `W/conversion/sessions/`: `audit.md`
   (new), `for-owner.md` (owner questions appended to "Questions for the
-  owner"; nothing else changed), and `progress.md` (one handoff note).
+  owner"; nothing else changed), and `progress.md` (one handoff note,
+  and your two rows in its "Rewrite coverage" table).
 - **Owner decisions.** Do not ask. Add each one to `for-owner.md` with a
   recommendation.
 - **Committing.** Commit only on
@@ -153,5 +154,8 @@ one section of it.
 
 Add any owner questions to `for-owner.md`. Then re-read part 10 and the
 questions you added, and make them plain: each item should say what is
-wrong, where, and what would fix it. Add one handoff note to
-`progress.md`, saying that you re-read them. Commit `S2 audit`.
+wrong, where, and what would fix it. In `progress.md`, add two rows to
+the "Rewrite coverage" table, with S2 as the sitting: one for part 10 of
+`audit.md` and one for the questions you added to `for-owner.md` (write
+"none added" if you added none). Then add one handoff note. Commit
+`S2 audit`.

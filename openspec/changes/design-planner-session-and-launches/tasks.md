@@ -71,7 +71,7 @@ audit and fix work, and never tick these tasks.
 - [ ] 4.2 Wait and check per design D2, then archive S2 and record in `C/evidence.md`, with the number of material and minor items. Expected:
   - one commit `S2 audit`;
   - `W/conversion/sessions/audit.md` with the ten parts of design D7, including replays (a) to (e) on the named real cases;
-  - changes only to `audit.md`, appended owner questions in `for-owner.md`, and one note in `progress.md`, which says that part 10 and the questions were re-read.
+  - changes only to `audit.md`, appended owner questions in `for-owner.md`, and in `progress.md` one handoff note and S2's two rows in the "Rewrite coverage" table (part 10 of `audit.md`, and the questions added to `for-owner.md`).
 
 ## 5. Audit list fixed (F2, only if the list has an item)
 
