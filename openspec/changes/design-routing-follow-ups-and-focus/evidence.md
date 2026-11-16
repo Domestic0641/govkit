@@ -869,3 +869,37 @@ duration: 14001ms
   to (c) on the final text. The owner reads
   `W/conversion/routing/for-owner.md` (Q1 to Q10). Human Acceptance stays
   pending.
+
+## 12. Change Review round 2 correction (CR-R2)
+
+Execute orchestrator session: Pi, `claude-bridge/claude-opus-5-5`, medium,
+started from `9ac9ee59` (Plan Review stable at `62961db0`). The previous
+executor `65654424-12fd-41d8-ad0c-a3227039d6d0` was closed with
+`close-source` (`status: closed`, `source-closed`).
+
+### 12.1 Task 8.1: CR-R2 start state: passed
+
+- **Work-launch task text approved verbatim before launch: passed.**
+  `C/plan-review.md`, "Execution authority (CR-R2)": to "Start
+  execution?", the owner answered **"approve."** (2026-11-16). The
+  question stated that a yes approves Execute for tasks 8.1 to 8.7, the
+  sittings R2, S2r and the conditional R2f with D1's pairs and no live
+  testing, the task files verbatim at reviewed commit `62961db0`, and the
+  handoff to Change Review round 3 with an isolated Stage 1. Task files
+  and blobs at `62961db0` (unchanged at `9ac9ee59`):
+  - `C/sittings/r2-redraft.md` `958b440e`: R2,
+    `claude-bridge/claude-fable-5-2`, high;
+  - `C/sittings/s2r-replays.md` `97ed1dda`: S2r,
+    `claude-bridge/claude-opus-5-5`, high;
+  - `C/sittings/r2f-fixes.md` `833e4b9c`: R2f (conditional),
+    `claude-bridge/claude-fable-5-2`, high.
+- **Merge of `main` (owner decision 6):** `ddc0fc68`, no-ff, parents
+  `3f607917` and `e0bc7ef2`. The integration base
+  `git merge-base HEAD main` is `e0bc7ef2`.
+- **Separate ask before each launch: waived, not passed.** The owner's
+  "approve." answered a question that waived it; the launch setting is
+  ask-on-escalation.
+- **Start state:** worktree clean on
+  `change/design-routing-follow-ups-and-focus` at `9ac9ee59`. The
+  byte-identity check (`extract-rules.py W/drafts/routing.md | cmp -
+  run-3/rules.md`) exits 0 before R2.

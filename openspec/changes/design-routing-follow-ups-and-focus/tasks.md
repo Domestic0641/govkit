@@ -59,7 +59,7 @@ Change no rule text. Commit `A6a CR1: owner sheet and status current`; record in
 
 ## 8. Change Review round 2 correction (CR-R2; `C/findings.md`, `C/plan-review.md`; design D9; last correction cycle, D8)
 
-- [ ] 8.1 Record in `C/evidence.md` §12:
+- [x] 8.1 Record in `C/evidence.md` §12:
   - the CR-R2 execution approval: the owner's words, the reviewed commit, and the task files `C/sittings/r2-redraft.md`, `C/sittings/s2r-replays.md` and `C/sittings/r2f-fixes.md` with their D1 pairs;
   - the merge of `main` (`ddc0fc68`), and the integration base `git merge-base HEAD main` (`e0bc7ef2`);
   - the separate ask before each launch, recorded as waived, not passed.
