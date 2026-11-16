@@ -1267,3 +1267,21 @@ new owner meaning is needed.
     throughout.
 - **Status: stable.** Execution needs the owner's yes to the plan at the
   commit that records this round.
+
+### Execution authority (round 3 revision)
+
+- **Owner's words (2026-11-16):** "Yes", in answer to "Shall I start
+  execution of the plan at `be926c2d`?".
+- **What the question stated a yes approves:**
+  - Change Execute for tasks 9.1 to 9.8 (worker, Opus 5.5 medium);
+  - the sittings R3, S3a, PL and the conditional R3f, with D1's pairs and
+    no live testing;
+  - the task files `C/sittings/r3-redraft.md`, `C/sittings/s3a-audit.md`,
+    `C/sittings/pl-plain-language.md` and `C/sittings/r3f-fixes.md`,
+    verbatim at reviewed commit `be926c2d`;
+  - the handoff to Change Review round 4, with an isolated Stage 1 (Opus
+    5.5 high).
+- **Separate launch asks:** waived, not passed. The launch setting is
+  ask-on-escalation.
+- **D8:** waived for this one revision only. The terminal rule applies
+  after it.
