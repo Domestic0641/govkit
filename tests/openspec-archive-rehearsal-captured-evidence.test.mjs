@@ -2,33 +2,33 @@ import './support/git-isolation.mjs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, readdir, readFile, rm, writeFile, symlink } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readdir, readFile, rm, writeFile, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { checkTree, rehearse, compareSynced, rehearseFromRef } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
 import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
-import { specPath, accepted, requirement, added, modified, git, fixture, bytes, snapshot, crlf, commitAll, rehearsalCli, cli } from './support/rehearsal-fixture.mjs';
-import { capturedPath, capturedFixture } from './support/rehearsal-roadmap-fixture.mjs';
+import { specPath, accepted, requirement, added, modified, git, fixture, bytes, snapshot, crlf, mixedFix, mixedText, commitAll, rehearsalCli, cli, prepareArchive } from './support/rehearsal-fixture.mjs';
+import { roadmapPath, roadmap, roadmapFixture, roadmapSnapshot, capturedPath, capturedFixture } from './support/rehearsal-roadmap-fixture.mjs';
+import { passingCheck, failingCheck, declaredFixture } from './support/rehearsal-declared-fixture.mjs';
 
-test('explicit captured evidence preserves bytes and exposes raw failure in JSON and ordinary CLI', async t => {
+test('explicit captured evidence preserves bytes and exposes raw failure in the ordinary CLI output, which is the JSON report', async t => {
   const root = await capturedFixture(t);
   const before = await snapshot(root);
-  const run = cli(root, ['--preserved-evidence', capturedPath]);
-  assert.equal(run.code, 0, JSON.stringify(run));
-  const whitespace = run.output.whitespace;
+  // With findings the ordinary output is the JSON report, so one run covers both views.
+  const ordinary = spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--target-ref', 'target', '--preserved-evidence', capturedPath], { cwd: root, encoding: 'utf8' });
+  assert.equal(ordinary.status, 0, ordinary.stdout + ordinary.stderr);
+  assert.match(ordinary.stdout, /preserved-evidence/);
+  assert.match(ordinary.stdout, /new blank line at EOF/);
+  const whitespace = JSON.parse(ordinary.stdout).whitespace;
   assert.ok(whitespace.checks.some(check => check.status === 2));
   assert.ok(whitespace.findings.every(finding => finding.disposition === 'preserved-evidence'));
   assert.equal(whitespace.proofs[0].sourceBlob, git(root, ['rev-parse', `HEAD:${capturedPath}`]));
   assert.equal(whitespace.proofs[0].sourceBlob, whitespace.proofs[0].destinationBlob);
-  const ordinary = spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--target-ref', 'target', '--preserved-evidence', capturedPath], { cwd: root, encoding: 'utf8' });
-  assert.equal(ordinary.status, 0);
-  assert.match(ordinary.stdout, /preserved-evidence/);
-  assert.match(ordinary.stdout, /new blank line at EOF/);
   assert.deepEqual(await snapshot(root), before);
 });
 
-test('optional EOF correction changes only disposable eligible terminal bytes, refuses ambiguous Markdown boundaries, and digests the original bytes', async t => {
+test('optional EOF correction changes only disposable eligible terminal bytes, refuses ambiguous Markdown boundaries, and digests the original bytes; CR LF change artifacts pass', async t => {
   const root = await fixture(t);
   // One rehearsal covers the eligible spec and the four ambiguous boundaries,
   // which differ only in input: each lives in its own untouched spec.
@@ -43,8 +43,11 @@ test('optional EOF correction changes only disposable eligible terminal bytes, r
     await mkdir(join(root, `openspec/specs/ambiguous-${index}`), { recursive: true });
     await writeFile(join(root, path), accepted + '\n' + suffix + '\n\n');
   }
+  // The change artifacts are consistently CR LF, which the mixed-ending check accepts (the LF case is the clean practice test).
+  const change = join(root, 'openspec/changes/canary-change');
+  for (const path of ['proposal.md', 'design.md', 'tasks.md', '.openspec.yaml', 'specs/canary/spec.md']) await writeFile(join(change, path), crlf(await readFile(join(change, path), 'utf8')));
   git(root, ['add', '.']);
-  git(root, ['commit', '-qm', 'Surplus spec EOF and meaningful boundaries']);
+  git(root, ['commit', '-qm', 'Surplus spec EOF, meaningful boundaries and CR LF change']);
   const before = await snapshot(root);
   const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
   assert.equal(output.status, 'passed', JSON.stringify(output));

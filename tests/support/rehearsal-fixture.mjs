@@ -68,3 +68,17 @@ export function cli(root, extra = []) {
   assert.ifError(run.error);
   return { code: run.status, output: JSON.parse(run.stdout) };
 }
+// A committed stand-in for the archive step: moves the active change to its archive
+// destination so checkTree (the whitespace, evidence and merge logic that rehearse()
+// calls last) can be exercised in-process, without the three runtime spawns of a full
+// rehearsal. rewrite(archivePath) may edit the moved files before the commit.
+export async function prepareArchive(root, rewrite) {
+  const sourceRef = git(root, ['rev-parse', 'HEAD']);
+  const archivePath = 'openspec/changes/archive/2026-01-01-canary-change';
+  await mkdir(join(root, 'openspec/changes/archive'), { recursive: true });
+  git(root, ['mv', 'openspec/changes/canary-change', archivePath]);
+  if (rewrite) await rewrite(archivePath);
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Prepared archive']);
+  return { sourceRef, archivePath, prepared: git(root, ['rev-parse', 'HEAD']) };
+}

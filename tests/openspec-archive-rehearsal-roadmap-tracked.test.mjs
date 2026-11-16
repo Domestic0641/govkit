@@ -25,13 +25,11 @@ test('roadmap tracked only at T reaches add/add merge evaluation without touchin
   await mkdir(join(root, 'roadmaps/strategy'), { recursive: true });
   await writeFile(join(root, roadmapPath), roadmap.replace('Proposed', 'Done'));
   const before = await roadmapSnapshot(root);
-  const result = await rehearse(root, 'canary-change', 'target', roadmapPath);
-  assert.equal(result.status, 'merge-conflict', JSON.stringify(result));
-  assert.deepEqual(result.paths, [roadmapPath]);
-  const publicResult = cli(root, ['--roadmap-file', roadmapPath]);
-  assert.equal(publicResult.code, 1);
-  assert.equal(publicResult.output.status, 'merge-conflict');
-  assert.deepEqual(publicResult.output.paths, [roadmapPath]);
+  // The CLI prints the function's result as JSON, so one run covers both.
+  const result = cli(root, ['--roadmap-file', roadmapPath]);
+  assert.equal(result.code, 1);
+  assert.equal(result.output.status, 'merge-conflict', JSON.stringify(result));
+  assert.deepEqual(result.output.paths, [roadmapPath]);
   assert.deepEqual(await roadmapSnapshot(root), before);
   // Model the completion workflow's absence restoration, not a helper side effect.
   await rm(join(root, roadmapPath));
@@ -75,5 +73,8 @@ test('real CLI detects inherited archived JSON and non-spec branch whitespace be
   assert.equal(output.output.status, 'whitespace-failed', JSON.stringify(output));
   assert.ok(output.output.paths.some(path => /archive\/.*canary-change\/evidence\/live-packet.json$/.test(path)));
   assert.ok(output.output.paths.includes('source.txt'));
+  // The CLI reports the advisory hint that the in-process hints test checks in full.
+  assert.deepEqual(output.output.whitespace.findings.find(item => /evidence\/live-packet\.json$/.test(item.path)).hint,
+    { kind: 'preserved-evidence-candidate', sourcePath: 'openspec/changes/canary-change/evidence/live-packet.json' });
   assert.deepEqual(await snapshot(root), before);
 });

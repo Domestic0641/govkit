@@ -42,14 +42,16 @@ test('over-length MODIFIED requirement passes change validation but reports spec
 });
 
 // These real merge trees protect against accidentally treating semantic or
-// indentation changes as Completion-owned formatting.
+// indentation changes as Completion-owned formatting. rehearse() takes its
+// classification from the same checkTree result: the judgment case above and the
+// generated-output case in the restoration test show it at that level.
 for (const example of [
-  { name: 'Markdown trailing tab', path: 'note.md', left: 'same\t\n', right: 'same \n', classification: 'whitespace', rehearse: true },
+  { name: 'Markdown trailing tab', path: 'note.md', left: 'same\t\n', right: 'same \n', classification: 'whitespace' },
   { name: 'generated output', path: '.openspec-kit/docs/generated/canary.html', left: 'left\n', right: 'right\n', classification: 'generated' },
   { name: 'accepted spec meaning', path: specPath, left: 'left\n', right: 'right\n', classification: 'judgment' },
   { name: 'Markdown indentation', path: 'note.md', left: ' same\n', right: '  same\n', classification: 'judgment' },
   { name: 'YAML indentation', path: 'note.yaml', left: ' key: value\n', right: '  key: value\n', classification: 'judgment' },
-  { name: 'Markdown hard break', path: 'note.md', left: 'same  \n', right: 'same\n', classification: 'judgment', rehearse: true },
+  { name: 'Markdown hard break', path: 'note.md', left: 'same  \n', right: 'same\n', classification: 'judgment' },
   { name: 'captured evidence', path: 'openspec/changes/canary-change/evidence/report.md', left: 'same\t\n', right: 'same \n', classification: 'judgment' },
 ]) {
   test(`conflict classification: ${example.name}, without repository writes`, async t => {
@@ -73,12 +75,5 @@ for (const example of [
     assert.deepEqual(output.resolution, [{ path: example.path, class: example.classification }]);
     assert.equal(output.mechanical, example.classification !== 'judgment');
     assert.deepEqual(await snapshot(root), before);
-    if (example.rehearse) { // the full rehearsal repeats the classification for one mechanical and one judgment case
-      const rehearsal = await rehearse(root, 'canary-change', 'target');
-      assert.equal(rehearsal.status, 'merge-conflict', JSON.stringify(rehearsal));
-      assert.deepEqual(rehearsal.resolution, output.resolution);
-      assert.equal(rehearsal.mechanical, output.mechanical);
-      assert.deepEqual(await snapshot(root), before);
-    }
   });
 }

@@ -10,7 +10,9 @@ import test from 'node:test';
 import { checkTree, rehearse, compareSynced, rehearseFromRef } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
 import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
 
-for (const mode of ['different requirements', 'same requirement', 'clean merge wrong result']) {
+// 'Same requirement' (both sides edit one requirement) is a judgment merge conflict:
+// the conflict classification tests and the synced-spec conflict test cover it.
+for (const mode of ['different requirements', 'clean merge wrong result']) {
   test(`spec combination: ${mode}`, async t => {
     const baseSpec = `${accepted}\n${requirement('Independent behavior')}`;
     const delta = '## MODIFIED Requirements\n\n' + accepted.split('## Requirements\n\n')[1].replace('SHALL preserve behavior.', 'SHALL preserve changed behavior.');
@@ -22,9 +24,7 @@ for (const mode of ['different requirements', 'same requirement', 'clean merge w
     git(root, ['checkout', '-qb', 'target']);
     const targetSpec = mode === 'different requirements'
       ? baseSpec.replace('SHALL add behavior.', 'SHALL add independent behavior.')
-      : mode === 'same requirement'
-        ? baseSpec.replace('SHALL preserve behavior.', 'SHALL preserve target behavior.')
-        : baseSpec.replace('- **THEN** preserve', '- **THEN** preserve target');
+      : baseSpec.replace('- **THEN** preserve', '- **THEN** preserve target');
     await writeFile(join(root, specPath), targetSpec);
     git(root, ['add', specPath]);
     git(root, ['commit', '-qm', 'Moved target']);
@@ -35,10 +35,6 @@ for (const mode of ['different requirements', 'same requirement', 'clean merge w
       assert.equal(output.status, 'passed', JSON.stringify(output));
       assert.equal(output.specCombination.status, 'passed');
       assert.deepEqual(output.specCombination.comparisons.map(item => item.path), [specPath]);
-    } else if (mode === 'same requirement') {
-      assert.equal(output.status, 'merge-conflict', JSON.stringify(output));
-      assert.equal(output.mechanical, false);
-      assert.ok(output.paths.includes(specPath));
     } else {
       assert.equal(output.status, 'spec-combination-mismatch', JSON.stringify(output));
       assert.deepEqual(output.paths, [specPath]);

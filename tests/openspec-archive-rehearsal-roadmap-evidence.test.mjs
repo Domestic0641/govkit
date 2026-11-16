@@ -23,13 +23,11 @@ test('selected uncommitted roadmap conflict participates in function and CLI reh
   const before = await roadmapSnapshot(root);
   const omitted = await rehearse(root, 'canary-change', 'target');
   assert.equal(omitted.status, 'passed', JSON.stringify(omitted));
-  const included = await rehearse(root, 'canary-change', 'target', roadmapPath);
-  assert.equal(included.status, 'merge-conflict', JSON.stringify(included));
-  assert.deepEqual(included.paths, [roadmapPath]);
-  const publicResult = cli(root, ['--roadmap-file', roadmapPath]);
-  assert.equal(publicResult.code, 1);
-  assert.equal(publicResult.output.status, 'merge-conflict');
-  assert.deepEqual(publicResult.output.paths, [roadmapPath]);
+  // The CLI prints the function's result as JSON, so one run covers both.
+  const included = cli(root, ['--roadmap-file', roadmapPath]);
+  assert.equal(included.code, 1);
+  assert.equal(included.output.status, 'merge-conflict', JSON.stringify(included));
+  assert.deepEqual(included.output.paths, [roadmapPath]);
   assert.deepEqual(await roadmapSnapshot(root), before);
 });
 

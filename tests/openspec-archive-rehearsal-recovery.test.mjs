@@ -31,7 +31,11 @@ test('recovery walkthrough preserves A and C across divergence, whitespace and g
   await writeFile(join(root, generated), 'base\n');
   git(root, ['add', '.']); git(root, ['commit', '-qm', 'Accepted A']);
   const A = git(root, ['rev-parse', 'HEAD']);
-  const expected = await rehearse(root, 'canary-change', A);
+  // The accepted rehearsal comes from A's committed content: it supplies the saved digests
+  // and, because it reads only Git, the same restored specs after the divergence below.
+  const outside = await mkdtemp(join(tmpdir(), 'osgk-walkthrough-'));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  const expected = await rehearseFromRef(root, 'canary-change', A, join(outside, 'specs'));
   assert.equal(expected.status, 'passed');
   const archived = runRuntime(resolveRuntime({ root }), ['archive', 'canary-change', '--json', '--yes'], { cwd: root });
   assert.equal(archived.status, 0, archived.stdout);
@@ -40,10 +44,6 @@ test('recovery walkthrough preserves A and C across divergence, whitespace and g
   git(root, ['add', '.']); git(root, ['commit', '-qm', 'Recovery after divergence']);
   const recovery = git(root, ['rev-parse', 'HEAD']);
   git(root, ['merge-base', '--is-ancestor', A, recovery]);
-  const outside = await mkdtemp(join(tmpdir(), 'osgk-walkthrough-'));
-  t.after(() => rm(outside, { recursive: true, force: true }));
-  const restored = await rehearseFromRef(root, 'canary-change', A, join(outside, 'specs'));
-  assert.equal(restored.status, 'passed');
   await cp(join(outside, 'specs', specPath), join(root, specPath));
   assert.equal((await compareSynced(root, expected)).status, 'passed');
   const clean = await readFile(join(root, specPath));
