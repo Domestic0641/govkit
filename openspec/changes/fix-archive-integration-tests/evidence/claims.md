@@ -71,7 +71,13 @@ as each file is rebuilt and finalised in task 6.1. Source lines are the base lin
 - Reduced: of the seven `conflict classification` tests, all seven keep their `checkTree` assertions; only "Markdown trailing tab" (mechanical) and "Markdown hard break" (judgment) also run the full `rehearse()`. The other five no longer repeat the rehearsal's `resolution`/`mechanical` comparison, which `rehearse()` takes from the same `checkTree` result.
 - Kept unchanged: every other test.
 
+- Split (Decision 6): after the merges the file took 70 s, over the 60 s default. Roadmap-selection and captured-evidence/EOF tests (12 tests: from "selected uncommitted roadmap conflict" through "archive destination attributes") moved unchanged to `tests/openspec-archive-rehearsal-roadmap-evidence.test.mjs`; shared fixtures moved to `tests/support/rehearsal-fixture.mjs`. The two files hold 30 + 12 = 42 tests, run alone at about 41 s and 35 s on the loaded host. No `TEST_LIMITS` entry.
+
 ### openspec-archive-transaction.test.mjs
 
-(task 3.4)
+All four tests kept. "qualified runtime contains snapshot rollback..." now walks up from the real `openspec` executable to `dist/core/archive.js` instead of running `find` over the install prefix; assertions unchanged. File 5.9 s (was 39.5 s); that test 6 ms (was 30.4 s).
+
+### Git files
+
+`branch-cleanup` (4 tests before, 14 after): the 110 s test is now seven named tests and the 37 s test stays one test (they share setup via `released()` and the template); every former assertion kept, plus one new test that a template copy is isolated. `default-branch-integration` (11 before, 17 after): the 100 s test is now six named tests; the "default-unrelated is preserved" assertion after the enhancement merge is not repeated there (it remains in the imported-default test), and the success-only teardown of recoverable worktrees is replaced by `t.after` removal of the fixture copy.
 

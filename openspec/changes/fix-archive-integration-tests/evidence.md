@@ -36,3 +36,7 @@ Run alone: 17 tests pass, file 25 s (was 154 s) on the loaded host; longest test
 ## 3.3 openspec-archive-rehearsal rebuild
 
 Run alone: 42 tests pass, file 70 s (93.6 s for the 49 tests measured just before on the same host, 159 s in the loaded task 0.1 profile); longest test 6.1 s. Levers: Decision 3 merges (see `evidence/claims.md`); AE-7 deleted as a duplicate of `integration-check` AE-3 after confirming `rehearse()` passes `ref` and `tree` to `runCheck` (rehearsal.mjs:465). No template: the file's fixtures have no remote.
+
+## 3.4 transaction and 3.5 fallback
+
+Transaction file 5.9 s (was 39.5 s). The rehearsal file was 70 s after the merges (over the 60 s default), so Decision 6 was applied: split into two files of 41 s and 35 s with shared fixtures in `tests/support/rehearsal-fixture.mjs`. All new files import `git-isolation` first. No defect found in scope. No `TEST_LIMITS` entry.

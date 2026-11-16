@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp as makeTemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { existsSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 
@@ -80,8 +81,13 @@ test('noninteractive diagnostics preserve flags and collision leaves no partial 
 
 test('qualified runtime contains snapshot rollback and partial-state recovery paths', async () => {
   const executable = spawnSync('sh', ['-c', 'command -v openspec'], { encoding: 'utf8' }).stdout.trim();
-  const packageRoot = dirname(dirname(executable));
-  const source = spawnSync('sh', ['-c', `find "${packageRoot}" -path '*/dist/core/archive.js' -print -quit`], { encoding: 'utf8' }).stdout.trim();
+  // Walk up from the real executable to the package that holds dist/core/archive.js;
+  // a `find` over the install prefix took 6-30 s and checked nothing more.
+  let source = '';
+  for (let dir = dirname(realpathSync(executable)); dir !== dirname(dir); dir = dirname(dir)) {
+    const candidate = join(dir, 'dist', 'core', 'archive.js');
+    if (existsSync(candidate)) { source = candidate; break; }
+  }
   assert.notEqual(source, '');
   const text = await readFile(source, 'utf8');
   assert.match(text, /captureSpecSnapshots/);
