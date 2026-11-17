@@ -1083,7 +1083,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD80; [[P:open-live]]
 
 ### AD120 · the label re-read: the write shows the label it replaces (routing H-A4b-4)
-- Units: HI-77
+- Units: HI-77, HI-130
 - Source: `W/drafts/routing.mapping.md:279` (H-A4b-4)
 - Target: command `session-label` and `routing.focus` › "Check before acting"
 - Kind: open point
@@ -1151,6 +1151,8 @@ Written by S0. In progress: the opening section and the cross-references in doub
 ## Sessions mapping (`W/drafts/sessions.mapping.md`, `W/drafts/sessions.md`)
 
 The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) settle the routing mapping's held items H-A6b-1 to H-A6b-8 and H-L1; each such routing unit is listed in the entry of the sessions item that settles it.
+
+HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) that names A4b as the owner of H-S1 to H-S30 ("A4b adopts the drafts and applies each held text to `openspec-kit2/` and to the other drafts"); it is listed in AD142, the first of them.
 
 ### AD127 · `sessions.planner`, the drafted rule, and the state line (routing H-A6b-7)
 - Units: DI-43, HI-83, HI-127
@@ -1234,7 +1236,7 @@ The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) set
 - Overlaps: none
 
 ### AD136 · `sessions.cleanup`, the drafted rule (routing H-L1)
-- Units: DI-52, HI-86
+- Units: DI-52, HI-86, HI-129
 - Source: `W/drafts/sessions.md` › Rules › `sessions.cleanup` (line 376); `W/drafts/routing.mapping.md:334` (H-L1); `W/drafts/sessions.mapping.md:918` (settlement of H-L1)
 - Target: `K/framework.md` › Rules (new item)
 - Kind: whole item
@@ -1288,7 +1290,7 @@ The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) set
 - Overlaps: none
 
 ### AD142 · schema §6a: `same` reworded, and the context rule (H-S1; routing H-A6b-4)
-- Units: HI-91, HI-71, HI-124
+- Units: HI-91, HI-71, HI-124, HI-131
 - Source: `W/drafts/sessions.mapping.md:158` (H-S1); `W/drafts/routing.mapping.md:273` (H-A6b-4); `W/drafts/sessions.mapping.md:913` (settlement of H-A6b-4)
 - Target: `K/schema/action-schema.md` › §6a: (a) the bullet that begins "`Context:` `same`" (found once, line 322); (b) after the paragraph that begins "Context rules that hold for every action (principle 13:" (found once, line 361)
 - Kind: schema edit
@@ -1471,7 +1473,7 @@ The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) set
 - Adoption: none: "As it stands after adoption, word for word" (`W/drafts/sessions.mapping.md:372`); the item records what the name refers to
 
 ### AD162 · `change.execute` and a profile for the executor (H-S21)
-- Units: HI-111
+- Units: HI-111, HI-132
 - Source: `W/drafts/sessions.mapping.md:375` (H-S21)
 - Target: (a) `W/drafts/execute.md` › `change.execute` › Context and Profile; (b) `K/framework.md` › `# Profiles`, a new item after `worker` (`## worker` found once, line 2742)
 - Kind: edit to a draft item
@@ -1623,3 +1625,809 @@ The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) set
 - Depends on: none
 - Overlaps: none
 - Adoption: none: record of finished work: "Every row has a Home and a Locator" (`W/drafts/sessions.mapping.md`, settlement of H-A6b-3)
+
+## Mechanics mapping (`W/drafts/mechanics.mapping.md`)
+
+The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:9-12`) are listed in the entry of the first item of each range: H-M1, H-M65, H-M75 and H-M86. An entry for H-M<n> is AD<178+n>. HI-82 (routing H-A1d-1) is listed with H-M61, which is the note on it.
+
+### AD179 · idea.intent steps: what carries the reads and writes (H-M1)
+- Units: HI-133, HI-137
+- Source: `W/drafts/mechanics.mapping.md:20` (H-M1)
+- Target: `K/framework.md` › `idea.intent` (line 155), step `approve-and-pursue-now` (the step heading is found once in K, and once in `W/drafts/routing.md:124`, the rows' passage)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD77
+- Overlaps: AD77 (the drafted changes to the same action)
+
+### AD180 · idea.research steps: what carries the reads and writes (H-M2)
+- Units: HI-138
+- Source: `W/drafts/mechanics.mapping.md:31` (H-M2)
+- Target: `K/framework.md` › `idea.research` (line 222), step `delegate-research` (found once, line 255)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD138 (helper `session`)
+- Overlaps: none
+
+### AD181 · research.execute steps: what carries the reads and writes (H-M3)
+- Units: HI-139
+- Source: `W/drafts/mechanics.mapping.md:42` (H-M3)
+- Target: `K/framework.md` › `research.execute` (line 291)
+- Kind: edit to an adopted item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their homes, which the design text already names: M22 has no fixed-procedure read or write, and M23 is written through the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`)." (`W/drafts/mechanics.mapping.md:42`)
+
+### AD182 · idea.propose-sequence steps: what carries the reads and writes (H-M4)
+- Units: HI-140
+- Source: `W/drafts/mechanics.mapping.md:46` (H-M4)
+- Target: `K/framework.md` › `idea.propose-sequence` (line 328)
+- Kind: edit to an adopted item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, the record template and the route's writes, which the design text already names (`schema/action-schema.md:214`, `:258`, `:379`)." (`W/drafts/mechanics.mapping.md:46`)
+
+### AD183 · change.propose steps: what carries the reads and writes (H-M5)
+- Units: HI-141
+- Source: `W/drafts/mechanics.mapping.md:50` (H-M5)
+- Target: `K/framework.md` › `change.propose` (line 395)
+- Kind: edit to an adopted item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their homes, which the steps' `Ref:` and `Produces:` fields already name: command `openspec-show`, fact `sequence.item-status`, and the record template and the route's writes." (`W/drafts/mechanics.mapping.md:50`)
+
+### AD184 · change.write steps: what carries the reads and writes (H-M6)
+- Units: HI-142
+- Source: `W/drafts/mechanics.mapping.md:54` (H-M6)
+- Target: `K/framework.md` › `change.write` (line 481), step `read-approved-meaning`
+- Kind: edit to an adopted item
+- Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build." (`W/drafts/mechanics.mapping.md:58`): the item names "a note of steps `read-approved-meaning`" and gives neither the note's words for the card nor its place
+- Depends on: none
+- Overlaps: AD29, AD30, AD49 (the same action); [[P:helpers]] (H17)
+
+### AD185 · change.execute steps: what carries the reads and writes (H-M7)
+- Units: HI-143
+- Source: `W/drafts/mechanics.mapping.md:65` (H-M7)
+- Target: `W/drafts/execute.md` › `change.execute`, steps `are-the-tasks-done`, `plan-executable`, `delegate-tasks`
+- Kind: edit to a draft item
+- Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build; needs helper H9 Ledger query, to build." (`W/drafts/mechanics.mapping.md:69`): the item gives no words or place for the note
+- Depends on: AD32, AD138
+- Overlaps: AD32; AD72, AD113, AD117, AD162 (the same action); [[P:helpers]] (H9, H17)
+
+### AD186 · execute.worker steps: what carries the reads and writes (H-M8)
+- Units: HI-144
+- Source: `W/drafts/mechanics.mapping.md:78` (H-M8)
+- Target: `W/drafts/execute.md` › `execute.worker`, step `do-task` (`do-task` · found once)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD33, AD138
+- Overlaps: AD33; AD106
+
+### AD187 · change.complete steps: what carries the reads and writes (H-M9)
+- Units: HI-145
+- Source: `W/drafts/mechanics.mapping.md:87` (H-M9)
+- Target: `W/drafts/complete.md` › `change.complete`, steps `owner-acceptance`, `ready-to-archive`, `archive-change`, `links-and-integration-check`, `record-completion`
+- Kind: edit to a draft item
+- Text: needs placing: "the step reads the fact \"Open items routed to the action\" (not yet in a catalogue)" and "Note for A4b: needs helper H19 Link inventory, to build." (`W/drafts/mechanics.mapping.md:92`): the item gives no catalogue id and no words or place for the notes
+- Depends on: AD53, AD91, AD130
+- Overlaps: AD53; AD104, AD105 (the same steps); AD264 (H-M86, named in step `links-and-integration-check`); [[P:helpers]] (H19)
+
+### AD188 · review.planning steps: what carries the reads and writes (H-M10)
+- Units: HI-146
+- Source: `W/drafts/mechanics.mapping.md:99` (H-M10)
+- Target: `W/drafts/review.md` › `review.planning`, steps `read-plan`, `objective-sound`, `solution-follows`
+- Kind: edit to a draft item
+- Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build." (`W/drafts/mechanics.mapping.md:103`): the item gives no words or place for the note
+- Depends on: AD1
+- Overlaps: AD1; AD166, AD116; [[P:helpers]] (H17)
+
+### AD189 · review.delivery steps: what carries the reads and writes (H-M11)
+- Units: HI-147
+- Source: `W/drafts/mechanics.mapping.md:110` (H-M11)
+- Target: `W/drafts/review.md` › `review.delivery`, step `read-delivery`
+- Kind: edit to a draft item
+- Text: needs placing: "Note for A4b: needs helper H12 Review preflight facts, to build." (`W/drafts/mechanics.mapping.md:114`): the item gives no words or place for the note
+- Depends on: AD2
+- Overlaps: AD2; AD115; [[P:helpers]] (H12)
+
+### AD190 · review.worker steps: what carries the reads and writes (H-M12)
+- Units: HI-148
+- Source: `W/drafts/mechanics.mapping.md:119` (H-M12)
+- Target: `W/drafts/review.md` › `review.worker`, step `read-product` (`read-product` · found once)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD3
+- Overlaps: AD3
+
+### AD191 · review.dispose steps: what carries the reads and writes (H-M13)
+- Units: HI-149
+- Source: `W/drafts/mechanics.mapping.md:128` (H-M13)
+- Target: `W/drafts/review.md` › `review.dispose`, steps `read-open-items`, `correction-reach`
+- Kind: edit to a draft item
+- Text: needs placing: "Note for A4b: needs helper H9 Ledger query, to build." (`W/drafts/mechanics.mapping.md:132`): the item gives no words or place for the note
+- Depends on: AD4
+- Overlaps: AD4; AD70, AD108, AD114, AD173 (the same steps); [[P:helpers]] (H9)
+
+### AD192 · change-ledger: what carries the reads and writes (H-M14)
+- Units: HI-150
+- Source: `W/drafts/mechanics.mapping.md:138` (H-M14)
+- Target: `W/drafts/review.md` › `change-ledger` › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:141`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD5
+- Overlaps: AD5; AD199 (H-M21, the same item as drafted in `complete.md`)
+
+### AD193 · idea-ledger: what carries the reads and writes (H-M15)
+- Units: HI-151
+- Source: `W/drafts/mechanics.mapping.md:145` (H-M15)
+- Target: `W/drafts/review.md` › `idea-ledger` › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:148`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD6
+- Overlaps: AD6; AD89; [[P:helpers]] (H6)
+
+### AD194 · execution-stop: what carries the reads and writes (H-M16)
+- Units: HI-152
+- Source: `W/drafts/mechanics.mapping.md:152` (H-M16)
+- Target: `W/drafts/review.md` › `execution-stop`
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, `command:execution-stop`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:152`)
+
+### AD195 · evidence.live-behaviour-check: what carries the reads and writes (H-M17)
+- Units: HI-153
+- Source: `W/drafts/mechanics.mapping.md:156` (H-M17)
+- Target: `W/drafts/execute.md` › `evidence.live-behaviour-check` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:159`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD34
+- Overlaps: AD34
+
+### AD196 · recovery.mechanical-resolution: what carries the reads and writes (H-M18)
+- Units: HI-154
+- Source: `W/drafts/mechanics.mapping.md:163` (H-M18)
+- Target: `W/drafts/complete.md` › `recovery.mechanical-resolution` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:166`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD54
+- Overlaps: AD54
+
+### AD197 · recovery.spec-restoration: what carries the reads and writes (H-M19)
+- Units: HI-155
+- Source: `W/drafts/mechanics.mapping.md:170` (H-M19)
+- Target: `W/drafts/complete.md` › `recovery.spec-restoration` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:173`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD55
+- Overlaps: AD55
+
+### AD198 · recovery.archived-change: what carries the reads and writes (H-M20)
+- Units: HI-156
+- Source: `W/drafts/mechanics.mapping.md:177` (H-M20)
+- Target: `W/drafts/complete.md` › `recovery.archived-change` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:180`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD56
+- Overlaps: AD56; AD65
+
+### AD199 · change-ledger: what carries the reads and writes (H-M21)
+- Units: HI-157
+- Source: `W/drafts/mechanics.mapping.md:184` (H-M21)
+- Target: `W/drafts/complete.md` › `change-ledger` › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:187`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD57
+- Overlaps: AD57; AD192 (H-M14, the same item as drafted in `review.md`)
+
+### AD200 · integration-check: what carries the reads and writes (H-M22)
+- Units: HI-158
+- Source: `W/drafts/mechanics.mapping.md:191` (H-M22)
+- Target: `W/drafts/complete.md` › `integration-check`
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, `command:integration-check`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:191`)
+
+### AD201 · openspec-archive: what carries the reads and writes (H-M23)
+- Units: HI-159
+- Source: `W/drafts/mechanics.mapping.md:195` (H-M23)
+- Target: `W/drafts/complete.md` › `openspec-archive`
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, `command:openspec-archive`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:195`)
+
+### AD202 · follow-ups: what carries the reads and writes (H-M24)
+- Units: HI-160
+- Source: `W/drafts/mechanics.mapping.md:199` (H-M24)
+- Target: `W/drafts/routing.md` › preamble `follow-ups` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:202`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD75
+- Overlaps: AD75; AD159, AD157; [[P:helpers]] (H-A1d-1)
+
+### AD203 · open-items: what carries the reads and writes (H-M25)
+- Units: HI-161
+- Source: `W/drafts/mechanics.mapping.md:206` (H-M25)
+- Target: `W/drafts/routing.md` › preamble `open-items` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:209`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD76
+- Overlaps: AD76
+
+### AD204 · routing.owner-messages: what carries the reads and writes (H-M26)
+- Units: HI-162
+- Source: `W/drafts/mechanics.mapping.md:213` (H-M26)
+- Target: `W/drafts/routing.md` › `routing.owner-messages` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:216`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD78
+- Overlaps: AD78
+
+### AD205 · routing.feedback: what carries the reads and writes (H-M27)
+- Units: HI-163
+- Source: `W/drafts/mechanics.mapping.md:220` (H-M27)
+- Target: `W/drafts/routing.md` › `routing.feedback` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:223`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD79
+- Overlaps: AD79
+
+### AD206 · routing.working-mode: what carries the reads and writes (H-M28)
+- Units: HI-164
+- Source: `W/drafts/mechanics.mapping.md:227` (H-M28)
+- Target: `W/drafts/routing.md` › `routing.working-mode` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:230`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD80
+- Overlaps: AD80
+
+### AD207 · routing.target: what carries the reads and writes (H-M29)
+- Units: HI-165
+- Source: `W/drafts/mechanics.mapping.md:234` (H-M29)
+- Target: `W/drafts/routing.md` › `routing.target` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:237`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD81
+- Overlaps: AD81; [[P:Q14]] (the same rule)
+
+### AD208 · routing.entry-action: what carries the reads and writes (H-M30)
+- Units: HI-166
+- Source: `W/drafts/mechanics.mapping.md:241` (H-M30)
+- Target: `W/drafts/routing.md` › `routing.entry-action` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:244`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD82
+- Overlaps: AD82; AD172
+
+### AD209 · routing.primary-idea-first: what carries the reads and writes (H-M31)
+- Units: HI-167
+- Source: `W/drafts/mechanics.mapping.md:248` (H-M31)
+- Target: `W/drafts/routing.md` › `routing.primary-idea-first` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:251`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD83
+- Overlaps: AD83
+
+### AD210 · routing.close-with-a-trace: what carries the reads and writes (H-M32)
+- Units: HI-168
+- Source: `W/drafts/mechanics.mapping.md:255` (H-M32)
+- Target: `W/drafts/routing.md` › `routing.close-with-a-trace` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:258`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD84
+- Overlaps: AD84
+
+### AD211 · routing.follow-up-outcomes: what carries the reads and writes (H-M33)
+- Units: HI-169
+- Source: `W/drafts/mechanics.mapping.md:262` (H-M33)
+- Target: `W/drafts/routing.md` › `routing.follow-up-outcomes` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:265`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD85
+- Overlaps: AD85; AD157
+
+### AD212 · routing.focus: what carries the reads and writes (H-M34)
+- Units: HI-170
+- Source: `W/drafts/mechanics.mapping.md:269` (H-M34)
+- Target: `W/drafts/routing.md` › `routing.focus` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:272`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD86
+- Overlaps: AD86; AD163
+
+### AD213 · routing.focus-reminder: what carries the reads and writes (H-M35)
+- Units: HI-171
+- Source: `W/drafts/mechanics.mapping.md:276` (H-M35)
+- Target: `W/drafts/routing.md` › `routing.focus-reminder` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:279`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD87
+- Overlaps: AD87 (held in reserve)
+
+### AD214 · follow-ups: what carries the reads and writes (H-M36)
+- Units: HI-172
+- Source: `W/drafts/mechanics.mapping.md:283` (H-M36)
+- Target: `W/drafts/routing.md` › information `follow-ups` (line 544)
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:286`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD88
+- Overlaps: AD88
+
+### AD215 · idea-ledger: what carries the reads and writes (H-M37)
+- Units: HI-173
+- Source: `W/drafts/mechanics.mapping.md:290` (H-M37)
+- Target: `W/drafts/routing.md` › information `idea-ledger` (line 620), its write rules
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:293`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD89
+- Overlaps: AD89
+
+### AD216 · follow-ups.open: what carries the reads and writes (H-M38)
+- Units: HI-174
+- Source: `W/drafts/mechanics.mapping.md:297` (H-M38)
+- Target: `W/drafts/routing.md` › fact `follow-ups.open` › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:300`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD90
+- Overlaps: AD90
+
+### AD217 · follow-up: what carries the reads and writes (H-M39)
+- Units: HI-175
+- Source: `W/drafts/mechanics.mapping.md:304` (H-M39)
+- Target: `W/drafts/routing.md` › command `follow-up` › Definition
+- Kind: recorded decision to apply
+- Text: needs placing: "no added sentence" and "Note for A4b: needs helper H-A1d-1, to build." (`W/drafts/mechanics.mapping.md:307`)
+- Depends on: AD91
+- Overlaps: AD91; AD239 (H-M61); [[P:helpers]] (H-A1d-1)
+
+### AD218 · session-label: what carries the reads and writes (H-M40)
+- Units: HI-176
+- Source: `W/drafts/mechanics.mapping.md:311` (H-M40)
+- Target: `W/drafts/routing.md` › command `session-label`
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, `command:session-label`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:311`)
+
+### AD219 · A1: what carries the reads and writes (H-M41)
+- Units: HI-177
+- Source: `W/drafts/mechanics.mapping.md:315` (H-M41)
+- Target: `W/drafts/routing.md` › Adapter A1
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:318`): the place is a line number, not quoted words found in the target
+- Depends on: AD93
+- Overlaps: AD93
+
+### AD220 · A3: what carries the reads and writes (H-M42)
+- Units: HI-178
+- Source: `W/drafts/mechanics.mapping.md:322` (H-M42)
+- Target: `W/drafts/routing.md` › Adapter A3
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:325`): the place is a line number, not quoted words found in the target
+- Depends on: AD95
+- Overlaps: AD95
+
+### AD221 · A4: what carries the reads and writes (H-M43)
+- Units: HI-179
+- Source: `W/drafts/mechanics.mapping.md:329` (H-M43)
+- Target: `W/drafts/routing.md` › Adapter A4
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:332`): the place is a line number, not quoted words found in the target
+- Depends on: AD96
+- Overlaps: AD96
+
+### AD222 · A5: what carries the reads and writes (H-M44)
+- Units: HI-180
+- Source: `W/drafts/mechanics.mapping.md:336` (H-M44)
+- Target: `W/drafts/routing.md` › Adapter A5
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:339`): the place is a line number, not quoted words found in the target
+- Depends on: AD97
+- Overlaps: AD97
+
+### AD223 · A6: what carries the reads and writes (H-M45)
+- Units: HI-181
+- Source: `W/drafts/mechanics.mapping.md:343` (H-M45)
+- Target: `W/drafts/routing.md` › Adapter A6
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:346`): the place is a line number, not quoted words found in the target
+- Depends on: AD98
+- Overlaps: AD98
+
+### AD224 · A7: what carries the reads and writes (H-M46)
+- Units: HI-182
+- Source: `W/drafts/mechanics.mapping.md:350` (H-M46)
+- Target: `W/drafts/routing.md` › Adapter A7
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the row keeps its home, `not-mechanical`: item `A7` names no file, record or Git read or write, so there is no text to adopt." (`W/drafts/mechanics.mapping.md:350`)
+
+### AD225 · sessions.planner: what carries the reads and writes (H-M47)
+- Units: HI-183
+- Source: `W/drafts/mechanics.mapping.md:354` (H-M47)
+- Target: `W/drafts/sessions.md` › `sessions.planner` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:357`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD127
+- Overlaps: AD127
+
+### AD226 · sessions.planner-session: what carries the reads and writes (H-M48)
+- Units: HI-184
+- Source: `W/drafts/mechanics.mapping.md:361` (H-M48)
+- Target: `W/drafts/sessions.md` › `sessions.planner-session` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:364`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD128
+- Overlaps: AD128; AD248 (H-M70, the same Statement)
+
+### AD227 · sessions.route-kinds: what carries the reads and writes (H-M49)
+- Units: HI-185
+- Source: `W/drafts/mechanics.mapping.md:368` (H-M49)
+- Target: `W/drafts/sessions.md` › `sessions.route-kinds` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:371`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD129
+- Overlaps: AD129
+
+### AD228 · sessions.context: what carries the reads and writes (H-M50)
+- Units: HI-186
+- Source: `W/drafts/mechanics.mapping.md:375` (H-M50)
+- Target: `W/drafts/sessions.md` › `sessions.context` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:378`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD130
+- Overlaps: AD130
+
+### AD229 · sessions.owner-questions: what carries the reads and writes (H-M51)
+- Units: HI-187
+- Source: `W/drafts/mechanics.mapping.md:382` (H-M51)
+- Target: `W/drafts/sessions.md` › `sessions.owner-questions` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:385`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD131
+- Overlaps: AD131
+
+### AD230 · sessions.launches: what carries the reads and writes (H-M52)
+- Units: HI-188
+- Source: `W/drafts/mechanics.mapping.md:389` (H-M52)
+- Target: `W/drafts/sessions.md` › `sessions.launches` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:392`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD132
+- Overlaps: AD132
+
+### AD231 · sessions.from-a-follow-up: what carries the reads and writes (H-M53)
+- Units: HI-189
+- Source: `W/drafts/mechanics.mapping.md:396` (H-M53)
+- Target: `W/drafts/sessions.md` › `sessions.from-a-follow-up` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:399`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD133
+- Overlaps: AD133
+
+### AD232 · sessions.waiting: what carries the reads and writes (H-M54)
+- Units: HI-190
+- Source: `W/drafts/mechanics.mapping.md:403` (H-M54)
+- Target: `W/drafts/sessions.md` › `sessions.waiting` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:406`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD134
+- Overlaps: AD134
+
+### AD233 · sessions.orchestration: what carries the reads and writes (H-M55)
+- Units: HI-191
+- Source: `W/drafts/mechanics.mapping.md:410` (H-M55)
+- Target: `W/drafts/sessions.md` › `sessions.orchestration` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:413`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD135
+- Overlaps: AD135
+
+### AD234 · sessions.cleanup: what carries the reads and writes (H-M56)
+- Units: HI-192
+- Source: `W/drafts/mechanics.mapping.md:417` (H-M56)
+- Target: `W/drafts/sessions.md` › `sessions.cleanup` › Statement
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:420`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
+- Depends on: AD136
+- Overlaps: AD136; [[P:helpers]] (H14)
+
+### AD235 · sessions.another-repository: what carries the reads and writes (H-M57)
+- Units: HI-193
+- Source: `W/drafts/mechanics.mapping.md:424` (H-M57)
+- Target: `W/drafts/sessions.md` › `sessions.another-repository` › Statement
+- Kind: recorded decision to apply
+- Text: needs placing: "no added sentence. Note for A4b: the text also reads the fact \"Whether a checkout is another repository\", with no catalogue id yet." (`W/drafts/mechanics.mapping.md:427`)
+- Depends on: AD137
+- Overlaps: AD137
+
+### AD236 · session: what carries the reads and writes (H-M58)
+- Units: HI-194
+- Source: `W/drafts/mechanics.mapping.md:431` (H-M58)
+- Target: `W/drafts/sessions.md` › command `session`
+- Kind: edit to a draft item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "the rows keep their home, `command:session`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:431`)
+
+### AD237 · Pi: what carries the reads and writes (H-M59)
+- Units: HI-195
+- Source: `W/drafts/mechanics.mapping.md:435` (H-M59)
+- Target: `W/drafts/sessions.md` › harness adapter Pi
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:438`): the place is a line number, not quoted words found in the target
+- Depends on: AD139
+- Overlaps: AD139; AD257 (H-M79)
+
+### AD238 · Paseo: what carries the reads and writes (H-M60)
+- Units: HI-196
+- Source: `W/drafts/mechanics.mapping.md:442` (H-M60)
+- Target: `W/drafts/sessions.md` › harness adapter Paseo
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence after the procedure it spells out" (`W/drafts/mechanics.mapping.md:445`): the place is a line number, not quoted words found in the target
+- Depends on: AD141
+- Overlaps: AD141; AD262 (H-M84)
+
+### AD239 · the implementation of helper `osgk follow-up` (routing H-A1d-1), and its carriers (H-M61)
+- Units: HI-82, HI-197
+- Source: `W/drafts/mechanics.mapping.md:449` (H-M61)
+- Target: none in the drafts: the held item names the implementation of `osgk follow-up`; the note names its carriers for `W/conversion/mechanics/helpers.md` and `K/docs/rule-mechanics.md`
+- Kind: recorded decision to apply
+- Text: needs placing: "How H-A1d-1 writes a file for a branch that is not checked out is not designed; whoever builds it decides." (`W/drafts/mechanics.mapping.md:452`); "Naming the implementation is roadmap item A1d's." (`W/drafts/routing.mapping.md:320`)
+- Depends on: AD91
+- Overlaps: AD91; AD88; [[P:helpers]] (H-A1d-1, H14)
+
+### AD240 · route tasks done of change.execute: what carries the reads and writes (H-M62)
+- Units: HI-198
+- Source: `W/drafts/mechanics.mapping.md:456` (H-M62)
+- Target: the held item execute H-K11 (`W/drafts/execute.mapping.md:72`), a note for A4b
+- Kind: recorded decision to apply
+- Text: needs placing: "Note for A4b on H-K11" (`W/drafts/mechanics.mapping.md:459`) gives no place in the text
+- Depends on: AD51
+- Overlaps: AD51
+
+### AD241 · route command integrate (route archived of change.complete): what carries the reads and writes (H-M63)
+- Units: HI-199
+- Source: `W/drafts/mechanics.mapping.md:463` (H-M63)
+- Target: the held item complete H-K3 (`W/drafts/complete.mapping.md:68`), a note for A4b
+- Kind: recorded decision to apply
+- Text: needs placing: "Note for A4b on H-K3" (`W/drafts/mechanics.mapping.md:466`) gives no place in the text
+- Depends on: AD67
+- Overlaps: AD67
+
+### AD242 · the Context contingencies of actions change.propose and idea.intent: what carries the reads and writes (H-M64)
+- Units: HI-200
+- Source: `W/drafts/mechanics.mapping.md:470` (H-M64)
+- Target: the held item review H-K1 (`W/drafts/review.mapping.md:133`), a note for A4b
+- Kind: recorded decision to apply
+- Text: needs placing: "Note for A4b on H-K1" (`W/drafts/mechanics.mapping.md:473`) gives no place in the text
+- Depends on: AD24
+- Overlaps: AD24; [[P:helpers]] (H9)
+
+### AD243 · fact `idea.summary`: what observes it (H-M65)
+- Units: HI-134, HI-201
+- Source: `W/drafts/mechanics.mapping.md:477` (H-M65)
+- Target: `K/framework.md` › fact `idea.summary` (line 2245), the field "Observed by"
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: none
+
+### AD244 · fact `sequence.item-status`: the command derives it (H-M66)
+- Units: HI-202
+- Source: `W/drafts/mechanics.mapping.md:484` (H-M66)
+- Target: `K/framework.md` › fact `sequence.item-status` (line 2315), the field "Observed by"
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: none
+
+### AD245 · `admission`: the facts it reads (H-M67)
+- Units: HI-203
+- Source: `W/drafts/mechanics.mapping.md:491` (H-M67)
+- Target: `K/framework.md` › command `admission` (line 2385) › Definition, after "reading the records" (found once)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD246 (H-M68), AD256 (H-M78, the same Definition; H-M67 and H-M68 both go after "reading the records" and their order is not given); AD65, AD110
+
+### AD246 · `admission`: where the latest admitted action is read (H-M68)
+- Units: HI-204
+- Source: `W/drafts/mechanics.mapping.md:498` (H-M68)
+- Target: `K/framework.md` › command `admission` (line 2385) › Definition, after "reading the records" (found once)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD245 (H-M67), AD256 (H-M78); AD65, AD110
+
+### AD247 · command `session` › `find`: the trailer and its reader (H-M69)
+- Units: HI-205
+- Source: `W/drafts/mechanics.mapping.md:505` (H-M69)
+- Target: `W/drafts/sessions.md` › command `session`, the operation `find`; the item's locator, `sessions.md:473`, is the paragraph "**No list of sessions.**"
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence" (`W/drafts/mechanics.mapping.md:508`) gives no place in the operation
+- Depends on: AD138
+- Overlaps: AD138; AD143 (the trailer)
+
+### AD248 · `sessions.planner-session`: how `find` selects the planner session (H-M70)
+- Units: HI-206
+- Source: `W/drafts/mechanics.mapping.md:512` (H-M70)
+- Target: `W/drafts/sessions.md` › `sessions.planner-session` › Statement (locator `sessions.md:46`, "**Which session it is.**")
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence" (`W/drafts/mechanics.mapping.md:515`) gives no place in the Statement
+- Depends on: AD128
+- Overlaps: AD128; AD226 (H-M48)
+
+### AD249 · command `session-label`: the reader (H-M71)
+- Units: HI-207
+- Source: `W/drafts/mechanics.mapping.md:519` (H-M71)
+- Target: `W/drafts/routing.md` › command `session-label` (line 685) › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "One sentence" (`W/drafts/mechanics.mapping.md:522`) gives no place in the Definition
+- Depends on: AD92
+- Overlaps: AD92; AD156
+
+### AD250 · review coverage: the query (H-M72)
+- Units: HI-208
+- Source: `W/drafts/mechanics.mapping.md:526` (H-M72)
+- Target: `W/drafts/review.md` › `review.planning` › `read-plan` (line 27) and `review.delivery` › `read-delivery` (line 122), a note for A4b on each
+- Kind: recorded decision to apply
+- Text: needs placing: "It gives no text for `Ref:`." (`W/drafts/mechanics.mapping.md:529`)
+- Depends on: AD1, AD2
+- Overlaps: AD188 (H-M10), AD189 (H-M11); [[P:helpers]] (H9)
+
+### AD251 · correction round count: the query (H-M73)
+- Units: HI-209
+- Source: `W/drafts/mechanics.mapping.md:533` (H-M73)
+- Target: `W/drafts/review.md:218`, `review.dispose` › `correction-reach`, a note for A4b
+- Kind: recorded decision to apply
+- Text: needs placing: "It gives no text for `Ref:`." (`W/drafts/mechanics.mapping.md:536`)
+- Depends on: AD4
+- Overlaps: AD18 (the reset that review H-R1 states); AD191 (H-M13); [[P:helpers]] (H9)
+
+### AD252 · `idea-ledger`: what derives an idea's state (H-M74)
+- Units: HI-210
+- Source: `W/drafts/mechanics.mapping.md:540` (H-M74)
+- Target: `W/drafts/review.md` › `idea-ledger` › Definition, after "derived from its records, never written" (found once)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD6
+- Overlaps: AD6; AD193 (H-M15); [[P:helpers]] (H6)
+
+### AD253 · rule `routing.progress` · Progress updates (H-M75)
+- Units: HI-135, HI-211
+- Source: `W/drafts/mechanics.mapping.md:547` (H-M75)
+- Target: `W/drafts/routing.md`, a new rule after `routing.focus` (line 480)
+- Kind: whole item
+- Text: needs placing: the Statement's quoted words are followed by the source note "(`.openspec-kit/pi/package/extensions/index.ts:18`.) It is a static rule of the instruction file; nothing adds it at run time." (`W/drafts/mechanics.mapping.md:554`), and the item does not say whether that sentence belongs to the Statement
+- Depends on: AD86
+- Overlaps: AD86, AD87 (the neighbouring rules)
+
+### AD254 · the `osgk` commands: recovery classes of a failure (H-M76)
+- Units: HI-212
+- Source: `W/drafts/mechanics.mapping.md:558` (H-M76)
+- Target: `K/framework.md` › `# Commands` (line 2383), a paragraph before the first command (`## admission`, line 2385)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD258 (H-M80, the same section)
+
+### AD255 · confirmation checks the label keeps (H-M77)
+- Units: HI-213
+- Source: `W/drafts/mechanics.mapping.md:565` (H-M77)
+- Target: `K/framework.md` › command `admission`
+- Kind: edit to an adopted item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: withdrawn: "K32 and K33 are dropped and K53 to K56 go to `admission`, so H-M78 carries what is kept." (`W/drafts/mechanics.mapping.md:565`)
+
+### AD256 · `admission`: the target markers it reads (H-M78)
+- Units: HI-214
+- Source: `W/drafts/mechanics.mapping.md:569` (H-M78)
+- Target: `K/framework.md` › command `admission` (line 2385) › Definition
+- Kind: edit to an adopted item
+- Text: needs placing: "Definition, two sentences" (`W/drafts/mechanics.mapping.md:572`) gives no place in the Definition
+- Depends on: none
+- Overlaps: AD245 (H-M67), AD246 (H-M68); AD65 (an archived change read on its own branch), AD110
+
+### AD257 · the Pi adapter: the compatibility check (H-M79)
+- Units: HI-215
+- Source: `W/drafts/mechanics.mapping.md:576` (H-M79)
+- Target: `W/drafts/sessions.md` › harness adapter Pi (line 627), a new row at the end of its table
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD139
+- Overlaps: AD139; AD259 (H-M81, "runs the Pi adapter's compatibility check")
+
+### AD258 · the runtime's guards (H-M80)
+- Units: HI-216
+- Source: `W/drafts/mechanics.mapping.md:583` (H-M80)
+- Target: `K/framework.md` › `# Commands`, a paragraph "What the runtime checks"
+- Kind: edit to an adopted item
+- Text: needs placing: "the section on commands, a paragraph \"What the runtime checks\"" (`W/drafts/mechanics.mapping.md:585`) gives no place in the section; "What the runtime checks" is found 0 times in `K/framework.md`
+- Depends on: none
+- Overlaps: AD254 (H-M76)
+
+### AD259 · command `kit-update` · Kit update (H-M81)
+- Units: HI-217
+- Source: `W/drafts/mechanics.mapping.md:590` (H-M81)
+- Target: `K/framework.md` › `# Commands`, a new helper between `integrate-paths` (line 2488) and `model-roles` (line 2505)
+- Kind: whole item
+- Text: exact
+- Depends on: none
+- Overlaps: AD48, AD152 (`model-roles`); AD257 (H-M79)
+
+### AD260 · `openspec-preflight`: the OpenSpec runtime store (H-M82)
+- Units: HI-218
+- Source: `W/drafts/mechanics.mapping.md:602` (H-M82)
+- Target: `K/framework.md` › command `openspec-preflight` (line 2556) › Definition
+- Kind: edit to an adopted item
+- Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:605`) gives no place in the Definition
+- Depends on: none
+- Overlaps: AD28 (store discovery in `openspec-apply-instructions`)
+
+### AD261 · `openspec-archive-rehearsal`: line-ending tolerance (H-M83)
+- Units: HI-219
+- Source: `W/drafts/mechanics.mapping.md:609` (H-M83)
+- Target: `K/framework.md` › command `openspec-archive-rehearsal` (line 2539) › Definition
+- Kind: edit to an adopted item
+- Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:612`) gives no place in the Definition
+- Depends on: none
+- Overlaps: AD27, AD66 (the same Definition)
+
+### AD262 · the Paseo adapter: the host limit (H-M84)
+- Units: HI-220
+- Source: `W/drafts/mechanics.mapping.md:616` (H-M84)
+- Target: `W/drafts/sessions.md` › harness adapter Paseo (line 688), its opening paragraph
+- Kind: edit to a draft item
+- Text: needs placing: "its opening paragraph" (`W/drafts/mechanics.mapping.md:618`) does not say whether the words replace the paragraph or are added to it, or where
+- Depends on: AD141
+- Overlaps: AD141; AD238 (H-M60)
+
+### AD263 · command `session`: the checks of today's helper that it keeps (H-M85)
+- Units: HI-221
+- Source: `W/drafts/mechanics.mapping.md:623` (H-M85)
+- Target: `W/drafts/sessions.md` › command `session` (line 462) › Definition, after the operations
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, after the operations" (`W/drafts/mechanics.mapping.md:626`) names no last line of the operations
+- Depends on: AD138
+- Overlaps: AD138; AD247 (H-M69)
+
+### AD264 · `integration-check`: it builds the tree integration will produce (H-M86)
+- Units: HI-136, HI-222
+- Source: `W/drafts/mechanics.mapping.md:630` (H-M86)
+- Target: `W/drafts/complete.md` › command `integration-check` (line 242) › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:633`) gives no place in the Definition
+- Depends on: AD58
+- Overlaps: AD58; AD67; AD187 (H-M9)
+
+### AD265 · `execution-stop`: how it knows the execution is live (H-M87)
+- Units: HI-223
+- Source: `W/drafts/mechanics.mapping.md:637` (H-M87)
+- Target: `W/drafts/review.md` › command `execution-stop` (line 384) › Definition
+- Kind: edit to a draft item
+- Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:640`) gives no place in the Definition
+- Depends on: AD7, AD138
+- Overlaps: AD7; AD52
+
+### AD266 · `project-context`: it reads the publication policy (H-M88)
+- Units: HI-224
+- Source: `W/drafts/mechanics.mapping.md:644` (H-M88)
+- Target: `K/framework.md` › command `project-context` (line 2607) › Definition
+- Kind: edit to an adopted item
+- Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:647`) gives no place in the Definition
+- Depends on: none
+- Overlaps: AD239 (H-M61, "the publication policy that `project-context` reads")
