@@ -153,3 +153,66 @@ In `S2 parts`, some `index.ts` locators written in `S2 extension` were wrong and
   - the updater's `staged-path-mismatch`, `branch-collision`, `remote-topology-ambiguous` and others listed in K201-K219;
   - the generator's `audit-*` and `projection-link-origin-ambiguous` codes;
   - five uncertain reasons of the Pi diagnostic.
+
+# S3: the tests
+
+Work session S3 (tests) of change `account-for-mechanics-and-code`, roadmap item A1d. Branch `change/account-for-mechanics-and-code`, from commit `43bed5a87`. Commit: `S3 tests` (`tests.md`).
+
+## What was read
+
+Read in full or nearly in full (bodies, in chunks):
+
+- The files with fewer than five titles, as required: every such file in `units-tests.md`.
+- `branch-cleanup*`, `confirm-frame-eval`, `default-branch-integration-removal`, `distribution-boundary`, `documentation-target-review`, `external-advisory-publication`, `frame-cli-mode`, `git-isolation`, `governance-fact-catalog`, `governed-publication-policy`, `governed-workspace`, `guidance-evaluation-harness`, `host-test-lock`, `improvement-organization`, `integration-check`, `line-endings`, `local-residue`, `openspec-archive-transaction`, `openspec-feature-policy`, `openspec-preflight`, `openspec-runtime`, `osgk-release-bundle`, `osgk-updater`, the four `pi-extension*` files, `pi-trust`, `pre-integration-selection`, `roadmap-organization`, `session-handoff` (all 2899 lines, in chunks), `target-creation-check` and `test-rules`.
+- Support files: `native-fixture.mjs` and `pi-extension-fixture.mjs` in full; the other seven at their header comments and exports.
+
+Read in part:
+
+- `agent-action-runtime-targets` (lines 24-425), `agent-action-runtime` (from line 23), `default-branch-integration` (10-96) and the rehearsal files (generally from line 14, after the shared imports).
+- Many reads were cut at a fixed line width or by the tool's output limit, so the ends of some long assertion lines were not seen. Rows that depend on such a line say so.
+
+Also read: `M/README.md`, `units.md` (for the ids), `units-tests.md`, `docs/testing.md` at the lines cited, and the `T` checks of `bin/mechanics-inventory.mjs`.
+
+Not read: the 19 other files under `tests/` beyond their imports and the lines cited; `.openspec-kit/standards/external-advisory.md`; Pi's or Paseo's own source. No test was run.
+
+## Row counts
+
+`tests.md`: 417 rows, `T1` to `T417`, for all 63 test files: 346 rows for `integration` files and 71 for `fast` files. `session-handoff.test.mjs` has the most, T301-T394 (94 rows). Below the table are the Support files table (9 `support:` ids) and the list of the 19 other files under `tests/`.
+
+Every title of `units-tests.md` is quoted in a row of its file (checked by script). The row counts of a file add up to more than its title count in `units-tests.md` in two cases:
+
+- A title that tests two behaviours is in two rows: `agent-action-runtime-history` (T46, T47), `default-branch-integration-removal` (T121, T122) and `session-handoff` (T345, T346).
+- A title made in a loop is counted once per value (as the header of `tests.md` says): `default-branch-integration-lineage` T117, `openspec-archive-rehearsal-combination` T198, `-conflicts` T202, `-recovery` T213, `osgk-updater` T267 and `session-handoff` T301.
+
+`--check facts` at the end of S3: `steps: ok`, `facts: ok`, `code: ok`, `tests: ok`, `scope: ok` (exit 0).
+
+## Not established
+
+Each item is also in the Notes of its row.
+
+- **Which code holds the behaviour.**
+  - T5: which runtime module refuses the invalid OpenSpec contract.
+  - T17: `piTrustCoverage` is inferred from messages, not from imports.
+  - T64: which target export raises the incompatible-entry refusal.
+  - T131, T132: which kit standard or code holds the transfer predicates; the test imports no kit module.
+  - T158: which kit code the handoff push and fetch case stands for; not found at `governed-workspace.test.mjs:276-309`.
+- **Parts of a title with no assertion in the body.**
+  - T149: the title says "ambiguous", but there is no ambiguous case at lines 68-77.
+  - T299: `actionsHistory` is read (`roadmap-organization.test.mjs:56`) but no assertion uses it.
+  - T319: "a bad baseline refuses before Paseo" is not in the body (`session-handoff.test.mjs:520-534`).
+  - T387: "removes its diff" and "stops growing late" are not asserted (`session-handoff.test.mjs:2749-2783`).
+  - T378, T394: that no Paseo command ran is not asserted.
+  - T402: the title says "root" front door, but the test runs `.openspec-kit/bin/osgk.mjs`; "without credential or Git effects" is asserted only as no "private-token" text.
+- **Lines cut off when read.** T90, T98, T122 (the reason a dirty active source is kept) and T272.
+- **Other facts.**
+  - T134: whether `nestInstructionHeadings` is idempotent was not traced.
+  - T231: the retirement case checks only the fixture's own `.openspec.yaml` (`openspec-feature-policy.test.mjs:63-67`).
+  - T240: `createPaseoFixture` (`:600`) and `invokePaseo` (`:644`) are defined but not called.
+  - T246: `digest` is imported but not called in the bodies read.
+  - T267: the generated titles "install generated setup scope: …" are not in `units-tests.md`, which lists 33 titles; the file has 34 `test(` declarations.
+  - T281: `.openspec-kit/config/agent-actions/facts.yaml` has no `file:` id, so it is named in prose.
+  - T288: "no package-list operation" is shown only by the single call recorded.
+  - T291: `pi-extension.test.mjs:197` ends with a "Native-session fixture…" comment followed by no test.
+  - T303: `RESIDUE_ALLOWLIST` is not imported; the `.pi/git/runtime` case stands for residue (`session-handoff.test.mjs:91-93`).
+  - T316 and T351: only the refusals are exercised.
+- **Other files under `tests/`.** Fourteen of the 19 are named by no other current file (`git grep`): seven only in archived change evidence, six nowhere, and `guidance-evaluation-c01.mjs` only by itself. Whether the `guidance-evaluation-harness.mjs` command line reads them as arguments was not traced.
