@@ -735,6 +735,195 @@ differ):
 - Open for the owner: Q1 to Q6 and Q9 to Q15. Q12 to Q15 are new since
   R3: Q12 from the audit, and Q13 to Q15 from the plain-language check.
 
+## Sessions, launches and cleanup drafted (2026-11, roadmap item A6b)
+
+Change `design-planner-session-and-launches`, base `137ebaa3`. It designs
+how work moves between agent sessions: the planner session, the launches,
+one session interface that names no harness, flexible orchestration and
+cleanup. It is design text only. Nothing is built, and nothing was run
+live. Its inputs are in `conversion/sessions/`: the 34 launch and session
+rows that A6a held (`rows.md`), the 31 lines that name Paseo or today's
+launch helper (`mentions.md`), and the 30 source files that changed since
+the ledgers were written (`sources.md`, `drift.md`). The design is drafted
+in `drafts/sessions.md`, and the mapping, the held text and the departures
+are in `drafts/sessions.mapping.md`. No ledger, nothing under
+`openspec-kit2/` and no other draft changed; adoption is A4b's.
+
+| Sitting | Model | Work | State |
+| --- | --- | --- | --- |
+| 0 collection | script | `rows.md`, `mentions.md`, `sources.md`, `README.md` | done, `cb2d6f87` |
+| S1 drafting | Claude Fable 5.2 high | drift, drafts, mapping and held text, rows and mentions, owner sheet, plain-language pass | done, `S1 drift` (`01a3f590`) to `S1 done` (`61fdbb96`), 7 commits; check passed |
+| The owner's early read | the planner, with the owner | `conversion/sessions/for-owner.md` | done, 2026-11-16: three messages, kept word for word under "Owner answers" (`A6b owner read: answers`, `29a62a25`) |
+| F1 owner's answers | Claude Fable 5.2 high | the owner's corrections and answers, applied to the drafts, the mapping and the owner's sheet | done, `F1 rules` (`ab943899`), `F1 held text` (`914cfafc`), `F1 owner answers` (`bf296a76`); check passed |
+| S2 audit and paper replays | Claude Opus 5.5 high | `conversion/sessions/audit.md` | done, `S2 audit` (`57a88843`): 12 items, 4 material and 8 minor |
+| F2 audit fixes | Claude Fable 5.2 high | the audit's 12 items | done, `F2 fixes` (`8e6898e6`): 11 fixed; 1 material item, SA-4, not fixed and put to the owner; check passed |
+| The owner's answers after the audit | the planner, with the owner | questions N2 and N1 of `conversion/sessions/for-owner.md`, and what part Paseo plays | done, 2026-11-16: eight messages, kept word for word under "Owner answers" by F3 |
+| F3 owner's answers after the audit | Claude Fable 5.2 high | those answers, applied to the drafts, the mapping, the rows, the mentions and the owner's sheet | done, `F3 owner decisions` (`4c3ea0c6`): every point applied, none not applied; check passed |
+| F4 corrections after Change Review round 1 | Claude Fable 5.2 high | the corrections the owner approved after Change Review round 1 ("approve." to points A to D), applied to the drafts, the mapping, the owner's sheet and this section | done, `F4 review fixes` (`e7176e33`): every point applied, none not applied; check passed |
+
+State after F3:
+
+- **The owner's read.** The owner changed the design in four places and
+  asked for four smaller changes (the change's `design.md`, D5, "Owner
+  corrections at the early read"):
+  - a worker's question comes to the owner in the planner's own words,
+    and the planner may settle it without the owner;
+  - one rule settles the session context at every route: resume is the
+    default, and a reset, fresh or as a branch, needs a reason;
+  - execution follows the approval of the meaning, as in today's kit;
+  - the executor has its own profile, and a profile never fixes a model;
+  - and: a status report during a long execution, a check against
+    overlapping sessions, no other session closed without the owner's
+    explicit yes, and a shorter always-on rule.
+- **The owner's answers after the audit.** The owner settled the audit's
+  last open item and one more question (the change's `design.md`, D5,
+  "Owner's answers after the audit"):
+  - a change's planner session stays in the project's primary checkout
+    for the whole life of the change, and runs every command for the
+    change inside the change's worktree; every other session of the
+    change works in that worktree; the integration and the cleanup run
+    from the primary checkout;
+  - the owner's condition: the owner must see which idea or change a
+    session is for, and the primary checkout's list must stay short.
+    The planner reads it as five points, and the owner's sheet shows
+    them as a reading;
+  - Paseo stays, as one adapter of the session interface, and it is the
+    one the owner's installation uses. Each idea and each change is one
+    workspace, with its planner session and the sessions under it. No
+    rule and no command text names a harness;
+  - the approval of a change's meaning covers the plan's choice of model
+    for each task.
+- **Drift.** All 30 changed source files are listed in `drift.md`. 10 of
+  the 34 rows cite text that has since changed, and A6a had marked each
+  one. 13 new statements are rows `SD1` to `SD13`. F1, F2 and F3 changed
+  nothing here.
+- **Drafts.** `drafts/sessions.md` holds eleven rules, one command and
+  the tables of three adapters:
+  - the rules `sessions.planner`, which is always-on and has four short
+    paragraphs, `sessions.planner-session`, `sessions.route-kinds`,
+    `sessions.context`, `sessions.owner-questions`, `sessions.launches`,
+    `sessions.from-a-follow-up`, `sessions.waiting`,
+    `sessions.orchestration`, `sessions.cleanup` and
+    `sessions.another-repository`;
+  - the command `session`, the session interface, with nine operations:
+    `start`, `branch`, `send`, `return`, `wait`, `read`, `find`, `label`
+    and `close`. With no target, `find` gives an overview of the ideas
+    and changes that are underway. It adds no operation and stores
+    nothing;
+  - the adapter tables for Pi (29 lines, each with the place in Pi's
+    documentation), for Claude Code (18 lines, not built) and for Paseo
+    (25 lines for the operations and 7 for the layout). Each Paseo line
+    is marked as proven by today's kit, documented, read in Paseo's
+    code, or a gap. Two lines are gaps: `branch`, and a session placed
+    in its target's workspace while it works in the change's worktree,
+    which has a fallback. Resuming an idle session and branching one
+    are documented for Pi and not proven here. The design works with a
+    fresh session alone.
+- **Held text.** 30 items, H-S1 to H-S30, each with its exact target and
+  the text A4b adopts:
+  - H-S1 to H-S22 cover the 9 lines of adopted and drafted text that
+    name Paseo or `session-launch`, the schema's `Context` and trailers,
+    and the sentences of other drafts that this design changes. F3
+    changed two of them for the planner session's place: H-S4 (where a
+    session is started) and H-S7 (the placement check looks at where a
+    write lands);
+  - H-S23 to H-S29 make execution follow the approval of the meaning:
+    `change.propose`, `review.planning` as adopted and as drafted, three
+    shared rules, and eighteen smaller passages that a search found.
+    Five of the eighteen are the drafted copy of the example files in
+    `drafts/templates/`, which F2 added;
+  - H-S30 gives each of thirteen actions its own considerations for the
+    context rule.
+
+  Twelve clause tables show what became of every clause of
+  `session-launch`, `worktree` and `branch-cleanup`, and of the passages
+  that asked for a separate execution approval. No clause is retired
+  because of Paseo. S1 had retired one, the workspace provision of
+  `worktree`, and had shortened five others. F3 placed all six again,
+  each in a line of the Paseo tables, and the replacement text still
+  names no harness. Four clauses are retired because they are the
+  separate approval itself: the Stop and the Ask of
+  `execute-now-or-hold`, as adopted and as drafted.
+- **Routes.** Every route of the adopted and drafted actions has its kind
+  in the mapping's route table: continue here, hand the work to another
+  session, or return to the target's planner session. Each also has its
+  default under the context rule (resume, branch or fresh) and the
+  reason. A correction classed effectively new goes to a new planner
+  session, which is a case of the third kind.
+- **Rows.** 47 rows have a home: 43 drafted, 4 held text, none retired.
+  The 31 mentions have a disposition: 9 replaced, 22 background. F1
+  moved eight locators and no home. F2 reworded four locators (R2311h,
+  R2362, SD7 and SD8) and changed no home. F3 changed one home: SD8 was
+  retired because Paseo was to go, and is now carried by the Paseo
+  layout. F3 also reworded the locator of R2359 and six reasons in
+  `mentions.md`, and changed no disposition.
+- **A6a's held items.** H-A6b-1 to H-A6b-8, H-L1 and H-A4b-4 are settled,
+  and so are items 2, 7 and 8 of the 2026-11-15 design review. Each has a
+  locator in the mapping.
+- **Departures.** Seven, in the mapping. The owner agreed to four at the
+  read. Three are the owner's own direction: a branch is designed now;
+  the held text for execution lies outside the roadmap's A6b item; and
+  Paseo stays, as one adapter, where the roadmap said "After cutover the
+  kit does not use Paseo". The last one also corrects one line of the
+  change's confirmed meaning. The mapping holds a note for the roadmap,
+  with the owner's messages word for word. The roadmap is reconciled
+  when the change completes.
+- **The audit and its fixes.** The audit (`conversion/sessions/audit.md`)
+  listed 12 items. F2 fixed 11 of them, and each result is in
+  `conversion/sessions/progress.md`, "Sitting F2":
+  - SA-1: held text for the drafted copy of the example files (H-S29,
+    items 14 to 18);
+  - SA-2: cleanup changes nothing remote on the local-only route (H-S10);
+  - SA-3: cleanup removes the integrated branch and its worktree,
+    whichever session created them (H-S9; `sessions.cleanup`);
+  - SA-5 to SA-12: where the owner's word to start a held plan is
+    recorded; a transition never approves a session outside it; an unset
+    `origin/HEAD`; a session whose wait ended badly is closed; one line
+    of the Claude Code table; the kind of a route to a new planner
+    session; and two wordings of the owner's sheet.
+
+  F2 left one material item, SA-4, for the owner: where a change's
+  planner session works once the change's worktree exists, and from
+  where the last cleanup runs. The owner answered it, and F3 applied
+  the answer (`conversion/sessions/progress.md`, "Sitting F3"). No item
+  of the audit is open.
+- **Check.** `collect-session-inputs.mjs --check` exits 0.
+- **Open for the owner.** No question. N1, N2 and Q1 to Q6 are answered
+  (`conversion/sessions/for-owner.md`). The sheet sets out four readings
+  by the planner, which the owner may correct: when the planner may
+  answer a worker's question itself; what counts as a technical
+  constraint or an issue; how the owner's condition is read; and how the
+  owner's requirement of one workspace for each idea and change is met.
+  It also names the two parts that are not yet proven in Paseo, and
+  what the owner sees if the second one fails.
+- **Held for A4b and the runtime, from F3.** The runtime builds the
+  Paseo adapter first and proves its two gaps. One consequence of the
+  planner session's place is not settled: the cleanup does not
+  fast-forward the checkout that it is called from, so the primary
+  checkout's default branch may be left behind after an integration
+  (the mapping, "Held for others").
+- **Next.** Change Review round 1 made four findings, and the owner
+  answered the planner's four points with "approve." (the change's
+  `design.md`, D5, "After Change Review round 1"). F4 applied them
+  (`conversion/sessions/progress.md`, "Sitting F4"). Three statements
+  of "State after F3" above are older than that:
+  - the cleanup now brings the primary checkout's default branch up to
+    date itself, when it runs from that checkout and the checkout is
+    clean and on the default branch (H-S10; `sessions.cleanup`), so
+    that consequence is settled;
+  - the layout of one workspace for each idea and each change is the
+    owner's confirmed meaning, and the owner's sheet shows three
+    readings by the planner, where it had four;
+  - what holds when several sessions share the primary checkout is held
+    for A4b, undecided (the mapping, "Held for others").
+
+  The orchestrator repeats the check and the front-end checks on F4's
+  text. No audit runs again (the change's `design.md`, D8). Change
+  Review round 2 then checks the changed text, in the planner session.
+  This change edits no roadmap: the route for the three roadmaps that
+  the last departure changes is a Roadmap Develop update, which the
+  owner starts (the mapping, departure D7).
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the
