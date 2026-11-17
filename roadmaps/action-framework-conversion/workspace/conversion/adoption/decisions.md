@@ -2,10 +2,12 @@
 
 ## Draft items not spliced
 
-- Not spliced: `drafts/routing.md` › Preamble › `open-items`: the draft holds only the changed elements of the adopted preamble topic `open-items`; routing held item H-R2 carries them as edits to that topic (register AD76).
-- Not spliced: `drafts/routing.md` › Actions › `idea.intent`: the draft holds only the changed elements of the adopted action `idea.intent`; routing held item H-R1 carries them as edits to that action (register AD77).
-- Not spliced: `drafts/routing.md` › Information › `idea-ledger`: the draft holds only the Write rules passage "Disposition entry."; routing held item H-R3 carries it, with its other edits, as edits to `idea-ledger` as `drafts/review.md` carries it (register AD89).
-- Not spliced: `drafts/routing.md` › the opening paragraph "What the routing layer is": routing held item H-R12 asks A4b to place it in `framework.md` "with the rules" and names no position, so it is left for S2 (register AD100, needs placing).
+- Not spliced: `drafts/routing.md` › Preamble › `open-items`: the draft holds only the changed elements of the adopted preamble topic `open-items`. Routing held item H-R2 carries them as edits to that topic (register AD76), and OP-P116, OP-P117, OP-P118 make them. S2 compared the two: the operations carry the Statement's four paragraphs and the drafted Kit source, which H-R2 did not list and S2 added. The drafted Summary describes only the addition, and the topic keeps its own.
+- Not spliced: `drafts/routing.md` › Actions › `idea.intent`: the draft holds only the changed elements of the adopted action `idea.intent`. Routing held item H-R1 carries them as edits to that action (register AD77), and OP-P106, OP-P107, OP-P108, OP-P109, OP-P110, OP-P111, OP-P112, OP-P113, OP-P114, OP-P115 make them. S2 compared the two: every drafted step addition, option, Ref, route and Notes paragraph is carried, in H-R1's words where the two differ (the Notes).
+- Not spliced: `drafts/routing.md` › Information › `idea-ledger`: the draft holds only the Write rules passage "Disposition entry.". Routing held item H-R3 carries it, with its other edits, as edits to `idea-ledger` as `drafts/review.md` carries it (register AD89). OP-P42, OP-P43 and OP-P44 make them on that copy, which OP-P48 splices; the passage is in OP-P44, whole.
+- Not spliced: `drafts/routing.md` › the opening paragraph "What the routing layer is": it is not an item. OP-P85 adds it to the opening text of `framework.md`, whole (register AD100).
+- Not spliced: `drafts/review.md` › Information › `change-ledger`: `drafts/complete.md` holds the same item with two additions merged, and that copy is the one spliced (OP-P35). Every sentence of this copy is in it (register AD5, AD57).
+- Not spliced: `drafts/routing.md` › Rules › `routing.focus-reminder`: the rule is held in reserve and is not adopted. Its Status says that it is adopted only if the live check fails without it and passes with it, and that check has not run. Its text stays in `history/adopted-drafts/routing.md` (register AD87).
 
 ## The sweep (S2)
 
@@ -204,3 +206,205 @@ The segments add no ledger row. Each line says where the changed statement is ca
 - **SW167** · corrected · As SW166 (OP-P6). The mechanics row K141 describes the helper, which did not change here.
 - **SW168** · corrected · Only Change Complete runs the declared check: OP-P1, OP-P4, OP-P6 and OP-P7.
 - **SW169** · outside: project · A reporting workflow for this repository's own tests. The requirement itself says that no governed step depends on its result.
+
+## Entries left open (S2)
+
+One line for each register entry that was marked `needs placing` or that P1 left, in the register's order. "Following AD<n>" means that the other entry was decided first. "agent wording" marks text that this sitting wrote because the record gives a decision and no words. Operation ids are those of `ops/20-placing.md` (`OP-P`) and `ops/10-exact.md` (`OP-E`).
+
+- **AD5** · The copy of `change-ledger` in `drafts/review.md` is not spliced: `drafts/complete.md` holds the same text with the acceptance and completion additions merged, and that copy is spliced (OP-P35). The Template line that review H-I2 leaves to A4b is added to it (OP-P28), and its Kit source says what was merged (OP-P33, OP-P34).
+- **AD6** · `idea-ledger` is spliced from `drafts/review.md` in place of the adopted item (OP-P48), with the Template line of the review disposition entry that review H-I4 leaves to A4b (OP-P46, OP-P47).
+- **AD23** · The two explicit `blocked` routes are deleted (OP-P59, OP-P61), with the Notes sentence that announces the deletion (OP-P60, OP-P62). The default route of `blocked-route` applies; `read-plan` and `read-delivery` keep their `Blocked if`.
+- **AD24** · no operation: the held words cannot be adopted as written. They make the Context of `idea.intent` and `change.propose` read `review disposition.coverage`, and the framework check refuses both lines, because its contingent form reads no entry name with a space in it ("is not one of same, fresh, fork or contingent"; "parser forms: two-record contingency" also fails). The checker is under `openspec-kit2/bin/`, which this sitting may not edit. The two Context lines and the Notes sentences that explain them stay as adopted. Listed in the handoff under "Return to planning"
+- **AD25** · agent wording · The sequencing decision entry gains the optional property `of` (OP-P46) and its template line (OP-P49). The Write rules already say that a line resolved as a single change is resolved in this entry; one clause adds what `of` names (OP-P44). "A6 designs the routing side": the routing draft adds nothing to this entry.
+- **AD26** · Following the choice above: the `blocker` entry is declared on `change-ledger` (OP-P29, OP-P32) and on `idea-ledger` (OP-P45, OP-P46, agent wording), with a template for each (OP-P41; OP-P55, OP-P56, agent wording), and `blocked-route` names the ledger (OP-P54).
+- **AD27** · The item did not say whether its words replace the sentence "At completion it also runs the bounded whitespace policy …" or join it. They join it, before it, because they widen the policy to every run and the sentence keeps what is special to completion. Its opening becomes "At completion, under the same policy:" (agent wording), so that the two do not contradict each other. The source note "(R1, audit AF-1)" is left out of the text (OP-P200).
+- **AD28** · The words go after the sentence that names the CLI command. The half that reaches `openspec-preflight` is one sentence there, after the sentence on Status (agent wording). The source note is left out of the text (OP-P202, OP-P203).
+- **AD29** · Following AD31, which is decided first: the task standard goes in `write-plan` after "…from repository-local sources:" and before "each task names its proof", with the source note left out. The same operation adds the clause on the plan's marks (AD268) and the Ref to `work.delegation` (OP-P215, OP-P216).
+- **AD30** · Following AD31: the words go after the quoted anchor, without the source note, and `work.delegation` goes last among the step's rules (OP-P217).
+- **AD31** · The paragraph "One task, one worker." follows the Statement's one paragraph, and Applies becomes `linked`. The source note is left out. The rule's Status stays `owner` and it gets no Intent: the item leaves both for the owner, and part 4 of the owner sheet lists them (OP-P211, OP-P212, OP-P216).
+- **AD36** · Following AD26: the drafted template is copied to `K/templates/change-ledger/blocker.md` (OP-P41). Its opening comment no longer says that the ledger is undecided (OP-P39).
+- **AD37** · The template is copied to `K/templates/change/tasks.md`. That is the path the drafted file chose and says it shares with C1, and no other path is recorded; C1 may move it (OP-P313).
+- **AD42** · The paragraph goes after "How to escalate". The record's numbering is kept, because the owner's leave to drop it is not recorded. Its lead says which sessions it covers, and its last sentence states the owner's words of item 4 as a rule (agent wording for both). The owner's quoted words and dates of items 4 and 5 go to Kit source. `work.delegation` gains nothing, as the item says (OP-P213, OP-P214).
+- **AD43** · Joined to the copy of `change-ledger` that is spliced, the one in `drafts/complete.md`: the properties (OP-P29) and the sentence, after the sentence the held item names (OP-P30).
+- **AD44** · Following AD26: the entry's content is the "Blocker entry." paragraph of `change-ledger` (OP-P32), with the properties `task`, `step`, `of` and `safety` (OP-P29).
+- **AD45** · Joined to the copy of `change-ledger` that is spliced (OP-P31). The held sentence on the pre-integration check's entry is replaced, because `change.execute` no longer runs that check (SW131, SW145). The closing source note is left out of the text.
+- **AD48** · The sentence goes after the one that names the `reviewer` keys, without its source note (OP-P204).
+- **AD49** · The citation goes last among the step's rules, in the operation that carries AD29 (OP-P216).
+- **AD50** · Following AD26: the explicit `blocked` route of `change.execute` is deleted (OP-P63), and its Information line is in the "Blocker entry." paragraph of `change-ledger` (OP-P32).
+- **AD51** · The drafted route already lists only one evidence entry. That entry is no longer the pre-integration check's: OP-P1 rewrites the line.
+- **AD52** · The Definition's anchor ends inside a sentence, so the words follow that whole sentence. The Effects clause "no repository write beyond that line" is replaced as given. The closing source note is left out of both (OP-P209, OP-P210).
+- **AD57** · Spliced in place of the adopted item (OP-P35), after the held additions are written into it: OP-P28 to OP-P34.
+- **AD65** · The words go last in the Definition, before "Never agent-facing.", in the operation that carries AD110. Their pointer "(H-D2)" is left out (OP-P136).
+- **AD66** · The first part replaces the quoted clause. The second goes at the end of the Definition. The knock-on in `plan-readiness` is its own operation (OP-P200, OP-P201).
+- **AD67** · The words go at the end of the Definition (OP-P205).
+- **AD68** · agent wording · With AD150, which changes the same Definition: the sentence on declared families joins the Definition of sessions H-S9, and the replacement "or by `integrate` in its local-only mode" is applied to that text (OP-P40).
+- **AD69** · Following AD26: the sentence joins the "Blocker entry." paragraph (OP-P32), and `stop` joins the entry's properties (OP-P29). The clause "which the adopted completion entry rule held" is history and is left out.
+- **AD70** · The sentence on the round limit is the one that begins "The round: two correction rounds run unattended". The words follow it (OP-P179).
+- **AD71** · The words go at the end of `correction-reach`, after AD70's, in the same operation. The Notes clause is added as given (OP-P179, OP-P180).
+- **AD74** · The property line goes last among the property lines, after `safety` (OP-P36). The two additions follow the line each section already has (OP-P37, OP-P38).
+- **AD76** · The first two parts have quoted anchors. The four paragraphs go at the end of the Statement, in the draft's order, with the sentence of AD203. The drafted item's Kit source joins the topic's Kit source, without its last sentence, which points to the held item. The drafted Summary describes only the addition and is not adopted: the topic keeps its own (OP-P116, OP-P117, OP-P118).
+- **AD77** · Each part of routing H-R1 is applied as given. Where it names no position: the route **left for now** follows **pursue now** and **withdraw** follows **route elsewhere**, in the draft's order; the sentence "A route elsewhere that writes the disposition has nothing left to route …" follows the sentence it continues; the second Notes paragraph goes at the end of the Notes; a Ref addition goes last in its kind. The template line is withdrawn in the held item and is not added (OP-P106, OP-P107, OP-P108, OP-P109, OP-P110, OP-P111, OP-P112, OP-P113, OP-P114, OP-P115).
+- **AD79** · Spliced after `routing.entry-action`, the last `routing.*` rule that `framework.md` holds, as design D4 places a new `routing.*` rule (OP-P64).
+- **AD83** · Spliced after `routing.feedback`, in the draft's order (OP-P65).
+- **AD84** · Spliced after `routing.primary-idea-first` (OP-P66).
+- **AD85** · Spliced after `routing.close-with-a-trace` (OP-P67).
+- **AD86** · Spliced after `routing.follow-up-outcomes` (OP-P68).
+- **AD87** · no operation: the rule is held in reserve and its Status says "not adopted". It is adopted only if the live check fails without it and passes with it, and that check has not run. A "Not spliced" line records it.
+- **AD88** · Spliced last among the Information items (OP-P80). The template is the block under the drafted item, written to `K/templates/follow-ups/follow-up.md` (OP-P57, OP-P58).
+- **AD89** · The edits are made to the copy of `idea-ledger` in `drafts/review.md`, which is spliced: `superseded` in three places (OP-P42, OP-P43, OP-P44), and the passage "Disposition entry." after the sentence that lists the values of `outcome` (OP-P44).
+- **AD90** · Spliced last among the Facts (OP-P81).
+- **AD91** · Spliced after `execution-stop` (OP-P82).
+- **AD92** · Spliced after `session` (OP-P84).
+- **AD93** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD94** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD95** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD96** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD97** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD98** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it (OP-E36).
+- **AD99** · The item is in the section that P1 copies whole to `docs/cutover-adapter.md`, as design D4 places it; AD158 replaces its text first (OP-E36).
+- **AD100** · The paragraph joins the opening text of `framework.md` (OP-P85). The parser keeps no text between `# Rules` and its first rule, so the opening text is the nearest place a reader of the rules passes.
+- **AD102** · `superseded` (OP-P50, OP-P53), who writes the entry (OP-P51), and the two sections after "How far it got", the template's last section (OP-P52). The block starts at the margin, as the held item says.
+- **AD103** · Each part of routing H-R6 is applied as given. The text of `approve-meaning` goes at the end of the step's text. The added Notes sentence follows the sentences on the two escapes. A Ref addition goes last in its kind (OP-P123, OP-P125, OP-P126, OP-P127, OP-P128, OP-P129, OP-P130).
+- **AD104** · The paragraph "Follow-ups" goes before "The acceptance entry", after the paragraph on routed owner questions, which gains its clause. The other parts have quoted anchors. Ref additions go last in their kind (OP-P151, OP-P155).
+- **AD105** · With AD280, which is decided first: the action's explicit `blocked` route is dropped, so the two additions to that route go elsewhere. "Decided by: add `record-completion`" is met by the step's new "Blocked if", and the stop kind "an unanswered follow-up" joins the blocker entry's paragraph. The paragraph "The follow-ups" goes before "After a recorded stop". The pointer to `drafts/routing.md` in `record-completion` is dropped, because the topic is now in the same file (OP-P32, OP-P150, OP-P152, OP-P153, OP-P154, OP-P158).
+- **AD106** · no operation: with AD107. The framework check refuses a return route that drafts `follow-ups` ("drafts `follow-ups`, but no caller commits it"), because no route of the caller lists the record. Routing H-R13 says the checker is to resolve it as it resolves a blocker entry, and that is C1's. The line on the return route and the Expects line are held together. The preamble topic `follow-ups`, "Workers", still tells a worker what to return. Listed in the handoff under "Return to planning"
+- **AD107** · no operation: with AD106, for the same reason, for `research.execute` and `idea.research`
+- **AD110** · Following AD129 and AD138 (the commands `session-label` and `session` are spliced): the Definition sentence is replaced as given, in one operation with the other edits to the same Definition (AD65, AD245, AD246, AD256), and the phrase in `record-header` is replaced as given (OP-P136, OP-P138).
+- **AD111** · The two sentences go in §5 after the list of conditional records, which AD267 rewrites in the same operation. The clause for §6b joins its list after "any blocker that stopped this action" (OP-P309, OP-P310).
+- **AD112** · The text goes at the end of each step's text. Ref additions go last in their kind (OP-P133, OP-P134).
+- **AD113** · Following AD50: the action's explicit `blocked` route is dropped, so the two changes to its Information are made in the blocker entry's paragraph of `change-ledger`. The other parts are applied as given, and the Ref addition goes last in its kind (OP-P32, OP-P160, OP-P163).
+- **AD114** · The anchor that is found three times is changed once, in the copy of `change-ledger` that is spliced (`drafts/complete.md`). The other parts have quoted anchors (OP-P177, OP-P178, OP-P181).
+- **AD115** · The words go at the end of step `review-delivery`, the step that verifies the delivery, with the Ref (OP-P173).
+- **AD116** · The step text is added at the quoted anchors, and the Ref additions go last in their kind. The sentence on an isolated review names no step: it goes at the end of `read-plan`, which sets the review up and already cites `review.isolation` (agent wording) (OP-P169, OP-P170, OP-P171).
+- **AD117** · Following AD268 and AD162, which are decided first: the words are those of sessions H-S21 (a), Context `same` and Profile `executor` (OP-P166).
+- **AD118** · agent wording · Following AD268: the `worker` profile says that `change.execute` has the `executor` profile, and that `execute.worker` runs at the level the plan marks. The level names themselves are C1's (execute mapping, Q7, "Owners"), so `model-roles` gains none here (OP-P220, OP-P221).
+- **AD119** · no operation: an open point for S3, which adopts the DIRECT wording (routing H-A4b-3). The live proof is the later live sitting's
+- **AD120** · no operation: an open point for S3, which states that the label write shows the label it replaces (routing H-A4b-4)
+- **AD121** · no operation: an open point for S3, which decides each part of routing H-A4b-5
+- **AD122** · no operation: an open point for S3, which decides each of the entries of routing H-A4b-6
+- **AD124** · no operation: needs design. Moving an active change under a new sequence is not designed (open question O12), and no recorded decision gives a rule for it. Listed in the handoff under "Return to planning"
+- **AD127** · The rule is spliced first of the `sessions.*` rules, after the last `routing.*` rule. No state line is added: design D5 says when one is proposed, and S3 checks the rule against the adopted routing rules (OP-P69).
+- **AD128** · Spliced after `sessions.planner` (OP-P70).
+- **AD129** · Spliced after `sessions.planner-session` (OP-P71).
+- **AD130** · Spliced after `sessions.route-kinds` (OP-P72).
+- **AD131** · Spliced after `sessions.context` (OP-P73).
+- **AD132** · Spliced after `sessions.owner-questions` (OP-P74).
+- **AD133** · Spliced after `sessions.launches` (OP-P75).
+- **AD134** · Spliced after `sessions.from-a-follow-up` (OP-P76).
+- **AD135** · Spliced after `sessions.waiting` (OP-P77).
+- **AD136** · Spliced after `sessions.orchestration` (OP-P78).
+- **AD137** · Spliced after `sessions.cleanup` (OP-P79).
+- **AD138** · Spliced after `sequence-status` (OP-P83).
+- **AD139** · The adapter is in the section that P1 copies whole to `docs/harness-adapters.md`, as design D4 places it (OP-E37).
+- **AD140** · The adapter is in the section that P1 copies whole to `docs/harness-adapters.md`, as design D4 places it (OP-E37).
+- **AD141** · The adapter is in the section that P1 copies whole to `docs/harness-adapters.md`, as design D4 places it (OP-E37).
+- **AD142** · Following AD130 (`sessions.context` is spliced): both parts are applied as given (OP-P87, OP-P88).
+- **AD143** · Following AD130 and AD138: the two trailer lines join the trailer block, and the paragraph on what they mean follows the paragraph on trailers (OP-P89, OP-P90).
+- **AD145** · Following AD129 and AD138: the Definition is replaced whole (OP-P91).
+- **AD146** · Following AD129 and AD138: the Effects are replaced whole (OP-P92).
+- **AD147** · Following AD145 and AD146: the sentence joins the Kit source (OP-P93).
+- **AD150** · Following AD136 (`sessions.cleanup` is spliced): the Definition is replaced whole, with AD68 (OP-P40).
+- **AD151** · Following AD136: the Effects are replaced whole (OP-P86).
+- **AD152** · Following AD138: the sentence is replaced as given (OP-P94).
+- **AD153** · Following AD134 and AD138: the Definition sentence on waiting is replaced as given (OP-P25).
+- **AD154** · Following AD131 (`sessions.owner-questions` is spliced): the sentence is added as given (OP-P95).
+- **AD155** · Following AD131: part (a) is applied as given. The clause of part (b) was in the explicit `blocked` route, which AD50 drops, so it is changed where that route's Information now is, in the blocker entry's paragraph of `change-ledger` (OP-P32, OP-P96).
+- **AD156** · Both parts are applied as given. The last sentence of "Where it is kept", on the stand-in file, is kept, because the command does not exist until the runtime builds it (OP-P97, OP-P98).
+- **AD157** · Following AD85 and AD136: the four parts are applied as given (OP-P99, OP-P100, OP-P101, OP-P102).
+- **AD158** · Following AD138: the item is replaced as given, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P103).
+- **AD159** · Both parts are applied as given (OP-P104, OP-P105).
+- **AD162** · Following AD142: Context `same` and Profile `executor`, and the profile `executor` after `worker`, as given. The roadmap's outcome for this item still says "Context `fresh`" (the owner's decision of 2026-11-15). Sessions H-S21 is the later record, was answered yes by the owner, and says that it changes that clause: `same` with the profile `executor` starts the executor fresh at the first entry and resumes it later. Part 1 of the owner sheet says so (OP-P165, OP-P166, OP-P221).
+- **AD163** · Following AD86 and AD127: both sentences are applied as given (OP-P300, OP-P301).
+- **AD165** · no operation: the adopted card it edits is replaced by the spliced draft (OP-E1), and AD166 makes the same change on the drafted card (OP-E60, OP-E61)
+- **AD175** · no operation: the four example files under `K/templates/examples/` are replaced by the drafted copies (the copy operations of AD12, AD14, AD16 and AD38), and AD176 makes the same changes in those copies. None of the old words is left in the built result
+- **AD177** · Following AD130: each of the thirteen paragraphs goes at the end of its action's Notes. For `idea.intent`, whose drafted card is partial and not spliced, it goes in the adopted card (OP-P115, OP-P122, OP-P131, OP-P135, OP-P137, OP-P157, OP-P164, OP-P168, OP-P172, OP-P175, OP-P176, OP-P180, OP-P219).
+- **AD179** · Following AD77: the Ref addition is made in the operation that carries AD77's Ref additions to the same step. The other lines of the item change nothing (OP-P109).
+- **AD180** · Following AD138: the Ref addition is made. The other lines of the item change nothing (OP-P120).
+- **AD184** · The item changes no field. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P312).
+- **AD185** · The Ref additions are made. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P160, OP-P162, OP-P312).
+- **AD186** · Following AD138: the Ref addition is made (OP-P167).
+- **AD187** · The Ref additions are made, in the operations that carry AD104 and AD105. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper. The four facts the item says are "not yet in a catalogue" get no id here: the handoff lists them (OP-P151, OP-P152, OP-P153, OP-P312).
+- **AD188** · The Ref addition is made. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P170, OP-P312).
+- **AD189** · The item changes no field. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P312).
+- **AD191** · The item changes no field. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P312).
+- **AD192** · The one sentence goes once, at the end of the Definition, with its subject named (agent wording for the subject). One operation carries it with AD199, on the copy of the item that is spliced (OP-P275).
+- **AD193** · The one sentence goes once, at the end of the Definition, with its subject named (agent wording for the subject), with AD215. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P276, OP-P312).
+- **AD195** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P250).
+- **AD196** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P251).
+- **AD197** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P252).
+- **AD198** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P253).
+- **AD199** · With AD192: its sentence on writes is the second half of the same sentence (OP-P275).
+- **AD202** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper. The fact "Whether a checkout is another repository" gets no id here: the handoff lists it (OP-P254, OP-P312).
+- **AD203** · The sentence joins the first of the four paragraphs that AD76 adds, with its subject named (agent wording for the subject) (OP-P117).
+- **AD204** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P255).
+- **AD205** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P256).
+- **AD206** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The fact "Current branch" gets no id here: the handoff lists it (OP-P257).
+- **AD207** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The fact "Current branch" gets no id here: the handoff lists it (OP-P258).
+- **AD208** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P259).
+- **AD209** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P260).
+- **AD210** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P261).
+- **AD211** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P262).
+- **AD212** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P263).
+- **AD213** · no operation: the rule is not adopted (AD87), so its sentence has no place
+- **AD214** · The one sentence goes once, at the end of the Definition, with its subject named (agent wording for the subject) (OP-P277).
+- **AD215** · With AD193: the same sentence, held for the copy of the item in `drafts/routing.md`, which is not spliced (OP-P276).
+- **AD216** · The one sentence goes once, at the end of the Definition, with its subject named (agent wording for the subject) (OP-P278).
+- **AD217** · The item adds no sentence. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P312).
+- **AD219** · The sentence goes at the end of the item, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P282).
+- **AD220** · The sentence goes at the end of the item, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P283).
+- **AD221** · The sentence goes at the end of the item, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P284).
+- **AD222** · The sentence goes at the end of the item, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P285).
+- **AD223** · The sentence goes at the end of the item, in the draft, before the section is copied to `docs/cutover-adapter.md` (OP-P286).
+- **AD225** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The fact "Session state" gets no id here: the handoff lists it (OP-P264).
+- **AD226** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The fact "Where a write lands" gets no id here: the handoff lists it (OP-P274).
+- **AD227** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P265).
+- **AD228** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P266).
+- **AD229** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P267).
+- **AD230** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The two facts the item names get no id here: the handoff lists them (OP-P268).
+- **AD231** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P269).
+- **AD232** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P270).
+- **AD233** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number (OP-P271).
+- **AD234** · The one sentence goes once, at the end of the Statement, as a paragraph "What carries it." whose subject is the rule (agent wording for the lead and the subject), because one sentence cannot follow each of the passages the item names by line number. The note "needs helper …, to build" is carried by the helper list of `docs/rule-mechanics.md`, which names the steps that wait for each helper (OP-P272, OP-P312).
+- **AD235** · no operation: the item adds no sentence. The fact "Whether a checkout is another repository" gets no id here: the handoff lists it
+- **AD237** · The sentence goes at the end of the adapter's opening paragraph, with its subject named (agent wording for the subject) (OP-P287).
+- **AD238** · With AD262, in the same operation: the sentence goes at the end of the opening paragraph, with its subject named (agent wording for the subject) (OP-P288).
+- **AD239** · The note is carried by the helper list of `docs/rule-mechanics.md`, which says that the write side of command `follow-up` is still to build and that how it writes a file for a branch that is not checked out is not designed (OP-P312).
+- **AD240** · no operation: the note says that no command carries the evidence entry that moves into the Records section. The spliced `change.execute` already has that Records line (AD51), and nothing is added
+- **AD241** · no operation of its own: the note says that command `integrate` carries the local integration, and OP-P205 (AD67) adds it to that command's Definition
+- **AD242** · The note says that reading `review disposition.coverage` needs helper H9, to build. It is in the helper list of `docs/rule-mechanics.md`; the contingency itself is not changed (AD24) (OP-P312).
+- **AD245** · With AD246 and AD256, whose order was not given. The three follow the Definition's sentence on the facts admission reads, in this order: what it observes (this entry), the markers it reads (AD256, first sentence), where the latest admitted action is read (AD246), what it refuses (AD256, second sentence). Their anchor "reading the records" is replaced by AD110 in the same operation (OP-P136).
+- **AD246** · With AD245, which gives the order (OP-P136).
+- **AD247** · The sentence goes at the end of the paragraph "`find`." (OP-P279).
+- **AD248** · The sentence goes at the end of the paragraph "Which session it is", which says how the session is found. Its locator "(`sessions.md:623`)" is left out (OP-P273).
+- **AD249** · The sentence goes at the end of the paragraph "Where it is kept", which says how the label is read (OP-P281).
+- **AD250** · The note gives no text for `Ref:`. It is carried by the helper list of `docs/rule-mechanics.md`, with its query (OP-P312).
+- **AD251** · The note gives no text for `Ref:`. It is carried by the helper list of `docs/rule-mechanics.md` (OP-P312).
+- **AD252** · agent wording · Following AD6 (the item is spliced): the held sentence names the helper by its inventory number only ("H6 Target state derives it …"), which a reader of `framework.md` cannot follow. It is added after the quoted anchor as a clause that says what the helper does and where it is listed (OP-P276).
+- **AD253** · The rule is new and is in no draft, so it is inserted as text after `routing.focus`, the last `routing.*` rule. The source note that follows the held Statement goes to Kit source (OP-P289).
+- **AD256** · With AD245, which gives the order (OP-P136).
+- **AD258** · The parser keeps no text between `# Commands` and its first item. The sentence joins the sentence on commands in the opening text, where OP-E103 put the recovery classes (OP-P207).
+- **AD260** · The sentence goes at the end of the Definition, in the operation that carries the preflight half of AD28 (OP-P203).
+- **AD261** · The sentence goes at the end of the Definition, in the operation that carries AD27 and AD66 (OP-P200).
+- **AD262** · The words are added at the end of the adapter's opening paragraph and replace nothing. Their locator `drafts/sessions.md:274` becomes the rule and paragraph it points to, `sessions.launches`, "Limits" (OP-P288).
+- **AD263** · The words follow the last operation, `close`, as a paragraph of their own with the lead "The checks that are kept." (agent wording for the lead) (OP-P280).
+- **AD264** · The sentence goes at the end of the Definition. It is about the check that `change.complete` runs, which the kit still has (OP-P208).
+- **AD265** · The sentence goes in the Definition after the words of AD52, in the same operation (OP-P209).
+- **AD266** · The sentence goes at the end of the Definition (OP-P206).
+- **AD267** · agent wording · The list "The three today" becomes a list of examples that also names `change › drafts` and the `idea-ledger › review` conditions, and says that every conditional record is a Records line with a `when:` part. The opening paragraph no longer calls the schema a draft for the owner's review (OP-P308, OP-P309).
+- **AD268** · agent wording · The record gives the decisions and no words. `change.execute` gets Context `same` and Profile `executor` (AD162, which is the later record and changes "Context `fresh`"; part 1 of the owner sheet says so). The pair `do-here` and `delegate-tasks` is as drafted. `next-tasks` says that the executor does the tasks at its own level and hands down only what the plan marks. `change.write` marks each task or group with its level and for isolation, the tasks template has a place for both marks, and the `worker` profile takes its level from the plan's marks (OP-P161, OP-P165, OP-P166, OP-P216, OP-P220, OP-P314).
+- **AD270** · agent wording · The inventory gives lines and no words for the document. The table of future helpers gains H17 and H19. A passage before "Framework gaps this exposes" gives the decided state of H1 to H16, the steps that wait for a helper, and what is still to build for command `follow-up` (OP-P311, OP-P312).
+- **AD271** · Following AD128 and AD130: the record names one rule and one class of steps. `sessions.context` is cited on the step that decides each route to another action: the judge step whose answer the route names, or the last step the route names when it names no answer; for `change.execute`, also `next-tasks`, which decides the hand-over to a worker. That is 14 steps in 10 actions; for `review.planning` it is in OP-E61, whose new step this sitting changed. The record does not say which steps cite the other nine pasted `sessions.*` rules, and no step cites them yet: that is listed in the handoff under "Return to planning" (OP-E61, OP-P109, OP-P119, OP-P121, OP-P124, OP-P125, OP-P132, OP-P133, OP-P151, OP-P159, OP-P161, OP-P174, OP-P179, OP-P218).
+- **AD272** · no operation: an open point. A live proof writes no design text, and the state line has no words. S3 leaves the heading "Live proofs" in the owner sheet for the live sitting
+- **AD273** · no operation: an open point for S3, which adopts or changes each proposed wording
+- **AD274** · no operation: it waits for the owner. S3 writes the eight questions in part 2 of the owner sheet
+- **AD275** · no operation: a record, with no text of its own. The sweep is in "The sweep (S2)" above, entries SW1 to SW169, and the drift register's new section has its Dispositions
+- **AD276** · no operation: the roadmap gives no words. The front end and `/drafts` are the change's later task (design D6), not this sitting's
+- **AD277** · no operation: a move of files, which the orchestrator makes when it applies the operations (design D6)
+- **AD279** · no operation of its own: a condition on the result. The operations of the H-S items carry it, and the script's `verify` checks it on the build
+- **AD280** · Decided before AD105 and AD113, as AD50 decided for `change.execute`: the explicit `blocked` route is dropped, because every action has the preamble's default. Its Information, what a blocker entry of `change.complete` records, moves to the blocker entry's paragraph of `change-ledger`. The Notes sentence that explains the repetition goes with the route (OP-P32, OP-P156, OP-P158).
+- **AD281** · no operation: the step already carries it. `write-plan` in `K/framework.md` says "list each affected behaviour as a change claim or a preserve claim with its proof", and AD49 adds its Ref to `evidence.live-behaviour-check`
+- **AD282** · no operation: a record. The four rows are re-pointed in the frame ledger: R725b, R1835b and R1836 to `documents-match-plan`, and R1806a to `outcome-evidenced`, each with a note
+
+## The adapter pointers (S2)
+
+- P1 copies the two adapter sections to files of their own (OP-E36, OP-E37). Six passages of spliced items pointed to "Adapter A<n>" or to "`# Harness adapters` below" as a place in the same file, and each now names the file: OP-P302 to OP-P307. Only the pointer changes. `K/framework.md` at the base has no such pointer. Two passages keep theirs, because they are in parts of the drafts that are not spliced and the retired draft still holds its section: the opening paragraph of `drafts/sessions.md`, and the Notes of the partial `idea.intent` card in `drafts/routing.md`.

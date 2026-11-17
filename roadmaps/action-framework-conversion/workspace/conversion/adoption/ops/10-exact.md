@@ -9,8 +9,8 @@ This file holds the operations that work session P1 wrote for every register ent
 | splice | 19 | OP-E1 to OP-E19 |
 | copy-file | 16 | OP-E20 to OP-E35 |
 | copy-section | 2 | OP-E36, OP-E37 |
-| replace | 52 | in OP-E38 to OP-E106 |
-| insert-after | 14 | in OP-E38 to OP-E106 |
+| replace | 50 | in OP-E38 to OP-E106 |
+| insert-after | 16 | in OP-E38 to OP-E106 |
 | insert-before | 2 | OP-E103, OP-E105 |
 | delete | 1 | OP-E106 |
 
@@ -607,7 +607,7 @@ Report findings and decide nothing about them; when nothing is open, settle from
 - kind: replace
 - target: `roadmaps/action-framework-conversion/workspace/drafts/review.md`
 - within: `## review.planning ·`
-- source: AD166; sessions H-S25 (b)
+- source: AD166; sessions H-S25 (b). Changed by S2: the new step's `Ref:` also cites the pasted rule `sessions.context` (AD271), because this step decides the route to `change.execute`
 ~~~~~~old
 8. judge `execute-now-or-hold` · Execute now, or hold?
    Only when no line is open. Present the acceptance preview with the ask: what execution must prove automatically (each task's proof) and what the owner will later observe or decide (the items marked for them), why each owner item remains necessary, and the task shape the plan takes, inviting feedback or a request for more detail; nothing here is recorded as acceptance. Then ask the owner, once per approved meaning, to approve execution within the effects the approved design names, or to hold the plan. Plan stability alone supplies no execution authority, and the approval is recorded apart from it; the approval persists through fidelity and bounded plan corrections, and a meaning correction clears it.
@@ -621,7 +621,7 @@ Report findings and decide nothing about them; when nothing is open, settle from
 8. judge `execute-now-or-hold` · Execute now, or hold?
    Only when no line is open. Do not ask the owner: execution follows the approval of the meaning. Answer execute now when the owner approved the meaning that this plan carries and every finding of the reviews was fixed inside that meaning; execution then stays within the effects the approved design names. Answer hold when the owner said "plan only" at that approval and has not since said to start the plan, or when a recorded dependency is unmet. Plan stability alone supplies no execution authority: the authority is the approval of the meaning, and the answer is recorded with the approval it rests on. The answer persists through fidelity and bounded plan corrections; a meaning correction goes back to the owner at `change.propose`, and the approval of the corrected meaning covers execution again. Present the acceptance preview in the reply that reports the result: what execution must prove automatically (each task's proof) and what the owner will later observe or decide (the items marked for them), why each owner item remains necessary, and the task shape the plan takes, inviting feedback or a request for more detail; nothing here is recorded as acceptance, and the preview asks nothing.
    - Options: execute now / hold
-   - Ref: rules `owner.authority`, `owner.clear-communication`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`
    - Produces: `change-ledger` › review
 ~~~~~~
 
@@ -1097,42 +1097,40 @@ as a failed result the dispatch handles.
 ~~~~~~
 
 ## OP-E101 · fact `idea.summary`: what observes it
-- kind: replace
+- kind: insert-after
 - target: `openspec-kit2/framework.md`
 - within: `## idea.summary ·`
-- source: AD243; mechanics H-M65
+- sep: space
+- source: AD243; mechanics H-M65. Rewritten by S2: the held text is a sentence for the field "Observed by", and the framework check accepts only a helper id or an entry property there. The field keeps `idea` › intent.summary, and the sentence joins the Definition.
 ~~~~~~old
-**Observed by:**
-`idea` › intent.summary
+The judgment is the agent's.
 ~~~~~~
 ~~~~~~new
-**Observed by:**
-the action command, which reads the latest intent entry of each active idea on the `ideas` branch and pastes its summary line; the agent does not recall it.
+The action command reads the latest intent entry of each active idea on the `ideas` branch and pastes its summary line; the agent does not recall it.
 ~~~~~~
 
 ## OP-E102 · fact `sequence.item-status`: the command derives it
-- kind: replace
+- kind: insert-after
 - target: `openspec-kit2/framework.md`
 - within: `## sequence.item-status ·`
-- source: AD244; mechanics H-M66
+- sep: space
+- source: AD244; mechanics H-M66. Rewritten by S2, for the same reason as OP-E101: the field keeps the helper id `sequence-status`, and the sentence joins the Definition.
 ~~~~~~old
-**Observed by:**
-sequence-status
+Never written by an action.
 ~~~~~~
 ~~~~~~new
-**Observed by:**
-`osgk sequence-status`, which derives each item's status from the sequence entry and the origin and completion entries at the commit it reads, and prints the commit; never written, never recalled.
+`osgk sequence-status` derives each item's status from the sequence entry and the origin and completion entries at the commit it reads, and prints the commit; the status is never recalled.
 ~~~~~~
 
-## OP-E103 · `# Commands`: recovery classes of a command's failure
+## OP-E103 · the opening text: recovery classes of a command's failure
 - kind: insert-before
 - target: `openspec-kit2/framework.md`
-- source: AD254; mechanics H-M76
+- source: AD254; mechanics H-M76. Rewritten by S2: the parser keeps no text between `# Commands` and its first item, so the framework check failed ("round trip keeps every word"). The statement joins the opening text, which describes the catalogues. Its second and third sentences ("Today only the Pi extension's own failures carry a recovery class. Returning one with every `osgk` refusal is new in v2.") are history and stay in the held item.
 ~~~~~~old
-## admission · Admission
+What belongs in Decisions: a judge step is a *deciding* step
 ~~~~~~
 ~~~~~~new
-Every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text. Today only the Pi extension's own failures carry a recovery class. Returning one with every `osgk` refusal is new in v2.
+Commands: every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text.
 ~~~~~~
 
 ## OP-E104 · Pi adapter: the compatibility check
