@@ -54,7 +54,36 @@ episodes are in the [review history](review-history/README.md).
   decision.
 - **Improvement scan:** none of the ten active packets is used or changed;
   none concerns where ideas or changes live in Git.
-- **Review:** pending (Fable 5.2 at medium, at the owner's request).
+- **Review:** a read-only review pass by Fable 5.2 at medium, at the
+  owner's request (work session `rd-af-p-review-20261117`), of commit
+  `0cbf89ed` against `origin/main` at `03d40b79`. The session stopped at the
+  weekly model limit, was resumed by the owner, and returned. Verdict:
+  stable, with no blocking finding and six nonblocking ones. The presiding
+  session checked each against its cited source:
+  - **N1, N2 (accepted):** `placement-decision.md` point 1 claimed option 1
+    "roughly quadruples direct commits"; it adds about 540 to 680 against
+    about 30, and the whole history more than triples. The mean is now
+    given as 5 to 7 with its counting caveat, and the direct count as
+    about 30.
+  - **N3 (accepted):** P now says where the Q2 to Q9 answers are recorded,
+    and that the conversion workspace's `HANDOFF.md` item 44 is answered by
+    P and left as written, within P's boundary.
+  - **N4 (not acted on):** no item names the builder of the archive ref for
+    a withdrawn change. Items build from adopted text, so R builds it once P
+    adopts it; naming it in R is an edit to another item and is left to the
+    owner.
+  - **N5 (accepted):** C3's proof now says the test checkout's default
+    branch gets no commit and its primary checkout's branch, index and
+    tracked files are unchanged (untracked idea drafts are expected). C2's
+    proof gains the change-branch reader and the retried guarded commit.
+  - **N6 (partly accepted):** P glosses the old-tip guard, B3's method and
+    the archive ref; C2's Dependencies name P; point 3's heading now reads
+    "Option 1 delays the fork only briefly". Adding P to C7's dependencies
+    is an edit to another item and is left to the owner; C7 reaches P
+    through C3 and R.
+  - **Bounded recheck in the presiding session:** each fix matches its
+    finding and source, no new contradiction was found, `git diff --check`
+    is clean, and no Status, order or other item changed. Stable.
 
 ## Conversion design reconciliation after A6b (2026-11-17)
 

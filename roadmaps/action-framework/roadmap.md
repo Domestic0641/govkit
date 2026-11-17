@@ -318,7 +318,8 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   a push was rejected. If C2 is built before P is adopted, these reach C2 as
   a bounded update.
 - **Why here:** Action commands write and read records through it.
-- **Dependencies:** B3; conversion A4a for the adopted templates. It can run
+- **Dependencies:** B3; conversion A4a for the adopted templates; P for
+  where records are stored, or a bounded update if C2 comes first. It can run
   alongside C1. The `of:` shape is set in conversion A1a. If C2 is built
   before A4b adopts that shape, the shape reaches C2 as a bounded update; C2
   does not build from the draft.
@@ -334,6 +335,10 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   - Every template's entries can be written and read back mechanically.
   - `sequence-status` reports derived statuses for a real sequence.
   - The grouped view works on the example runs.
+  - The reader finds a record on an unmerged change branch without a
+    checkout, and a guarded commit to `ideas` succeeds on retry after the
+    tip moved. If C2 is built before P, this proof belongs to the bounded
+    update.
 
 ### P. Where ideas and changes live in Git
 
@@ -353,16 +358,19 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
     `sequence-status` and routing.
   - Idea and follow-up drafts never reach the default branch (for example,
     `ideas/` and `follow-ups/` are listed in its `.gitignore`). Commits to
-    `ideas` use B3's method with the old-tip guard, and retry when the tip
-    moved or a push was rejected.
+    `ideas` use B3's method, which commits without a checkout, with the
+    old-tip guard: the commit is refused if `ideas` moved since it was read.
+    They retry when the tip moved or a push was rejected.
   - A change withdrawn before completion keeps its tip reachable under an
-    archive ref, so the idea ledger's link to it still resolves.
+    archive ref (a Git reference kept outside the branch list, a new
+    mechanism), so the idea ledger's link to it still resolves.
   - Principle 15 (`openspec-kit2/docs/principles.md`) and
     `openspec-kit2/docs/infrastructure-requirements.md` §3.2 and §3.7 to
     §3.10 are restated to match.
   - Q2 to Q9, the shared-checkout questions that A4b handed on unanswered,
     are decided again with the owner under option 3. Most are expected to
-    fall away. The recommended answers in A4b's owner file are input.
+    fall away. The recommended answers in A4b's owner file are input. The
+    answers are recorded in the adopted text and in P's own change record.
 - **Why here:** Items build only from adopted text. C2, C3 and R would
   otherwise build planning on the default branch.
 - **Dependencies:** Conversion A4b, which edits the same text. It can run
@@ -370,7 +378,9 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
 - **Boundaries:**
   - Design text only; nothing is built.
   - The `ideas` orphan branch stays as designed.
-  - The conversion roadmap and its records are not edited.
+  - The conversion roadmap and its records are not edited. Item 44 of the
+    conversion workspace's `HANDOFF.md`, which lists Q2 to Q9 as waiting,
+    is answered by P and left as written.
 - **Primary real-use proof:**
   - `framework.md`'s check is at zero, and `check-server` reports 0
     problems.
@@ -410,7 +420,8 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   `idea.intent` to `change.propose` with no manual handoff step. Each
   transition makes one commit and writes correct records. When the idea
   becomes a change, the change's planning commits land on its own branch:
-  the default branch gets none, and the primary checkout is left untouched.
+  the test checkout's default branch gets none, and its primary checkout's
+  branch, index and tracked files are unchanged.
   A second real
   idea starts from a vague request, and `idea.intent` stops as often as
   clarifying its objective needs (B1b's H1 limitation). The first live run

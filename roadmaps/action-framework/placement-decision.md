@@ -44,20 +44,22 @@ kit behaviour.
 
 ## Why option 3
 
-1. **Option 1 roughly quadruples direct commits to `main`.** Since
+1. **Option 1 adds hundreds of direct commits to `main`.** Since
    2026-10-01, 102 changes were archived. Before its first `execute` commit
-   each made a median of 4 planning commits (mean 5.3). Under option 1
-   those, about 540 commits, would land on `main`. In the same period
-   `main`'s first-parent history had 194 merges and 30 direct commits. The
-   counts come from commit subjects; v2 commits once per route, which is a
-   similar granularity.
+   each made a median of 4 planning commits; the mean is 5 to 7, depending
+   on which commit subjects count as planning. Under option 1 those, about
+   540 to 680 commits, would land on `main`. In the same period `main`'s
+   first-parent history had 194 merges and about 30 direct commits (29 to
+   33, depending on the time-zone cut), so its history would more than
+   triple. The counts come from commit subjects; v2 commits once per route,
+   which is a similar granularity.
 2. **Most of Q2 to Q9 come from option 1.** Under option 3 no governed step
    commits from the primary checkout's working tree: ideas and follow-ups
    are committed to `ideas` without a checkout (B3's method), and each
    change's records are written in its own worktree. Q4 to Q6 and Q8 fall
    away. Q2, Q7 and Q9 keep today's meaning with little left to decide, and
    Q3 becomes rare.
-3. **Forking at meaning approval costs almost nothing.** Execution follows
+3. **Option 1 delays the fork only briefly.** Execution follows
    the approval of the meaning with no second approval (A6b's departure D6),
    so under option 1 a plan lives on `main` only for the short `change.write`
    and `review.planning` stretch. It pays the commit and shared-checkout
