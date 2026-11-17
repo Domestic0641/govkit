@@ -1800,9 +1800,95 @@ which is left to whoever builds it (J24).
 
 ### Owner's answers
 
-Pending. The owner's answers are recorded here word for word as `OA<n>`,
-each with its sorting.
+The owner answered on 2026-11-17, in this planner session, to "The question
+put to the owner" above. The whole reply, word for word:
+
+> Appprve all
+
+The reply answers every question asked, Q2 and Q4 to Q18, and accepts the
+planner's recommendation for each. It adds no direction and changes none.
+Q1 and Q3 were not asked: J1 and J3 decide them from the owner's earlier
+directions, and the owner raised no objection to either.
+
+#### OA2 · Q2 Frame confirmation
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J2, so every row of J2's table takes the home shown there.
+
+#### OA4 · Q4 Target qualification
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J4, so every row of J4's table takes the home shown there.
+
+#### OA5 · Q5 Progress guidance
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J5, so every row of J5's table takes the home shown there.
+
+#### OA6 · Q6 Pi extension load guards and the Bash bridge
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J6, so every row of J6's table takes the home shown there.
+
+#### OA7 · Q7 Guards of today's action runtime
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J7, so every row of J7's table takes the home shown there.
+
+#### OA8 · Q8 Installer and updater
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J8, so every row of J8's table takes the home shown there.
+
+#### OA9 · Q9 OpenSpec runtime selection and store
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J9, so every row of J9's table takes the home shown there.
+
+#### OA10 · Q10 Line-ending tolerance
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J10, so every row of J10's table takes the home shown there.
+
+#### OA11 · Q11 Local residue
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J11, so every row of J11's table takes the home shown there.
+
+#### OA12 · Q12 Extension parts with a session-design gap
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J12, so every row of J12's table takes the home shown there.
+
+#### OA13 · Q13 Paseo host limit and other session-design gaps
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J13, so every row of J13's table takes the home shown there.
+
+#### OA14 · Q14 Conflict: reading labels to find sessions
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J14, so every row of J14's table takes the home shown there.
+
+#### OA15 · Q15 Conflict: preserving Paseo workspaces
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J15, so every row of J15's table takes the home shown there.
+
+#### OA16 · Q16 Conflict: saved review state
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J16, so every row of J16's table takes the home shown there.
+
+#### OA17 · Q17 Class of the extension's entry, imports and project check
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J17, so every row of J17's table takes the home shown there.
+
+#### OA18 · Q18 Session-handoff checks and Paseo parts
+
+"Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J18, so every row of J18's table takes the home shown there.
 
 ### Result
 
-Pending the owner's answers.
+- **Sorting:** 16 answers, all **no change**. No answer chooses another
+  home, and none changes an outcome part, a boundary or the plan. There is
+  no meaning change.
+- **Result:** prerequisite supplied; plan unchanged and stable at
+  `cda53e58`. The plan's artifacts are as Plan Review Round 2 left them:
+  only `plan-review.md`, `evidence.md`, the task ticks and the inventory
+  have changed since. `openspec validate --strict` passes.
+- **What the section holds for task 5.2:** J1 to J32, one for each question
+  of `M/brief.md`; J33 for the `single` rows; AU1 to AU60, one for each item
+  of `M/audit.md`; and OA2 and OA4 to OA18, word for word, each sorted.
+- **Not asked again:** the launch of the next Change Execute session rests
+  on the execution authority the plan already has (the owner's approval of
+  2026-11-17 to the confirmed meaning, which names this stop and the
+  restart after it).
+- **Next:** a fresh Change Execute session resumes at task 5.2. Two launches
+  of the seven remain: F1, and one spare.
