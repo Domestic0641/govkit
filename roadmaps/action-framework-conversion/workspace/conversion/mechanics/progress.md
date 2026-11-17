@@ -261,3 +261,28 @@ These files were not edited.
   - the candidates were classed from each row's Unit, Reads or writes, and Named in the text, and hand-checked on samples, not on every row;
   - several `M` rows may share one step, and the planner may keep different homes for them.
 - **Held-item ids:** the id `H-R1` names three different held items. They are in `drafts/review.mapping.md:122` (the round count of `review.correction-routing`), `drafts/routing.mapping.md:176` (action `idea.intent`) and `drafts/execute.mapping.md:59`. Where S4 cites H-R1, it gives the file.
+
+## S5 handoff
+
+Work session S5 (Claude Opus 5.5 high, 2026-11-17) audited the inventory. It fixed nothing and chose no homes.
+
+- **Seed:** `S5-A1d-2026-11-17`. `audit.md` explains how every sample was drawn from it.
+- **Mechanical check:** `--check join` at `4a92f5d5` passed every section, with 998 rows that need a home.
+- **`audit.md`, part 10:** 60 items, 28 material and 32 minor. By kind:
+  - missing row 13;
+  - wrong row 9;
+  - fact 6;
+  - observer 1;
+  - replay gap 3;
+  - missed candidate 5;
+  - held item 13;
+  - balance 5;
+  - owner sheet 5;
+  - scope 0.
+- **`replay.md`:** tool calls 1 to 51 of the 2026-11-09 Change Complete run of `draft-execute-workflow` give 39 rows.
+  - 28 rows are carried.
+  - 11 rows hold a `GAP`, in six gaps.
+  - Two failure codes were hit: `osgk-native-bash-overlap-unsupported` and `osgk-native-timeout`.
+  - The `GAP` rows are left open on purpose, because S5 chooses no homes. So `--check replay` reports them as open gaps.
+- **Opinions:** part 8 was written before `opinions.md` was read. Opinions do appear outside it (A52, A53).
+- **Plain language:** part 10 was re-read for plain wording, and its counts were checked against the table by a throwaway script.
