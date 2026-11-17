@@ -422,5 +422,22 @@ dispositions in `M/decisions.md` and F1's fixes.
   `passed`, with no whitespace findings. The `synchronized-specs` and
   `prospective-integration` checks both returned status 0. The result is
   saved as `C/evidence/archive-rehearsal.json`.
-- Correction to 7.3: the J33 quote in Automated Evidence 8 was completed
+- Correction to 7.3: the J33 quote in Automated Evidence 6 was completed
   to the planner's full sentence.
+
+## Pre-integration check
+
+`./osgk integration-check run`, run on the staged delivery at the end of
+Execute:
+
+- **Result:** `pre-integration check: pass`
+- **Tree:** `f467e62521ab0b00031415104f0165de0f3cf1ac`
+- **Declaration:** `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+- **Command:** `["node","scripts/pre-integration-check.mjs"]`, exit 0,
+  173530 ms.
+- **Mode:** full, base `9c653ade`. The check chose full mode because
+  `C/model-roles.yaml` changes kit behaviour.
+- **Lane timing:** the test-rules lane took 159.8 s against its 120 s
+  budget. That is over budget, but within its 240 s timeout.
+- **Record:** the full result is saved as
+  `C/evidence/pre-integration-check.txt`.
