@@ -87,7 +87,7 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 6. Leftovers fixed (F2, only as design D8 allows)
 
-- [ ] 6.1 If F1's text passes `--check final` and nothing is undecided, record "F2 not needed". Otherwise:
+- [x] 6.1 If F1's text passes `--check final` and nothing is undecided, record "F2 not needed". Otherwise:
   - record the failures and the undecided rows in `C/evidence.md`, and escalate to the planner under Change Execute's own rule (design D8);
   - in the Execute session that Plan Review starts, confirm that the new escalation section of `C/plan-review.md` holds a judgment for each undecided row, append those judgments word for word to `M/decisions.md` under a heading that names them as the second part, and commit `A1d decisions, second part`;
   - if a launch is left in the budget of seven, launch F2 (`C/sittings/f2-fix.md`), wait and check per design D2, then archive and record. Expected: one commit `F2 fixes`, with paths inside F1's list; `--check final` exits 0, saved over `C/evidence/check-final.txt`; nothing under "Undecided"; and both front-end checks as in 5.3;

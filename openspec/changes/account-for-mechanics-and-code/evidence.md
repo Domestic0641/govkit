@@ -290,3 +290,9 @@ Change Execute records, in task order. Short names follow `tasks.md`
   neither is an undecided row. Both are left for Change Review.
 - **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
   (2026-11-17T13:15:19Z).
+
+## 6.1 F2
+
+- **F2 not needed.** F1's text passes `--check final` (exit 0), and its
+  handoff note says "Undecided: none". No escalation was made. Launches
+  used: 6 of 7.
