@@ -408,3 +408,67 @@ One line for each register entry that was marked `needs placing` or that P1 left
 ## The adapter pointers (S2)
 
 - P1 copies the two adapter sections to files of their own (OP-E36, OP-E37). Six passages of spliced items pointed to "Adapter A<n>" or to "`# Harness adapters` below" as a place in the same file, and each now names the file: OP-P302 to OP-P307. Only the pointer changes. `K/framework.md` at the base has no such pointer. Two passages keep theirs, because they are in parts of the drafts that are not spliced and the retired draft still holds its section: the opening paragraph of `drafts/sessions.md`, and the Notes of the partial `idea.intent` card in `drafts/routing.md`.
+
+## The always-on wording (S3)
+
+One line for each part of routing held item H-A4b-5 and each entry of H-A4b-6, then the DIRECT wording, the label write, `sessions.planner` and what the read of the whole set found. "Adopted as proposed" means the held item's proposed text, word for word. The operations are in `ops/30-open-points.md`.
+
+**Where an operation acts.** An operation changes the draft that holds the passage, as design D4 says, wherever it can. The script requires the new text of every earlier operation in the corrected draft, and a later sitting may not edit an earlier sitting's file to mark it replaced. So where an operation of S2 holds the same paragraph as its new text, the operation acts on `openspec-kit2/framework.md` after the splice. That is the case for OP-W4, OP-W9, OP-W12, OP-W20, OP-W32 and OP-W33, and for the sixteen operations OP-W34 to OP-W49. The retired draft keeps the earlier wording of those passages.
+
+### H-A4b-5
+
+- **H-A4b-5 (a)** · own text · The proposed paragraph repeats the asking rule that the preamble topic `follow-ups` already gives in "The owner raised it", "You raised it", "Asking" and "Start now", and every action shows that topic. The adopted paragraph drops "later or now?", says "note each one as any follow-up is noted", and keeps the proposed last sentence on what the affected idea's action does (OP-W26).
+- **H-A4b-5 (b)** · adopted as proposed · `routing.feedback` told the agent to write feedback as an open line in "the target's ledger" and was silent on another target, so the rule itself needed the sentence (OP-W8).
+- **H-A4b-5 (c)** · own text · The clarification moves into the Statement, as one sentence joined with entry D16's explanation of "admitted": "the action furthest along the workflow that the target's records allow to start now, not the action run most recently". The proposed three sentences and D16's fourth said the same in more words (OP-W19).
+- **H-A4b-5 (d), first candidate** · unchanged · `routing.owner-messages` › "Feedback." already sends all feedback to `routing.feedback`, and that rule now has "Another target." (part (b)). A second sentence in "New requests and switches" would say it twice in the text every session carries. No operation.
+- **H-A4b-5 (d), second candidate** · own text · The proposed sentence was an addition about follow-ups, which the preamble topic `follow-ups` › "During execution" and `change.execute` already carry. The conflict was in the rule's own sentence, "Execution continues with what the input does not touch", which left the judgment to the executing session. That sentence now reads "`review.dispose` decides what the input touches, and execution continues with the rest" (OP-W7).
+
+**The three reconciling sentences of the preamble `follow-ups`.**
+
+- **"The other sides of a merge."** · removed · `routing.primary-idea-first` › "The other sides" no longer says "later or now?", and it now points to the preamble's own asking rule. The two agree without the paragraph (OP-W50). "Start now" loses its first sentence, "Do not ask "later or now?" for every follow-up", because no text asks that question any more (OP-W52).
+- **"Feedback about another target."** · removed · `routing.feedback` › "Another target." now says it, and "The owner raised it" gives the follow-up's status (OP-W51).
+- **"During execution", its last two sentences** · kept · `routing.feedback` and the preamble now agree: `review.dispose` decides. The two sentences stay because they are the only text that says it for a follow-up; `routing.feedback` speaks of owner input. No operation.
+- The Kit source of the topic says which paragraphs were removed (OP-W53).
+
+### H-A4b-6
+
+- **D1** · adopted as proposed · (OP-W1).
+- **D2** · adopted as proposed · (OP-W2).
+- **D3** · own text · The proposed second sentence, "no other classifier or command does it", still says what the design is not. Adopted: "Do this reading yourself: nothing else classifies the message for you." (OP-W3).
+- **D4** · adopted as proposed · (OP-W4).
+- **D5** · adopted as proposed · (OP-W5).
+- **D6** · adopted as proposed · (OP-W6).
+- **D7** · adopted as proposed · In the same operation as H-A4b-5 (d), second candidate (OP-W7).
+- **D8** · adopted as proposed · (OP-W9).
+- **D9** · adopted as proposed · The two paragraphs change places, with no change of words (OP-W10).
+- **D10** · adopted as proposed · The two explanations were checked against the adopted rules. Placement is "the right checkout, worktree and branch": `sessions.planner-session` › "A change's commands run in its worktree" checks placement "where a write lands", and DIRECT names the branch. Artifact ownership is "only the action that owns a record changes it": each Information entry names the action that writes it. The last clause becomes a sentence of its own (OP-W12).
+- **D11** · adopted as proposed · The sentence is removed, as the owner answered Q14. The operation is P1's (OP-E106, register AD269). No operation here.
+- **D12** · adopted as proposed · (OP-W13).
+- **D13** · adopted as proposed · (OP-W14).
+- **D14** · adopted as proposed · (OP-W15, OP-W16).
+- **D15** · adopted as proposed · (OP-W17, OP-W18).
+- **D16** · own text · "Admitted" is explained in the first sentence, with H-A4b-5 (c) (OP-W19). The owner answered Q15 with option 1: the entry table is placed where the rule can point at it. It is item A2 of `docs/cutover-adapter.md`, where the owner's decision on the adapter files puts it, and S2 already pointed there. The pointer now says "the kit's", because a project has a `docs/` folder of its own (OP-W20).
+- **D17** · adopted as proposed · (OP-W21, OP-W22).
+- **D18** · adopted as proposed · (OP-W23).
+- **D19** · adopted as proposed · (OP-W24).
+- **D20** · adopted as proposed · The sentence is removed (OP-W25).
+- **D22** · adopted as proposed · The reading is confirmed: the sentence begins "When more than one idea could own the request", so the "owners" between which the overlap is split are ideas (OP-W27).
+- **D23** · adopted as proposed · The title, "Static rules" and "Restricted sessions" (OP-W28, OP-W29, OP-W32).
+- **D24** · adopted as proposed · (OP-W31).
+- **D25** · own text · The roadmap citation and the note on the live check were already gone: S2 applied sessions H-S15 (OP-P97). The sentence on the file `.osgk-session-label` stays, as S2 decided (AD156) and as D25 proposed. The paragraph's last two statements become the new paragraph "What a write prints." (H-A4b-4, below) (OP-W33).
+- **D26** · unchanged · `routing.focus-reminder` is not adopted (AD87), so no session reads its Status, and the draft is retired as it stands. No operation.
+
+### The DIRECT wording, the label write and `sessions.planner`
+
+- **AD119** · H-A4b-3 · own text · The DIRECT paragraph of `routing.working-mode` becomes three numbered steps and one closing paragraph. Step 1 is the say-back: before any tool call that writes, the label write included, also when the owner's message already gives the scope and the yes. It holds the four things the owner's Q10 names. Step 2: with the yes already given the agent goes on without waiting; without it, it stops. Step 3: the label, then the first edit. The two other bullets are unchanged in words and follow as a paragraph (OP-W11). The live proof is L1's.
+- **AD120** · H-A4b-4 · own text · Command `session` › "`label`" already says that `set` returns the label it replaced and `clear` likewise, so it is unchanged. The `session-label` Definition gains "What a write prints.", which also says where the label may be taken from (OP-W33). `routing.focus` › "Check before acting" now compares the message with the label as the command shows it, asks for `show` before acting, and asks for no read before a label write, because the write prints the label it replaces (OP-W30). Nothing else about the label changes.
+- **AD121** · decided part by part above, under "H-A4b-5" (OP-W7, OP-W8, OP-W19, OP-W26, OP-W50 to OP-W53).
+- **AD122** · decided entry by entry above, under "H-A4b-6" (OP-W1 to OP-W6, OP-W9, OP-W10, OP-W12 to OP-W25, OP-W27 to OP-W29, OP-W31 to OP-W33).
+- **AD273** · the always-on wording is settled by the lines of this section. What the live proofs then show is L1's to record.
+- **AD127** · `sessions.planner`, the four paragraphs · no contradiction with the adopted routing rules. "Never two" agrees with `routing.focus` › "Admission at each action start"; "No state line" agrees with `session-label` › "Where it is kept"; "At each owner message" names commands that `session` defines. No operation for its wording, and no state line.
+
+### What the read of the whole set found
+
+- **"What carries it." in eight rules** · removed from the Statements · The sentence tells whoever builds the commands which command carries a rule's reads and writes. A session can do nothing with it, and the eight rules are read at every message. For `routing.owner-messages`, `routing.feedback`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `routing.primary-idea-first`, `routing.focus` and `sessions.planner`, the paragraph leaves the Statement, and the same sentence becomes the first line of the rule's Kit source, so the item still names what carries it (register AD204 to AD209, AD212, AD225; OP-W34 to OP-W49). The fifteen other rules and the preamble topic keep the paragraph. The owner sheet lists this as a choice to check.
+- **`routing.progress`** · unchanged · It says "the user" where the other rules say "the owner". The text is today's instruction as the kit holds it, and S2's operation on `framework.md` holds it as new text, which no later operation can replace. Listed in the handoff note.
+- **Pointers from `sessions.planner` to pasted rules** · unchanged · "Never two" points to `sessions.planner-session` and "At each owner message" to `sessions.waiting`. A pasted rule is shown only where a step cites it, and no step cites these two yet (AD271, a question on the owner sheet).
