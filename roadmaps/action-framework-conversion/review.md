@@ -33,6 +33,14 @@ episodes are in the [review history](review-history/README.md).
   It is recorded in the A1d archive and in
   `workspace/conversion/mechanics/for-owner.md`, and changes no item.
 - **Improvement packets:** none is used or changed.
+- **Review (Verification, context-integrated, at `376628b1`):** checked
+  the count against `workspace/drafts/mechanics.mapping.md` at this base:
+  88 items H-M1 to H-M88, 78 marked `(held)` and 10 `(withdrawn)`. Checked
+  that the file calls its items text "A4b can adopt", and that A4b's
+  Outcome named no H-M item before. Checked that only the one A4b sentence
+  and this record changed, with no Status, dependency, boundary, proof or
+  heading change, and that `git diff --check` and the
+  roadmap-organization test pass. No finding. Stable.
 
 ## A1d gains facts and observations (2026-11-17)
 
