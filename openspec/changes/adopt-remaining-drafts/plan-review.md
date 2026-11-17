@@ -335,3 +335,6 @@ finding.
 
 **Result:** stable. Change Execute resumes by recording S3 and ticking
 task 3.3, then task 4.1.
+
+**Practice archive at `c12ff6f5`:** `passed`; no paths; spec combination
+`passed`.
