@@ -29,7 +29,7 @@ decides the result and routes a failure back to Execute.
    proportionate tests-and-verification rule. A failing targeted test is a
    delivery defect: correct it within the plan or report a blocker; never
    checkpoint it as complete delivery.
-2. **A Complete-returned failure reruns the failing tests.** For an active
+2. **A Complete-returned failure reruns the failing part.** For an active
    change returned by Complete, and for archived-correction mode, Execute
    corrects the defect, reruns the failing part that Complete's recorded
    result names (the failing tests, or the failing step such as a lint or
@@ -64,7 +64,7 @@ decides the result and routes a failure back to Execute.
    "No declaration" names Complete only. `.openspec-kit/docs/pre-integration-check.md`
    matches: the Execute and Review bullets under "When the Kit runs it" become
    one sentence saying Execute and Review do not run it, and the recovery
-   section says Execute appends a passing rerun of the failing tests.
+   section says Execute appends a passing rerun of the failing part.
 6. **Unchanged.** The helper and its exported `matchesCheckpoint` (now unused
    by Kit text; kept because the roadmap item keeps the helper unchanged and
    its tests still cover it), the declaration format,
@@ -134,12 +134,12 @@ decides the result and routes a failure back to Execute.
   project's declared pre-integration check": rewrite "Which workflow runs it"
   (Complete only; Execute runs targeted tests; Review does not check a run
   record), adjust the failure-routing sentence about Execute's correction and
-  the recovery paragraph ("a passing rerun of the failing tests" instead of "a
+  the recovery paragraph ("a passing rerun of the failing part" instead of "a
   fresh passing result"), and "No declaration" (Complete only).
 - `.openspec-kit/docs/pre-integration-check.md`: "When the Kit runs it"
   (remove the Execute and Review bullets; add one line that neither runs or
   checks it, with Execute running targeted tests), "If the change is already
-  archived" (Execute appends a passing rerun of the failing tests) and "No
+  archived" (Execute appends a passing rerun of the failing part) and "No
   declaration" (Complete only).
 - `.agents/skills/osgk-change-execute/SKILL.md`: step 11 (targeted tests
   replace the declared check), the "Active change returned by Change Complete"

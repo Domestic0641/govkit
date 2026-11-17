@@ -24,3 +24,11 @@ Isolated read-only reviewer (`pi-reviewer`, `claude-bridge/claude-opus-5-5`, med
 | RF5 "first real use" overstated | Accepted | Proposal, E4 and task 3.3 record the run as an owner-approved, plan-directed override of the loaded skill's step 11, i.e. plan compliance, not observed behaviour. |
 
 All corrections are bounded (no change to the result or its framing) and keep the confirmed protected meaning. Applied as a bounded Change Update in this session; the next round is a bounded, context-integrated round.
+
+## Round 2 (bounded, context-integrated)
+
+- **Coverage / rigor:** `bounded` (Round 1 corrections; result and framing unchanged) / Focused; Stage 1 in this session.
+- **Stage 1:** re-read the corrected proposal, design D2–D4 and E1/E4, all three deltas and tasks 1.2, 1.3, 1.5, 2.1, 2.2, 3.1 and 3.3. Each Round 1 finding is resolved; the remaining "failing tests" wording was aligned to "failing part". No new defect found. The protected meaning (Execute never runs the full check; Review runs no tests and checks no run record; Complete keeps the only full run) is unchanged.
+- **Practice archive:** `passed` on the corrected checkpoint. Strict validation passes.
+- **Acceptance preview:** E1 mechanical search, E2 strict validation, E3 targeted existing tests, E4 live check **waived** (owner) with plan-directed compliance recorded, E5 unchanged-surface diff. No Human Acceptance obligation beyond the owner's review of delivery.
+- **Result:** stable. Confirmed execution authority (proposal "Owner confirmation") covers Change Execute.

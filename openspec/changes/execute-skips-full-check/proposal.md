@@ -79,7 +79,7 @@ None.
 - `project-integration-check`: Change Complete is the only lifecycle workflow
   that runs the declared check; only Complete records `none declared`.
 - `change-execution`: Execute runs targeted tests instead of the declared
-  check, and reruns the failing tests after a Complete-returned failure.
+  check, and reruns the failing part after a Complete-returned failure.
 - `change-review`: Review drops the run-record match and declaration-edit
   finding; archived-correction review checks the failing-test rerun.
 
