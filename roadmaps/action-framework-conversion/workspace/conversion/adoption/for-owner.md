@@ -44,7 +44,167 @@ The other files of this folder are the record behind it: `decisions.md` has one 
 
 ## 2. Questions
 
-S2 wrote no question. It found no two recorded decisions that disagree without a later record that settles them. S3 writes its questions here.
+S2 wrote no question. It found no two recorded decisions that disagree without a later record that settles them. The numbers below are their final ones: Q1, Q10 and Q11 follow in the next commit.
+
+### Sessions that share the primary checkout (Q2 to Q9)
+
+Several sessions work in the project's primary checkout at the same time: the planner session of every open idea and change, an idea's workers, and each integration and cleanup. A Git checkout has one working tree and one staging area, and all of them share both. The sessions design left eight points open about this (`drafts/sessions.mapping.md`, "Sessions that share the primary checkout: the two cases"). Each is a question below. Case 1 is two sessions that stage or commit there at the same time (Q4 to Q6). Case 2 is an integration or a cleanup that finds another session's unsaved work there (Q2, Q3, Q7 to Q9).
+
+Each recommendation states a rule and leaves the mechanism to the runtime, and none creates a repository-wide lock, which the adopted rule forbids (`planning.unique-meaning` › "Coexistence without machinery"). No operation is written for any of them before you answer. Locators are items of `openspec-kit2/framework.md` as the candidate holds them, unless a file is named.
+
+### Q2. What does "clean" ask of the primary checkout when other sessions work in it?
+
+**What the text says now.** The cleanup brings the primary checkout's default branch up to date "when that checkout is clean and on the default branch. Otherwise it keeps the checkout as it is" (`sessions.cleanup` › "From where"; `branch-cleanup`, Effects; your decision of 2026-11-16). Neither says what "clean" means. A step writes the working tree and commits only at its route (`schema/action-schema.md`, §1, "The one commit invariant"), so another planner session's unsaved work is the usual state of that checkout. Today's command reads "clean" as: no tracked file has an uncommitted change. It counts an untracked file only when the update would write over it (`.openspec-kit/lib/branch-cleanup.mjs`, `advanceLocalDefault`).
+
+**Options.**
+
+- **(a) Today's meaning.** Clean means that no tracked file has a change, whichever session made it.
+  - Cost to you: while another session has unsaved work, the cleanup keeps the checkout, and the closing message tells you that the default branch there is still to be brought up to date. This will be common when several ideas and changes are open.
+  - Cost to the runtime: none. It is today's check.
+- **(b) Clean where it matters.** The update runs whenever it changes no file that has unsaved work.
+  - Cost to you: files change under a session that is at work. It keeps its own edits, but what it read earlier may be out of date, and it is not told (Q8).
+  - Cost to the runtime: a new check, and a proof that an update which stops halfway leaves the checkout as it was.
+
+**Recommendation: (a).** It adds nothing, and it never changes files under a session at work. Not known: how often the checkout is left behind in practice, and how much later work then starts from an old default branch. The runtime can measure both once sessions run.
+
+**Text it would adopt.** In `branch-cleanup`, Effects, after the sentence that ends "is kept as it is and reported with the reason.":
+
+> Clean means that no tracked file of the checkout has a change, staged or not, whichever session made it. An untracked file counts only when the update would write over it.
+
+### Q3. With no remote, where is the merge made when the primary checkout holds another session's unsaved work?
+
+**What the text says now.** With no remote, or under a policy that permits no remote effect, `integrate` "creates and verifies the same merge on the local default" (`integrate`, Definition; `drafts/complete.mapping.md`, H-K3). It does not say in which checkout, or what it asks of that checkout. "A conflicted or unverified worktree is retained and reported, and nothing is rolled back" (`integrate`, Effects). On the publishing route, today's helper builds the merge in a temporary worktree of its own and leaves the checkout it runs from untouched (`.openspec-kit/lib/integrate.mjs`).
+
+**Options.**
+
+- **(a) Build it apart, and move the default branch only into a clean checkout.** The merge is built outside every checkout's working tree, as on the publishing route. The local default branch moves to it under the condition of Q2. If the checkout is not clean, the command stops with nothing merged and says why.
+  - Cost to you: on this route, a completion waits until the other sessions in the primary checkout have committed their work, and you start it again.
+  - Cost to the runtime: the local-only route reuses the publishing route's way of building the merge.
+- **(b) Move the default branch whenever the merge touches no file with unsaved work.**
+  - Cost to you: as Q2 (b).
+  - Cost to the runtime: as Q2 (b).
+- **(c) Merge in the primary checkout's working tree.** It needs a clean tree in any case, and a failed merge leaves its traces in the checkout that every planner session uses.
+
+**Recommendation: (a),** with the meaning of "clean" that you choose in Q2. Not known: whether a stopped completion on this route is frequent enough to matter. The runtime must prove the mechanism when it builds the command.
+
+**Text it would adopt.** In `integrate`, Definition, after "runs `branch-cleanup` in its local-only mode with the default branch and the merge it was given.":
+
+> On this route it builds the merge outside the working tree of every checkout. It moves the local default branch to the merge only when the checkout that holds that branch is clean (`branch-cleanup`). Otherwise it stops with nothing merged and reports the reason, and the action runs again once the checkout is clean.
+
+### Q4. How does a route's command commit only its own paths when another session's changes are in the same checkout?
+
+**What the text says now.** Every commit is made by a route's command (`schema/action-schema.md`, §1 and §7). An action's commit "covers its own paths only", with no "inclusion of unrelated dirt" (`owner.authority` › "Commits and publication"). Each action resolves the exact files it may change (`planning.unique-meaning` › "Resolve the write set and the evidence set"). Uncommitted changes need attribution: their presence alone "proves no authority and selects no route" (fact `git.changes`). No text says what the command does with changes that are not its own. The staging area is shared, so a commit of "everything staged" would take another session's staged files with it.
+
+**Options.**
+
+- **(a) Commit by path, and leave the rest.** The command commits exactly the paths of its action's records and its route's writes. It leaves every other change as it is, staged or not, and does not report it. A change on one of its own paths that its action did not make is an overlap, and stops the commit.
+  - Cost to you: none in the normal case. An overlap comes to you as a stop.
+  - Cost to the runtime: it must prove that a commit by path leaves another session's staged files staged, and it must find a way to tell the action's own change from a foreign one on the same path.
+- **(b) Require a checkout with no foreign change before each commit.**
+  - Cost to you: commits stop whenever another planner session is in the middle of an action, which is most of the time.
+  - Cost to the runtime: none.
+- **(c) Give every planner session a worktree of its own.** This reverses your decision that planner sessions work in the primary checkout (`sessions.planner-session` › "Where planner actions run").
+
+**Recommendation: (a).** It states what the adopted rules already imply, and adds no lock. Not known: how the command recognises a foreign change on one of its own paths. If the runtime finds no reliable way, the last sentence falls back on the planning rule, which keeps two actions from having the same file in their write sets. One sentence of a rule that every session carries reads differently in a shared checkout: `routing.focus` › "Governed commits" calls a change "that no route committed" a finding of the next action that reads the worktree. S3 recommends no change there. The fact it cites already asks for attribution, and a change to that rule would need the live proofs again.
+
+**Text it would adopt.** In `schema/action-schema.md`, §7, after the first paragraph:
+
+> The route's command commits exactly the paths of the action's records and the route's writes, named one by one, whatever else the checkout holds. It leaves every other change as it is, staged or not: that work is another session's. A change on one of its own paths that the action did not make is an overlap (`planning.unique-meaning`): the command stops before the commit and reports the path.
+
+### Q5. What does the command do when another session's commit lands between its admission check and its own commit?
+
+**What the text says now.** For a write, `admission` "runs immediately before the admitted commit" (`admission`, Definition). Active work may coexist while write sets do not conflict, and overlap matters only when concurrent work changes the files an action writes or the files its evidence depends on (`planning.unique-meaning`). No text covers a commit that arrives in between.
+
+**Options.**
+
+- **(a) Look at what moved.** If the branch moved, the command looks at what the new commits changed. When they touch none of the action's own paths and nothing its evidence depends on, it commits on the new tip. Otherwise it stops, and admission runs again.
+  - Cost to you: none, unless the two pieces of work really overlap.
+  - Cost to the runtime: one comparison, and a proof that the check and the commit cannot be separated by a third commit.
+- **(b) Run admission again whenever the branch moved.**
+  - Cost to you: none directly, but a busy checkout can make a command repeat its check several times.
+  - Cost to the runtime: a retry loop with a limit.
+- **(c) Hold a lock from the check to the commit.** The adopted rule forbids a repository-wide lock.
+
+**Recommendation: (a).** It applies the overlap rule that is already adopted to this one moment. Not known: whether Git's own locking is enough to make the check and the commit one step. The runtime must prove that when it builds the command.
+
+**Text it would adopt.** In `admission`, Definition, after "For a write it runs immediately before the admitted commit.":
+
+> If the branch has moved between that check and the commit, the command looks at what the new commits changed. When they touch none of the action's own paths and nothing its evidence depends on, it commits on the new tip. Otherwise it stops, and admission runs again.
+
+### Q6. Must two route commands in one checkout run one after the other?
+
+**What the text says now.** "Create no repository-wide lock, inventory, hidden state file, controller or default managed worktree" (`planning.unique-meaning` › "Coexistence without machinery"). Nothing says whether two route commands may run at once. Git itself lets only one process write the staging area of a checkout at a time, and makes the second fail.
+
+**Options.**
+
+- **(a) No order is imposed.** Two commands may run at the same time. The kit adds no lock. A command that finds Git busy tries again a few times, then stops and reports, with nothing committed.
+  - Cost to you: rarely, a route reports that it could not commit, and it is run again.
+  - Cost to the runtime: a bounded retry, and the proofs of Q4 and Q5.
+- **(b) A queue or a lock file of the kit's own.** The adopted rule forbids it, and a lock left behind by a session that died would block every other session.
+- **(c) One worktree for each planner session.** As Q4 (c).
+
+**Recommendation: (a).** With Q4 and Q5 answered as recommended, two commands that write different paths do not need an order. Not known: how many tries are right. That is the runtime's to set.
+
+**Text it would adopt.** In `schema/action-schema.md`, §7, after the paragraph of Q4:
+
+> Two route commands may run in one checkout at the same time. The kit adds no lock of its own. A command that finds Git busy tries again a few times, and then stops and reports, with nothing committed.
+
+### Q7. Which checkout must be clean for the cleanup to remove a branch?
+
+**What the text says now.** `branch-cleanup` acts only with a "clean worktree" and "no unresolved Git operation" (`branch-cleanup`, Definition). It does not say which worktree, and the cleanup now runs from the primary checkout (`sessions.cleanup` › "From where"). Today's command checks the worktree of the branch that it removes (`.openspec-kit/lib/branch-cleanup.mjs`, the candidate check).
+
+**Options.**
+
+- **(a) The worktree of the branch that is removed.** The state of the primary checkout matters only for bringing its default branch up to date (Q2).
+  - Cost to you: none.
+  - Cost to the runtime: none. It is today's check.
+- **(b) The primary checkout as well.**
+  - Cost to you: an integrated branch and its worktree stay whenever another planner session has unsaved work, and leftovers build up.
+  - Cost to the runtime: none.
+
+**Recommendation: (a).** Removing a merged branch and its worktree touches no file of the primary checkout. Nothing is unknown here.
+
+**Text it would adopt.** In `branch-cleanup`, Definition, after "no unresolved Git operation.":
+
+> The clean worktree it asks for is the worktree of the branch it removes, never the checkout it runs from.
+
+### Q8. Is a session in the primary checkout told that the default branch moved under it?
+
+**What the text says now.** Nothing tells it. `admission` observes "worktree and ancestry" itself, fresh at each call, and for a write it runs immediately before the commit (`admission`, Definition). Command `session` sends only to a session the caller started (`send`) or to a target's planner session (`return`).
+
+**Options.**
+
+- **(a) It learns at its next admission check.** No message is sent.
+  - Cost to you: none.
+  - Cost to the runtime: none beyond Q5.
+- **(b) The cleanup tells every open session in that checkout.**
+  - Cost to you: messages arrive in sessions in the middle of their work.
+  - Cost to the runtime: a new operation of command `session`, which today reaches no session that the caller did not start, and a way to list sessions by where they run.
+
+**Recommendation: (a).** With Q2 (a) the default branch moves only in a checkout where no session has unsaved work, so a session at most read files that then changed, and Q5 catches the case that matters at its commit. Not known: whether a session that only reads, and never commits, acts on an old reading. No option here covers that.
+
+**Text it would adopt.** In `sessions.cleanup` › "From where", at the end:
+
+> No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`).
+
+### Q9. What does "idle" ask of a primary checkout that is not the caller?
+
+**What the text says now.** `branch-cleanup` "may fast-forward an idle, clean primary checkout that is not the caller" (`branch-cleanup`, Effects, the clause that sessions H-S10 keeps). "Idle" is not defined. Today's command reads it as: no Git operation is unfinished in that checkout (`.openspec-kit/lib/branch-cleanup.mjs`, `advanceLocalDefault`). Since the cleanup runs from the primary checkout, this clause applies only when a cleanup is run from somewhere else.
+
+**Options.**
+
+- **(a) Today's meaning.** Idle means that the checkout has no unfinished Git operation: a merge, a rebase, a cherry-pick, a revert or a bisect. Sessions at work are covered by "clean" (Q2).
+  - Cost to you: none.
+  - Cost to the runtime: none.
+- **(b) Also: no session is in a turn there.**
+  - Cost to you: the update is skipped more often.
+  - Cost to the runtime: the session interface must list sessions by where they run, which it does not promise (`session` › "`find`").
+
+**Recommendation: (a).** It adds no new duty, and the clause is now rare. Nothing is unknown here.
+
+**Text it would adopt.** In `branch-cleanup`, Effects, after "may fast-forward an idle, clean primary checkout that is not the caller.":
+
+> Idle means that the checkout has no unfinished Git operation.
 
 ## 3. What was classed as outside the conversion
 

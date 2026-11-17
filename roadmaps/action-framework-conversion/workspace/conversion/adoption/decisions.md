@@ -472,3 +472,9 @@ One line for each part of routing held item H-A4b-5 and each entry of H-A4b-6, t
 - **"What carries it." in eight rules** · removed from the Statements · The sentence tells whoever builds the commands which command carries a rule's reads and writes. A session can do nothing with it, and the eight rules are read at every message. For `routing.owner-messages`, `routing.feedback`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `routing.primary-idea-first`, `routing.focus` and `sessions.planner`, the paragraph leaves the Statement, and the same sentence becomes the first line of the rule's Kit source, so the item still names what carries it (register AD204 to AD209, AD212, AD225; OP-W34 to OP-W49). The fifteen other rules and the preamble topic keep the paragraph. The owner sheet lists this as a choice to check.
 - **`routing.progress`** · unchanged · It says "the user" where the other rules say "the owner". The text is today's instruction as the kit holds it, and S2's operation on `framework.md` holds it as new text, which no later operation can replace. Listed in the handoff note.
 - **Pointers from `sessions.planner` to pasted rules** · unchanged · "Never two" points to `sessions.planner-session` and "At each owner message" to `sessions.waiting`. A pasted rule is shown only where a step cites it, and no step cites these two yet (AD271, a question on the owner sheet).
+
+## The open points for the owner (S3)
+
+S2's lines for these entries stand above. These lines say where each one goes.
+
+- **AD274** · for the owner: Q2 to Q9; no operation before the answer. The eight questions of the two shared-checkout cases are in part 2 of the owner sheet, each with what the text says now, the options, one recommendation and the exact text it would adopt. Every recommendation keeps the adopted rule that no repository-wide lock is created.
