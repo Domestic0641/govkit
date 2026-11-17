@@ -128,6 +128,33 @@ and chooses every number (the Kit source repository's are an example only).
 - **Failure reporting.** The project's declared test command names each
   failure in its last output lines and prints the path of its full log.
 
+### Share the host test lock
+
+This applies when a project's heavy test runs share a host with other
+projects. A project that never shares a host need not add the lock. On a host
+without `flock` (for example Windows or macOS) the run warns once and
+continues uncoordinated. Like the contract, this is guidance the project's
+own runner enforces; the Kit source repository's
+`scripts/host-test-lock.mjs` is a design reference, not Kit payload.
+
+- **Heavy runs only.** The change lane, the integration check and completion
+  or slow-lane checks take the host lock `/tmp/host-test.lock`. Fast tiers,
+  single files and ad-hoc runs do not. Agents never wrap a command in `flock`
+  by hand.
+- **Short holds.** A test group is one runner invocation bounded by its own
+  declared timeout. One hold covers at most one test-group run. A check made
+  of several groups releases the lock between groups. Holds never expire
+  automatically.
+- **Blocking waits.** A run waits for the lock by blocking, never by polling.
+  Waiting, including between a check's groups, never counts toward lane or
+  group time.
+- **Shared details.** A separate holder process, which test processes do not
+  inherit, holds the lock with `flock`. The holder writes
+  `/tmp/host-test.lock.note` as JSON with `checkout`, `branch` and
+  `startedAt`, which a waiting run names. A holding run sets
+  `OSGK_HOST_TEST_LOCK=held` for its children, and a nested run that sees it
+  does not wait again.
+
 ### Run the project's declared pre-integration check
 
 This subsection owns the pre-integration check rules. The three workflows that
