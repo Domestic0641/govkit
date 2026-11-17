@@ -26,20 +26,20 @@ the application of the answers, and never tick these tasks.
 
 ## 1. Start state and collected units
 
-- [ ] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
+- [x] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
   - `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`.
   - `node .openspec-kit/bin/session-handoff.mjs profile` resolves the lifecycle roles to design D1's table (`--entry osgk-change-execute`, `--entry osgk-change-complete`, `--entry osgk-plan-review`, `--kind plan`, `--kind change`).
   - The worktree is clean on `change/adopt-remaining-drafts`.
-- [ ] 1.2 Record the execution authority in `C/evidence.md`:
+- [x] 1.2 Record the execution authority in `C/evidence.md`:
   - the owner's "One chnage" and "Confirm" of 2026-11-17 to the protected meaning (`C/confirmed-meaning.md`);
   - Plan Review's stable result, with its reviewed commit (`C/plan-review.md`);
   - the nine task files in `C/sittings/` at that commit;
   - that no question is asked before each launch, and why (design D2).
-- [ ] 1.3 Record the base checks, saving each output under `C/evidence/`.
+- [x] 1.3 Record the base checks, saving each output under `C/evidence/`.
   - From K, `node bin/check-framework.mjs`. Expected: exit 0 with 41 `ok` lines.
   - From K, `node bin/check-server.mjs`. Expected: the last line is `0 problems`.
   - From W, `node bin/check-mapping.mjs <ledger>` and `--strict`, for planning, frame, change, review, execute and complete. Expected problems, plain and strict alike: 7, 17, 2, 1, 3 and 1, every one a "not in ledger" line.
-- [ ] 1.4 Run the script's `units`, and commit `A4b sitting 0: units`. Expected:
+- [x] 1.4 Run the script's `units`, and commit `A4b sitting 0: units`. Expected:
   - `README.md`, `units.md` and `hunks.md` in N, and no other path changed;
   - the output line `units: 75 DI, 224 HI, 433 MN, 371 HK`. Another count is a stop (design D8).
 
