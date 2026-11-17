@@ -360,3 +360,11 @@ briefly update the user
 ~~~~~~new
 briefly update the owner
 ~~~~~~
+
+## The accepted audit items
+
+No audit item gets an operation.
+
+- AU1 and AU2 are accepted with no text change: each disposition in `decisions.md` is itself the record.
+- AU3 is a correction to the owner sheet's counts. Part 5 of the sheet carries the sentence.
+- AU4 is answered by the planner's recommendations for Q12 and Q13, which the owner has decided (OP-A26, OP-A27).
