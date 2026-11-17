@@ -2,8 +2,21 @@
 
 ## Current result
 
-Stable after the 2026-11-17 Fable advisory update (lane budget accepted,
-Item 3g, Item 5b narrowed, CPU-priority idea); see its review below.
+Stable after the 2026-11-17 Item 3g form and Item 5a measurement update;
+see its review below.
+
+## Review: Item 3g form and Item 5a measurement (2026-11-17)
+
+- **Entry:** automatic from Authoring; coverage bounded (two edits);
+  rigor Verification; context-integrated.
+- **Checked:** Item 3g's form matches the owner's wording (Kit lifecycle
+  rule, project-defined test-selection hook, full-run fallback without a
+  hook, final gates full everywhere); "Dependencies: None" and its
+  sequence position still hold; the boundary still leaves
+  `area-based-test-selection` unused. Item 5a's note keeps the item's
+  status, states the data as report-only, and agrees with the closed
+  lane follow-up and the open CPU-time decision.
+- **Findings:** none. Result: stable.
 
 ## Review: Fable advisory update (2026-11-17)
 
@@ -19,6 +32,22 @@ Item 3g, Item 5b narrowed, CPU-priority idea); see its review below.
 - **Findings:** none blocking. Result: stable.
 
 ## History and authority
+
+- **Item 3g form and 5a measurement (owner, 2026-11-17):** from the
+  `report-only-ci` session (Pi `01a1e7a9`), the owner approved this
+  handoff with "Yes approve this - go ahead": record in Item 3g that the
+  fewer-full-runs rule ships as a Kit lifecycle rule with a
+  project-defined test-selection hook, projects without a hook fall back
+  to a full run, and final gates (practice archive, integration check)
+  stay full everywhere; and note that Item 5a's hosted measurement
+  (2-CPU runner, change lane 204.4 s of the 120 s budget, under the 240 s
+  timeout) is report-only CI data that does not reopen lane-time
+  reduction. Publication was not requested; the branch stays unpublished.
+  Packet scan: unchanged from the Fable update; no packet used. Cleanup
+  inventory: `change/account-for-mechanics-and-code` and
+  `change/report-only-ci` (active, unmerged) and
+  `change/design-planner-session-and-launches` (no release) kept; no
+  release requested.
 
 - **Fable advisory update (owner, 2026-11-17):** after a read-only Fable 5.2
   (low) work session on "What is my best way to alleviate my testing woes"
