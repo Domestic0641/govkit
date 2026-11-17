@@ -4,7 +4,7 @@ name: tests
 # It is not a required check and no governed lifecycle step reads its result.
 on:
   push:
-    branches: [main]
+    branches: [main, change/report-only-ci] # TEMPORARY: remove in task 3.4
   workflow_dispatch:
 
 permissions:
