@@ -83,7 +83,7 @@ the application of the answers, and never tick these tasks.
   - From K, run `node bin/check-framework.mjs --framework <candidate>/openspec-kit2/framework.md` and save it as `C/evidence/candidate-1-check.txt`. Expected: every line `ok` except "parser forms: preamble topics" (design D6, step 3). Any other failing line is a stop (design D8).
   - Run the script's `verify --candidate <candidate>` and save it as `C/evidence/candidate-1-text.txt`. Expected: `ok`. A failure is a stop (design D8).
   - Run the script's `always-on --framework <candidate>/openspec-kit2/framework.md`, save the text outside the repository beside the candidate, and record its sha256 and the candidate's path in `C/evidence.md`.
-- [ ] 4.3 Launch L1 (`C/sittings/l1-live-proofs.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 4.3 Launch L1 (`C/sittings/l1-live-proofs.md`), wait and check per design D2, then archive and record. Expected:
   - one commit `L1 live proofs`;
   - `C/live-check/results.md`, the apparatus under `C/live-check/apparatus/`, one section added to `N/for-owner.md` ("Live proofs"), and a handoff note; no other path changed;
   - the results name the sha256 of task 4.2, and give a verdict for each of the four probes, with three runs each or the reason a run is invalid;
