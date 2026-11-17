@@ -601,3 +601,6 @@ once; L3 may meet the same limit.
 --strict` passes. No finding.
 
 **Result:** stable. Change Execute resumes at task 6.3's resume step.
+
+**Practice archive at `e4b3e522`:** `passed`; no paths; spec combination
+`passed`.
