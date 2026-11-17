@@ -17,3 +17,11 @@
 
 - `roadmaps/test-suite-standards/roadmap.md` problem statement and `roadmaps/action-framework-conversion/workspace/**` quotes still describe the old behaviour; strategy-owned, outside this change.
 - Evidence 3.4 used `git diff --cached --stat`; same result as the planned command.
+
+## Change Review round 2
+
+- **Provenance:** automatic, from Change Execute's correction packet (working commit `d84d4caba`, prior reviewed delivery `4835a588c`).
+- **Coverage / Stage 1:** `bounded` (CR1-1 correction) / context-integrated in the planner session.
+- **CR1-1:** resolved. The clause appears in the Execute skill's Active-change-returned case and archived-correction bullet, and in the standard's "Which workflow runs it", matching the round 1 disposition and the `change-execution` delta. No other surface changed.
+- **Evidence:** E1 rerun, E2 strict validation, E3 subset (`./osgk-test` and 182 targeted tests) recorded passing in `evidence.md`; strict validation and task completion re-confirmed here. E4 live check remains **waived** (owner). The full declared check was not run by Execute; Change Complete's gate runs it.
+- **Result:** no open finding; delivery stable at `d84d4caba`. Human Acceptance pending.
