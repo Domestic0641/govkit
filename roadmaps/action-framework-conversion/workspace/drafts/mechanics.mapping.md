@@ -1,6 +1,6 @@
 # Mapping: mechanics → held items
 
-Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17, drafted these items as candidates. Work session F1, Claude Opus 5.5 high, 2026-11-17, applied the decisions in `conversion/mechanics/decisions.md` to them.
+Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17, drafted these items as candidates. Work session F1, Claude Opus 5.5 high, 2026-11-17, applied the decisions in `conversion/mechanics/decisions.md` to them. Work session F2, Claude Opus 5.5 high, 2026-11-17, applied the second part of those decisions (J35 and J36).
 
 This file holds draft design text that A4b can adopt. Each item is `held` or `withdrawn`. Its "Decided by" line names what settled it: the planner's judgments (`J<n>`), the owner's answers (`OA<n>`) and the audit dispositions (`AU<n>`). `conversion/mechanics/homes.md` gives every row its home, and the held item that carries its text.
 
@@ -39,34 +39,18 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Rows: M16, M18, M19, M20, M240.
   - Serves: framework; design-command.
   - Decided by: J19, J33, AU13, AU38.
-- **H-M3 · research.execute steps: name what carries the spelled-out reads and writes** (held)
-  - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `research.execute`, the steps of its rows (the rows' passages: `framework.md:306`, `framework.md:311`).
-  - Text, step by step:
-    - Step `investigate`: no change: the step's prose stays.
-    - Step `what-is-established`: `Produces:` `research` › report, unchanged: the record template and the route's writes carry the write.
+- **H-M3 · research.execute steps: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their homes, which the design text already names: M22 has no fixed-procedure read or write, and M23 is written through the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`).
   - Rows: M22, M23.
-  - Serves: not-mechanical; framework.
-  - Decided by: J33, AU38.
-- **H-M4 · idea.propose-sequence steps: name what carries the spelled-out reads and writes** (held)
-  - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `idea.propose-sequence`, the steps of its rows (the rows' passages: `framework.md:344`, `framework.md:356`).
-  - Text, step by step:
-    - Step `single-change-or-sequence`: no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
-    - Step `write-sequence`: `Produces:` `idea` › sequence, unchanged: the record template and the route's writes carry the write.
+  - Decided by: J33, J36.
+- **H-M4 · idea.propose-sequence steps: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, the record template and the route's writes, which the design text already names (`schema/action-schema.md:214`, `:258`, `:379`).
   - Rows: M24, M27.
-  - Serves: framework.
-  - Decided by: J33, AU38.
-- **H-M5 · change.propose steps: name what carries the spelled-out reads and writes** (held)
-  - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `change.propose`, the steps of its rows (the rows' passages: `framework.md:410`, `framework.md:420`, `framework.md:429`).
-  - Text, step by step:
-    - Step `what-solution`: `Ref:` already names helper `openspec-show`.
-    - Step `single-change-or-sequence`: `Ref:` already names fact `sequence.item-status`.
-    - Step `write-meaning`: `Produces:` `change` › proposal; `change` › design, unchanged: the record template and the route's writes carry the write.
+  - Decided by: J33, J36.
+- **H-M5 · change.propose steps: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their homes, which the steps' `Ref:` and `Produces:` fields already name: command `openspec-show`, fact `sequence.item-status`, and the record template and the route's writes.
   - Rows: M29, M32, M34, M35.
-  - Serves: design-command; fact; framework.
-  - Decided by: J20, J33, AU38.
+  - Decided by: J20, J33, J36.
 - **H-M6 · change.write steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `change.write`, the `Ref:` field and a note of steps `read-approved-meaning` (the rows' passages: `framework.md:496`).
@@ -165,13 +149,10 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Rows: M99, M100, M101, M222.
   - Serves: framework; h-existing.
   - Decided by: J23, J33, AU38, AU50.
-- **H-M16 · execution-stop: name what carries the spelled-out reads and writes** (held)
-  - Kind: an addition to a command.
-  - Target: `drafts/review.md`, item `execution-stop`, the Definition (the rows' passages: `drafts/review.md:393`, `drafts/review.md:396`, `drafts/execute.mapping.md:73`).
-  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
+- **H-M16 · execution-stop: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, `command:execution-stop`, whose own Definition already carries the reads and writes.
   - Rows: M102, M103, M224.
-  - Serves: design-command.
-  - Decided by: J23, AU38.
+  - Decided by: J23, J36.
 - **H-M17 · evidence.live-behaviour-check: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/execute.md`, item `evidence.live-behaviour-check`, the Statement (the rows' passages: `drafts/execute.md:126`, `drafts/execute.md:138`).
@@ -207,13 +188,10 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Rows: M110, M111, M112.
   - Serves: framework.
   - Decided by: J22, J33, AU38, AU50.
-- **H-M22 · integration-check: name what carries the spelled-out reads and writes** (held)
-  - Kind: an addition to a command.
-  - Target: `drafts/complete.md`, item `integration-check`, the Definition (the rows' passages: `drafts/complete.md:251`, `drafts/complete.md:254`).
-  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
+- **H-M22 · integration-check: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, `command:integration-check`, whose own Definition already carries the reads and writes.
   - Rows: M113, M114.
-  - Serves: kit-command.
-  - Decided by: J22, AU38.
+  - Decided by: J22, J36.
 - **H-M23 · openspec-archive: name what carries the spelled-out reads and writes** (withdrawn)
   - Withdrawn: the rows keep their home, `command:openspec-archive`, whose own Definition already carries the reads and writes.
   - Rows: M115, M116.
@@ -330,13 +308,10 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Rows: M157, M158, M159.
   - Serves: design-command; h-existing.
   - Decided by: J24, AU38.
-- **H-M40 · session-label: name what carries the spelled-out reads and writes** (held)
-  - Kind: an addition to a command.
-  - Target: `drafts/routing.md`, item `session-label`, the Definition (the rows' passages: `drafts/routing.md:694`, `drafts/routing.md:714`).
-  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
+- **H-M40 · session-label: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, `command:session-label`, whose own Definition already carries the reads and writes.
   - Rows: M160, M161.
-  - Serves: design-command.
-  - Decided by: J24, J33, AU38.
+  - Decided by: J24, J33, J36.
 - **H-M41 · A1: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A1`, the Definition (the rows' passages: `drafts/routing.md:728`).
@@ -372,13 +347,10 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Rows: M167.
   - Serves: design-command.
   - Decided by: J33, AU38.
-- **H-M46 · A7: name what carries the spelled-out reads and writes** (held)
-  - Kind: an addition to a command.
-  - Target: `drafts/routing.md`, item `A7`, the Definition (the rows' passages: `drafts/routing.md:772`).
-  - Text: no added sentence.
+- **H-M46 · A7: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the row keeps its home, `not-mechanical`: item `A7` names no file, record or Git read or write, so there is no text to adopt.
   - Rows: M168.
-  - Serves: not-mechanical.
-  - Decided by: J33, AU38.
+  - Decided by: J33, J36.
 - **H-M47 · sessions.planner: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.planner`, the Statement (the rows' passages: `drafts/sessions.md:23`).
@@ -552,19 +524,19 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Serves: observer-h.
   - Decided by: J33.
 - **H-M72 · Review coverage: name the query** (held)
-  - Kind: a fact definition.
-  - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:27`, step `review.planning/read-plan`, the field `Ref:`.
-  - Text: `Ref:` "`H9` Ledger query, `--kind review --of <baseline>`: whether a review entry for this baseline already exists." The same text for `review.delivery/read-delivery` (`review.md:122`).
+  - Kind: a note for A4b.
+  - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md`, steps `review.planning/read-plan` (`review.md:27`) and `review.delivery/read-delivery` (`review.md:122`), a note for A4b on each.
+  - Text: Note for A4b: "needs helper H9, to build: the query `--kind review --of <baseline>` says whether a review entry for this baseline already exists". It gives no text for `Ref:`.
   - Rows: FN25.
   - Serves: observer-h.
-  - Decided by: J28.
+  - Decided by: J28, J35.
 - **H-M73 · Correction round count: name the query** (held)
-  - Kind: a fact definition.
-  - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:218`, step `review.dispose/correction-reach`, the field `Ref:`; with held item H-R1 (`drafts/review.mapping.md:122`).
-  - Text: `Ref:` "`H9` Ledger query, review rounds so far: counts the review entries of both ledgers since the last reset that H-R1 states."
+  - Kind: a note for A4b.
+  - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:218`, step `review.dispose/correction-reach`, a note for A4b.
+  - Text: Note for A4b: "needs helper H9, to build: review rounds so far, counted over the review entries of both ledgers since the last reset that H-R1 states (`drafts/review.mapping.md:122`)". It gives no text for `Ref:`.
   - Rows: FN27.
   - Serves: observer-h.
-  - Decided by: J28.
+  - Decided by: J28, J35.
 - **H-M74 · An idea's state: name what derives it** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:349`, information `idea-ledger`, the Definition.
@@ -679,12 +651,7 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
 
 ## Still open
 
-No decision settles these points. F1 kept the items as they are and lists them here.
-
-- **H-M3, H-M4 and H-M5** add no text: every step they cover already names the decided home of its rows. AU38 keeps them as held items, and no decision withdraws them.
-- **H-M16, H-M22 and H-M40** add no text: the decided home of every row is the item's own command. AU39 withdraws H-M23 and H-M58 for this reason, but names only those two.
-- **H-M46** adds no text: its one row is `not-mechanical`.
-- **H-M72 and H-M73** name H9 Ledger query in `Ref:`. AU38's rule, that an H item goes in a note and not in `Ref:`, covers H-M1 to H-M64 only, so the two texts are unchanged.
+Nothing is open. J35 and J36 settled the points that F1 listed here.
 
 ## Gaps for the session design
 

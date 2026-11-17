@@ -1,6 +1,6 @@
 # For the owner
 
-Work session S4 wrote this sheet on 2026-11-17 to list what needed your answer before the mechanics inventory could close. Work session F1 brought it up to date on 2026-11-17, after your answer. Each item gives its question number (Q) in the planner's brief, `brief.md`, which has the full evidence. The decisions themselves, word for word, are in `decisions.md`.
+Work session S4 wrote this sheet on 2026-11-17 to list what needed your answer before the mechanics inventory could close. Work session F1 brought it up to date on 2026-11-17, after your answer, and work session F2 corrected it the same day, after Change Review (J34 to J38). Each item gives its question number (Q) in the planner's brief, `brief.md`, which has the full evidence. The decisions themselves, word for word, are in `decisions.md`.
 
 ## What was counted
 
@@ -16,10 +16,12 @@ The inventory (roadmap item A1d) lists every fixed procedure that the new design
 - Every one now has a home. None is undecided.
 - Of the 249 checks and rules in today's code, 165 are kept and 84 are dropped.
 - Of the 57 extension and Paseo parts, 30 are kept and 27 are dropped or retired.
-- Of the 417 test behaviours, 223 are covered by a kept home, 108 are gaps (a kept behaviour that no test checks yet), and 86 retire with their code.
-- 85 pieces of draft design text are **held**: text that A4b adopts into the design (`drafts/mechanics.mapping.md`). 3 more were withdrawn.
+- Of the 417 test behaviours, 223 are covered by a kept home, 86 retire with their code, and 108 are gaps: behaviours that a test checks and the v2 design text does not yet cover. Of the gaps, 57 are behaviours v2 keeps, covered only by held text until A4b adopts it, and 51 are tests of this repository's own tooling, which the design does not describe.
+- 78 pieces of draft design text are **held**: text that A4b adopts into the design (`drafts/mechanics.mapping.md`). 10 more were withdrawn, because they gave no text to adopt.
 
 ## What you were asked
+
+This part restates the questions for a later reader. The text you answered is in `decisions.md`, second part, under "The question put to the owner".
 
 Three kinds of item needed you:
 
@@ -32,20 +34,20 @@ Two questions were not asked, because your earlier directions settle them:
 - **Q1. The session binding and the instructions sent with each message.** What goes: the check, on every message, that the conversation is still inside the confirmed scope, and the reminder within a turn. Your direction of 2026-11-15, "No per-message hook", says that it replaces the scope check of 2026-10-28. That check stays as a fixed rule the agent applies.
 - **Q3. The footer at the end of each reply.** What goes: the footer check. Decision M4 of the execute draft removed footers. On 2026-11-16 you left the question of a reply line to the session design, which decided on no written line unless A4b's live test shows one is needed.
 
-Sixteen questions were asked. Each lists its options and what would be lost.
+Sixteen questions were asked, each with its options. Where the question as put to you named a loss, the item below gives it. Under the recommendation put to you, Q4, Q8, Q10, Q11 and Q17 lose nothing, and their items say so.
 
 **Drops**
 
 - **Q2. Today's frame confirmation command.** The session label takes the frame's place in v2. Should its own machinery be dropped, and should its checks that the target exists and has not changed, and its five recovery classes, be kept? The recovery classes (`retry-safe`, `re-establish`, `new-session`, `owner-action`, `stop`) tell an agent how to recover from a failure. Options: keep the target checks and the classes, or drop the classes too. Lost in either case: the checks of mode, entry and provenance, which v2 does not have.
-- **Q4. How the target is found from the checkout.** The new admission check still has to find the target's folders and branches across every worktree. Should that code be kept there, or dropped with the frame?
+- **Q4. How the target is found from the checkout.** The new admission check still has to find the target's folders and branches across every worktree. Should that code be kept there, or dropped with the frame? Lost under the recommendation: nothing. Only the table that maps an entry to a target kind goes, because v2 has no entries.
 - **Q5. The progress guidance.** Three sentences are added to the prompt at each agent start, asking for brief progress updates during long tool work. Options: keep them as a fixed rule in the instruction file, or drop them. The hook that adds them goes in either case.
 - **Q6. The kit's Pi extension.** Options: keep its entry and its checks of the Pi version and of its own files, or drop them. The label still needs a kit extension. Separately: should the kit's replacement Bash tool go? It does more than serve the confirmation. It refuses two Bash calls at once, refuses when Pi's settings cannot be read, and adds details to an aborted or timed-out call. Lost if it goes: those refusals, and the kit's own wording of those failures. Pi's own Bash tool would take over. The alternative is a kit Bash tool, which would be a hook on every tool call.
 - **Q7. The safety checks of today's action runtime.** These cover paths, schemas, the list of facts, platform path forms, records and templates. Options: keep the 26 that apply to any action and drop the 4 that serve only the frame confirmation; or keep only the path and platform checks.
-- **Q8. The kit installer and updater.** The design does not mention installation, but v2 still has to be installed and upgraded. Keep it as a kit helper outside the actions, or drop it?
+- **Q8. The kit installer and updater.** The design does not mention installation, but v2 still has to be installed and upgraded. Keep it as a kit helper outside the actions, or drop it? Lost under the recommendation: nothing.
 - **Q9. The pinned OpenSpec version.** Keep the private store and the pinned entry, behind the OpenSpec preflight command, or drop them? Separately, the hook that sends an `openspec` typed by hand to the pinned version goes with the Bash tool. Lost: an agent that types `openspec` by hand gets whatever is installed on the machine.
-- **Q10. Line endings.** The practice archive reads Windows line endings as Unix ones, and stops on a file that mixes them. Keep or drop?
-- **Q11. Local residue.** One file that nothing uses, with its five tests. Keep or drop?
-- **Q17. The extension's entry, imports and project check.** Keep, with the project check moved to the command that already runs it outside Pi, or drop?
+- **Q10. Line endings.** The practice archive reads Windows line endings as Unix ones, and stops on a file that mixes them. Keep or drop? Lost under the recommendation: nothing.
+- **Q11. Local residue.** One file that nothing uses, with its five tests. Keep or drop? Lost under the recommendation: nothing.
+- **Q17. The extension's entry, imports and project check.** Keep, with the project check moved to the command that already runs it outside Pi, or drop? Lost under the recommendation: nothing.
 - **Q18. Today's session helper and its Paseo parts.** The checks cover the launcher, the session title, the model pair, the workspace and the packet. The session design says that the Paseo adapter is built from today's helper. Keep them, behind `osgk session` and the Paseo adapter, or drop them? Two fixed texts that only name Paseo would be retired either way.
 - **Q13, the host limit.** Today the Paseo code runs only on this Linux host. Keep that refusal in the adapter, or drop it?
 
@@ -94,6 +96,8 @@ The planner wrote these on 2026-11-17. Each id is a judgment in `decisions.md`. 
 
 The planner decided the rest without you, because none of it is a drop, a gap or a conflict. J19 to J25 place each step's reads and writes. J26 to J28 name the observer of each fact. J29 to J31 have the tests follow their code. J32 sets the state of each helper: two new helpers are added, one that reads a target's records at a named commit and one that lists a change's links for the archive, and four other proposed helpers are not added. J33 confirms the rows that had only one possible home. All 60 audit items were accepted, two of them in part (AU1 to AU60).
 
+After Change Review, the planner added J34 to J38, the second part of `decisions.md`. They correct this sheet, the held text and the record of what you were asked. They change no home and needed no answer from you.
+
 ## Your answers
 
 You answered on 2026-11-17. Your whole reply, word for word:
@@ -123,7 +127,8 @@ Q1 and Q3 were not asked. J1 and J3 decide them from your earlier directions.
 
 ## Still open
 
-No row is waiting for a decision. These points about the held text are left as they are, and `drafts/mechanics.mapping.md` ("Still open") gives the detail:
+No row is waiting for a decision, and no point about the held text is open (J35, J36).
 
-- Seven held items add no text: H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46. No decision withdraws them.
-- Two held items, H-M72 and H-M73, name a helper in a step's `Ref:` field, which only catalogue ids should do. The audit's fix for this covers H-M1 to H-M64 only.
+One point is yours to decide when you accept the change (J37):
+
+- **The cost record in the replay.** The roadmap's proof says that every step done by hand in the replayed completion run maps to a helper or H item. Three replay rows do not: reading what the session cost record must hold (RP10), and computing turn, cache and output totals with a throwaway script (RP16, RP17). They were a task of that one change, `draft-execute-workflow`. The v2 design has no cost record, so no step, helper or H item carries them, and none was added. The rest of that work, finding each session's own file from its reference (RP12, RP13, RP15), is carried by `osgk session` `read`. For a Paseo agent no code of today's kit does it, so the Paseo adapter's `read` must. You can accept this narrowing of the proof, or ask for a helper that totals a session's cost.

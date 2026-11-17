@@ -347,6 +347,9 @@ Row counts are the `homes.md` rows whose "Decided by" cell names the id.
 | `for-owner.md` | F1 | simplified | Parts 1 to 3 now state each question as it was put to the owner, with its options and what is lost. Terms are explained at first use. "Proven in daily use" and the prediction were removed. Parts 4 and 5 are short lists with their ids. | The owner's reply is kept word for word. |
 | `../../STATUS.md`, the A1d section | F1 | simplified | Written for a reader new to the change: what it did, where the results are, the counts in a table and the sittings. | Commit names and ids were kept, as in the other sections. |
 | `helpers.md` | F1 | kept | Each line gained its decided use and, for H items, its state. | The existing wording is S4's and the audit found no fault in it. |
+| `../../drafts/mechanics.mapping.md` | F2 | simplified | 11 passages: the header line naming F2; the seven withdrawn items H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46, each now one "Withdrawn:" line in H-M23's form; H-M72 and H-M73, rewritten as notes for A4b in J35's words; "Still open", now one line saying nothing is open. | — |
+| `for-owner.md` | F2 | simplified | 12 passages: the opening line; the test counts in J34's words; the held count; a lead line in part 2 saying it restates the questions; the sentence on what each question lists; "Lost under the recommendation: nothing" on Q4, Q8, Q10, Q11 and Q17; a paragraph in part 4 on J34 to J38; "Still open", now J37's point for acceptance. | — |
+| `../../STATUS.md`, the A1d section | F2 | simplified | 7 passages: the held count; the `decisions.md` and `for-owner.md` lines (J38); the test row (J34); the F2 sitting row; "Still open", now J37's point; "Next". | The other sitting rows were left for the orchestrator. |
 
 ## Undecided
 
@@ -354,7 +357,36 @@ Undecided: none.
 
 ## Still open
 
-These are points about held text that no decision settles. F1 leaves them, and `../../drafts/mechanics.mapping.md` ("Still open") gives the detail:
+Nothing is open. F1 listed nine points about held text here. J35 and J36 settled them, and F2 applied them ("F2: the second part applied", below).
 
-- H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 add no text, and no decision withdraws them.
-- H-M72 and H-M73 still name H9 in `Ref:`, because AU38 covers H-M1 to H-M64 only.
+# F2: the second part applied
+
+Work session F2 (Claude Opus 5.5 high, 2026-11-17) applied the planner's judgments J34 to J38, the second part of `decisions.md`, written after Change Review round 1. It decided nothing itself. Commit: `F2 fixes`.
+
+## What F2 found
+
+- **F1's "Undecided":** none. F1's "Still open" list (nine points about held text) is what J35 and J36 settle.
+- **`--check final` at `1aaf2939`, before any edit:** every section passed (exit 0). There was no failure to fix.
+
+## Where each judgment was applied
+
+- **J34 (the test counts):** `for-owner.md`, "What was counted", the sentence on test behaviours, in J34's words. `../../STATUS.md`, the A1d count table, the test row: "223 covered, 108 gaps (57 `design`, 51 `outside-conversion`), 86 retired with their code". The split was checked against `homes.md` (57 `design`, 51 `outside-conversion`, 223 `covered`, 86 `retired-with-code`). No home changed.
+- **J35 (an H item in `Ref:`):** `../../drafts/mechanics.mapping.md`:
+  - H-M72: kind "a note for A4b", on steps `review.planning/read-plan` and `review.delivery/read-delivery`, with J35's text; no text for `Ref:`. Decided by: J28, J35.
+  - H-M73: kind "a note for A4b", on step `review.dispose/correction-reach`, with J35's text; no text for `Ref:`. Decided by: J28, J35.
+  - Every other held item from H-M65 on was checked for an H item in `Ref:`. None names one, so no other item changed. H-M74 names H6 in a Definition sentence, not in `Ref:`, and is unchanged.
+  - Both items stay `held`. FN25 and FN27 keep their homes and their `homes.md` lines.
+- **J36 (seven held items that add no text):** `../../drafts/mechanics.mapping.md`: H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 are `withdrawn`, each with a "Withdrawn:" line in H-M23's form, its rows, and its earlier judgments with J36 in "Decided by" (AU38 removed). `homes.md`: the citation "text: held H-M<n>" of those seven was removed from the locators of M22, M23, M24, M27, M29, M32, M34, M35, M102, M103, M113, M114, M160, M161, M168 and M224; the rest of each locator, the home and the decision are unchanged. The "Still open" sections now say that nothing is open: `../../drafts/mechanics.mapping.md`, `for-owner.md` (its list of held-text points removed) and F1's section of this file.
+- **J37 (the cost record in the replay):** `facts-needed.md`, FN23's "Observed by, as written": the mapping is `session` `read`, which the Paseo adapter's `read` must do for a Paseo agent; `GAP resolved: FN23` in `replay.md` covers only RP12, RP13 and RP15; RP10, RP16 and RP17 have no home, because v2 defines no cost record. `for-owner.md`, "Still open": the point for the owner at acceptance. `../../STATUS.md`, the A1d section, "Still open": the same point. `replay.md` is unchanged.
+- **J38 (what the owner was asked):** `for-owner.md`: part 2 opens by saying it restates the questions for a later reader and that the text the owner answered is in `decisions.md`, second part; the sentence that each question "lists its options and what would be lost" now says where a loss is given, and Q4, Q8, Q10, Q11 and Q17 say "Lost under the recommendation: nothing"; part 4 gains a paragraph on J34 to J38. `../../STATUS.md`, the A1d section: the `for-owner.md` line no longer says "as put to the owner", and the `decisions.md` line names its second part. The copying into `decisions.md` is the orchestrator's and was already done (`27eb2f7a`).
+
+## Other changes that follow
+
+- **Held count:** 88 items, of which 78 are held and 10 withdrawn (H-M3, H-M4, H-M5, H-M16, H-M22, H-M23, H-M40, H-M46, H-M58 and H-M77). `for-owner.md` and the A1d section of `../../STATUS.md` give these counts.
+- **`../../STATUS.md`, the A1d section:** the F2 row of the sitting table names the model and the work, with its state left for the orchestrator to complete. "Next" names the correction round's checks, then Change Review again.
+- **`helpers.md`:** unchanged. No home changed, and it names none of the withdrawn items.
+- **`--check final` after the edits:** every section passed (exit 0).
+
+## Undecided
+
+Undecided: none.

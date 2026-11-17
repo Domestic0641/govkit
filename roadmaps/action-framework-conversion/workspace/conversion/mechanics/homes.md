@@ -38,20 +38,20 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M19 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M2 | J33 |
 | M20 | design-command | `command:session` (`drafts/sessions.md:462`), `start` and `wait`; text: held H-M2 | J19 |
 | M21 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33, AU14 |
-| M22 | not-mechanical | what to read is the agent's judgment of the question or task; the step names no fixed file list; text: held H-M3 | J33 |
-| M23 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M3 | J33 |
-| M24 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M4 | J33 |
+| M22 | not-mechanical | what to read is the agent's judgment of the question or task; the step names no fixed file list | J33 |
+| M23 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33 |
+| M24 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33 |
 | M25 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`) | J19 |
 | M26 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none: a stop; the text names no file, record or Git read or ") | J33 |
-| M27 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M4 | J33 |
+| M27 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33 |
 | M28 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33, AU14 |
-| M29 | design-command | `command:openspec-show` (`framework.md:2573`); text: held H-M5 | J20 |
+| M29 | design-command | `command:openspec-show` (`framework.md:2573`) | J20 |
 | M30 | h-existing | `h:H3` Concurrent-work overlap (`docs/rule-mechanics.md:81`) | J20 |
 | M31 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none at this step: fixes the change's name; the folder is cr") | J33 |
-| M32 | fact | FN5; text: held H-M5 | J20 |
+| M32 | fact | FN5 | J20 |
 | M33 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none: a stop; names no file, record or Git read or write bey") | J33 |
-| M34 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`); text: held H-M5 | J20 |
-| M35 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M5 | J33 |
+| M34 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`) | J20 |
+| M35 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33 |
 | M36 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | J33, AU14 |
 | M37 | h-new | H17 Chain reader (`helpers.md`); text: held H-M6 | J20 |
 | M38 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M6 | J33 |
@@ -118,8 +118,8 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M99 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M15 | J33 |
 | M100 | h-existing | `h:H6` Target state (`docs/rule-mechanics.md`); text: held H-M15 | J23 |
 | M101 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M15 | J33 |
-| M102 | design-command | `command:execution-stop` (`drafts/review.md:384`); text: held H-M16 | J23 |
-| M103 | design-command | `command:execution-stop` (`drafts/review.md:384`); text: held H-M16 | J23 |
+| M102 | design-command | `command:execution-stop` (`drafts/review.md:384`) | J23 |
+| M103 | design-command | `command:execution-stop` (`drafts/review.md:384`) | J23 |
 | M104 | not-mechanical | the fixture commits are the check's own work in a scratch copy, not a record of the change; text: held H-M17 | J21 |
 | M105 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M17 | J33 |
 | M106 | kit-command | `command:openspec-archive-rehearsal` (`framework.md:2539`); text: held H-M18 | J22 |
@@ -129,8 +129,8 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M110 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`); text: held H-M21 | J22 |
 | M111 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M21 | J33 |
 | M112 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M21 | J33 |
-| M113 | kit-command | `command:integration-check` (`drafts/complete.md:242`); text: held H-M22 | J22 |
-| M114 | kit-command | `command:integration-check` (`drafts/complete.md:242`); text: held H-M22 | J22 |
+| M113 | kit-command | `command:integration-check` (`drafts/complete.md:242`) | J22 |
+| M114 | kit-command | `command:integration-check` (`drafts/complete.md:242`) | J22 |
 | M115 | design-command | `command:openspec-archive` (`drafts/complete.md:259`) | J22 |
 | M116 | design-command | `command:openspec-archive` (`drafts/complete.md:259`) | J22 |
 | M117 | fact | FN1; text: held H-M24 | J24 |
@@ -176,15 +176,15 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M157 | design-command | `command:follow-up` (`drafts/routing.md:648`); text: held H-M39 | J24 |
 | M158 | design-command | `command:follow-up` (`drafts/routing.md:648`); text: held H-M39 | J24 |
 | M159 | h-existing | `h:H-A1d-1` (`drafts/routing.mapping.md:320`); text: held H-M39 | J24 |
-| M160 | design-command | `command:session-label` (`drafts/routing.md:685`); not built; text: held H-M40 | J33 |
-| M161 | design-command | `command:session-label` (`drafts/routing.md:685`); text: held H-M40 | J24 |
+| M160 | design-command | `command:session-label` (`drafts/routing.md:685`); not built | J33 |
+| M161 | design-command | `command:session-label` (`drafts/routing.md:685`) | J24 |
 | M162 | design-command | `command:admission` (`framework.md:2385`); not built; text: held H-M41 | J33 |
 | M163 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none: a table of owner intents and entry actions") | J33 |
 | M164 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M42 | J33 |
 | M165 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M43 | J33 |
 | M166 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M44 | J33 |
 | M167 | design-command | `command:session-label` (`drafts/routing.md:685`); not built; text: held H-M45 | J33 |
-| M168 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none designed here: launches stay with today's session helpe"); text: held H-M46 | J33 |
+| M168 | not-mechanical | the row records that the unit names no file, record or Git read or write ("none designed here: launches stay with today's session helpe") | J33 |
 | M169 | design-command | `command:session` (`drafts/sessions.md:462`); not built; text: held H-M47 | J33 |
 | M170 | fact | FN8, FN22; text: held H-M47 | J25 |
 | M171 | kit-command | `command:worktree` (`framework.md:2709`); text: held H-M48 | J25 |
@@ -240,7 +240,7 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M221 | h-existing | `h:H14` Checkpoint publish and receive (`docs/rule-mechanics.md`); text: held H-M56 | J25 |
 | M222 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`); text: held H-M15 | J23 |
 | M223 | fact | FN8; text: held H-M7 | J21 |
-| M224 | design-command | `command:execution-stop` (`drafts/review.md:384`); text: held H-M16 | J23 |
+| M224 | design-command | `command:execution-stop` (`drafts/review.md:384`) | J23 |
 | M225 | framework | the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`); text: held H-M62 | J21 |
 | M226 | design-command | `command:admission` (`framework.md:2385`); held H-K1; text: held H-M9 | J22 |
 | M227 | kit-command | `command:openspec-archive-rehearsal` (`framework.md:2539`); today's kit has it in `bin/openspec-archive-rehearsal.mjs`; text: held H-M9 | J33 |

@@ -937,15 +937,19 @@ adoption is A4b's. The results are in `conversion/mechanics/`:
 
 - `homes.md`: the home of each of the 1017 rows, and the decision behind
   it. None is undecided.
-- `drafts/mechanics.mapping.md`: 85 held items of draft design text for
-  A4b, and 3 withdrawn.
+- `drafts/mechanics.mapping.md`: 78 held items of draft design text for
+  A4b, and 10 withdrawn because they gave no text to adopt.
 - `helpers.md`: every command, H item and `osgk` subcommand, the rows
   whose home uses it, and the decided state of each H item. H17 Chain
   reader and H19 Link inventory are added.
 - `decisions.md`: the planner's judgments (J1 to J33), the audit's 60
-  items (AU1 to AU60) and the owner's answers (OA2, OA4 to OA18).
-- `for-owner.md`: the questions as put to the owner, the planner's
-  recommendations and the owner's answer.
+  items (AU1 to AU60) and the owner's answers (OA2, OA4 to OA18). Its
+  second part holds the judgments added after Change Review (J34 to J38)
+  and the text of the question the owner answered.
+- `for-owner.md`: the questions restated for a later reader, the
+  planner's recommendations, the owner's answer and the one point left for
+  acceptance. The text the owner answered is in `decisions.md`, second
+  part.
 
 Counts by kind of row:
 
@@ -955,7 +959,7 @@ Counts by kind of row:
 | Facts the steps need (`FN`) | 48 | 30 an observer to build, 15 an existing observer, 3 not a fact |
 | Checks and rules in code (`K`) | 249 | 138 a helper, 26 a runtime check, 1 a rule; 84 dropped |
 | Extension and Paseo parts (`P`) | 57 | 26 the Paseo adapter, 2 the Pi adapter, 2 an `osgk` command; 22 dropped, 5 retired |
-| Test behaviours (`T`) | 417 | 223 covered, 108 gaps, 86 retired with their code |
+| Test behaviours (`T`) | 417 | 223 covered, 108 gaps (57 `design`, 51 `outside-conversion`), 86 retired with their code |
 | Small code exports (`X`) | 3 | no behaviour |
 
 | Sitting | Model | Work | State |
@@ -968,12 +972,21 @@ Counts by kind of row:
 | S5 audit and replay | Claude Opus 5.5 high | `audit.md`, `replay.md` | done, `S5 audit` (`60232a47`): 60 items, 28 material and 32 minor |
 | Planner judgments and the owner's read | the planner (Claude Fable 5.2 medium), with the owner | J1 to J33, AU1 to AU60, the question put to the owner; the owner's answer, "Appprve all" | done, 2026-11-17, `a33e2a78` to `5a5bd343`; copied into `decisions.md` (`c9966b23`) |
 | F1 decisions applied | Claude Opus 5.5 high | the audit's fixes, `homes.md`, the held items, `helpers.md`, the owner's sheet | done, `F1 homes` (`0a66fb2a`), `F1 held items` (`42ef42b3`), `F1 owner sheet` (`25e4064c`), `F1 done` (`ccecf8f6`); check passed |
-| F2 spare fix | none | none | not needed: F1 passed `--check final` with nothing undecided |
+| F2 spare fix | Claude Opus 5.5 high | J34 to J38, after Change Review round 1 | `F2 fixes`; state left for the orchestrator to complete |
 
-- **Still open.** No row waits for a decision. Seven held items add no
-  text, and two name a helper in `Ref:` (`drafts/mechanics.mapping.md`,
-  "Still open").
-- **Next.** The change's tasks and evidence, then Change Review.
+- **Still open.** No row waits for a decision, and no point about the
+  held text is open. One point is for the owner at acceptance (J37). The
+  roadmap's proof says every step done by hand in the replayed completion
+  run maps to a helper or H item. Three replay rows do not: reading what
+  that run's session cost record must hold, and computing its turn, cache
+  and output totals with a throwaway script (RP10, RP16, RP17). The v2
+  design has no cost record, so nothing carries them. Finding each
+  session's own file (RP12, RP13, RP15) is carried by `osgk session`
+  `read`; for a Paseo agent, the Paseo adapter's `read` must do it. The
+  owner accepts this narrowing, or asks for a helper that totals a
+  session's cost.
+- **Next.** The correction round's checks and evidence, then Change
+  Review again.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
