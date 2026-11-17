@@ -92,4 +92,3 @@ or on a planner judgment that cites a direction the owner had already given.
 | Support files (`tests/support/`) | 9 |
 | Other files under `tests/` | 19 |
 | Test files outside `tests/` | 3 |
-
