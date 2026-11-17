@@ -175,3 +175,115 @@
 - draft-section: Preamble
 - place: last
 - source: AD75; draft item `drafts/routing.md` › Preamble › `follow-ups`
+
+# Templates, examples and the adapter sections
+
+## OP-E20 · copy the drafted `change-ledger/review.md` to `K/templates/change-ledger/review.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/change-ledger/review.md`
+- to: `openspec-kit2/templates/change-ledger/review.md`
+- source: AD8; review H-T1
+
+## OP-E21 · copy the drafted `idea-ledger/review.md` to `K/templates/idea-ledger/review.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/idea-ledger/review.md`
+- to: `openspec-kit2/templates/idea-ledger/review.md`
+- source: AD9; review H-T2
+
+## OP-E22 · copy the drafted `change-ledger/review-disposition.md` to `K/templates/change-ledger/review-disposition.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/change-ledger/review-disposition.md`
+- to: `openspec-kit2/templates/change-ledger/review-disposition.md`
+- source: AD10; review H-T3
+
+## OP-E23 · copy the drafted `idea-ledger/review-disposition.md` to `K/templates/idea-ledger/review-disposition.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/idea-ledger/review-disposition.md`
+- to: `openspec-kit2/templates/idea-ledger/review-disposition.md`
+- source: AD11; review H-T4
+
+## OP-E24 · copy the drafted `examples/change-ledger/review.md` to `K/templates/examples/change-ledger/review.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger/review.md`
+- to: `openspec-kit2/templates/examples/change-ledger/review.md`
+- source: AD12; review H-T5
+
+## OP-E25 · copy the drafted `examples/idea-ledger/review.md` to `K/templates/examples/idea-ledger/review.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/idea-ledger/review.md`
+- to: `openspec-kit2/templates/examples/idea-ledger/review.md`
+- source: AD13; review H-T5
+
+## OP-E26 · copy the drafted `examples/change-ledger-run.md` to `K/templates/examples/change-ledger-run.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger-run.md`
+- to: `openspec-kit2/templates/examples/change-ledger-run.md`
+- source: AD14; review H-T5; execute H-T4; complete H-T5
+
+## OP-E27 · copy the drafted `examples/idea-ledger-run.md` to `K/templates/examples/idea-ledger-run.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/idea-ledger-run.md`
+- to: `openspec-kit2/templates/examples/idea-ledger-run.md`
+- source: AD15; review H-T5
+
+## OP-E28 · copy the drafted `examples/timeline.md` to `K/templates/examples/timeline.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/timeline.md`
+- to: `openspec-kit2/templates/examples/timeline.md`
+- source: AD16; review H-T5; execute H-T6; complete H-T6
+
+## OP-E29 · copy the drafted `examples/change-ledger/review-disposition.md` to `K/templates/examples/change-ledger/review-disposition.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger/review-disposition.md`
+- to: `openspec-kit2/templates/examples/change-ledger/review-disposition.md`
+- source: AD17; review H-T6
+
+## OP-E30 · copy the drafted `change-ledger/evidence.md` to `K/templates/change-ledger/evidence.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/change-ledger/evidence.md`
+- to: `openspec-kit2/templates/change-ledger/evidence.md`
+- source: AD35; execute H-T1–H-T6
+
+## OP-E31 · copy the drafted `examples/change-ledger/evidence.md` to `K/templates/examples/change-ledger/evidence.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger/evidence.md`
+- to: `openspec-kit2/templates/examples/change-ledger/evidence.md`
+- source: AD38; execute H-T5
+
+## OP-E32 · copy the drafted `change-ledger/acceptance.md` to `K/templates/change-ledger/acceptance.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/change-ledger/acceptance.md`
+- to: `openspec-kit2/templates/change-ledger/acceptance.md`
+- source: AD60; complete H-T1
+
+## OP-E33 · copy the drafted `change-ledger/completion.md` to `K/templates/change-ledger/completion.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/change-ledger/completion.md`
+- to: `openspec-kit2/templates/change-ledger/completion.md`
+- source: AD61; complete H-T2
+
+## OP-E34 · copy the drafted `examples/change-ledger/acceptance.md` to `K/templates/examples/change-ledger/acceptance.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger/acceptance.md`
+- to: `openspec-kit2/templates/examples/change-ledger/acceptance.md`
+- source: AD62; complete H-T3
+
+## OP-E35 · copy the drafted `examples/change-ledger/completion.md` to `K/templates/examples/change-ledger/completion.md`
+- kind: copy-file
+- from: `roadmaps/action-framework-conversion/workspace/drafts/templates/examples/change-ledger/completion.md`
+- to: `openspec-kit2/templates/examples/change-ledger/completion.md`
+- source: AD63; complete H-T4
+
+## OP-E36 · copy the drafted routing Adapter section to `K/docs/cutover-adapter.md`
+- kind: copy-section
+- draft: `roadmaps/action-framework-conversion/workspace/drafts/routing.md`
+- section: Adapter
+- to: `openspec-kit2/docs/cutover-adapter.md`
+- source: AD93, AD94, AD95, AD96, AD97, AD98, AD99 (adapter items A1 to A7); place given by design D4
+
+## OP-E37 · copy the drafted Harness adapters section to `K/docs/harness-adapters.md`
+- kind: copy-section
+- draft: `roadmaps/action-framework-conversion/workspace/drafts/sessions.md`
+- section: Harness adapters
+- to: `openspec-kit2/docs/harness-adapters.md`
+- source: AD139, AD140, AD141 (harness adapters Pi, Claude Code, Paseo); place given by design D4
