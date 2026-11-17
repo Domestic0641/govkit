@@ -196,10 +196,12 @@ behind a heavy run. Other projects and older checkouts are not coordinated
 unless they follow the shared rule in the Kit's
 [Share the host test lock](../.openspec-kit/standards/testing-and-evidence.md#share-the-host-test-lock).
 Each OSGK heavy run is one test group in that rule's sense: one `runTests`
-call (which itself starts a `node --test` process per size) bounded by its
-240 s lane timeout. The lock is taken after the static check and size
-refusal, before the lane timer starts, so waiting does not count toward lane
-time.
+call (which itself starts a `node --test` process per size). Its limits are
+these: the 240 s lane timeout fails the run after it ends but does not stop
+it; each `node --test` process is stopped by its per-file timeout; and the
+pre-integration check is also stopped by its 900 s check timeout. The lock is
+taken after the static check and size refusal, before the lane timer starts,
+so waiting does not count toward lane time.
 
 - **Holder note:** the holder writes `/tmp/host-test.lock.note` (checkout,
   branch, start time). A run that finds the lock busy prints

@@ -32,3 +32,10 @@
 
 ## Task 3.3: live agent-behaviour check
 - **Waived** by the owner (2026-11-16) for the new standard subsection and the `docs/testing.md` section. Not run. This is "waived", not "passed".
+
+## Change Review round 1 remediation (RF1, RF2) — new Change Execute
+- **RF1:** `docs/testing.md` "One test run at a time per host": kept "one test group (one `runTests` call)"; replaced "bounded by its 240 s lane timeout" with the real limits: the 240 s lane timeout fails the run after it ends but does not stop it; each `node --test` process is stopped by its per-file timeout; the pre-integration check is also stopped by its 900 s check timeout. No code change. Execution-owned rewrite: re-read for meaning; no rule changed.
+- **RF2:** `tests/host-test-lock.test.mjs`: the fixed 1 s sleep is replaced by polling captured stderr every 50 ms (upper limit 10 s) for the waiting line; the pending heavy call is released and awaited, and the guard timer cleared, in `finally`. Same proof obligation (Automated Evidence 1).
+- `node --test tests/host-test-lock.test.mjs`: 6 of 6 pass, 1.8 s (new test about 75 ms). `./osgk-test`: exit 0. `openspec validate host-test-lock-contract --strict`: valid. `git diff --cached --check`: clean.
+- Pre-integration check on the staged correction (`./osgk integration-check run`, tree before this entry `5a4626507c7e2752b33b742bc37e25325b3dd65f`): `pre-integration check: pass`; declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; command `["node","scripts/pre-integration-check.mjs"]`; exit 0; duration 131698 ms; mode full. Limitation: lane 131.4 s against the 120 s budget (over budget, not failed; timeout 240 s). An earlier identical run in this session also passed.
+- RF3 was done by the planner (design.md D3); not touched here.

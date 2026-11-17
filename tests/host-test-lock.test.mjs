@@ -104,16 +104,19 @@ test('the fast tier never waits on a held lock; heavy runs do', {skip: flockSkip
   let stderr = '';
   process.stderr.write = (chunk) => { stderr += chunk; return true; };
   let timer;
+  let heavy;
   const resolveBase = () => TEST_LIMITS; // current limits as the base: the ratchet passes and no git runs
   const holder = await acquireHostTestLock({lockPath, env: cleanEnv(), cwd: '/holder/checkout', write() {}});
   try {
     assert.equal(holder.status, 'held');
     // Positive control: a run that takes the lock does wait behind the holder.
     let settled = false;
-    const heavy = runTests({files: [], hostLock: {lockPath}, resolveBase}).then((code) => { settled = true; return code; });
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    assert.equal(settled, false);
+    heavy = runTests({files: [], hostLock: {lockPath}, resolveBase}).then((code) => { settled = true; return code; });
+    for (let waited = 0; !/waiting for the host test lock/.test(stderr) && waited < 10000; waited += 50) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
     assert.match(stderr, /waiting for the host test lock/);
+    assert.equal(settled, false);
     // Claim: with the lock still held, a run with hostLock false does not wait.
     stderr = '';
     const guard = new Promise((resolve) => { timer = setTimeout(resolve, 5000, 'timed out'); });
@@ -124,7 +127,9 @@ test('the fast tier never waits on a held lock; heavy runs do', {skip: flockSkip
     holder.release();
     assert.equal(await heavy, 0);
   } finally {
+    clearTimeout(timer);
     holder.release();
+    if (heavy) await heavy; // the pending heavy call is released and awaited even when an assertion failed
     process.stderr.write = realWrite;
     if (marker !== undefined) process.env.OSGK_HOST_TEST_LOCK = marker;
   }
