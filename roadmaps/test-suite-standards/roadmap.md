@@ -8,7 +8,9 @@ to bound each change's total test cost, and later that day to add a host
 test lock (Item 3e) and CI as the long-term direction (Item 5), then after
 a Fable 5.2 review to move the lock into the shared runner and split Items
 4 and 5, and later that day to add a shared host lock contract (Item 3f), and on 2026-11-17 from a
-Fable 5.2 advisory: lane budget accepted, Item 3g added, Item 5b narrowed.
+Fable 5.2 advisory: lane budget accepted, Item 3g added, Item 5b narrowed;
+later that day Item 3g became a Kit rule with a project hook, and Item 5a's
+hosted measurement was recorded.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -371,9 +373,14 @@ Every part:
   archive keeps one full run, and that run decides the result. The item's
   plan defines what counts as touched and when a round falls back to a
   full run.
+- **Form (owner, 2026-11-17):** the rule ships as a Kit lifecycle rule,
+  not an OSGK-only practice. Each project defines its own test-selection
+  hook that names the tests a fix touched. A project without a hook falls
+  back to a full run in each fix round.
 - **Dependencies:** None.
 - **Boundaries:** Final gates (practice archive and the integration
-  check before integration) are never narrowed. Covers fix rounds only;
+  check before integration) stay full in every project, with or without a
+  hook. Covers fix rounds only;
   general selection stays with the
   [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
   improvement, which this item does not use.
@@ -446,6 +453,11 @@ first candidate because the repository is on GitHub.
   start (2026-11-17).
 - **Next usable state:** Every published `main` has a CI result, and the
   limits have numbers from a machine other than this host.
+- **Hosted measurement (2026-11-17):** on a 2-CPU GitHub-hosted runner
+  the change lane took 204.4 s: over the 120 s budget, under the 240 s
+  timeout. This is report-only CI data. It does not reopen lane-time
+  reduction (closed on 2026-11-17 at the 120 s budget); it informs Item 5b
+  and the open CPU-time decision.
 
 #### Item 5b - lifecycle uses CI results
 
