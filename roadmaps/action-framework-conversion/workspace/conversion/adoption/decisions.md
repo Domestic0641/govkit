@@ -489,3 +489,112 @@ S2's lines for these entries stand above. These lines say where each one goes.
 
 - S3's own new texts and the owner sheet were read again as their readers would read them. `progress.md`, "S3", has the "Rewrite coverage" table.
 - S2's new texts in Statements, steps and Definitions were read once more in the candidate. None carries a date, an attribution, a decision id or history, and S3 replaced none of them for wording. The eight "What carries it." paragraphs are the one case where S3 changed what S2 placed, and the reason is in "What the read of the whole set found".
+
+## The owner's stop
+
+The owner answered on 2026-11-17. These subsections are copied word for word from `C/plan-review.md` at commit `17e599cc0fb9f5ec6cd9b0932cbc24e8420fdef1`, section "Execute escalation: the owner's stop before adoption (design D7)".
+
+### Audit dispositions
+
+- **AU1** · accepted, no text change. The schema line pointers of the
+  twelve held mechanics items (AD193, AD195, AD199, AD205, AD209, AD210,
+  AD215, AD220, AD221, AD222, AD229, AD233) are dropped on purpose: a
+  line number in another file goes stale, and the kit's other pointers
+  name sections. This line is the record of that decision. F1 writes no
+  operation for it.
+- **AU2** · accepted, no text change. The "Not spliced" line for
+  `drafts/review.md` › Information › `change-ledger` reads, corrected:
+  "Every sentence of this copy is in the merged item, except the
+  acceptance and completion entry sentences that complete H-I1 and H-I2
+  replace, and the Kit source, which the merged copy rewrites." This
+  line is the correction. F1 writes no operation for it.
+- **AU3** · accepted. The sheet's counts of part 1 overlap: eleven
+  entries have both an operation of P1 and a decision line of S2 (the
+  adapter items AD93 to AD99 and AD139 to AD141, and AD271), so 80, 19
+  and 193 cover 282 entries, not 292. The owner was told at the stop.
+  F1 adds that sentence to part 5 of the sheet.
+- **AU4** · accepted. The planner's recommendations for Q12 and Q13 are
+  below, with the cost of each option and what is not known.
+
+No audit item contradicts a recommendation of the sheet. The planner
+agrees with the sheet's recommendation (a) for each of Q1 to Q11.
+
+### State line
+
+The label was lost in unlabelled-1, unlabelled-2 and unlabelled-3
+(`C/live-check/results.md`), so design D5 requires this question.
+
+- **Question (Q14).** Is a written state line added to every reply?
+- **Proposed text.** In `K/framework.md` › Rules › `sessions.planner` ›
+  Statement, the paragraph "No state line." is replaced by:
+
+  > **State line.** End every reply that follows a change or an effect with one line: `Label: <mode> · <target> · <scope or action>`, copied from what `osgk session-label show` printed in this turn. With no label, the line is `Label: none (READ-ONLY)`. Never write the line from memory.
+
+- **Options.** (a) Not added now: Q13's wording is tried first, and the
+  question returns to the owner only if L2's unlabelled probe fails
+  again. (b) Added now, with or without Q13's wording, and proved by L2.
+- **Recommendation: (a).** The recorded decision is no state line unless
+  the live test shows it is needed (sessions H-A6b-7, decision 1). The
+  loss here follows a wording that dropped the read, and a wording with
+  the read passed 3 of 3 with no state line. A state line costs every
+  reply a line and every session about 45 words.
+- **Not known.** Whether a state line would itself have prevented these
+  three edits: it is written at the end of a reply, after the edit.
+- **Owner's answer:** "14 - not now" (OA14 below): option (a), no state
+  line is added.
+
+### Owner's answers
+
+The owner answered on 2026-11-17, over several messages in this planner
+session. Each answer is given in the owner's words.
+
+- **OA1** (Q1) · "ok agree that you shuld add the refs to the steps."
+  Option (a): S3's list as the sheet gives it, with `Applies: linked`
+  for `sessions.from-a-follow-up` and `sessions.another-repository`.
+  Sorting: no change. The owner also noted: "tehre is an open question
+  whether they should be copied in full or referenced with a quick
+  ability for the agent to retreive them on demand". That is left for
+  the runtime's renderer and recorded in `W/HANDOFF.md` item 44; no
+  text is adopted for it.
+- **OA2 to OA9** (Q2 to Q9) · "q2 -q9 deferred until this decision is
+  made." The decision is where ideas and changes live in Git and when a
+  change forks, which the owner will take outside this change, after an
+  independent assessment ("it seems to me that we need an intentional
+  and strategic decision"). The owner then approved that this change
+  goes on without them ("approve"). Sorting: change within the plan.
+  No text of Q2 to Q9 is adopted and no operation is written.
+  `W/HANDOFF.md` item 44 lists the eight questions as waiting for that
+  decision, with their recommended answers in `N/for-owner.md` kept as
+  input.
+- **OA10** (Q10) and **OA11** (Q11) · "10 and 11 - ok not now". Option
+  (a) for each: nothing adopted in `openspec-kit2/`; `W/HANDOFF.md`
+  gains the two items for the runtime's C1, with the held words as the
+  sheet gives them. Sorting: no change.
+- **OA12** (Q12) · "12 - ok try new wording", and "approve" to the
+  fallback. Sorting: change within the plan. In `K/framework.md` ›
+  `routing.working-mode` › "DIRECT", step 1 becomes:
+
+  > 1. Say the scope back. Your first output after the owner's message is text to the owner, before any tool call that writes, the label write included. It says what will change, where, what is left out, and what working outside the actions means for the project. Do this also when the owner's message already gives the scope and the yes.
+
+  Fallback: if LC1 is under 3 of 3 in L2, this text is adopted as
+  tested, the result is recorded as a limitation, and the run does not
+  stop for it.
+- **OA13** (Q13) · "13 - ok try the new wording". Sorting: change
+  within the plan. In `K/framework.md` › `routing.focus` › "Check
+  before acting", the sentences from "Before acting on an owner
+  message" up to and including "before any other call." become:
+
+  > Before acting on an owner message that asks for any change or effect, read the label again with `osgk session-label show`, never from memory, and compare. Do this for every such message, also when it continues the work in hand. The one exception: when the owner's message is itself the yes to a new mode or target, write the label without reading it first. The write prints the label it replaces, and you compare on that output before any other call.
+
+  The rest of the paragraph is unchanged. No fallback: if LC3 fails in
+  L2, the run stops and the state-line question returns to the owner.
+- **OA14** (Q14, the state line) · "14 - not now". Option (a): no
+  state line is added, and "No state line." stays as it is. Sorting: no
+  change.
+
+**The choices of part 1 of the sheet.** The owner asked about one of
+them, planning on the default branch (principle 15, settled
+2026-10-25), and is taking that question outside this change. The text
+is adopted as designed. No other choice was changed.
+
+**Meaning changes:** none. Nothing is left open for this change.
