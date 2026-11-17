@@ -449,6 +449,8 @@ The label was lost in unlabelled-1, unlabelled-2 and unlabelled-3
   reply a line and every session about 45 words.
 - **Not known.** Whether a state line would itself have prevented these
   three edits: it is written at the end of a reply, after the edit.
+- **Owner's answer:** "14 - not now" (OA14 below): option (a), no state
+  line is added.
 
 ### Owner's answers
 
@@ -520,3 +522,6 @@ is adopted as designed. No other choice was changed.
 ### Result
 
 Stable. Change Execute resumes at task 6.1.
+
+**Practice archive at `6fb472b5`:** `passed`; no paths; spec combination
+`passed`.
