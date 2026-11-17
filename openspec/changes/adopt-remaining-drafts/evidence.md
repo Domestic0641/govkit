@@ -378,3 +378,25 @@ Launches so far: 4 of 11.
   wording as history. Otherwise A, which is smaller. The adopted text is
   identical under both options. B also clears F1's limit for OP-P289 and
   similar text.
+
+## Execute session 3 (resumed after the S3 escalation)
+
+- **Entry:** owner-approved handoff launch at `b4f159824`, after Plan
+  Review's disposition in `C/plan-review.md`, "Execute escalation: S3's
+  wording operations on the kit text (design D4)": option A with the
+  `supersedes` field, result stable (correction `c12ff6f5c`). Resume by
+  recording S3 and ticking task 3.3, then task 4.1.
+- **Source session close:** `close-source --agent 8e8336a7-…`; its printed
+  output was not captured, and `paseo inspect` shows that session closed
+  and archived at 2026-11-17T17:54:01Z.
+
+### 3.3 S3, resumed: accepted as written
+
+- **Disposition:** the 22 operations on `K/framework.md` (OP-W4, OP-W9,
+  OP-W12, OP-W20, OP-W32, OP-W33, OP-W34 to OP-W49) stand where they are,
+  under design D4 as corrected. S3's launch, check and archive are those
+  recorded under "3.3 S3, the open points (launch 5)" above.
+- **Recheck at `b4f159824`:** `check ops`: `ops: 406 (201 on the drafts,
+  205 on the kit text)`, `ok`. `git log 03d40b79..HEAD -- openspec-kit2`
+  is empty.
+- **Result:** task 3.3 complete. 5 of 11 launches used.
