@@ -24,3 +24,11 @@
 - **3.4 (E5)** `git diff --cached --stat $(git merge-base HEAD main) -- .openspec-kit/bin/ scripts/ tests/ .osgk/ .agents/skills/osgk-change-complete/` is empty; the overall stat touches only the two skills, the standard, the adoption page and this change's own files. Staged whitespace check against the merge base: clean.
 - **Rewrite reconciliation** The revised passages in the four durable targets (Execute skill, Review skill, testing standard, adoption page) were reread in this context against the planned wording. Meaning is unchanged and each stays within its planned task text.
 - **Pre-integration check** Not run by Execute under the new rule (see 3.3). Change Complete runs it as the gate.
+
+## Change Review round 1 correction (CR1-1)
+
+- **CR1-1** Added one clause in the three named places: when the failing step the record names is the whole declared command, rerun only the failing tests its output names, or take the targeted-tests path (with the recorded limitation) when it names none. Places: `.agents/skills/osgk-change-execute/SKILL.md` (Active-change-returned pause class and the archived-correction bullet) and `.openspec-kit/standards/testing-and-evidence.md` "Which workflow runs it". No plan change.
+- **E1 rerun** Same grep as 3.1: same hits as before, none newly directing Execute to run or Review to check the full check.
+- **E2 rerun** `openspec validate execute-skips-full-check --strict`: valid.
+- **E3 subset rerun** `./osgk-test` (fast tier): exit 0. `node --test tests/documentation-target-review.test.mjs tests/agent-action-runtime-targets.test.mjs tests/agent-action-runtime-platform.test.mjs tests/session-handoff.test.mjs`: 182 pass, 0 fail, 0 skipped. The full declared pre-integration check was not run (Complete's gate). The live behaviour check E4 remains waived.
+- **Rewrite reconciliation** The added clauses were reread against the finding's correction text; meaning matches it.

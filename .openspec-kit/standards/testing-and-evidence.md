@@ -217,7 +217,9 @@ requires every run to pass. Change Execute does not run it, in a first delivery
 or a fix round. Before its checkpoint it runs the tests that cover what it
 changed and records them in `evidence.md`. After a Complete-returned failure it
 reruns the failing part the record names, or runs targeted tests and records the
-limitation when the record names none. Change Review does not run it or check a
+limitation when the record names none. When the failing step the record names is
+the whole declared command, it reruns only the failing tests the output names,
+or takes the targeted-tests path when it names none. Change Review does not run it or check a
 run record.
 
 **Failure routing.** A `fail` or `invalid-declaration` result makes no archive,

@@ -98,7 +98,8 @@ Then correct the delivered implementation only:
   or policy, stop and report that a new change is needed, and edit no file.
 - Append the correction and a passing rerun of the failing part Complete's
   record names (or, when it names none, targeted tests and that limitation, as
-  in Procedure step 2) to the archived `evidence.md` before the
+  in Procedure step 2; when the named step is the whole declared command, only
+  the failing tests its output names) to the archived `evidence.md` before the
   `execute:` checkpoint. Do not run the full declared check; Complete reruns it
   at its pre-integration step.
 - Hand the frozen correction to Change Review's archived-correction review; that
@@ -237,8 +238,10 @@ Paseo entry behavior only through that shared procedure.
      or step), plus targeted tests for what the correction changed, record the
      new result and checkpoint. When the record names no failing part (timeout,
      start failure, or a tail that identifies nothing), run targeted tests for
-     the correction and record that limitation. Never run the full declared
-     check; review of the new delivery then follows the
+     the correction and record that limitation. When the failing step the record
+     names is the whole declared command, rerun only the failing tests its output
+     names, or take this targeted-tests path when it names none. Never run the
+     full declared check; review of the new delivery then follows the
      stale-review rule. If the defect cannot be fixed inside the plan, report
      the blocker and route to Change Update instead of widening scope.
    - **Unclear task or design question that an approved proposal, design, spec, draft or review record answers:** read that source and continue.
