@@ -172,3 +172,13 @@ Most of these changes are the launch, session and cleanup changes that roadmap i
 - **SW143** · corrected · The requirement on a failing check before the checkpoint is removed with the check. Route `tasks done` keeps the same duty for a failing test (OP-P1). No new row.
 - **SW144** · corrected · As SW130 (OP-P1, OP-P2). Row R471.
 - **SW145** · corrected · As SW131 (OP-P1, OP-P5, OP-P14, OP-P15, OP-P16). Row R472.
+
+### complete
+
+- **SW146** · corrected · The last passing practice result is saved as one file, and its path is recorded once: `change.complete` step `ready-to-archive` (OP-P8) and `record-completion` (OP-P10). The other pieces of the paragraph did not change; their rows R328 and R328a to R328o keep the destinations of R66 and its pieces.
+- **SW147** · corrected · The helper may reuse the practice pass, and only the helper decides: `integration-check` (OP-P6), step `links-and-integration-check` (OP-P9) and the Notes (OP-P11). Rows R329 and R329a to R329n; R329b is held for the routing layer and has its row in `conversion/routing/held-rows.md`.
+- **SW148** · corrected · The call on the integrated tree names the saved practice result: `integration-check` (OP-P6) and `links-and-integration-check` (OP-P9). Rows R330, R330a, R330b.
+- **SW149** · corrected · Every run ends `pass` or `reused`, or is exactly waived: `integration-check` (OP-P6) and `links-and-integration-check` (OP-P9). Rows R331, R331a, R331b.
+- **SW150** · corrected · The practice run reports what the reuse needs, and Complete saves it outside the repository: `integration-check` (OP-P6) and `ready-to-archive` (OP-P8). Row R332.
+- **SW151** · corrected · A pass before the archive may be reused as `reused`; a waiver never carries over: `integration-check` (OP-P6), `links-and-integration-check` (OP-P9) and the Notes (OP-P11). Row R333.
+- **SW152** · corrected · A reused result is recorded as reused and never as a pass, and an unavailable saved result does not stop Complete: `links-and-integration-check` (OP-P9), `record-completion` (OP-P10), the Completion entry of `change-ledger` (OP-P12) and its template (OP-P13). This is one of the two accepted requirements that A6a recorded as "not in ledger". Row R334.
