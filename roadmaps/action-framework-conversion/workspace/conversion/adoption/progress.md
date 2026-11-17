@@ -182,3 +182,78 @@ Work session P1 (Claude Opus 5.5, medium) wrote the exact operations in `N/ops/1
 6. Edits to drafted items that are not spliced reach K only if S2 splices them. These are OP-E72 and OP-E73 (the `change-ledger` copies in `drafts/review.md` and `drafts/complete.md`) and OP-E78 and OP-E79 (`drafts/review.mapping.md`). OP-E104 (the Pi row) reaches K through OP-E37.
 
 **State.** `C/tasks.md` is not ticked, and no evidence is written. The working scripts are in `/tmp/p1/` and are not part of the change.
+
+## S2, 2026-11-17
+
+The placing (Claude Fable 5.2, medium). Commits: `S2 planning`, `S2 frame`, `S2 change`, `S2 review`, `S2 execute`, `S2 complete`, `S2 segments`, `S2 owner sheet`, `S2 placing`, `S2 done`.
+
+**Counts by decision.**
+
+- Sweep entries, 169: 51 corrected, 89 placed, 29 outside (18 `v1-only`, 8 `project`, 2 `no-behaviour`, 1 `runtime`).
+- Ledger rows resolved from `review:`, 196: planning 26, frame 81, change 23, review 15, execute 37, complete 14. Held rows added to `conversion/routing/held-rows.md`: 16 (planning 3, frame 12, complete 1). Four more frame rows are re-pointed from `review-delivery` (AD282).
+- New ids declared in `catalogue-additions.md`: planning `rule:sessions.cleanup`; frame `rule:sessions.launches`, `rule:sessions.waiting`, `rule:sessions.orchestration`, `command:session`; review `rule:sessions.launches`, `rule:sessions.waiting`; execute `rule:sessions.waiting`.
+- Drift register, new section: 34 Dispositions filled.
+- Register entries with a decision line, 193: 169 with operations, 24 with `no operation`. 44 lines are marked `agent wording`.
+- Operations in `ops/20-placing.md`: 247 (OP-P1 to OP-P138, OP-P150 to OP-P181, OP-P200 to OP-P221, OP-P250 to OP-P289 and OP-P300 to OP-P314; the numbers have gaps, and OP-P25 and OP-P40 are not in number order in the file).
+- Draft items: two more "Not spliced" lines (`drafts/review.md` › `change-ledger`; `drafts/routing.md` › `routing.focus-reminder`). The four lines P1 wrote now name the operations that carry each item, and S2 compared each with its draft.
+
+**Questions written for the owner.** None. S2 found no two recorded decisions that disagree without a later record that settles them. Part 1 of `for-owner.md` lists eight choices the owner may want to check; the first is that `change.execute` has Context `same` and Profile `executor` (sessions H-S21) where the roadmap's outcome for A4b still says "Context `fresh`".
+
+**P1 operations changed.**
+
+- OP-E101, OP-E102 (AD243, AD244). The held "Observed by" text is a sentence, and the framework check accepts only a helper id or an entry property there. Each is now an `insert-after` into the fact's Definition, and the field keeps its value.
+- OP-E103 (AD254). The parser keeps no text between `# Commands` and its first item, so the check failed. The statement joins the opening text, before "What belongs in Decisions". Its two sentences of history are left out.
+- OP-E61 (AD166). The new step `execute-now-or-hold` also cites `sessions.context` in its `Ref:` (AD271). The whole step is this operation's new text, so the citation could only go there.
+- The count table at the head of `ops/10-exact.md` is updated for the first three.
+
+**Return to planning.**
+
+1. **AD24, the Context contingency.** The held words make `idea.intent` and `change.propose` read `review disposition.coverage`. `parseContingent` in `openspec-kit2/bin/lib/framework.mjs` reads an entry name with no space, so the check reports both Context lines and "parser forms: two-record contingency". To adopt it, the parser must accept the entry name, or the entry needs a name without a space. No operation is written.
+2. **AD106 and AD107, the workers' drafted follow-ups.** `check()` reports "drafts `follow-ups`, but no caller commits it" for a return route that drafts `follow-ups`. Routing H-R13 says the checker is to resolve the line as it resolves a blocker entry (for C1). Until then the two return-route lines and the two Expects lines are held. No operation is written.
+3. **AD271, the other pasted session rules.** The record names the steps for `sessions.context` only, and S2 cited it on 14 steps. No step cites `sessions.planner-session`, `sessions.route-kinds`, `sessions.owner-questions`, `sessions.launches`, `sessions.from-a-follow-up`, `sessions.waiting`, `sessions.orchestration`, `sessions.cleanup` or `sessions.another-repository`. A pasted rule is shown only where a step cites it, so no action shows them yet. Someone must decide which steps cite each.
+4. **AD124, moving an active change under a new sequence.** `needs design`: open question O12, with no recorded decision.
+5. **The expected check failure.** "parser forms: preamble topics" fails because the preamble has the new topic `follow-ups`. It is the one failure the task allows.
+
+**Rewrite coverage.**
+
+| Target | Simplified or kept | Reason |
+|---|---|---|
+| Held text with exact words (routing H-R1 to H-R20, sessions H-S1 to H-S30, review, execute and complete H-K, H-I, H-D, H-R items) | Kept as written | The words are the record's. Source notes in brackets, such as "(R1, audit AF-1)" and "(owner 2026-11-09, question 1)", were taken out of agent-read text and are in the decision lines. |
+| The corrected passages on the pre-integration check (OP-P1 to OP-P24) | Simplified | Written from the kit's statement at the base, in the item's own style. |
+| The task progress lines (OP-P26, OP-P27) | Kept as written | The kit's sentences. |
+| The blocker entry's paragraph in `change-ledger` (OP-P32) | Simplified | It joins four sources (execute H-I2 and H-K10, complete H-I3 and D6) and the Information of two dropped routes. Lists were kept whole; joining words are S2's. |
+| The blocker entry and its template on `idea-ledger` (OP-P45, OP-P46, OP-P55, OP-P56) | Simplified | Agent wording, modelled on the change ledger's. |
+| "What carries it." (OP-P250 to OP-P274) and the same sentence in items and adapters (OP-P275 to OP-P288) | Simplified | The held sentence began "This reads and writes through …" and was placed "after the prose". At the end of a Statement "This" had no subject, so the subject is named. The schema's line numbers were left out. |
+| `idea-ledger`, what derives an idea's state (OP-P276) | Simplified | The held sentence named a helper by its inventory number only. |
+| `recovery.bounded`, "When a session stops or is lost." (OP-P213) | Kept as written, with two sentences added | The record's numbering is kept. The lead and the last sentence state the owner's quoted words as rule text; the quotes are in Kit source. |
+| The owner's execution decisions (OP-P161, OP-P216, OP-P220, OP-P221, OP-P314) | Simplified | The record gives decisions and no words: the shortest text. |
+| `openspec-archive-rehearsal`, the whitespace policy (OP-P200) | Kept as written, with five words changed | "At completion it also runs the bounded whitespace policy:" became "At completion, under the same policy:", so that the added words and the sentence agree. |
+| Schema §5 and the opening paragraph (OP-P308, OP-P309) | Simplified | No source gives the words. |
+| `docs/rule-mechanics.md` (OP-P311, OP-P312) | Simplified | Written from the inventory's lines, with the steps that wait for each helper. |
+| The adapter pointers (OP-P302 to OP-P307) | Kept as written | Only the pointer changes. |
+| `for-owner.md`, parts 1, 3 and 4 | Written for the owner | Short sentences, one idea each; every claim names its decision line. |
+
+S3 may want to look again at the 24 "What carries it." paragraphs. Eight are in always-on rules, and each costs every session one sentence (`for-owner.md`, part 1, choice 3).
+
+**Mapping-checker warnings.** Counts are on the drafts as the operations correct them. Every check reports 0 problems, plain and strict.
+
+| Ledger | At S2's start | Now | Reason |
+|---|---|---|---|
+| planning | 16 | 38 | 22 more rows whose destination no distillation group lists |
+| frame | 49 | 97 | 48 more such rows |
+| change | 45 | 52 | 8 more such rows; one `review:` warning gone |
+| review | 33 | 47 | 14 more such rows |
+| execute | 17 | 36 | 22 more such rows; three `review:` warnings gone |
+| complete | 29 | 41 | 12 more such rows |
+
+The rows are the ones S2 resolved from `review:` to an item. The distillations are not S2's to edit, so no group cites them yet.
+
+**What I could not establish.**
+
+1. Whether the owner's later answer (sessions H-S21, Context `same` with the profile `executor`) was meant to replace the roadmap's "Context `fresh`" for A4b, or whether the roadmap text was left unchanged on purpose. S2 followed H-S21 and says so in the owner sheet.
+2. Catalogue ids for the facts that the mechanics inventory found in the text: "Current branch", "Session state", "Where a write lands", "Whether a checkout is another repository", the `launch-approval` setting, and for `change.complete` "Open items routed to the action", "The difference since the delivery commit is records only", "A spec path the change touched changed on the default branch since the practice archive" and "Default branch's tip, and whether the default is the completion's ancestor". The inventory says "no catalogue id yet", and S2 added none.
+3. Whether the path `templates/change/tasks.md` is the one C1 will settle. It is the path the drafted template chose.
+4. Whether the script was meant to make new files. It has no operation kind that creates one, so each new file (`templates/idea-ledger/blocker.md`, `templates/follow-ups/follow-up.md`) is made by `copy-file` from an existing template and one `replace` of its whole text.
+5. Two kinds of operation act on `framework.md` and not on the drafts, although their source is a draft item: the four dropped `blocked` routes (OP-P59, OP-P61, OP-P63, OP-P158) and the Profile of `change.execute` (OP-P166). The mapping checkers read each draft alone, and they need the route and a catalogued profile there.
+
+**State.** `C/tasks.md` is not ticked, and no evidence is written. The last build is `~/.cache/osgk-work/a4b/s2-14`. The working scripts are in `/tmp/s2/` and are not part of the change.
