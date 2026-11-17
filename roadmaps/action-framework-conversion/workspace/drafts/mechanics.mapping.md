@@ -1,614 +1,695 @@
-# Mapping: mechanics → held candidates
+# Mapping: mechanics → held items
 
-Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17.
+Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17, drafted these items as candidates. Work session F1, Claude Opus 5.5 high, 2026-11-17, applied the decisions in `conversion/mechanics/decisions.md` to them.
 
-This file holds draft design text that A4b could adopt. Each item is text that at least one candidate in `conversion/mechanics/candidates.md` needs before A4b can adopt that candidate. Every item is a candidate only: the planner decides which become held, and the owner first answers the drops and gaps (`conversion/mechanics/for-owner.md`).
+This file holds draft design text that A4b can adopt. Each item is `held` or `withdrawn`. Its "Decided by" line names what settled it: the planner's judgments (`J<n>`), the owner's answers (`OA<n>`) and the audit dispositions (`AU<n>`). `conversion/mechanics/homes.md` gives every row its home, and the held item that carries its text.
 
 The items come from joining the inventory in `conversion/mechanics/`:
 
-- **H-M1 to H-M64** name what carries each read or write that a step or item spells out in prose (`steps.md`, rows `M`).
-- **H-M65 to H-M74** state how a fact is observed where the text has the agent remember or reconstruct it (`facts-needed.md`, rows `FN`).
+- **H-M1 to H-M64** name what carries each read or write that a step or item spells out in prose (`steps.md`, rows `M`). H-M61 to H-M64 are notes on held items of other mapping files.
+- **H-M65 to H-M74, H-M87 and H-M88** say how a fact is observed (`facts-needed.md`, rows `FN`).
 - **H-M75 to H-M85** state rules, helpers and guards that today's code holds and the design text does not (`code-behaviours.md` and `code-parts.md`, rows `K` and `P`).
+- **H-M86** says that `integration-check` builds the tree that integration will produce (row M242).
 
-Each item's text follows the shape of `openspec-kit2/schema/action-schema.md`. Where the text lists several helpers or facts, those are all the row's candidates; the planner's decision keeps only the chosen ones.
+Each held text follows the shape of `openspec-kit2/schema/action-schema.md`. In a step rewrite, `Ref:` names only ids that are in a catalogue. An H item is named in a note for A4b, "needs helper H<n>, to build", and not in `Ref:`. `Produces:` names the step's own record entry. Row ids appear only in the "Rows" line.
 
-## Held candidates
+## Held items
 
 Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is this folder; `conversion/` is `roadmaps/action-framework-conversion/workspace/conversion/`.
 
-- **H-M1 · idea.intent steps: name what carries the spelled-out reads and writes** (candidate)
+- **H-M1 · idea.intent steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `idea.intent`, the `Ref:` field (or `Produces:` for a record write) of steps `read-context`, `approve-and-pursue-now`, `write-intent`, `record-evidence` (the rows' passages: `openspec-kit2/framework.md:170`, `drafts/routing.md:121`, `drafts/routing.md:124`, `openspec-kit2/framework.md:186`, `drafts/routing.md:128`, `openspec-kit2/framework.md:195`).
+  - Target: `openspec-kit2/framework.md`, action `idea.intent`, the `Ref:` field and a note of steps `approve-and-pursue-now` (the rows' passages: `drafts/routing.md:124`).
   - Text, step by step:
-    - Step `read-context`: `Ref:` fact `idea.summary`; fact `project.inventory`; fact `project.context`; fact `project.spec-text`; helper `openspec-show`; helper `H9`; helper `follow-up` (M1, M2, M3, M4)
-    - Step `approve-and-pursue-now`: `Ref:` helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M8, M9)
-    - Step `write-intent`: `Ref:` helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M11, M12, M13)
-    - Step `record-evidence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M15)
+    - Step `read-context`: `Ref:` already names fact `project.inventory`, fact `project.context`, fact `idea.summary`, helper `openspec-show`, helper `follow-up`.
+    - Step `approve-and-pursue-now`: `Ref:` add helpers `follow-up`; no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
+    - Step `write-intent`: `Ref:` already names helper `follow-up`; `Produces:` `idea` › intent, unchanged: the record template and the route's writes carry the write.
+    - Step `record-evidence`: `Produces:` `research` › report, unchanged: the record template and the route's writes carry the write.
   - Rows: M1, M2, M3, M4, M8, M9, M11, M12, M13, M15.
-  - Serves: fact; design-command; h-existing; framework; h-new.
-- **H-M2 · idea.research steps: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: fact; design-command; framework; not-mechanical.
+  - Decided by: J19, J33, AU38.
+- **H-M2 · idea.research steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `idea.research`, the `Ref:` field (or `Produces:` for a record write) of steps `research-needed`, `conduct-where`, `conduct-here`, `delegate-research` (the rows' passages: `openspec-kit2/framework.md:238`, `openspec-kit2/framework.md:248`, `openspec-kit2/framework.md:252`, `openspec-kit2/framework.md:255`).
+  - Target: `openspec-kit2/framework.md`, action `idea.research`, the `Ref:` field and a note of steps `delegate-research` (the rows' passages: `framework.md:255`).
   - Text, step by step:
-    - Step `research-needed`: `Ref:` helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M16)
-    - Step `conduct-where`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M18)
-    - Step `conduct-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M19)
-    - Step `delegate-research`: `Ref:` helper `H9` (M20)
-  - Rows: M16, M18, M19, M20.
-  - Serves: h-new; framework; h-existing.
-- **H-M3 · research.execute steps: name what carries the spelled-out reads and writes** (candidate)
+    - Step `research-needed`: `Produces:` `research` › plan, unchanged: the record template and the route's writes carry the write.
+    - Step `conduct-where`: `Produces:` `research` › plan, unchanged: the record template and the route's writes carry the write.
+    - Step `conduct-here`: `Produces:` `research` › report, unchanged: the record template and the route's writes carry the write.
+    - Step `delegate-research`: `Ref:` add helpers `session`.
+  - Rows: M16, M18, M19, M20, M240.
+  - Serves: framework; design-command.
+  - Decided by: J19, J33, AU13, AU38.
+- **H-M3 · research.execute steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `research.execute`, the `Ref:` field (or `Produces:` for a record write) of steps `investigate`, `what-is-established` (the rows' passages: `openspec-kit2/framework.md:306`, `openspec-kit2/framework.md:311`).
+  - Target: `openspec-kit2/framework.md`, action `research.execute`, the steps of its rows (the rows' passages: `framework.md:306`, `framework.md:311`).
   - Text, step by step:
-    - Step `investigate`: `Ref:` (no helper or fact; the step's prose stays) (M22)
-    - Step `what-is-established`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M23)
+    - Step `investigate`: no change: the step's prose stays.
+    - Step `what-is-established`: `Produces:` `research` › report, unchanged: the record template and the route's writes carry the write.
   - Rows: M22, M23.
   - Serves: not-mechanical; framework.
-- **H-M4 · idea.propose-sequence steps: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M4 · idea.propose-sequence steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `idea.propose-sequence`, the `Ref:` field (or `Produces:` for a record write) of steps `single-change-or-sequence`, `write-sequence` (the rows' passages: `openspec-kit2/framework.md:344`, `openspec-kit2/framework.md:356`).
+  - Target: `openspec-kit2/framework.md`, action `idea.propose-sequence`, the steps of its rows (the rows' passages: `framework.md:344`, `framework.md:356`).
   - Text, step by step:
-    - Step `single-change-or-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M24)
-    - Step `write-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M27)
+    - Step `single-change-or-sequence`: no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
+    - Step `write-sequence`: `Produces:` `idea` › sequence, unchanged: the record template and the route's writes carry the write.
   - Rows: M24, M27.
   - Serves: framework.
-- **H-M5 · change.propose steps: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M5 · change.propose steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `change.propose`, the `Ref:` field (or `Produces:` for a record write) of steps `what-solution`, `single-change-or-sequence`, `write-meaning` (the rows' passages: `openspec-kit2/framework.md:410`, `openspec-kit2/framework.md:420`, `openspec-kit2/framework.md:429`).
+  - Target: `openspec-kit2/framework.md`, action `change.propose`, the steps of its rows (the rows' passages: `framework.md:410`, `framework.md:420`, `framework.md:429`).
   - Text, step by step:
-    - Step `what-solution`: `Ref:` fact `project.context`; fact `project.spec-text`; helper `openspec-show`; `Produces:` the entry its prose names, written under the record template (M29)
-    - Step `single-change-or-sequence`: `Ref:` fact `sequence.item-status`; helper `H9` (M32)
-    - Step `write-meaning`: `Ref:` helper `H18` (new); `Produces:` the entry its prose names, written under the record template (M34, M35)
+    - Step `what-solution`: `Ref:` already names helper `openspec-show`.
+    - Step `single-change-or-sequence`: `Ref:` already names fact `sequence.item-status`.
+    - Step `write-meaning`: `Produces:` `change` › proposal; `change` › design, unchanged: the record template and the route's writes carry the write.
   - Rows: M29, M32, M34, M35.
-  - Serves: fact; design-command; framework; h-existing; h-new.
-- **H-M6 · change.write steps: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; fact; framework.
+  - Decided by: J20, J33, AU38.
+- **H-M6 · change.write steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `openspec-kit2/framework.md`, action `change.write`, the `Ref:` field (or `Produces:` for a record write) of steps `read-approved-meaning`, `plan-documentation`, `write-plan`, `meaning-still-holds` (the rows' passages: `openspec-kit2/framework.md:496`, `openspec-kit2/framework.md:498`, `openspec-kit2/framework.md:502`, `openspec-kit2/framework.md:503`, `openspec-kit2/framework.md:513`).
+  - Target: `openspec-kit2/framework.md`, action `change.write`, the `Ref:` field and a note of steps `read-approved-meaning` (the rows' passages: `framework.md:496`).
   - Text, step by step:
-    - Step `read-approved-meaning`: `Ref:` fact `project.context`; fact `plan.progress`; helper `openspec-show`; helper `H9` (M37)
-    - Step `plan-documentation`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M38)
-    - Step `write-plan`: `Ref:` fact `project.context`; fact `plan.progress`; helper `H9` (M39, M40)
-    - Step `meaning-still-holds`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M42)
+    - Step `read-approved-meaning`: no `Ref:` change. Note for A4b: needs helper H17 Chain reader, to build.
+    - Step `plan-documentation`: `Produces:` `change` › drafts, unchanged: the record template and the route's writes carry the write.
+    - Step `write-plan`: `Ref:` already names fact `plan.progress`; `Produces:` `change` › specs; `change` › tasks, unchanged: the record template and the route's writes carry the write.
+    - Step `meaning-still-holds`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write.
   - Rows: M37, M38, M39, M40, M42.
-  - Serves: fact; design-command; h-existing; framework.
-- **H-M7 · change.execute steps: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: h-new; framework; fact.
+  - Decided by: J20, J33, AU38.
+- **H-M7 · change.execute steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/execute.md`, action `change.execute`, the `Ref:` field (or `Produces:` for a record write) of steps `are-the-tasks-done`, `plan-executable`, `next-tasks`, `do-here`, `delegate-tasks`, `verify-units` (the rows' passages: `drafts/execute.md:23`, `drafts/execute.md:28`, `drafts/routing.mapping.md:249`, `drafts/execute.md:32`, `drafts/execute.md:36`, `drafts/execute.md:39`, `drafts/execute.md:45`, `drafts/execute.mapping.md:66`).
+  - Target: `drafts/execute.md`, action `change.execute`, the `Ref:` field and a note of steps `are-the-tasks-done`, `plan-executable`, `delegate-tasks` (the rows' passages: `drafts/execute.md:23`, `drafts/execute.mapping.md:66`, `drafts/execute.md:28`, `drafts/routing.mapping.md:249`, `drafts/execute.md:39`).
   - Text, step by step:
-    - Step `are-the-tasks-done`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H9`; helper `H17` (new); helper `openspec-apply-instructions`; helper `H12`; `Produces:` the entry its prose names, written under the record template (M43, M44, M45, M46, M47, M223)
-    - Step `plan-executable`: `Ref:` fact `plan.progress`; helper `follow-up`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M48, M49, M50)
-    - Step `next-tasks`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M51)
-    - Step `do-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M52)
-    - Step `delegate-tasks`: `Ref:` helper `session`; `Produces:` the entry its prose names, written under the record template (M53, M54)
-    - Step `verify-units`: `Ref:` fact `plan.progress`; `Produces:` the entry its prose names, written under the record template (M55, M56)
-  - Rows: M43, M44, M45, M46, M47, M48, M49, M50, M51, M52, M53, M54, M55, M56, M223.
-  - Serves: fact; h-existing; h-new; framework; design-command.
-- **H-M8 · execute.worker steps: name what carries the spelled-out reads and writes** (candidate)
+    - Step `are-the-tasks-done`: `Ref:` already names fact `git.changes`, fact `plan.progress`; `Produces:` `change-ledger` › evidence, unchanged: the record template and the route's writes carry the write. Note for A4b: needs helper H17 Chain reader, to build; needs helper H9 Ledger query, to build.
+    - Step `plan-executable`: `Ref:` add facts `plan.progress`; helpers `follow-up`; no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
+    - Step `next-tasks`: `Produces:` `change-ledger` › evidence, unchanged: the record template and the route's writes carry the write.
+    - Step `do-here`: no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
+    - Step `delegate-tasks`: `Ref:` add helpers `session`; no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`).
+    - Step `verify-units`: `Ref:` already names fact `plan.progress`; `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write.
+  - Rows: M43, M44, M45, M46, M47, M48, M49, M50, M51, M52, M53, M54, M55, M56, M223, M241.
+  - Serves: h-new; fact; framework; h-existing; design-command.
+  - Decided by: J21, J33, AU15, AU38.
+- **H-M8 · execute.worker steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/execute.md`, action `execute.worker`, the `Ref:` field (or `Produces:` for a record write) of steps `do-task`, `is-each-task-done` (the rows' passages: `drafts/execute.md:91`, `drafts/execute.md:95`).
+  - Target: `drafts/execute.md`, action `execute.worker`, the `Ref:` field and a note of steps `do-task` (the rows' passages: `drafts/execute.md:91`).
   - Text, step by step:
-    - Step `do-task`: `Ref:` helper `session` (M57, M58)
-    - Step `is-each-task-done`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M59)
+    - Step `do-task`: `Ref:` add helpers `session`.
+    - Step `is-each-task-done`: `Produces:` `change-ledger` › evidence, unchanged: the record template and the route's writes carry the write.
   - Rows: M57, M58, M59.
   - Serves: not-mechanical; design-command; framework.
-- **H-M9 · change.complete steps: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J21, J33, AU38.
+- **H-M9 · change.complete steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/complete.md`, action `change.complete`, the `Ref:` field (or `Produces:` for a record write) of steps `owner-acceptance`, `ready-to-archive`, `archive-change`, `links-and-integration-check`, `record-completion` (the rows' passages: `drafts/complete.md:26`, `drafts/complete.md:33`, `drafts/complete.md:36`, `drafts/routing.md:457`, `drafts/complete.md:43`, `drafts/complete.md:46`, `drafts/complete.md:49`, `drafts/complete.md:77`, `drafts/complete.md:60`, `drafts/complete.md:61`, `drafts/complete.md:68`, `drafts/complete.md:70`, `drafts/complete.md:75`, `drafts/complete.md:76`, `drafts/complete.mapping.md:66`, `drafts/complete.mapping.md:67`).
+  - Target: `drafts/complete.md`, action `change.complete`, the `Ref:` field and a note of steps `owner-acceptance`, `ready-to-archive`, `links-and-integration-check`, `record-completion` (the rows' passages: `drafts/complete.md:26`, `drafts/complete.md:33`, `drafts/complete.md:36`, `drafts/routing.md:457`, `drafts/complete.md:30`, `drafts/complete.md:35`, `drafts/complete.md:43`, `drafts/complete.md:46`, `drafts/complete.md:49`, `drafts/complete.md:77`, `drafts/complete.mapping.md:66`, `drafts/complete.mapping.md:67`, `drafts/complete.md:44`, `drafts/complete.md:48`, `drafts/complete.md:50`, `drafts/complete.md:68`, `drafts/complete.md:70`, `drafts/complete.md:75`, `drafts/complete.md:76`).
   - Text, step by step:
-    - Step `owner-acceptance`: `Ref:` fact `sequence.item-status`; helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M60, M61, M62, M63)
-    - Step `ready-to-archive`: `Ref:` fact `plan.progress`; helper `openspec-archive-rehearsal`; helper `openspec-show`; helper `integration-check`; helper `H9`; helper `H18` (new); helper `H19` (new); helper `follow-up`; helper `admission` (M64, M65, M66, M67, M226, M227)
-    - Step `archive-change`: `Ref:` helper `openspec-archive-rehearsal`; helper `openspec-archive` (M69, M70)
-    - Step `links-and-integration-check`: `Ref:` helper `openspec-archive-rehearsal`; helper `integration-check`; helper `H19` (new) (M71, M72)
-    - Step `record-completion`: `Ref:` helper `openspec-archive-rehearsal`; helper `H18` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M73, M74, M75)
-  - Rows: M60, M61, M62, M63, M64, M65, M66, M67, M69, M70, M71, M72, M73, M74, M75, M226, M227.
-  - Serves: fact; h-existing; h-new; framework; design-command; kit-command.
-- **H-M10 · review.planning steps: name what carries the spelled-out reads and writes** (candidate)
+    - Step `owner-acceptance`: `Ref:` add helpers `follow-up`; `Ref:` already names fact `sequence.item-status`; the step reads the fact "Open items routed to the action" (not yet in a catalogue); `Produces:` `change-ledger` › acceptance, unchanged: the record template and the route's writes carry the write. Note for A4b: needs helper H17 Chain reader, to build; needs helper H9 Ledger query, to build.
+    - Step `ready-to-archive`: `Ref:` add helpers `follow-up`, `admission`; `Ref:` already names fact `plan.progress`, helper `openspec-archive-rehearsal`, helper `integration-check`, helper `openspec-show`; the step reads the fact "The difference since the delivery commit is records only", the fact "A spec path the change touched changed on the default branch since the practice archive" and the fact "Default branch's tip, and whether the default is the completion's ancestor" (not yet in a catalogue). Note for A4b: needs helper H19 Link inventory, to build.
+    - Step `archive-change`: `Ref:` already names helper `openspec-archive`, helper `openspec-archive-rehearsal`.
+    - Step `links-and-integration-check`: `Ref:` already names helper `integration-check`; no `Produces:`: the route's declared writes carry the write (`schema/action-schema.md:214`, `:258`, `:379`); the command's Definition gains the sentence of held item H-M86. Note for A4b: needs helper H19 Link inventory, to build.
+    - Step `record-completion`: `Ref:` add helpers `follow-up`; the step reads the fact "Default branch's tip, and whether the default is the completion's ancestor" (not yet in a catalogue); `Produces:` `change-ledger` › completion, unchanged: the record template and the route's writes carry the write.
+  - Rows: M60, M61, M62, M63, M64, M65, M66, M67, M69, M70, M71, M72, M73, M74, M75, M226, M227, M232, M233, M234, M235, M236, M237, M238, M242, M243.
+  - Serves: h-new; fact; framework; design-command; kit-command; h-existing.
+  - Decided by: J22, J33, AU5, AU6, AU8, AU9, AU10, AU30, AU31, AU38.
+- **H-M10 · review.planning steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/review.md`, action `review.planning`, the `Ref:` field (or `Produces:` for a record write) of steps `read-plan`, `objective-sound`, `solution-follows`, `execute-now-or-hold` (the rows' passages: `drafts/review.md:27`, `drafts/review.md:31`, `drafts/review.md:41`, `drafts/review.md:62`).
+  - Target: `drafts/review.md`, action `review.planning`, the `Ref:` field and a note of steps `read-plan`, `objective-sound`, `solution-follows` (the rows' passages: `drafts/review.md:27`, `drafts/review.md:31`, `drafts/review.md:41`).
   - Text, step by step:
-    - Step `read-plan`: `Ref:` helper `H12`; helper `H9`; helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M76, M77)
-    - Step `objective-sound`: `Ref:` helper `H4`; `Produces:` the entry its prose names, written under the record template (M78)
-    - Step `solution-follows`: `Ref:` helper `H17` (new) (M80)
-    - Step `execute-now-or-hold`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M84)
+    - Step `read-plan`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write. Note for A4b: needs helper H17 Chain reader, to build.
+    - Step `objective-sound`: `Ref:` add facts `idea.summary`.
+    - Step `solution-follows`: no `Ref:` change. Note for A4b: needs helper H17 Chain reader, to build.
+    - Step `execute-now-or-hold`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write.
   - Rows: M76, M77, M78, M80, M84.
-  - Serves: h-existing; h-new; framework.
-- **H-M11 · review.delivery steps: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: h-new; framework; fact.
+  - Decided by: J23, J33, AU38.
+- **H-M11 · review.delivery steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/review.md`, action `review.delivery`, the `Ref:` field (or `Produces:` for a record write) of steps `read-delivery`, `review-delivery` (the rows' passages: `drafts/review.md:122`, `drafts/review.md:126`).
+  - Target: `drafts/review.md`, action `review.delivery`, the `Ref:` field and a note of steps `read-delivery` (the rows' passages: `drafts/review.md:122`).
   - Text, step by step:
-    - Step `read-delivery`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H12`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M85, M86)
-    - Step `review-delivery`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M87)
+    - Step `read-delivery`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write. Note for A4b: needs helper H12 Review preflight facts, to build.
+    - Step `review-delivery`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write.
   - Rows: M85, M86, M87.
-  - Serves: fact; h-existing; framework.
-- **H-M12 · review.worker steps: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: h-existing; framework.
+  - Decided by: J23, J33, AU14, AU38.
+- **H-M12 · review.worker steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/review.md`, action `review.worker`, the `Ref:` field (or `Produces:` for a record write) of steps `read-product`, `inspect-and-challenge` (the rows' passages: `drafts/review.md:178`, `drafts/review.md:180`).
+  - Target: `drafts/review.md`, action `review.worker`, the `Ref:` field and a note of steps `read-product` (the rows' passages: `drafts/review.md:178`).
   - Text, step by step:
-    - Step `read-product`: `Ref:` helper `reviewer-dispatch` (M90)
-    - Step `inspect-and-challenge`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M91)
+    - Step `read-product`: `Ref:` add helpers `reviewer-dispatch`.
+    - Step `inspect-and-challenge`: `Produces:` `change-ledger` › review, unchanged: the record template and the route's writes carry the write.
   - Rows: M90, M91.
   - Serves: kit-command; framework.
-- **H-M13 · review.dispose steps: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J23, J33, AU38.
+- **H-M13 · review.dispose steps: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/review.md`, action `review.dispose`, the `Ref:` field (or `Produces:` for a record write) of steps `read-open-items`, `verify-each-finding`, `correction-reach` (the rows' passages: `drafts/review.md:212`, `drafts/review.md:214`, `drafts/review.md:218`, `drafts/review.mapping.md:122`).
+  - Target: `drafts/review.md`, action `review.dispose`, the `Ref:` field and a note of steps `read-open-items`, `correction-reach` (the rows' passages: `drafts/review.md:212`, `drafts/review.md:218`, `drafts/review.mapping.md:122`).
   - Text, step by step:
-    - Step `read-open-items`: `Ref:` helper `H9`; helper `H17` (new) (M92)
-    - Step `verify-each-finding`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M93)
-    - Step `correction-reach`: `Ref:` helper `H9` (M94, M230)
-  - Rows: M92, M93, M94, M230.
-  - Serves: h-existing; h-new; framework.
-- **H-M14 · change-ledger: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
+    - Step `read-open-items`: no `Ref:` change. Note for A4b: needs helper H9 Ledger query, to build.
+    - Step `verify-each-finding`: `Produces:` `change-ledger` › review; `idea-ledger` › review, unchanged: the record template and the route's writes carry the write.
+    - Step `correction-reach`: `Produces:` `change-ledger` › review; `idea-ledger` › review, unchanged: the record template and the route's writes carry the write. Note for A4b: needs helper H9 Ledger query, to build.
+  - Rows: M92, M93, M94, M230, M239.
+  - Serves: h-existing; framework.
+  - Decided by: J23, J33, AU12, AU38.
+- **H-M14 · change-ledger: name what carries the spelled-out reads and writes** (held)
+  - Kind: an addition to an information item.
   - Target: `drafts/review.md`, item `change-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/review.md:302`, `drafts/review.md:305`, `drafts/review.md:298`, `drafts/review.md:313`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H18` (new); helper `record-header`; its writes use the record template." (M95, M96, M97, M98)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `record-header`; its writes are the record template's and the route's."
   - Rows: M95, M96, M97, M98.
-  - Serves: h-new; framework; design-command.
-- **H-M15 · idea-ledger: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
+  - Serves: framework; design-command.
+  - Decided by: J23, J33, AU38, AU50.
+- **H-M15 · idea-ledger: name what carries the spelled-out reads and writes** (held)
+  - Kind: an addition to an information item.
   - Target: `drafts/review.md`, item `idea-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/review.md:352`, `drafts/review.md:349`, `drafts/review.md:356`, `drafts/sessions.mapping.md:1105`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; helper `H20` (new); helper `H18` (new); its writes use the record template." (M99, M100, M101, M222)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)." Note for A4b: needs helper H6 Target state, to build.
   - Rows: M99, M100, M101, M222.
-  - Serves: framework; h-new.
-- **H-M16 · execution-stop: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: framework; h-existing.
+  - Decided by: J23, J33, AU38, AU50.
+- **H-M16 · execution-stop: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/review.md`, item `execution-stop`, the Definition (the rows' passages: `drafts/review.md:393`, `drafts/review.md:396`, `drafts/execute.mapping.md:73`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `execution-stop`; helper `admission`." (M102, M103, M224)
+  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
   - Rows: M102, M103, M224.
-  - Serves: design-command; framework.
-- **H-M17 · evidence.live-behaviour-check: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J23, AU38.
+- **H-M17 · evidence.live-behaviour-check: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/execute.md`, item `evidence.live-behaviour-check`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/execute.md:126`, `drafts/execute.md:138`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M104, M105)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M104, M105.
-  - Serves: framework; not-mechanical.
-- **H-M18 · recovery.mechanical-resolution: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: not-mechanical; framework.
+  - Decided by: J21, J33, AU38.
+- **H-M18 · recovery.mechanical-resolution: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/complete.md`, item `recovery.mechanical-resolution`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:136`, `drafts/complete.md:137`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `openspec-archive-rehearsal`; helper `H18` (new)." (M106, M107)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `openspec-archive-rehearsal`."
   - Rows: M106, M107.
-  - Serves: kit-command; h-new.
-- **H-M19 · recovery.spec-restoration: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: kit-command.
+  - Decided by: J22, AU38.
+- **H-M19 · recovery.spec-restoration: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/complete.md`, item `recovery.spec-restoration`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:156`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `openspec-archive-rehearsal`." (M108)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `openspec-archive-rehearsal`."
   - Rows: M108.
   - Serves: kit-command.
-- **H-M20 · recovery.archived-change: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J22, AU38.
+- **H-M20 · recovery.archived-change: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/complete.md`, item `recovery.archived-change`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:177`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the agent's own reading." (M109)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `admission`."
   - Rows: M109.
-  - Serves: not-mechanical.
-- **H-M21 · change-ledger: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
+  - Serves: design-command.
+  - Decided by: J33, AU33, AU38.
+- **H-M21 · change-ledger: name what carries the spelled-out reads and writes** (held)
+  - Kind: an addition to an information item.
   - Target: `drafts/complete.md`, item `change-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:200`, `drafts/complete.md:210`, `drafts/complete.md:209`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H18` (new); its writes use the record template." (M110, M111, M112)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M110, M111, M112.
-  - Serves: h-new; framework.
-- **H-M22 · integration-check: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: framework.
+  - Decided by: J22, J33, AU38, AU50.
+- **H-M22 · integration-check: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/complete.md`, item `integration-check`, the Definition (the rows' passages: `drafts/complete.md:251`, `drafts/complete.md:254`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `integration-check`; helper `H18` (new)." (M113, M114)
+  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
   - Rows: M113, M114.
-  - Serves: kit-command; h-new; framework.
-- **H-M23 · openspec-archive: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: an addition to a command.
-  - Target: `drafts/complete.md`, item `openspec-archive`, the Definition (the rows' passages: `drafts/complete.md:268`, `drafts/complete.md:271`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `openspec-archive`." (M115, M116)
+  - Serves: kit-command.
+  - Decided by: J22, AU38.
+- **H-M23 · openspec-archive: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, `command:openspec-archive`, whose own Definition already carries the reads and writes.
   - Rows: M115, M116.
-  - Serves: design-command; framework.
-- **H-M24 · follow-ups: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J22, AU39.
+- **H-M24 · follow-ups: name what carries the spelled-out reads and writes** (held)
   - Kind: text for a rule held only in code.
   - Target: `drafts/routing.md`, item `follow-ups`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:24`, `drafts/routing.md:26`, `drafts/routing.md:38`, `drafts/routing.md:40`, `drafts/routing.md:44`, `drafts/routing.md:56`, `drafts/routing.md:60`, `drafts/routing.md:62`, `drafts/routing.md:70`, `drafts/routing.md:85`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through fact `idea.summary`; helper `follow-up`; helper `H18` (new); helper `H21` (new); helper `H-A1d-1`; its writes use the record template." (M117, M118, M119, M120, M121, M122, M123, M124, M125, M126)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and fact `idea.summary`; its writes are the record template's and the route's." Note for A4b: the text also reads the fact "Whether a checkout is another repository", with no catalogue id yet. Note for A4b: needs helper H-A1d-1, to build.
   - Rows: M117, M118, M119, M120, M121, M122, M123, M124, M125, M126.
-  - Serves: fact; design-command; framework; not-mechanical; h-new; h-existing.
-- **H-M25 · open-items: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: fact; design-command; framework; not-mechanical; h-existing.
+  - Decided by: J24, J33, AU38.
+- **H-M25 · open-items: name what carries the spelled-out reads and writes** (held)
   - Kind: text for a rule held only in code.
   - Target: `drafts/routing.md`, item `open-items`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:99`, `drafts/routing.md:103`, `drafts/routing.md:104`, `drafts/routing.md:109`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through fact `follow-ups.open`; helper `follow-up`." (M127, M128, M129, M130)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and fact `follow-ups.open`."
   - Rows: M127, M128, M129, M130.
   - Serves: fact; design-command.
-- **H-M26 · routing.owner-messages: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J24, J33, AU38.
+- **H-M26 · routing.owner-messages: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.owner-messages`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:168`, `drafts/routing.md:180`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session-label`; helper `record-header`; its writes use the record template." (M131, M132)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`; its writes are the record template's and the route's."
   - Rows: M131, M132.
   - Serves: design-command; framework.
-- **H-M27 · routing.feedback: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J24, AU38.
+- **H-M27 · routing.feedback: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.feedback`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:204`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M133)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M133.
   - Serves: framework.
-- **H-M28 · routing.working-mode: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M28 · routing.working-mode: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.working-mode`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:241`, `drafts/routing.md:242`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session-label`; helper `H18` (new)." (M134, M135)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`." Note for A4b: the text also reads the fact "Current branch", with no catalogue id yet.
   - Rows: M134, M135.
-  - Serves: design-command; h-new.
-- **H-M29 · routing.target: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; fact.
+  - Decided by: J24, AU38.
+- **H-M29 · routing.target: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.target`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:287`, `drafts/routing.md:273`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `target-creation-check`; helper `H6`; helper `H18` (new)." (M136, M137)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `target-creation-check`." Note for A4b: the text also reads the fact "Current branch", with no catalogue id yet.
   - Rows: M136, M137.
-  - Serves: kit-command; h-existing; h-new.
-- **H-M30 · routing.entry-action: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: kit-command; fact.
+  - Decided by: J24, AU38.
+- **H-M30 · routing.entry-action: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.entry-action`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:318`, `drafts/routing.md:322`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H6`; helper `admission`." (M138, M139)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label` and command `admission`."
   - Rows: M138, M139.
-  - Serves: h-existing; design-command.
-- **H-M31 · routing.primary-idea-first: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J24, AU38.
+- **H-M31 · routing.primary-idea-first: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.primary-idea-first`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:356`, `drafts/routing.md:366`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M140, M141)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M140, M141.
   - Serves: framework.
-- **H-M32 · routing.close-with-a-trace: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M32 · routing.close-with-a-trace: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.close-with-a-trace`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:387`, `drafts/routing.md:398`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M142, M143)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M142, M143.
   - Serves: framework.
-- **H-M33 · routing.follow-up-outcomes: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M33 · routing.follow-up-outcomes: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.follow-up-outcomes`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:453`, `drafts/routing.md:467`, `drafts/routing.md:475`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `follow-up`; its writes use the record template." (M144, M145, M146)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up`."
   - Rows: M144, M145, M146.
-  - Serves: design-command; framework.
-- **H-M34 · routing.focus: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J24, J33, AU38.
+- **H-M34 · routing.focus: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.focus`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:500`, `drafts/routing.md:496`, `drafts/routing.md:510`, `drafts/routing.md:514`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session-label`; fact `git.changes`; helper `H18` (new)." (M147, M148, M149, M150)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label` and fact `git.changes`."
   - Rows: M147, M148, M149, M150.
-  - Serves: design-command; not-mechanical; fact; h-new.
-- **H-M35 · routing.focus-reminder: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; not-mechanical; fact.
+  - Decided by: J24, J33, AU38.
+- **H-M35 · routing.focus-reminder: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/routing.md`, item `routing.focus-reminder`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:533`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session-label`." (M151)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`."
   - Rows: M151.
   - Serves: design-command.
-- **H-M36 · follow-ups: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J24, AU38.
+- **H-M36 · follow-ups: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
   - Target: `drafts/routing.md`, item `follow-ups`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:556`, `drafts/routing.md:559`, `drafts/routing.md:560`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `follow-up`; helper `H18` (new); helper `record-header`; helper `session`; its writes use the record template." (M152, M153, M154)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and command `record-header`."
   - Rows: M152, M153, M154.
-  - Serves: design-command; h-new; framework.
-- **H-M37 · idea-ledger: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J24, AU38.
+- **H-M37 · idea-ledger: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
   - Target: `drafts/routing.md`, item `idea-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:623`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M155)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M155.
   - Serves: framework.
-- **H-M38 · follow-ups.open: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M38 · follow-ups.open: name what carries the spelled-out reads and writes** (held)
   - Kind: a fact definition.
   - Target: `drafts/routing.md`, item `follow-ups.open`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:635`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `follow-up`." (M156)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up`."
   - Rows: M156.
   - Serves: design-command.
-- **H-M39 · follow-up: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M39 · follow-up: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `follow-up`, the Definition (the rows' passages: `drafts/routing.md:657`, `drafts/routing.md:661`, `drafts/routing.md:677`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `follow-up`; helper `H-A1d-1`; helper `H18` (new)." (M157, M158, M159)
+  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out. Note for A4b: needs helper H-A1d-1, to build.
   - Rows: M157, M158, M159.
-  - Serves: design-command; framework; h-existing; h-new.
-- **H-M40 · session-label: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; h-existing.
+  - Decided by: J24, AU38.
+- **H-M40 · session-label: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `session-label`, the Definition (the rows' passages: `drafts/routing.md:694`, `drafts/routing.md:714`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `session-label`; helper `H18` (new)." (M160, M161)
+  - Text: no added sentence. The decided home of every row is this command itself, whose Definition already spells the reads and writes out.
   - Rows: M160, M161.
-  - Serves: design-command; h-new.
-- **H-M41 · A1: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J24, J33, AU38.
+- **H-M41 · A1: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A1`, the Definition (the rows' passages: `drafts/routing.md:728`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `admission`." (M162)
+  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes through command `admission`."
   - Rows: M162.
   - Serves: design-command.
-- **H-M42 · A3: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M42 · A3: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A3`, the Definition (the rows' passages: `drafts/routing.md:749`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through the record template." (M164)
+  - Text: Definition, one sentence after the procedure it spells out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M164.
   - Serves: framework.
-- **H-M43 · A4: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M43 · A4: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A4`, the Definition (the rows' passages: `drafts/routing.md:757`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through the record template." (M165)
+  - Text: Definition, one sentence after the procedure it spells out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M165.
   - Serves: framework.
-- **H-M44 · A5: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M44 · A5: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A5`, the Definition (the rows' passages: `drafts/routing.md:764`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through the record template." (M166)
+  - Text: Definition, one sentence after the procedure it spells out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M166.
   - Serves: framework.
-- **H-M45 · A6: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M45 · A6: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A6`, the Definition (the rows' passages: `drafts/routing.md:768`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `session-label`." (M167)
+  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes through command `session-label`."
   - Rows: M167.
   - Serves: design-command.
-- **H-M46 · A7: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M46 · A7: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/routing.md`, item `A7`, the Definition (the rows' passages: `drafts/routing.md:772`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through its own operations." (M168)
+  - Text: no added sentence.
   - Rows: M168.
   - Serves: not-mechanical.
-- **H-M47 · sessions.planner: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M47 · sessions.planner: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.planner`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:23`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session`; helper `H9`." (M169, M170)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and fact `plan.progress`." Note for A4b: the text also reads the fact "Session state", with no catalogue id yet.
   - Rows: M169, M170.
-  - Serves: design-command; h-existing.
-- **H-M48 · sessions.planner-session: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; fact.
+  - Decided by: J25, J33, AU38.
+- **H-M48 · sessions.planner-session: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.planner-session`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:44`, `drafts/sessions.md:46`, `drafts/sessions.md:48`, `drafts/sessions.md:57`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H18` (new); helper `session`; its writes use the record template." (M171, M172, M173, M174, M175)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `worktree` and command `session`." Note for A4b: the text also reads the fact "Where a write lands", with no catalogue id yet.
   - Rows: M171, M172, M173, M174, M175.
-  - Serves: h-new; framework; design-command.
-- **H-M49 · sessions.route-kinds: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: kit-command; fact; design-command.
+  - Decided by: J25, J33, AU38.
+- **H-M49 · sessions.route-kinds: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.route-kinds`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:107`, `drafts/sessions.md:115`, `drafts/sessions.md:117`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session`; its writes use the record template." (M176, M177, M178)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`."
   - Rows: M176, M177, M178.
-  - Serves: design-command; framework.
-- **H-M50 · sessions.context: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J25, J33, AU38.
+- **H-M50 · sessions.context: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.context`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:164`, `drafts/sessions.md:160`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; helper `session`; helper `model-roles`; its writes use the record template." (M179, M180)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`; its writes are the record template's and the route's."
   - Rows: M179, M180.
-  - Serves: framework; design-command; kit-command.
-- **H-M51 · sessions.owner-questions: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: framework; design-command.
+  - Decided by: J25, J33, AU38.
+- **H-M51 · sessions.owner-questions: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.owner-questions`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:187`, `drafts/sessions.md:204`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M181, M182)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M181, M182.
   - Serves: framework.
-- **H-M52 · sessions.launches: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M52 · sessions.launches: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.launches`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:225`, `drafts/sessions.md:246`, `drafts/sessions.md:256`, `drafts/sessions.md:262`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session`; helper `H18` (new)." (M183, M184, M185, M186)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`." Note for A4b: the text also reads the fact "`launch-approval` setting" and the fact "Current branch", with no catalogue id yet.
   - Rows: M183, M184, M185, M186.
-  - Serves: design-command; h-new.
-- **H-M53 · sessions.from-a-follow-up: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; fact.
+  - Decided by: J25, J33, AU38.
+- **H-M53 · sessions.from-a-follow-up: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.from-a-follow-up`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:291`, `drafts/sessions.md:297`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session`; helper `follow-up`; helper `H9`; helper `admission`." (M187, M188)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and command `admission`."
   - Rows: M187, M188.
-  - Serves: design-command; h-existing.
-- **H-M54 · sessions.waiting: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J25, AU38.
+- **H-M54 · sessions.waiting: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.waiting`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:320`, `drafts/sessions.md:324`, `drafts/sessions.md:331`, `drafts/sessions.md:335`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `session`; helper `H9`." (M189, M190, M191, M192)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and fact `plan.progress`."
   - Rows: M189, M190, M191, M192.
-  - Serves: design-command; h-existing.
-- **H-M55 · sessions.orchestration: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command; fact.
+  - Decided by: J25, J33, AU38.
+- **H-M55 · sessions.orchestration: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.orchestration`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:363`, `drafts/sessions.md:369`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through the record template; its writes use the record template." (M193, M194)
+  - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M193, M194.
   - Serves: framework.
-- **H-M56 · sessions.cleanup: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J33, AU38.
+- **H-M56 · sessions.cleanup: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.cleanup`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:390`, `drafts/sessions.md:401`, `drafts/sessions.md:426`, `drafts/sessions.md:424`, `drafts/sessions.mapping.md:1017`, `drafts/complete.mapping.md:69`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H18` (new); helper `session`; helper `branch-cleanup`; helper `follow-up`; helper `H14`; helper `integrate`." (M195, M196, M197, M198, M221, M229)
+  - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `branch-cleanup` and command `session`." Note for A4b: needs helper H14 Checkpoint publish and receive, to build.
   - Rows: M195, M196, M197, M198, M221, M229.
-  - Serves: h-new; design-command; kit-command; h-existing.
-- **H-M57 · sessions.another-repository: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: kit-command; design-command; h-existing.
+  - Decided by: J25, AU38.
+- **H-M57 · sessions.another-repository: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
   - Target: `drafts/sessions.md`, item `sessions.another-repository`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:449`, `drafts/sessions.md:451`).
-  - Text: One sentence after the prose that spells the read or write out: "This goes through helper `H18` (new); helper `H21` (new)." (M199, M200)
+  - Text: no added sentence. Note for A4b: the text also reads the fact "Whether a checkout is another repository", with no catalogue id yet.
   - Rows: M199, M200.
-  - Serves: h-new; not-mechanical.
-- **H-M58 · session: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: an addition to a command.
-  - Target: `drafts/sessions.md`, item `session`, the Definition (the rows' passages: `drafts/sessions.md:471`, `drafts/sessions.md:475`, `drafts/sessions.md:504`, `drafts/sessions.md:510`, `drafts/sessions.md:573`, `drafts/sessions.md:590`, `drafts/sessions.md:614`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `session`." (M201, M202, M203, M204, M205, M206, M207)
+  - Serves: fact; not-mechanical.
+  - Decided by: J25, J33, AU38.
+- **H-M58 · session: name what carries the spelled-out reads and writes** (withdrawn)
+  - Withdrawn: the rows keep their home, `command:session`, whose own Definition already carries the reads and writes.
   - Rows: M201, M202, M203, M204, M205, M206, M207.
-  - Serves: design-command; framework.
-- **H-M59 · Pi: name what carries the spelled-out reads and writes** (candidate)
+  - Decided by: J25, AU39.
+- **H-M59 · Pi: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/sessions.md`, item `Pi`, the Definition (the rows' passages: `drafts/sessions.md:654`, `drafts/sessions.md:660`, `drafts/sessions.md:657`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `session`." (M208, M209, M210)
+  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes through command `session`."
   - Rows: M208, M209, M210.
-  - Serves: design-command; framework.
-- **H-M60 · Paseo: name what carries the spelled-out reads and writes** (candidate)
+  - Serves: design-command.
+  - Decided by: J25, AU38.
+- **H-M60 · Paseo: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to a command.
   - Target: `drafts/sessions.md`, item `Paseo`, the Definition (the rows' passages: `drafts/sessions.md:705`, `drafts/sessions.md:710`, `drafts/sessions.md:717`, `drafts/sessions.md:729`).
-  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes only through helper `session`." (M211, M212, M213, M214)
+  - Text: Definition, one sentence after the procedure it spells out: "It reads and writes through command `session`."
   - Rows: M211, M212, M213, M214.
   - Serves: design-command.
-- **H-M61 · h:H-A1d-1: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: an addition to a command.
-  - Target: `drafts/routing.mapping.md:320`, held item H-A1d-1, its text.
-  - Text: Name the helper and its options: "helper `follow-up`; helper `H-A1d-1`; helper `H18` (new); helper `H14`; helper `H22` (new); helper `session`" (M215, M216, M217, M218, M219, M220)
+  - Decided by: J25, AU38.
+- **H-M61 · h:H-A1d-1: name what carries the spelled-out reads and writes** (held)
+  - Kind: a note on a held item.
+  - Target: `drafts/routing.mapping.md:320`, held item H-A1d-1.
+  - Text: Note for A4b on H-A1d-1: "Each of the three held parts has one carrier. Writing a follow-up file for the `ideas` branch from a checkout on another branch is H-A1d-1 itself, to build, as the write side of `osgk follow-up`; the route's command commits what it wrote. Follow-up files that are written and not yet committed are a fact, which H-A1d-1 observes through `follow-up list`. Publishing the `ideas` branch is H14 Checkpoint publish and receive, under the publication policy that `project-context` reads. A follow-up's text reaches a started session in the packet of `session`, because the file may not be committed yet. How H-A1d-1 writes a file for a branch that is not checked out is not designed; whoever builds it decides."
   - Rows: M215, M216, M217, M218, M219, M220.
-  - Serves: design-command; h-existing; h-new; framework.
-- **H-M62 · route tasks done of change.execute: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
-  - Target: `drafts/execute.mapping.md`, route tasks done of change.execute (the rows' passages: `drafts/execute.mapping.md:72`).
-  - Text: Name what carries it: helper `admission` (M225)
+  - Serves: h-existing; framework; design-command.
+  - Decided by: J24, AU38, AU45.
+- **H-M62 · route tasks done of change.execute: name what carries the spelled-out reads and writes** (held)
+  - Kind: a note on a held item.
+  - Target: `drafts/execute.mapping.md:72`, held item H-K11.
+  - Text: Note for A4b on H-K11: "The evidence entry that moves into the Records section is written through the record template and the route's declared writes (`schema/action-schema.md:214`, `:258`, `:379`); no command carries it."
   - Rows: M225.
-  - Serves: design-command; framework.
-- **H-M63 · route command integrate (route archived of change.complete): name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
-  - Target: `drafts/complete.mapping.md`, route command integrate (route archived of change.complete) (the rows' passages: `drafts/complete.mapping.md:68`).
-  - Text: Name what carries it: helper `branch-cleanup`; helper `integrate`; helper `H9` (M228)
+  - Serves: framework.
+  - Decided by: J21, AU38, AU45.
+- **H-M63 · route command integrate (route archived of change.complete): name what carries the spelled-out reads and writes** (held)
+  - Kind: a note on a held item.
+  - Target: `drafts/complete.mapping.md:68`, held item H-K3.
+  - Text: Note for A4b on H-K3: "Command `integrate` carries the local integration that H-K3 adds."
   - Rows: M228.
-  - Serves: kit-command; h-existing.
-- **H-M64 · the Context contingencies of actions change.propose and idea.intent: name what carries the spelled-out reads and writes** (candidate)
-  - Kind: a step rewrite.
-  - Target: `drafts/review.mapping.md`, the Context contingencies of actions change.propose and idea.intent (the rows' passages: `drafts/review.mapping.md:133`).
-  - Text: Name what carries it: helper `admission`; helper `H9` (M231)
+  - Serves: kit-command.
+  - Decided by: J22, AU38, AU45.
+- **H-M64 · the Context contingencies of actions change.propose and idea.intent: name what carries the spelled-out reads and writes** (held)
+  - Kind: a note on a held item.
+  - Target: `drafts/review.mapping.md:133`, held item H-K1.
+  - Text: Note for A4b on H-K1: "Reading `review disposition.coverage`, a field found by the entry's kind, needs helper H9 Ledger query, to build."
   - Rows: M231.
-  - Serves: design-command; h-existing.
-- **H-M65 · idea.summary: name what observes it** (candidate)
+  - Serves: h-existing.
+  - Decided by: J19, AU38, AU45.
+- **H-M65 · idea.summary: name what observes it** (held)
   - Kind: a fact definition.
   - Target: `openspec-kit2/framework.md:2245`, fact `idea.summary`, the field "Observed by".
-  - Text: Observed by: "the action command, which reads the latest intent entry of each active idea on the `ideas` branch and pastes its summary line; the agent does not recall it." The candidates differ on who reads it: a helper (`H17` Chain reader, or a new reading in `command:project-context`), or the step reading the intent entry as a record (then the fact is not a fact).
+  - Text: Observed by: "the action command, which reads the latest intent entry of each active idea on the `ideas` branch and pastes its summary line; the agent does not recall it."
   - Rows: FN1.
-  - Serves: observer-h; not-a-fact.
-- **H-M66 · sequence.item-status: state that the command derives it** (candidate)
+  - Serves: observer-h.
+  - Decided by: J26, AU44.
+- **H-M66 · sequence.item-status: state that the command derives it** (held)
   - Kind: a fact definition.
   - Target: `openspec-kit2/framework.md:2315`, fact `sequence.item-status`, the field "Observed by".
   - Text: Observed by: "`osgk sequence-status`, which derives each item's status from the sequence entry and the origin and completion entries at the commit it reads, and prints the commit; never written, never recalled."
   - Rows: FN5.
   - Serves: observer-h.
-- **H-M67 · Admission facts: list what admission reads** (candidate)
+  - Decided by: J33.
+- **H-M67 · Admission facts: list what admission reads** (held)
   - Kind: a fact definition.
   - Target: `openspec-kit2/framework.md:2385`, command `admission`, the Definition.
   - Text: Definition, one sentence after "reading the records": "It observes the target's existence, its archive and the entry's compatibility from the current checkout and every registered worktree; the agent supplies none of them."
   - Rows: FN15.
   - Serves: observer-h.
-- **H-M68 · Latest admitted action: say where it is read** (candidate)
+  - Decided by: J28.
+- **H-M68 · Latest admitted action: say where it is read** (held)
   - Kind: a fact definition.
-  - Target: `roadmaps/action-framework-conversion/workspace/drafts/routing.md:322`, rule `routing.entry-action`, the Statement.
-  - Text: One sentence after "The action command checks admission from the records": "It reads the target's latest admitted action from the `action:` field of the target's latest entry header." If the planner keeps `not-a-fact`, the sentence stays and no fact is defined; if `observer-h`, the reading moves into `command:admission`.
+  - Target: `openspec-kit2/framework.md:2385`, command `admission`, the Definition.
+  - Text: One sentence after "reading the records": "It reads the target's latest admitted action from the `action:` field of the header of the target's latest entry."
   - Rows: FN16.
-  - Serves: observer-h; not-a-fact.
-- **H-M69 · Sessions that made the target's commits: name the trailer and its reader** (candidate)
+  - Serves: observer-h.
+  - Decided by: J28, AU44.
+- **H-M69 · Sessions that made the target's commits: name the trailer and its reader** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/sessions.md:473`, command `session`, the operation `find`.
   - Text: One sentence: "`find` reads the session trailer of every commit on the target's branch and the `ideas` branch for the target, and returns each session once with its last commit."
   - Rows: FN19.
   - Serves: observer-h.
-- **H-M70 · The target's planner session: name how `find` selects it** (candidate)
+  - Decided by: J33.
+- **H-M70 · The target's planner session: name how `find` selects it** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/sessions.md:46`, rule `sessions.planner-session`, the Statement.
   - Text: One sentence: "The planner session is the session `osgk session find` returns for the target's latest commit made under a planning action; its label then confirms it. No adapter's titles or labels are read as the record (`sessions.md:623`)."
   - Rows: FN20.
   - Serves: observer-h.
-- **H-M71 · Session label: name the reader** (candidate)
+  - Decided by: J27.
+- **H-M71 · Session label: name the reader** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/routing.md:685`, command `session-label`, the Definition.
   - Text: One sentence: "Every reading of the label goes through `osgk session-label show`; the agent does not carry the label from an earlier message."
   - Rows: FN21.
   - Serves: observer-h.
-- **H-M72 · Review coverage: name the query** (candidate)
+  - Decided by: J33.
+- **H-M72 · Review coverage: name the query** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:27`, step `review.planning/read-plan`, the field `Ref:`.
   - Text: `Ref:` "`H9` Ledger query, `--kind review --of <baseline>`: whether a review entry for this baseline already exists." The same text for `review.delivery/read-delivery` (`review.md:122`).
   - Rows: FN25.
-  - Serves: observer-h; not-a-fact.
-- **H-M73 · Correction round count: name the query** (candidate)
+  - Serves: observer-h.
+  - Decided by: J28.
+- **H-M73 · Correction round count: name the query** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:218`, step `review.dispose/correction-reach`, the field `Ref:`; with held item H-R1 (`drafts/review.mapping.md:122`).
   - Text: `Ref:` "`H9` Ledger query, review rounds so far: counts the review entries of both ledgers since the last reset that H-R1 states."
   - Rows: FN27.
-  - Serves: observer-h; not-a-fact.
-- **H-M74 · An idea's state: name what derives it** (candidate)
+  - Serves: observer-h.
+  - Decided by: J28.
+- **H-M74 · An idea's state: name what derives it** (held)
   - Kind: a fact definition.
   - Target: `roadmaps/action-framework-conversion/workspace/drafts/review.md:349`, information `idea-ledger`, the Definition.
-  - Text: One sentence after "derived from its records, never written": "`H20` Idea state derives it from the committed entries; a step that needs it names that helper." If the planner keeps `not-a-fact`, the sentence names the entries the agent reads instead.
+  - Text: One sentence after "derived from its records, never written": "H6 Target state derives it from the committed entries."
   - Rows: FN39.
-  - Serves: observer-h; not-a-fact.
-- **H-M75 · Progress guidance** (candidate)
+  - Serves: observer-h.
+  - Decided by: J28, AU44.
+- **H-M75 · Progress guidance** (held)
   - Kind: text for a rule held only in code.
-  - Target: `openspec-kit2/framework.md`, the shared rules, a new rule after `routing.focus` (`drafts/routing.md:480`).
-  - Text: Rule `routing.progress` · Statement: the text of `MAIN_PROGRESS_GUIDANCE` (`.openspec-kit/pi/package/extensions/index.ts:18`), as a static rule of the instruction file. · Applies: every session
-  - Rows: K4, P2, P4.
-  - Serves: rule (K4); runtime-guard (K4), as an alternative the item would carry as "added by the runtime at each agent start".
-- **H-M76 · Recovery classes of a command's failure** (candidate)
-  - Kind: a statement for a runtime guard.
+  - Target: `drafts/routing.md`, a new rule after `routing.focus` (`drafts/routing.md:480`).
+  - Text: Rule `routing.progress` · Progress updates.
+    - Status: draft.
+    - Applies: always.
+    - Intent: Encourage: short updates on meaningful progress during longer tool work. Prevent: narrating routine tool calls, and treating an update as the end of the turn.
+    - Statement: "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control." (`.openspec-kit/pi/package/extensions/index.ts:18`.) It is a static rule of the instruction file; nothing adds it at run time.
+  - Rows: K4.
+  - Serves: rule.
+  - Decided by: J5, OA5, AU40.
+- **H-M76 · Recovery classes of a command's failure** (held)
+  - Kind: a statement for the `osgk` commands.
   - Target: `openspec-kit2/runtime.md` is not adopted; the target is `openspec-kit2/framework.md`, the section on commands (`framework.md:2385` onwards), a paragraph before the first command.
-  - Text: Every `osgk` command that fails returns its code and one recovery class: `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text.
-  - Rows: K5, P6, P7, P8.
-  - Serves: runtime-guard (K5); osgk-command (P6, P7, P8).
-- **H-M77 · Confirmation checks the label keeps** (candidate)
-  - Kind: an addition to a command.
-  - Target: `drafts/routing.md:685`, command `session-label`, the Definition.
-  - Text: Definition, after "`set` writes it": "It refuses a label whose target does not exist or whose action is not admitted for the target (helper `admission`)."
+  - Text: "Every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text." And: "Today only the Pi extension's own failures carry a recovery class. Returning one with every `osgk` refusal is new in v2."
+  - Rows: K5, P6.
+  - Serves: helper; osgk-command.
+  - Decided by: J2, J12, OA2, AU41.
+- **H-M77 · Confirmation checks the label keeps** (withdrawn)
+  - Withdrawn: K32 and K33 are dropped and K53 to K56 go to `admission`, so H-M78 carries what is kept.
   - Rows: K32, K33, K51, K52, K53, K54, K55, K56, K57, K58.
-  - Serves: helper (Q2 rows).
-- **H-M78 · Target markers that admission reads** (candidate)
+  - Decided by: J2, OA2, AU42.
+- **H-M78 · Target markers that admission reads** (held)
   - Kind: an addition to a command.
   - Target: `openspec-kit2/framework.md:2385`, command `admission`, the Definition.
-  - Text: Definition, one sentence: "It reads the target's markers (an active folder, an archive, a branch `change/<name>`) in the current checkout and every registered worktree of the repository."
-  - Rows: K98, K99, K100, K101, K102, K103, K104, K105.
-  - Serves: helper (K98 to K105).
-- **H-M79 · Pi compatibility check** (candidate)
+  - Text: Definition, two sentences: "It reads the target's markers in the current checkout and in every registered worktree of the repository: for a change, its active folder, its archive and its branch `change/<name>`; for a roadmap, `roadmaps/<name>/roadmap.md` and its archive; for an improvement, `improvements/features/<name>/improvement.md` or `improvements/bugs/<name>/improvement.md` and its archive. It refuses a target of unknown kind or with an invalid name, a source it could read only in part or not at all, a source that changed while it read, and an archived or conflicting target (except an archived change read on its own branch, for Complete, Execute or Review), and it then checks where the write lands against the branch."
+  - Rows: K53, K54, K55, K56, K99, K100, K101, K102, K103, K104, K105.
+  - Serves: helper.
+  - Decided by: J2, J4, OA2, OA4, AU42, AU49.
+- **H-M79 · Pi compatibility check** (held)
   - Kind: an addition to a command.
-  - Target: `drafts/sessions.md`, the Pi adapter (`:627`), a row of its table.
-  - Text: Row: "Check the Pi version and the bundled extension when the extension loads | `pi --version`; the bundled entry's text | The adapter's own; proven by today's kit (`bin/pi-compatibility-preflight.mjs`)"
-  - Rows: K2, K3, K116, K117, K118, P3.
-  - Serves: helper (K2, K3, K116 to K118); pi-adapter (P3).
-- **H-M80 · Runtime guards of the action runtime** (candidate)
+  - Target: `drafts/sessions.md`, the Pi adapter (`:627`), a new row at the end of its table.
+  - Text: Row, in the table's five columns (Operation, What it needs, What Pi provides, Where Pi documents it, Status): "| The adapter's compatibility check | Before the kit extension loads, and after the kit is installed or upgraded: check that Pi is a stable version at or above 0.84.4 and that the extension loaded is the kit's own bundled, unchanged source; report the project trust that Pi has saved; list settings that still select the kit's earlier package | `pi --version`; the extension's loaded path; the saved trust decisions in `<agent-dir>/trust.json` and the `defaultProjectTrust` setting; the package and extension selections in `<agent-dir>/settings.json` and `.pi/settings.json` | `cli.md` › "Prompts and process" (`--version`); `security.md` › "How Pi chooses a trust decision"; `configuration.md` › "Agent directory", "Project `.pi` directory" | The adapter's own; proven by today's kit (`bin/pi-compatibility-preflight.mjs`, which the kit's updater also runs) |"
+  - Rows: K2, K3, K116, K117, K118, K220, K228, K231, P3.
+  - Serves: helper; osgk-command.
+  - Decided by: J6, J8, J17, OA6, OA8, OA17, AU46.
+- **H-M80 · Runtime guards of the action runtime** (held)
   - Kind: a statement for a runtime guard.
   - Target: `openspec-kit2/framework.md`, the section on commands, a paragraph "What the runtime checks".
-  - Text: The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class (see the item "Recovery classes").
-  - Rows: K59, K60, K61, K62, K63, K64, K66, K67, K68, K69, K70, K71, K72, K73, K74, K75, K76, K77, K88, K89, K90, K93, K96, K97, K106, K107, K108, K109, K112, K113.
-  - Serves: runtime-guard (Q7 rows).
-- **H-M81 · Kit updater** (candidate)
+  - Text: "The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class."
+  - Rows: K59, K60, K61, K63, K64, K66, K69, K70, K71, K72, K73, K74, K75, K76, K77, K88, K89, K90, K93, K96, K106, K107, K108, K109, K112, K113.
+  - Serves: runtime-guard.
+  - Decided by: J7, OA7, AU44.
+- **H-M81 · Kit updater** (held)
   - Kind: an addition to a command.
-  - Target: `openspec-kit2/framework.md`, the commands list, a new helper `kit-update` after `integration-check`.
-  - Text: Command `kit-update` · Kind: helper · Status: draft · Definition: "Installs or upgrades the kit from a verified release; refuses a dirty checkout, an unknown default branch or an unverified archive; writes only the managed files and the managed block."
-  - Rows: K160, K200, K201, K202, K203, K204, K205, K206, K207, K208, K209, K210, K211, K212, K213, K214, K215, K216, K217, K218, K219, K220, K221, K223, K228, K231.
-  - Serves: helper (Q8 rows).
-- **H-M82 · OpenSpec runtime store** (candidate)
+  - Target: `openspec-kit2/framework.md`, the commands, a new helper `kit-update` between `integrate-paths` and `model-roles` (`framework.md:2505`).
+  - Text: Command `kit-update` · Kit update.
+    - Kind: helper.
+    - Status: draft.
+    - Definition: "Installs or upgrades the kit, outside any action, from a published release or a verified candidate archive. Refuses a release that is a draft, a prerelease or not immutable, an archive whose digest or paths fail the checks, a change in the checkout outside the approved paths, and a base that differs from the approved one. Writes only the managed files, the managed block of `AGENTS.md` and the install state, then runs the Pi adapter's compatibility check on the result."
+    - Effects: "Writes and commits in a temporary worktree on its own branch, and integrates that commit into the default branch through `integrate`; with `--prepare` it stops before integration. Creates the host's model-roles file only when none exists."
+    - Kit source: "`bin/osgk-updater.mjs`, `bin/osgk.mjs` and `bin/osgk-upgrade.mjs` (today's `osgk install` and `osgk upgrade`); `sh/profiles.mjs` for the host's model-roles file."
+  - Rows: K160, K200, K201, K202, K203, K204, K205, K206, K207, K208, K209, K210, K211, K212, K213, K214, K215, K216, K217, K218, K219, K221, K223.
+  - Serves: helper.
+  - Decided by: J8, OA8, AU47.
+- **H-M82 · OpenSpec runtime store** (held)
   - Kind: an addition to a command.
   - Target: `openspec-kit2/framework.md:2556`, command `openspec-preflight`, the Definition.
-  - Text: Definition, one sentence: "The exact runtime lives in a private store prepared by `osgk runtime prepare`; on Windows the store is under the user's local data folder; every OpenSpec call runs through it."
-  - Rows: K119, K120, K121, K122, K123, K124, K125, K196, K222, P21.
-  - Serves: helper (Q9 rows); osgk-command (P21).
-- **H-M83 · Line-ending tolerance** (candidate)
+  - Text: Definition, one sentence: "The exact runtime lives in a private store prepared by `osgk runtime prepare`; on Windows the store is under the user's local data folder; every OpenSpec call that a kit command makes runs through it, and an `openspec` typed by hand in a shell is not redirected."
+  - Rows: K120, K121, K122, K123, K124, K125, K196, K222.
+  - Serves: helper.
+  - Decided by: J9, OA9.
+- **H-M83 · Line-ending tolerance** (held)
   - Kind: text for a rule held only in code.
   - Target: `openspec-kit2/framework.md:2539`, command `openspec-archive-rehearsal`, the Definition.
-  - Text: Definition, one sentence: "It reads CR LF and LF alike and reports a file with mixed line endings."
+  - Text: Definition, one sentence: "It blocks on a file with mixed line endings, and reads CR LF as LF."
   - Rows: K114.
-  - Serves: helper (K114).
-- **H-M84 · Host limit of the Paseo adapter** (candidate)
+  - Serves: helper.
+  - Decided by: J10, OA10, AU48.
+- **H-M84 · Host limit of the Paseo adapter** (held)
   - Kind: a statement for a runtime guard.
   - Target: `drafts/sessions.md:688`, the Paseo adapter, its opening paragraph.
-  - Text: "The adapter runs Paseo commands only on the local Linux host, and refuses when `PASEO_HOST` is set."
-  - Rows: K153, K162, K177, K184, P48.
-  - Serves: runtime-guard and helper (K153, K162, K177, K184); paseo-adapter (P48).
-- **H-M85 · Checks of today's helper that `session` keeps** (candidate)
+  - Text: "The adapter runs Paseo only on the host where the kit runs: a Linux host, with no `PASEO_HOST` set and no host option. It refuses a start, a profile view or a review wait for another host, and the session reports the refusal with the packet: a session on another host is a limit (`drafts/sessions.md:274`)."
+  - Rows: K162, K177, K184, P48.
+  - Serves: helper; paseo-adapter.
+  - Decided by: J13, OA13, AU43.
+- **H-M85 · Checks of today's helper that `session` keeps** (held)
   - Kind: an addition to a command.
   - Target: `drafts/sessions.md:462`, command `session`, the Definition of `start`, `send` and `close`.
-  - Text: Definition, after the operations: "`start` refuses an unknown profile, an invalid model pair or a missing workspace; `send` refuses a session in a turn; `close` keeps the session's files." (Each clause stands only for the K rows the planner keeps.)
-  - Rows: K144, K145, K148, K149, K150, K151, K152, K156, K157, K158, K164, K165, K166, K167, K170, K171, K172, K173, K174, K176, K178, K180, K224, K225, K226, K227.
-  - Serves: helper (Q18 K rows).
+  - Text: Definition, after the operations: "`start` collects every problem in the request before any effect and refuses with all of them; it needs exactly one registered worktree on the target's branch at the packet's checkpoint, and a known default branch; it finds the harness's launcher only where the owner set it or on `PATH`; it builds the packet from the request's fields only; and it tries a launch at most twice. Every refused result carries the packet for the owner. `return` delivers only to the planner session of the same repository. `close` waits until the session is idle, then stops it and keeps its files."
+  - Rows: K144, K145, K151, K152, K157, K158, K164, K165, K166, K167, K170, K171, K172, K173, K174, K176, K178, K180, K224, K225.
+  - Serves: helper.
+  - Decided by: J18, OA18, AU44.
+- **H-M86 · integration-check: say that it builds the tree integration will produce** (held)
+  - Kind: an addition to a command.
+  - Target: `drafts/complete.md:242`, command `integration-check`, the Definition.
+  - Text: Definition, one sentence: "Before the completion entry is written, it builds the tree that integration will produce, the default branch merged with the completion when the default is not the completion's ancestor, and checks that tree; the agent does not build it by hand."
+  - Rows: M242.
+  - Serves: kit-command.
+  - Decided by: AU30.
+- **H-M87 · execution-stop: say how it knows the execution is live** (held)
+  - Kind: a fact definition.
+  - Target: `drafts/review.md:384`, command `execution-stop`, the Definition.
+  - Text: Definition, one sentence: "It reads whether the execution is live from the change's worker sessions, through `session` `find`."
+  - Rows: FN28.
+  - Serves: observer-h.
+  - Decided by: J28.
+- **H-M88 · project-context: say that it reads the publication policy** (held)
+  - Kind: a fact definition.
+  - Target: `openspec-kit2/framework.md:2607`, command `project-context`, the Definition.
+  - Text: Definition, one sentence: "It reads the repository's publication policy with the project configuration."
+  - Rows: FN30.
+  - Serves: observer-h.
+  - Decided by: J28.
+
+## Still open
+
+No decision settles these points. F1 kept the items as they are and lists them here.
+
+- **H-M3, H-M4 and H-M5** add no text: every step they cover already names the decided home of its rows. AU38 keeps them as held items, and no decision withdraws them.
+- **H-M16, H-M22 and H-M40** add no text: the decided home of every row is the item's own command. AU39 withdraws H-M23 and H-M58 for this reason, but names only those two.
+- **H-M46** adds no text: its one row is `not-mechanical`.
+- **H-M72 and H-M73** name H9 Ledger query in `Ref:`. AU38's rule, that an H item goes in a note and not in `Ref:`, covers H-M1 to H-M64 only, so the two texts are unchanged.
 
 ## Gaps for the session design
 
-The rows with a candidate `gap-a6b`: a part of today's code that fits none of the nine operations of `osgk session` (`drafts/sessions.md:470`). If the owner returns them, they go to the session design (roadmap item A6b). Questions Q12 and Q13 of `conversion/mechanics/brief.md` decide them.
-
-- P2: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P4: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P6: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P7: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P8: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P12: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P14: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P16: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P17: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P19: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P22: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P23: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P24: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P25: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P26: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P9: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P10: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P13: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P15: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P11: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P18: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P20: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P21: keeping it needs a harness operation that injects text into, or reads, each model request.
-- P29: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this.
-- P30: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this.
-- P35: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (making a workspace is not one of them).
-- P36: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (making a workspace is not one of them).
-- P37: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (making a workspace is not one of them).
-- P38: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (making a workspace is not one of them).
-- P40: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (making a workspace is not one of them).
-- P39: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (asking whether a harness holds a worktree).
-- P43: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (showing every profile's pair is `model-roles`, `framework.md:2505`, a kit helper).
-- P48: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this.
-- P54: none of the nine operations of `osgk session` (`drafts/sessions.md:470`) does this (resuming a poll from saved state.
+None. No row goes to the session design (roadmap item A6b). J12 and J13 decide every part that S4 listed here as a candidate `gap-a6b` (P2 to P26, P29, P30, P35 to P40, P43, P48 and P54), with the owner's answers OA2, OA5, OA6, OA13, OA15 and OA16, and, for P9, P10 and P12 to P17, the owner's earlier direction (`roadmap.md:86`). `conversion/mechanics/homes.md` gives each part its home.
 
 ## The helper list
 
-Every command the design defines, every H item and every `osgk` subcommand of today's kit, with what it reads or writes, whether today's kit has it, the rows that name it and the state of H1 to H16, is in `conversion/mechanics/helpers.md`. New H items H17 to H22 are listed there as candidates. A4b uses that file to update `openspec-kit2/docs/rule-mechanics.md`.
+`conversion/mechanics/helpers.md` lists every command the design defines, every H item and every `osgk` subcommand of today's kit. For each, it gives what the command reads or writes, whether today's kit has it, the rows that name it, and whether a decided home uses it. It also gives the decided state of H1 to H16 (J32). Of the new H items, H17 Chain reader and H19 Link inventory are added, and H18, H20, H21 and H22 are not (`decisions.md`, principles 3 and 4). A4b uses that file to update `openspec-kit2/docs/rule-mechanics.md`.

@@ -248,18 +248,18 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | M229 | kit-command | `command:branch-cleanup` (`framework.md:2402`); text: held H-M56 | J25 |
 | M230 | h-existing | `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M13 | J33 |
 | M231 | h-existing | `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M64 | J19 |
-| M232 | h-existing | `h:H9` Ledger query (`docs/rule-mechanics.md:107`): finds the change's earlier acceptance entry by kind | AU5 |
-| M233 | fact | the open items routed to the action (FN38) | AU6 |
-| M234 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits) | AU6 |
-| M235 | kit-command | `command:openspec-archive-rehearsal` (`framework.md:2548`), whose Definition compares each modified requirement's complete accepted scenario set with the delta; today's kit has it in `bin/openspec-archive-rehearsal.mjs` | AU8 |
-| M236 | design-command | `command:openspec-show` (`framework.md:2573`), which reads one change's artifacts; not built | AU8 |
-| M237 | h-new | H19 Link inventory (`helpers.md`), widened to links into the change folder and executable dependencies on its paths | AU9 |
-| M238 | fact | a spec path the change touched changed on the default branch (FN46), and the default branch's tip and ancestry (FN14) | AU10 |
-| M239 | framework | the disposition entry's template (`schema/action-schema.md:214` Records) | AU12 |
-| M240 | framework | the budget and the stop condition are fields of the research plan entry, which the action's own earlier step drafted (`schema/action-schema.md:214` Records) | AU13 |
-| M241 | framework | writes to the blocker entry and the evidence entry (`schema/action-schema.md:214` Records) | AU15 |
-| M242 | kit-command | `command:integration-check` (`drafts/complete.md:242`), with the text of held item H-M86, which says the command builds the tree integration will produce; today's kit has it in `lib/integration-check.mjs` | AU30 |
-| M243 | framework | the route declares its writes, and its command commits only those (`schema/action-schema.md:379` Commits) | AU31 |
+| M232 | h-existing | `h:H9` Ledger query (`docs/rule-mechanics.md:107`): finds the change's earlier acceptance entry by kind; text: held H-M9 | AU5 |
+| M233 | fact | the open items routed to the action (FN38); text: held H-M9 | AU6 |
+| M234 | framework | the record template and the route's writes (`schema/action-schema.md:214` Records, `:258` Routes, `:379` Commits); text: held H-M9 | AU6 |
+| M235 | kit-command | `command:openspec-archive-rehearsal` (`framework.md:2548`), whose Definition compares each modified requirement's complete accepted scenario set with the delta; today's kit has it in `bin/openspec-archive-rehearsal.mjs`; text: held H-M9 | AU8 |
+| M236 | design-command | `command:openspec-show` (`framework.md:2573`), which reads one change's artifacts; not built; text: held H-M9 | AU8 |
+| M237 | h-new | H19 Link inventory (`helpers.md`), widened to links into the change folder and executable dependencies on its paths; text: held H-M9 | AU9 |
+| M238 | fact | a spec path the change touched changed on the default branch (FN46), and the default branch's tip and ancestry (FN14); text: held H-M9 | AU10 |
+| M239 | framework | the disposition entry's template (`schema/action-schema.md:214` Records); text: held H-M13 | AU12 |
+| M240 | framework | the budget and the stop condition are fields of the research plan entry, which the action's own earlier step drafted (`schema/action-schema.md:214` Records); text: held H-M2 | AU13 |
+| M241 | framework | writes to the blocker entry and the evidence entry (`schema/action-schema.md:214` Records); text: held H-M7 | AU15 |
+| M242 | kit-command | `command:integration-check` (`drafts/complete.md:242`), with the text of held item H-M86, which says the command builds the tree integration will produce; today's kit has it in `lib/integration-check.mjs`; text: held H-M9 | AU30 |
+| M243 | framework | the route declares its writes, and its command commits only those (`schema/action-schema.md:379` Commits); text: held H-M9 | AU31 |
 | FN1 | observer-h | the record field `idea` › intent.summary, read by the action command (`framework.md:2251`); held H-M65 | J26 |
 | FN2 | observer-h | `command:project-context` (`framework.md:2607`) | J26 |
 | FN3 | observer-h | `command:project-context` (`framework.md:2607`), not built | J33 |
@@ -287,9 +287,9 @@ Paths: `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/ac
 | FN25 | observer-h | `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M72 | J28 |
 | FN26 | observer-h | `h:H12` Review preflight facts (`docs/rule-mechanics.md`) | J28 |
 | FN27 | observer-h | `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M73 | J28 |
-| FN28 | observer-h | `command:execution-stop` (`drafts/review.md:384`) | J28 |
+| FN28 | observer-h | `command:execution-stop` (`drafts/review.md:384`); text: held H-M87 | J28 |
 | FN29 | observer-exists | O46 | J27 |
-| FN30 | observer-h | `command:project-context` (`framework.md:2607`) | J28 |
+| FN30 | observer-h | `command:project-context` (`framework.md:2607`); text: held H-M88 | J28 |
 | FN31 | observer-exists | O39 | J28 |
 | FN32 | not-a-fact | the result and its tree id are in the evidence and completion entries, which the step reads | J28 |
 | FN33 | observer-h | `command:follow-up` `list` (`drafts/routing.md:648`), not built | J33 |
