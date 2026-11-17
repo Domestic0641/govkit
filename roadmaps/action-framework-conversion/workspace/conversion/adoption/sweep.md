@@ -905,6 +905,177 @@
 - Feeds: R447 (`command:integration-check`) → `command:integration-check` (`W/drafts/complete.md:242`); `W/history/adopted-drafts/change.mapping.md:141` (KM-11); register entries naming `integration-check`: AD58, AD264
 - Already read by: none
 
+## review
+
+### SW105 · `.agents/skills/osgk-change-review/SKILL.md` › Archived-correction review: adds “rerun of the failing part.”, drops “fresh check result.”
+- Hunks: HK-review-1
+- Class: modified
+- Kit text now: "2. The recorded stop kind is `pre-integration-check`, followed by Execute's correction and its rerun of the failing part."
+- Kit text before: "2. The recorded stop kind is `pre-integration-check`, followed by Execute's correction and its fresh check result."
+- Rows: review R99 cite the old text; new R780
+- Feeds: R99 (`action:review.delivery/step:read-delivery`) → G14 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:32` (step `read-delivery` (observe)), `W/drafts/review.mapping.md:33` (step `read-delivery` Blocked if); register entries naming `review.delivery`: AD2, AD23, AD115, AD177, AD189, AD250
+- Already read by: none
+
+### SW106 · `.agents/skills/osgk-change-review/SKILL.md` › Archived-correction review: adds “record named none and recorded targeted tests. Review runs no …”, drops “check matches the correction: it must be”
+- Hunks: HK-review-2
+- Class: modified
+- Kit text now: "Then confirm Execute recorded a passing rerun of the failing part named by Complete's record, or stated that the record named none and recorded targeted tests. Review runs no tests here. A declaration edit (`.osgk/integration-check.yaml`) is an unresolved finding with the exact difference unless the owner's approval for that edit is recorded."
+- Kit text before: "Then confirm the recorded check matches the correction: it must be a `pass` whose tree equals the correction's tip tree, or differs from it only in the archived change's own `evidence.md`. A declaration edit (`.osgk/integration-check.yaml`) is an unresolved finding with the exact difference unless the owner's approval for that edit is recorded."
+- Rows: review R101 cite the old text; new R781
+- Feeds: R101 (`command:integration-check`) → G63 → `command:integration-check` (`W/drafts/complete.md:242`); register entries naming `integration-check`: AD58, AD264
+- Already read by: none
+
+### SW107 · `.agents/skills/osgk-change-review/SKILL.md` › Archived-correction review: adds “rerun check”, drops “tree match”
+- Hunks: HK-review-3
+- Class: modified
+- Kit text now: "- a **no-defect finding** when the conditions and the rerun check hold; that finding is the condition for Change Complete to resume at its pre-integration step;"
+- Kit text before: "- a **no-defect finding** when the conditions and the tree match hold; that finding is the condition for Change Complete to resume at its pre-integration step;"
+- Rows: review R103 cite the old text; new R782
+- Feeds: R103 (`action:review.delivery/route:delivery-passed`) → G20 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:38` (route `delivery passed` → change.complete), `W/drafts/review.mapping.md:39` (route `blocked` → review.dispose (explicit)), `W/drafts/review.mapping.md:40` (Notes); register entries naming `review.delivery`: AD2, AD23, AD115, AD177, AD189, AD250
+- Already read by: none
+
+### SW108 · `.agents/skills/osgk-change-review/SKILL.md` › Preflight: adds “If it returns `pending`, run the returned `review-poll` command with …”
+- Hunks: HK-review-4
+- Class: modified
+- Kit text now: "2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass `--coverage new|effectively-new` and `--round <n>` as recorded, and `--owner-decision <ref>` for an `effectively-new` coverage (cite the owner's recorded yes) or when the owner decided to continue past round 3. For an owner-requested review pass `--owner-request "<their words>"`. `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again. A bounded round makes no helper call. A helper refusal is not a setup failure: fix the command, or correct the classification from the review record, or stop for the owner. Never change the recorded values to get past it."
+- Kit text before: "2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass `--coverage new|effectively-new` and `--round <n>` as recorded, and `--owner-decision <ref>` for an `effectively-new` coverage (cite the owner's recorded yes) or when the owner decided to continue past round 3. For an owner-requested review pass `--owner-request "<their words>"`. `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. A bounded round makes no helper call. A helper refusal is not a setup failure: fix the command, or correct the classification from the review record, or stop for the owner. Never change the recorded values to get past it."
+- Rows: review R147 cite the old text; new R783
+- Feeds: R147 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:210` (64424a6f → 137ebaa3)
+
+### SW109 · `.agents/skills/osgk-change-review/SKILL.md` › Stage 1 — inspect and challenge: paragraph removed (“9. Confirm the pre-integration record. `evidence.md` must record …”)
+- Hunks: HK-review-5
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "9. Confirm the pre-integration record. `evidence.md` must record a `pass` result (or `pre-integration check: none declared`) whose tree matches the delivery checkpoint once the change's own `evidence.md` is excluded; use the helper's exported `matchesCheckpoint(recordedTree, checkpoint, { change })` with the change's name, rather than a hand comparison. A missing, mismatched, failing or `invalid-declaration` record is an unresolved finding unless the owner waived it under the shared override rule. Do not rerun the check; Change Complete's gate owns the run. Report any difference to `.osgk/integration-check.yaml` between the change's base and the delivery tip — added, removed or edited — as a finding for the owner, naming the exact difference ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check))."
+- Rows: review R155, R155a, R155b, R155c, R155d cite the old text; no new row
+- Feeds: R155 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R155a (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); R155b (`command:integration-check`) → G63 → `command:integration-check` (`W/drafts/complete.md:242`); R155c (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); R155d (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); register entries naming `review.delivery`, `integration-check`: AD2, AD23, AD58, AD115, AD177, AD189, AD250, AD264
+- Already read by: none
+
+### SW110 · `.agents/skills/osgk-plan-review/SKILL.md` › Preflight: adds “If it returns `pending`, run the returned `review-poll` command with …”
+- Hunks: HK-review-6
+- Class: modified
+- Kit text now: "4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass `--coverage new|effectively-new` and `--round <n>` as recorded, and `--owner-decision <ref>` for an `effectively-new` coverage (cite the Stage 2 record of the owner's yes) or when the owner decided to continue past round 3. For an owner-requested review pass `--owner-request "<their words>"`. `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again. A bounded round makes no helper call. A helper refusal is not a setup failure: fix the command, or correct the classification from the review record, or stop for the owner. Never change the recorded values to get past it."
+- Kit text before: "4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass `--coverage new|effectively-new` and `--round <n>` as recorded, and `--owner-decision <ref>` for an `effectively-new` coverage (cite the Stage 2 record of the owner's yes) or when the owner decided to continue past round 3. For an owner-requested review pass `--owner-request "<their words>"`. `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. A bounded round makes no helper call. A helper refusal is not a setup failure: fix the command, or correct the classification from the review record, or stop for the owner. Never change the recorded values to get past it."
+- Rows: review R54 cite the old text; new R784
+- Feeds: R54 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:210` (64424a6f → 137ebaa3)
+
+### SW111 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: adds “[--approval '<owner words>']”, drops “[--approval-source launch-statement-yes --owner-words <yes>]”
+- Hunks: HK-review-7
+- Class: modified
+- Kit text now: "```sh node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \ --coverage new|effectively-new --round <n> \ [--owner-decision <ref> | --owner-request "<owner words>"] \ [--model <model> --thinking <level>] [--baseline <sha>] [--feedback-file <f>] \ [--approval "<owner words>"] \ [--tier first-line|extraordinary] [--escalation-approval <words>] ```"
+- Kit text before: "```sh node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \ --coverage new|effectively-new --round <n> \ [--owner-decision <ref> | --owner-request "<owner words>"] \ [--model <model> --thinking <level>] [--baseline <sha>] [--feedback-file <f>] \ [--approval-source launch-statement-yes --owner-words <yes>] \ [--tier first-line|extraordinary] [--escalation-approval <words>] ```"
+- Rows: review R630 cite the old text; new R785
+- Feeds: R630 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/routing/drift.md:83` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW112 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: new paragraph (“A refused or uncertain start is recovered as …”)
+- Hunks: HK-review-8
+- Class: added
+- Kit text now: "A refused or uncertain start is recovered as in [Owner-approved session launch](harness-workspaces.md#owner-approved-session-launch) step 4: correct and rerun only when `attempts` is empty, and check the session list for the marker before any other rerun."
+- Rows: no review row cites old text; new R786
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:83` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW113 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: paragraph removed (“Once `start` has returned, never run it again …”)
+- Hunks: HK-review-8
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Once `start` has returned, never run it again for the same work, except once after `handoff-authority-or-identity-missing` or `model-choice-required`: those refusals launch nothing, so supply the missing arguments from the same approval and run it once more. If its output cannot be read, inspect it or ask the owner instead of retrying."
+- Rows: review R631 cite the old text; no new row
+- Feeds: R631 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/routing/drift.md:83` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW114 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: adds “If it returns `pending`, run the returned `review-poll` command with …”
+- Hunks: HK-review-9
+- Class: modified
+- Kit text now: "`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. If it returns `pending`, run the returned `review-poll` command with the same time limit until it returns a final result. Polling is not a retry; never start another reviewer for that review. Do not change anything in the worktree (no edits, staging or commits) until the final result: the repository post-check compares it with its state before the review. If a `review-poll` call is killed by its time limit, run the same `review-poll` command again."
+- Kit text before: "`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s."
+- Rows: review R632 cite the old text; new R787
+- Feeds: R632 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW115 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: adds “stall,”
+- Hunks: HK-review-10
+- Class: modified
+- Kit text now: "Validate the packet. For change Plan/Change Review, use the profile standard's explicit-choice or configured-role precedence. Local starts a fresh contained Paseo `pi-reviewer` session through the session-handoff helper; external returns the External Advisory packet. The owner choice or configured role selects the route and pair, not a mechanism. Only [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery) may retry a start. Native Codex has no local reviewer route. Missing or mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure, unlocated, empty or oversized output, timeout, stall, cleanup failure or repository post-check failure admits no partial result and returns the external-reviewer handoff. Ask before any required push."
+- Kit text before: "Validate the packet. For change Plan/Change Review, use the profile standard's explicit-choice or configured-role precedence. Local starts a fresh contained Paseo `pi-reviewer` session through the session-handoff helper; external returns the External Advisory packet. The owner choice or configured role selects the route and pair, not a mechanism. Only [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery) may retry a start. Native Codex has no local reviewer route. Missing or mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure, unlocated, empty or oversized output, timeout, cleanup failure or repository post-check failure admits no partial result and returns the external-reviewer handoff. Ask before any required push."
+- Rows: review R635 cite the old text; new R788
+- Feeds: R635 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW116 · `.openspec-kit/standards/review-and-response.md` › Freeze a contained packet: adds “A reviewer whose log has not grown for 5 minutes …”, drops “the ten-minute ceiling,”
+- Hunks: HK-review-11
+- Class: modified
+- Kit text now: "The local reviewer writes nothing and returns one labeled advisory result within up to 60 minutes through `start` and `review-poll`, then stops/archives; never resume it or send follow-up work. A reviewer whose log has not grown for 5 minutes (after the first 600 s), or whose session failed or is missing in `start` or a poll, ends as `review-stalled`, and one still running at 60 minutes ends as `review-timeout`; neither admits a partial result. An abandoned review (its presiding agent stopped polling) keeps running until Paseo ends it; a later helper call deletes its private state and diff. Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the repository post-check, including its inability to detect pushes/external writes. Roadmap isolation returns only the manual or External Advisory frozen packet. Bounded Stage 1 stays in the presiding context and dispatches no reviewer unless the owner asked for the review. An owner's request dispatches from the current session; no fresh session is opened for isolation."
+- Kit text before: "The local reviewer writes nothing and returns one labeled advisory result within the ten-minute ceiling, then stops/archives; never resume it or send follow-up work. Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the repository post-check, including its inability to detect pushes/external writes. Roadmap isolation returns only the manual or External Advisory frozen packet. Bounded Stage 1 stays in the presiding context and dispatches no reviewer unless the owner asked for the review. An owner's request dispatches from the current session; no fresh session is opened for isolation."
+- Rows: review R636, R636a, R636b, R636c cite the old text; new R789, R789a, R789b, R789c
+- Feeds: R636 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R636a (`action:review.worker/route:return`) → G24, G55 → `action:review.worker` (`K/framework.md:811`, `W/drafts/review.md:163`); `W/drafts/review.mapping.md:63` (route `return` → caller), `W/drafts/review.mapping.md:64` (Notes); R636b (`superseded:M2`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R636c (`rule:review.isolation`) → G38 → `rule:review.isolation` (`K/framework.md:1668`); register entries naming `review.worker`, `review.isolation`: AD3, AD177, AD190
+- Already read by: `W/conversion/sessions/drift.md:214` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW117 · `openspec/specs/change-review/spec.md` › Requirement: Review checks a correction to an archived change: adds “It SHALL NOT run the declared check.”
+- Hunks: HK-review-32
+- Class: modified
+- Kit text now: "Change Review SHALL accept an archived change under the same conditions as Change Execute's archived-correction mode and SHALL review only the correction made since the recovery checkpoint. It SHALL record its finding in the archived `evidence.md` and SHALL NOT reopen acceptance or edit earlier review records. It SHALL NOT run the declared check."
+- Kit text before: "Change Review SHALL accept an archived change under the same conditions as Change Execute's archived-correction mode and SHALL review only the correction made since the recovery checkpoint. It SHALL record its finding in the archived `evidence.md` and SHALL NOT reopen acceptance or edit earlier review records."
+- Rows: review R396 cite the old text; new R790
+- Feeds: R396 (`action:review.delivery/step:read-delivery`) → G14 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:32` (step `read-delivery` (observe)), `W/drafts/review.mapping.md:33` (step `read-delivery` Blocked if); register entries naming `review.delivery`: AD2, AD23, AD115, AD177, AD189, AD250
+- Already read by: none
+
+### SW118 · `openspec/specs/change-review/spec.md` › Requirement: Review verifies the recorded pre-integration check result: requirement removed
+- Hunks: HK-review-31
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Change Review SHALL confirm that `evidence.md` records a `pass` result, or `pre-integration check: none declared`, whose tree id matches the delivery checkpoint once the change's own `evidence.md` is excluded. A missing, mismatched, failing or `invalid-declaration` record SHALL be an unresolved finding unless the owner waived it under the shared override rule. Review SHALL NOT rerun the check as a substitute for Change Complete's gate."
+- Rows: review R394, R394a, R394b cite the old text; no new row
+- Feeds: R394 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R394a (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); R394b (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); register entries naming `review.delivery`: AD2, AD23, AD115, AD177, AD189, AD250
+- Already read by: none
+
+### SW119 · `openspec/specs/change-review/spec.md` › Requirement: Review flags edits to the declaration: requirement removed
+- Hunks: HK-review-31
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Change Review SHALL report any difference to `.osgk/integration-check.yaml` between the change's base and the delivery tip as a finding for the owner."
+- Rows: review R395 cite the old text; no new row
+- Feeds: R395 (`action:review.delivery/step:review-delivery`) → G15 → `action:review.delivery` (`K/framework.md:769`, `W/drafts/review.md:104`); `W/drafts/review.mapping.md:34` (step `review-delivery` (review)); register entries naming `review.delivery`: AD2, AD23, AD115, AD177, AD189, AD250
+- Already read by: none
+
+### SW120 · `openspec/specs/governed-review/spec.md` › Requirement: Isolation failures admit no partial result and selection grants no authority: adds “cleanup, a stalled reviewer, or expiry of the overall limit”, drops “cleanup”
+- Hunks: HK-review-36
+- Class: modified
+- Kit text now: "Failure of required permission, packet, runtime truth, output collection, session end or cleanup, a stalled reviewer, or expiry of the overall limit SHALL admit no partial result and route to the external reviewer. A collected result with only format problems is not an output failure; it follows the presiding usability decision. Selection SHALL grant no mutation authority."
+- Kit text before: "Failure of required permission, packet, runtime truth, output collection, session end or cleanup SHALL admit no partial result and route to the external reviewer. A collected result with only format problems is not an output failure; it follows the presiding usability decision. Selection SHALL grant no mutation authority."
+- Rows: review R523 cite the old text; new R791
+- Feeds: R523 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW121 · `openspec/specs/governed-review/spec.md` › Requirement: The local reviewer runs one bounded session: adds “a 60-minute overall limit,”, drops “the ten-minute ceiling,”
+- Hunks: HK-review-38
+- Class: modified
+- Kit text now: "The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait for its result within a 60-minute overall limit, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review."
+- Kit text before: "The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review."
+- Rows: review R530 cite the old text; new R792
+- Feeds: R530 (`command:reviewer-dispatch`) → G55 → `command:reviewer-dispatch` (`K/framework.md:2641`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW122 · `openspec/specs/governed-review/spec.md` › Requirement: Session-handoff start instructions state its time limit: adds “Instructions for a review start SHALL also state that a …”
+- Hunks: HK-review-40
+- Class: modified
+- Kit text now: "Instructions that tell an agent to run `session-handoff.mjs start` SHALL state that it blocks until it finishes (a review waits up to 600 seconds), and that it needs a Bash time limit of at least 660 seconds. Instructions for a review start SHALL also state that a `pending` result is followed by running the returned `review-poll` command, under the same 660-second limit, until a final result, and that polling is not a retry."
+- Kit text before: "Instructions that tell an agent to run `session-handoff.mjs start` SHALL state that it blocks until it finishes (a review waits up to 600 seconds), and that it needs a Bash time limit of at least 660 seconds."
+- Rows: review R551 cite the old text; new R793
+- Feeds: R551 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW123 · `openspec/specs/governed-review/spec.md` › Requirement: A running local review is polled until it ends: new requirement
+- Hunks: HK-review-41
+- Class: added
+- Kit text now: "`start` SHALL wait up to 600 seconds for the reviewer. When the reviewer is still running then, `start` SHALL leave it running and return `pending`, and each `review-poll` call SHALL wait up to a further 600 seconds. A poll SHALL leave the reviewer running only while it is on track: the session is running and its log has grown within the last 5 minutes. Polling a session the helper started for this review SHALL send it nothing and is not a retry."
+- Rows: no review row cites old text; new R794
+- Feeds: none: no old row
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3); drift rows SD7
+
 ## Carried forward
 
 Changed places with no changed statement in them. Each gets no entry.
@@ -957,3 +1128,27 @@ Changed places with no changed statement in them. Each gets no entry.
 | HK-frame-100 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Packet content”; the ledger reads the requirement statement of “Non-change launches reuse the lifecycle launch safeguards”, which this hunk leaves unchanged |
 | HK-frame-103 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Owner asks for an improvement session from a change session”; the ledger reads the requirement statement of “Non-change launches need an explicit owner request or offer yes”, which this hunk leaves unchanged |
 | HK-change-1 | `.agents/skills/osgk-change-initiate/SKILL.md` | outside the change ledger's sources: the paragraph is in § Authority gate and declaration, which only the planning ledger reads; the same hunk is HK-planning-1 (SW1) |
+| HK-review-12 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-13 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-14 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-15 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-16 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-17 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-18 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “One automatic model-context projection per eligible delivered human input”, which the ledger does not read |
+| HK-review-19 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: removes requirement “Later requests in a turn receive at most one compact qualified reminder”, “The within-turn reminder identifies the current frame without granting permission”, “Within-turn reminders are ephemeral and distinct from delivery evidence”, which the ledger does not read (its sources.txt lists the requirements it reads) |
+| HK-review-20 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Essential later context comes from stable sources rather than repeated packets”, which the ledger does not read |
+| HK-review-21 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Compaction does not by itself disqualify the current state”, which the ledger does not read |
+| HK-review-22 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Compaction does not by itself disqualify the current state”, which the ledger does not read |
+| HK-review-23 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Compaction does not by itself disqualify the current state”, which the ledger does not read |
+| HK-review-24 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Compaction does not by itself disqualify the current state”, which the ledger does not read |
+| HK-review-25 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Authorized candidate edits preserve continuing Governance context”, which the ledger does not read |
+| HK-review-26 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Authorized candidate edits preserve continuing Governance context”, which the ledger does not read |
+| HK-review-27 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Authorized candidate edits preserve continuing Governance context”, which the ledger does not read |
+| HK-review-28 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Target refusals preserve the earlier qualified state”, which the ledger does not read |
+| HK-review-29 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: the hunk is in requirement “Target refusals preserve the earlier qualified state”, which the ledger does not read |
+| HK-review-30 | `openspec/specs/agent-action-runtime/spec.md` | outside the review ledger's sources: adds requirement “Later requests in a turn receive no injected Governance reminder”, which the ledger does not read (its sources.txt lists the requirements it reads) |
+| HK-review-33 | `openspec/specs/change-review/spec.md` | scenario lines only: edits “Correction touches only implementation”; the ledger reads the requirement statement of “Review checks a correction to an archived change”, which this hunk leaves unchanged |
+| HK-review-34 | `openspec/specs/change-review/spec.md` | scenario lines only: edits “Tree match”; the ledger reads the requirement statement of “Review checks a correction to an archived change”, which this hunk leaves unchanged |
+| HK-review-35 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Overall deadline expires”; the ledger reads the requirement statement of “Isolated Stage 1 retains one bounded owner-selected profile without web”, which this hunk leaves unchanged |
+| HK-review-37 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Overall deadline expires”; adds “Reviewer stalls”; the ledger reads the requirement statement of “Isolation failures admit no partial result and selection grants no authority”, which this hunk leaves unchanged |
+| HK-review-39 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Uncertain review start is reconciled”; the ledger reads the requirement statement of “Review launches share the lifecycle launch safeguards”, which this hunk leaves unchanged |
