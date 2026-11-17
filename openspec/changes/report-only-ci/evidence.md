@@ -36,3 +36,18 @@
 ## Hosted proof complete (tasks 3.2-3.4)
 
 - Run 2 (44016439409) passed; temporary trigger removed and pushed; details in `evidence/ci-run.md`; docs section carries the hosted measurement line. Blocker above resolved by option 1.
+
+## E4 scope (task 4.1)
+
+- `openspec validate report-only-ci --strict`: valid. `git diff --stat $(git merge-base HEAD main)` lists only `.github/workflows/tests.yml`, `docs/testing.md` and the change's own files; no lifecycle, skill, lock or limits changes. Whitespace check clean. Local `./osgk-test` passes (2.3 s of 15 s).
+
+## Pre-integration check
+
+```
+pre-integration check: pass
+tree: df9e42391bd7a0d0cbed4c3c91b2104b635da6b4
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 134848ms
+```

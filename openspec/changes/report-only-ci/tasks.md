@@ -16,4 +16,4 @@
 
 ## 4. Verify
 
-- [ ] 4.1 Run `openspec validate report-only-ci --strict`, then check that `git diff --stat $(git merge-base HEAD main)` shows only the planned paths and any recorded fixes, with no lifecycle, skill or lock changes (E4).
+- [x] 4.1 Run `openspec validate report-only-ci --strict`, then check that `git diff --stat $(git merge-base HEAD main)` shows only the planned paths and any recorded fixes, with no lifecycle, skill or lock changes (E4).
