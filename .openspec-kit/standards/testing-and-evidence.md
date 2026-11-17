@@ -157,8 +157,9 @@ own runner enforces; the Kit source repository's
 
 ### Run the project's declared pre-integration check
 
-This subsection owns the pre-integration check rules. The three workflows that
-use it state only their step and link here. Adoption guidance is in
+This subsection owns the pre-integration check rules. Change Complete runs the
+check; Change Execute and Change Review handle its failures. Each states only
+its step and links here. Adoption guidance is in
 [Declare a pre-integration check](../docs/pre-integration-check.md).
 
 **Declaration.** A project may declare one check in the committed file
@@ -211,12 +212,13 @@ correct it.
   unless the helper reuses the pre-archive pass under the four conditions in
   **Rerun** below.
 
-**Which workflow runs it.** Change Execute runs it on its staged delivery before
-its checkpoint and records the result in `evidence.md`; the recorded tree is the
-staged delivery before that record is added. Change Complete is the gate
-described above and requires every run to pass. Change Review confirms Execute's
-record matches the delivery checkpoint apart from the change's own `evidence.md`
-and flags any edit to the declaration; it does not rerun the check.
+**Which workflow runs it.** Change Complete only, as the gate above, and it
+requires every run to pass. Change Execute does not run it, in a first delivery
+or a fix round. Before its checkpoint it runs the tests that cover what it
+changed and records them in `evidence.md`. After a Complete-returned failure it
+reruns the failing part the record names, or runs targeted tests and records the
+limitation when the record names none. Change Review does not run it or check a
+run record.
 
 **Failure routing.** A `fail` or `invalid-declaration` result makes no archive,
 link, specification, roadmap or integration effect, and its full result is
@@ -264,15 +266,15 @@ commits `complete: recovery checkpoint after pre-integration check failure for
 <name>`, records a stop of kind `pre-integration-check` in the archived
 `evidence.md`, and names the correction route and the owner waiver. Change
 Execute then changes implementation files only, appends the correction and a
-fresh passing result to the archived `evidence.md`, and checkpoints; Change
+passing rerun of the failing part to the archived `evidence.md`, and checkpoints; Change
 Review checks that correction and records its finding in the archived
 `evidence.md`; Complete resumes at the pre-integration step with the correction's
 descendant as `C`. Neither workflow edits `.osgk/integration-check.yaml` in that
 mode without the owner's exact approval, and a fix that would change accepted
 meaning needs a new change. Unarchiving stays forbidden.
 
-**No declaration.** Nothing about integration changes. Execute and Complete each
-record the single line `pre-integration check: none declared`.
+**No declaration.** Nothing about integration changes. Complete records the
+single line `pre-integration check: none declared`.
 
 The command runs with the invoking user's environment and no sandbox, and a
 `--ref` run sees only that commit. A project must make its command

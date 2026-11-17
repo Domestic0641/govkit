@@ -53,8 +53,6 @@ and the check runs, the record also carries `reuse: {applied: false, reason}`.
 
 ## When the Kit runs it
 
-- **Change Execute** stages the delivery, runs the check, and records the
-  result in `evidence.md` before its checkpoint. This is an early warning.
 - **Change Complete** is the gate, in two places:
   1. **Before the real archive.** Once the practice archive passes, Complete
      runs `openspec-archive-rehearsal.mjs --run-integration-check`. That helper
@@ -80,9 +78,8 @@ and the check runs, the record also carries `reuse: {applied: false, reason}`.
      `tree-differs:<path>`). A waiver is never reused. Reuse assumes the tree's
      content is the check's only input, so a check that reads anything else
      should opt out.
-- **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
-  whose tree matches the delivered checkpoint apart from `evidence.md`, and
-  flags any edit to the declaration. Review does not rerun the check.
+- **Change Execute and Change Review** do not run or check it. Execute runs and
+  records the tests that cover what it changed, and Complete's gate decides.
 
 ## When it fails
 
@@ -108,16 +105,17 @@ waiver covers that result on that tree only.
 A change archived on its own unintegrated branch whose check fails takes one
 narrow route. Complete commits a recovery checkpoint and records a
 `pre-integration-check` stop in the archived `evidence.md`. Change Execute then
-changes implementation files only and appends the correction and a fresh
-passing result; Change Review checks that correction; Complete resumes at the
+changes implementation files only and appends the correction and a
+passing rerun of the failing part Complete's record names; Change Review
+checks that correction; Complete resumes at the
 pre-integration step with the correction as the tree it integrates. A fix that
 would change accepted requirements needs a new change, and the change is never
 unarchived.
 
 ## No declaration
 
-A project without `.osgk/integration-check.yaml` behaves as before. Execute and
-Complete each record the single line `pre-integration check: none declared` and
+A project without `.osgk/integration-check.yaml` behaves as before. Complete
+records the single line `pre-integration check: none declared` and
 continue.
 
 ## Trust and self-containment
