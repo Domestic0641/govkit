@@ -21,19 +21,19 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 1. Start state and collected units
 
-- [ ] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
+- [x] 1.1 Confirm the start state and record it in `C/evidence.md`. A missing model is a stop (design D8).
   - `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2` appear in `paseo provider models pi`.
   - `node .openspec-kit/bin/session-handoff.mjs profile` resolves the lifecycle roles to design D1's table (`--entry osgk-change-execute`, `--entry osgk-change-complete`, `--entry osgk-plan-review`, `--kind plan`, `--kind change`).
   - The worktree is clean on `change/account-for-mechanics-and-code`.
-- [ ] 1.2 Record the execution authority in `C/evidence.md`:
+- [x] 1.2 Record the execution authority in `C/evidence.md`:
   - the owner's "Please go ahead and approve" of 2026-11-17 to the protected meaning (`C/confirmed-meaning.md`);
   - Plan Review's stable result, with its reviewed commit (`C/plan-review.md`);
   - the seven task files in `C/sittings/` at that commit;
   - that no question is asked before each launch, and why (design D2).
-- [ ] 1.3 Record the base checks.
+- [x] 1.3 Record the base checks.
   - From K, `node bin/check-framework.mjs`. Expected: exit 0 with 41 `ok` lines.
   - From K, `node bin/check-server.mjs`. Expected: the last line is `0 problems`.
-- [ ] 1.4 Run the script with no option (design D3), and commit `A1d sitting 0: units`. Expected:
+- [x] 1.4 Run the script with no option (design D3), and commit `A1d sitting 0: units`. Expected:
   - `README.md`, `units.md` and `units-tests.md` in M;
   - the counts of design D3, or each difference recorded.
 

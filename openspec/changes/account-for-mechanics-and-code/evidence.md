@@ -1,0 +1,71 @@
+# Evidence: account-for-mechanics-and-code
+
+Change Execute records, in task order. Short names follow `tasks.md`
+(W, K, C, M). Independent review and Human Acceptance are pending.
+
+## 1.1 Start state (2026-11-17)
+
+- **Base:** `change/account-for-mechanics-and-code` at `cda53e58`, the
+  reviewed plan; worktree clean. OpenSpec preflight `ready` (1.14.1).
+- **Models:** `paseo provider models pi` lists
+  `claude-bridge/claude-opus-5-5` and `claude-bridge/claude-fable-5-2`.
+- **Role profile:** `node .openspec-kit/bin/session-handoff.mjs profile`,
+  layer `change` (`C/model-roles.yaml`), setting `ask-on-escalation`:
+
+  | Query | Role | Pair |
+  |---|---|---|
+  | `--entry osgk-change-execute` | worker | claude-bridge/claude-opus-5-5, medium |
+  | `--entry osgk-change-complete` | worker | claude-bridge/claude-opus-5-5, medium |
+  | `--entry osgk-plan-review` | planner | claude-bridge/claude-fable-5-2, medium |
+  | `--kind plan` | plan-reviewer | claude-bridge/claude-opus-5-5, high |
+  | `--kind change` | change-reviewer | claude-bridge/claude-opus-5-5, high |
+
+  All five match design D1. No stop.
+
+## 1.2 Execution authority
+
+- **Owner approval:** "Please go ahead and approve", 2026-11-17, to the
+  protected planning meaning (`C/confirmed-meaning.md`). It names the
+  sittings and their model and approves Change Execute once Plan Review
+  returns the plan stable; the owner did not say "plan only".
+- **Plan Review:** round 2 result **Stable**, no open finding
+  (`C/plan-review.md`, "Result"), reviewed commit `cda53e58`
+  (`cda53e58fce37623a3410b61813d069fc716dd24`). Plan Review launched this
+  Execute session on the worker pair (Opus 5.5, medium).
+- **Task files at `cda53e58`** (blob ids; unchanged in the worktree):
+
+  | File | Blob |
+  |---|---|
+  | `s1-design-side.md` | `32684cbf` |
+  | `s2-code-side.md` | `0652f85b` |
+  | `s3-tests.md` | `d05c2d14` |
+  | `s4-join.md` | `a6b37556` |
+  | `s5-audit.md` | `38f919a4` |
+  | `f1-apply.md` | `0dfb643d` |
+  | `f2-fix.md` | `060e0096` |
+
+- **No per-launch question:** the launch setting is `ask-on-escalation`
+  and the confirmed plan names every launch, its task file and its pair
+  (design D1, D2). Each launch declares `--task-source agent` and carries
+  the approval text with `cda53e58`. No question is asked before a launch.
+
+## 1.3 Base checks (at `cda53e58`)
+
+- From K, `node bin/check-framework.mjs`: exit 0, 41 `ok` lines, no other
+  line.
+- From K, `node bin/check-server.mjs`: exit 0, last line `0 problems`.
+
+## 1.4 Sitting 0: units
+
+- `node C/bin/mechanics-inventory.mjs` (no option) wrote `M/README.md`
+  (95 lines), `M/units.md` (616) and `M/units-tests.md` (950).
+- Counts equal design D3's table in every row: 63 steps (35 with draft
+  text), 48 items, 9 facts, 26 commands, 17 H items, 62 code files with
+  8,724 lines (17 name Paseo), 324 exports, 7 hooks, 1 registration, 22
+  failure-code strings, 10 subcommands, 16 `fact-today`, 63 test files with
+  590 titles, 9 support files; 19 other files under `tests/` and 3 test
+  files outside it. No difference to record.
+- `git diff --cached --check` finds one blank line at the end of
+  `M/README.md`, as the script writes it. It is committed unchanged; design
+  D2's whitespace normalization removes it before the delivery checks.
+- Commit `A1d sitting 0: units`.
