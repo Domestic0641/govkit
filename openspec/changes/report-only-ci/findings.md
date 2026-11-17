@@ -31,3 +31,12 @@
 - **E3–E5:** recorded as passing.
 - **Not run on GitHub:** the final file without the temporary trigger, which differs from the passing run only by that trigger. The first push to `main` after integration will exercise it.
 - **Pending:** F1's docs correction. Acceptance waits for it.
+
+## Round 2 (bounded, context-integrated)
+
+- **Delivery:** `fc945f8b3` (parent `62d6a2959`). It changes only `docs/testing.md` (+4 lines), `evidence/ci-run.md` (+1 line) and `evidence.md` (correction entry, with a fresh pre-integration pass on tree `67eeb362e`).
+- **F1:** resolved. The docs sentence states the limitation, gives both causes, and says local runs and the pre-integration check still enforce the ratchet. The evidence note matches.
+- **F3:** a local fast-tier run was observed passing in 3.0 s against its 15 s budget.
+- **Scope:** no workflow, limits, lifecycle or lock change. Strict validation passes.
+- **Result:** stable; no findings. Change Review ran on delivery checkpoint `fc945f8b3` and passed.
+- **Human Acceptance:** the plan defines no separate label. Completion still needs the owner's approval.
