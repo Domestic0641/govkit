@@ -9,8 +9,8 @@ test lock (Item 3e) and CI as the long-term direction (Item 5), then after
 a Fable 5.2 review to move the lock into the shared runner and split Items
 4 and 5, and later that day to add a shared host lock contract (Item 3f), and on 2026-11-17 from a
 Fable 5.2 advisory: lane budget accepted, Item 3g added, Item 5b narrowed;
-later that day Item 3g became a Kit rule with a project hook, and Item 5a's
-hosted measurement was recorded.
+later that day Item 5a's hosted measurement was recorded and Item 3g became
+one full run per change, at Change Complete.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -89,7 +89,7 @@ flowchart LR
     I3c --> I5a[5a. Report-only CI on main]
     I4a --> I4b[4b. Kit timeout ceiling and disposal]
     I3e --> I3f[3f. Shared host lock contract]
-    I3g[3g. Fewer full runs per change]
+    I3g[3g. One full run per change]
     I4a --> I3f
     I3e --> I5b[5b. Lifecycle uses CI results]
     I5a --> I5b
@@ -362,32 +362,45 @@ Every part:
   work is tracked in dagster-etl; this roadmap records the dependency and
   authorizes nothing there.
 
-#### Item 3g - fewer full runs per change
+#### Item 3g - one full run per change
 
 - **Status:** Proposed.
 - **Why:** on 2026-11-17 a Fable 5.2 advisory found that the lane's
   length is no longer the main cost; the number of full runs per change
-  is. Each review fix round runs the full check again.
-- **Outcome:** a review fix round runs only the test files the fix
-  touched, plus the integration check's normal selection. The practice
-  archive keeps one full run, and that run decides the result. The item's
-  plan defines what counts as touched and when a round falls back to a
-  full run.
-- **Form (owner, 2026-11-17):** the rule ships as a Kit lifecycle rule,
-  not an OSGK-only practice. Each project defines its own test-selection
-  hook that names the tests a fix touched. A project without a hook falls
-  back to a full run in each fix round.
+  is. Change Execute runs the full pre-integration check at every
+  delivery, including each review fix round, and Change Complete runs it
+  again. Execute's run was added (change
+  `project-declared-pre-integration-check`, 2026-10-30) only as an early
+  warning, not as a gate.
+- **Outcome:** a Kit lifecycle rule. Change Execute no longer runs the
+  full declared check, in its first delivery or in a fix round; it runs
+  the tests that cover what it changed. Change Review no longer checks an
+  Execute run record. Change Complete's practice archive keeps the one
+  full run and decides the result; the check before integration keeps
+  reusing that pass (Item 3a2). A change therefore runs the full check
+  once, whatever its number of fix rounds.
+- **Form (owner, 2026-11-17):** chosen over the earlier same-day form (a
+  project-defined fix-round hook with a full-run fallback): no hook, no
+  new declaration key and no new helper mode. Projects get the rule
+  through a normal Kit upgrade and need no project work.
 - **Dependencies:** None.
-- **Boundaries:** Final gates (practice archive and the integration
-  check before integration) stay full in every project, with or without a
-  hook. Covers fix rounds only;
-  general selection stays with the
+- **Boundaries:** Change Complete's gates (practice archive and the check
+  before integration) are unchanged and stay full in every project. Change
+  Review stays read-only and gains no test run. What the full run
+  contains stays with each project; general selection stays with the
   [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
   improvement, which this item does not use.
-- **Risk accepted:** a fix round can miss a break outside the touched
-  files; the final full run catches it later rather than earlier.
-- **Next usable state:** a change with fix rounds runs the full check
-  twice (Execute and practice archive) plus small targeted runs.
+- **Risk accepted:** a break outside what Execute tested is found at
+  Change Complete instead of at Execute. Complete already routes a failing
+  check back to Execute, so this costs one more Execute and Review round
+  when it happens. If such returns become frequent, a later change may add
+  an optional early check.
+- **Hosted projects:** dagster-etl receives the rule at its next Kit
+  upgrade, as its Item 6 received Items 3a2 and 3e; its completion check
+  then runs once per change. Recording that in its roadmap is that
+  repository's own correction.
+- **Next usable state:** every change runs the full check once, at Change
+  Complete, plus Execute's targeted runs.
 
 ### Item 4 - kit-test-standard
 

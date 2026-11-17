@@ -2,8 +2,24 @@
 
 ## Current result
 
-Stable after the 2026-11-17 Item 3g form and Item 5a measurement update;
+Stable after the 2026-11-17 Item 3g correction (one full run per change);
 see its review below.
+
+## Review: Item 3g correction (2026-11-17)
+
+- **Entry:** automatic from Authoring; coverage bounded (Item 3g, the
+  sequence label and the status line); rigor Focused; context-integrated.
+- **Checked:** the new form matches the approved recommendation (Execute
+  drops the full check and runs targeted tests; Review gains no run;
+  Complete's gates unchanged); it replaces the hook form recorded earlier
+  the same day rather than sitting beside it; the "Why" matches the
+  archived design of `project-declared-pre-integration-check` (Execute's
+  run as early warning, two runs expected); Item 3a2's reuse at the check
+  before integration still holds, so one full run per change is accurate;
+  "Dependencies: None" and the sequence position hold; the dagster-etl
+  note authorizes nothing there and matches that roadmap's boundary (Kit
+  work arrives by upgrade); `area-based-test-selection` stays unused.
+- **Findings:** none. Result: stable.
 
 ## Review: Item 3g form and Item 5a measurement (2026-11-17)
 
@@ -32,6 +48,19 @@ see its review below.
 - **Findings:** none blocking. Result: stable.
 
 ## History and authority
+
+- **Item 3g correction (owner, 2026-11-17):** during Change Initiate for
+  Item 3g the owner asked whether it was better to keep the full run only
+  at the end, in Change Review or Change Complete, and how the work
+  relates to dagster-etl's roadmap. The agent recommended Complete (already
+  the gate; Review is read-only), explained that Execute's run was an
+  early warning, that dagster-etl receives the rule by Kit upgrade and
+  cannot absorb the Kit work itself, and asked to correct Item 3g first.
+  Owner: "Okay, approved." Publication after stable review with branch
+  removal is part of that approval. Packet scan: unchanged; no packet
+  used. Cleanup inventory: `change/account-for-mechanics-and-code`,
+  `change/report-only-ci` and `change/design-planner-session-and-launches`
+  kept; no release requested.
 
 - **Item 3g form and 5a measurement (owner, 2026-11-17):** from the
   `report-only-ci` session (Pi `01a1e7a9`), the owner approved this
