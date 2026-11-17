@@ -61,7 +61,7 @@ the application of the answers, and never tick these tasks.
   - commits `P1 splices`, `P1 templates`, `P1 held items` and, last, `P1 done`;
   - `N/ops/10-exact.md`, the list "Draft items not spliced" in `N/decisions.md`, and a handoff note with "Left for S2"; no other path changed;
   - the script's `build --out <candidate>` prints `ok`. Record the number of operations of each kind, and the number of entries left for S2.
-- [ ] 3.2 Launch S2 (`C/sittings/s2-placing.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 3.2 Launch S2 (`C/sittings/s2-placing.md`), wait and check per design D2, then archive and record. Expected:
   - commits `S2 <ledger>` (one for each ledger), `S2 segments`, `S2 owner sheet`, `S2 placing` and, last, `S2 done`;
   - `N/ops/20-placing.md`, `N/decisions.md`, `N/for-owner.md`; `N/ops/10-exact.md` where its handoff note lists a P1 operation as changed; the six ledgers, their `catalogue-additions.md`, `W/conversion/routing/held-rows.md` and `W/conversion/drift/register.md` where it resolved rows; and a handoff note with its "Rewrite coverage" rows and its "Return to planning" list; no other path changed, and no file under `W/drafts/` changed;
   - the script's `check sweep` and `check ops` print `ok`;

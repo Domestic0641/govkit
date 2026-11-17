@@ -264,3 +264,32 @@ Launches so far: 4 of 11.
 - **Recommendation:** A. It keeps the plan's boundaries ("adoption only",
   no parser work) and the owner's single stop. Each held item is listed
   for its later owner, so nothing is lost.
+
+## Execute session 2 (resumed after the S2 escalation)
+
+- **Entry:** owner-approved handoff launch at `2a91b49d`, after Plan
+  Review's disposition in `C/plan-review.md`, "Execute escalation: S2's
+  Return to planning list (design D8)": result stable, resume at task
+  3.2's resume step. That disposition settles each of the four listed
+  entries, so the list no longer stops the run.
+- **Source session close:** `close-source --agent 7c6ac0fd-…` printed no
+  output.
+
+### 3.2 S2, resumed: whitespace normalization and close
+
+- **Token edits:** in `N/ops/20-placing.md`, the trailing space at the end
+  of the `old` block line of OP-P60 (line 864) and OP-P62 (line 886)
+  replaced with `⟨sp⟩` (design D2, "Whitespace"). No other trailing space
+  remains in the file.
+- **Builds equal:** `build --out ~/.cache/osgk-work/a4b/resume-ws-before`
+  (before) and `resume-ws-after` (after) both print `ok`, 52 files changed
+  by ops, 53 pointers rewritten; `diff -r` between them prints nothing.
+  `check ops` after the edit: 353 ops, `ok`.
+- **Commit:** `c0157cf97 adopt-remaining-drafts: whitespace normalization`.
+  `git diff --check 03d40b79 HEAD -- roadmaps` prints nothing (exit 0),
+  which clears the practice archive's `whitespace-failed` finding on these
+  two lines.
+- **Archive:** S2 session `60881bcd-1655-46cc-80a4-b9c7d39953da` idle
+  confirmed; `paseo archive` returned `archived` at 2026-11-17T17:32:01Z.
+- **Result:** task 3.2 complete under the planner's disposition. 4 of 11
+  launches used.
