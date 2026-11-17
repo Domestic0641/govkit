@@ -286,6 +286,92 @@ Not ready. Human Acceptance 1 opens after the correction round returns and
 round 2 finds it stable. It will carry one added decision for the owner: the
 cost-record point of J37.
 
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic. The helper returned the corrected delivery to this
+  planner session, at `98cd6c76` (from `5454c9a8`).
+- **Placement:** branch `change/account-for-mechanics-and-code`; base
+  `9c653ade`; tip `98cd6c76`; worktree clean. Governance frame unchanged.
+- **Round count:** round 2 of this count. No owner direction on the review
+  came between the rounds.
+- **Coverage:** `bounded`: the delivery returned after a review correction,
+  and the correction replaces neither the result nor its framing. Stage 1
+  runs in this session, on the changed text and the proof that depends on
+  it.
+- **Diagnostics:** `openspec validate --strict` passes; 17 of 17 tasks.
+- **Scope packet from Execute:** `A1d decisions, second part` (`27eb2f7a`);
+  `F2 fixes` (`e6127e20`), launch 7 of 7, Claude Opus 5.5 high requested
+  and observed; the F2 sitting row completed by the orchestrator; a fresh
+  pre-integration check.
+
+### Stage 1 (in this session)
+
+Checked by the planner at `98cd6c76`:
+
+| Finding | What was checked | Result |
+|---|---|---|
+| 1 | `M/for-owner.md`, "What was counted", and the count table of `W/STATUS.md` | Corrected in J34's words, with the 57 and 51. The script count of `homes.md` still gives 223, 86, 57 and 51 |
+| 2 | `W/drafts/mechanics.mapping.md` | H-M72 and H-M73 are notes for A4b and give no `Ref:` text. No held item names an H item in `Ref:`. H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 are withdrawn, each with its reason. 78 held, 10 withdrawn. "Still open" says nothing is open |
+| 2 | `M/homes.md` | 16 rows changed, in the locator cell only. No row id, home or decision changed, and no row was added or removed |
+| 3 | The row of FN23, `M/for-owner.md` "Still open", and `W/STATUS.md` | Each says that the mapping is carried by `session` `read`, that RP10, RP16 and RP17 have no home, and that the owner decides at acceptance. `M/replay.md` is unchanged |
+| 4 | `M/decisions.md` | The first part is unchanged. The second part holds J34 to J38 and the two subsections of `plan-review.md`, each word for word (compared by script with `findings.md@5454c9a8` and `plan-review.md@5a5bd343`). The sheet and the status section no longer call part 2 the questions "as put" |
+| 5 | The pre-integration record | `pass`, tree `b12dbaf5`. `matchesCheckpoint` returns true for `98cd6c76` |
+| 6 | The sitting table and `C/evidence.md` | F2 is recorded as run, with its commit and model |
+
+Local checks at `98cd6c76`:
+
+- `mechanics-inventory.mjs --check final`: exit 0, all nine sections `ok`,
+  1017 rows.
+- `check-framework.mjs`: 41 `ok`. `check-server.mjs`: `0 problems`.
+- Paths changed since the base: only the change folder, `M/**`,
+  `W/drafts/mechanics.mapping.md` and `W/STATUS.md`. `W/STATUS.md` gains one
+  section and loses no earlier line. `brief.md`, `opinions.md`, `audit.md`
+  and `replay.md` are unchanged since round 1.
+- `.osgk/integration-check.yaml`: no difference between the base and the
+  tip.
+
+Execute's point for review: F2 replaced F1's "Still open" text in
+`M/progress.md`. No finding: J36 names that section, and F2's note says
+what it replaced.
+
+No new defect was found.
+
+### Stage 2
+
+All six findings of round 1 are corrected. No item needs a disposition.
+The delivery is **stable at `98cd6c76`**.
+
+**What the delivered result means for the confirmed outcome.** The roadmap
+asked for one inventory that works in four directions. Each is delivered:
+
+- **Steps to helpers.** 236 step rows, each with a home; H-A1d-1's three
+  parts are named. Limit: how the follow-up helper writes a file for a
+  branch that is not checked out is left to its builder (J24).
+- **Code to design.** 249 code rows and 57 parts, each with a home; every
+  drop stands on the owner's answer or an earlier direction.
+- **Tests to drafts.** 417 rows: 223 covered, 86 retired with their code,
+  57 gaps for the design and 51 outside the conversion.
+- **Facts.** 48 rows, each with an observer or a reason it is not a fact.
+- **The replay proof** holds for every step, failure code and fact of the
+  run, with one narrowing that the owner decides: three rows of the cost
+  record have no home (J37).
+
+### Acceptance preview
+
+| Label | Result | Source and limit |
+|---|---|---|
+| Automated Evidence 1: Every unit is accounted for | passed | `--check final`, sections `steps`, `facts`, `code`, `tests`; rerun in this round |
+| Automated Evidence 2: Every row has a decided home | passed | `--check final`, `homes`; Stage 1 of round 1 checked the drops and the J1 locators. Limit: homes were sampled, not all read |
+| Automated Evidence 3: Every fact has an observer, and observers are matched | passed | `--check final`, `facts` and `join` |
+| Automated Evidence 4: The held items are ready for A4b | passed | Round 2 read of the mapping file after J35 and J36. Limit: A4b's adoption and live test prove the text |
+| Automated Evidence 5: The replay of a real completion maps fully | passed, as narrowed by J37 | `--check final`, `replay`; the narrowing is the owner's to accept in Human Acceptance 1 |
+| Automated Evidence 6: The planner decided from balanced facts | passed | The audit's part 8, the planner's own sample (J33), and the record that the judgments were committed before `opinions.md` was read |
+| Automated Evidence 7: Scope held and the front end works | passed | The path list and both front-end checks, rerun in this round |
+| Automated Evidence 8: Each sitting is recorded and the plan is valid | passed | Seven launches, S1 to S5, F1 and F2, each on Claude Opus 5.5 high; `openspec validate --strict` |
+| Human Acceptance 1: The owner accepts the inventory | pending | Put to the owner after this round, with the cost-record point of J37 |
+
 ### Stage 1 result, word for word
 
 The headings of the result are set one level deeper here; nothing else is
