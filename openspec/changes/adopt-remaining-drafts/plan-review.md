@@ -259,3 +259,12 @@ form.
 
 **Result:** stable. Change Execute resumes at task 3.2's resume step,
 then S3.
+
+**Practice archive at `adcdde3a`:** `whitespace-failed`, one path,
+`N/ops/20-placing.md` lines 864 and 886 (the two trailing spaces above);
+`synchronized-specs` 0; spec combination `passed`. The finding is in a
+file Execute delivered, which Plan Review may not edit. Its correction
+is routed: task 3.2's resume step replaces both spaces with the token
+and proves the builds equal, before any other work. The finding stays
+open until that commit, and is not waived; Change Review and Change
+Complete run the practice archive again.
