@@ -32,3 +32,12 @@
 - **E2 rerun** `openspec validate execute-skips-full-check --strict`: valid.
 - **E3 subset rerun** `./osgk-test` (fast tier): exit 0. `node --test tests/documentation-target-review.test.mjs tests/agent-action-runtime-targets.test.mjs tests/agent-action-runtime-platform.test.mjs tests/session-handoff.test.mjs`: 182 pass, 0 fail, 0 skipped. The full declared pre-integration check was not run (Complete's gate). The live behaviour check E4 remains waived.
 - **Rewrite reconciliation** The added clauses were reread against the finding's correction text; meaning matches it.
+
+## Change Complete
+
+- **Frame:** A = `0da91794a09b5768a2bccd4fb599c9d9d9c55e85` (Human Acceptance `passed`, owner "Approve and complete"); T = `80f09d0f3a0e0e5c6406799ae236352648143d79`; policy balanced (publishing route). T is an ancestor of A, so no merge of T was needed.
+- **Origin-item Status:** `roadmaps/test-suite-standards/roadmap.md` Item 3g, Status `Proposed.` replaced by `Done; [execute-skips-full-check](../../openspec/changes/archive/2026-11-17-execute-skips-full-check/).` Preparation-entry state: file clean, identical to T.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref <T> --run-integration-check --roadmap-file roadmaps/test-suite-standards/roadmap.md`: `passed`. Whitespace checks clean; `specCombination` passed for `change-execution`, `change-review` and `project-integration-check`.
+- **integrationCheck:** `pass`, checked tree `839a10511dd327fe80a6f9b465d55de57daef04b`, T commit `80f09d0f3`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 193 s. This is the change's one full run of the declared check.
+- **Saved rehearsal JSON (outside the repository):** `/home/ubuntu/.cache/esfc/rehearsal.json`.
+- **Archive:** `openspec-native.mjs archive --json --yes` succeeded with no warnings: `openspec/changes/archive/2026-11-17-execute-skips-full-check/`; specs updated (added 2, modified 4, removed 4, renamed 0) in `change-execution`, `change-review` and `project-integration-check`. `--compare-synced` against the saved rehearsal: `passed`. Link inventory: no relative Markdown link or image in the change needed rewriting, and no incoming link to the active path exists. The Paseo workspace is retained.

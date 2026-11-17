@@ -364,7 +364,7 @@ Every part:
 
 #### Item 3g - one full run per change
 
-- **Status:** Proposed.
+- **Status:** Done; [execute-skips-full-check](../../openspec/changes/archive/2026-11-17-execute-skips-full-check/).
 - **Why:** on 2026-11-17 a Fable 5.2 advisory found that the lane's
   length is no longer the main cost; the number of full runs per change
   is. Change Execute runs the full pre-integration check at every
