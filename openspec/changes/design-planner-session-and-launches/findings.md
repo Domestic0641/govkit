@@ -416,3 +416,64 @@ No item needs disposition or correction. **The delivery is stable at
 - **Human Acceptance 1: The owner accepts the session design.** Open.
   Presented to the owner with this round's result. Its result is
   recorded here once the owner answers.
+
+### Owner's feedback while reading (2026-11-17)
+
+Source: the owner, in the planner session, after Human Acceptance 1 was
+presented. Word for word (three trailing spaces at line ends removed):
+
+~~~~text
+There is a distinction between fresh vs same context, and new va same mdoel, you can use fork to achieve new mdoel in a same context , for example. The draft seems to equate mdoel change w fresh xontext . I’ll review more but that is an initial thought. I’m really interested in exploring mdoel selection as a key leverage point . For example, using fable for nuananced high stakes judgments and discernment  and ambiguity (deciding what to do in ambiguous context ) from a highly detailed analytical agent who can process lots of details once given a. Clear scope of work (eg opus high ) . For example in this change I feel like I may have overutilized fable for some long chains of thining and reasoning.
+
+In this new framework , my thought is that for high stake work
+
+Fable class agent : idea intent , meaning propose
+
+Opus class agent : research plan , plan write, plan review
+
+Fable reserved for moments of high stakes decisions … ideally with all the research and context it needs to make the decision . Curious what your thoughts are about this
+~~~~
+
+**Stage 2 assessment.** Two points.
+
+- *The draft and the two choices.* Partly true. `sessions.context` does
+  provide a change of model with the conversation kept: a branch may
+  run on another model ("Changing the model partway"). But it files
+  "another model is named" under the reasons to reset, and calls a
+  fresh session "the usual reset", so whether the conversation carries
+  over and which model runs are not stated as two separate choices.
+  Under the Paseo adapter a branch is an unproven gap, so there a
+  change of model means a fresh session for now. **Disposition:**
+  accepted as a nonblocking wording point. No correction in this
+  change: the mechanism is in the design, and the draft says that which
+  model runs which step is not decided here. It is carried as a
+  follow-up for the work on model selection.
+- *Model selection by judgment and by detail.* It is the owner's future
+  idea from the early read (A4), recorded as outside this change. The
+  planner's reply gave its view and two cautions. **Disposition:** no
+  change here. The planner recommends an improvement proposal or a
+  roadmap item of its own, which the owner starts.
+
+The owner did not ask for a correction, and accepted after this
+exchange.
+
+### Human Acceptance 1: result
+
+- **Human Acceptance 1: The owner accepts the session design.**
+  **Passed.** The owner's words, 2026-11-17, in reply to the question
+  "accept and complete", "accept", or what must change:
+
+  ~~~~text
+  Ok approve and complete
+  ~~~~
+
+- **What it covers:** the design as reviewed at `cbe724a7`, with the
+  five open points and the two limits on the evidence that the
+  acceptance request named. It also approves the start of Change
+  Complete.
+- **Not passed, and still recorded as such:** the pre-integration check
+  after F4 is waived by the owner. Change Complete's own gate is not
+  waived.
+- **Follow-ups for the owner to start, outside this change:** the
+  roadmap update for three roadmaps; and the work on model selection,
+  with the wording point above.
