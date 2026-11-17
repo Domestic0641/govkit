@@ -14,7 +14,7 @@ Before creating the delivery or correction checkpoint, Change Execute SHALL run 
 ## MODIFIED Requirements
 
 ### Requirement: Execution corrects an archived unintegrated change after a failed pre-integration check
-Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL rerun the tests that failed in Complete's recorded result, SHALL append the correction and that rerun's result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
+Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL rerun the tests that failed and append the correction and the rerun's result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
 
 #### Scenario: Eligible archived change
 - **WHEN** an archived, unintegrated change on its own branch records a `pre-integration-check` stop in its archived evidence
