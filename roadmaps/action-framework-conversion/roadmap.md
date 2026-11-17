@@ -879,7 +879,10 @@ where the two meet.
   `workspace/drafts/sessions.mapping.md` with their exact text: H-S1 to
   H-S30, including the replacements for adopted text that names Paseo or
   today's `session-launch`. No rule or command text in `framework.md` then
-  names Paseo; only the adapter tables do.
+  names Paseo; only the adapter tables do. From A1d it adopts the held items
+  in `workspace/drafts/mechanics.mapping.md` with their exact text: the 78
+  items marked held among H-M1 to H-M88. The 10 withdrawn items are not
+  adopted.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6a, A6b, A1d.
 - **Boundaries:**

@@ -5,6 +5,43 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A1d completion reconciliation (2026-11-17)
+
+- **Source:** Change Complete for `account-for-mechanics-and-code`
+  (archived at
+  `openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/`,
+  merged as `main@8705c0c5`) marked A1d Done and found one material
+  difference. A4b's Outcome names, with their exact text, the held items it
+  adopts from A6a and A6b, but not A1d's held items in
+  `workspace/drafts/mechanics.mapping.md`. It names A1d only for the helper
+  list in `rule-mechanics.md`. The completion continued into Roadmap
+  Develop. The owner approved the proposed sentence, its review,
+  publication and the removal of this roadmap's branch with "Appprhe"
+  (2026-11-17), after the explanation and the option of changing nothing.
+- **Base:** `main` at `8705c0c5`. Step 0's cleanup inventory kept
+  `change/account-for-mechanics-and-code` (the completing session's
+  worktree), `change/design-planner-session-and-launches` and
+  `change/execute-skips-full-check` (no release named) and
+  `change/report-only-ci` (its local and remote tips differ).
+- **Change in `roadmap.md`, item A4b's Outcome only:** one sentence. A4b
+  adopts the 78 items marked held among H-M1 to H-M88, with their exact
+  text, and not the 10 withdrawn ones. The count is that of the file at
+  this base. No Status, dependency, boundary, proof or order changes.
+- **Not added:** the narrowing of A1d's replay proof that the owner
+  accepted at Human Acceptance (J37: RP10, RP16 and RP17 of the cost
+  record have no home, and no helper for session cost totals is added).
+  It is recorded in the A1d archive and in
+  `workspace/conversion/mechanics/for-owner.md`, and changes no item.
+- **Improvement packets:** none is used or changed.
+- **Review (Verification, context-integrated, at `376628b1`):** checked
+  the count against `workspace/drafts/mechanics.mapping.md` at this base:
+  88 items H-M1 to H-M88, 78 marked `(held)` and 10 `(withdrawn)`. Checked
+  that the file calls its items text "A4b can adopt", and that A4b's
+  Outcome named no H-M item before. Checked that only the one A4b sentence
+  and this record changed, with no Status, dependency, boundary, proof or
+  heading change, and that `git diff --check` and the
+  roadmap-organization test pass. No finding. Stable.
+
 ## A1d gains facts and observations (2026-11-17)
 
 - **Source:** before starting A1d, the owner asked that it identify every
