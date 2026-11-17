@@ -861,7 +861,7 @@ Every action has the default `blocked` route of the preamble topic `blocked-rout
 - kind: delete
 - source: AD23; review H-C1
 ~~~~~~old
-The blocked route repeats the preamble's default only so the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4); A4b drops it at adoption. 
+The blocked route repeats the preamble's default only so the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4); A4b drops it at adoption.⟨sp⟩
 ~~~~~~
 
 ## OP-P61 · `review.delivery`: the explicit `blocked` route is dropped
@@ -883,7 +883,7 @@ The blocked route repeats the preamble's default only so the drafts render clean
 - kind: delete
 - source: AD23; review H-C1
 ~~~~~~old
-The blocked route repeats the preamble's default only so the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4); A4b drops it at adoption. 
+The blocked route repeats the preamble's default only so the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4); A4b drops it at adoption.⟨sp⟩
 ~~~~~~
 
 ## OP-P63 · `change.execute`: the explicit `blocked` route is dropped; its Information is the blocker entry's declaration
