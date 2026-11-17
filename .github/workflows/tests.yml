@@ -1,0 +1,46 @@
+name: tests
+
+# Report-only: runs the fast tier and the change lane on each push to main.
+# It is not a required check and no governed lifecycle step reads its result.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install -g @fission-ai/openspec@1.14.1
+      - name: Host facts
+        run: |
+          nproc
+          free -m
+          node --version
+          openspec --version
+      - name: Fast tier
+        run: ./osgk-test
+      - name: Change lane
+        run: ./osgk-test --integration
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osgk-test-logs
+          path: /tmp/osgk-test-logs/
+          if-no-files-found: ignore
+          retention-days: 14
