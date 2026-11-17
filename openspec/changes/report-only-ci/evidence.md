@@ -41,6 +41,12 @@
 
 - `openspec validate report-only-ci --strict`: valid. `git diff --stat $(git merge-base HEAD main)` lists only `.github/workflows/tests.yml`, `docs/testing.md` and the change's own files; no lifecycle, skill, lock or limits changes. Whitespace check clean. Local `./osgk-test` passes (2.3 s of 15 s).
 
+## Change Review round 1 correction (F1, F3)
+
+- F1: added one sentence to the `docs/testing.md` CI section and a matching note to `evidence/ci-run.md`: hosted runs print `ratchet-base-unresolved` and do not check the limits ratchet; local runs and the pre-integration check still enforce it. Rewrite check: two plain sentences restating the planner's check; no new meaning. No workflow, limits, lifecycle or lock change.
+- F3: local fast-tier re-observed on the correction: `./osgk-test` pass, lane 3.0 s of 15 s budget (log `/tmp/osgk-test-logs/2026-11-17T04-32-16-216Z-2895445`).
+- F2: no correction (evidence note in `findings.md`).
+
 ## Pre-integration check
 
 ```
@@ -50,4 +56,17 @@ declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
 duration: 134848ms
+```
+
+## Pre-integration check (correction, round 1 F1/F3)
+
+Run on the staged correction; the tree excludes this record.
+
+```
+pre-integration check: pass
+tree: 67eeb362e2088f7354100a416d8c8cecfb59043f
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 248040ms
 ```

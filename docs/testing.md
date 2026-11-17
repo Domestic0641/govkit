@@ -242,6 +242,10 @@ local results. Whether lifecycle should use CI results is roadmap Item 5b. The
 job has a 15-minute timeout, read-only permissions and no secrets, and a newer
 run of the same ref cancels an older one.
 
+Hosted runs print `ratchet-base-unresolved` and do not check the limits
+ratchet: the checkout has no `origin/HEAD`, and on `main` the base would be the
+commit itself. Local runs and the pre-integration check still enforce it.
+
 Hosted measurement (2026-11-17): on a 2-CPU, 7.9 GiB runner the fast tier took
 3.9 s and the change lane 204.4 s, over its 120 s budget and under its 240 s
 timeout. Details: the change's `evidence/ci-run.md`.
