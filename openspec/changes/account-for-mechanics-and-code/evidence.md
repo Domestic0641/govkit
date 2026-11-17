@@ -131,3 +131,38 @@ Change Execute records, in task order. Short names follow `tasks.md`
     [`evidence/check-facts.txt`](evidence/check-facts.txt).
   - Rows of each kind: M 231, FN 43, K 247, O 77, X 386, P 57, T 417.
 - **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`.
+
+## 3.1 S4: join (launch 4 of 7)
+
+- **Launch:** same form with `C/sittings/s4-join.md`, from B = `2120005d`.
+  Result `launched` (`packet-delivered`), one attempt, session
+  `affc80ab-0287-4cad-8efc-40757de7ccd9`. `paseo inspect` observed pi /
+  claude-bridge/claude-opus-5-5 / high, cwd this worktree. Matches D1.
+- **Wait:** the first `paseo wait --timeout 3300` timed out (not a
+  result); the second returned `idle`.
+- **Check (D2 step 5):** pass.
+  - Commits after B: `7be39915 S4 candidates`, `88b25534 S4 helpers`,
+    `439a38c4 S4 held candidates`, `4b9fea2f S4 brief`,
+    `d737791c S4 done` (last).
+  - `git diff --name-only B HEAD`: `M/candidates.md`, `M/brief.md`,
+    `M/opinions.md`, `M/helpers.md`, `M/for-owner.md`, `M/progress.md`,
+    `W/drafts/mechanics.mapping.md` only. Worktree clean.
+  - `M/for-owner.md` has D5's five parts: "What was counted", "What is
+    asked of you", "What is not known", and the empty "The planner's
+    recommendations" and "Your answers".
+  - Handoff note "S4: the join" in `M/progress.md`, with its "Rewrite
+    coverage" table (three rows: the mapping file, `brief.md`,
+    `for-owner.md` parts 1 to 3).
+  - `--check join` exits 0, every section ok (`steps`, `facts`, `code`,
+    `tests`, `join`, `held`, `scope`). Output saved as
+    [`evidence/check-join.txt`](evidence/check-join.txt).
+  - Rows: 304 `single` and 694 `open` (998 in all); 32 questions
+    (Q1–Q32), of which Q1–Q18 are on the owner sheet. 85 held candidates
+    (H-M1–H-M85), new H items H17–H22.
+  - **Too large to join (D8):** not triggered. The note says "The join was
+    done in one sitting."
+  - The note records two mistakes in the facts files, left unedited for the
+    audit and the planner: a stray `` `undefined` `` in the Fact column of
+    FN10–FN43, and O46 not naming the launch-approval setting.
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
+  (2026-11-17T07:54:33Z).

@@ -54,7 +54,7 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 3. Candidates and the brief (S4)
 
-- [ ] 3.1 Launch S4 (`C/sittings/s4-join.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 3.1 Launch S4 (`C/sittings/s4-join.md`), wait and check per design D2, then archive and record. Expected:
   - commits `S4 candidates`, `S4 helpers`, `S4 held candidates`, `S4 brief` and, last, `S4 done`;
   - `M/candidates.md`, `M/brief.md`, `M/opinions.md`, `M/helpers.md`, `M/for-owner.md` with the five parts of design D5, `W/drafts/mechanics.mapping.md`, and a handoff note with its "Rewrite coverage" rows, and no other path changed;
   - the script with `--check join` exits 0. Save its output as `C/evidence/check-join.txt`, and record the number of `single` and `open` rows and of questions;
