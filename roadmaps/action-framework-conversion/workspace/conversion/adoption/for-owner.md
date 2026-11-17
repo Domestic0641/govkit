@@ -1,8 +1,8 @@
 # For the owner: adoption of the remaining drafts
 
-This sheet is for the owner's stop before adoption. S2 wrote parts 1, 3 and 4. S3 adds the questions of part 2 and completes the sheet. Part 5 is filled after the owner answers.
+This sheet is for the owner's stop before adoption. S2 wrote parts 1, 3 and 4, and S3 completed them and wrote the questions of part 2. The live sitting adds its results under "Live proofs" in part 2. Part 5 is filled after the owner answers.
 
-The other files of this folder are the record behind it: `decisions.md` has one line for every decision named here, and `ops/` has the exact text of every change.
+The other files of this folder are the record behind the sheet: `decisions.md` has one line for every decision named here, and `ops/` has the exact text of every change.
 
 ## 1. What was done
 
@@ -21,30 +21,115 @@ The other files of this folder are the record behind it: `decisions.md` has one 
 **The entries left open.** The register has 282 entries. P1 applied the 80 whose text and place were exact, and 19 are marked for no adoption (part 4). S2 wrote a decision line for 193 entries: every entry that needed a place, and every entry that P1 left.
 
 - 169 are applied by operations. S2's file, `ops/20-placing.md`, has 247 operations.
-- 24 have no operation. `decisions.md` gives the reason for each. Seven are open points for S3, the live sitting or the owner. Four cannot be adopted yet (below). One is the reserve rule `routing.focus-reminder`, which is not adopted because its live check has not run. The other twelve are already carried by other text, or are records and later tasks with no text of their own.
+- 24 had no operation from S2. `decisions.md` gives the reason for each. S3 has since settled five of them, which were the wording of the always-on rules. Four are behind questions of part 2: one behind Q10, two behind Q11, and one behind Q2 to Q9. One is the live proofs. One is the reserve rule `routing.focus-reminder`, which is not adopted because its live check has not run. One is left for the runtime (part 4). The other twelve are already carried by other text, or are records and later tasks with no text of their own. Q1 is about an entry that S2 applied in part.
 - 44 lines are marked "agent wording": the record gave a decision and no words, and S2 wrote the shortest text that states it.
 
-**Choices the owner may want to check.** None of these is a question. Each follows a recorded decision, and each is easy to reverse before adoption.
+**The rules every session carries.** These are the rules a session reads at every message: seven `routing.*` rules, `routing.progress`, `sessions.planner`, `records.privacy` and `owner.requests`, with the definition of the label command. The routing design left their wording to this change, with proposed text for 30 passages. S3 decided each one (`decisions.md`, "The always-on wording (S3)"), in 53 operations (`ops/30-open-points.md`):
+
+| | Adopted as proposed | S3's own text | Unchanged |
+|---|---|---|---|
+| The five passages that read against the follow-up design (H-A4b-5) | 1 | 3 | 1 |
+| The 25 passages that were hard to read or held design notes (H-A4b-6) | 21 | 3 | 1 |
+
+- **Your recorded answers are applied.** The say-back before a DIRECT change stays (Q10 of the routing sheet). The sentence that named "roadmap" and "improvement" is removed (Q14). The entry table stays where the rule can point at it (Q15).
+- **The DIRECT wording** is now three numbered steps. The say-back comes first, before any tool call that writes, also when your message already gives the scope and the yes. With your yes already given, the agent then goes on without waiting.
+- **The label write.** The label command's definition now says that a write prints the label it replaces. The rule "Check before acting" compares your message with what the command shows, and asks for no separate read before a label write.
+- **Size.** The eleven rules have about 3,900 words, against about 3,770 before S3. The label command's definition, which a session also carries, has about 300.
+- The live sitting proves this wording, and records the result under "Live proofs" in part 2.
+
+**The adapter files (decided).** You decided on 2026-11-17 that the two adapter sections of the drafts become two files: `openspec-kit2/docs/cutover-adapter.md` and `openspec-kit2/docs/harness-adapters.md` (`plan-review.md`, round 3, Q1). The operations place them there. This is not a question.
+
+**Choices the owner may want to check.** None of these is a question. Each follows a recorded decision or the sitting's task, and each is easy to reverse before adoption. A change to the text of an always-on rule after the live proofs means that the proofs run again.
 
 1. **`change.execute` has Context `same` and Profile `executor`.** The roadmap's outcome for this item still says "Context `fresh`" (the decision of 2026-11-15). The later sessions design says that it changes that clause: with the profile `executor`, `same` means the executor's own session, which starts fresh at the first entry and is resumed when the work comes back (held item H-S21, which the owner answered yes to). S2 followed the later record (`decisions.md`, AD162 and AD268).
 2. **The executor does its own tasks.** The decision of 2026-11-15 gave no words. S2 wrote one sentence in `change.execute`, one clause in `change.write`, two marks in the tasks template (the level, and isolation) and two sentences in the `worker` profile (AD268, AD118).
-3. **Eight always-on rules gained one sentence each.** The mechanics inventory decided that each rule names the command that carries its reads and writes. For 23 rules and one preamble topic, S2 added that sentence as a last paragraph, "What carries it." Eight of the rules are read by every session at every message: `routing.owner-messages`, `routing.feedback`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `routing.primary-idea-first`, `routing.focus` and `sessions.planner`. The owner asked earlier that the always-on text stay short. If these eight sentences are not wanted there, S3 or the owner can remove them (AD204 to AD209, AD212, AD225).
-4. **A new always-on rule, `routing.progress`.** It is today's instruction to give short progress updates during long tool work, which the kit holds only in code. The mechanics inventory decided to state it as a rule (AD253).
+3. **"What carries it." is no longer in the eight always-on rules.** The mechanics inventory decided that each rule names the command that carries its reads and writes, and S2 added that sentence to 23 rules and one preamble topic as a last paragraph. Eight of those rules are read by every session at every message, and a session can do nothing with the sentence. S3 moved it, for those eight, from the rule's text to the rule's source note, so the item still names what carries it. The fifteen other rules keep the paragraph (`decisions.md`, "What the read of the whole set found").
+4. **A new always-on rule, `routing.progress`.** It is today's instruction to give short progress updates during long tool work, which the kit holds only in code. The mechanics inventory decided to state it as a rule (AD253). It says "the user" where the other rules say "the owner".
 5. **`recovery.bounded`, "When a session stops or is lost."** The owner's record of 2026-11-09 is kept with its numbering, because the leave to drop the numbers is not recorded (AD42).
 6. **`work.delegation` keeps Status `owner` and has no Intent.** The held item leaves both for the owner (AD31).
 7. **The explicit `blocked` routes are dropped from four cards** (`review.planning`, `review.delivery`, `change.execute`, `change.complete`), as the mappings direct. Every action has the preamble's default. What each route's Information said is now in the blocker entry's paragraph of `change-ledger` (AD23, AD50, AD280).
-8. **Four operations of P1 were changed**, because the framework check refused their result or because they collided with an operation of S2. The handoff note in `progress.md` lists each with its reason.
-
-**What could not be adopted, and goes back to planning.** The handoff note lists each under "Return to planning".
-
-1. The Context of `idea.intent` and `change.propose` was to read the coverage on the review disposition entry. The framework check cannot read an entry name that has a space in it, so the two lines stay as adopted (AD24).
-2. A worker's return route was to say that the worker drafts follow-ups. The framework check refuses the line until it treats a follow-up as it treats a blocker entry (AD106, AD107).
-3. Nine session rules are shown only where a step cites them, and the record names the steps for one rule only, `sessions.context`. No step cites the other nine yet, so no action shows them (AD271).
-4. Moving an active change under a new sequence is not designed (AD124).
+8. **Four operations of P1 were changed**, because the framework check refused their result or because they collided with an operation of S2. S2's handoff note in `progress.md` lists each with its reason.
+9. **Two paragraphs of the preamble topic `follow-ups` are removed.** "The other sides of a merge." and "Feedback about another target." were there only to make an always-on rule agree with the follow-up design inside an action. `routing.primary-idea-first` and `routing.feedback` now say it themselves. The two sentences of "During execution" stay, because they are the rule for a follow-up.
+10. **`routing.feedback` gained one paragraph, "Another target."** Feedback about another target is noted as a follow-up, and only a request to work on that target now is a switch. The proposed second sentence for `routing.owner-messages` was not added, because it would say the same twice.
+11. **The entry table is in `docs/cutover-adapter.md`, item A2, and the rule points to it.** `routing.entry-action` does not carry the table itself. A session opens the file to choose an action. The file's name and its column of today's workflows will read oddly after cutover.
+12. **The label's stand-in file is still named.** The label command's definition keeps the sentence that, where the command does not exist, the label is the file `.osgk-session-label` in the session's checkout. Sessions that share the primary checkout would share that file. S2 kept the sentence because the command is not built yet. Part 4 lists its removal for the runtime.
+13. **Twenty-two of S3's operations change `framework.md` and not the draft.** The design asks for each wording change in the draft that holds the passage. Where an operation of S2 already holds the same paragraph, the script refuses a later change in the draft, and a sitting may not edit an earlier sitting's file. So the retired drafts keep the earlier wording of six passages and of the eight "What carries it." paragraphs. `decisions.md` lists the operations.
 
 ## 2. Questions
 
-S2 wrote no question. It found no two recorded decisions that disagree without a later record that settles them. The numbers below are their final ones: Q1, Q10 and Q11 follow in the next commit.
+S2 wrote no question: it found no two recorded decisions that disagree without a later record that settles them. S3 wrote the eleven below. They are in the order of how much each answer changes. Each gives the facts, the options with what each costs, one recommendation, and the exact text it would adopt. No operation is written for any of them before you answer.
+
+| | Question | Recommended |
+|---|---|---|
+| Q1 | Which steps show the nine session rules that no step cites yet? | (a) the list |
+| Q2 | What does "clean" ask of the primary checkout when other sessions work in it? | (a) today's meaning |
+| Q3 | With no remote, where is the merge made when the primary checkout holds unsaved work? | (a) apart, and only into a clean checkout |
+| Q4 | How does a route's command commit only its own paths in a shared checkout? | (a) by path |
+| Q5 | What if another session's commit lands between the admission check and the commit? | (a) look at what moved |
+| Q6 | Must two route commands in one checkout run one after the other? | (a) no |
+| Q7 | Which checkout must be clean for the cleanup to remove a branch? | (a) the removed branch's worktree |
+| Q8 | Is a session told that the default branch moved under it? | (a) no |
+| Q9 | What does "idle" ask of a primary checkout that is not the caller? | (a) today's meaning |
+| Q10 | The Context of `idea.intent` and `change.propose`: adopt the held words now? | (a) not now |
+| Q11 | The workers' drafted follow-ups: adopt the two held lines now? | (a) not now |
+
+### Q1. Which steps show the nine session rules that no step cites yet?
+
+**The facts.** Ten `sessions.*` rules are "pasted": an action shows such a rule only where one of its steps cites it. The record named the steps for one of them, `sessions.context`, and S2 cited it on 14 steps. No step cites the other nine, so no action shows them (`decisions.md`, AD271). Two of the nine are also pointed to from `sessions.planner`, which every session carries. The planner sent this to you (`plan-review.md`, "Execute escalation: S2's Return to planning list").
+
+S3 read the nine rules and the thirteen actions as the candidate holds them. A trial copy of the candidate with all 32 citations below, and with the two changes of "Applies", passes the framework check with only the one failure that is expected until the runtime updates its parser.
+
+**Options.**
+
+- **(a) The list below.** F1 adds each rule to the `Ref:` line of the steps named.
+  - Cost to you: reading the list. Each cited rule makes the action's text longer wherever it is shown.
+  - Cost to the runtime: none.
+- **(b) No citation now.** The nine rules stay in the catalogue, and the runtime's routing build decides the steps.
+  - Cost to you: until then no action shows these rules, and two pointers in the always-on rule `sessions.planner` lead to text that a session is not shown.
+  - Cost to the runtime: it makes this decision later, without this change's context.
+
+**Recommendation: (a).** The rules were designed to be shown, and the list keeps each to the steps where a session must act on it. Not known: whether the action command shows a pasted rule that only a preamble topic cites. For the two rules where that matters, the list changes "Applies" in place of a citation.
+
+**Text it would adopt.** Each line adds the rule to the `Ref:` of that step.
+
+| Rule | Action › step | Why there |
+|---|---|---|
+| `sessions.planner-session` | `idea.intent` › `read-context` | The first step of an idea's first action: the session has just become the idea's planner session |
+| | `change.propose` › `write-meaning` | It creates the change's records on the default branch, in the primary checkout |
+| | `change.write` › `read-approved-meaning` | After a correction during execution, the plan is read and written in the change's worktree, from a session that sits in the primary checkout |
+| | `review.planning` › `read-plan` | The same, for a plan review after such a correction |
+| | `review.delivery` › `read-delivery` | The first planner step that reads a change inside its worktree |
+| | `change.complete` › `ready-to-archive` | The archive runs in the worktree, and the integration from the primary checkout |
+| | `review.dispose` › `correction-reach` | A correction classed effectively new replaces the planner session, which needs your yes that names it |
+| `sessions.route-kinds` | `review.planning` › `execute-now-or-hold` | "plan passed" hands the work to the executor's session |
+| | `change.execute` › `are-the-tasks-done` | "tasks done" returns to the planner session, and the executor does not wait |
+| | `change.execute` › `verify-units` | A worker has finished once its unit is verified, and the session that started it closes it |
+| | `idea.research` › `review-research` | The same, for research workers |
+| | `review.dispose` › `correction-reach` | Its routes continue here, hand work to the executor, or need a new planner session |
+| `sessions.owner-questions` | `research.execute` › `what-is-established` | A worker returns its question with its result, and never asks you |
+| | `execute.worker` › `is-each-task-done` | The same |
+| | `review.worker` › `inspect-and-challenge` | The same |
+| | `change.execute` › `plan-executable` | The executor's blocked route carries its exact question |
+| | `change.execute` › `verify-units` | A worker's question becomes the executor's |
+| | `idea.research` › `review-research` | The planner settles a research worker's question, or brings it to you |
+| | `review.dispose` › `verify-each-finding` | The planner reads a blocker entry's question, and settles it or brings it to you in its own words |
+| `sessions.launches` | `idea.research` › `delegate-research` | It starts workers: only through the interface, and under the act that covers them |
+| | `change.execute` › `delegate-tasks` | The same |
+| | `review.planning` › `execute-now-or-hold` | The launch of execution follows the approval of the meaning |
+| | `review.dispose` › `correction-reach` | A rework route starts or resumes the executor |
+| `sessions.waiting` | `idea.research` › `delegate-research` | A short session: wait in the same turn |
+| | `change.execute` › `delegate-tasks` | The executor waits for its workers, however long they take |
+| | `review.planning` › `execute-now-or-hold` | A long session: tell the owner what was launched, and end the turn |
+| | `review.dispose` › `correction-reach` | The same, for rework |
+| `sessions.orchestration` | `change.propose` › `what-solution` | An orchestration agreed while a change is planned is part of its design |
+| | `idea.research` › `conduct-where` | Where the step decides who does each question |
+| | `change.execute` › `next-tasks` | Where the step decides who does each task |
+| `sessions.cleanup` | `change.complete` › `owner-acceptance` | The list of leftovers is taken before the acceptance stop and shown with its question |
+| | `change.complete` › `record-completion` | The closing message reports each candidate and the local default branch |
+| `sessions.from-a-follow-up` | no step: it applies in any action, when you answer "now" to a follow-up. The preamble topic `follow-ups` › "Start now" points to it | Applies becomes `linked`, so that the pointer leads to text a session can open |
+| `sessions.another-repository` | no step: it applies in any action, when an item for another repository is noticed. The preamble topic `follow-ups` › "Another repository" points to it | Applies becomes `linked`, for the same reason |
+
+Left out on purpose: the review steps that send a product to an isolated reviewer. The helper `reviewer-dispatch` starts that session and waits for it, so the steps cite neither `sessions.launches` nor `sessions.waiting`.
 
 ### Sessions that share the primary checkout (Q2 to Q9)
 
@@ -206,6 +291,54 @@ Each recommendation states a rule and leaves the mechanism to the runtime, and n
 
 > Idle means that the checkout has no unfinished Git operation.
 
+### Q10. The Context of `idea.intent` and `change.propose`: adopt the held words now?
+
+**The facts.**
+
+- **The held words.** The two planning actions were to decide between a fresh and the same session from the coverage on the review *disposition* entry, in place of the review entry: "by `change-ledger` › review disposition.coverage → effectively new: fresh | bounded: same (and the idea ledger for `idea.intent`)" (`drafts/review.mapping.md`, H-K1). The reason given there: a correction's coverage is set on the disposition entry, and the review entry's coverage is the one the review ran at.
+- **The check that refuses them.** The framework check reads an entry name with no space in it. For both Context lines it reports "is not one of same, fresh, fork or contingent", and "parser forms: two-record contingency" fails (`openspec-kit2/bin/lib/framework.mjs`, `parseContingent`).
+- **The checker and the parser are outside this change.** They belong to the runtime's item C1.
+- **What S3 found.** The held words name two values only. The adopted lines map four: "effectively new: fresh | new: same | bounded: same | unbounded: same". The check requires every value the entry declares, each once. So the held words need two more values, as well as a parser that reads the entry name.
+
+**Options.**
+
+- **(a) Not adopted now.** The adopted Context lines stay, and the item is listed for the runtime's owner with the exact held words.
+  - Cost to you: until then, a correction that goes back to one of these two actions takes its session context from the coverage the review ran at.
+  - Cost to the runtime: C1 changes the parser, completes the mapping and adopts the words.
+- **(b) Change the parser or the checker in this change.** This is a change of the plan's meaning, and returns the plan to planning.
+  - Cost to you: a plan update and its review before adoption can go on.
+  - Cost to the runtime: none later.
+
+**Recommendation: (a),** which is also the planner's. The parser is C1's, and the held words are not complete as written. Not known: how often the two coverages differ in practice.
+
+**Text it would adopt.** None in `openspec-kit2/`. `W/HANDOFF.md` gains the item for C1, with the held words above and the two missing values.
+
+### Q11. The workers' drafted follow-ups: adopt the two held lines now?
+
+**The facts.**
+
+- **The held words.** On the return route of `execute.worker` and of `research.execute`, a line "drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, …", and on the delegate step of `change.execute` and of `idea.research`, the Expects line "`follow-ups`: the follow-ups the worker drafted, if any" (`drafts/routing.mapping.md`, H-R9).
+- **The check that refuses them.** "drafts `follow-ups`, but no caller commits it": the framework check wants a route of the calling action to list every record that a worker drafts (`openspec-kit2/bin/lib/framework.mjs`, `check`). Follow-ups are listed in no action's Records by design: the preamble states that record once. The routing design says the checker is to treat such a line as it treats a blocker entry, and gives that to the runtime's item C1 (`drafts/routing.mapping.md`, H-R13).
+- **The checker is outside this change.**
+- **What S3 found.** The behaviour is already adopted without the four lines. The preamble topic `follow-ups` › "Workers" tells a worker what to put in its return, and tells the receiving action to add the follow-ups. The four lines only make the action cards show it.
+
+**Options.**
+
+- **(a) Not adopted now.** The lines are listed for the runtime's owner with their exact words.
+  - Cost to you: the cards of four actions do not show follow-ups among what a worker returns. The preamble still says it.
+  - Cost to the runtime: C1 changes the checker and adds the four lines.
+- **(b) Change the checker in this change.** This is a change of the plan's meaning, and returns the plan to planning.
+  - Cost to you: a plan update and its review before adoption can go on.
+  - Cost to the runtime: none later.
+
+**Recommendation: (a),** which is also the planner's. Nothing a session does depends on the four lines. Nothing is unknown here.
+
+**Text it would adopt.** None in `openspec-kit2/`. `W/HANDOFF.md` gains the item for C1, with the four lines as H-R9 gives them.
+
+### Live proofs
+
+(The live sitting fills this section.)
+
 ## 3. What was classed as outside the conversion
 
 29 sweep entries state something that the design does not need to say. `decisions.md` gives each one's reason.
@@ -239,14 +372,24 @@ Each recommendation states a rule and leaves the mechanism to the runtime, and n
 
 **For the owner, at acceptance (1 entry).** AD125: one accepted requirement of the governed review is in no conversion ledger. The routing design left it to be offered to the owner as a follow-up for the ledgers' owners.
 
-**For the runtime roadmap (1 entry).** AD278: the rule for the executor's level is looked at again after the runtime's item B5.
+**For the runtime roadmap (2 entries).**
 
-**Left by this sitting's decisions.**
+- AD278: the rule for the executor's level is looked at again after the runtime's item B5.
+- AD124: moving an active change under a new sequence is not designed. The roadmap leaves it to the runtime's build of the relationships between ideas, after cutover. Until then the merge of ideas takes in ideas only, and an active change stays under the idea its origin entry names.
 
-- For C1, which owns the framework check and the templates: the two check limits in part 1 ("What could not be adopted", 1 and 2); the path of the tasks template, which S2 put at `templates/change/tasks.md`, the path the draft chose; and the names of the executor levels in `model-roles`.
-- For the runtime: the helpers that are still to build. `docs/rule-mechanics.md` now lists them with the steps that wait for each, and says what is still to build for command `follow-up`.
+**Left by the sittings' decisions.**
+
+- For C1, which owns the framework check and the templates:
+  - the two check limits behind Q10 and Q11, whatever you answer;
+  - the path of the tasks template, which S2 put at `templates/change/tasks.md`, the path the draft chose;
+  - the names of the executor levels in `model-roles`.
+- For the runtime:
+  - the helpers that are still to build. `docs/rule-mechanics.md` lists them with the steps that wait for each, and says what is still to build for command `follow-up`;
+  - the mechanisms behind Q2 to Q9. Each recommended text states a rule, and the runtime proves the mechanism when it builds the command;
+  - the sentence on the stand-in file `.osgk-session-label`, which is removed from the label command's definition once the command exists (part 1, choice 12);
+  - whether the action command shows a pasted rule that only a preamble topic cites (Q1).
 - For the owner or a later design: `work.delegation` has no Intent (part 1, choice 6).
-- Facts that the mechanics inventory found in the text and that have no catalogue id yet: "Current branch", "Session state", "Where a write lands", "Whether a checkout is another repository", the `launch-approval` setting, and four that `change.complete` reads. The handoff note lists them.
+- Facts that the mechanics inventory found in the text and that have no catalogue id yet: "Current branch", "Session state", "Where a write lands", "Whether a checkout is another repository", the `launch-approval` setting, and four that `change.complete` reads. S2's handoff note lists them.
 
 ## 5. The owner's answers
 

@@ -478,3 +478,14 @@ One line for each part of routing held item H-A4b-5 and each entry of H-A4b-6, t
 S2's lines for these entries stand above. These lines say where each one goes.
 
 - **AD274** · for the owner: Q2 to Q9; no operation before the answer. The eight questions of the two shared-checkout cases are in part 2 of the owner sheet, each with what the text says now, the options, one recommendation and the exact text it would adopt. Every recommendation keeps the adopted rule that no repository-wide lock is created.
+- **AD271** · for the owner: Q1; no operation before the answer. S2 cited `sessions.context` on 14 steps, and those operations stand. For the other nine pasted `sessions.*` rules, Q1 gives the steps S3 recommends, as exact text: 32 citations for seven rules, and "Applies: linked" for `sessions.from-a-follow-up` and `sessions.another-repository`, which no step fits. A trial copy of the candidate with all of them passes the framework check, apart from the one expected failure. F1 writes the operations from the answer.
+- **AD24** · for the owner: Q10; no operation before the answer. The planner recommends that the held words are not adopted now and are listed for the runtime's owner. S3 adds one fact: the held words map two coverage values where the adopted lines map four, and the check requires every declared value.
+- **AD106** · for the owner: Q11; no operation before the answer. With AD107. S3 adds one fact: the preamble topic `follow-ups` › "Workers" already carries the behaviour, so the four held lines change only what the action cards show.
+- **AD107** · for the owner: Q11; no operation before the answer. With AD106.
+- **AD124** · left for the runtime; no operation. The roadmap leaves it to the runtime's build of the relationships between ideas, after cutover. Part 4 of the owner sheet lists it.
+- **AD272** · the heading "Live proofs" is in part 2 of the owner sheet, for the live sitting. No state line is written.
+
+### The plain-language pass (S3)
+
+- S3's own new texts and the owner sheet were read again as their readers would read them. `progress.md`, "S3", has the "Rewrite coverage" table.
+- S2's new texts in Statements, steps and Definitions were read once more in the candidate. None carries a date, an attribution, a decision id or history, and S3 replaced none of them for wording. The eight "What carries it." paragraphs are the one case where S3 changed what S2 placed, and the reason is in "What the read of the whole set found".
