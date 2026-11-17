@@ -81,7 +81,7 @@ Outputs are in `C/evidence/base-*.txt`.
 
 ## Sittings
 
-Launches so far: 3 of 11.
+Launches so far: 4 of 11.
 
 ### 2.1 S0, the baseline (launch 1)
 
@@ -179,3 +179,88 @@ Launches so far: 3 of 11.
     on OP-E85, and two "Observed by" sentences (OP-E101 and OP-E102).
 - **Archive:** idle confirmed; `paseo archive` returned `archived` at
   2026-11-17T16:30:13Z.
+
+### 3.2 S2, the placing (launch 4): stopped on "Return to planning"
+
+- **Launch:** the D2 form with `sittings/s2-placing.md`,
+  `claude-bridge/claude-fable-5-2`, medium. B = `6ee3b82a9`.
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `60881bcd-1655-46cc-80a4-b9c7d39953da`, at 16:30Z. Requested and observed
+  (`paseo inspect`) pi / `claude-bridge/claude-fable-5-2` / medium, as D1 requires.
+- **Wait:** two `paseo wait --timeout 3300` calls. The first timed out and
+  the second returned idle.
+- **Check:** passed on every point but one.
+  - Commits after B: `S2 planning` `3954ce562`, `S2 frame` `d3defe846`,
+    `S2 change` `1299628f7`, `S2 review` `30bf30595`, `S2 execute`
+    `aa4c5351a`, `S2 complete` `2f88226ce`, `S2 segments` `5ff34f760`,
+    `S2 owner sheet` `75cde5707`, `S2 placing` `908c9ef42`, and last
+    `84f54f6d4 S2 done`.
+  - `git diff --name-only B HEAD`: `N/ops/20-placing.md`,
+    `N/ops/10-exact.md` (OP-E61, OP-E101, OP-E102 and OP-E103 changed,
+    as its handoff note lists), `N/decisions.md`, `N/for-owner.md`,
+    `N/progress.md`, the six ledgers, four `catalogue-additions.md`,
+    `W/conversion/routing/held-rows.md` and
+    `W/conversion/drift/register.md`. No file under `W/drafts/` changed.
+    Worktree clean.
+  - `check sweep`: `sweep entries: 169`, `ok`. `check ops`: `ops: 353 (170
+    on the drafts, 183 on the kit text)`, 53 draft-file pointers rewritten, `ok`.
+  - S2's note records the mapping checkers at 0 problems, plain and strict, on the
+    corrected drafts. Its warnings rose to planning 38, frame 97, change 52,
+    review 47, execute 36 and complete 41: rows resolved to items that no
+    distillation group lists yet.
+  - **Not met:** the handoff note's "Return to planning" list is not empty
+    (below). Task 3.2 makes that a stop (design D8).
+- **Archive:** not done. D2 archives a sitting only after its check passes.
+  The session is idle, and left open for the planner's decision.
+
+## Execute escalation: S2's "Return to planning" list (design D8)
+
+- **Unmet condition:** task 3.2 requires an empty "Return to planning"
+  list in S2's handoff note (`N/progress.md`, "S2, 2026-11-17"), and S2
+  committed four items at `84f54f6d4`. Design D8 stops the run "when a sitting marks an entry
+  `needs design` and the adoption cannot be completed without it", and
+  the planner decides that. Whether these entries can be left out of
+  the adoption is not something Execute may settle.
+  1. **AD24, the Context contingency.** The held words make `idea.intent`
+     and `change.propose` read `review disposition.coverage`. The parser
+     (`K/bin/lib/framework.mjs`, `parseContingent`) reads only an entry
+     name with no space. The parser is out of scope (proposal,
+     "Boundaries"). No operation was written.
+  2. **AD106 and AD107, the workers' drafted `follow-ups`.**
+     `check-framework.mjs` reports "drafts `follow-ups`, but no caller
+     commits it". Routing H-R13 leaves that checker change to C1. The two
+     return-route lines and the two Expects lines are held, and no
+     operation was written.
+  3. **AD271, the other pasted session rules.** No record names the steps
+     that cite nine `sessions.*` rules (`planner-session`, `route-kinds`,
+     `owner-questions`, `launches`, `from-a-follow-up`, `waiting`,
+     `orchestration`, `cleanup`, `another-repository`). So no action shows
+     them, and someone must decide which steps cite each.
+  4. **AD124, moving an active change under a new sequence:** `needs
+     design` (open question O12, no recorded decision).
+
+  Item 5 of that list, "parser forms: preamble topics", is the one check
+  failure the plan allows (design D6) and is not a stop.
+- **Corrections tried:** none. This is a stop the plan defines, not a
+  failed attempt.
+- **Work done and kept** (design D8): tasks 1.1 to 3.1 are complete. S2's
+  commits are kept; up to `84f54f6d4`, `check sweep` and `check ops` pass.
+  Nothing under `openspec-kit2/` has been written.
+- **Independent work:** none is safe. S3, the candidate (group 4), L1 and
+  S4 all build on S2's operations and on how these four items are
+  settled.
+- **Launches:** 4 of 11 used (S0, S1, P1, S2). No relaunch.
+- **Options:**
+  - **A.** Change Update: let a `needs design` entry that is held by
+    parser or checker limits (AD24, AD106, AD107) or by an open design
+    question (AD124) be "not adopted, left for C1 / its owner". Record it
+    in part 4 of the owner sheet and in `W/HANDOFF.md` item 44. AD271
+    (which steps cite the nine rules) becomes a question for the owner at
+    the stop, with S3 giving a recommendation. Execution then resumes at S3.
+  - **B.** Widen the scope to the parser and checker changes AD24, AD106
+    and AD107 need. That is the runtime roadmap's C1 work, and it changes
+    the plan's boundaries (a meaning change).
+  - **C.** Bring all four to the owner now, before S3.
+- **Recommendation:** A. It keeps the plan's boundaries ("adoption only",
+  no parser work) and the owner's single stop. Each held item is listed
+  for its later owner, so nothing is lost.
