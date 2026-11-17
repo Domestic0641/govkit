@@ -63,7 +63,19 @@ episodes are in the [review history](review-history/README.md).
   purpose. None is used or changed. The three A6b inputs
   (`title-close-and-resume-job-workers`, `kit-work-return-across-worktrees`,
   `optimize-harness-context-compaction`) stay in place for today's kit.
-- **Review:** see below.
+- **Review (Verification, context-integrated, at `8b668489`):** checked
+  each added line against its source: the owner's messages 5 and 8 word
+  for word against the held note in `sessions.mapping.md`; departures D1
+  to D7 there; the primary-checkout placement and the cleanup of the local
+  default branch in `drafts/sessions.md` (`sessions.planner-session`,
+  "Where planner actions run"; `sessions.launches`, "Where a session runs")
+  and the decided row in "Held for others"; H-S1 to H-S30 and the A4b
+  rows of "Held for others" (the always-on set, the state line, the
+  shared primary checkout); and the Paseo tables (`close`, L6, L7 and the
+  two gaps) for the notes on the other roadmaps. Checked that no Status,
+  Dependencies or heading changed except this new record, that every
+  relative link and the anchor into `sessions.mapping.md` resolve, and that
+  `git diff --check` is clean. No finding. Stable.
 
 ## The kit after cutover: harness-neutral sessions and flexible orchestration (2026-11-16)
 
