@@ -45,3 +45,111 @@ Every one of the 63 `step:` units and 48 `item:` units of `units.md` is named by
 - The command units (`command:`) and the H items other than H-A1d-1 have no row of their own in `steps.md`. Rows name them in the "Named in the text" column where their text names them. `--check facts` does not require them in `steps.md`.
 - The rules of `framework.md` between the action cards and the facts (about lines 870–2242) were not read in full, so a fixed-procedure read or write stated only there may have no row.
 - `units.md` quirks, recorded in `steps.md`: the Where of `step:change.propose/single-change-or-sequence` (framework.md:343, not 419), `item:routing/information/follow-ups` (routing.md:13, not 544), and line 0 for `item:sessions/commands/Pi` and `item:sessions/commands/Paseo`.
+
+# S2: the code side
+
+Work session S2 (code side) of change `account-for-mechanics-and-code`, roadmap item A1d. Branch `change/account-for-mechanics-and-code`, from commit `5a17a16ea`. Commits: `S2 extension`, `S2 lib`, `S2 bin`, `S2 parts` and `S2 done` (this note and one locator fix in `code-observers.md`). Files written: `code-behaviours.md`, `code-exports.md`, `code-observers.md`, `code-parts.md` and this note.
+
+## What was read
+
+Read in full:
+
+- `.openspec-kit/pi/package/extensions/index.ts` and `.pi/extensions/osgk.ts`.
+- `.openspec-kit/config/agent-actions/governance/command.mjs`.
+- All 16 files of `.openspec-kit/lib/agent-action-runtime/`.
+- The other `lib/` files: `governance-qualification/suppliers.mjs`, `line-endings.mjs`, `local-residue.mjs`, `pi-version.mjs`, `pi-trust.mjs`, `pi-bundled-source.mjs`, `openspec-runtime/` (`bash-init.sh`, `index.mjs`, `prepare.mjs`, `windows-store.mjs`), `target-creation-check.mjs`, `branch-cleanup.mjs`, `github-repository-policy.mjs`, `integrate.mjs`, `integration-check.mjs`, `governed-workspace.mjs`, and the seven files of `session-handoff/`.
+- In `bin/`: `osgk.mjs`, `agent-action-tools.mjs`, `osgk-upgrade.mjs`, `openspec-native.mjs`, `governance-confirm-frame.mjs`, `branch-cleanup.mjs`, `integrate.mjs`, `integration-check.mjs`, `github-repository-policy.mjs`, `target-creation-check.mjs`, `openspec-runtime.mjs`, `session-handoff.mjs`, `paseo-workspace.mjs`, `pi-compatibility-preflight.mjs`, `openspec-preflight.mjs` and `generate-agent-action-catalog.mjs`.
+- `osgk` and `osgk.cmd`.
+
+Read in part:
+
+- `bin/osgk-updater.mjs` (869 lines): read range by range for each row. Lines 333-550 and 626-869 were read in full; a few short stretches elsewhere were not read line by line.
+- `bin/openspec-archive-rehearsal.mjs` (594 lines): the exported functions, the status paths, the help text (`:498-546`) and the command handling were read. Some lines inside `rehearse` (`:287-496`) were read only for their calls and results.
+- The kit's text, only at the lines that `git grep` found for each code, command or function. These are `.openspec-kit/standards/`, `.agents/skills/osgk-*` and `openspec/specs/`, each read only at its requirement headings.
+- Tests: only `git grep` for names and codes. No test file was read in full and no test was run.
+
+The read-only inputs were also read. These are `facts.yaml`, `effects.yaml`, `session-admission.yaml`, `model-roles.yaml` and `.openspec-kit/pi/package/README.md`. The change's `design.md`, `confirmed-meaning.md`, roadmap item A1d, `units.md` and the check script were read as well.
+
+Not read: the v2 design text and the drafts, `scripts/`, and Pi's or Paseo's own source.
+
+## Row counts
+
+| File | Rows | Range |
+|---|---|---|
+| `code-behaviours.md` | 247 | K1-K247 |
+| `code-observers.md` | 77 | O1-O77 |
+| `code-exports.md` | 386 | X1-X386 |
+| `code-parts.md` | 57 | P1-P57 |
+
+The behaviour rows by section:
+
+| Section | Rows |
+|---|---|
+| Pi extension | K1-K47 |
+| Confirmation command | K48-K58 |
+| `lib/agent-action-runtime/` | K59-K112 |
+| Other `lib/` files | K113-K150 |
+| `lib/session-handoff/` | K151-K188 |
+| `bin/`, `osgk` and `osgk.cmd` | K189-K247 |
+
+Units named in `code-behaviours.md`:
+
+| Unit kind | In `units.md` | Notes |
+|---|---|---|
+| `hook:` | 7 | Named 9 times, because two hooks share rows |
+| `register:` | 1 | |
+| `code:` | 22 | |
+| `subcommand:` | 10 | |
+
+The observer rows: O9-O24 are the 16 `fact-today:` facts. O1-O8 cover the extension and the command, O25-O58 `lib/`, and O59-O77 `bin/`.
+
+`code-exports.md` has one row for each of the 62 `file:` units and each of the 324 `export:` units.
+
+`code-parts.md`:
+
+- P1-P26 are the extension parts. Together they cover lines 1-699 of `index.ts`, with every line in exactly one part.
+- P27-P57 are the Paseo parts, in the 17 files that name Paseo.
+
+`--check facts` after `S2 parts`:
+
+| Section | Result |
+|---|---|
+| `steps` | ok |
+| `facts` | ok |
+| `code` | ok |
+| `scope` | ok |
+| `tests` | fails: `tests.md` is missing, and it belongs to S3 |
+
+## Corrections made during S2
+
+In `S2 parts`, some `index.ts` locators written in `S2 extension` were wrong and have been replaced with the lines in the file:
+
+- `code-behaviours.md`: K1, K15, K17, K19, K21, K22, K24 and K27-K47 (except K32, K33, K35 and K41).
+- `code-observers.md`: O4, O5 and O6.
+
+`S2 parts` also replaced every "(pass 3)" and "Paseo part (pass 4)" placeholder with row ids. `S2 done` added the missing locator to O7.
+
+## Not established
+
+- **Recovery classes.** None of the codes in `bin/` or `lib/` outside the extension has a recovery class in the code. The extension's table (`index.ts:49-69`) maps only its own codes.
+- **Tests.** Coverage was found by `git grep` for literal names and codes. When a test exercises a behaviour without naming the string, the row says "none found". No test was run.
+  - No test drives `./osgk runtime prepare` or `runtime exec` at the command line.
+  - No test names the `openspec-native.mjs` or `osgk-upgrade.mjs` entry points.
+- **Stated in the kit's text.** The search was by literal string. Text that states a rule in other words may exist where the row says "not found".
+- **Pi.** How Pi behaves behind the interfaces the extension uses was not established. Pi's source was not read. This covers:
+  - `appendEntry` visibility and disk durability;
+  - `SettingsManager` errors;
+  - `createBashTool` and the `spawnHook` contract;
+  - the `isError` and thrown-error forms named in the comment at `index.ts:104`.
+- **Paseo.** What each `paseo` command does was taken from how the kit calls it and parses its output. Paseo itself was not checked. Specific gaps:
+  - `lib/session-handoff/` runs the launcher's executable without the `cmd.exe` form that `branch-cleanup` and `paseo-workspace` use for a Windows `.cmd` launcher. It was not established whether any path reaches this on Windows. Most session-handoff operations refuse off Linux.
+- **Callers outside the kit.** The following have no kit caller, and their use by installed projects or by `scripts/` was not established:
+  - `osgk-upgrade.mjs`;
+  - `deliveredFactAudit` and `renderReview` captures, which are used only from `scripts/confirm-frame-review-projection.mjs`;
+  - `rehearse`, `rehearseFromRef`, `compareSynced` and `checkTree`, also imported by `scripts/replay-completion-stops.mjs`;
+  - the uncalled lib exports listed in the rows.
+- **Updater stretches.** A few short stretches of `bin/osgk-updater.mjs` were not read line by line. A rule held only there may have no row of its own.
+- **Code with no tests found.** Several failure codes have no test, according to the Tests cells:
+  - the updater's `staged-path-mismatch`, `branch-collision`, `remote-topology-ambiguous` and others listed in K201-K219;
+  - the generator's `audit-*` and `projection-link-origin-ambiguous` codes;
+  - five uncertain reasons of the Pi diagnostic.
