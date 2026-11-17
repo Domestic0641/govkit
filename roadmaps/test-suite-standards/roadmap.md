@@ -7,7 +7,8 @@ to split Item 3 and drop large tests from OSGK, then after a strategy review
 to bound each change's total test cost, and later that day to add a host
 test lock (Item 3e) and CI as the long-term direction (Item 5), then after
 a Fable 5.2 review to move the lock into the shared runner and split Items
-4 and 5, and later that day to add a shared host lock contract (Item 3f).
+4 and 5, and later that day to add a shared host lock contract (Item 3f), and on 2026-11-17 from a
+Fable 5.2 advisory: lane budget accepted, Item 3g added, Item 5b narrowed.
 Companion: the dagster-etl `test-suite-standards` roadmap (at `167720e6e`).
 
 ## Outcome and audience
@@ -86,6 +87,7 @@ flowchart LR
     I3c --> I5a[5a. Report-only CI on main]
     I4a --> I4b[4b. Kit timeout ceiling and disposal]
     I3e --> I3f[3f. Shared host lock contract]
+    I3g[3g. Fewer full runs per change]
     I4a --> I3f
     I3e --> I5b[5b. Lifecycle uses CI results]
     I5a --> I5b
@@ -352,6 +354,33 @@ Every part:
 - **Next usable state:** A fast or single-file run never waits on the host
   lock, and no run holds it for longer than one test group.
 - **Delivered by:** change `host-test-lock-contract`.
+- **Remaining wait source (2026-11-17):** the longest recorded waits
+  (670 s and 748 s) end only when dagster-etl lands its paused
+  `kit-upgrade-and-host-lock` change, which adopts per-group holds. That
+  work is tracked in dagster-etl; this roadmap records the dependency and
+  authorizes nothing there.
+
+#### Item 3g - fewer full runs per change
+
+- **Status:** Proposed.
+- **Why:** on 2026-11-17 a Fable 5.2 advisory found that the lane's
+  length is no longer the main cost; the number of full runs per change
+  is. Each review fix round runs the full check again.
+- **Outcome:** a review fix round runs only the test files the fix
+  touched, plus the integration check's normal selection. The practice
+  archive keeps one full run, and that run decides the result. The item's
+  plan defines what counts as touched and when a round falls back to a
+  full run.
+- **Dependencies:** None.
+- **Boundaries:** Final gates (practice archive and the integration
+  check before integration) are never narrowed. Covers fix rounds only;
+  general selection stays with the
+  [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
+  improvement, which this item does not use.
+- **Risk accepted:** a fix round can miss a break outside the touched
+  files; the final full run catches it later rather than earlier.
+- **Next usable state:** a change with fix rounds runs the full check
+  twice (Execute and practice archive) plus small targeted runs.
 
 ### Item 4 - kit-test-standard
 
@@ -413,28 +442,36 @@ first candidate because the repository is on GitHub.
   that reports only. It measures the suite on a hosted runner (private
   repositories typically get 2 vCPU; confirm the size) and catches
   host-dependent results. No lifecycle change.
-- **Dependencies:** None; runs alongside Item 3e.
+- **Dependencies:** None; runs alongside Item 3e. The next CI item to
+  start (2026-11-17).
 - **Next usable state:** Every published `main` has a CI result, and the
   limits have numbers from a machine other than this host.
 
 #### Item 5b - lifecycle uses CI results
 
-- **Status:** Proposed; no design yet.
-- **Outcome:** OSGK's completion checks run in CI, so the result does not
-  depend on which host holds the checkout or what else it is running.
+- **Status:** Proposed; no design yet. Direction narrowed on 2026-11-17.
+- **Outcome:** GitHub-hosted CI gives an independent second result for
+  OSGK's checks, on `main` and optionally on a change branch pushed just
+  before integration. Local checks stay the deciding result, and Item 3e's
+  lock stays.
 - **Decisions its plan must make, from 5a's numbers:**
-  - GitHub-hosted runners or a self-hosted runner (a runner on this VPS
-    would not remove host contention);
-  - how the lifecycle's local checks (end of Execute, practice archive,
-    before integration) use a CI result when change branches are not yet
-    published, which touches the publication policy;
-  - whether Item 3e's lock is deleted or kept as the local fallback.
+  - whether to run CI on a branch pushed before integration, which
+    touches the publication policy, or on `main` only;
+  - what the lifecycle does when the local and CI results disagree.
+- **Rejected (2026-11-17):**
+  - a self-hosted runner on this VPS: the same CPUs, so the same
+    contention, plus a service with repository access to secure;
+  - `act`: runs on the same host and adds a third environment that only
+    approximates GitHub's;
+  - a local Forgejo, Gitea or Woodpecker server: a service to maintain,
+    with no off-host benefit;
+  - a bigger or separate test machine: a 2-minute lane does not justify it.
 - **Dependencies:** Item 5a; Item 3e only for the lock decision.
   Independent of Item 4.
 - **Boundaries:** This repository's own CI. Item 4's boundary stays: the
   Kit defines the lane and the record, not where the lane runs.
-- **Next usable state:** Completion checks give the same result from any
-  host.
+- **Next usable state:** Every check has an off-host second result, so a
+  host-dependent pass or failure is visible.
 
 ## Deferred
 
@@ -475,10 +512,18 @@ so none is an item, has a place in the sequence or authorizes a change.
    test shows their start and end windows do not intersect.
 6. **Origin in the `--ref` holder line.** It shows the temporary worktree
    and HEAD; it could name the change the run came from.
+7. **CPU priority for test runs.** Run heavy runs under `systemd-run`
+   with a higher CPU weight than agents and installs (not a quota that
+   slows tests). The only option that addresses non-test load. Needs cgroup
+   v2 delegation, which is unchecked. An experiment: keep it only if
+   run-to-run variance drops.
 
-Still open from Item 3e: the serialised integration lane took 110–120 s on
-a quiet host, not below about 100 s, so the follow-up that cuts or
-re-budgets it and the decision on CPU-time limits remain. One run per host
+Closed on 2026-11-17: the serialised integration lane took 110–120 s on a
+quiet host. The owner accepted it at the 120 s budget and 240 s timeout
+rather than cutting it below about 100 s: only the timeout fails a run, and
+the earlier timeout failures came from overlapping runs, which the lock
+prevents. The decision on CPU-time limits stays open until Item 5a's
+numbers. One run per host
 stays the rule; `node --test` already runs files in parallel on 3 of the 4
 CPUs.
 
