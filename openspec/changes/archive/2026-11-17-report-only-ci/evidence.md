@@ -88,3 +88,9 @@ duration: 248040ms
 - **Roadmap effect:** only Item 5a's Status line in `roadmaps/test-suite-standards/roadmap.md` (now `Done; [report-only-ci](../../openspec/changes/archive/2026-11-17-report-only-ci/).`). Reconciliation: the Done edit alone is not material. No other item is Done, and no priority, sequence, dependency or boundary changed, so no Roadmap Develop entry follows. Item 5b may now use the recorded hosted numbers (2 vCPUs; change lane 204.4 s against its 120 s budget).
 - **Paseo workspace:** `wks_945db79f3633e094`, retained by default.
 - **Limitation:** hosted CI does not check the limits ratchet; the final workflow file, without the temporary trigger, first runs on the first push to `main` after integration.
+
+## Change Complete: pre-integration gate before integration (step 11)
+
+- T rechecked: `9c653adef8240737a071c8c64c9d852d328442a2`, unchanged; it is not an ancestor of the completion tip, so the integrated tree I is the conflict-free `git merge-tree --write-tree T C` result.
+- X (step 5 checked tree): `7989cddb614631707980ef3b2489310a2d1e54f9`. I: `7516d6b4fa7f1ab65fb76b97fd318f165ea73cae`, computed for completion tip `5f9231aa8` (this evidence entry, committed afterwards, differs only in this change's archived `evidence.md`).
+- Result: `pre-integration check: reused from 7989cddb614631707980ef3b2489310a2d1e54f9`, reason `only-evidence-differs`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d` (unchanged between T and the change). Reused, not a fresh pass.
