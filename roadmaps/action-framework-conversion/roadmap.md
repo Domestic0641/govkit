@@ -611,7 +611,7 @@ where the two meet.
 
 ### A6b. Design the planner session, route launches and new sessions
 
-- **Status:** Proposed.
+- **Status:** Done; [design-planner-session-and-launches](../../openspec/changes/archive/2026-11-17-design-planner-session-and-launches/).
 - **Outcome:** One agreed design, drafted as actions and rules in the
   schema's shape, for working through one session:
   - **One owner-facing session per target**, the target's planner session.

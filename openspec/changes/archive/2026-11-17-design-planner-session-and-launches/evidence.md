@@ -960,3 +960,90 @@ worktree:
 **Limitations.** No command of the design was run live. Nothing was
 run against a session, in Pi or in Paseo. The planner session did not
 re-read the 61 Pi locators or the ledger samples.
+
+## Change Complete
+
+### Completion guard (2026-11-17)
+
+- **Authority:** the owner's words, 2026-11-17, "Ok approve and complete":
+  Human Acceptance 1 passed, and completion is approved (`findings.md`,
+  "Human Acceptance 1: result").
+- **Review record:** Change Review round 2 found the delivery stable, with
+  no finding, at `cbe724a7`. Later commits (`389b7393`, `bdd52384`) change
+  records only.
+- **Accepted checkpoint A:** `bdd52384b812b4f529d49673f9cb21524a0b9172`.
+  **Integration target T:** `main` = `origin/main` =
+  `b559e680ef63f1e92a4866d08b5c25521928d97a`.
+- **State:** the OpenSpec preflight reports `ready` (1.14.1). Apply
+  instructions report 20 of 20 tasks done (`all_done`). `isPlanningComplete`
+  is true, and strict validation passes. `skip_specs: true` still holds:
+  there are no delta files and no accepted requirement changes.
+- **Automated Evidence 1 to 8:** terminal; see "Change Review round 2".
+  **Human Acceptance 1:** passed.
+- **Links:** no Markdown link in the change leaves the change directory,
+  so no link needs rewriting. Outside the change, five workspace files under
+  `roadmaps/action-framework-conversion/workspace/conversion/sessions/`
+  name the change's path in command records (`progress.md`, `mentions.md`,
+  `sources.md`, `README.md`, `rows.md`). These are historical records of the
+  commands that were run, not links, so they are left unchanged. No kit
+  code depends on the active path.
+- **Origin item:** `action-framework-conversion`, item A6b, read at T with
+  `git show`. At entry the file's bytes were identical at T and in this
+  worktree (sha256 `bd3cd8ed…3272`); the entry copy is kept outside the
+  repository. Edit unit: the single line `- **Status:** Proposed.`. It is
+  replaced with a Done line that links, from the roadmap's directory, to
+  `openspec/changes/archive/2026-11-17-design-planner-session-and-launches/`.
+
+### Practice archive and pre-integration gate
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+design-planner-session-and-launches --target-ref b559e680 --run-integration-check
+--roadmap-file roadmaps/action-framework-conversion/roadmap.md --json`:
+**passed**, with no paths. Whitespace checks `synchronized-specs` and
+`prospective-integration` had no findings. `specCombination`: passed, with
+no comparisons.
+
+```text
+integrationCheck: pass
+tree: 9c3c16aa9d225163df3c10fe97f8c4e0e6c56e14
+target commit: b559e680ef63f1e92a4866d08b5c25521928d97a
+runs: 1 (the declaration is the same at T and on the change branch)
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 125989ms
+lane: 121.5 s of 120 s budget, 240 s timeout (over budget)
+```
+
+This is Change Complete's own gate, and it passed. It does not change the
+earlier record: the check after F4 stays waived, not passed. Load average at
+the start of the run was below 1.2 on 4 cores.
+
+Saved rehearsal JSON, outside the repository:
+`/tmp/cc-dpsl/rehearsal.json`.
+
+### Archive
+
+- `node .openspec-kit/bin/openspec-native.mjs archive
+  design-planner-session-and-launches --json --yes` ran once, with exit 0.
+  It reported `archivedAs: 2026-11-17-design-planner-session-and-launches`
+  and `specsUpdated: false`, as `skip_specs` requires. There was no warning.
+- `--compare-synced /tmp/cc-dpsl/rehearsal.json`: **passed**, with no paths.
+- The active `openspec/changes/design-planner-session-and-launches/` no
+  longer exists. The change now exists only at
+  `openspec/changes/archive/2026-11-17-design-planner-session-and-launches/`.
+- `openspec validate --specs --strict`: 28 passed, 0 failed.
+- Links after the archive: no Markdown link leaves the archived
+  directory, so none was rewritten. The A6b Status link in the roadmap
+  resolves to the archive.
+- **Strategy (step 8):** the Done edit itself is not material. The
+  delivery records one material consequence, departure D7 (Paseo kept as
+  an adapter). It changes what three roadmaps say:
+  `action-framework-conversion` ("After cutover the kit does not use
+  Paseo" and A6b's adapter lines), the runtime roadmap (its check that no
+  launch uses Paseo), and item 7 of the owner-configured models roadmap.
+  This completion edits none of them. That work is Roadmap Develop input,
+  kept separate from this completion. The owner also named model selection
+  as a follow-up outside this change.
+- **Paseo workspace:** `wks_4f060d5a5b5fa612` and this worktree are
+  retained. Archiving the workspace is not part of ordinary completion.
