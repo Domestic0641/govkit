@@ -732,3 +732,21 @@ is written in this completion.
   the replay proof (J37): RP10, RP16 and RP17 of the cost record have no
   home, and no helper for session cost totals is added. The roadmap may
   need to record this for A4b or the runtime.
+
+### Pre-integration gate on the integrated tree
+
+- **C** = `215c8c03`, **T** = `46c90410` (unchanged after a fresh fetch).
+  **T** is not an ancestor of **C**, so `git merge-tree --write-tree T C`
+  gave **I** = `966ca93dcda09cd4456918495d58bfe20e31d369`, with no
+  conflict. **I** was wrapped in a throwaway commit with parents **T** and
+  **C** and no ref.
+- `./osgk integration-check run --ref <throwaway> --practice
+  /tmp/a1d-complete/rehearsal.json` gave `pre-integration check: reused
+  from 699c8f0233eacd64e18f1993b45c6d8a116e119b`, for the reason
+  `only-evidence-differs`. **X** = `699c8f02` (the tree from the practice
+  archive) and **I** = `966ca93d`. The declaration digest was
+  `8064a6c3…d41d`, and it was the same in **T** and **C**. This result is
+  recorded as reused, not as a pass.
+- This record goes in as one more completion commit. Only this file
+  differs from **I**, so the gate is run again on the final tree before
+  integration.
