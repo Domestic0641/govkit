@@ -166,3 +166,30 @@ Change Execute records, in task order. Short names follow `tasks.md`
     FN10–FN43, and O46 not naming the launch-approval setting.
 - **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
   (2026-11-17T07:54:33Z).
+
+## 4.1 S5: audit and replay (launch 5 of 7)
+
+- **Launch:** same form with `C/sittings/s5-audit.md`, a new session, from
+  B = `4a92f5d5`. Result `launched` (`packet-delivered`), one attempt,
+  session `d622e5ba-1963-449c-b993-cd65abee678c`. `paseo inspect` observed
+  pi / claude-bridge/claude-opus-5-5 / high, cwd this worktree. Matches D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle`.
+- **Check (D2 step 5):** pass.
+  - One commit after B: `60232a47 S5 audit`.
+  - `git diff --name-only B HEAD`: `M/audit.md`, `M/replay.md`,
+    `M/progress.md`; the `progress.md` change is one appended note ("S5
+    handoff", 25 added lines, nothing else changed). Worktree clean.
+  - `M/audit.md` has design D7's ten parts (1 Units, mechanical; 2 What the
+    lists cannot hold; 3 Rows against sources; 4 Facts; 5 The replay;
+    6 Candidates; 7 Held items; 8 Balance; 9 The owner sheet, read alone;
+    10 List of items). Seed `S5-A1d-2026-11-17`.
+  - **Part 10: 60 items, 28 material and 32 minor** (counted from the
+    table: A1–A60).
+  - `M/replay.md`: tool calls 1 to 51 of the 2026-11-09 Change Complete run
+    of `draft-execute-workflow`, 39 `RP` rows, 28 carried and 11 `GAP` rows
+    in six gaps.
+- **Noted by the sitting:** its `progress.md` note says `--check replay`
+  reports the open gaps; no such option exists, the replay check runs in
+  `--check final`. Left unedited (S5 fixes nothing); listed for F1 and
+  the planner.
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`.

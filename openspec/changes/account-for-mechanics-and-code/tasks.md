@@ -62,7 +62,7 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 4. Independent audit and replay (S5)
 
-- [ ] 4.1 Launch S5 (`C/sittings/s5-audit.md`) as a new session, wait and check per design D2, then archive and record, with the number of material and minor items. Expected:
+- [x] 4.1 Launch S5 (`C/sittings/s5-audit.md`) as a new session, wait and check per design D2, then archive and record, with the number of material and minor items. Expected:
   - one commit `S5 audit`;
   - `M/audit.md` with the ten parts of design D7, and `M/replay.md` with the replay of the named run;
   - changes only to `audit.md`, `replay.md` and one note in `progress.md`.
