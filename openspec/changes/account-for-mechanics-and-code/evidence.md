@@ -243,3 +243,50 @@ Change Execute records, in task order. Short names follow `tasks.md`
   a trailing blank line removed at the end of the file).
 - **Commit:** `c9966b23` `A1d decisions`. It changes only
   `M/decisions.md`.
+
+## 5.3 F1: decisions applied (launch 6 of 7)
+
+- **Launch:** same form as S1 with `C/sittings/f1-apply.md` (unchanged since
+  `cda53e58`), from B = `9bdfa7b8`. No per-launch question asked (design
+  D2: `ask-on-escalation`, launch named in the confirmed plan). Helper
+  result `launched`, one attempt, session
+  `b23ef96c-0705-4f36-a9ea-99cb94aabcb9`, requested
+  `pi` / `claude-bridge/claude-opus-5-5` / `high`; `paseo inspect`
+  observed the same pair, cwd this worktree. Matches D1.
+- **Wait:** one `paseo wait`, idle on its first call.
+- **Check (D2 step 5):**
+  - Commits after B: `0a66fb2a` F1 homes, `42ef42b3` F1 held items,
+    `25e4064c` F1 owner sheet, `ccecf8f6` F1 done (last). Worktree clean.
+  - The F1 handoff note is in `M/progress.md` ("F1: the decisions
+    applied"). It lists each decision and where it was applied, has a
+    "Rewrite coverage" table, and says "Undecided: none".
+  - Paths changed since B: `W/STATUS.md`, `W/drafts/mechanics.mapping.md`,
+    and in M `homes.md` (new), `helpers.md`, `for-owner.md`,
+    `progress.md`, `candidates.md`, `steps.md`, `facts-needed.md`,
+    `code-behaviours.md`, `code-observers.md`, `code-parts.md` and
+    `replay.md`. All are within the task file's list. `units.md`,
+    `units-tests.md`, `brief.md`, `opinions.md`, `audit.md` and
+    `decisions.md` are unchanged.
+  - **`replay.md` changed.** Task 5.3 lists it among the unchanged files,
+    but the reviewed task file `f1-apply.md` (lines 36–39) makes one
+    exception: a `GAP` cell may become `GAP resolved: <row ids>`. A
+    line-by-line comparison against B found 11 changed rows. Each changes
+    only its last cell, from `GAP…` to `GAP resolved: <ids>`, and any text
+    before the `GAP` is kept (bad rows: 0). Judged within the permitted
+    paths. The task line is narrower than the reviewed task file it
+    summarizes, and has been left unedited.
+  - `W/drafts/mechanics.mapping.md` has no item left as a candidate: 85
+    held, 3 withdrawn. `M/homes.md` has 1017 rows, each with a home.
+    `W/STATUS.md` has one new section, "Mechanics and code accounted for
+    (2026-11, roadmap item A1d)".
+  - `--check final`: exit 0, all sections `ok`. Output saved as
+    `C/evidence/check-final.txt`.
+  - From K: `check-framework.mjs` exit 0 with 41 `ok` lines;
+    `check-server.mjs` exit 0, last line `0 problems`.
+- **Noted by the sitting ("Still open", no decision settles them):**
+  H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 add no text, and nothing
+  withdraws them. H-M72 and H-M73 still name H9 in `Ref:`, because AU38
+  covers only H-M1 to H-M64. Neither point fails `--check final`, and
+  neither is an undecided row. Both are left for Change Review.
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
+  (2026-11-17T13:15:19Z).

@@ -78,7 +78,7 @@ the join, the audit and the application, and never tick these tasks.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: planner judgments and owner's read (design D6)"; that its subsection "Planner judgments" holds a `J<n>` for every question of `M/brief.md`, one for the `single` rows and an `AU<n>` for every item of `M/audit.md`; that its subsection "Owner's answers" holds the owner's answers word for word with the sorting of each; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
   - Copy the two subsections word for word into a new `M/decisions.md`, with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
   - Commit `A1d decisions`, and record the commit in `C/evidence.md`.
-- [ ] 5.3 Launch F1 (`C/sittings/f1-apply.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 5.3 Launch F1 (`C/sittings/f1-apply.md`), wait and check per design D2, then archive and record. Expected:
   - commits `F1 homes`, `F1 held items`, `F1 owner sheet` and, last, `F1 done`;
   - `M/homes.md`; `W/drafts/mechanics.mapping.md` with no candidate left; `M/helpers.md` and `M/for-owner.md` completed; one new A1d section in `W/STATUS.md`; and a handoff note that lists each decision and where it was applied, with its "Rewrite coverage" rows;
   - changes only within M, `W/drafts/mechanics.mapping.md` and `W/STATUS.md`, with `units.md`, `units-tests.md`, `brief.md`, `opinions.md`, `audit.md`, `replay.md` and `decisions.md` unchanged;
