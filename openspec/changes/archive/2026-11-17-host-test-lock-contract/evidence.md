@@ -39,3 +39,18 @@
 - `node --test tests/host-test-lock.test.mjs`: 6 of 6 pass, 1.8 s (new test about 75 ms). `./osgk-test`: exit 0. `openspec validate host-test-lock-contract --strict`: valid. `git diff --cached --check`: clean.
 - Pre-integration check on the staged correction (`./osgk integration-check run`, tree before this entry `5a4626507c7e2752b33b742bc37e25325b3dd65f`): `pre-integration check: pass`; declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; command `["node","scripts/pre-integration-check.mjs"]`; exit 0; duration 131698 ms; mode full. Limitation: lane 131.4 s against the 120 s budget (over budget, not failed; timeout 240 s). An earlier identical run in this session also passed.
 - RF3 was done by the planner (design.md D3); not touched here.
+
+## Completion: pre-archive gate (Change Complete, 2026-11-17)
+- Qualified: A = `7a86ab96dc73d11ecd84a8036857a9fa9b30cdf6`; T = `73606714316bc57a3fa64da59ddc42850b68bb1e` (`main` = `origin/main`, an ancestor of A; no merge needed). Policy `balanced`.
+- Origin item: `roadmaps/test-suite-standards/roadmap.md`, "Item 3f - shared host lock contract". Entry state: file clean and byte-identical to T. Edit unit: the single-line `- **Status:** Proposed (owner, 2026-11-16).` replaced by `- **Status:** Done; [host-test-lock-contract](../../openspec/changes/archive/2026-11-17-host-test-lock-contract/).` The Done edit is not a material strategic difference (Items 4b, 5a and 5b stay Proposed); no Roadmap Develop input.
+- Practice archive: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change host-test-lock-contract --target-ref 736067143 --run-integration-check --roadmap-file roadmaps/test-suite-standards/roadmap.md --json`: `passed`. Whitespace checks (synchronized-specs, prospective-integration): status 0, no findings. `specCombination`: passed (`repository-test-limits` `a1fbf2fe…f0f9b6`, `test-suite-contract` `e1dfa55b…ffd8`, merged equals expected).
+- `integrationCheck`: `pass`; checked tree `60454bfdd989dd35351ba17f1abe21ed8f11117c`; T commit `73606714316bc57a3fa64da59ddc42850b68bb1e`; declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`; command `node scripts/pre-integration-check.mjs`; exit 0; 140138 ms.
+- Saved rehearsal JSON (outside the repository): `/tmp/osgk-complete-htlc/rehearsal-saved.json`.
+- Links: the change has no repository-relative Markdown links or images; no incoming links to the active path exist; no link rewrites are needed.
+- Live agent-behaviour check: waived by the owner (2026-11-16), not passed.
+
+## Completion: archive and verification (Change Complete, 2026-11-17)
+- `node .openspec-kit/bin/openspec-native.mjs archive host-test-lock-contract --json --yes`: success, no warnings. Archived as `openspec/changes/archive/2026-11-17-host-test-lock-contract/`. Specs updated: 1 added, 1 modified, 0 removed, 0 renamed (`repository-test-limits` modified; `test-suite-contract` requirement added).
+- `openspec-archive-rehearsal.mjs --compare-synced /tmp/osgk-complete-htlc/rehearsal-saved.json`: `passed`, no divergent paths.
+- The active change has no working copy; it exists only at the archive path. No link rewrites were needed.
+- Paseo workspace `wks_c2e0b3eede46be52` and its worktree are retained (human-managed).

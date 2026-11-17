@@ -322,7 +322,7 @@ Every part:
 
 #### Item 3f - shared host lock contract
 
-- **Status:** Proposed (owner, 2026-11-16).
+- **Status:** Done; [host-test-lock-contract](../../openspec/changes/archive/2026-11-17-host-test-lock-contract/).
 - **Why:** Item 3e's lock is shared by OSGK and dagster-etl, but each wrote
   its own rules. On 2026-11-16 a dagster `release --completion-check` held
   the lock for 12–34 min per run, so other runs waited 670 s and 748 s, and a

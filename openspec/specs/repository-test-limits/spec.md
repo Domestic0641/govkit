@@ -153,11 +153,15 @@ The shared runner used by `./osgk-test` and `scripts/pre-integration-check.mjs` 
 - **THEN** the runner creates no log and prints no log location
 
 ### Requirement: Test runs on one host do not overlap
-The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each run, through a holder process that test processes do not inherit. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. Where `flock` is unavailable the runner SHALL warn and run without the lock.
+The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each heavy run (`./osgk-test --integration` and the pre-integration check), through a holder process that test processes do not inherit. The fast tier (`./osgk-test` without arguments) SHALL NOT take or wait for the lock. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. Where `flock` is unavailable the runner SHALL warn and run without the lock.
 
 #### Scenario: Lock busy
 - **WHEN** another run holds the lock
-- **THEN** the run prints one line naming that run's checkout, branch and start time from `/tmp/host-test.lock.note`, waits, and after it starts reports how many seconds it waited
+- **THEN** a heavy run prints one line naming that run's checkout, branch and start time from `/tmp/host-test.lock.note`, waits, and after it starts reports how many seconds it waited
+
+#### Scenario: Fast tier does not wait
+- **WHEN** another run holds the lock and `./osgk-test` runs the fast tier
+- **THEN** the fast tier runs at once, without taking the lock or printing a waiting line
 
 #### Scenario: Wait not counted
 - **WHEN** a run waits 60 s for the lock and its tests take 100 s
