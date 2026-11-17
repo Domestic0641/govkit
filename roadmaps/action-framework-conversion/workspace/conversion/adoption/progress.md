@@ -85,3 +85,49 @@ The rows under two of those headings name no owner (Could not establish, item 14
 20. Item N12 (`W/conversion/routing/for-owner.md:138`) records that the work held for A4b exceeds "adoption only, with no new design". Its examples are the live proofs and the 25 wording items (AD119, AD120, AD122).
 
 **State.** Last commit before this note: `bdc176fa6 S0 register`. `C/tasks.md` is not ticked and no evidence is written; both are the orchestrator's. Owner decisions that the register leaves open are the "Could not establish" items above. None was asked.
+
+## S1, 2026-11-17
+
+S1, the sweep inventory. Claude Opus 5.5, as a work session of the Execute stage on `change/adopt-remaining-drafts`, from `3d825f34`. It wrote `N/sweep.md`, new rows and Notes in the six `W/conversion/<ledger>/ledger.md`, the section "64424a6f → 03d40b79" of `W/conversion/drift/register.md`, and this note. It changed nothing else.
+
+**Counts.** The opening section of `N/sweep.md` has the counts for each list. In total there are 371 hunks, 169 entries (SW1 to SW169), 166 carried-forward lines and 311 new ledger rows, of which 196 are `review:` rows. By ledger, the new rows and the Notes they changed are:
+
+| Ledger | New rows | `review:` | Old rows given a Note | Commit |
+|---|---|---|---|---|
+| planning | 63 | 26 | 40 | `edc9a8bd0 S1 planning` |
+| frame | 111 | 81 | 78 | `f5f606f4e S1 frame` |
+| change | 30 | 23 | 28 | `dc454023d S1 change` |
+| review | 18 | 15 | 26 | `34f74b9fc S1 review` |
+| execute | 49 | 37 | 50 | `91d637fb1 S1 execute` |
+| complete | 40 | 14 | 39 | `8af240349 S1 complete` |
+
+The segments were committed as `bab1bf2fc S1 segments`. The register section was committed as `3077935db S1 drift register 64424a6f to 03d40b79`. That message is not one of the sitting's named messages; the commit holds only `W/conversion/drift/register.md`. The register has 34 changes, 10 of which touched no kit path. All 371 hunks are attributed, 19 of them to more than one commit, and `b057925c1` (DIRECT) holds HK-execute-1 to HK-execute-5.
+
+**Checker.** These are the results of `node bin/check-mapping.mjs <ledger>` at the end of the sitting. Every ledger has 0 problems and no "not in ledger" line. Before S1 the not-in-ledger counts were planning 7, frame 17, change 2, review 1, execute 3 and complete 1.
+
+| Ledger | Warnings before | Warnings after | What the new warnings are |
+|---|---|---|---|
+| planning | 3 | 16 | 13 new sub-rows are not in a distillation group |
+| frame | 39 | 49 | 10 new rows are not in a group |
+| change | 43 | 45 | R449d is not in a group; R466 is `review:` with out-of-scope, and its Note gives the alternative |
+| review | 30 | 33 | R789c is not in a group; change R468c and execute R466c go to `action:review.delivery/step:review-delivery`, which review's distillation does not cite |
+| execute | 10 | 17 | R446b, R447e and R470a are not in a group; R444, R447c and R464 are `review:` with out-of-scope; change R468b goes to `action:change.execute/route:tasks-done`, which execute's distillation does not cite |
+| complete | 0 | 29 | 21 new sub-rows are not in a group; change R467, R468a, R469 and R470 and execute R465, R466a, R467 and R468 go to `change.complete` routes that complete's distillation does not cite |
+
+`check sweep`: `sweep entries: 169`, `ok`.
+
+**Could not trace or establish.** The opening section of `N/sweep.md` has the full list ("Could not establish"). In short:
+
+- The Feeds of 93 old rows end at the ledger row. Only frame R2326 (`command:integration-check`) has a destination other than `out-of-scope`, `left-to`, `superseded` or `tool`. R2379c is among them.
+- Routing DR11 and sessions SD8 cite a whole file, and SD7 cites "the dispatch steps" of three skills. Whether they cite a changed place could not be established from the locator.
+- The drift register attributes hunks by matching lines, not by blame.
+
+**Observations for S2: the kit at the base against the drafts.**
+
+1. At the base, only Change Complete runs the declared pre-integration check. `openspec/specs/project-integration-check/spec.md` › "Change Complete is the only lifecycle workflow that runs the declared check" (SW168) says: "Change Execute SHALL NOT run the full declared check, in a first delivery or in any fix round, and Change Review SHALL NOT run it or check a recorded run of it". See also SW164, SW129 to SW131 and SW105 to SW109. `W/drafts/execute.md:63` has a route command that "runs `integration-check` on the staged delivery before the commit". `W/drafts/review.md:126` requires that "the pre-integration check record is a pass, or none declared, whose tree matches the delivery commit".
+2. At the base, the record of a reused practice pass is `pre-integration check: reused from <practice tree id>` (SW152), with status `reused` (SW159, SW160). The drafts' `command:integration-check` (`W/drafts/complete.md:242`) is the home of mechanics K141 to K143 and K194. That definition has not been checked here against the `reused` status.
+3. The split rows of "Which workflow runs it" ¶15 point at Execute and Review steps: change R439a, R439b and R439c (now R468b, R468a and R468c), and execute R250a, R250b and R250c (now R466b, R466a and R466c). The base text puts those duties in Complete alone (SW102, SW139).
+4. SW156: at the base, the `osgk-native-timeout` recovery text says to rerun a killed `session-handoff.mjs review-poll`. Routing DR11's draft locator is about `routing.focus`, not this text.
+5. Still open from S0: `R:868` says `change.execute` runs at Context `fresh`, and H-S21 says `same`.
+
+**State.** The last commit before this note is `3077935db`. `C/tasks.md` is not ticked and no evidence is written. The working files are in `/tmp/s1sweep/` and are not part of the change.

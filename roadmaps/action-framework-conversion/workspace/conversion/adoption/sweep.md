@@ -1,6 +1,57 @@
 # Sweep: the kit since each read, to the base `03d40b79`
 
-(The opening section is written last, at `S1 done`.)
+Sitting S1 of `openspec/changes/adopt-remaining-drafts`, 2026-11-17. The base
+is `main@03d40b79` (`03d40b79c0b5e0035c346fa69cc1e0c691c6d2af`). The changed
+places are those of `conversion/adoption/hunks.md`. For each of the six ledgers,
+an entry names the ledger rows that cite the old text and the new rows S1 added
+(Notes begin `T=03d40b79`). For each of the three catalogue segments, an entry
+names the catalogue rows that cite the old text, and no ledger row is added.
+A changed place with no changed statement is under "Carried forward".
+
+## Counts
+
+| List | Read at | Hunks | Entries | Carried forward | New rows | New `review:` rows |
+|---|---|---|---|---|---|---|
+| planning | `64424a6f` | 10 | 17 (SW1–SW17) | 0 | 63 | 26 |
+| frame | `64424a6f` | 104 | 76 (SW18–SW93) | 45 | 111 | 81 |
+| change | `64424a6f` | 8 | 11 (SW94–SW104) | 1 | 30 | 23 |
+| review | `9fd9aedd` | 41 | 19 (SW105–SW123) | 24 | 18 | 15 |
+| execute | `d4fadebb` | 40 | 22 (SW124–SW145) | 21 | 49 | 37 |
+| complete | `d359e0e3` | 11 | 7 (SW146–SW152) | 3 | 40 | 14 |
+| seg1 (routing) | `2a15af7a` to `137ebaa3` | 95 | 9 (SW153–SW161), 13 hunks; 27 more hunks cite a ledger entry | 55 | none | none |
+| seg2 (routing, sessions) | `137ebaa3` to `9c653ade` | 34 | 2 (SW162–SW163), 2 hunks; 19 more cite a ledger entry | 13 | none | none |
+| seg3 (routing, sessions, mechanics) | `9c653ade` to `03d40b79` | 28 | 6 (SW164–SW169), 7 hunks; 17 more cite a ledger entry | 4 | none | none |
+
+A ledger entry can hold several hunks, and one hunk can feed several entries,
+so entries and hunks do not add up across a row. In total there are 371 hunks,
+169 entries and 166 carried-forward lines. Of the carried lines, 72 are segment
+hunks.
+
+## Could not establish
+
+- **Feeds of 93 old rows.** Their trail ends at the ledger row: no distillation
+  group, mapping line or catalogue row names them. By destination, 37 are
+  `out-of-scope:*`, 26 `left-to:*`, 23 `superseded:*`, 6 `tool:*` and one
+  `command:integration-check` (frame R2326). Each is listed in the Feeds field
+  of its entry as "not traced".
+- **Whole-file and partial locators.** Three catalogue rows cite a source more
+  broadly than the changed place, so it is not established whether they cite
+  the changed text. Routing DR11 cites `.openspec-kit/pi/package/extensions/index.ts`
+  as a whole file (SW156). Sessions SD8 cites `.openspec-kit/lib/session-handoff/paseo.mjs`
+  as a whole file (HK-seg2-1 to HK-seg2-13). Sessions SD7 cites "the dispatch
+  steps" of three skills; the seg3 skill hunks are outside those steps, and
+  SD7 is not counted for them. Mechanics K142 cites
+  `openspec/specs/project-integration-check/spec.md` from line 119 to its end,
+  which holds the insertion point of SW168.
+- **Segment text.** Segment entries quote the text at the segment's end commit.
+  Each says whether the base text is the same. `repository-test-limits`
+  (SW161) gains two more requirements by the base, SW162 and SW169.
+- **Drift register attribution.** Hunks are attributed to changes by matching
+  their lines against each first-parent commit's own diff, not by blame. A
+  commit counts when it holds at least half as many of the hunk's lines as the
+  best match, or at least five. 19 hunks match more than one commit, for
+  example HK-frame-104 (five) and HK-seg1-95 (four). One commit that archives no change, the DIRECT commit
+  `b057925c1`, holds HK-execute-1 to HK-execute-5.
 
 ## planning
 
