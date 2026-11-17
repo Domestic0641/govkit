@@ -12,7 +12,7 @@ date: 2026-12-04
 session: planner-20261203-1
 source: review entry 8 (review.delivery, round 1), its open line documents-match-plan; change › drafts v1, tasks v1, design v1; the delivery at d8e4f21
 purpose: decide the one open line of the delivery review and route the correction as far back as it reaches
-authority: none needed (the correction stays within the approved meaning; the execution approval of 2026-12-02 stands for the corrected plan)
+authority: none needed (the correction stays within the approved meaning; the approval of the meaning of 2026-12-02 stands for the corrected plan and covers its execution)
 base: 0b7a6e3
 summary: one line accepted as a plan defect (substance, reach plan); routed to change.write, coverage bounded; no execution was live, so none was stopped
 of: review 8 line 2
@@ -31,7 +31,7 @@ of: review 8 line 2
 - **Assessment**: the drafted section of `docs/export.md` (`change › drafts v1`) tells the writer to set `footnotes_title`, an option the delivered `notebook/export.py` does not expose; the delivered document carries the draft faithfully, so the delivery matches the plan and the plan is wrong. Verified against the design (`change › design v1`: the section is headed "Notes", no option named) and the code at `d8e4f21`. The response changes the drafted section and task 3's proof; no requirement, scenario, test or other document is affected; the owner-visible result (footnotes rendered under "Notes") is unchanged.
 - **Disposition**: accepted. The draft contradicts the approved design; a reader following it would set an option that does nothing.
 - **Class and reach**: substance (the drafted content is wrong, not a transcription slip); plan; addressed to `change.write`. Realization accepted: remove the option sentence from the drafted section and re-prove task 3 by the docs build and a read of the section.
-- **Affected surfaces and authority**: `change › drafts` (the one section), `change › tasks` (task 3's proof, re-proved by a new task since task 3 is ticked); within the approved meaning and the recorded execution approval, so no owner question.
+- **Affected surfaces and authority**: `change › drafts` (the one section), `change › tasks` (task 3's proof, re-proved by a new task since task 3 is ticked); within the approved meaning, whose approval covers execution (`execution-approved: yes`), so no owner question.
 - **Sequence impact**: none (no sequence item).
 
 ## Route

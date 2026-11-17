@@ -25,7 +25,7 @@ The practice archive's result with its raw diagnostics, byte proofs and disposit
 The archive location and the synchronization outcome: for each capability, the requirements added, modified, removed or renamed, and any capability retired, with its recovery guidance; the comparison of the real specs with the practice archive's; the link rewrites applied and the inventory's verification; each validation result and its limitation.
 
 ## Pre-integration check
-Each record with its checked tree id: the tree checked before the archive and the integrated tree, each with every run's result; or `pre-integration check: none declared`, once; or `pre-integration check: waived`, with the tree id and the owner's words. The integrated tree's record is of the last check, made before this entry was written: it covers everything that is integrated except this ledger.
+Each record with its checked tree id: the tree checked before the archive and the integrated tree, each with every run's result; or `pre-integration check: none declared`, once; or `pre-integration check: waived`, with the tree id and the owner's words; or `pre-integration check: reused from <practice tree id>`, with the integrated tree id and the reason, never written as a pass on the integrated tree. The integrated tree's record is of the last check, made before this entry was written: it covers everything that is integrated except this ledger.
 
 ## Integration
 What the route's command is given: the target branch and its tip, and the installed policy's mode (publishing, or local-only). The results of integration, publication and cleanup are not recorded here: this entry is committed before them, and the command's report and the verified refs establish them.

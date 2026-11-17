@@ -74,7 +74,7 @@ the application of the answers, and never tick these tasks.
 
 ## 4. The candidate checked and proved live (L1)
 
-- [ ] 4.1 Apply the draft operations and check the corrected drafts.
+- [x] 4.1 Apply the draft operations and check the corrected drafts.
   - Run the script's `apply drafts`. Expected: `ok`, and changes only under `W/drafts/`.
   - From W, run each mapping checker, plain and `--strict`, and save the outputs as `C/evidence/drafts-<ledger>[-strict].txt`. Expected: 0 problems in all twelve runs. Record each warning count beside its base count from task 1.3, with the reason for each difference from the sittings' handoff notes. A problem is a stop (design D8).
   - Commit `A4b drafts corrected (before the stop)`.

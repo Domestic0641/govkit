@@ -1,6 +1,6 @@
 # 5 · evidence · change.execute / tasks done
 
-<!-- Replacement drafted by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T5 of drafts/execute.mapping.md): the `task` and `outcome` properties, the Number section as the done item, and the Verification section as the supervisor's verify-units result folded in (A3 answer (6)). Otherwise the templates sitting's example (2026-10-26): the evidence entry for task 2 of the change export-footnotes, the one task whose first run failed and was corrected under rule recovery.bounded; the failed run is preserved. The entries for tasks 1 and 3, the pre-integration check's entry and the owner's done item 2 are in the change-ledger run. -->
+<!-- Replacement drafted by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T5 of drafts/execute.mapping.md): the `task` and `outcome` properties, the Number section as the done item, and the Verification section as the supervisor's verify-units result folded in (A3 answer (6)). Otherwise the templates sitting's example (2026-10-26): the evidence entry for task 2 of the change export-footnotes, the one task whose first run failed and was corrected under rule recovery.bounded; the failed run is preserved. The entries for tasks 1 and 3, the entry of the tests run before the delivery commit and the owner's done item 2 are in the change-ledger run. -->
 
 entry: 5
 kind: evidence
@@ -12,7 +12,7 @@ date: 2026-12-03
 session: executor-20261203-1
 source: task 2 and the golden-file test it names
 purpose: prove done item 3 (notes without footnotes unchanged)
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; `execution-approved: yes` on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: failed once (fixture line endings), corrected, passed at d8e4f21
 task: 2

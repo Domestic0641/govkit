@@ -1,7 +1,7 @@
 # Change ledger · change export-footnotes · `openspec/changes/export-footnotes/ledger.md`
 
 <!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Edited by the execute workflow (S2, change draft-execute-workflow, 2026-11-09; held item H-T4 of drafts/execute.mapping.md): the three evidence entries carry the `task` and `outcome` properties and a Verification section each, into which the separate verify-units review entry (the old entry 7) is folded (A3 answer (6)); entry 7 is now the pre-integration check's evidence entry, written by the tasks done route's command; the delivery review's references follow. Edited by the complete workflow (S2, change draft-complete-workflow, 2026-11-10; held item H-T5 of drafts/complete.mapping.md): entries 9 and 10 replaced by the drafted single examples (the acceptance entry's `of`, `approved` and `realized`; the completion entry written before the archived route's commit, with `pending` and no publication or cleanup result); no entry was renumbered. Otherwise the templates sitting's example, unchanged. -->
-<!-- Example run (templates sitting, 2026-10-26). The whole change ledger of the imagined change export-footnotes in the project notebook, every entry kind in the order the actions wrote it: origin (change.propose), review (change.write's self-check), review (review.planning, isolated, with the execution approval), three evidence entries with their Verification sections and the pre-integration check's evidence entry (change.execute), review (review.delivery, isolated), acceptance and completion (change.complete). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/change-ledger/ are these entries where the kinds coincide. The review.planning entry's lines are labelled with review.planning's step labels (owner, 2026-10-27). -->
+<!-- Example run (templates sitting, 2026-10-26). The whole change ledger of the imagined change export-footnotes in the project notebook, every entry kind in the order the actions wrote it: origin (change.propose), review (change.write's self-check), review (review.planning, isolated, with the start of execution), three evidence entries with their Verification sections and the evidence entry of the tests run before the delivery commit (change.execute), review (review.delivery, isolated), acceptance and completion (change.complete). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/change-ledger/ are these entries where the kinds coincide. The review.planning entry's lines are labelled with review.planning's step labels (owner, 2026-10-27). -->
 
 ---
 
@@ -82,10 +82,10 @@ route: plan passed
 date: 2026-12-02
 session: planner-20261202-1
 source: the whole chain at 4a1c9e7: intent, research, proposal, design, specs, tasks
-purpose: the independent review of the plan before execution, then the one execution approval
-authority: owner, 2026-12-02, "Execute now, local only as approved."
+purpose: the independent review of the plan before execution, then the start of execution under the approval of the meaning
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution)
 base: 4a1c9e7
-summary: pass; execution approved
+summary: pass; execution starts under the approval of the meaning
 subject: intent, research, proposal and design, specs and tasks
 coverage: new
 rigor: Focused
@@ -127,8 +127,8 @@ Read: the specs delta (`export`: one ADDED requirement with two scenarios; one s
 of: change › design v1, tasks v1; idea-ledger entry 5
 Read: the design's effect envelope ("Local delivery only"), the tasks, the sequencing decision. Result: pass. No task needs an effect beyond editing, building, testing and recording in the approved paths; no sequence item applies.
 
-### execute-now-or-hold · the execution approval
-No line was open. The owner was asked once for this meaning to approve execution within the approved effects or to hold. Answer: "Execute now, local only as approved." Recorded as `execution-approved: yes`.
+### execute-now-or-hold · execution follows the approval of the meaning
+No line was open. The owner approved the meaning on 2026-12-02 and did not say "plan only", and no finding needed a change of meaning. The owner was not asked again. Recorded as `execution-approved: yes`.
 
 ## Limitations
 The reviewer did not run the project's existing tests or the renderer; it read the plan and the code it names. The PDF format's dependence on the HTML output was taken from the design and the research report, not observed; the delivery review will observe the HTML output only unless the owner asks for a PDF check.
@@ -147,7 +147,7 @@ date: 2026-12-03
 session: executor-20261203-1
 source: task 1 and the test it names
 purpose: prove done item 1 (footnotes rendered and linked)
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; `execution-approved: yes` on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: passed at d8e4f21
 task: 1
@@ -188,7 +188,7 @@ date: 2026-12-03
 session: executor-20261203-1
 source: task 2 and the golden-file test it names
 purpose: prove done item 3 (notes without footnotes unchanged)
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; `execution-approved: yes` on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: failed once (fixture line endings), corrected, passed at d8e4f21
 task: 2
@@ -229,7 +229,7 @@ date: 2026-12-03
 session: executor-20261203-1
 source: task 3 and the drafted documentation
 purpose: apply the drafted documentation and show it is in place
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; `execution-approved: yes` on the review entry of 2026-12-02)
 base: 4a1c9e7
 summary: done at d8e4f21; the strict documentation build passes
 task: 3
@@ -268,25 +268,25 @@ action: change.execute
 route: tasks done
 date: 2026-12-03
 session: executor-20261203-1
-source: the staged delivery at d8e4f21 and the project's pre-integration check declaration
-purpose: run the declared pre-integration check on the staged delivery before the delivery commit, as the tasks done route's command does
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval recorded on the review entry of 2026-12-02)
+source: the staged delivery at d8e4f21 and the project's testing guidance
+purpose: run the tests that cover what the delivery changed, on the staged delivery before the delivery commit
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; `execution-approved: yes` on the review entry of 2026-12-02)
 base: 4a1c9e7
-summary: pre-integration check: none declared
+summary: the tests that cover the delivery pass on the staged delivery
 task: none
 outcome: done
 
 ## Number
-None; the route command's record, not a task's proof.
+None; the delivery's record, not a task's proof.
 
 ## Claim
-The project declares no pre-integration check, so nothing about integration changes for this delivery.
+The tests that cover what the delivery changed pass on the staged delivery.
 
 ## Command or observation
-`./osgk integration-check run --json` on the staged delivery, run by the tasks done route's command before the commit; the checked tree is the staged delivery before this entry was added.
+`python -m pytest tests/test_export.py -q` and `mkdocs build --strict`, on the staged delivery in the change's worktree, before the commit. The project's testing guidance names the export tests and the strict documentation build for a change to the export. The project's full declared pre-integration check is not run here.
 
 ## Result
-pre-integration check: none declared
+passed: both commands exit 0.
 
 ## Path or commit
 The staged delivery committed as `d8e4f21` on `change/export-footnotes`.
@@ -311,7 +311,7 @@ date: 2026-12-03
 session: planner-20261203-1
 source: the delivery at d8e4f21 against the plan at 4a1c9e7 and the evidence (entries 4 to 7)
 purpose: the independent review of the delivery, producing the evidence per done item that acceptance reads
-authority: owner, 2026-12-02, "Execute now, local only as approved." (the execution approval; the delivery review needs none of its own)
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution; the delivery review needs none of its own)
 base: d8e4f21
 summary: pass; evidence per done item recorded
 subject: implementation
@@ -330,7 +330,7 @@ The review step ran isolated in review.worker, by rule review.isolation (first d
 
 ### review-delivery · the implementation against the plan
 of: the delivery at d8e4f21; change › tasks v1, specs v1, design v1; entries 4, 5, 6, 7
-Checked at `d8e4f21`. Reference: `change › tasks` (1 to 3, all ticked), `change › specs` (the delta), `change › design`, the evidence entries 4 to 6 with the supervisor's verification in their Verification sections, the archive rehearsal of the delta (`openspec-archive-rehearsal`, clean), the pre-integration check record (entry 7, none declared), rules `review.rigor`, `verification.by-risk`. Result: pass. Every task is done with evidence that it was done, each independently re-run by the reviewer (both tests pass; the strict docs build passes); the ADDED requirement's two scenarios and the plain-note scenario are implemented, no accepted scenario removed or lost; behaviour and tests match the design's decisions; the configuration change follows the module's pattern; task 2's correction is a fixture fix, not a change to the claim, and its failed run is preserved; no delta was removed and the design's statement of the changed capability holds.
+Checked at `d8e4f21`. Reference: `change › tasks` (1 to 3, all ticked), `change › specs` (the delta), `change › design`, the evidence entries 4 to 6 with the supervisor's verification in their Verification sections, the archive rehearsal of the delta (`openspec-archive-rehearsal`, clean), the tests run before the delivery commit (entry 7), rules `review.rigor`, `verification.by-risk`. Result: pass. Every task is done with evidence that it was done, each independently re-run by the reviewer (both tests pass; the strict docs build passes); the ADDED requirement's two scenarios and the plain-note scenario are implemented, no accepted scenario removed or lost; behaviour and tests match the design's decisions; the configuration change follows the module's pattern; task 2's correction is a fixture fix, not a change to the claim, and its failed run is preserved; no delta was removed and the design's statement of the changed capability holds.
 
 ### documents-match-plan · the delivered documents against the plan's treatment
 of: change › drafts v1; the delivered `docs/export.md` and the changelog at d8e4f21; change › tasks v1 task 3; entry 6

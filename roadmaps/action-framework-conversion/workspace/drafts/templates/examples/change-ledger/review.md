@@ -1,7 +1,7 @@
 # 3 · review · review.planning / plan passed
 
 <!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Otherwise the templates sitting's example, unchanged. -->
-<!-- Example (templates sitting, 2026-10-26): the review entry of review.planning for the change export-footnotes: the independent review of the whole chain at the plan commit, isolated under rule review.isolation because the rigor is Focused and this is the first plan review, then the execution approval. The self-check entries of change.write and change.execute and the review.delivery entry are in the change-ledger run. -->
+<!-- Example (templates sitting, 2026-10-26): the review entry of review.planning for the change export-footnotes: the independent review of the whole chain at the plan commit, isolated under rule review.isolation because the rigor is Focused and this is the first plan review, then the start of execution under the approval of the meaning. The self-check entries of change.write and change.execute and the review.delivery entry are in the change-ledger run. -->
 
 entry: 3
 kind: review
@@ -12,10 +12,10 @@ route: plan passed
 date: 2026-12-02
 session: planner-20261202-1
 source: the whole chain at 4a1c9e7: intent, research, proposal, design, specs, tasks
-purpose: the independent review of the plan before execution, then the one execution approval
-authority: owner, 2026-12-02, "Execute now, local only as approved."
+purpose: the independent review of the plan before execution, then the start of execution under the approval of the meaning
+authority: owner, 2026-12-02, "Approve the meaning as presented. Start now." (the meaning approval, which also approves execution)
 base: 4a1c9e7
-summary: pass; execution approved
+summary: pass; execution starts under the approval of the meaning
 subject: intent, research, proposal and design, specs and tasks
 coverage: new
 rigor: Focused
@@ -57,8 +57,8 @@ Read: the specs delta (`export`: one ADDED requirement with two scenarios; one s
 of: change › design v1, tasks v1; idea-ledger entry 5
 Read: the design's effect envelope ("Local delivery only"), the tasks, the sequencing decision. Result: pass. No task needs an effect beyond editing, building, testing and recording in the approved paths; no sequence item applies.
 
-### execute-now-or-hold · the execution approval
-No line was open. The owner was asked once for this meaning to approve execution within the approved effects or to hold. Answer: "Execute now, local only as approved." Recorded as `execution-approved: yes`.
+### execute-now-or-hold · execution follows the approval of the meaning
+No line was open. The owner approved the meaning on 2026-12-02 and did not say "plan only", and no finding needed a change of meaning. The owner was not asked again. Recorded as `execution-approved: yes`.
 
 ## Limitations
 The reviewer did not run the project's existing tests or the renderer; it read the plan and the code it names. The PDF format's dependence on the HTML output was taken from the design and the research report, not observed; the delivery review will observe the HTML output only unless the owner asks for a PDF check.

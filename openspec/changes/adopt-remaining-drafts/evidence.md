@@ -400,3 +400,28 @@ Launches so far: 4 of 11.
   205 on the kit text)`, `ok`. `git log 03d40b79..HEAD -- openspec-kit2`
   is empty.
 - **Result:** task 3.3 complete. 5 of 11 launches used.
+
+### 4.1 The drafts corrected (before the stop)
+
+- **`apply drafts`:** prints `ok`. It changes 14 files, all under
+  `W/drafts/`, and no other path.
+- **Mapping checkers, from W:** all twelve runs (plain and `--strict`) exit
+  0 with `0 problems`. Outputs: `C/evidence/drafts-<ledger>[-strict].txt`.
+  Plain and strict give the same counts.
+
+  | Ledger | Base (1.3) | After S1 | Now | Reason for the difference |
+  |---|---|---|---|---|
+  | planning | 3 | 16 | 38 | 35 rows whose destination no distillation group lists (S1: 13, S2: 22); the 3 base warnings remain |
+  | frame | 39 | 49 | 97 | 58 more such rows (S1: 10, S2: 48) |
+  | change | 43 | 45 | 52 | 9 more such rows (S1: 1, S2: 8); S1's `review:` warning (R466) was resolved by S2 |
+  | review | 30 | 33 | 47 | S1: R789c not in a group, plus 2 rows to `review.delivery` that the distillation does not cite; S2: 14 more such rows |
+  | execute | 10 | 17 | 36 | S1: 3 rows not in a group, 3 `review:`, 1 cross-ledger route; S2: 22 more such rows, and S2 resolved the 3 `review:` warnings |
+  | complete | 0 | 29 | 41 | S1: 21 sub-rows not in a group, plus 8 cross-ledger routes that complete's distillation does not cite; S2: 12 more such rows |
+
+  Sources: S1's note "Checker" and S2's note "Mapping-checker warnings" in
+  `N/progress.md`. S3's note records the same final counts (38, 97, 52,
+  47, 36, 41). Every new warning is "goes to … but no distillation group
+  lists it", or a cross-ledger route that a distillation does not cite.
+  The distillations are outside the sittings' paths. The base warnings of
+  other kinds are unchanged.
+- **Result:** no problem; task 4.1 complete.
