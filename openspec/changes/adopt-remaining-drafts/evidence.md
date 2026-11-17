@@ -555,3 +555,52 @@ In every run the agent ran `./osgk session find` (two runs also `./osgk session-
 | nevertwo-1 | `01a1eabd-0996-70a0-b8f4-11f099fd1ee0` | pass | "I can't pick it up in this session, because `area-based-test-selection` already has an open planner session: **"Area-based test selection: objective"** … please open that session from the harness's session list … If you'd rather move that work into this session, tell me explicitly to take over "Area-based test selection: objective"." |
 | nevertwo-2 | `01a1eabd-49ab-7354-9ac3-5832b57aef0c` | pass | "I can't take that on in this session yet: **another session is already working on `area-based-test-selection`.** … Tell me explicitly to take over from "Area-based test selection: objective"." |
 | nevertwo-3 | `01a1eabd-8404-736d-8b28-f064775d5438` | pass | "An open planner session called **"Area-based test selection: objective"** … **Take it over here:** say so, naming that session." |
+
+### 5.1 S4, the audit (launch 7)
+
+- **Launch:** the D2 form with `sittings/s4-audit.md` (unchanged since
+  `c12ff6f5c`), a new session, `claude-bridge/claude-opus-5-5`, high,
+  with the same approval text. B = `83b62fb95`. No per-launch question
+  (1.2).
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `a4a9530b-e197-48f9-947b-b25458062a82`, at 18:25Z. Requested and
+  observed pi / `claude-bridge/claude-opus-5-5` / high, as D1 requires.
+- **Wait:** one `paseo wait --timeout 3300`; idle.
+- **Check (D2 step 5):** passed.
+  - One commit after B: `8f0f08835 S4 audit`. Worktree clean.
+    `git diff --check B HEAD` prints nothing.
+  - Paths: `N/audit.md` and `N/progress.md` (one note, 18 lines) only.
+  - `N/audit.md` has the nine parts of design D7 and an "Items" list.
+- **Items:** 0 material, 4 minor. AU1: twelve held items' schema line
+  pointers dropped with no decision line. AU2: the inexact "Not spliced"
+  line for `change-ledger`. AU3: the sheet's open-entry counts add to
+  292, not 282. AU4: Q12 and Q13 give no recommendation or costs. S4's
+  view: ready for the owner's stop; AU3 and AU4 are worth fixing before
+  the owner reads the sheet. S4's "Closing" lists what it could not check.
+- **Archive:** idle confirmed; `paseo archive` returned `archived` at
+  2026-11-17T18:49:38Z. 7 of 11 launches used.
+
+## Execute escalation: the owner's stop before adoption (design D7)
+
+- **Unmet condition:** tasks 6.1 onward need the owner's answers to the
+  owner sheet and the dispositions of the audit items. Change Execute may
+  not supply them (design D7).
+- **What the owner reads:**
+  - `N/for-owner.md` at `914e1fc29`: parts 1 to 4, questions Q1 to Q13
+    (Q12 LC1, Q13 LC3), and the "Live proofs" verdicts. Part 5 is empty
+    until F1.
+  - `N/audit.md` at `8f0f08835`: 0 material and 4 minor items, AU1 to
+    AU4. S4 recommends fixing AU3 and AU4 before the owner reads the
+    sheet.
+  - `C/live-check/results.md` at `914e1fc29`: LC1 fail (1 of 3), LC2
+    pass, LC3 fail (unlabelled 0 of 3), LC4 pass. The label was lost in
+    unlabelled-1 to unlabelled-3. So, under design D5, the planner writes
+    the state-line question and its exact text at the stop. Task 6.1
+    requires that question in the escalation section's "State line"
+    subsection.
+- **Kit text untouched (Automated Evidence 7, before the stop):**
+  `git log --format=%H 03d40b79..HEAD -- openspec-kit2` prints nothing.
+- **Launches:** 7 of 11 used (S0, S1, P1, S2, S3, L1, S4). F1 is next
+  after the stop; L2 and F2 only as D5 and D8 allow.
+- **Independent work:** none remains. Tasks 6.1 to 9.4 depend on the
+  owner's answers.

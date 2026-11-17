@@ -91,11 +91,11 @@ the application of the answers, and never tick these tasks.
 
 ## 5. The audit and the owner's stop
 
-- [ ] 5.1 Launch S4 (`C/sittings/s4-audit.md`) as a new session, wait and check per design D2, then archive and record, with the number of material and minor items. Expected:
+- [x] 5.1 Launch S4 (`C/sittings/s4-audit.md`) as a new session, wait and check per design D2, then archive and record, with the number of material and minor items. Expected:
   - one commit `S4 audit`;
   - `N/audit.md` with the nine parts of design D7 and its list of `AU<n>` items;
   - changes only to `N/audit.md` and one note in `N/progress.md`.
-- [ ] 5.2 Escalate to the planner for the owner's stop (design D7). Tasks 6.1 onward need the owner's answers, and Change Execute may not supply them.
+- [x] 5.2 Escalate to the planner for the owner's stop (design D7). Tasks 6.1 onward need the owner's answers, and Change Execute may not supply them.
   - Confirm that `git log --format=%H 03d40b79..HEAD -- openspec-kit2` prints nothing, and record it.
   - Record the escalation in `C/evidence.md` under "Execute escalation: the owner's stop before adoption (design D7)": the unmet condition, the paths and commits of `N/for-owner.md`, `N/audit.md` and `C/live-check/results.md`, and that no independent work remains.
   - Tick this task and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
