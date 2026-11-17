@@ -437,7 +437,7 @@ first candidate because the repository is on GitHub.
 
 #### Item 5a - report-only CI on main
 
-- **Status:** Proposed.
+- **Status:** Done; [report-only-ci](../../openspec/changes/archive/2026-11-17-report-only-ci/).
 - **Outcome:** A GitHub Actions run of the change lane on pushes to `main`
   that reports only. It measures the suite on a hosted runner (private
   repositories typically get 2 vCPU; confirm the size) and catches

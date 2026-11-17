@@ -70,3 +70,21 @@ command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
 duration: 248040ms
 ```
+
+## Change Complete: practice archive (step 5)
+
+- **Accepted checkpoint A:** `816d044cf58b99d99f444bb00abbdbf864a51602`. Target T: `9c653adef8240737a071c8c64c9d852d328442a2` (`origin/main`, same as local `main`). Owner acceptance: "Accept and complete".
+- **Origin item:** `roadmaps/test-suite-standards/roadmap.md` Item 5a, Status line edited at T's bytes to `Done; [report-only-ci](../../openspec/changes/archive/2026-11-17-report-only-ci/).` The preparation-entry file matched T (clean worktree).
+- **Link inventory:** the active change has no Markdown links, and nothing outside it links to its path. No link rewrites are needed.
+- **Rehearsal result:** `passed`, no paths, no whitespace findings (whitespace tree `7989cddb614631707980ef3b2489310a2d1e54f9`). `specCombination` passed for `openspec/specs/repository-test-limits/spec.md` (digest `b62b8632f1a35aa9c1b5c5cc243b998da739e62c1bd6bd6fcd1d142a54848707`). Saved outside the repository at `/tmp/rpci/step5-rehearsal.json`.
+- **Pre-integration check (step 5, tree X):** `pass`, tree `7989cddb614631707980ef3b2489310a2d1e54f9`, T `9c653adef`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, exit 0, 855411 ms.
+
+## Change Complete: archive and checkpoint
+
+- **Archive:** `openspec archive report-only-ci --json --yes` succeeded once with no warnings. Archived as `openspec/changes/archive/2026-11-17-report-only-ci`; totals added 1, modified 0, removed 0, renamed 0. The active change path no longer exists.
+- **Divergence comparison:** `--compare-synced /tmp/rpci/step5-rehearsal.json` returned `passed` with no paths, so the accepted spec matches the rehearsal. `openspec/specs/repository-test-limits/spec.md` gained the "CI reports the change lane on main" requirement (+15 lines).
+- **Strict spec validation:** passed after the archive.
+- **Links:** none to rewrite (see the practice archive entry above).
+- **Roadmap effect:** only Item 5a's Status line in `roadmaps/test-suite-standards/roadmap.md` (now `Done; [report-only-ci](../../openspec/changes/archive/2026-11-17-report-only-ci/).`). Reconciliation: the Done edit alone is not material. No other item is Done, and no priority, sequence, dependency or boundary changed, so no Roadmap Develop entry follows. Item 5b may now use the recorded hosted numbers (2 vCPUs; change lane 204.4 s against its 120 s budget).
+- **Paseo workspace:** `wks_945db79f3633e094`, retained by default.
+- **Limitation:** hosted CI does not check the limits ratchet; the final workflow file, without the temporary trigger, first runs on the first push to `main` after integration.
