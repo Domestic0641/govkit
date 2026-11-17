@@ -604,3 +604,32 @@ In every run the agent ran `./osgk session find` (two runs also `./osgk session-
   after the stop; L2 and F2 only as D5 and D8 allow.
 - **Independent work:** none remains. Tasks 6.1 to 9.4 depend on the
   owner's answers.
+
+## Execute session 4 (resumed after the owner's stop)
+
+- **Entry:** owner-approved helper launch of `osgk-change-execute` at
+  `17e599cc` (ask-on-escalation). The older executor session
+  `ae29dd30…` was closed with `close-source` (`closed`).
+- **Placement:** branch `change/adopt-remaining-drafts`, tip `17e599cc`,
+  worktree clean.
+
+### 6.1 The owner's decisions copied into N
+
+- **Checks of `C/plan-review.md` (at `17e599cc`), section "Execute
+  escalation: the owner's stop before adoption (design D7)":** it exists.
+  "Audit dispositions" holds AU1 to AU4, one for each item of
+  `N/audit.md`. "Owner's answers" holds OA1 to OA14, in the owner's
+  words and with the sorting of each. These cover Q1 to Q13 of
+  `N/for-owner.md` and the state-line question Q14. `C/live-check/results.md`
+  records the label as lost, and "State line" holds the exact text and
+  the owner's answer ("14 - not now"). The section records a result
+  ("Stable. Change Execute resumes at task 6.1.") and says "Meaning
+  changes: none".
+- **Copy:** the subsections "Audit dispositions", "State line" and
+  "Owner's answers" were appended word for word to `N/decisions.md`
+  under "The owner's stop", with the date and the source commit. A
+  `diff` of the source lines against the copy, blank lines aside, printed
+  nothing. No other path changed.
+- **Commit:** `2bcb22a2` (`A4b decisions`).
+- **Automated Evidence 7:** `git log 03d40b79..HEAD -- openspec-kit2`
+  lists no commit.

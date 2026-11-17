@@ -104,7 +104,7 @@ the application of the answers, and never tick these tasks.
 
 ## 6. The owner's answers applied, and the text adopted
 
-- [ ] 6.1 In the Execute session that Plan Review starts after the stop, copy the decisions into N.
+- [x] 6.1 In the Execute session that Plan Review starts after the stop, copy the decisions into N.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: the owner's stop before adoption (design D7)"; that its subsection "Audit dispositions" holds an `AU<n>` for every item of `N/audit.md`; that its subsection "Owner's answers" holds an `OA<n>` for every question of `N/for-owner.md`, word for word, with the sorting of each; that, if `C/live-check/results.md` records the label as lost, its subsection "State line" holds the exact text and the owner's answer; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
   - Copy these subsections word for word into `N/decisions.md` under a new heading "The owner's stop", with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
   - Commit `A4b decisions`, and record the commit in `C/evidence.md`. Confirm again that no commit between the base and this one touches `openspec-kit2` (Automated Evidence 7).
