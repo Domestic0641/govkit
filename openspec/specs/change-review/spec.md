@@ -1692,29 +1692,11 @@ Change Review Preflight and Stage 2 SHALL run in the change's planner session. A
 - **WHEN** Stage 2 finds no open finding and Human Acceptance is pending
 - **THEN** the planner presents Human Acceptance and asks the owner to approve completion in the same question
 
-### Requirement: Review verifies the recorded pre-integration check result
-Change Review SHALL confirm that `evidence.md` records a `pass` result, or `pre-integration check: none declared`, whose tree id matches the delivery checkpoint once the change's own `evidence.md` is excluded. A missing, mismatched, failing or `invalid-declaration` record SHALL be an unresolved finding unless the owner waived it under the shared override rule. Review SHALL NOT rerun the check as a substitute for Change Complete's gate.
-
-#### Scenario: Recorded pass
-- **WHEN** evidence records a passing result whose tree differs from the checkpoint only in the change's `evidence.md`
-- **THEN** Review records the check as verified and raises no finding
-
-#### Scenario: Missing or stale record
-- **WHEN** a check is declared but evidence has no result, or the recorded tree differs from the checkpoint in any other file
-- **THEN** Review records an unresolved finding
-
-### Requirement: Review flags edits to the declaration
-Change Review SHALL report any difference to `.osgk/integration-check.yaml` between the change's base and the delivery tip as a finding for the owner.
-
-#### Scenario: Declaration edited
-- **WHEN** the change edits `.osgk/integration-check.yaml`
-- **THEN** Review reports the exact difference as a finding for the owner
-
 ### Requirement: Review checks a correction to an archived change
-Change Review SHALL accept an archived change under the same conditions as Change Execute's archived-correction mode and SHALL review only the correction made since the recovery checkpoint. It SHALL record its finding in the archived `evidence.md` and SHALL NOT reopen acceptance or edit earlier review records.
+Change Review SHALL accept an archived change under the same conditions as Change Execute's archived-correction mode and SHALL review only the correction made since the recovery checkpoint. It SHALL record its finding in the archived `evidence.md` and SHALL NOT reopen acceptance or edit earlier review records. It SHALL NOT run the declared check.
 
 #### Scenario: Correction touches only implementation
-- **WHEN** the correction changes implementation files and records a passing check on a matching tree
+- **WHEN** the correction changes implementation files and records a passing rerun of the failing part named by Complete's record, or states that the record named none and records targeted tests
 - **THEN** Review records a no-defect finding for the correction in the archived `evidence.md`, and that finding is the condition for Change Complete to resume
 
 #### Scenario: Correction touches plan or specifications
@@ -1727,4 +1709,4 @@ Change Review SHALL accept an archived change under the same conditions as Chang
 
 #### Scenario: Tree match
 - **WHEN** Review examines the correction
-- **THEN** it confirms Execute recorded a passing check whose tree matches the correction apart from the archived `evidence.md`
+- **THEN** it no longer requires a full-check result whose tree matches the correction; it confirms Execute recorded a passing rerun of the failing part named by Complete's record, or the stated limitation with targeted tests

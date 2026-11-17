@@ -96,10 +96,12 @@ Then correct the delivered implementation only:
   has given exact approval for that edit.
 - If making the check pass would change accepted requirements, behaviour, design
   or policy, stop and report that a new change is needed, and edit no file.
-- Append the correction and a fresh `./osgk integration-check run --ref
-  <correction-commit>` result, whose tree matches the staged correction apart
-  from the archived `evidence.md`, to the archived `evidence.md` before the
-  `execute:` checkpoint.
+- Append the correction and a passing rerun of the failing part Complete's
+  record names (or, when it names none, targeted tests and that limitation, as
+  in Procedure step 2; when the named step is the whole declared command, only
+  the failing tests its output names) to the archived `evidence.md` before the
+  `execute:` checkpoint. Do not run the full declared check; Complete reruns it
+  at its pre-integration step.
 - Hand the frozen correction to Change Review's archived-correction review; that
   review and Change Complete's resumption decide the outcome.
 
@@ -232,8 +234,14 @@ Paseo entry behavior only through that shared procedure.
    - **Active change returned by Change Complete** because the pre-archive
      check failed: that recorded failure is a delivery defect inside the
      approved plan, not a new scope. Read it from the active `evidence.md`,
-     correct it, rerun the declared check on the staged correction, record the
-     new result and checkpoint; review of the new delivery then follows the
+     correct it, rerun the failing part that record names (its failing tests
+     or step), plus targeted tests for what the correction changed, record the
+     new result and checkpoint. When the record names no failing part (timeout,
+     start failure, or a tail that identifies nothing), run targeted tests for
+     the correction and record that limitation. When the failing step the record
+     names is the whole declared command, rerun only the failing tests its output
+     names, or take this targeted-tests path when it names none. Never run the
+     full declared check; review of the new delivery then follows the
      stale-review rule. If the defect cannot be fixed inside the plan, report
      the blocker and route to Change Update instead of widening scope.
    - **Unclear task or design question that an approved proposal, design, spec, draft or review record answers:** read that source and continue.
@@ -425,14 +433,13 @@ Paseo entry behavior only through that shared procedure.
    or phase-caused roadmap write is required. Independent strategy work remains
    separate; it cannot retroactively invalidate change-owned meaning.
 11. Before the `execute:` working commit, with the delivery or correction
-   changes staged, run `./osgk integration-check run` and record its full result
-   record, or the single line `pre-integration check: none declared`, in the
-   change's `evidence.md`. The recorded tree is the staged delivery before that
-   record is added. A `fail` or `invalid-declaration` result is a delivery defect
-   to correct within the approved plan or a blocker to report under step 4: never
-   checkpoint one as complete delivery, and never describe a failing check as
-   passing. This record is an early warning; it does not replace Change
-   Complete's gate
+   changes staged, run the tests that cover what the delivery or correction
+   changed, chosen with the project's testing guidance where it exists, and
+   record each command and result in the change's `evidence.md`. A failing
+   targeted test is a delivery defect to correct within the approved plan or a
+   blocker to report under step 4: never checkpoint it as complete delivery,
+   and never describe it as passing. Do not run the project's full declared
+   pre-integration check; Change Complete runs it
    ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
    Then create one `execute:` working commit through Operations and hand its exact
    delivery scope packet to the change's planner with

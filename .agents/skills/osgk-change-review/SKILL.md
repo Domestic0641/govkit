@@ -57,14 +57,14 @@ Verify, and refuse with the exact state and no effect when one fails:
    `openspec/changes/archive/<date>-<name>/` destination on `change/<name>`, with
    no active copy and a clean worktree.
 2. The recorded stop kind is `pre-integration-check`, followed by Execute's
-   correction and its fresh check result.
+   correction and its rerun of the failing part.
 3. The correction's diff since the recovery checkpoint touches implementation
    files only: no archived plan, specification, task, acceptance or earlier
    review record, and nothing outside the approved delivery paths.
 
-Then confirm the recorded check matches the correction: it must be a `pass`
-whose tree equals the correction's tip tree, or differs from it only in the
-archived change's own `evidence.md`. A declaration edit
+Then confirm Execute recorded a passing rerun of the failing part named by
+Complete's record, or stated that the record named none and recorded targeted
+tests. Review runs no tests here. A declaration edit
 (`.osgk/integration-check.yaml`) is an unresolved finding with the exact
 difference unless the owner's approval for that edit is recorded.
 
@@ -72,7 +72,7 @@ Record the finding as a new entry in the archived `evidence.md`, leaving every
 earlier entry, acceptance outcome and review record unchanged and reopening
 nothing:
 
-- a **no-defect finding** when the conditions and the tree match hold; that
+- a **no-defect finding** when the conditions and the rerun check hold; that
   finding is the condition for Change Complete to resume at its pre-integration
   step;
 - an **unresolved finding** naming the failed condition and the exact
@@ -361,17 +361,6 @@ with these exact values:
    recurring freshness/fit checks. New evidence about a genuine change-owned
    dependency or accepted result reopens only affected claims; a later strategy
    snapshot alone does not.
-9. Confirm the pre-integration record. `evidence.md` must record a `pass`
-   result (or `pre-integration check: none declared`) whose tree matches the
-   delivery checkpoint once the change's own `evidence.md` is excluded; use the
-   helper's exported `matchesCheckpoint(recordedTree, checkpoint, { change })`
-   with the change's name, rather than a hand comparison. A missing,
-   mismatched, failing or `invalid-declaration` record is an unresolved finding
-   unless the owner waived it under the shared override rule. Do not rerun the check; Change Complete's gate owns the run.
-   Report any difference to `.osgk/integration-check.yaml` between the change's
-   base and the delivery tip — added, removed or edited — as a finding for the
-   owner, naming the exact difference
-   ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
 
 ## Stage 2 and corrections
 

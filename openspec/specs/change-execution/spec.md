@@ -1337,26 +1337,8 @@ grant.
 - **WHEN** an older plan has no effect envelope and a task needs a remote effect
 - **THEN** execution does not perform it and escalates it to Plan Review Stage 2
 
-### Requirement: Execution runs the declared pre-integration check before its checkpoint
-Before creating the delivery or correction checkpoint, Change Execute SHALL stage the delivery changes, run `./osgk integration-check run`, and then record the full result record, or the line `pre-integration check: none declared`, in the change's `evidence.md`. The recorded tree id is the staged delivery before that evidence record is added.
-
-#### Scenario: Check passes before checkpoint
-- **WHEN** a declared check passes on the staged delivery
-- **THEN** Execute records the result with its tree id and then creates the `execute:` checkpoint
-
-#### Scenario: Nothing declared
-- **WHEN** the project declares no check
-- **THEN** Execute records `pre-integration check: none declared` and continues
-
-### Requirement: Execution does not checkpoint a failing check as complete
-A `fail` or `invalid-declaration` result SHALL be corrected within the approved plan, or reported as a blocker, before the checkpoint. Execute SHALL NOT describe a failing check as passing. The result is an early warning and SHALL NOT replace Change Complete's gate.
-
-#### Scenario: Check fails
-- **WHEN** the declared check fails on the staged delivery
-- **THEN** Execute records the failure, corrects it within the plan or reports a blocker, and creates no checkpoint that claims complete delivery
-
 ### Requirement: Execution corrects an archived unintegrated change after a failed pre-integration check
-Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL append the correction and a fresh check result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
+Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL rerun the failing part and append the correction and the rerun's result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
 
 #### Scenario: Eligible archived change
 - **WHEN** an archived, unintegrated change on its own branch records a `pre-integration-check` stop in its archived evidence
@@ -1371,8 +1353,8 @@ Change Execute SHALL accept an archived change only under Change Complete's resu
 - **THEN** Execute stops and reports that a new change is needed, and edits no file
 
 #### Scenario: Correction is checkpointed
-- **WHEN** the staged correction passes the declared check
-- **THEN** Execute records the result and tree id in the archived `evidence.md` before the `execute:` checkpoint
+- **WHEN** the rerun of the failing part named by Complete's record passes on the staged correction
+- **THEN** Execute records the rerun's commands and result in the archived `evidence.md` before the `execute:` checkpoint, and does not run the full declared check
 
 #### Scenario: Resumption conditions
 - **WHEN** the change has only archived markers on `change/<name>`, no active copy, a committed recovery checkpoint descending from the accepted checkpoint, and a tip that is not an ancestor of the freshly qualified default tip
@@ -1386,12 +1368,27 @@ In either mode Change Execute SHALL NOT edit `.osgk/integration-check.yaml` unle
 - **THEN** Execute stops, reports the needed edit, and changes no file
 
 ### Requirement: A pre-archive failure returns an active change to Execute
-When Change Complete returns an active change because the pre-archive check failed, Change Execute SHALL treat the recorded failure as a delivery defect within the approved plan, SHALL correct it, SHALL rerun the declared check on the staged correction, and SHALL hand the corrected delivery to Change Review under the existing stale-review rule.
+When Change Complete returns an active change because the pre-archive check failed, Change Execute SHALL treat the recorded failure as a delivery defect within the approved plan, SHALL correct it, SHALL rerun the failing part named by Complete's record (its failing tests or step) plus targeted tests for what the correction changed, and SHALL hand the corrected delivery to Change Review under the existing stale-review rule. It SHALL NOT run the full declared check.
 
 #### Scenario: Active change returns from Complete
 - **WHEN** Complete records a failing pre-archive check in the active `evidence.md` and routes to Execute
-- **THEN** Execute reads that record, corrects the defect, records the new check result and checkpoints, and review of the new delivery follows
+- **THEN** Execute reads that record, corrects the defect, records the rerun of the failing part and checkpoints, and review of the new delivery follows
+
+#### Scenario: Record names no failing part
+- **WHEN** Complete's recorded result names no failing test or step (a timeout, a start failure, or an output tail that identifies nothing)
+- **THEN** Execute runs targeted tests for the correction, records that the failing part could not be identified, and does not run the full declared check
 
 #### Scenario: Correction needs a plan change
 - **WHEN** the defect cannot be fixed within the approved plan
 - **THEN** Execute reports the blocker and routes to Change Update instead of widening scope
+
+### Requirement: Execution runs targeted tests before its checkpoint
+Before creating the delivery or correction checkpoint, Change Execute SHALL run the tests that cover what it changed and record each command and result in the change's `evidence.md`. It SHALL NOT run the project's full declared pre-integration check, in a first delivery or in a fix round; Change Complete runs it.
+
+#### Scenario: Delivery with targeted tests
+- **WHEN** Execute finishes a delivery or a review fix round
+- **THEN** it runs the tests covering the changed files and behaviour, records them, and creates the `execute:` checkpoint without running the full declared check
+
+#### Scenario: Targeted test fails
+- **WHEN** a targeted test fails
+- **THEN** Execute corrects it within the approved plan or reports a blocker, does not describe it as passing, and creates no checkpoint that claims complete delivery
