@@ -11,7 +11,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: AD23 (the explicit `blocked` route and its Notes sentence); [[S:H-S19]] (Notes); [[S:H-S25]] (Purpose, step 8, routes); [[S:H-S24]] (the same id in `K/framework.md`); [[S:H-S29-mapping]] (the review mapping's step row); [[S:H-S30]] (Notes, paragraph (f)); [[R:H-A4b-1]] (route `plan passed`'s target Context and Profile)
+- Overlaps: AD23 (the explicit `blocked` route and its Notes sentence); AD160 (Notes); AD166 (Purpose, step 8, routes); AD165 (the same id in `K/framework.md`); AD174 (the review mapping's step row); AD177 (Notes, paragraph (f)); AD117 (route `plan passed`'s target Context and Profile)
 
 ### AD2 · `review.delivery`, the drafted action
 - Units: DI-2
@@ -20,7 +20,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: AD23 (the explicit `blocked` route and its Notes sentence); [[S:H-S30]] (Notes, paragraph (k))
+- Overlaps: AD23 (the explicit `blocked` route and its Notes sentence); AD177 (Notes, paragraph (k))
 
 ### AD3 · `review.worker`, the drafted action
 - Units: DI-3
@@ -29,7 +29,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S30]] (Notes, paragraph (j)); AD42 (H-R4 names isolated reviewers)
+- Overlaps: AD177 (Notes, paragraph (j)); AD42 (H-R4 names isolated reviewers)
 
 ### AD4 · `review.dispose`, the drafted action
 - Units: DI-4
@@ -38,7 +38,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: AD70 and AD71 (step `correction-reach`, Notes); [[S:H-S29-dispose]] (step `correction-reach` and the Notes sentence "Rework needs"); [[S:H-S30]] (Notes, paragraph (l))
+- Overlaps: AD70 and AD71 (step `correction-reach`, Notes); AD173 (step `correction-reach` and the Notes sentence "Rework needs"); AD177 (Notes, paragraph (l))
 
 ### AD5 · `change-ledger` as drafted in `review.md`
 - Units: DI-5, HI-6, HI-7
@@ -47,16 +47,16 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: two drafts hold the id. `W/drafts/complete.md:3` says its `change-ledger` "starts from `drafts/review.md`'s whole draft and merges two additions in place (held items H-I1 and H-I2 of the mapping)", and `W/drafts/complete.mapping.md:30` says "H-I1 and H-I2 name every difference; everything else is `drafts/review.md`'s text unchanged". The `review disposition` entry has no Template line in either draft; H-I2 gives it as "Template `templates/change-ledger/review-disposition.md`, added when A4b moves the drafted template" (`W/drafts/review.mapping.md:127`)
 - Depends on: AD10
-- Overlaps: AD57 (the same id in `complete.md`); AD26, AD43, AD44, AD45, AD69 (held additions to the same item); [[S:H-S29-ledger]] (the write rule "Review entry")
+- Overlaps: AD57 (the same id in `complete.md`); AD26, AD43, AD44, AD45, AD69 (held additions to the same item); AD171 (the write rule "Review entry")
 
 ### AD6 · `idea-ledger` as drafted in `review.md`
 - Units: DI-6, HI-8, HI-9
 - Source: `W/drafts/review.md` › Information › `idea-ledger`; `W/drafts/review.mapping.md` › Held items › H-I3, H-I4
 - Target: `K/framework.md` › Information › `idea-ledger` (`K/framework.md:2159`)
 - Kind: whole item
-- Text: needs placing: the `review disposition` entry's Template is "`templates/idea-ledger/review-disposition.md` when moved" (`W/drafts/review.mapping.md:129`) and is not in the draft; `W/drafts/routing.md` holds a second, partial `idea-ledger` item ([[R:DI-32]])
+- Text: needs placing: the `review disposition` entry's Template is "`templates/idea-ledger/review-disposition.md` when moved" (`W/drafts/review.mapping.md:129`) and is not in the draft; `W/drafts/routing.md` holds a second, partial `idea-ledger` item (AD89)
 - Depends on: AD11
-- Overlaps: [[R:DI-32]]; AD25 (sequencing decision entry of the same item)
+- Overlaps: AD89; AD25 (sequencing decision entry of the same item)
 
 ### AD7 · `execution-stop`, the drafted command
 - Units: DI-7
@@ -110,7 +110,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S29-kex]] (items 9 to 11, the K copy); [[S:H-S29-dex]] (item 16, this drafted copy)
+- Overlaps: AD175 (items 9 to 11, the K copy); AD176 (item 16, this drafted copy)
 
 ### AD13 · example `examples/idea-ledger/review.md`
 - Units: DI-72, HI-10
@@ -128,7 +128,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S29-kex]] (items 9 to 12, the K copy); [[S:H-S29-dex]] (items 14 and 15, this drafted copy)
+- Overlaps: AD175 (items 9 to 12, the K copy); AD176 (items 14 and 15, this drafted copy)
 
 ### AD15 · example `examples/idea-ledger-run.md`
 - Units: DI-71, HI-10
@@ -146,7 +146,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S29-kex]] (item 13, the K copy); [[S:H-S29-dex]] (item 17, this drafted copy)
+- Overlaps: AD175 (item 13, the K copy); AD176 (item 17, this drafted copy)
 
 ### AD17 · example `examples/change-ledger/review-disposition.md`
 - Units: DI-69, HI-10
@@ -155,7 +155,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S29-dex]] (item 18)
+- Overlaps: AD176 (item 18)
 
 ### AD18 · `review.correction-routing`: the round count across baselines (review H-R1)
 - Units: HI-1
@@ -218,7 +218,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: the words are given for the change ledger only, with "(and the idea ledger for `idea.intent`)" (`W/drafts/review.mapping.md:133`); the given contingency "effectively new: fresh | bounded: same" omits the values "new: same | unbounded: same" that the adopted lines hold (`K/framework.md:164`, `404`); `idea.intent`'s Notes sentence at `K/framework.md:218` also reads "the coverage on the review entry" and is not named
 - Depends on: none
-- Overlaps: [[R:DI-20]] (`idea.intent`, drafted in part); [[R:H-R1]] (changes to `idea.intent`); [[S:H-S30]] (paragraphs (a) and (d) on the same Context)
+- Overlaps: AD77 (`idea.intent`, drafted in part); AD77 (changes to `idea.intent`); AD177 (paragraphs (a) and (d) on the same Context)
 
 ### AD25 · `idea-ledger` › sequencing decision: the single-change resolution (review H-K2)
 - Units: HI-13
@@ -263,7 +263,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: the insert's place is "after … , before "each task names its proof"" and the given words end with "(owner 2026-11-09, for-owner question 1, item 29; agent wording of the owner's approved standard, marked draft)", which the item does not separate from the text (`W/drafts/review.mapping.md:138`)
 - Depends on: AD31
-- Overlaps: AD30, AD49 (`write-plan` Ref); [[P:exec-decisions]] (the owner's 2026-11-15 wording for `change.write`)
+- Overlaps: AD30, AD49 (`write-plan` Ref); AD268 (the owner's 2026-11-15 wording for `change.write`)
 
 ### AD30 · `change.write` › `review-plan-fidelity` (review H-K7)
 - Units: HI-18
@@ -272,7 +272,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: the given words carry the source note "(owner 2026-11-09, question 1)" inside them, and "`Ref` adds `work.delegation`" gives no position in the Ref list (`W/drafts/review.mapping.md:139`)
 - Depends on: AD31
-- Overlaps: AD29; [[P:exec-decisions]]
+- Overlaps: AD29; AD268
 
 ### AD31 · `work.delegation`: one task, one worker (review H-K8)
 - Units: HI-19
@@ -292,7 +292,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: AD50 (the explicit `blocked` route); AD72, AD73 (H-E1, H-E2); [[P:exec-decisions]] (Context, the `do-here` and `delegate-tasks` pair); [[R:H-A4b-1]] and [[S:H-S21]] (Context and Profile); [[S:H-S14]]; [[S:H-S30]] (Notes, paragraph (g))
+- Overlaps: AD50 (the explicit `blocked` route); AD72, AD73 (H-E1, H-E2); AD268 (Context, the `do-here` and `delegate-tasks` pair); AD117 and AD162 (Context and Profile); AD155; AD177 (Notes, paragraph (g))
 
 ### AD33 · `execute.worker`, the drafted action
 - Units: DI-9
@@ -301,7 +301,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S30]] (Notes, paragraph (h)); AD42
+- Overlaps: AD177 (Notes, paragraph (h)); AD42
 
 ### AD34 · `evidence.live-behaviour-check`, the drafted rule
 - Units: DI-10
@@ -337,7 +337,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: needs placing: "added at the path C1 settles" (`W/drafts/execute.mapping.md:68`)
 - Depends on: none
-- Overlaps: [[P:exec-decisions]] (the matching wording in the tasks template; Q7 names "the plan's marks in the tasks template (H-T3)" as C1's)
+- Overlaps: AD268 (the matching wording in the tasks template; Q7 names "the plan's marks in the tasks template (H-T3)" as C1's)
 
 ### AD38 · example `examples/change-ledger/evidence.md`
 - Units: DI-68, HI-29
@@ -346,7 +346,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: template or example
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S29-kex]] (item 12, the K copy); [[S:H-S29-dex]] (item 16, this drafted copy)
+- Overlaps: AD175 (item 12, the K copy); AD176 (item 16, this drafted copy)
 
 ### AD39 · `owner.authority`: the envelope is the grant (execute H-R1)
 - Units: HI-20
@@ -355,7 +355,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S28]] (rewrites the first sentence of "What an approval does not reach", the paragraph this one follows)
+- Overlaps: AD169 (rewrites the first sentence of "What an approval does not reach", the paragraph this one follows)
 
 ### AD40 · `evidence.validate-relative-to-claim`: an experiment's claims (execute H-R2)
 - Units: HI-21
@@ -436,7 +436,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: the text ends with the source note "(R1, AF-4: K's item names no such role, so the rule's citation of it dangled.)" (`W/drafts/execute.mapping.md:69`), which the item does not separate from the sentence
 - Depends on: none
-- Overlaps: AD34; [[S:H-S11]] (`model-roles` Definition)
+- Overlaps: AD34; AD152 (`model-roles` Definition)
 
 ### AD49 · `change.write` › `write-plan`: cite `evidence.live-behaviour-check` (execute H-K9)
 - Units: HI-31
@@ -483,7 +483,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: none
-- Overlaps: [[S:H-S16]] (the cleanup moment at `change.complete`'s acceptance stop); [[S:H-S30]] (Notes, paragraph (m))
+- Overlaps: AD157 (the cleanup moment at `change.complete`'s acceptance stop); AD177 (Notes, paragraph (m))
 
 ### AD54 · `recovery.mechanical-resolution`, the drafted rule
 - Units: DI-12
@@ -519,7 +519,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: two drafts hold the id (AD5); neither draft carries the execute mapping's held additions (AD43, AD45), the blocker entry (AD26, AD44, AD69) or the `review disposition` Template line (`W/drafts/complete.md`, Entries › review disposition: "Write: append", "Properties: of, reach, coverage, round, route")
 - Depends on: AD60, AD61, AD10
-- Overlaps: AD5, AD43, AD45, AD26, AD44, AD69; [[S:H-S29-ledger]] (the write rule "Review entry")
+- Overlaps: AD5, AD43, AD45, AD26, AD44, AD69; AD171 (the write rule "Review entry")
 
 ### AD58 · `integration-check`, the drafted command
 - Units: DI-16
@@ -609,16 +609,16 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: "add to the Definition" (`W/drafts/complete.mapping.md:68`) names no position
 - Depends on: none
-- Overlaps: AD68; [[S:H-S9]], [[S:H-S10]] (`branch-cleanup`, which the text names)
+- Overlaps: AD68; AD150, AD151 (`branch-cleanup`, which the text names)
 
 ### AD68 · `branch-cleanup`: declared families, called by `integrate` (complete H-K4)
 - Units: HI-39
 - Source: `W/drafts/complete.mapping.md:69` (H-K4)
 - Target: `K/framework.md` › Commands › `branch-cleanup` (`K/framework.md:2402`) › Definition ("or by `change.complete`'s local-only route", found once, `K/framework.md:2411`)
 - Kind: edit to an adopted item
-- Text: needs placing: the first part is "Add to the Definition: …" with no position (`W/drafts/complete.mapping.md:69`); the Definition is also replaced by sessions H-S9 ([[S:H-S9]])
+- Text: needs placing: the first part is "Add to the Definition: …" with no position (`W/drafts/complete.mapping.md:69`); the Definition is also replaced by sessions H-S9 (AD150)
 - Depends on: AD67
-- Overlaps: [[S:H-S9]], [[S:H-S10]]
+- Overlaps: AD150, AD151
 
 ### AD69 · the blocker entry at `change.complete` (complete H-I3)
 - Units: HI-42
@@ -636,7 +636,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: "after the sentence on the round limit" quotes no sentence; in the step, the body sentence that begins "The round: two correction rounds run unattended" and the field "Stop: only if the round limit is reached without owner direction" (`W/drafts/review.md:221`) both concern it
 - Depends on: none
-- Overlaps: AD4, AD71; [[S:H-S29-dispose]] (another sentence of the same step body)
+- Overlaps: AD4, AD71; AD173 (another sentence of the same step body)
 
 ### AD71 · `review.dispose`: a blocker of `change.complete` that needs only the owner (complete H-D2)
 - Units: HI-44
@@ -645,7 +645,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: "Add to `correction-reach`" (`W/drafts/complete.mapping.md:74`) names no position
 - Depends on: none
-- Overlaps: AD4, AD70; [[S:H-S29-dispose]]
+- Overlaps: AD4, AD70; AD173
 
 ### AD72 · `change.execute` › `are-the-tasks-done`: the blocker entry after the archive (complete H-E1)
 - Units: HI-45
@@ -663,7 +663,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: exact
 - Depends on: none
-- Overlaps: AD32; [[S:H-S30]] (paragraph (g) added to the same Notes)
+- Overlaps: AD32; AD177 (paragraph (g) added to the same Notes)
 
 ### AD74 · template `change-ledger/blocker.md`: the stop's kind (complete H-T7)
 - Units: HI-48
@@ -683,7 +683,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: AD88 (information `follow-ups`), AD91 (helper `follow-up`), AD79, AD83, AD84, AD85, AD86 (the new rules it cites)
-- Overlaps: AD76; AD121 (the three reconciling sentences answer H-A4b-5, `W/drafts/routing.mapping.md:358`); [[S:H-S18]] ("**Start now.**" and "**Another repository.**")
+- Overlaps: AD76; AD121 (the three reconciling sentences answer H-A4b-5, `W/drafts/routing.mapping.md:358`); AD159 ("**Start now.**" and "**Another repository.**")
 
 ### AD76 · preamble `open-items`: follow-ups for this target (routing H-R2)
 - Units: DI-19, HI-50
@@ -701,7 +701,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: partial item
 - Text: needs placing: in Notes, "Add: "A route elsewhere that writes the disposition has nothing left to route, …"" (`W/drafts/routing.mapping.md:188`) names no position in the Notes; the Ref additions ("Ref: add helpers `follow-up`", "Ref: add rules `routing.close-with-a-trace`, `routing.follow-up-outcomes`", lines 178, 183, 185) name no position in the Ref lists
 - Depends on: AD84, AD85 (rules cited in Ref), AD91 (helper `follow-up`)
-- Overlaps: AD24 (the planning actions' Context contingency); [[S:H-S30]] (Notes, paragraphs (a) and (d)); the template `K/templates/idea/intent.md` part of H-R1 is withdrawn: "the added instruction line is withdrawn (D10)" (`W/drafts/routing.mapping.md:189`)
+- Overlaps: AD24 (the planning actions' Context contingency); AD177 (Notes, paragraphs (a) and (d)); the template `K/templates/idea/intent.md` part of H-R1 is withdrawn: "the added instruction line is withdrawn (D10)" (`W/drafts/routing.mapping.md:189`)
 
 ### AD78 · `routing.owner-messages`, replaced whole
 - Units: DI-21
@@ -737,7 +737,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: exact
 - Depends on: AD83 (`routing.primary-idea-first`), which it cites
-- Overlaps: AD122 (H-A4b-6 D11 to D15); [[P:Q14]] (the sentence on "today's kit", D11)
+- Overlaps: AD122 (H-A4b-6 D11 to D15); AD269 (the sentence on "today's kit", D11)
 
 ### AD82 · `routing.entry-action`, replaced whole
 - Units: DI-25
@@ -773,7 +773,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
 - Depends on: AD84 (`routing.close-with-a-trace`), AD91 (helper `follow-up`)
-- Overlaps: [[S:H-S16]] (paragraphs "**Cleanup.**", "**A cleanup answer.**", "**At the close.**")
+- Overlaps: AD157 (paragraphs "**Cleanup.**", "**A cleanup answer.**", "**At the close.**")
 
 ### AD86 · `routing.focus`, the drafted rule
 - Units: DI-29
@@ -782,7 +782,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
 - Depends on: AD92 (command `session-label`), which it cites
-- Overlaps: AD120 (H-A4b-4, "Check before acting"); AD122 (H-A4b-6 D23, D24); [[S:H-S22]]
+- Overlaps: AD120 (H-A4b-4, "Check before acting"); AD122 (H-A4b-6 D23, D24); AD163
 
 ### AD87 · `routing.focus-reminder`, the rule held in reserve
 - Units: DI-30
@@ -827,7 +827,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: "the commands `follow-up` and `session-label` are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Commands
 - Depends on: AD88
-- Overlaps: [[R:H-A1d-1]] (the helper's implementation, held for A1d)
+- Overlaps: AD239 (the helper's implementation, held for A1d)
 
 ### AD92 · command `session-label`, the drafted helper
 - Units: DI-35
@@ -836,7 +836,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: "the commands `follow-up` and `session-label` are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Commands
 - Depends on: none
-- Overlaps: [[S:H-S15]] ("**Where it is kept.**", "**Who writes it.**"); AD122 (H-A4b-6 D25); AD120 (H-A4b-4)
+- Overlaps: AD156 ("**Where it is kept.**", "**Who writes it.**"); AD122 (H-A4b-6 D25); AD120 (H-A4b-4)
 
 ### AD93 · Adapter A1 "Target kinds"
 - Units: DI-36
@@ -845,7 +845,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: no target is named; O17 records that "the "Adapter" list stays" (`W/drafts/routing.mapping.md:451`)
 - Depends on: AD81
-- Overlaps: AD122 (H-A4b-6 D11, "Target kinds"); [[P:Q14]]
+- Overlaps: AD122 (H-A4b-6 D11, "Target kinds"); AD269
 
 ### AD94 · Adapter A2 "Entry actions"
 - Units: DI-37
@@ -899,7 +899,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: whole item
 - Text: needs placing: no target is named; the item reads "Until roadmap item A6b designs them, today's session helper still handles session launches" (`W/drafts/routing.md:772`)
 - Depends on: none
-- Overlaps: [[S:H-S17]] (adapter A7)
+- Overlaps: AD158 (adapter A7)
 
 ### AD100 · the paragraph "What the routing layer is", with the rules (routing H-R12)
 - Units: HI-60
@@ -936,7 +936,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to an adopted item
 - Text: needs placing: in Notes, "Add: "A route elsewhere that writes the disposition has nothing left to route: …"" (`W/drafts/routing.mapping.md:211`) names no position; "Step `approve-meaning`, text (the step has only its question): add …" and the Ref additions name no position
 - Depends on: AD84, AD85, AD91
-- Overlaps: [[S:H-S23]] (`change.propose`, the same steps)
+- Overlaps: AD164 (`change.propose`, the same steps)
 
 ### AD104 · `change.complete` › `owner-acceptance`: the follow-ups at the acceptance stop (routing H-R7)
 - Units: HI-55
@@ -963,7 +963,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: "`change.execute` › `delegate-tasks`, Expects (`drafts/execute.md`): add the line …" (`W/drafts/routing.mapping.md:228`) names no position in Expects
 - Depends on: AD32, AD33, AD91
-- Overlaps: AD32, AD33; [[P:exec-decisions]] (`delegate-tasks`)
+- Overlaps: AD32, AD33; AD268 (`delegate-tasks`)
 
 ### AD107 · the worker returns in `K/framework.md` (routing H-R9)
 - Units: HI-57
@@ -981,7 +981,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: exact
 - Depends on: AD4, AD75
-- Overlaps: AD4; AD70, AD71 (`correction-reach`); AD114 (`verify-each-finding`); [[S:H-S29-dispose]]
+- Overlaps: AD4; AD70, AD71 (`correction-reach`); AD114 (`verify-each-finding`); AD173
 
 ### AD109 · `build.coding`: unrelated cleanup is a follow-up (routing H-R10)
 - Units: HI-58
@@ -1008,7 +1008,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: schema edit
 - Text: needs placing: "Two sentences for A4b and C1 to place in §5" and, for §6b, "in its list of what the open items hold: add …" (`W/drafts/routing.mapping.md:240`) name no position
 - Depends on: AD75, AD90, AD91
-- Overlaps: [[P:item43d]] (schema §5); AD26 (the blocker entry it compares with)
+- Overlaps: AD267 (schema §5); AD26 (the blocker entry it compares with)
 
 ### AD112 · `idea.propose-sequence`: the follow-ups at the stop (routing H-R14)
 - Units: HI-62
@@ -1026,7 +1026,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: "Step `plan-executable`, Ref: add helpers `follow-up`" (`W/drafts/routing.mapping.md:250`) names no position in the Ref list; the other parts give words and a found anchor
 - Depends on: AD32, AD91
-- Overlaps: AD32; AD50 (the explicit `blocked` route); AD117 (Context and Profile); [[S:H-S14]] (the blocked route's Information); [[P:exec-decisions]]
+- Overlaps: AD32; AD50 (the explicit `blocked` route); AD117 (Context and Profile); AD155 (the blocked route's Information); AD268
 
 ### AD114 · `review.dispose`: follow-ups as an input (routing H-R18, C3-1)
 - Units: HI-66, HI-87
@@ -1035,7 +1035,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: the anchor "its `of` names the review entries and line numbers, and any blocker, it disposes;" is found twice in `W/drafts/review.md` (lines 310 in `change-ledger` and 359 in `idea-ledger`) and once in `W/drafts/complete.md` (line 208); the item names "Information `change-ledger`" of `drafts/review.md`, while `W/drafts/complete.md` holds a later whole copy of `change-ledger` (AD57)
 - Depends on: AD4, AD5, AD57
-- Overlaps: AD4; AD108 (`verify-each-finding`); AD76 (H-R2 names this change); AD5, AD57 (the Write rules); [[S:H-S29-dispose]]
+- Overlaps: AD4; AD108 (`verify-each-finding`); AD76 (H-R2 names this change); AD5, AD57 (the Write rules); AD173
 
 ### AD115 · `review.delivery`: a follow-up the delivery carried out (routing H-R19)
 - Units: HI-67
@@ -1053,7 +1053,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: edit to a draft item
 - Text: needs placing: "Both steps, Ref: add rule `routing.follow-up-outcomes`; helpers `follow-up`" names no position; "the launching step passes the aligned proposed ideas, with their analysis notes, into the worker's packet" (`W/drafts/routing.mapping.md:266`) gives no words
 - Depends on: AD1, AD85, AD91
-- Overlaps: AD1; [[S:H-S25]] (the drafted `review.planning`); [[S:H-S24]] (K `review.planning`, the same anchor at `K/framework.md:699`)
+- Overlaps: AD1; AD166 (the drafted `review.planning`); AD165 (K `review.planning`, the same anchor at `K/framework.md:699`)
 
 ### AD117 · `change.execute`: Context and Profile after the owner's Q7 answer (routing H-A4b-1)
 - Units: HI-74
@@ -1061,8 +1061,8 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Target: `W/drafts/execute.md` › `change.execute` (Context `same`, Profile `planner`)
 - Kind: recorded decision to apply
 - Text: needs placing: the item gives no words: "the owner's Q7 answer, as changed on 2026-11-15 (one fresh executor at the plan's highest level), is recorded only in `drafts/execute.mapping.md`. A4b applies it to the draft when it adopts." (`W/drafts/routing.mapping.md:276`)
-- Depends on: [[P:exec-decisions]]
-- Overlaps: AD32; AD113; [[S:H-S21]]; AD1 (route `plan passed`'s target)
+- Depends on: AD268
+- Overlaps: AD32; AD113; AD162; AD1 (route `plan passed`'s target)
 
 ### AD118 · the `worker` profile after the owner's Q7 answer (routing H-A4b-2)
 - Units: HI-75
@@ -1070,7 +1070,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Target: `K/framework.md` › Profiles › `worker`; the execute mapping's H-K12 (AD48); "C1's input"
 - Kind: recorded decision to apply
 - Text: needs placing: the item gives no words: "A4b applies the Q7 decision to the profile, to the execute mapping's H-K12 and to C1's input together" (`W/drafts/routing.mapping.md:277`)
-- Depends on: [[P:exec-decisions]]
+- Depends on: AD268
 - Overlaps: AD48
 
 ### AD119 · live proof of the DIRECT wording (routing H-A4b-3)
@@ -1080,16 +1080,16 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: open point
 - Text: needs placing: "A4b adopts `routing.working-mode` › DIRECT as the owner answers for-owner Q10, and proves that wording live in the adopted rule set before cutover" (`W/drafts/routing.mapping.md:278`); the evidence is "no say-back before the edit in 6 of 6 runs"
 - Depends on: AD80
-- Overlaps: AD80; [[P:open-live]]
+- Overlaps: AD80; AD272
 
 ### AD120 · the label re-read: the write shows the label it replaces (routing H-A4b-4)
 - Units: HI-77, HI-130
 - Source: `W/drafts/routing.mapping.md:279` (H-A4b-4)
 - Target: command `session-label` and `routing.focus` › "Check before acting"
 - Kind: open point
-- Text: needs placing: "A4b, with A6b's design of `session-label`, makes the write show the label it replaces, so the comparison happens in the write itself, and proves it live" (`W/drafts/routing.mapping.md:279`); the sessions mapping settles it as "`set` and `clear` return the label they replaced" ([[S:settle-H-A4b-4]])
+- Text: needs placing: "A4b, with A6b's design of `session-label`, makes the write show the label it replaces, so the comparison happens in the write itself, and proves it live" (`W/drafts/routing.mapping.md:279`); the sessions mapping settles it as "`set` and `clear` return the label they replaced" (`W/drafts/sessions.mapping.md:919`)
 - Depends on: AD92
-- Overlaps: AD86, AD92; [[S:H-S15]]; [[P:open-live]]
+- Overlaps: AD86, AD92; AD156; AD272
 
 ### AD121 · always-on sentences that read against design D10 (routing H-A4b-5, C3-2)
 - Units: HI-78, HI-88
@@ -1098,7 +1098,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: open point
 - Text: needs placing: "A4b adopts the proposed text, or its own, and proves it live with H-A4b-3 and H-A4b-4" (`W/drafts/routing.mapping.md:280`); (c) "If it should move into the Statement"; (d) "A4b decides whether each needs a change"
 - Depends on: AD78, AD79, AD82, AD83
-- Overlaps: AD75 (the reconciling sentences of the preamble `follow-ups`, `W/drafts/routing.mapping.md:358`); AD122; [[P:open-always-on]]
+- Overlaps: AD75 (the reconciling sentences of the preamble `follow-ups`, `W/drafts/routing.mapping.md:358`); AD122; AD273
 
 ### AD122 · the wording of the always-on set, D1 to D26 (routing H-A4b-6)
 - Units: HI-79
@@ -1107,7 +1107,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Kind: open point
 - Text: needs placing: "A4b adopts the proposed text, or its own, and proves the adopted set live with H-A4b-3 and H-A4b-4" (`W/drafts/routing.mapping.md:287`); D10 "A4b checks the two explanations against the rules it adopts"; D22 "A4b confirms this reading"; D25 "A4b may remove that sentence instead"
 - Depends on: AD78, AD79, AD80, AD81, AD82, AD83, AD86, AD87, AD92
-- Overlaps: AD121; [[P:Q14]] (D11); [[P:open-always-on]]
+- Overlaps: AD121; AD269 (D11); AD273
 
 ### AD123 · a follow-up for another repository (routing H-X1)
 - Units: HI-84
@@ -1161,7 +1161,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: whole item
 - Text: needs placing: no position among K's Rules is named; "`sessions.planner` joins the always-on set | A4b | A new always-on rule needs the live proof A4b gives that set" (`W/drafts/sessions.mapping.md`, "Held for others"); "A written state line | A4b | Decision 1: added only if A4b's live test shows that the agent loses track of the label without one" (the same table)
 - Depends on: AD138 (command `session`)
-- Overlaps: AD86 (`routing.focus`, "Never two" is cited by H-S22 (b)); [[P:open-live]]
+- Overlaps: AD86 (`routing.focus`, "Never two" is cited by H-S22 (b)); AD272
 
 ### AD128 · `sessions.planner-session`, the drafted rule
 - Units: DI-44
@@ -1170,7 +1170,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: whole item
 - Text: needs placing: no position among K's Rules is named; "`sessions.planner-session`, `sessions.context` and the other pasted rules are shown with the actions that need them" (`W/drafts/sessions.mapping.md`, "Held for others", "Which Ref lines cite the pasted rules")
 - Depends on: AD127, AD138
-- Overlaps: AD142 (H-S1); [[P:ref-lines]]
+- Overlaps: AD142 (H-S1); AD271
 
 ### AD129 · `sessions.route-kinds`, the drafted rule
 - Units: DI-45
@@ -1188,7 +1188,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: whole item
 - Text: needs placing: no position among K's Rules is named
 - Depends on: AD138
-- Overlaps: AD142 (H-S1 (b)); AD143 (H-S2, "Record a reset"); AD177 (H-S30); [[P:ref-lines]] ("`sessions.context` on the deciding step of every action with a route in the route table whose default is not "no choice"")
+- Overlaps: AD142 (H-S1 (b)); AD143 (H-S2, "Record a reset"); AD177 (H-S30); AD271 ("`sessions.context` on the deciding step of every action with a route in the route table whose default is not "no choice"")
 
 ### AD131 · `sessions.owner-questions`, the drafted rule (routing H-A6b-5, H-A6b-6)
 - Units: DI-47, HI-72, HI-125, HI-73, HI-126
@@ -1206,7 +1206,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: whole item
 - Text: needs placing: no position among K's Rules is named
 - Depends on: AD138
-- Overlaps: AD48 (`model-roles`: "The order in which `model-roles` resolves a pair | A4b, C1", `W/drafts/sessions.mapping.md`, "Held for others"); [[P:exec-decisions]] (the plan's marks)
+- Overlaps: AD48 (`model-roles`: "The order in which `model-roles` resolves a pair | A4b, C1", `W/drafts/sessions.mapping.md`, "Held for others"); AD268 (the plan's marks)
 
 ### AD133 · `sessions.from-a-follow-up`, the drafted rule (routing H-A6b-1)
 - Units: DI-49, HI-69, HI-121
@@ -1242,7 +1242,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: whole item
 - Text: needs placing: no position among K's Rules is named
 - Depends on: AD138
-- Overlaps: AD150, AD151 (H-S9, H-S10); AD157 (H-S16); AD68 (complete H-K4); [[P:open-checkout]]
+- Overlaps: AD150, AD151 (H-S9, H-S10); AD157 (H-S16); AD68 (complete H-K4); AD274
 
 ### AD137 · `sessions.another-repository`, the drafted rule (routing H-A6b-8)
 - Units: DI-53, HI-81, HI-128
@@ -1378,7 +1378,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: edit to an adopted item
 - Text: exact
 - Depends on: AD136
-- Overlaps: AD68; [[P:open-checkout]]
+- Overlaps: AD68; AD274
 
 ### AD152 · `model-roles`: the sentence that names `session-launch` (H-S11)
 - Units: HI-101
@@ -1479,7 +1479,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: edit to a draft item
 - Text: exact
 - Depends on: AD142 (H-S1's meaning of `same`)
-- Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD32; [[P:exec-decisions]] ("`change.execute` at Context `fresh`", `C/design.md:372`, against "**Context:** same" here); "H-S21 with A6a's H-A4b-1 and H-A4b-2 | A4b, C1" (`W/drafts/sessions.mapping.md`, "Held for others")
+- Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD32; AD268 ("`change.execute` at Context `fresh`", `C/design.md:372`, against "**Context:** same" here); "H-S21 with A6a's H-A4b-1 and H-A4b-2 | A4b, C1" (`W/drafts/sessions.mapping.md`, "Held for others")
 
 ### AD163 · `routing.focus`: two sentences (H-S22)
 - Units: HI-112
@@ -1515,7 +1515,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Kind: edit to a draft item
 - Text: exact
 - Depends on: AD1
-- Overlaps: AD1; AD165; AD116; [[P:exec-decisions]] ("they have the acceptance preview name each task's mark (H-S25)", `W/drafts/sessions.mapping.md`, "Held for others")
+- Overlaps: AD1; AD165; AD116; AD268 ("they have the acceptance preview name each task's mark (H-S25)", `W/drafts/sessions.mapping.md`, "Held for others")
 
 ### AD167 · `owner.continue-or-stop`: a passed plan continues into execution (H-S26)
 - Units: HI-116
@@ -1685,7 +1685,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to an adopted item
 - Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build." (`W/drafts/mechanics.mapping.md:58`): the item names "a note of steps `read-approved-meaning`" and gives neither the note's words for the card nor its place
 - Depends on: none
-- Overlaps: AD29, AD30, AD49 (the same action); [[P:helpers]] (H17)
+- Overlaps: AD29, AD30, AD49 (the same action); AD270 (H17)
 
 ### AD185 · change.execute steps: what carries the reads and writes (H-M7)
 - Units: HI-143
@@ -1694,7 +1694,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build; needs helper H9 Ledger query, to build." (`W/drafts/mechanics.mapping.md:69`): the item gives no words or place for the note
 - Depends on: AD32, AD138
-- Overlaps: AD32; AD72, AD113, AD117, AD162 (the same action); [[P:helpers]] (H9, H17)
+- Overlaps: AD32; AD72, AD113, AD117, AD162 (the same action); AD270 (H9, H17)
 
 ### AD186 · execute.worker steps: what carries the reads and writes (H-M8)
 - Units: HI-144
@@ -1712,7 +1712,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "the step reads the fact \"Open items routed to the action\" (not yet in a catalogue)" and "Note for A4b: needs helper H19 Link inventory, to build." (`W/drafts/mechanics.mapping.md:92`): the item gives no catalogue id and no words or place for the notes
 - Depends on: AD53, AD91, AD130
-- Overlaps: AD53; AD104, AD105 (the same steps); AD264 (H-M86, named in step `links-and-integration-check`); [[P:helpers]] (H19)
+- Overlaps: AD53; AD104, AD105 (the same steps); AD264 (H-M86, named in step `links-and-integration-check`); AD270 (H19)
 
 ### AD188 · review.planning steps: what carries the reads and writes (H-M10)
 - Units: HI-146
@@ -1721,7 +1721,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "Note for A4b: needs helper H17 Chain reader, to build." (`W/drafts/mechanics.mapping.md:103`): the item gives no words or place for the note
 - Depends on: AD1
-- Overlaps: AD1; AD166, AD116; [[P:helpers]] (H17)
+- Overlaps: AD1; AD166, AD116; AD270 (H17)
 
 ### AD189 · review.delivery steps: what carries the reads and writes (H-M11)
 - Units: HI-147
@@ -1730,7 +1730,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "Note for A4b: needs helper H12 Review preflight facts, to build." (`W/drafts/mechanics.mapping.md:114`): the item gives no words or place for the note
 - Depends on: AD2
-- Overlaps: AD2; AD115; [[P:helpers]] (H12)
+- Overlaps: AD2; AD115; AD270 (H12)
 
 ### AD190 · review.worker steps: what carries the reads and writes (H-M12)
 - Units: HI-148
@@ -1748,7 +1748,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "Note for A4b: needs helper H9 Ledger query, to build." (`W/drafts/mechanics.mapping.md:132`): the item gives no words or place for the note
 - Depends on: AD4
-- Overlaps: AD4; AD70, AD108, AD114, AD173 (the same steps); [[P:helpers]] (H9)
+- Overlaps: AD4; AD70, AD108, AD114, AD173 (the same steps); AD270 (H9)
 
 ### AD192 · change-ledger: what carries the reads and writes (H-M14)
 - Units: HI-150
@@ -1766,7 +1766,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:148`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
 - Depends on: AD6
-- Overlaps: AD6; AD89; [[P:helpers]] (H6)
+- Overlaps: AD6; AD89; AD270 (H6)
 
 ### AD194 · execution-stop: what carries the reads and writes (H-M16)
 - Units: HI-152
@@ -1850,7 +1850,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:202`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
 - Depends on: AD75
-- Overlaps: AD75; AD159, AD157; [[P:helpers]] (H-A1d-1)
+- Overlaps: AD75; AD159, AD157; AD270 (H-A1d-1)
 
 ### AD203 · open-items: what carries the reads and writes (H-M25)
 - Units: HI-161
@@ -1895,7 +1895,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:237`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
 - Depends on: AD81
-- Overlaps: AD81; [[P:Q14]] (the same rule)
+- Overlaps: AD81; AD269 (the same rule)
 
 ### AD208 · routing.entry-action: what carries the reads and writes (H-M30)
 - Units: HI-166
@@ -1985,7 +1985,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: recorded decision to apply
 - Text: needs placing: "no added sentence" and "Note for A4b: needs helper H-A1d-1, to build." (`W/drafts/mechanics.mapping.md:307`)
 - Depends on: AD91
-- Overlaps: AD91; AD239 (H-M61); [[P:helpers]] (H-A1d-1)
+- Overlaps: AD91; AD239 (H-M61); AD270 (H-A1d-1)
 
 ### AD218 · session-label: what carries the reads and writes (H-M40)
 - Units: HI-176
@@ -2140,7 +2140,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: needs placing: "One sentence after the prose that spells the read or write out" (`W/drafts/mechanics.mapping.md:420`): the place is given as line numbers of the rows' passages, not as quoted words found in the target
 - Depends on: AD136
-- Overlaps: AD136; [[P:helpers]] (H14)
+- Overlaps: AD136; AD270 (H14)
 
 ### AD235 · sessions.another-repository: what carries the reads and writes (H-M57)
 - Units: HI-193
@@ -2186,7 +2186,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: recorded decision to apply
 - Text: needs placing: "How H-A1d-1 writes a file for a branch that is not checked out is not designed; whoever builds it decides." (`W/drafts/mechanics.mapping.md:452`); "Naming the implementation is roadmap item A1d's." (`W/drafts/routing.mapping.md:320`)
 - Depends on: AD91
-- Overlaps: AD91; AD88; [[P:helpers]] (H-A1d-1, H14)
+- Overlaps: AD91; AD88; AD270 (H-A1d-1, H14)
 
 ### AD240 · route tasks done of change.execute: what carries the reads and writes (H-M62)
 - Units: HI-198
@@ -2213,7 +2213,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: recorded decision to apply
 - Text: needs placing: "Note for A4b on H-K1" (`W/drafts/mechanics.mapping.md:473`) gives no place in the text
 - Depends on: AD24
-- Overlaps: AD24; [[P:helpers]] (H9)
+- Overlaps: AD24; AD270 (H9)
 
 ### AD243 · fact `idea.summary`: what observes it (H-M65)
 - Units: HI-134, HI-201
@@ -2285,7 +2285,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: recorded decision to apply
 - Text: needs placing: "It gives no text for `Ref:`." (`W/drafts/mechanics.mapping.md:529`)
 - Depends on: AD1, AD2
-- Overlaps: AD188 (H-M10), AD189 (H-M11); [[P:helpers]] (H9)
+- Overlaps: AD188 (H-M10), AD189 (H-M11); AD270 (H9)
 
 ### AD251 · correction round count: the query (H-M73)
 - Units: HI-209
@@ -2294,7 +2294,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: recorded decision to apply
 - Text: needs placing: "It gives no text for `Ref:`." (`W/drafts/mechanics.mapping.md:536`)
 - Depends on: AD4
-- Overlaps: AD18 (the reset that review H-R1 states); AD191 (H-M13); [[P:helpers]] (H9)
+- Overlaps: AD18 (the reset that review H-R1 states); AD191 (H-M13); AD270 (H9)
 
 ### AD252 · `idea-ledger`: what derives an idea's state (H-M74)
 - Units: HI-210
@@ -2303,7 +2303,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Kind: edit to a draft item
 - Text: exact
 - Depends on: AD6
-- Overlaps: AD6; AD193 (H-M15); [[P:helpers]] (H6)
+- Overlaps: AD6; AD193 (H-M15); AD270 (H6)
 
 ### AD253 · rule `routing.progress` · Progress updates (H-M75)
 - Units: HI-135, HI-211
@@ -2431,3 +2431,125 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Text: needs placing: "Definition, one sentence" (`W/drafts/mechanics.mapping.md:647`) gives no place in the Definition
 - Depends on: none
 - Overlaps: AD239 (H-M61, "the publication policy that `project-context` reads")
+
+## Roadmap points (`roadmaps/action-framework-conversion/roadmap.md`, item A4b; `C/design.md`, D4, "S0, the baseline")
+
+These are the points that the A4b item names and that no mapping file holds as an item. `R` is `roadmaps/action-framework-conversion/roadmap.md`.
+
+### AD267 · item 43 (d): schema §5's list of conditional records, and the schema's opening paragraph
+- Units: none (roadmap point)
+- Source: `R:864-865` ("It also takes item 43 (d): schema §5's list of conditional records, and the schema's opening paragraph that still calls it a draft."); `W/HANDOFF.md:106`, item 43 (d) ("Schema §5's list of conditional records ("The three today") misses `change › drafts` and the `idea-ledger` review conditions, and the schema's opening paragraph still calls it a draft for the owner's review. Takes it: A4b, with the last adoption.")
+- Target: `K/schema/action-schema.md`: §5, the sentence that begins "The three today" (found once, line 243); the opening paragraph, which begins "Draft for the owner's review" (found once, line 3)
+- Kind: schema edit
+- Text: needs placing: no source gives the words; the anchors exist
+- Depends on: none
+- Overlaps: AD111 (H-R13 edits schema §5)
+
+### AD268 · the owner's 2026-11-15 execution decisions
+- Units: none (roadmap point)
+- Source: `R:866-871` ("It applies the owner's 2026-11-15 execution decisions at adoption, as recorded decisions and not new design: `change.execute` at Context `fresh` with the executor's level taken from the plan's marks, the `do-here` and `delegate-tasks` pair, and the matching wording in the tasks template, `change.write` and the `worker` profile."); the decision, `R:94-100` ("**Execution.** One fresh executor runs at the highest level the plan marks, does the tasks at its own level itself, and hands down only the task groups the plan marks for a lower level or for isolation. … The drafted `do-here` and `delegate-tasks` pair stays, and Q7 point 2's single delegate step and its schema rule are dropped."); `roadmaps/action-framework-conversion/review.md:414` (F7)
+- Target: `W/drafts/execute.md` › `change.execute` (Context, Profile, steps `do-here` and `delegate-tasks`); `K/framework.md` › `change.write` (line 481); `K/framework.md` › `# Profiles` › `worker` (line 2742); the tasks template (`W/drafts/templates/change/tasks.md`; `K/templates/change/` does not exist)
+- Kind: recorded decision to apply
+- Text: needs placing: the roadmap gives the decisions, not the words or places in `change.write`, the `worker` profile or the tasks template
+- Depends on: AD32, AD37
+- Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD162 (H-S21 sets `change.execute` to "**Context:** same" with the profile `executor`, where `R:868` says "Context `fresh`"; H-S21 says "This changes the last clause of the Q7 answer's point 1", `W/drafts/sessions.mapping.md:401`); AD29, AD30, AD49 (`change.write`); AD48 (`model-roles`); AD278
+
+### AD269 · the owner's answer to Q14: the sentence of `routing.target` that names "roadmap" and "improvement"
+- Units: none (roadmap point)
+- Source: `R:876-878` ("It applies the owner's answer to Q14: "roadmap" and "improvement" end at cutover, so A4b removes the sentence of `routing.target` that names them."); `W/drafts/routing.mapping.md:450` (O16); `W/drafts/routing.mapping.md:298` (H-A4b-6, D11)
+- Target: `W/drafts/routing.md` › `routing.target` › "Target kinds", the sentence "An idea with a sequence is what today's kit calls a roadmap; an idea left at its intent is what it calls an improvement." (the first clause is found once in `W/drafts/routing.md` and 0 times in `K/framework.md`)
+- Kind: recorded decision to apply
+- Text: exact (a removal; the sentence is found once)
+- Depends on: AD81
+- Overlaps: AD81; AD122 (H-A4b-6, D11)
+
+### AD270 · the helper list of `K/docs/rule-mechanics.md`, from A1d's inventory
+- Units: none (roadmap point)
+- Source: `R:871-872` ("It updates the helper list in `rule-mechanics.md` from A1d's inventory."); `W/drafts/mechanics.mapping.md:660-662` ("The helper list": "A4b uses that file to update `openspec-kit2/docs/rule-mechanics.md`."); `W/conversion/mechanics/helpers.md`
+- Target: `K/docs/rule-mechanics.md` (exists)
+- Kind: document edit
+- Text: needs placing: `W/conversion/mechanics/helpers.md` gives one line per command, H item and subcommand, and "Of the new H items, H17 Chain reader and H19 Link inventory are added, and H18, H20, H21 and H22 are not" (`W/drafts/mechanics.mapping.md:662`); no source gives the words for `rule-mechanics.md` or their places
+- Depends on: none
+- Overlaps: AD184, AD185, AD187, AD188, AD189, AD191, AD193, AD202, AD217, AD234, AD239, AD242, AD250, AD251, AD252 (the H-M items whose notes name helpers H6, H9, H12, H14, H17, H19 and H-A1d-1)
+
+### AD271 · the Ref lines that cite the pasted rules
+- Units: none (roadmap point)
+- Source: `C/design.md:381-382`; `W/drafts/sessions.mapping.md:1002` ("Which Ref lines cite the pasted rules | A4b | `sessions.planner-session`, `sessions.context` and the other pasted rules are shown with the actions that need them. A4b adds the Ref to those actions' steps when it adopts: `sessions.context` on the deciding step of every action with a route in the route table whose default is not "no choice"")
+- Target: the `Ref:` lines of steps of the actions in `W/drafts/sessions.mapping.md`, "Route table" (line 787), in the drafts and in `K/framework.md`
+- Kind: recorded decision to apply
+- Text: needs placing: the source names one rule and a class of steps ("the deciding step of every action with a route in the route table whose default is not "no choice""), and not the steps or the other pasted rules
+- Depends on: AD128, AD130
+- Overlaps: AD177 (H-S30, the same actions)
+
+### AD272 · open point: the live proofs
+- Units: none (roadmap point)
+- Source: `R:889-894` ("except the two live proofs A6a held for it: the DIRECT wording (H-A4b-3) and the label re-read (H-A4b-4), each proved live in the adopted rule set before cutover. A6b adds three exceptions: the live proof that admits `sessions.planner` to the always-on set; the written state line, added only if that live test shows the label is lost without one"); `W/drafts/sessions.mapping.md:1001`, `:1003`
+- Target: none; the results are records of the change (`C/design.md`, D5)
+- Kind: open point
+- Text: needs placing: no text; a live proof writes no design text, and the state line has no words
+- Depends on: AD119, AD120, AD127
+- Overlaps: AD119 (H-A4b-3), AD120 (H-A4b-4), AD127 (`sessions.planner`, the state line); AD273
+
+### AD273 · open point: the always-on wording
+- Units: none (roadmap point)
+- Source: `C/design.md:383`; `R:874-875` ("H-A4b-1 to H-A4b-6 (the two borderline omissions of H-A4b-6 stand)"); `W/drafts/routing.mapping.md:287` (H-A4b-6)
+- Target: the passages of the always-on set, in the drafts that hold them
+- Kind: open point
+- Text: needs placing: H-A4b-6 proposes words for 25 entries and H-A4b-5 for parts (a) to (d); their adoption is not decided in the sources (`C/design.md:477-481`)
+- Depends on: AD121, AD122
+- Overlaps: AD121 (H-A4b-5), AD122 (H-A4b-6); AD163 (H-S22); AD172 (H-S29 row 5); AD272
+
+### AD274 · open point: the two cases of sessions that share the primary checkout, and their eight questions
+- Units: none (roadmap point)
+- Source: `R:894-897` ("and the owner's decision on the two cases where several sessions share the primary checkout (`workspace/drafts/sessions.mapping.md`, "Sessions that share the primary checkout: the two cases")"); `W/drafts/sessions.mapping.md:1022` (the "Held for others" row); `W/drafts/sessions.mapping.md:1092` (the section: three questions under Case 1, five under Case 2)
+- Target: none named; "Nothing below is a rule, and nothing below decides either case." (`W/drafts/sessions.mapping.md:1094`)
+- Kind: open point
+- Text: needs placing: the owner has not decided
+- Depends on: none
+- Overlaps: AD136 (`sessions.cleanup`); AD150, AD151 (H-S9, H-S10); AD67, AD68 (`integrate`, `branch-cleanup`)
+
+### AD275 · the final drift sweep, and the accepted requirements not in a ledger
+- Units: none (roadmap point)
+- Source: `R:898-903` ("A final drift sweep runs for every ledger from its own recorded base to A4b's base, so the adopted text matches the kit at cutover. It also places the accepted requirements that reached `main` after the ledgers were written, such as the two A6a recorded as "not in ledger" (`governed-review`, "A running local review is polled until it ends", and `change-completion`, "A reused result is recorded as reused").")
+- Target: the six `W/conversion/<workflow>/ledger.md`; `W/conversion/drift/register.md`; the adopted text
+- Kind: record
+- Text: needs placing: no text; the sweep is S1's and S2's (`C/design.md:59`, `:385-398`)
+- Depends on: none
+- Overlaps: AD125 (C3-3, the governed-review requirement in no ledger)
+
+### AD276 · the front end and `/drafts`
+- Units: none (roadmap point)
+- Source: `R:904-905` ("The front end shows every view, and `/drafts` is either reworked or deliberately retired, never left broken.")
+- Target: `K/bin/framework-server.mjs`, `K/README.md` (`C/design.md`, D6, line 599)
+- Kind: document edit
+- Text: needs placing: the roadmap gives no words
+- Depends on: AD277
+- Overlaps: AD277
+
+### AD277 · the drafts retired to history
+- Units: none (roadmap point)
+- Source: `R:863` ("All drafts are retired to history. `framework.md` is the one design text.")
+- Target: `W/history/adopted-drafts/` (`C/design.md:663`, D6 step 5)
+- Kind: record
+- Text: needs placing: no text; a move of files
+- Depends on: every entry whose Target is under `W/drafts/`
+- Overlaps: AD276
+
+### AD278 · the executor-level rule, revisited after the runtime's B5
+- Units: none (roadmap point)
+- Source: `R:870-871` ("The executor-level rule is revisited after the runtime's B5."); `R:97-98` ("revisit after the runtime's B5")
+- Target: none
+- Kind: open point
+- Text: needs placing: no text
+- Depends on: AD268
+- Overlaps: AD268
+- Adoption: none: held for the runtime: "revisited after the runtime's B5" (`R:870-871`)
+
+### AD279 · no rule or command text names Paseo
+- Units: none (roadmap point)
+- Source: `R:879-882` ("including the replacements for adopted text that names Paseo or today's `session-launch`. No rule or command text in `framework.md` then names Paseo; only the adapter tables do.")
+- Target: `K/framework.md`, the rules and commands
+- Kind: recorded decision to apply
+- Text: needs placing: a condition on the result, with no words of its own; the words are those of the H-S items
+- Depends on: AD144, AD145, AD146, AD147, AD148, AD149, AD150, AD151, AD152
+- Overlaps: AD139, AD140, AD141 (the adapter tables)
