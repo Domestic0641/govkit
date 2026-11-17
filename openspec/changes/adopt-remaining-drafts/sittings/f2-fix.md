@@ -83,7 +83,8 @@ operations, and nothing else.
 
 ## Check, commit, hand off
 
-- The script's `check ops` and a build print `ok`; `check-framework.mjs
+- The script's `check ops`, a build and `verify --candidate` on that
+  build print `ok`; `check-framework.mjs
   --framework` on your build reports every line `ok` except "parser
   forms: preamble topics", or, if K is already adopted and its three
   `bin` files are edited, every line `ok`; the six mapping checkers

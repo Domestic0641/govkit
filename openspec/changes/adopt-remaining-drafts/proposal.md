@@ -356,11 +356,14 @@ live proofs follow the testing standard's live-check rules (design D5 and
 #### Automated Evidence 4: The candidate text checks clean
 
 - **Check:** from K, `node bin/check-framework.mjs --framework
-  <candidate>/openspec-kit2/framework.md`, before the stop and again after
-  the owner's answers are applied.
+  <candidate>/openspec-kit2/framework.md`, and the script's `verify
+  --candidate <candidate>`, before the stop and again after the owner's
+  answers are applied.
 - **Expected result:** every line is `ok`, except the one line that design
   D6 names ("parser forms: preamble topics", until the list is updated at
-  adoption). Any other failure is fixed by an operation or goes to the
+  adoption). `verify --candidate` prints `ok`: no rule, command, action or
+  preamble text names Paseo, no section holds an id twice, and no file
+  under K points into the drafts folder. Any other failure is fixed by an operation or goes to the
   planner.
 
 #### Automated Evidence 5: The always-on set is proved live
@@ -412,8 +415,8 @@ live proofs follow the testing standard's live-check rules (design D5 and
 
 #### Automated Evidence 10: Scope held, and the records are up to date
 
-- **Check:** `git diff --name-only <base> HEAD`; the residue greps of
-  design D6; `openspec validate adopt-remaining-drafts --strict`; the
+- **Check:** `git diff --name-only <base> HEAD`; the script's `verify` and
+  the residue checks of design D6; `openspec validate adopt-remaining-drafts --strict`; the
   checkpoint whitespace check; and the practice archive.
 - **Expected result:** every changed path is inside the approved paths
   (design, "Effect envelope"). No file under K names a draft file outside

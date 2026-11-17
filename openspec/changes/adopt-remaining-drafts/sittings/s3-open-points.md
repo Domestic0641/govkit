@@ -157,7 +157,8 @@ after you, on the text you leave.
 
 - The script's `check ops` prints `ok`, and a build prints `ok`.
 - From K, `check-framework.mjs --framework` on your build: every line
-  `ok` except "parser forms: preamble topics".
+  `ok` except "parser forms: preamble topics". The script's `verify
+  --candidate <your build>` prints `ok`.
 - From W, with the drafts corrected by `apply drafts` and restored before
   you commit, the six mapping checkers report 0 problems, plain and
   `--strict`.

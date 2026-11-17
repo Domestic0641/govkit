@@ -173,6 +173,11 @@ new section of `W/conversion/drift/register.md`; and one handoff note in
   reports every line `ok` except "parser forms: preamble topics". Fix
   what your operations or P1's cause. A failure you cannot fix with exact
   text is listed under "Return to planning".
+- The script's `verify --candidate <your build>` prints `ok`: no rule,
+  command, action or preamble text names Paseo, no id is held twice, and
+  no file under K points into the drafts folder. Write an operation for
+  each failure: a pointer to `drafts/templates/…` becomes the template's
+  path under `templates/`.
 - Commit `S2 placing`, then `S2 done` last.
 - Handoff note, under `## S2, <date>`: the counts by decision; the
   questions you wrote for the owner; "P1 operations changed"; "Return

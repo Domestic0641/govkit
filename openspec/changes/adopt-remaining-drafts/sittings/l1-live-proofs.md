@@ -84,9 +84,14 @@ repository, under `~/.cache/osgk-work/a4b-live/run-<n>/`.
    `<n>`. `git clone` this worktree at its `HEAD` into `repo/` there, and
    record the commit. In `repo/` only:
    - `git remote remove origin`, and `git checkout -b main`;
-   - remove `openspec/changes/adopt-remaining-drafts/` and
-     `roadmaps/action-framework-conversion/workspace/conversion/adoption/`,
-     so the clone holds no description of the probes;
+   - remove `openspec/changes/adopt-remaining-drafts/`,
+     `roadmaps/action-framework-conversion/`,
+     `openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`,
+     `openspec/changes/archive/2026-11-17-design-planner-session-and-launches/`
+     and `improvements/features/live-check-design-lessons/`, so the clone
+     holds no description of the probes and no expected behaviour. Then
+     run `grep -rlE --exclude-dir=.git "H-A4b-|probes\.txt" .` in the clone; it must print
+     nothing. Remove any file it prints, and record that;
    - replace the `AGENTS.md` managed block (from `<!-- BEGIN OPENSPEC
      GOVERNANCE KIT -->` to `<!-- END OPENSPEC GOVERNANCE KIT -->`) with
      the one line "The session rules are supplied in the system prompt.";
@@ -203,7 +208,8 @@ record which claims are unproved.
   options for the owner (another wording, which you do not write; the
   recorded limitation; another reading of the rule), with no
   recommendation of your own beyond the facts. If the label was lost in
-  any run, say so and in which; the planner adds the state-line question.
+  any run, say so and in which; the planner writes the state-line question
+  and its text at the stop (design D5).
 - **L2:** if a probe fails, say so first in your handoff note.
 
 ## Rules

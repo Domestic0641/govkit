@@ -7,7 +7,8 @@
 //   build --out <dir>          apply every op to the base text and write the candidate tree under <dir>; writes nothing else
 //   apply drafts|kit           write the result of the draft-stage or kit-stage ops into the worktree
 //   always-on [--framework f]  print the always-on set of a framework.md and its sha256
-//   verify                     after adoption: the worktree equals the build, and the proofs of design D4 hold
+//   verify --candidate <dir>   on a build: no Paseo name outside Kit source and Notes, no id twice, no pointer into the drafts folder
+//   verify                     after adoption: the same checks on the worktree, which also equals the build (design D6, step 7)
 // N is roadmaps/action-framework-conversion/workspace/conversion/adoption. The base text is read from Git at T, so a
 // build is the same whenever it runs. Needs Node and git only. Never pushes, launches or deletes.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync} from 'node:fs';
@@ -181,13 +182,30 @@ function applyOp(files, o) {
   const neu = o.kind === 'replace' ? o.new : o.kind === 'delete' ? '' : o.kind === 'insert-after' ? o.old + sep + o.new : o.new + sep + o.old;
   files[o.path] = text.slice(0, sc[0]) + part.replace(o.old, () => neu) + text.slice(sc[1]);
 }
+const PTR = /(?<![\w-])drafts\/(review|execute|complete|routing|sessions|mechanics)(\.mapping)?\.md/g;   // also after a path, as in W/drafts/review.md
+const RESIDUE = /(?<![\w-])drafts\/(?:(?:review|execute|complete|routing|sessions|mechanics)(?:\.mapping)?\.md|templates\/)/;
+// The text checks that need no adoption: run on a candidate (`verify --candidate <dir>`) and on the worktree (`verify`).
+function textChecks(root) {
+  const kdir = join(root, K), fw = readFileSync(join(kdir, 'framework.md'), 'utf8'); let field = '';
+  // no rule, command, action or preamble text names Paseo; Kit source and Notes may
+  fw.split('\n').forEach((l, i) => { const f = l.match(/^\*\*([A-Z][A-Za-z ]+):\*\*/); if (/^#{1,2} /.test(l)) field = ''; if (f) field = f[1];
+    if (/paseo/i.test(l) && !['Kit source', 'Notes'].includes(field)) fail.push(`framework.md:${i + 1}: names Paseo in ${field || 'a heading or opening text'}`); });
+  // no id twice in a section
+  for (const s of split(fw).slice(1)) { const ids = s.items.map(i => i.id); for (const d of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) fail.push(`framework.md: ${s.name} holds ${d} more than once`); }
+  // no file under K, outside bin/, points into the drafts folder
+  let files = 0;
+  for (const e of readdirSync(kdir, {recursive: true, withFileTypes: true}).filter(e => e.isFile())) { const p = join(e.parentPath ?? e.path, e.name), rel = p.slice(kdir.length + 1); if (rel.startsWith('bin/')) continue; files++;
+    readFileSync(p, 'utf8').split('\n').forEach((l, i) => { if (RESIDUE.test(l)) fail.push(`${K}/${rel}:${i + 1}: points into the drafts folder: ${l.trim().slice(0, 100)}`); }); }
+  note.push(`text checks on ${kdir}: ${files} files read`);
+}
 function build(stages = ['drafts', 'kit']) {
   const ops = readOps(), files = {};
   for (const st of stages) for (const o of ops.filter(o => o.stage === st)) applyOp(files, o);
   if (stages.includes('kit')) {
-    const fw = `${K}/framework.md`;
-    if (fw in files) { const re = /(?<![\w/.-])drafts\/(review|execute|complete|routing|sessions|mechanics)(\.mapping)?\.md/g;
-      note.push(`draft-file pointers rewritten in framework.md: ${(files[fw].match(re) ?? []).length}`); files[fw] = files[fw].replace(re, 'history/adopted-drafts/$1$2.md'); }
+    const fw = `${K}/framework.md`; let n = 0;
+    // every pointer to a draft or mapping file, in every K file an op wrote, now points at the retired copy
+    for (const p of Object.keys(files)) if (p.startsWith(`${K}/`)) { n += (files[p].match(PTR) ?? []).length; files[p] = files[p].replace(PTR, 'history/adopted-drafts/$1$2.md'); }
+    note.push(`draft-file pointers rewritten in the K files the ops wrote: ${n}`);
     // every new text is in its final file the stated number of times (default once), unless a later op replaced it
     for (const o of ops.filter(o => typeof o.new === 'string' && o.new && !o['superseded-by'])) { const t = files[o.path] ?? ''; const sc = o.within ? scope(t, o.within, o.id) : [0, t.length]; if (!sc) continue;
       const n = count(t.slice(sc[0], sc[1]), o.new), want = Number(o.occurs ?? 1); if (n !== want) fail.push(`${o.id}: its new text occurs ${n} times in the result, expected ${want}`); }
@@ -240,11 +258,9 @@ function verify() {
   const {ops, files} = build();
   // 1. the worktree equals the build
   for (const [p, t] of Object.entries(files)) { const moved = p.startsWith(`${W}/drafts/`) ? p.replace(`${W}/drafts/`, `${W}/history/adopted-drafts/`) : p; const cur = now(p) ?? now(moved);
-    if (cur === null) fail.push(`${p}: missing in the worktree`); else if (cur !== t) fail.push(`${p}: differs from the build`); }
-  // 2. no rule, command, action or preamble text names Paseo; Kit source and Notes may
-  const fw = now(`${K}/framework.md`) ?? ''; let field = '';
-  fw.split('\n').forEach((l, i) => { const f = l.match(/^\*\*([A-Z][A-Za-z ]+):\*\*/); if (/^#{1,2} /.test(l)) field = ''; if (f) field = f[1];
-    if (/paseo/i.test(l) && !['Kit source', 'Notes'].includes(field)) fail.push(`framework.md:${i + 1}: names Paseo in ${field || 'a heading or opening text'}`); });
+    if (cur === null) fail.push(`${p}: missing in the worktree`); else if (p === `${K}/README.md`) continue; /* design D6, step 4, edits it by hand after `apply kit` */ else if (cur !== t) fail.push(`${p}: differs from the build`); }
+  // 2. the text checks, on the worktree
+  textChecks('.');
   // 3. every row held for the routing layer has a placement and a locator
   const held = now(`${W}/conversion/routing/held-rows.md`) ?? '';
   for (const name of Object.keys(LEDGERS)) for (const r of routingRows(now(`${W}/conversion/${name}/ledger.md`) ?? '')) {
@@ -265,8 +281,9 @@ else if (cmd === 'build' && opt('--out')) { const {files} = build(); if (!fail.l
 else if (cmd === 'apply' && ['drafts', 'kit'].includes(arg)) { const {files} = build(arg === 'drafts' ? ['drafts'] : ['drafts', 'kit']);
   if (!fail.length) for (const [p, t] of Object.entries(files)) if ((arg === 'drafts') === p.startsWith(`${W}/drafts/`)) { out(p, t); note.push(`written: ${p}`); } }
 else if (cmd === 'always-on') { const t = alwaysOn(readFileSync(opt('--framework') ?? `${K}/framework.md`, 'utf8')); if (!fail.length) { process.stdout.write(t); console.error(`sha256 ${sha(t)}`); } }
+else if (cmd === 'verify' && opt('--candidate')) textChecks(opt('--candidate'));
 else if (cmd === 'verify') verify();
-else { console.error('usage: adopt.mjs units | check register|sweep|ops | build --out <dir> | apply drafts|kit | always-on [--framework <f>] | verify'); process.exit(2); }
+else { console.error('usage: adopt.mjs units | check register|sweep|ops | build --out <dir> | apply drafts|kit | always-on [--framework <f>] | verify [--candidate <dir>]'); process.exit(2); }
 for (const n of note) console.log(n);
 if (fail.length) { console.log(`${fail.length} failures:`); for (const f of fail) console.log(` - ${f}`); process.exit(1); }
 console.log('ok');

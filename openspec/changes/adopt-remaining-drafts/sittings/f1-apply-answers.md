@@ -78,7 +78,8 @@ in `N/progress.md`.
    text into the item the sheet named. For a failed live claim, they
    write the wording the owner chose, or nothing when the owner accepted
    the limitation. For a state line, they write it only if the owner
-   approved one. Commit `F1 answers`.
+   approved one, with the text and the place that the subsection "State
+   line" of `N/decisions.md` gives. Commit `F1 answers`.
 2. **Each accepted audit item.** Write the operations that fix it, as its
    disposition says. An item that is not accepted gets none. An accepted
    item about a register entry, a sweep entry or a decision line is fixed
@@ -108,7 +109,8 @@ in `N/progress.md`.
 - The script's `check ops` prints `ok`, and `build --out
   ~/.cache/osgk-work/a4b/f1-<n>` prints `ok`.
 - From K, `check-framework.mjs --framework` on your build: every line
-  `ok` except "parser forms: preamble topics".
+  `ok` except "parser forms: preamble topics". The script's `verify
+  --candidate <your build>` prints `ok`.
 - From W, with the drafts corrected by `apply drafts` and restored with
   `git checkout -- roadmaps/action-framework-conversion/workspace/drafts`
   before you commit, the six mapping checkers report 0 problems, plain

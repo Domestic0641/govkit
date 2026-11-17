@@ -77,7 +77,8 @@ you found, and what you could not check.
   meaning.
 - **Part 5.** Build with the script's `build --out
   ~/.cache/osgk-work/a4b/audit-<n>`, and run from K `node
-  bin/check-framework.mjs --framework <build>/openspec-kit2/framework.md`.
+  bin/check-framework.mjs --framework <build>/openspec-kit2/framework.md`
+  and the script's `verify --candidate <build>`.
   Reading the thirteen actions means reading each step's `Ref`, each
   route's target and command, and each record against the catalogues of
   the same file.

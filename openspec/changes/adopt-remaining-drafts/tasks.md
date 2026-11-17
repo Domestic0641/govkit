@@ -80,6 +80,7 @@ the application of the answers, and never tick these tasks.
 - [ ] 4.2 Build the candidate and check it.
   - Run the script's `build --out <candidate>`. Expected: `ok`. Save the output as `C/evidence/build-1.txt`.
   - From K, run `node bin/check-framework.mjs --framework <candidate>/openspec-kit2/framework.md` and save it as `C/evidence/candidate-1-check.txt`. Expected: every line `ok` except "parser forms: preamble topics" (design D6, step 3). Any other failing line is a stop (design D8).
+  - Run the script's `verify --candidate <candidate>` and save it as `C/evidence/candidate-1-text.txt`. Expected: `ok`. A failure is a stop (design D8).
   - Run the script's `always-on --framework <candidate>/openspec-kit2/framework.md`, save the text outside the repository beside the candidate, and record its sha256 and the candidate's path in `C/evidence.md`.
 - [ ] 4.3 Launch L1 (`C/sittings/l1-live-proofs.md`), wait and check per design D2, then archive and record. Expected:
   - one commit `L1 live proofs`;
@@ -103,8 +104,8 @@ the application of the answers, and never tick these tasks.
 ## 6. The owner's answers applied, and the text adopted
 
 - [ ] 6.1 In the Execute session that Plan Review starts after the stop, copy the decisions into N.
-  - First confirm that `C/plan-review.md` has a section "Execute escalation: the owner's stop before adoption (design D7)"; that its subsection "Audit dispositions" holds an `AU<n>` for every item of `N/audit.md`; that its subsection "Owner's answers" holds an `OA<n>` for every question of `N/for-owner.md`, word for word, with the sorting of each; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
-  - Copy the two subsections word for word into `N/decisions.md` under a new heading "The owner's stop", with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
+  - First confirm that `C/plan-review.md` has a section "Execute escalation: the owner's stop before adoption (design D7)"; that its subsection "Audit dispositions" holds an `AU<n>` for every item of `N/audit.md`; that its subsection "Owner's answers" holds an `OA<n>` for every question of `N/for-owner.md`, word for word, with the sorting of each; that, if `C/live-check/results.md` records the label as lost, its subsection "State line" holds the exact text and the owner's answer; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
+  - Copy these subsections word for word into `N/decisions.md` under a new heading "The owner's stop", with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
   - Commit `A4b decisions`, and record the commit in `C/evidence.md`. Confirm again that no commit between the base and this one touches `openspec-kit2` (Automated Evidence 7).
 - [ ] 6.2 Launch F1 (`C/sittings/f1-apply-answers.md`), wait and check per design D2, then archive and record. Expected:
   - commits `F1 answers`, `F1 audit items`, `F1 owner sheet` and, last, `F1 done`;
@@ -112,7 +113,7 @@ the application of the answers, and never tick these tasks.
   - the script's `check ops` prints `ok`, and the handoff note lists nothing under "Undecided". Otherwise go to task 7.1.
 - [ ] 6.3 Check the final candidate (design D6, step 1).
   - Run the script's `apply drafts` (it builds from the base text, so it may run again over corrected drafts), then the twelve mapping-checker runs from W, saved as `C/evidence/final-<ledger>[-strict].txt`. Expected: 0 problems. This run is the traceability proof (Automated Evidence 2). Commit `A4b drafts corrected` if a draft changed.
-  - Run the script's `build --out <candidate>` into a new folder, then from K `node bin/check-framework.mjs --framework <candidate>/openspec-kit2/framework.md`, saved as `C/evidence/candidate-2-check.txt`. Expected: every line `ok` except "parser forms: preamble topics".
+  - Run the script's `build --out <candidate>` into a new folder, then from K `node bin/check-framework.mjs --framework <candidate>/openspec-kit2/framework.md`, saved as `C/evidence/candidate-2-check.txt`. Expected: every line `ok` except "parser forms: preamble topics". Run the script's `verify --candidate <candidate>`, saved as `C/evidence/candidate-2-text.txt`. Expected: `ok`.
   - Run the script's `always-on` on the candidate, and record its sha256 and the candidate's path. If it equals the sha256 of task 4.2, record "L2 not needed". If it differs, launch L2 (`C/sittings/l1-live-proofs.md`, unchanged), wait and check per design D2 as in task 4.3, with the commit `L2 live proofs` and a new dated section in `C/live-check/results.md`. A probe that fails in L2 is a stop (design D8).
 - [ ] 6.4 Adopt the text (design D6, steps 2 to 4), and commit `A4b adoption`.
   - Run the script's `apply kit`. Expected: `ok`, and changes only to `K/framework.md`, `K/schema/`, `K/templates/`, `K/docs/` and `K/README.md`.
@@ -144,7 +145,7 @@ the application of the answers, and never tick these tasks.
 
 ## 9. Delivery checked
 
-- [ ] 9.1 Run the script's `verify`, and save the output as `C/evidence/verify.txt`. Expected: `ok` (Automated Evidence 8). Run the three residue greps of design D6, step 7. Expected: each prints nothing.
+- [ ] 9.1 Run the script's `verify`, and save the output as `C/evidence/verify.txt`. Expected: `ok` (Automated Evidence 8). Run the two residue checks of design D6, step 7. Expected: each prints nothing.
 - [ ] 9.2 Run the script's `always-on` on `K/framework.md`. Expected: its sha256 equals that of the last live run's `rules.md` (Automated Evidence 5).
 - [ ] 9.3 Check Automated Evidence 1 to 11 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where nothing changed after an earlier check, say which earlier result is reused. Mark Human Acceptance 1 as pending.
 - [ ] 9.4 Run the closing checks and record each result:

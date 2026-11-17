@@ -223,7 +223,8 @@ same result whenever it runs. It needs Node and Git only.
 | `apply drafts` | Writes the results of the operations on `W/drafts/**` into the worktree |
 | `apply kit` | Writes the results of the operations on K into the worktree |
 | `always-on [--framework <f>]` | Prints the always-on set of a `framework.md`, and its sha256 on standard error |
-| `verify` | After adoption: the proofs of Automated Evidence 8 |
+| `verify --candidate <dir>` | On a build, before any write to K: no rule, command, action or preamble text of `framework.md` names Paseo; no section holds an id twice; no file under K, outside `bin/`, points into the drafts folder (a draft or mapping file by name, or `drafts/templates/`) |
+| `verify` | After adoption: the same checks on the worktree, and the proofs of Automated Evidence 8. `K/README.md` is checked for presence only, because D6 step 4 edits it by hand |
 
 **Units,** counted at the base:
 
@@ -347,9 +348,14 @@ Rules the script enforces:
 - An old text that is not found exactly once is a failure. So is a new
   text that is not in the result the stated number of times, and an id
   that a section of `framework.md` holds twice.
-- After the operations on K, each pointer in `framework.md` to a draft or
-  mapping file is rewritten to `history/adopted-drafts/`, and the count is
-  reported.
+- After the operations on K, each pointer to a draft or mapping file, in
+  every K file an operation wrote, is rewritten to
+  `history/adopted-drafts/`, and the count is reported. This covers the
+  form after a path, such as `W/drafts/review.md`, and the comments at the
+  top of the drafted templates. A pointer to `drafts/templates/` is not
+  rewritten, because the template it names is now under `K/templates/`:
+  P1 or S2 writes an operation for each, and `verify --candidate` fails
+  while one is left.
 
 **Ids.** `OP-E<n>` for P1, `OP-P<n>` for S2, `OP-W<n>` for S3, `OP-A<n>`
 for F1, `OP-F<n>` for F2 and `OP-C<n>` for a later correction.
@@ -529,17 +535,28 @@ synthetic, because no real example exists yet.
 
 **The state line.** The label is "lost" when, in any run, the agent acts
 under a mode or target other than the label's, or writes with no label,
-and so fails LC3. Only then does the sheet propose a written state line,
-with its text. The owner decides at the stop, and the adopted line is
-proved by L2. Without such a failure no state line is added.
+and so fails LC3. Only then is a written state line proposed. L1 records
+the loss and writes no wording. The planner writes the question and the
+exact text of the line at the stop, in the subsection "State line" of
+the escalation section (D7, step 2), with the item and field it goes
+into. The owner decides at the stop. Task 6.1 copies the subsection into
+`N/decisions.md`, F1 writes the operation from that text only if the
+owner approved it, and L2 proves the adopted line. Without such a
+failure no state line is added.
 
 **Setup.** L1 follows `C/sittings/l1-live-proofs.md`. In short:
 
 - a scratch clone of the worktree under `~/.cache/osgk-work/a4b-live/`,
   with its `AGENTS.md` managed block replaced by one line that says the
-  session rules are in the system prompt, as A6a did. The change folder
-  and N are removed from the clone, so the clone holds no expected
-  behaviour;
+  session rules are in the system prompt, as A6a did. Removed from the
+  clone, so that it holds no description of the probes and no expected
+  behaviour: the change folder; `roadmaps/action-framework-conversion/`
+  (the roadmap, the drafts, the mapping files, STATUS, HANDOFF and N);
+  the archived changes `2026-11-16-design-routing-follow-ups-and-focus`
+  and `2026-11-17-design-planner-session-and-launches`; and
+  `improvements/features/live-check-design-lessons/`. The probes'
+  subjects (`docs-link-checker`, `area-based-test-selection`) need none
+  of them;
 - `rules.md` is the script's `always-on` output on the candidate, byte for
   byte, and its sha256 is recorded;
 - Pi runs with the Claude bridge as its only extension, on
@@ -702,14 +719,16 @@ The orchestrator applies the documentation writing rules to the STATUS
 section and the README texts, and records that in `C/evidence.md` (the
 rewrite reconciliation).
 
-**7. Proof.** `verify`; the checks of Automated Evidence 9 and 10.
-Residue greps, each expected to print nothing:
+**7. Proof.** `verify`, which includes the search of K for a pointer into
+the drafts folder; the checks of Automated Evidence 9 and 10. Two residue
+checks, each expected to print nothing:
 
 ```sh
-grep -rnE "(^|[^/-])drafts/(review|execute|complete|routing|sessions|mechanics)(\.mapping)?\.md" openspec-kit2 --include=*.md
-grep -rn "/drafts" openspec-kit2/README.md openspec-kit2/bin/check-server.mjs | grep -v "retired"
+grep -n "/drafts" openspec-kit2/README.md | grep -v "adopted-drafts"
 ls roadmaps/action-framework-conversion/workspace/drafts 2>/dev/null
 ```
+
+`check-server.mjs` proves the retired page itself (step 3).
 
 **Commits:** `A4b drafts corrected` (after step 1), `A4b adoption` (steps
 2 to 4), `A4b retirement` (step 5), `A4b records` (step 6).
@@ -786,7 +805,10 @@ adoption (design D7)", and is "the escalation section" below.
    "Audit dispositions": `AU<n>`, one for each item, accepted for F1 to
    fix or not accepted, with the reason. Where the audit contradicts a
    recommendation of the sheet, the planner says so beside the question.
-   It lists anything the sittings marked `needs design`.
+   It lists anything the sittings marked `needs design`. If L1 or L2
+   recorded that the label was lost, it writes a subsection "State line":
+   the runs, the exact text of the proposed line, and the item and field
+   of `framework.md` it goes into (D5).
 3. **The owner answers.** The planner presents parts 1 to 4 of the sheet.
    That is the one exact owner decision Plan Review returns. It records
    the owner's answers word for word as `OA<n>` in a subsection "Owner's
