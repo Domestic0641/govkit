@@ -5,6 +5,57 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Placement decision and item P (2026-11-17)
+
+- **Source:** the owner's choice of option 3 after an independent
+  assessment of where ideas and changes live in Git ("ok i choose option 3.
+  please switch to roadmap develop. this must be planned and implemented as
+  part of the action framework roadmap. i want the proposed roadmap update,
+  once i have approved, to be reviewed by fable 5.2 medium."). The
+  assessment was made under improvement capture
+  `idea-and-change-git-placement`; no packet was written, and its substance
+  is kept in [placement-decision.md](placement-decision.md).
+- **Owner confirmation:** "approve roadmap + cleanup" (2026-11-17) of the
+  update below, with authoring, a review by Fable 5.2 at medium,
+  publication and cleanup, and the release of three merged branches. The
+  simpler alternative, folding P's text edits into C3 with no new item, was
+  shown and not chosen: C2 and R build from the same text, C3 is already
+  large, and Q2 to Q9 would have no clear owner.
+- **Base:** `origin/main` at `03d40b79`. Local `main` held one unpublished
+  commit (`857752ab`), left as it was.
+- **Step 0 cleanup:** the owner released
+  `change/account-for-mechanics-and-code` (`eaccd818`),
+  `change/design-planner-session-and-launches` (`902e4356`) and
+  `change/execute-skips-full-check` (`2058b76a`); each was removed.
+  `change/report-only-ci` (local and remote tips differ) and
+  `change/adopt-remaining-drafts` (active) were kept.
+- **Changes in `roadmap.md`:**
+  - Source direction: the owner's placement decision of 2026-11-17,
+    linking to the support file.
+  - Principle "Build only from adopted text": a design change decided after
+    adoption is adopted by its own item before the items that build it.
+  - New item P, "Where ideas and changes live in Git": design text only,
+    after conversion A4b and before C3 and R. It adopts the decision and its
+    conditions, restates principle 15 and the infrastructure requirements,
+    and decides Q2 to Q9 again with the owner.
+  - C2: storage also follows P (reads change branches; drafts kept off the
+    default branch; guarded and retried commits to `ideas`), as a bounded
+    update if C2 comes first.
+  - C3: depends on P; `change.propose` creates the change's branch and
+    worktree; its proof checks that a new change puts no commit on the
+    default branch and leaves the primary checkout untouched.
+  - R: depends on P.
+  - The sequence note says P was added on 2026-11-17.
+  No other item, Status or order changes.
+- **New support file:** [placement-decision.md](placement-decision.md),
+  the options, criteria, evidence, conditions and revisit points.
+- **Not edited:** the conversion roadmap and the active change
+  `adopt-remaining-drafts`, which records Q2 to Q9 as waiting on this
+  decision.
+- **Improvement scan:** none of the ten active packets is used or changed;
+  none concerns where ideas or changes live in Git.
+- **Review:** pending (Fable 5.2 at medium, at the owner's request).
+
 ## Conversion design reconciliation after A6b (2026-11-17)
 
 - **Source:** the conversion roadmap's "A6b completion reconciliation

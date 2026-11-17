@@ -78,13 +78,26 @@ adopts that design.
     planner session from a follow-up, and the interface's `branch`
     operation: a new session that carries a
     conversation, possibly on another model.
+- **Owner, 2026-11-17: where ideas and changes live in Git.** After an
+  independent assessment of four options, the owner chose option 3. Ideas
+  stay together on the orphan `ideas` branch, as designed. Each change gets
+  its own branch and worktree when its meaning is approved at
+  `change.propose`, and keeps them until it completes. This reverses
+  principle 15's "planning does not fork" (settled 2026-10-25) for changes,
+  and keeps it for ideas. The owner's criteria were fewer commits to
+  `main`, no conflicts between agents, and less overhead and complexity.
+  The options, evidence, conditions and revisit points are in
+  [placement-decision.md](placement-decision.md). Item P adopts the
+  decision into the design text before C3 and R build on it.
 
 ## Principles
 
 - **Build only from adopted text.** An item builds only from what
   `framework.md` holds after the conversion roadmap's A4a or A4b. It never
   builds from drafts still in progress. A later design change reaches built
-  work as a bounded update.
+  work as a bounded update. A design change the owner decides after
+  adoption is adopted into `framework.md` by its own item before the items
+  that build it, as P does for the placement decision.
 - **The v2 test environment.** Before cutover, every live run of v2 happens
   in a dedicated test checkout where v2 is installed and v1 is not. The
   checkout uses real ideas, plans and changes, replayed there. The kit's own
@@ -160,7 +173,7 @@ here.
 
 ## Current sequence (2026-10-28)
 
-Item letters follow the draft. R is new.
+Item letters follow the draft. R is new, and P was added on 2026-11-17.
 
 ### B1. Hand-rendered card run
 
@@ -298,7 +311,12 @@ Item letters follow the draft. R is new.
   - the `sequence-status` helper (open item 34);
   - the grouped view, which shows an entry with its reviews, dispositions
     and supersessions (`of:`, `task`; open items 7 and 8).
-  Storage follows B3's result.
+  Storage follows B3's result and P's placement: the reader also reads
+  records on `change/*` branches, local and published, without a checkout;
+  the writer keeps idea and follow-up drafts off the default branch and
+  commits to `ideas` with the old-tip guard, retrying when the tip moved or
+  a push was rejected. If C2 is built before P is adopted, these reach C2 as
+  a bounded update.
 - **Why here:** Action commands write and read records through it.
 - **Dependencies:** B3; conversion A4a for the adopted templates. It can run
   alongside C1. The `of:` shape is set in conversion A1a. If C2 is built
@@ -317,6 +335,48 @@ Item letters follow the draft. R is new.
   - `sequence-status` reports derived statuses for a real sequence.
   - The grouped view works on the example runs.
 
+### P. Where ideas and changes live in Git
+
+- **Status:** Proposed.
+- **Outcome:** The adopted design text carries the owner's placement
+  decision of 2026-11-17 ([placement-decision.md](placement-decision.md)):
+  - `change.propose`'s route creates the change's branch and worktree and
+    commits the change folder there. The idea's entries still go to `ideas`.
+    `change.write`, `review.planning` and execution reuse the same branch and
+    worktree (helper `worktree`).
+  - A change's planner session stays in the primary checkout and runs every
+    command for the change inside its worktree from meaning approval on, not
+    only from execution.
+  - Actions that read active changes read them from `change/*` branches,
+    local and published, without a checkout: `idea.intent`'s
+    `read-context`, the solution overlap check at `change.propose`,
+    `sequence-status` and routing.
+  - Idea and follow-up drafts never reach the default branch (for example,
+    `ideas/` and `follow-ups/` are listed in its `.gitignore`). Commits to
+    `ideas` use B3's method with the old-tip guard, and retry when the tip
+    moved or a push was rejected.
+  - A change withdrawn before completion keeps its tip reachable under an
+    archive ref, so the idea ledger's link to it still resolves.
+  - Principle 15 (`openspec-kit2/docs/principles.md`) and
+    `openspec-kit2/docs/infrastructure-requirements.md` §3.2 and §3.7 to
+    §3.10 are restated to match.
+  - Q2 to Q9, the shared-checkout questions that A4b handed on unanswered,
+    are decided again with the owner under option 3. Most are expected to
+    fall away. The recommended answers in A4b's owner file are input.
+- **Why here:** Items build only from adopted text. C2, C3 and R would
+  otherwise build planning on the default branch.
+- **Dependencies:** Conversion A4b, which edits the same text. It can run
+  alongside C2.
+- **Boundaries:**
+  - Design text only; nothing is built.
+  - The `ideas` orphan branch stays as designed.
+  - The conversion roadmap and its records are not edited.
+- **Primary real-use proof:**
+  - `framework.md`'s check is at zero, and `check-server` reports 0
+    problems.
+  - No adopted passage still has a change planned on the default branch.
+  - The owner confirms the answers to Q2 to Q9.
+
 ### C3. Planning action commands and route commits
 
 - **Status:** Proposed.
@@ -331,11 +391,13 @@ Item letters follow the draft. R is new.
     trailers;
   - hands off to the next action as the route says: it continues in the same
     context, or launches a fresh session through `session-launch` with the
-    plan-named model under `launch-approval`.
+    plan-named model under `launch-approval`;
+  - at `change.propose`, creates the change's branch and worktree and
+    commits the change folder there, as P adopts.
   R later moves these launches behind the session interface without
   changing the routes. This item also sets up the v2 test environment.
 - **Why here:** It is the first end-to-end use of C1 and C2.
-- **Dependencies:** C1, C2; conversion A4a.
+- **Dependencies:** C1, C2, P; conversion A4a.
 - **Input from B1:** decide what an action command pastes, and how content
   divides between the card and `AGENTS.md`. B1b's H3 result: moving rules
   to `AGENTS.md` saves no context, because they load in the system prompt
@@ -346,7 +408,10 @@ Item letters follow the draft. R is new.
   directly in the test environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
   `idea.intent` to `change.propose` with no manual handoff step. Each
-  transition makes one commit and writes correct records. A second real
+  transition makes one commit and writes correct records. When the idea
+  becomes a change, the change's planning commits land on its own branch:
+  the default branch gets none, and the primary checkout is left untouched.
+  A second real
   idea starts from a vague request, and `idea.intent` stops as often as
   clarifying its objective needs (B1b's H1 limitation). The first live run
   also tests whether an agent understands step types, review steps,
@@ -520,7 +585,7 @@ Item letters follow the draft. R is new.
     worktree and the leftovers the owner released, and lists the rest.
 - **Why here:** It needs the planning commands (C3) and adopted ledgers. The
   cutover needs it.
-- **Dependencies:** C3, B3; conversion A4b (which adopts A6a and A6b). It
+- **Dependencies:** C3, B3, P; conversion A4b (which adopts A6a and A6b). It
   can run alongside C4 to C6.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
