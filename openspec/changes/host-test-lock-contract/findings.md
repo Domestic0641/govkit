@@ -36,3 +36,22 @@
 New Change Execute for RF1 and RF2; its delivery returns here for round 2
 (bounded, context-integrated). Rerun the new test file and the declared
 pre-integration check and update `evidence.md`.
+
+## Round 2 (2026-11-17)
+
+- **Entry:** automatic return from Change Execute (delivery `3fe03c402`,
+  baseline `fad48b504`). Coverage: bounded; context-integrated Stage 1.
+- **RF1:** resolved. `docs/testing.md` keeps "one `runTests` call" as one
+  group and states the real limits (lane timeout fails but does not stop;
+  per-file timeouts and the 900 s check timeout stop).
+- **RF2:** resolved. The positive control polls stderr every 50 ms up to
+  10 s; the heavy call is released and awaited in `finally` before the
+  marker is restored. Planner rerun: `node --test
+  tests/host-test-lock.test.mjs` passes; `openspec validate --strict` valid.
+  Executor's pre-integration check passed (131.7 s; over the 120 s budget,
+  reported, not failed).
+- **RF3:** resolved in round 1 record.
+- **Acceptance preview:** Automated Evidence 1–4 pass as recorded in
+  `evidence.md`; live check waived by the owner; Human Acceptance 1 pending
+  the owner's read of the subsection.
+- **Result:** delivery verified; awaiting Human Acceptance 1.
