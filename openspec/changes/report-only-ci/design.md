@@ -58,8 +58,9 @@ dependencies are pinned in `package-lock.json`. The repository has no
 - **E1 (workflow file):** `.github/workflows/tests.yml` has the triggers,
   steps, timeout and permissions above. Check it by reading the file, and with
   `actionlint` only if it is already installed (nothing is installed for this).
-- **E2 (hosted run):** after `change/report-only-ci` is pushed, `gh workflow
-  run tests.yml --ref change/report-only-ci` produces a run that passes both
+- **E2 (hosted run):** a push of `change/report-only-ci` with a temporary
+  branch trigger (removed before integration; `workflow_dispatch` needs the
+  file on the default branch) produces a run that passes both
   tiers. Record the run URL, the `nproc` and memory output, the fast-tier and
   change-lane totals, and the presence of the artifact in
   `evidence/ci-run.md`. If a run fails, record it, fix it in this change and

@@ -18,3 +18,10 @@
 - **Check:** 3.2 and 3.3 now carry the readiness gate and a finite retry with an escalation stop. Nothing else changed. Strict validation passes.
 - **Acceptance preview:** Automated Evidence E1–E5 as in design.md; E2 (a passing hosted run with the measurements recorded) is the main proof. No Human Acceptance label beyond the owner's normal Change Review acceptance.
 - **Result:** stable. Execution is authorized by the owner's confirmation recorded in proposal.md "Origin".
+
+## Round 3 (Change Execute escalation: task 3.2 dispatch 404)
+
+- **Escalation:** `evidence.md` "Blocker" at `0731afcff`. `gh workflow run` returns 404 because GitHub registers a workflow for dispatch only once the file is on the default branch. This is a new blocker; correction cycle 1.
+- **Owner decision:** offered options 1 (temporary branch trigger), 2 (land on `main` first) and 3 (post-integration evidence), with option 1 recommended. The owner replied "Appprve", approving option 1.
+- **Correction (Change Update, this session, bounded):** tasks 3.2 and 3.4 and design E2 now use a temporary `push` trigger on `change/report-only-ci` for the proof run. Further pushes of the branch are covered. The trigger is removed and pushed before evidence is finalized, so the integrated file matches the spec (only `main` push and dispatch). The spec, outcome and non-goals for the final file are unchanged.
+- **Result:** stable; return to Change Execute.
