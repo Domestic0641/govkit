@@ -79,7 +79,12 @@ function codeUnits() {
     }
     for (const m of f.text.matchAll(/["'`](osgk-[a-z]+(?:-[a-z]+)+(?::[a-z-]+)?)["'`]/g)) { if (skills.has(m[1])) continue; const e = codes.get(m[1]) ?? new Set(); e.add(f.path); codes.set(m[1], e); }
     for (const m of f.text.matchAll(/["'](retry-safe|re-establish|new-session|owner-action|stop)["']/g)) if (f.path.endsWith('index.ts')) classes.add(m[1]);
-    if (f.path.endsWith('bin/osgk.mjs')) for (const m of f.text.matchAll(/process\.argv\[2\] === '([a-z-]+)'/g)) subs.push({id: `subcommand:${m[1]}`});
+    if (f.path.endsWith('bin/osgk.mjs')) {   // every way osgk.mjs dispatches: by name, by a list of names, by the action handlers, and the updater when no name matches
+      for (const m of f.text.matchAll(/process\.argv\[2\] === '([a-z-]+)'/g)) subs.push({id: `subcommand:${m[1]}`});
+      for (const m of f.text.matchAll(/\[((?:'[a-z-]+',?\s*)+)\]\.includes\(process\.argv\[2\]\)/g)) for (const n of m[1].match(/[a-z-]+/g)) subs.push({id: `subcommand:${n}`});
+      for (const m of f.text.matchAll(/\[\s*'([a-z]+\.[a-z-]+)'\s*,\s*\(/g)) subs.push({id: `subcommand:${m[1]}`});
+      subs.push({id: 'subcommand:default-updater'});
+    }
   }
   const factsToday = [...read('.openspec-kit/config/agent-actions/facts.yaml').matchAll(/^\s*- id: "([^"]+)"/gm)].map(m => ({id: `fact-today:${m[1]}`}));
   return {files, exports: exports_, hooks, tools, codes: [...codes].sort().map(([c, e]) => ({id: `code:${c}`, files: [...e]})), subs, factsToday, classes: [...classes].sort()};
@@ -106,7 +111,7 @@ const counts = () => [
   ['H items (rule-mechanics.md, and H-A1d-1)', D.hs.length],
   ['Code files', CU.files.length], ['Code lines', CU.files.reduce((n, f) => n + f.lines, 0)], ['Exports', CU.exports.length],
   ['Pi hooks (`pi.on`)', CU.hooks.length], ['Pi registrations', CU.tools.length], ['Failure-code strings (`osgk-…`, with cause where written)', CU.codes.length],
-  ['Recovery classes named in the extension', CU.classes.length], ['`osgk` subcommands dispatched by name', CU.subs.length],
+  ['Recovery classes named in the extension', CU.classes.length], ['`osgk` subcommands (by name, by list, by action handler, and the default updater)', CU.subs.length],
   ['Facts in today\'s fact catalogue (`facts.yaml`)', CU.factsToday.length], ['Code files that name Paseo', CU.files.filter(f => f.paseo).length],
   ['Test files in the suite (`tests/*.test.*`)', T.tests.length], ['Test titles', T.tests.reduce((n, t) => n + t.titles.length, 0)],
   ['Support files (`tests/support/`)', T.support.length], ['Other files under `tests/`', T.other.length], ['Test files outside `tests/`', T.elsewhere.length]];
@@ -118,14 +123,52 @@ if (args.includes('--units')) { console.log(allUnits().join('\n')); process.exit
 // ---------- check
 const table = p => !has(p) ? null : read(p).split('\n').filter(l => /^\|/.test(l) && !/^\|\s*:?-+/.test(l)).map(l => l.replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/).map(c => c.trim()));
 const rowsOf = (p, prefix) => (table(p) ?? []).filter(r => new RegExp(`^${prefix}\\d+[a-z]?$`).test(r[0]));
-const HOMES = {
-  M: ['kit-command', 'design-command', 'fact', 'h-existing', 'h-new', 'framework', 'not-mechanical'],
-  FN: ['observer-exists', 'observer-h', 'not-a-fact'],
-  K: ['rule', 'helper', 'runtime-guard', 'drop'],
-  PX: ['dropped', 'osgk-command', 'pi-adapter', 'gap-a6b'],
-  PP: ['retired', 'paseo-adapter', 'gap-a6b'],
-  T: ['covered', 'gap', 'retired-with-code'],
-  X: ['no-behaviour']};
+// The homes of design D3: rows, home, meaning. The README carries this table into the workspace.
+const HOME_TABLE = [
+  ['M', '`M` (steps)', 'kit-command', 'A command of today\'s kit does it'],
+  ['M', '`M` (steps)', 'design-command', 'A command the design defines does it, and today\'s kit does not have it; `helpers.md` lists it as to build'],
+  ['M', '`M` (steps)', 'fact', 'It is the reading of a fact; see its `FN` row'],
+  ['M', '`M` (steps)', 'h-existing', 'An H item of `openspec-kit2/docs/rule-mechanics.md`, or H-A1d-1'],
+  ['M', '`M` (steps)', 'h-new', 'A new H item, listed in `helpers.md`'],
+  ['M', '`M` (steps)', 'framework', 'The framework\'s own record mechanics do it: a template, write rules, the record header, a route\'s writes'],
+  ['M', '`M` (steps)', 'not-mechanical', 'The unit has no fixed-procedure read or write'],
+  ['FN', '`FN` (facts)', 'observer-exists', 'Code of today\'s kit observes it; see the `O` row'],
+  ['FN', '`FN` (facts)', 'observer-h', 'Its observer is an H item or a command not built yet'],
+  ['FN', '`FN` (facts)', 'not-a-fact', 'It is not a fact, for example the content of a record the step already reads'],
+  ['K', '`K` (code behaviours)', 'rule', 'A rule of the design carries it'],
+  ['K', '`K` (code behaviours)', 'helper', 'A command or H item carries it'],
+  ['K', '`K` (code behaviours)', 'runtime-guard', 'The runtime must enforce it'],
+  ['K', '`K` (code behaviours)', 'drop', 'Not carried into v2; the owner approved it'],
+  ['PX', '`P`, extension parts', 'dropped', 'Not carried into v2; the owner approved it'],
+  ['PX', '`P`, extension parts', 'osgk-command', 'Moved into an `osgk` command'],
+  ['PX', '`P`, extension parts', 'pi-adapter', 'Kept in the Pi adapter, behind the named operation of the session interface'],
+  ['PX', '`P`, extension parts', 'gap-a6b', 'Fits no operation of the session interface; returned to the session design'],
+  ['PP', '`P`, Paseo parts', 'retired', 'Retired at cutover; the owner approved it'],
+  ['PP', '`P`, Paseo parts', 'paseo-adapter', 'Moved into the Paseo adapter, behind the session interface'],
+  ['PP', '`P`, Paseo parts', 'gap-a6b', 'Fits no operation of the session interface; returned to the session design'],
+  ['T', '`T` (tests)', 'covered', 'A draft rule or helper covers the behaviour'],
+  ['T', '`T` (tests)', 'gap', 'Nothing in the design covers it: `design` for behaviour v2 keeps, `outside-conversion` for a test of this repository\'s own tooling'],
+  ['T', '`T` (tests)', 'retired-with-code', 'The code it tests is dropped; the locator names the `K` or `P` row'],
+  ['X', '`X` (exports that name no `K` or `O` row)', 'no-behaviour', 'The export holds no guard, rule or state read']];
+const HOMES = Object.fromEntries(['M', 'FN', 'K', 'PX', 'PP', 'T', 'X'].map(k => [k, HOME_TABLE.filter(h => h[0] === k).map(h => h[2])]));
+const FILE_TABLE = [
+  ['`README.md`, `units.md`, `units-tests.md`', 'the script', 'The base, the counts, this file table, the homes, and every unit the inventory must account for. Never edited'],
+  ['`progress.md`', 'every sitting', 'One handoff note per sitting: what it read, what it wrote, what it could not establish; and the rewrite coverage'],
+  ['`steps.md`', 'S1', 'Rows `M<n>`: each fixed-procedure read or write in a step or a draft item'],
+  ['`facts-needed.md`', 'S1', 'Rows `FN<n>`: each fact a step needs'],
+  ['`code-behaviours.md`', 'S2', 'Rows `K<n>`: each guard, hook, failure code and rule that the code holds'],
+  ['`code-exports.md`', 'S2', 'Rows `X<n>`: each code file and each export, with the `K` and `O` rows that carry it'],
+  ['`code-observers.md`', 'S2', 'Rows `O<n>`: each function or command that reads project, Git, OpenSpec or session state'],
+  ['`code-parts.md`', 'S2', 'Rows `P<n>`: each part of the Pi extension, and each part of the kit that depends on Paseo'],
+  ['`tests.md`', 'S3', 'Rows `T<n>`: each behaviour a test file tests'],
+  ['`candidates.md`', 'S4', 'By row id: the candidate homes of each row, before any decision'],
+  ['`brief.md`', 'S4', 'Questions `Q<n>`: what the planner had to decide, with the facts for and against each option'],
+  ['`opinions.md`', 'S4', 'By `Q<n>`: the sitting\'s own opinions, kept apart from the facts'],
+  ['`helpers.md`', 'S4, then F1', 'Every command and H item, whether today\'s kit has it, and which facts each observer supplies'],
+  ['`for-owner.md`', 'S4, then F1', 'The owner\'s sheet: drops, gaps for the session design and conflicts, with recommendations and answers'],
+  ['`audit.md`, `replay.md`', 'S5', 'Items `A<n>` of the independent audit, and rows `RP<n>` of the replay of a real completion'],
+  ['`decisions.md`', 'the orchestrator, by copying', 'The planner\'s judgments `J<n>`, the owner\'s answers `OA<n>` and the dispositions `AU<n>` of the audit\'s items, word for word'],
+  ['`homes.md`', 'F1', 'By row id: the decided home of each row, its locator and the decision that settled it. Start here for where something went']];
 const DROPS = ['drop', 'dropped', 'retired'];
 if (args.includes('--check')) {
   const stage = args[args.indexOf('--check') + 1];
@@ -145,7 +188,7 @@ if (args.includes('--check')) {
   if (has(F.parts)) for (const r of rowsOf(F.parts, 'P')) if (!['extension', 'paseo'].includes(r[1])) fail('code', `${F.parts}: row ${r[0]} needs Kind extension or paseo in its second column`);
   sections.push('tests'); present('tests', F.tests, [...T.tests, ...T.support]); unique('tests', F.tests, rowsOf(F.tests, 'T'));
   // rows that need a home: M, FN, K, P, T, and each X row that names no K row
-  const xNeeds = rowsOf(F.exp, 'X').filter(r => !/\bK\d+/.test(r.slice(1).join(' ')));
+  const xNeeds = rowsOf(F.exp, 'X').filter(r => !/\b[KO]\d+/.test(r.slice(1).join(' ')));
   const needing = [...rowsOf(F.steps, 'M'), ...rowsOf(F.facts, 'FN'), ...rowsOf(F.beh, 'K'), ...rowsOf(F.parts, 'P'), ...rowsOf(F.tests, 'T'), ...xNeeds].map(r => r[0]);
   const kindOfP = new Map(rowsOf(F.parts, 'P').map(r => [r[0], r[1]]));
   const vocab = id => HOMES[id.startsWith('FN') ? 'FN' : id[0] === 'P' ? (kindOfP.get(id) === 'paseo' ? 'PP' : 'PX') : id[0]];
@@ -163,7 +206,9 @@ if (args.includes('--check')) {
     }
     const opin = need('join', F.opin);
     for (const q of qs) if (!new RegExp(`^#{2,4} ${q}\\b`, 'm').test(opin)) fail('join', `${F.opin}: no entry for ${q} (write "no opinion" when there is none)`);
-    if (/sitting'?s opinion/i.test(brief)) fail('join', `${F.brief}: holds an opinion; opinions go only in ${F.opin}`);
+    // A tripwire for a few phrases only. Whether the brief leans is the audit's part 8 and Change Review's to judge.
+    // At the final stage the owner's sheet holds the planner's recommendations, so it is no longer checked.
+    for (const p of stage === 'final' ? [F.brief, F.cand, F.helpers] : [F.brief, F.cand, F.helpers, F.owner]) { const m = has(p) && read(p).match(/sitting'?s opinion|in my (?:opinion|view)|\bI recommend\b|\b(?:recommended|preferred) option\b/i); if (m) fail('join', `${p}: "${m[0]}" reads as an opinion; opinions go only in ${F.opin}`); }
     present('join', F.helpers, [...D.commands, ...D.hs, ...CU.subs]); need('join', F.owner);
     sections.push('held');
     const heldText = has(HELD) ? read(HELD) : (fail('held', `missing file ${HELD}`), '');
@@ -182,11 +227,12 @@ if (args.includes('--check')) {
         if (!vocab(id).includes(home)) fail('homes', `${F.homes}: row ${id} has home "${home}"; allowed: ${vocab(id).join(', ')}`);
         if (!locator) fail('homes', `${F.homes}: row ${id} has no locator or reason`);
         const ids = (by ?? '').match(/\b(?:J|OA|AU)\d+\b/g) ?? [];
-        if (!ids.length && !/^settled: \S/.test(by ?? '')) fail('homes', `${F.homes}: row ${id} names no decision (J<n>, OA<n>, AU<n> or "settled: <locator>")`);
+        if (!ids.length) fail('homes', `${F.homes}: row ${id} names no decision (J<n>, OA<n> or AU<n>)`);
         for (const d of ids) if (!dids.has(d)) fail('homes', `${F.homes}: row ${id} cites ${d}, which ${F.dec} does not hold`);
-        if (DROPS.includes(home) && !ids.some(d => d.startsWith('OA')) && !/^settled: \S/.test(by ?? '')) fail('homes', `${F.homes}: row ${id} is a drop without an owner answer (OA<n>) or a settled owner direction`);
+        // A drop stands on an owner answer, or on a planner judgment that cites a direction the owner already gave ("J<n>; settled: <locator>"). That the locator is such a direction is Change Review's to judge.
+        if (DROPS.includes(home) && !ids.some(d => d.startsWith('OA')) && !(ids.some(d => d.startsWith('J')) && /\bsettled: \S/.test(by ?? ''))) fail('homes', `${F.homes}: row ${id} is a drop without an owner answer (OA<n>) or a judgment that cites a settled owner direction (J<n>; settled: <locator>)`);
         for (const h of (locator ?? '').match(/\bH-M\d+\b/g) ?? []) if (held.get(h) !== 'held') fail('homes', `${F.homes}: row ${id} cites ${h}, which is not a held item of ${HELD}`);
-        if (home === 'retired-with-code') { const t = (locator.match(/\b(?:K|P|X)\d+[a-z]?\b/g) ?? []); if (!t.length || !t.every(x => DROPS.includes(hset.get(x)?.[1]))) fail('homes', `${F.homes}: row ${id} is retired with code, but its locator names no K, P or X row whose home is a drop`); }
+        if (home === 'retired-with-code') { const t = (locator.match(/\b(?:K|P)\d+[a-z]?\b/g) ?? []); if (!t.length || !t.every(x => DROPS.includes(hset.get(x)?.[1]))) fail('homes', `${F.homes}: row ${id} is retired with code, but its locator names no K or P row whose home is a drop`); }
       }
       sections.push('replay');
       const rp = rowsOf(F.replay, 'RP'); need('replay', F.replay); if (has(F.replay) && !rp.length) fail('replay', `${F.replay}: no RP row`);
@@ -209,18 +255,32 @@ const tbl = (head_, rows) => [`| ${head_.join(' | ')} |`, `|${head_.map(() => '-
 const q = x => '`' + x + '`';
 writeFileSync(join(root, OUT, 'README.md'), `# Mechanics and code inventory (roadmap item A1d)
 
-Collected by \`${C}/bin/mechanics-inventory.mjs\` at \`${head}\` (base \`main@${base.slice(0, 8)}\`).
-The sources are read at that commit. The plan is change \`account-for-mechanics-and-code\`: its design says
-what each file here is, who writes it, and what the words in its columns mean (design D3 to D8).
+Collected by the script \`bin/mechanics-inventory.mjs\` of change \`account-for-mechanics-and-code\` at
+\`${head}\` (base \`main@${base.slice(0, 8)}\`). The sources are read at that commit. The change folder is
+\`${C}/\` while the change is active, and \`openspec/changes/archive/<date>-account-for-mechanics-and-code/\`
+after it completes. Its design (D3 to D8) gives the full method. What a reader needs to use the inventory is below.
+
+## Where to look
+
+- **Where did something go?** \`homes.md\`, by row id. Find the row id in the facts file of its kind.
+- **What does A4b adopt?** \`../../drafts/mechanics.mapping.md\` (the held items) and \`helpers.md\` (the helper list).
+- **What did the owner decide, and why?** \`for-owner.md\`, then \`decisions.md\`.
+
+## Files
+
+${tbl(['File', 'Written by', 'Holds'], FILE_TABLE)}
+
+## Homes
+
+\`homes.md\` uses exactly these words. A drop (\`drop\`, \`dropped\` or \`retired\`) stands only on an owner answer,
+or on a planner judgment that cites a direction the owner had already given.
+
+${tbl(['Rows', 'Home', 'Meaning'], HOME_TABLE.map(h => [h[1], '`' + h[2] + '`', h[3]]))}
 
 ## Counts at collection
 
 ${tbl(['What', 'Count'], counts().map(([k, v]) => [k, v]))}
 
-## Files
-
-- \`units.md\` and \`units-tests.md\`: every unit the inventory must account for. Written by the script and not edited.
-- The other files are written by the sittings. \`progress.md\` says which sitting wrote what, and what it could not establish.
 `);
 writeFileSync(join(root, OUT, 'units.md'), `# Units to account for
 
@@ -265,7 +325,7 @@ ${tbl(['Unit', 'Files'], CU.codes.map(c => [q(c.id), c.files.map(q).join(', ')])
 
 Recovery classes named in the extension: ${CU.classes.map(q).join(', ')}.
 
-## \`osgk\` subcommands dispatched by name
+## \`osgk\` subcommands
 
 ${CU.subs.map(s => q(s.id)).join(', ')}
 

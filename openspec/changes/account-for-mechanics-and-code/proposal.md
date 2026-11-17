@@ -314,8 +314,11 @@ changes (design, "Agent-behaviour surfaces").
 - **Expected result:** no failure. Each row that needs a home has exactly
   one, from the vocabulary of its kind (design D3), with a locator or a
   reason, and names the decision that settled it. Each drop names an owner
-  answer or a settled owner direction. Each test recorded as retired with
-  its code names a code row that is itself a drop.
+  answer, or a planner judgment with a locator for an earlier owner
+  direction. Each test recorded as retired with its code names a code row
+  that is itself a drop. The script proves the form only. That each cited
+  locator is an owner direction, and that each home fits its row, is
+  checked by Change Review.
 
 #### Automated Evidence 3: Every fact has an observer, and observers are matched
 
@@ -353,14 +356,18 @@ changes (design, "Agent-behaviour surfaces").
 
 #### Automated Evidence 6: The planner decided from balanced facts
 
-- **Check:** the script's `join` section; the audit's part 8; and
-  `W/conversion/mechanics/decisions.md`.
-- **Expected result:** the brief holds no opinion, and every opinion is in
-  `opinions.md` under its question. Each question in the brief gives every
-  candidate with the evidence for and against it, and says what is not
-  known. The audit lists no question that leans, or each one it lists is
-  dealt with in the planner's judgments. `decisions.md` holds a planner
-  judgment or an owner answer for every question.
+- **Check:** the audit's part 8, which is the proof of balance; the
+  script's `join` section, which checks only the structure and a few
+  phrases of opinion; and `W/conversion/mechanics/decisions.md`.
+- **Expected result:** the audit finds that each question in the brief
+  gives every candidate with the evidence for and against it and says what
+  is not known, and that no opinion or preference appears outside
+  `opinions.md`. Each question it lists as leaning is dealt with in the
+  planner's judgments. The script finds an entry in `opinions.md` for
+  every question and none of its phrases elsewhere. `decisions.md` holds a
+  planner judgment or an owner answer for every question, and its judgment
+  on the `single` rows records the sample the planner checked and the
+  error rate it relied on.
 
 #### Automated Evidence 7: Scope held and the front end works
 

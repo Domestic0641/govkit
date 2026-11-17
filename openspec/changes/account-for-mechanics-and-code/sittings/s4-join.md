@@ -82,7 +82,11 @@ trace"; `C/design.md` D5).
    `K/docs/rule-mechanics.md`, and the five drafts with their mapping
    files. In `W/drafts/sessions.md`, the command `session` with its nine
    operations and the three adapter tables.
-5. The code, wherever a row's facts are not enough to name candidates.
+5. `K/runtime.md`, which says what the framework's commands do when an
+   action is invoked and rendered. A4b does not adopt it. Cite a passage
+   of it as evidence that the runtime already plans a behaviour, for
+   example as the locator of a candidate `runtime-guard`.
+6. The code, wherever a row's facts are not enough to name candidates.
 
 The ledgers under `W/conversion/*/ledger.md` read the kit at older
 commits. Use them only to find a passage. Evidence that the design already
@@ -93,7 +97,7 @@ carries something is a passage of the design text itself.
 1. **`M/candidates.md`.** One table with the columns Row, Candidates,
    Mark, Question and Not established, in that order. One line for every
    `M`, `FN`, `K`, `P` and `T` row, and for every `X` row that names no
-   `K` row.
+   `K` row and no `O` row.
    - Candidates: each possible home from the row's vocabulary (design D3),
      with its locator and the evidence, separated by `;`. When you find
      none, write `none found` and say where you looked.
@@ -104,8 +108,10 @@ carries something is a passage of the design text itself.
      cite the passage: the roadmap settles their home only "when A6a
      retires it".
    - Question: the `Q<n>` of the brief, for an open row.
-   - For a `T` row, a candidate `retired-with-code` names the `K`, `P` or
-     `X` row whose own candidates include a drop.
+   - For a `T` row, a candidate `retired-with-code` names the `K` or `P`
+     row whose own candidates include a drop. An `X` row is never a drop.
+     When the code under test has only an `X` row, say so under "Not
+     established" and mark the row `open`.
    - For an `FN` row, name the `O` rows that can supply the fact, all of
      them, and say when there is none.
 

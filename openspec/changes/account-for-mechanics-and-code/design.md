@@ -238,7 +238,7 @@ side is every file git tracks under `tests/`.
 | Pi hooks | `hook:<event>@<line>` | 7 |
 | Pi registrations | `register:<kind>@<line>` | 1 |
 | Failure-code strings | `code:<string>` | 22 (15 codes, and 7 with a cause) |
-| `osgk` subcommands dispatched by name | `subcommand:<name>` | 6 |
+| `osgk` subcommands: the six dispatched by name, `actions` and `presentation`, the action `governance.confirm-frame`, and the updater that runs when no name matches (`default-updater`) | `subcommand:<name>` | 10 |
 | Facts in today's fact catalogue | `fact-today:<id>` | 16 |
 | Test files | `test:<path>` | 63, with 590 test titles |
 | Support files | `support:<path>` | 9 |
@@ -260,7 +260,7 @@ missed (D7).
 
 | File | Written by | Rows | Holds |
 |---|---|---|---|
-| `README.md`, `units.md`, `units-tests.md` | the script | — | The base, the counts and the units. Never edited |
+| `README.md`, `units.md`, `units-tests.md` | the script | — | The base, the counts, the file table, the homes and the units. `README.md` is the entry point for A4b's adopter and the runtime's builder, and names the change folder's place before and after the archive. Never edited |
 | `progress.md` | every sitting | — | One handoff note per sitting: what it read, what it wrote, what it could not establish |
 | `steps.md` | S1 | `M<n>` | Each fixed-procedure read or write in a step or a draft item |
 | `facts-needed.md` | S1 | `FN<n>` | Each fact a step needs |
@@ -299,9 +299,11 @@ in backticks, in the file below:
   `join` stage on).
 
 **Rows that need a home.** Every `M`, `FN`, `K`, `P` and `T` row needs one.
-An `X` row needs one only when it names no `K` row: an export whose
-behaviour is carried by `K` rows gets its home through them. An `O` row
-needs none: observers are matched to facts in `FN` rows.
+An `X` row needs one only when it names no `K` row and no `O` row. An
+export whose behaviour is carried by `K` rows gets its home through them.
+An export that only reads state names its `O` rows, and gets its place
+through the `FN` rows those observers supply. An `O` row needs no home:
+observers are matched to facts in `FN` rows.
 
 **The homes,** by kind of row. `homes.md` uses exactly these words:
 
@@ -320,12 +322,12 @@ needs none: observers are matched to facts in `FN` rows.
 | `K` | `rule` | A rule of the design carries it | The rule and passage, or the held item that adds it |
 | `K` | `helper` | A command or H item carries it | The command or H id, or the held item |
 | `K` | `runtime-guard` | The runtime must enforce it | The passage of the design that states it, or the held item |
-| `K` | `drop` | Not carried into v2 | What is lost, and the owner answer or settled direction |
+| `K` | `drop` | Not carried into v2 | What is lost |
 | `P`, extension | `dropped`, `osgk-command`, `pi-adapter`, `gap-a6b` | The roadmap's four classes | For `pi-adapter`, one of the nine operations of the session interface; for `gap-a6b`, why none fits |
 | `P`, Paseo | `retired`, `paseo-adapter`, `gap-a6b` | The roadmap's classes | For `paseo-adapter`, the operation or the line of the Paseo tables in `W/drafts/sessions.md` |
 | `T` | `covered` | A draft rule or helper covers the behaviour | The rule, command or H id |
 | `T` | `gap` | Nothing in the design covers it | The gap kind: `design`, for behaviour v2 keeps; or `outside-conversion`, for a test of this repository's own tooling that the design does not describe |
-| `T` | `retired-with-code` | The code it tests is dropped | The `K`, `P` or `X` row, which must itself be a drop |
+| `T` | `retired-with-code` | The code it tests is dropped | The `K` or `P` row, which must itself be a drop. An export is never dropped by its `X` row: its drop is carried by its `K` rows or its part |
 | `X` | `no-behaviour` | The export holds no guard, rule or state read | The reason |
 
 The roadmap names four homes for a step. `design-command` and `framework`
@@ -335,10 +337,13 @@ and `no-behaviour` record a unit that turned out to need no home, so that
 nothing is left blank.
 
 **A drop** is `drop`, `dropped` or `retired`. It stands only on an owner
-answer (`OA<n>`) or on a direction the owner has already given, written as
-`settled: <locator>`. The roadmap settles one in advance: the failure codes
-of the context binding are retired with the binding when A6a's design
-retires it. S4 checks whether the drafts do retire it and cites the place.
+answer (`OA<n>`), or on a planner judgment that cites a direction the
+owner has already given, written as `J<n>; settled: <locator>`. The
+roadmap settles one in advance: the failure codes of the context binding
+are retired with the binding when A6a's design retires it. S4 checks
+whether the drafts do retire it and cites the place. The script checks the
+form. Whether the locator is an owner direction is for Change Review to
+judge.
 
 **The `--check` sections:**
 
@@ -346,15 +351,22 @@ retires it. S4 checks whether the drafts do retire it and cites the place.
   no row id appears twice, and every `P` row says `extension` or `paseo`;
 - `join`: every row that needs a home has one line in `candidates.md`,
   marked `single` or `open`; every open row names a question of
-  `brief.md`; every question has an entry in `opinions.md`; the brief holds
-  no opinion; and `helpers.md` names every command, H item and subcommand;
+  `brief.md`; every question has an entry in `opinions.md`; none of
+  `brief.md`, `candidates.md`, `helpers.md` and `for-owner.md` uses one of
+  a few phrases of opinion ("I recommend", "preferred option" and the
+  like); and `helpers.md` names every command, H item and subcommand. At
+  the `final` stage the owner's sheet is left out of the phrase check,
+  because it then holds the planner's recommendations. The phrase check
+  is a tripwire. Whether the brief leans is judged by the
+  audit's part 8 and by Change Review;
 - `held`: the items of `W/drafts/mechanics.mapping.md` are in the form
   `- **H-M<n> · title** (candidate|held|withdrawn)`, and at the `final`
   stage none is a candidate;
 - `homes` (final): every row that needs a home has exactly one, from its
   vocabulary, with a locator and a decision that `decisions.md` holds; a
-  drop has an owner answer or a settled direction; a held item it cites is
-  `held`; and a test retired with its code names a row that is a drop;
+  drop has an owner answer, or a judgment with `settled:` and a locator; a
+  held item it cites is `held`; and a test retired with its code names a
+  `K` or `P` row that is a drop;
 - `replay` (final): every `RP` row names inventory rows, each of which has
   a home, and no gap is open;
 - `scope`: every path changed since the branch left `main`, committed or
@@ -367,8 +379,8 @@ retires it. S4 checks whether the drafts do retire it and cites the place.
   `|` inside a cell is written `\|`.
 - A unit id is written in backticks, exactly as `units.md` gives it.
 - `code-parts.md`: the second column is `extension` or `paseo`.
-- `code-exports.md`: a row names its `K` rows by id anywhere after the
-  first column. A row that names none needs a home.
+- `code-exports.md`: a row names its `K` and `O` rows by id anywhere
+  after the first column. A row that names none needs a home.
 - `candidates.md`: the columns are Row, Candidates, Mark, Question and Not
   established, in that order.
 - `brief.md` and `opinions.md`: each question is a heading that starts
@@ -377,7 +389,9 @@ retires it. S4 checks whether the drafts do retire it and cites the place.
   heading that starts with its id, for example `### J7 · Q7`, `### OA2` or
   `### AU3`.
 - `homes.md`: the columns are Row, Home, Locator and Decided by, in that
-  order. Decided by holds decision ids, or `settled: <locator>`.
+  order. Decided by holds decision ids. For a drop that rests on an
+  earlier owner direction, it holds the judgment and
+  `settled: <locator>`.
 - `replay.md`: the first column is `RP<n>`. A step that nothing carries
   says `GAP`. When a later row or held item carries it, the cell says
   `GAP resolved: <row ids>`.
@@ -387,8 +401,9 @@ retires it. S4 checks whether the drafts do retire it and cites the place.
 The script was run at planning in a scratch clone: on no files, on filled
 files at each stage, and on files with planted defects (a drop without an
 owner answer, a home outside its vocabulary, a missing decision, an open
-gap, an opinion in the brief and a change outside the approved paths). It
-reported each as described.
+gap, a phrase of opinion in the brief and in the owner's sheet, and a
+change outside the approved paths). It reported each as described. The
+opinion check finds only the listed phrases.
 
 ### D4. What S1, S2 and S3 catalogue
 
@@ -485,6 +500,12 @@ open; and what S4 could not establish.
   candidate `gap-a6b`.
 - Evidence that a home already exists in the design is a passage of the
   design text itself, never a ledger row.
+- S4 also reads `K/runtime.md`, which says what the framework's commands
+  do when an action is invoked and rendered. It is not design text that
+  A4b adopts. A passage of it is cited as evidence that the runtime
+  already plans a behaviour, for example as the locator of a candidate
+  `runtime-guard`, so that S4 neither reports `none found` nor drafts a
+  held item for something the runtime design already states.
 
 **The brief.** `brief.md` groups the open rows into questions `Q<n>`, so
 that rows asking the same thing are decided once. The questions come in
@@ -574,9 +595,19 @@ is "the escalation section" below.
    - `J<n>`, one for each question of the brief: the option chosen, or
      another home from the vocabulary, with the reason. A question that is
      a drop, a gap for the session design or a conflict gets the planner's
-     recommendation for the owner in place of a decision;
+     recommendation for the owner in place of a decision. The exception
+     is a drop that an earlier owner direction already settles: the
+     judgment decides it, names that direction and gives its locator, and
+     the owner is not asked again;
    - one more `J<n>` on the `single` rows as a group: accepted, with the
-     exceptions the planner or the audit found, each given its home;
+     exceptions the planner or the audit found, each given its home.
+     Before it, the planner reads the audit's part 6 and checks a sample
+     of its own against the sources: for each kind of row (`M`, `FN`, `K`,
+     `P`, `T`, `X`), at least ten `single` rows, or all when there are
+     fewer. The judgment records the rows it checked, what it found, and
+     the error rate it relied on. When that rate is too high to accept a
+     kind as a group, the planner says so and decides that kind's rows
+     one by one, or returns the kind to the owner at the stop;
    - `AU<n>`, one for each item of the audit's list: accepted for F1 to
      fix, or not accepted, with the reason. An accepted item that adds a
      row gives the row's home.
@@ -687,8 +718,9 @@ and changes no other file.
 
 - **F1 applies and decides nothing.** From `M/decisions.md` it writes
   `M/homes.md`: one line for each row that needs a home, with the home,
-  the locator and the decision (`J<n>`, `OA<n>`, `AU<n>`, or `settled:`
-  with a locator). It fixes the audit's items that the planner accepted.
+  the locator and the decision (`J<n>`, `OA<n>` or `AU<n>`; and for a
+  drop that rests on an earlier owner direction, the judgment with
+  `settled:` and a locator). It fixes the audit's items that the planner accepted.
   It brings `W/drafts/mechanics.mapping.md` to its final state: each
   candidate becomes `held` or `withdrawn`, a held text is corrected where
   a judgment requires it, and an item is added where a decided home needs

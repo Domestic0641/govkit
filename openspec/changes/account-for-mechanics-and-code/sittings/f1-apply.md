@@ -75,15 +75,19 @@ C is `openspec/changes/account-for-mechanics-and-code/`, and M is
    renumber a row.
 2. **`M/homes.md`.** One table with the columns Row, Home, Locator and
    Decided by, in that order. One line for every `M`, `FN`, `K`, `P` and
-   `T` row, and for every `X` row that names no `K` row.
+   `T` row, and for every `X` row that names no `K` row and no `O` row.
    - The home is the one the decision gives, in the words of design D3.
    - The locator is the one design D3 asks for that home.
    - Decided by is the id of the judgment or answer: the `J<n>` of the
      row's question; the `J<n>` on the `single` rows, for a `single` row
-     that it accepts; an `OA<n>`; an `AU<n>`; or `settled: <locator>` for
-     a drop the owner had already directed.
-   - A drop (`drop`, `dropped`, `retired`) needs an owner answer or a
-     settled direction. A planner's recommendation is not enough.
+     that it accepts; an `OA<n>`; or an `AU<n>`.
+   - A drop (`drop`, `dropped`, `retired`) needs an owner answer. A
+     planner's recommendation is not enough. The one exception is a drop
+     that a judgment rests on a direction the owner had already given:
+     write the judgment and the direction's locator, as
+     `J<n>; settled: <locator>`, and only where the judgment itself names
+     that direction.
+   - `retired-with-code` names a `K` or `P` row that is itself a drop.
    - A row whose home the decisions do not give gets no line. List it in
      your handoff note under "Undecided", with what is missing.
 

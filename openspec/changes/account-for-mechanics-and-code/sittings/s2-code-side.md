@@ -94,8 +94,9 @@ The four tables:
 
 - **`M/code-behaviours.md`,** one row `K<n>` for each guard (a refusal, a
   stop, a limit or a required order), each hook, each registration, each
-  failure code with its cause, and each rule the code enforces. The
-  columns: Row; Units (the `hook:`, `register:`, `code:` or `subcommand:`
+  failure code with its cause, each command `osgk` dispatches (the ten
+  `subcommand:` units, and any other you find), and each rule the code
+  enforces. The columns: Row; Units (the `hook:`, `register:`, `code:` or `subcommand:`
   ids it covers, in backticks, and the `export:` id of the function it
   lives in); Code (`path:line`); Trigger (what sets it off); Effect (what
   the code does); Shown (the text or result the agent or the owner gets,
@@ -107,8 +108,9 @@ The four tables:
   failure code belongs to the context binding.
 - **`M/code-exports.md`,** one row `X<n>` for each `file:` unit and each
   `export:` unit: Row; Unit; Does (one line); Rows (the `K` and `O` rows
-  that carry its behaviour, or `none` with the reason, for example "a path
-  constant").
+  that carry its behaviour, by id, or `none` with the reason, for example
+  "a path constant"). An export that tests exercise and that holds a rule
+  or a guard always has a `K` row.
 - **`M/code-observers.md`,** one row `O<n>` for each function or command
   that reads project, Git, OpenSpec or session state: Row; Units (the
   `export:` id, and the `fact-today:` id when `facts.yaml` lists it);
