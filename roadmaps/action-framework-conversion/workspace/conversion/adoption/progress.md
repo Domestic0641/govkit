@@ -386,3 +386,21 @@ Work session of `change.execute` (Claude Opus 5.5, medium), task file `C/sitting
 - The scratch commit messages were visible to the agents, and the second one names the stand-ins.
 
 **State.** Committed `L1 live proofs`: `C/live-check/` (results and apparatus), the "Live proofs" section of `N/for-owner.md`, and this note. `C/tasks.md` is not ticked, and `C/evidence.md` is not written: the per-run records are in `C/live-check/results.md`, for the orchestrator to carry into the evidence. No session was started besides the preflight, the base session and the probes, and nothing was pushed. Raw transcripts stay in `~/.cache/osgk-work/a4b-live/run-1/`.
+
+## S4, 2026-11-17
+
+Work session S4 (Claude Opus 5.5) audited the adoption under design D7, all nine parts, and wrote `N/audit.md`. It read the branch at `83b62fb95`. The rebuilt candidate, `~/.cache/osgk-work/a4b/audit-1`, is identical to `candidate-2` and `s3-final`. The seeds were `S4-part1`, `S4-part2` and `S4-part3`, and no sample was widened.
+
+- **Items:** 0 material and 4 minor (AU1 to AU4).
+  - AU1: the schema line pointers of twelve mechanics held items are dropped with no decision line.
+  - AU2: the "Not spliced" line for `drafts/review.md` › `change-ledger` describes the merged copy inexactly.
+  - AU3: the owner sheet's counts of the entries left open add up to 292, not 282.
+  - AU4: Q12 and Q13 give no recommendation and no costs.
+- **Checks:**
+  - `check-framework.mjs` on the candidate gave 40 `ok` and only the expected failure, "parser forms: preamble topics".
+  - `verify --candidate` and `check ops` printed `ok`.
+  - The always-on sha256 is `ce6fa2a5…3233`, the same as L1's `rules.md`.
+  - Each L1 verdict matches its transcript.
+- **Parts not completed:** none was skipped. Each part's "Not checked" line in `audit.md` names what S4 did not read: most sampled register units beyond their entry, some sweep-sourced operations sentence by sentence, most S2 and S3 operations with long unsourced runs, an eye read of the thirteen cards, and L1's base session.
+- **Owner decisions:** the audit raises no new owner question. The open ones are the sheet's Q1 to Q13 and, under design D5, the state-line question that the planner writes at the stop. Fixing AU1 to AU4 before or with F1 is the planner's call.
+- **State:** committed `S4 audit` (`N/audit.md` and this note). Nothing else was written.
