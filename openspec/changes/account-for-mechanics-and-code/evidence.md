@@ -114,3 +114,20 @@ Change Execute records, in task order. Short names follow `tasks.md`
   filter did not match the output form), so idleness rests on the returned
   wait and the final report. `paseo archive` returned `archived`
   (2026-11-17T06:19:57Z); `paseo inspect` then showed `closed`, archived.
+
+## 2.3 S3: tests (launch 3 of 7)
+
+- **Launch:** same form with `C/sittings/s3-tests.md`, from B = `43bed5a8`.
+  Result `launched` (`packet-delivered`), one attempt, session
+  `6650b350-09ff-4d33-9e0f-05d62002b2a3`. `paseo inspect` observed pi /
+  claude-bridge/claude-opus-5-5 / high, cwd this worktree. Matches D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle`.
+- **Check (D2 step 5):** pass.
+  - One commit after B: `982cd9fd S3 tests`.
+  - `git diff --name-only B HEAD`: `M/tests.md`, `M/progress.md` only.
+    Worktree clean. Handoff note "S3: the tests" in `M/progress.md`.
+  - `--check facts` exits 0, every section ok (`steps`, `facts`, `code`,
+    `tests`, `scope`); 998 rows need a home. Output saved as
+    [`evidence/check-facts.txt`](evidence/check-facts.txt).
+  - Rows of each kind: M 231, FN 43, K 247, O 77, X 386, P 57, T 417.
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`.

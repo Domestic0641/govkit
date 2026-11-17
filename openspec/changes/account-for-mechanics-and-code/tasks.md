@@ -47,7 +47,7 @@ the join, the audit and the application, and never tick these tasks.
   - commits `S2 extension`, `S2 lib`, `S2 bin`, `S2 parts` and, last, `S2 done`;
   - `M/code-behaviours.md`, `M/code-exports.md`, `M/code-observers.md`, `M/code-parts.md` and a handoff note, and no other path changed;
   - the script with `--check facts` reports no failure in `code`.
-- [ ] 2.3 Launch S3 (`C/sittings/s3-tests.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 2.3 Launch S3 (`C/sittings/s3-tests.md`), wait and check per design D2, then archive and record. Expected:
   - one commit `S3 tests`;
   - `M/tests.md` and a handoff note, and no other path changed;
   - the script with `--check facts` exits 0. Save its output as `C/evidence/check-facts.txt`, and record the number of rows of each kind.
