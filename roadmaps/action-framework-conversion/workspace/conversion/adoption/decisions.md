@@ -111,3 +111,17 @@ Most of these changes are the launch, session and cleanup changes that roadmap i
 - **SW91** · placed · Command `session` › "`return`" (sessions row DR8). Row R2467.
 - **SW92** · corrected · The practice archive's result now holds the checked tree, so that the later check can reuse the pass. The `integration-check` Definition now says what the second call is given (OP-P6). Row R2468.
 - **SW93** · outside: v1-only · Today's helper's usage text. Rows R2469 to R2476.
+
+### change
+
+- **SW94** · outside: v1-only · The changed words name the argument that passes the owner's yes to today's helper. The launch approval itself is `sessions.launches` › "The launch setting" (SW2, SW22). Rows R449 and R449a to R449d keep the destinations of R62 and its pieces.
+- **SW95** · placed · The new paragraph condenses the paragraphs that SW96 removes. Rule `verification.proportionate-tests` already carries each duty: "Tests earn their cost", "Expensive groups", "Cheap checks stay light" and "Retention and broad runs". Row R450.
+- **SW96** · placed · The removed paragraphs were condensed into one (SW95), and no duty went with them. The rule keeps its fuller wording, which agrees with the kit. No new row.
+- **SW97** · outside: project · The test-suite contract is guidance for a project's own testing: the standard says that the project's runner or check enforces it and that no kit workflow checks it. This includes "Only down", which lets an ordinary change lower a limit and never raise one. Rows R451 to R459.
+- **SW98** · outside: project · The host test lock is guidance that a project's own runner enforces, and the lock script is not kit payload. This includes "Agents never wrap a command in `flock` by hand". Rows R460 to R465.
+- **SW99** · corrected · Only Change Complete runs the check now. The drafts had Execute run it and Review verify its record: `change.execute` route `tasks done` (OP-P1), `review.delivery` step `review-delivery` (OP-P4) and command `integration-check` (OP-P6). Row R466.
+- **SW100** · corrected · Complete may reuse the pass of its practice archive. The drafted step said that a pass before the archive never carries over: `integration-check` (OP-P6) and step `links-and-integration-check` (OP-P9). Row R467.
+- **SW101** · corrected · Who runs the check: `change.execute` now runs the tests that cover what it changed, and the failing part after a recorded failure (OP-P1). Rows R468 and R468a to R468c.
+- **SW102** · corrected · The reuse, its four conditions and the record `reused from <practice tree id>`: `integration-check` (OP-P6, OP-P7), step `links-and-integration-check` (OP-P9), step `record-completion` (OP-P10), the Notes (OP-P11). Row R469.
+- **SW103** · corrected · A correction to an archived change appends a passing rerun of the failing part, not a fresh pass of the whole check: route `tasks done` (OP-P1) and step `review-delivery` (OP-P4). Row R470.
+- **SW104** · corrected · Only Complete records `none declared`: `review-delivery` no longer reads that line from Execute (OP-P4), and `integration-check` says who calls it (OP-P6). Row R471.
