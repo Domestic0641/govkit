@@ -125,3 +125,25 @@ Most of these changes are the launch, session and cleanup changes that roadmap i
 - **SW102** · corrected · The reuse, its four conditions and the record `reused from <practice tree id>`: `integration-check` (OP-P6, OP-P7), step `links-and-integration-check` (OP-P9), step `record-completion` (OP-P10), the Notes (OP-P11). Row R469.
 - **SW103** · corrected · A correction to an archived change appends a passing rerun of the failing part, not a fresh pass of the whole check: route `tasks done` (OP-P1) and step `review-delivery` (OP-P4). Row R470.
 - **SW104** · corrected · Only Complete records `none declared`: `review-delivery` no longer reads that line from Execute (OP-P4), and `integration-check` says who calls it (OP-P6). Row R471.
+
+### review
+
+- **SW105** · corrected · An archived correction's record now holds a rerun of the failing part, not a fresh result of the whole check: `review.delivery` step `review-delivery` (OP-P4). Row R780.
+- **SW106** · corrected · Review confirms the recorded rerun and runs no test. The drafted step compared a pass with the correction's tree: `review-delivery` (OP-P4). Row R781.
+- **SW107** · corrected · The no-defect finding rests on the rerun: `review-delivery` (OP-P4). Row R782.
+- **SW108** · placed · The wait across several calls: `reviewer-dispatch`, Definition, as held item H-S12 words it (OP-P25), with `sessions.waiting` › "A short session: wait in your turn" (sessions row SD7). Row R783.
+- **SW109** · corrected · Step 9 of today's delivery review is gone: Review reads no pre-integration record. The drafted `read-delivery`, `review-delivery` and Notes still read and verified one (OP-P3, OP-P4, OP-P5). The flag on a declaration edit now applies only to an archived correction (OP-P4). No new row.
+- **SW110** · placed · As SW108 (OP-P25). Row R784.
+- **SW111** · outside: v1-only · Today's helper's call syntax. Row R785.
+- **SW112** · placed · `sessions.launches` › "A refused or uncertain start" (sessions rows DR10, SD7). Row R786, `rule:sessions.launches`, declared in the review `catalogue-additions.md`.
+- **SW113** · placed · The removed paragraph forbade running `start` again. `sessions.launches` › "A refused or uncertain start" replaces it (SW112). No new row.
+- **SW114** · placed · `sessions.waiting` › "A short session: wait in your turn": call again while the review runs, never start a second reviewer, and change nothing in the worktree until the final result (sessions row SD7). Row R787, `rule:sessions.waiting`, declared in the review `catalogue-additions.md`.
+- **SW115** · placed · A stall gives no partial result: `sessions.waiting` › "When a short wait ends badly", and the Effects of `reviewer-dispatch` (sessions row SD7). Row R788.
+- **SW116** · placed · Sixty minutes in all, the five-minute stall and the reviewer that nobody waits for: `sessions.waiting` › "When a short wait ends badly", with `reviewer-dispatch` as H-S12 words it (OP-P25; sessions row SD7). Rows R789 and R789a to R789c.
+- **SW117** · corrected · Review does not run the declared check on an archived correction: `review-delivery` (OP-P4). Row R790.
+- **SW118** · corrected · The requirement that Review verify the recorded result is removed: `read-delivery` (OP-P3) and `review-delivery` (OP-P4). No new row.
+- **SW119** · corrected · The requirement to flag every declaration edit is removed. The drafted step keeps the flag for an archived correction only, as the kit does (OP-P4). No new row.
+- **SW120** · placed · As SW115. Row R791.
+- **SW121** · placed · As SW116 (OP-P25). Row R792.
+- **SW122** · outside: v1-only · What today's instructions must say about the helper's time limits. The duty itself is SW114's. Row R793.
+- **SW123** · placed · `sessions.waiting` › "A short session: wait in your turn" and "When a short wait ends badly" (sessions row SD7). Row R794.
