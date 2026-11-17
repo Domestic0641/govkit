@@ -967,7 +967,8 @@ Counts by kind of row:
 | S4 the join | Claude Opus 5.5 high | `candidates.md`, `helpers.md`, the held candidates, `brief.md`, `for-owner.md` | done, `S4 candidates` (`7be39915`) to `S4 done` (`d737791c`); 998 rows, 32 questions |
 | S5 audit and replay | Claude Opus 5.5 high | `audit.md`, `replay.md` | done, `S5 audit` (`60232a47`): 60 items, 28 material and 32 minor |
 | Planner judgments and the owner's read | the planner (Claude Fable 5.2 medium), with the owner | J1 to J33, AU1 to AU60, the question put to the owner; the owner's answer, "Appprve all" | done, 2026-11-17, `a33e2a78` to `5a5bd343`; copied into `decisions.md` (`c9966b23`) |
-| F1 decisions applied | Claude Opus 5.5 high | the audit's fixes, `homes.md`, the held items, `helpers.md`, the owner's sheet | done, `F1 homes` (`0a66fb2a`), `F1 held items` (`42ef42b3`), `F1 owner sheet` (`25e4064c`), `F1 done`; check passed |
+| F1 decisions applied | Claude Opus 5.5 high | the audit's fixes, `homes.md`, the held items, `helpers.md`, the owner's sheet | done, `F1 homes` (`0a66fb2a`), `F1 held items` (`42ef42b3`), `F1 owner sheet` (`25e4064c`), `F1 done` (`ccecf8f6`); check passed |
+| F2 spare fix | none | none | not needed: F1 passed `--check final` with nothing undecided |
 
 - **Still open.** No row waits for a decision. Seven held items add no
   text, and two name a helper in `Ref:` (`drafts/mechanics.mapping.md`,
