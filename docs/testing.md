@@ -188,13 +188,20 @@ file has no size, because no tests run.
 
 ### One test run at a time per host
 
-`runTests` holds one host-wide lock, `/tmp/host-test.lock`, for the whole run,
-so `./osgk-test`, the pre-integration check and the practice archive do not
-overlap on this host when run from checkouts that include this runner. Other
-projects and older checkouts are not coordinated. The fast tier waits behind
-an integration run too. The
-lock is taken after the static check and size refusal, before the lane timer
-starts, so waiting does not count toward lane time.
+Heavy runs hold one host-wide lock, `/tmp/host-test.lock`, for the whole run:
+`./osgk-test --integration`, the pre-integration check and the practice
+archive do not overlap on this host when run from checkouts that include this
+runner. The fast tier (`./osgk-test`) does not take the lock and never waits
+behind a heavy run. Other projects and older checkouts are not coordinated
+unless they follow the shared rule in the Kit's
+[Share the host test lock](../.openspec-kit/standards/testing-and-evidence.md#share-the-host-test-lock).
+Each OSGK heavy run is one test group in that rule's sense: one `runTests`
+call (which itself starts a `node --test` process per size). Its limits are
+these: the 240 s lane timeout fails the run after it ends but does not stop
+it; each `node --test` process is stopped by its per-file timeout; and the
+pre-integration check is also stopped by its 900 s check timeout. The lock is
+taken after the static check and size refusal, before the lane timer starts,
+so waiting does not count toward lane time.
 
 - **Holder note:** the holder writes `/tmp/host-test.lock.note` (checkout,
   branch, start time). A run that finds the lock busy prints

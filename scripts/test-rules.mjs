@@ -11,7 +11,7 @@ import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
 import {acquireHostTestLock} from './host-test-lock.mjs';
-import {TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
+import {FAST_TEST_FILES, INTEGRATION_TEST_FILES, TEST_LIMITS, TEST_SIZES} from './test-inventory.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -191,11 +191,21 @@ function pruneRunLogs(logRoot, keep = LOG_RUNS_KEPT) {
   } catch { /* nothing to prune */ }
 }
 
+// Settings for `./osgk-test`: the fast tier never takes the host test lock;
+// the integration tier does (one bounded group run).
+export function tierOptions(integration) {
+  return integration
+    ? {files: INTEGRATION_TEST_FILES, laneBudget: BUDGETS.lane, hostLock: true}
+    : {files: FAST_TEST_FILES, laneBudget: BUDGETS.fastLane, hostLock: false};
+}
+
 // Shared runner. Runs the static check, refuses files without a size, runs
 // one `node --test` per size with that group's file timeout (Node applies
 // `--test-timeout` to each whole file), then checks test, file and lane times
 // from the recorded timings and prints the lane total. Returns the exit code.
-export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase, laneBudget = BUDGETS.lane}) {
+// Takes the host test lock unless `hostLock` is false (the fast tier); an
+// object is passed to `acquireHostTestLock` as its options, `true` means `{}`.
+export async function runTests({files, preload = [], failOnUnresolvedBase, cwd = root, resolveBase, laneBudget = BUDGETS.lane, hostLock = true}) {
   const problems = await staticCheck({cwd, resolveBase});
   const fatal = problems.filter((p) => p.rule !== 'ratchet-base-unresolved' || failOnUnresolvedBase);
   for (const problem of problems) if (!fatal.includes(problem)) process.stderr.write('test-rules: warning: ratchet-base-unresolved; the limits ratchet was not checked\n');
@@ -212,7 +222,7 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
   let logRoot;
   let logDir;
   try {
-    lock = await acquireHostTestLock({cwd});
+    if (hostLock !== false) lock = await acquireHostTestLock({cwd, ...(hostLock === true ? {} : hostLock)});
     dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
     logRoot = join(tmpdir(), 'osgk-test-logs');
     logDir = join(logRoot, `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);

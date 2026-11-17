@@ -6,6 +6,8 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {acquireHostTestLock} from '../scripts/host-test-lock.mjs';
+import {TEST_LIMITS} from '../scripts/test-inventory.mjs';
+import {runTests, tierOptions} from '../scripts/test-rules.mjs';
 
 const modulePath = fileURLToPath(new URL('../scripts/host-test-lock.mjs', import.meta.url));
 
@@ -93,4 +95,44 @@ test('the lock is released when the holding process is killed', {skip: flockSkip
     assert.equal(result.status, 'held');
     result.release();
   } finally { child.kill('SIGKILL'); }
+}));
+
+test('the fast tier never waits on a held lock; heavy runs do', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const marker = process.env.OSGK_HOST_TEST_LOCK;
+  delete process.env.OSGK_HOST_TEST_LOCK;
+  const realWrite = process.stderr.write;
+  let stderr = '';
+  process.stderr.write = (chunk) => { stderr += chunk; return true; };
+  let timer;
+  let heavy;
+  const resolveBase = () => TEST_LIMITS; // current limits as the base: the ratchet passes and no git runs
+  const holder = await acquireHostTestLock({lockPath, env: cleanEnv(), cwd: '/holder/checkout', write() {}});
+  try {
+    assert.equal(holder.status, 'held');
+    // Positive control: a run that takes the lock does wait behind the holder.
+    let settled = false;
+    heavy = runTests({files: [], hostLock: {lockPath}, resolveBase}).then((code) => { settled = true; return code; });
+    for (let waited = 0; !/waiting for the host test lock/.test(stderr) && waited < 10000; waited += 50) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    assert.match(stderr, /waiting for the host test lock/);
+    assert.equal(settled, false);
+    // Claim: with the lock still held, a run with hostLock false does not wait.
+    stderr = '';
+    const guard = new Promise((resolve) => { timer = setTimeout(resolve, 5000, 'timed out'); });
+    const fast = await Promise.race([runTests({files: [], hostLock: false, resolveBase}), guard]);
+    clearTimeout(timer);
+    assert.equal(fast, 0);
+    assert.doesNotMatch(stderr, /waiting for the host test lock/);
+    holder.release();
+    assert.equal(await heavy, 0);
+  } finally {
+    clearTimeout(timer);
+    holder.release();
+    if (heavy) await heavy; // the pending heavy call is released and awaited even when an assertion failed
+    process.stderr.write = realWrite;
+    if (marker !== undefined) process.env.OSGK_HOST_TEST_LOCK = marker;
+  }
+  assert.equal(tierOptions(false).hostLock, false);
+  assert.equal(tierOptions(true).hostLock, true);
 }));

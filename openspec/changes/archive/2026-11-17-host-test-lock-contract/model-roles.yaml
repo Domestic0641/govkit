@@ -1,0 +1,31 @@
+# Change overlay for host-test-lock-contract (owner, 2026-11-16 launch
+# approval: "opus low as the planner, fable low as the revewer, and sonnet
+# medium as the xecutor"). All Claude models use the claude-bridge provider.
+# The isolated Stage 1 reviewers of Plan Review and Change Review use Fable.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-change-review
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  worker:
+    workflows:
+      - osgk-change-execute
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
