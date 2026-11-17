@@ -1,0 +1,69 @@
+1302 rows
+drafts: drafts/review.md; the strict, tracing and cross-ledger checks run
+  action:change.complete: 16
+  action:change.execute: 4
+  action:change.write: 5
+  action:review.delivery: 85
+  action:review.dispose: 78
+  action:review.planning: 79
+  action:review.worker: 9
+  command: 97
+  fact: 3
+  information: 17
+  left-to: 13
+  out-of-scope: 292
+  preamble: 35
+  profile: 7
+  routing-layer: 24
+  rule: 314
+  superseded: 181
+  tool: 43
+47 warnings:
+ - R155: source ".agents/skills/osgk-change-review/SKILL.md#Stage 1 — inspect and challenge ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R155a: source ".agents/skills/osgk-change-review/SKILL.md#Stage 1 — inspect and challenge ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R155b: source ".agents/skills/osgk-change-review/SKILL.md#Stage 1 — inspect and challenge ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R155c: source ".agents/skills/osgk-change-review/SKILL.md#Stage 1 — inspect and challenge ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R155d: source ".agents/skills/osgk-change-review/SKILL.md#Stage 1 — inspect and challenge ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R780: goes to action:review.delivery but no distillation group lists it
+ - R781: goes to action:review.delivery but no distillation group lists it
+ - R782: goes to action:review.delivery but no distillation group lists it
+ - R783: goes to command:reviewer-dispatch but no distillation group lists it
+ - R784: goes to command:reviewer-dispatch but no distillation group lists it
+ - R785: goes to command:reviewer-dispatch but no distillation group lists it
+ - R786: goes to rule:sessions.launches but no distillation group lists it
+ - R787: goes to rule:sessions.waiting but no distillation group lists it
+ - R788: goes to command:reviewer-dispatch but no distillation group lists it
+ - R789a: goes to action:review.worker but no distillation group lists it
+ - R789c: goes to rule:review.isolation but no distillation group lists it
+ - R790: goes to action:review.delivery but no distillation group lists it
+ - R791: goes to command:reviewer-dispatch but no distillation group lists it
+ - R792: goes to command:reviewer-dispatch but no distillation group lists it
+ - R794: goes to rule:sessions.waiting but no distillation group lists it
+ - change R468c: goes to action:review.delivery/step:review-delivery, an action review drafts, and review's distillation does not cite it
+ - complete R8c: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R9a: goes to action:review.delivery/step:outcome-evidenced, an action review drafts, and review's distillation does not cite it
+ - complete R30b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R32a: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R37c: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R38: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R39: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R139b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R145b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R148c: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R155b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R157c: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R158b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R160a: goes to action:review.delivery/step:outcome-evidenced, an action review drafts, and review's distillation does not cite it
+ - complete R161b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - complete R171b: goes to action:review.dispose/step:correction-reach, an action review drafts, and review's distillation does not cite it
+ - execute R76c: goes to action:review.dispose/step:verify-each-finding, an action review drafts, and review's distillation does not cite it
+ - execute R95b: goes to action:review.delivery/step:read-delivery, an action review drafts, and review's distillation does not cite it
+ - execute R99c: goes to action:review.dispose/route:rework, an action review drafts, and review's distillation does not cite it
+ - execute R114: goes to action:review.dispose/step:verify-each-finding, an action review drafts, and review's distillation does not cite it
+ - execute R133c: goes to action:review.dispose/route:revise-sequence, an action review drafts, and review's distillation does not cite it
+ - execute R142: goes to action:review.dispose/step:verify-each-finding, an action review drafts, and review's distillation does not cite it
+ - execute R143c: goes to action:review.delivery/step:read-delivery, an action review drafts, and review's distillation does not cite it
+ - execute R148a: goes to action:review.delivery/step:read-delivery, an action review drafts, and review's distillation does not cite it
+ - execute R250c: goes to action:review.delivery/step:review-delivery, an action review drafts, and review's distillation does not cite it
+ - execute R466c: goes to action:review.delivery/step:review-delivery, an action review drafts, and review's distillation does not cite it
+0 problems

@@ -1,0 +1,120 @@
+2767 rows
+drafts: framework.md restricted to the 0 actions adopted in history/adopted-drafts/frame.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
+  action:change.complete: 17
+  action:change.execute: 23
+  action:change.propose: 24
+  action:change.write: 34
+  action:execute.worker: 4
+  action:review.delivery: 73
+  action:review.planning: 8
+  command: 262
+  dropped: 14
+  fact: 40
+  information: 45
+  left-to: 607
+  out-of-scope: 529
+  preamble: 25
+  profile: 13
+  routing-layer: 242
+  rule: 339
+  superseded: 425
+  tool: 43
+97 warnings:
+ - R275: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2324: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2325: source ".openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶7" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R2298: goes to command:model-roles but no distillation group lists it
+ - R2300: goes to profile:user-selected but no distillation group lists it
+ - R2310: goes to command:model-roles but no distillation group lists it
+ - R2311a: goes to command:session-launch but no distillation group lists it
+ - R2311d: goes to command:session-launch but no distillation group lists it
+ - R2311f: goes to command:session-launch but no distillation group lists it
+ - R2313: goes to command:session-launch but no distillation group lists it
+ - R2323: goes to command:session-launch but no distillation group lists it
+ - R2326: goes to command:integration-check but no distillation group lists it
+ - R2327: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2329: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2330: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2331: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2343: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2344a: goes to command:session-launch but no distillation group lists it
+ - R2344d: goes to command:session-launch but no distillation group lists it
+ - R2345a: goes to rule:review.isolation but no distillation group lists it
+ - R2345b: goes to preamble:blocked-route but no distillation group lists it
+ - R2346: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2347: goes to rule:review.isolation but no distillation group lists it
+ - R2348: goes to rule:review.isolation but no distillation group lists it
+ - R2352a: goes to command:session-launch but no distillation group lists it
+ - R2354: goes to command:session-launch but no distillation group lists it
+ - R2356: goes to profile:user-selected but no distillation group lists it
+ - R2357: goes to command:session-launch but no distillation group lists it
+ - R2365: goes to command:model-roles but no distillation group lists it
+ - R2369: goes to preamble:context-rules but no distillation group lists it
+ - R2370: goes to command:model-roles but no distillation group lists it
+ - R2371: goes to preamble:context-rules but no distillation group lists it
+ - R2372: goes to command:session-launch but no distillation group lists it
+ - R2374: goes to command:session-launch but no distillation group lists it
+ - R2375: goes to command:session-launch but no distillation group lists it
+ - R2376a: goes to profile:planner but no distillation group lists it
+ - R2376c: goes to profile:planner but no distillation group lists it
+ - R2377b: goes to profile:user-selected but no distillation group lists it
+ - R2379a: goes to command:session-launch but no distillation group lists it
+ - R2380: goes to command:integration-check but no distillation group lists it
+ - R2381: goes to command:worktree but no distillation group lists it
+ - R2382: goes to command:worktree but no distillation group lists it
+ - R2388: goes to command:worktree but no distillation group lists it
+ - R2389: goes to command:worktree but no distillation group lists it
+ - R2391: goes to command:session-launch but no distillation group lists it
+ - R2392: goes to rule:sessions.launches but no distillation group lists it
+ - R2393: goes to rule:sessions.launches but no distillation group lists it
+ - R2394: goes to rule:sessions.launches but no distillation group lists it
+ - R2395: goes to rule:sessions.launches but no distillation group lists it
+ - R2397: goes to command:session-launch but no distillation group lists it
+ - R2398: goes to command:model-roles but no distillation group lists it
+ - R2399: goes to command:model-roles but no distillation group lists it
+ - R2401: goes to command:model-roles but no distillation group lists it
+ - R2402a: goes to command:session-launch but no distillation group lists it
+ - R2402d: goes to command:session-launch but no distillation group lists it
+ - R2402f: goes to command:session-launch but no distillation group lists it
+ - R2403: goes to rule:sessions.launches but no distillation group lists it
+ - R2405: goes to rule:sessions.launches but no distillation group lists it
+ - R2406: goes to preamble:context-rules but no distillation group lists it
+ - R2407a: goes to command:session-launch but no distillation group lists it
+ - R2410: goes to command:session but no distillation group lists it
+ - R2418: goes to rule:sessions.orchestration but no distillation group lists it
+ - R2419: goes to rule:sessions.orchestration but no distillation group lists it
+ - R2420: goes to command:session but no distillation group lists it
+ - R2422: goes to command:session-launch but no distillation group lists it
+ - R2425: goes to rule:sessions.launches but no distillation group lists it
+ - R2426: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2429: goes to command:branch-cleanup but no distillation group lists it
+ - R2431: goes to command:integrate but no distillation group lists it
+ - R2432: goes to command:integrate but no distillation group lists it
+ - R2433: goes to command:integrate but no distillation group lists it
+ - R2438a: goes to command:session-launch but no distillation group lists it
+ - R2439: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2440: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2442: goes to rule:sessions.waiting but no distillation group lists it
+ - R2443: goes to command:session-launch but no distillation group lists it
+ - R2444: goes to command:session-launch but no distillation group lists it
+ - R2447: goes to command:worktree but no distillation group lists it
+ - R2449: goes to command:session-launch but no distillation group lists it
+ - R2456: goes to command:worktree but no distillation group lists it
+ - R2457: goes to command:session but no distillation group lists it
+ - R2458: goes to command:session but no distillation group lists it
+ - R2459: goes to command:session-launch but no distillation group lists it
+ - R2460: goes to rule:sessions.launches but no distillation group lists it
+ - R2461: goes to command:session but no distillation group lists it
+ - R2463: goes to command:session but no distillation group lists it
+ - R2464: goes to rule:sessions.launches but no distillation group lists it
+ - R2465: goes to command:session but no distillation group lists it
+ - R2466: goes to command:session but no distillation group lists it
+ - R2467: goes to command:session but no distillation group lists it
+ - R2468: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R2469: goes to command:reviewer-dispatch but no distillation group lists it
+ - R2470: goes to command:session-launch but no distillation group lists it
+ - R2471: goes to command:session-launch but no distillation group lists it
+ - R2473: goes to command:session-launch but no distillation group lists it
+ - R2474: goes to command:session-launch but no distillation group lists it
+ - R2475: goes to command:reviewer-dispatch but no distillation group lists it
+0 problems

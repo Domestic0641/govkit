@@ -633,3 +633,64 @@ In every run the agent ran `./osgk session find` (two runs also `./osgk session-
 - **Commit:** `2bcb22a2` (`A4b decisions`).
 - **Automated Evidence 7:** `git log 03d40b79..HEAD -- openspec-kit2`
   lists no commit.
+
+### 6.2 F1, the owner's answers applied (launch 8)
+
+- **Launch:** the D2 form with `sittings/f1-apply-answers.md` (last
+  changed at `6fb472b50`; Plan Review stable at `17e599cc0`),
+  `claude-bridge/claude-fable-5-2`, medium, `--approval "One chnage /
+  Confirm (...); task file as reviewed at 17e599cc0 (Plan Review stable
+  after the owner's stop, OA1-OA14)"`. B = `3851a5381`. No per-launch
+  question (1.2).
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `99acc410-6b06-4ada-8443-d5f7e513e17c`, at 22:22Z. Requested and
+  observed pi / `claude-bridge/claude-fable-5-2` / medium, as D1 requires.
+- **Wait:** one `paseo wait --timeout 3300`; idle.
+- **Check (D2 step 5):** passed.
+  - Commits after B, in order: `9f047edf8 F1 answers`, `8578e2f6f F1
+    audit items`, `e69cd6efa F1 owner sheet`, `7a6aff2ca F1 done`.
+    Worktree clean. `git diff --check B HEAD` prints nothing.
+  - Paths: `N/ops/40-answers.md`, `N/for-owner.md` (part 5) and
+    `N/progress.md` (note "F1, 2026-11-17") only.
+  - The script's `check ops` prints `ok` (434 operations). The note's
+    "Undecided" says "Nothing", and it has a "Rewrite coverage" table.
+  - 28 operations, OP-A1 to OP-A28: OA1 is OP-A1 to OP-A25; OA12 is
+    OP-A26 and OA13 is OP-A27, each matching the owner-approved text of
+    `C/plan-review.md` exactly; `routing.progress` "the owner" is OP-A28.
+    OA2 to OA11 and OA14 get none. AU1 to AU4 get none, as disposed; AU3's
+    sentence is in part 5 of the sheet.
+  - F1's always-on sha256 is `9d4aada1…83cf8`, different from L1's
+    `ce6fa2a5…3233` because OP-A26 to OP-A28 change always-on rules.
+    Task 6.3 handles this.
+- **F1's notes for the orchestrator:** `W/HANDOFF.md` item 44 and the two
+  C1 items (OA10, OA11) are written by task 8.2 (design D6, step 6). Part 1
+  of the sheet, choice 4, still says "the user"; part 5 records OP-A28.
+- **Archive:** idle confirmed; `paseo archive` returned `archived` at
+  2026-11-17T22:26:44Z. 8 of 11 launches used.
+
+### 6.3 The final candidate (candidate 2) built and checked
+
+- **`apply drafts`:** `ok`; no draft file changed (the corrected drafts
+  were committed before the stop), so there is no `A4b drafts corrected`
+  commit.
+- **Traceability proof (Automated Evidence 2):** the twelve mapping-checker
+  runs from W, plain and `--strict`, for planning, frame, change, review,
+  execute and complete: each `0 problems`
+  (`C/evidence/final-<ledger>[-strict].txt`).
+- **Folder:** `~/.cache/osgk-work/a4b/candidate-3`, the next unused `<n>`.
+  The evidence files keep the task's names (`candidate-2-*`).
+- **`build --out`:** `ok`, 52 files changed by ops.
+- **`check-framework.mjs --framework`, from K:** 40 lines `ok` and one
+  `FAIL parser forms: preamble topics`, as expected; no other failing line
+  (`C/evidence/candidate-2-check.txt`).
+- **`verify --candidate`:** 53 files read, `ok`
+  (`C/evidence/candidate-2-text.txt`).
+- **Always-on set (the candidate for L2):**
+  - candidate: `/home/ubuntu/.cache/osgk-work/a4b/candidate-3`
+  - set: `/home/ubuntu/.cache/osgk-work/a4b/candidate-3-always-on.txt`
+    (205 lines)
+  - sha256: `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`,
+    equal to F1's build
+  - taken as in task 4.2 (standard output without the `ok` line)
+- **L2 needed:** the sha256 differs from task 4.2's (`ce6fa2a5…3233`),
+  because OP-A26 to OP-A28 change always-on rules.

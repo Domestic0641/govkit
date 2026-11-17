@@ -108,7 +108,7 @@ the application of the answers, and never tick these tasks.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: the owner's stop before adoption (design D7)"; that its subsection "Audit dispositions" holds an `AU<n>` for every item of `N/audit.md`; that its subsection "Owner's answers" holds an `OA<n>` for every question of `N/for-owner.md`, word for word, with the sorting of each; that, if `C/live-check/results.md` records the label as lost, its subsection "State line" holds the exact text and the owner's answer; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
   - Copy these subsections word for word into `N/decisions.md` under a new heading "The owner's stop", with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
   - Commit `A4b decisions`, and record the commit in `C/evidence.md`. Confirm again that no commit between the base and this one touches `openspec-kit2` (Automated Evidence 7).
-- [ ] 6.2 Launch F1 (`C/sittings/f1-apply-answers.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 6.2 Launch F1 (`C/sittings/f1-apply-answers.md`), wait and check per design D2, then archive and record. Expected:
   - commits `F1 answers`, `F1 audit items`, `F1 owner sheet` and, last, `F1 done`;
   - `N/ops/40-answers.md`, part 5 of `N/for-owner.md`, and a handoff note that lists each decision and the operations that apply it, with its "Rewrite coverage" rows; no other path changed;
   - the script's `check ops` prints `ok`, and the handoff note lists nothing under "Undecided". Otherwise go to task 7.1.
