@@ -32,3 +32,7 @@
 - Temporary trigger `push: branches: [main, change/report-only-ci]` pushed at `HEAD` after `48e6200a1`. Run https://github.com/Domestic0641/openspec-governance-kit/actions/runs/44015956304: Fast tier passed; Change lane failed (exit 1); artifact step ran.
 - Cause 1: `actions/checkout` is shallow, so tests needing history/tags failed (`v1.10.0^{commit}`, `v1.12.0^{commit}` unknown; `ratchet-base-unresolved`). Cause 2: the pinned OpenSpec runtime store was absent (`runtime_store_unavailable: /home/runner/.local/share/osgk/rt`), failing the archive-rehearsal tests as `setup-failed`.
 - Fix (fix cycle 1 of 3): `fetch-depth: 0` on checkout, and a step `./osgk runtime prepare --approve` before the tests. Checked locally: the prepare command succeeds into an empty temporary HOME. No change to limits, lifecycle or lock contract.
+
+## Hosted proof complete (tasks 3.2-3.4)
+
+- Run 2 (44016439409) passed; temporary trigger removed and pushed; details in `evidence/ci-run.md`; docs section carries the hosted measurement line. Blocker above resolved by option 1.

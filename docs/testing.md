@@ -242,6 +242,10 @@ local results. Whether lifecycle should use CI results is roadmap Item 5b. The
 job has a 15-minute timeout, read-only permissions and no secrets, and a newer
 run of the same ref cancels an older one.
 
+Hosted measurement (2026-11-17): on a 2-CPU, 7.9 GiB runner the fast tier took
+3.9 s and the change lane 204.4 s, over its 120 s budget and under its 240 s
+timeout. Details: the change's `evidence/ci-run.md`.
+
 ### Audit, 2026-11
 
 The `audit-tests` change checked all 23 files then in the suite against these rules, their
