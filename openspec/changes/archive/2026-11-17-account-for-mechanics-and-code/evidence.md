@@ -644,3 +644,91 @@ test-rules: lane: 150.3 s of 120 s budget, 240 s timeout (over budget)
 test-rules: full output: /tmp/osgk-test-logs/2026-11-17T13-37-28-483Z-3664874
 pre-integration check: mode=full base=9c653adef8240737a071c8c64c9d852d328442a2 (openspec/changes/account-for-mechanics-and-code/model-roles.yaml changes kit behaviour)
 ```
+
+## Change Complete
+
+### Completion guard (2026-11-17)
+
+- **Authority:** Human Acceptance 1 passed with the owner's "Approve and
+  complete" (2026-11-17), recorded in `findings.md`, "Round 2".
+- **Review record:** round 2 of `findings.md`, stable at the delivery
+  `98cd6c76`. The accepted checkpoint is **A** = `952d0171`. Between
+  `98cd6c76` and **A** only `findings.md` changed. No review blocker is
+  open, so no waiver applies.
+- **Diagnostics at A:** `openspec status` reports planning complete, with
+  specs `skipped` (`skip_specs: true`, no delta files). 17 of 17 tasks are
+  done. `openspec validate --strict` passes.
+- **Target:** **T** = `main` = `origin/main` = `46c90410`. Paths that **T**
+  changed since the base `9c653ade` share nothing with this change's paths.
+- **Links:** the four Markdown links in the change folder all point inside
+  it, so the archive move leaves them working. No Markdown link elsewhere
+  points to the active change folder. The code-span mentions in
+  `M/progress.md`, `M/README.md`, `M/decisions.md` and `M/audit.md` record
+  where the sources were read at the time. They are left unchanged.
+- **Used improvement packets:** none (proposal, "Improvement packet scan").
+
+### Roadmap status
+
+- **Item:** `roadmaps/action-framework-conversion/roadmap.md`, "A1d.
+  Account for every mechanical step and code-held behaviour", read at
+  **T**.
+- **State before the edit:** the file was the same at **T** and on this
+  branch, sha256 `3bbd457c20817b957869bb5ca4c1478a71c864532ddad50c59408ee12016e950`.
+- **Edit:** the Status list item changes from "Proposed." to
+  `Done; [account-for-mechanics-and-code](../../openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/).`
+
+### Practice archive and pre-integration check
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+account-for-mechanics-and-code --target-ref 46c90410a9f945d6c054dfd8c4e2c699bccaada6
+--run-integration-check --roadmap-file
+roadmaps/action-framework-conversion/roadmap.md --json`
+
+- **Result:** `passed`. The whitespace checks `synchronized-specs` and
+  `prospective-integration` both returned status 0, with no findings.
+  `specCombination`: `passed`, no comparisons (no spec deltas).
+- **Pre-integration check:** `pass`, on tree
+  `699c8f0233eacd64e18f1993b45c6d8a116e119b` over **T** `46c90410`. The
+  declaration came from **T**, digest
+  `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, and
+  is the same on the change branch, so it ran once. The command was
+  `node scripts/pre-integration-check.mjs`; it exited 0 after 120621 ms.
+- **Saved rehearsal:** `/tmp/a1d-complete/rehearsal.json`, which is outside
+  the repository.
+
+### Archive
+
+- **Command:** `node .openspec-kit/bin/openspec-native.mjs archive
+  account-for-mechanics-and-code --json --yes`. It exited 0 with
+  `archivedAs` `2026-11-17-account-for-mechanics-and-code` and
+  `specsUpdated: false`, with no warnings. No `--skip-specs` and no
+  `--no-validate` flag was used, because the `skip_specs: true` metadata
+  covers it.
+- **Comparison:** `openspec-archive-rehearsal.mjs --compare-synced
+  /tmp/a1d-complete/rehearsal.json` returned `passed`, with no divergent
+  paths.
+- **State:** `openspec/changes/account-for-mechanics-and-code/` no longer
+  exists. The change is only at
+  `openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/`.
+  No accepted specification changed. `openspec validate --specs --strict`
+  passed 29 of 29.
+- **Links:** no rewrites were needed. The four internal links still
+  resolve from the archive path. The roadmap's A1d Status link now
+  resolves to the archive folder.
+
+### Strategy reconciliation
+
+The published strategy at **T** was compared with the accepted delivery.
+Besides the Done edit, one consequence is material, so it goes to Roadmap
+Develop as a separate step after integration. Nothing else in the roadmap
+is written in this completion.
+
+- A4b's outcome lists, with their exact text, the held items that it
+  adopts from A6a (`drafts/routing.mapping.md`) and from A6b
+  (`drafts/sessions.mapping.md`). It does not list A1d's 78 held items in
+  `drafts/mechanics.mapping.md` (H-M1 to H-M88; 10 are withdrawn). It
+  names only the update of the helper list in `rule-mechanics.md`.
+- When the owner accepted the inventory, they also accepted a narrowing of
+  the replay proof (J37): RP10, RP16 and RP17 of the cost record have no
+  home, and no helper for session cost totals is added. The roadmap may
+  need to record this for A4b or the runtime.
