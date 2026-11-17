@@ -729,8 +729,13 @@ planning, frame, change and rules files and a README. Then:
     unreachable drafts-mode code of `framework-server.mjs` (C1, C9); the
     adapter text outside `framework.md` until the parser reads more
     sections (C1), unless the owner chose otherwise; each live claim that
-    is a recorded limitation (the runtime, before cutover); and each
-    entry the register marks as held for another owner.
+    is a recorded limitation (the runtime, before cutover); each
+    entry the register marks as held for another owner; the eight
+    shared-checkout questions (Q2 to Q9 of `N/for-owner.md`), which the
+    owner deferred until the decision on where ideas and changes live
+    in Git, with their recommended answers kept there as input; and the
+    owner's open question whether a cited rule is shown in full or by a
+    reference the agent can fetch (the runtime's renderer).
 
 The orchestrator applies the documentation writing rules to the STATUS
 section and the README texts, and records that in `C/evidence.md` (the
@@ -892,7 +897,9 @@ Acceptance 1 comes after Change Review.
   within D2's recovery; a twelfth launch; a sitting that writes outside
   its paths; a sitting that fails its check, or a second interruption; a
   sitting not idle after 8 hours; a whitespace finding D2 does not cover;
-  a live batch that exhausts its budget, or an L2 that fails; an
+  a live batch that exhausts its budget, or an L2 that fails (a claim
+  that the owner's answers accept as a recorded limitation when it fails
+  is recorded and does not stop the run); an
   escalation section that lacks a disposition, an answer or a result, or
   that leaves a meaning change open, when execution resumes; a write to K
   that would come before the commit `A4b decisions`; and a check of D6

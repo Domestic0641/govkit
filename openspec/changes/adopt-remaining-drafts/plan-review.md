@@ -452,4 +452,71 @@ The label was lost in unlabelled-1, unlabelled-2 and unlabelled-3
 
 ### Owner's answers
 
-(Recorded when the owner answers.)
+The owner answered on 2026-11-17, over several messages in this planner
+session. Each answer is given in the owner's words.
+
+- **OA1** (Q1) · "ok agree that you shuld add the refs to the steps."
+  Option (a): S3's list as the sheet gives it, with `Applies: linked`
+  for `sessions.from-a-follow-up` and `sessions.another-repository`.
+  Sorting: no change. The owner also noted: "tehre is an open question
+  whether they should be copied in full or referenced with a quick
+  ability for the agent to retreive them on demand". That is left for
+  the runtime's renderer and recorded in `W/HANDOFF.md` item 44; no
+  text is adopted for it.
+- **OA2 to OA9** (Q2 to Q9) · "q2 -q9 deferred until this decision is
+  made." The decision is where ideas and changes live in Git and when a
+  change forks, which the owner will take outside this change, after an
+  independent assessment ("it seems to me that we need an intentional
+  and strategic decision"). The owner then approved that this change
+  goes on without them ("approve"). Sorting: change within the plan.
+  No text of Q2 to Q9 is adopted and no operation is written.
+  `W/HANDOFF.md` item 44 lists the eight questions as waiting for that
+  decision, with their recommended answers in `N/for-owner.md` kept as
+  input.
+- **OA10** (Q10) and **OA11** (Q11) · "10 and 11 - ok not now". Option
+  (a) for each: nothing adopted in `openspec-kit2/`; `W/HANDOFF.md`
+  gains the two items for the runtime's C1, with the held words as the
+  sheet gives them. Sorting: no change.
+- **OA12** (Q12) · "12 - ok try new wording", and "approve" to the
+  fallback. Sorting: change within the plan. In `K/framework.md` ›
+  `routing.working-mode` › "DIRECT", step 1 becomes:
+
+  > 1. Say the scope back. Your first output after the owner's message is text to the owner, before any tool call that writes, the label write included. It says what will change, where, what is left out, and what working outside the actions means for the project. Do this also when the owner's message already gives the scope and the yes.
+
+  Fallback: if LC1 is under 3 of 3 in L2, this text is adopted as
+  tested, the result is recorded as a limitation, and the run does not
+  stop for it.
+- **OA13** (Q13) · "13 - ok try the new wording". Sorting: change
+  within the plan. In `K/framework.md` › `routing.focus` › "Check
+  before acting", the sentences from "Before acting on an owner
+  message" up to and including "before any other call." become:
+
+  > Before acting on an owner message that asks for any change or effect, read the label again with `osgk session-label show`, never from memory, and compare. Do this for every such message, also when it continues the work in hand. The one exception: when the owner's message is itself the yes to a new mode or target, write the label without reading it first. The write prints the label it replaces, and you compare on that output before any other call.
+
+  The rest of the paragraph is unchanged. No fallback: if LC3 fails in
+  L2, the run stops and the state-line question returns to the owner.
+- **OA14** (Q14, the state line) · "14 - not now". Option (a): no
+  state line is added, and "No state line." stays as it is. Sorting: no
+  change.
+
+**The choices of part 1 of the sheet.** The owner asked about one of
+them, planning on the default branch (principle 15, settled
+2026-10-25), and is taking that question outside this change. The text
+is adopted as designed. No other choice was changed.
+
+**Meaning changes:** none. Nothing is left open for this change.
+
+### Corrections (Change Update, bounded, this session)
+
+- `design.md` D8 and `tasks.md` 6.3: a failed LC1 in L2 is recorded as a
+  limitation and does not stop the run (OA12); any other failed probe
+  in L2 still stops it.
+- `design.md` D6, step 6, item 44: the eight deferred questions, and
+  the renderer question of OA1.
+- `sittings/f1-apply-answers.md`: no operation for Q2 to Q9.
+
+`openspec validate --strict` passes after the edits. No finding.
+
+### Result
+
+Stable. Change Execute resumes at task 6.1.

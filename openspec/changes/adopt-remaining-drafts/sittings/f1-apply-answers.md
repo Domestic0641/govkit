@@ -75,7 +75,8 @@ in `N/progress.md`.
      `N/decisions.md` still shows one as open, stop and say so in your
      handoff note.
    For the shared-checkout questions, the operations put each adopted
-   text into the item the sheet named. For a failed live claim, they
+   text into the item the sheet named; where the owner deferred a
+   question, write no operation for it. For a failed live claim, they
    write the wording the owner chose, or nothing when the owner accepted
    the limitation. For a state line, they write it only if the owner
    approved one, with the text and the place that the subsection "State
