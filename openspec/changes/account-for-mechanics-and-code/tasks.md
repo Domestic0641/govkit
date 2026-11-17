@@ -69,7 +69,7 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 5. The planner's judgments and the owner's read applied
 
-- [ ] 5.1 Escalate to the planner for its judgments and the owner's read (design D6). Tasks 5.2 onward need them, and Change Execute may supply neither.
+- [x] 5.1 Escalate to the planner for its judgments and the owner's read (design D6). Tasks 5.2 onward need them, and Change Execute may supply neither.
   - Record the escalation in `C/evidence.md` under "Execute escalation: planner judgments and owner's read (design D6)": the unmet condition, the paths and commits of `M/brief.md`, `M/audit.md` and `M/for-owner.md`, and that no independent work remains.
   - Tick this task and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
   - Run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --note "Execute escalation: planner judgments and owner's read (design D6)"`.

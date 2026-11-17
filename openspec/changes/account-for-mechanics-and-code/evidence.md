@@ -193,3 +193,33 @@ Change Execute records, in task order. Short names follow `tasks.md`
   `--check final`. Left unedited (S5 fixes nothing); listed for F1 and
   the planner.
 - **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`.
+
+## Execute escalation: planner judgments and owner's read (design D6)
+
+- **Unmet condition:** tasks 5.2 onward need the planner's judgments
+  (`J<n>` for every question of `M/brief.md`, one for the `single` rows,
+  `AU<n>` for every item of `M/audit.md`) and the owner's answers to parts
+  1 to 3 of `M/for-owner.md`, recorded in a section of `C/plan-review.md`
+  with this heading. The confirmed plan requires them before F1, and Change
+  Execute may supply neither. This is a missing prerequisite under Change
+  Execute's stopping rule.
+- **Inputs for the planner** (all on `change/account-for-mechanics-and-code`):
+
+  | Path | Last commit | Holds |
+  |---|---|---|
+  | `M/brief.md` | `d737791c` (S4 done) | Q1–Q32; 304 `single`, 694 `open` rows |
+  | `M/audit.md` | `60232a47` (S5 audit) | A1–A60: 28 material, 32 minor |
+  | `M/for-owner.md` | `d737791c` (S4 done) | Parts 1–3 written (Q1–Q18); parts 4–5 empty |
+
+  Also for the planner: `M/README.md`, `M/progress.md`, `M/replay.md`,
+  `M/candidates.md`, and `M/opinions.md` (read only after the
+  judgments, D6). Launches used: 5 of 7 (S1–S5).
+- **Independent work:** none remains. F1 applies the decisions, and tasks
+  5.2 to 7.4 depend on F1.
+- **Points for the planner from the sittings' notes:** S4 found a stray
+  `` `undefined` `` in the Fact column of FN10–FN43 and an omission in O46;
+  `H-R1` names three different held items across three mapping files; S5's
+  note wrongly names a `--check replay` option.
+- **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
+  osgk-plan-review --note "Execute escalation: planner judgments and
+  owner's read (design D6)"`, after this record is checkpointed.
