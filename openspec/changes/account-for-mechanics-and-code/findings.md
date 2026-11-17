@@ -370,7 +370,27 @@ asked for one inventory that works in four directions. Each is delivered:
 | Automated Evidence 6: The planner decided from balanced facts | passed | The audit's part 8, the planner's own sample (J33), and the record that the judgments were committed before `opinions.md` was read |
 | Automated Evidence 7: Scope held and the front end works | passed | The path list and both front-end checks, rerun in this round |
 | Automated Evidence 8: Each sitting is recorded and the plan is valid | passed | Seven launches, S1 to S5, F1 and F2, each on Claude Opus 5.5 high; `openspec validate --strict` |
-| Human Acceptance 1: The owner accepts the inventory | pending | Put to the owner after this round, with the cost-record point of J37 |
+| Human Acceptance 1: The owner accepts the inventory | passed | The owner's "Approve and complete" (2026-11-17), recorded under "Human Acceptance" below |
+
+### Human Acceptance
+
+- **Human Acceptance 1: The owner accepts the inventory.** Result:
+  **passed**.
+  - **Question put (2026-11-17):** "Do you accept the inventory, including
+    the cost-record narrowing, and approve starting Change Complete?" It
+    came with the three files to read, the cost-record point of J37 with
+    the planner's recommendation to accept it, and the five points still
+    unknown.
+  - **Owner's reply, word for word (2026-11-17):** "Approve and complete"
+  - **What it settles:** the inventory is accepted for A4b to adopt from.
+    The narrowing of the replay proof (J37) is accepted: RP10, RP16 and
+    RP17 have no home, and no helper for session cost totals is added.
+    Change Complete is approved to start.
+  - **Limit:** the owner had asked where to review the inventory and was
+    given the file list. The record does not show which files were read.
+
+Acceptance readiness: ready for Change Complete at the reviewed delivery
+`98cd6c76`. Later commits change only `findings.md`.
 
 ### Stage 1 result, word for word
 
