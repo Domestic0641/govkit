@@ -2,10 +2,38 @@
 
 ## Current result
 
-Stable after the 2026-11-16 Item 3f (shared host lock contract) addition;
-see the Item 3f review below.
+Stable after the 2026-11-17 Fable advisory update (lane budget accepted,
+Item 3g, Item 5b narrowed, CPU-priority idea); see its review below.
+
+## Review: Fable advisory update (2026-11-17)
+
+- **Entry:** automatic from Authoring; coverage bounded (the A–E edits);
+  rigor Focused; context-integrated.
+- **Checked:** each edit matches the approved preview; Item 3g's boundary
+  keeps final gates full and leaves the improvement packet unused; Item 3g
+  sits outside the dependency arrows, matching "Dependencies: None"; Item
+  5b's rejected options agree with the existing boundary (Kit defines the
+  lane, not where it runs); the closed lane follow-up keeps the CPU-time
+  decision open; the Deferred note on `area-based-test-selection` still
+  holds (Item 3e re-measured; awaits 5a).
+- **Findings:** none blocking. Result: stable.
 
 ## History and authority
+
+- **Fable advisory update (owner, 2026-11-17):** after a read-only Fable 5.2
+  (low) work session on "What is my best way to alleviate my testing woes"
+  (Paseo `30a9d8e8`), the owner asked: "Can we capture some of the other
+  Fables recommendations in the roadmap?" and gave "Approved." to the
+  presented parts A–E: A close the lane follow-up at 120 s; B Item 3g (fix
+  rounds run touched files, final gates full); C record dagster-etl's
+  `kit-upgrade-and-host-lock` as the remaining wait source; D narrow 5b to a
+  second off-host result with local checks deciding, and record rejected
+  local CI options; E CPU-priority future idea. Publication was not
+  approved; the branch stays unpublished. Packet scan: active packet
+  `area-based-test-selection` is related; Item 3g covers fix rounds only and
+  leaves it active and unchanged. No other active packet concerns testing
+  or CI. Cleanup inventory: `change/design-planner-session-and-launches`
+  kept (Paseo-held worktree); no release requested.
 
 - **Item 3f (owner, 2026-11-16):** after session evidence showed 670 s and
   748 s lock waits behind dagster completion checks and a hand-wrapped
