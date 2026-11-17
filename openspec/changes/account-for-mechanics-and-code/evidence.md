@@ -296,6 +296,8 @@ Change Execute records, in task order. Short names follow `tasks.md`
 - **F2 not needed.** F1's text passes `--check final` (exit 0), and its
   handoff note says "Undecided: none". No escalation was made. Launches
   used: 6 of 7.
+- **Superseded** by "Change Review round 1 correction" below (Review
+  Finding 6): F2 ran as launch 7 of 7.
 
 ## 7.1 Sitting table and whitespace
 
@@ -476,3 +478,169 @@ Execute:
   lines 1667–1799 at `5a5bd343` (unchanged at `5454c9a8`). `diff`
   against both sources: no difference. Commit `27eb2f7a` `A1d decisions,
   second part`, changing only `M/decisions.md`.
+
+### F2: second part applied (launch 7 of 7)
+
+- **Launch:** same form as S1 with `C/sittings/f2-fix.md` (unchanged since
+  `cda53e58`), from B = `1aaf2939`. No per-launch question asked (design
+  D2: `ask-on-escalation`, launch named in the confirmed plan). Helper
+  result `launched`, one attempt, session
+  `97e25be6-da06-45e4-9223-b20b4495bcd1`, requested
+  `pi` / `claude-bridge/claude-opus-5-5` / `high`; `paseo inspect`
+  observed the same pair, cwd this worktree. Matches D1. Launches used:
+  7 of 7.
+- **Wait:** one `paseo wait`, idle on its first call.
+- **Check (D2 step 5):**
+  - One commit after B: `e6127e20` `F2 fixes`. Worktree clean.
+  - The F2 handoff note is in `M/progress.md` ("F2: the second part
+    applied"). It gives each of J34 to J38 and where it was applied, adds
+    three "Rewrite coverage" rows, and ends "Undecided: none".
+  - Paths changed since B: `W/STATUS.md` (A1d section only, hunks in
+    lines 940–989), `W/drafts/mechanics.mapping.md`, and in M
+    `for-owner.md`, `homes.md`, `progress.md` and `facts-needed.md`. All
+    are within F1's list; `facts-needed.md` changed only FN23's row, for
+    the accepted audit item AU29, as J37 directs. `replay.md`,
+    `decisions.md`, `brief.md`, `opinions.md`, `audit.md`, `helpers.md`
+    and the units files are unchanged.
+  - `M/homes.md`: 16 rows changed (M22 to M224), each only in its
+    locator cell, where "text: held H-M<n>" of a withdrawn item was
+    removed (J36). Every home and "Decided by" cell is unchanged.
+  - Read against the judgments: the J34 sentence in `for-owner.md` and
+    the J34 count row in `W/STATUS.md` match J34; H-M72 and H-M73 are
+    notes for A4b with J35's text and no `Ref:` text; the seven J36 items
+    are withdrawn (78 held, 10 withdrawn); FN23, `for-owner.md` and the
+    A1d section state J37's point; `for-owner.md` no longer calls part 2
+    the questions "as put", and Q4, Q8, Q10, Q11 and Q17 say they lose
+    nothing (J38).
+  - `--check final`: exit 0, all nine sections `ok`, 1017 rows that need
+    a home. Output saved over `C/evidence/check-final.txt`; only its
+    header line, which names the checked commit, changed.
+  - From K: `node bin/check-framework.mjs` exit 0 with 41 `ok` lines;
+    `node bin/check-server.mjs` exit 0, last line `0 problems`.
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
+  (2026-11-17T13:36:14Z).
+- **Sitting table:** the orchestrator completed the F2 row's state with
+  facts: "done, `F2 fixes` (`e6127e20`); check passed". The F2 row
+  replaces the earlier "not needed" row, which F2 rewrote.
+
+### Rewrite reconciliation, added
+
+F2 re-read each passage it changed and added three rows to "Rewrite
+coverage" in `M/progress.md`: `../../drafts/mechanics.mapping.md` (11
+passages, simplified), `for-owner.md` (12 passages, simplified) and the
+A1d section of `../../STATUS.md` (7 passages, simplified). The section
+7.2 table stands for every other passage. The orchestrator's edit (the F2
+row's state) is a fact in a table and needs no rewrite.
+
+### Automated Evidence on the corrected text
+
+Automated Evidence 1, 3, 6, 7 and 8 stand as recorded in 7.3, except
+where noted below. Automated Evidence 2, 4 and 5 are checked again at
+`e6127e20`.
+
+- **Automated Evidence 2: Every row has a decided home.** Pass, as to
+  form: the `homes` section is `ok`, and 1017 rows each have one home and
+  a "Decided by" cell. F2 changed only 16 locator cells (J36); no home
+  and no decision changed.
+- **Automated Evidence 4: The held items are ready for A4b.** Pass. The
+  `held` section is `ok`: 88 items, 78 held and 10 withdrawn, none left a
+  candidate. The two points that 7.3 left to Change Review are settled:
+  H-M72 and H-M73 now give a note for A4b and no `Ref:` text, so every
+  held item follows the file's rule (J35; F2 checked H-M65 on); and the
+  seven items that gave no text are withdrawn (J36), so every held item
+  gives text A4b adopts.
+- **Automated Evidence 5: The replay of a real completion maps fully.**
+  Pass, with one narrowing for the owner. The `replay` section is `ok`,
+  and no row has an open `GAP:` cell. As J37 states, the session-file
+  mapping (RP12, RP13, RP15) is carried by `osgk session` `read` through
+  FN23. The rest of the cost record (RP10, RP16, RP17: what the record
+  must hold, and its turn, cache and output totals) has no home, because
+  v2 defines no cost record. This narrows the roadmap's proof criterion.
+  It is disclosed in FN23, in `M/for-owner.md` and in the A1d section of
+  `W/STATUS.md`, as a point the owner decides at Human Acceptance 1. The
+  `GAP resolved: FN23` cells of `M/replay.md` are a record and are
+  unchanged; FN23's row says what they cover.
+- **Automated Evidence 7, rerun:** the `scope` section is `ok`; every
+  path changed since `9c653ade` is under M, `W/drafts/mechanics.mapping.md`,
+  `W/STATUS.md` or C. Both front-end checks pass at `e6127e20` (above).
+- **Automated Evidence 8, updated:** seven launches were made, S1 to S5,
+  F1 and F2, each recorded with its launch, pair, result, wait, check and
+  archive. The record "F2 not needed" (6.1) is superseded by this round
+  (Review Finding 6).
+
+### Closing checks, rerun
+
+- `openspec validate account-for-mechanics-and-code --strict`: valid
+  (`skip_specs`, zero deltas).
+- Checkpoint whitespace check, `git diff --cached --check $(git
+  merge-base HEAD main)` on the staged correction: exit 0, no finding.
+- Practice archive, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change account-for-mechanics-and-code --target-ref main --json`:
+  `passed`. Saved over `C/evidence/archive-rehearsal.json`.
+
+### Pre-integration check, correction round
+
+`./osgk integration-check run`, run last, on the staged correction with
+every other record already staged (`git write-tree` before the run:
+`b12dbaf5`). Its result is recorded only here, so the checkpoint's tree
+differs from the checked tree only in `C/evidence.md` (Review Finding 5).
+`C/evidence/pre-integration-check.txt` is not updated: it remains the
+output of the first run, at tree `f467e625`.
+
+- **Result:** `pre-integration check: pass`
+- **Tree:** `b12dbaf5bc2df3d7245d64077916f0748778025c`
+- **Mode:** full, base `9c653ade`, because `C/model-roles.yaml` changes
+  kit behaviour.
+- **Lane timing:** the test-rules lane took 150.3 s against its 120 s
+  budget: over budget, within its 240 s timeout.
+
+Full result record:
+
+```text
+pre-integration check: pass
+tree: b12dbaf5bc2df3d7245d64077916f0748778025c
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 150668ms
+output tail:
+test-rules: tests/governed-workspace.test.mjs: 4.5 s of 60 s
+test-rules: tests/guidance-evaluation-harness.test.mjs: 0.3 s of 60 s
+test-rules: tests/host-test-lock.test.mjs: 1.8 s of 60 s
+test-rules: tests/improvement-organization.test.mjs: 0.2 s of 60 s
+test-rules: tests/integration-check.test.mjs: 6.7 s of 60 s
+test-rules: tests/line-endings.test.mjs: 0.0 s of 60 s
+test-rules: tests/local-residue.test.mjs: 0.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-captured-evidence.test.mjs: 4.8 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-combination.test.mjs: 7.4 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-conflicts.test.mjs: 6.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-eof-retry.test.mjs: 7.6 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-final-check.test.mjs: 3.3 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-hints-and-check.test.mjs: 5.3 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-mixed-endings.test.mjs: 5.4 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-recovery.test.mjs: 5.4 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-restoration.test.mjs: 8.6 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-reuse.test.mjs: 3.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-roadmap-evidence.test.mjs: 7.1 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-roadmap-tracked.test.mjs: 5.8 s of 60 s
+test-rules: tests/openspec-archive-rehearsal.test.mjs: 2.6 s of 60 s
+test-rules: tests/openspec-archive-transaction.test.mjs: 8.0 s of 60 s
+test-rules: tests/openspec-feature-policy.test.mjs: 6.5 s of 60 s
+test-rules: tests/openspec-preflight.test.mjs: 8.7 s of 60 s
+test-rules: tests/openspec-runtime.test.mjs: 0.4 s of 60 s
+test-rules: tests/osgk-release-bundle.test.mjs: 8.1 s of 60 s
+test-rules: tests/osgk-updater.test.mjs: 13.4 s of 60 s
+test-rules: tests/pi-extension-delivery.test.mjs: 9.0 s of 60 s
+test-rules: tests/pi-extension-recovery.test.mjs: 9.1 s of 60 s
+test-rules: tests/pi-extension-restoration.test.mjs: 10.8 s of 60 s
+test-rules: tests/pi-extension.test.mjs: 2.6 s of 60 s
+test-rules: tests/pi-trust.test.mjs: 0.2 s of 60 s
+test-rules: tests/pre-integration-selection.test.mjs: 1.1 s of 60 s
+test-rules: tests/roadmap-organization.test.mjs: 0.3 s of 60 s
+test-rules: tests/session-handoff.test.mjs: 15.3 s of 60 s
+test-rules: tests/target-creation-check.test.mjs: 1.1 s of 60 s
+test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
+test-rules: lane: 150.3 s of 120 s budget, 240 s timeout (over budget)
+test-rules: full output: /tmp/osgk-test-logs/2026-11-17T13-37-28-483Z-3664874
+pre-integration check: mode=full base=9c653adef8240737a071c8c64c9d852d328442a2 (openspec/changes/account-for-mechanics-and-code/model-roles.yaml changes kit behaviour)
+```
