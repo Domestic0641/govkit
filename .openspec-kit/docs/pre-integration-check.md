@@ -130,3 +130,35 @@ fresh detached worktree of that commit outside the repository, so it must not
 depend on untracked files or on state left by an earlier run. Make it
 self-contained: install anything it needs, and keep it as small as the
 project's risk justifies.
+
+## The Git environment the check runs in
+
+When Change Complete runs the check from the practice archive
+(`openspec-archive-rehearsal.mjs --run-integration-check`), the command's
+environment carries `GIT_OBJECT_DIRECTORY` (a quarantine object directory)
+and `GIT_ALTERNATE_OBJECT_DIRECTORIES` (the repository's own objects). This is
+deliberate: the merged tree's new objects exist only in the quarantine, so a
+Git call on the checked worktree needs both variables to read them.
+
+Any Git call the check makes on a *different* repository inherits them too.
+A temporary repository created or committed to under them writes no objects
+it can already find through the alternates, so a later
+`git clone --no-local` of it, or any use after the quarantine is gone, fails
+with errors such as "bad tree object" or "not a git repository". A check that
+passes in a plain shell can therefore fail only at Change Complete.
+
+A project's check must:
+
+- keep both variables for Git calls on the checked worktree;
+- remove both from Git calls on any other repository (temporary test
+  repositories, clones, fixtures), whichever of the two is set;
+- not rely on other inherited repository-selecting variables (`GIT_DIR`,
+  `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_NAMESPACE`,
+  `GIT_PREFIX`); clear them at the start of the test session;
+- if it wraps `subprocess.Popen` or a similar entry point to do this, keep it
+  a class so code that subclasses or type-checks it still works.
+
+To reproduce the gate's environment, run the check in a detached worktree
+with a fresh object directory set as `GIT_OBJECT_DIRECTORY`, the
+repository's `.git/objects` set as `GIT_ALTERNATE_OBJECT_DIRECTORIES`, and at
+least one file staged so that its blob exists only in that directory.
