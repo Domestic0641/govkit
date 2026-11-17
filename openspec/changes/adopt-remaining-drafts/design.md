@@ -204,6 +204,13 @@ between the two commits is empty), and commits it as
 in a file an operation wrote is fixed by an operation (D8), never by hand.
 Any other finding is a stop (D8).
 
+A block of an operation sometimes must end a line with a space, because
+the text it matches does. The space is then written as the token `⟨sp⟩`
+at the end of the line, which the script reads as one space. Where a
+sitting left a real trailing space in a block, the orchestrator replaces
+it with the token, builds before and after, proves with `diff -r` that
+the two builds are the same, and commits it with the normalization.
+
 ### D3. The script, the units and the files
 
 The script is `C/bin/adopt.mjs`. The planner wrote it and ran it at the
@@ -324,6 +331,9 @@ under an unchanged usage line, formatting) is listed in a closing table
 <the text>
 ~~~~~~
 ````
+
+A block line that must end with a space ends with `⟨sp⟩` instead (D2,
+"Whitespace").
 
 Four more kinds take no blocks:
 
@@ -857,7 +867,11 @@ Acceptance 1 comes after Change Review.
   No further sitting runs without the owner's decision.
 - **The return to planning.** The run stops, and the planner updates the
   plan through Change Update and Plan Review, when: a sitting marks an
-  entry `needs design` and the adoption cannot be completed without it;
+  entry `needs design` and the adoption cannot be completed without it
+  (the planner may instead disposition a listed entry in an escalation
+  section of `C/plan-review.md`: left for a later owner whom the roadmap
+  already names, or put to the owner at the stop as a question of the
+  sheet; execution then resumes);
   an owner answer is a meaning change; the candidate fails a fixed
   expectation of `check-framework.mjs` other than the topics list; or the
   sweep shows that the drafted text of an action no longer fits the kit

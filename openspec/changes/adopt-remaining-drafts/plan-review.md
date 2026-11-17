@@ -198,3 +198,64 @@ No new item. Stability waits for Q1 to Q3.
 confirmation of the plan covers execution; no plan-only choice or unmet
 dependency is recorded. Change Execute starts in a fresh session through
 the session-handoff helper.
+
+## Execute escalation: S2's Return to planning list (design D8)
+
+### Preflight
+
+- **Entry:** automatic, an Execute escalation returned by the helper to
+  this planner session on 2026-11-17 (checkpoint `2536be3e`). Source:
+  `C/evidence.md`, the section of the same name, and S2's handoff note
+  in `N/progress.md` ("S2, 2026-11-17", "Return to planning").
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `2536be3e`; worktree clean.
+- **Blocker count:** a new blocker; cycle 1 of 2. No earlier escalation.
+- **Execution state:** tasks 1.1 to 3.1 done; S2's commits kept to
+  `84f54f6d`; `check sweep` and `check ops` pass; nothing under
+  `openspec-kit2/` written; 4 of 11 launches used.
+
+### Stage 2
+
+The four entries were read in the register, the decision lines and the
+roadmap.
+
+| Entry | What blocks it | Disposition |
+|---|---|---|
+| AD24 (review H-K1) | The held words make two Context lines read `review disposition.coverage`; the parser reads no entry name with a space | To the owner at the stop, as a question of the sheet. Recommended: not adopted now; the adopted lines stay; listed for the runtime's owner with the exact words. The other option changes the parser in this change, which is a meaning change |
+| AD106, AD107 (routing H-R9) | The checker refuses a return route that drafts `follow-ups`; routing H-R13 gives that checker change to the runtime's C1 | To the owner at the stop, one question, same two options. The roadmap names H-R9 for exact adoption and H-R13 puts its condition after this change, so only the owner can choose |
+| AD271 | The record names the steps for `sessions.context` only; nine other pasted `sessions.*` rules are cited by no step | To the owner at the stop. S3 recommends the steps for each rule, as exact text; F1 writes the operations from the answer |
+| AD124 (routing H-X2) | Not designed (open question O12) | Left for the runtime. The roadmap's cutover line already puts it after cutover, with the runtime's idea-relationship build. Part 4 of the sheet and `W/HANDOFF.md` item 44; no question |
+
+**Why the run can resume.** None of the four is in the always-on set,
+so S3's wording and the live proofs do not depend on them. The audit
+reads the candidate without them. Each owner question has an option
+that needs no new design, and the other option is a meaning change that
+design D7 already routes through a plan update. No adoption happens
+before the owner answers. The owner's single stop is kept.
+
+**Whitespace.** The escalation noted trailing spaces at
+`N/ops/20-placing.md:864` and `:886`. They are inside the `old` blocks
+of OP-P60 and OP-P62, which must match a sentence and the space after
+it, so they cannot simply be removed. Correction: the script reads the
+token `⟨sp⟩` at the end of a block line as one space. Tried here on the
+two lines and then restored: the builds before and after are the same
+(`diff -r` prints nothing), and `check ops` prints `ok`.
+
+**Corrections (Change Update, bounded, this session).** All within
+protected meaning: task steps, a sitting's steps and the script's input
+form.
+
+- `bin/adopt.mjs`: the `⟨sp⟩` token.
+- `design.md`: D2 "Whitespace" and D4 (the token); D8 (the planner may
+  disposition a listed entry).
+- `tasks.md` 3.2: the resume step, with the two token edits and their
+  proof.
+- `sittings/s3-open-points.md`: step 7 (the adapter files are decided,
+  round 3, Q1) and new step 7a (the four entries); the token rule.
+- `sittings/f1-apply-answers.md`, `sittings/f2-fix.md`: the token rule.
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes; `node --check` passes; the trial above. No finding.
+
+**Result:** stable. Change Execute resumes at task 3.2's resume step,
+then S3.

@@ -80,6 +80,8 @@ operations, and nothing else.
   guess; no dates or decision ids in agent-read text.
 - Fix nothing that is not on the two lists.
 - Operation ids are `OP-F1`, `OP-F2`, …
+- A block line that must end with a space ends with `⟨sp⟩` instead
+  (design D2, "Whitespace"). Leave no trailing space in any file.
 
 ## Check, commit, hand off
 

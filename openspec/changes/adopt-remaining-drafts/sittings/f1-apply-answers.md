@@ -103,6 +103,8 @@ in `N/progress.md`.
 - New text in agent-read fields carries no date, attribution, decision
   id or history.
 - Operation ids are `OP-A1`, `OP-A2`, …
+- A block line that must end with a space ends with `⟨sp⟩` instead
+  (design D2, "Whitespace"). Leave no trailing space in any file.
 
 ## Check, commit, hand off
 

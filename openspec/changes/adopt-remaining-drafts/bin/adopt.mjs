@@ -123,7 +123,7 @@ function readOps() {
   for (const f of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).sort() : []) {
     let op = null, block = null;
     readFileSync(join(dir, f), 'utf8').split('\n').forEach((l, i) => {
-      if (block) { if (l === '~~~~~~') { op[block] = op[block].join('\n'); block = null; } else op[block].push(l); return; }
+      if (block) { if (l === '~~~~~~') { op[block] = op[block].join('\n'); block = null; } else op[block].push(l.replace(/(?:⟨sp⟩)+$/, m => ' '.repeat(m.length / 4))); return; }   // ⟨sp⟩ at the end of a block line is one trailing space
       const h = l.match(/^## (OP-[A-Za-z0-9.-]+)\s*·?\s*(.*)$/), kv = l.match(/^- ([a-z-]+):\s*(.*)$/), b = l.match(/^~~~~~~(old|new)$/);
       if (h) { op = {id: h[1], title: h[2], file: f, line: i + 1}; ops.push(op); }
       else if (op && b) { block = b[1]; if (block in op) fail.push(`${op.id}: two ${block} blocks`); op[block] = []; }

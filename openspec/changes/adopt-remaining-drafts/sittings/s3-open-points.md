@@ -129,9 +129,36 @@ after you, on the text you leave.
    Write no operation for these. Give the register entry of each open
    point a decision line `- **AD<n>** · for the owner: Q<n>; no operation
    before the answer` where S2 has not. Commit `S3 shared checkout`.
-7. **The adapter files.** Add the question of `C/proposal.md`, "Facts
-   refined at planning", point 1, to part 2: the two options, what each
-   costs, and the plan's recommendation (the two files under `K/docs/`).
+7. **The adapter files.** The owner decided this on 2026-11-17
+   (`C/plan-review.md`, round 3, Q1): the two files under `K/docs/`. Say
+   so in part 1 of the sheet, and write no question for it.
+7a. **S2's "Return to planning" list.** The planner dispositioned it in
+   `C/plan-review.md`, "Execute escalation: S2's Return to planning list
+   (design D8)". Read that section, and write to the sheet what it says:
+   - **AD24** and **AD106 with AD107:** one question each in part 2. The
+     facts: the held words, with their locator; the check that refuses
+     them, with its message; and that the checker and parser are outside
+     this change. The options: (a) the held text is not adopted now, the
+     adopted lines stay, and the item is listed for the runtime's owner
+     with its exact words (the planner's recommendation); (b) the parser
+     or checker is changed in this change, which is a meaning change and
+     returns the plan to planning. Add what you find that bears on the
+     choice. Write no operation.
+   - **AD271:** one question in part 2. For each of the nine pasted
+     `sessions.*` rules the section names, read the rule and the thirteen
+     actions as the build holds them, and recommend the steps whose `Ref`
+     should cite it, with one reason each, or "no step: <reason>" where
+     the rule belongs to no step. Give the list as exact text: action,
+     step, rule id. The options: (a) your list; (b) no citation now,
+     left for the runtime's routing build. Write no operation; F1 writes
+     them from the answer.
+   - **AD124:** part 4, "left for later owners": the roadmap leaves it
+     to the runtime's idea-relationship build, after cutover. No
+     question.
+   Give each of these entries a decision line `- **AD<n>** · …` that
+   says `for the owner: Q<n>; no operation before the answer`, or for
+   AD124 `left for the runtime; no operation`, where S2's line does not
+   already say so. Do not edit S2's lines; add yours below them.
 8. **Complete the owner sheet** (design D7): parts 1 to 4, with the
    questions numbered in one series, S2's first. Order part 2 by how much
    each answer changes. Part 5 stays empty, with its heading. Leave a
@@ -152,6 +179,8 @@ after you, on the text you leave.
   id or history.
 - You do not run a live session.
 - Operation ids are `OP-W1`, `OP-W2`, …
+- A block line that must end with a space ends with `⟨sp⟩` instead
+  (design D2, "Whitespace"). Leave no trailing space in any file.
 
 ## Check, commit, hand off
 
