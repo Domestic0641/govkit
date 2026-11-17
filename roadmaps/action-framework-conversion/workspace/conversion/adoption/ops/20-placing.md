@@ -10,7 +10,7 @@ The kit at the base runs the project's declared pre-integration check in Change 
 - target: `roadmaps/action-framework-conversion/workspace/drafts/execute.md`
 - within: `## change.execute ·`
 - kind: replace
-- source: SW99, SW101, SW103, SW129, SW130, SW131, SW136, SW138, SW140, SW142, SW143, SW144, SW145, SW164, SW168; the known case
+- source: SW99, SW101, SW103, SW129, SW130, SW131, SW136, SW138, SW140, SW142, SW143, SW144, SW145, SW164, SW165, SW168; the known case
 ~~~~~~old
     - writes `change-ledger`: the pre-integration check's entry (kind evidence), written by the route's command, which runs `integration-check` on the staged delivery before the commit and records the full result record or "pre-integration check: none declared", the checked tree being the staged delivery before that entry; a `fail` or `invalid-declaration` result is never checkpointed as complete delivery and the route is not taken: the failure is a delivery defect corrected in the loop or a blocked cause.
 ~~~~~~
@@ -46,7 +46,7 @@ the reviewed corrections, and the earlier review
 - target: `roadmaps/action-framework-conversion/workspace/drafts/review.md`
 - within: `## review.delivery ·`
 - kind: replace
-- source: SW99, SW103, SW104, SW105, SW106, SW107, SW109, SW117, SW118, SW119, SW136, SW140, SW141, SW164, SW168
+- source: SW99, SW103, SW104, SW105, SW106, SW107, SW109, SW117, SW118, SW119, SW136, SW140, SW141, SW164, SW165, SW166, SW168
 ~~~~~~old
 the pre-integration check record is a pass, or none declared, whose tree matches the delivery commit once the ledger itself is excluded, a missing, mismatched, failing or invalid-declaration record being an open line unless the owner waived it, the check never rerun here; a difference in the project's integration-check declaration between the change's base and the delivery tip is an open line for the owner; for an archived change's correction, the diff since the recovery checkpoint touches implementation files only.
 ~~~~~~
@@ -70,7 +70,7 @@ and reads the archive rehearsal's result; the tasks done route records the tests
 - target: `roadmaps/action-framework-conversion/workspace/drafts/complete.md`
 - within: `## integration-check ·`
 - kind: replace
-- source: SW18, SW92, SW99, SW100, SW102, SW104, SW136, SW137, SW139, SW147, SW148, SW149, SW150, SW151, SW152, SW153, SW154, SW155, SW157, SW159, SW160, SW164, SW168
+- source: SW18, SW92, SW99, SW100, SW102, SW104, SW136, SW137, SW139, SW147, SW148, SW149, SW150, SW151, SW152, SW153, SW154, SW155, SW157, SW159, SW160, SW164, SW166, SW167, SW168
 ~~~~~~old
 Run by `change.execute`'s tasks done route command on the staged delivery, and called from `change.complete`'s steps. Runs the project's declared pre-integration check, when the project declares one, in a clean checkout of one given tree, and returns one result record: the status (`pass`, `fail`, `invalid-declaration` or `none-declared`), the checked tree id, the commit and digest of the declaration used, the command, the exit code, the duration and a sanitized tail of the output. The status is `pass` only on exit 0 within the timeout; a non-zero exit, a timeout, a start failure or a dirty checkout is `fail`. At `change.complete` it runs twice: before the archive, through the practice archive's gate (`openspec-archive-rehearsal`, from `ready-to-archive`), on the default merged with the change; and after the archive, from `links-and-integration-check`, on the tree integration will produce (the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two) as it stands before the completion entry is written, built without creating a commit that any ref names. That last check covers everything that will be integrated except the change's ledger: the completion entry is written after it, so the integrated tree differs from the checked tree in that ledger and in nothing else. Each time it runs the default's declaration and, when the change holds a different or a new one, the change's as well, and every run must pass. A result stands for the tree it checked and no other, the change's ledger excluded: a pass or a waiver before the archive is never reused after it. `review.delivery` reads the recorded result and compares its tree id with the delivery commit, the ledger itself excluded, and never reruns the check. A project-specific command runs only through the declaration.
 ~~~~~~

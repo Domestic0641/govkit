@@ -182,3 +182,25 @@ Most of these changes are the launch, session and cleanup changes that roadmap i
 - **SW150** · corrected · The practice run reports what the reuse needs, and Complete saves it outside the repository: `integration-check` (OP-P6) and `ready-to-archive` (OP-P8). Row R332.
 - **SW151** · corrected · A pass before the archive may be reused as `reused`; a waiver never carries over: `integration-check` (OP-P6), `links-and-integration-check` (OP-P9) and the Notes (OP-P11). Row R333.
 - **SW152** · corrected · A reused result is recorded as reused and never as a pass, and an unavailable saved result does not stop Complete: `links-and-integration-check` (OP-P9), `record-completion` (OP-P10), the Completion entry of `change-ledger` (OP-P12) and its template (OP-P13). This is one of the two accepted requirements that A6a recorded as "not in ledger". Row R334.
+
+### segments
+
+The segments add no ledger row. Each line says where the changed statement is carried.
+
+- **SW153** · corrected · A project may set `reuse-practice-pass: false`. The `integration-check` Definition now names the key and when a project sets it (OP-P6).
+- **SW154** · corrected · The status `reused`, which is never a pass on the new tree: `integration-check`, Definition (OP-P6).
+- **SW155** · corrected · When the kit runs the check, and that the earlier pass may be reused: `integration-check`, Definition (OP-P6).
+- **SW156** · outside: v1-only · The recovery text of today's Pi extension for a command that reached its time limit. In the design the agent calls `osgk session wait` again while a review runs, and never starts a second reviewer (`sessions.waiting` › "A short session: wait in your turn").
+- **SW157** · corrected · The declaration's optional key `reuse-practice-pass`: `integration-check`, Definition (OP-P6).
+- **SW158** · outside: runtime · How the helper validates the declaration file. The command's contract stays: an invalid declaration gives `invalid-declaration` with the reason. The list of allowed keys is the runtime's.
+- **SW159** · corrected · The result record's statuses now include `reused`: `integration-check`, Definition (OP-P6).
+- **SW160** · corrected · The helper reuses a matching practice pass under four conditions, and otherwise runs the check and names the first condition that failed: `integration-check`, Definition (OP-P6).
+- **SW161** · outside: project · The specification `repository-test-limits` binds this repository's own test suite. A project that installs the kit gets none of it.
+- **SW162** · outside: project · As SW161: the host lock that this repository's own test runner takes.
+- **SW163** · outside: project · The specification says what the testing standard must contain. The standard's own text is SW97 and SW98, which the kit states as guidance that each project enforces.
+- **SW164** · corrected · Execute and Review neither run nor check the declared check: `change.execute` route `tasks done` (OP-P1), `review.delivery` step `review-delivery` (OP-P4) and `integration-check` (OP-P6).
+- **SW165** · corrected · An archived correction appends a passing rerun of the failing part: route `tasks done` (OP-P1) and `review-delivery` (OP-P4).
+- **SW166** · corrected · Only Complete records `none declared`: `review-delivery` (OP-P4) and `integration-check` (OP-P6).
+- **SW167** · corrected · As SW166 (OP-P6). The mechanics row K141 describes the helper, which did not change here.
+- **SW168** · corrected · Only Change Complete runs the declared check: OP-P1, OP-P4, OP-P6 and OP-P7.
+- **SW169** · outside: project · A reporting workflow for this repository's own tests. The requirement itself says that no governed step depends on its result.
