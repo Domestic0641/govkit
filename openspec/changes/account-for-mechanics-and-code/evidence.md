@@ -441,3 +441,38 @@ Execute:
   budget. That is over budget, but within its 240 s timeout.
 - **Record:** the full result is saved as
   `C/evidence/pre-integration-check.txt`.
+
+## Change Review round 1 correction
+
+- **Entry:** a fresh Change Execute session, launched by the planner with
+  the correction packet of `C/findings.md` ("Round 1", "Correction
+  packet") at `5454c9a8`. The older executor session was closed
+  (`close-source`: `closed`). Authority: the plan's own execution
+  authority and design D8; no plan text and no protected meaning changes.
+  Coverage of the correction: `bounded`.
+- **Findings to correct:** Review Findings 1 to 6 of round 1, each
+  accepted by the planner:
+  - 1, the owner's sheet defines a test "gap" backwards (J34);
+  - 2, H-M72 and H-M73 name H9 in `Ref:`, and seven held items add no
+    text (J35, J36);
+  - 3, the cost record's session mapping passes only as narrowed (J37);
+  - 4, `M/decisions.md` points to text it does not hold (J38);
+  - 5, the pre-integration record's tree did not match the checkpoint,
+    because `C/evidence/pre-integration-check.txt` was committed after the
+    check ran;
+  - 6, "F2 not needed" (task 6.1) was recorded although F1's note listed
+    nine held items under "Still open". That record is superseded: F2 runs
+    in this round as launch 7 of 7.
+- **Plan:** append the second part to `M/decisions.md`; launch F2; rerun
+  `--check final`, both front-end checks, `openspec validate --strict`,
+  the whitespace check and the practice archive; run the pre-integration
+  check last, with its output staged before it runs and its result
+  recorded only in this file.
+- **Decisions, second part:** `M/decisions.md` gains a heading "Second
+  part", with a header naming its sources, then "Planner judgments, second
+  part" (J34 to J38) from `C/findings.md` lines 168–254 at `5454c9a8`,
+  and, under one line naming their source, "Opinions, read after the
+  judgments" and "The question put to the owner" from `C/plan-review.md`
+  lines 1667–1799 at `5a5bd343` (unchanged at `5454c9a8`). `diff`
+  against both sources: no difference. Commit `27eb2f7a` `A1d decisions,
+  second part`, changing only `M/decisions.md`.
