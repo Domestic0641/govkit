@@ -313,3 +313,23 @@ Change Execute records, in task order. Short names follow `tasks.md`
 - **Note:** task 1.4's script writes `M/README.md`, and the file now
   differs from the script's output by that one blank line. `--check final`
   is rerun under task 7.4.
+
+## 7.2 Rewrite reconciliation
+
+Each durable writing target was given a plain-language pass by the
+sitting named below. The table cites that sitting's "Rewrite coverage"
+rows in `M/progress.md`. F2 did not run, and added no rows.
+
+| Target | Plain-language pass | Coverage row(s) in `M/progress.md` | Result |
+|---|---|---|---|
+| Held texts of `W/drafts/mechanics.mapping.md` | S4, then F1 | S4 row `../../drafts/mechanics.mapping.md`; F1 row `../../drafts/mechanics.mapping.md` | simplified both times; quoted Statements, ids and locators kept for A4b |
+| `M/brief.md` | S4 | S4 row `brief.md` | simplified; quotes and locators kept as evidence. F1 did not edit it (unchanged since `d737791c`). |
+| `M/for-owner.md` | S4 (parts 1–3), then F1 (all parts) | S4 row `for-owner.md, parts 1 to 3`; F1 row `for-owner.md` | simplified; the owner's reply kept word for word |
+| A1d section of `W/STATUS.md` | F1 | F1 row `../../STATUS.md, the A1d section` | simplified; commit names and ids kept |
+
+- **Also recorded:** F1 added a row for `helpers.md` (kept, with its
+  decided uses added). S5 re-read part 10 of `M/audit.md`, as its note
+  says.
+- **The orchestrator's additions** to the A1d section (task 7.1: F1's last
+  commit id, and the F2 row) are facts in a table, with no prose. They
+  need no rewrite.
