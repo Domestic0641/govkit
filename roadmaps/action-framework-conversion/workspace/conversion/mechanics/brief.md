@@ -1,6 +1,6 @@
 # Brief
 
-Work session S4, 2026-11-17. This file sets out what the planner decides about the mechanics inventory. It sets out options and evidence; it decides nothing. Each question below has four parts: the question and the rows it decides, the facts with their locators, the options, and what is not known. Each option gives the evidence for it, the evidence against it, and what follows from choosing it. Options appear in the order of the row's vocabulary in `README.md` (design D3), so the order says nothing about weight.
+Work session S4, 2026-11-17. This file lists the questions the planner decides for the mechanics inventory, with the evidence for each option. It decides nothing. Each question below has four parts: the question and the rows it decides, the facts with their locators, the options, and what is not known. Each option gives the evidence for it, the evidence against it, and what follows from choosing it. Options appear in the order of the row's vocabulary in `README.md` (design D3), so the order says nothing about weight.
 
 Paths. `framework.md` is `openspec-kit2/framework.md`; `drafts/` is `roadmaps/action-framework-conversion/workspace/drafts/`; `roadmap.md` is `roadmaps/action-framework-conversion/roadmap.md`; `runtime.md` is `openspec-kit2/runtime.md`, cited only as evidence that the runtime already plans a behaviour. Code paths without a root are under `.openspec-kit/`. `H-M<n>` items are in `drafts/mechanics.mapping.md`.
 
@@ -507,7 +507,17 @@ No row with a candidate `drop`, `dropped`, `retired` or `gap-a6b` is `single`. T
 
 ## Steps
 
-The seven step questions share one shape. Each step or draft item spells out a read or write in prose, and the row lists every home that could carry it, in the order of the `M` vocabulary: `kit-command` (a command of today's kit), `design-command` (a command the design defines and the kit lacks), `fact`, `h-existing` (an H item of `docs/rule-mechanics.md` or H-A1d-1), `h-new` (H17 to H22 in `helpers.md`), `framework` (the record template and the route's writes, `schema/action-schema.md:214`, `:258`, `:379`) and `not-mechanical`. The planner keeps one home per row. Held items H-M1 to H-M64 hold the text a step would need to name its home. Their text lists every candidate, and the planner's choice removes the rest.
+The seven step questions share one shape. A step or draft item spells out a read or write in prose. Its row lists every home that could carry it, and the planner keeps one home per row. The homes, in the order of the `M` vocabulary:
+
+- `kit-command`: a command of today's kit.
+- `design-command`: a command the design defines that the kit does not have yet.
+- `fact`: the reading of a fact.
+- `h-existing`: an H item of `docs/rule-mechanics.md`, or H-A1d-1.
+- `h-new`: one of H17 to H22 in `helpers.md`.
+- `framework`: the record template and the route's writes (`schema/action-schema.md:214`, `:258`, `:379`).
+- `not-mechanical`: no fixed procedure.
+
+Held items H-M1 to H-M64 hold the text a step would need to name its home. That text lists every candidate, and the planner's choice removes the rest.
 
 What follows from each kind of choice is the same for every step question:
 - **kit-command or design-command:** the step's `Ref:` names the command. A design command is built before cutover, and `helpers.md` lists it.

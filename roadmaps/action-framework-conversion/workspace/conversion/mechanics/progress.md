@@ -216,3 +216,48 @@ Each item is also in the Notes of its row.
   - T303: `RESIDUE_ALLOWLIST` is not imported; the `.pi/git/runtime` case stands for residue (`session-handoff.test.mjs:91-93`).
   - T316 and T351: only the refusals are exercised.
 - **Other files under `tests/`.** Fourteen of the 19 are named by no other current file (`git grep`): seven only in archived change evidence, six nowhere, and `guidance-evaluation-c01.mjs` only by itself. Whether the `guidance-evaluation-harness.mjs` command line reads them as arguments was not traced.
+
+# S4: the join
+
+Work session S4, Claude Opus 5.5 high, 2026-11-17. The join was done in one sitting. S4 wrote `candidates.md`, `helpers.md`, `brief.md`, `opinions.md`, `for-owner.md` and `../../drafts/mechanics.mapping.md`, and decided nothing.
+
+## Counts
+
+| Kind | Rows | single | open |
+|---|---|---|---|
+| `M` | 231 | 93 | 138 |
+| `FN` | 43 | 10 | 33 |
+| `K` | 247 | 48 | 199 |
+| `P` | 57 | 0 | 57 |
+| `T` | 417 | 150 | 267 |
+| `X` (naming no `K` or `O` row) | 3 | 3 | 0 |
+| Total | 998 | 304 | 694 |
+
+- Questions in `brief.md`: 32 (Q1 to Q32). Q1 to Q18 contain a drop, a session-design gap or a conflict, and `for-owner.md` presents them.
+- Held candidates in `../../drafts/mechanics.mapping.md`: 85 (H-M1 to H-M85). There are 34 gap rows for the session design. The new H items are H17 to H22 (`helpers.md`).
+- `--check join` exits 0.
+
+## Mistakes found in the facts files
+
+These files were not edited.
+
+- `facts-needed.md`: the Fact column of FN10 to FN43 ends in a stray `` `undefined` `` (for example FN15, "Target existence, archive conflicts and entry compatibility, `undefined`"). The cause was not traced.
+- `code-observers.md`, O46: the row does not name the launch-approval setting that `profiles.mjs` reads at line 62, which defaults to `always-ask` at line 76. FN29 cites the code lines directly.
+
+## Rewrite coverage
+
+| target | sitting S4 | simplified or kept | passages changed | reason if kept |
+|---|---|---|---|---|
+| `../../drafts/mechanics.mapping.md` | S4 | simplified | The origin paragraph was split into a purpose paragraph, a three-item list of the item ranges, and a note on the schema shape. The 13 step items now give their text step by step as a list instead of one line joined with "·". The ten fact items (H-M65 to H-M74) were rewritten by hand as single sentences in the target's own field. | Item targets, identifiers, row lists and quoted design text were kept as they are, because A4b needs the exact locators. |
+| `brief.md` | S4 | simplified | The opening sentence now leads with what the file is. The shared introduction to the step questions became a list of the seven homes. Each question's options are a numbered list, with For, Against and What follows on separate lines. | Quoted passages and locators were kept word for word, as evidence. |
+| `for-owner.md`, parts 1 to 3 | S4 | simplified | The opening now leads with the question numbers. The three kinds of item (drop, gap, conflict) are defined as a list before they are used. Every item is in plain words, with what would be lost and the case for and against. | Q numbers and the five recovery-class names were kept, so that the owner can find them in the brief. |
+
+## Not established
+
+- **Q1:** whether the owner's 2026-11-15 direction ("No per-message hook") replaces the per-message scope check of 2026-10-28 (`roadmap.md:41-43`).
+- **FN28:** where the execution-stop fact comes from (S1).
+- **`T` rows:** the "covered" candidates were derived from the helper candidates of the `K` and `P` rows that each test's code carries. They were not checked test by test against the helper's Definition.
+- **`M` rows:**
+  - the candidates were classed from each row's Unit, Reads or writes, and Named in the text, and hand-checked on samples, not on every row;
+  - several `M` rows may share one step, and the planner may keep different homes for them.
+- **Held-item ids:** the id `H-R1` names three different held items. They are in `drafts/review.mapping.md:122` (the round count of `review.correction-routing`), `drafts/routing.mapping.md:176` (action `idea.intent`) and `drafts/execute.mapping.md:59`. Where S4 cites H-R1, it gives the file.

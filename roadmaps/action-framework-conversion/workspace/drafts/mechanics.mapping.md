@@ -1,6 +1,16 @@
 # Mapping: mechanics → held candidates
 
-Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17. The sitting joined the inventory of `conversion/mechanics/`: the reads and writes the design text spells out (`steps.md`, rows `M`), the facts it needs (`facts-needed.md`, rows `FN`), and the guards, hooks and parts of today's code (`code-behaviours.md` and `code-parts.md`, rows `K` and `P`). Each item below is text that at least one candidate of `conversion/mechanics/candidates.md` would need before A4b could adopt it. Every item is a candidate: the planner decides which become held, and the owner answers the drops and gaps first (`conversion/mechanics/for-owner.md`). Items H-M1 to H-M64 name what carries each read or write that a step or item spells out in prose; H-M65 to H-M74 define facts the text has the agent remember or reconstruct; H-M75 to H-M85 state rules, helpers and guards that today's code holds and the design text does not. An item's text is written in the shape of `openspec-kit2/schema/action-schema.md`; where it lists several helpers or facts, they are the row's candidates, and the planner's decision keeps only the chosen ones.
+Work session S4 of change `account-for-mechanics-and-code` (roadmap item A1d), Claude Opus 5.5 high, 2026-11-17.
+
+This file holds draft design text that A4b could adopt. Each item is text that at least one candidate in `conversion/mechanics/candidates.md` needs before A4b can adopt that candidate. Every item is a candidate only: the planner decides which become held, and the owner first answers the drops and gaps (`conversion/mechanics/for-owner.md`).
+
+The items come from joining the inventory in `conversion/mechanics/`:
+
+- **H-M1 to H-M64** name what carries each read or write that a step or item spells out in prose (`steps.md`, rows `M`).
+- **H-M65 to H-M74** state how a fact is observed where the text has the agent remember or reconstruct it (`facts-needed.md`, rows `FN`).
+- **H-M75 to H-M85** state rules, helpers and guards that today's code holds and the design text does not (`code-behaviours.md` and `code-parts.md`, rows `K` and `P`).
+
+Each item's text follows the shape of `openspec-kit2/schema/action-schema.md`. Where the text lists several helpers or facts, those are all the row's candidates; the planner's decision keeps only the chosen ones.
 
 ## Held candidates
 
@@ -9,79 +19,122 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
 - **H-M1 · idea.intent steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `idea.intent`, the `Ref:` field (or `Produces:` for a record write) of steps `read-context`, `approve-and-pursue-now`, `write-intent`, `record-evidence` (the rows' passages: `openspec-kit2/framework.md:170`, `drafts/routing.md:121`, `drafts/routing.md:124`, `openspec-kit2/framework.md:186`, `drafts/routing.md:128`, `openspec-kit2/framework.md:195`).
-  - Text: step `read-context`: `Ref:` fact `idea.summary`; fact `project.inventory`; fact `project.context`; fact `project.spec-text`; helper `openspec-show`; helper `H9`; helper `follow-up` (M1, M2, M3, M4) · step `approve-and-pursue-now`: `Ref:` helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M8, M9) · step `write-intent`: `Ref:` helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M11, M12, M13) · step `record-evidence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M15)
+  - Text, step by step:
+    - Step `read-context`: `Ref:` fact `idea.summary`; fact `project.inventory`; fact `project.context`; fact `project.spec-text`; helper `openspec-show`; helper `H9`; helper `follow-up` (M1, M2, M3, M4)
+    - Step `approve-and-pursue-now`: `Ref:` helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M8, M9)
+    - Step `write-intent`: `Ref:` helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M11, M12, M13)
+    - Step `record-evidence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M15)
   - Rows: M1, M2, M3, M4, M8, M9, M11, M12, M13, M15.
   - Serves: fact; design-command; h-existing; framework; h-new.
 - **H-M2 · idea.research steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `idea.research`, the `Ref:` field (or `Produces:` for a record write) of steps `research-needed`, `conduct-where`, `conduct-here`, `delegate-research` (the rows' passages: `openspec-kit2/framework.md:238`, `openspec-kit2/framework.md:248`, `openspec-kit2/framework.md:252`, `openspec-kit2/framework.md:255`).
-  - Text: step `research-needed`: `Ref:` helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M16) · step `conduct-where`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M18) · step `conduct-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M19) · step `delegate-research`: `Ref:` helper `H9` (M20)
+  - Text, step by step:
+    - Step `research-needed`: `Ref:` helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M16)
+    - Step `conduct-where`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M18)
+    - Step `conduct-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M19)
+    - Step `delegate-research`: `Ref:` helper `H9` (M20)
   - Rows: M16, M18, M19, M20.
   - Serves: h-new; framework; h-existing.
 - **H-M3 · research.execute steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `research.execute`, the `Ref:` field (or `Produces:` for a record write) of steps `investigate`, `what-is-established` (the rows' passages: `openspec-kit2/framework.md:306`, `openspec-kit2/framework.md:311`).
-  - Text: step `investigate`: `Ref:` (no helper or fact; the step's prose stays) (M22) · step `what-is-established`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M23)
+  - Text, step by step:
+    - Step `investigate`: `Ref:` (no helper or fact; the step's prose stays) (M22)
+    - Step `what-is-established`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M23)
   - Rows: M22, M23.
   - Serves: not-mechanical; framework.
 - **H-M4 · idea.propose-sequence steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `idea.propose-sequence`, the `Ref:` field (or `Produces:` for a record write) of steps `single-change-or-sequence`, `write-sequence` (the rows' passages: `openspec-kit2/framework.md:344`, `openspec-kit2/framework.md:356`).
-  - Text: step `single-change-or-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M24) · step `write-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M27)
+  - Text, step by step:
+    - Step `single-change-or-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M24)
+    - Step `write-sequence`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M27)
   - Rows: M24, M27.
   - Serves: framework.
 - **H-M5 · change.propose steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `change.propose`, the `Ref:` field (or `Produces:` for a record write) of steps `what-solution`, `single-change-or-sequence`, `write-meaning` (the rows' passages: `openspec-kit2/framework.md:410`, `openspec-kit2/framework.md:420`, `openspec-kit2/framework.md:429`).
-  - Text: step `what-solution`: `Ref:` fact `project.context`; fact `project.spec-text`; helper `openspec-show`; `Produces:` the entry its prose names, written under the record template (M29) · step `single-change-or-sequence`: `Ref:` fact `sequence.item-status`; helper `H9` (M32) · step `write-meaning`: `Ref:` helper `H18` (new); `Produces:` the entry its prose names, written under the record template (M34, M35)
+  - Text, step by step:
+    - Step `what-solution`: `Ref:` fact `project.context`; fact `project.spec-text`; helper `openspec-show`; `Produces:` the entry its prose names, written under the record template (M29)
+    - Step `single-change-or-sequence`: `Ref:` fact `sequence.item-status`; helper `H9` (M32)
+    - Step `write-meaning`: `Ref:` helper `H18` (new); `Produces:` the entry its prose names, written under the record template (M34, M35)
   - Rows: M29, M32, M34, M35.
   - Serves: fact; design-command; framework; h-existing; h-new.
 - **H-M6 · change.write steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `openspec-kit2/framework.md`, action `change.write`, the `Ref:` field (or `Produces:` for a record write) of steps `read-approved-meaning`, `plan-documentation`, `write-plan`, `meaning-still-holds` (the rows' passages: `openspec-kit2/framework.md:496`, `openspec-kit2/framework.md:498`, `openspec-kit2/framework.md:502`, `openspec-kit2/framework.md:503`, `openspec-kit2/framework.md:513`).
-  - Text: step `read-approved-meaning`: `Ref:` fact `project.context`; fact `plan.progress`; helper `openspec-show`; helper `H9` (M37) · step `plan-documentation`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M38) · step `write-plan`: `Ref:` fact `project.context`; fact `plan.progress`; helper `H9` (M39, M40) · step `meaning-still-holds`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M42)
+  - Text, step by step:
+    - Step `read-approved-meaning`: `Ref:` fact `project.context`; fact `plan.progress`; helper `openspec-show`; helper `H9` (M37)
+    - Step `plan-documentation`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M38)
+    - Step `write-plan`: `Ref:` fact `project.context`; fact `plan.progress`; helper `H9` (M39, M40)
+    - Step `meaning-still-holds`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M42)
   - Rows: M37, M38, M39, M40, M42.
   - Serves: fact; design-command; h-existing; framework.
 - **H-M7 · change.execute steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/execute.md`, action `change.execute`, the `Ref:` field (or `Produces:` for a record write) of steps `are-the-tasks-done`, `plan-executable`, `next-tasks`, `do-here`, `delegate-tasks`, `verify-units` (the rows' passages: `drafts/execute.md:23`, `drafts/execute.md:28`, `drafts/routing.mapping.md:249`, `drafts/execute.md:32`, `drafts/execute.md:36`, `drafts/execute.md:39`, `drafts/execute.md:45`, `drafts/execute.mapping.md:66`).
-  - Text: step `are-the-tasks-done`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H9`; helper `H17` (new); helper `openspec-apply-instructions`; helper `H12`; `Produces:` the entry its prose names, written under the record template (M43, M44, M45, M46, M47, M223) · step `plan-executable`: `Ref:` fact `plan.progress`; helper `follow-up`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M48, M49, M50) · step `next-tasks`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M51) · step `do-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M52) · step `delegate-tasks`: `Ref:` helper `session`; `Produces:` the entry its prose names, written under the record template (M53, M54) · step `verify-units`: `Ref:` fact `plan.progress`; `Produces:` the entry its prose names, written under the record template (M55, M56)
+  - Text, step by step:
+    - Step `are-the-tasks-done`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H9`; helper `H17` (new); helper `openspec-apply-instructions`; helper `H12`; `Produces:` the entry its prose names, written under the record template (M43, M44, M45, M46, M47, M223)
+    - Step `plan-executable`: `Ref:` fact `plan.progress`; helper `follow-up`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M48, M49, M50)
+    - Step `next-tasks`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M51)
+    - Step `do-here`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M52)
+    - Step `delegate-tasks`: `Ref:` helper `session`; `Produces:` the entry its prose names, written under the record template (M53, M54)
+    - Step `verify-units`: `Ref:` fact `plan.progress`; `Produces:` the entry its prose names, written under the record template (M55, M56)
   - Rows: M43, M44, M45, M46, M47, M48, M49, M50, M51, M52, M53, M54, M55, M56, M223.
   - Serves: fact; h-existing; h-new; framework; design-command.
 - **H-M8 · execute.worker steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/execute.md`, action `execute.worker`, the `Ref:` field (or `Produces:` for a record write) of steps `do-task`, `is-each-task-done` (the rows' passages: `drafts/execute.md:91`, `drafts/execute.md:95`).
-  - Text: step `do-task`: `Ref:` helper `session` (M57, M58) · step `is-each-task-done`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M59)
+  - Text, step by step:
+    - Step `do-task`: `Ref:` helper `session` (M57, M58)
+    - Step `is-each-task-done`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M59)
   - Rows: M57, M58, M59.
   - Serves: not-mechanical; design-command; framework.
 - **H-M9 · change.complete steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/complete.md`, action `change.complete`, the `Ref:` field (or `Produces:` for a record write) of steps `owner-acceptance`, `ready-to-archive`, `archive-change`, `links-and-integration-check`, `record-completion` (the rows' passages: `drafts/complete.md:26`, `drafts/complete.md:33`, `drafts/complete.md:36`, `drafts/routing.md:457`, `drafts/complete.md:43`, `drafts/complete.md:46`, `drafts/complete.md:49`, `drafts/complete.md:77`, `drafts/complete.md:60`, `drafts/complete.md:61`, `drafts/complete.md:68`, `drafts/complete.md:70`, `drafts/complete.md:75`, `drafts/complete.md:76`, `drafts/complete.mapping.md:66`, `drafts/complete.mapping.md:67`).
-  - Text: step `owner-acceptance`: `Ref:` fact `sequence.item-status`; helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M60, M61, M62, M63) · step `ready-to-archive`: `Ref:` fact `plan.progress`; helper `openspec-archive-rehearsal`; helper `openspec-show`; helper `integration-check`; helper `H9`; helper `H18` (new); helper `H19` (new); helper `follow-up`; helper `admission` (M64, M65, M66, M67, M226, M227) · step `archive-change`: `Ref:` helper `openspec-archive-rehearsal`; helper `openspec-archive` (M69, M70) · step `links-and-integration-check`: `Ref:` helper `openspec-archive-rehearsal`; helper `integration-check`; helper `H19` (new) (M71, M72) · step `record-completion`: `Ref:` helper `openspec-archive-rehearsal`; helper `H18` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M73, M74, M75)
+  - Text, step by step:
+    - Step `owner-acceptance`: `Ref:` fact `sequence.item-status`; helper `H9`; helper `H17` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M60, M61, M62, M63)
+    - Step `ready-to-archive`: `Ref:` fact `plan.progress`; helper `openspec-archive-rehearsal`; helper `openspec-show`; helper `integration-check`; helper `H9`; helper `H18` (new); helper `H19` (new); helper `follow-up`; helper `admission` (M64, M65, M66, M67, M226, M227)
+    - Step `archive-change`: `Ref:` helper `openspec-archive-rehearsal`; helper `openspec-archive` (M69, M70)
+    - Step `links-and-integration-check`: `Ref:` helper `openspec-archive-rehearsal`; helper `integration-check`; helper `H19` (new) (M71, M72)
+    - Step `record-completion`: `Ref:` helper `openspec-archive-rehearsal`; helper `H18` (new); helper `follow-up`; `Produces:` the entry its prose names, written under the record template (M73, M74, M75)
   - Rows: M60, M61, M62, M63, M64, M65, M66, M67, M69, M70, M71, M72, M73, M74, M75, M226, M227.
   - Serves: fact; h-existing; h-new; framework; design-command; kit-command.
 - **H-M10 · review.planning steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/review.md`, action `review.planning`, the `Ref:` field (or `Produces:` for a record write) of steps `read-plan`, `objective-sound`, `solution-follows`, `execute-now-or-hold` (the rows' passages: `drafts/review.md:27`, `drafts/review.md:31`, `drafts/review.md:41`, `drafts/review.md:62`).
-  - Text: step `read-plan`: `Ref:` helper `H12`; helper `H9`; helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M76, M77) · step `objective-sound`: `Ref:` helper `H4`; `Produces:` the entry its prose names, written under the record template (M78) · step `solution-follows`: `Ref:` helper `H17` (new) (M80) · step `execute-now-or-hold`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M84)
+  - Text, step by step:
+    - Step `read-plan`: `Ref:` helper `H12`; helper `H9`; helper `H17` (new); `Produces:` the entry its prose names, written under the record template (M76, M77)
+    - Step `objective-sound`: `Ref:` helper `H4`; `Produces:` the entry its prose names, written under the record template (M78)
+    - Step `solution-follows`: `Ref:` helper `H17` (new) (M80)
+    - Step `execute-now-or-hold`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M84)
   - Rows: M76, M77, M78, M80, M84.
   - Serves: h-existing; h-new; framework.
 - **H-M11 · review.delivery steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/review.md`, action `review.delivery`, the `Ref:` field (or `Produces:` for a record write) of steps `read-delivery`, `review-delivery` (the rows' passages: `drafts/review.md:122`, `drafts/review.md:126`).
-  - Text: step `read-delivery`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H12`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M85, M86) · step `review-delivery`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M87)
+  - Text, step by step:
+    - Step `read-delivery`: `Ref:` fact `git.changes`; fact `plan.progress`; helper `H12`; helper `H9`; `Produces:` the entry its prose names, written under the record template (M85, M86)
+    - Step `review-delivery`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M87)
   - Rows: M85, M86, M87.
   - Serves: fact; h-existing; framework.
 - **H-M12 · review.worker steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/review.md`, action `review.worker`, the `Ref:` field (or `Produces:` for a record write) of steps `read-product`, `inspect-and-challenge` (the rows' passages: `drafts/review.md:178`, `drafts/review.md:180`).
-  - Text: step `read-product`: `Ref:` helper `reviewer-dispatch` (M90) · step `inspect-and-challenge`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M91)
+  - Text, step by step:
+    - Step `read-product`: `Ref:` helper `reviewer-dispatch` (M90)
+    - Step `inspect-and-challenge`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M91)
   - Rows: M90, M91.
   - Serves: kit-command; framework.
 - **H-M13 · review.dispose steps: name what carries the spelled-out reads and writes** (candidate)
   - Kind: a step rewrite.
   - Target: `drafts/review.md`, action `review.dispose`, the `Ref:` field (or `Produces:` for a record write) of steps `read-open-items`, `verify-each-finding`, `correction-reach` (the rows' passages: `drafts/review.md:212`, `drafts/review.md:214`, `drafts/review.md:218`, `drafts/review.mapping.md:122`).
-  - Text: step `read-open-items`: `Ref:` helper `H9`; helper `H17` (new) (M92) · step `verify-each-finding`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M93) · step `correction-reach`: `Ref:` helper `H9` (M94, M230)
+  - Text, step by step:
+    - Step `read-open-items`: `Ref:` helper `H9`; helper `H17` (new) (M92)
+    - Step `verify-each-finding`: `Ref:` (no helper or fact; the step's prose stays); `Produces:` the entry its prose names, written under the record template (M93)
+    - Step `correction-reach`: `Ref:` helper `H9` (M94, M230)
   - Rows: M92, M93, M94, M230.
   - Serves: h-existing; h-new; framework.
 - **H-M14 · change-ledger: name what carries the spelled-out reads and writes** (candidate)
