@@ -146,9 +146,715 @@
 - Feeds: none: no old row
 - Already read by: `W/conversion/routing/drift.md:107` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:155` (64424a6f → 137ebaa3); drift rows SD11
 
+## frame
+
+### SW18 · `.openspec-kit/bin/integration-check.mjs` › (usage line): adds “[--practice <rehearsal-json>]”
+- Hunks: HK-frame-1
+- Class: modified
+- Kit text now: "Usage: ./osgk integration-check run [--ref <commit>] [--declaration-from <commit>] [--practice <rehearsal-json>] [--json]"
+- Kit text before: "Usage: ./osgk integration-check run [--ref <commit>] [--declaration-from <commit>] [--json]"
+- Rows: frame R2326 cite the old text; new R2380
+- Feeds: R2326 (`command:integration-check`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: none
+
+### SW19 · `.openspec-kit/bin/paseo-workspace.mjs` › (usage line): adds “[--branch-prefix <segment>]”
+- Hunks: HK-frame-14
+- Class: modified
+- Kit text now: "Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>] [--branch-prefix <segment>]"
+- Kit text before: "Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]"
+- Rows: frame R406 cite the old text; new R2381
+- Feeds: R406 (`command:worktree`) → G48 → `command:worktree` (`K/framework.md:2709`); `W/history/adopted-drafts/frame.mapping.md:79` (`worktree`); no register entry names `worktree`
+- Already read by: `W/conversion/sessions/drift.md:105` (64424a6f → 137ebaa3); drift rows SD13
+
+### SW20 · `.openspec-kit/standards/harness-workspaces.md` › Run and verify the transition: new paragraph (“A non-governed caller may pass `--branch-prefix <segment>` to …”)
+- Hunks: HK-frame-33
+- Class: added
+- Kit text now: "A non-governed caller may pass `--branch-prefix <segment>` to provision `<segment>/<change>`; governed workflows never pass it, and `change/` remains the default."
+- Rows: no frame row cites old text; new R2382
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows SD13
+
+### SW21 · `.openspec-kit/standards/harness-workspaces.md` › Run and verify the transition: 8 paragraphs moved unchanged (¶3→¶4, ¶4→¶5, ¶5→¶6, ¶6→¶7, ¶7→¶8, ¶8→¶9, ¶9→¶10, ¶10→¶11)
+- Hunks: HK-frame-33
+- Class: moved
+- Kit text now: ¶4 "The helper reports read-only Pi trust coverage as `result.piTrust` after `--apply` has resolved the worktree and on every destination `--verify-session`; trust never changes placement status. Handle that result as follows:"; ¶5 "- For `no-saved-decision` after provisioning, tell the owner once during that provisioning run that no saved decision covers the worktree. Name `piTrust.suggestedFolder`. Explain that the choice must be made when the destination session …"; ¶6 "- For `declined`, report the saved decline without asking again. For `unknown`, report that Pi trust could not be checked, also without asking again."; ¶7 "- Do not block the handoff or launch on any trust status. Destination `--verify-session` reports the status again; if the extension does not load, confirmation reports the corresponding recovery instruction."; ¶8 "- Never write `trust.json` or grant Pi trust on the owner's behalf."; ¶9 "At every change lifecycle mutation boundary, transfer precedes mutation placement for a Paseo-bound agent outside the canonical workspace. After Operations qualifies the exact repository, branch and checkpoint, do not create or adopt a …"; ¶10 "The destination, started manually or through an approved launch, invokes the helper with `--verify-session`. Its actual startup cwd and canonical `PASEO_AGENT_CWD` must equal the exact governed worktree in addition to generic Git …"; ¶11 "After the one create call, reconcile inventory and registered Git worktrees read-only for at most 120 seconds. Success requires one workspace whose worktree has the canonical branch and checkpoint. New-branch branch-off also requires …"
+- Rows: frame R205, R206, R207, R208, R209, R210, R211, R212 cite the old text; new R2383, R2384, R2385, R2386, R2387, R2388, R2389, R2390
+- Feeds: R205 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R206 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R207 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R208 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R209 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R210 (`command:worktree`) → G48 → `command:worktree` (`K/framework.md:2709`); `W/history/adopted-drafts/frame.mapping.md:79` (`worktree`); R211 (`command:worktree`) → G48 → `command:worktree` (`K/framework.md:2709`); `W/history/adopted-drafts/frame.mapping.md:79` (`worktree`); R212 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); no register entry names `worktree`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows SD13
+
+### SW22 · `.openspec-kit/standards/harness-workspaces.md` › Confirm the launch: adds “pass the yes as `--approval`”, drops “record `--approval-source launch-statement-yes` and `--owner-words`”
+- Hunks: HK-frame-34
+- Class: modified
+- Kit text now: "| Setting | Default tier | Higher tier | | --- | --- | --- | | `always-ask` | State the local launch and pair, then obtain yes; pass the yes as `--approval` | Record `--escalation-approval`; that approval also confirms this launch | | `ask-on-escalation` | Launch the configured pair | Record `--escalation-approval` | | `always-external` | Return the manual or External Advisory packet; do not start | Same |"
+- Kit text before: "| Setting | Default tier | Higher tier | | --- | --- | --- | | `always-ask` | State the local launch and pair, then obtain yes; record `--approval-source launch-statement-yes` and `--owner-words` | Record `--escalation-approval`; that approval also confirms this launch | | `ask-on-escalation` | Launch the configured pair | Record `--escalation-approval` | | `always-external` | Return the manual or External Advisory packet; do not start | Same |"
+- Rows: frame R230 cite the old text; new R2391
+- Feeds: R230 (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR5, SD1
+
+### SW23 · `.openspec-kit/standards/harness-workspaces.md` › Confirm the launch: 4 new paragraphs (“Original request words alone do not confirm a …”)
+- Hunks: HK-frame-35
+- Class: added
+- Kit text now: ¶3 "Original request words alone do not confirm a default-tier `always-ask` launch."; ¶4 "- Under `ask-on-escalation`, a lifecycle start may omit `--approval`. The packet header then records automatic provenance: `no launch approval needed under ask-on-escalation`, plus any escalation approval words. Pass `--note "<context>"` to name the covering act; the header shows it as an agent note."; ¶5 "- Non-change and work starts, and every start under `always-ask`, pass the owner's words once as `--approval "<words>"` (optional `--note`). The helper records them in the packet."; ¶6 "- `approval-missing` means: pass the existing request or recorded approval words. Ask the owner only for a session you start on your own outside governed work or an established procedure."
+- Rows: no frame row cites old text; new R2392, R2393, R2394, R2395
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR5, SD1
+
+### SW24 · `.openspec-kit/standards/harness-workspaces.md` › Who approves which launch: new section (0 paragraphs)
+- Hunks: HK-frame-35
+- Class: added
+- Kit text now: "Who approves which launch"
+- Rows: no frame row cites old text; new R2396
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR4
+
+### SW25 · `.openspec-kit/standards/harness-workspaces.md` › Who approves which launch: adds “stated launch (`always-ask`) or an escalation approval | that launch …”, drops “Plan Review's start of Execute for that plan (record `--approval-source …”
+- Hunks: HK-frame-35, HK-frame-38
+- Class: modified
+- Kit text now: "| Owner act | Covers | | --- | --- | | Confirmed planning meaning (Change Initiate) | provisioning and the Initiate continuation | | Confirmed plan or execution authority | every launch the plan names: Execute, the escalation to Plan Review and the return to the planner | | Approved transition into a lifecycle workflow (for example completion) | that workflow's launch | | Owner request to start a session ("start a session for X") | that launch, including its command and the task text the agent writes from the request (labelled as agent-written) | | Yes to a stated launch (`always-ask`) or an escalation approval | that launch | | Isolated-review route choice or role setting | that dispatch |"
+- Kit text before: "1. Identify approval: an explicit lifecycle-session request; Initiate's confirmed planning meaning (including provisioning and continuation); the plan's confirmed execution authority, which covers Execute's escalation to Plan Review and Plan Review's start of Execute for that plan (record `--approval-source plan-confirmation` and the owner's confirmation words); the review's local/external choice or configured review role; the owner's approval of the transition into the destination lifecycle workflow (for example, a direction to complete accepted work; record `--approval-source` with that approval and its words); or yes to a handoff offer. Apply [Model roles](#model-roles), including `always-ask`. When no source applies, no or silence means manual handoff, no launch."
+- Rows: frame R243 cite the old text; new R2397
+- Feeds: R243 (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR4
+
+### SW26 · `.openspec-kit/standards/harness-workspaces.md` › Who approves which launch: adds “or a yes, or a plan that names it. Escalation …”, drops “default-tier `always-ask` launch.”
+- Hunks: HK-frame-35
+- Class: modified
+- Kit text now: "A non-change launch needs an owner request or a yes, or a plan that names it. Escalation to a higher tier needs its own approval. An explicit owner-named pair counts as approval and bypasses this table. Escalation is a situational recommendation with reasons, never automatic; every escalation needs owner approval. For isolated review, selection order is controlling plan → current Direction → review role under this setting → local-or-external question. Under `always-ask`, state the local pair and offer external as the alternative. If no usable role exists, recommend an available pair with a task-based reason, list alternatives and ask; do not launch until selected."
+- Kit text before: "Original request words alone do not confirm a default-tier `always-ask` launch. An explicit owner-named pair counts as approval and bypasses this table. Escalation is a situational recommendation with reasons, never automatic; every escalation needs owner approval. For isolated review, selection order is controlling plan → current Direction → review role under this setting → local-or-external question. Under `always-ask`, state the local pair and offer external as the alternative. If no usable role exists, recommend an available pair with a task-based reason, list alternatives and ask; do not launch until selected."
+- Rows: frame R231 cite the old text; new R2398
+- Feeds: R231 (`command:model-roles`) → G40 → `command:model-roles` (`K/framework.md:2505`); `W/history/adopted-drafts/frame.mapping.md:65` (`model-roles`); register entries naming `model-roles`: AD48, AD259
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR4
+
+### SW27 · `.openspec-kit/standards/harness-workspaces.md` › Who approves which launch: 3 paragraphs moved unchanged (¶4→¶3, ¶5→¶4, ¶6→¶5, from Confirm the launch)
+- Hunks: HK-frame-34, HK-frame-35, HK-frame-38
+- Class: moved
+- Kit text now: ¶3 "Before composing the launch statement, inspect the configuration and live IDs without starting or changing a session:"; ¶4 "```sh node .openspec-kit/bin/session-handoff.mjs profile --entry <osgk-skill> node .openspec-kit/bin/session-handoff.mjs profile --kind plan ```"; ¶5 "The preview lists the layers it read and the layer that supplied each tier and `launch-approval`. An owner-named pair reports `owner-named` and no layer."
+- Rows: frame R232, R233, R2310 cite the old text; new R2399, R2400, R2401
+- Feeds: R232 (`command:model-roles`) → G40 → `command:model-roles` (`K/framework.md:2505`); `W/history/adopted-drafts/frame.mapping.md:65` (`model-roles`); R233 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R2310 (`command:model-roles`) → `command:model-roles` (`K/framework.md:2505`); `W/history/adopted-drafts/frame.mapping.md:141` (KM-3); register entries naming `model-roles`: AD48, AD259
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR4
+
+### SW28 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “limit and give the owner the packet; never use `paseo …”, drops “owner's words; a plan confirmation or lifecycle transition never approves …”
+- Hunks: HK-frame-36, HK-frame-37
+- Class: modified
+- Kit text now: "Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session change-lifecycle handoffs into the verified change workspace, and for Roadmap Develop and Improvement Capture launches into the project's default workspace. Start every session through the helper. When a limit in [Helper limits](#helper-limits) stops it, report the limit and give the owner the packet; never use `paseo send` (except through the helper's return routes) or a direct `paseo run`. Apply the configured `launch-approval` policy in [Model roles](#model-roles) first. A fresh session is used on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan-changing work from Execute goes back to the change's planner (see [Return to the planner](#return-to-the-planner)). When the owner has approved the transition into that workflow, a default-tier `ask-on-escalation` launch starts without a separate question; otherwise offer it. An explicit request for a fresh planner session is also covered. A request for an independent Plan or Change Review is not a session launch: the current session dispatches one isolated reviewer under [Classify the review scope and choose Stage 1](review-and-response.md#classify-the-review-scope-and-choose-stage-1). A Roadmap Develop or Improvement Capture launch is a side launch through the helper's non-change form (step 4); approval follows the table above, and under `always-ask` the agent first states the launch and pair. It lands in the primary checkout's `default`/`local` workspace and only while that checkout is on the `origin/HEAD` branch, whatever checkout the caller is in; otherwise the helper returns the manual handoff. It sets no role labels, closes no session and never returns to a planner. The source session reports the launch (session, workspace, status) and continues its own workflow."
+- Kit text before: "Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session change-lifecycle handoffs into the verified change workspace, and for Roadmap Develop and Improvement Capture launches into the project's default workspace. When the helper cannot start a needed session, an approved direct `paseo run` always passes `--workspace <id>` and is checked afterwards with `paseo inspect <id> --json` (the *Offered direct launch* paragraph below has the rule). Apply the configured `launch-approval` policy in [Model roles](#model-roles) first. A fresh session is used on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan-changing work from Execute goes back to the change's planner (see [Return to the planner](#return-to-the-planner)). When the owner has approved the transition into that workflow, a default-tier `ask-on-escalation` launch starts without a separate question; otherwise offer it. An explicit request for a fresh planner session is also covered. A request for an independent Plan or Change Review is not a session launch: the current session dispatches one isolated reviewer under [Classify the review scope and choose Stage 1](review-and-response.md#classify-the-review-scope-and-choose-stage-1). A Roadmap Develop or Improvement Capture launch is a side launch through the helper's non-change form (step 4). Its approval is an explicit owner request for that target's session or a yes to one launch offer, recorded with the owner's words; a plan confirmation or lifecycle transition never approves it. Under `launch-approval: ask-on-escalation` that request or yes is the whole approval. Under `always-ask` the agent first states the launch and pair, then records the owner's yes as `--approval-source launch-statement-yes`, as for lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while that checkout is on the `origin/HEAD` branch, whatever checkout the caller is in; otherwise the helper returns the manual handoff. It sets no role labels, closes no session and never returns to a planner. The source session reports the launch (session, workspace, status) and continues its own workflow."
+- Rows: frame R2311, R2311a, R2311b, R2311c, R2311d, R2311e, R2311f, R2311g, R2311h cite the old text; new R2402, R2402a, R2402b, R2402c, R2402d, R2402e, R2402f, R2402g, R2402h
+- Feeds: R2311 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R2311a (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); R2311b (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:301` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶1`; design: A6b), `W/conversion/sessions/rows.md:9` (home drafted; `drafts/sessions.md`, `sessions.launches` › "Where a session runs" and "A session outside a route"; the session is the idea's planner session: `sessions.planner-session` › "An idea has one too"); R2311c (`routing-layer:owner-messages`); `W/conversion/routing/held-rows.md:302` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶1`; design: A6b; the cited text changed since `64424a6f`, current text: DR2 (`drift.md`)), `W/conversion/sessions/rows.md:10` (home drafted; `drafts/sessions.md`, command `session` › "What `start` does" (steps 5 and 6: the place is checked before the packet is delivered); the `paseo` commands go with the direct run (DR2)); R2311d (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); R2311e (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R2311f (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); R2311g (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R2311h (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:303` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶1`; design: A6b; the cited text changed since `64424a6f`, current text: DR4 (`drift.md`)), `W/conversion/sessions/rows.md:11` (home drafted; `drafts/sessions.md`, `sessions.launches` › "Who approves which launch" (the sentence after its table keeps the exclusion: entering an action or approving a route never covers a session outside any route), "The launch setting" and "Where a session runs"; its clause "sets no role labels … never returns to a planner" is not carried (`drafts/sessions.mapping.md`, departure D3)); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW29 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: new paragraph (“1. Identify approval from the table and apply …”)
+- Hunks: HK-frame-38
+- Class: added
+- Kit text now: "1. Identify approval from [the table](#who-approves-which-launch) and apply [Model roles](#model-roles), including `always-ask`. When none applies, no or silence means manual handoff, no launch."
+- Rows: no frame row cites old text; new R2403
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW30 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: paragraph removed (“Once `start` has returned, never run it again …”)
+- Hunks: HK-frame-40
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying."
+- Rows: frame R2313 cite the old text; no new row
+- Feeds: R2313 (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW31 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “[--approval '<owner words>']”, drops “--owner-words <words> --handoff <handoff>”
+- Hunks: HK-frame-39
+- Class: modified
+- Kit text now: "```sh node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \ [--model <model> --thinking <level>] [--approval "<owner words>"] \ [--note "<context>"] [--feedback-file <f>] \ [--tier first-line|extraordinary] [--escalation-approval <words>] ```"
+- Kit text before: "```sh node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \ [--model <model> --thinking <level>] --approval-source <source> \ --owner-words <words> --handoff <handoff> [--feedback-file <f>] \ [--tier first-line|extraordinary] [--escalation-approval <words>] ```"
+- Rows: frame R247 cite the old text; new R2404
+- Feeds: R247 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW32 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: new paragraph (“The helper checks the whole call before any …”)
+- Hunks: HK-frame-40
+- Class: added
+- Kit text now: "The helper checks the whole call before any Paseo command. A refusal with `attempts: []` launched nothing and lists every problem with a `correctedCommand`; correct the call from it and run it again under the same approval, up to 3 calls in total. When a start may have happened (`ambiguous`, `launch-outcome-unknown` or unreadable output), do not rerun at once: wait at least 60 s, list `paseo ls --all --json`, and look for the reported marker (the title's `[marker]`). If a session carries it, report it and do not rerun; only when none exists rerun, which counts as the next call. For `host-memory-insufficient`, close one of your own finished sessions with `close-source` and retry within the same limit. After 3 calls, or on a documented limit, report the cause and the packet. A correction never changes provider, model, thinking, workspace, task, approval meaning or the review values `--coverage`, `--round`, `--owner-decision`, `--owner-request` and `--baseline`. `--help` prints usage."
+- Rows: no frame row cites old text; new R2405
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW33 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “disclaimers; the”, drops “words, the handoff point”
+- Hunks: HK-frame-40
+- Class: modified
+- Kit text now: "Supply only what the receiving workflow needs: the owner's actual words and, where the receiver accepts them, specific questions, issues or initial ideas. Don't carry forward the sending workflow's limits, gates or disclaimers; the receiver takes its authority from its own skill, recorded approvals and repository policy."
+- Kit text before: "Supply only what the receiving workflow needs: the owner's actual words, the handoff point and, where the receiver accepts them, specific questions, issues or initial ideas for it. Don't carry forward the sending workflow's own limits, gates or disclaimers. The receiver takes its authority and restrictions from its own skill, recorded approvals and repository policy."
+- Rows: frame R2371 cite the old text; new R2406
+- Feeds: R2371 (`preamble:context-rules`) → `preamble:context-rules` (`K/framework.md:41`); `W/history/adopted-drafts/frame.mapping.md:140` (KM-2); no register entry names `context-rules`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW34 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “For a roadmap or improvement session, run the non-change form …”, drops “The manual handoff”
+- Hunks: HK-frame-41
+- Class: modified
+- Kit text now: "The helper composes the packet from these fields; it refuses free caller text. The packet only routes the session: this approval header, then `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.` It restates no scope, files, tasks, procedure or plan content; the receiver's Governance and skill take those from the repository. Change Initiate alone adds a reference to its source session (Paseo agent, Pi session ID and file, read from the environment), because the confirmed meaning, the discovery behind it and any External Governed Work Packet are only there; without a readable session file the manual handoff applies. When it starts a planner or an executor, the helper adds a "Source session close" section naming older idle sessions of that role. Owner feedback the owner asks the receiver to assess may follow verbatim. For a roadmap or improvement session, run the non-change form from any checkout of the project; the target is named, not derived from the branch:"
+- Kit text before: "The helper composes the packet from these fields; it refuses free caller text. The packet only routes the session: this approval header, then `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.` It restates no scope, files, tasks, procedure or plan content; the receiver's Governance and skill take those from the repository. Change Initiate alone adds a reference to its source session (Paseo agent, Pi session ID and file, read from the environment), because the confirmed meaning, the discovery behind it and any External Governed Work Packet are only there; without a readable session file the manual handoff applies. When it starts a planner or an executor, the helper adds a "Source session close" section naming older idle sessions of that role. Owner feedback the owner asks the receiver to assess may follow verbatim. The manual handoff is the same packet."
+- Rows: frame R2372, R2314 cite the old text; new R2407, R2407a, R2407b
+- Feeds: R2372 (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); R2314 (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:304` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶15`; design: A6b), `W/conversion/sessions/rows.md:12` (home drafted; `drafts/sessions.md`, command `session` › "`start`" (the target is named in the call, never derived from the caller's branch)); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW35 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “--approval '<owner words>'”, drops “--approval-source <owner-request|offer-yes|launch-statement-yes> \ --owner-words <words> --handoff <handoff>”
+- Hunks: HK-frame-42
+- Class: modified
+- Kit text now: "```sh node .openspec-kit/bin/session-handoff.mjs start \ --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \ [--model <model> --thinking <level>] --approval "<owner words>" ```"
+- Kit text before: "```sh node .openspec-kit/bin/session-handoff.mjs start \ --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \ [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \ --owner-words <words> --handoff <handoff> ```"
+- Rows: frame R2315 cite the old text; new R2408
+- Feeds: R2315 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW36 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “the approval is”, drops “Use `owner-request` or `offer-yes` under `ask-on-escalation`; under”
+- Hunks: HK-frame-43
+- Class: modified
+- Kit text now: "Under `always-ask` the approval is the owner's yes to your stated launch."
+- Kit text before: "Use `owner-request` or `offer-yes` under `ask-on-escalation`; under `always-ask` use `launch-statement-yes` with the owner's yes to your stated launch."
+- Rows: frame R2316 cite the old text; new R2409
+- Feeds: R2316 (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:305` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶17`; design: A6b; the cited text changed since `64424a6f`, current text: DR4 (`drift.md`)), `W/conversion/sessions/rows.md:13` (home drafted; `drafts/sessions.md`, `sessions.launches` › "The launch setting" and "Record the approval once")
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW37 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: new paragraph (“Change Initiate takes the same `--target <name>` from …”)
+- Hunks: HK-frame-43
+- Class: added
+- Kit text now: "Change Initiate takes the same `--target <name>` from any checkout, including the default branch, where no change branch exists to derive it from. With one registered `change/<name>` worktree at the default-branch commit (the state straight after provisioning), the helper binds the change, branch and checkpoint from it and launches there. With none, it launches into the default workspace and the receiving Initiate provisions the branch and worktree. The approval is Initiate's usual approval of the confirmed planning meaning, and the source-session reference stays required."
+- Rows: no frame row cites old text; new R2410
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW38 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “osgk-improvement-capture|osgk-roadmap-develop|osgk-change-initiate”, drops “osgk-improvement-capture|osgk-roadmap-develop”
+- Hunks: HK-frame-44
+- Class: modified
+- Kit text now: "```sh cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \ --entry osgk-improvement-capture|osgk-roadmap-develop|osgk-change-initiate --target <name> … ```"
+- Kit text before: "```sh cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \ --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> … ```"
+- Rows: frame R2318 cite the old text; new R2411
+- Feeds: R2318 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW39 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “<name>`,”, drops “in place of the change (`for <improvement|roadmap> <name>`”
+- Hunks: HK-frame-45
+- Class: modified
+- Kit text now: "Its packet is the same routing header with `for <improvement|roadmap> <name>` instead of `for change <name>`, the primary checkout's branch and commit, and the source-session reference when readable."
+- Kit text before: "Its packet is the same routing header with `for <improvement|roadmap> <name>` in place of the change (`for <improvement|roadmap> <name>` instead of `for change <name>`), the primary checkout's branch and commit, and the source-session reference when readable."
+- Rows: frame R2320 cite the old text; new R2412
+- Feeds: R2320 (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:308` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch ¶21`; design: A6b; the cited sentence was shortened since `64424a6f`, same duty (`drift.md`)), `W/conversion/sessions/rows.md:16` (home drafted; `drafts/sessions.md`, command `session` › "The packet")
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW40 · `.openspec-kit/standards/harness-workspaces.md` › Owner-approved session launch: adds “'<owner words>'[ (<note>)],”, drops “<approval source> ('<owner words>') at <handoff>,”
+- Hunks: HK-frame-46
+- Class: modified
+- Kit text now: "```text Launch approval: "<owner words>"[ (<note>)], for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>. Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>. Selection: <source>; role <role | none>; tier <tier>. This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner. ```"
+- Kit text before: "```text Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>. Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>. Selection: <source>; role <role | none>; tier <tier>. This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner. ```"
+- Rows: frame R2373 cite the old text; new R2413
+- Feeds: R2373 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR10, SD3, SD9
+
+### SW41 · `.openspec-kit/standards/harness-workspaces.md` › Return to the planner: adds “These two return routes (to a change's planner, and `return` …”, drops “This is”
+- Hunks: HK-frame-47
+- Class: modified
+- Kit text now: "When this change's labelled executor starts `--entry osgk-plan-review` or `--entry osgk-change-review`, the helper looks for the change's planner after the checkpoint, worktree and workspace checks. If exactly one live, idle `pi` planner of this change runs in this worktree, the helper sends it the packet once with `paseo send` and reports `returned`. It starts no session, runs no memory admission and keeps the planner's model pair. These two return routes (to a change's planner, and `return` to a work identity's planner) are the only `paseo send` to an existing session that an agent may cause."
+- Kit text before: "When this change's labelled executor starts `--entry osgk-plan-review` or `--entry osgk-change-review`, the helper looks for the change's planner after the checkpoint, worktree and workspace checks. If exactly one live, idle `pi` planner of this change runs in this worktree, the helper sends it the packet once with `paseo send` and reports `returned`. It starts no session, runs no memory admission and keeps the planner's model pair. This is the only `paseo send` to an existing session that an agent may cause."
+- Rows: frame R264 cite the old text; new R2414
+- Feeds: R264 (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3)
+
+### SW42 · `.openspec-kit/standards/harness-workspaces.md` › Return to the planner: adds “the owner's yes as `--approval`.”, drops “`launch-statement-yes`.”
+- Hunks: HK-frame-48
+- Class: modified
+- Kit text now: "The `launch-approval` setting applies as for a launch. `always-external` never returns. `always-ask` returns only with the owner's yes as `--approval`. An owner-named pair bypasses neither. A failed send reports `ambiguous`, is not retried, and returns the manual packet."
+- Kit text before: "The `launch-approval` setting applies as for a launch. `always-external` never returns. `always-ask` returns only with `launch-statement-yes`. An owner-named pair bypasses neither. A failed send reports `ambiguous`, is not retried, and returns the manual packet."
+- Rows: frame R265 cite the old text; new R2415
+- Feeds: R265 (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3)
+
+### SW43 · `.openspec-kit/standards/harness-workspaces.md` › Return to the planner: adds “`planner-wrong-worktree` (change route only; a work return accepts any worktree …”, drops “`planner-wrong-worktree`,”
+- Hunks: HK-frame-49
+- Class: modified
+- Kit text now: "Otherwise the helper starts a fresh labelled planner as before and adds `plannerFallback` with one reason: `planner-not-found`, `planner-ambiguous`, `planner-busy` (no waiting), `planner-wrong-worktree` (change route only; a work return accepts any worktree of the same repository), `planner-provider-mismatch`, `planner-lookup-failed`, or `fresh-planner-owner-request` when the start carries `--fresh-planner owner-request`. A returned packet is an automatic lifecycle handoff: the planner re-runs placement and Governance and takes authority only from the packet's recorded approval."
+- Kit text before: "Otherwise the helper starts a fresh labelled planner as before and adds `plannerFallback` with one reason: `planner-not-found`, `planner-ambiguous`, `planner-busy` (no waiting), `planner-wrong-worktree`, `planner-provider-mismatch`, `planner-lookup-failed`, or `fresh-planner-owner-request` when the start carries `--fresh-planner owner-request`. A returned packet is an automatic lifecycle handoff: the planner re-runs placement and Governance and takes authority only from the packet's recorded approval."
+- Rows: frame R266 cite the old text; new R2416
+- Feeds: R266 (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: none
+
+### SW44 · `.openspec-kit/standards/harness-workspaces.md` › Work transitions inside a stage: paragraph removed (“Always use the helper for governed work and …”)
+- Hunks: HK-frame-52
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Always use the helper for governed work and handoffs when a lifecycle, non-change or work launch fits, and never use direct Paseo commands to get around it."
+- Rows: frame R2323 cite the old text; no new row
+- Feeds: R2323 (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW45 · `.openspec-kit/standards/harness-workspaces.md` › Work transitions inside a stage: paragraph removed (“**Offered direct launch.** When the owner asks for …”)
+- Hunks: HK-frame-52
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "**Offered direct launch.** When the owner asks for a handoff or new session that the helper cannot start, or when a new session would help fulfil the owner's request, consider whether a direct `paseo run` would work. If it would, offer it without waiting to be asked. State exactly what the session will do (workspace, workflow and target), the full prompt it will receive, and the provider, model and thinking level, with a recommendation. Then ask for approval. The raw command need not be shown. One offer may list several sessions. Run only the approved launches, each exactly as described. Take the intended workspace's identity from `paseo workspace ls --json` and always pass `--workspace <id>`; Paseo otherwise uses the caller's own workspace and ignores `--cwd`. Before sending anything, run `paseo inspect <id> --json` and compare its `Cwd` with the intended workspace's cwd. On a mismatch, run `paseo stop <id>`, send it nothing and report the mismatch to the owner. If the owner declines or does not answer, return the prompt for the owner to start. The launched session establishes its own Governance and admission and inherits no authority. `paseo send` to an existing session remains prohibited, except through the helper's return route to the change's planner."
+- Rows: frame R2324 cite the old text; no new row
+- Feeds: R2324 (`routing-layer:owner-messages`); `W/conversion/routing/held-rows.md:309` (placement governance-today; v1: `.openspec-kit/standards/harness-workspaces.md#Work transitions inside a stage ¶6`; design: A6b; the cited text changed since `64424a6f`, current text: DR2 (`drift.md`)), `W/conversion/sessions/rows.md:17` (home drafted; `drafts/sessions.md`, `sessions.launches` › "A session outside a route" and "The new session's label"; the check of the place: command `session` › "What `start` does")
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW46 · `.openspec-kit/standards/harness-workspaces.md` › Work sessions: new section (3 paragraphs)
+- Hunks: HK-frame-50
+- Class: added
+- Kit text now: § "Work sessions"; ¶1 "A project that orchestrates its own work sessions can use the same route under a work identity it chooses. `start --work --work-id <id>` labels the session it starts `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never `osgk-change`, so change routes and `close-source` never see it."; ¶2 "The session that launches the work is its planner. Before launching a worker (any role except `planner`), `start --work --work-id <id>` labels the calling session `osgk-work-planner-<id>=yes`, confirms it, and then launches. The id is in the label key because Paseo replaces a label with the same key, so one session can plan several work ids. The label leaves the caller's other labels alone, so a change executor keeps `osgk-role=executor` and `close-source` and the change routes are unaffected. An existing live planner for the id in the target workspace's repository is kept and nothing is labelled. If no planner is registered and the caller cannot be labelled (no `PASEO_AGENT_ID`, a caller that cannot be inspected or runs outside the target workspace's Git repository, an unconfirmed label, or a failed lookup), the helper starts nothing and refuses with `work-planner-not-registered` and `manualHandoff`. `--role planner` starts a planner session and does not label the caller. `mark-planner --work-id <id>` adds the calling session as a planner: it adds the same label on any branch, with no role conflict, for a session whose cwd is the current worktree. It does not remove any other planner, so marking a second session for an id that already has a registered planner (for example the launcher) makes returns `planner-ambiguous`. A session that should receive the return should launch the work itself, or mark itself before any launch. Existing planners labelled `osgk-work=<id>` and `osgk-role=planner` keep working."; ¶3 "A worker then runs `node .openspec-kit/bin/session-handoff.mjs return --work-id <id> --packet-file <f> [--approval "<owner words>"]`. The helper composes a work-return packet around the file text and finds the planner by either label style, counting only agents whose cwd is in the same Git repository (same Git common directory) as the returning session, and an agent with both styles once. The planner may run in any worktree of that repository; a planner in another repository is not found. The helper then delivers through the change route's planner checks (exactly one, `pi`, idle), `launch-approval` rules and single send. The change route keeps its exact-worktree check. Only `planner-not-found` with `--approval` starts one fresh `planner` session (`plannerFallback: planner-not-found`); every other reason starts nothing and returns `manualHandoff`, so a return never starts a planner while one is found. Concurrent approved returns are not serialized: two that both find no planner can each start one. Consumer contract: the planner, including a change executor that launched the work, must end its turn after launching work and wait for the return without polling, because a busy planner is a reported fallback, never a wait."
+- Rows: no frame row cites old text; new R2417, R2418, R2419, R2420
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR8
+
+### SW47 · `.openspec-kit/standards/harness-workspaces.md` › Work transitions inside a stage: adds “[--task-source owner|agent] [--workspace <registered workspace cwd>] [--work-id <id>]”, drops “--owner-words <words> --handoff <handoff>”
+- Hunks: HK-frame-51
+- Class: modified
+- Kit text now: "```sh node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \ (--role <role> | --model <model> --thinking <level>) --approval "<owner words>" \ [--task-source owner|agent] [--workspace <registered workspace cwd>] [--work-id <id>] ```"
+- Kit text before: "```sh node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \ --model <model> --thinking <level> --approval-source <source> \ --owner-words <words> --handoff <handoff> ```"
+- Rows: frame R271 cite the old text; new R2421
+- Feeds: R271 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW48 · `.openspec-kit/standards/harness-workspaces.md` › Work transitions inside a stage: adds “with `--thinking`; when neither is clear from the request, ask …”, drops “`--thinking` remain required. All launch safeguards above apply.”
+- Hunks: HK-frame-52
+- Class: modified
+- Kit text now: "The packet is a work-session header (not a lifecycle handoff; the receiver establishes its own frame), the task under *Owner-approved task* (`--task-source owner`) or *Task (written by the agent from the owner's request)* (default), and the source-session reference. Show the owner the task text before launch only when the owner did not ask for that session. Model: pass `--role <role>` (the role's default tier) or `--model` with `--thinking`; when neither is clear from the request, ask once. `--workspace` takes the cwd of any existing registered Paseo workspace, including another project's; the helper starts the session there, inspects its identity and only then sends the packet. `--role` also resolves project roles (such as `planner`, `reviewer`, `worker`) defined in the project's `.osgk/model-roles.yaml`."
+- Kit text before: "The packet is a work-session header (not a lifecycle handoff; the receiver establishes its own frame), the task under *Owner-approved task*, and the source-session reference. Ask for the model/reasoning pair before every work launch; reuse an earlier pair only when the owner says so. Both `--model` and `--thinking` remain required. All launch safeguards above apply."
+- Rows: frame R2375 cite the old text; new R2422
+- Feeds: R2375 (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW49 · `.openspec-kit/standards/harness-workspaces.md` › Work transitions inside a stage: adds “agent; `return` sends to one work identity's planner.”, drops “`profile`; a non-change `start` takes `--target <name>`.”
+- Hunks: HK-frame-53, HK-frame-54
+- Class: modified
+- Kit text now: "The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`, `mark-planner`, `return` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo supports `start`, `close-source`, `mark-planner`, `return` and `profile`: review start waits, collects and ends; lifecycle start detaches; `close-source` stops and archives only a labelled executor or planner of this change, and never sends to the agent or deletes it; `mark-planner` labels only the calling agent; `return` sends to one work identity's planner. `manual` reports `manual-unsupported` for all three. Recovery adopts only a session created by this attempt. Other separate session operations are refused. Every unsuccessful start includes `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring service: only one qualified title retry, no persistent session registry, orchestration loop or Paseo MCP agent tools."
+- Kit text before: "The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`, `mark-planner` and read-only `profile`; a non-change `start` takes `--target <name>`. `manual` returns the complete packet without Paseo effects. Paseo supports `start`, `close-source`, `mark-planner` and `profile`: review start waits, collects and ends; lifecycle start detaches; `close-source` stops and archives only a labelled executor or planner of this change, and never sends to the agent or deletes it; `mark-planner` labels only the calling agent. `manual` reports `manual-unsupported` for both. Recovery adopts only a session created by this attempt. Other separate session operations are refused. Every unsuccessful start includes `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring service: only one qualified title retry, no persistent session registry, orchestration loop or Paseo MCP agent tools."
+- Rows: frame R2325 cite the old text; new R2423
+- Feeds: R2325 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW50 · `.openspec-kit/standards/harness-workspaces.md` › Helper limits: new section (1 paragraph)
+- Hunks: HK-frame-55
+- Class: added
+- Kit text now: § "Helper limits"; ¶1 "The helper stops a launch only for these limits, each returning the complete packet: Linux and the local Paseo host only (a session on another host is this limit: report it with the packet and never reach that host through other tools, such as a Windows host connection or remote command); existing workspaces only; host memory admission (close your own finished sessions first); a provider or model that is not installed; bounded-review and round-4 rules; owner approval for higher tiers; Paseo unavailable."
+- Rows: no frame row cites old text; new R2424, R2425
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:37` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:25` (64424a6f → 137ebaa3); drift rows DR3
+
+### SW51 · `.openspec-kit/standards/isolated-agent-profiles.md` › Local reviewer profile: adds “up to 60 minutes across `start` and `review-poll` (ending a …”, drops “within ten minutes,”
+- Hunks: HK-frame-56, HK-frame-57
+- Class: modified
+- Kit text now: "Local isolated review uses [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery), waits up to 60 minutes across `start` and `review-poll` (ending a reviewer whose log has not grown for 5 minutes or whose session failed or is missing, as `review-stalled`, or one still running at 60 minutes), collects one final advisory result and stops/archives. Label successful evidence `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after collection; reject mutations, unlocated, empty or oversized output, timeout, stall or cleanup failure and return the frozen external-reviewer handoff."
+- Kit text before: "Local isolated review uses [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery), waits within ten minutes, collects one final advisory result and stops/archives. Label successful evidence `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after collection; reject mutations, unlocated, empty or oversized output, timeout or cleanup failure and return the frozen external-reviewer handoff."
+- Rows: frame R310 cite the old text; new R2426
+- Feeds: R310 (`command:reviewer-dispatch`) → G45 → `command:reviewer-dispatch` (`K/framework.md:2641`); `W/history/adopted-drafts/frame.mapping.md:72` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:73` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:74` (`reviewer-dispatch`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:55` (64424a6f → 137ebaa3)
+
+### SW52 · `.openspec-kit/standards/isolated-agent-profiles.md` › Validate and record runtime truth: adds “or the stall and 60-minute limits,”, drops “pair or”
+- Hunks: HK-frame-58
+- Class: modified
+- Kit text now: "If local dispatch cannot honor the selected pair, any containment check, or the stall and 60-minute limits, return the frozen external-reviewer handoff with the reason; no partial result is admitted. Format-only problems follow the usability decision above instead. Reviewer selection grants no mutation authority."
+- Kit text before: "If local dispatch cannot honor the selected pair or any containment check, return the frozen external-reviewer handoff with the reason; no partial result is admitted. Format-only problems follow the usability decision above instead. Reviewer selection grants no mutation authority."
+- Rows: frame R322 cite the old text; new R2427
+- Feeds: R322 (`tool:role-separation`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/sessions/drift.md:55` (64424a6f → 137ebaa3)
+
+### SW53 · `.openspec-kit/standards/operations-and-handoffs.md` › Integrate approved work directly: adds “\ [--eligible-prefix <prefix/> ...]”
+- Hunks: HK-frame-59
+- Class: modified
+- Kit text now: "```sh ./osgk integrate --branch <branch> --tip <H> --base <B> \ --expected-default <T> --path <file> [--path <file> ...] \ [--eligible-prefix <prefix/> ...] --json ```"
+- Kit text before: "```sh ./osgk integrate --branch <branch> --tip <H> --base <B> \ --expected-default <T> --path <file> [--path <file> ...] --json ```"
+- Rows: frame R501 cite the old text; new R2428
+- Feeds: R501 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3)
+
+### SW54 · `.openspec-kit/standards/operations-and-handoffs.md` › Integrate approved work directly: new paragraph (“The optional `--eligible-prefix` is passed only to post-publication …”)
+- Hunks: HK-frame-60
+- Class: added
+- Kit text now: "The optional `--eligible-prefix` is passed only to post-publication branch cleanup, as for `branch-cleanup`, and changes no integration check."
+- Rows: no frame row cites old text; new R2429
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3)
+
+### SW55 · `.openspec-kit/standards/operations-and-handoffs.md` › Integrate approved work directly: 4 paragraphs moved unchanged (¶6→¶7, ¶7→¶8, ¶8→¶9, ¶9→¶10)
+- Hunks: HK-frame-59, HK-frame-60
+- Class: moved
+- Kit text now: ¶7 "The command fetches and compares T before worktree/merge creation, verifies source/history scope excluding only proven default imports, builds a detached no-ff merge, checks exact T/H parents and actual tree scope, rechecks …"; ¶8 "4. Read `result` (`osgk-integrate/v1`) and preserve its bound tips, changed paths, publication and recovery state. `integrated` means independently verified publication; `already-integrated` means exact H was contained without a new …"; ¶9 "5. Record the command's embedded shared cleanup assessment after verified integration; do not invoke cleanup a second time. Report verified publication separately from retained or failed cleanup. Paseo-held state remains human managed. …"; ¶10 "Use `./osgk integrate --help` for the bounded interface. Its result records expected/observed default, source/base/merge tips, publication, cleanup and a recoverable worktree. Missing prerequisites or uncertain verification stop the …"
+- Rows: frame R502, R503, R504, R505 cite the old text; new R2430, R2431, R2432, R2433
+- Feeds: R502 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R503 (`command:integrate`) → G39 → `command:integrate` (`K/framework.md:2471`); `W/history/adopted-drafts/frame.mapping.md:63` (`integrate`), `W/history/adopted-drafts/frame.mapping.md:64` (`integrate-paths`); R504 (`command:integrate`) → G39 → `command:integrate` (`K/framework.md:2471`); `W/history/adopted-drafts/frame.mapping.md:63` (`integrate`), `W/history/adopted-drafts/frame.mapping.md:64` (`integrate-paths`); R505 (`command:integrate`) → G39 → `command:integrate` (`K/framework.md:2471`); `W/history/adopted-drafts/frame.mapping.md:63` (`integrate`), `W/history/adopted-drafts/frame.mapping.md:64` (`integrate-paths`); register entries naming `integrate`: AD67, AD68
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3)
+
+### SW56 · `.openspec-kit/standards/operations-and-handoffs.md` › Assess and clean integrated residue: adds “A caller may add branch families for one run with …”
+- Hunks: HK-frame-61
+- Class: modified
+- Kit text now: "3. From a safe neutral checkout invoke `./osgk branch-cleanup --branch <name> --release-file <assessment.json> --operation-id <current-id> --json`, or `--sweep` in place of `--branch`. Delete the transport file when its operation ends. The command binds current facts, containment and release, retaining current/primary/nested/foreign, dirty/recovery, locked, ambiguous, moved, still-needed and Paseo-held state. Missing/unknown provider evidence retains. Only improvement/*, roadmap/*, change/*, osgk/upgrade-* and osgk/install-* qualify; default/archive/other branches never do. Prefixes alone prove nothing. A caller may add branch families for one run with repeatable `--eligible-prefix <prefix/>`. `archive` prefixes are refused and the default branch is never selected. Every retention guard still applies, including exact release evidence and Paseo-held retention."
+- Kit text before: "3. From a safe neutral checkout invoke `./osgk branch-cleanup --branch <name> --release-file <assessment.json> --operation-id <current-id> --json`, or `--sweep` in place of `--branch`. Delete the transport file when its operation ends. The command binds current facts, containment and release, retaining current/primary/nested/foreign, dirty/recovery, locked, ambiguous, moved, still-needed and Paseo-held state. Missing/unknown provider evidence retains. Only improvement/*, roadmap/*, change/*, osgk/upgrade-* and osgk/install-* qualify; default/archive/other branches never do. Prefixes alone prove nothing."
+- Rows: frame R512 cite the old text; new R2434
+- Feeds: R512 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3); drift rows SD12
+
+### SW57 · `.openspec-kit/standards/operations-and-handoffs.md` › Publish reviewed roadmap-only work: adds “Take the paths from `./osgk integrate-paths` and require each to …”
+- Hunks: HK-frame-62
+- Class: modified
+- Kit text now: "3. Invoke [shared direct integration](#integrate-approved-work-directly) with source base B, stable tip R, exact approved strategy/link/packet paths and caller-qualified `--expected-default T`. Take the paths from `./osgk integrate-paths` and require each to be inside the approved roadmap scope. Run the call from a neutral checkout of the same repository other than the roadmap worktree, with `--release-file` and `--operation-id` so the command can remove the roadmap branch, and delete the release file afterwards. That command owns merge/push/read-back and cleanup mechanics. Preserve B/R/T/P: P must have parents T then R and only approved reviewed changes. Inspect the resulting packet tree and, as applicable, intact bytes, source absence, reconciled remainder and reference closure. A conflict or unexpected content stops with recoverable state, not automatic overwrite."
+- Kit text before: "3. Invoke [shared direct integration](#integrate-approved-work-directly) with source base B, stable tip R, exact approved strategy/link/packet paths and caller-qualified `--expected-default T`. That command owns merge/push/read-back and cleanup mechanics. Preserve B/R/T/P: P must have parents T then R and only approved reviewed changes. Inspect the resulting packet tree and, as applicable, intact bytes, source absence, reconciled remainder and reference closure. A conflict or unexpected content stops with recoverable state, not automatic overwrite."
+- Rows: frame R521 cite the old text; new R2435
+- Feeds: R521 (`superseded:M2`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3); drift rows SD11
+
+### SW58 · `.openspec-kit/standards/operations-and-handoffs.md` › Publish reviewed roadmap-only work: adds “substitution, and never substitute a manual merge or push.”, drops “substitution.”
+- Hunks: HK-frame-63
+- Class: modified
+- Kit text now: "4. Required-PR, incompatible or unresolved policy, or a `stopped` or `partial` integration result, stops publication; retain R pending with no PR fallback, bypass, squash, rebase or force substitution, and never substitute a manual merge or push. Reuse the initial approval only if it disclosed this conditional sequence and remains sufficient. Report verified publication separately from retained cleanup; a still-needed or Paseo-held roadmap branch remains untouched."
+- Kit text before: "4. Required-PR, incompatible or unresolved policy stops publication; retain R pending with no PR fallback, bypass, squash, rebase or force substitution. Reuse the initial approval only if it disclosed this conditional sequence and remains sufficient. Report verified publication separately from retained cleanup; a still-needed or Paseo-held roadmap branch remains untouched."
+- Rows: frame R522 cite the old text; new R2436
+- Feeds: R522 (`superseded:M2`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:76` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:47` (64424a6f → 137ebaa3); drift rows SD11
+
+### SW59 · `.openspec-kit/templates/agents-block.md` › OpenSpec Governance Kit: adds “only when no applicable Governance instructions were supplied for the …”, drops “If neither applicable Governance instructions nor that reminder is available, …”
+- Hunks: HK-frame-64
+- Class: modified
+- Kit text now: "During tool follow-ups for the same message, continue under the frame confirmed for that message without restarting confirmation. Run `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) only when no applicable Governance instructions were supplied for the current owner message, once from the root of the checkout where this session started, even when work happens in a worktree, and follow its returned procedure; unresolved qualification stops dependent work."
+- Kit text before: "During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once from the root of the checkout where this session started, even when work happens in a worktree, and follow its returned procedure; unresolved qualification stops dependent work."
+- Rows: frame R5, R5a, R5b cite the old text; new R2437, R2437a, R2437b
+- Feeds: R5 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R5a (`routing-layer:frame`); `W/conversion/routing/held-rows.md:71` (placement superseded; owner 2026-11-15, "No per-message hook" (roadmap `roadmap.md#source-direction`; confirmed meaning, outcome 6); replaced by drafts/routing.md › `routing.focus` › "Static rules"; the cited text changed since `64424a6f`, current text: DR1 (`drift.md`)); R5b (`routing-layer:frame`); `W/conversion/routing/held-rows.md:72` (placement superseded; owner 2026-11-15, "No per-message hook" (roadmap `roadmap.md#source-direction`; confirmed meaning, outcome 6); replaced by drafts/routing.md › `routing.focus` › "No label"; the cited text changed since `64424a6f`, current text: DR1 (`drift.md`))
+- Already read by: `W/conversion/routing/drift.md:27` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:60` (64424a6f → 137ebaa3); drift rows DR1, DR2, DR3
+
+### SW60 · `.openspec-kit/templates/agents-block.md` › OpenSpec Governance Kit: adds “packet. A session on another host (for example a Windows …”, drops “helper cannot start, or one would help the owner's request, …”
+- Hunks: HK-frame-65
+- Class: modified
+- Kit text now: "- Start or message another agent session through [`session-handoff.mjs`](.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch) whenever a lifecycle handoff, owner-approved work transition or owner-requested session fits. Start every session through the helper; when a documented limit stops it, report the limit and give the owner the packet. A session on another host (for example a Windows laptop) is such a limit: report it with the packet and never reach that host through other tools. Never use `paseo send`; only the helper's return routes may send, to this change's planner or to a work identity's planner."
+- Kit text before: "- Start or message another agent session through [`session-handoff.mjs`](.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch) whenever a lifecycle handoff or owner-approved work transition fits. When the owner asks for a session the helper cannot start, or one would help the owner's request, offer a direct `paseo run`: describe what it will do, its full prompt and the provider/model/thinking, and ask for approval. Run only what the owner approves; otherwise give the owner the prompt. Never use `paseo send`; only the helper's return route may send to this change's planner."
+- Rows: frame R9, R9a, R9b cite the old text; new R2438, R2438a, R2438b
+- Feeds: R9 (`out-of-scope:split`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); R9a (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); R9b (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:74` (placement governance-today; v1: `.openspec-kit/templates/agents-block.md#OpenSpec Governance Kit ¶6`; design: A6b; the cited text changed since `64424a6f`, current text: DR2 (`drift.md`)), `W/conversion/sessions/rows.md:7` (home drafted; `drafts/sessions.md`, `sessions.launches` › "A session outside a route" (the offer and the owner's approval); the direct `paseo run` the row names was removed from the kit (DR2)); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:27` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:60` (64424a6f → 137ebaa3); drift rows DR1, DR2, DR3
+
+### SW61 · `openspec/specs/governed-review/spec.md` › Requirement: Isolation failures admit no partial result and selection grants no authority: adds “cleanup, a stalled reviewer, or expiry of the overall limit”, drops “cleanup”
+- Hunks: HK-frame-67
+- Class: modified
+- Kit text now: "Failure of required permission, packet, runtime truth, output collection, session end or cleanup, a stalled reviewer, or expiry of the overall limit SHALL admit no partial result and route to the external reviewer. A collected result with only format problems is not an output failure; it follows the presiding usability decision. Selection SHALL grant no mutation authority."
+- Kit text before: "Failure of required permission, packet, runtime truth, output collection, session end or cleanup SHALL admit no partial result and route to the external reviewer. A collected result with only format problems is not an output failure; it follows the presiding usability decision. Selection SHALL grant no mutation authority."
+- Rows: frame R1845 cite the old text; new R2439
+- Feeds: R1845 (`command:reviewer-dispatch`) → G45 → `command:reviewer-dispatch` (`K/framework.md:2641`); `W/history/adopted-drafts/frame.mapping.md:72` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:73` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:74` (`reviewer-dispatch`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW62 · `openspec/specs/governed-review/spec.md` › Requirement: The local reviewer runs one bounded session: adds “a 60-minute overall limit,”, drops “the ten-minute ceiling,”
+- Hunks: HK-frame-69
+- Class: modified
+- Kit text now: "The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait for its result within a 60-minute overall limit, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review."
+- Kit text before: "The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review."
+- Rows: frame R1852 cite the old text; new R2440
+- Feeds: R1852 (`command:reviewer-dispatch`) → G45 → `command:reviewer-dispatch` (`K/framework.md:2641`); `W/history/adopted-drafts/frame.mapping.md:72` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:73` (`reviewer-dispatch`), `W/history/adopted-drafts/frame.mapping.md:74` (`reviewer-dispatch`); no register entry names `reviewer-dispatch`
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW63 · `openspec/specs/governed-review/spec.md` › Requirement: Session-handoff start instructions state its time limit: adds “Instructions for a review start SHALL also state that a …”
+- Hunks: HK-frame-71
+- Class: modified
+- Kit text now: "Instructions that tell an agent to run `session-handoff.mjs start` SHALL state that it blocks until it finishes (a review waits up to 600 seconds), and that it needs a Bash time limit of at least 660 seconds. Instructions for a review start SHALL also state that a `pending` result is followed by running the returned `review-poll` command, under the same 660-second limit, until a final result, and that polling is not a retry."
+- Kit text before: "Instructions that tell an agent to run `session-handoff.mjs start` SHALL state that it blocks until it finishes (a review waits up to 600 seconds), and that it needs a Bash time limit of at least 660 seconds."
+- Rows: frame R2350 cite the old text; new R2441
+- Feeds: R2350 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3)
+
+### SW64 · `openspec/specs/governed-review/spec.md` › Requirement: A running local review is polled until it ends: new requirement
+- Hunks: HK-frame-72
+- Class: added
+- Kit text now: "`start` SHALL wait up to 600 seconds for the reviewer. When the reviewer is still running then, `start` SHALL leave it running and return `pending`, and each `review-poll` call SHALL wait up to a further 600 seconds. A poll SHALL leave the reviewer running only while it is on track: the session is running and its log has grown within the last 5 minutes. Polling a session the helper started for this review SHALL send it nothing and is not a retry."
+- Rows: no frame row cites old text; new R2442
+- Feeds: none: no old row
+- Already read by: `W/conversion/sessions/drift.md:172` (64424a6f → 137ebaa3); drift rows SD7
+
+### SW65 · `openspec/specs/governed-work/spec.md` › Requirement: Launch approval comes from a named owner source: adds “`harness-workspaces.md`, and each act SHALL cover only”, drops “source: an explicit request for a new session for identified …”
+- Hunks: HK-frame-73
+- Class: modified
+- Kit text now: "Launch approval SHALL come from one owner act listed in the single approval table of `harness-workspaces.md`, and each act SHALL cover only the launches the table gives it. The helper SHALL record the owner's words through one `--approval` field. A no, silence or no answer SHALL produce the manual handoff."
+- Kit text before: "Launch approval SHALL come from one owner source: an explicit request for a new session for identified lifecycle work, which under `always-ask` suffices only when it names the pair; for Change Initiate, approval of the confirmed planning meaning; for isolated review, the owner's route choice or yes, or a `launch-approval` setting that permits launch without a question; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff."
+- Rows: frame R2237 cite the old text; new R2443
+- Feeds: R2237 (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR4
+
+### SW66 · `openspec/specs/governed-work/spec.md` › Requirement: The recorded approval is owner direction for one handoff only: adds “owner's `--approval` words, any `--note`,”, drops “provider, model and reasoning,”
+- Hunks: HK-frame-76
+- Class: modified
+- Kit text now: "The owner's `--approval` words, any `--note`, the requested pair, the selection source, role and tier, and the derived handoff identity SHALL be recorded in the packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff."
+- Kit text before: "The approval source, the requested provider, model and reasoning, the selection source, role and tier, and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff."
+- Rows: frame R2240 cite the old text; new R2444
+- Feeds: R2240 (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD9
+
+### SW67 · `openspec/specs/governed-work/spec.md` › Requirement: The Paseo implementation exposes only its named operations: adds “start, `close-source`, `mark-planner`”, drops “Only `close-source` MAY address a session the helper did not …”
+- Hunks: HK-frame-77
+- Class: modified
+- Kit text now: "The helper's Paseo implementation SHALL expose only start, `close-source`, `mark-planner` and `return`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed."
+- Kit text before: "The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one executor named by a received packet. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed."
+- Rows: frame R2245 cite the old text; new R2445
+- Feeds: R2245 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW68 · `openspec/specs/governed-work/spec.md` › Requirement: Paseo launches are Linux-local only and fall back to the manual handoff: adds “helper cannot start a session SHALL be listed in one …”, drops “other platform, remote host, missing or incompatible Paseo CLI, workspace …”
+- Hunks: HK-frame-79
+- Class: modified
+- Kit text now: "The Paseo implementation SHALL be supported only on Linux against the local Paseo host and SHALL refuse a remote host. Every condition under which the helper cannot start a session SHALL be listed in one *Helper limits* section of `harness-workspaces.md`. On any listed limit, a start still refused or ambiguous after the allowed recovery, or a failed send, the helper SHALL report the exact result and return the same manual handoff."
+- Kit text before: "The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, start that stays refused or ambiguous after the allowed reconciliation and correction, or failed send, the helper SHALL report the exact result and return the same manual handoff."
+- Rows: frame R2248 cite the old text; new R2446
+- Feeds: R2248 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW69 · `openspec/specs/governed-work/spec.md` › Requirement: Duplicate placement records stop without repair: adds “handoff. At launch, when several workspace records share the cwd, …”, drops “This change enforces the placement rules on the local Linux …”
+- Hunks: HK-frame-81
+- Class: modified
+- Kit text now: "When more than one project or more than one workspace matches during provisioning, OSGK SHALL create nothing, report the exact records and return the manual handoff. At launch, when several workspace records share the cwd, the helper SHALL use the one belonging to the change's project and otherwise refuse with every record. OSGK SHALL NOT merge, delete or archive records outside the existing reconciliation and archive rules."
+- Kit text before: "When more than one project or more than one workspace matches, OSGK SHALL create nothing, report the exact records and return the manual handoff; it SHALL NOT merge, delete or archive records except under the existing workspace-title reconciliation and archive rules. This change enforces the placement rules on the local Linux host only; other hosts keep them as guidance until a separately governed change supports them."
+- Rows: frame R2252 cite the old text; new R2447
+- Feeds: R2252 (`command:worktree`) → G48 → `command:worktree` (`K/framework.md:2709`); `W/history/adopted-drafts/frame.mapping.md:79` (`worktree`); no register entry names `worktree`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD8
+
+### SW70 · `openspec/specs/governed-work/spec.md` › Requirement: Work transitions launch with owner-approved task text: adds “request or confirmed plan that covers the launch; the packet …”, drops “it through the same workspace, start, placement and report safeguards.”
+- Hunks: HK-frame-83
+- Class: modified
+- Kit text now: "The owner MAY have the agent start a work session, for the same change or for other ad-hoc work. The helper SHALL apply every launch safeguard. The task text SHALL be written by the owner, approved verbatim, or written by the agent under an owner request or confirmed plan that covers the launch; the packet SHALL label agent-written text as such. It SHALL land in the change workspace unless `--workspace` names another registered workspace."
+- Kit text before: "Within a lifecycle stage, the owner MAY have the agent start a session for the same change to continue or split work. The helper SHALL launch it through the same workspace, start, placement and report safeguards. The task text SHALL be written or approved verbatim by the owner before launch."
+- Rows: frame R2255 cite the old text; new R2448
+- Feeds: R2255 (`superseded:M14`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR7, SD5
+
+### SW71 · `openspec/specs/governed-work/spec.md` › Requirement: Work launches and unmapped workflows need an owner-named pair: requirement removed
+- Hunks: HK-frame-88
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently."
+- Rows: frame R2263 cite the old text; no new row
+- Feeds: R2263 (`profile:user-selected`) → G61 → `profile:user-selected` (`K/framework.md:2770`); `W/history/adopted-drafts/frame.mapping.md:88` (`user-selected`); no register entry names `user-selected`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW72 · `openspec/specs/governed-work/spec.md` › Requirement: The agent states the launch before it starts: adds “start without `--approval` SHALL be refused as `launch-confirmation-required`. Under `ask-on-escalation` …”, drops “Under `ask-on-escalation` the default tier SHALL proceed after the statement.”
+- Hunks: HK-frame-89
+- Class: modified
+- Kit text now: "Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier start without `--approval` SHALL be refused as `launch-confirmation-required`. Under `ask-on-escalation` a lifecycle start SHALL NOT need `--approval`. Any other start without required `--approval` SHALL be refused as `approval-missing`; the agent SHALL ask only when nothing covers the launch. Higher-tier escalation approval SHALL also confirm that launch."
+- Kit text before: "Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes via `launch-statement-yes`; request words alone SHALL mean `launch-confirmation-required`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement."
+- Rows: frame R2265 cite the old text; new R2449
+- Feeds: R2265 (`command:session-launch`) → G46 → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:77` (`session-launch`); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD1
+
+### SW73 · `openspec/specs/governed-work/spec.md` › Requirement: Session titles are helper-built and capped: adds “name, approval words”, drops “caller handoff”
+- Hunks: HK-frame-92
+- Class: modified
+- Kit text now: "The session title SHALL be built by the helper as `#<n> <workflow> [<marker>]`, where `<workflow>` is the entry or review kind without a leading `osgk-` and `<marker>` is the launch marker. The title SHALL NOT contain the change name, approval words or note text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet."
+- Kit text before: "The session title SHALL be built by the helper as `#<n> <workflow> [<marker>]`, where `<workflow>` is the entry or review kind without a leading `osgk-` and `<marker>` is the launch marker. The title SHALL NOT contain the change name or caller handoff text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet."
+- Rows: frame R2272 cite the old text; new R2450
+- Feeds: R2272 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD9
+
+### SW74 · `openspec/specs/governed-work/spec.md` › Requirement: Launch corrections never change approved meaning: adds “title. An agent's corrections between calls SHALL follow the retry …”, drops “title, which guards against a future Paseo limit change.”
+- Hunks: HK-frame-94
+- Class: modified
+- Kit text now: "The helper's own corrections SHALL be limited to shortening the title. An agent's corrections between calls SHALL follow the retry requirement. Any other helper correction class SHALL ship only after a Change Update names it. No correction SHALL change the model, reasoning level, provider, workspace, task, packet, review values or approval scope."
+- Kit text before: "Allowed corrections SHALL be limited to shortening the title, which guards against a future Paseo limit change. Any other correction class SHALL ship only after a Change Update names it. No correction SHALL change the model, reasoning level, provider, workspace, task, packet or approval scope."
+- Rows: frame R2274 cite the old text; new R2451
+- Feeds: R2274 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW75 · `openspec/specs/governed-work/spec.md` › Requirement: Uncertain launch outcomes are reconciled before any retry: adds “`ambiguous`; the helper SHALL NOT retry, and an agent rerun …”, drops “before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Missing …”
+- Hunks: HK-frame-95
+- Class: modified
+- Kit text now: "After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace, and SHALL adopt a unique candidate only after inspection verifies it. Otherwise it SHALL stop without retry or send. No match without proven rejection SHALL mean `ambiguous`; the helper SHALL NOT retry, and an agent rerun SHALL follow the delayed marker check of the retry requirement."
+- Kit text before: "After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace. It SHALL inspect the unique candidate before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Missing fields, inspect failure or mismatch SHALL stop without retry or send; several matches SHALL stop. No match without proven rejection SHALL mean `ambiguous`, no retry."
+- Rows: frame R2275 cite the old text; new R2452
+- Feeds: R2275 (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW76 · `openspec/specs/governed-work/spec.md` › Requirement: Helper launches label planners and executors: adds “without `--work-id`,”, drops “lifecycle, work”
+- Hunks: HK-frame-96
+- Class: modified
+- Kit text now: "The helper SHALL label each lifecycle session it launches with `osgk-change=<change>` and a role: `osgk-role=planner` for Change Initiate, Plan Review and Change Update entries, and `osgk-role=executor` for Change Execute. Other lifecycle and review sessions, and work sessions without `--work-id`, SHALL get no role label. A `mark-planner` operation SHALL label only the calling agent, and only when it runs non-archived in this change's worktree."
+- Kit text before: "The helper SHALL label each lifecycle session it launches with `osgk-change=<change>` and a role: `osgk-role=planner` for Change Initiate, Plan Review and Change Update entries, and `osgk-role=executor` for Change Execute. Other lifecycle, work and review sessions SHALL get no role label. A `mark-planner` operation SHALL label only the calling agent, and only when it runs non-archived in this change's worktree."
+- Rows: frame R2294 cite the old text; new R2453
+- Feeds: R2294 (`superseded:M3`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW77 · `openspec/specs/governed-work/spec.md` › Requirement: Non-change governed entries launch into the default workspace: adds “It SHALL NOT check that workspace's title.”, drops “its”
+- Hunks: HK-frame-97
+- Class: modified
+- Kit text now: "With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `osgk-roadmap-develop` session for one kebab-case target into the project's default workspace: the one `local` Paseo workspace whose cwd is the primary checkout, which must be on the default branch. It SHALL NOT check that workspace's title. Otherwise it SHALL refuse before any launch. A caller in a change worktree SHALL still get the default workspace."
+- Kit text before: "With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `osgk-roadmap-develop` session for one kebab-case target into the project's default workspace: its one `local` Paseo workspace at the primary checkout, which must be on the default branch. Otherwise it SHALL refuse before any launch. A caller in a change worktree SHALL still get the default workspace."
+- Rows: frame R2359 cite the old text; new R2454
+- Feeds: R2359 (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:314` (placement governance-today; v1: `openspec/specs/governed-work/spec.md#Requirement: Non-change governed entries launch into the default workspace`; design: A6b; the cited text changed since `64424a6f` (the default-workspace sentence): current text in the source at `2a15af7a` (`drift.md`)), `W/conversion/sessions/rows.md:22` (home drafted; `drafts/sessions.md`, `sessions.launches` › "Where a session runs" (the primary checkout, and only while it is on the default branch); the refusal: command `session` › "What `start` checks first"; the Paseo workspace that the row names is placed with SD8 (`# Harness adapters`, "Paseo", the layout, lines L1 and L2))
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD8
+
+### SW78 · `openspec/specs/governed-work/spec.md` › Requirement: Direct launches name the workspace and verify the cwd: requirement removed
+- Hunks: HK-frame-101
+- Class: removed
+- Kit text now: none (removed)
+- Kit text before: "Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`. After launch and before sending anything, the agent SHALL check the new session's cwd with `paseo inspect <id> --json`; when it differs from the intended workspace's cwd, the agent SHALL stop that session, send it nothing and report the mismatch."
+- Rows: frame R2361 cite the old text; no new row
+- Feeds: R2361 (`routing-layer:owner-messages`); `W/conversion/routing/held-rows.md:316` (placement governance-today; v1: `openspec/specs/governed-work/spec.md#Requirement: Every session launches through the helper`; design: A6b; the requirement the row cites, "Direct launches name the workspace and verify the cwd", existed at `64424a6f` and was removed by `2a15af7a`, where this requirement replaces it; current text: DR2 (`drift.md`)), `W/conversion/sessions/rows.md:24` (home drafted; `drafts/sessions.md`, command `session` › "What `start` does" (steps 5 and 6, and the mismatch); the current kit text is DR2)
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW79 · `openspec/specs/governed-work/spec.md` › Requirement: Non-change launches need an explicit owner request or offer yes: adds “words through `--approval`. Lifecycle-transition”, drops “words. Plan confirmation and lifecycle-transition”
+- Hunks: HK-frame-102
+- Class: modified
+- Kit text now: "A Roadmap Develop or Improvement Capture launch SHALL be approved only by an explicit owner request for that target's session, a yes to one launch offer, or a confirmed plan that names that launch, recorded with the owner's words through `--approval`. Lifecycle-transition approval SHALL NOT approve it. `always-ask` SHALL apply unchanged."
+- Kit text before: "A Roadmap Develop or Improvement Capture launch SHALL be approved only by an explicit owner request for that target's session or a yes to one launch offer, recorded with the owner's words. Plan confirmation and lifecycle-transition approval SHALL NOT approve it. `always-ask` SHALL apply unchanged."
+- Rows: frame R2362 cite the old text; new R2455
+- Feeds: R2362 (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:317` (placement governance-today; v1: `openspec/specs/governed-work/spec.md#Requirement: Non-change launches need an explicit owner request or offer yes`; design: A6b; the cited text changed since `64424a6f`, current text: DR4 (`drift.md`)), `W/conversion/sessions/rows.md:25` (home drafted; `drafts/sessions.md`, `sessions.launches` › "Who approves which launch" (as the current kit text has it, DR4: a plan that names the launch also covers it; the sentence after the table keeps the exclusion: entering an action or approving a route never covers a session outside any route))
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3)
+
+### SW80 · `openspec/specs/governed-work/spec.md` › Requirement: Paseo provisioning accepts a caller branch prefix: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "The Paseo provisioning helper SHALL accept `--branch-prefix <segment>`, defaulting to `change`. Creation and inspection SHALL expect the branch `<segment>/<change>`, and the default `--branch`, including for `--verify-session`, SHALL be that branch. The segment SHALL be one safe Git ref component. Without the option, behavior SHALL be unchanged."
+- Rows: no frame row cites old text; new R2456
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD13
+
+### SW81 · `openspec/specs/governed-work/spec.md` › Requirement: Change Initiate launches name their target from any checkout: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "With owner approval, `start --entry osgk-change-initiate --target <name>` SHALL launch the Initiate continuation from any checkout of the project. With one registered `change/<name>` worktree at the default-branch HEAD, the helper SHALL bind the change, branch and checkpoint from it and launch there under the existing placement checks. With none, it SHALL launch into the default workspace under the non-change safeguards. Approval is Initiate's existing approval on both routes."
+- Rows: no frame row cites old text; new R2457
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR6
+
+### SW82 · `openspec/specs/governed-work/spec.md` › Requirement: Named Initiate launches keep their guards: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "The helper SHALL refuse a named Initiate launch before any Paseo command when the name is not kebab-case, when the caller is on a `change/*` branch for a different change, or when the worktree lookup fails. Without `--target`, Initiate and every other entry SHALL behave as before. Both routes SHALL still require the source-session reference."
+- Rows: no frame row cites old text; new R2458
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD6
+
+### SW83 · `openspec/specs/governed-work/spec.md` › Requirement: Every session launches through the helper: adds “SHALL remain prohibited except through the helper's return routes: to …”, drops “proactively offer an owner-approved direct `paseo run`, run only approved …”
+- Hunks: HK-frame-85, HK-frame-104
+- Class: modified
+- Kit text now: "An agent SHALL start every session through the helper and SHALL NOT run `paseo run` directly. When a launch hits a documented limit, the agent SHALL report the limit and return the manual packet. `paseo send` to an existing session SHALL remain prohibited except through the helper's return routes: to the change's planner, or `return` to a work identity's planner."
+- Kit text before: "An agent SHALL use the helper whenever a lifecycle, non-change or work launch fits and SHALL NOT use direct Paseo commands to get around it. When a needed session cannot be started by the helper, the agent SHALL proactively offer an owner-approved direct `paseo run`, run only approved launches, and otherwise return the prompt. `paseo send` to an existing session remains prohibited."
+- Rows: frame R2354 cite the old text; new R2459
+- Feeds: R2354 (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR2, SD5
+
+### SW84 · `openspec/specs/governed-work/spec.md` › Requirement: Work launches take an owner-named pair or role: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "Governed workflow launches SHALL use the workflow's configured role without asking about the model. A work launch SHALL take either an owner-named model and reasoning level or a role name through `--role`, which resolves that role's default tier. Supplying both, neither, or an unknown role SHALL be refused as `model-choice-required` with both fixes, and `--role` SHALL be refused on lifecycle and review starts. When the owner's choice is missing or unclear, the agent SHALL ask once."
+- Rows: no frame row cites old text; new R2460
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR9
+
+### SW85 · `openspec/specs/governed-work/spec.md` › Requirement: The helper validates the whole call before any effect: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "The helper SHALL check every option and every form-level and identity requirement it can check locally before running any Paseo command. A refusal SHALL keep one `reason` code and SHALL list every problem found, each with its field and fix, a corrected command, the usage text and an empty attempt list. Retired options SHALL be refused as `option-retired`. Review classification values SHALL never be corrected for the caller."
+- Rows: no frame row cites old text; new R2461
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD2
+
+### SW86 · `openspec/specs/governed-work/spec.md` › Requirement: The helper prints usage for help in every form: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "`--help` or `-h` anywhere in a helper call SHALL print the usage and succeed before any other check."
+- Rows: no frame row cites old text; new R2462
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD2
+
+### SW87 · `openspec/specs/governed-work/spec.md` › Requirement: The helper derives values it can prove: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "The helper SHALL derive only values it can prove: the full commit for a short `--baseline`, `origin/HEAD` recorded with `git remote set-head origin --auto` when it is unset, and the one workspace record of the change's project among duplicates. Otherwise it SHALL refuse with the fix. It SHALL NOT guess any value it cannot prove."
+- Rows: no frame row cites old text; new R2463
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows SD2
+
+### SW88 · `openspec/specs/governed-work/spec.md` › Requirement: Agents correct and retry a refused launch up to three attempts: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "When a result shows nothing launched, the agent SHALL correct the call and rerun it under the same approval, up to three calls in total for one approved launch. When a start may have happened, the agent SHALL rerun only after a delayed marker check finds no session. Corrections SHALL NOT change the pair, provider, workspace, task, approval or review values. After three calls the agent SHALL report the cause and the packet."
+- Rows: no frame row cites old text; new R2464
+- Feeds: none: no old row
+- Already read by: `W/conversion/routing/drift.md:57` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:124` (64424a6f → 137ebaa3); drift rows DR10, SD3
+
+### SW89 · `openspec/specs/governed-work/spec.md` › Requirement: Only close-source and return address sessions the helper did not start: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "Only `close-source` and `return` SHALL address a session the helper did not start: `close-source` the one executor named by a received packet, and `return` only the one planner registered for the given work identity in the current Git repository. Adding a planner label to the calling agent itself (`start --work --work-id`, `mark-planner`) is not addressing another session."
+- Rows: no frame row cites old text; new R2465
+- Feeds: none: no old row
+- Already read by: none
+
+### SW90 · `openspec/specs/governed-work/spec.md` › Requirement: Work identities label work sessions and their planner: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never `osgk-change`. Before launching one with a role other than `planner`, the helper SHALL ensure a registered planner, labelling the caller `osgk-work-planner-<id>=yes` if needed, or start nothing. `mark-planner --work-id <id>` SHALL add that label to the calling agent in the current worktree. It SHALL refuse `--work-id` on lifecycle, review and non-change starts."
+- Rows: no frame row cites old text; new R2466
+- Feeds: none: no old row
+- Already read by: none
+
+### SW91 · `openspec/specs/governed-work/spec.md` › Requirement: Work sessions return to their work identity's planner: new requirement
+- Hunks: HK-frame-104
+- Class: added
+- Kit text now: "The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<owner words>"]`, which composes a work-return packet around the file text and delivers it to the identity's one registered planner in any worktree of the current Git repository. It SHALL otherwise apply the change return route's planner checks, approval rules and single send through one shared function, and SHALL NOT wait, poll, retry or store session state."
+- Rows: no frame row cites old text; new R2467
+- Feeds: none: no old row
+- Already read by: none
+
+### SW92 · `.openspec-kit/bin/openspec-archive-rehearsal.mjs` › (help text): new help sentence on the checked tree for integration-check reuse
+- Hunks: HK-frame-10
+- Class: added
+- Kit text now: "With --run-integration-check the result's integrationCheck also carries change and checkedTree (path, mode, blob of the checked tree) so a later run can decide whether to reuse a pass (./osgk integration-check run --ref <commit> --practice <json>)."
+- Rows: no frame row cites old text; new R2468
+- Feeds: none: no old row
+- Already read by: none
+
+### SW93 · `.openspec-kit/bin/session-handoff.mjs` › (usage text): usage text gains the named Initiate form, `--approval`, `--note`, the work-session options, `return`, `review-poll` and `--help`; drops `--approval-source`, `--owner-words` and `--handoff`
+- Hunks: HK-frame-18, HK-frame-19
+- Class: modified
+- Kit text now: "start --entry <osgk-skill> [--approval "<owner words>" (not needed under ask-on-escalation)] [--note <text>] [--model <m> --thinking <t>] [--feedback-file <f>] | start --entry osgk-change-initiate --target <name> [--approval "<owner words>" (not needed under ask-on-escalation)] (from any checkout; launches in the change worktree, or the default workspace when none exists) | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> --approval "<owner words>" | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent] [--work-id <id>] | close-source --agent <id> | mark-planner [--work-id <id>] | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity's planner) | review-poll --session <id> (after a pending review start; waits up to 600 s per call) | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>; --help prints this text. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s. A review start may return pending: run the returned review-poll command under the same limit until a final result; polling is not a retry." (the review `start` form also gains "[--approval <owner words> (needed only under always-ask)]" and `--baseline <commit>`)
+- Kit text before: "start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>] | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h> | close-source --agent <id> | mark-planner | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s."
+- Rows: frame R2379a, R2379b, R2379c cite the old text (their statements paraphrase the usage text and are still true of the new text, so none is superseded); new R2469, R2470, R2471, R2472, R2473, R2474, R2475, R2476
+- Feeds: R2379a (`command:session-launch`) → `command:session-launch` (`K/framework.md:2675`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); R2379b (`routing-layer:owner-messages`); `W/history/adopted-drafts/frame.mapping.md:145` (KM-7); `W/conversion/routing/held-rows.md:319` (placement governance-today; v1: `.openspec-kit/bin/session-handoff.mjs`; design: A6b), `W/conversion/sessions/rows.md:27` (home drafted; `drafts/sessions.md`, command `session` › "`start`" (the target and the action are named in the call)); R2379c (`left-to:kit-mechanics`): not traced; the trail ends at the ledger row (no distillation group, mapping line or catalogue row names it); no register entry names `session-launch`
+- Already read by: `W/conversion/routing/drift.md:70` (64424a6f → 2a15af7a); `W/conversion/sessions/drift.md:68` (64424a6f → 137ebaa3); drift rows SD2, SD7
+
 ## Carried forward
 
 Changed places with no changed statement in them. Each gets no entry.
 
 | Hunk | File | Reason |
 |---|---|---|
+| HK-frame-2 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-3 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-4 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-5 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-6 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-7 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-8 | `.openspec-kit/bin/integration-check.mjs` | script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-frame-9 | `.openspec-kit/bin/openspec-archive-rehearsal.mjs` | script code that records the checked tree; no statement text; the help sentence is SW92 |
+| HK-frame-11 | `.openspec-kit/bin/paseo-workspace.mjs` | script code for `--branch-prefix`; no statement text; the usage line is SW19 |
+| HK-frame-12 | `.openspec-kit/bin/paseo-workspace.mjs` | script code for `--branch-prefix`; no statement text; the usage line is SW19 |
+| HK-frame-13 | `.openspec-kit/bin/paseo-workspace.mjs` | script code for `--branch-prefix`; no statement text; the usage line is SW19 |
+| HK-frame-15 | `.openspec-kit/bin/paseo-workspace.mjs` | script code for `--branch-prefix`; no statement text; the usage line is SW19 |
+| HK-frame-16 | `.openspec-kit/bin/paseo-workspace.mjs` | script code for `--branch-prefix`; no statement text; the usage line is SW19 |
+| HK-frame-17 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-20 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-21 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-22 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-23 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-24 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-25 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-26 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-27 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-28 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-29 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-30 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-31 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-32 | `.openspec-kit/bin/session-handoff.mjs` | script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-frame-66 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Overall deadline expires”; the ledger reads the requirement statement of “Isolated Stage 1 retains one bounded owner-selected profile without web”, which this hunk leaves unchanged |
+| HK-frame-68 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Overall deadline expires”; adds “Reviewer stalls”; the ledger reads the requirement statement of “Isolation failures admit no partial result and selection grants no authority”, which this hunk leaves unchanged |
+| HK-frame-70 | `openspec/specs/governed-review/spec.md` | scenario lines only: edits “Uncertain review start is reconciled”; the ledger reads the requirement statement of “Review launches share the lifecycle launch safeguards”, which this hunk leaves unchanged |
+| HK-frame-74 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Owner asks for a new session”; adds “Plan names the launch”; the ledger reads the requirement statement of “Launch approval comes from a named owner source”, which this hunk leaves unchanged |
+| HK-frame-75 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Approved Initiate meaning launches the continuation”; the ledger reads the requirement statement of “Launch approval comes from a named owner source”, which this hunk leaves unchanged |
+| HK-frame-78 | `openspec/specs/governed-work/spec.md` | scenario lines only: adds “Return is requested without Paseo”; the ledger reads the requirement statement of “The Paseo implementation exposes only its named operations”, which this hunk leaves unchanged |
+| HK-frame-80 | `openspec/specs/governed-work/spec.md` | scenario lines only: adds “Requested session within the limits”; the ledger reads the requirement statement of “Paseo launches are Linux-local only and fall back to the manual handoff”, which this hunk leaves unchanged |
+| HK-frame-82 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Duplicate projects or workspaces stop placement”; the ledger reads the requirement statement of “Duplicate placement records stop without repair”, which this hunk leaves unchanged |
+| HK-frame-84 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Owner asks for a test session in the same stage”; the ledger reads the requirement statement of “Work transitions launch with owner-approved task text”, which this hunk leaves unchanged |
+| HK-frame-86 | `openspec/specs/governed-work/spec.md` | scenario lines only: adds “Named workspace is not registered or is ambiguous”; removes “Helper launch fits”; the ledger reads the requirement statement of “Work transitions launch with owner-approved task text”, which this hunk leaves unchanged |
+| HK-frame-87 | `openspec/specs/governed-work/spec.md` | scenario lines only: adds “Work launch without task text”; removes “No helper launch fits”, “Offer declined or unanswered”, “Existing session”; the ledger reads the requirement statement of “Work transitions launch with owner-approved task text”, which this hunk leaves unchanged |
+| HK-frame-90 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Escalation approval also confirms the launch”; the ledger reads the requirement statement of “The agent states the launch before it starts”, which this hunk leaves unchanged |
+| HK-frame-91 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Ask-on-escalation launches the default tier”; adds “Recorded job approval keeps work starts running”; the ledger reads the requirement statement of “The agent states the launch before it starts”, which this hunk leaves unchanged |
+| HK-frame-93 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Long handoff text does not reach the title”; the ledger reads the requirement statement of “Session titles are helper-built and capped”, which this hunk leaves unchanged |
+| HK-frame-98 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Launch from another governed project”; adds “Default workspace keeps another title”, “origin/HEAD is unset”; the ledger reads the requirement statement of “Non-change governed entries launch into the default workspace”, which this hunk leaves unchanged |
+| HK-frame-99 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Primary checkout not on the default branch”; the ledger reads the requirement statement of “Non-change governed entries launch into the default workspace”, which this hunk leaves unchanged |
+| HK-frame-100 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Packet content”; the ledger reads the requirement statement of “Non-change launches reuse the lifecycle launch safeguards”, which this hunk leaves unchanged |
+| HK-frame-103 | `openspec/specs/governed-work/spec.md` | scenario lines only: edits “Owner asks for an improvement session from a change session”; the ledger reads the requirement statement of “Non-change launches need an explicit owner request or offer yes”, which this hunk leaves unchanged |
