@@ -393,7 +393,7 @@ dispositions in `M/decisions.md` and F1's fixes.
   The `join` section is `ok`. `M/decisions.md` holds J1 to J32, one for
   each question; the owner's answers OA2 and OA4 to OA18; and J33 for the
   `single` rows. J33 records the sample the planner checked and the error
-  rate it relied on ("no wrong home in 47 rows checked here, and two…").
+  rate it relied on ("no wrong home in 47 rows checked here, and two wrong marks in the audit's 31 (M109 and T116)", about 3%).
 - **Automated Evidence 7: Scope held and the front end works.** Pass. The
   `scope` section is `ok`. Every path in `git diff --name-only 9c653ade
   b800cb71` is under M, `W/drafts/mechanics.mapping.md`, `W/STATUS.md` or
@@ -410,3 +410,17 @@ dispositions in `M/decisions.md` and F1's fixes.
   (task 6.1). Six launches were made, within the limit of seven.
   `openspec validate account-for-mechanics-and-code --strict`: "Change
   'account-for-mechanics-and-code' is valid".
+
+## 7.4 Closing checks
+
+- `openspec validate account-for-mechanics-and-code --strict`: valid
+  (`skip_specs`, zero deltas).
+- Checkpoint whitespace check, `git diff --check $(git merge-base HEAD
+  main) HEAD` at the 7.3 checkpoint: exit 0, no finding.
+- Practice archive, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change account-for-mechanics-and-code --target-ref main --json`:
+  `passed`, with no whitespace findings. The `synchronized-specs` and
+  `prospective-integration` checks both returned status 0. The result is
+  saved as `C/evidence/archive-rehearsal.json`.
+- Correction to 7.3: the J33 quote in Automated Evidence 8 was completed
+  to the planner's full sentence.
