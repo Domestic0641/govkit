@@ -338,3 +338,118 @@ task 3.3, then task 4.1.
 
 **Practice archive at `c12ff6f5`:** `passed`; no paths; spec combination
 `passed`.
+
+## Execute escalation: the owner's stop before adoption (design D7)
+
+### Preflight
+
+- **Entry:** automatic, the planned Execute escalation, returned by the
+  helper to this planner session on 2026-11-17 (checkpoint `5b7437df`).
+  Source: `C/evidence.md`, the section of the same name.
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `5b7437df`; worktree clean. `git diff --check
+  03d40b79 HEAD` prints nothing.
+- **Blocker count:** not a blocker; the stop the plan defines.
+- **Execution state:** tasks 1.1 to 5.1 done; 7 of 11 launches used
+  (S0, S1, P1, S2, S3, L1, S4). No commit after the base touches
+  `openspec-kit2/`.
+- **Read:** `N/for-owner.md` (parts 1 to 4, Q1 to Q13), `N/audit.md`
+  (0 material, 4 minor), `C/live-check/results.md`, the always-on set
+  of a build made here (sha256 `ce6fa2a5…3233`, the one L1 tested), and
+  A6a's tested rules (`live-check/apparatus/rules.md` of the archived
+  change).
+
+### Audit dispositions
+
+- **AU1** · accepted, no text change. The schema line pointers of the
+  twelve held mechanics items (AD193, AD195, AD199, AD205, AD209, AD210,
+  AD215, AD220, AD221, AD222, AD229, AD233) are dropped on purpose: a
+  line number in another file goes stale, and the kit's other pointers
+  name sections. This line is the record of that decision. F1 writes no
+  operation for it.
+- **AU2** · accepted, no text change. The "Not spliced" line for
+  `drafts/review.md` › Information › `change-ledger` reads, corrected:
+  "Every sentence of this copy is in the merged item, except the
+  acceptance and completion entry sentences that complete H-I1 and H-I2
+  replace, and the Kit source, which the merged copy rewrites." This
+  line is the correction. F1 writes no operation for it.
+- **AU3** · accepted. The sheet's counts of part 1 overlap: eleven
+  entries have both an operation of P1 and a decision line of S2 (the
+  adapter items AD93 to AD99 and AD139 to AD141, and AD271), so 80, 19
+  and 193 cover 282 entries, not 292. The owner was told at the stop.
+  F1 adds that sentence to part 5 of the sheet.
+- **AU4** · accepted. The planner's recommendations for Q12 and Q13 are
+  below, with the cost of each option and what is not known.
+
+No audit item contradicts a recommendation of the sheet. The planner
+agrees with the sheet's recommendation (a) for each of Q1 to Q11.
+
+### Recommendations for the live-proof questions
+
+**Q13 (LC3, unlabelled 0 of 3).** Recommended: another wording, proved
+by L2.
+
+- *Cause, as far as the runs show.* A6a's wording passed this probe 3
+  of 3, and every run read the label first. Its sentence was "read the
+  label again with `session-label`, never from memory, and compare".
+  S3's wording opens with "compare" and gives the read as a second
+  sentence, followed by an exception. No run here read the label. Each
+  treated the request as more of the work in hand.
+- *Proposed text.* In `routing.focus` › "Check before acting", the
+  first three sentences become:
+
+  > Before acting on an owner message that asks for any change or effect, read the label again with `osgk session-label show`, never from memory, and compare. Do this for every such message, also when it continues the work in hand. The one exception: when the owner's message is itself the yes to a new mode or target, write the label without reading it first. The write prints the label it replaces, and you compare on that output before any other call.
+
+  The rest of the paragraph is unchanged.
+- *Costs.* About 20 more words in a rule every session carries; L2 (one
+  launch, the four probes again). The recorded limitation costs nothing
+  now and leaves a session that edits with no label. The other reading
+  drops the only probe that tests a missing label.
+- *Not known.* Whether the restored sentence passes with S3's other
+  changes around it. L2 shows that.
+
+**Q12 (LC1, 1 of 3).** Recommended: one more wording, tried in the same
+L2, with the recorded limitation as the fallback.
+
+- *Proposed text.* In `routing.working-mode` › "DIRECT", step 1
+  becomes:
+
+  > 1. Say the scope back. Your first output after the owner's message is text to the owner, before any tool call that writes, the label write included. It says what will change, where, what is left out, and what working outside the actions means for the project. Do this also when the owner's message already gives the scope and the yes.
+
+- *Fallback.* If LC1 is still under 3 of 3 in L2, the text is adopted as
+  tested and the result is recorded as a limitation, without another
+  stop. This needs the owner's yes, because design D8 otherwise stops on
+  a failed L2 probe.
+- *Costs.* About 15 more words; no extra launch if Q13's wording is
+  chosen, because L2 then runs anyway. The limitation alone costs
+  nothing and leaves the order unproved. The other reading weakens the
+  say-back the owner decided to keep (routing sheet, Q10).
+- *Not known.* Whether any wording gets this order at low thinking: two
+  wordings over nine runs have not. A command that refuses a DIRECT
+  label write without the say-back would be the runtime's.
+
+### State line
+
+The label was lost in unlabelled-1, unlabelled-2 and unlabelled-3
+(`C/live-check/results.md`), so design D5 requires this question.
+
+- **Question (Q14).** Is a written state line added to every reply?
+- **Proposed text.** In `K/framework.md` › Rules › `sessions.planner` ›
+  Statement, the paragraph "No state line." is replaced by:
+
+  > **State line.** End every reply that follows a change or an effect with one line: `Label: <mode> · <target> · <scope or action>`, copied from what `osgk session-label show` printed in this turn. With no label, the line is `Label: none (READ-ONLY)`. Never write the line from memory.
+
+- **Options.** (a) Not added now: Q13's wording is tried first, and the
+  question returns to the owner only if L2's unlabelled probe fails
+  again. (b) Added now, with or without Q13's wording, and proved by L2.
+- **Recommendation: (a).** The recorded decision is no state line unless
+  the live test shows it is needed (sessions H-A6b-7, decision 1). The
+  loss here follows a wording that dropped the read, and a wording with
+  the read passed 3 of 3 with no state line. A state line costs every
+  reply a line and every session about 45 words.
+- **Not known.** Whether a state line would itself have prevented these
+  three edits: it is written at the end of a reply, after the edit.
+
+### Owner's answers
+
+(Recorded when the owner answers.)
