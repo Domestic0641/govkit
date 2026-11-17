@@ -1278,3 +1278,237 @@ directions, and the owner raised no objection to either.
 #### OA18 · Q18 Session-handoff checks and Paseo parts
 
 "Appprve all" (owner, 2026-11-17). Sorting: **no change**. The answer accepts the recommendation of J18, so every row of J18's table takes the home shown there.
+
+## Second part
+
+Copied word for word on 2026-11-17. The subsection "Planner judgments,
+second part" is copied from `openspec/changes/account-for-mechanics-and-code/findings.md`
+at commit `5454c9a89f46ba07a7b7575cc0429386a00b233e`, section "Round 1".
+Nothing else is changed.
+
+### Planner judgments, second part
+
+Written by the planner on 2026-11-17 for the correction round. The
+orchestrator appends this subsection word for word to `M/decisions.md`
+under a heading that names it as the second part (task 6.1), and F2 applies
+it. F2 decides nothing.
+
+#### J34 · The test counts on the owner's sheet
+
+In `M/for-owner.md`, "What was counted", the sentence on test behaviours
+becomes: "Of the 417 test behaviours, 223 are covered by a kept home, 86
+retire with their code, and 108 are gaps: behaviours that a test checks and
+the v2 design text does not yet cover. Of the gaps, 57 are behaviours v2
+keeps, covered only by held text until A4b adopts it, and 51 are tests of
+this repository's own tooling, which the design does not describe." The
+A1d count table of `W/STATUS.md` gives the same split: "223 covered, 108
+gaps (57 `design`, 51 `outside-conversion`), 86 retired with their code".
+No home changes.
+
+#### J35 · H-M72 and H-M73 name an H item in `Ref:`
+
+AU38's rule holds for every held item, not only H-M1 to H-M64: `Ref:` names
+only ids that are in a catalogue, and an H item is named in a note. So:
+
+- H-M72 becomes a note for A4b on steps `review.planning/read-plan` and
+  `review.delivery/read-delivery`: "needs helper H9, to build: the query
+  `--kind review --of <baseline>` says whether a review entry for this
+  baseline already exists". Its kind becomes "a note for A4b". It no longer
+  gives text for `Ref:`.
+- H-M73 becomes a note for A4b on step `review.dispose/correction-reach`:
+  "needs helper H9, to build: review rounds so far, counted over the review
+  entries of both ledgers since the last reset that H-R1 states
+  (`drafts/review.mapping.md:122`)". Its kind becomes "a note for A4b".
+- F2 checks every other held item from H-M65 on for an H item in `Ref:` and
+  applies the same rule. It lists each one it changed in its note.
+
+FN25 and FN27 keep their homes (J28). The two items stay `held`.
+
+#### J36 · Seven held items that add no text
+
+H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 are withdrawn, for AU39's
+reason: a held item is text for A4b to adopt, and these give none. Each
+withdrawal line says why, in the form H-M23 uses: the rows keep their home,
+which the design text already names. Their rows keep their homes and their
+decisions. Where a row of `homes.md` cites one of the seven in its locator,
+F2 removes that citation and leaves the rest of the locator. The "Still
+open" sections of `W/drafts/mechanics.mapping.md`, `M/for-owner.md` and
+`M/progress.md` then say that nothing is open, or are removed.
+
+#### J37 · The cost record in the replay
+
+This replaces the reason AU29 gave. The homes do not change.
+
+- **The session-file mapping** (RP12, RP13, RP15) is carried by
+  `command:session` `read`, a named helper, through FN23. For a Paseo agent,
+  no code of today's kit does it; the Paseo adapter's `read` must.
+- **The rest of the cost record** (RP10, RP16, RP17) has no home: reading
+  what the record must hold, and computing turn, cache and output totals
+  with a throwaway script. They were a task of the change
+  `draft-execute-workflow`. The v2 design defines no cost record, so no
+  step, helper or H item carries them, and none is added.
+
+F2 writes this, in plain words, in three places: the row of FN23 in
+`M/facts-needed.md` (so that the cells `GAP resolved: FN23` are not read as
+covering the totals); the part of `M/for-owner.md` that lists what is not
+known or still open, as a point the owner decides at acceptance; and the
+A1d section of `W/STATUS.md`. `M/replay.md` is a record and stays as it is.
+
+The point for the owner: the roadmap's proof says every step done by hand
+in that run maps to a helper or H item. Three replay rows do not, because
+they belong to a cost record that v2 does not have. The owner accepts that,
+or asks for a helper for session cost totals.
+
+#### J38 · What the owner was asked, and the record that the judgments came first
+
+- The orchestrator copies two more subsections of `C/plan-review.md` word
+  for word into `M/decisions.md`, in the second part, each under its own
+  heading: "Opinions, read after the judgments" and "The question put to the
+  owner". It adds one line above them that says they are copied from the
+  escalation section, with its commit.
+- F2 corrects `M/for-owner.md` and the A1d section of `W/STATUS.md` so that
+  neither calls F1's part 2 the questions "as put to the owner". They say
+  that part 2 restates the questions for a later reader, and that the text
+  the owner answered is in `decisions.md`, second part.
+- F2 corrects the sentence that says each of the sixteen questions "lists
+  its options and what would be lost". Where a question loses nothing (Q4,
+  Q8, Q10, Q11 and Q17 as the owner was asked them), part 2 says so.
+
+The two subsections below are copied word for word from
+`openspec/changes/account-for-mechanics-and-code/plan-review.md` at commit
+`5a5bd34329085a7e392c83337d9578f2b6495a88`, section "Execute escalation:
+planner judgments and owner's read (design D6)" (J38).
+
+### Opinions, read after the judgments
+
+The judgments J1 to J33 and the dispositions AU1 to AU60 were written and
+committed at `a33e2a78` before `M/opinions.md` was opened. The planner then
+read it in full. **No opinion changes a judgment.** Where the sitting's
+view and the judgment differ, the judgment stands, for these reasons:
+
+| Q | The sitting's view | The judgment | Why the judgment stands |
+|---|---|---|---|
+| Q3 | Leave K92 to A6b's decision | Drop, settled | A6b has decided: "No written state line" (`drafts/sessions.mapping.md:916`) |
+| Q7 | Runtime guard only for the path and platform guards; drop the rest | 26 rows kept as runtime guards | The schema, fact-registry, record and template guards apply to any action, and `runtime.md:3-5` keeps today's runtime. The narrower choice is put to the owner as the alternative |
+| Q12 | `pi-adapter` for P11; `osgk-command` for the OpenSpec runtime parts | `dropped` | Under Pi, `start` reads the caller's reference from `PI_SESSION_ID` (`drafts/sessions.md:637`), and the commands call the pinned entry themselves (J9) |
+| Q15 | `session`, with a gap for A6b | `branch-cleanup`, with the list from the Paseo adapter | Layout L6 already says who preserves what (`drafts/sessions.md:740`) |
+| Q26 | `observer-h` for all five | `observer-exists` for `git.changes` and `plan.progress` | O14 and O24 run the very readings the facts name |
+| Q27 | One observer through `session` and H21 | Today's observers for the Git facts; no H21 | The readings exist and are tested; a fact with an observer needs no new helper (principle 3) |
+| Q28 | `not-a-fact` for FN16, FN25 and FN38 | `observer-h` | A command observes each one: `admission`, or the action command through `h:H9` |
+| Q31 | `outside-conversion` for the document tests | `gap`, kind `design`, for five of the six | Kit standards and skills are shipped kit text, not this repository's own tooling |
+
+The other views agree with the judgments, or the sitting gave no opinion
+(Q19 to Q21, Q23 to Q25, Q29, Q30 and Q32). The audit found four of these
+views restated as evidence in the brief (A51 to A53). None of the four is
+relied on: J6, J8, J18, J22 and J28 give their own sources.
+
+### The question put to the owner
+
+Put to the owner on 2026-11-17, in place of parts 1 to 3 of
+`M/for-owner.md` as S4 wrote them, because the audit found that sheet could
+not be answered alone (A56 to A60). The counts are those of the sheet's part
+1. Each item below is one question `Q<n>` of the brief, and the answer to it
+is recorded as `OA<n>`.
+
+**Settled by your earlier directions, and not asked again:**
+
+- **Q1. The session binding and the instructions sent with each message.**
+  Dropped. Your direction of 2026-11-15, "No per-message hook", says it
+  replaces the scope check of 2026-10-28, which stays as a static rule the
+  agent applies.
+- **Q3. The footer on each reply.** Dropped. The execute draft removed
+  footers, you left the question of a reply line to the session design on
+  2026-11-16, and that design decided on no written state line unless A4b's
+  live test shows one is needed.
+
+**Asked, each with the planner's recommendation:**
+
+- **Q2. Today's frame confirmation command.** Recommended: drop its own
+  machinery, since the session label replaces the frame. Keep two things:
+  its checks that the target exists and has not changed, which move into the
+  new admission check; and the five recovery classes (`retry-safe`,
+  `re-establish`, `new-session`, `owner-action`, `stop`), which every `osgk`
+  command would return with a refusal. That is wider than today, where only
+  the Pi extension's failures carry a class. Lost: the checks of mode, entry
+  and provenance, which v2 does not have. Alternative: drop the recovery
+  classes too.
+- **Q4. How the target is found from the checkout.** Recommended: keep it,
+  inside the admission check. Drop only the table that maps an entry to a
+  target kind, because v2 has no entries.
+- **Q5. The progress guidance.** Three sentences added to the prompt at each
+  agent start, asking for brief progress updates during long tool work.
+  Recommended: keep the sentences as a static rule in the instruction file,
+  for A4b to prove with the rest, and drop the hook that injects them.
+  Alternative: drop the guidance.
+- **Q6. The kit's Pi extension.** Recommended: keep its entry and its checks
+  of the Pi version and its own source, because the label still needs a kit
+  extension. Drop the kit's replacement Bash tool. Lost with the tool: the
+  refusal of two Bash calls at once, the refusal when Pi's settings cannot
+  be read, and the kit's own wording of an aborted or timed-out call. The
+  last completion that was replayed hit two of these. Pi's own Bash tool
+  takes over. Alternative: keep a kit Bash tool, which would be a hook on
+  every tool call.
+- **Q7. The safety checks of today's action runtime.** Recommended: keep 26
+  of the 30 as checks the v2 runtime must make (paths, schemas, the fact
+  registry, platform path forms, records and templates). The other four
+  serve only the frame confirmation and go with it. Alternative: keep only
+  the path and platform checks.
+- **Q8. The kit installer and updater.** Recommended: keep, as a kit helper
+  outside the actions. The design does not mention installation, and v2
+  still has to be installed. Whether this roadmap builds it is not known.
+- **Q9. The pinned OpenSpec version.** Recommended: keep the private store
+  and the pinned entry, behind the OpenSpec preflight command. Drop the Bash
+  hook that sends a bare `openspec` to the pinned version; it goes with the
+  Bash tool. Lost: an agent that types `openspec` by hand gets whatever is
+  installed on the machine. The v2 commands call the pinned entry
+  themselves.
+- **Q10. Line endings.** Recommended: keep. The practice archive reads
+  Windows line endings as Unix ones and stops on mixed ones.
+- **Q11. Local residue.** Recommended: drop. It is one file that nothing
+  uses, with its five tests.
+- **Q12. Parts of the Pi extension that act on every model request or tool
+  call.** Recommended: return none of them to the session design. They are
+  the binding, the delivery and the Bash tool, which follow Q1, Q2, Q5 and
+  Q6. Returning them would reopen "No per-message hook".
+- **Q13. Paseo parts with no matching session operation.** Recommended:
+  return none to the session design. The design already covers them in
+  other words: `start` refuses when memory is short, a session on another
+  host is a limit, and the layouts say when a workspace is made.
+- **Q14. Finding sessions by Paseo label, or from commits.** Recommended:
+  the design wins. Sessions are found from the target's commits, and a Paseo
+  label only lists candidates. Lost: today's label lookup as the record.
+- **Q15. Who protects Paseo workspaces at cleanup.** Recommended: the
+  cleanup command keeps the check and the Paseo adapter supplies the list,
+  as layout L6 of the session design says. There is no real conflict.
+- **Q16. Saved review state.** Recommended: the design wins, and the saved
+  state files go. Waiting again for a reviewer uses the session's
+  reference. Lost: resuming a timed-out review wait from a saved file.
+  Whether the new way works for a review that outlives its ten minutes is
+  proved when the adapter is built.
+- **Q17. The extension's entry, imports and project check.** Recommended:
+  keep. The project check moves to the command that already runs it outside
+  Pi.
+- **Q18. Today's session helper and its Paseo parts.** Recommended: keep,
+  behind `osgk session` and the Paseo adapter, as the session design says
+  the adapter is built from today's helper. Two fixed texts that only name
+  Paseo are retired.
+
+**What the planner decided without you,** because none is a drop, a gap or a
+conflict: the home of each step's read or write (Q19 to Q25), the observer
+of each fact (Q26 to Q28), the tests (Q29 to Q31, which follow their code)
+and the state of the helper list (Q32). Two new helpers are added: one that
+reads a target's records at a named commit, and one that lists a change's
+links for the archive. Four other proposed helpers are not added. The 60
+audit items are accepted, two of them in part.
+
+**Under these recommendations,** of the 247 checks and rules in today's
+code, 117 are kept and 82 dropped; with the 48 that had one possible home,
+165 are kept. Of the 57 extension and Paseo parts, 30 are kept and 27
+dropped or retired. Of the 267 open test behaviours, 123 are covered, 58
+are gaps (57 for the design) and 86 retire with their code.
+
+**Not known:** the minimum Pi version for v2 (Q6); which runtime checks the
+runtime work will reuse (Q7); whether this roadmap builds the installer
+(Q8); whether a long review can be found again from the records (Q16); and
+how the follow-up helper writes a file for a branch that is not checked out,
+which is left to whoever builds it (J24).
