@@ -293,3 +293,88 @@ Launches so far: 4 of 11.
   confirmed; `paseo archive` returned `archived` at 2026-11-17T17:32:01Z.
 - **Result:** task 3.2 complete under the planner's disposition. 4 of 11
   launches used.
+
+### 3.3 S3, the open points (launch 5): check passed, design D4 departure
+
+- **Launch:** the D2 form with `sittings/s3-open-points.md`,
+  `claude-bridge/claude-fable-5-2`, medium, `--approval "One chnage /
+  Confirm (...); task file as reviewed at adcdde3a0 (Plan Review stable
+  after the S2 escalation correction)"`. B = `090d5ea18`. No per-launch
+  question (1.2).
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `181be4c9-e6b6-42a3-a362-d2c3c00749e9`, at 17:32Z. Requested and
+  observed (`paseo inspect`) pi / `claude-bridge/claude-fable-5-2` /
+  medium, as D1 requires.
+- **Wait:** one `paseo wait --timeout 3300`; idle.
+- **Check (D2 step 5):** passed.
+  - Commits after B: `dc013ad01 S3 always-on`, `02aaa11d5 S3 shared
+    checkout`, `e619c821d S3 owner sheet`, `4ff1f58a9 S3 done`, and last
+    `9efa90174 S3 done`. The second `S3 done` corrects one count in the
+    note's coverage table.
+  - `git diff --name-only B HEAD`: `N/always-on-extra.txt`,
+    `N/decisions.md`, `N/for-owner.md`, `N/ops/30-open-points.md`,
+    `N/progress.md` only. Worktree clean. `git diff --check B HEAD`
+    prints nothing.
+  - `check ops`: `ops: 406 (201 on the drafts, 205 on the kit text)`, `ok`.
+  - Handoff note `## S3, 2026-11-17` with its "Rewrite coverage" table.
+    `N/for-owner.md` has parts 1 to 4, an empty part 5, and questions Q1
+    to Q11 (Q1 is AD271, Q2 to Q9 the shared-checkout questions, Q10 AD24,
+    Q11 AD106 and AD107), with "Live proofs" left for L1.
+  - S3's always-on set: sha256 `ce6fa2a5d476c8f8fe72620f4ec26b221a0293d73b47427715ff6c56f9803233`
+    (the script's final `ok` line excluded).
+- **Archive:** idle confirmed; `paseo archive` returned `archived` at
+  2026-11-17T17:51:31Z. 5 of 11 launches used.
+- **Not ticked:** design D4 departure, below.
+
+## Execute escalation: S3's wording operations on the kit text (design D4)
+
+- **Unmet condition:** design D4 ("S3, the open points", "The always-on
+  wording") says: "Every such change is an operation on the draft that
+  holds the passage." 22 of S3's 53 operations (OP-W4, OP-W9, OP-W12,
+  OP-W20, OP-W32, OP-W33, OP-W34 to OP-W49) act on
+  `openspec-kit2/framework.md` instead. S3's note (`N/progress.md`,
+  "S3, 2026-11-17", "Where the operations act") gives the reason. Each
+  paragraph is already the new text of an S2 operation (OP-P97, OP-P255
+  to OP-P260, OP-P263, OP-P264, OP-P281, OP-P303). The script requires
+  that new text in the result unless the S2 operation carries
+  `superseded-by` (design D4, the operation fields). Adding `superseded-by`
+  means editing `N/ops/20-placing.md`, and S3's task file does not
+  allow that.
+- **Effect:** the build's kit text is the same either way. The retired
+  drafts would keep the earlier wording of six passages and the eight
+  "What carries it." paragraphs. S3 also moved those eight sentences from
+  each rule's Statement to its Kit source, which reverses S2's placement.
+  It lists that move on the owner sheet as a choice to check.
+- **The same limit lies ahead for F1.** `sittings/f1-apply-answers.md`
+  tells F1 not to edit the earlier files. Text that an earlier operation
+  put into the kit text itself can then not be replaced (for example
+  `routing.progress`, OP-P289, which still says "the user"). An owner
+  answer that needs such a change would fail in F1.
+- **Why Execute cannot settle it:** D4 settles where the operations act,
+  and the orchestrator never edits an operation or a task file (D2).
+  Accepting kit-text operations changes a design sentence. Retargeting
+  them needs an edit to S2's file that no task file permits. Either way
+  it is a plan correction.
+- **Corrections tried:** none. This is a contradiction with the plan, not
+  a failed attempt.
+- **Work kept:** tasks 1.1 to 3.2 are complete; S3's commits are kept to
+  `9efa90174`; `check ops` passes; nothing under `openspec-kit2/` is
+  written (`git log 03d40b79..HEAD -- openspec-kit2` is empty).
+- **Independent work:** none is safe. Task 4.1 commits the corrected
+  drafts, which depend on where the 22 operations act. Task 4.2 and L1
+  (task 4.3) use those drafts and a launch. S4 audits that candidate.
+- **Options:**
+  - **A.** Accept kit-text operations where the script refuses the draft:
+    revise D4's sentence and the F1 and F2 task files to match. Record in
+    part 4 of the owner sheet, or in D6's retirement note, that the
+    retired drafts keep the earlier wording of the listed passages.
+    Resume at task 4.1.
+  - **B.** Keep D4: permit one bounded edit that adds `superseded-by` to
+    the listed S2 operations, and retarget the 22 operations to the
+    drafts. It needs a task step for the orchestrator, or a sitting
+    (6 launches remain), and the same permission in F1's and F2's task
+    files.
+- **Recommendation:** B, if the retired drafts must show the adopted
+  wording as history. Otherwise A, which is smaller. The adopted text is
+  identical under both options. B also clears F1's limit for OP-P289 and
+  similar text.
