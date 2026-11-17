@@ -30,3 +30,84 @@ One line for each sweep entry of `sweep.md`. `placed` names the item that carrie
 - **SW15** · placed · As SW10 and SW11: `sessions.cleanup` › "From where" and "A later answer" (sessions row SD10). Row R1255.
 - **SW16** · placed · As SW12: command `integrate` (sessions row SD11). Row R1256.
 - **SW17** · placed · As SW13: `sessions.cleanup` › "Report" (sessions row SD11). Row R1257.
+
+### frame
+
+Most of these changes are the launch, session and cleanup changes that roadmap item A6b read when it drafted `drafts/sessions.md`. The line names the drafted item that carries each one.
+
+- **SW18** · corrected · The usage line gains `--practice`: the helper may reuse the pass of the practice archive. The drafted `integration-check` said that a pass before the archive is never reused. Its Definition now gives the reuse and its four conditions (OP-P6, OP-P7). Row R2380.
+- **SW19** · placed · The provisioning helper's usage line gains the branch prefix. Command `worktree`, Definition, last sentence, as held item H-S7 words it (OP-E56; sessions row SD13). Row R2381.
+- **SW20** · placed · As SW19: `worktree`, Definition, last sentence (OP-E56; sessions row SD13). Row R2382.
+- **SW21** · placed · Eight paragraphs moved and did not change. Rows R2383 to R2390 keep the destinations of R205 to R212.
+- **SW22** · placed · `sessions.launches` › "The launch setting" and "Record the approval once" (sessions rows DR5, SD1). Row R2391.
+- **SW23** · placed · `sessions.launches` › "The launch setting" (the original request alone is not the yes) and "Record the approval once" (sessions rows DR5, SD1). Rows R2392 to R2395, `rule:sessions.launches`, declared in the frame `catalogue-additions.md`.
+- **SW24** · outside: no-behaviour · A new heading with no statement of its own. Row R2396.
+- **SW25** · placed · `sessions.launches` › "Who approves which launch" (sessions row DR4). Row R2397.
+- **SW26** · placed · `sessions.launches` › "Who approves which launch", with the sentence after its table, and "The model" for the escalation (sessions row DR4). Row R2398.
+- **SW27** · placed · Three paragraphs moved to the new section and did not change. Rows R2399 to R2401 keep the destinations of R232, R233 and R2310.
+- **SW28** · placed · Every session starts through the interface, and a limit is reported with the packet: `sessions.launches` › "Only through the interface" (sessions rows DR2, DR10). Rows R2402 and R2402a to R2402h keep the destinations of R2311 and its pieces; R2402b, R2402c and R2402h are held for the routing layer and have rows in `conversion/routing/held-rows.md`.
+- **SW29** · placed · `sessions.launches` › "Who approves which launch", "The model" and "The launch setting" (sessions row DR4). Row R2403.
+- **SW30** · placed · The removed paragraph forbade running `start` again. Its replacement is the retry rule of `sessions.launches` › "A refused or uncertain start" (sessions row DR10; SW32). No new row; R2313 is superseded.
+- **SW31** · outside: v1-only · Today's helper's call syntax. Row R2404, `left-to:kit-mechanics`.
+- **SW32** · placed · `sessions.launches` › "A refused or uncertain start"; what is checked before any effect is command `session` › "What `start` checks first" (sessions rows DR10, SD2, SD3). Row R2405.
+- **SW33** · placed · The receiver gets only what it needs and takes no limit or authority from the sender: preamble `context-rules`, and `sessions.launches` › "The new session's label". Row R2406.
+- **SW34** · placed · Command `session` › "The packet" and "`start`" (sessions row SD9). Rows R2407, R2407a and R2407b; R2407b is held for the routing layer and has its row in `held-rows.md`.
+- **SW35** · outside: v1-only · Today's helper's call syntax. Row R2408.
+- **SW36** · placed · `sessions.launches` › "The launch setting" (sessions row DR4). Row R2409, held for the routing layer, with its row in `held-rows.md`.
+- **SW37** · placed · Command `session` › "`start`": the target is named in the call, from any checkout (sessions row DR6). Row R2410, `command:session`, declared in the frame `catalogue-additions.md`.
+- **SW38** · outside: v1-only · Today's helper's call syntax; the duty is `sessions.another-repository` › "A qualified checkout on this host". Row R2411.
+- **SW39** · placed · Command `session` › "The packet". Row R2412, held for the routing layer, with its row in `held-rows.md`.
+- **SW40** · outside: v1-only · The literal text of today's packet header. What a packet holds is command `session` › "The packet" (sessions row SD9). Row R2413.
+- **SW41** · placed · The two return routes are command `session` › "`return`" and `sessions.route-kinds`. Row R2414, `superseded:M3`.
+- **SW42** · placed · The setting applies to a return as to a launch: `sessions.launches` › "The launch setting". Row R2415.
+- **SW43** · placed · The added clause lets a work return reach a planner in any worktree of the repository. In the design a `return` goes to the session that started the work, wherever it runs: `sessions.orchestration` › "A project's own sessions". Row R2416.
+- **SW44** · placed · The removed paragraph is replaced by `sessions.launches` › "Only through the interface" and "A session outside a route" (sessions rows DR7, SD5). No new row.
+- **SW45** · placed · The offered direct launch is gone from the kit. `sessions.launches` › "A session outside a route" keeps the offer, through the interface only (sessions rows DR2, DR7). No new row.
+- **SW46** · placed · `sessions.orchestration` › "A project's own sessions"; command `session` › "`return`" (sessions row DR8). Rows R2417 to R2420; the label names are the Paseo adapter's.
+- **SW47** · outside: v1-only · Today's helper's call syntax. Row R2421.
+- **SW48** · placed · `sessions.launches` › "The model" (ask once when the owner's choice is missing or unclear) and "A session outside a route" (sessions rows DR7, DR9). Row R2422.
+- **SW49** · outside: v1-only · The list of today's helper operations. The design's operations are command `session`'s. Row R2423.
+- **SW50** · placed · `sessions.launches` › "Limits" (sessions row DR3). Rows R2424, R2425.
+- **SW51** · placed · The wait of up to sixty minutes, in calls of ten: `reviewer-dispatch`, Definition, as held item H-S12 words it (OP-P25), with `sessions.waiting` (sessions row SD7). Row R2426.
+- **SW52** · placed · A stall or the ceiling gives no partial result: `sessions.waiting` › "When a short wait ends badly" (sessions row SD7). Row R2427.
+- **SW53** · outside: v1-only · The command's call syntax. Row R2428.
+- **SW54** · placed · `branch-cleanup`, Definition, the sentence on declared families, as held item H-S9 words it (OP-P40; sessions row SD12). Row R2429.
+- **SW55** · placed · Four paragraphs moved and did not change. Rows R2430 to R2433 keep the destinations of R502 to R505.
+- **SW56** · placed · As SW54 (OP-P40; sessions row SD12). Row R2434.
+- **SW57** · placed · Command `integrate` takes its paths from `integrate-paths`; the roadmap-only publication itself is replaced by decision M2. Row R2435.
+- **SW58** · placed · Command `integrate`: no other merge or push replaces it, and `stopped` or `partial` is not success (sessions row SD11). Row R2436.
+- **SW59** · placed · The per-message frame is superseded by the owner's decision of 2026-11-15; `routing.focus` › "Static rules" and "No label" replace it (routing row DR1). Rows R2437, R2437a, R2437b, with rows in `held-rows.md`.
+- **SW60** · placed · `sessions.launches` › "Only through the interface" and "Limits" (sessions rows DR2, DR3). Rows R2438, R2438a, R2438b; R2438b has its row in `held-rows.md`.
+- **SW61** · placed · `sessions.waiting` › "When a short wait ends badly": neither a stall nor the ceiling gives a partial result (sessions row SD7). Row R2439.
+- **SW62** · placed · As SW51: `reviewer-dispatch` as H-S12 words it (OP-P25). Row R2440.
+- **SW63** · outside: v1-only · What today's instructions must say about the helper's time limits. Row R2441.
+- **SW64** · placed · `sessions.waiting` › "A short session: wait in your turn" and "When a short wait ends badly" (sessions row SD7). Row R2442, `rule:sessions.waiting`, declared in the frame `catalogue-additions.md`.
+- **SW65** · placed · `sessions.launches` › "Who approves which launch" and "Record the approval once" (sessions row DR4). Row R2443.
+- **SW66** · placed · Command `session` › "The packet" (sessions row SD9). Row R2444.
+- **SW67** · outside: v1-only · The operations that today's Paseo implementation exposes. Row R2445.
+- **SW68** · placed · `sessions.launches` › "Limits" (sessions row DR3); where the limits are listed today is the kit's own document structure. Row R2446.
+- **SW69** · placed · The choice among several workspace records is the Paseo adapter's layout (sessions row SD8). Row R2447.
+- **SW70** · placed · `sessions.launches` › "A session outside a route" (sessions rows DR7, SD5). Row R2448.
+- **SW71** · placed · The removed requirement is replaced by SW84: `sessions.launches` › "The model" (sessions row DR9). No new row.
+- **SW72** · placed · `sessions.launches` › "The launch setting" and "Record the approval once" (sessions row SD1). Row R2449.
+- **SW73** · outside: v1-only · The session title's format; the name carries no approval words and no note (command `session` › "`label`"; sessions row SD9). Row R2450.
+- **SW74** · placed · What an agent may change between calls: `sessions.launches` › "A refused or uncertain start" (sessions row DR10). Row R2451.
+- **SW75** · placed · As SW74: look for the session first, and run the call again only when there is none. Row R2452.
+- **SW76** · outside: v1-only · Today's role labels. The design's label is command `session` › "`label`". Row R2453, `superseded:M3`.
+- **SW77** · placed · `sessions.launches` › "Where a session runs"; the Paseo workspace is the adapter's layout (sessions row SD8). Row R2454, with its row in `held-rows.md`.
+- **SW78** · placed · The removed requirement covered the direct launch, which is gone: `sessions.launches` › "Only through the interface" (sessions row DR2). No new row.
+- **SW79** · placed · `sessions.launches` › "Who approves which launch", with the sentence after its table (sessions row DR4). Row R2455, with its row in `held-rows.md`.
+- **SW80** · placed · As SW19 (OP-E56; sessions row SD13). Row R2456.
+- **SW81** · placed · Command `session` › "`start`" (sessions row DR6). Row R2457.
+- **SW82** · placed · Command `session` › "What `start` checks first" (sessions row SD6). Row R2458.
+- **SW83** · placed · `sessions.launches` › "Only through the interface" (sessions rows DR2, SD5). Row R2459.
+- **SW84** · placed · `sessions.launches` › "The model" (sessions row DR9). Row R2460.
+- **SW85** · placed · Command `session` › "What `start` checks first" (sessions row SD2). Row R2461.
+- **SW86** · outside: v1-only · The helper's help text. Row R2462.
+- **SW87** · placed · Command `session` › "What `start` checks first": it derives only what it can prove (sessions rows SD2, SD8). Row R2463.
+- **SW88** · placed · `sessions.launches` › "A refused or uncertain start" (sessions rows DR10, SD3). Row R2464.
+- **SW89** · placed · Command `session` › "`return`" and "`close`" (sessions row SD4). The kit now finds the planner anywhere in the repository; the design's `return` goes to the session that started the work (SW43). Row R2465.
+- **SW90** · placed · `sessions.orchestration` › "A project's own sessions"; the label names are the Paseo adapter's (sessions row DR8). Row R2466.
+- **SW91** · placed · Command `session` › "`return`" (sessions row DR8). Row R2467.
+- **SW92** · corrected · The practice archive's result now holds the checked tree, so that the later check can reuse the pass. The `integration-check` Definition now says what the second call is given (OP-P6). Row R2468.
+- **SW93** · outside: v1-only · Today's helper's usage text. Rows R2469 to R2476.
