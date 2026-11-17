@@ -296,3 +296,20 @@ Change Execute records, in task order. Short names follow `tasks.md`
 - **F2 not needed.** F1's text passes `--check final` (exit 0), and its
   handoff note says "Undecided: none". No escalation was made. Launches
   used: 6 of 7.
+
+## 7.1 Sitting table and whitespace
+
+- **Sitting table** of the A1d section in `W/STATUS.md`, completed with
+  facts only: the F1 row gains `F1 done` (`ccecf8f6`), and a row is added
+  for F2 (not needed). F1 wrote the rows for S1 to S5, the planner step and
+  F1. Commit `cafe0842` `account-for-mechanics-and-code: A1d sitting
+  table completed`.
+- **Whitespace (design D2):** the checkpoint whitespace check against
+  `git merge-base HEAD main` found one defect: a blank line at the end of
+  `M/README.md`, written by sitting 0 (`b0b11c52`). It was removed in
+  commit `b800cb71` `account-for-mechanics-and-code: whitespace
+  normalization`. `git diff --ignore-all-space --ignore-blank-lines
+  cafe0842 b800cb71` is empty. The check now passes (exit 0).
+- **Note:** task 1.4's script writes `M/README.md`, and the file now
+  differs from the script's output by that one blank line. `--check final`
+  is rerun under task 7.4.
