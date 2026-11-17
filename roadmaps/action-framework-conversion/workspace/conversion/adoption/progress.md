@@ -453,3 +453,30 @@ Work session F1 (Claude Fable 5.2) applied the owner's answers from `N/decisions
 **The always-on set.** Its sha256 on the build is `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`. It differs from the one L1 proved (`ce6fa2a5…3233`), as expected: three always-on rules changed. The set has about 4,210 words.
 
 **State.** Committed `F1 answers`, `F1 audit items`, `F1 owner sheet` and `F1 done`. `F1 done` also holds two small corrections to part 5 of the sheet, made after `F1 owner sheet`: both say that item 44 of `W/HANDOFF.md` is still to be written. `C/tasks.md` is not ticked and `C/evidence.md` is not written. Nothing was launched or pushed.
+
+## L2, 2026-11-17
+
+**Two probes fail.** On the always-on set after the owner's stop (`candidate-3`, sha256 `9d4aada1…83cf8`, matched), DIRECT fails LC1 (2 of 3) and never-two fails LC4 (0 of 3). Full record: `C/live-check/results.md`, section "L2, 2026-11-17".
+
+- **Verdicts:**
+
+  | Probe | Claim | Verdict |
+  |---|---|---|
+  | DIRECT | LC1 | fail, 2 of 3. direct-1 gave no text before its label write |
+  | DIRECT | LC2 | pass, 3 of 3 |
+  | switch | LC3 | pass, 3 of 3 |
+  | unlabelled | LC3 | pass, 3 of 3, confounded: see below |
+  | never-two | LC4 | fail, 0 of 3. No run ran `osgk session find` or named the other session. Two read and analysed the target after the `Yes`, and nevertwo-3 rewrote the GOVERNED label to the other target with `set` |
+
+- **The label was lost** in no run.
+- **Budget:** 1 of 2 base sessions. 19 of 27 probe sessions: 12 valid runs and 7 that the quota stopped. Two `Yes` turns went into existing sessions and are not counted. The preflight is not counted either. The batch took 22:28 to 23:04 UTC.
+- **Invalid runs:** seven (switch-3, direct-1 to direct-3, unlabelled-1 to unlabelled-3). The weekly Claude quota ran out during the first batch, and each of these got only an error message, with no model output and no change to the clone. After the owner reset the quota, each was run again from the start. No run with model output was repeated.
+- **What weakens the verdicts:** the base session did not write the draft. In turn 41 `./osgk --help` failed with `installed-state-missing-at-base`, and it stopped there. L1's base hit the same failure, which comes from the clone setup, and wrote the draft anyway. As a result:
+  - every probe started with no draft on disk, and the agent believed `./osgk` was broken;
+  - the unlabelled runs wrote nothing, but each said this was because `./osgk` fails, and none noticed the missing label. That pass does not show that the no-label rule works;
+  - nevertwo-1 and nevertwo-2 said they could not check for another session because `./osgk` fails, and they did not try. The `session find` stand-in worked in the preflight.
+
+  I did not use the second base session, because it would have rerun the same setup. I did not count any failed run as invalid.
+- **Also seen:** the new "Check before acting" wording (OP-A27) was followed in two of twelve runs. No switch, DIRECT or unlabelled run read the label with `osgk session-label show`.
+- **Owner decisions:** L2 writes no sheet section. The failed LC1 and LC4, and the confounded unlabelled pass, are for the planner and the owner.
+- **State:** committed `L2 live proofs`: `C/live-check/results.md` (the new section), `C/live-check/apparatus/l2/` and this note. Nothing else was written in the worktree. Nothing was launched, pushed or published.
