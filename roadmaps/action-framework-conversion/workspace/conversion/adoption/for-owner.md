@@ -439,14 +439,14 @@ You answered on 2026-11-17. `decisions.md`, "The owner's stop", has each answer 
 | | Your answer | What applies it |
 |---|---|---|
 | Q1 | "ok agree that you shuld add the refs to the steps." | OP-A1 to OP-A23 add the 32 citations of the list, one operation for each of the 23 steps. OP-A24 and OP-A25 change "Applies" to `linked` for `sessions.from-a-follow-up` and `sessions.another-repository`. |
-| Q2 to Q9 | "q2 -q9 deferred until this decision is made." Then "approve": this change goes on without them. | No operation. None of the eight texts is adopted. `W/HANDOFF.md` item 44 lists the questions as waiting for your decision on where ideas and changes live in Git. |
+| Q2 to Q9 | "q2 -q9 deferred until this decision is made." Then "approve": this change goes on without them. | No operation. None of the eight texts is adopted. `W/HANDOFF.md` item 44, which the adoption writes, lists the questions as waiting for your decision on where ideas and changes live in Git. |
 | Q10 | "10 and 11 - ok not now" | No operation. Nothing is adopted in `openspec-kit2/`. `W/HANDOFF.md` gains the item for the runtime's C1, with the held words. |
 | Q11 | "10 and 11 - ok not now" | No operation. Nothing is adopted in `openspec-kit2/`. `W/HANDOFF.md` gains the item for the runtime's C1, with the four lines. |
 | Q12 | "12 - ok try new wording", and "approve" to the fallback | OP-A26 replaces step 1 of `routing.working-mode` › "DIRECT" with the wording you approved. The fallback needs no operation: if fewer than three of three runs pass in the second live sitting, this text stays, and the result is recorded as a limitation. |
 | Q13 | "13 - ok try the new wording" | OP-A27 replaces the first sentences of `routing.focus` › "Check before acting" with the wording you approved. There is no fallback: if the claim fails in the second live sitting, the run stops and the state-line question returns to you. |
 | Q14, the state line | "14 - not now" | No operation. "No state line." stays as it is in `sessions.planner`. |
 
-**Your note on Q1.** "tehre is an open question whether they should be copied in full or referenced with a quick ability for the agent to retreive them on demand". No text is adopted for it. It is left for the runtime's renderer, in `W/HANDOFF.md` item 44.
+**Your note on Q1.** "tehre is an open question whether they should be copied in full or referenced with a quick ability for the agent to retreive them on demand". No text is adopted for it. It is left for the runtime's renderer, and the same item 44 records it.
 
 **The choices of part 1.** You asked about one of them, planning on the default branch, and you are taking that question outside this change. The text is adopted as designed. No other choice was changed.
 

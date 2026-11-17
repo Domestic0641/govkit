@@ -404,3 +404,52 @@ Work session S4 (Claude Opus 5.5) audited the adoption under design D7, all nine
 - **Parts not completed:** none was skipped. Each part's "Not checked" line in `audit.md` names what S4 did not read: most sampled register units beyond their entry, some sweep-sourced operations sentence by sentence, most S2 and S3 operations with long unsourced runs, an eye read of the thirteen cards, and L1's base session.
 - **Owner decisions:** the audit raises no new owner question. The open ones are the sheet's Q1 to Q13 and, under design D5, the state-line question that the planner writes at the stop. Fixing AU1 to AU4 before or with F1 is the planner's call.
 - **State:** committed `S4 audit` (`N/audit.md` and this note). Nothing else was written.
+
+## F1, 2026-11-17
+
+Work session F1 (Claude Fable 5.2) applied the owner's answers from `N/decisions.md`, "The owner's stop". It wrote `N/ops/40-answers.md` (28 operations, OP-A1 to OP-A28) and part 5 of `N/for-owner.md`. No meaning change was open in `N/decisions.md`.
+
+**Each decision and what applies it.**
+
+| Decision | Sorting | Operations |
+|---|---|---|
+| OA1 (Q1): the list of citations | no change | OP-A1 to OP-A23: the 32 citations, one operation for each of the 23 steps. OP-A24 and OP-A25: "Applies" becomes `linked` for `sessions.from-a-follow-up` and `sessions.another-repository` |
+| OA2 to OA9 (Q2 to Q9): deferred | change within the plan | None |
+| OA10 (Q10), OA11 (Q11): not now | no change | None. Nothing is adopted in `openspec-kit2/` |
+| OA12 (Q12): the new wording of the say-back | change within the plan | OP-A26, with the text of `N/decisions.md` word for word |
+| OA13 (Q13): the new wording of "Check before acting" | change within the plan | OP-A27, with the text of `N/decisions.md` word for word |
+| OA14 (Q14): no state line | no change | None |
+| `routing.progress`: "the user" becomes "the owner" | the planner's decision (AD253) | OP-A28 |
+| AU1, AU2 | accepted, no text change | None. Each disposition is itself the record; F1 changed neither the register nor `N/decisions.md` |
+| AU3 | accepted | None. Part 5 of the sheet has the sentence on the counts |
+| AU4 | accepted | None of its own: the recommendations it asked for led to OA12 and OA13 |
+
+**How the citations were written.**
+
+- All 28 operations act on `openspec-kit2/framework.md` after the splice. Five replace the new text of an earlier operation and name it: OP-A1 supersedes OP-P107, OP-A3 OP-P120, OP-A4 OP-P121, OP-A7 OP-P126, and OP-A28 OP-P289. The retired drafts keep the `Ref:` lines and the two always-on passages as they were before this sitting.
+- Each rule is added at the end of the step's rules, after `sessions.context` where the step cites it, in the order of the sheet's list. A step with no rules gets `rules …;` at the start of its `Ref:` line, where the other steps have it. The sheet gives the rules and the steps and not the position in the line, so the position is F1's. It changes no meaning.
+- `within` for the action `change.write` is `## change.write · Write the plan`, because a command has the same id.
+
+**Not done here, for the orchestrator.**
+
+- `W/HANDOFF.md` has no item 44 yet. `N/decisions.md` and part 5 of the sheet name it for OA1's note and OA2 to OA9. The two items for the runtime's C1 (OA10, OA11) are also still to write. F1 may not edit that file.
+- Part 1 of the sheet, choice 4, still says that `routing.progress` writes "the user". Part 5 says that OP-A28 changes it.
+- The always-on set changed (OP-A26, OP-A27, OP-A28), so L1's proofs cover the earlier text only.
+
+**Undecided.** Nothing.
+
+**Rewrite coverage.**
+
+| Target | Simplified or kept | Reason |
+|---|---|---|
+| The `Ref:` lines (OP-A1 to OP-A23) and the two "Applies" values (OP-A24, OP-A25) | Kept as written | Ids and one field value from the sheet's list. No prose |
+| `routing.working-mode` › "DIRECT", step 1 (OP-A26) | Kept as written | The owner approved these words, and L2 proves them as written. No date, id or note in them |
+| `routing.focus` › "Check before acting" (OP-A27) | Kept as written | The same |
+| `routing.progress` (OP-A28) | Kept as written | One word, as the planner decided |
+| Part 5 of the owner sheet | Simplified | One row for each question, the owner's words quoted, then what applies them. "L2" is written out as "the second live sitting" |
+
+**Checks at the end.** `check ops` prints `ok`. The build `~/.cache/osgk-work/a4b/f1-2` prints `ok`. On it, `check-framework.mjs --framework` reports 40 lines `ok` and one failure, "parser forms: preamble topics", and `verify --candidate` prints `ok`. `apply drafts` changed no draft file, because the corrected drafts are committed. On them, the six mapping checkers report 0 problems, plain and `--strict`. The drafts were restored before the commit.
+
+**The always-on set.** Its sha256 on the build is `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`. It differs from the one L1 proved (`ce6fa2a5…3233`), as expected: three always-on rules changed. The set has about 4,210 words.
+
+**State.** Committed `F1 answers`, `F1 audit items`, `F1 owner sheet` and `F1 done`. `F1 done` also holds two small corrections to part 5 of the sheet, made after `F1 owner sheet`: both say that item 44 of `W/HANDOFF.md` is still to be written. `C/tasks.md` is not ticked and `C/evidence.md` is not written. Nothing was launched or pushed.
