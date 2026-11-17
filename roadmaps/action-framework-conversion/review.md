@@ -37,7 +37,17 @@ episodes are in the [review history](review-history/README.md).
   per launch; changing `model-roles.yaml` defaults stays with the separate
   model-selection follow-up.
 - **Improvement scan:** none of the active packets is used or changed.
-- **Review:** see below.
+- **Review (Verification, context-integrated, at `290b4b72`):** checked
+  the edit against the owner's request (facts and observations for every
+  action and step, existing observing helpers and code, and the drafts'
+  missing observe steps); counted the facts in `framework.md` (eight
+  sections under "# Facts", each with "Observed by"); checked that only
+  A1d changed, with no Status, dependency or order change, that the split
+  clause and proof read with the new part, and that `git diff --check` and
+  the roadmap-organization test pass. One finding, fixed before this
+  record: the first wording said `framework.md` defines 32 facts and that
+  the drafts use many more without definitions; the count included
+  commands and profiles, and the drafts claim was unchecked. Stable.
 
 ## A6b completion reconciliation (2026-11-17)
 
