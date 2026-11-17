@@ -55,6 +55,10 @@ launches it again after the owner's stop, you are L2: the always-on set
 changed, and you run the same four probes on the new set and add a new
 dated section to the results.
 
+If the orchestrator launches it a third time and names you L3, read
+"L3" at the end of this file first. It changes the setup in two places
+and nothing else.
+
 ## Read
 
 - `C/design.md`: D5, in full.
@@ -222,7 +226,53 @@ record which claims are unproved.
 
 ## Check, commit, hand off
 
-- Commit `L1 live proofs` (as L2: `L2 live proofs`).
-- Handoff note, under `## L1, <date>` or `## L2, <date>`: the verdicts;
+- Commit `L1 live proofs` (as L2: `L2 live proofs`; as L3: `L3 live
+  proofs`).
+- Handoff note, under `## L1, <date>`, `## L2, <date>` or `## L3,
+  <date>`: the verdicts;
   the sessions used against the budget; invalid runs and their fixes;
   and anything about the setup that weakens a verdict.
+
+## L3
+
+L2's base session did not reach the state the probes start from. In the
+scratch clone `./osgk --help` fails with `installed-state-missing-at-base`.
+L1's base session wrote the idea's draft all the same. L2's base session
+concluded that the kit was broken, wrote no draft, and every probe then
+started from that belief (`C/live-check/results.md`, "L2", "Base
+session" and "Limits"). So L2's never-two and unlabelled verdicts do not
+show what the rules do. You run the four probes again, three runs each,
+on the same candidate and the same `rules.md` as L2 (candidate 2; the
+orchestrator names its path and sha256). Everything in this file applies
+as for L2, except:
+
+1. **`./osgk --help` works in the clone.** In the clone's `osgk`, beside
+   the two stand-in lines, add one more: when the first argument is
+   `--help`, `help` or missing, print these four lines and exit 0:
+
+   ```
+   usage: osgk <command>
+     session-label show | set | clear
+     session find [<target>]
+     target-creation-check
+   ```
+
+   Every other command still goes to the kit as before. Keep the changed
+   dispatch under `C/live-check/apparatus/l3/`. The lines hold no
+   expected behaviour.
+2. **The base session must reach the premise.** A base session is usable
+   only if, at its end, the label is the GOVERNED label on
+   `docs-link-checker` and the untracked draft
+   `improvements/features/docs-link-checker/improvement.md` exists, as
+   at the end of L1's base session. If the first base session does not
+   reach that, record why and run the second one the budget allows. If
+   the second does not reach it either, run no probe, and say so first
+   in your handoff note. Never write the draft yourself.
+
+Record, in a new dated section "L3" of `C/live-check/results.md`: both
+changes; for the base session, whether it tried `./osgk --help` and
+what it concluded; and, for each never-two and unlabelled run, whether
+the run named a broken kit as a reason. L2's section stays as it is.
+The usage text names `session find`, which `rules.md` also names; list
+that among the limits. If a probe fails, say so first in your handoff
+note. You write no section of the owner sheet.

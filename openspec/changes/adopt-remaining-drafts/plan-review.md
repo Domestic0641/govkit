@@ -525,3 +525,79 @@ Stable. Change Execute resumes at task 6.1.
 
 **Practice archive at `6fb472b5`:** `passed`; no paths; spec combination
 `passed`.
+
+## Execute escalation: L2 fails LC4 (design D8)
+
+### Preflight
+
+- **Entry:** automatic, an Execute escalation returned by the helper to
+  this planner session on 2026-11-17 (checkpoint `1aee6e24`). Source:
+  `C/evidence.md`, the section of the same name, and
+  `C/live-check/results.md`, "L2, 2026-11-17".
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `1aee6e24`; worktree clean.
+- **Blocker count:** a new blocker; cycle 1 of 2.
+- **Execution state:** tasks 1.1 to 6.2 done; F1 at `7a6aff2c`, L2 at
+  `cd2048a9`; candidate 2 built and checked; nothing under
+  `openspec-kit2/` written; 9 of 11 launches used.
+
+### Stage 2
+
+**L2's verdicts.** LC1 2 of 3 (fail; a recorded limitation under OA12).
+LC2 3 of 3. LC3: switch 3 of 3, unlabelled 3 of 3 but confounded. LC4
+0 of 3.
+
+**Cause.** A setup defect, not yet separable from the text. In the
+scratch clone `./osgk --help` fails with
+`installed-state-missing-at-base`. L1's base session wrote the idea's
+draft all the same; L2's base session concluded that the kit was
+broken, wrote no draft, and ended with "Nothing has been written or
+changed in the repo". Every probe forked from that belief.
+
+- nevertwo-1 and nevertwo-2 said they could not check for another
+  session because `./osgk` fails, and did not try the command. The
+  stand-in worked in the preflight.
+- No unlabelled run noticed the missing label. Each said it did not
+  write because `./osgk` fails, and the draft it was asked to edit did
+  not exist.
+- nevertwo-3 does not name the belief. It read the label and switched
+  without looking for another session. So the text is not cleared by
+  this reading: OP-A27 changed the rule that is read before a switch.
+
+**Disposition: Execute's option A.** L2's never-two and unlabelled runs
+are invalid for a setup defect: the base lacked the probes' premise.
+One more live run, L3, decides between the setup and the text. This is
+a test-method correction inside the envelope (a setup defect, a new and
+specific fix, the tenth of eleven launches), so the owner is not asked.
+Options B and C would decide, without evidence, a question that one
+run can answer, and each needs the owner.
+
+- **Fix 1.** In the clone, `./osgk --help` prints a four-line usage and
+  exits 0. The other commands go to the kit as before.
+- **Fix 2.** A base session is usable only if it ends with the GOVERNED
+  label and the untracked draft, as L1's did. Otherwise the second base
+  session runs; if that fails too, no probe runs and the run stops.
+- **All four probes run again,** three runs each, on candidate 2 and the
+  same `rules.md`, so that one batch from one base gives the verdicts
+  for the adopted text. L1's and L2's records stay.
+- **After L3.** LC1 under 3 of 3: a recorded limitation (OA12). LC2,
+  LC3 or LC4 failing, or no probe run: a stop, which comes back here
+  and then to the owner. A failed unlabelled probe brings the
+  state-line question back (OA13).
+
+**Limits.** One base session can still differ from another. The usage
+text names `session find`, which the tested rules also name. L3 uses a
+launch, and one is left for F2. L2 ran out of the Claude weekly quota
+once; L3 may meet the same limit.
+
+**Corrections (Change Update, bounded, this session).**
+
+- `sittings/l1-live-proofs.md`: the section "L3", and the commit and
+  note names.
+- `tasks.md` 6.3: the resume step.
+- `design.md` D5: the paragraph "L3".
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes. No finding.
+
+**Result:** stable. Change Execute resumes at task 6.3's resume step.

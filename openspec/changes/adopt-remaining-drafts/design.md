@@ -559,6 +559,14 @@ into. The owner decides at the stop. Task 6.1 copies the subsection into
 owner approved it, and L2 proves the adopted line. Without such a
 failure no state line is added.
 
+**L3.** L2's base session did not reach the state the probes start from,
+so its never-two and unlabelled verdicts are invalid for a setup defect
+(`C/plan-review.md`, "Execute escalation: L2 fails LC4 (design D8)").
+L3 runs the four probes again on the same candidate, with `./osgk
+--help` working in the clone and a base session that must end with the
+draft written. It is the tenth launch. L3's verdicts are the verdicts
+for the adopted text; L1's and L2's stay in the record.
+
 **Setup.** L1 follows `C/sittings/l1-live-proofs.md`. In short:
 
 - a scratch clone of the worktree under `~/.cache/osgk-work/a4b-live/`,
