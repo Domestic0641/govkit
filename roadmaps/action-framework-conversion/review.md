@@ -5,6 +5,78 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A6b completion reconciliation (2026-11-17)
+
+- **Source:** Change Complete for `design-planner-session-and-launches`
+  (archived at
+  `openspec/changes/archive/2026-11-17-design-planner-session-and-launches/`,
+  merged as `main@92b5c6fc`) recorded material differences between the
+  accepted design and this roadmap: departures D1 to D7 of
+  `workspace/drafts/sessions.mapping.md`, above all D7, Paseo kept as one
+  adapter. The completion continued into Roadmap Develop. The owner said
+  "Yes and cleanup" to continuing with this roadmap first, and "Appprve" to
+  the explained update, its publication after a stable review and the
+  removal of this roadmap's branch.
+- **Base:** `main` at `92b5c6fc`. Step 0's cleanup removed one merged
+  branch that the owner released, `change/host-test-lock-contract` at
+  `3a7e3c6e`. The change branch `change/design-planner-session-and-launches`
+  is kept while its session runs.
+- **Changes in `roadmap.md`:**
+  - **Source direction:** a new entry, "Owner, 2026-11-16, after A6b's
+    audit", quotes the owner's two messages on Paseo and replaces "No
+    Paseo after cutover" for the kit after cutover.
+  - **The cutover line:** launches go through the session interface with
+    adapters for Pi and for Paseo, and no rule depends on a harness.
+  - **Move things upstream:** "After cutover the kit does not use Paseo"
+    becomes "no rule depends on Paseo; it is one adapter".
+  - **A6b:** a "Delivered differently" note lists departures D1 to D7, the
+    primary-checkout placement, and what is held for A4b, the runtime and
+    the owner. The Outcome text is kept as the item's record.
+  - **A1d:** Paseo-dependent parts of today's kit move into the Paseo
+    adapter for the owner's installation.
+  - **A4b:** adopts H-S1 to H-S30; only the adapter tables name Paseo; its
+    "adoption only" boundary admits A6b's three exceptions (the
+    always-on live proof, the conditional state line, and the owner's
+    decision on sessions that share the primary checkout).
+- **Not edited: the two other roadmaps.** Their own Roadmap Develop
+  updates follow. The note on the runtime roadmap in "The kit after
+  cutover" below is corrected by D7 in these parts:
+  - **R:** builds the session interface with the Pi adapter and the Paseo
+    adapter. It builds the Paseo adapter first, from today's helper, and
+    proves its gaps: `branch`; a session placed in its target's workspace
+    while it works in a change's worktree; and that archiving a target's
+    workspace leaves the primary checkout untouched. Its proof drops "a
+    check that no launch uses Paseo"; in its place, no rule or command text
+    names a harness, and the kit runs through the Pi adapter alone.
+  - **Principles and source direction:** the same Paseo sentence as this
+    roadmap's.
+  - **The owner-configured models roadmap, item 7:** sessions may still be
+    closed by archiving their Paseo workspace, behind the interface's
+    `close`. The control panel takes the owner's messages 2 to 4 (one list
+    of ideas and changes by repository, then target, then planner session,
+    with a drill-through to the sessions), and the owner names "a paseo
+    plugin or something" as one way to provide it. Whether the Paseo panel
+    spike returns is that roadmap's decision.
+  - Model selection, the owner's follow-up from Human Acceptance, is not
+    part of any of these updates.
+- **Improvement packets:** all ten active packets were scanned by name and
+  purpose. None is used or changed. The three A6b inputs
+  (`title-close-and-resume-job-workers`, `kit-work-return-across-worktrees`,
+  `optimize-harness-context-compaction`) stay in place for today's kit.
+- **Review (Verification, context-integrated, at `8b668489`):** checked
+  each added line against its source: the owner's messages 5 and 8 word
+  for word against the held note in `sessions.mapping.md`; departures D1
+  to D7 there; the primary-checkout placement and the cleanup of the local
+  default branch in `drafts/sessions.md` (`sessions.planner-session`,
+  "Where planner actions run"; `sessions.launches`, "Where a session runs")
+  and the decided row in "Held for others"; H-S1 to H-S30 and the A4b
+  rows of "Held for others" (the always-on set, the state line, the
+  shared primary checkout); and the Paseo tables (`close`, L6, L7 and the
+  two gaps) for the notes on the other roadmaps. Checked that no Status,
+  Dependencies or heading changed except this new record, that every
+  relative link and the anchor into `sessions.mapping.md` resolve, and that
+  `git diff --check` is clean. No finding. Stable.
+
 ## The kit after cutover: harness-neutral sessions and flexible orchestration (2026-11-16)
 
 - **Source:** while A6b's Change Initiate was being started, the owner

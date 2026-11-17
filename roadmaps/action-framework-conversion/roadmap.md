@@ -132,6 +132,21 @@ Roadmap Develop run.
   interaction … keep working" and widens the 2026-11-15 "one small adapter"
   into a full session interface.
 
+- **Owner, 2026-11-16, after A6b's audit.** The owner said that they work
+  through Paseo: "i can't use this tool without some kind of control
+  panel. i dont use CLI tools directly. i use paseo so i would need at
+  least to see the sessions in paseo workspaces." They then chose to keep
+  Paseo, as one adapter of the session interface: "my requierment is that
+  each idea/change is listed in a workspace and i can click and see the
+  planning agent and its underlying sessions/subagents, to track
+  everyhting happening. hoping we can adapt paseo to meet this
+  requirement. sounds like A is the best option." For the kit after
+  cutover, this replaces "No Paseo after cutover" above. No rule or
+  command text depends on Paseo, and the kit can still run through
+  another adapter. All eight messages are in
+  [the held note for the roadmap](workspace/drafts/sessions.mapping.md#held-note-for-the-roadmap-paseo-and-the-control-panel)
+  (A6b's departure D7).
+
 The draft and handoff were local-only until A5 imported them; they are now
 at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
@@ -167,7 +182,8 @@ work must be finished here before it.
   - focus without a hook, in all four working modes;
   - the session label, and a fresh planner session from a follow-up;
   - automatic route launches through one harness-neutral session
-    interface, with Pi as its first adapter and no Paseo, and one
+    interface, with adapters for Pi and for Paseo, the one the owner's
+    installation uses, and no rule that depends on a harness; and one
     owner-facing planner session per target;
   - flexible orchestration: the owner's own sequence of agents and models,
     prescribed or agent-designed, in place of the default pattern;
@@ -227,7 +243,9 @@ exist.
 - **Move things upstream.** Use what the harness, Git and OpenSpec provide
   natively, and write kit code only where they lack something. Until
   cutover, Paseo is a display and convenience layer, never the record or the
-  launcher of record. After cutover the kit does not use Paseo.
+  launcher of record. After cutover no rule depends on Paseo; it is one
+  adapter of the session interface, the one the owner's installation uses
+  (owner, 2026-11-16, after A6b's audit).
 - **Simplest design first; no governance in harness extensions.** Start from
   the simplest design that meets the goal, and use what agents already do
   well: follow instructions and keep track of a list. Rules live in the
@@ -612,6 +630,32 @@ where the two meet.
 ### A6b. Design the planner session, route launches and new sessions
 
 - **Status:** Done; [design-planner-session-and-launches](../../openspec/changes/archive/2026-11-17-design-planner-session-and-launches/).
+- **Delivered differently (owner decisions, 2026-11-16).** The delivered
+  design is in `workspace/drafts/sessions.md` and
+  `workspace/drafts/sessions.mapping.md` ("Departures" and "Held for
+  others"). It differs from the outcome below in these ways:
+  - A return to a planner session that cannot take it now is left in the
+    records, not delivered (D1).
+  - An executor profile is proposed; a profile never fixes a model (D2).
+  - Two clauses of today's launch baseline are not carried, and
+    `session-launch` keeps its id and heading (D3, D4).
+  - A context-carrying branch is designed now, not only "if a real case
+    shows" it is needed. A branch may also run on another model (D5).
+  - Execution follows the owner's approval of the meaning, with no
+    separate execution approval. The replacement text for the planning
+    actions and three shared rules, H-S23 to H-S29, lies outside this
+    item and is held for A4b (D6).
+  - Paseo stays, as one adapter of the session interface, with one Paseo
+    workspace for each idea and each change. The rules and command text
+    name no harness (D7).
+  - A change's planner session works in the primary checkout, and the
+    cleanup after an integration brings that checkout's default branch up
+    to date when it is clean.
+  - Held for others: the exact texts H-S1 to H-S30 and the open point on
+    sessions that share the primary checkout, for A4b; the live proofs of
+    every adapter line, and the Paseo adapter with its gaps, for the
+    runtime; the model each planning step uses, for the owner as a later
+    item.
 - **Outcome:** One agreed design, drafted as actions and rules in the
   schema's shape, for working through one session:
   - **One owner-facing session per target**, the target's planner session.
@@ -760,7 +804,8 @@ where the two meet.
     the Pi adapter, behind one of A6b's interface operations; a part that
     fits no operation is a gap returned to A6b's design. Each part of
     today's kit that depends on Paseo is classed as retired at cutover or
-    moved behind the session interface. The failure codes of the context binding take
+    moved behind the session interface; for the owner's installation, that
+    means into the Paseo adapter (A6b's departure D7). The failure codes of the context binding take
     one disposition, retired with the binding, when A6a retires it.
     Examples are the Governance
     reminder on each owner message, the recovery classes (`retry-safe`,
@@ -815,14 +860,23 @@ where the two meet.
   borderline omissions of H-A4b-6 stand) and the carried items C3-1 to
   C3-3. It applies the owner's answer to Q14: "roadmap" and "improvement"
   end at cutover, so A4b removes the sentence of `routing.target` that
-  names them. It adopts A6b's replacements for adopted text that names
-  Paseo, so `framework.md` names no Paseo.
+  names them. From A6b it adopts the held items in
+  `workspace/drafts/sessions.mapping.md` with their exact text: H-S1 to
+  H-S30, including the replacements for adopted text that names Paseo or
+  today's `session-launch`. No rule or command text in `framework.md` then
+  names Paseo; only the adapter tables do.
 - **Why last:** It closes the design that the cutover makes normative.
 - **Dependencies:** A1c, A6a, A6b, A1d.
 - **Boundaries:**
   - Adoption only, with no new design, except the two live proofs A6a
     held for it: the DIRECT wording (H-A4b-3) and the label re-read
     (H-A4b-4), each proved live in the adopted rule set before cutover.
+    A6b adds three exceptions: the live proof that admits
+    `sessions.planner` to the always-on set; the written state line, added
+    only if that live test shows the label is lost without one; and the
+    owner's decision on the two cases where several sessions share the
+    primary checkout (`workspace/drafts/sessions.mapping.md`, "Sessions
+    that share the primary checkout: the two cases").
   - A final drift sweep runs for every ledger from its own recorded base to
     A4b's base, so the adopted text matches the kit at cutover. It also
     places the accepted requirements that reached `main` after the ledgers
