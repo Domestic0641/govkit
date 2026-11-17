@@ -268,3 +268,70 @@ is routed: task 3.2's resume step replaces both spaces with the token
 and proves the builds equal, before any other work. The finding stays
 open until that commit, and is not waived; Change Review and Change
 Complete run the practice archive again.
+
+## Execute escalation: S3's wording operations on the kit text (design D4)
+
+### Preflight
+
+- **Entry:** automatic, an Execute escalation returned by the helper to
+  this planner session on 2026-11-17 (checkpoint `dd3ac61a`). Source:
+  `C/evidence.md`, the section of the same name, and S3's handoff note
+  in `N/progress.md` ("S3, 2026-11-17", "Where the operations act").
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `dd3ac61a`; worktree clean. `git diff --check
+  03d40b79 HEAD` prints nothing, so the whitespace finding of the
+  earlier escalation is closed.
+- **Blocker count:** a new blocker (a different cause from the S2 list);
+  cycle 1 of 2.
+- **Execution state:** tasks 1.1 to 3.2 done; S3's commits kept to
+  `9efa9017`; `check ops` passes; nothing under `openspec-kit2/`
+  written; 5 of 11 launches used.
+
+### Stage 2
+
+**The blocker.** Design D4 said each of S3's wording changes is an
+operation on the draft. 22 of S3's 53 operations act on
+`K/framework.md` after the splice instead, because an S2 operation
+already holds each passage as its new text and the script requires that
+text in the result. S3 could not mark S2's operations, since its task
+does not let it edit S2's file. F1 would meet the same limit for text
+that an earlier operation put into the kit text.
+
+**Disposition: Execute's option A, with one script addition.**
+
+- The 22 operations are accepted where they are. The adopted text is
+  the same under either option: the build made here equals S3's final
+  build (`diff -r` prints nothing), and `verify --candidate` prints
+  `ok`. Option B would move 22 operations and edit S2's file to change
+  only what the retired drafts show.
+- The retired drafts keep the earlier wording of those passages. The
+  history README says so and names them (D6, step 5).
+- A later operation may now carry `supersedes: <OP ids>`, which the
+  script reads as replacing those operations' new text. So F1 and F2
+  can replace text an earlier operation put into the kit text without
+  editing an earlier file. Tried here with a throwaway operation on
+  `routing.progress`: without the line the check fails on OP-P289, with
+  it the check prints `ok`. The trial file was removed.
+- `routing.progress` says "the user" (S3's note, point 5). F1 changes
+  it to "the owner", the kit's word; the exact operation is in its task.
+- S3 moved eight "What carries it." sentences from each rule's
+  Statement to its Kit source and lists that on the owner sheet as a
+  choice to check. It stays there for the owner.
+
+**Corrections (Change Update, bounded, this session).** All within
+protected meaning: a design sentence on where an operation acts, the
+script's input form and task steps.
+
+- `bin/adopt.mjs`: the `supersedes` field.
+- `design.md`: D4 (the operation fields; where S3's operations act);
+  D6 step 5 (the history README).
+- `tasks.md` 3.3: the resume note.
+- `sittings/f1-apply-answers.md`: `supersedes`, and step 3a.
+- `sittings/f2-fix.md`: `supersedes`.
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes; `node --check` passes; the two trials above. No
+finding.
+
+**Result:** stable. Change Execute resumes by recording S3 and ticking
+task 3.3, then task 4.1.

@@ -87,7 +87,16 @@ in `N/progress.md`.
    correction in your handoff note. Commit `F1 audit items`.
 3. **Replacing earlier operations.** When your text replaces the new
    text of an earlier operation, your operation's old text is that text
-   as it stands in the build. Do not edit the earlier files.
+   as it stands in the build. Do not edit the earlier files. Where the
+   build then fails because the earlier operation's new text is gone
+   ("its new text occurs 0 times"), give your operation the line
+   `- supersedes: <that operation's id>` (several ids, separated by
+   commas).
+3a. **`routing.progress`.** In its Statement, "briefly update the user"
+   becomes "briefly update the owner": one operation on
+   `openspec-kit2/framework.md`, within `## routing.progress ·`, with
+   `- supersedes: OP-P289` if the build needs it, and source `AD253;
+   C/plan-review.md, Execute escalation: S3's wording operations`.
 4. **Part 5 of the sheet:** one line for each question: the owner's
    answer in the owner's words, and the operations that apply it. Commit
    `F1 owner sheet`.

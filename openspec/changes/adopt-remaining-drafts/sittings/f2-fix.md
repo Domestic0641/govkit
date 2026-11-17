@@ -69,7 +69,8 @@ operations, and nothing else.
    have.
 2. For each failed check that `C/evidence.md` lists, find the operation
    or operations that cause it, and write a later operation that corrects
-   the text. Do not edit the earlier files. If the failure is not caused
+   the text. Do not edit the earlier files; where your operation
+   replaces an earlier one's new text, give it `- supersedes: <id>`. If the failure is not caused
    by an operation's text (for example a fixed expectation of
    `check-framework.mjs`), write nothing for it and say so.
 3. Run the plain-language pass over your new texts.

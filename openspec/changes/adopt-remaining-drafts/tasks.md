@@ -67,7 +67,7 @@ the application of the answers, and never tick these tasks.
   - the script's `check sweep` and `check ops` print `ok`;
   - the handoff note's "Return to planning" list is empty. If it is not, stop (design D8).
   - **Resumed after the escalation of 2026-11-17.** `C/plan-review.md`, "Execute escalation: S2's Return to planning list (design D8)", dispositions each listed entry, so the list no longer stops the run. Before task 3.3: in `N/ops/20-placing.md`, replace the trailing space at the end of the `old` block of OP-P60 and of OP-P62 with `⟨sp⟩` (design D2, "Whitespace"); build before and after into two folders and confirm that `diff -r` prints nothing; confirm that `git diff --check 03d40b79 HEAD -- roadmaps` prints nothing after the commit; commit `adopt-remaining-drafts: whitespace normalization`. Archive S2's session, record the sitting, and tick this task.
-- [ ] 3.3 Launch S3 (`C/sittings/s3-open-points.md`), wait and check per design D2, then archive and record. Expected:
+- [ ] 3.3 Launch S3 (`C/sittings/s3-open-points.md`), wait and check per design D2, then archive and record. S3 ran on 2026-11-17; `C/plan-review.md`, "Execute escalation: S3's wording operations on the kit text (design D4)", accepts its 22 operations on `K/framework.md`, so record the sitting, tick this task and go on to task 4.1. Expected:
   - commits `S3 always-on`, `S3 shared checkout`, `S3 owner sheet` and, last, `S3 done`;
   - `N/ops/30-open-points.md`, `N/always-on-extra.txt`, `N/decisions.md` and `N/for-owner.md` with parts 1 to 4 of design D7; and a handoff note with its "Rewrite coverage" rows; no other path changed;
   - the script's `check ops` prints `ok`.

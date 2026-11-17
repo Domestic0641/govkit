@@ -207,7 +207,9 @@ function build(stages = ['drafts', 'kit']) {
     for (const p of Object.keys(files)) if (p.startsWith(`${K}/`)) { n += (files[p].match(PTR) ?? []).length; files[p] = files[p].replace(PTR, 'history/adopted-drafts/$1$2.md'); }
     note.push(`draft-file pointers rewritten in the K files the ops wrote: ${n}`);
     // every new text is in its final file the stated number of times (default once), unless a later op replaced it
-    for (const o of ops.filter(o => typeof o.new === 'string' && o.new && !o['superseded-by'])) { const t = files[o.path] ?? ''; const sc = o.within ? scope(t, o.within, o.id) : [0, t.length]; if (!sc) continue;
+    const sup = new Set(ops.flatMap(o => (o.supersedes ?? '').split(/[\s,]+/).filter(Boolean)));   // a later op may name the ops whose new text it replaces
+    for (const id of sup) if (!ops.some(x => x.id === id)) fail.push(`supersedes names no op: ${id}`);
+    for (const o of ops.filter(o => typeof o.new === 'string' && o.new && !o['superseded-by'] && !sup.has(o.id))) { const t = files[o.path] ?? ''; const sc = o.within ? scope(t, o.within, o.id) : [0, t.length]; if (!sc) continue;
       const n = count(t.slice(sc[0], sc[1]), o.new), want = Number(o.occurs ?? 1); if (n !== want) fail.push(`${o.id}: its new text occurs ${n} times in the result, expected ${want}`); }
     for (const o of ops.filter(o => o['superseded-by'])) if (!ops.some(x => x.id === o['superseded-by'])) fail.push(`${o.id}: superseded-by names no op`);
     if (fw in files) for (const s of split(files[fw]).slice(1)) { const ids = s.items.map(i => i.id); for (const d of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) fail.push(`framework.md: ${s.name} holds ${d} more than once`); }

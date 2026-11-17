@@ -324,6 +324,7 @@ under an unchanged usage line, formatting) is listed in a closing table
 - source: <AD, SW, OA or AU ids, and the held item's own id>
 - occurs: <n>                                    (optional: how often the new text is in the result; default 1)
 - superseded-by: <OP id>                         (optional: a later operation replaces this new text)
+- supersedes: <OP ids>                           (optional: this operation replaces the new text of those earlier ones)
 ~~~~~~old
 <text that occurs exactly once in the target, or within the item>
 ~~~~~~
@@ -489,8 +490,12 @@ commits corrected drafts.
   writes its own that keeps the meaning, or leaves the passage, with the
   reason. It applies the owner's recorded answers (Q10: the say-back
   stays; Q14; Q15). It makes the label write show the label it replaces
-  (H-A4b-4), in the text of the label command as A6b designed it. Every
-  such change is an operation on the draft that holds the passage.
+  (H-A4b-4), in the text of the label command as A6b designed it. Such
+  a change is an operation on the draft that holds the passage, or on
+  `K/framework.md` after the splice where an earlier operation's new
+  text holds the passage. The adopted text is the same either way; a
+  retired draft then keeps the earlier wording of that passage (D6,
+  step 5).
 - **`N/always-on-extra.txt`** lists, one per line as
   `<Section>/<id>/<Field>`, each passage outside the `Applies: always`
   rules that a session's instruction file carries (the label command's
@@ -676,8 +681,10 @@ relative path under `W/history/adopted-drafts/` (11 files and the
 planning, frame, change and rules files and a README. Then:
 
 - `W/history/adopted-drafts/README.md`: add a section "Adopted by A4b"
-  that says which files came with this change, that they are the text as
-  adopted (after the operations on the drafts), that `K/framework.md` is
+  that says which files came with this change, that they are the drafts
+  after the operations on the drafts, that some wording was changed
+  afterwards by operations on `K/framework.md` (name the passages S3's
+  note lists under "Where the operations act"), that `K/framework.md` is
   the design text, that a later correction changes K and not these files,
   and that the operations are in `W/conversion/adoption/ops/`. Change the
   opening sentence so that it covers both adoptions.
