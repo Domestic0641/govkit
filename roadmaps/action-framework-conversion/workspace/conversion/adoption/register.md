@@ -1,6 +1,70 @@
 # Register of everything to adopt (roadmap item A4b)
 
-Written by S0. In progress: the opening section and the cross-references in double brackets are completed at the end of the sitting.
+Written by S0, the baseline, of change `adopt-remaining-drafts`, 2026-11-17. It records facts only. Each entry has the form of design D3 (`C/design.md:271`).
+
+## Opening
+
+**Base.** The sources were read on branch `change/adopt-remaining-drafts`, launched at `409c3efb2`. Their content under `openspec-kit2/` and `roadmaps/` is that of the change's base, `main@03d40b79`. The units are those of `N/units.md` (commit `9ca0c8739`): 75 `DI`, 224 `HI` and 433 `MN`.
+
+**Short paths.**
+
+| Short | Path |
+|---|---|
+| `W/` | `roadmaps/action-framework-conversion/workspace/` |
+| `K/` | `openspec-kit2/` |
+| `C/` | `openspec/changes/adopt-remaining-drafts/` |
+| `N/` | `W/conversion/adoption/` |
+| `R:` | `roadmaps/action-framework-conversion/roadmap.md`, followed by a line number |
+
+**Order of the ids.** AD1 to AD31 come from the review mapping, AD32 to AD52 from the execute mapping, AD53 to AD74 from the complete mapping, AD75 to AD126 from the routing mapping, AD127 to AD178 from the sessions mapping and AD179 to AD266 from the mechanics mapping. AD267 to AD279 are the roadmap points. AD280 to AD282 were found while reading the `MN` units. The review, execute and complete mappings number their items separately, so entry names say which mapping an item comes from, for example "(review H-R1)" or "(execute H-R1)". In the mechanics part, AD`<178+n>` holds H-M`<n>`.
+
+**Entries: 282.**
+
+| Kind | Entries |
+|---|---|
+| edit to a draft item | 91 |
+| edit to an adopted item | 69 |
+| whole item | 56 |
+| template or example | 22 |
+| recorded decision to apply | 14 |
+| open point | 13 |
+| schema edit | 5 |
+| partial item | 4 |
+| document edit | 4 |
+| record | 4 |
+
+| Text | Entries |
+|---|---|
+| exact | 98 |
+| needs placing | 184 |
+
+19 entries carry `Adoption: none`:
+
+- withdrawn or moot items: AD101, AD123, AD126, AD181 to AD183, AD194, AD200, AD201, AD218, AD224, AD236 and AD255;
+- items whose text after adoption is the text as it stands: AD144, AD160 and AD161;
+- an item offered to the owner at acceptance, for the ledger owners: AD125;
+- a record of finished work: AD178;
+- an item held for the runtime: AD278.
+
+**Mentions.** 149 `MN` units are listed in the `Units` of the entry they concern. The other 284 are in the closing table "Mentions that need no entry", each with its reason.
+
+### Could not establish
+
+1. **Where the `blocker` entry is declared** (AD26, AD44, AD69). Looked in: `W/drafts/review.mapping.md` (H-K3), `W/drafts/execute.mapping.md` (H-I2), `W/drafts/complete.mapping.md` (H-I3) and `W/drafts/templates/change-ledger/blocker.md:1`. Each says the question is H-K3's, and none answers it.
+2. **Which drafted copy of `change-ledger` is the base** (AD5, AD57). Both `W/drafts/review.md` and `W/drafts/complete.md` draft the item. Execute H-I1 names the `review.md` copy (AD43), but the later whole copy in `complete.md` does not carry that sentence.
+3. **The Context of `change.execute`** (AD117, AD162, AD268). `R:868` says Context `fresh`. H-S21 says "**Context:** same", with profile `executor`, and says it changes Q7 point 1 (`W/drafts/sessions.mapping.md:375-402`).
+4. **The place of the routing Adapter list** (AD93 to AD99) **and of the harness adapters** (AD139 to AD141). No source names a place in `K/framework.md`, and `K/framework.md` has no "Harness adapters" heading.
+5. **Whether `routing.focus-reminder` is adopted** (AD87). It is held in reserve. Its use depends on a live proof (`W/conversion/mechanics/for-owner.md:72`, J1).
+6. **The path of the tasks template** (AD37). It exists only at `W/drafts/templates/change/tasks.md`. `K/templates/change/` does not exist, and the execute mapping leaves the path to C1 (Q5).
+7. **The order of H-M67 and H-M68** (AD245, AD246). Both go after "reading the records" in command `admission`, and neither says which comes first.
+8. **The anchor of H-M80** (AD258). "What the runtime checks" occurs 0 times in `K/`.
+9. **Whether H-M84 replaces or adds** (AD262). "its opening paragraph" does not say whether its words replace that paragraph or are added to it.
+10. **The end of H-M75's Statement** (AD253). A source note follows the Statement, and the item does not say whether the note is part of it.
+11. **How H-A1d-1 writes a file for a branch that is not checked out** (AD239). `W/drafts/mechanics.mapping.md` › H-M61 says this "is not designed".
+12. **The words of H-S18's Kit-source part** (AD159). None are given. **Row 12 of H-S29** (AD175) gives no line numbers.
+13. **Whether "A4b drops the repetition" also removes the Notes sentence that explains the repetition** (AD280; likewise AD23 and AD50).
+14. **The owner of the rows held at adopted `change.write`** that name no owner: review mapping R4e, R186a, R187a, R584 and R585, at route `plan written` (`W/drafts/review.mapping.md`, "Rows held for other workflows"); complete mapping R243a, at `write-plan` (`W/drafts/complete.mapping.md`, "Rows held for other workflows"). The execute mapping names A4b for its rows at the same step (AD281). These two do not.
+15. **The new cell values of the re-pointed frame rows** (AD282). The rows and their steps are named, but the cells are not written out.
 
 ## Review mapping (`W/drafts/review.mapping.md`, `W/drafts/review.md`)
 
