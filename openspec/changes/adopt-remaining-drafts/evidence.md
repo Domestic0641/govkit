@@ -81,7 +81,7 @@ Outputs are in `C/evidence/base-*.txt`.
 
 ## Sittings
 
-Launches so far: 1 of 11.
+Launches so far: 2 of 11.
 
 ### 2.1 S0, the baseline (launch 1)
 
@@ -105,3 +105,50 @@ Launches so far: 1 of 11.
   - Entries: 282. `Text: exact` 98, `needs placing` 184. `Adoption: none` 19.
 - **Archive:** idle confirmed with `paseo ls`; `paseo archive` returned
   `archived` at 2026-11-17T15:41:47Z.
+
+### 2.2 S1, the sweep inventory (launch 2)
+
+- **Launch:** the D2 form with `sittings/s1-sweep-inventory.md`,
+  `claude-bridge/claude-opus-5-5`, medium. B = `3d825f344`.
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `19229913-f2a2-4e81-818e-7608d8823bb1`. Requested pi /
+  `claude-bridge/claude-opus-5-5` / medium. `paseo inspect` observed the
+  same. Both equal design D1.
+- **Wait:** one `paseo wait --timeout 3300`; idle.
+- **Check:** passed.
+  - Commits after B: `S1 planning` `edc9a8bd0`, `S1 frame` `f5f606f4e`,
+    `S1 change` `dc454023d`, `S1 review` `34f74b9fc`, `S1 execute`
+    `91d637fb1`, `S1 complete` `8af240349`, `S1 segments` `bab1bf2fc`,
+    then `3077935db S1 drift register 64424a6f to 03d40b79`, and last
+    `c78186f31 S1 done`.
+  - **Deviation:** `3077935db` has a message the task does not name. It
+    holds only `W/conversion/drift/register.md`, which S1 may write, and
+    S1's handoff note declares it. The paths and the final commit are as
+    required, so it is recorded and not treated as a failure.
+  - `git diff --name-only B HEAD`: `N/sweep.md`, `N/progress.md`, the six
+    `W/conversion/<ledger>/ledger.md` files and
+    `W/conversion/drift/register.md` only. Worktree clean. The handoff note
+    is "S1, 2026-11-17".
+  - `check sweep`: `sweep entries: 169`, `ok`. 166 hunks are carried
+    forward with a reason. 17 entries (SW153 to SW169) come from the segments.
+  - From W, `check-mapping.mjs <ledger>`, plain. Each exits 0 with no "not in
+    ledger" line. Outputs are in `C/evidence/s1-<ledger>.txt`. Rows are those
+    of S1's handoff note:
+
+    | Ledger | New rows | `review:` rows | Old rows given a Note | Warnings (base → S1) |
+    |---|---|---|---|---|
+    | planning | 63 | 26 | 40 | 3 → 16 |
+    | frame | 111 | 81 | 78 | 39 → 49 |
+    | change | 30 | 23 | 28 | 43 → 45 |
+    | review | 18 | 15 | 26 | 30 → 33 |
+    | execute | 49 | 37 | 50 | 10 → 17 |
+    | complete | 40 | 14 | 39 | 0 → 29 |
+
+    311 new rows in all, 196 of them `review:`. The new warnings are
+    new rows that no distillation group lists yet, or that are `review:`;
+    S2 resolves them.
+  - S1 records for S2 that the base kit contradicts `W/drafts/execute.md:63`
+    and `W/drafts/review.md:126` on the pre-integration check (SW168,
+    SW164). This is the known case of design "Risks and trade-offs".
+- **Archive:** idle confirmed; `paseo archive` returned `archived` at
+  2026-11-17T16:15:25Z.

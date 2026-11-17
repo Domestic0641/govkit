@@ -49,7 +49,7 @@ the application of the answers, and never tick these tasks.
   - commits `S0 register` (one or more) and, last, `S0 done`;
   - `N/register.md` and a handoff note in `N/progress.md`, and no other path changed;
   - the script's `check register` prints `ok`. Record the number of entries, and how many are `exact`, `needs placing` and `Adoption: none`.
-- [ ] 2.2 Launch S1 (`C/sittings/s1-sweep-inventory.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 2.2 Launch S1 (`C/sittings/s1-sweep-inventory.md`), wait and check per design D2, then archive and record. Expected:
   - one commit for each ledger and each segment (`S1 planning`, `S1 frame`, `S1 change`, `S1 review`, `S1 execute`, `S1 complete`, `S1 segments`) and, last, `S1 done`;
   - `N/sweep.md`, new rows in the six ledgers, a new section in `W/conversion/drift/register.md`, and a handoff note; no other path changed;
   - the script's `check sweep` prints `ok`;

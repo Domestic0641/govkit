@@ -1,0 +1,38 @@
+711 rows
+drafts: drafts/execute.md; the strict, tracing and cross-ledger checks run
+  action:change.complete: 13
+  action:change.execute: 96
+  action:change.write: 7
+  action:execute.worker: 16
+  action:review.delivery: 5
+  action:review.dispose: 5
+  command: 43
+  fact: 2
+  information: 23
+  left-to: 30
+  out-of-scope: 162
+  preamble: 10
+  review: 37
+  routing-layer: 8
+  rule: 240
+  superseded: 34
+  tool: 17
+17 warnings:
+ - R444: review: with out-of-scope/dropped; say what the alternative is in the Note
+ - R447c: review: with out-of-scope/dropped; say what the alternative is in the Note
+ - R464: review: with out-of-scope/dropped; say what the alternative is in the Note
+ - R222: source ".openspec-kit/standards/testing-and-evidence.md#Keep tests and verification proportionate over time ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R224: source ".openspec-kit/standards/testing-and-evidence.md#Choose verification that earns its cost ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R226: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R227: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R228: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶3" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R229: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶4" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R230: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶5" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R231: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R233: source ".openspec-kit/standards/testing-and-evidence.md#Run broader checks only when needed ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R234: source ".openspec-kit/standards/testing-and-evidence.md#Run broader checks only when needed ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R446b: goes to action:change.execute but no distillation group lists it
+ - R447e: goes to action:change.execute but no distillation group lists it
+ - R470a: goes to command:admission but no distillation group lists it
+ - change R468b: goes to action:change.execute/route:tasks-done, an action execute drafts, and execute's distillation does not cite it
+0 problems
