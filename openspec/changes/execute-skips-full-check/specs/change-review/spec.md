@@ -4,7 +4,7 @@
 Change Review SHALL accept an archived change under the same conditions as Change Execute's archived-correction mode and SHALL review only the correction made since the recovery checkpoint. It SHALL record its finding in the archived `evidence.md` and SHALL NOT reopen acceptance or edit earlier review records. It SHALL NOT run the declared check.
 
 #### Scenario: Correction touches only implementation
-- **WHEN** the correction changes implementation files and records a passing rerun of the tests that failed
+- **WHEN** the correction changes implementation files and records a passing rerun of the failing part named by Complete's record, or states that the record named none and records targeted tests
 - **THEN** Review records a no-defect finding for the correction in the archived `evidence.md`, and that finding is the condition for Change Complete to resume
 
 #### Scenario: Correction touches plan or specifications
@@ -17,7 +17,7 @@ Change Review SHALL accept an archived change under the same conditions as Chang
 
 #### Scenario: Tree match
 - **WHEN** Review examines the correction
-- **THEN** it no longer requires a full-check result whose tree matches the correction; it confirms Execute recorded a passing rerun of the tests that failed in Complete's recorded result
+- **THEN** it no longer requires a full-check result whose tree matches the correction; it confirms Execute recorded a passing rerun of the failing part named by Complete's record, or the stated limitation with targeted tests
 
 ## REMOVED Requirements
 
@@ -26,5 +26,5 @@ Change Review SHALL accept an archived change under the same conditions as Chang
 **Migration**: None. Review assesses Execute's targeted-test evidence under its existing evidence requirements.
 
 ### Requirement: Review flags edits to the declaration
-**Reason**: Change Complete runs the default tip's declaration as well as any changed one, so an edit cannot weaken the gate; the edit is ordinary delivery that review assesses against the plan.
+**Reason**: Change Complete runs the default tip's declaration as well as any changed one, so an edit cannot weaken the gate. Execute's rule that a declaration edit needs exact owner approval is unchanged; Review assesses such an edit as plan conformance.
 **Migration**: None. Archived-correction review keeps its declaration-edit scope finding.

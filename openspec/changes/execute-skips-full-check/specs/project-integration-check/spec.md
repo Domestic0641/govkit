@@ -9,7 +9,7 @@ Within the change lifecycle, only Change Complete SHALL run the declared pre-int
 
 #### Scenario: Complete returns a failure
 - **WHEN** Change Complete's check fails and the change returns to Change Execute
-- **THEN** Execute reruns the failing tests, not the full check, and Complete runs the full check again when the change returns to it
+- **THEN** Execute reruns the failing part the record names, not the full check, and Complete runs the full check again when the change returns to it
 
 ## MODIFIED Requirements
 

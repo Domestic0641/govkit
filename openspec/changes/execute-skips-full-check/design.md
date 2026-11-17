@@ -31,9 +31,14 @@ decides the result and routes a failure back to Execute.
    checkpoint it as complete delivery.
 2. **A Complete-returned failure reruns the failing tests.** For an active
    change returned by Complete, and for archived-correction mode, Execute
-   corrects the defect, reruns the tests that failed in Complete's recorded
-   result (plus targeted tests for what the correction changed), and records
-   the result. It does not run the full check. Complete's gate reruns the full
+   corrects the defect, reruns the failing part that Complete's recorded
+   result names (the failing tests, or the failing step such as a lint or
+   catalog check), plus targeted tests for what the correction changed, and
+   records the result. When the record names no failing part (a timeout, a
+   start failure, or an output tail that identifies nothing), Execute runs
+   targeted tests for the correction and records that limitation; Review
+   accepts a record that states it. Neither case falls back to the full check:
+   Complete's gate is where the full run happens. It does not run the full check. Complete's gate reruns the full
    check: from the start for an active change, and at the pre-integration step
    for an archived one (the correction changes implementation files, so
    practice-pass reuse cannot apply there).
@@ -41,12 +46,15 @@ decides the result and routes a failure back to Execute.
    declaration-edit finding) is removed. Review stays read-only and runs no
    tests, except the existing targeted rerun for a named affected shared risk
    (`change-review` requirement "Review reuses valid evidence and reruns
-   broadly only for named risk", unchanged). The declaration-edit finding is
-   dropped because Complete runs the default tip's declaration as well as any
-   changed one, so a change cannot weaken the gate by editing it, and an edit
-   is ordinary delivery that review already assesses against the plan.
+   broadly only for named risk", unchanged). The separate declaration-edit
+   finding is dropped because Complete runs the default tip's declaration as
+   well as any changed one, so a change cannot weaken the gate by editing it.
+   Execute's rule that an edit to `.osgk/integration-check.yaml` needs exact
+   owner approval is unchanged; Review assesses such an edit as plan
+   conformance, like any other delivered file.
 4. **Archived-correction review.** The tree-match check becomes: Execute
-   recorded a passing rerun of the tests that failed. The scope checks stay
+   recorded a passing rerun of the failing part (or the stated limitation of
+   Decision 2). The scope checks stay
    (implementation files only; Execute's existing ban on editing
    `.osgk/integration-check.yaml` without approval is unchanged, and an
    unapproved declaration edit there is still an unresolved scope finding,
@@ -84,11 +92,14 @@ decides the result and routes a failure back to Execute.
 
 ## Evidence and Acceptance Plan
 
-- **E1 (no stale direction, mechanical):** after the edits, search the Kit
-  payload and specs (`.agents/skills/osgk-*/`, `.openspec-kit/`, and this
-  change's deltas applied to `openspec/specs/`) for `integration-check run`,
-  `early warning`, `matchesCheckpoint`, `pre-integration record`, `fresh
-  check result`, `fresh passing` and `Execute and Complete each record`. No
+- **E1 (no stale direction, mechanical):** after the edits, search
+  `.agents/skills/osgk-*/`, `.openspec-kit/` and this change's delta specs
+  (`openspec/changes/execute-skips-full-check/specs/`) for
+  `integration-check run`, `early warning`, `matchesCheckpoint`,
+  `pre-integration record`, `fresh check result`, `fresh passing`,
+  `Execute and Complete each record`, `tree match`, `rerun the declared
+  check` and `declared check on the staged`. The accepted specs under
+  `openspec/specs/` change only at archive; the deltas stand for them. No
   remaining hit directs Change Execute to run, or Change Review to check, the
   full declared check. Record the command and the remaining hits with why each
   is correct.
@@ -104,10 +115,12 @@ decides the result and routes a failure back to Execute.
   targeted tests and not the full check.
 - **E4 (agent behaviour):** the edited skill and standard texts change agent
   behaviour (Execute, Review). Live behaviour check: **waived by the owner**;
-  record "waived", not "passed". E1 is the mechanical proof of the text. This
-  change's own Execute (no full run, targeted tests recorded) is the first
-  real use; Execute records it in `evidence.md`, and Complete's run of the
-  full check is the second.
+  record "waived", not "passed". E1 is the mechanical proof of the text.
+  This change's own Execute loads the pre-change skill, whose step 11 still
+  runs the full check; task 3.3 overrides that step for this one run, as an
+  owner-approved, plan-directed application of the new rule. Execute records
+  it as plan compliance, not as observed agent behaviour under the new text.
+  Complete's run of the full check on this change is the gate as before.
 - **E5 (unchanged surfaces):** `git diff --stat $(git merge-base HEAD main)`
   shows no change to `.openspec-kit/bin/`, `scripts/`, `tests/`,
   `.osgk/integration-check.yaml` or `.agents/skills/osgk-change-complete/`.

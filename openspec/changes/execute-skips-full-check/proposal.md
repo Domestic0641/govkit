@@ -19,8 +19,10 @@ already decides the result and routes a failure back to Execute.
   writing and committing this plan, Plan Review, and Change Execute of the
   stable reviewed plan. Integration happens only at Change Complete.
 - **Live behaviour check:** waived by the owner. Record it as waived, not
-  passed. This change's own Change Execute and Change Complete are the first
-  real use of the new rule, and Execute records that use in `evidence.md`.
+  passed. This change's own Change Execute applies the new rule by plan
+  direction (task 3.3 overrides the loaded skill's step 11 for that run) and
+  records it as plan compliance, not as observed behaviour under the new
+  text.
 - **Packet scan:** `improvements/features/area-based-test-selection` is related
   (general test selection) but is not used by this change and stays unchanged.
   All other active packets were judged unrelated.
@@ -35,13 +37,16 @@ already decides the result and routes a failure back to Execute.
   checkpoints it as complete delivery.
 - **A failure returned by Change Complete** (active change, or an archived
   change with a `pre-integration-check` stop): Execute corrects it and reruns
-  the failing tests, not the full check, and records the result.
+  the failing part the record names (tests or step), not the full check, and
+  records the result. When the record names no failing part, Execute runs
+  targeted tests for the correction and records that limitation.
 - **Change Review** no longer checks an Execute run record against the
   delivery tree, and no longer flags edits to `.osgk/integration-check.yaml`
   as a separate finding. It stays read-only and runs no tests, apart from the
   existing targeted rerun for a named affected shared risk. In
   archived-correction review it checks that Execute recorded a passing rerun
-  of the failing tests instead of a full-check tree match.
+  of the failing part (or the stated limitation) instead of a full-check tree
+  match.
 - **Testing standard**, "Which workflow runs it": Change Complete only. The
   "No declaration" line names Complete only.
 - **Adoption page** `.openspec-kit/docs/pre-integration-check.md`: "When the

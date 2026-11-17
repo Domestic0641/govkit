@@ -14,7 +14,7 @@ Before creating the delivery or correction checkpoint, Change Execute SHALL run 
 ## MODIFIED Requirements
 
 ### Requirement: Execution corrects an archived unintegrated change after a failed pre-integration check
-Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL rerun the tests that failed and append the correction and the rerun's result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
+Change Execute SHALL accept an archived change only under Change Complete's resumption conditions plus a `pre-integration-check` stop recorded in the archived `evidence.md`; otherwise it SHALL refuse and change nothing. In this mode it SHALL change only implementation files, SHALL rerun the failing part and append the correction and the rerun's result to the archived `evidence.md`, and SHALL NOT edit the archived plan, specifications, acceptance or review records, or archive again.
 
 #### Scenario: Eligible archived change
 - **WHEN** an archived, unintegrated change on its own branch records a `pre-integration-check` stop in its archived evidence
@@ -29,7 +29,7 @@ Change Execute SHALL accept an archived change only under Change Complete's resu
 - **THEN** Execute stops and reports that a new change is needed, and edits no file
 
 #### Scenario: Correction is checkpointed
-- **WHEN** the rerun of the failing tests passes on the staged correction
+- **WHEN** the rerun of the failing part named by Complete's record passes on the staged correction
 - **THEN** Execute records the rerun's commands and result in the archived `evidence.md` before the `execute:` checkpoint, and does not run the full declared check
 
 #### Scenario: Resumption conditions
@@ -37,11 +37,15 @@ Change Execute SHALL accept an archived change only under Change Complete's resu
 - **THEN** Execute treats the structural conditions as met and checks the recorded stop
 
 ### Requirement: A pre-archive failure returns an active change to Execute
-When Change Complete returns an active change because the pre-archive check failed, Change Execute SHALL treat the recorded failure as a delivery defect within the approved plan, SHALL correct it, SHALL rerun the tests that failed plus targeted tests for what the correction changed, and SHALL hand the corrected delivery to Change Review under the existing stale-review rule. It SHALL NOT run the full declared check.
+When Change Complete returns an active change because the pre-archive check failed, Change Execute SHALL treat the recorded failure as a delivery defect within the approved plan, SHALL correct it, SHALL rerun the failing part named by Complete's record (its failing tests or step) plus targeted tests for what the correction changed, and SHALL hand the corrected delivery to Change Review under the existing stale-review rule. It SHALL NOT run the full declared check.
 
 #### Scenario: Active change returns from Complete
 - **WHEN** Complete records a failing pre-archive check in the active `evidence.md` and routes to Execute
-- **THEN** Execute reads that record, corrects the defect, records the rerun of the failing tests and checkpoints, and review of the new delivery follows
+- **THEN** Execute reads that record, corrects the defect, records the rerun of the failing part and checkpoints, and review of the new delivery follows
+
+#### Scenario: Record names no failing part
+- **WHEN** Complete's recorded result names no failing test or step (a timeout, a start failure, or an output tail that identifies nothing)
+- **THEN** Execute runs targeted tests for the correction, records that the failing part could not be identified, and does not run the full declared check
 
 #### Scenario: Correction needs a plan change
 - **WHEN** the defect cannot be fixed within the approved plan
