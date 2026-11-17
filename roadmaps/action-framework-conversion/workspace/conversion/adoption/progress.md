@@ -257,3 +257,104 @@ The rows are the ones S2 resolved from `review:` to an item. The distillations a
 5. Two kinds of operation act on `framework.md` and not on the drafts, although their source is a draft item: the four dropped `blocked` routes (OP-P59, OP-P61, OP-P63, OP-P158) and the Profile of `change.execute` (OP-P166). The mapping checkers read each draft alone, and they need the route and a catalogued profile there.
 
 **State.** `C/tasks.md` is not ticked, and no evidence is written. The last build is `~/.cache/osgk-work/a4b/s2-14`. The working scripts are in `/tmp/s2/` and are not part of the change.
+
+## S3, 2026-11-17
+
+Work session S3 (Claude Fable 5.2, medium). It wrote `ops/30-open-points.md` (53 operations, OP-W1 to OP-W53) and `always-on-extra.txt`, added three sections to `decisions.md`, and completed `for-owner.md`. Commits: `S3 always-on`, `S3 shared checkout`, `S3 owner sheet`, `S3 done`.
+
+**Checks at the end.** `check ops` prints `ok`. The build `~/.cache/osgk-work/a4b/s3-final` prints `ok`. On it, `check-framework.mjs --framework` reports 40 lines `ok` and one failure, "parser forms: preamble topics", and `verify --candidate` prints `ok`. With the drafts corrected by `apply drafts`, the six mapping checkers report 0 problems, plain and `--strict`, with S2's warning counts unchanged (38, 97, 52, 47, 36, 41). The drafts were restored before each commit.
+
+**The always-on set.** sha256 `ce6fa2a5d476c8f8fe72620f4ec26b221a0293d73b47427715ff6c56f9803233`, for the output of `always-on --framework ~/.cache/osgk-work/a4b/s3-final/openspec-kit2/framework.md`. It holds the Statements of eleven rules and the Definition of `session-label`. The script prints the sha256 on standard error and then prints `ok` as a last line on standard output. That line is not part of the set, and the sha256 does not cover it: whoever saves the output as `rules.md` removes it.
+
+**The decision for each always-on item.** "Draft" and "kit" say which text the operation acts on (see "Where the operations act").
+
+| Item | Passage | Decision | Operation |
+|---|---|---|---|
+| H-A4b-5 (a) | `routing.primary-idea-first` › "The other sides" | own text | OP-W26, draft |
+| H-A4b-5 (b) | `routing.feedback`, new "Another target." | adopted as proposed | OP-W8, draft |
+| H-A4b-5 (c) | `routing.entry-action` › "Latest admitted action" | own text, joined with D16 | OP-W19, draft |
+| H-A4b-5 (d), first | `routing.owner-messages` › "New requests and switches" | unchanged | none |
+| H-A4b-5 (d), second | `routing.feedback` › "During execution" | own text | OP-W7, draft |
+| D1 | `routing.owner-messages` › "New requests and switches" | adopted as proposed | OP-W1, draft |
+| D2 | `routing.owner-messages` › "Stops and restrictions" | adopted as proposed | OP-W2, draft |
+| D3 | `routing.owner-messages` › "Every message" | own text | OP-W3, draft |
+| D4 | `routing.owner-messages` › "No authority from form" | adopted as proposed | OP-W4, kit |
+| D5 | `routing.feedback` › "An open line" | adopted as proposed | OP-W5, draft |
+| D6 | `routing.feedback` › "No authority" | adopted as proposed | OP-W6, draft |
+| D7 | `routing.feedback` › "During execution" | adopted as proposed | OP-W7, draft |
+| D8 | `routing.feedback` › "Reopening a decision" | adopted as proposed | OP-W9, kit |
+| D9 | `routing.working-mode`, the order of two paragraphs | adopted as proposed | OP-W10, draft |
+| D10 | `routing.working-mode` › "Safeguards remain" | adopted as proposed | OP-W12, kit |
+| D11 | `routing.target` › "Target kinds" | adopted as proposed | P1's OP-E106 |
+| D12 | `routing.target` › "Existing target first" | adopted as proposed | OP-W13, draft |
+| D13 | `routing.target` › "Overlapping targets" | adopted as proposed | OP-W14, draft |
+| D14 | `routing.target` › "Before creating a target" | adopted as proposed | OP-W15, OP-W16, draft |
+| D15 | `routing.target` › "The repository" | adopted as proposed | OP-W17, OP-W18, draft |
+| D16 | `routing.entry-action` › "Latest admitted action" | own text | OP-W19, draft; OP-W20, kit |
+| D17 | `routing.entry-action` › "Admission is the action's" | adopted as proposed | OP-W21, OP-W22, draft |
+| D18 | `routing.entry-action` › "Not owner entries" | adopted as proposed | OP-W23, draft |
+| D19 | `routing.primary-idea-first` › "Reading related ideas" | adopted as proposed | OP-W24, draft |
+| D20 | `routing.primary-idea-first` › "Primary idea first" | adopted as proposed | OP-W25, draft |
+| D22 | `routing.primary-idea-first` › "Unclear primary" | adopted as proposed | OP-W27, draft |
+| D23 | `routing.focus`: the title, "Static rules", "No guard" | adopted as proposed | OP-W28, OP-W29, draft; OP-W32, kit |
+| D24 | `routing.focus` › "Switches" | adopted as proposed | OP-W31, draft |
+| D25 | `session-label` › Definition › "Where it is kept" | own text | OP-W33, kit |
+| D26 | `routing.focus-reminder`, Status | unchanged: the rule is not adopted | none |
+| H-A4b-3 | `routing.working-mode` › "DIRECT" | own text: three numbered steps | OP-W11, draft |
+| H-A4b-4 | `session-label` › Definition; `routing.focus` › "Check before acting" | own text | OP-W33, kit; OP-W30, draft |
+| `sessions.planner` | its four paragraphs | no contradiction; no wording change | none |
+| Reconciling sentences | preamble `follow-ups`: two paragraphs removed, one kept | removed where the rules now agree | OP-W50 to OP-W53, draft |
+| "What carries it." | the eight always-on rules | moved from the Statement to Kit source | OP-W34 to OP-W49, kit |
+
+**Where the operations act.** Design D4 says that each wording change is an operation on the draft that holds the passage. 31 operations do that. 22 act on `openspec-kit2/framework.md` after the splice: OP-W4, OP-W9, OP-W12, OP-W20, OP-W32, OP-W33 and OP-W34 to OP-W49. The reason is in the script. At the end of a build it requires the new text of every operation in its target file, unless the operation carries `superseded-by`. An operation of S2 already holds each of those paragraphs as its new text (OP-P97, OP-P255 to OP-P260, OP-P263, OP-P264, OP-P281, OP-P303). A change in the draft removes that text, and the build then fails with, for example, "OP-P255: its new text occurs 0 times in the result, expected 1". Marking S2's operations would mean editing `ops/20-placing.md`, which this task does not name. A change to the kit text passes, because S2's text is still in the draft. The effect: the retired drafts keep the earlier wording of six passages and keep the eight paragraphs "What carries it."
+
+F1 will meet the same limit. Its task says to take as old text "that text as it stands in the build" and not to edit the earlier files. That works for a text an earlier operation put in a draft, when F1's operation acts on the kit text. It does not work for a text that an earlier operation put in the kit text itself, such as `routing.progress` (OP-P289): no later operation can replace it without `superseded-by` on the earlier one.
+
+**The questions on the sheet.** Eleven, in part 2 of `for-owner.md`. No operation is written for any of them.
+
+| | Question | Register | Recommended |
+|---|---|---|---|
+| Q1 | Which steps show the nine session rules that no step cites yet | AD271 | (a) the list: 32 citations, and `linked` for two rules |
+| Q2 | What "clean" asks of the primary checkout | AD274 | (a) today's meaning |
+| Q3 | Where the merge is made with no remote | AD274 | (a) apart, and only into a clean checkout |
+| Q4 | Committing only its own paths in a shared checkout | AD274 | (a) by path |
+| Q5 | A commit that lands between the admission check and the commit | AD274 | (a) look at what moved |
+| Q6 | Two route commands at once | AD274 | (a) no order imposed |
+| Q7 | Which checkout must be clean to remove a branch | AD274 | (a) the removed branch's worktree |
+| Q8 | Whether a session is told that the default branch moved | AD274 | (a) no |
+| Q9 | What "idle" asks | AD274 | (a) today's meaning |
+| Q10 | The Context contingency of two planning actions | AD24 | (a) not adopted now |
+| Q11 | The workers' drafted follow-ups | AD106, AD107 | (a) not adopted now |
+
+The adapter files are in part 1 as decided. AD124 is in part 4. The heading "Live proofs" is in part 2, after Q11, for L1.
+
+**Rewrite coverage.**
+
+| Target | Simplified or kept | Reason |
+|---|---|---|
+| The 24 passages adopted as proposed (OP-W1, OP-W2, OP-W4 to OP-W6, OP-W8 to OP-W10, OP-W12 to OP-W18, OP-W21 to OP-W25, OP-W27 to OP-W29, OP-W31, OP-W32) | Kept as written | The held item's proposed text, which the plain-language check of the routing change wrote. Each was read against its "Now" text; none loses meaning |
+| `routing.owner-messages` › "Every message" (OP-W3) | Simplified | The proposed second sentence still said what the design is not |
+| `routing.feedback` › "During execution" (OP-W7) | Simplified | One sentence replaced in place of a sentence added |
+| `routing.entry-action` › "Latest admitted action" (OP-W19, OP-W20) | Simplified | One sentence carries "latest" and "admitted", where two proposals gave four |
+| `routing.primary-idea-first` › "The other sides" (OP-W26) | Simplified | The asking rule is left to the preamble topic, which every action shows |
+| `routing.working-mode` › "DIRECT" (OP-W11) | Simplified | Numbered steps, one act each. "Go on in the same reply" became "go on without waiting" on the second read |
+| `routing.focus` › "Check before acting" (OP-W30) | Simplified | The second read put the usual case first (read with `show`) and the exception after it |
+| `session-label` › "What a write prints." (OP-W33) | Simplified | "Returns" became "prints"; where the label may be read from is one sentence |
+| The Kit source lines "What carries the rule: …" (OP-W35, OP-W37, …, OP-W49) | Kept as written | S2's sentence, moved. A source note, not agent-read |
+| Preamble `follow-ups` › Kit source (OP-W53) | Simplified | A source note: it says which paragraphs were removed and why |
+| `for-owner.md`, part 1 | Simplified | S2's paragraphs are kept. The paragraph on what could not be adopted is replaced by pointers to the questions. Choice 3 is rewritten for what S3 did |
+| `for-owner.md`, part 2 | Written for the owner | One form for every question: what the text says now, the options with the cost to the owner and to the runtime, one recommendation with what is not known, and the exact text. Short sentences; quoted kit text is marked as quoted |
+| `for-owner.md`, parts 3 and 4 | Part 3 kept as written; part 4 simplified | Part 4 gained AD124 and the items the questions leave to the runtime, as lists |
+| S2's new texts in Statements, steps and Definitions | Kept as written | Read once more in the candidate, with a search of every agent-read field for dates, attributions, decision ids and sitting names. None found, and no wording replaced |
+
+**What I could not establish.**
+
+1. Whether the design accepts wording operations on the kit text where the script refuses them on the draft ("Where the operations act"). If the planner prefers them on the drafts, each of the 22 changes only its target and needs `superseded-by` on the S2 operation named above.
+2. Whether a session can follow the pointers that the always-on rules keep: to preamble topics (`record-header`, `open-items`, `follow-ups`), to rules that are not always-on (`planning.unique-meaning`, `review.correction-routing`, `routing.close-with-a-trace`, `owner.authority`), and from `sessions.planner` to two pasted rules that no step cites yet (Q1). Nothing built shows what a session is given beside the always-on set.
+3. Whether `routing.entry-action` should carry the entry table itself. The owner's answer to Q15 says the table is placed where the rule can point at it, so the rule points to `docs/cutover-adapter.md`, item A2 (owner sheet, part 1, choice 11). The live proofs do not test the choice of an entry action.
+4. Whether the say-back as worded passes LC1, and whether "Check before acting" as worded passes LC2 and keeps LC3. No live session was run here.
+5. `routing.progress` says "the user". S2's operation holds its text in the kit file, so S3 could not replace the word.
+6. The mechanisms behind Q2 to Q9: how a command tells its own change from another session's on the same path, whether Git's own locking makes the admission check and the commit one step, and how often a checkout that is not clean leaves the default branch behind. Each is marked "not known" in its question.
+7. Whether the action command shows a pasted rule that only a preamble topic cites. Q1 recommends `Applies: linked` for the two rules where it matters.
+
+**State.** `C/tasks.md` is not ticked, and no evidence is written. No session was launched, and nothing was pushed. The last build is `~/.cache/osgk-work/a4b/s3-final`. The working scripts are in `/tmp/s3/` and are not part of the change.
