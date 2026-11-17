@@ -924,6 +924,70 @@ State after F3:
   the last departure changes is a Roadmap Develop update, which the
   owner starts (the mapping, departure D7).
 
+## Mechanics and code accounted for (2026-11, roadmap item A1d)
+
+Change `account-for-mechanics-and-code`, base `9c653ade`. It gives a home
+in the new design to every fixed procedure that the design spells out in
+prose, and to every check, hook and rule that today's kit holds only in
+code. A home is where the thing lives in v2: a rule, a fact, a helper
+command, a check the runtime makes, or nothing (a drop). It is an
+inventory, not design text. It edits no draft but
+`drafts/mechanics.mapping.md`, and nothing under `openspec-kit2/`;
+adoption is A4b's. The results are in `conversion/mechanics/`:
+
+- `homes.md`: the home of each of the 1017 rows, and the decision behind
+  it. None is undecided.
+- `drafts/mechanics.mapping.md`: 78 held items of draft design text for
+  A4b, and 10 withdrawn because they gave no text to adopt.
+- `helpers.md`: every command, H item and `osgk` subcommand, the rows
+  whose home uses it, and the decided state of each H item. H17 Chain
+  reader and H19 Link inventory are added.
+- `decisions.md`: the planner's judgments (J1 to J33), the audit's 60
+  items (AU1 to AU60) and the owner's answers (OA2, OA4 to OA18). Its
+  second part holds the judgments added after Change Review (J34 to J38)
+  and the text of the question the owner answered.
+- `for-owner.md`: the questions restated for a later reader, the
+  planner's recommendations, the owner's answer and the one point left for
+  acceptance. The text the owner answered is in `decisions.md`, second
+  part.
+
+Counts by kind of row:
+
+| Rows | Count | Homes |
+| --- | --- | --- |
+| Reads and writes in the steps (`M`) | 243 | 81 a design command, 77 the record template and route, 26 a fact, 20 a kit command, 16 an existing H item, 9 a new H item, 14 not mechanical |
+| Facts the steps need (`FN`) | 48 | 30 an observer to build, 15 an existing observer, 3 not a fact |
+| Checks and rules in code (`K`) | 249 | 138 a helper, 26 a runtime check, 1 a rule; 84 dropped |
+| Extension and Paseo parts (`P`) | 57 | 26 the Paseo adapter, 2 the Pi adapter, 2 an `osgk` command; 22 dropped, 5 retired |
+| Test behaviours (`T`) | 417 | 223 covered, 108 gaps (57 `design`, 51 `outside-conversion`), 86 retired with their code |
+| Small code exports (`X`) | 3 | no behaviour |
+
+| Sitting | Model | Work | State |
+| --- | --- | --- | --- |
+| 0 units | script | `units.md`, `units-tests.md`, the inventory script | done, `A1d sitting 0: units` (`b0b11c52`) |
+| S1 the design side | Claude Opus 5.5 high | `steps.md`, `facts-needed.md` | done, `S1 steps` (`d03e51bf`) to `S1 done` (`d3d78b2d`) |
+| S2 the code side | Claude Opus 5.5 high | `code-behaviours.md`, `code-parts.md`, `code-observers.md`, `code-exports.md` | done, `S2 extension` (`831244f9`) to `S2 done` (`45bb541d`) |
+| S3 the tests | Claude Opus 5.5 high | `tests.md` | done, `S3 tests` (`982cd9fd`) |
+| S4 the join | Claude Opus 5.5 high | `candidates.md`, `helpers.md`, the held candidates, `brief.md`, `for-owner.md` | done, `S4 candidates` (`7be39915`) to `S4 done` (`d737791c`); 998 rows, 32 questions |
+| S5 audit and replay | Claude Opus 5.5 high | `audit.md`, `replay.md` | done, `S5 audit` (`60232a47`): 60 items, 28 material and 32 minor |
+| Planner judgments and the owner's read | the planner (Claude Fable 5.2 medium), with the owner | J1 to J33, AU1 to AU60, the question put to the owner; the owner's answer, "Appprve all" | done, 2026-11-17, `a33e2a78` to `5a5bd343`; copied into `decisions.md` (`c9966b23`) |
+| F1 decisions applied | Claude Opus 5.5 high | the audit's fixes, `homes.md`, the held items, `helpers.md`, the owner's sheet | done, `F1 homes` (`0a66fb2a`), `F1 held items` (`42ef42b3`), `F1 owner sheet` (`25e4064c`), `F1 done` (`ccecf8f6`); check passed |
+| F2 spare fix | Claude Opus 5.5 high | J34 to J38, after Change Review round 1 | done, `F2 fixes` (`e6127e20`); check passed |
+
+- **Still open.** No row waits for a decision, and no point about the
+  held text is open. One point is for the owner at acceptance (J37). The
+  roadmap's proof says every step done by hand in the replayed completion
+  run maps to a helper or H item. Three replay rows do not: reading what
+  that run's session cost record must hold, and computing its turn, cache
+  and output totals with a throwaway script (RP10, RP16, RP17). The v2
+  design has no cost record, so nothing carries them. Finding each
+  session's own file (RP12, RP13, RP15) is carried by `osgk session`
+  `read`; for a Paseo agent, the Paseo adapter's `read` must do it. The
+  owner accepts this narrowing, or asks for a helper that totals a
+  session's cost.
+- **Next.** The correction round's checks and evidence, then Change
+  Review again.
+
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
 Thirty source files changed. No skill or standard heading was removed in the

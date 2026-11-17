@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "paths": [],
+  "detail": null,
+  "whitespace": {
+    "source": "e6127e20cf1053d488c759ee16773e6552ad8f97",
+    "target": "46c90410a9f945d6c054dfd8c4e2c699bccaada6",
+    "tree": "b80559157486e1b3845941bfaa0becc8dda7b2ec",
+    "checks": [
+      {
+        "name": "synchronized-specs",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "prospective-integration",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "findings": [],
+    "proofs": []
+  },
+  "syncedSpecs": {
+    "openspec/specs/agent-action-runtime/spec.md": "997914f8bc11c6a73acaf18809d74da477c70dcc3adef5b267e3b37011f39420",
+    "openspec/specs/change-completion/spec.md": "48490c2aa441d32b03c4758eed5873d403dfe4a135eb2d6cb2f8022a086d2436",
+    "openspec/specs/change-execution/spec.md": "1d7756f8cd98035f88ec87cb1ee309b71bb120cfc8c3be235e19b3faf1bf1216",
+    "openspec/specs/change-initiation/spec.md": "5316d57547efa674addd1335624fd2bc78a8964110720833597a61a251587725",
+    "openspec/specs/change-review/spec.md": "1d7f4ff76e556ccba25da1e0177aaaccdc62661cc3cef2629c068a459a46dd3e",
+    "openspec/specs/change-update/spec.md": "8291a93b748eb63d7f7d5ab806de65cfddfd9d6df4f49d79286230fe254ffb6b",
+    "openspec/specs/default-branch-integration/spec.md": "aa7d6b03e21e3b184a092a5781f22125cbadb120cdb88d8f41a8e31c0ed865cd",
+    "openspec/specs/distribution-boundary/spec.md": "35a07304d7bac1e08c05843745bab01521b267455f74da6a5f49535e95f61841",
+    "openspec/specs/documentation-management/spec.md": "9a84bcc3ee938ae715c7aef52e4bd0f4aad929c41b430e8c1d86c3ac2ee73e28",
+    "openspec/specs/evidence-driven-exploration/spec.md": "3f5ce90be22dbacfb6d00ed0754a381191763d3072092f31347bf8432b4d0495",
+    "openspec/specs/experiment-readiness/spec.md": "454ecfa85efe7875af6006edcb8b68b034279f0499ed2c87f9a9e37403189c82",
+    "openspec/specs/governance-action-qualification/spec.md": "cf364cb87f527e83794c7501836b7c5cc766d26a23c737e75b50bea6c6b701b0",
+    "openspec/specs/governed-review/spec.md": "e54a901f122e73af5c34cacce8da7d3c7415cc6903359e0cd5cca0ede95b019b",
+    "openspec/specs/governed-work/spec.md": "ca385827ddafeeff85a0a30bc655713909d6e5c07c903395473fe318dbe25d8e",
+    "openspec/specs/improvement-reporting/spec.md": "07f7e28b16ce86c48f470af2288657ecf0d53228002f063b9b9419777a655d22",
+    "openspec/specs/line-ending-tolerance/spec.md": "c36601d3a4cbf1b9bbb74055ed8fc9ef1dec0641055ecb466b680b8aadd610a2",
+    "openspec/specs/live-behaviour-checks/spec.md": "e94c52ff395b29110941ed2512a732a77b35960519c5009c004f96df8a4c8676",
+    "openspec/specs/openspec-runtime-integration/spec.md": "c50cb0686858fc9427299caa5ed135c0e5d919a0a4b314d37052110c0bfa816b",
+    "openspec/specs/plan-review/spec.md": "f08db56742fea8c49329e94f613948e92a53830983c643fc7495736f36fa38bf",
+    "openspec/specs/private-release-acquisition/spec.md": "61cde3de1894a7bcc23d24dade97649d73ec2e0812f1129ee3497cfee4c90f8a",
+    "openspec/specs/project-integration-check/spec.md": "da85642b95b3515590c056574f9533e15e06142dbb22cc75c3d9700c6b753523",
+    "openspec/specs/project-runtime-selection/spec.md": "c2c5398b25105399ca95df26fc395bcb3f6b18b627b95a008ba006787edec5b2",
+    "openspec/specs/release-readiness/spec.md": "6a3cea0bcda033d16eb18212314771bd16a31f826f8102803d66219d290ebc6d",
+    "openspec/specs/repository-test-limits/spec.md": "4746596b56c8d21224ee73c5c09697a4c2a70ea69c713ba2122154e48a58fcd4",
+    "openspec/specs/roadmap-development/spec.md": "e45fc06caf1af15272465e36fa6951a2b4fa890f0736c3a7252c7d47be34d9b1",
+    "openspec/specs/same-context-rewrite/spec.md": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
+    "openspec/specs/test-suite-contract/spec.md": "6fbe68e0e7f5fa7be0478160602b454cc7ccacf275c1b63c0a65eff40b1ec350",
+    "openspec/specs/toolkit-installation/spec.md": "7d017eb6719b07705c7b82a1bfdee341baa5be00392b3b5ee96e3ae7e2c64ef7",
+    "openspec/specs/toolkit-upgrade/spec.md": "2e01cd4bdacda5495246b666e5a50ac8a3aa2e656aa8131fa2f3c6dab262c3c0"
+  },
+  "specCombination": {
+    "status": "passed",
+    "comparisons": []
+  }
+}

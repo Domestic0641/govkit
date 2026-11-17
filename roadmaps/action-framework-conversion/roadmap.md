@@ -784,7 +784,7 @@ where the two meet.
 
 ### A1d. Account for every mechanical step and code-held behaviour
 
-- **Status:** Proposed.
+- **Status:** Done; [account-for-mechanics-and-code](../../openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/).
 - **Outcome:** One inventory, kept in the roadmap workspace, that works in
   four directions:
   - **Steps to helpers.** Every step in the thirteen actions and the A6a

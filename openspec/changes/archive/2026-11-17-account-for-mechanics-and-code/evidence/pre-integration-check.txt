@@ -1,0 +1,46 @@
+pre-integration check: pass
+tree: f467e62521ab0b00031415104f0165de0f3cf1ac
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 173530ms
+output tail:
+test-rules: tests/governed-workspace.test.mjs: 4.9 s of 60 s
+test-rules: tests/guidance-evaluation-harness.test.mjs: 0.3 s of 60 s
+test-rules: tests/host-test-lock.test.mjs: 1.7 s of 60 s
+test-rules: tests/improvement-organization.test.mjs: 0.2 s of 60 s
+test-rules: tests/integration-check.test.mjs: 6.8 s of 60 s
+test-rules: tests/line-endings.test.mjs: 0.0 s of 60 s
+test-rules: tests/local-residue.test.mjs: 0.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-captured-evidence.test.mjs: 5.1 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-combination.test.mjs: 6.1 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-conflicts.test.mjs: 6.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-eof-retry.test.mjs: 7.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-final-check.test.mjs: 2.8 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-hints-and-check.test.mjs: 5.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-mixed-endings.test.mjs: 4.7 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-recovery.test.mjs: 4.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-restoration.test.mjs: 7.0 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-reuse.test.mjs: 3.2 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-roadmap-evidence.test.mjs: 6.3 s of 60 s
+test-rules: tests/openspec-archive-rehearsal-roadmap-tracked.test.mjs: 5.6 s of 60 s
+test-rules: tests/openspec-archive-rehearsal.test.mjs: 2.6 s of 60 s
+test-rules: tests/openspec-archive-transaction.test.mjs: 7.3 s of 60 s
+test-rules: tests/openspec-feature-policy.test.mjs: 5.6 s of 60 s
+test-rules: tests/openspec-preflight.test.mjs: 8.1 s of 60 s
+test-rules: tests/openspec-runtime.test.mjs: 0.3 s of 60 s
+test-rules: tests/osgk-release-bundle.test.mjs: 7.4 s of 60 s
+test-rules: tests/osgk-updater.test.mjs: 12.7 s of 60 s
+test-rules: tests/pi-extension-delivery.test.mjs: 8.2 s of 60 s
+test-rules: tests/pi-extension-recovery.test.mjs: 9.4 s of 60 s
+test-rules: tests/pi-extension-restoration.test.mjs: 11.0 s of 60 s
+test-rules: tests/pi-extension.test.mjs: 2.8 s of 60 s
+test-rules: tests/pi-trust.test.mjs: 0.1 s of 60 s
+test-rules: tests/pre-integration-selection.test.mjs: 1.2 s of 60 s
+test-rules: tests/roadmap-organization.test.mjs: 0.1 s of 60 s
+test-rules: tests/session-handoff.test.mjs: 15.4 s of 60 s
+test-rules: tests/target-creation-check.test.mjs: 1.2 s of 60 s
+test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
+test-rules: lane: 159.8 s of 120 s budget, 240 s timeout (over budget)
+test-rules: full output: /tmp/osgk-test-logs/2026-11-17T13-17-43-709Z-3501139
+pre-integration check: mode=full base=9c653adef8240737a071c8c64c9d852d328442a2 (openspec/changes/account-for-mechanics-and-code/model-roles.yaml changes kit behaviour)
