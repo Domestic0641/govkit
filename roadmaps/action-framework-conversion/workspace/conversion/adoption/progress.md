@@ -131,3 +131,54 @@ The segments were committed as `bab1bf2fc S1 segments`. The register section was
 5. Still open from S0: `R:868` says `change.execute` runs at Context `fresh`, and H-S21 says `same`.
 
 **State.** The last commit before this note is `3077935db`. `C/tasks.md` is not ticked and no evidence is written. The working files are in `/tmp/s1sweep/` and are not part of the change.
+
+## P1, 2026-11-17
+
+Work session P1 (Claude Opus 5.5, medium) wrote the exact operations in `N/ops/10-exact.md`, OP-E1 to OP-E106. The file's opening section has the counts. Its commits are `714efd09f P1 splices`, `a95bd8b51 P1 templates`, `210c5169a P1 held items` and `P1 done`, which holds this note.
+
+**Counts.**
+
+- Operations: 106 in total. There are 19 splices, 16 `copy-file`, 2 `copy-section`, 52 `replace`, 14 `insert-after`, 2 `insert-before` and 1 `delete`.
+- Entries handled by an operation: 80. Of these, 70 are exact: 19 spliced whole items, 16 templates and examples, and 35 held items. The other 10 are the adapter items AD93 to AD99 and AD139 to AD141. The register marks them `needs placing`, but design D4 places their two sections as whole files.
+- Exact entries with no operation: 28. AD51 needs none, because the spliced `change.execute` already carries it. AD144, AD160 and AD161 are `Adoption: none`. The other 24 are left for S2 and listed below.
+- Partial items not spliced: AD76, AD77, AD89 and AD100. Each has a line in `N/decisions.md`.
+- `needs placing`, left for S2: 170 more entries. These are all the `needs placing` entries except the 10 adapter items and the 4 partial items.
+- The final build, `build --out ~/.cache/osgk-work/a4b/p1-4`, printed `ok`. It rewrote 24 draft-file pointers.
+
+**Left for S2.** These are the 24 exact entries.
+
+- AD110: it depends on AD92, which is marked `needs placing`.
+- AD142: it depends on AD130, which is marked `needs placing`.
+- AD143: it depends on AD130 and AD138, which are marked `needs placing`.
+- AD145: it depends on AD129 and AD138, which are marked `needs placing`.
+- AD146: it depends on AD129 and AD138, which are marked `needs placing`.
+- AD147: it depends on AD145 and AD146, which are left above.
+- AD150: it depends on AD136, which is marked `needs placing`.
+- AD151: it depends on AD136, which is marked `needs placing`.
+- AD152: it depends on AD138, which is marked `needs placing`.
+- AD153: it depends on AD134 and AD138, which are marked `needs placing`.
+- AD154: it depends on AD131, which is marked `needs placing`.
+- AD155: it depends on AD131, which is marked `needs placing`.
+- AD157: it depends on AD85 and AD136, which are marked `needs placing`.
+- AD158: it depends on AD138, which is marked `needs placing`.
+- AD162: it depends on AD142, which is left above.
+- AD163: it depends on AD86 and AD127, which are marked `needs placing`.
+- AD165: the old text is not found once. The spliced `review.planning` (OP-E1) replaces the card it edits. AD166 carries the same change on the drafted card.
+- AD177: it depends on AD130, which is marked `needs placing`.
+- AD179: it depends on AD77, which is marked `needs placing`.
+- AD180: it depends on AD138, which is marked `needs placing`.
+- AD186: it depends on AD138, which is marked `needs placing`.
+- AD245: it collides with AD246. Both go after "reading the records" in `admission`, and their order is not given.
+- AD246: it collides with AD245, for the same reason.
+- AD252: it depends on AD6, which is marked `needs placing`.
+
+**For the owner and S2.**
+
+1. P1 took "respecting Depends on" to mean that an operation comes after the operations of the entries it depends on. S2 writes its operations in later files, so P1 wrote no operation for an entry whose dependency S2 must place first. The 21 entries above that are left for a dependency are that case. If the owner reads the rule as order inside P1 only, S2 can write these entries' operations as given, after their dependencies.
+2. OP-E36 and OP-E37 cover 10 entries that the register marks `needs placing`. The task named these two operations, and design D4 gives their place.
+3. OP-E64 and OP-E68 add Kit source sentences that name `drafts/sessions.mapping.md`. The build rewrites that pointer, so they carry `occurs: 0`, and the build cannot check their new text in the result. OP-E85 carries `occurs: 2`, because OP-E86's new text contains its own.
+4. OP-E101 and OP-E102 (AD243, AD244) make the "Observed by" field of `idea.summary` and `sequence.item-status` a sentence, where other facts name an observer id. This is the held text as written. S2 or the audit may check it against the schema.
+5. OP-E56 (AD148) cites rule `sessions.planner-session`. AD148 has no recorded dependency, but that rule is among the sessions rules that are marked `needs placing`.
+6. Edits to drafted items that are not spliced reach K only if S2 splices them. These are OP-E72 and OP-E73 (the `change-ledger` copies in `drafts/review.md` and `drafts/complete.md`) and OP-E78 and OP-E79 (`drafts/review.mapping.md`). OP-E104 (the Pi row) reaches K through OP-E37.
+
+**State.** `C/tasks.md` is not ticked, and no evidence is written. The working scripts are in `/tmp/p1/` and are not part of the change.

@@ -1,6 +1,33 @@
 # P1: the exact operations
 
-(opening section: written at the end of P1)
+This file holds the operations that work session P1 wrote for every register entry whose text and place are exact. The ids run from OP-E1 to OP-E106.
+
+**Operations by kind (106).**
+
+| Kind | Count | Operations |
+|---|---|---|
+| splice | 19 | OP-E1 to OP-E19 |
+| copy-file | 16 | OP-E20 to OP-E35 |
+| copy-section | 2 | OP-E36, OP-E37 |
+| replace | 52 | in OP-E38 to OP-E106 |
+| insert-after | 14 | in OP-E38 to OP-E106 |
+| insert-before | 2 | OP-E103, OP-E105 |
+| delete | 1 | OP-E106 |
+
+**Register entries (282: 98 exact, 184 needs placing).**
+
+- Handled by an operation: 80 entries.
+  - 19 whole items, spliced: AD1 to AD4, AD7, AD32 to AD34, AD53 to AD56, AD58, AD59, AD75, AD78, AD80 to AD82.
+  - 16 drafted templates and examples, copied: AD8 to AD17, AD35, AD38, AD60 to AD63.
+  - 35 exact held items: AD18 to AD22, AD39 to AD41, AD46, AD47, AD64, AD72, AD73, AD108, AD109, AD148, AD149, AD164, AD166 to AD174, AD176, AD190, AD243, AD244, AD254, AD257, AD259, AD269.
+  - 10 entries in the two sections that design D4 places as whole files: AD93 to AD99 (OP-E36) and AD139 to AD141 (OP-E37). The register marks them `needs placing`; D4 gives their place.
+- Exact, and needing no operation: 1 entry. AD51: the spliced `change.execute` (OP-E6) already carries it.
+- Exact, with `Adoption: none`: 3 entries, AD144, AD160 and AD161.
+- Exact, left for S2: 24 entries. `N/progress.md`, "P1", lists each with its reason.
+- Partial items, not spliced: 4 entries, AD76, AD77, AD89 and AD100. `N/decisions.md` has a line for each.
+- Needs placing, left for S2: the other 170 entries.
+
+**Two counts that are not 1.** OP-E64 and OP-E68 add a Kit source sentence that names `drafts/sessions.mapping.md`. The build rewrites that pointer to `history/adopted-drafts/`, so the new text as written is in the result 0 times (`occurs: 0`). The new text of OP-E85 is also the new text of OP-E86, so it is in the result twice (`occurs: 2`).
 
 # Splices
 
