@@ -74,7 +74,7 @@ the join, the audit and the application, and never tick these tasks.
   - Tick this task and checkpoint. The task is ticked before the handoff runs, because the handoff ends this session.
   - Run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --note "Execute escalation: planner judgments and owner's read (design D6)"`.
   - A `returned` or `launched` result ends this Execute session with the helper's report. If the handoff cannot start, return its manual packet.
-- [ ] 5.2 In the Execute session that Plan Review starts after the escalation, copy the decisions into M.
+- [x] 5.2 In the Execute session that Plan Review starts after the escalation, copy the decisions into M.
   - First confirm that `C/plan-review.md` has a section "Execute escalation: planner judgments and owner's read (design D6)"; that its subsection "Planner judgments" holds a `J<n>` for every question of `M/brief.md`, one for the `single` rows and an `AU<n>` for every item of `M/audit.md`; that its subsection "Owner's answers" holds the owner's answers word for word with the sorting of each; that it records a result; and that no meaning change is left open. Otherwise stop (design D8).
   - Copy the two subsections word for word into a new `M/decisions.md`, with the date and the commit of `C/plan-review.md` they come from. Change nothing else.
   - Commit `A1d decisions`, and record the commit in `C/evidence.md`.

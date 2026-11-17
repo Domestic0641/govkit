@@ -223,3 +223,23 @@ Change Execute records, in task order. Short names follow `tasks.md`
 - **Handoff:** `node .openspec-kit/bin/session-handoff.mjs start --entry
   osgk-plan-review --note "Execute escalation: planner judgments and
   owner's read (design D6)"`, after this record is checkpointed.
+
+## Task 5.2: decisions copied into M
+
+- **Resumed** in a fresh Change Execute session launched by the planner
+  after Plan Review recorded the D6 result at `5a5bd343`. The older
+  executor session was closed (`close-source`: `closed`).
+- **Preconditions checked** in `C/plan-review.md` at `5a5bd343`: the section
+  "Execute escalation: planner judgments and owner's read (design D6)"
+  exists; "Planner judgments" holds J1–J32 (one for each of Q1–Q32 in
+  `M/brief.md`), J33 for the `single` rows, and AU1–AU60 (one for each of
+  A1–A60 in `M/audit.md`); "Owner's answers" holds the owner's reply word
+  for word and OA2, OA4–OA18, each sorted (all **no change**); "Result"
+  records "prerequisite supplied; plan unchanged and stable at `cda53e58`",
+  with no meaning change open.
+- **Copy:** `M/decisions.md` holds a dated header naming the source commit
+  `5a5bd343`, then the two subsections word for word (`diff` against
+  `plan-review.md` lines 469–1666 and 1801–1876: no difference, apart from
+  a trailing blank line removed at the end of the file).
+- **Commit:** `c9966b23` `A1d decisions`. It changes only
+  `M/decisions.md`.
