@@ -1789,8 +1789,8 @@ audit items are accepted, two of them in part.
 **Under these recommendations,** of the 247 checks and rules in today's
 code, 117 are kept and 82 dropped; with the 48 that had one possible home,
 165 are kept. Of the 57 extension and Paseo parts, 30 are kept and 27
-dropped or retired. Of the 267 open test behaviours, 119 are covered, 52
-are gaps for the design and 86 retire with their code.
+dropped or retired. Of the 267 open test behaviours, 123 are covered, 58
+are gaps (57 for the design) and 86 retire with their code.
 
 **Not known:** the minimum Pi version for v2 (Q6); which runtime checks the
 runtime work will reuse (Q7); whether this roadmap builds the installer
