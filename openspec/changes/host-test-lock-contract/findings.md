@@ -55,3 +55,10 @@ pre-integration check and update `evidence.md`.
   `evidence.md`; live check waived by the owner; Human Acceptance 1 pending
   the owner's read of the subsection.
 - **Result:** delivery verified; awaiting Human Acceptance 1.
+
+### Human Acceptance (2026-11-17)
+
+- **Human Acceptance 1:** accepted. Owner: "Accept and complete", after
+  reading the presented subsection and the disclosed limit that OSGK's 240 s
+  lane timeout fails but does not stop a run.
+- **Result:** accepted; route to Change Complete.
