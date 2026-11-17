@@ -147,3 +147,28 @@ Most of these changes are the launch, session and cleanup changes that roadmap i
 - **SW121** · placed · As SW116 (OP-P25). Row R792.
 - **SW122** · outside: v1-only · What today's instructions must say about the helper's time limits. The duty itself is SW114's. Row R793.
 - **SW123** · placed · `sessions.waiting` › "A short session: wait in your turn" and "When a short wait ends badly" (sessions row SD7). Row R794.
+
+### execute
+
+- **SW124** · corrected · Each task line is now one line of under 100 characters. The drafted start line asked for a separate sentence: `execute.worker` step `do-task` (OP-P26) and `change.execute` step `verify-units` (OP-P27). Row R440.
+- **SW125** · corrected · The start line's form: `do-task` (OP-P26). Row R441.
+- **SW126** · corrected · The completion line's form: `verify-units` (OP-P27). Row R442.
+- **SW127** · corrected · The counts and the blocked suffix stay; the completion line that carries them changed form (OP-P27). Rows R443, R443a, R443b.
+- **SW128** · corrected · The example shows the new form of both lines (OP-P26, OP-P27). Row R444 is an example and carries no duty.
+- **SW129** · corrected · The archived correction appends a rerun of the failing part and never runs the full check: `change.execute` route `tasks done` (OP-P1). Row R445.
+- **SW130** · corrected · After a failure that Complete recorded, Execute reruns the failing part: route `tasks done` (OP-P1) and the Blocked-if of `plan-executable` (OP-P2). Rows R446, R446a, R446b.
+- **SW131** · corrected · Before its commit Execute runs the tests that cover what it changed, and not the declared check: route `tasks done` (OP-P1), the Notes of `review.delivery` (OP-P5), and the evidence template (OP-P14, OP-P15, OP-P16). Rows R447 and R447a to R447g.
+- **SW132** · placed · As SW95: rule `verification.proportionate-tests` already carries the condensed paragraph. Row R448.
+- **SW133** · placed · As SW96: no duty went with the removed paragraphs. No new row.
+- **SW134** · outside: project · As SW97. Rows R449 to R457.
+- **SW135** · outside: project · As SW98. Rows R458 to R463.
+- **SW136** · corrected · As SW99 (OP-P1, OP-P4, OP-P6). Row R464.
+- **SW137** · corrected · As SW100 (OP-P6, OP-P9). Row R465.
+- **SW138** · corrected · As SW101 (OP-P1). Rows R466 and R466a to R466c.
+- **SW139** · corrected · As SW102 (OP-P6, OP-P9, OP-P10, OP-P11). Row R467.
+- **SW140** · corrected · As SW103 (OP-P1, OP-P4). Row R468.
+- **SW141** · corrected · As SW104 (OP-P4, OP-P6). Row R469.
+- **SW142** · corrected · The archived correction reruns the failing part: route `tasks done` (OP-P1). Rows R470, R470a, R470b.
+- **SW143** · corrected · The requirement on a failing check before the checkpoint is removed with the check. Route `tasks done` keeps the same duty for a failing test (OP-P1). No new row.
+- **SW144** · corrected · As SW130 (OP-P1, OP-P2). Row R471.
+- **SW145** · corrected · As SW131 (OP-P1, OP-P5, OP-P14, OP-P15, OP-P16). Row R472.
