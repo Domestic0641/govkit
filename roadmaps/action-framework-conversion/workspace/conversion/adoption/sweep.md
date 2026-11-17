@@ -1337,6 +1337,241 @@
 - Feeds: none: no old row
 - Already read by: `W/conversion/sessions/drift.md:168` (64424a6f → 137ebaa3)
 
+## segments
+
+The three catalogue segments of `N/hunks.md`. Each changed place here gets an entry, a line in the table of places already described by a ledger entry, or a line under Carried forward. Rows name the catalogue rows that cite the old text; the segments add no ledger row. Kit text is quoted at the segment's end commit, and the entry says when the base differs.
+
+### Segment seg1 (2a15af7a → 137ebaa3; applies to routing)
+
+### SW153 · `.openspec-kit/docs/pre-integration-check.md` › Declare the check: adds the optional key “`reuse-practice-pass`”
+- Hunks: HK-seg1-28, HK-seg1-29, HK-seg1-30
+- Class: modified
+- Kit text now: (at `137ebaa3`) Declare the check ¶2: “```yaml version: 1 command: [node, scripts/pre-integration-check.mjs] timeout: 900 reuse-practice-pass: true ```” Declare the check ¶6: “- `reuse-practice-pass` is optional: `true` (the default) or `false`. Set it to `false` when the check reads change evidence, `HEAD`, history, refs, time or the environment, or anything else that can differ between the practice run and the final run. See [When the Kit runs it](#when-the-kit-runs-it).” Declare the check ¶7: “Any other key, a missing or wrong `version`, an empty or non-string `command`, an out-of-range `timeout`, or a `reuse-practice-pass` that is not a boolean makes the declaration invalid, and the helper reports `invalid-declaration` with the reason.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) Declare the check ¶6: “Any other key, a missing or wrong `version`, an empty or non-string `command`, or an out-of-range `timeout` makes the declaration invalid, and the helper reports `invalid-declaration` with the reason.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW154 · `.openspec-kit/docs/pre-integration-check.md` › What the result means: adds the status “`reused`”; adds “Only `pass` is a pass: a `reused` result is recorded as `reused from <practice tree id>`, never as a pass on the new tree.”
+- Hunks: HK-seg1-31, HK-seg1-32
+- Class: modified
+- Kit text now: (at `137ebaa3`) What the result means ¶2: “| Status | Meaning | | --- | --- | | `pass` | The command exited `0` within its timeout. | | `reused` | A matching earlier pass stood for this tree; nothing ran. The record names `reusedFrom` and the reason. | | `fail` | Non-zero exit, timeout, start failure or a dirty checkout. | | `none-declared` | No declaration exists; nothing ran. Not a failure. | | `invalid-declaration` | The file is malformed; nothing ran. |” What the result means ¶3: “The helper exits `0` for `pass`, `reused` and `none-declared`, and non-zero otherwise. Only `pass` is a pass: a `reused` result is recorded as `reused from <practice tree id>`, never as a pass on the new tree. When `--practice` is given and the check runs, the record also carries `reuse: {applied: false, reason}`.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) What the result means ¶3: “The helper exits `0` for `pass` and `none-declared`, and non-zero otherwise. Only `pass` is a pass.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW155 · `.openspec-kit/docs/pre-integration-check.md` › When the Kit runs it: adds “`./osgk integration-check run --ref <throwaway> --practice <saved JSON>`”, drops “The earlier result is never reused”
+- Hunks: HK-seg1-33, HK-seg1-34
+- Class: modified
+- Kit text now: (at `137ebaa3`) When the Kit runs it ¶3: “1. **Before the real archive.** Once the practice archive passes, Complete runs `openspec-archive-rehearsal.mjs --run-integration-check`. That helper checks the tree the archive would integrate: the default tip `T` merged with the change branch plus the practice archive. It runs `T`'s declaration and, when the change branch holds a different or newly added declaration, that one too, and reports the checked tree id, `T`'s commit id, each declaration's digest, the change name and the checked tree's file listing (path, mode, blob). Complete saves that JSON outside the repository. Nothing in the repository changes.” When the Kit runs it ¶4: “2. **At the pre-integration step.** After the completion checkpoint, Complete recomputes the exact tree integration will produce and runs `./osgk integration-check run --ref <throwaway> --practice <saved JSON>`, naming the rehearsal JSON it saved at step 1. The helper reports `reused` and runs nothing only when the practice run passed (and its saved tree listing rebuilds its tree id), the default tip `T` is unchanged, the declaration digests are the same, no declaration sets `reuse-practice-pass: false`, and the integrated tree differs from the practice tree only in this change's archived `evidence.md` and `evidence/` files. Otherwise it runs the check and states the first condition that failed (`practice-unreadable`, `practice-unverified`, `practice-not-passed`, `target-changed`, `declaration-changed`, `opted-out` or `tree-differs:<path>`). A waiver is never reused. Reuse assumes the tree's content is the check's only input, so a check that reads anything else should opt out.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) When the Kit runs it ¶3: “1. **Before the real archive.** Once the practice archive passes, Complete runs `openspec-archive-rehearsal.mjs --run-integration-check`. That helper checks the tree the archive would integrate: the default tip `T` merged with the change branch plus the practice archive. It runs `T`'s declaration and, when the change branch holds a different or newly added declaration, that one too, and reports the checked tree id, `T`'s commit id and each declaration's digest. Nothing in the repository changes.” When the Kit runs it ¶4: “2. **At the pre-integration step.** After the completion checkpoint, Complete recomputes the exact tree integration will produce and always reruns the check there. The earlier result is never reused; rerunning on the tree that will integrate is simpler than proving the first result still applies.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW156 · `.openspec-kit/pi/package/extensions/index.ts` › `FAILURE_RECOVERY` › `osgk-native-timeout`: adds “The one exception is a killed `session-handoff.mjs review-poll`: rerun the same `review-poll` command, which continues from saved state and starts nothing; never rerun `start`.”
+- Hunks: HK-seg1-63
+- Class: modified
+- Kit text now: (at `137ebaa3`) `fix`: “No confirmation attempt was discovered; the command reached its Bash time limit and was not interrupted by the owner. Do not rerun it: anything it started, such as a review or handoff session, may still be running. The one exception is a killed `session-handoff.mjs review-poll`: rerun the same `review-poll` command, which continues from saved state and starts nothing; never rerun `start`. Report it to the owner, and use a longer time limit (at least 660 s for `session-handoff.mjs start`) if they ask you to continue. This does not certify any unrelated command effects.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) `fix`: “No confirmation attempt was discovered; the command reached its Bash time limit and was not interrupted by the owner. Do not rerun it: anything it started, such as a review or handoff session, may still be running. Report it to the owner, and use a longer time limit (at least 660 s for `session-handoff.mjs start`) if they ask you to continue. This does not certify any unrelated command effects.”
+- Rows: routing DR11 (`W/conversion/routing/held-rows.md:471`) cites `.openspec-kit/pi/package/extensions/index.ts` as a whole file; its statement is the within-turn Governance reminder, not this recovery text
+- Feeds: DR11: Placement `superseded`; its Draft locator names drafts/routing.md › `routing.focus` › "Static rules"
+- Already read by: `W/conversion/sessions/drift.md:114` (64424a6f → 137ebaa3)
+
+### SW157 · `openspec/specs/project-integration-check/spec.md` › Requirement: A project declares at most one pre-integration check: adds “and optionally `reuse-practice-pass` as a boolean (default `true`)”
+- Hunks: HK-seg1-87
+- Class: modified
+- Kit text now: (at `137ebaa3`) Requirement: A project declares at most one pre-integration check: “A project MAY declare its pre-integration check in the tracked file `.osgk/integration-check.yaml`. The file SHALL contain `version: 1`, `command` as a non-empty list of strings, optionally `timeout` as a positive integer number of seconds (default 900, maximum 3600), and optionally `reuse-practice-pass` as a boolean (default `true`). The helper SHALL read the file from the tree being checked: the index without `--ref`, the named commit with `--ref`, never an untracked file.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) Requirement: A project declares at most one pre-integration check: “A project MAY declare its pre-integration check in the tracked file `.osgk/integration-check.yaml`. The file SHALL contain `version: 1`, `command` as a non-empty list of strings, and optionally `timeout` as a positive integer number of seconds (default 900, maximum 3600). The helper SHALL read the file from the tree being checked: the index without `--ref`, the named commit with `--ref`, never an untracked file.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW158 · `openspec/specs/project-integration-check/spec.md` › Requirement: An invalid declaration fails loudly: adds “`reuse-practice-pass`” to the allowed keys and “a non-boolean `reuse-practice-pass`” to the invalid cases
+- Hunks: HK-seg1-90
+- Class: modified
+- Kit text now: (at `137ebaa3`) Requirement: An invalid declaration fails loudly: “Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a missing or wrong `version`, an empty `command` or a non-string element, an out-of-range `timeout`, a non-boolean `reuse-practice-pass`, or unparseable YAML SHALL make the declaration invalid, and the helper SHALL report `invalid-declaration` with the reason.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) Requirement: An invalid declaration fails loudly: “Any key other than `version`, `command` and `timeout`, a missing or wrong `version`, an empty `command` or a non-string element, an out-of-range `timeout`, or unparseable YAML SHALL make the declaration invalid, and the helper SHALL report `invalid-declaration` with the reason.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW159 · `openspec/specs/project-integration-check/spec.md` › Requirement: The helper reports one result record: adds the status “`reused`” and exit 0 for it
+- Hunks: HK-seg1-92
+- Class: modified
+- Kit text now: (at `137ebaa3`) Requirement: The helper reports one result record: “The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, the exit code when one exists, the duration, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.” Unchanged at the base.
+- Kit text before: (at `2a15af7a`) Requirement: The helper reports one result record: “The helper SHALL print one record stating `status` (`pass`, `fail`, `none-declared` or `invalid-declaration`), the checked tree id, a SHA-256 digest of the declaration, the exit code when one exists, the duration, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. The helper SHALL exit 0 for `pass` and `none-declared`, and non-zero otherwise.”
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW160 · `openspec/specs/project-integration-check/spec.md` › Requirement: The helper reuses a matching practice pass: new requirement
+- Hunks: HK-seg1-94
+- Class: added
+- Kit text now: (at `137ebaa3`) Requirement: The helper reuses a matching practice pass: “With `--ref <commit>` and `--practice <path>` naming a saved practice-archive JSON, the helper SHALL report `reused`, running nothing, only when the practice passed and its listing rebuilds its tree id, `T` and the declarations are unchanged, no declaration opts out, and only the change's archived evidence differs. Otherwise it SHALL run the check and name the first failed condition.” Unchanged at the base.
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW161 · `openspec/specs/repository-test-limits/spec.md` › (whole file): new specification (9 requirements)
+- Hunks: HK-seg1-95
+- Class: added
+- Kit text now: (at `137ebaa3`) Purpose: “Sets the size, time limits and automatic checks for this repository's own test suite, so a slow or forbidden test pattern fails the check instead of slipping in.” Requirements: “Every test file has a size”; “Sizes have budgets and timeouts”; “Existing files keep a measured limit that only goes down”; “The ratchet has a defined base”; “The static check refuses forbidden patterns”; “Both entry points enforce the rules”; “The change lane has a budget and a timeout”; “Every exemption gives a reason”; “A test run names its failures and keeps its full output”. At the base it has two more requirements: SW162 and SW169.
+- Rows: no routing row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+Places in seg1 that a ledger entry already describes:
+
+| Hunk | Same change as | Entry | Catalogue rows that cite the old text |
+|---|---|---|---|
+| HK-seg1-1 | HK-complete-1 | SW146 | no routing row cites the old text |
+| HK-seg1-2 | HK-complete-2 | SW147 | routing complete R74b (`W/conversion/routing/held-rows.md:46`) |
+| HK-seg1-3 | HK-complete-3 | SW147 | routing complete R74b (`W/conversion/routing/held-rows.md:46`) |
+| HK-seg1-4 | HK-execute-9 | SW131 | no routing row cites the old text |
+| HK-seg1-5 | HK-review-4 | SW108 | no routing row cites the old text |
+| HK-seg1-6 | HK-review-6 | SW110 | no routing row cites the old text |
+| HK-seg1-7 | HK-frame-1 | SW18 | no routing row cites the old text |
+| HK-seg1-16 | HK-frame-10 | SW92 | no routing row cites the old text |
+| HK-seg1-17 | HK-frame-19 | SW93 | routing frame R2379b (`W/conversion/routing/held-rows.md:319`) |
+| HK-seg1-18 | HK-frame-19 | SW93 | routing frame R2379b (`W/conversion/routing/held-rows.md:319`) |
+| HK-seg1-64 | HK-frame-56 | SW51 | no routing row cites the old text |
+| HK-seg1-65 | HK-frame-57 | SW51 | no routing row cites the old text |
+| HK-seg1-66 | HK-frame-58 | SW52 | no routing row cites the old text |
+| HK-seg1-67 | HK-review-9 | SW114 | no routing row cites the old text |
+| HK-seg1-68 | HK-review-10 | SW115 | no routing row cites the old text |
+| HK-seg1-69 | HK-review-11 | SW116 | no routing row cites the old text |
+| HK-seg1-70 | HK-change-5, HK-execute-12 | SW100, SW101, SW137, SW138 | no routing row cites the old text |
+| HK-seg1-71 | HK-change-6, HK-execute-13 | SW102, SW139 | no routing row cites the old text |
+| HK-seg1-72 | HK-complete-4 | SW148 | no routing row cites the old text |
+| HK-seg1-74 | HK-complete-6 | SW149 | no routing row cites the old text |
+| HK-seg1-76 | HK-complete-8 | SW150 | no routing row cites the old text |
+| HK-seg1-78 | HK-complete-10 | SW151 | no routing row cites the old text |
+| HK-seg1-79 | HK-complete-11 | SW152 | no routing row cites the old text |
+| HK-seg1-81 | HK-frame-67, HK-review-36 | SW61, SW120 | no routing row cites the old text |
+| HK-seg1-83 | HK-frame-69, HK-review-38 | SW62, SW121 | no routing row cites the old text |
+| HK-seg1-85 | HK-frame-71, HK-review-40 | SW63, SW122 | no routing row cites the old text |
+| HK-seg1-86 | HK-frame-72, HK-review-41 | SW64, SW123 | no routing row cites the old text |
+
+### Segment seg2 (137ebaa3 → 9c653ade; applies to routing, sessions)
+
+### SW162 · `openspec/specs/repository-test-limits/spec.md` › Requirement: Test runs on one host do not overlap: new requirement
+- Hunks: HK-seg2-33
+- Class: added
+- Kit text now: (at `9c653ade`) Requirement: Test runs on one host do not overlap: “The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each heavy run (`./osgk-test --integration` and the pre-integration check), through a holder process that test processes do not inherit. The fast tier (`./osgk-test` without arguments) SHALL NOT take or wait for the lock. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. Where `flock` is unavailable the runner SHALL warn and run without the lock.” Unchanged at the base.
+- Rows: no routing, sessions row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW163 · `openspec/specs/test-suite-contract/spec.md` › (whole file): new specification (5 requirements)
+- Hunks: HK-seg2-34
+- Class: added
+- Kit text now: (at `9c653ade`) Purpose: “Define the test-suite contract in the Kit's testing standard: which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.” Requirements: “The testing standard defines which test-suite limits a project declares”; “Each project chooses its own numbers”; “Test-suite limits only go down without an owner-approved planning decision”; “The contract is guidance that the project enforces”; “Projects that share a host share one test lock”. Unchanged at the base.
+- Rows: no routing, sessions row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+Places in seg2 that a ledger entry already describes:
+
+| Hunk | Same change as | Entry | Catalogue rows that cite the old text |
+|---|---|---|---|
+| HK-seg2-14 | HK-frame-49 | SW43 | no routing, sessions row cites the old text |
+| HK-seg2-15 | HK-frame-50 | SW46 | routing DR8 (`W/conversion/routing/held-rows.md:468`); sessions DR8 (`W/conversion/sessions/rows.md:36`) |
+| HK-seg2-16 | HK-frame-50 | SW46 | routing DR8 (`W/conversion/routing/held-rows.md:468`); sessions DR8 (`W/conversion/sessions/rows.md:36`) |
+| HK-seg2-17 | HK-frame-50 | SW46 | routing DR8 (`W/conversion/routing/held-rows.md:468`); sessions DR8 (`W/conversion/sessions/rows.md:36`) |
+| HK-seg2-18 | HK-change-3, HK-execute-10 | SW95, SW96, SW97, SW98, SW132, SW133, SW134, SW135 | no routing, sessions row cites the old text |
+| HK-seg2-19 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | sessions SD4 (`W/conversion/sessions/rows.md:51`); no routing row cites the old text |
+| HK-seg2-20 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-21 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-22 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-23 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-24 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-25 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-26 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | routing DR8 (`W/conversion/routing/held-rows.md:468`); sessions DR8 (`W/conversion/sessions/rows.md:36`) |
+| HK-seg2-27 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-28 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-29 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-30 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-31 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+| HK-seg2-32 | HK-frame-104 | SW80, SW81, SW82, SW83, SW84, SW85, SW86, SW87, SW88, SW89, SW90, SW91 | no routing, sessions row cites the old text |
+
+### Segment seg3 (9c653ade → 03d40b79; applies to routing, sessions, mechanics)
+
+### SW164 · `.openspec-kit/docs/pre-integration-check.md` › When the Kit runs it: adds “**Change Execute and Change Review** do not run or check it.”, drops “**Change Execute** stages the delivery, runs the check” and “**Change Review** confirms Execute recorded a `pass`”
+- Hunks: HK-seg3-8, HK-seg3-9
+- Class: modified
+- Kit text now: (at `03d40b79`) When the Kit runs it ¶4: “- **Change Execute and Change Review** do not run or check it. Execute runs and records the tests that cover what it changed, and Complete's gate decides.”
+- Kit text before: (at `9c653ade`) When the Kit runs it ¶1: “- **Change Execute** stages the delivery, runs the check, and records the result in `evidence.md` before its checkpoint. This is an early warning.” When the Kit runs it ¶5: “- **Change Review** confirms Execute recorded a `pass` (or `none-declared`) whose tree matches the delivered checkpoint apart from `evidence.md`, and flags any edit to the declaration. Review does not rerun the check.”
+- Rows: no routing, sessions, mechanics row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW165 · `.openspec-kit/docs/pre-integration-check.md` › If the change is already archived: adds “a passing rerun of the failing part Complete's record names”, drops “a fresh passing result”
+- Hunks: HK-seg3-10
+- Class: modified
+- Kit text now: (at `03d40b79`) If the change is already archived ¶1: “A change archived on its own unintegrated branch whose check fails takes one narrow route. Complete commits a recovery checkpoint and records a `pre-integration-check` stop in the archived `evidence.md`. Change Execute then changes implementation files only and appends the correction and a passing rerun of the failing part Complete's record names; Change Review checks that correction; Complete resumes at the pre-integration step with the correction as the tree it integrates. A fix that would change accepted requirements needs a new change, and the change is never unarchived.”
+- Kit text before: (at `9c653ade`) If the change is already archived ¶1: “A change archived on its own unintegrated branch whose check fails takes one narrow route. Complete commits a recovery checkpoint and records a `pre-integration-check` stop in the archived `evidence.md`. Change Execute then changes implementation files only and appends the correction and a fresh passing result; Change Review checks that correction; Complete resumes at the pre-integration step with the correction as the tree it integrates. A fix that would change accepted requirements needs a new change, and the change is never unarchived.”
+- Rows: no routing, sessions, mechanics row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW166 · `.openspec-kit/docs/pre-integration-check.md` › No declaration: adds “Complete records”, drops “Execute and Complete each record”
+- Hunks: HK-seg3-11
+- Class: modified
+- Kit text now: (at `03d40b79`) No declaration ¶1: “A project without `.osgk/integration-check.yaml` behaves as before. Complete records the single line `pre-integration check: none declared` and continue.”
+- Kit text before: (at `9c653ade`) No declaration ¶1: “A project without `.osgk/integration-check.yaml` behaves as before. Execute and Complete each record the single line `pre-integration check: none declared` and continue.”
+- Rows: no routing, sessions, mechanics row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+### SW167 · `openspec/specs/project-integration-check/spec.md` › Requirement: No declaration leaves integration behaviour unchanged: adds “Change Complete SHALL record”, drops “workflows SHALL record”
+- Hunks: HK-seg3-26
+- Class: modified
+- Kit text now: (at `03d40b79`) Requirement: No declaration leaves integration behaviour unchanged: “When the checked tree has no `.osgk/integration-check.yaml`, the helper SHALL report `none-declared`, exit 0 and run nothing, and Change Complete SHALL record the single line `pre-integration check: none declared` and continue as before.”
+- Kit text before: (at `9c653ade`) Requirement: No declaration leaves integration behaviour unchanged: “When the checked tree has no `.osgk/integration-check.yaml`, the helper SHALL report `none-declared`, exit 0 and run nothing, and workflows SHALL record the single line `pre-integration check: none declared` and continue as before.”
+- Rows: mechanics K141 (`W/conversion/mechanics/code-behaviours.md:163`); no routing, sessions row cites the old text
+- Feeds: K141 through the mechanics row’s home `command:integration-check` (`drafts/complete.md:242`) in `W/conversion/mechanics/homes.md`
+- Already read by: none
+
+### SW168 · `openspec/specs/project-integration-check/spec.md` › Requirement: Change Complete is the only lifecycle workflow that runs the declared check: new requirement
+- Hunks: HK-seg3-27
+- Class: added
+- Kit text now: (at `03d40b79`) Requirement: Change Complete is the only lifecycle workflow that runs the declared check: “Within the change lifecycle, only Change Complete SHALL run the declared pre-integration check, in its practice archive and at its pre-integration step. Change Execute SHALL NOT run the full declared check, in a first delivery or in any fix round, and Change Review SHALL NOT run it or check a recorded run of it. A change therefore runs the full check once at Change Complete, apart from any rerun Complete's own rules require.”
+- Rows: mechanics K142 (`W/conversion/mechanics/code-behaviours.md:164`) cites the spec from line 119 to its end, which holds this insertion point; no routing, sessions row cites the old text
+- Feeds: K142 through the mechanics row’s home `command:integration-check` (`drafts/complete.md:242`) in `W/conversion/mechanics/homes.md`
+- Already read by: none
+
+### SW169 · `openspec/specs/repository-test-limits/spec.md` › Requirement: CI reports the change lane on main: new requirement
+- Hunks: HK-seg3-28
+- Class: added
+- Kit text now: (at `03d40b79`) Requirement: CI reports the change lane on main: “The repository SHALL have a GitHub Actions workflow that runs on each push to `main` and on manual dispatch. It SHALL run the fast tier (`./osgk-test`) and then the change lane (`./osgk-test --integration`) on a GitHub-hosted Linux runner, log the runner's CPU count and memory, and keep the runner's test logs as a run artifact whether the run passes or fails. The workflow SHALL report only: it SHALL NOT be a required check, and no governed lifecycle step SHALL depend on its result.”
+- Rows: no routing, sessions, mechanics row cites the old text
+- Feeds: none: no catalogue row cites it
+- Already read by: none
+
+Places in seg3 that a ledger entry already describes:
+
+| Hunk | Same change as | Entry | Catalogue rows that cite the old text |
+|---|---|---|---|
+| HK-seg3-1 | HK-execute-6 | SW129 | mechanics K194 (`W/conversion/mechanics/code-behaviours.md:231`); no routing, sessions row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-2 | HK-execute-7 | SW130 | no routing, sessions, mechanics row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-3 | HK-execute-8 | SW131 | no routing, sessions, mechanics row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-4 | HK-review-1 | SW105 | no routing, sessions, mechanics row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-5 | HK-review-2 | SW106 | no routing, sessions, mechanics row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-6 | HK-review-3 | SW107 | no routing, sessions, mechanics row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-7 | HK-review-5 | SW109 | mechanics K143 (`W/conversion/mechanics/code-behaviours.md:165`); no routing, sessions row cites the old text; sessions SD7 (`W/conversion/sessions/rows.md:54`) cites only the dispatch steps of this skill, which this hunk does not touch |
+| HK-seg3-12 | HK-change-4, HK-execute-11 | SW99, SW136 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-13 | HK-change-5, HK-execute-12 | SW100, SW101, SW137, SW138 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-14 | HK-change-7, HK-execute-14 | SW103, SW140 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-15 | HK-change-8, HK-execute-15 | SW104, SW141 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-16 | HK-execute-35 | SW143, SW145 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-17 | HK-execute-36 | SW142 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-19 | HK-execute-38 | SW144 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-21 | HK-execute-40 | SW145 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-22 | HK-review-31 | SW118, SW119 | no routing, sessions, mechanics row cites the old text |
+| HK-seg3-23 | HK-review-32 | SW117 | no routing, sessions, mechanics row cites the old text |
+
 ## Carried forward
 
 Changed places with no changed statement in them. Each gets no entry.
@@ -1437,3 +1672,75 @@ Changed places with no changed statement in them. Each gets no entry.
 | HK-complete-5 | `openspec/specs/change-completion/spec.md` | scenario lines only: edits “Check passes on the integrated tree”; adds “Practice pass reused”; the ledger reads the requirement statement of “Completion checks the exact tree integration will produce”, which this hunk leaves unchanged |
 | HK-complete-7 | `openspec/specs/change-completion/spec.md` | scenario lines only: edits “Change weakens the declaration”; the ledger reads the requirement statement of “Completion runs every distinct declaration”, which this hunk leaves unchanged |
 | HK-complete-9 | `openspec/specs/change-completion/spec.md` | scenario lines only: edits “Check passes on the merged tree”; the ledger reads the requirement statement of “The declared check runs on the prospective merged tree before the real archive”, which this hunk leaves unchanged |
+| HK-seg1-8 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-2, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-9 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-3, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-10 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-4, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-11 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-5, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-12 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-6, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-13 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-7, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-14 | `.openspec-kit/bin/integration-check.mjs` | same change as HK-frame-8, carried there: script code for `--practice` and reuse reporting; no statement text; the usage line is SW18 |
+| HK-seg1-15 | `.openspec-kit/bin/openspec-archive-rehearsal.mjs` | same change as HK-frame-9, carried there: script code that records the checked tree; no statement text; the help sentence is SW92 |
+| HK-seg1-19 | `.openspec-kit/bin/session-handoff.mjs` | same change as HK-frame-20, carried there: script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-seg1-20 | `.openspec-kit/bin/session-handoff.mjs` | same change as HK-frame-21, carried there: script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-seg1-21 | `.openspec-kit/bin/session-handoff.mjs` | same change as HK-frame-24, carried there: script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-seg1-22 | `.openspec-kit/bin/session-handoff.mjs` | same change as HK-frame-27, carried there: script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-seg1-23 | `.openspec-kit/bin/session-handoff.mjs` | same change as HK-frame-30, carried there: script code (argument parsing, refusals, `return` and `review-poll` handling); no statement text; the usage text is SW93 |
+| HK-seg1-24 | `.openspec-kit/docs/generated/governance-actions.html` | generated page: only the `sourceIdentity` digest in the embedded JSON changes; no statement text |
+| HK-seg1-25 | `.openspec-kit/docs/generated/governance-actions.html` | generated page: only the `sourceIdentity` digest in the embedded JSON changes; no statement text |
+| HK-seg1-26 | `.openspec-kit/docs/generated/governance-actions.html` | generated page: only the `sourceIdentity` digest in the embedded JSON changes; no statement text |
+| HK-seg1-27 | `.openspec-kit/docs/generated/governance-actions.html` | generated page: only the `sourceIdentity` digest in the embedded JSON changes; no statement text |
+| HK-seg1-35 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-36 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-37 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-38 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-39 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-40 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-41 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-42 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-43 | `.openspec-kit/lib/integration-check.mjs` | script code (`lib/integration-check.mjs`: declaration key, practice-pass reuse); no statement text; the statements are SW153 to SW155 and SW157 to SW160 |
+| HK-seg1-44 | `.openspec-kit/lib/session-handoff/index.mjs` | script code (`lib/session-handoff/index.mjs`: the `review-poll` operation); no statement text; no routing row cites the file |
+| HK-seg1-45 | `.openspec-kit/lib/session-handoff/index.mjs` | script code (`lib/session-handoff/index.mjs`: the `review-poll` operation); no statement text; no routing row cites the file |
+| HK-seg1-46 | `.openspec-kit/lib/session-handoff/index.mjs` | script code (`lib/session-handoff/index.mjs`: the `review-poll` operation); no statement text; no routing row cites the file |
+| HK-seg1-47 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-48 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-49 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-50 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-51 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-52 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-53 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-54 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-55 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-56 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-57 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-58 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-59 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-60 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-61 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-62 | `.openspec-kit/lib/session-handoff/review.mjs` | script code (`lib/session-handoff/review.mjs`: saved review state and polling); no statement text; no routing row cites the file |
+| HK-seg1-73 | `openspec/specs/change-completion/spec.md` | same change as HK-complete-5, carried there: scenario lines only: edits “Check passes on the integrated tree”; adds “Practice pass reused”; the ledger reads the requirement statement of “Completion checks the exact tree integration will produce”, which this hunk leaves unchanged |
+| HK-seg1-75 | `openspec/specs/change-completion/spec.md` | same change as HK-complete-7, carried there: scenario lines only: edits “Change weakens the declaration”; the ledger reads the requirement statement of “Completion runs every distinct declaration”, which this hunk leaves unchanged |
+| HK-seg1-77 | `openspec/specs/change-completion/spec.md` | same change as HK-complete-9, carried there: scenario lines only: edits “Check passes on the merged tree”; the ledger reads the requirement statement of “The declared check runs on the prospective merged tree before the real archive”, which this hunk leaves unchanged |
+| HK-seg1-80 | `openspec/specs/governed-review/spec.md` | same change as HK-frame-66, HK-frame-68, HK-review-35, HK-review-37, carried there: scenario lines only: edits “Overall deadline expires”; the ledger reads the requirement statement of “Isolated Stage 1 retains one bounded owner-selected profile without web”, which this hunk leaves unchanged |
+| HK-seg1-82 | `openspec/specs/governed-review/spec.md` | same change as HK-frame-68, HK-review-37, carried there: scenario lines only: edits “Overall deadline expires”; adds “Reviewer stalls”; the ledger reads the requirement statement of “Isolation failures admit no partial result and selection grants no authority”, which this hunk leaves unchanged |
+| HK-seg1-84 | `openspec/specs/governed-review/spec.md` | same change as HK-frame-70, HK-review-39, carried there: scenario lines only: edits “Uncertain review start is reconciled”; the ledger reads the requirement statement of “Review launches share the lifecycle launch safeguards”, which this hunk leaves unchanged |
+| HK-seg1-88 | `openspec/specs/project-integration-check/spec.md` | scenario lines only: edits “Valid declaration”; the requirement statement of “A project declares at most one pre-integration check” is SW157 |
+| HK-seg1-89 | `openspec/specs/project-integration-check/spec.md` | scenario lines only: adds “Project opts out of reuse”; the requirement statement is SW157 |
+| HK-seg1-91 | `openspec/specs/project-integration-check/spec.md` | scenario lines only: adds “Non-boolean opt-out”; the requirement statement of “An invalid declaration fails loudly” is SW158 |
+| HK-seg1-93 | `openspec/specs/project-integration-check/spec.md` | scenario lines only: adds “Reused record” and “Reuse not applied”; the requirement statement of “The helper reports one result record” is SW159 |
+| HK-seg2-1 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-2 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-3 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-4 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-5 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-6 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-7 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-8 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-9 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-10 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-11 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-12 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg2-13 | `.openspec-kit/lib/session-handoff/paseo.mjs` | script code (`lib/session-handoff/paseo.mjs`: planner registration and delivery for a work identity); no statement text; sessions SD8 (`W/conversion/sessions/rows.md:55`) cites `paseo.mjs` as a whole file; its statement is workspace-record choice at launch; no routing row cites the file |
+| HK-seg3-18 | `openspec/specs/change-execution/spec.md` | same change as HK-execute-37, carried there: scenario lines only: edits “Correction is checkpointed”; the ledger reads the requirement statement of “Execution corrects an archived unintegrated change after a failed pre-integration check”, which this hunk leaves unchanged |
+| HK-seg3-20 | `openspec/specs/change-execution/spec.md` | same change as HK-execute-39, carried there: scenario lines only: edits “Active change returns from Complete”; adds “Record names no failing part”; the ledger reads the requirement statement of “A pre-archive failure returns an active change to Execute”, which this hunk leaves unchanged |
+| HK-seg3-24 | `openspec/specs/change-review/spec.md` | same change as HK-review-33, carried there: scenario lines only: edits “Correction touches only implementation”; the ledger reads the requirement statement of “Review checks a correction to an archived change”, which this hunk leaves unchanged |
+| HK-seg3-25 | `openspec/specs/change-review/spec.md` | same change as HK-review-34, carried there: scenario lines only: edits “Tree match”; the ledger reads the requirement statement of “Review checks a correction to an archived change”, which this hunk leaves unchanged |
