@@ -81,7 +81,7 @@ Outputs are in `C/evidence/base-*.txt`.
 
 ## Sittings
 
-Launches so far: 2 of 11.
+Launches so far: 3 of 11.
 
 ### 2.1 S0, the baseline (launch 1)
 
@@ -152,3 +152,30 @@ Launches so far: 2 of 11.
     SW164). This is the known case of design "Risks and trade-offs".
 - **Archive:** idle confirmed; `paseo archive` returned `archived` at
   2026-11-17T16:15:25Z.
+
+### 3.1 P1, the exact operations (launch 3)
+
+- **Launch:** the D2 form with `sittings/p1-exact-operations.md`,
+  `claude-bridge/claude-opus-5-5`, medium. B = `f15a09cdd`.
+- **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+  `24128ace-f2cc-4324-8a74-f333ebcc6ebb`. Requested and observed (`paseo
+  inspect`) pi / `claude-bridge/claude-opus-5-5` / medium, as D1 requires.
+- **Wait:** one `paseo wait --timeout 3300`; idle.
+- **Check:** passed.
+  - Commits after B: `714efd09f P1 splices`, `a95bd8b51 P1 templates`,
+    `210c5169a P1 held items`, `49ec3e481 P1 done`.
+  - `git diff --name-only B HEAD`: `N/ops/10-exact.md`, `N/decisions.md`,
+    `N/progress.md` only. Worktree clean. The handoff note "P1" has a
+    "Left for S2" list.
+  - `build --out ~/.cache/osgk-work/a4b/candidate-1`: `ok`. It rewrites 24
+    draft-file pointers, and ops change 42 files. Output is in
+    `C/evidence/p1-build.txt`.
+  - Operations: 106 (`OP-E…`). By kind: 52 `replace`, 19 `splice`, 16
+    `copy-file`, 14 `insert-after`, 2 `insert-before`, 2 `copy-section`,
+    1 `delete`. 4 "Not spliced" lines (AD76, AD77, AD89, AD100).
+  - Left for S2: 24 exact entries whose dependency S2 must place first,
+    and 170 entries marked `needs placing`. P1's handoff note
+    flags points for S2: `occurs: 0` on OP-E64 and OP-E68, `occurs: 2`
+    on OP-E85, and two "Observed by" sentences (OP-E101 and OP-E102).
+- **Archive:** idle confirmed; `paseo archive` returned `archived` at
+  2026-11-17T16:30:13Z.

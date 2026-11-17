@@ -1,0 +1,3 @@
+draft-file pointers rewritten in the K files the ops wrote: 24
+candidate written under /home/ubuntu/.cache/osgk-work/a4b/candidate-1: 42 files changed by ops
+ok

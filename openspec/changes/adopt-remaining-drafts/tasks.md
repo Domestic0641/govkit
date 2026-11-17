@@ -57,7 +57,7 @@ the application of the answers, and never tick these tasks.
 
 ## 3. The operations and the open points (P1, S2, S3)
 
-- [ ] 3.1 Launch P1 (`C/sittings/p1-exact-operations.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 3.1 Launch P1 (`C/sittings/p1-exact-operations.md`), wait and check per design D2, then archive and record. Expected:
   - commits `P1 splices`, `P1 templates`, `P1 held items` and, last, `P1 done`;
   - `N/ops/10-exact.md`, the list "Draft items not spliced" in `N/decisions.md`, and a handoff note with "Left for S2"; no other path changed;
   - the script's `build --out <candidate>` prints `ok`. Record the number of operations of each kind, and the number of entries left for S2.
