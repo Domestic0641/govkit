@@ -1147,3 +1147,479 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Depends on: none
 - Overlaps: none
 - Adoption: none: "is moot: design D10 removes the `created` value" (`W/drafts/routing.mapping.md:356`)
+
+## Sessions mapping (`W/drafts/sessions.mapping.md`, `W/drafts/sessions.md`)
+
+The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) settle the routing mapping's held items H-A6b-1 to H-A6b-8 and H-L1; each such routing unit is listed in the entry of the sessions item that settles it.
+
+### AD127 · `sessions.planner`, the drafted rule, and the state line (routing H-A6b-7)
+- Units: DI-43, HI-83, HI-127
+- Source: `W/drafts/sessions.md` › Rules › `sessions.planner` (line 7); `W/drafts/routing.mapping.md:326` (H-A6b-7); `W/drafts/sessions.mapping.md:916` (settlement of H-A6b-7)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named; "`sessions.planner` joins the always-on set | A4b | A new always-on rule needs the live proof A4b gives that set" (`W/drafts/sessions.mapping.md`, "Held for others"); "A written state line | A4b | Decision 1: added only if A4b's live test shows that the agent loses track of the label without one" (the same table)
+- Depends on: AD138 (command `session`)
+- Overlaps: AD86 (`routing.focus`, "Never two" is cited by H-S22 (b)); [[P:open-live]]
+
+### AD128 · `sessions.planner-session`, the drafted rule
+- Units: DI-44
+- Source: `W/drafts/sessions.md` › Rules › `sessions.planner-session` (line 30)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named; "`sessions.planner-session`, `sessions.context` and the other pasted rules are shown with the actions that need them" (`W/drafts/sessions.mapping.md`, "Held for others", "Which Ref lines cite the pasted rules")
+- Depends on: AD127, AD138
+- Overlaps: AD142 (H-S1); [[P:ref-lines]]
+
+### AD129 · `sessions.route-kinds`, the drafted rule
+- Units: DI-45
+- Source: `W/drafts/sessions.md` › Rules › `sessions.route-kinds` (line 70)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD145 (H-S4, which cites it)
+
+### AD130 · `sessions.context`, the drafted rule
+- Units: DI-46
+- Source: `W/drafts/sessions.md` › Rules › `sessions.context` (line 122)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD142 (H-S1 (b)); AD143 (H-S2, "Record a reset"); AD177 (H-S30); [[P:ref-lines]] ("`sessions.context` on the deciding step of every action with a route in the route table whose default is not "no choice"")
+
+### AD131 · `sessions.owner-questions`, the drafted rule (routing H-A6b-5, H-A6b-6)
+- Units: DI-47, HI-72, HI-125, HI-73, HI-126
+- Source: `W/drafts/sessions.md` › Rules › `sessions.owner-questions` (line 175); `W/drafts/routing.mapping.md:274-275` (H-A6b-5, H-A6b-6); `W/drafts/sessions.mapping.md:914-915` (settlement)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: none
+- Overlaps: AD154 (H-S13); AD155 (H-S14)
+
+### AD132 · `sessions.launches`, the drafted rule
+- Units: DI-48
+- Source: `W/drafts/sessions.md` › Rules › `sessions.launches` (line 213)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD48 (`model-roles`: "The order in which `model-roles` resolves a pair | A4b, C1", `W/drafts/sessions.mapping.md`, "Held for others"); [[P:exec-decisions]] (the plan's marks)
+
+### AD133 · `sessions.from-a-follow-up`, the drafted rule (routing H-A6b-1)
+- Units: DI-49, HI-69, HI-121
+- Source: `W/drafts/sessions.md` › Rules › `sessions.from-a-follow-up` (line 279); `W/drafts/routing.mapping.md:271` (H-A6b-1); `W/drafts/sessions.mapping.md:910` (settlement)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138, AD88
+- Overlaps: AD159 (H-S18 (a))
+
+### AD134 · `sessions.waiting`, the drafted rule
+- Units: DI-50
+- Source: `W/drafts/sessions.md` › Rules › `sessions.waiting` (line 308)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD153 (H-S12)
+
+### AD135 · `sessions.orchestration`, the drafted rule
+- Units: DI-51
+- Source: `W/drafts/sessions.md` › Rules › `sessions.orchestration` (line 342)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: none
+
+### AD136 · `sessions.cleanup`, the drafted rule (routing H-L1)
+- Units: DI-52, HI-86
+- Source: `W/drafts/sessions.md` › Rules › `sessions.cleanup` (line 376); `W/drafts/routing.mapping.md:334` (H-L1); `W/drafts/sessions.mapping.md:918` (settlement of H-L1)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD150, AD151 (H-S9, H-S10); AD157 (H-S16); AD68 (complete H-K4); [[P:open-checkout]]
+
+### AD137 · `sessions.another-repository`, the drafted rule (routing H-A6b-8)
+- Units: DI-53, HI-81, HI-128
+- Source: `W/drafts/sessions.md` › Rules › `sessions.another-repository` (line 433); `W/drafts/routing.mapping.md:314` (H-A6b-8); `W/drafts/sessions.mapping.md:917` (settlement)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Rules is named
+- Depends on: AD138
+- Overlaps: AD159 (H-S18 (b))
+
+### AD138 · command `session`, the session interface (routing H-A6b-2)
+- Units: DI-54, HI-70, HI-122
+- Source: `W/drafts/sessions.md` › Commands › `session` (line 462); `W/drafts/routing.mapping.md:272` (H-A6b-2); `W/drafts/sessions.mapping.md:911` (settlement)
+- Target: `K/framework.md` › Commands (new item)
+- Kind: whole item
+- Text: needs placing: no position among K's Commands is named
+- Depends on: none
+- Overlaps: AD92 (`session-label`); AD120 (H-A4b-4: "`set` and `clear` return the label they replaced", settlement row H-A4b-4); AD143 (H-S2, the trailer name, held for the runtime)
+
+### AD139 · harness adapter "Pi"
+- Units: DI-55
+- Source: `W/drafts/sessions.md` › Harness adapters › Pi (line 627)
+- Target: none named: K has no "Harness adapters" heading, and the mapping names no place
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD138
+- Overlaps: none
+
+### AD140 · harness adapter "Claude Code"
+- Units: DI-56
+- Source: `W/drafts/sessions.md` › Harness adapters › Claude Code (line 663)
+- Target: none named (as AD139)
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD138
+- Overlaps: none
+
+### AD141 · harness adapter "Paseo"
+- Units: DI-57
+- Source: `W/drafts/sessions.md` › Harness adapters › Paseo (line 688)
+- Target: none named (as AD139)
+- Kind: whole item
+- Text: needs placing: no target is named; "The Paseo adapter, and its two gaps | runtime" (`W/drafts/sessions.mapping.md`, "Held for others")
+- Depends on: AD138
+- Overlaps: none
+
+### AD142 · schema §6a: `same` reworded, and the context rule (H-S1; routing H-A6b-4)
+- Units: HI-91, HI-71, HI-124
+- Source: `W/drafts/sessions.mapping.md:158` (H-S1); `W/drafts/routing.mapping.md:273` (H-A6b-4); `W/drafts/sessions.mapping.md:913` (settlement of H-A6b-4)
+- Target: `K/schema/action-schema.md` › §6a: (a) the bullet that begins "`Context:` `same`" (found once, line 322); (b) after the paragraph that begins "Context rules that hold for every action (principle 13:" (found once, line 361)
+- Kind: schema edit
+- Text: exact
+- Depends on: AD130
+- Overlaps: AD162 (H-S21, `same` for `change.execute`); AD170 (H-S29 row 3, §6a "Isolation")
+
+### AD143 · schema §7: the session trailer, and the line for a reset (H-S2)
+- Units: HI-92
+- Source: `W/drafts/sessions.mapping.md:173` (H-S2)
+- Target: `K/schema/action-schema.md` › §7: the trailer block after `Osgk-Target:` (found once, line 391); after the paragraph that begins "`git log --format=%(trailers)` is the routing log." (found once, line 395)
+- Kind: schema edit
+- Text: exact (the trailer's final name is held: "The session trailer's final name | runtime | H-S2 proposes it", `W/drafts/sessions.mapping.md`, "Held for others")
+- Depends on: AD130, AD138
+- Overlaps: none
+
+### AD144 · `session-launch`: the heading (H-S3)
+- Units: HI-93
+- Source: `W/drafts/sessions.mapping.md:190` (H-S3)
+- Target: `K/framework.md:2675` (`## session-launch · Session launch`)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD145
+- Adoption: none: "As it stands after adoption, word for word: `## session-launch · Session launch`" (`W/drafts/sessions.mapping.md:193`); the item records what the name refers to
+
+### AD145 · `session-launch`: the Definition (H-S4)
+- Units: HI-94
+- Source: `W/drafts/sessions.mapping.md:196` (H-S4); clause table at line 625
+- Target: `K/framework.md` › `session-launch` › Definition, whole (line 2684)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD129, AD138
+- Overlaps: AD146, AD147
+
+### AD146 · `session-launch`: the Effects (H-S5)
+- Units: HI-95
+- Source: `W/drafts/sessions.mapping.md:205` (H-S5); clause table at line 642
+- Target: `K/framework.md` › `session-launch` › Effects, whole (line 2687)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD129, AD138
+- Overlaps: AD145
+
+### AD147 · `session-launch`: the Kit source line (H-S6)
+- Units: HI-96
+- Source: `W/drafts/sessions.mapping.md:214` (H-S6)
+- Target: `K/framework.md` › `session-launch` › Kit source (line 2690), one sentence at its end
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD145, AD146
+- Overlaps: none
+
+### AD148 · `worktree`: the Definition (H-S7)
+- Units: HI-97
+- Source: `W/drafts/sessions.mapping.md:223` (H-S7); clause table at line 651
+- Target: `K/framework.md` › `worktree` › Definition, whole (line 2718)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD149
+
+### AD149 · `worktree`: the Effects (H-S8)
+- Units: HI-98
+- Source: `W/drafts/sessions.mapping.md:232` (H-S8); clause table at line 671
+- Target: `K/framework.md` › `worktree` › Effects, whole (line 2721)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD148
+
+### AD150 · `branch-cleanup`: the Definition (H-S9)
+- Units: HI-99
+- Source: `W/drafts/sessions.mapping.md:241` (H-S9); clause table at line 679
+- Target: `K/framework.md` › `branch-cleanup` › Definition, whole (line 2411)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD136
+- Overlaps: AD68 (complete H-K4 adds to the same Definition)
+
+### AD151 · `branch-cleanup`: the Effects (H-S10)
+- Units: HI-100
+- Source: `W/drafts/sessions.mapping.md:250` (H-S10); clause table at line 692
+- Target: `K/framework.md` › `branch-cleanup` › Effects, whole (line 2414)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD136
+- Overlaps: AD68; [[P:open-checkout]]
+
+### AD152 · `model-roles`: the sentence that names `session-launch` (H-S11)
+- Units: HI-101
+- Source: `W/drafts/sessions.mapping.md:259` (H-S11)
+- Target: `K/framework.md` › `model-roles` › Definition, first sentence ("Run read-only by `session-launch` and `reviewer-dispatch`, and by the presiding agent to compose a launch statement.", found once, line 2514)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD138
+- Overlaps: AD48 (execute H-K12, the same item); AD118
+
+### AD153 · `reviewer-dispatch`: how it waits (H-S12)
+- Units: HI-102
+- Source: `W/drafts/sessions.mapping.md:269` (H-S12)
+- Target: `K/framework.md` › `reviewer-dispatch` › Definition, the sentence that begins "Starts exactly one fresh, contained, read-only reviewer session" (found once, line 2650)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD134, AD138
+- Overlaps: none
+
+### AD154 · preamble `blocked-route`: the question in the blocker entry (H-S13)
+- Units: HI-103
+- Source: `W/drafts/sessions.mapping.md:279` (H-S13)
+- Target: `K/framework.md` › preamble `blocked-route` › Statement, third paragraph, after "(schema §4, where a step may stop)." (found once, line 35)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD131
+- Overlaps: AD26 (the blocker entry's place, "preamble `blocked-route` or the ledger items"); AD44, AD69
+
+### AD155 · `drafts/execute.md`: where the owner sees an executor's question (H-S14)
+- Units: HI-104
+- Source: `W/drafts/sessions.mapping.md:288` (H-S14)
+- Target: `W/drafts/execute.md` › `change.execute`: (a) Purpose (found once, line 13); (b) the blocked route's Information, closing clause (found once, line 69)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD32, AD131
+- Overlaps: AD32; AD50; AD113 (H-R17 edits the same Information line)
+
+### AD156 · `session-label`: where the label is kept, and who writes it (H-S15)
+- Units: HI-105
+- Source: `W/drafts/sessions.mapping.md:302` (H-S15)
+- Target: `W/drafts/routing.md` › `session-label` › Definition: (a) the paragraph "**Where it is kept.**" (found once); (b) "**Who writes it.**", after its first sentence (found once)
+- Kind: edit to a draft item
+- Text: needs placing: "The last sentence of (a) is the stand-in that A6a's plain-language item D25 proposed to keep. A4b may remove it once the command exists." (`W/drafts/sessions.mapping.md:314`)
+- Depends on: AD92, AD138
+- Overlaps: AD92; AD122 (H-A4b-6 D25); AD120
+
+### AD157 · `drafts/routing.md`: a third cleanup moment (H-S16)
+- Units: HI-106
+- Source: `W/drafts/sessions.mapping.md:316` (H-S16)
+- Target: `W/drafts/routing.md` › `routing.follow-up-outcomes` › "**Cleanup.**", "**A cleanup answer.**" (at its end), "**At the close.**" (the quoted sentence, found once); preamble `follow-ups` › "**Cleanup.**" ("**Cleanup.**" is found twice in the file, once in each named item)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD85, AD75, AD136
+- Overlaps: AD85, AD75
+
+### AD158 · `drafts/routing.md`: adapter item A7 (H-S17)
+- Units: HI-107
+- Source: `W/drafts/sessions.mapping.md:340` (H-S17)
+- Target: `W/drafts/routing.md` › `# Adapter` › "A7 · Launches", its whole text (`## A7 · Launches` found once)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD99, AD138
+- Overlaps: AD99
+
+### AD159 · preamble `follow-ups`: "Start now" and "Another repository" (H-S18)
+- Units: HI-108
+- Source: `W/drafts/sessions.mapping.md:349` (H-S18)
+- Target: `W/drafts/routing.md` › preamble `follow-ups`: "**Start now.**", its last sentence (found once); "**Another repository.**", step 3 (found once); the preamble topic's Kit source
+- Kind: edit to a draft item
+- Text: needs placing: "The Kit source of the preamble topic says "How a session is started in another repository is roadmap item A6b's"; at adoption A4b points it at `sessions.another-repository`." (`W/drafts/sessions.mapping.md:361`) gives no words; (a) and (b) give words and found anchors
+- Depends on: AD75, AD133, AD137
+- Overlaps: AD75
+
+### AD160 · `drafts/review.md`: the plan passed route's command (H-S19)
+- Units: HI-109
+- Source: `W/drafts/sessions.mapping.md:363` (H-S19)
+- Target: `W/drafts/review.md` › `review.planning` › Notes (line 102)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: none
+- Overlaps: AD1
+- Adoption: none: "As it stands after adoption, word for word" (`W/drafts/sessions.mapping.md:366`); the item records what the name refers to
+
+### AD161 · `drafts/review.mapping.md`: the route command in the Notes row (H-S20)
+- Units: HI-110
+- Source: `W/drafts/sessions.mapping.md:369` (H-S20)
+- Target: `W/drafts/review.mapping.md:24`
+- Kind: document edit
+- Text: exact
+- Depends on: none
+- Overlaps: none
+- Adoption: none: "As it stands after adoption, word for word" (`W/drafts/sessions.mapping.md:372`); the item records what the name refers to
+
+### AD162 · `change.execute` and a profile for the executor (H-S21)
+- Units: HI-111
+- Source: `W/drafts/sessions.mapping.md:375` (H-S21)
+- Target: (a) `W/drafts/execute.md` › `change.execute` › Context and Profile; (b) `K/framework.md` › `# Profiles`, a new item after `worker` (`## worker` found once, line 2742)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD142 (H-S1's meaning of `same`)
+- Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD32; [[P:exec-decisions]] ("`change.execute` at Context `fresh`", `C/design.md:372`, against "**Context:** same" here); "H-S21 with A6a's H-A4b-1 and H-A4b-2 | A4b, C1" (`W/drafts/sessions.mapping.md`, "Held for others")
+
+### AD163 · `routing.focus`: two sentences (H-S22)
+- Units: HI-112
+- Source: `W/drafts/sessions.mapping.md:403` (H-S22)
+- Target: `W/drafts/routing.md` › `routing.focus` › "**A label, not authority.**" (the quoted sentence, found once) and "**Admission at each action start.**" (after the quoted sentence, found once)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD86, AD127
+- Overlaps: AD86; AD121, AD122 ("held with A6a's H-A4b-5 and proved live by A4b with the rest of that set", `W/drafts/sessions.mapping.md:415`)
+
+### AD164 · `change.propose`: what the approval of the meaning does (H-S23)
+- Units: HI-113
+- Source: `W/drafts/sessions.mapping.md:417` (H-S23); clause table at line 704
+- Target: `K/framework.md` › `change.propose` › step 5 `approve-meaning`, the sentence that begins "State what approval does:" (found once); route "meaning written" › Information ("and any planning-only exception, or none", found once)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD103 (H-R6, the same step and route)
+
+### AD165 · `review.planning` in `K/framework.md`: no second approval (H-S24)
+- Units: HI-114
+- Source: `W/drafts/sessions.mapping.md:434` (H-S24); clause table at line 716
+- Target: `K/framework.md` › `review.planning` (line 678): Purpose, second sentence (found once); step 8 `execute-now-or-hold`, whole (heading found once); routes "plan passed" and "hold" (unchanged)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD1 (the drafted `review.planning` replaces this card); AD166
+
+### AD166 · `review.planning` as drafted: no second approval, and the acceptance preview stays (H-S25)
+- Units: HI-115
+- Source: `W/drafts/sessions.mapping.md:467` (H-S25); clause table at line 738
+- Target: `W/drafts/review.md` › `review.planning`: Purpose, last sentence (found once); step 8 `execute-now-or-hold`, whole (heading found once); routes "plan passed" and "hold" (unchanged)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD1
+- Overlaps: AD1; AD165; AD116; [[P:exec-decisions]] ("they have the acceptance preview name each task's mark (H-S25)", `W/drafts/sessions.mapping.md`, "Held for others")
+
+### AD167 · `owner.continue-or-stop`: a passed plan continues into execution (H-S26)
+- Units: HI-116
+- Source: `W/drafts/sessions.mapping.md:498` (H-S26); clause table at line 758
+- Target: `K/framework.md` › `owner.continue-or-stop`: (a) "**Permission to act is not permission to continue.**", whole (found once); (b) Intent, last clause (found once); (c) Kit source, at its end
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: none
+
+### AD168 · `owner.requests`: one request for a spanning correction (H-S27)
+- Units: HI-117
+- Source: `W/drafts/sessions.mapping.md:520` (H-S27); clause table at line 767
+- Target: `K/framework.md` › `owner.requests` › "**One request for a spanning correction.**", whole (found once)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: none
+
+### AD169 · `owner.authority`: what the approval of a meaning reaches (H-S28)
+- Units: HI-118
+- Source: `W/drafts/sessions.mapping.md:531` (H-S28); clause table at line 776
+- Target: `K/framework.md` › `owner.authority` (line 1802): (a) "**What an approval reaches.**", last clause (found once); (b) "**What an approval does not reach.**", first sentence (found once); (c) Kit source, at its end
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD39 (execute H-R1, "The envelope is the grant", the same rule)
+
+### AD170 · H-S29 rows 1 to 3: the schema
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 1 to 3)
+- Target: `K/schema/action-schema.md` › §3 "Two kinds of review step" (found once, line 144); §4 "Approve, write, review" (found once only when the line break at lines 183–184 is read as a space); §6a "Isolation" (found once, line 373)
+- Kind: schema edit
+- Text: exact (row 2's anchor spans the line break at `K/schema/action-schema.md:183-184`)
+- Depends on: none
+- Overlaps: AD142 (§6a)
+
+### AD171 · H-S29 row 4: `change-ledger` › Review entry, `execution-approved`
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, row 4)
+- Target: `change-ledger` › write rule "Review entry" in three copies: `K/framework.md:2215`, `W/drafts/review.md:308`, `W/drafts/complete.md:206` (found once in each)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: none
+- Overlaps: AD5, AD57 (the two drafted copies)
+
+### AD172 · H-S29 row 5: `routing.entry-action` › "Direction that is also an approval"
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, row 5)
+- Target: `W/drafts/routing.md` › `routing.entry-action` › "**Direction that is also an approval.**", second sentence (found once, line 330)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD82
+- Overlaps: AD82; AD121, AD122 (the always-on set)
+
+### AD173 · H-S29 row 6: `review.dispose` › `correction-reach` and "Rework needs"
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, row 6)
+- Target: `W/drafts/review.md` › `review.dispose` › `correction-reach` (found once, line 218) and Notes (the sentence that begins "Rework needs", found once, line 285)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD4
+- Overlaps: AD4; AD70, AD71; AD108 (H-R10, the same line 218)
+
+### AD174 · H-S29 rows 7 and 8: the review mapping's rows
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 7 and 8)
+- Target: `W/drafts/review.mapping.md`: the row of step `execute-now-or-hold`, last cell (found once, line 19); the row of route `rework` → change.execute, last cell (found once, line 82)
+- Kind: document edit
+- Text: exact
+- Depends on: none
+- Overlaps: AD1
+
+### AD175 · H-S29 rows 9 to 13: the examples in `K/templates/examples/`
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 9 to 13)
+- Target: `K/templates/examples/change-ledger-run.md`, `change-ledger/review.md`, `change-ledger/evidence.md`, `timeline.md` (all exist)
+- Kind: template or example
+- Text: needs placing: row 12 names "every later `authority:` line that gives "Execute now, local only as approved."" and gives no line numbers; the words are found 7 times in `change-ledger-run.md`, twice in `change-ledger/review.md` and once in `change-ledger/evidence.md`, and row 10 also changes the review entry's own `authority:` line
+- Depends on: none
+- Overlaps: AD176; AD12, AD14, AD16, AD38 (the drafted copies moved to K)
+
+### AD176 · H-S29 rows 14 to 18: the drafted examples in `W/drafts/templates/examples/`
+- Units: HI-119
+- Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 14 to 18)
+- Target: `W/drafts/templates/examples/change-ledger-run.md`, `change-ledger/review.md`, `change-ledger/evidence.md`, `timeline.md`, `change-ledger/review-disposition.md`, at the line numbers each row gives
+- Kind: template or example
+- Text: exact
+- Depends on: none
+- Overlaps: AD12, AD14, AD16, AD17, AD38 (the same drafted files); AD175
+
+### AD177 · each action's considerations for the context rule (H-S30)
+- Units: HI-120
+- Source: `W/drafts/sessions.mapping.md:598` (H-S30, thirteen rows (a) to (m))
+- Target: the Notes of thirteen actions, a paragraph "**Session context.**" at the end of each: in `W/drafts/routing.md` (`idea.intent`), `K/framework.md` (`idea.research`, `idea.propose-sequence`, `change.propose`, `change.write`, `research.execute`), `W/drafts/review.md` (`review.planning`, `review.worker`, `review.delivery`, `review.dispose`), `W/drafts/execute.md` (`change.execute`, `execute.worker`), `W/drafts/complete.md` (`change.complete`)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD130, AD162 (row (g) names the `executor` profile)
+- Overlaps: AD1, AD2, AD3, AD4, AD32, AD33, AD53, AD77; AD73 (`change.execute` Notes)
+
+### AD178 · the 34 launch and session rows (routing H-A6b-3)
+- Units: HI-80, HI-123
+- Source: `W/drafts/routing.mapping.md:313` (H-A6b-3); `W/drafts/sessions.mapping.md:912` (settlement)
+- Target: `W/conversion/sessions/rows.md`
+- Kind: record
+- Text: needs placing: no text
+- Depends on: none
+- Overlaps: none
+- Adoption: none: record of finished work: "Every row has a Home and a Locator" (`W/drafts/sessions.mapping.md`, settlement of H-A6b-3)
