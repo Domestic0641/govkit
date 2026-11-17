@@ -333,3 +333,80 @@ rows in `M/progress.md`. F2 did not run, and added no rows.
 - **The orchestrator's additions** to the A1d section (task 7.1: F1's last
   commit id, and the F2 row) are facts in a table, with no prose. They
   need no rewrite.
+
+## 7.3 Automated Evidence on the final text
+
+The final text is the tree at `b800cb71`. Since F1, the only changes to
+inventory files are the sitting-table rows and the removal of a blank
+line at the end of `M/README.md`. `--check final` was run again at
+`b800cb71`: exit 0, every section `ok` (steps, facts, code, tests, join,
+held, homes, replay, scope), 1017 rows that need a home. Its output
+replaces `C/evidence/check-final.txt`. The audit (S5, `60232a47`) has not
+changed since it was written. Its findings are reused, together with the
+dispositions in `M/decisions.md` and F1's fixes.
+
+- **Automated Evidence 1: Every unit is accounted for.** Pass. The
+  `steps`, `facts`, `code` and `tests` sections are `ok`. The audit's
+  part 2 found missing items A1 to A15 (code guards and step reads), and
+  its part 4 found A21 to A26 (facts). Each item now has a row, or a
+  correction to an existing row, through F1 (`M/progress.md`, "Audit
+  fixes"). The new rows M232 to M243, FN44 to FN48, K248 and K249 are each
+  present in their facts file and have one line in `M/homes.md`.
+  Limitation: the script checks only that units are named. Whether a guard
+  is missing from every list is the audit's judgment, and it is not
+  repeated here.
+- **Automated Evidence 2: Every row has a decided home.** Pass, as to
+  form: the `homes` section is `ok`, and 1017 rows each have one home and
+  a "Decided by" cell. Whether each cited locator is an owner direction,
+  and whether each home fits its row, is left to Change Review, as the
+  proposal says.
+- **Automated Evidence 3: Every fact has an observer, and observers are
+  matched.** Pass. The `facts` and `homes` sections are `ok`. FN1 to FN48
+  have these homes: 30 an observer to build, 15 an existing observer, and
+  3 not a fact (A1d section of `W/STATUS.md`). The audit's part 4 sample
+  (FN4, FN9, FN14, FN19, FN24, FN29, FN34 and FN39) found one gap in the
+  wording of O38 (A28). F1 fixed it ("Facts and observers", AU28). The
+  facts the audit found missing (A21 to A26) are now FN44 to FN48 (A26
+  through FN5's note).
+- **Automated Evidence 4: The held items are ready for A4b.** Pass, as
+  far as the script and this read go. The `held` section is `ok`, and no
+  item is left as a candidate: 85 held, 3 withdrawn. `M/helpers.md` gives
+  a "Today's kit:" state for every command the design defines, and each H
+  item has its decided state. The read of the held texts belongs to
+  Change Review. F1's "Still open" points (seven held items that add no
+  text, and H9 in the `Ref:` of H-M72 and H-M73) go to that read.
+- **Automated Evidence 5: The replay of a real completion maps fully.**
+  Pass. The `replay` section is `ok`. In `M/replay.md` no row is left
+  with an open `GAP:` cell, and all 11 `GAP` rows now read `GAP resolved:
+  <rows>`. Those rows include the session-file mapping for the cost
+  record (RP10 to RP17, FN23), the merged tree after the archive (RP35,
+  M242), and the link and evidence steps (RP22, M237; RP24, M235 and
+  M236; RP33, M243). Each named row has a home (`homes` `ok`). Both
+  failure codes, `osgk-native-bash-overlap-unsupported` and
+  `osgk-native-timeout` (RP14, K44), map to rows.
+- **Automated Evidence 6: The planner decided from balanced facts.**
+  Pass. The audit's part 8 checked all 32 questions: each option gives
+  evidence for and against, and what follows. Where the audit found
+  leaning, a missing fact or an opinion outside `opinions.md` (A51 to
+  A56), the item is dealt with in the planner's judgments: AU51 to AU56 in
+  `M/decisions.md`. `for-owner.md` was corrected by F1 (AU52, AU53, AU56).
+  The `join` section is `ok`. `M/decisions.md` holds J1 to J32, one for
+  each question; the owner's answers OA2 and OA4 to OA18; and J33 for the
+  `single` rows. J33 records the sample the planner checked and the error
+  rate it relied on ("no wrong home in 47 rows checked here, and two…").
+- **Automated Evidence 7: Scope held and the front end works.** Pass. The
+  `scope` section is `ok`. Every path in `git diff --name-only 9c653ade
+  b800cb71` is under M, `W/drafts/mechanics.mapping.md`, `W/STATUS.md` or
+  C (none outside). From K, `check-framework.mjs` exits 0 with 41 `ok`
+  lines, and `check-server.mjs` ends with `0 problems` (task 5.3, at
+  `ccecf8f6`). They are not rerun, because nothing under K or any front-end
+  input has changed since.
+- **Automated Evidence 8: Each sitting is recorded and the plan is
+  valid.** Pass. `C/evidence.md` records S1 to S5 (tasks 2.1 to 4.1) and F1
+  (task 5.3). Each record gives the launch command, the requested and
+  observed pair (Opus 5.5 high, as in D1), the helper's result and session
+  id, the waits, the check result and the archive. S2's archive has a
+  note on its idle check. F2 is recorded as not needed, with the reason
+  (task 6.1). Six launches were made, within the limit of seven.
+  `openspec validate account-for-mechanics-and-code --strict`: "Change
+  'account-for-mechanics-and-code' is valid".

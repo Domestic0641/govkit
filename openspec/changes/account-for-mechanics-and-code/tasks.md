@@ -97,7 +97,7 @@ the join, the audit and the application, and never tick these tasks.
 
 - [x] 7.1 Complete the sitting table of the A1d section in `W/STATUS.md` with facts only: one row for each sitting that ran or was not needed, with its model, commits and result. Run design D2's whitespace normalization if the checkpoint whitespace check finds a defect it covers. Commit, and record in `C/evidence.md`.
 - [x] 7.2 Record the rewrite reconciliation in `C/evidence.md`: for each durable writing target (the held texts of `W/drafts/mechanics.mapping.md`, `M/brief.md`, `M/for-owner.md` and the A1d section of `W/STATUS.md`), the sitting that ran the plain-language pass and its "Rewrite coverage" rows in `M/progress.md`. The rows the orchestrator added to the sitting table are facts in a table, with no prose.
-- [ ] 7.3 Check Automated Evidence 1 to 8 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where no sitting changed the text after an earlier check, say which earlier result is reused.
+- [x] 7.3 Check Automated Evidence 1 to 8 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where no sitting changed the text after an earlier check, say which earlier result is reused.
 - [ ] 7.4 Run the closing checks and record each result:
   - `openspec validate account-for-mechanics-and-code --strict`;
   - the checkpoint whitespace check against `git merge-base HEAD main`;
