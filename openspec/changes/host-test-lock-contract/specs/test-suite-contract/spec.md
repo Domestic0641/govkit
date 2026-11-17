@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Projects that share a host share one test lock
-The Kit's testing standard SHALL state, as guidance each project enforces, a host test lock rule for projects whose heavy test runs share a host that has `flock`: only heavy runs take `/tmp/host-test.lock`, one hold covers at most one test-group run with no automatic expiry, waits block and never count toward lane or group time, and the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker and missing-`flock` warning stay unchanged.
+The Kit's testing standard SHALL state, as guidance each project enforces, a host test lock rule for projects whose heavy test runs share a host that has `flock`: only heavy runs take `/tmp/host-test.lock`, one hold covers at most one test group (one runner invocation bounded by its own declared timeout) with no automatic expiry, waits block and never count toward lane or group time, and the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker and missing-`flock` warning stay unchanged.
 
 #### Scenario: A quick run does not queue
 - **WHEN** an agent runs one test file, a fast tier or an ad-hoc run while another project's heavy check holds the lock

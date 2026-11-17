@@ -15,8 +15,9 @@
 - [ ] 2.1 In `scripts/test-rules.mjs`, add `hostLock = true` to `runTests`
   as in design D2: `false` skips `acquireHostTestLock`; an object is passed
   to it as options; `true` means `{}`. Update the comment above `runTests`.
-- [ ] 2.2 In `osgk-test`, pass `hostLock: false` for the fast tier only;
-  `--integration` keeps the default. Leave
+- [ ] 2.2 Add `tierOptions(integration)` to `scripts/test-rules.mjs` and use
+  it in `osgk-test` as in design D2 (fast tier `hostLock: false`,
+  `--integration` `hostLock: true`). Leave
   `scripts/pre-integration-check.mjs` unchanged. Update `docs/testing.md`
   "One test run at a time per host" as in design.md "Documentation Plan".
 - [ ] 2.3 Add the test in design D3 to `tests/host-test-lock.test.mjs`, under

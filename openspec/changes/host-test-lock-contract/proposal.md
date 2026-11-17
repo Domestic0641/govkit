@@ -64,6 +64,9 @@ run.
 - **Out of scope:** the dagster-etl runner (its own `kit-upgrade-and-host-lock`
   change), any queue or status command, and the 900 s integration-check
   timeout (Item 4b).
+- **Plan Review round 1 (owner, 2026-11-17):** "Yes" to defining a test
+  group as one runner invocation bounded by its own declared timeout, in the
+  standard, with `docs/testing.md` naming each OSGK heavy run as one group.
 - **Models (owner):** planner `claude-bridge/claude-opus-5-5` low; isolated
   Stage 1 reviewers for Plan Review and Change Review
   `claude-bridge/claude-fable-5-2` low; executor
@@ -90,8 +93,8 @@ run.
   `design.md`, "Draft section text".
 - `scripts/test-rules.mjs`: `runTests` gains `hostLock` (default `true`);
   `false` skips the lock.
-- `osgk-test`: the fast tier passes `hostLock: false`; `--integration` does
-  not.
+- `osgk-test`: takes its tier settings from a new `tierOptions` export;
+  the fast tier gets `hostLock: false`, `--integration` does not.
 - `tests/host-test-lock.test.mjs`: one new test.
 - `docs/testing.md`: "One test run at a time per host" updated.
 

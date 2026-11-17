@@ -63,3 +63,31 @@
 Not stable. Waiting for the owner's answer on RF2; then one Change Update in
 this session applies RF1, RF3, RF4, RF5 and the RF2 decision, and returns to
 Plan Review round 2.
+
+### Owner decision and Change Update (2026-11-17)
+
+- **RF2:** the owner answered "Yes" to the recommended definition.
+- **Change Update (bounded, this session):** design D2 (`tierOptions`), D3
+  (positive control, `resolveBase`, accepted stdout/log effects), draft
+  section text (scope sentence, group definition, positive shared details,
+  design reference), Documentation Plan (OSGK heavy run = one `runTests`
+  call as one group), Risks (fast-tier timeout contention, pre-integration
+  skip mode); tasks 2.2; `test-suite-contract` delta; proposal "What
+  changes" and origin. Returns to Plan Review round 2.
+
+## Round 2 (2026-11-17)
+
+- **Preflight:** bounded coverage, context-integrated Stage 1, Focused.
+  `openspec validate --strict` passes; practice archive `passed`.
+- **Stage 1 (context-integrated):** each RF1–RF5 disposition is present in
+  the plan with decision-bearing detail: D3 steps 1–5 test the claim against
+  a positive control on the same held lock; the object form has its use; the
+  subsection states scope, group definition and shared facts; Risks records
+  RF4 and RF5. The group definition is consistent with OSGK: the runner
+  invocation is one `runTests` call under one lane timeout. No new defect.
+- **Acceptance preview:** Automated Evidence 1 (new test, D3), 2 (existing
+  lock tests and caller read), 3 (validate, `./osgk-test`, pre-integration
+  check), 4 (file list: five files plus this change; `scripts/test-rules.mjs`
+  carries both `hostLock` and `tierOptions`); live check waived; Human
+  Acceptance 1 (owner reads the subsection).
+- **Result:** stable.

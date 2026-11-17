@@ -35,28 +35,39 @@ To let the test in D3 run without touching `/tmp/host-test.lock`, a
 options (for example `{lockPath}`); `true` means `{}`. Nothing else uses the
 object form.
 
+`osgk-test` gets its tier settings from a new export in
+`scripts/test-rules.mjs`, `tierOptions(integration)`, which returns
+`{files, laneBudget, hostLock}`: the fast tier gets `FAST_TEST_FILES`,
+`BUDGETS.fastLane`, `hostLock: false`; `--integration` gets
+`INTEGRATION_TEST_FILES`, `BUDGETS.lane`, `hostLock: true`. `osgk-test`
+passes these with its existing `preload` and `failOnUnresolvedBase`. The file
+list stays as in the proposal.
+
 ### D3: Proof of "the fast tier never waits"
 
-One new test in `tests/host-test-lock.test.mjs` (already medium; it uses the
-existing `flockSkip` and `withLockPath` helpers):
+One new test in `tests/host-test-lock.test.mjs` (already medium; under the
+existing `flockSkip` and `withLockPath` helpers), with `OSGK_HOST_TEST_LOCK`
+removed from `process.env` for the calls and restored afterwards:
 
 1. Hold the lock at a temporary `lockPath` with `acquireHostTestLock` (clean
    environment).
-2. Call `runTests({files: [], hostLock: false, ...})` with the marker removed
-   from `process.env` for the call, capturing stderr writes, and assert it
-   resolves 0 within a few seconds and printed no `waiting for the host test
-   lock` line.
-3. Assert the fast-tier call in `osgk-test` passes `hostLock: false` and the
-   `--integration` call does not. Prefer importing a small exported value or
-   function over reading source text; if `osgk-test` must stay a plain
-   script, a single source assertion on that line is acceptable because the
-   entry point's options are a stable machine-consumed interface.
-4. Release the lock.
+2. **Positive control:** start `runTests({files: [], hostLock: {lockPath},
+   resolveBase})`, where `resolveBase` returns an empty limits list so no
+   `git` runs. Assert it has not settled after about 1 s and that stderr got
+   the `waiting for the host test lock` line.
+3. **Claim:** call `runTests({files: [], hostLock: false, resolveBase})`
+   while the lock is still held. Assert it resolves 0 within a few seconds
+   and wrote no waiting line.
+4. Release the lock; assert the step 2 call then resolves.
+5. Assert `tierOptions(false).hostLock === false` and
+   `tierOptions(true).hostLock === true`.
 
-If `runTests` with `files: []` proves slow (its static check reads every test
-file), the executor records the measured time; it must fit the file's medium
-limit in `scripts/test-inventory.mjs` without raising any limit. Raising a
-limit returns to planning.
+Capture stderr by wrapping `process.stderr.write` for the calls. The calls
+also write to stdout and create and prune a run folder in the shared
+`osgk-test-logs` directory; this is accepted (the runner keeps recent
+folders). The executor records the test's measured time; it must fit the
+file's medium limit in `scripts/test-inventory.mjs` without raising any
+limit. Raising a limit returns to planning.
 
 ### D4: Specification deltas
 
@@ -82,27 +93,30 @@ Return to planning before adding, dropping or weakening a rule.
 ```markdown
 ### Share the host test lock
 
-This applies only when a project's heavy test runs share a host with other
-projects and the host has `flock`. A project that never shares a host need
-not add the lock. Like the contract, this is guidance the project's own
-runner enforces.
+This applies when a project's heavy test runs share a host with other
+projects. A project that never shares a host need not add the lock. On a host
+without `flock` (for example Windows or macOS) the run warns once and
+continues uncoordinated. Like the contract, this is guidance the project's
+own runner enforces; the Kit source repository's
+`scripts/host-test-lock.mjs` is a design reference, not Kit payload.
 
 - **Heavy runs only.** The change lane, the integration check and completion
   or slow-lane checks take the host lock `/tmp/host-test.lock`. Fast tiers,
   single files and ad-hoc runs do not. Agents never wrap a command in `flock`
   by hand.
-- **Short holds.** One hold covers at most one test-group run. A check made
+- **Short holds.** A test group is one runner invocation bounded by its own
+  declared timeout. One hold covers at most one test-group run. A check made
   of several groups releases the lock between groups. Holds never expire
   automatically.
 - **Blocking waits.** A run waits for the lock by blocking, never by polling.
   Waiting, including between a check's groups, never counts toward lane or
   group time.
-- **Shared details.** Keep the lock file, the holder note
-  (`/tmp/host-test.lock.note`: checkout, branch, start time), the
-  `OSGK_HOST_TEST_LOCK=held` marker that nested runs honour, and the warning
-  when `flock` is missing.
-- **No `flock`.** On a host without `flock` (for example Windows or macOS)
-  the run warns once and continues uncoordinated.
+- **Shared details.** A separate holder process, which test processes do not
+  inherit, holds the lock with `flock`. The holder writes
+  `/tmp/host-test.lock.note` as JSON with `checkout`, `branch` and
+  `startedAt`, which a waiting run names. A holding run sets
+  `OSGK_HOST_TEST_LOCK=held` for its children, and a nested run that sees it
+  does not wait again.
 ```
 
 ## Documentation Plan
@@ -115,11 +129,20 @@ runner enforces.
   fast tier does not; remove "The fast tier waits behind an integration run
   too."; link the new standard subsection as the shared rule. Keep the
   bullets (holder note, holder process, marker, warnings, holder line limits,
-  timeout) unchanged.
+  timeout) unchanged. Add one sentence that each OSGK heavy run is one test
+  group in the standard's sense: one `runTests` call (which itself starts a
+  `node --test` process per size) bounded by its 240 s lane timeout.
 
 ## Risks
 
 - A fast-tier run may now overlap a heavy run on this host. Accepted: the
   fast tier is 15 s of small tests; the owner chose this in Item 3f.
+- An unlocked fast tier that overlaps a heavy run counts that contention
+  against its own 30 s lane timeout, where before it waited outside the
+  timer; several agents' fast tiers can also add load to a heavy run.
+  Accepted with the overlap above.
+- The pre-integration check's skip mode (only planning paths changed) runs
+  two small files and still takes the lock, because the confirmed meaning
+  keeps the lock on the pre-integration check. Accepted.
 - The rule binds other projects only when they adopt it; dagster-etl does so
   in its own change.
