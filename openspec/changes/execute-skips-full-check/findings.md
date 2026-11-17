@@ -25,3 +25,7 @@
 - **CR1-1:** resolved. The clause appears in the Execute skill's Active-change-returned case and archived-correction bullet, and in the standard's "Which workflow runs it", matching the round 1 disposition and the `change-execution` delta. No other surface changed.
 - **Evidence:** E1 rerun, E2 strict validation, E3 subset (`./osgk-test` and 182 targeted tests) recorded passing in `evidence.md`; strict validation and task completion re-confirmed here. E4 live check remains **waived** (owner). The full declared check was not run by Execute; Change Complete's gate runs it.
 - **Result:** no open finding; delivery stable at `d84d4caba`. Human Acceptance pending.
+
+## Human Acceptance
+
+- **Result:** `passed` — the owner replied "Approve and complete" to the round 2 acceptance overview at `6873a74af` (delivery `d84d4caba`). This also approves Change Complete. E4 live behaviour check stays **waived**, not passed.
