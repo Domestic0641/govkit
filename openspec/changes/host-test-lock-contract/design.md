@@ -52,7 +52,7 @@ removed from `process.env` for the calls and restored afterwards:
 1. Hold the lock at a temporary `lockPath` with `acquireHostTestLock` (clean
    environment).
 2. **Positive control:** start `runTests({files: [], hostLock: {lockPath},
-   resolveBase})`, where `resolveBase` returns an empty limits list so no
+   resolveBase})`, where `resolveBase` returns the current `TEST_LIMITS` (an empty base fails the ratchet check) so no
    `git` runs. Assert it has not settled after about 1 s and that stderr got
    the `waiting for the host test lock` line.
 3. **Claim:** call `runTests({files: [], hostLock: false, resolveBase})`
