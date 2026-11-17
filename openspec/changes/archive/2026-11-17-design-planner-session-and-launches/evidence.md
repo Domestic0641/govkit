@@ -1047,3 +1047,24 @@ Saved rehearsal JSON, outside the repository:
   as a follow-up outside this change.
 - **Paseo workspace:** `wks_4f060d5a5b5fa612` and this worktree are
   retained. Archiving the workspace is not part of ordinary completion.
+
+### Pre-integration gate before integration
+
+The integrated tree **I** is `git merge-tree --write-tree` of T
+(`b559e680`) and the archive commit `3e8e6b22`:
+`ff5ae287615819279d5ce63ff22fdb6a7b2cfcb8`. It was wrapped in a throwaway
+commit with no ref, `cb9ff63a`, with parents T and `3e8e6b22`.
+`./osgk integration-check run --ref cb9ff63a --practice
+/tmp/cc-dpsl/rehearsal.json` returned:
+
+```text
+pre-integration check: reused from 9c3c16aa9d225163df3c10fe97f8c4e0e6c56e14
+tree: ff5ae287615819279d5ce63ff22fdb6a7b2cfcb8
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+reason: only-evidence-differs
+```
+
+The result is **reused**, not a new pass. X = `9c3c16aa`, the tree of the
+practice archive. I = `ff5ae287`. T = `b559e680`, unchanged since the
+rehearsal. No improvement packet is edited anywhere in this change's
+history, so no used packet has drift to check.
