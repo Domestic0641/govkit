@@ -313,3 +313,101 @@ These rows report what the code does. They name no home, class or preference.
 | X293 | `export:.openspec-kit/lib/session-handoff/snapshot.mjs#RESIDUE_ALLOWLIST` | Paths a review may leave behind: `.pi/git/` | K155 |
 | X294 | `export:.openspec-kit/lib/session-handoff/snapshot.mjs#snapshotRepository` | Takes a snapshot | K155, O43 |
 | X295 | `export:.openspec-kit/lib/session-handoff/snapshot.mjs#compareSnapshots` | Lists differences between two snapshots | K155 |
+
+## Pass 3: `bin/`, `osgk`, `osgk.cmd`
+
+`file:.pi/extensions/osgk.ts` is X8.
+
+| Row | Unit | Does | Rows |
+|---|---|---|---|
+| X296 | `file:.openspec-kit/bin/osgk.mjs` | Dispatches `./osgk <subcommand>` to the kit's command modules, and anything else to the updater | K190 |
+| X297 | `file:.openspec-kit/bin/agent-action-tools.mjs` | Runs `./osgk actions …` and `./osgk presentation …` | K197, K198 |
+| X298 | `export:.openspec-kit/bin/agent-action-tools.mjs#runTools` | Parses the tool arguments, runs the catalog, render or presentation operation and prints the result | K197, K198 |
+| X299 | `file:.openspec-kit/bin/branch-cleanup.mjs` | Runs `./osgk branch-cleanup` | K191 |
+| X300 | `export:.openspec-kit/bin/branch-cleanup.mjs#runCleanupCli` | Parses the cleanup arguments, runs the cleanup and prints its JSON report | K191 |
+| X301 | `file:.openspec-kit/bin/generate-agent-action-catalog.mjs` | Generates, or with `--check` compares, the managed AGENTS block and the action catalog pages | K237, K238, K239, K240, K241, O77 |
+| X302 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#render` | Renders the facts catalog Markdown | K237 |
+| X303 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#renderEffects` | Renders the effects catalog Markdown | K237 |
+| X304 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#deliveredFactAudit` | Lists the facts one invocation requested and delivered, with sizes | K238 |
+| X305 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#renderReview` | Renders the HTML review page of the governance action | K239 |
+| X306 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#rebaseInstructionLinks` | Rewrites relative links in procedure text for a page in another folder | K240 |
+| X307 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#renderMarkdownProjections` | Renders the Markdown review pages of the action family | K240 |
+| X308 | `export:.openspec-kit/bin/generate-agent-action-catalog.mjs#managedEntryOutputs` | Returns `AGENTS.md` with its managed block replaced by the template's block | K241 |
+| X309 | `file:.openspec-kit/bin/github-repository-policy.mjs` | Prints the GitHub policy report for one repository and branch | K236 |
+| X310 | `file:.openspec-kit/bin/governance-confirm-frame.mjs` | Runs `./osgk governance.confirm-frame` | K199 |
+| X311 | `export:.openspec-kit/bin/governance-confirm-frame.mjs#run` | Passes the arguments to the governance command and sets the exit code | K199 |
+| X312 | `file:.openspec-kit/bin/integrate.mjs` | Runs `./osgk integrate-paths` and `./osgk integrate` | K192, K193 |
+| X313 | `export:.openspec-kit/bin/integrate.mjs#runIntegrationPathsCli` | Prints the paths an integration would check | K192 |
+| X314 | `export:.openspec-kit/bin/integrate.mjs#runIntegrationCli` | Parses the integration arguments, runs the integration and prints its JSON result | K193 |
+| X315 | `file:.openspec-kit/bin/integration-check.mjs` | Runs `./osgk integration-check` | K194 |
+| X316 | `export:.openspec-kit/bin/integration-check.mjs#INTEGRATION_CHECK_USAGE` | The usage text of the command | K194 |
+| X317 | `export:.openspec-kit/bin/integration-check.mjs#parseRunArgs` | Parses and checks the command's arguments | K194 |
+| X318 | `export:.openspec-kit/bin/integration-check.mjs#runIntegrationCheckCli` | Runs the project's declared integration check and prints the result | K194 |
+| X319 | `file:.openspec-kit/bin/openspec-archive-rehearsal.mjs` | Rehearses archiving a change and merging it with a target, in temporary space | K242, K243, K244, K245, K246, K247, O74, O75, O76 |
+| X320 | `export:.openspec-kit/bin/openspec-archive-rehearsal.mjs#checkTree` | Merges a candidate commit with a target in a private object store and classifies conflicts and whitespace findings | K245, O75 |
+| X321 | `export:.openspec-kit/bin/openspec-archive-rehearsal.mjs#compareSynced` | Compares the working tree's specs with saved digests | K244, O74 |
+| X322 | `export:.openspec-kit/bin/openspec-archive-rehearsal.mjs#rehearseFromRef` | Archives a change from a committed source and writes the synchronized specs to a folder outside the repository | K243, O76 |
+| X323 | `export:.openspec-kit/bin/openspec-archive-rehearsal.mjs#rehearse` | Archives a change in a temporary copy, validates the specs, builds a temporary merge and optionally runs the integration check | K242, O75 |
+| X324 | `file:.openspec-kit/bin/openspec-native.mjs` | Runs a bare `openspec` command with the project's pinned runtime, else the global one | K222, O73 |
+| X325 | `file:.openspec-kit/bin/openspec-preflight.mjs` | Checks the OpenSpec runtime, contracts and placement before governed OpenSpec work | K229, K230, K232, K233, K234, K235, O59, O60, O61 |
+| X326 | `export:.openspec-kit/bin/openspec-preflight.mjs#findExecutable` | Finds a command on `PATH`, or returns null | K229, O61 |
+| X327 | `export:.openspec-kit/bin/openspec-preflight.mjs#resolveExecutable` | Finds a command on `PATH`, or fails `command_missing` | K229, O61 |
+| X328 | `export:.openspec-kit/bin/openspec-preflight.mjs#serializeWindowsCommand` | Builds the restricted `cmd.exe` command line for a Windows `.cmd` program | K230 |
+| X329 | `export:.openspec-kit/bin/openspec-preflight.mjs#completePreflight` | Says whether a preflight report is complete | K232 |
+| X330 | `export:.openspec-kit/bin/openspec-preflight.mjs#spawnPortableCommand` | Runs a program synchronously, through `cmd.exe` for a Windows `.cmd` | K230 |
+| X331 | `export:.openspec-kit/bin/openspec-preflight.mjs#run` | Runs the OpenSpec runtime or another program and fails on a start error or, when checked, a non-zero exit | K230 |
+| X332 | `file:.openspec-kit/bin/openspec-runtime.mjs` | Runs `./osgk runtime …` | K196, O73 |
+| X333 | `export:.openspec-kit/bin/openspec-runtime.mjs#main` | Runs `runtime prepare`, `runtime status` or `runtime exec` and prints the result | K196, O73 |
+| X334 | `file:.openspec-kit/bin/osgk-updater.mjs` | Installs or upgrades the kit in a project from a release or a candidate bundle | K200, K201, K202, K203, K204, K205, K206, K207, K208, K209, K210, K211, K212, K213, K214, K215, K216, K217, K218, K219, K220, K221, O62, O63, O64, O65, O66, O67, O68 |
+| X335 | `export:.openspec-kit/bin/osgk-updater.mjs#REPOSITORY` | The kit's GitHub repository name | K205 |
+| X336 | `export:.openspec-kit/bin/osgk-updater.mjs#STATE_SCHEMA` | The installed-state schema name | K205 |
+| X337 | `export:.openspec-kit/bin/osgk-updater.mjs#MANIFEST_SCHEMA` | The release-manifest schema name | K205 |
+| X338 | `export:.openspec-kit/bin/osgk-updater.mjs#COMPATIBILITY_SCHEMA` | The compatibility-manifest schema name | K205 |
+| X339 | `export:.openspec-kit/bin/osgk-updater.mjs#STATE_PATH` | The path of the installed-state file | K205 |
+| X340 | `export:.openspec-kit/bin/osgk-updater.mjs#BEGIN_MARKER` | The managed block's start marker | K206 |
+| X341 | `export:.openspec-kit/bin/osgk-updater.mjs#END_MARKER` | The managed block's end marker | K206 |
+| X342 | `export:.openspec-kit/bin/osgk-updater.mjs#canonicalize` | Serializes JSON with sorted keys | K205 |
+| X343 | `export:.openspec-kit/bin/osgk-updater.mjs#sha256` | SHA-256 of bytes, as hex | K205 |
+| X344 | `export:.openspec-kit/bin/osgk-updater.mjs#normalizeRepoPath` | Checks and normalizes a repository-relative path | K205 |
+| X345 | `export:.openspec-kit/bin/osgk-updater.mjs#splitManagedBlock` | Splits `AGENTS.md` into the text before, inside and after the managed block | K206 |
+| X346 | `export:.openspec-kit/bin/osgk-updater.mjs#validateReleaseManifest` | Checks a release manifest | K205 |
+| X347 | `export:.openspec-kit/bin/osgk-updater.mjs#validateCompatibilityManifest` | Checks a compatibility manifest | K205 |
+| X348 | `export:.openspec-kit/bin/osgk-updater.mjs#validateInstalledState` | Checks an installed-state record | K205 |
+| X349 | `export:.openspec-kit/bin/osgk-updater.mjs#recognizeCurrentState` | Reads the managed files of the working tree or a committed tree | K207, O63 |
+| X350 | `export:.openspec-kit/bin/osgk-updater.mjs#recognizeInstallation` | Compares the managed files with the installed state | K207, O63 |
+| X351 | `export:.openspec-kit/bin/osgk-updater.mjs#planTransformation` | Plans which managed files to add, replace and remove | K208 |
+| X352 | `export:.openspec-kit/bin/osgk-updater.mjs#applyTransformation` | Applies an upgrade plan to a worktree | K209 |
+| X353 | `export:.openspec-kit/bin/osgk-updater.mjs#applyInstallation` | Applies a first installation to a worktree | K209 |
+| X354 | `export:.openspec-kit/bin/osgk-updater.mjs#containedGitEnv` | Returns an environment that keeps Git inside the prepared worktree | K217 |
+| X355 | `export:.openspec-kit/bin/osgk-updater.mjs#runUpdaterCommand` | Runs a command and fails with a named code on error | K217 |
+| X356 | `export:.openspec-kit/bin/osgk-updater.mjs#resolveGitHubTopology` | Resolves the GitHub remote and default branch | K218, O65 |
+| X357 | `export:.openspec-kit/bin/osgk-updater.mjs#prepareUpgrade` | Prepares an upgrade in a new worktree and branch | K213, O62 |
+| X358 | `export:.openspec-kit/bin/osgk-updater.mjs#prepareInstall` | Prepares a first installation in a new worktree and branch | K214, O62 |
+| X359 | `export:.openspec-kit/bin/osgk-updater.mjs#publishPrepared` | Publishes a prepared branch through the integration helper | K216 |
+| X360 | `export:.openspec-kit/bin/osgk-updater.mjs#validateArchiveListing` | Checks a bundle's archive listing | K204 |
+| X361 | `export:.openspec-kit/bin/osgk-updater.mjs#requireGitHubCliVersion` | Checks the `gh` version | K202, O66 |
+| X362 | `export:.openspec-kit/bin/osgk-updater.mjs#runTarAttempt` | Runs one `tar` command | K204, O67 |
+| X363 | `export:.openspec-kit/bin/osgk-updater.mjs#extractBundle` | Lists, checks and extracts a bundle | K204, O67 |
+| X364 | `export:.openspec-kit/bin/osgk-updater.mjs#acquireCandidate` | Takes a local candidate bundle | K203, O67 |
+| X365 | `export:.openspec-kit/bin/osgk-updater.mjs#acquireRelease` | Downloads and verifies the latest release bundle | K202, O66 |
+| X366 | `export:.openspec-kit/bin/osgk-updater.mjs#attachPiCompatibility` | Adds the Pi diagnostic to a result | K220 |
+| X367 | `export:.openspec-kit/bin/osgk-updater.mjs#piCompatibilityRoot` | Chooses the folder the Pi diagnostic inspects | K220 |
+| X368 | `export:.openspec-kit/bin/osgk-updater.mjs#validateUpgradeSpecs` | Validates the incoming specs with OpenSpec | K219 |
+| X369 | `export:.openspec-kit/bin/osgk-updater.mjs#seedsHostProfile` | Says whether an upgrade seeds a host profile | K221 |
+| X370 | `export:.openspec-kit/bin/osgk-updater.mjs#runUpgradeCli` | Parses the upgrade arguments and runs the upgrade or install | K201 |
+| X371 | `export:.openspec-kit/bin/osgk-updater.mjs#main` | Runs the updater and prints its result | K200 |
+| X372 | `export:.openspec-kit/bin/osgk-updater.mjs#updaterFailureResult` | Turns an error into the updater's failure result | K200 |
+| X373 | `file:.openspec-kit/bin/osgk-upgrade.mjs` | An older entry point that runs `bin/osgk.mjs`; no kit code or text names it | K223 |
+| X374 | `file:.openspec-kit/bin/paseo-workspace.mjs` | Plans or creates the Paseo workspace for a governed branch, or checks a hosted session's placement | K226, K227, O70 |
+| X375 | `file:.openspec-kit/bin/pi-compatibility-preflight.mjs` | Reports whether the installed Pi can use the kit's bundled extension | K228, K231, O71, O72 |
+| X376 | `export:.openspec-kit/bin/pi-compatibility-preflight.mjs#inspectLegacyPiSelections` | Lists older kit selections in Pi's settings | K231, O72 |
+| X377 | `export:.openspec-kit/bin/pi-compatibility-preflight.mjs#inspectPiCompatibility` | Checks the Pi version, bundled source and older selections | K228, O71 |
+| X378 | `export:.openspec-kit/bin/pi-compatibility-preflight.mjs#renderPiCompatibility` | Turns the result into one sentence | K228 |
+| X379 | `export:.openspec-kit/bin/pi-compatibility-preflight.mjs#formatPiCompatibility` | Formats the result as text or JSON | K228 |
+| X380 | `file:.openspec-kit/bin/session-handoff.mjs` | Command-line entry of the session-handoff helper | K224, K225, O69 |
+| X381 | `export:.openspec-kit/bin/session-handoff.mjs#deriveTarget` | Reads the repository, branch, change and checkpoint from the working directory | K225, O69 |
+| X382 | `export:.openspec-kit/bin/session-handoff.mjs#main` | Parses and checks the flags, then calls the helper and prints its result | K224, K225, O69 |
+| X383 | `file:.openspec-kit/bin/target-creation-check.mjs` | Runs `./osgk target-creation-check` | K195 |
+| X384 | `export:.openspec-kit/bin/target-creation-check.mjs#runCreationCheck` | Parses the arguments, runs the check and prints the result | K195 |
+| X385 | `file:osgk` | The POSIX launcher: runs `node .openspec-kit/bin/osgk.mjs` with the arguments | K189 |
+| X386 | `file:osgk.cmd` | The Windows launcher: runs `node .openspec-kit\bin\osgk.mjs` with the arguments | K189 |
