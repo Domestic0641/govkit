@@ -5,7 +5,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 ## Review mapping (`W/drafts/review.mapping.md`, `W/drafts/review.md`)
 
 ### AD1 · `review.planning`, the drafted action
-- Units: DI-1
+- Units: DI-1, MN-1
 - Source: `W/drafts/review.md` › Actions › `review.planning`; `W/drafts/review.mapping.md` › "review.planning"
 - Target: `K/framework.md` › Actions › `review.planning` (the adopted card, `K/framework.md:678`)
 - Kind: whole item
@@ -41,7 +41,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD70 and AD71 (step `correction-reach`, Notes); AD173 (step `correction-reach` and the Notes sentence "Rework needs"); AD177 (Notes, paragraph (l))
 
 ### AD5 · `change-ledger` as drafted in `review.md`
-- Units: DI-5, HI-6, HI-7
+- Units: DI-5, HI-6, HI-7, MN-338, MN-343, MN-344, MN-347
 - Source: `W/drafts/review.md` › Information › `change-ledger`; `W/drafts/review.mapping.md` › Held items › H-I1, H-I2; the draft's opening paragraph: "The two Information items below are `framework.md`'s adopted `change-ledger` and `idea-ledger` items copied whole with this workflow's additions merged in place … the mapping's held items H-I1 to H-I4 name exactly what differs, and A4b adopts the differences and adds the Template fields when it moves the drafted templates" (`W/drafts/review.md:3`)
 - Target: `K/framework.md` › Information › `change-ledger` (`K/framework.md:2196`)
 - Kind: whole item
@@ -50,7 +50,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD57 (the same id in `complete.md`); AD26, AD43, AD44, AD45, AD69 (held additions to the same item); AD171 (the write rule "Review entry")
 
 ### AD6 · `idea-ledger` as drafted in `review.md`
-- Units: DI-6, HI-8, HI-9
+- Units: DI-6, HI-8, HI-9, MN-348
 - Source: `W/drafts/review.md` › Information › `idea-ledger`; `W/drafts/review.mapping.md` › Held items › H-I3, H-I4
 - Target: `K/framework.md` › Information › `idea-ledger` (`K/framework.md:2159`)
 - Kind: whole item
@@ -140,7 +140,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: none
 
 ### AD16 · example `examples/timeline.md`
-- Units: DI-73, HI-10, HI-29, HI-47
+- Units: DI-73, HI-10, HI-29, HI-47, MN-339
 - Source: `W/drafts/review.mapping.md` › H-T1–H-T6 (member H-T5: "one phrase of `templates/examples/timeline.md` entry 12 ("review-delivery pass" → "three lines pass")"); `W/drafts/execute.mapping.md` › H-T1–H-T6 (member H-T6: "`timeline.md` replacing K's"); `W/drafts/complete.mapping.md` › "Drafted templates and examples" (H-T6)
 - Target: `K/templates/examples/timeline.md` (a file exists there now; "review-delivery pass" occurs once in it, line 29)
 - Kind: template or example
@@ -203,7 +203,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD47 (the same kind of cleanup, in the `change` item's task order)
 
 ### AD23 · the explicit `blocked` routes of `review.planning` and `review.delivery` (review H-C1)
-- Units: HI-11
+- Units: HI-11, MN-336, MN-337, MN-342, MN-345, MN-346
 - Source: `W/drafts/review.mapping.md:132` (H-C1: "drop the two explicit `blocked` routes at adoption (they repeat the default; tooling T4)"); departure D9 (`W/drafts/review.mapping.md`, "Departures")
 - Target: `W/drafts/review.md` › `review.planning` › Routes, "- **blocked** → review.dispose" (line 96), and `review.delivery` › Routes (line 155); the Notes of each also say "The blocked route repeats the preamble's default only so the drafts render clean … A4b drops it at adoption" (lines 102, 161)
 - Kind: edit to a draft item
@@ -286,7 +286,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 ## Execute mapping (`W/drafts/execute.mapping.md`, `W/drafts/execute.md`)
 
 ### AD32 · `change.execute`, the drafted action
-- Units: DI-8, HI-33
+- Units: DI-8, HI-33, MN-291, MN-300
 - Source: `W/drafts/execute.md` › Actions › `change.execute`; `W/drafts/execute.mapping.md` › "change.execute", and Held items › H-K11 ("the line moves to the Records section … as drafted", `W/drafts/execute.mapping.md:72`)
 - Target: `K/framework.md` › Actions › `change.execute` (`K/framework.md:543`)
 - Kind: whole item
@@ -322,7 +322,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD43, AD45 (the evidence entry's properties and write rules)
 
 ### AD36 · template `change-ledger/blocker.md`
-- Units: DI-59, HI-29
+- Units: DI-59, HI-29, MN-433
 - Source: `W/drafts/execute.mapping.md:68` (H-T1–H-T6: "`templates/change-ledger/blocker.md` added where H-K3 places the entry"); "Drafted templates": "H-T2 (placement: H-K3)"
 - Target: `K/templates/change-ledger/blocker.md` (no file there now)
 - Kind: template or example
@@ -376,7 +376,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: none
 
 ### AD42 · `recovery.bounded`: when a session stops or is lost (execute H-R4)
-- Units: HI-23
+- Units: HI-23, MN-297
 - Source: `W/drafts/execute.mapping.md:62` (H-R4); departure D11
 - Target: `K/framework.md` › Rules › `recovery.bounded` (`K/framework.md:1757`), a paragraph "**When a session stops or is lost.**" after "How to escalate" (found once, `K/framework.md:1795`)
 - Kind: edit to an adopted item
@@ -430,7 +430,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD22
 
 ### AD48 · `model-roles`: the `live-check` role (execute H-K12)
-- Units: HI-30
+- Units: HI-30, MN-301, MN-426
 - Source: `W/drafts/execute.mapping.md:69` (H-K12)
 - Target: `K/framework.md` › Commands › `model-roles` › Definition, one sentence after "the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile" (found once, `K/framework.md:2514`)
 - Kind: edit to an adopted item
@@ -439,7 +439,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD34; AD152 (`model-roles` Definition)
 
 ### AD49 · `change.write` › `write-plan`: cite `evidence.live-behaviour-check` (execute H-K9)
-- Units: HI-31
+- Units: HI-31, MN-292
 - Source: `W/drafts/execute.mapping.md:70` (H-K9)
 - Target: `K/framework.md` › `change.write` › step `write-plan` › Ref
 - Kind: edit to an adopted item
@@ -448,7 +448,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD29, AD30 (the same step)
 
 ### AD50 · the explicit `blocked` route of `change.execute` (execute H-K10)
-- Units: HI-32
+- Units: HI-32, MN-296
 - Source: `W/drafts/execute.mapping.md:71` (H-K10); departure D8
 - Target: `W/drafts/execute.md` › `change.execute` › Routes, "- **blocked** → review.dispose" (line 64)
 - Kind: edit to a draft item
@@ -513,7 +513,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: none
 
 ### AD57 · `change-ledger` as drafted in `complete.md`
-- Units: DI-15, HI-40, HI-41
+- Units: DI-15, HI-40, HI-41, MN-288
 - Source: `W/drafts/complete.md` › Information › `change-ledger`; `W/drafts/complete.mapping.md` › Held items › H-I1 ("merged in `drafts/complete.md`"), H-I2 ("merged in `drafts/complete.md`"); the draft's opening paragraph: the item "starts from `drafts/review.md`'s whole draft and merges two additions in place (held items H-I1 and H-I2 of the mapping)" (`W/drafts/complete.md:3`)
 - Target: `K/framework.md` › Information › `change-ledger` (`K/framework.md:2196`)
 - Kind: whole item
@@ -686,7 +686,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD76; AD121 (the three reconciling sentences answer H-A4b-5, `W/drafts/routing.mapping.md:358`); AD159 ("**Start now.**" and "**Another repository.**")
 
 ### AD76 · preamble `open-items`: follow-ups for this target (routing H-R2)
-- Units: DI-19, HI-50
+- Units: DI-19, HI-50, MN-368
 - Source: `W/drafts/routing.md` › Preamble › `open-items` (line 90); `W/drafts/routing.mapping.md:190` (H-R2)
 - Target: `K/framework.md` › Preamble › `open-items` › Statement (`K/framework.md:137`; anchors "any blocker that stopped this action;" and "It applies only the lines routed here and never assesses, disposes or confirms them again.", each found once)
 - Kind: partial item
@@ -1056,7 +1056,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD1; AD166 (the drafted `review.planning`); AD165 (K `review.planning`, the same anchor at `K/framework.md:699`)
 
 ### AD117 · `change.execute`: Context and Profile after the owner's Q7 answer (routing H-A4b-1)
-- Units: HI-74
+- Units: HI-74, MN-290, MN-421
 - Source: `W/drafts/routing.mapping.md:276` (H-A4b-1)
 - Target: `W/drafts/execute.md` › `change.execute` (Context `same`, Profile `planner`)
 - Kind: recorded decision to apply
@@ -1074,7 +1074,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD48
 
 ### AD119 · live proof of the DIRECT wording (routing H-A4b-3)
-- Units: HI-76
+- Units: HI-76, MN-365
 - Source: `W/drafts/routing.mapping.md:278` (H-A4b-3)
 - Target: `routing.working-mode` › DIRECT, "in the adopted rule set before cutover"
 - Kind: open point
@@ -1083,7 +1083,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD80; AD272
 
 ### AD120 · the label re-read: the write shows the label it replaces (routing H-A4b-4)
-- Units: HI-77, HI-130
+- Units: HI-77, HI-130, MN-371, MN-432
 - Source: `W/drafts/routing.mapping.md:279` (H-A4b-4)
 - Target: command `session-label` and `routing.focus` › "Check before acting"
 - Kind: open point
@@ -1092,7 +1092,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD86, AD92; AD156; AD272
 
 ### AD121 · always-on sentences that read against design D10 (routing H-A4b-5, C3-2)
-- Units: HI-78, HI-88
+- Units: HI-78, HI-88, MN-353, MN-360, MN-361
 - Source: `W/drafts/routing.mapping.md:280-285` (H-A4b-5 (a) to (d)); `W/drafts/routing.mapping.md:354` (C3-2: "is part (a) of held item H-A4b-5")
 - Target: (a) `routing.primary-idea-first` › "The other sides" (the "Now" text found once, `W/drafts/routing.md:360`); (b) `routing.feedback`, after "A specific revision."; (c) `routing.entry-action` › "Latest admitted action"; (d) `routing.owner-messages` › "New requests and switches" and `routing.feedback` › "During execution"
 - Kind: open point
@@ -1101,7 +1101,7 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Overlaps: AD75 (the reconciling sentences of the preamble `follow-ups`, `W/drafts/routing.mapping.md:358`); AD122; AD273
 
 ### AD122 · the wording of the always-on set, D1 to D26 (routing H-A4b-6)
-- Units: HI-79
+- Units: HI-79, MN-354, MN-355, MN-356, MN-357
 - Source: `W/drafts/routing.mapping.md:287-312` (H-A4b-6, 25 entries; D21 has none)
 - Target: the Statements of the seven `Applies: always` rules, the `session-label` Definition and `routing.focus-reminder`'s Status, each entry naming its rule and paragraph
 - Kind: open point
@@ -1155,7 +1155,7 @@ The rows "Settlement of the held items" (`W/drafts/sessions.mapping.md:906`) set
 HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) that names A4b as the owner of H-S1 to H-S30 ("A4b adopts the drafts and applies each held text to `openspec-kit2/` and to the other drafts"); it is listed in AD142, the first of them.
 
 ### AD127 · `sessions.planner`, the drafted rule, and the state line (routing H-A6b-7)
-- Units: DI-43, HI-83, HI-127
+- Units: DI-43, HI-83, HI-127, MN-358, MN-425
 - Source: `W/drafts/sessions.md` › Rules › `sessions.planner` (line 7); `W/drafts/routing.mapping.md:326` (H-A6b-7); `W/drafts/sessions.mapping.md:916` (settlement of H-A6b-7)
 - Target: `K/framework.md` › Rules (new item)
 - Kind: whole item
@@ -1227,7 +1227,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD153 (H-S12)
 
 ### AD135 · `sessions.orchestration`, the drafted rule
-- Units: DI-51
+- Units: DI-51, MN-431
 - Source: `W/drafts/sessions.md` › Rules › `sessions.orchestration` (line 342)
 - Target: `K/framework.md` › Rules (new item)
 - Kind: whole item
@@ -1290,7 +1290,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: none
 
 ### AD142 · schema §6a: `same` reworded, and the context rule (H-S1; routing H-A6b-4)
-- Units: HI-91, HI-71, HI-124, HI-131
+- Units: HI-91, HI-71, HI-124, HI-131, MN-374, MN-375
 - Source: `W/drafts/sessions.mapping.md:158` (H-S1); `W/drafts/routing.mapping.md:273` (H-A6b-4); `W/drafts/sessions.mapping.md:913` (settlement of H-A6b-4)
 - Target: `K/schema/action-schema.md` › §6a: (a) the bullet that begins "`Context:` `same`" (found once, line 322); (b) after the paragraph that begins "Context rules that hold for every action (principle 13:" (found once, line 361)
 - Kind: schema edit
@@ -1299,7 +1299,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD162 (H-S21, `same` for `change.execute`); AD170 (H-S29 row 3, §6a "Isolation")
 
 ### AD143 · schema §7: the session trailer, and the line for a reset (H-S2)
-- Units: HI-92
+- Units: HI-92, MN-376
 - Source: `W/drafts/sessions.mapping.md:173` (H-S2)
 - Target: `K/schema/action-schema.md` › §7: the trailer block after `Osgk-Target:` (found once, line 391); after the paragraph that begins "`git log --format=%(trailers)` is the routing log." (found once, line 395)
 - Kind: schema edit
@@ -1318,7 +1318,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Adoption: none: "As it stands after adoption, word for word: `## session-launch · Session launch`" (`W/drafts/sessions.mapping.md:193`); the item records what the name refers to
 
 ### AD145 · `session-launch`: the Definition (H-S4)
-- Units: HI-94
+- Units: HI-94, MN-377
 - Source: `W/drafts/sessions.mapping.md:196` (H-S4); clause table at line 625
 - Target: `K/framework.md` › `session-launch` › Definition, whole (line 2684)
 - Kind: edit to an adopted item
@@ -1327,7 +1327,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD146, AD147
 
 ### AD146 · `session-launch`: the Effects (H-S5)
-- Units: HI-95
+- Units: HI-95, MN-378
 - Source: `W/drafts/sessions.mapping.md:205` (H-S5); clause table at line 642
 - Target: `K/framework.md` › `session-launch` › Effects, whole (line 2687)
 - Kind: edit to an adopted item
@@ -1345,7 +1345,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: none
 
 ### AD148 · `worktree`: the Definition (H-S7)
-- Units: HI-97
+- Units: HI-97, MN-379
 - Source: `W/drafts/sessions.mapping.md:223` (H-S7); clause table at line 651
 - Target: `K/framework.md` › `worktree` › Definition, whole (line 2718)
 - Kind: edit to an adopted item
@@ -1354,7 +1354,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD149
 
 ### AD149 · `worktree`: the Effects (H-S8)
-- Units: HI-98
+- Units: HI-98, MN-380
 - Source: `W/drafts/sessions.mapping.md:232` (H-S8); clause table at line 671
 - Target: `K/framework.md` › `worktree` › Effects, whole (line 2721)
 - Kind: edit to an adopted item
@@ -1363,7 +1363,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD148
 
 ### AD150 · `branch-cleanup`: the Definition (H-S9)
-- Units: HI-99
+- Units: HI-99, MN-381
 - Source: `W/drafts/sessions.mapping.md:241` (H-S9); clause table at line 679
 - Target: `K/framework.md` › `branch-cleanup` › Definition, whole (line 2411)
 - Kind: edit to an adopted item
@@ -1372,7 +1372,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD68 (complete H-K4 adds to the same Definition)
 
 ### AD151 · `branch-cleanup`: the Effects (H-S10)
-- Units: HI-100
+- Units: HI-100, MN-382, MN-427
 - Source: `W/drafts/sessions.mapping.md:250` (H-S10); clause table at line 692
 - Target: `K/framework.md` › `branch-cleanup` › Effects, whole (line 2414)
 - Kind: edit to an adopted item
@@ -1381,7 +1381,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD68; AD274
 
 ### AD152 · `model-roles`: the sentence that names `session-launch` (H-S11)
-- Units: HI-101
+- Units: HI-101, MN-383
 - Source: `W/drafts/sessions.mapping.md:259` (H-S11)
 - Target: `K/framework.md` › `model-roles` › Definition, first sentence ("Run read-only by `session-launch` and `reviewer-dispatch`, and by the presiding agent to compose a launch statement.", found once, line 2514)
 - Kind: edit to an adopted item
@@ -1390,7 +1390,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD48 (execute H-K12, the same item); AD118
 
 ### AD153 · `reviewer-dispatch`: how it waits (H-S12)
-- Units: HI-102
+- Units: HI-102, MN-384
 - Source: `W/drafts/sessions.mapping.md:269` (H-S12)
 - Target: `K/framework.md` › `reviewer-dispatch` › Definition, the sentence that begins "Starts exactly one fresh, contained, read-only reviewer session" (found once, line 2650)
 - Kind: edit to an adopted item
@@ -1399,7 +1399,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: none
 
 ### AD154 · preamble `blocked-route`: the question in the blocker entry (H-S13)
-- Units: HI-103
+- Units: HI-103, MN-385
 - Source: `W/drafts/sessions.mapping.md:279` (H-S13)
 - Target: `K/framework.md` › preamble `blocked-route` › Statement, third paragraph, after "(schema §4, where a step may stop)." (found once, line 35)
 - Kind: edit to an adopted item
@@ -1408,7 +1408,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD26 (the blocker entry's place, "preamble `blocked-route` or the ledger items"); AD44, AD69
 
 ### AD155 · `drafts/execute.md`: where the owner sees an executor's question (H-S14)
-- Units: HI-104
+- Units: HI-104, MN-386, MN-387
 - Source: `W/drafts/sessions.mapping.md:288` (H-S14)
 - Target: `W/drafts/execute.md` › `change.execute`: (a) Purpose (found once, line 13); (b) the blocked route's Information, closing clause (found once, line 69)
 - Kind: edit to a draft item
@@ -1417,7 +1417,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD32; AD50; AD113 (H-R17 edits the same Information line)
 
 ### AD156 · `session-label`: where the label is kept, and who writes it (H-S15)
-- Units: HI-105
+- Units: HI-105, MN-388, MN-389, MN-390
 - Source: `W/drafts/sessions.mapping.md:302` (H-S15)
 - Target: `W/drafts/routing.md` › `session-label` › Definition: (a) the paragraph "**Where it is kept.**" (found once); (b) "**Who writes it.**", after its first sentence (found once)
 - Kind: edit to a draft item
@@ -1426,7 +1426,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD92; AD122 (H-A4b-6 D25); AD120
 
 ### AD157 · `drafts/routing.md`: a third cleanup moment (H-S16)
-- Units: HI-106
+- Units: HI-106, MN-391, MN-392, MN-393, MN-394
 - Source: `W/drafts/sessions.mapping.md:316` (H-S16)
 - Target: `W/drafts/routing.md` › `routing.follow-up-outcomes` › "**Cleanup.**", "**A cleanup answer.**" (at its end), "**At the close.**" (the quoted sentence, found once); preamble `follow-ups` › "**Cleanup.**" ("**Cleanup.**" is found twice in the file, once in each named item)
 - Kind: edit to a draft item
@@ -1435,7 +1435,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD85, AD75
 
 ### AD158 · `drafts/routing.md`: adapter item A7 (H-S17)
-- Units: HI-107
+- Units: HI-107, MN-395
 - Source: `W/drafts/sessions.mapping.md:340` (H-S17)
 - Target: `W/drafts/routing.md` › `# Adapter` › "A7 · Launches", its whole text (`## A7 · Launches` found once)
 - Kind: edit to a draft item
@@ -1444,7 +1444,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD99
 
 ### AD159 · preamble `follow-ups`: "Start now" and "Another repository" (H-S18)
-- Units: HI-108
+- Units: HI-108, MN-396, MN-397, MN-398
 - Source: `W/drafts/sessions.mapping.md:349` (H-S18)
 - Target: `W/drafts/routing.md` › preamble `follow-ups`: "**Start now.**", its last sentence (found once); "**Another repository.**", step 3 (found once); the preamble topic's Kit source
 - Kind: edit to a draft item
@@ -1473,7 +1473,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Adoption: none: "As it stands after adoption, word for word" (`W/drafts/sessions.mapping.md:372`); the item records what the name refers to
 
 ### AD162 · `change.execute` and a profile for the executor (H-S21)
-- Units: HI-111, HI-132
+- Units: HI-111, HI-132, MN-399, MN-400, MN-401
 - Source: `W/drafts/sessions.mapping.md:375` (H-S21)
 - Target: (a) `W/drafts/execute.md` › `change.execute` › Context and Profile; (b) `K/framework.md` › `# Profiles`, a new item after `worker` (`## worker` found once, line 2742)
 - Kind: edit to a draft item
@@ -1482,7 +1482,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD32; AD268 ("`change.execute` at Context `fresh`", `C/design.md:372`, against "**Context:** same" here); "H-S21 with A6a's H-A4b-1 and H-A4b-2 | A4b, C1" (`W/drafts/sessions.mapping.md`, "Held for others")
 
 ### AD163 · `routing.focus`: two sentences (H-S22)
-- Units: HI-112
+- Units: HI-112, MN-402, MN-403, MN-404
 - Source: `W/drafts/sessions.mapping.md:403` (H-S22)
 - Target: `W/drafts/routing.md` › `routing.focus` › "**A label, not authority.**" (the quoted sentence, found once) and "**Admission at each action start.**" (after the quoted sentence, found once)
 - Kind: edit to a draft item
@@ -1491,7 +1491,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD86; AD121, AD122 ("held with A6a's H-A4b-5 and proved live by A4b with the rest of that set", `W/drafts/sessions.mapping.md:415`)
 
 ### AD164 · `change.propose`: what the approval of the meaning does (H-S23)
-- Units: HI-113
+- Units: HI-113, MN-405, MN-406
 - Source: `W/drafts/sessions.mapping.md:417` (H-S23); clause table at line 704
 - Target: `K/framework.md` › `change.propose` › step 5 `approve-meaning`, the sentence that begins "State what approval does:" (found once); route "meaning written" › Information ("and any planning-only exception, or none", found once)
 - Kind: edit to an adopted item
@@ -1500,7 +1500,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD103 (H-R6, the same step and route)
 
 ### AD165 · `review.planning` in `K/framework.md`: no second approval (H-S24)
-- Units: HI-114
+- Units: HI-114, MN-407, MN-408
 - Source: `W/drafts/sessions.mapping.md:434` (H-S24); clause table at line 716
 - Target: `K/framework.md` › `review.planning` (line 678): Purpose, second sentence (found once); step 8 `execute-now-or-hold`, whole (heading found once); routes "plan passed" and "hold" (unchanged)
 - Kind: edit to an adopted item
@@ -1509,7 +1509,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD1 (the drafted `review.planning` replaces this card); AD166
 
 ### AD166 · `review.planning` as drafted: no second approval, and the acceptance preview stays (H-S25)
-- Units: HI-115
+- Units: HI-115, MN-409, MN-410
 - Source: `W/drafts/sessions.mapping.md:467` (H-S25); clause table at line 738
 - Target: `W/drafts/review.md` › `review.planning`: Purpose, last sentence (found once); step 8 `execute-now-or-hold`, whole (heading found once); routes "plan passed" and "hold" (unchanged)
 - Kind: edit to a draft item
@@ -1518,7 +1518,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD1; AD165; AD116; AD268 ("they have the acceptance preview name each task's mark (H-S25)", `W/drafts/sessions.mapping.md`, "Held for others")
 
 ### AD167 · `owner.continue-or-stop`: a passed plan continues into execution (H-S26)
-- Units: HI-116
+- Units: HI-116, MN-411, MN-412, MN-413
 - Source: `W/drafts/sessions.mapping.md:498` (H-S26); clause table at line 758
 - Target: `K/framework.md` › `owner.continue-or-stop`: (a) "**Permission to act is not permission to continue.**", whole (found once); (b) Intent, last clause (found once); (c) Kit source, at its end
 - Kind: edit to an adopted item
@@ -1527,7 +1527,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: none
 
 ### AD168 · `owner.requests`: one request for a spanning correction (H-S27)
-- Units: HI-117
+- Units: HI-117, MN-414
 - Source: `W/drafts/sessions.mapping.md:520` (H-S27); clause table at line 767
 - Target: `K/framework.md` › `owner.requests` › "**One request for a spanning correction.**", whole (found once)
 - Kind: edit to an adopted item
@@ -1536,7 +1536,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: none
 
 ### AD169 · `owner.authority`: what the approval of a meaning reaches (H-S28)
-- Units: HI-118
+- Units: HI-118, MN-415, MN-416, MN-417
 - Source: `W/drafts/sessions.mapping.md:531` (H-S28); clause table at line 776
 - Target: `K/framework.md` › `owner.authority` (line 1802): (a) "**What an approval reaches.**", last clause (found once); (b) "**What an approval does not reach.**", first sentence (found once); (c) Kit source, at its end
 - Kind: edit to an adopted item
@@ -1545,7 +1545,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD39 (execute H-R1, "The envelope is the grant", the same rule)
 
 ### AD170 · H-S29 rows 1 to 3: the schema
-- Units: HI-119
+- Units: HI-119, MN-419
 - Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 1 to 3)
 - Target: `K/schema/action-schema.md` › §3 "Two kinds of review step" (found once, line 144); §4 "Approve, write, review" (found once only when the line break at lines 183–184 is read as a space); §6a "Isolation" (found once, line 373)
 - Kind: schema edit
@@ -1599,7 +1599,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD176; AD12, AD14, AD16, AD38 (the drafted copies moved to K)
 
 ### AD176 · H-S29 rows 14 to 18: the drafted examples in `W/drafts/templates/examples/`
-- Units: HI-119
+- Units: HI-119, MN-418
 - Source: `W/drafts/sessions.mapping.md:555` (H-S29, rows 14 to 18)
 - Target: `W/drafts/templates/examples/change-ledger-run.md`, `change-ledger/review.md`, `change-ledger/evidence.md`, `timeline.md`, `change-ledger/review-disposition.md`, at the line numbers each row gives
 - Kind: template or example
@@ -1608,7 +1608,7 @@ HI-131 is the row of "Held for others" (`W/drafts/sessions.mapping.md:1000`) tha
 - Overlaps: AD12, AD14, AD16, AD17, AD38 (the same drafted files); AD175
 
 ### AD177 · each action's considerations for the context rule (H-S30)
-- Units: HI-120
+- Units: HI-120, MN-420
 - Source: `W/drafts/sessions.mapping.md:598` (H-S30, thirteen rows (a) to (m))
 - Target: the Notes of thirteen actions, a paragraph "**Session context.**" at the end of each: in `W/drafts/routing.md` (`idea.intent`), `K/framework.md` (`idea.research`, `idea.propose-sequence`, `change.propose`, `change.write`, `research.execute`), `W/drafts/review.md` (`review.planning`, `review.worker`, `review.delivery`, `review.dispose`), `W/drafts/execute.md` (`change.execute`, `execute.worker`), `W/drafts/complete.md` (`change.complete`)
 - Kind: edit to a draft item
@@ -1679,7 +1679,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Adoption: none: withdrawn: "the rows keep their homes, which the steps' `Ref:` and `Produces:` fields already name: command `openspec-show`, fact `sequence.item-status`, and the record template and the route's writes." (`W/drafts/mechanics.mapping.md:50`)
 
 ### AD184 · change.write steps: what carries the reads and writes (H-M6)
-- Units: HI-142
+- Units: HI-142, MN-304
 - Source: `W/drafts/mechanics.mapping.md:54` (H-M6)
 - Target: `K/framework.md` › `change.write` (line 481), step `read-approved-meaning`
 - Kind: edit to an adopted item
@@ -1688,7 +1688,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD29, AD30, AD49 (the same action); AD270 (H17)
 
 ### AD185 · change.execute steps: what carries the reads and writes (H-M7)
-- Units: HI-143
+- Units: HI-143, MN-305
 - Source: `W/drafts/mechanics.mapping.md:65` (H-M7)
 - Target: `W/drafts/execute.md` › `change.execute`, steps `are-the-tasks-done`, `plan-executable`, `delegate-tasks`
 - Kind: edit to a draft item
@@ -1706,7 +1706,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD33; AD106
 
 ### AD187 · change.complete steps: what carries the reads and writes (H-M9)
-- Units: HI-145
+- Units: HI-145, MN-306, MN-307, MN-308
 - Source: `W/drafts/mechanics.mapping.md:87` (H-M9)
 - Target: `W/drafts/complete.md` › `change.complete`, steps `owner-acceptance`, `ready-to-archive`, `archive-change`, `links-and-integration-check`, `record-completion`
 - Kind: edit to a draft item
@@ -1715,7 +1715,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD53; AD104, AD105 (the same steps); AD264 (H-M86, named in step `links-and-integration-check`); AD270 (H19)
 
 ### AD188 · review.planning steps: what carries the reads and writes (H-M10)
-- Units: HI-146
+- Units: HI-146, MN-309, MN-310
 - Source: `W/drafts/mechanics.mapping.md:99` (H-M10)
 - Target: `W/drafts/review.md` › `review.planning`, steps `read-plan`, `objective-sound`, `solution-follows`
 - Kind: edit to a draft item
@@ -1724,7 +1724,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD1; AD166, AD116; AD270 (H17)
 
 ### AD189 · review.delivery steps: what carries the reads and writes (H-M11)
-- Units: HI-147
+- Units: HI-147, MN-311
 - Source: `W/drafts/mechanics.mapping.md:110` (H-M11)
 - Target: `W/drafts/review.md` › `review.delivery`, step `read-delivery`
 - Kind: edit to a draft item
@@ -1742,7 +1742,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD3
 
 ### AD191 · review.dispose steps: what carries the reads and writes (H-M13)
-- Units: HI-149
+- Units: HI-149, MN-312, MN-313
 - Source: `W/drafts/mechanics.mapping.md:128` (H-M13)
 - Target: `W/drafts/review.md` › `review.dispose`, steps `read-open-items`, `correction-reach`
 - Kind: edit to a draft item
@@ -1760,7 +1760,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD5; AD199 (H-M21, the same item as drafted in `complete.md`)
 
 ### AD193 · idea-ledger: what carries the reads and writes (H-M15)
-- Units: HI-151
+- Units: HI-151, MN-314
 - Source: `W/drafts/mechanics.mapping.md:145` (H-M15)
 - Target: `W/drafts/review.md` › `idea-ledger` › Definition
 - Kind: edit to a draft item
@@ -1844,7 +1844,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Adoption: none: withdrawn: "the rows keep their home, `command:openspec-archive`, whose own Definition already carries the reads and writes." (`W/drafts/mechanics.mapping.md:195`)
 
 ### AD202 · follow-ups: what carries the reads and writes (H-M24)
-- Units: HI-160
+- Units: HI-160, MN-315
 - Source: `W/drafts/mechanics.mapping.md:199` (H-M24)
 - Target: `W/drafts/routing.md` › preamble `follow-ups` › Statement
 - Kind: edit to a draft item
@@ -1880,7 +1880,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD79
 
 ### AD206 · routing.working-mode: what carries the reads and writes (H-M28)
-- Units: HI-164
+- Units: HI-164, MN-316
 - Source: `W/drafts/mechanics.mapping.md:227` (H-M28)
 - Target: `W/drafts/routing.md` › `routing.working-mode` › Statement
 - Kind: edit to a draft item
@@ -1889,7 +1889,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD80
 
 ### AD207 · routing.target: what carries the reads and writes (H-M29)
-- Units: HI-165
+- Units: HI-165, MN-317
 - Source: `W/drafts/mechanics.mapping.md:234` (H-M29)
 - Target: `W/drafts/routing.md` › `routing.target` › Statement
 - Kind: edit to a draft item
@@ -1979,7 +1979,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD90
 
 ### AD217 · follow-up: what carries the reads and writes (H-M39)
-- Units: HI-175
+- Units: HI-175, MN-318
 - Source: `W/drafts/mechanics.mapping.md:304` (H-M39)
 - Target: `W/drafts/routing.md` › command `follow-up` › Definition
 - Kind: recorded decision to apply
@@ -2053,7 +2053,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Adoption: none: withdrawn: "the row keeps its home, `not-mechanical`: item `A7` names no file, record or Git read or write, so there is no text to adopt." (`W/drafts/mechanics.mapping.md:350`)
 
 ### AD225 · sessions.planner: what carries the reads and writes (H-M47)
-- Units: HI-183
+- Units: HI-183, MN-319
 - Source: `W/drafts/mechanics.mapping.md:354` (H-M47)
 - Target: `W/drafts/sessions.md` › `sessions.planner` › Statement
 - Kind: edit to a draft item
@@ -2062,7 +2062,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD127
 
 ### AD226 · sessions.planner-session: what carries the reads and writes (H-M48)
-- Units: HI-184
+- Units: HI-184, MN-320
 - Source: `W/drafts/mechanics.mapping.md:361` (H-M48)
 - Target: `W/drafts/sessions.md` › `sessions.planner-session` › Statement
 - Kind: edit to a draft item
@@ -2098,7 +2098,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD131
 
 ### AD230 · sessions.launches: what carries the reads and writes (H-M52)
-- Units: HI-188
+- Units: HI-188, MN-321
 - Source: `W/drafts/mechanics.mapping.md:389` (H-M52)
 - Target: `W/drafts/sessions.md` › `sessions.launches` › Statement
 - Kind: edit to a draft item
@@ -2134,7 +2134,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD135
 
 ### AD234 · sessions.cleanup: what carries the reads and writes (H-M56)
-- Units: HI-192
+- Units: HI-192, MN-322
 - Source: `W/drafts/mechanics.mapping.md:417` (H-M56)
 - Target: `W/drafts/sessions.md` › `sessions.cleanup` › Statement
 - Kind: edit to a draft item
@@ -2143,7 +2143,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD136; AD270 (H14)
 
 ### AD235 · sessions.another-repository: what carries the reads and writes (H-M57)
-- Units: HI-193
+- Units: HI-193, MN-323
 - Source: `W/drafts/mechanics.mapping.md:424` (H-M57)
 - Target: `W/drafts/sessions.md` › `sessions.another-repository` › Statement
 - Kind: recorded decision to apply
@@ -2180,7 +2180,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD141; AD262 (H-M84)
 
 ### AD239 · the implementation of helper `osgk follow-up` (routing H-A1d-1), and its carriers (H-M61)
-- Units: HI-82, HI-197
+- Units: HI-82, HI-197, MN-324
 - Source: `W/drafts/mechanics.mapping.md:449` (H-M61)
 - Target: none in the drafts: the held item names the implementation of `osgk follow-up`; the note names its carriers for `W/conversion/mechanics/helpers.md` and `K/docs/rule-mechanics.md`
 - Kind: recorded decision to apply
@@ -2189,7 +2189,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD91; AD88; AD270 (H-A1d-1, H14)
 
 ### AD240 · route tasks done of change.execute: what carries the reads and writes (H-M62)
-- Units: HI-198
+- Units: HI-198, MN-325
 - Source: `W/drafts/mechanics.mapping.md:456` (H-M62)
 - Target: the held item execute H-K11 (`W/drafts/execute.mapping.md:72`), a note for A4b
 - Kind: recorded decision to apply
@@ -2198,7 +2198,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD51
 
 ### AD241 · route command integrate (route archived of change.complete): what carries the reads and writes (H-M63)
-- Units: HI-199
+- Units: HI-199, MN-326
 - Source: `W/drafts/mechanics.mapping.md:463` (H-M63)
 - Target: the held item complete H-K3 (`W/drafts/complete.mapping.md:68`), a note for A4b
 - Kind: recorded decision to apply
@@ -2207,7 +2207,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD67
 
 ### AD242 · the Context contingencies of actions change.propose and idea.intent: what carries the reads and writes (H-M64)
-- Units: HI-200
+- Units: HI-200, MN-327
 - Source: `W/drafts/mechanics.mapping.md:470` (H-M64)
 - Target: the held item review H-K1 (`W/drafts/review.mapping.md:133`), a note for A4b
 - Kind: recorded decision to apply
@@ -2279,7 +2279,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD92; AD156
 
 ### AD250 · review coverage: the query (H-M72)
-- Units: HI-208
+- Units: HI-208, MN-328, MN-329, MN-330
 - Source: `W/drafts/mechanics.mapping.md:526` (H-M72)
 - Target: `W/drafts/review.md` › `review.planning` › `read-plan` (line 27) and `review.delivery` › `read-delivery` (line 122), a note for A4b on each
 - Kind: recorded decision to apply
@@ -2288,7 +2288,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 - Overlaps: AD188 (H-M10), AD189 (H-M11); AD270 (H9)
 
 ### AD251 · correction round count: the query (H-M73)
-- Units: HI-209
+- Units: HI-209, MN-331, MN-332, MN-333
 - Source: `W/drafts/mechanics.mapping.md:533` (H-M73)
 - Target: `W/drafts/review.md:218`, `review.dispose` › `correction-reach`, a note for A4b
 - Kind: recorded decision to apply
@@ -2437,7 +2437,7 @@ The file's four summary lines (HI-133 to HI-136, `W/drafts/mechanics.mapping.md:
 These are the points that the A4b item names and that no mapping file holds as an item. `R` is `roadmaps/action-framework-conversion/roadmap.md`.
 
 ### AD267 · item 43 (d): schema §5's list of conditional records, and the schema's opening paragraph
-- Units: none (roadmap point)
+- Units: MN-29 (roadmap point)
 - Source: `R:864-865` ("It also takes item 43 (d): schema §5's list of conditional records, and the schema's opening paragraph that still calls it a draft."); `W/HANDOFF.md:106`, item 43 (d) ("Schema §5's list of conditional records ("The three today") misses `change › drafts` and the `idea-ledger` review conditions, and the schema's opening paragraph still calls it a draft for the owner's review. Takes it: A4b, with the last adoption.")
 - Target: `K/schema/action-schema.md`: §5, the sentence that begins "The three today" (found once, line 243); the opening paragraph, which begins "Draft for the owner's review" (found once, line 3)
 - Kind: schema edit
@@ -2446,7 +2446,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD111 (H-R13 edits schema §5)
 
 ### AD268 · the owner's 2026-11-15 execution decisions
-- Units: none (roadmap point)
+- Units: MN-295, MN-298, MN-299, MN-429 (roadmap point)
 - Source: `R:866-871` ("It applies the owner's 2026-11-15 execution decisions at adoption, as recorded decisions and not new design: `change.execute` at Context `fresh` with the executor's level taken from the plan's marks, the `do-here` and `delegate-tasks` pair, and the matching wording in the tasks template, `change.write` and the `worker` profile."); the decision, `R:94-100` ("**Execution.** One fresh executor runs at the highest level the plan marks, does the tasks at its own level itself, and hands down only the task groups the plan marks for a lower level or for isolation. … The drafted `do-here` and `delegate-tasks` pair stays, and Q7 point 2's single delegate step and its schema rule are dropped."); `roadmaps/action-framework-conversion/review.md:414` (F7)
 - Target: `W/drafts/execute.md` › `change.execute` (Context, Profile, steps `do-here` and `delegate-tasks`); `K/framework.md` › `change.write` (line 481); `K/framework.md` › `# Profiles` › `worker` (line 2742); the tasks template (`W/drafts/templates/change/tasks.md`; `K/templates/change/` does not exist)
 - Kind: recorded decision to apply
@@ -2455,7 +2455,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD117 (H-A4b-1), AD118 (H-A4b-2); AD162 (H-S21 sets `change.execute` to "**Context:** same" with the profile `executor`, where `R:868` says "Context `fresh`"; H-S21 says "This changes the last clause of the Q7 answer's point 1", `W/drafts/sessions.mapping.md:401`); AD29, AD30, AD49 (`change.write`); AD48 (`model-roles`); AD278
 
 ### AD269 · the owner's answer to Q14: the sentence of `routing.target` that names "roadmap" and "improvement"
-- Units: none (roadmap point)
+- Units: MN-16, MN-366 (roadmap point)
 - Source: `R:876-878` ("It applies the owner's answer to Q14: "roadmap" and "improvement" end at cutover, so A4b removes the sentence of `routing.target` that names them."); `W/drafts/routing.mapping.md:450` (O16); `W/drafts/routing.mapping.md:298` (H-A4b-6, D11)
 - Target: `W/drafts/routing.md` › `routing.target` › "Target kinds", the sentence "An idea with a sequence is what today's kit calls a roadmap; an idea left at its intent is what it calls an improvement." (the first clause is found once in `W/drafts/routing.md` and 0 times in `K/framework.md`)
 - Kind: recorded decision to apply
@@ -2464,7 +2464,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD81; AD122 (H-A4b-6, D11)
 
 ### AD270 · the helper list of `K/docs/rule-mechanics.md`, from A1d's inventory
-- Units: none (roadmap point)
+- Units: MN-110, MN-124, MN-125, MN-126, MN-127, MN-128, MN-334 (roadmap point)
 - Source: `R:871-872` ("It updates the helper list in `rule-mechanics.md` from A1d's inventory."); `W/drafts/mechanics.mapping.md:660-662` ("The helper list": "A4b uses that file to update `openspec-kit2/docs/rule-mechanics.md`."); `W/conversion/mechanics/helpers.md`
 - Target: `K/docs/rule-mechanics.md` (exists)
 - Kind: document edit
@@ -2473,7 +2473,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD184, AD185, AD187, AD188, AD189, AD191, AD193, AD202, AD217, AD234, AD239, AD242, AD250, AD251, AD252 (the H-M items whose notes name helpers H6, H9, H12, H14, H17, H19 and H-A1d-1)
 
 ### AD271 · the Ref lines that cite the pasted rules
-- Units: none (roadmap point)
+- Units: MN-424 (roadmap point)
 - Source: `C/design.md:381-382`; `W/drafts/sessions.mapping.md:1002` ("Which Ref lines cite the pasted rules | A4b | `sessions.planner-session`, `sessions.context` and the other pasted rules are shown with the actions that need them. A4b adds the Ref to those actions' steps when it adopts: `sessions.context` on the deciding step of every action with a route in the route table whose default is not "no choice"")
 - Target: the `Ref:` lines of steps of the actions in `W/drafts/sessions.mapping.md`, "Route table" (line 787), in the drafts and in `K/framework.md`
 - Kind: recorded decision to apply
@@ -2482,7 +2482,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD177 (H-S30, the same actions)
 
 ### AD272 · open point: the live proofs
-- Units: none (roadmap point)
+- Units: MN-17, MN-18, MN-422, MN-423 (roadmap point)
 - Source: `R:889-894` ("except the two live proofs A6a held for it: the DIRECT wording (H-A4b-3) and the label re-read (H-A4b-4), each proved live in the adopted rule set before cutover. A6b adds three exceptions: the live proof that admits `sessions.planner` to the always-on set; the written state line, added only if that live test shows the label is lost without one"); `W/drafts/sessions.mapping.md:1001`, `:1003`
 - Target: none; the results are records of the change (`C/design.md`, D5)
 - Kind: open point
@@ -2491,7 +2491,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD119 (H-A4b-3), AD120 (H-A4b-4), AD127 (`sessions.planner`, the state line); AD273
 
 ### AD273 · open point: the always-on wording
-- Units: none (roadmap point)
+- Units: MN-14, MN-15 (roadmap point)
 - Source: `C/design.md:383`; `R:874-875` ("H-A4b-1 to H-A4b-6 (the two borderline omissions of H-A4b-6 stand)"); `W/drafts/routing.mapping.md:287` (H-A4b-6)
 - Target: the passages of the always-on set, in the drafts that hold them
 - Kind: open point
@@ -2500,7 +2500,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD121 (H-A4b-5), AD122 (H-A4b-6); AD163 (H-S22); AD172 (H-S29 row 5); AD272
 
 ### AD274 · open point: the two cases of sessions that share the primary checkout, and their eight questions
-- Units: none (roadmap point)
+- Units: MN-428, MN-430 (roadmap point)
 - Source: `R:894-897` ("and the owner's decision on the two cases where several sessions share the primary checkout (`workspace/drafts/sessions.mapping.md`, "Sessions that share the primary checkout: the two cases")"); `W/drafts/sessions.mapping.md:1022` (the "Held for others" row); `W/drafts/sessions.mapping.md:1092` (the section: three questions under Case 1, five under Case 2)
 - Target: none named; "Nothing below is a rule, and nothing below decides either case." (`W/drafts/sessions.mapping.md:1094`)
 - Kind: open point
@@ -2509,7 +2509,7 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Overlaps: AD136 (`sessions.cleanup`); AD150, AD151 (H-S9, H-S10); AD67, AD68 (`integrate`, `branch-cleanup`)
 
 ### AD275 · the final drift sweep, and the accepted requirements not in a ledger
-- Units: none (roadmap point)
+- Units: MN-19, MN-171, MN-172, MN-173 (roadmap point)
 - Source: `R:898-903` ("A final drift sweep runs for every ledger from its own recorded base to A4b's base, so the adopted text matches the kit at cutover. It also places the accepted requirements that reached `main` after the ledgers were written, such as the two A6a recorded as "not in ledger" (`governed-review`, "A running local review is polled until it ends", and `change-completion`, "A reused result is recorded as reused").")
 - Target: the six `W/conversion/<workflow>/ledger.md`; `W/conversion/drift/register.md`; the adopted text
 - Kind: record
@@ -2553,3 +2553,325 @@ These are the points that the A4b item names and that no mapping file holds as a
 - Text: needs placing: a condition on the result, with no words of its own; the words are those of the H-S items
 - Depends on: AD144, AD145, AD146, AD147, AD148, AD149, AD150, AD151, AD152
 - Overlaps: AD139, AD140, AD141 (the adapter tables)
+
+## Found through the mentions (AD280 to AD282)
+
+Three things addressed to A4b that no mapping item numbers and no roadmap point names. Each was found while reading the `MN` units (step 4).
+
+### AD280 · the explicit `blocked` route of `change.complete` (complete D6)
+- Units: MN-286, MN-287
+- Source: `W/drafts/complete.mapping.md:140` ("**D6 (tooling). The blocked route is explicit.** As execute departure D8; A4b drops the repetition."); `W/drafts/complete.md:117` ("The blocked route repeats the preamble's default only so its Information can carry the blocker's content and the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4 of the review mapping); A4b drops the repetition at adoption.")
+- Target: `W/drafts/complete.md` › `change.complete` › Routes, "- **blocked** → review.dispose" (line 106, found once in the file), and the Notes sentence quoted above (line 117)
+- Kind: edit to a draft item
+- Text: needs placing: the departure gives no words, and "A4b drops the repetition" (`W/drafts/complete.mapping.md:140`) does not say whether the Notes sentence that explains the repetition goes with the route
+- Depends on: none
+- Overlaps: AD23, AD50 (the same tooling departure for the review actions and `change.execute`); AD53
+
+### AD281 · rows R209b to R214 and R268a, held at `change.write` › `write-plan` (execute mapping, "Rows held for other workflows")
+- Units: MN-74, MN-75, MN-294
+- Source: `W/drafts/execute.mapping.md:81` ("| R209b, R210, R211, R212, R213, R214, R268a | `change.write` › `write-plan` | A4b, the adopted change workflow (the seven cross-ledger warnings the change checker gained with this change; AF-11) | the proof method gate recorded in the plan; each affected agent behaviour listed as a change or preserve claim |")
+- Target: `K/framework.md` › `change.write` › step `write-plan` (`change.write` at line 481)
+- Kind: open point
+- Text: needs placing: the row names the rows and what they say, and gives no words and no place inside the step: "the proof method gate recorded in the plan; each affected agent behaviour listed as a change or preserve claim" (`W/drafts/execute.mapping.md:81`)
+- Depends on: none
+- Overlaps: AD49 (another held edit to `write-plan`); AD29 (the writer's task standard)
+
+### AD282 · the frame ledger's rows re-pointed from `review-delivery` (review mapping, "Renames")
+- Units: MN-136, MN-341
+- Source: `W/drafts/review.mapping.md:142` ("The frame ledger's 40 rows at `review-delivery` now split across three steps; the rows that belong to `documents-match-plan` (frame rows 725b, 1835b, 1836) and `outcome-evidenced` (frame row 1806a) are named in Part H of the distillation and listed here as a held re-pointing for the frame ledger (A4b's sweep), not changed.")
+- Target: `W/conversion/frame/ledger.md`, rows R725b (line 829), R1806a (line 1988), R1835b and R1836
+- Kind: record
+- Text: needs placing: the rows and their new steps are named; the new locator each row's cell takes is not written out ("listed here as a held re-pointing … not changed", `W/drafts/review.mapping.md:142`)
+- Depends on: AD2
+- Overlaps: AD275 (the final drift sweep, which the source calls "A4b's sweep")
+
+## Mentions that need no entry
+
+Reasons: `record of finished work`; `restates the roadmap`; `names A4b as the owner of AD<n>`; `method note`. The locator is the unit's line in `units.md`.
+
+| Unit | Locator | Reason |
+|---|---|---|
+| MN-2 | `R:240` | restates the roadmap |
+| MN-3 | `R:269` | restates the roadmap |
+| MN-4 | `R:525` | names A4b as the owner of AD119, AD120 |
+| MN-5 | `R:606` | restates the roadmap |
+| MN-6 | `R:647` | names A4b as the owner of AD164 to AD176 |
+| MN-7 | `R:655` | names A4b as the owner of AD142 to AD177, AD274 |
+| MN-8 | `R:691` | names A4b as the owner of AD279 |
+| MN-9 | `R:729` | names A4b as the owner of AD127 |
+| MN-10 | `R:828` | names A4b as the owner of AD179 to AD266 |
+| MN-11 | `R:831` | names A4b as the owner of AD179 to AD266 |
+| MN-12 | `R:845` | restates the roadmap |
+| MN-13 | `R:858` | restates the roadmap |
+| MN-20 | `R:913` | restates the roadmap |
+| MN-21 | `W/HANDOFF.md:13` | names A4b as the owner of AD1, AD32, AD53 |
+| MN-22 | `W/HANDOFF.md:56` | record of finished work |
+| MN-23 | `W/HANDOFF.md:57` | record of finished work |
+| MN-24 | `W/HANDOFF.md:60` | record of finished work |
+| MN-25 | `W/HANDOFF.md:66` | record of finished work |
+| MN-26 | `W/HANDOFF.md:92` | names A4b as the owner of AD29, AD30, AD31 |
+| MN-27 | `W/HANDOFF.md:93` | record of finished work |
+| MN-28 | `W/HANDOFF.md:95` | record of finished work |
+| MN-30 | `W/STATUS.md:81` | names A4b as the owner of AD121 |
+| MN-31 | `W/STATUS.md:84` | names A4b as the owner of AD119, AD120 |
+| MN-32 | `W/STATUS.md:85` | names A4b as the owner of AD119, AD120 |
+| MN-33 | `W/STATUS.md:90` | names A4b as the owner of AD122 |
+| MN-34 | `W/STATUS.md:331` | names A4b as the owner of AD1, AD32, AD53 |
+| MN-35 | `W/STATUS.md:341` | record of finished work |
+| MN-36 | `W/STATUS.md:343` | record of finished work |
+| MN-37 | `W/STATUS.md:384` | record of finished work |
+| MN-38 | `W/STATUS.md:385` | record of finished work |
+| MN-39 | `W/STATUS.md:422` | names A4b as the owner of AD281 |
+| MN-40 | `W/STATUS.md:429` | names A4b as the owner of AD268, AD278 |
+| MN-41 | `W/STATUS.md:443` | record of finished work |
+| MN-42 | `W/STATUS.md:445` | record of finished work |
+| MN-43 | `W/STATUS.md:510` | record of finished work |
+| MN-44 | `W/STATUS.md:528` | record of finished work |
+| MN-45 | `W/STATUS.md:537` | record of finished work |
+| MN-46 | `W/STATUS.md:538` | record of finished work |
+| MN-47 | `W/STATUS.md:557` | record of finished work |
+| MN-48 | `W/STATUS.md:580` | record of finished work |
+| MN-49 | `W/STATUS.md:581` | record of finished work |
+| MN-50 | `W/STATUS.md:603` | record of finished work |
+| MN-51 | `W/STATUS.md:682` | names A4b as the owner of AD121 |
+| MN-52 | `W/STATUS.md:683` | names A4b as the owner of AD121 |
+| MN-53 | `W/STATUS.md:685` | record of finished work |
+| MN-54 | `W/STATUS.md:688` | record of finished work |
+| MN-55 | `W/STATUS.md:722` | names A4b as the owner of AD122 |
+| MN-56 | `W/STATUS.md:723` | names A4b as the owner of AD121 |
+| MN-57 | `W/STATUS.md:728` | record of finished work |
+| MN-58 | `W/STATUS.md:750` | record of finished work |
+| MN-59 | `W/STATUS.md:823` | record of finished work |
+| MN-60 | `W/STATUS.md:860` | record of finished work |
+| MN-61 | `W/STATUS.md:899` | record of finished work |
+| MN-62 | `W/STATUS.md:918` | record of finished work |
+| MN-63 | `W/STATUS.md:936` | record of finished work |
+| MN-64 | `W/STATUS.md:941` | record of finished work |
+| MN-65 | `W/conversion/complete/audit.md:156` | record of finished work |
+| MN-66 | `W/conversion/complete/distillation.md:3` | method note |
+| MN-67 | `W/conversion/complete/distillation.md:105` | names A4b as the owner of AD280 |
+| MN-68 | `W/conversion/complete/distillation.md:347` | names A4b as the owner of AD280 |
+| MN-69 | `W/conversion/complete/distillation.md:352` | record of finished work |
+| MN-70 | `W/conversion/complete/for-owner.md:31` | names A4b as the owner of AD280 |
+| MN-71 | `W/conversion/complete/for-owner.md:76` | record of finished work |
+| MN-72 | `W/conversion/complete/for-owner.md:153` | record of finished work |
+| MN-73 | `W/conversion/complete/progress.md:226` | record of finished work |
+| MN-76 | `W/conversion/execute/distillation.md:3` | method note |
+| MN-77 | `W/conversion/execute/distillation.md:137` | method note |
+| MN-78 | `W/conversion/execute/distillation.md:301` | names A4b as the owner of AD26 |
+| MN-79 | `W/conversion/execute/distillation.md:370` | names A4b as the owner of AD50 |
+| MN-80 | `W/conversion/execute/distillation.md:374` | record of finished work |
+| MN-81 | `W/conversion/execute/for-owner.md:29` | names A4b as the owner of AD48 |
+| MN-82 | `W/conversion/execute/for-owner.md:43` | names A4b as the owner of AD50 |
+| MN-83 | `W/conversion/execute/for-owner.md:46` | names A4b as the owner of AD42 |
+| MN-84 | `W/conversion/execute/for-owner.md:47` | names A4b as the owner of AD52 |
+| MN-85 | `W/conversion/execute/for-owner.md:53` | names A4b as the owner of AD32 |
+| MN-86 | `W/conversion/execute/for-owner.md:70` | names A4b as the owner of AD52 |
+| MN-87 | `W/conversion/execute/for-owner.md:151` | names A4b as the owner of AD42 |
+| MN-88 | `W/conversion/execute/for-owner.md:152` | names A4b as the owner of AD42 |
+| MN-89 | `W/conversion/execute/for-owner.md:178` | names A4b as the owner of AD52 |
+| MN-90 | `W/conversion/execute/for-owner.md:200` | names A4b as the owner of AD42 |
+| MN-91 | `W/conversion/execute/for-owner.md:250` | names A4b as the owner of AD268 |
+| MN-92 | `W/conversion/execute/progress.md:11` | record of finished work |
+| MN-93 | `W/conversion/execute/progress.md:101` | names A4b as the owner of AD281 |
+| MN-94 | `W/conversion/execute/progress.md:155` | names A4b as the owner of AD42, AD52 |
+| MN-95 | `W/conversion/mechanics/README.md:11` | method note |
+| MN-96 | `W/conversion/mechanics/audit.md:381` | method note |
+| MN-97 | `W/conversion/mechanics/brief.md:101` | names A4b as the owner of AD254, AD255 |
+| MN-98 | `W/conversion/mechanics/brief.md:169` | names A4b as the owner of AD253 |
+| MN-99 | `W/conversion/mechanics/brief.md:223` | names A4b as the owner of AD258 |
+| MN-100 | `W/conversion/mechanics/brief.md:265` | names A4b as the owner of AD260 |
+| MN-101 | `W/conversion/mechanics/brief.md:500` | names A4b as the owner of AD263 |
+| MN-102 | `W/conversion/mechanics/brief.md:811` | names A4b as the owner of AD270 |
+| MN-103 | `W/conversion/mechanics/candidates.md:323` | names A4b as the owner of AD87, AD272 |
+| MN-104 | `W/conversion/mechanics/decisions.md:30` | method note |
+| MN-105 | `W/conversion/mechanics/decisions.md:115` | names A4b as the owner of AD127 |
+| MN-106 | `W/conversion/mechanics/decisions.md:118` | names A4b as the owner of AD127 |
+| MN-107 | `W/conversion/mechanics/decisions.md:146` | names A4b as the owner of AD272 |
+| MN-108 | `W/conversion/mechanics/decisions.md:659` | names A4b as the owner of AD254, AD257, AD259 |
+| MN-109 | `W/conversion/mechanics/decisions.md:832` | names A4b as the owner of AD270 |
+| MN-111 | `W/conversion/mechanics/decisions.md:1128` | names A4b as the owner of AD239 to AD242 |
+| MN-112 | `W/conversion/mechanics/decisions.md:1302` | record of finished work |
+| MN-113 | `W/conversion/mechanics/decisions.md:1313` | names A4b as the owner of AD250 |
+| MN-114 | `W/conversion/mechanics/decisions.md:1316` | names A4b as the owner of AD250 |
+| MN-115 | `W/conversion/mechanics/decisions.md:1318` | names A4b as the owner of AD251 |
+| MN-116 | `W/conversion/mechanics/decisions.md:1321` | names A4b as the owner of AD251 |
+| MN-117 | `W/conversion/mechanics/decisions.md:1330` | record of finished work |
+| MN-118 | `W/conversion/mechanics/decisions.md:1421` | names A4b as the owner of AD127 |
+| MN-119 | `W/conversion/mechanics/decisions.md:1441` | names A4b as the owner of AD253, AD272 |
+| MN-120 | `W/conversion/mechanics/for-owner.md:19` | record of finished work |
+| MN-121 | `W/conversion/mechanics/for-owner.md:20` | record of finished work |
+| MN-122 | `W/conversion/mechanics/for-owner.md:35` | names A4b as the owner of AD127 |
+| MN-123 | `W/conversion/mechanics/for-owner.md:72` | names A4b as the owner of AD87, AD272 |
+| MN-129 | `W/conversion/mechanics/progress.md:251` | method note |
+| MN-130 | `W/conversion/mechanics/progress.md:338` | record of finished work |
+| MN-131 | `W/conversion/mechanics/progress.md:346` | method note |
+| MN-132 | `W/conversion/mechanics/progress.md:350` | record of finished work |
+| MN-133 | `W/conversion/mechanics/progress.md:375` | names A4b as the owner of AD250 |
+| MN-134 | `W/conversion/mechanics/progress.md:376` | names A4b as the owner of AD251 |
+| MN-135 | `W/conversion/review/audit.md:217` | names A4b as the owner of AD5, AD6 |
+| MN-137 | `W/conversion/review/audit.md:320` | record of finished work |
+| MN-138 | `W/conversion/review/audit.md:488` | names A4b as the owner of AD27 |
+| MN-139 | `W/conversion/review/audit.md:489` | names A4b as the owner of AD28 |
+| MN-140 | `W/conversion/review/audit.md:498` | names A4b as the owner of AD27 |
+| MN-141 | `W/conversion/review/audit.md:499` | names A4b as the owner of AD28 |
+| MN-142 | `W/conversion/review/catalogue-additions.md:3` | method note |
+| MN-143 | `W/conversion/review/catalogue-additions.md:23` | names A4b as the owner of AD5 |
+| MN-144 | `W/conversion/review/distillation.md:3` | method note |
+| MN-145 | `W/conversion/review/distillation.md:77` | names A4b as the owner of AD29, AD30, AD31 |
+| MN-146 | `W/conversion/review/distillation.md:297` | method note |
+| MN-147 | `W/conversion/review/distillation.md:415` | names A4b as the owner of AD5 |
+| MN-148 | `W/conversion/review/distillation.md:429` | names A4b as the owner of AD23 |
+| MN-149 | `W/conversion/review/distillation.md:535` | record of finished work |
+| MN-150 | `W/conversion/review/for-owner.md:17` | names A4b as the owner of AD27, AD28 |
+| MN-151 | `W/conversion/review/for-owner.md:75` | names A4b as the owner of AD26 |
+| MN-152 | `W/conversion/review/for-owner.md:99` | names A4b as the owner of AD5, AD6 |
+| MN-153 | `W/conversion/review/for-owner.md:104` | names A4b as the owner of AD24 |
+| MN-154 | `W/conversion/review/for-owner.md:109` | names A4b as the owner of AD58 |
+| MN-155 | `W/conversion/review/for-owner.md:143` | record of finished work |
+| MN-156 | `W/conversion/review/for-owner.md:168` | names A4b as the owner of AD29, AD30, AD31 |
+| MN-157 | `W/conversion/review/for-owner.md:177` | names A4b as the owner of AD29, AD30, AD31 |
+| MN-158 | `W/conversion/review/progress.md:11` | record of finished work |
+| MN-159 | `W/conversion/review/progress.md:18` | record of finished work |
+| MN-160 | `W/conversion/review/progress.md:182` | names A4b as the owner of AD28 |
+| MN-161 | `W/conversion/review/progress.md:190` | record of finished work |
+| MN-162 | `W/conversion/review/progress.md:198` | record of finished work |
+| MN-163 | `W/conversion/review/progress.md:206` | record of finished work |
+| MN-164 | `W/conversion/review/progress.md:208` | record of finished work |
+| MN-165 | `W/conversion/routing/audit.md:264` | record of finished work |
+| MN-166 | `W/conversion/routing/audit.md:707` | record of finished work |
+| MN-167 | `W/conversion/routing/audit.md:708` | record of finished work |
+| MN-168 | `W/conversion/routing/audit.md:715` | record of finished work |
+| MN-169 | `W/conversion/routing/audit.md:723` | names A4b as the owner of AD121 |
+| MN-170 | `W/conversion/routing/audit.md:866` | record of finished work |
+| MN-174 | `W/conversion/routing/for-owner.md:20` | names A4b as the owner of AD119, AD120 |
+| MN-175 | `W/conversion/routing/for-owner.md:61` | names A4b as the owner of AD121, AD272 |
+| MN-176 | `W/conversion/routing/for-owner.md:62` | names A4b as the owner of AD122 |
+| MN-177 | `W/conversion/routing/for-owner.md:126` | names A4b as the owner of AD127 |
+| MN-178 | `W/conversion/routing/for-owner.md:128` | names A4b as the owner of AD127 |
+| MN-179 | `W/conversion/routing/for-owner.md:129` | names A4b as the owner of AD127 |
+| MN-180 | `W/conversion/routing/for-owner.md:138` | names A4b as the owner of AD119, AD120, AD122 |
+| MN-181 | `W/conversion/routing/for-owner.md:196` | names A4b as the owner of AD104 |
+| MN-182 | `W/conversion/routing/for-owner.md:243` | record of finished work |
+| MN-183 | `W/conversion/routing/for-owner.md:353` | names A4b as the owner of AD119, AD120 |
+| MN-184 | `W/conversion/routing/for-owner.md:358` | names A4b as the owner of AD119 |
+| MN-185 | `W/conversion/routing/for-owner.md:367` | names A4b as the owner of AD119, AD120 |
+| MN-186 | `W/conversion/routing/for-owner.md:402` | names A4b as the owner of AD122 |
+| MN-187 | `W/conversion/routing/for-owner.md:427` | names A4b as the owner of AD269 |
+| MN-188 | `W/conversion/routing/for-owner.md:431` | names A4b as the owner of AD269 |
+| MN-189 | `W/conversion/routing/for-owner.md:433` | names A4b as the owner of AD269 |
+| MN-190 | `W/conversion/routing/for-owner.md:435` | names A4b as the owner of AD269 |
+| MN-191 | `W/conversion/routing/for-owner.md:456` | names A4b as the owner of AD93 to AD99 |
+| MN-192 | `W/conversion/routing/for-owner.md:459` | names A4b as the owner of AD94 |
+| MN-193 | `W/conversion/routing/for-owner.md:461` | names A4b as the owner of AD94 |
+| MN-194 | `W/conversion/routing/for-owner.md:482` | record of finished work |
+| MN-195 | `W/conversion/routing/for-owner.md:483` | names A4b as the owner of AD122 |
+| MN-196 | `W/conversion/routing/for-owner.md:484` | names A4b as the owner of AD121 |
+| MN-197 | `W/conversion/routing/plain-language.md:13` | record of finished work |
+| MN-198 | `W/conversion/routing/plain-language.md:23` | names A4b as the owner of AD122 |
+| MN-199 | `W/conversion/routing/plain-language.md:34` | names A4b as the owner of AD122 |
+| MN-200 | `W/conversion/routing/plain-language.md:61` | method note |
+| MN-201 | `W/conversion/routing/plain-language.md:121` | method note |
+| MN-202 | `W/conversion/routing/plain-language.md:130` | names A4b as the owner of AD121 |
+| MN-203 | `W/conversion/routing/plain-language.md:131` | names A4b as the owner of AD121 |
+| MN-204 | `W/conversion/routing/plain-language.md:132` | names A4b as the owner of AD100 |
+| MN-205 | `W/conversion/routing/plain-language.md:134` | names A4b as the owner of AD122 |
+| MN-206 | `W/conversion/routing/plain-language.md:136` | names A4b as the owner of AD122 |
+| MN-207 | `W/conversion/routing/plain-language.md:138` | names A4b as the owner of AD122 |
+| MN-208 | `W/conversion/routing/plain-language.md:149` | names A4b as the owner of AD122 |
+| MN-209 | `W/conversion/routing/plain-language.md:155` | names A4b as the owner of AD122 |
+| MN-210 | `W/conversion/routing/plain-language.md:160` | names A4b as the owner of AD121 |
+| MN-211 | `W/conversion/routing/plain-language.md:161` | names A4b as the owner of AD122 |
+| MN-212 | `W/conversion/routing/plain-language.md:164` | names A4b as the owner of AD122 |
+| MN-213 | `W/conversion/routing/plain-language.md:167` | record of finished work |
+| MN-214 | `W/conversion/routing/plain-language.md:182` | record of finished work |
+| MN-215 | `W/conversion/routing/plain-language.md:254` | record of finished work |
+| MN-216 | `W/conversion/routing/progress.md:76` | record of finished work |
+| MN-217 | `W/conversion/routing/progress.md:208` | method note |
+| MN-218 | `W/conversion/routing/progress.md:219` | record of finished work |
+| MN-219 | `W/conversion/routing/progress.md:269` | record of finished work |
+| MN-220 | `W/conversion/routing/progress.md:325` | method note |
+| MN-221 | `W/conversion/routing/progress.md:341` | record of finished work |
+| MN-222 | `W/conversion/routing/progress.md:468` | record of finished work |
+| MN-223 | `W/conversion/routing/progress.md:514` | record of finished work |
+| MN-224 | `W/conversion/routing/progress.md:576` | names A4b as the owner of AD121 |
+| MN-225 | `W/conversion/routing/progress.md:578` | method note |
+| MN-226 | `W/conversion/routing/progress.md:585` | record of finished work |
+| MN-227 | `W/conversion/routing/progress.md:594` | record of finished work |
+| MN-228 | `W/conversion/routing/progress.md:597` | record of finished work |
+| MN-229 | `W/conversion/routing/progress.md:620` | record of finished work |
+| MN-230 | `W/conversion/routing/progress.md:628` | record of finished work |
+| MN-231 | `W/conversion/routing/progress.md:633` | record of finished work |
+| MN-232 | `W/conversion/routing/progress.md:648` | record of finished work |
+| MN-233 | `W/conversion/routing/progress.md:793` | record of finished work |
+| MN-234 | `W/conversion/routing/progress.md:1472` | names A4b as the owner of AD111 |
+| MN-235 | `W/conversion/routing/progress.md:1476` | names A4b as the owner of AD111 |
+| MN-236 | `W/conversion/routing/progress.md:1498` | record of finished work |
+| MN-237 | `W/conversion/routing/progress.md:1508` | record of finished work |
+| MN-238 | `W/conversion/routing/progress.md:1526` | names A4b as the owner of AD100 |
+| MN-239 | `W/conversion/routing/progress.md:1635` | record of finished work |
+| MN-240 | `W/conversion/routing/progress.md:1639` | record of finished work |
+| MN-241 | `W/conversion/routing/progress.md:1665` | record of finished work |
+| MN-242 | `W/conversion/routing/progress.md:1667` | record of finished work |
+| MN-243 | `W/conversion/routing/progress.md:1671` | record of finished work |
+| MN-244 | `W/conversion/routing/progress.md:1675` | record of finished work |
+| MN-245 | `W/conversion/routing/progress.md:1679` | record of finished work |
+| MN-246 | `W/conversion/routing/progress.md:1683` | record of finished work |
+| MN-247 | `W/conversion/routing/progress.md:1687` | record of finished work |
+| MN-248 | `W/conversion/routing/progress.md:1688` | record of finished work |
+| MN-249 | `W/conversion/routing/progress.md:1698` | record of finished work |
+| MN-250 | `W/conversion/routing/progress.md:1722` | record of finished work |
+| MN-251 | `W/conversion/routing/progress.md:1745` | names A4b as the owner of AD269 |
+| MN-252 | `W/conversion/routing/progress.md:1761` | names A4b as the owner of AD89 |
+| MN-253 | `W/conversion/routing/progress.md:1772` | record of finished work |
+| MN-254 | `W/conversion/routing/progress.md:1782` | record of finished work |
+| MN-255 | `W/conversion/routing/progress.md:1785` | record of finished work |
+| MN-256 | `W/conversion/routing/progress.md:1797` | record of finished work |
+| MN-257 | `W/conversion/routing/progress.md:1802` | record of finished work |
+| MN-258 | `W/conversion/sessions/README.md:49` | method note |
+| MN-259 | `W/conversion/sessions/README.md:56` | method note |
+| MN-260 | `W/conversion/sessions/audit.md:316` | names A4b as the owner of AD176 |
+| MN-261 | `W/conversion/sessions/audit.md:419` | names A4b as the owner of AD175, AD176 |
+| MN-262 | `W/conversion/sessions/for-owner.md:13` | method note |
+| MN-263 | `W/conversion/sessions/for-owner.md:136` | names A4b as the owner of AD274 |
+| MN-264 | `W/conversion/sessions/for-owner.md:229` | names A4b as the owner of AD274 |
+| MN-265 | `W/conversion/sessions/for-owner.md:240` | names A4b as the owner of AD268 |
+| MN-266 | `W/conversion/sessions/for-owner.md:250` | names A4b as the owner of AD162 |
+| MN-267 | `W/conversion/sessions/for-owner.md:262` | names A4b as the owner of AD127, AD272 |
+| MN-268 | `W/conversion/sessions/for-owner.md:265` | names A4b as the owner of AD155 |
+| MN-269 | `W/conversion/sessions/mentions.md:34` | names A4b as the owner of AD279 |
+| MN-270 | `W/conversion/sessions/mentions.md:35` | names A4b as the owner of AD279 |
+| MN-271 | `W/conversion/sessions/mentions.md:36` | names A4b as the owner of AD279 |
+| MN-272 | `W/conversion/sessions/mentions.md:37` | names A4b as the owner of AD279 |
+| MN-273 | `W/conversion/sessions/progress.md:41` | record of finished work |
+| MN-274 | `W/conversion/sessions/progress.md:44` | record of finished work |
+| MN-275 | `W/conversion/sessions/progress.md:45` | record of finished work |
+| MN-276 | `W/conversion/sessions/progress.md:170` | names A4b as the owner of AD117 |
+| MN-277 | `W/conversion/sessions/progress.md:221` | record of finished work |
+| MN-278 | `W/conversion/sessions/progress.md:527` | record of finished work |
+| MN-279 | `W/conversion/sessions/progress.md:534` | names A4b as the owner of AD151 |
+| MN-280 | `W/conversion/sessions/progress.md:581` | record of finished work |
+| MN-281 | `W/conversion/sessions/progress.md:639` | record of finished work |
+| MN-282 | `W/conversion/sessions/progress.md:641` | record of finished work |
+| MN-283 | `W/drafts/complete.mapping.md:3` | method note |
+| MN-284 | `W/drafts/complete.mapping.md:61` | method note |
+| MN-285 | `W/drafts/complete.mapping.md:63` | method note |
+| MN-289 | `W/drafts/execute.mapping.md:3` | method note |
+| MN-293 | `W/drafts/execute.mapping.md:53` | method note |
+| MN-302 | `W/drafts/mechanics.mapping.md:5` | method note |
+| MN-303 | `W/drafts/mechanics.mapping.md:14` | method note |
+| MN-335 | `W/drafts/review.mapping.md:3` | method note |
+| MN-340 | `W/drafts/review.mapping.md:116` | method note |
+| MN-349 | `W/drafts/routing.mapping.md:3` | method note |
+| MN-350 | `W/drafts/routing.mapping.md:172` | method note |
+| MN-351 | `W/drafts/routing.mapping.md:174` | method note |
+| MN-352 | `W/drafts/routing.mapping.md:269` | method note |
+| MN-359 | `W/drafts/routing.mapping.md:351` | method note |
+| MN-362 | `W/drafts/routing.mapping.md:395` | names A4b as the owner of AD121 |
+| MN-363 | `W/drafts/routing.mapping.md:405` | names A4b as the owner of AD121 |
+| MN-364 | `W/drafts/routing.mapping.md:411` | names A4b as the owner of AD117, AD118 |
+| MN-367 | `W/drafts/routing.md:3` | method note |
+| MN-369 | `W/drafts/sessions.mapping.md:7` | method note |
+| MN-370 | `W/drafts/sessions.mapping.md:13` | method note |
+| MN-372 | `W/drafts/sessions.mapping.md:140` | method note |
+| MN-373 | `W/drafts/sessions.mapping.md:142` | method note |
