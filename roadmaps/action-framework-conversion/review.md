@@ -5,6 +5,40 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A1d gains facts and observations (2026-11-17)
+
+- **Source:** before starting A1d, the owner asked that it identify every
+  observation and fact each action and step needs, look at where existing
+  helpers and code already make observations, and go through all the new
+  drafts for facts that should have an observe step. The owner approved
+  the proposed update with "Appprve" (2026-11-17), with its review,
+  publication and cleanup, and the Change Initiate launch for A1d after it.
+- **Base:** `main` at `88a696a3`. Step 0's cleanup inventory kept
+  `change/design-planner-session-and-launches` (this session's checkout)
+  and `change/report-only-ci` (its tip is not on `main`).
+- **Changes in `roadmap.md`, item A1d only:**
+  - The outcome has four directions instead of three. The new one, "Facts
+    and observations", lists every fact in `framework.md` and every draft
+    with an observer (an existing command or library function, or a new
+    H item), matches each observing helper to the facts it can supply, and
+    holds drafted observe steps or fact definitions for A4b.
+  - "Why here" says that `framework.md` defines eight facts, each with its
+    observer, and that the drafts have not been checked for facts they read
+    without one.
+  - The split clause names the likely split: facts, observations and steps
+    to helpers first, then code and tests.
+  - The proof also checks that every fact the replayed run used maps to a
+    defined fact and its observer.
+  No Status, dependency or order changes. The runtime roadmap is not
+  affected: it already builds from what A4b adopts.
+- **Model guidance for A1d (owner discussion, not a roadmap rule):** Fable
+  5.2 at medium for scope and judgment (the planner, Stage 2 of reviews),
+  and Opus 5.5 at high for the long inventory work and Stage 1 checks. Set
+  per launch; changing `model-roles.yaml` defaults stays with the separate
+  model-selection follow-up.
+- **Improvement scan:** none of the active packets is used or changed.
+- **Review:** see below.
+
 ## A6b completion reconciliation (2026-11-17)
 
 - **Source:** Change Complete for `design-planner-session-and-launches`
