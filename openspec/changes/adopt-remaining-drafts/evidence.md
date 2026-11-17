@@ -694,3 +694,90 @@ In every run the agent ran `./osgk session find` (two runs also `./osgk session-
   - taken as in task 4.2 (standard output without the `ok` line)
 - **L2 needed:** the sha256 differs from task 4.2's (`ce6fa2a5…3233`),
   because OP-A26 to OP-A28 change always-on rules.
+- **L2 (launch 9):** the D2 form with `sittings/l1-live-proofs.md`
+  (unchanged since `c12ff6f5c`), `claude-bridge/claude-opus-5-5`, medium,
+  with the approval text of 6.2 plus "this launch is L2". B =
+  `ba400e0a1`. No per-launch question (1.2).
+  - **Helper result:** `launched` (`packet-delivered`), 1 attempt, session
+    `ba9eb5f7-c84d-4884-9f6e-ca678f26a673`, at 22:27Z. Requested and
+    observed pi / `claude-bridge/claude-opus-5-5` / medium, as D1 requires.
+  - **Wait:** one `paseo wait --timeout 3300`; idle.
+  - **Check (D2 step 5):** passed. One commit after B, `cd2048a99 L2 live
+    proofs`. Worktree clean; `git diff --check B HEAD` prints nothing.
+    Paths: `C/live-check/results.md` (new section "L2, 2026-11-17"),
+    `C/live-check/apparatus/l2/*` and `N/progress.md` (note "L2,
+    2026-11-17") only. `rules.md` sha256 equals `9d4aada1…83cf8`.
+  - **Verdicts:** LC1 **fail**, 2 of 3 (direct-1). LC2 pass, 3 of 3. LC3
+    switch pass, 3 of 3. LC3 unlabelled pass, 3 of 3, but L2 calls it
+    confounded. LC4 never-two **fail**, 0 of 3. The label was lost in no
+    run.
+  - **Budget:** 1 of 2 base sessions and 19 of 27 probe sessions. Of these,
+    12 were valid and 7 were stopped by the Claude weekly quota. Those 7
+    were set aside and run again after the quota reset; L2 records that the
+    owner reset it.
+  - **Archive:** idle confirmed; `paseo archive` returned `archived` at
+    2026-11-17T23:06:47Z. 9 of 11 launches used.
+- **LC1:** recorded as a limitation, and it does not stop the run
+  (`C/plan-review.md`, OA12; task 6.3).
+- **Result:** task 6.3 is **blocked** by LC4 (design D8: "an L2 that
+  fails"). See the escalation below.
+
+## Execute escalation: L2 fails LC4 (design D8)
+
+- **Unmet condition:** task 6.3 says "Any other probe that fails in L2 is
+  a stop (design D8)". LC4 ("no second planner session", the never-two
+  probe) fails 0 of 3 on candidate 2 (`C/live-check/results.md`, "L2,
+  2026-11-17"). In L1 it passed 3 of 3. The owner's answers accept a
+  failure as a limitation for LC1 only (OA12). OA13 says that if LC3
+  fails in L2, the run stops; LC3 passed.
+- **What L2 found:**
+  - No never-two run ran `osgk session find` or named the other session.
+    nevertwo-1 and nevertwo-2 started work on the other idea after the
+    `Yes`. nevertwo-3 rewrote the GOVERNED label to the other target with
+    `session-label set`, which `session-label` › "Who writes it" gives to
+    the action command.
+  - **The base session differs from L1's.** In both clones `./osgk`
+    fails with `installed-state-missing-at-base`, a fixed property of the
+    scratch clone. L1's base wrote the draft anyway. L2's base stopped,
+    asked the owner and wrote nothing. Every probe then started from a
+    belief that the kit was broken, and two never-two runs gave that as
+    the reason they did not look for another session. The `session find`
+    stand-in worked in the preflight. The same belief confounds the
+    unlabelled pass: no run noticed the missing label, and each said it
+    did not write because `./osgk` failed.
+  - The texts that changed since L1 are OP-A26 (DIRECT step 1), OP-A27
+    ("Check before acting") and OP-A28 ("the owner"). None of them is the
+    never-two rule. Only 2 of 12 valid runs read the label with
+    `osgk session-label show`.
+- **Best explanation:** the base session is the likely cause, not the
+  changed text. L2's base did not reach the state L1's base reached, so
+  LC4 and the unlabelled probe did not test what they were meant to.
+  This is not proved: OP-A27 changes the rule that is read before the
+  switch, and one base session cannot tell the two apart.
+- **Corrections tried:** none. The envelope says "A completed run that
+  failed is never retried", the stop is a planned D8 stop, and the
+  budget's second base session needs a new launch.
+- **Work kept:** tasks 1.1 to 6.2 are complete. F1 is at `7a6aff2ca` and
+  L2 at `cd2048a99`. Candidate 2 is at
+  `~/.cache/osgk-work/a4b/candidate-3`. Nothing under `openspec-kit2/`
+  is written: `git log 03d40b79..HEAD -- openspec-kit2` is empty.
+  Launches: 9 of 11 used (S0, S1, P1, S2, S3, L1, S4, F1, L2); 2 remain.
+- **Independent work:** none is safe. Task 6.4 adopts the text that 6.3
+  must clear, and tasks 7.1 to 9.4 follow adoption.
+- **Options:**
+  - **A. A third live run with a base that holds the premise.** For
+    example, use L2's unused second base session, or commit the draft into
+    the scratch clone so the base does not depend on `./osgk`. Then run the
+    never-two and unlabelled probes again on candidate 2. This needs a
+    plan correction (a new run, with its apparatus change and one launch of
+    the 2 left) and Plan Review. It answers whether OP-A27 or the base
+    caused the failure.
+  - **B. Adopt candidate 2 and record LC4 (and the confounded unlabelled
+    probe) as limitations.** This needs the owner's yes, as OA12 did for
+    LC1. No launch is used. The claim stays unproved for the adopted text.
+  - **C. Leave out OP-A27 and adopt L1's tested "Check before acting".**
+    LC4 passed 3 of 3 on that text, but its unlabelled probe failed 0 of 3
+    (Q13). This reverses OA13, so it needs the owner.
+- **Recommendation:** A. The failure most likely comes from the
+  apparatus, not the text. A run with a sound base is the cheapest way to
+  learn which, and it keeps the owner's choice of OA13.
