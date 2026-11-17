@@ -786,7 +786,7 @@ where the two meet.
 
 - **Status:** Proposed.
 - **Outcome:** One inventory, kept in the roadmap workspace, that works in
-  three directions:
+  four directions:
   - **Steps to helpers.** Every step in the thirteen actions and the A6a
     and A6b designs that reads or writes by fixed procedure is named to an existing
     kit command, a fact and the helper that reads it, an existing H item in
@@ -816,13 +816,26 @@ where the two meet.
     gap. Tests of code that v2 retires, such as the context binding, are
     recorded as retired with it.
 
+  - **Facts and observations.** Every fact that an action or step needs, in
+    `framework.md` and in every draft (A1a, A1b, A1c, A6a and A6b), is
+    listed: what it is, where it comes from and when it is read. Each one
+    is given an observer: an existing kit command or library function that
+    already reads it, or a new H item. Each helper and library function
+    that reads project, Git, OpenSpec or session state is matched to the
+    facts it can supply, so that facts read twice or not at all show. Where
+    a step relies on a fact that the agent would otherwise remember or
+    reconstruct, a drafted observe step or fact definition is held for
+    A4b. Owner, 2026-11-17.
+
   Steps that now spell out the mechanics in prose, and any gap found, get
   drafted rewrites held for A4b.
 - **Why here:** The conversion read the kit's standards, skills and specs,
   but hardly its code or tests. The A1a and A1b drafts were not checked
   against `rule-mechanics.md`, which has not been revisited since 2026-10.
   The extension's failure codes and most `.openspec-kit/lib/` rules appear
-  nowhere in the design. Accounting for them before adoption keeps the
+  nowhere in the design. `framework.md` defines eight facts, each with the
+  helper that observes it. No one has checked whether the drafts' steps
+  read every fact they need through a defined fact and its observer. Accounting for them before adoption keeps the
   cutover from dropping them silently, and is cheaper than revising adopted
   text later.
 - **Dependencies:** A1c, A6a, A6b.
@@ -831,14 +844,16 @@ where the two meet.
     them.
   - Nothing under `openspec-kit2/` changes; A4b carries the results there.
   - If Change Initiate finds it too large for one change, A1d splits through
-    a roadmap update into steps and code, then the tests pass.
+    a roadmap update: facts, observations and steps to helpers first, then
+    code and tests.
 - **Primary real-use proof:** Replay `draft-execute-workflow`'s Change
   Complete run against the drafted `change.complete`. Every step done there
   by hand maps to a named helper or H item, including the pre-integration
   check on the merged tree, the session-file mapping for the cost record,
   and the link and evidence steps. Every failure code that run hit
   (`osgk-native-bash-overlap-unsupported`, `osgk-native-timeout`) maps to
-  its home in the design.
+  its home in the design. Every fact that run used maps to a defined fact
+  and its observer.
 
 ### A4b. Adopt the remaining drafts
 
