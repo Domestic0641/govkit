@@ -54,3 +54,8 @@
 - `openspec-archive-rehearsal.mjs --compare-synced /tmp/osgk-complete-htlc/rehearsal-saved.json`: `passed`, no divergent paths.
 - The active change has no working copy; it exists only at the archive path. No link rewrites were needed.
 - Paseo workspace `wks_c2e0b3eede46be52` and its worktree are retained (human-managed).
+
+## Completion: pre-integration gate on the integrated tree
+- Integrated tree I = `592c72ac5140246249a687129e590feee6a8bb1b` (T is an ancestor of the completion tip, so I is the completion tip's tree); T = `73606714316bc57a3fa64da59ddc42850b68bb1e`; X (rehearsal tree) = `60454bfdd989dd35351ba17f1abe21ed8f11117c`.
+- `./osgk integration-check run --ref <throwaway two-parent commit> --practice /tmp/osgk-complete-htlc/rehearsal-saved.json`: `pre-integration check: reused from 60454bfdd989dd35351ba17f1abe21ed8f11117c`; reason `only-evidence-differs`; declaration `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`. Reused, not a fresh pass.
+- Strict spec validation: 29 of 29 passed. `git diff --check`: clean.
