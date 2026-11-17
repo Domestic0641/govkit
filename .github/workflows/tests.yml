@@ -20,12 +20,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm install -g @fission-ai/openspec@1.14.1
+      - name: Prepare pinned OpenSpec runtime
+        run: ./osgk runtime prepare --approve
       - name: Host facts
         run: |
           nproc

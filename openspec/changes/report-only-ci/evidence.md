@@ -26,3 +26,9 @@
   3. Accept E2 as post-integration evidence: the first push-to-`main` run after Change Complete supplies the run URL, `nproc`/memory and lane totals, recorded by a follow-up; this changes the plan's E2 and 3.2–3.4.
 - Recommendation: option 1 is the smallest proof but needs the owner's approval of the temporary trigger and a plan amendment (spec/design say "no other triggers"); otherwise option 3 with a planned post-integration evidence step.
 - Independent work done: tasks 1.1–3.1; `openspec validate report-only-ci --strict` passes. Tasks 3.2 (dispatch part), 3.3, 3.4 and 4.1 wait on the decision.
+
+## Hosted run 1 and fix cycle 1 (tasks 3.2, 3.3)
+
+- Temporary trigger `push: branches: [main, change/report-only-ci]` pushed at `HEAD` after `48e6200a1`. Run https://github.com/Domestic0641/openspec-governance-kit/actions/runs/44015956304: Fast tier passed; Change lane failed (exit 1); artifact step ran.
+- Cause 1: `actions/checkout` is shallow, so tests needing history/tags failed (`v1.10.0^{commit}`, `v1.12.0^{commit}` unknown; `ratchet-base-unresolved`). Cause 2: the pinned OpenSpec runtime store was absent (`runtime_store_unavailable: /home/runner/.local/share/osgk/rt`), failing the archive-rehearsal tests as `setup-failed`.
+- Fix (fix cycle 1 of 3): `fetch-depth: 0` on checkout, and a step `./osgk runtime prepare --approve` before the tests. Checked locally: the prepare command succeeds into an empty temporary HOME. No change to limits, lifecycle or lock contract.
