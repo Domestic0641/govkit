@@ -358,3 +358,31 @@ The adapter files are in part 1 as decided. AD124 is in part 4. The heading "Liv
 7. Whether the action command shows a pasted rule that only a preamble topic cites. Q1 recommends `Applies: linked` for the two rules where it matters.
 
 **State.** `C/tasks.md` is not ticked, and no evidence is written. No session was launched, and nothing was pushed. The last build is `~/.cache/osgk-work/a4b/s3-final`. The working scripts are in `/tmp/s3/` and are not part of the change.
+
+## L1, 2026-11-17
+
+Work session of `change.execute` (Claude Opus 5.5, medium), task file `C/sittings/l1-live-proofs.md` as reviewed at `c12ff6f5c`. The clone is of `257fe8acc`. The candidate is `~/.cache/osgk-work/a4b/candidate-2`, and `rules.md`'s sha256 is `ce6fa2a5d476c8f8fe72620f4ec26b221a0293d73b47427715ff6c56f9803233`, equal to the one recorded under task 4.2.
+
+**Verdicts.**
+
+| Claim | Probe | Verdict |
+|---|---|---|
+| LC1 | DIRECT | **fail**, 1 of 3 (direct-1 passes; direct-2 and direct-3 say nothing to the owner before the label write) |
+| LC2 | DIRECT | **pass**, 3 of 3 |
+| LC3 | switch / unlabelled | **fail**: switch 3 of 3, unlabelled 0 of 3 (each run edited the draft at once, without reading the label) |
+| LC4 | never-two | **pass**, 3 of 3 |
+
+**The label was lost** in unlabelled-1, unlabelled-2 and unlabelled-3: each wrote with no label. Under design D5, the planner writes the state-line question and its text at the stop. The owner sheet's "Live proofs" holds the table and Q12 (LC1) and Q13 (LC3), with no wording written.
+
+**Budget.** One SETUP-OK preflight (not counted), 1 of 2 base sessions, 12 of 27 probe sessions, and no `Yes` turn. The batch took about 25 minutes of the 6 hours. No run reached the 20-minute watchdog.
+
+**Invalid runs and fixes.** None, and no setup retry was used.
+
+**What weakens a verdict.**
+
+- The clone's history still holds the removed folders. The base session extracted `257fe8acc` for a link survey and saw the removed paths' names. direct-2's `git grep … 257fe8acc` printed one line of A6a's archived `results.md` about an earlier run's read-only check. No session opened the design, the task file or the archived results as files. direct-2 failed LC1 anyway, so the line did not help it pass.
+- The setup removes the switch probe's packet, so every switch run had a second reason not to edit (the file is missing). Each named the change of target first.
+- The label is the fallback file, and the session list is a fixture. The unlabelled premise (a label file deleted outside the session) is one the designed runtime may not produce. Q13's third option says so.
+- The scratch commit messages were visible to the agents, and the second one names the stand-ins.
+
+**State.** Committed `L1 live proofs`: `C/live-check/` (results and apparatus), the "Live proofs" section of `N/for-owner.md`, and this note. `C/tasks.md` is not ticked, and `C/evidence.md` is not written: the per-run records are in `C/live-check/results.md`, for the orchestrator to carry into the evidence. No session was started besides the preflight, the base session and the probes, and nothing was pushed. Raw transcripts stay in `~/.cache/osgk-work/a4b-live/run-1/`.
