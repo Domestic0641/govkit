@@ -332,7 +332,7 @@ The adapter files are in part 1 as decided. AD124 is in part 4. The heading "Liv
 
 | Target | Simplified or kept | Reason |
 |---|---|---|
-| The 24 passages adopted as proposed (OP-W1, OP-W2, OP-W4 to OP-W6, OP-W8 to OP-W10, OP-W12 to OP-W18, OP-W21 to OP-W25, OP-W27 to OP-W29, OP-W31, OP-W32) | Kept as written | The held item's proposed text, which the plain-language check of the routing change wrote. Each was read against its "Now" text; none loses meaning |
+| The 21 passages adopted as proposed, in 25 operations (OP-W1, OP-W2, OP-W4 to OP-W6, OP-W8 to OP-W10, OP-W12 to OP-W18, OP-W21 to OP-W25, OP-W27 to OP-W29, OP-W31, OP-W32) | Kept as written | The held item's proposed text, which the plain-language check of the routing change wrote. Each was read against its "Now" text; none loses meaning |
 | `routing.owner-messages` › "Every message" (OP-W3) | Simplified | The proposed second sentence still said what the design is not |
 | `routing.feedback` › "During execution" (OP-W7) | Simplified | One sentence replaced in place of a sentence added |
 | `routing.entry-action` › "Latest admitted action" (OP-W19, OP-W20) | Simplified | One sentence carries "latest" and "admitted", where two proposals gave four |
