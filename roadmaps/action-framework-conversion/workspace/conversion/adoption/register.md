@@ -673,3 +673,477 @@ Written by S0. In progress: the opening section and the cross-references in doub
 - Text: needs placing: "Add the property line" (`W/drafts/complete.mapping.md:78`) names no position among the file's property lines
 - Depends on: AD36
 - Overlaps: AD36, AD44, AD69
+
+## Routing mapping (`W/drafts/routing.mapping.md`, `W/drafts/routing.md`)
+
+### AD75 · preamble `follow-ups`, the drafted topic
+- Units: DI-18
+- Source: `W/drafts/routing.md` › Preamble › `follow-ups` (line 13); `W/drafts/routing.mapping.md:239` (H-R12: "the preamble topic `follow-ups` (placed after `open-items`)")
+- Target: `K/framework.md` › Preamble, after `open-items` (`## open-items`, found once, `K/framework.md:137`)
+- Kind: whole item
+- Text: exact
+- Depends on: AD88 (information `follow-ups`), AD91 (helper `follow-up`), AD79, AD83, AD84, AD85, AD86 (the new rules it cites)
+- Overlaps: AD76; AD121 (the three reconciling sentences answer H-A4b-5, `W/drafts/routing.mapping.md:358`); [[S:H-S18]] ("**Start now.**" and "**Another repository.**")
+
+### AD76 · preamble `open-items`: follow-ups for this target (routing H-R2)
+- Units: DI-19, HI-50
+- Source: `W/drafts/routing.md` › Preamble › `open-items` (line 90); `W/drafts/routing.mapping.md:190` (H-R2)
+- Target: `K/framework.md` › Preamble › `open-items` › Statement (`K/framework.md:137`; anchors "any blocker that stopped this action;" and "It applies only the lines routed here and never assesses, disposes or confirms them again.", each found once)
+- Kind: partial item
+- Text: needs placing: "Statement: add the four paragraphs "Follow-ups for this target.", "What to do with one.", "During execution." and "Before a close." exactly as drafted" (`W/drafts/routing.mapping.md:193`) names no position in the Statement; the draft holds them in that order
+- Depends on: AD90 (fact `follow-ups.open`), AD91 (helper `follow-up`)
+- Overlaps: AD114 (H-R2's last bullet: "The card of `review.dispose` changes: held item H-R18"); AD111 (schema §6b clause on the same list)
+
+### AD77 · `idea.intent`, the changed elements (routing H-R1)
+- Units: DI-20, HI-49
+- Source: `W/drafts/routing.md` › Actions › `idea.intent` (line 118); `W/drafts/routing.mapping.md:176` (H-R1)
+- Target: `K/framework.md` › Actions › `idea.intent` (`K/framework.md:155`): Purpose, steps `read-context`, `review-objective`, `approve-and-pursue-now`, `write-intent`, `record-evidence`, Routes and Notes; the quoted anchors at lines 177–188 of the mapping are each found once in K
+- Kind: partial item
+- Text: needs placing: in Notes, "Add: "A route elsewhere that writes the disposition has nothing left to route, …"" (`W/drafts/routing.mapping.md:188`) names no position in the Notes; the Ref additions ("Ref: add helpers `follow-up`", "Ref: add rules `routing.close-with-a-trace`, `routing.follow-up-outcomes`", lines 178, 183, 185) name no position in the Ref lists
+- Depends on: AD84, AD85 (rules cited in Ref), AD91 (helper `follow-up`)
+- Overlaps: AD24 (the planning actions' Context contingency); [[S:H-S30]] (Notes, paragraphs (a) and (d)); the template `K/templates/idea/intent.md` part of H-R1 is withdrawn: "the added instruction line is withdrawn (D10)" (`W/drafts/routing.mapping.md:189`)
+
+### AD78 · `routing.owner-messages`, replaced whole
+- Units: DI-21
+- Source: `W/drafts/routing.md` › Rules › `routing.owner-messages` (line 156); `W/drafts/routing.mapping.md:239` (H-R12: "replaced whole by the drafted items")
+- Target: `K/framework.md` › Rules › `routing.owner-messages` (`K/framework.md:925`)
+- Kind: whole item
+- Text: exact
+- Depends on: AD79 (`routing.feedback`), AD86 (`routing.focus`), which it cites
+- Overlaps: AD121 (H-A4b-5 (d), "New requests and switches"); AD122 (H-A4b-6 D1 to D4)
+
+### AD79 · `routing.feedback`, the drafted rule
+- Units: DI-22
+- Source: `W/drafts/routing.md` › Rules › `routing.feedback` (line 192); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item; no `routing.feedback` heading in K)
+- Kind: whole item
+- Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
+- Depends on: none
+- Overlaps: AD121 (H-A4b-5 (b) and (d), "During execution"); AD122 (H-A4b-6 D5 to D8); AD99 (adapter A3)
+
+### AD80 · `routing.working-mode`, replaced whole
+- Units: DI-23
+- Source: `W/drafts/routing.md` › Rules › `routing.working-mode` (line 220); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules › `routing.working-mode` (`K/framework.md:938`)
+- Kind: whole item
+- Text: exact
+- Depends on: none
+- Overlaps: AD119 (H-A4b-3, the DIRECT wording); AD122 (H-A4b-6 D9, D10)
+
+### AD81 · `routing.target`, replaced whole
+- Units: DI-24
+- Source: `W/drafts/routing.md` › Rules › `routing.target` (line 261); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules › `routing.target` (`K/framework.md:955`)
+- Kind: whole item
+- Text: exact
+- Depends on: AD83 (`routing.primary-idea-first`), which it cites
+- Overlaps: AD122 (H-A4b-6 D11 to D15); [[P:Q14]] (the sentence on "today's kit", D11)
+
+### AD82 · `routing.entry-action`, replaced whole
+- Units: DI-25
+- Source: `W/drafts/routing.md` › Rules › `routing.entry-action` (line 302); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules › `routing.entry-action` (`K/framework.md:971`)
+- Kind: whole item
+- Text: exact
+- Depends on: AD79 (`routing.feedback`), which it cites
+- Overlaps: AD121 (H-A4b-5 (c)); AD122 (H-A4b-6 D16 to D18); AD94 (the pointer "(Adapter A2)")
+
+### AD83 · `routing.primary-idea-first`, the drafted rule
+- Units: DI-26
+- Source: `W/drafts/routing.md` › Rules › `routing.primary-idea-first` (line 344); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
+- Depends on: AD84 (`routing.close-with-a-trace`), which it cites
+- Overlaps: AD121 (H-A4b-5 (a), "The other sides"); AD122 (H-A4b-6 D19, D20, D22); AD96, AD97 (adapter A4, A5)
+
+### AD84 · `routing.close-with-a-trace`, the drafted rule
+- Units: DI-27
+- Source: `W/drafts/routing.md` › Rules › `routing.close-with-a-trace` (line 375); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
+- Depends on: AD85 (`routing.follow-up-outcomes`), which it cites
+- Overlaps: AD102 (the template sections "## Trace" and "## Other open items" are drafted under this rule)
+
+### AD85 · `routing.follow-up-outcomes`, the drafted rule
+- Units: DI-28
+- Source: `W/drafts/routing.md` › Rules › `routing.follow-up-outcomes` (line 441); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
+- Depends on: AD84 (`routing.close-with-a-trace`), AD91 (helper `follow-up`)
+- Overlaps: [[S:H-S16]] (paragraphs "**Cleanup.**", "**A cleanup answer.**", "**At the close.**")
+
+### AD86 · `routing.focus`, the drafted rule
+- Units: DI-29
+- Source: `W/drafts/routing.md` › Rules › `routing.focus` (line 480); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: "The new rules … are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Rules
+- Depends on: AD92 (command `session-label`), which it cites
+- Overlaps: AD120 (H-A4b-4, "Check before acting"); AD122 (H-A4b-6 D23, D24); [[S:H-S22]]
+
+### AD87 · `routing.focus-reminder`, the rule held in reserve
+- Units: DI-30
+- Source: `W/drafts/routing.md` › Rules › `routing.focus-reminder` (line 521); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Rules (new item)
+- Kind: whole item
+- Text: needs placing: "`routing.focus-reminder` is added only if it is marked adopted" (`W/drafts/routing.mapping.md:239`); its Status reads "held in reserve; not adopted (design D8: adopted only if the live check fails without it and passes with it)" (`W/drafts/routing.md:524`)
+- Depends on: AD86
+- Overlaps: AD122 (H-A4b-6 D26, the Status line); AD119, AD120 (the live runs with and without the reminder)
+
+### AD88 · information `follow-ups` and its template (routing H-R16)
+- Units: DI-31, HI-64
+- Source: `W/drafts/routing.md` › Information › `follow-ups` (line 544); `W/drafts/routing.mapping.md:247` (H-R16)
+- Target: `K/framework.md` › Information (new item); `K/templates/follow-ups/follow-up.md` (no file there; K has no `templates/follow-ups/` folder)
+- Kind: whole item
+- Text: needs placing: "Add the item exactly as drafted" (`W/drafts/routing.mapping.md:247`) names no position among K's Information items; the template's words are "the block under the drafted item"
+- Depends on: AD91 (helper `follow-up`)
+- Overlaps: none
+
+### AD89 · `idea-ledger`: the disposition entry and `superseded` (routing H-R3)
+- Units: DI-32, HI-51
+- Source: `W/drafts/routing.md` › Information › `idea-ledger` (line 620, Write rules only); `W/drafts/routing.mapping.md:195` (H-R3)
+- Target: `K/framework.md` › Information › `idea-ledger` (`K/framework.md:2159`), "the whole item as `drafts/review.md` carries it" (`W/drafts/review.md:340`); the three quoted anchors are each found once in K and once in `W/drafts/review.md`
+- Kind: partial item
+- Text: needs placing: "Write rules: add the passage "Disposition entry." exactly as drafted" (`W/drafts/routing.mapping.md:198`) names no position in the Write rules
+- Depends on: AD6 (the item as `drafts/review.md` carries it); AD84 (cited)
+- Overlaps: AD6; AD25 (the sequencing decision entry of the same item); AD102 (the disposition template)
+
+### AD90 · fact `follow-ups.open` (routing H-R15)
+- Units: DI-33, HI-63
+- Source: `W/drafts/routing.md` › Facts › `follow-ups.open` (line 629); `W/drafts/routing.mapping.md:246` (H-R15)
+- Target: `K/framework.md` › Facts (new item; `# Facts` at `K/framework.md:2243`)
+- Kind: whole item
+- Text: needs placing: "Add the fact exactly as drafted" (`W/drafts/routing.mapping.md:246`) names no position among K's Facts
+- Depends on: AD91 (helper `follow-up`, which observes it)
+- Overlaps: AD76; AD111 (schema §6b)
+
+### AD91 · command `follow-up`, the drafted helper
+- Units: DI-34
+- Source: `W/drafts/routing.md` › Commands › `follow-up` (line 648); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Commands (new item; `# Commands` at `K/framework.md:2383`)
+- Kind: whole item
+- Text: needs placing: "the commands `follow-up` and `session-label` are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Commands
+- Depends on: AD88
+- Overlaps: [[R:H-A1d-1]] (the helper's implementation, held for A1d)
+
+### AD92 · command `session-label`, the drafted helper
+- Units: DI-35
+- Source: `W/drafts/routing.md` › Commands › `session-label` (line 685); `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md` › Commands (new item)
+- Kind: whole item
+- Text: needs placing: "the commands `follow-up` and `session-label` are added" (`W/drafts/routing.mapping.md:239`) names no position among K's Commands
+- Depends on: none
+- Overlaps: [[S:H-S15]] ("**Where it is kept.**", "**Who writes it.**"); AD122 (H-A4b-6 D25); AD120 (H-A4b-4)
+
+### AD93 · Adapter A1 "Target kinds"
+- Units: DI-36
+- Source: `W/drafts/routing.md` › Adapter › A1 (line 726)
+- Target: none named: neither `W/drafts/routing.mapping.md` nor K names a place for the adapter list; K has no "Adapter" heading
+- Kind: whole item
+- Text: needs placing: no target is named; O17 records that "the "Adapter" list stays" (`W/drafts/routing.mapping.md:451`)
+- Depends on: AD81
+- Overlaps: AD122 (H-A4b-6 D11, "Target kinds"); [[P:Q14]]
+
+### AD94 · Adapter A2 "Entry actions"
+- Units: DI-37
+- Source: `W/drafts/routing.md` › Adapter › A2 (line 730)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named; H-A4b-6 D16 proposes "Replace "(Adapter A2)" with the entry table itself, or with a pointer the session can follow (for-owner Q15)" (`W/drafts/routing.mapping.md:303`)
+- Depends on: AD82
+- Overlaps: AD82; AD122 (D16)
+
+### AD95 · Adapter A3 "Owner feedback"
+- Units: DI-38
+- Source: `W/drafts/routing.md` › Adapter › A3 (line 747)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD79
+- Overlaps: none
+
+### AD96 · Adapter A4 "Route elsewhere"
+- Units: DI-39
+- Source: `W/drafts/routing.md` › Adapter › A4 (line 751)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD83, AD84
+- Overlaps: none
+
+### AD97 · Adapter A5 "Withdraw"
+- Units: DI-40
+- Source: `W/drafts/routing.md` › Adapter › A5 (line 762)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD84
+- Overlaps: none
+
+### AD98 · Adapter A6 "The label in place of the frame"
+- Units: DI-41
+- Source: `W/drafts/routing.md` › Adapter › A6 (line 766)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named
+- Depends on: AD86, AD92
+- Overlaps: none
+
+### AD99 · Adapter A7 "Launches"
+- Units: DI-42
+- Source: `W/drafts/routing.md` › Adapter › A7 (line 770)
+- Target: none named (as AD93)
+- Kind: whole item
+- Text: needs placing: no target is named; the item reads "Until roadmap item A6b designs them, today's session helper still handles session launches" (`W/drafts/routing.md:772`)
+- Depends on: none
+- Overlaps: [[S:H-S17]] (adapter A7)
+
+### AD100 · the paragraph "What the routing layer is", with the rules (routing H-R12)
+- Units: HI-60
+- Source: `W/drafts/routing.mapping.md:239` (H-R12)
+- Target: `K/framework.md`, "with the rules"; the paragraph is `W/drafts/routing.md:5`
+- Kind: partial item
+- Text: needs placing: "A4b places the paragraph "What the routing layer is" from the draft's opening in `framework.md`, with the rules" (`W/drafts/routing.mapping.md:239`) names no position; the rest of H-R12 is in AD75, AD78 to AD87, AD91, AD92
+- Depends on: AD78, AD80, AD81, AD82
+- Overlaps: none
+
+### AD101 · `change-ledger` and the ledgers' follow-up templates (routing H-R4)
+- Units: HI-52
+- Source: `W/drafts/routing.mapping.md:200` (H-R4)
+- Target: `K/framework.md` › `change-ledger`; `K/templates/change-ledger/completion.md`
+- Kind: edit to an adopted item
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: "Withdrawn (D10)" (`W/drafts/routing.mapping.md:200`); "The follow-up file and its template are H-R16" (AD88)
+
+### AD102 · template `idea-ledger/disposition.md`: `superseded`, "## Trace", "## Other open items" (routing H-R5)
+- Units: HI-53
+- Source: `W/drafts/routing.mapping.md:201` (H-R5)
+- Target: `K/templates/idea-ledger/disposition.md` (exists); anchors "outcome: withdrawn | became | absorbed | realized" and "by the routing layer when another target absorbs the idea (absorbed)" each found once
+- Kind: template or example
+- Text: needs placing: "Add the sections "## Trace" and "## Other open items" exactly as drafted under `routing.close-with-a-trace`" (`W/drafts/routing.mapping.md:201`) names no position among the template's sections
+- Depends on: AD84
+- Overlaps: AD89; AD11 (the other `idea-ledger` template held for move)
+
+### AD103 · `change.propose`: follow-ups settled at the stop (routing H-R6)
+- Units: HI-54
+- Source: `W/drafts/routing.mapping.md:202` (H-R6)
+- Target: `K/framework.md` › Actions › `change.propose` (`K/framework.md:395`): steps `review-solution`, `approve-meaning`, `write-meaning`, routes **meaning written**, **route elsewhere**, **withdraw**, Notes; the quoted anchors are each found once in K
+- Kind: edit to an adopted item
+- Text: needs placing: in Notes, "Add: "A route elsewhere that writes the disposition has nothing left to route: …"" (`W/drafts/routing.mapping.md:211`) names no position; "Step `approve-meaning`, text (the step has only its question): add …" and the Ref additions name no position
+- Depends on: AD84, AD85, AD91
+- Overlaps: [[S:H-S23]] (`change.propose`, the same steps)
+
+### AD104 · `change.complete` › `owner-acceptance`: the follow-ups at the acceptance stop (routing H-R7)
+- Units: HI-55
+- Source: `W/drafts/routing.mapping.md:212` (H-R7)
+- Target: `W/drafts/complete.md` › `change.complete` › `owner-acceptance` (anchors "**Last item of a sequence:**", "**Routed owner questions:**" and "an open line with what the owner did not accept and why", each found once)
+- Kind: edit to a draft item
+- Text: needs placing: "Text: add "**Follow-ups:** …"" (`W/drafts/routing.mapping.md:213`) names no position in the step's text; "Ref: add rule `routing.follow-up-outcomes`; helpers `follow-up`" names no position
+- Depends on: AD53 (the drafted action), AD85, AD91
+- Overlaps: AD53; the addition to "**The acceptance entry:**" is "Withdrawn (D10)" (`W/drafts/routing.mapping.md:219`)
+
+### AD105 · `change.complete`, other elements: the guard reads the follow-ups (routing H-R8)
+- Units: HI-56
+- Source: `W/drafts/routing.mapping.md:220` (H-R8)
+- Target: `W/drafts/complete.md` › `change.complete`: Purpose, steps `ready-to-archive`, `record-completion`, routes **blocked**, **archived** (anchor "writes `idea-ledger`: disposition entry (realized), when the owner confirms the sequence's objective is realized" found once)
+- Kind: edit to a draft item
+- Text: needs placing: "Step `ready-to-archive`, text: add "**The follow-ups:** …"" (`W/drafts/routing.mapping.md:222`) names no position; the Blocked if and Ref additions name no position
+- Depends on: AD53, AD85, AD91
+- Overlaps: AD53; AD69, AD74 (the blocker entry at `change.complete` and the stop kinds)
+
+### AD106 · the worker returns in `drafts/execute.md` (routing H-R9)
+- Units: HI-57
+- Source: `W/drafts/routing.mapping.md:226` (H-R9, first two bullets)
+- Target: `W/drafts/execute.md` › `execute.worker` › route **return** › Information (anchor "drafts `change-ledger`: evidence entries, each with its outcome: done, partly done, or blocked", found once); `change.execute` › `delegate-tasks` › Expects
+- Kind: edit to a draft item
+- Text: needs placing: "`change.execute` › `delegate-tasks`, Expects (`drafts/execute.md`): add the line …" (`W/drafts/routing.mapping.md:228`) names no position in Expects
+- Depends on: AD32, AD33, AD91
+- Overlaps: AD32, AD33; [[P:exec-decisions]] (`delegate-tasks`)
+
+### AD107 · the worker returns in `K/framework.md` (routing H-R9)
+- Units: HI-57
+- Source: `W/drafts/routing.mapping.md:226` (H-R9, third and fourth bullets)
+- Target: `K/framework.md` › `research.execute` › route **return** › Information; `idea.research` (`K/framework.md:222`) › `delegate-research` › Expects
+- Kind: edit to an adopted item
+- Text: needs placing: "`research.execute`, route **return**, Information (`framework.md`): add the line …" and "`idea.research` › `delegate-research`, Expects (`framework.md`): add the line …" (`W/drafts/routing.mapping.md:229-230`) name no position
+- Depends on: AD91
+- Overlaps: none
+
+### AD108 · `review.dispose`: two carriers of "elsewhere" (routing H-R10)
+- Units: HI-58
+- Source: `W/drafts/routing.mapping.md:232` (H-R10, first two bullets)
+- Target: `W/drafts/review.md` › `review.dispose` › `verify-each-finding` ("a separate valuable outcome is rejected here with its reason and becomes a new idea through the owner;", found once) and › `correction-reach` ("fix this change's own side here and leave the other target to its own path.", found once, line 218)
+- Kind: edit to a draft item
+- Text: exact
+- Depends on: AD4, AD75
+- Overlaps: AD4; AD70, AD71 (`correction-reach`); AD114 (`verify-each-finding`); [[S:H-S29-dispose]]
+
+### AD109 · `build.coding`: unrelated cleanup is a follow-up (routing H-R10)
+- Units: HI-58
+- Source: `W/drafts/routing.mapping.md:235` (H-R10, third bullet)
+- Target: `K/framework.md` › Rules › `build.coding` › "Cleanup and unrelated edits." ("unrelated pre-existing cleanup is follow-up unless in scope", found once, `K/framework.md:1632`)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD75
+- Overlaps: AD22 (review H-R7, a repository-wide cleanup)
+
+### AD110 · the label in `admission` and `record-header` (routing H-R11)
+- Units: HI-59
+- Source: `W/drafts/routing.mapping.md:236` (H-R11)
+- Target: `K/framework.md` › helper `admission` › Definition (the quoted sentence, found once, `K/framework.md:2394`); preamble `record-header` › Statement ("the working mode and the target are the routing layer's", found once)
+- Kind: edit to an adopted item
+- Text: exact
+- Depends on: AD92
+- Overlaps: AD65 (complete H-K1, `admission`)
+
+### AD111 · schema §5 and §6b: the follow-up record (routing H-R13)
+- Units: HI-61
+- Source: `W/drafts/routing.mapping.md:240` (H-R13)
+- Target: `K/schema/action-schema.md` › §5 "Records" (line 214) and §6b (line 375)
+- Kind: schema edit
+- Text: needs placing: "Two sentences for A4b and C1 to place in §5" and, for §6b, "in its list of what the open items hold: add …" (`W/drafts/routing.mapping.md:240`) name no position
+- Depends on: AD75, AD90, AD91
+- Overlaps: [[P:item43d]] (schema §5); AD26 (the blocker entry it compares with)
+
+### AD112 · `idea.propose-sequence`: the follow-ups at the stop (routing H-R14)
+- Units: HI-62
+- Source: `W/drafts/routing.mapping.md:241` (H-R14)
+- Target: `K/framework.md` › Actions › `idea.propose-sequence` (`K/framework.md:328`): steps `approve-sequence`, `write-sequence`
+- Kind: edit to an adopted item
+- Text: needs placing: "Step `approve-sequence`, text: add …" (`W/drafts/routing.mapping.md:242`) names no position; the Ref additions name no position
+- Depends on: AD85, AD91
+- Overlaps: none
+
+### AD113 · `change.execute`: the check at each task boundary (routing H-R17)
+- Units: HI-65
+- Source: `W/drafts/routing.mapping.md:248` (H-R17; "Locators are at `7a8e4bd7`")
+- Target: `W/drafts/execute.md` › `change.execute` › `plan-executable` ("Explore is never activated; the observation is kept in the evidence entry.", found once, line 28), route **blocked** › Information (both anchors found once, line 69), Notes (anchor found once, line 72)
+- Kind: edit to a draft item
+- Text: needs placing: "Step `plan-executable`, Ref: add helpers `follow-up`" (`W/drafts/routing.mapping.md:250`) names no position in the Ref list; the other parts give words and a found anchor
+- Depends on: AD32, AD91
+- Overlaps: AD32; AD50 (the explicit `blocked` route); AD117 (Context and Profile); [[S:H-S14]] (the blocked route's Information); [[P:exec-decisions]]
+
+### AD114 · `review.dispose`: follow-ups as an input (routing H-R18, C3-1)
+- Units: HI-66, HI-87
+- Source: `W/drafts/routing.mapping.md:256` (H-R18); `W/drafts/routing.mapping.md:353` (C3-1: "is held item H-R18, with its text")
+- Target: `W/drafts/review.md` › `review.dispose` › `read-open-items` (anchor found once, line 212), `verify-each-finding` (add at the end); › Information `change-ledger` › Write rules › "Review disposition entry."
+- Kind: edit to a draft item
+- Text: needs placing: the anchor "its `of` names the review entries and line numbers, and any blocker, it disposes;" is found twice in `W/drafts/review.md` (lines 310 in `change-ledger` and 359 in `idea-ledger`) and once in `W/drafts/complete.md` (line 208); the item names "Information `change-ledger`" of `drafts/review.md`, while `W/drafts/complete.md` holds a later whole copy of `change-ledger` (AD57)
+- Depends on: AD4, AD5, AD57
+- Overlaps: AD4; AD108 (`verify-each-finding`); AD76 (H-R2 names this change); AD5, AD57 (the Write rules); [[S:H-S29-dispose]]
+
+### AD115 · `review.delivery`: a follow-up the delivery carried out (routing H-R19)
+- Units: HI-67
+- Source: `W/drafts/routing.mapping.md:261` (H-R19)
+- Target: `W/drafts/review.md` › `review.delivery` (line 104)
+- Kind: edit to a draft item
+- Text: needs placing: "Add to `review.delivery`'s text" (`W/drafts/routing.mapping.md:261`) names no step or position; "Ref: add helpers `follow-up`" names no position
+- Depends on: AD2, AD91
+- Overlaps: AD2; AD23
+
+### AD116 · `review.planning`: aligned proposed ideas (routing H-R20)
+- Units: HI-68
+- Source: `W/drafts/routing.mapping.md:262` (H-R20)
+- Target: `W/drafts/review.md` › `review.planning` › `objective-sound` ("unique among existing ideas and active changes (every idea's summary and the accepted specs read);", found once, line 31) and `solution-follows` ("no other idea or change should absorb this one;", found once, line 41)
+- Kind: edit to a draft item
+- Text: needs placing: "Both steps, Ref: add rule `routing.follow-up-outcomes`; helpers `follow-up`" names no position; "the launching step passes the aligned proposed ideas, with their analysis notes, into the worker's packet" (`W/drafts/routing.mapping.md:266`) gives no words
+- Depends on: AD1, AD85, AD91
+- Overlaps: AD1; [[S:H-S25]] (the drafted `review.planning`); [[S:H-S24]] (K `review.planning`, the same anchor at `K/framework.md:699`)
+
+### AD117 · `change.execute`: Context and Profile after the owner's Q7 answer (routing H-A4b-1)
+- Units: HI-74
+- Source: `W/drafts/routing.mapping.md:276` (H-A4b-1)
+- Target: `W/drafts/execute.md` › `change.execute` (Context `same`, Profile `planner`)
+- Kind: recorded decision to apply
+- Text: needs placing: the item gives no words: "the owner's Q7 answer, as changed on 2026-11-15 (one fresh executor at the plan's highest level), is recorded only in `drafts/execute.mapping.md`. A4b applies it to the draft when it adopts." (`W/drafts/routing.mapping.md:276`)
+- Depends on: [[P:exec-decisions]]
+- Overlaps: AD32; AD113; [[S:H-S21]]; AD1 (route `plan passed`'s target)
+
+### AD118 · the `worker` profile after the owner's Q7 answer (routing H-A4b-2)
+- Units: HI-75
+- Source: `W/drafts/routing.mapping.md:277` (H-A4b-2)
+- Target: `K/framework.md` › Profiles › `worker`; the execute mapping's H-K12 (AD48); "C1's input"
+- Kind: recorded decision to apply
+- Text: needs placing: the item gives no words: "A4b applies the Q7 decision to the profile, to the execute mapping's H-K12 and to C1's input together" (`W/drafts/routing.mapping.md:277`)
+- Depends on: [[P:exec-decisions]]
+- Overlaps: AD48
+
+### AD119 · live proof of the DIRECT wording (routing H-A4b-3)
+- Units: HI-76
+- Source: `W/drafts/routing.mapping.md:278` (H-A4b-3)
+- Target: `routing.working-mode` › DIRECT, "in the adopted rule set before cutover"
+- Kind: open point
+- Text: needs placing: "A4b adopts `routing.working-mode` › DIRECT as the owner answers for-owner Q10, and proves that wording live in the adopted rule set before cutover" (`W/drafts/routing.mapping.md:278`); the evidence is "no say-back before the edit in 6 of 6 runs"
+- Depends on: AD80
+- Overlaps: AD80; [[P:open-live]]
+
+### AD120 · the label re-read: the write shows the label it replaces (routing H-A4b-4)
+- Units: HI-77
+- Source: `W/drafts/routing.mapping.md:279` (H-A4b-4)
+- Target: command `session-label` and `routing.focus` › "Check before acting"
+- Kind: open point
+- Text: needs placing: "A4b, with A6b's design of `session-label`, makes the write show the label it replaces, so the comparison happens in the write itself, and proves it live" (`W/drafts/routing.mapping.md:279`); the sessions mapping settles it as "`set` and `clear` return the label they replaced" ([[S:settle-H-A4b-4]])
+- Depends on: AD92
+- Overlaps: AD86, AD92; [[S:H-S15]]; [[P:open-live]]
+
+### AD121 · always-on sentences that read against design D10 (routing H-A4b-5, C3-2)
+- Units: HI-78, HI-88
+- Source: `W/drafts/routing.mapping.md:280-285` (H-A4b-5 (a) to (d)); `W/drafts/routing.mapping.md:354` (C3-2: "is part (a) of held item H-A4b-5")
+- Target: (a) `routing.primary-idea-first` › "The other sides" (the "Now" text found once, `W/drafts/routing.md:360`); (b) `routing.feedback`, after "A specific revision."; (c) `routing.entry-action` › "Latest admitted action"; (d) `routing.owner-messages` › "New requests and switches" and `routing.feedback` › "During execution"
+- Kind: open point
+- Text: needs placing: "A4b adopts the proposed text, or its own, and proves it live with H-A4b-3 and H-A4b-4" (`W/drafts/routing.mapping.md:280`); (c) "If it should move into the Statement"; (d) "A4b decides whether each needs a change"
+- Depends on: AD78, AD79, AD82, AD83
+- Overlaps: AD75 (the reconciling sentences of the preamble `follow-ups`, `W/drafts/routing.mapping.md:358`); AD122; [[P:open-always-on]]
+
+### AD122 · the wording of the always-on set, D1 to D26 (routing H-A4b-6)
+- Units: HI-79
+- Source: `W/drafts/routing.mapping.md:287-312` (H-A4b-6, 25 entries; D21 has none)
+- Target: the Statements of the seven `Applies: always` rules, the `session-label` Definition and `routing.focus-reminder`'s Status, each entry naming its rule and paragraph
+- Kind: open point
+- Text: needs placing: "A4b adopts the proposed text, or its own, and proves the adopted set live with H-A4b-3 and H-A4b-4" (`W/drafts/routing.mapping.md:287`); D10 "A4b checks the two explanations against the rules it adopts"; D22 "A4b confirms this reading"; D25 "A4b may remove that sentence instead"
+- Depends on: AD78, AD79, AD80, AD81, AD82, AD83, AD86, AD87, AD92
+- Overlaps: AD121; [[P:Q14]] (D11); [[P:open-always-on]]
+
+### AD123 · a follow-up for another repository (routing H-X1)
+- Units: HI-84
+- Source: `W/drafts/routing.mapping.md:332` (H-X1)
+- Target: none
+- Kind: open point
+- Text: needs placing: withdrawn
+- Depends on: none
+- Overlaps: none
+- Adoption: none: "Withdrawn (D10)" (`W/drafts/routing.mapping.md:332`); "What remains held is H-A6b-8"
+
+### AD124 · moving an active change under a new sequence (routing H-X2)
+- Units: HI-85
+- Source: `W/drafts/routing.mapping.md:333` (H-X2)
+- Target: none named
+- Kind: open point
+- Text: needs placing: "Not designed (open question O12)" (`W/drafts/routing.mapping.md:333`)
+- Depends on: none
+- Overlaps: none
+
+### AD125 · the governed-review requirement in no conversion ledger (routing C3-3)
+- Units: HI-89
+- Source: `W/drafts/routing.mapping.md:355` (C3-3)
+- Target: none
+- Kind: open point
+- Text: needs placing: no draft text
+- Depends on: none
+- Overlaps: none
+- Adoption: none: "stays offered to the owner at acceptance, as a follow-up for the ledger owners. No draft changes for it." (`W/drafts/routing.mapping.md:355`)
+
+### AD126 · a line recorded `created` that no intent links (routing C3-4)
+- Units: HI-90
+- Source: `W/drafts/routing.mapping.md:356` (C3-4)
+- Target: none
+- Kind: open point
+- Text: needs placing: no draft text
+- Depends on: none
+- Overlaps: none
+- Adoption: none: "is moot: design D10 removes the `created` value" (`W/drafts/routing.mapping.md:356`)
