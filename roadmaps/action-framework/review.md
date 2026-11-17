@@ -49,8 +49,42 @@ episodes are in the [review history](review-history/README.md).
   update (item 7: closing through Paseo archive behind `close`, the control
   panel and the Paseo plugin idea, B6). Model selection is separate.
 - **Improvement scan:** none of the ten active packets is used or changed.
-- **Review:** pending: a review pass by Fable 5.2 at medium, at the owner's
-  request.
+- **Review:** a read-only review pass by Fable 5.2 at medium, at the
+  owner's request (work session `rd-af-review-20261117`), of commit
+  `d51476f7` against `main@4e74b1c2`. Verdict: corrections needed, with 2
+  blocking and 12 nonblocking findings. The presiding session checked each
+  one against its cited source and accepted all of them. Each was fixed
+  inside the approved scope:
+  - **B1:** C4's proof required execution, which C4 does not build. It now
+    proves the "plan passed" route with no owner stop and the acceptance
+    preview, and a "plan only" plan ending at held. Starting execution is
+    proven in C5.
+  - **B2:** R's second route kind is now "hand the work to another session,
+    which returns to its caller", with resume as the default, and a reset
+    either a fresh session or a branch (`sessions.context`, departure D5).
+  - **Nonblocking:**
+    - R lists all nine session operations (N1).
+    - R's routing adapter uses the delivered target kinds and adapter
+      items A1 to A6 (N2).
+    - The Paseo adapter carries today's recovery rules, the held note's
+      third point (N3).
+    - Its two gaps and the archive proof are stated separately (N4).
+    - The cutover line accepts `branch` or its written fallback (N5).
+    - R's Boundaries say its execution and completion parts are proven
+      once C5 and C6 exist, with no dependency change (N6).
+    - The source entry says what replaces "the workflow for related
+      ideas" (N7), where the cleanup direction is recorded (N8), and the
+      first form of fork (N9).
+    - B3's note says no session index is stored (N10).
+    - "Reuse today's helpers" limits the Pi extension to what A1d keeps
+      (N11).
+    - Wording and form (N12).
+  - **Bounded recheck in the presiding session:** each fix matches the
+    finding and its source, no new contradiction was found, `git diff
+    --check` is clean, and no Status, dependency or order changed. Stable.
+  - **Not acted on here:** the reviewer's observation that C5 ("The
+    supervisor ticks tasks") predates the 2026-11-15 execution decisions.
+    C5 builds from adopted text and is reviewed after A4b adopts.
 
 ## C1 reconciliation (2026-11-03)
 

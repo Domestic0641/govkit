@@ -51,28 +51,32 @@ adopts that design.
     and the round limit.
 - **Owner, 2026-11-15, 2026-11-16 and after A6b's audit.** The design
   decisions are recorded in the conversion roadmap's
-  [source direction](../action-framework-conversion/roadmap.md#source-direction); this roadmap builds them. Here they change
-  the entries above as follows:
+  [source direction](../action-framework-conversion/roadmap.md#source-direction);
+  this roadmap builds them. Here they change the entries above as follows:
   - **The simplest design (2026-11-15).** There is no per-message hook:
     the scope check is a static rule the agent applies, with the session
     label and admission at each action start. No session index is stored:
     a target's sessions are found from its commits and their trailers.
     Anything noticed for another target is written as a follow-up, and
-    each target has one owner-facing planner session.
+    each target has one owner-facing planner session. "The workflow for
+    related ideas" is met by two rules, *primary idea first* and *close
+    with a trace*, with no separate action or approved list of operations.
   - **The kit after cutover (2026-11-16).** The design describes how the
     kit runs after cutover. "Today's tools keep working" holds until
     cutover. Route launches go through one harness-neutral session
     interface, which replaces "Session management moves from Paseo into
     Pi". The framework accommodates any orchestrated sequence of agents
     and models that the owner prescribes or asks the agent to design. Every
-    route that integrates a branch ends with cleanup.
+    route that integrates a branch ends with cleanup (conversion A6b; the
+    owner's direction of 2026-11-16 is in that roadmap's review record).
   - **Paseo stays, as one adapter (after A6b's audit, 2026-11-16).** The
     owner works through Paseo and chose to keep it as one adapter of the
     session interface, with one Paseo workspace for each idea and each
     change. No rule or command text depends on Paseo, and the kit can still
     run through another adapter.
-  - **Fork.** "The session index and fork" becomes no stored index and the
-    interface's `branch` operation: a new session that carries a
+  - **Fork.** "The session index and fork" becomes no stored index, a new
+    planner session from a follow-up, and the interface's `branch`
+    operation: a new session that carries a
     conversation, possibly on another model.
 
 ## Principles
@@ -88,8 +92,8 @@ adopts that design.
 - **Reuse today's helpers.** Existing kit commands are reused or extended,
   not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
   `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
-  `plan-readiness`, `target-creation-check`, the OpenSpec CLI and the kit's
-  Pi extension. The draft's list of adapted and new tooling is the starting
+  `plan-readiness`, `target-creation-check`, the OpenSpec CLI and the parts
+  of the kit's Pi extension that conversion A1d keeps in the Pi adapter. The draft's list of adapted and new tooling is the starting
   inventory. Each helper is confirmed against `.openspec-kit/bin/` when an
   item uses it.
 - **The front end stays working.** `bin/framework-server.mjs` must work after
@@ -131,10 +135,11 @@ adopts that design.
 - focus without a hook: the static scope rule, the session label and
   admission at each action start;
 - the ledger layer and `sequence-status`;
-- the routing adapter; follow-ups, with the rules *primary idea first* and
-  *close with a trace*; one planner session per target and a new planner
-  session from a follow-up; the `branch` operation; flexible
-  orchestration; and cleanup at every integration;
+- the routing adapter; follow-ups; the related-ideas rules *primary idea
+  first* and *close with a trace*; one planner session per target and a
+  new planner session from a follow-up; the `branch` operation, or its
+  written fallback where an adapter cannot branch; flexible orchestration;
+  and cleanup at every integration;
 - the front end as the governed way to configure the kit;
 - B1, B2, B3 and B5 passed;
 - a v1-versus-v2 comparison that meets the promotion rule;
@@ -220,7 +225,9 @@ Item letters follow the draft. R is new.
 - **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Result used:** B3 passed, so the fallback below to "today's Paseo
   launcher" no longer applies. R builds the Pi adapter on Pi's own session
-  creation. The Paseo adapter is built from today's helper (R).
+  creation. The Paseo adapter is built from today's helper (R). R stores no
+  session index: sessions are found from the commit trailers this spike
+  proved.
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
   without a checkout, with commit trailers naming the Pi session and entry?
   Can the entry then be found from either side? And can Pi itself create a
@@ -355,8 +362,8 @@ Item letters follow the draft. R is new.
   - `review.planning`'s six judgments, with isolation decided by
     `review.isolation` through `reviewer-dispatch` and `review.worker`, then
     the acceptance preview. There is no separate execution approval:
-    execution follows the owner's approval of the meaning (A6b's departure
-    D6, adopted by conversion A4b).
+    execution follows the owner's approval of the meaning, unless the owner
+    said "plan only" (A6b's departure D6, adopted by conversion A4b).
   - A check that the archive rehearsal ignores `drafts/` (open item 33).
   - Automatic handoffs on every route, as in C3, including a fresh-context
     isolated review.
@@ -365,8 +372,11 @@ Item letters follow the draft. R is new.
 - **Boundaries:** Planning review only; no execution.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
-  Focused rigor; the acceptance preview shows each task's mark; and
-  execution starts with no second approval.
+  Focused rigor. The "plan passed" route is taken with no owner stop and
+  records that execution is approved by the approval of the meaning; the
+  reply shows the acceptance preview, with each task's mark, and asks
+  nothing. A second plan approved as "plan only" ends at held until the
+  owner starts it. Starting execution itself is proven in C5.
 
 ### B2. Whole-action re-entry, three entry cases
 
@@ -465,35 +475,41 @@ Item letters follow the draft. R is new.
 - **Status:** Proposed.
 - **Outcome:** Conversion items A6a and A6b's designs, as A4b adopts them
   into `framework.md`, built in five parts.
-  - **The routing adapter and focus without a hook.** Today's Governance
-    learns the new target kinds (ideas, sequences) and entry actions. It
-    writes owner feedback on drafted work as an open line for
-    `review.dispose`. It carries out the "route elsewhere" and "withdraw"
-    escapes. Focus comes from the static scope rule, the session label
+  - **The routing adapter and focus without a hook.** The routing rules and
+    adapter items A1 to A6 replace today's Governance routing: the target
+    kinds idea and change, the entry-action table, owner feedback written
+    as an open line for `review.dispose`, the "route elsewhere" and
+    "withdraw" escapes, and the session label in place of the confirmed
+    frame. Focus comes from the static scope rule, the session label
     written by an `osgk` command, and admission at each action start. A
     session with no label is READ-ONLY. There is no per-message hook, and
     the current per-turn integrity binding is retired for v2.
   - **Follow-ups and related ideas.** The `osgk follow-up` helper writes
     follow-ups to the project list on the `ideas` branch, each with one
-    primary target and an analysis note. `change.complete` lists the open
-    ones as next steps. Related ideas follow the two rules *primary idea
+    primary target and an analysis note. `change.complete` settles the open
+    ones at its acceptance stop and offers the next steps when it closes. Related ideas follow the two rules *primary idea
     first* and *close with a trace*: a source idea is closed only when its
     trace accounts for all of its content.
-  - **The session interface.** One `osgk session` command with the
-    operations start, send, wait or read, find, label, branch and close.
-    The **Paseo adapter** is built first, because the owner's installation
-    uses it: from today's helper, with one Paseo workspace for each idea and
-    each change. It proves its gaps before use: `branch`; a session placed
-    in its target's workspace while it works in a change's worktree, with
-    the written fallback; and that archiving a target's workspace leaves the
-    primary checkout untouched. The **Pi adapter** uses Pi's own session
+  - **The session interface.** One `osgk session` command with nine
+    operations: start, branch, send, return, wait, read, find, label and
+    close. The **Paseo adapter** is built first, because the owner's
+    installation uses it: from today's helper, with one Paseo workspace for
+    each idea and each change. It carries today's recovery rules into the
+    adapter and says what it improves, since the owner finds today's
+    orchestration through Paseo clunky and error-prone. It proves or closes
+    its two gaps: `branch` (until then a reset is a fresh session), and a
+    session placed in its target's workspace while it works in a change's
+    worktree (with the written fallback). Before it archives a target's
+    workspace, it proves that this leaves the primary checkout untouched. The **Pi adapter** uses Pi's own session
     creation (B3). No Claude Code adapter is built. No session index is
     stored: a target's sessions are found from its commits and their
     trailers.
   - **The planner session and launches.** One planner session per target,
-    in the primary checkout. Every route says one of three things: continue
-    here, start a fresh session that returns to its caller, or return to
-    the target's planner session. A worker's question for the owner comes
+    in the primary checkout. Every route does one of three things: continue
+    here; hand the work to another session, which returns to its caller;
+    or return to the target's planner session. Work goes back to the
+    session that already holds it by default (resume); a reset is a fresh
+    session, or a branch when the conversation itself is needed. A worker's question for the owner comes
     back through the planner. A follow-up taken "now" starts a new planner
     session for its target in one step. C3 to C6's launches move behind the
     interface unchanged.
@@ -515,8 +531,12 @@ Item letters follow the draft. R is new.
     and checks.
   - If Change Initiate finds the five parts too large for one change, R
     splits through a roadmap update into consecutive items.
+  - The parts that touch `change.execute` and `change.complete` (execution
+    launches, follow-ups at the close, cleanup at integration) are proven
+    once C5 and C6 exist; C6 builds the integration, and R the cleanup
+    rules around it.
   - Moving an active change under a new sequence (A6a's held item H-X2) is
-    an open question for this build, not part of the cutover minimum.
+    an open question left for after cutover; R does not design it.
 - **Primary real-use proof:** In the test environment:
   - late in a long session, an owner message that switches target is
     routed with no hook, and a session with no label writes nothing;
@@ -566,7 +586,7 @@ Item letters follow the draft. R is new.
   - each active improvement packet becomes an idea or is closed with its
     content traced;
   - each active roadmap becomes a sequence or is finished first;
-  - each change in flight is finished under v1 first or converted.
+  - each change in flight is finished under v1 first or converted;
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter.
 - **Why last:** It changes the default for every project.
