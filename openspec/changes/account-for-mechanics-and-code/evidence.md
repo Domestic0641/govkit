@@ -90,3 +90,27 @@ Change Execute records, in task order. Short names follow `tasks.md`
   - Rows: 231 `M` rows (M1–M231), 43 `FN` rows (FN1–FN43).
 - **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
   (2026-11-17T05:16:37Z).
+
+## 2.2 S2: code side (launch 2 of 7)
+
+- **Launch:** same form as S1 with `C/sittings/s2-code-side.md`, from B =
+  `5a17a16e`. Result `launched` (`packet-delivered`), one attempt, session
+  `37f16b7f-7906-4a5e-acf2-88b9f22449b9`. `paseo inspect` observed pi /
+  claude-bridge/claude-opus-5-5 / high, cwd this worktree. Matches D1.
+- **Wait:** the first `paseo wait --timeout 3300` timed out (not a result);
+  the second returned with the sitting's final report. Well inside 8 hours.
+- **Check (D2 step 5):** pass.
+  - Commits after B: `831244f9 S2 extension`, `8bd063fc S2 lib`,
+    `1aeb0872 S2 bin`, `45a2b07b S2 parts`, `45bb541d S2 done` (last).
+  - `git diff --name-only B HEAD`: `M/code-behaviours.md`,
+    `M/code-exports.md`, `M/code-observers.md`, `M/code-parts.md`,
+    `M/progress.md` only. Worktree clean.
+  - Handoff note "S2: the code side" in `M/progress.md`, with "Not
+    established".
+  - `--check facts`: `steps`, `facts`, `code`, `scope` ok; `tests` fails
+    only on `M/tests.md`, which S3 writes.
+  - Rows: K1–K247, O1–O77, X1–X386, P1–P57.
+- **Close:** the idle check through `paseo ls --json` printed nothing (its
+  filter did not match the output form), so idleness rests on the returned
+  wait and the final report. `paseo archive` returned `archived`
+  (2026-11-17T06:19:57Z); `paseo inspect` then showed `closed`, archived.

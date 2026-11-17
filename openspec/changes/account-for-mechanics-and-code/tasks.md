@@ -43,7 +43,7 @@ the join, the audit and the application, and never tick these tasks.
   - commits `S1 steps`, `S1 facts` and, last, `S1 done`;
   - `M/steps.md`, `M/facts-needed.md` and a handoff note in `M/progress.md`, and no other path changed;
   - the script with `--check facts` reports no failure in `steps` or `facts`.
-- [ ] 2.2 Launch S2 (`C/sittings/s2-code-side.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 2.2 Launch S2 (`C/sittings/s2-code-side.md`), wait and check per design D2, then archive and record. Expected:
   - commits `S2 extension`, `S2 lib`, `S2 bin`, `S2 parts` and, last, `S2 done`;
   - `M/code-behaviours.md`, `M/code-exports.md`, `M/code-observers.md`, `M/code-parts.md` and a handoff note, and no other path changed;
   - the script with `--check facts` reports no failure in `code`.
