@@ -425,3 +425,25 @@ Launches so far: 4 of 11.
   The distillations are outside the sittings' paths. The base warnings of
   other kinds are unchanged.
 - **Result:** no problem; task 4.1 complete.
+
+### 4.2 Candidate 1 built and checked
+
+- **Folder:** `~/.cache/osgk-work/a4b/candidate-2`. It is the next unused
+  `<n>`, because P1's build used `candidate-1`. The evidence files keep
+  the task's names (`build-1`, `candidate-1-*`).
+- **`build --out`:** `ok`, 52 files changed by ops (`C/evidence/build-1.txt`).
+- **`check-framework.mjs --framework`, from K:** 40 lines `ok`, and one
+  `FAIL parser forms: preamble topics`, as design D6, step 3, expects. No
+  other failing line (`C/evidence/candidate-1-check.txt`).
+- **`verify --candidate`:** 53 files read, `ok`
+  (`C/evidence/candidate-1-text.txt`).
+- **Always-on set (the candidate for L1):**
+  - candidate: `/home/ubuntu/.cache/osgk-work/a4b/candidate-2`
+  - set: `/home/ubuntu/.cache/osgk-work/a4b/candidate-2-always-on.txt`
+    (205 lines)
+  - sha256: `ce6fa2a5d476c8f8fe72620f4ec26b221a0293d73b47427715ff6c56f9803233`
+  - How the set is taken: the standard output of `always-on --framework
+    <candidate>/openspec-kit2/framework.md` without its last line, the
+    script's `ok` status line. The script prints the same sha256 on
+    standard error, and it equals S3's final set.
+- **Result:** task 4.2 complete.

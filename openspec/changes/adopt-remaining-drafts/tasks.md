@@ -78,7 +78,7 @@ the application of the answers, and never tick these tasks.
   - Run the script's `apply drafts`. Expected: `ok`, and changes only under `W/drafts/`.
   - From W, run each mapping checker, plain and `--strict`, and save the outputs as `C/evidence/drafts-<ledger>[-strict].txt`. Expected: 0 problems in all twelve runs. Record each warning count beside its base count from task 1.3, with the reason for each difference from the sittings' handoff notes. A problem is a stop (design D8).
   - Commit `A4b drafts corrected (before the stop)`.
-- [ ] 4.2 Build the candidate and check it.
+- [x] 4.2 Build the candidate and check it.
   - Run the script's `build --out <candidate>`. Expected: `ok`. Save the output as `C/evidence/build-1.txt`.
   - From K, run `node bin/check-framework.mjs --framework <candidate>/openspec-kit2/framework.md` and save it as `C/evidence/candidate-1-check.txt`. Expected: every line `ok` except "parser forms: preamble topics" (design D6, step 3). Any other failing line is a stop (design D8).
   - Run the script's `verify --candidate <candidate>` and save it as `C/evidence/candidate-1-text.txt`. Expected: `ok`. A failure is a stop (design D8).

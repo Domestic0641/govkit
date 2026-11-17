@@ -1,0 +1,2 @@
+text checks on /home/ubuntu/.cache/osgk-work/a4b/candidate-2/openspec-kit2: 53 files read
+ok
