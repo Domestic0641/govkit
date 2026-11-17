@@ -14,3 +14,15 @@
 - Worktree had no `node_modules` (git-ignored); ran `npm ci` first (the same step CI runs). A first `--integration` run before that failed 7+ files with `ERR_MODULE_NOT_FOUND: @earendil-works/pi-coding-agent`: local setup, not a defect.
 - `./osgk-test`: pass, lane 2.4 s of 15 s budget.
 - `./osgk-test --integration`: pass, lane 126.3 s of 120 s budget (over budget, reported only), 240 s timeout not reached. Log: `/tmp/osgk-test-logs/2026-11-17T04-08-32-960Z-2761129`.
+
+## Blocker: hosted dispatch needs the workflow on the default branch (task 3.2)
+
+- Readiness passed: `gh auth status` ok (scopes include `workflow`); `gh api repos/Domestic0641/openspec-governance-kit/actions/permissions` → `enabled: true, allowed_actions: all`.
+- Pushed `change/report-only-ci` to `origin` (owner-approved; new branch at `7f1119631`). `origin/main` is `9c653ad`, which has no `.github/`.
+- `gh workflow run tests.yml --ref change/report-only-ci` → `HTTP 404: workflow tests.yml not found on the default branch`. `gh api .../actions/workflows` lists no workflows, so GitHub has not registered the file from the branch. This is not a failed run, so the 3.3 fix cycles do not apply (no fix cycle used).
+- Options (each goes beyond the approved plan or envelope):
+  1. Add a temporary `push: branches: [change/report-only-ci]` trigger to the workflow for the proof, then remove it. A push to the branch would run it (branch-push triggers are a stated non-goal; the plan lists only `main` + dispatch, and the effect is a branch trigger the plan did not approve). The final file would match the plan; the proof run would be of a temporary variant.
+  2. Land the workflow on `main` first (a push or merge to `main` is outside the approval: integration only at Change Complete), then dispatch on the branch.
+  3. Accept E2 as post-integration evidence: the first push-to-`main` run after Change Complete supplies the run URL, `nproc`/memory and lane totals, recorded by a follow-up; this changes the plan's E2 and 3.2–3.4.
+- Recommendation: option 1 is the smallest proof but needs the owner's approval of the temporary trigger and a plan amendment (spec/design say "no other triggers"); otherwise option 3 with a planned post-integration evidence step.
+- Independent work done: tasks 1.1–3.1; `openspec validate report-only-ci --strict` passes. Tasks 3.2 (dispatch part), 3.3, 3.4 and 4.1 wait on the decision.
