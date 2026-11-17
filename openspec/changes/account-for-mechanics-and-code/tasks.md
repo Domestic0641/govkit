@@ -39,7 +39,7 @@ the join, the audit and the application, and never tick these tasks.
 
 ## 2. The three sides catalogued (S1, S2, S3)
 
-- [ ] 2.1 Launch S1 (`C/sittings/s1-design-side.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 2.1 Launch S1 (`C/sittings/s1-design-side.md`), wait and check per design D2, then archive and record. Expected:
   - commits `S1 steps`, `S1 facts` and, last, `S1 done`;
   - `M/steps.md`, `M/facts-needed.md` and a handoff note in `M/progress.md`, and no other path changed;
   - the script with `--check facts` reports no failure in `steps` or `facts`.

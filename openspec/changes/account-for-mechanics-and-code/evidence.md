@@ -69,3 +69,24 @@ Change Execute records, in task order. Short names follow `tasks.md`
   `M/README.md`, as the script writes it. It is committed unchanged; design
   D2's whitespace normalization removes it before the delivery checks.
 - Commit `A1d sitting 0: units`.
+
+## 2.1 S1: design side (launch 1 of 7)
+
+- **Launch:** `session-handoff.mjs start --work --task-file C/sittings/s1-design-side.md --model claude-bridge/claude-opus-5-5 --thinking high --task-source agent --approval "…; task file as reviewed at cda53e58"`
+  from B = `b0b11c52`. Result `launched` (`packet-delivered`), one
+  attempt, session `bff33775-e46b-4d79-831d-666ab91426af`. Requested pair
+  pi / claude-bridge/claude-opus-5-5 / high; `paseo inspect` observed the
+  same pair, cwd this worktree. Matches D1.
+- **Wait:** one `paseo wait --timeout 3300`, returned `idle`.
+- **Check (D2 step 5):** pass.
+  - Commits after B: `d03e51bf S1 steps`, `f67f2aa1 S1 facts`,
+    `d3d78b2d S1 done` (last).
+  - `git diff --name-only B HEAD`: `M/steps.md`, `M/facts-needed.md`,
+    `M/progress.md` only. Worktree clean.
+  - Handoff note in `M/progress.md` (what was read, row counts, "Not
+    established").
+  - `--check facts`: `steps: ok`, `facts: ok`, `scope: ok`; `code` and
+    `tests` fail only on files S2 and S3 write.
+  - Rows: 231 `M` rows (M1–M231), 43 `FN` rows (FN1–FN43).
+- **Close:** `paseo ls` showed idle; `paseo archive` returned `archived`
+  (2026-11-17T05:16:37Z).
