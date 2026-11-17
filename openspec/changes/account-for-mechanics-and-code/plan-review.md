@@ -1664,3 +1664,145 @@ with plain words.
 Accepted. F1 removes the Q28 line from the sheet's part 3 and writes
 "decision M4 of the execute draft".
 
+### Opinions, read after the judgments
+
+The judgments J1 to J33 and the dispositions AU1 to AU60 were written and
+committed at `a33e2a78` before `M/opinions.md` was opened. The planner then
+read it in full. **No opinion changes a judgment.** Where the sitting's
+view and the judgment differ, the judgment stands, for these reasons:
+
+| Q | The sitting's view | The judgment | Why the judgment stands |
+|---|---|---|---|
+| Q3 | Leave K92 to A6b's decision | Drop, settled | A6b has decided: "No written state line" (`drafts/sessions.mapping.md:916`) |
+| Q7 | Runtime guard only for the path and platform guards; drop the rest | 26 rows kept as runtime guards | The schema, fact-registry, record and template guards apply to any action, and `runtime.md:3-5` keeps today's runtime. The narrower choice is put to the owner as the alternative |
+| Q12 | `pi-adapter` for P11; `osgk-command` for the OpenSpec runtime parts | `dropped` | Under Pi, `start` reads the caller's reference from `PI_SESSION_ID` (`drafts/sessions.md:637`), and the commands call the pinned entry themselves (J9) |
+| Q15 | `session`, with a gap for A6b | `branch-cleanup`, with the list from the Paseo adapter | Layout L6 already says who preserves what (`drafts/sessions.md:740`) |
+| Q26 | `observer-h` for all five | `observer-exists` for `git.changes` and `plan.progress` | O14 and O24 run the very readings the facts name |
+| Q27 | One observer through `session` and H21 | Today's observers for the Git facts; no H21 | The readings exist and are tested; a fact with an observer needs no new helper (principle 3) |
+| Q28 | `not-a-fact` for FN16, FN25 and FN38 | `observer-h` | A command observes each one: `admission`, or the action command through `h:H9` |
+| Q31 | `outside-conversion` for the document tests | `gap`, kind `design`, for five of the six | Kit standards and skills are shipped kit text, not this repository's own tooling |
+
+The other views agree with the judgments, or the sitting gave no opinion
+(Q19 to Q21, Q23 to Q25, Q29, Q30 and Q32). The audit found four of these
+views restated as evidence in the brief (A51 to A53). None of the four is
+relied on: J6, J8, J18, J22 and J28 give their own sources.
+
+### The question put to the owner
+
+Put to the owner on 2026-11-17, in place of parts 1 to 3 of
+`M/for-owner.md` as S4 wrote them, because the audit found that sheet could
+not be answered alone (A56 to A60). The counts are those of the sheet's part
+1. Each item below is one question `Q<n>` of the brief, and the answer to it
+is recorded as `OA<n>`.
+
+**Settled by your earlier directions, and not asked again:**
+
+- **Q1. The session binding and the instructions sent with each message.**
+  Dropped. Your direction of 2026-11-15, "No per-message hook", says it
+  replaces the scope check of 2026-10-28, which stays as a static rule the
+  agent applies.
+- **Q3. The footer on each reply.** Dropped. The execute draft removed
+  footers, you left the question of a reply line to the session design on
+  2026-11-16, and that design decided on no written state line unless A4b's
+  live test shows one is needed.
+
+**Asked, each with the planner's recommendation:**
+
+- **Q2. Today's frame confirmation command.** Recommended: drop its own
+  machinery, since the session label replaces the frame. Keep two things:
+  its checks that the target exists and has not changed, which move into the
+  new admission check; and the five recovery classes (`retry-safe`,
+  `re-establish`, `new-session`, `owner-action`, `stop`), which every `osgk`
+  command would return with a refusal. That is wider than today, where only
+  the Pi extension's failures carry a class. Lost: the checks of mode, entry
+  and provenance, which v2 does not have. Alternative: drop the recovery
+  classes too.
+- **Q4. How the target is found from the checkout.** Recommended: keep it,
+  inside the admission check. Drop only the table that maps an entry to a
+  target kind, because v2 has no entries.
+- **Q5. The progress guidance.** Three sentences added to the prompt at each
+  agent start, asking for brief progress updates during long tool work.
+  Recommended: keep the sentences as a static rule in the instruction file,
+  for A4b to prove with the rest, and drop the hook that injects them.
+  Alternative: drop the guidance.
+- **Q6. The kit's Pi extension.** Recommended: keep its entry and its checks
+  of the Pi version and its own source, because the label still needs a kit
+  extension. Drop the kit's replacement Bash tool. Lost with the tool: the
+  refusal of two Bash calls at once, the refusal when Pi's settings cannot
+  be read, and the kit's own wording of an aborted or timed-out call. The
+  last completion that was replayed hit two of these. Pi's own Bash tool
+  takes over. Alternative: keep a kit Bash tool, which would be a hook on
+  every tool call.
+- **Q7. The safety checks of today's action runtime.** Recommended: keep 26
+  of the 30 as checks the v2 runtime must make (paths, schemas, the fact
+  registry, platform path forms, records and templates). The other four
+  serve only the frame confirmation and go with it. Alternative: keep only
+  the path and platform checks.
+- **Q8. The kit installer and updater.** Recommended: keep, as a kit helper
+  outside the actions. The design does not mention installation, and v2
+  still has to be installed. Whether this roadmap builds it is not known.
+- **Q9. The pinned OpenSpec version.** Recommended: keep the private store
+  and the pinned entry, behind the OpenSpec preflight command. Drop the Bash
+  hook that sends a bare `openspec` to the pinned version; it goes with the
+  Bash tool. Lost: an agent that types `openspec` by hand gets whatever is
+  installed on the machine. The v2 commands call the pinned entry
+  themselves.
+- **Q10. Line endings.** Recommended: keep. The practice archive reads
+  Windows line endings as Unix ones and stops on mixed ones.
+- **Q11. Local residue.** Recommended: drop. It is one file that nothing
+  uses, with its five tests.
+- **Q12. Parts of the Pi extension that act on every model request or tool
+  call.** Recommended: return none of them to the session design. They are
+  the binding, the delivery and the Bash tool, which follow Q1, Q2, Q5 and
+  Q6. Returning them would reopen "No per-message hook".
+- **Q13. Paseo parts with no matching session operation.** Recommended:
+  return none to the session design. The design already covers them in
+  other words: `start` refuses when memory is short, a session on another
+  host is a limit, and the layouts say when a workspace is made.
+- **Q14. Finding sessions by Paseo label, or from commits.** Recommended:
+  the design wins. Sessions are found from the target's commits, and a Paseo
+  label only lists candidates. Lost: today's label lookup as the record.
+- **Q15. Who protects Paseo workspaces at cleanup.** Recommended: the
+  cleanup command keeps the check and the Paseo adapter supplies the list,
+  as layout L6 of the session design says. There is no real conflict.
+- **Q16. Saved review state.** Recommended: the design wins, and the saved
+  state files go. Waiting again for a reviewer uses the session's
+  reference. Lost: resuming a timed-out review wait from a saved file.
+  Whether the new way works for a review that outlives its ten minutes is
+  proved when the adapter is built.
+- **Q17. The extension's entry, imports and project check.** Recommended:
+  keep. The project check moves to the command that already runs it outside
+  Pi.
+- **Q18. Today's session helper and its Paseo parts.** Recommended: keep,
+  behind `osgk session` and the Paseo adapter, as the session design says
+  the adapter is built from today's helper. Two fixed texts that only name
+  Paseo are retired.
+
+**What the planner decided without you,** because none is a drop, a gap or a
+conflict: the home of each step's read or write (Q19 to Q25), the observer
+of each fact (Q26 to Q28), the tests (Q29 to Q31, which follow their code)
+and the state of the helper list (Q32). Two new helpers are added: one that
+reads a target's records at a named commit, and one that lists a change's
+links for the archive. Four other proposed helpers are not added. The 60
+audit items are accepted, two of them in part.
+
+**Under these recommendations,** of the 247 checks and rules in today's
+code, 117 are kept and 82 dropped; with the 48 that had one possible home,
+165 are kept. Of the 57 extension and Paseo parts, 30 are kept and 27
+dropped or retired. Of the 267 open test behaviours, 119 are covered, 52
+are gaps for the design and 86 retire with their code.
+
+**Not known:** the minimum Pi version for v2 (Q6); which runtime checks the
+runtime work will reuse (Q7); whether this roadmap builds the installer
+(Q8); whether a long review can be found again from the records (Q16); and
+how the follow-up helper writes a file for a branch that is not checked out,
+which is left to whoever builds it (J24).
+
+### Owner's answers
+
+Pending. The owner's answers are recorded here word for word as `OA<n>`,
+each with its sorting.
+
+### Result
+
+Pending the owner's answers.
