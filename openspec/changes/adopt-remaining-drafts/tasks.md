@@ -45,7 +45,7 @@ the application of the answers, and never tick these tasks.
 
 ## 2. The register and the sweep inventory (S0, S1)
 
-- [ ] 2.1 Launch S0 (`C/sittings/s0-baseline.md`), wait and check per design D2, then archive and record. Expected:
+- [x] 2.1 Launch S0 (`C/sittings/s0-baseline.md`), wait and check per design D2, then archive and record. Expected:
   - commits `S0 register` (one or more) and, last, `S0 done`;
   - `N/register.md` and a handoff note in `N/progress.md`, and no other path changed;
   - the script's `check register` prints `ok`. Record the number of entries, and how many are `exact`, `needs placing` and `Adoption: none`.
