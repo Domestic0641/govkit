@@ -286,3 +286,75 @@ Work session S5 (Claude Opus 5.5 high, 2026-11-17) audited the inventory. It fix
   - The `GAP` rows are left open on purpose, because S5 chooses no homes. So `--check replay` reports them as open gaps.
 - **Opinions:** part 8 was written before `opinions.md` was read. Opinions do appear outside it (A52, A53).
 - **Plain language:** part 10 was re-read for plain wording, and its counts were checked against the table by a throwaway script.
+
+# F1: the decisions applied
+
+Work session F1 (Claude Opus 5.5 high, 2026-11-17) applied the planner's judgments (J1 to J33), the audit dispositions (AU1 to AU60) and the owner's answers (OA2, OA4 to OA18) in `decisions.md` to the inventory. It decided nothing itself. Commits: `F1 homes` (`0a66fb2a`), `F1 held items` (`42ef42b3`), `F1 owner sheet` (`25e4064c`) and `F1 done`.
+
+## Counts
+
+- **Rows that need a home:** 1017. The audit added 19 to S4's 998: M232 to M243, FN44 to FN48, K248 and K249.
+- **Homes:** every row has one in `homes.md`, with the decision that settles it in "Decided by".
+- **Held items:** 88 in all, of which 85 are held and 3 are withdrawn (H-M23 and H-M58 by AU39, H-M77 by AU42). H-M86, H-M87 and H-M88 are new, because a decided home needs their text (AU30, J28).
+- **`--check final`:** every section passed at `25e4064c`, before this note.
+
+## Where each decision was applied
+
+Row counts are the `homes.md` rows whose "Decided by" cell names the id.
+
+- **J1 (Q1):** 80 rows dropped, settled by `roadmap.md:86`; also K248 and K249 (AU1, AU2).
+- **J2 (Q2):** 125 rows. Held H-M76 (the recovery classes, new in v2) and H-M78 (target checks in `admission`); H-M77 withdrawn (AU42).
+- **J3 (Q3):** 2 rows dropped, settled.
+- **J4 (Q4):** 19 rows; held H-M78, widened by AU49.
+- **J5 (Q5):** 4 rows; held H-M75, a new rule after `routing.focus` (AU40).
+- **J6 (Q6):** 71 rows; held H-M79, the Pi table row (AU46).
+- **J7 (Q7):** 58 rows; held H-M80.
+- **J8 (Q8):** 52 rows; held H-M79 and H-M81, the helper `kit-update` (AU47).
+- **J9 (Q9):** 19 rows; held H-M82.
+- **J10 (Q10):** 5 rows; held H-M83 (AU48).
+- **J11 (Q11):** 6 rows dropped.
+- **J12 (Q12):** 23 rows; held H-M76. Its table cells name OA2, OA5 and OA6, so no row cites OA12.
+- **J13 (Q13):** 29 rows; held H-M84, for K162, K177 and K184 only (AU43).
+- **J14 to J17 (Q14 to Q17):** 7, 1, 2 and 3 rows; J17 also in H-M79.
+- **J18 (Q18):** 131 rows; held H-M85.
+- **J19 to J25 (the steps):** 10, 7, 13, 24, 16, 34 and 34 rows; the step items H-M1 to H-M64 that each names in its "Decided by" line.
+- **J26 to J28 (the facts):** 5, 14 and 14 rows; held H-M65, H-M70, and H-M67, H-M68, H-M72 to H-M74, H-M87, H-M88.
+- **J29 to J31 (the tests):** 163, 94 and 10 rows.
+- **J32 (the helper list):** `helpers.md`, the state of each H item: H17 and H19 added; H18, H20, H21 and H22 not added. Each line now gives its decided use.
+- **J33 (the `single` rows):** 322 rows, including M109 (AU33) and T116 (AU34).
+- **OA2, OA4 to OA18:** each accepts its J. The rows cite them as their J's table does: OA2 138, OA4 19, OA5 6, OA6 83, OA7 46, OA8 52, OA9 19, OA10 5, OA11 7, OA13 27, OA14 9, OA15 2, OA16 3, OA17 3, OA18 126.
+- **`for-owner.md`:** parts 1 to 3 rewritten to the questions as put to the owner; part 4 gives J1 to J33; part 5 gives the reply word for word, with OA2 and OA4 to OA18.
+- **`STATUS.md`:** the section "Mechanics and code accounted for (2026-11, roadmap item A1d)", after the A6b section.
+
+## Audit fixes
+
+- **New rows:** M232 (AU5), M233 and M234 (AU6), M235 and M236 (AU8), M237 (AU9), M238 (AU10), M239 (AU12), M240 (AU13), M241 (AU15), M242 (AU30), M243 (AU31), FN44 to FN48 (AU21 to AU25), K248 (AU1), K249 (AU2).
+- **Rows corrected, homes unchanged:** K153 (AU3), K76 (AU4), M62 (AU7), the `Against:` reads of the review steps and M36 (AU14), M69 (AU16), M129 (AU17), M209 (AU18), M226 (AU11).
+- **Facts and observers:** O16's locator (AU19), FN5's note (AU26), FN11's "Read by" (AU27), O38's ancestry test (AU28), FN23's note (AU29).
+- **`code-parts.md`:** the `K` column of P1, P8, P9, P11, P14, P21 and P24 (AU20).
+- **`candidates.md`:** K28, K29 and K44 (AU35); K119 to K125, K196 and K222 (AU36); K24 and K1 (AU37).
+- **`helpers.md`:** `command:openspec-archive` "in part" (AU32); H19 widened (AU9).
+- **`replay.md`:** the `GAP` cells resolved to the rows that now carry them.
+- **Held items:** AU38 (H-M1 to H-M64: `Ref:` names only catalogue ids, H items in a note for A4b), AU39, AU40 to AU49 as above, AU50 (the kind of H-M14, H-M15 and H-M21).
+- **`for-owner.md`:** AU52, AU53, AU56 to AU60.
+- **Findings with nothing to fix in F1's files:** AU51, AU54, AU55.
+
+## Rewrite coverage
+
+| target | sitting F1 | simplified or kept | passages changed | reason if kept |
+|---|---|---|---|---|
+| `../../drafts/mechanics.mapping.md` | F1 | simplified | The header now says what the file holds and how to read "Decided by". Planning notes were removed from the held texts (AU44). Each rewritten text names one target field, the Statement or the Definition, found in the draft, in place of "the Statement (rules) or Definition (information and facts)". | Quoted Statements, catalogue ids and locators were kept, because A4b adopts them as written. |
+| `for-owner.md` | F1 | simplified | Parts 1 to 3 now state each question as it was put to the owner, with its options and what is lost. Terms are explained at first use. "Proven in daily use" and the prediction were removed. Parts 4 and 5 are short lists with their ids. | The owner's reply is kept word for word. |
+| `../../STATUS.md`, the A1d section | F1 | simplified | Written for a reader new to the change: what it did, where the results are, the counts in a table and the sittings. | Commit names and ids were kept, as in the other sections. |
+| `helpers.md` | F1 | kept | Each line gained its decided use and, for H items, its state. | The existing wording is S4's and the audit found no fault in it. |
+
+## Undecided
+
+Undecided: none.
+
+## Still open
+
+These are points about held text that no decision settles. F1 leaves them, and `../../drafts/mechanics.mapping.md` ("Still open") gives the detail:
+
+- H-M3, H-M4, H-M5, H-M16, H-M22, H-M40 and H-M46 add no text, and no decision withdraws them.
+- H-M72 and H-M73 still name H9 in `Ref:`, because AU38 covers H-M1 to H-M64 only.

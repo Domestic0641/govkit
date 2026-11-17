@@ -153,14 +153,14 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Decided by: J23, J33, AU12, AU38.
 - **H-M14 · change-ledger: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to an information item.
-  - Target: `drafts/review.md`, item `change-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/review.md:302`, `drafts/review.md:305`, `drafts/review.md:298`, `drafts/review.md:313`).
+  - Target: `drafts/review.md`, item `change-ledger`, the Definition (the rows' passages: `drafts/review.md:302`, `drafts/review.md:305`, `drafts/review.md:298`, `drafts/review.md:313`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `record-header`; its writes are the record template's and the route's."
   - Rows: M95, M96, M97, M98.
   - Serves: framework; design-command.
   - Decided by: J23, J33, AU38, AU50.
 - **H-M15 · idea-ledger: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to an information item.
-  - Target: `drafts/review.md`, item `idea-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/review.md:352`, `drafts/review.md:349`, `drafts/review.md:356`, `drafts/sessions.mapping.md:1105`).
+  - Target: `drafts/review.md`, item `idea-ledger`, the Definition (the rows' passages: `drafts/review.md:352`, `drafts/review.md:349`, `drafts/review.md:356`, `drafts/sessions.mapping.md:1105`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)." Note for A4b: needs helper H6 Target state, to build.
   - Rows: M99, M100, M101, M222.
   - Serves: framework; h-existing.
@@ -174,35 +174,35 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Decided by: J23, AU38.
 - **H-M17 · evidence.live-behaviour-check: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/execute.md`, item `evidence.live-behaviour-check`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/execute.md:126`, `drafts/execute.md:138`).
+  - Target: `drafts/execute.md`, item `evidence.live-behaviour-check`, the Statement (the rows' passages: `drafts/execute.md:126`, `drafts/execute.md:138`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M104, M105.
   - Serves: not-mechanical; framework.
   - Decided by: J21, J33, AU38.
 - **H-M18 · recovery.mechanical-resolution: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/complete.md`, item `recovery.mechanical-resolution`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:136`, `drafts/complete.md:137`).
+  - Target: `drafts/complete.md`, item `recovery.mechanical-resolution`, the Statement (the rows' passages: `drafts/complete.md:136`, `drafts/complete.md:137`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `openspec-archive-rehearsal`."
   - Rows: M106, M107.
   - Serves: kit-command.
   - Decided by: J22, AU38.
 - **H-M19 · recovery.spec-restoration: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/complete.md`, item `recovery.spec-restoration`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:156`).
+  - Target: `drafts/complete.md`, item `recovery.spec-restoration`, the Statement (the rows' passages: `drafts/complete.md:156`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `openspec-archive-rehearsal`."
   - Rows: M108.
   - Serves: kit-command.
   - Decided by: J22, AU38.
 - **H-M20 · recovery.archived-change: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/complete.md`, item `recovery.archived-change`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:177`).
+  - Target: `drafts/complete.md`, item `recovery.archived-change`, the Statement (the rows' passages: `drafts/complete.md:177`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `admission`."
   - Rows: M109.
   - Serves: design-command.
   - Decided by: J33, AU33, AU38.
 - **H-M21 · change-ledger: name what carries the spelled-out reads and writes** (held)
   - Kind: an addition to an information item.
-  - Target: `drafts/complete.md`, item `change-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/complete.md:200`, `drafts/complete.md:210`, `drafts/complete.md:209`).
+  - Target: `drafts/complete.md`, item `change-ledger`, the Definition (the rows' passages: `drafts/complete.md:200`, `drafts/complete.md:210`, `drafts/complete.md:209`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M110, M111, M112.
   - Serves: framework.
@@ -220,105 +220,105 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Decided by: J22, AU39.
 - **H-M24 · follow-ups: name what carries the spelled-out reads and writes** (held)
   - Kind: text for a rule held only in code.
-  - Target: `drafts/routing.md`, item `follow-ups`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:24`, `drafts/routing.md:26`, `drafts/routing.md:38`, `drafts/routing.md:40`, `drafts/routing.md:44`, `drafts/routing.md:56`, `drafts/routing.md:60`, `drafts/routing.md:62`, `drafts/routing.md:70`, `drafts/routing.md:85`).
+  - Target: `drafts/routing.md`, item `follow-ups`, the Statement (the rows' passages: `drafts/routing.md:24`, `drafts/routing.md:26`, `drafts/routing.md:38`, `drafts/routing.md:40`, `drafts/routing.md:44`, `drafts/routing.md:56`, `drafts/routing.md:60`, `drafts/routing.md:62`, `drafts/routing.md:70`, `drafts/routing.md:85`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and fact `idea.summary`; its writes are the record template's and the route's." Note for A4b: the text also reads the fact "Whether a checkout is another repository", with no catalogue id yet. Note for A4b: needs helper H-A1d-1, to build.
   - Rows: M117, M118, M119, M120, M121, M122, M123, M124, M125, M126.
   - Serves: fact; design-command; framework; not-mechanical; h-existing.
   - Decided by: J24, J33, AU38.
 - **H-M25 · open-items: name what carries the spelled-out reads and writes** (held)
   - Kind: text for a rule held only in code.
-  - Target: `drafts/routing.md`, item `open-items`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:99`, `drafts/routing.md:103`, `drafts/routing.md:104`, `drafts/routing.md:109`).
+  - Target: `drafts/routing.md`, item `open-items`, the Statement (the rows' passages: `drafts/routing.md:99`, `drafts/routing.md:103`, `drafts/routing.md:104`, `drafts/routing.md:109`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and fact `follow-ups.open`."
   - Rows: M127, M128, M129, M130.
   - Serves: fact; design-command.
   - Decided by: J24, J33, AU38.
 - **H-M26 · routing.owner-messages: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.owner-messages`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:168`, `drafts/routing.md:180`).
+  - Target: `drafts/routing.md`, item `routing.owner-messages`, the Statement (the rows' passages: `drafts/routing.md:168`, `drafts/routing.md:180`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`; its writes are the record template's and the route's."
   - Rows: M131, M132.
   - Serves: design-command; framework.
   - Decided by: J24, AU38.
 - **H-M27 · routing.feedback: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.feedback`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:204`).
+  - Target: `drafts/routing.md`, item `routing.feedback`, the Statement (the rows' passages: `drafts/routing.md:204`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M133.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M28 · routing.working-mode: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.working-mode`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:241`, `drafts/routing.md:242`).
+  - Target: `drafts/routing.md`, item `routing.working-mode`, the Statement (the rows' passages: `drafts/routing.md:241`, `drafts/routing.md:242`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`." Note for A4b: the text also reads the fact "Current branch", with no catalogue id yet.
   - Rows: M134, M135.
   - Serves: design-command; fact.
   - Decided by: J24, AU38.
 - **H-M29 · routing.target: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.target`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:287`, `drafts/routing.md:273`).
+  - Target: `drafts/routing.md`, item `routing.target`, the Statement (the rows' passages: `drafts/routing.md:287`, `drafts/routing.md:273`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `target-creation-check`." Note for A4b: the text also reads the fact "Current branch", with no catalogue id yet.
   - Rows: M136, M137.
   - Serves: kit-command; fact.
   - Decided by: J24, AU38.
 - **H-M30 · routing.entry-action: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.entry-action`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:318`, `drafts/routing.md:322`).
+  - Target: `drafts/routing.md`, item `routing.entry-action`, the Statement (the rows' passages: `drafts/routing.md:318`, `drafts/routing.md:322`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label` and command `admission`."
   - Rows: M138, M139.
   - Serves: design-command.
   - Decided by: J24, AU38.
 - **H-M31 · routing.primary-idea-first: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.primary-idea-first`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:356`, `drafts/routing.md:366`).
+  - Target: `drafts/routing.md`, item `routing.primary-idea-first`, the Statement (the rows' passages: `drafts/routing.md:356`, `drafts/routing.md:366`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M140, M141.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M32 · routing.close-with-a-trace: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.close-with-a-trace`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:387`, `drafts/routing.md:398`).
+  - Target: `drafts/routing.md`, item `routing.close-with-a-trace`, the Statement (the rows' passages: `drafts/routing.md:387`, `drafts/routing.md:398`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M142, M143.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M33 · routing.follow-up-outcomes: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.follow-up-outcomes`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:453`, `drafts/routing.md:467`, `drafts/routing.md:475`).
+  - Target: `drafts/routing.md`, item `routing.follow-up-outcomes`, the Statement (the rows' passages: `drafts/routing.md:453`, `drafts/routing.md:467`, `drafts/routing.md:475`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up`."
   - Rows: M144, M145, M146.
   - Serves: design-command.
   - Decided by: J24, J33, AU38.
 - **H-M34 · routing.focus: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.focus`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:500`, `drafts/routing.md:496`, `drafts/routing.md:510`, `drafts/routing.md:514`).
+  - Target: `drafts/routing.md`, item `routing.focus`, the Statement (the rows' passages: `drafts/routing.md:500`, `drafts/routing.md:496`, `drafts/routing.md:510`, `drafts/routing.md:514`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label` and fact `git.changes`."
   - Rows: M147, M148, M149, M150.
   - Serves: design-command; not-mechanical; fact.
   - Decided by: J24, J33, AU38.
 - **H-M35 · routing.focus-reminder: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/routing.md`, item `routing.focus-reminder`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:533`).
+  - Target: `drafts/routing.md`, item `routing.focus-reminder`, the Statement (the rows' passages: `drafts/routing.md:533`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session-label`."
   - Rows: M151.
   - Serves: design-command.
   - Decided by: J24, AU38.
 - **H-M36 · follow-ups: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/routing.md`, item `follow-ups`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:556`, `drafts/routing.md:559`, `drafts/routing.md:560`).
+  - Target: `drafts/routing.md`, item `follow-ups`, the Statement (the rows' passages: `drafts/routing.md:556`, `drafts/routing.md:559`, `drafts/routing.md:560`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up` and command `record-header`."
   - Rows: M152, M153, M154.
   - Serves: design-command.
   - Decided by: J24, AU38.
 - **H-M37 · idea-ledger: name what carries the spelled-out reads and writes** (held)
   - Kind: a step rewrite.
-  - Target: `drafts/routing.md`, item `idea-ledger`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:623`).
+  - Target: `drafts/routing.md`, item `idea-ledger`, its write rules (the rows' passages: `drafts/routing.md:623`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M155.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M38 · follow-ups.open: name what carries the spelled-out reads and writes** (held)
   - Kind: a fact definition.
-  - Target: `drafts/routing.md`, item `follow-ups.open`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/routing.md:635`).
+  - Target: `drafts/routing.md`, item `follow-ups.open`, the Definition (the rows' passages: `drafts/routing.md:635`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `follow-up`."
   - Rows: M156.
   - Serves: design-command.
@@ -381,77 +381,77 @@ Paths: `framework.md` and `schema/` are under `openspec-kit2/`; `drafts/` is thi
   - Decided by: J33, AU38.
 - **H-M47 · sessions.planner: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.planner`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:23`).
+  - Target: `drafts/sessions.md`, item `sessions.planner`, the Statement (the rows' passages: `drafts/sessions.md:23`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and fact `plan.progress`." Note for A4b: the text also reads the fact "Session state", with no catalogue id yet.
   - Rows: M169, M170.
   - Serves: design-command; fact.
   - Decided by: J25, J33, AU38.
 - **H-M48 · sessions.planner-session: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.planner-session`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:44`, `drafts/sessions.md:46`, `drafts/sessions.md:48`, `drafts/sessions.md:57`).
+  - Target: `drafts/sessions.md`, item `sessions.planner-session`, the Statement (the rows' passages: `drafts/sessions.md:44`, `drafts/sessions.md:46`, `drafts/sessions.md:48`, `drafts/sessions.md:57`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `worktree` and command `session`." Note for A4b: the text also reads the fact "Where a write lands", with no catalogue id yet.
   - Rows: M171, M172, M173, M174, M175.
   - Serves: kit-command; fact; design-command.
   - Decided by: J25, J33, AU38.
 - **H-M49 · sessions.route-kinds: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.route-kinds`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:107`, `drafts/sessions.md:115`, `drafts/sessions.md:117`).
+  - Target: `drafts/sessions.md`, item `sessions.route-kinds`, the Statement (the rows' passages: `drafts/sessions.md:107`, `drafts/sessions.md:115`, `drafts/sessions.md:117`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`."
   - Rows: M176, M177, M178.
   - Serves: design-command.
   - Decided by: J25, J33, AU38.
 - **H-M50 · sessions.context: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.context`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:164`, `drafts/sessions.md:160`).
+  - Target: `drafts/sessions.md`, item `sessions.context`, the Statement (the rows' passages: `drafts/sessions.md:164`, `drafts/sessions.md:160`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`; its writes are the record template's and the route's."
   - Rows: M179, M180.
   - Serves: framework; design-command.
   - Decided by: J25, J33, AU38.
 - **H-M51 · sessions.owner-questions: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.owner-questions`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:187`, `drafts/sessions.md:204`).
+  - Target: `drafts/sessions.md`, item `sessions.owner-questions`, the Statement (the rows' passages: `drafts/sessions.md:187`, `drafts/sessions.md:204`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M181, M182.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M52 · sessions.launches: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.launches`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:225`, `drafts/sessions.md:246`, `drafts/sessions.md:256`, `drafts/sessions.md:262`).
+  - Target: `drafts/sessions.md`, item `sessions.launches`, the Statement (the rows' passages: `drafts/sessions.md:225`, `drafts/sessions.md:246`, `drafts/sessions.md:256`, `drafts/sessions.md:262`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session`." Note for A4b: the text also reads the fact "`launch-approval` setting" and the fact "Current branch", with no catalogue id yet.
   - Rows: M183, M184, M185, M186.
   - Serves: design-command; fact.
   - Decided by: J25, J33, AU38.
 - **H-M53 · sessions.from-a-follow-up: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.from-a-follow-up`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:291`, `drafts/sessions.md:297`).
+  - Target: `drafts/sessions.md`, item `sessions.from-a-follow-up`, the Statement (the rows' passages: `drafts/sessions.md:291`, `drafts/sessions.md:297`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and command `admission`."
   - Rows: M187, M188.
   - Serves: design-command.
   - Decided by: J25, AU38.
 - **H-M54 · sessions.waiting: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.waiting`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:320`, `drafts/sessions.md:324`, `drafts/sessions.md:331`, `drafts/sessions.md:335`).
+  - Target: `drafts/sessions.md`, item `sessions.waiting`, the Statement (the rows' passages: `drafts/sessions.md:320`, `drafts/sessions.md:324`, `drafts/sessions.md:331`, `drafts/sessions.md:335`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `session` and fact `plan.progress`."
   - Rows: M189, M190, M191, M192.
   - Serves: design-command; fact.
   - Decided by: J25, J33, AU38.
 - **H-M55 · sessions.orchestration: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.orchestration`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:363`, `drafts/sessions.md:369`).
+  - Target: `drafts/sessions.md`, item `sessions.orchestration`, the Statement (the rows' passages: `drafts/sessions.md:363`, `drafts/sessions.md:369`).
   - Text: One sentence after the prose that spells the read or write out: "Its writes are the record template's and the route's (`schema/action-schema.md:214`, `:258`, `:379`)."
   - Rows: M193, M194.
   - Serves: framework.
   - Decided by: J33, AU38.
 - **H-M56 · sessions.cleanup: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.cleanup`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:390`, `drafts/sessions.md:401`, `drafts/sessions.md:426`, `drafts/sessions.md:424`, `drafts/sessions.mapping.md:1017`, `drafts/complete.mapping.md:69`).
+  - Target: `drafts/sessions.md`, item `sessions.cleanup`, the Statement (the rows' passages: `drafts/sessions.md:390`, `drafts/sessions.md:401`, `drafts/sessions.md:426`, `drafts/sessions.md:424`, `drafts/sessions.mapping.md:1017`, `drafts/complete.mapping.md:69`).
   - Text: One sentence after the prose that spells the read or write out: "This reads and writes through command `branch-cleanup` and command `session`." Note for A4b: needs helper H14 Checkpoint publish and receive, to build.
   - Rows: M195, M196, M197, M198, M221, M229.
   - Serves: kit-command; design-command; h-existing.
   - Decided by: J25, AU38.
 - **H-M57 · sessions.another-repository: name what carries the spelled-out reads and writes** (held)
   - Kind: a rule statement addition.
-  - Target: `drafts/sessions.md`, item `sessions.another-repository`, the Statement (rules) or Definition (information and facts) (the rows' passages: `drafts/sessions.md:449`, `drafts/sessions.md:451`).
+  - Target: `drafts/sessions.md`, item `sessions.another-repository`, the Statement (the rows' passages: `drafts/sessions.md:449`, `drafts/sessions.md:451`).
   - Text: no added sentence. Note for A4b: the text also reads the fact "Whether a checkout is another repository", with no catalogue id yet.
   - Rows: M199, M200.
   - Serves: fact; not-mechanical.
