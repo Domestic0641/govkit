@@ -153,3 +153,48 @@ The plan is not stable while these are open.
 ### Stage 2
 
 No new item. Stability waits for Q1 to Q3.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** human. The owner answered the round 1 decision packet (Q1 to
+  Q3, each with a recommended option A) with "approve." on 2026-11-17.
+  This starts a new count; round 1 of it.
+- **Placement:** branch `change/adopt-remaining-drafts`; base `03d40b79`;
+  tip `d1cf7456`; worktree clean.
+- **Practice archive:** `passed`; no paths (source `d1cf7456`, target
+  `main`).
+- **Coverage and rigor:** `bounded`; Verification; Stage 1 in this
+  session. The answers change no plan text.
+
+### Stage 2
+
+**Owner's answers.** The owner's words: "approve."
+
+| Question | Answer | Effect on the plan |
+|---|---|---|
+| Q1 | A: the `# Adapter` and `# Harness adapters` sections go to `openspec-kit2/docs/cutover-adapter.md` and `openspec-kit2/docs/harness-adapters.md` | None; the plan already places them there. The sheet at the stop presents this as decided, not as an open question |
+| Q2 | A: the live probes run with the Claude bridge as the only Pi extension | None; recorded in `C/live-check/results.md` as a stated limit of LC1 to LC4 |
+| Q3 | A: the L1 driver runs on Opus 5.5 medium and the probe sessions on Opus 5.5 low | None; the plan already says so |
+
+**Acceptance preview.**
+
+- Automated Evidence 1 to 3: the script's `check register`, `check sweep`
+  and `check ops`. Runnable; the script ran at the base.
+- Automated Evidence 4: `check-framework.mjs` and `verify --candidate` on
+  the candidate, before the stop and after the answers.
+- Automated Evidence 5: LC1 to LC4, three runs each, on the always-on set
+  whose sha256 equals the adopted one. A failed claim goes to the owner
+  at the stop.
+- Automated Evidence 6 and 7: the audit's commit and the Git history up
+  to `A4b decisions`.
+- Automated Evidence 8 to 11: `verify`, the kit's checks and front end,
+  the path list and records, and the sitting table.
+- Human Acceptance 1: the owner reads the adopted text and the records
+  after Change Review. Not inferred here.
+
+**Result:** stable at `d1cf7456` plus this record. The owner's
+confirmation of the plan covers execution; no plan-only choice or unmet
+dependency is recorded. Change Execute starts in a fresh session through
+the session-handoff helper.
