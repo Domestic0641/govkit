@@ -149,3 +149,30 @@ Recorded in `plan-review.md`, round 3, items E3 and E4.
 - **Merge of `origin/main` (task 10.1).** It falls under the operations
   standard and Plan Review's correction authority, not this answer. It
   adds no edit surface.
+
+## Owner answer at Plan Review round 6 (2026-11-18)
+
+Recorded in `plan-review.md`, round 6, question Q6-1.
+
+- **Question.** After W1 was adopted, should this change edit F for the
+  commands it builds? The question was asked twice, the second time in
+  plain words at the owner's request. Three options were offered:
+  - **Option 1 (recommended):**
+    - (a) each of the six commands prints, at use, the part of its
+      Definition that a card does not show;
+    - (b) their "Not built yet" paragraphs are removed from F;
+    - (c) the two sentences of F's `follow-up` that leave draft reading
+      to A1d are replaced with the method this change built, closing
+      G13.
+  - **Option 2:** (a) and (b) only.
+  - **Option 3:** (a) only, with F left untouched.
+- **Answer.** The owner answered "1".
+- **Effect on the authority block.** The approved mutation surface
+  "framework.md (research item, plus these two phrases)" also covers the
+  Definition and Kit source of six F commands: `record-header`,
+  `sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and
+  `idea-state`. Design D10 gives the exact edits. The non-goal "any edit
+  to adopted text other than the `basis` rename" is narrowed to match.
+  Nothing else in the authority block changes. The approval of the
+  meaning still covers Change Execute once Plan Review finds the corrected
+  plan stable.

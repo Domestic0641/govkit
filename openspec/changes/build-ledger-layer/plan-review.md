@@ -910,9 +910,56 @@ host limit (D5). Route: Change Update.
   not edited. The paragraph removal waits for a later item. This departs
   from the roadmap sentence.
 
+### Owner answer (2026-11-18)
+
+The owner answered Q6-1 with "1": option 1, parts (a), (b) and (c). This is
+recorded in `confirmed-meaning.md`. Y4 is settled. Governance continued the
+frame unchanged.
+
+### Change Update (same session, bounded)
+
+- **Run base:** `16621aff1` (round 6), tree clean.
+- **Applied:**
+  - Y1: design D10 rewritten. It gives the commands built, the facts
+    observed, what is not built here, the ledger query's target, ledgers,
+    order, seven queries and refusals, the chain reader, and `idea-state`.
+  - Y2 and Y3: recorded in D10; no code correction.
+  - Y4: D10's "Printing the contract at use" and "The edits to F" give
+    the exact text, as the owner answered.
+  - Y5: D9 and D10 give the `list --json` object.
+  - Y6: task 11.1 (merge) and 11.10 (full rerun), and D12 sections 12 to
+    15.
+  - Y7: `design-gaps.md` marks G13 closed and adds G14 to G18. G16 to G18
+    were found during this update:
+    - G16: `record-header`'s first paragraph is 623 bytes, over S §8's 600;
+    - G17: no record names the chain reader's "approval commit";
+    - G18: `routing.focus` keeps an A1d pointer that Q6-1 did not cover.
+- **Changed paths:** `design.md` (Context, Goals, D1, D9, D10, D11's gap
+  table, D12, Risks, Documentation Plan, Agent-behaviour surfaces, Effect
+  envelope); `tasks.md` (group 11, Workflow follow-up); `proposal.md`
+  (trace, What Changes 8 and 9, Boundaries, Impact, Automated Evidence 6
+  and 9, new 11 and 12, Human Acceptance 1); `confirmed-meaning.md`;
+  `design-gaps.md`; this file.
+- **Base observed:** `origin/main` moved to `2c949aa19` after the round-6
+  preflight. It adds only the roadmap's reconciliation of W1's completion
+  (`roadmaps/action-framework/{roadmap,review}.md`), which includes the
+  command-printing sentence Y4 quotes. F is byte-identical to
+  `baea776cf`'s. `git merge-tree --write-tree HEAD origin/main` is clean
+  (tree `057d48f3a`). No rule in F has `Applies: linked`.
+- **Claims affected:**
+  - Automated Evidence 9 is now planned; 11 and 12 are new.
+  - Automated Evidence 6 gains the JSON and fact assertions.
+  - Automated Evidence 4 to 7 are rerun on the new base (task 11.10).
+  - The effect envelope adds a second merge and the six F entries. There
+    is no new host, network use, publication or paid call.
+  - `skip_specs: true` holds: K is still outside the payload and no
+    accepted requirement changes.
+- **Limitations:** the interim forms of G14 and G17 are design choices
+  made within D10 where F is silent. Round 7's Stage 1 should test them
+  against F's callers.
+
 ### Result
 
-Pending the owner's answer to Q6-1. Y1, Y2, Y3, Y5, Y6 and Y7 are within
-meaning. The Change Update runs once Q6-1 is answered, then Plan Review
-round 7. Round 7 has an isolated Stage 1 (Opus 5.5 high, fresh session),
-because the update adds substantial new scope.
+The corrected plan returns to Plan Review round 7. Round 7 has an isolated
+Stage 1 (Opus 5.5 high, fresh session), because the update adds
+substantial scope.

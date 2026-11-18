@@ -5,7 +5,7 @@ design text (`openspec-kit2/framework.md`, F) does not settle. The tool does
 not invent an answer: it takes the interim behaviour below, and the code that
 does so carries the gap id in a comment. The owner routes the gaps at
 acceptance (Human Acceptance 1). A suggested destination is a suggestion only.
-A closed gap (G4, G10) keeps its entry, with the owner's decision and the
+A closed gap (G4, G10, G13) keeps its entry, with the owner's decision and the
 code that replaced the interim behaviour.
 
 Short names: K is `openspec-kit2/`, F is `K/framework.md`.
@@ -148,14 +148,81 @@ Short names: K is `openspec-kit2/`, F is `K/framework.md`.
   line naming its status; `done` and `drop` accept an unconfirmed or open one.
 - **Suggested destination:** F, `follow-up` (the verbs' allowed states).
 
-## G13. F's `follow-ups` rule leaves open how the next action reads drafts
+## G13. F's `follow-up` command leaves open how the next action reads drafts
 
-- **Passage:** F, `follow-ups` rule, "In every action": how the next action
-  reads the draft paths "is left open for roadmap item A1d".
+- **Passage:** F, command `follow-up` (W1 moved the text there from the
+  `follow-ups` rule, "In every action"): "How it finds them is left open
+  for roadmap item A1d" and "How it does so is left open for roadmap item
+  A1d".
 - **Case:** the roadmap now gives that question to C2 (`42d0bb2cb`), and this
-  change builds the reader (`listDrafts`, D5), but the sentence still names
+  change builds the reader (`listDrafts`, D5), but the sentences still name
   A1d.
-- **Interim behaviour:** none needed in the code. F is not edited: the only
-  adopted text this change edits is the `basis` rename (D4).
-- **Suggested destination:** W1, or the next edit of F, to point the sentence at
-  C2's `listDrafts`.
+- **Closed at Plan Review round 6.** The owner answered Q6-1 with option 1
+  (2026-11-18). Design D10 (c) replaces both sentences with the method
+  `listDrafts` uses and adds a Kit source sentence (task 11.4). The same
+  pointer in `routing.focus` was outside that answer and is G18.
+
+## G14. The ledger query's open-items form and matching rules
+
+- **Passage:** F, command `ledger-query`: "Every action command also runs
+  it at the action's start for the open lines of the target's ledgers
+  addressed to the action"; the queries `--kind <kind> [--of <entry or
+  commit>]`, `rounds` ("across both ledgers") and `next-finding` ("the next
+  finding number").
+- **Case:** the query list has no form for the open items. F does not say
+  how an entry names a commit (a review entry has no baseline property),
+  which entry is the latest when the two ledgers have entries of the same
+  date, or what a finding number counts.
+- **Interim behaviour** (`lib/ledger.mjs`, design D10):
+  - `open-items --action <action>` returns the routed lines and the
+    blockers, kept apart.
+  - A commit matches an entry's `of` or `base` by prefix.
+  - Order is by `date`, then by entry number; on a same-date tie between
+    ledgers, the ledger changed by the later commit wins.
+  - `next-finding` counts the lines of one review entry.
+- **Suggested destination:** C3, whose action commands first run the
+  query, or the next edit of F's `ledger-query`.
+
+## G15. F's commands are `osgk <name>`, and this change builds scripts
+
+- **Passage:** F, Commands: every command is called as `osgk <name> …`.
+- **Case:** this change builds `node openspec-kit2/bin/<name>.mjs`.
+  Wiring them into `osgk` is a non-goal (C3's command skeleton).
+- **Interim behaviour:** the scripts are the built commands; their usage
+  text names the script.
+- **Suggested destination:** C3's command skeleton.
+
+## G16. `record-header`'s first paragraph is over the 600-byte limit
+
+- **Passage:** S §8, "A command's first paragraph": "in about 80 words
+  (600 bytes) at most".
+- **Case:** the first paragraph of F's `record-header` helper is 623 bytes.
+  Once its "Not built yet" paragraph is removed (D10), a card shows only
+  that paragraph.
+- **Interim behaviour:** unchanged; the approved edit removes only the
+  mark and adds a Kit source sentence.
+- **Suggested destination:** W2's card budget check, or the next edit of
+  F's `record-header`.
+
+## G17. The chain reader's "approval commit" is not recorded anywhere
+
+- **Passage:** F, command `chain-reader`: "the proposal and design at
+  their approval commit, and whether either has changed since".
+- **Case:** no record names the approval commit.
+- **Interim behaviour** (`lib/chain.mjs`, design D10): the latest commit
+  that adds a change-ledger entry written by `change.propose`. When there
+  is none, the approval is `unknown` and `changedSince` is `undetermined`.
+- **Suggested destination:** C3, which builds `change.propose`'s route, or
+  a property of the origin entry.
+
+## G18. `routing.focus` still leaves draft reading to A1d
+
+- **Passage:** F, rule `routing.focus`, "Governed commits": "the next
+  action reads those paths themselves, by a method left open for roadmap
+  item A1d (command `follow-up`)".
+- **Case:** after D10 (c), command `follow-up` states the method, but this
+  sentence still names A1d. It was outside the edit the owner approved at
+  Q6-1.
+- **Interim behaviour:** none needed in the code.
+- **Suggested destination:** the next edit of F, to point the sentence at
+  command `follow-up` alone.

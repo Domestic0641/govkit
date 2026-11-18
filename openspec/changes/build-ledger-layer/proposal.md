@@ -45,9 +45,18 @@ cannot be built until this layer exists.
     which merges the default branch into this one and reruns the checks,
     not the update after W1 (design D11).
   - **W1** defines the ledger query (H9), the chain reader (H17) and the
-    catalogue entries for the ledger and follow-up facts. It has not
-    started. The roadmap says those parts wait for W1, and the rest of C2
-    may start earlier.
+    catalogue entries for the ledger and follow-up facts. It had not
+    started at planning. The roadmap says those parts wait for W1, and the
+    rest of C2 may start earlier.
+
+    W1 was adopted on 2026-11-18
+    (`openspec/changes/archive/2026-11-18-weight-design-catalogue/`,
+    integrated at `baea776cf`). Plan Review round 6 compared its text with
+    this change. W1 also requires every item that builds a command to have
+    the command print its contract at use, and to remove the command's
+    "Not built yet" paragraph from F (S §8; the roadmap sentence after
+    item 44's table, at `origin/main@2c949aa19`). Group 11 of the tasks
+    builds the W1 parts and these obligations (design D10).
   No other roadmap applies. Planning writes no roadmap file.
 - **Roadmap reconciliation of P's completion** (`origin/main@42d0bb2cb`,
   reviewed at `1b0d3ccc9`). It gives C2 the job of deciding how the next
@@ -65,6 +74,12 @@ cannot be built until this layer exists.
     worktree of the repository. This closes gap G10 and meets the
     roadmap's proof line.
   The approval also covers running the corrected plan.
+- **Owner decision, Plan Review round 6 (2026-11-18): "1".** The owner
+  chose option 1 of question Q6-1 (`plan-review.md`, round 6;
+  `confirmed-meaning.md`). This change makes its six commands print their
+  contract at use. It removes their "Not built yet" paragraphs from F.
+  It also replaces the two sentences of F's `follow-up` that leave draft
+  reading to A1d, which closes gap G13.
 - **Owner confirmation, 2026-11-18.** The owner confirmed the protected
   meaning and decisions 1 to 4 as recommended ("Approve and what model
   selections are recommended ."), then the models and the launch of this
@@ -167,12 +182,25 @@ only, as C1 did. Nothing is wired into `./osgk`.
    `record-evidence` and `research.execute`'s return; owner, Plan Review
    round 1, RF3), in `K/templates/research/report.md` and its two
    examples, and in the two lines of `K/bin` that name it.
-8. **The parts W1 defines.** The ledger query (H9), the chain reader (H17)
-   and the facts whose source is a ledger or the follow-up list stay in this
-   change. Execution builds everything else first, then stops at a recorded
-   blocker until W1 is adopted. A Change Update then plans these parts from
-   W1's adopted definitions, and the change completes only after they are
-   delivered.
+8. **The parts W1 defines.** These stayed in this change, and execution
+   stopped at a recorded blocker until W1 was adopted (decision 1). Plan
+   Review round 6 planned them from W1's adopted text (design D10):
+   - helper `ledger-query`, for review coverage, the round count, the open
+     items, earlier acceptance results and the recorded execution
+     approval;
+   - helper `chain-reader`, which reads a target's records at a named
+     commit in one call;
+   - helper `idea-state`, the command form of the derived idea state.
+
+   The follow-up facts are those `follow-up` already observes, each shown
+   against its F entry. `follow-up list --json` gains the host limit.
+9. **Each command prints its contract (owner, round 6, Q6-1).** The six
+   commands this change builds are `record-header` (`record.mjs write`),
+   `sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and
+   `idea-state`. Each prints, at use, the part of its F Definition that a
+   card does not show, read from F at run time. Their "Not built yet"
+   paragraphs are removed from F. The two A1d sentences in F's `follow-up`
+   are replaced with the draft method this change built.
 
 ## Capabilities
 
@@ -206,10 +234,14 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
 - The helper `active-changes` that P proposes is not built here as a
   command. This change builds the function that reads change branches; P's
   helper can wrap it later.
-- Design text changes only for the `basis` rename (design D4). Gaps found
-  in the adopted text are reported, not fixed here, except G4 and G10,
-  which the owner took into this change at round 3. F's sentence that
-  leaves draft reading to A1d is not edited; that is gap G13.
+- Design text changes only for the `basis` rename (design D4) and for the
+  edits of design D10 to the six commands this change builds (owner, round
+  6, Q6-1). Gaps found in the adopted text are reported, not fixed here,
+  except G4 and G10 (owner, round 3) and G13 (owner, round 6). The A1d
+  sentence in `routing.focus` is not edited; that is gap G18.
+- Not built here, though W1 defines them: the facts `admission` observes
+  (C3), `review-baseline`, `checkpoint-publish` (C6) and `active-changes`
+  (design D10).
 - No roadmap writes. No push to a real remote: every push in the checks
   goes to a bare repository in a temporary folder. No Windows host.
 
@@ -218,9 +250,13 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
 - **New files:** `K/bin/lib/records.mjs`, `K/bin/lib/git-store.mjs`,
   `K/bin/lib/state.mjs`, `K/bin/lib/view.mjs`, `K/bin/lib/follow-ups.mjs`,
   `K/bin/record.mjs`, `K/bin/sequence-status.mjs`, `K/bin/follow-up.mjs`
-  and `K/bin/check-records.mjs`.
+  and `K/bin/check-records.mjs`; at round 6, `K/bin/lib/ledger.mjs`,
+  `K/bin/lib/chain.mjs`, `K/bin/lib/contract.mjs`,
+  `K/bin/ledger-query.mjs`, `K/bin/chain-reader.mjs` and
+  `K/bin/idea-state.mjs`.
 - **Changed files:** F (the research item, and one phrase each in
-  `idea.intent` and `research.execute`), `K/templates/research/report.md`,
+  `idea.intent` and `research.execute`; the Definition and Kit source of
+  the six commands of design D10), `K/templates/research/report.md`,
   `K/templates/examples/research/report.md`,
   `K/templates/examples/research-run.md`, `K/bin/check-framework.mjs` (the
   property-value check), `K/bin/lib/framework.mjs` (one comment) and
@@ -229,19 +265,19 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   The owner reads results through the scripts' output.
 - **Checks:** `node bin/check-framework.mjs` and `node bin/check-server.mjs`
   in K must stay clean; `node bin/check-records.mjs` is new.
-- **Branch:** one merge of `origin/main` into `change/build-ledger-layer`
-  (task 10.1). Nothing is rebased.
+- **Branch:** two merges of `origin/main` into `change/build-ledger-layer`
+  (tasks 10.1 and 11.1). Nothing is rebased.
 
 ## Evidence and Acceptance Plan
 
 Results go in `evidence.md` in this folder. The gaps found go in
 `design-gaps.md`. `check-records.mjs` is the durable check (design D12).
-No live behaviour check is run: K governs no agent, and the one design-text
-edit renames a property (design, "Agent-behaviour surfaces").
+No live behaviour check is run: K governs no agent, and no v2 card is used
+in live work yet (design, "Agent-behaviour surfaces").
 
 ### Automated Evidence
 
-Items 1 to 6 and 10 are sections of `node bin/check-records.mjs`, run from K. It
+Items 1 to 6 and 9 to 12 are sections of `node bin/check-records.mjs`, run from K. It
 prints one `ok` or `FAIL` line per section and exits 1 on any failure. Its
 other sections (numbering, derived states) are listed in design D12.
 
@@ -311,7 +347,8 @@ other sections (numbering, derived states) are listed in design D12.
 - **Expected result:** the follow-up is listed in both places; each filter
   returns exactly the expected ids, and `--orphaned` includes a follow-up
   for a withdrawn change; each verb changes only the header fields the
-  design names.
+  design names. `list --json` is `{followUps, unreadable, limit}`, and each
+  follow-up fact of design D10 is asserted through its call (round 6).
 
 #### Automated Evidence 10: Uncommitted drafts are found
 
@@ -337,12 +374,37 @@ other sections (numbering, derived states) are listed in design D12.
 - **Check:** `openspec validate build-ledger-layer --strict`.
 - **Expected result:** valid.
 
-#### Automated Evidence 9: The ledger query answers review rounds (after W1, by Change Update)
+#### Automated Evidence 9: The ledger query answers review rounds
 
-- **Check:** planned by the Change Update from W1's definitions.
-- **Expected result:** the ledger query answers the review rounds so far
-  and whether a review entry exists for a baseline, as the roadmap's proof
-  requires.
+- **Check:** check section 13 (design D12). In a scratch repository, a
+  change's ledger and its idea's ledger hold review, review disposition,
+  acceptance and blocker entries, and an archived change has a ledger.
+  Every query of design D10 runs, at the tip and at an earlier commit.
+- **Expected result:** `rounds` gives the round recorded so far across
+  both ledgers. `--kind review --of <baseline>` finds the review entry for
+  a reviewed baseline and none for another. The other queries give the
+  expected entries and values, and the archived ledger is read. Each
+  refusal names its cause. The reading checkout is unchanged. This is the
+  roadmap's proof line for the ledger query.
+
+#### Automated Evidence 11: The chain reader and the idea state
+
+- **Check:** check sections 14 and 15 (design D12).
+- **Expected result:** the chain reader returns every record of a change
+  and its idea, with its path and commit. It finds the approval commit
+  and says the design changed after it and the proposal did not. It lists
+  the ticks and the delivered work, and reads at an earlier commit and
+  from an archive. `idea-state` gives each idea state of design D6.
+
+#### Automated Evidence 12: Each command prints its contract, and F is edited as approved
+
+- **Check:** check section 12 and `check-framework.mjs` (design D10, D12).
+- **Expected result:** each of the six commands prints the rest of its F
+  Definition in its usage text, after its readable output and after a
+  refusal, and not with `--json`. `record-header` and `sequence-status`
+  have nothing more to print. In F, the six have no "Not built yet"
+  paragraph, `checkpoint-publish` still has it, and `follow-up` no longer
+  names A1d. `check-framework` gives 41 `ok`.
 
 ### Human Acceptance
 
@@ -351,7 +413,9 @@ other sections (numbering, derived states) are listed in design D12.
 - **Check:** at acceptance, the owner reads `design-gaps.md`: each case the
   adopted text did not settle, what the tool does now and a suggested
   destination. Gaps that bear on P or W1 may already have been raised at
-  tasks 8.3 and 9.1; the owner's earlier answers are recorded there.
+  tasks 8.3 and 9.1; the owner's earlier answers are recorded there. The
+  open gaps are G1 to G3, G5 to G9, G11, G12 and G14 to G18; G4, G10 and
+  G13 are closed.
 - **Expected result:** the owner names a destination for each gap (for
   example a follow-up, W1, W2, C3 or an improvement packet), or accepts the
   interim behaviour.

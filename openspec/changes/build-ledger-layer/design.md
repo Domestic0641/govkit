@@ -28,18 +28,26 @@ Short names as in the proposal: K is `openspec-kit2/`, F is
   reports, which carry `kind` twice. D4 removes that.
 - Today's checks at the base: `node bin/check-framework.mjs` gives 41 `ok`
   lines and no failure; `node bin/check-server.mjs` prints `0 problems`.
+- W1 (`weight-design-catalogue`) was adopted on 2026-11-18. It defines
+  the ledger query, the chain reader, the idea state and the ledger and
+  follow-up facts (FN10 to FN48). It also marks every command in F "Not
+  built yet" and requires each command to print its contract at use (S
+  §8). D10 plans what this change takes from it.
 - Node 22 and Git 2.43 on this host. K's scripts use Node built-ins only.
 
 ## Goals / Non-Goals
 
 **Goals:** library modules that C3's commands can call, thin command-line
-wrappers for the three named helpers, and one check script that proves the
-roadmap's real-use proofs in temporary repositories.
+wrappers for the six commands of D10 (`record-header` through `record.mjs
+write`, `sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and
+`idea-state`), each printing its contract at use, and one check script
+that proves the roadmap's real-use proofs in temporary repositories.
 
 **Non-Goals:** command wiring (`osgk <name>`), route commands and trailers,
 the publication policy decision (callers decide when to publish), the
 `active-changes` command, `.gitignore` writes, any edit to adopted text other
-than the `basis` rename, and anything W1 defines (D10).
+than the `basis` rename (D4) and D10's edits to the six commands, and the
+commands and facts W1 defines that D10 lists as not built here.
 
 ## Decisions
 
@@ -52,9 +60,15 @@ than the `basis` rename, and anything W1 defines (D10).
 | `K/bin/lib/state.mjs` | Derived idea state, change state and sequence item status (D6). |
 | `K/bin/lib/view.mjs` | The grouped view (D8). |
 | `K/bin/lib/follow-ups.mjs` | The five verbs of the follow-up helper (D9). |
+| `K/bin/lib/ledger.mjs` | The ledger query (D10). |
+| `K/bin/lib/chain.mjs` | The chain reader (D10). |
+| `K/bin/lib/contract.mjs` | `contractText(id)`: a command's contract from F, printed at use (D10). |
 | `K/bin/record.mjs` | CLI: `write`, `read`, `view`, `commit`, `publish`, `drafts` (round 3). |
 | `K/bin/sequence-status.mjs` | CLI for helper `sequence-status`. |
 | `K/bin/follow-up.mjs` | CLI for helper `follow-up`. |
+| `K/bin/ledger-query.mjs` | CLI for helper `ledger-query` (D10). |
+| `K/bin/chain-reader.mjs` | CLI for helper `chain-reader` (D10). |
+| `K/bin/idea-state.mjs` | CLI for helper `idea-state` (D10). |
 | `K/bin/check-records.mjs` | The check (D12). |
 
 Rules for all of them:
@@ -68,6 +82,8 @@ Rules for all of them:
   codes: 0 on success; 1 when a record or Git step is refused or fails,
   including a missing header field, with one line on stderr naming the
   cause; 2 for an unknown command or option.
+- A CLI that is one of F's commands prints its contract at use, as D10
+  says.
 - No value is guessed. A header field the caller did not give is refused,
   except the entry number or version (computed) and `date` (today, UTC,
   `yyyy-mm-dd`, unless given).
@@ -569,45 +585,275 @@ appended to the one line, separated by ` · ` (gap G1).
 rejects it. (ii) Read drafts from the primary checkout and the current
 one only: it misses a follow-up for change X drafted in change Y's
 worktree. The owner chose every registered worktree (Plan Review round 3,
-B). F's `follow-ups` rule still says how the next action reads drafts "is
-left open for roadmap item A1d". The roadmap now gives the question to C2
-(`42d0bb2cb`), but this change does not edit that sentence (gap G13).
+B). F's `follow-up` command still says twice that how drafts are found "is
+left open for roadmap item A1d". The roadmap gave the question to C2
+(`42d0bb2cb`), and D10 (c) replaces both sentences (owner, Q6-1), which
+closes gap G13.
+
+**`list --json`.** The object `{followUps, unreadable, limit}` (D10).
 
 **The header of `add`.** F says `add` "writes the record header from the
 session's label". Session labels do not exist until C3's `session-label`,
 so `add` takes the header fields from the caller (gap G9).
 
-### D10. The parts W1 defines
+### D10. The parts W1 defines, and the commands' contracts
 
-The ledger query (H9), the chain reader (H17) and the facts whose source is
-a ledger or the follow-up list (W1's catalogue entries for FN10 to FN48)
-stay in this change (decision 1). They are not planned in detail now: W1
-defines them, and building them before that would build from text that is
-not adopted.
+W1 was adopted on 2026-11-18. Its archive is
+`openspec/changes/archive/2026-11-18-weight-design-catalogue`, archived at
+`35c11653a` and integrated at `baea776cf`. Plan Review round 6 compared
+W1's text with this change (`plan-review.md`, round 6, Y1 to Y7). The owner
+answered its question Q6-1 with option 1 (`confirmed-meaning.md`). This
+decision replaces the placeholder written at planning. Groups 1 to 10 stay
+as delivered, and group 11 of the tasks builds what follows.
 
-Execution builds groups 1 to 8 of `tasks.md`, then reaches task 9.1. If W1
-is not yet adopted (its change is not archived on the default branch), the
-executor records a blocker in `evidence.md`, checkpoints, and returns to the
-planner. When W1 is adopted, the planner runs a Change Update, and Plan
-Review reviews it. That update:
+**What this change builds from W1.** W1 defines each helper and fact. Each
+is "built by the item that first uses it" (roadmap, item 44 (i)).
 
-- adds the tasks and evidence for these parts from W1's text;
-- compares the parts already built with W1's adopted definitions: each
-  helper W1 defines, merges or drops; mechanics moved out of rules into
-  command definitions (`follow-ups` first); and steps gaining a `Ref` to a
-  helper. The built parts are the writer of `record-header`,
-  `sequence-status`, the `follow-up` verbs and filters, the derived state
-  and `git-store`. Any difference is planned in that update;
-- checks P's adopted text again only where it changed after the merge of
-  task 10.1. The full comparison was made at task 8.3, and group 10
-  corrects its differences (D11);
-- reruns the full check set, including Automated Evidence 4 to 6, on a
-  base that contains P and W1.
+| F command | Files | Facts it observes |
+|---|---|---|
+| `ledger-query` | `K/bin/ledger-query.mjs`, `K/bin/lib/ledger.mjs` | `review.coverage` (FN25), `review.round-count` (FN27), `ledger.open-items` (FN38), `change.acceptance-results` (FN44), `review.execution-approval` (FN47) |
+| `chain-reader` | `K/bin/chain-reader.mjs`, `K/bin/lib/chain.mjs` | none; steps cite the helper itself |
+| `idea-state` | `K/bin/idea-state.mjs`, on `state.mjs`'s `loadIdea` (D6) | `ledger.idea-state` (FN39) |
+| `follow-up` (built in groups 7 and 10) | `K/bin/follow-up.mjs` | `follow-ups.open`, `follow-ups.status` (FN33), `follow-ups.raised` (FN34), `follow-ups.orphaned` (FN35), `follow-ups.new-ideas` (FN36), `follow-ups.uncommitted` (FN37) |
 
-The change completes only after these parts are delivered. The two
-facts already in F's catalogue, `sequence.item-status` and
-`follow-ups.open`, are built now by `sequence-status` and `follow-up list
---for`.
+**Not built here.**
+
+- `ledger.target-admission` (FN15), `ledger.latest-action` (FN16),
+  `change.archived-acceptance` (FN17) and `git.archive-location` (FN48).
+  Command `admission` observes them, and it is C3's.
+- `review.baseline` and `git.delivery-difference`, which `review-baseline`
+  observes.
+- `checkpoint-publish`, which C6 builds. `publishBranch` (D5) is its
+  `ideas` part, so its "Not built yet" paragraph stays in F.
+- `active-changes`, which stays a non-goal. W1 changed its text in form
+  only.
+- Every other command and fact W1 added.
+
+**Common to the three new commands.** Each one reads committed records
+through D5 and checks nothing out. It takes `--repo <path>`, `--default
+<ref>`, `--remote <name>` and `--json`, and follows D1's output and exit
+rules. Every result names each record's path and the commit it was read
+at.
+
+**The ledger query.** `node bin/ledger-query.mjs <query> --target
+<target> [--at <commit>] [options]`.
+
+- **Target.** `change <name>` or `idea <slug>`, as `follow-up --for` takes
+  it. A bare name is a change when D6 finds a change of that name, and an
+  idea when `ideas/<slug>/` exists at the `ideas` tip. A bare name that is
+  both, or neither, is refused.
+- **Ledgers read.** A change has two: its change ledger, and the idea
+  ledger of the idea its origin entry names (none when the origin entry
+  names none). An idea has its idea ledger only.
+  - An active change's ledger is read from `change/<name>`, local or else
+    published. A withdrawn change's is read from `archive/change/<name>`.
+    An archived change's is read from its archive folder at the default
+    ref (D5, D6).
+  - The idea ledger is read at the `ideas` tip D5 chooses.
+  - `--at <commit>` reads the change ledger at that commit instead. The
+    idea ledger stays at the `ideas` tip, because the two ledgers are on
+    different branches.
+- **Result.** Each entry comes with its ledger path, the commit read, its
+  header fields and its body.
+- **Order.** "Latest" means the latest `date`, then the highest entry
+  number within one ledger. When entries in the two ledgers have the same
+  date, the entry from the ledger whose file changed in the later commit
+  wins (gap G14).
+- **Queries:**
+  - `--kind <kind> [--of <ref>]`: the entries of that kind. `<ref>` is
+    either an entry reference in D8's `of:` grammar (`entry 3`, `review 3
+    line 2`, `change › tasks v1`) or a commit of 7 to 40 hex digits. An
+    entry matches an entry reference when D8's parser finds that
+    reference in the entry's `of` value. It matches a commit when its `of`
+    value or its `base` names that commit, by prefix in either direction
+    (G14). `--kind review --of <baseline>` answers whether a review entry
+    exists for the baseline.
+  - `rounds`: the latest review disposition entry, with its `round` value
+    split into the number and the stopped-at-the-limit flag. When there is
+    no such entry, the result is round 0 and no entry. The query reports
+    the count that was recorded. Whether owner direction reset the count
+    is the writer's decision, and the entry records it.
+  - `next-finding [--entry <n>]`: one more than the number of lines in the
+    named review entry, or in the latest review entry when none is named;
+    1 when there is no review entry. A line is a `### ` section under
+    `## Lines`, numbered from 1 in order, as `review <n> line <m>` reads it
+    (G14).
+  - `coverage <entry>`: the `coverage` value of the named review
+    disposition entry. Any other kind of entry is refused.
+  - `acceptance`: the change's latest acceptance entry, whole, with the
+    results it records. Change targets only.
+  - `execution-approval`: the latest review entry of the change ledger
+    that has an `execution-approved` property, with its value. Change
+    targets only.
+  - `open-items --action <action>` (interim form, G14). This returns the
+    open items addressed to the action, kept apart by source:
+    - `routed`: each line of a review disposition entry whose
+      **Disposition** is accepted or narrowed and whose **Class and
+      reach** says it is addressed to `<action>`, from disposition entries
+      later than the latest entry that `<action>` wrote in the target's
+      ledgers. Each line comes with its disposition entry, its `of`, its
+      class and reach, and the realization text.
+    - `blockers`: each blocker entry whose `action` is `<action>`, unless a
+      later review disposition's `of` names it.
+
+    The derived lines of fact `ledger.open-items` (the comparison with the
+    action's last base, and its diff) stay with the action command (C3).
+    The follow-ups come from `follow-up list --for`.
+- **Refusals.** An unknown query. A kind that neither ledger item
+  declares. A `--of`, `--entry` or `coverage` reference that names no
+  entry. `acceptance` or `execution-approval` on an idea target. A target
+  that cannot be resolved.
+
+**The chain reader.** `node bin/chain-reader.mjs <target> [--at <commit>]
+[options]`. The target is the same as for the ledger query. One call
+returns:
+
+- **Idea records.** These belong to the idea that the change's origin
+  entry names, or to the idea target itself, and are read at the `ideas`
+  tip. They are the latest intent version, whole (its done items, measures
+  and open questions are sections of it), every research plan and report,
+  and the idea ledger's entries.
+- **Change records.** These are read at `--at`, or else at the change's
+  tip, with the same choice of branch or archive as the ledger query.
+  They are `proposal.md`, `design.md`, every file under `specs/`, and
+  `tasks.md` with each task's id and tick. They also include every file
+  under `drafts/` and the change ledger's entries.
+- **Approval commit.** This is the latest commit, in the history of the
+  commit read, that adds a change-ledger entry whose `action` is
+  `change.propose`. The reader finds it by comparing the ledger's entries
+  at each commit that changed it with those at that commit's parent. For
+  each of the proposal and the design, `changedSince` says whether the
+  file differs between that commit and the commit read. When no such
+  commit is found, the approval is `unknown` and `changedSince` is
+  `undetermined`, with gap G17.
+- **Delivered work.** For an active or withdrawn change, the files changed
+  between the merge base with the default ref and the commit read, outside
+  the change folder. The ticks and the evidence entries are already in the
+  tasks and the ledger. For an archived change this list is not computed,
+  and the result says so.
+
+**Idea state.** `node bin/idea-state.mjs <idea> [options]` prints D6's idea
+state for one idea. That includes `undetermined` with its gap id, the
+changes that name the idea with their states, the `became` dispositions
+with their targets, and the commits read. It also names the entries the
+state rests on: the intent and sequence versions and the disposition
+entries. D6's rules are unchanged.
+
+**The facts `follow-up` observes.** Group 11 shows each fact in the table
+above against its F Definition. In `evidence.md` it records the call that
+observes the fact and the check that proves it:
+
+- `follow-ups.open`: `list --for`.
+- FN33: the status in every `list` result.
+- FN34: `list --origin`.
+- FN35: `list --orphaned`. A withdrawn change matches neither an active
+  nor an archived change, so it counts.
+- FN36: `list --new-idea`.
+- FN37: the drafts in `list` and `record.mjs drafts`.
+
+`follow-up list --json` becomes the object `{followUps, unreadable,
+limit}`, where `limit` is `DRAFTS_LIMIT`. This matches `record.mjs drafts
+--json`, so every caller can state the host limit (round 6, Y5; round 5,
+X2).
+
+**Printing the contract at use (owner, Q6-1 option 1, part a).** S §8, "A
+command's first paragraph", says that the first paragraph of a command's
+Definition is what a card shows. The rest is the command's contract, and
+the command "prints that part at use, in its usage text, with its output
+and with each refusal's fix text". F's opening line and the roadmap
+sentence after item 44's table say the same.
+
+- `K/bin/lib/contract.mjs` exports `contractText(id)`. It returns the
+  paragraphs of the command's Definition after the first, read from F with
+  `load()` at run time, so the code holds no copy. A leading "**Not built
+  yet.**" paragraph is skipped, so the result is the same before and after
+  the F edit below.
+- Each of the six commands prints that text under one line, `Contract
+  (framework.md, command <id>):`, in three places:
+  - in its usage text (`help`, `--help`, and with the usage line on exit
+    2);
+  - after its readable output;
+  - after a refusal's first stderr line, which stays the one line naming
+    the cause.
+- The six commands, and where each prints:
+  - `record-header`: `record.mjs write` only.
+  - `follow-up`: every verb.
+  - `sequence-status`, `ledger-query`, `chain-reader` and `idea-state`:
+    their own scripts.
+
+  The other `record.mjs` commands are not F commands and print nothing
+  more.
+- With `--json` nothing more is printed. A program reads the JSON, and the
+  command that pastes it for an agent prints its own contract. The JSON
+  shapes change only as Y5 says.
+- At W1, `record-header` and `sequence-status` have no Definition
+  paragraph after the first, so they print nothing more. The check
+  asserts that.
+- No rule is `linked` at W1 (S §8b), so these commands deliver no rule
+  text. A rule made `linked` later to one of them is that later item's
+  change.
+
+**The edits to F (owner, Q6-1 option 1, parts b and c).** This change's
+non-goal on adopted text is widened to these edits only.
+
+- **(b) The "Not built yet" mark.** Remove the "**Not built yet.** …"
+  paragraph from the Definition of the six commands: `record-header` (the
+  helper under Commands, not the preamble topic of the same id),
+  `sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and
+  `idea-state`. Append this sentence to each one's Kit source, with
+  `<file>` its script:
+
+  > Built by change `build-ledger-layer` (roadmap `action-framework`, item
+  > C2) as `openspec-kit2/bin/<file>`, which removed the "Not built yet"
+  > paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
+
+- **(c) The draft reader in `follow-up`.**
+
+  Replace "How it finds them is left open for roadmap item A1d." with:
+
+  > It finds them by reading, without writing, the `follow-ups/` folder of
+  > the primary checkout and of every registered worktree of the
+  > repository on this host, and names the checkout each draft is in; a
+  > draft on another host, or in a clone that is not a worktree of the
+  > repository, is not seen, and `list` says so.
+
+  Replace "How it does so is left open for roadmap item A1d." with:
+
+  > It reads them as `list` does: the `ideas/` and `follow-ups/` folders
+  > of the primary checkout and of every registered worktree on this host,
+  > without writing, with the same limit.
+
+  Append this to the Kit source, after "…under the repository policy.":
+
+  > The first of those two, how the next action finds the uncommitted
+  > drafts, is settled by change `build-ledger-layer` (roadmap item C2,
+  > which the roadmap's reconciliation of P gave it; owner, 2026-11-18,
+  > Plan Review round 3, B, and round 6, Q6-1): every registered worktree
+  > on this host is read. Publication under the repository policy is not
+  > settled there (command `checkpoint-publish`).
+
+  This closes gap G13. The same pointer in `routing.focus`, "Governed
+  commits", is outside the approved edit and stays as gap G18.
+
+The edits change no other text in F. `check-framework.mjs` must still give
+41 `ok`.
+
+**The base.** Task 11.1 merges `origin/main` as fetched at that task. It is
+a merge, never a rebase. At this update `origin/main` is `2c949aa19`, which
+adds to `baea776cf` only the roadmap's reconciliation of W1's completion.
+F is byte-identical, and `git merge-tree` with this branch is clean (tree
+`057d48f3a`). Delivery then reruns the full check set on that base,
+including Automated Evidence 4 to 6. Section 8 still reads the fixed commit
+`001383614`, on purpose: it replays a fixed real sequence, and W1 changed
+no record it reads.
+
+**P's text after the merge of task 10.1.** S §7 is unchanged. The passages
+of P that W1 edited changed in form only (round 6, Y3). No correction.
+
+**The parts already built, against W1.** No code correction (round 6, Y2).
+W1 added the mark and moved how-to text into `follow-up`. W1's
+`mechanics-mapping.md` marks that text "already there" or "verbatim". The
+derived state agrees with `idea-ledger`, which now names `idea-state`.
 
 ### D11. Alignment with P, and the gaps
 
@@ -644,7 +890,7 @@ branch counted as active. Group 10 makes the bounded update now:
 - it reruns the full check set on that base, including Automated Evidence
   4 to 6.
 
-The update after W1 no longer needs to make the P comparison (D10).
+The update after W1 no longer needed to make the P comparison (D10).
 
 **Gaps.** `design-gaps.md` in this folder lists each case the adopted text
 does not settle. For each: an id, the passage, the case, what the tool does
@@ -652,7 +898,8 @@ now, and a suggested destination. The owner routes them at acceptance
 (Human Acceptance 1). The return to the planner at task 8.3 names the gaps
 that bear on P (at least G4), and the return at task 9.1 names those that
 bear on W1 (at least G2 and G9), so the planner can raise them with the
-owner then. Known at planning:
+owner then. W1 settled none of them (round 6, Y7). Known at planning, or
+added at Plan Review:
 
 | Id | Gap | Interim behaviour |
 |---|---|---|
@@ -666,7 +913,12 @@ owner then. Known at planning:
 | G8 | A concurrent update to the same follow-up between its draft and its commit is not detected, because the draft records no base. | The guard covers moves during the commit call only. |
 | G9 | F `follow-up`, "What `add` fills in": the header comes "from the session's label", which does not exist until C3's `session-label`. | `add` takes the header fields from the caller. Suggested destination: C3. |
 | G10 | F `follow-up`, Kit source: visibility of uncommitted follow-ups is left to A1d, which is done and built none of it; `K/docs/rule-mechanics.md` lists it as still to build. | Closed at round 3 (owner, B): `listDrafts` reads every registered worktree (D5). |
-| G13 | F `follow-ups` rule, "In every action": how the next action reads drafts "is left open for roadmap item A1d", but the roadmap now gives it to C2 (`42d0bb2cb`), and this change builds it. | F is not edited (design text changes only for D4). Suggested destination: W1, or the next F edit, to point the sentence at C2's `listDrafts`. |
+| G13 | F `follow-up` (W1 moved the text there from the `follow-ups` rule): how drafts are found "is left open for roadmap item A1d", but the roadmap gives it to C2 (`42d0bb2cb`), and this change builds it. | Closed at round 6 (owner, Q6-1 option 1): D10 (c) replaces both sentences. |
+| G14 | F `ledger-query` names no query for the open items, though every action command runs it for them, and does not say how an entry names a commit, which entry is latest across two ledgers, or what a finding number counts. | `open-items --action`; a commit matched in `of` or `base`; D10's order; lines counted per review entry. Suggested destination: C3, which first runs the query at an action's start. |
+| G15 | F calls every command `osgk <name>`; this change builds K scripts, and `osgk` wiring is a non-goal. | The scripts are the built commands. Suggested destination: C3's command skeleton. |
+| G16 | S §8 limits a command's first paragraph to about 600 bytes; `record-header`'s is 623 bytes. Removing its mark (D10) makes a card show only that paragraph. | Unchanged; the edit removes only the mark. Suggested destination: W2's card budget check, or the next F edit. |
+| G17 | F `chain-reader` reads the proposal and design "at their approval commit", and no record names that commit. | The latest commit adding a change-ledger entry by `change.propose`; `unknown` when there is none. Suggested destination: C3 (`change.propose`'s route). |
+| G18 | F `routing.focus`, "Governed commits", still says the next action reads the draft paths "by a method left open for roadmap item A1d". | Not edited: outside the edit the owner approved at Q6-1. Suggested destination: the next F edit, to point it at command `follow-up`. |
 
 The executor adds any further gap found while building. G11 and G12 were
 added at execution and are in `design-gaps.md`.
@@ -780,12 +1032,61 @@ Sections:
     After both are committed with `commitFiles`, none is reported as
     uncommitted. A worktree whose folder was deleted is reported as not
     readable.
+    **Facts and JSON (round 6).** `follow-up list --json` is the object
+    `{followUps, unreadable, limit}`, and `limit` equals `DRAFTS_LIMIT`.
+    Each fact of D10's `follow-up` row is asserted through the call D10
+    names for it.
 11. **Derived states.** Fixture ledgers for each row of D6's idea and change
     tables, including `withdrawn` and the both-branches case, and each gap
     case returning `undetermined` with its gap id. A sequence item named
     only by a withdrawn change is not started.
+12. **Contracts and the F edits (round 6).** For each of D10's six
+    commands, `contractText(id)` equals the Definition paragraphs after the
+    first in K's F. The usage text and the readable output each contain
+    that text after the `Contract (framework.md, command <id>):` line, and
+    so does stderr after a refusal, whose first line is still the cause.
+    `--json` output parses as JSON and contains no contract text.
+    `record-header` and `sequence-status` print no contract line. In K's
+    F, none of the six Definitions opens with "**Not built yet.**", each
+    Kit source names `build-ledger-layer`, `checkpoint-publish` still
+    opens with the mark, and `follow-up` no longer contains "left open for
+    roadmap item A1d".
+13. **Ledger query (round 6, Automated Evidence 9).** This uses a scratch
+    repository with a default branch, `ideas` and a bare remote. Change
+    `x` is on `change/x`, and its ledger has an origin entry naming idea
+    `a`, review entries (one with `execution-approved: yes`), review
+    disposition entries with `round` and `coverage`, an acceptance entry
+    and a blocker. Idea `a`'s ledger has a review and a review
+    disposition. Change `y` is archived on the default branch. The
+    fixtures are built from `K/templates/examples/` where an example fits.
+    - Every query of D10 returns the expected entries and values,
+      including `--kind review --of <baseline>` for a baseline that has a
+      review entry and one that has none.
+    - `rounds` gives the recorded round across both ledgers, including a
+      same-date tie.
+    - `open-items --action` gives `routed` and `blockers` apart.
+    - `--at` an earlier commit gives the earlier answer, and `y` is read
+      from its archive.
+    - Each refusal of D10 exits 1 and names its cause.
+    - The reading checkout's status, index and `HEAD` are unchanged.
+14. **Chain reader (round 6).** This uses a scratch repository. Idea `a`
+    has two intent versions and a research report. Change `x` has an
+    origin entry by `change.propose`, committed with the proposal and
+    design. A later commit adds tasks, one of them ticked, and a code file
+    outside the folder. A third commit changes the design.
+    - The result has every record with its path and commit.
+    - The approval commit is the origin commit, and `changedSince` is
+      false for the proposal and true for the design.
+    - The ticks, and the delivered work (the code file), are listed.
+    - `--at` the second commit gives that state.
+    - An archived change is read from the default ref.
+    - A change with no `change.propose` entry gives `unknown` with G17.
+    - Status, index and `HEAD` are unchanged.
+15. **Idea state (round 6).** `idea-state.mjs` on section 11's idea
+    fixtures gives each row of D6's idea table, and `undetermined` with
+    G5, in text and JSON.
 
-Sections 1 to 4 and 9 read K's files; the rest use only the temporary
+Sections 1 to 4 and 9 read K's files, and so does section 12; the rest use only the temporary
 folder. Section 8 also reads this repository (the clone source and the
 roadmap at `001383614`), and writes nothing to it.
 
@@ -798,10 +1099,16 @@ seconds and needs no network. It is not added to v1's `tests/`.
 - [P's adopted text differs from its plan] → it did (task 8.3). Group 10
   is the bounded Change Update (D11). The update after W1 checks only P
   text that changed after task 10.1 (D10).
-- [W1 redefines a built helper] → the Change Update after W1 compares the
-  built parts with W1's adopted text and plans the differences (D10).
-- [W1 takes long] → the change stays open, as decision 1 accepted; built
-  parts are checkpointed and wait.
+- [W1 redefines a built helper] → the Change Update after W1 compared the
+  built parts with W1's adopted text and found no code difference (D10).
+- [The interim query forms of G14 and G17 differ from what C3 needs] →
+  each is one function in `ledger.mjs` or `chain.mjs`, named in its gap,
+  so a later item can change it without touching the rest.
+- [The printed contract drifts from F] → it is read from F at run time,
+  and section 12 compares it with F.
+- [Another item edits the six command entries in F concurrently] → the
+  edits are a removed paragraph and appended sentences. A conflict at the
+  merge of task 11.1, or at integration, stops the work for the planner.
 - [Examples do not round-trip byte for byte] → D2's parse is lossless, so a
   failure means an example differs from the writer's order or format. The
   executor records it in `evidence.md` and `design-gaps.md` and stops for
@@ -821,8 +1128,8 @@ seconds and needs no network. It is not added to v1's `tests/`.
   `[rejected]` fetch-first or non-fast-forward line as a non-retryable
   failure, which stops safely.
 - [The `basis` rename conflicts with P or W1] → P's diff touches neither
-  the research item, the two phrases of D4, nor the research templates. W1
-  has not started.
+  the research item, the two phrases of D4, nor the research templates.
+  The merge preview with W1 at round 6 was clean.
 
 ## Migration Plan
 
@@ -841,7 +1148,9 @@ changes. `.openspec.yaml` sets `skip_specs: true`.
 |---|---|---|---|
 | `K/README.md` | Add rows to the "What is here" table for `bin/record.mjs`, `bin/sequence-status.mjs`, `bin/follow-up.mjs` and `bin/check-records.mjs`, and one short section "Records" with the three commands and the check, in the style of "Render a card". Round 3 adds `record.mjs drafts` and one sentence on what drafts are found and the host limit. | Kit maintainers; C3's builders | Tasks 8.1 and 10.5; read at Change Review. |
 | F, research item and the two phrases of D4, and the research templates and examples | The `basis` rename only (D4). | Design readers | Task 2.1; D4's search finds nothing. |
-| `design-gaps.md` (this folder) | New support record (D11). Round 3 marks G4 and G10 closed and adds G13. | The owner, at acceptance | Tasks 8.2 and 10.5. |
+| `design-gaps.md` (this folder) | New support record (D11). Round 3 marks G4 and G10 closed and adds G13. Round 6 marks G13 closed and adds G14 to G18. | The owner, at acceptance | Tasks 8.2, 10.5 and 11.9. |
+| `K/README.md`, round 6 | Add rows for `bin/ledger-query.mjs`, `bin/chain-reader.mjs` and `bin/idea-state.mjs`, add them to the "Records" section, and add one sentence saying that each command prints its contract from F at use. | Kit maintainers; C3's builders | Task 11.9; read at Change Review. |
+| F, the six commands of D10 | Remove the "Not built yet" paragraph and append a Kit source sentence; in `follow-up`, replace the two A1d sentences and append the Kit source sentence (D10, b and c; owner, Q6-1). | Design readers; the cards W2 renders | Tasks 11.3 and 11.4; section 12; `check-framework` 41 `ok`. |
 
 No other document changes. `K/docs/rule-mechanics.md` still says how
 follow-ups are committed "is not designed"; P's plan replaces that sentence,
@@ -850,16 +1159,21 @@ so this change leaves it.
 ## Agent-behaviour surfaces
 
 K is not read by any agent the kit runs today: no v1 skill, standard or
-instruction file points to it. The one design-text edit renames a property
-in a template and its catalogue entry. No behaviour change is expected, and
-no live check is planned.
+instruction file points to it. The design-text edits rename a property in a
+template and its catalogue entry (D4), and change what a card would show of
+six commands, with the rest printed by the command (D10). No v2 card is
+used in live work yet, so no behaviour change is expected, and no live
+check is planned. Section 12 checks the printed text against F.
 
 ## Effect envelope
 
 Beyond editing, building, testing and recording in the approved paths
 (`openspec/changes/build-ledger-layer/**`; the new files under `K/bin/`
 and `K/bin/lib/` of D1; the D4 edits to F's research item and the two
-phrases in `idea.intent` and `research.execute`,
+phrases in `idea.intent` and `research.execute`; D10's edits to the
+Definition and Kit source of F's six commands `record-header`,
+`sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and
+`idea-state`,
 `K/bin/check-framework.mjs`, `K/bin/lib/framework.mjs` and the three
 research template and example files; `K/README.md`), delivery needs these
 effects:
@@ -870,6 +1184,9 @@ effects:
   the branch, under the operations standard ("merge default history; do
   not rebase"). The merge adds no edit surface: the files it brings are
   not edited. A conflict stops the work for the planner.
+- **A second merge** of `origin/main`, the same way (task 11.1, Plan
+  Review round 6). It brings W1 and the roadmap's reconciliation of W1's
+  completion. Again it adds no edit surface beyond D10's.
 - **Reading draft folders.** `listDrafts` reads, without writing, the
   `ideas/` and `follow-ups/` folders of this repository's registered
   worktrees when the executor runs the helpers here while debugging.
@@ -890,8 +1207,8 @@ Throwaway Git repositories:
   clone`, before any other command; the check does this through one
   function. The executor never runs `record.mjs publish` in a clone whose
   remotes were not set this way. No network except the `git fetch origin`
-  of task 10.1; no paid model calls; no change to this repository's refs,
-  configuration, index or working tree except the commits and the merge on
+  of tasks 10.1 and 11.1; no paid model calls; no change to this repository's refs,
+  configuration, index or working tree except the commits and the two merges on
   `change/build-ledger-layer` and the remote-tracking refs that fetch
   updates (the clone source is otherwise read only); and no change to Git
   configuration outside the scratch repositories.
