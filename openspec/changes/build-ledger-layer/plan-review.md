@@ -689,3 +689,70 @@ The owner's round-3 "Approve" covers Change Execute for the corrected
 plan (`confirmed-meaning.md`). The worker role is Sonnet 5.5 medium, with
 Opus 5.5 low as the fallback. Change Execute is launched in a fresh
 session through the helper.
+
+## Round 5 (2026-11-18): Execute return at f16f29a61, planned W1 stop
+
+### Preflight
+
+- **Entry:** the helper's automatic return from Change Execute #2. Group
+  10 is delivered at `f16f29a61`, whose parent `f9fe06902` merges
+  `origin/main@816f08697` into `2cafd7126`. This is the planned stop of
+  task 10.7, not a defect escalation.
+- **Placement:** branch `change/build-ledger-layer`, same worktree. `HEAD`
+  is `f16f29a61` and the tree is clean. Governance continued the frame
+  unchanged.
+- **W1:** after `git fetch origin`, `origin/main` is still `816f08697`.
+  W1's roadmap entry ("Weight design: catalogue, rule delivery and the
+  budget") reads `Status: Proposed`. No W1 change is under
+  `openspec/changes/` or its archive.
+- **Checks, rerun by the planner on the delivered tree:** from K,
+  `check-records` gives `0 problems` (sections 1 to 11 `ok`),
+  `check-framework` 41 `ok` and `check-server` `0 problems`. `openspec
+  validate --strict` is valid. Apply progress is 25 of 25. The practice
+  archive against `origin/main` is `passed`; the whitespace findings of
+  round 4 are gone.
+
+### Items and Stage 2 dispositions
+
+**X1. The W1 stop.** This is the unmet recorded dependency of decision 1
+and D10. The plan stays stable as it is, and nothing is corrected. The next
+plan step is the Change Update after W1's adoption (D10):
+
+1. plan H9, H17 and the ledger and follow-up facts from W1's text;
+2. compare the built parts with W1's adopted definitions, and P's text
+   only where it changed after `816f08697`;
+3. rerun the full set on a base containing P and W1, keeping section 8's
+   source commit `001383614` or replacing it on purpose.
+
+**X2. `follow-up list --json` has no host-limit line** (the executor's
+reported deviation). D5 says "every caller's output says so in one line".
+
+- **What was delivered:** the text outputs of all three callers carry the
+  line, and `record.mjs drafts --json` carries it as `limit`. `follow-up
+  list --json` keeps its array, but every draft row has `checkout`.
+- **Disposition:** nonblocking, with no correction now. The shape of the
+  follow-up list's output is part of the follow-up facts that W1 defines
+  (D10). So the Change Update after W1 settles it: either the JSON becomes
+  an object with `limit`, or D5 is narrowed to the text output.
+- **Record:** the evidence for this is in `evidence.md`, 10.4.
+
+**X3. `readChangeFile` no longer reads a change folder on the default ref.**
+This follows D5 and D6 as corrected at round 3. Archived changes are still
+read from the archive folder. No action.
+
+**X4. Gaps for the owner.**
+
+- **Bearing on W1:** G2, G9, G1, G3, G5, G6 and G11.
+- **G13** goes to W1 or the next edit of F.
+- **The rest:** G7, G8 and G12 stay for acceptance.
+- **Closed:** G4 and G10.
+
+These gaps stay in `design-gaps.md` and are routed at acceptance (Human
+Acceptance 1). The ones bearing on W1 are raised with W1's planning when it
+starts.
+
+### Result
+
+Stable. The plan holds until W1 is adopted. No correction, no Change
+Update, and no execution launch now. This is a recorded dependency that
+has not been met, so the stable plan returns to the owner.
