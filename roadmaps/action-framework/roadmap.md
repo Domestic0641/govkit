@@ -434,7 +434,7 @@ Where each part of conversion handoff item 44 goes:
 
 ### W1. Weight design: catalogue, rule delivery and the budget
 
-- **Status:** Proposed.
+- **Status:** Done; [weight-design-catalogue](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/).
 - **Outcome:** The adopted design text is lighter to deliver, and its
   catalogue is complete. The evidence and the mitigations are in
   [weight-assessment.md](weight-assessment.md).

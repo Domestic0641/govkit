@@ -2245,3 +2245,89 @@ and complete".
 Limit: the owner answered the questions as presented in the
 conversation, which gave the summaries by count, three examples earlier
 and the file that holds all 58, not the 58 lines themselves.
+
+## Change Complete (2026-11-18)
+
+### Completion guards
+
+- **A:** `d3bf562af4a28101ee5d554edee70b3c5d3739a2` (`execute:` Human
+  Acceptance results), clean worktree on `change/weight-design-catalogue`.
+- **T:** `origin/main@816f086976927a051d39bff9a2fae48609f3e969`, refetched;
+  also local `main` and the merge base.
+- **Review record:** `findings.md`, "Round 3 of the second count": stable,
+  covering delivery `37bb8a255`. `371919996` and `d3bf562af` add only
+  that record and the acceptance results (`findings.md`, `evidence.md`).
+  No finding is open, so there is no blocker to waive.
+- **Acceptance:** Human Acceptance 1 to 3 passed and completion approved
+  ("Approve and complete", 2026-11-18). Automated Evidence 1 to 10 passed;
+  the latest result for each label is round 5 (1, 6, 7, 9, 10) or round 3
+  (2, 3, 4, 5, 8), as recorded above.
+- **Diagnostics:** `status` reports `isPlanningComplete: true`; apply
+  reports 51 of 51 tasks done; `validate --strict` reports the change valid,
+  with the `skip_specs` info line.
+- **Specs:** `skip_specs: true`, and there are no delta files. The
+  delivery changes only K design text and this change folder, so no
+  accepted spec is synchronized.
+- **Links:** 12 internal links, all to siblings in this folder
+  (`confirmed-meaning.md`, `evidence/*`), so the move does not change them.
+  There are no reference-style, angle-bracket or image links. No file
+  outside this folder names the active change path. The usage comments in
+  `evidence/*.mjs` name the active path. They are preserved evidence, not
+  executable dependencies, and they are not rewritten. No link rewrite is
+  needed.
+- **Overlap:** `change/build-ledger-layer` (C2), which is local only and
+  unintegrated, also edits `openspec-kit2/README.md` and
+  `openspec-kit2/framework.md`. That change waits on W1, so it reconciles
+  with this delivery when it next merges `origin/main`. This does not
+  block integration. No other change folder is active.
+- **Used packets:** not applicable. The proposal records that no
+  improvement packet is used, edited or given a disposition.
+- **Recovery tips:** none.
+
+### Origin item status
+
+- **Item:** `roadmaps/action-framework/roadmap.md`, heading
+  "### W1. Weight design: catalogue, rule delivery and the budget", read at
+  **T**. The file at A is identical to **T**.
+- **Edit unit:** the single line `- **Status:** Proposed.` is replaced by
+  `- **Status:** Done; [weight-design-catalogue](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/).`
+- **Preparation-entry state:** the file existed and was clean, sha256
+  `2e660f1fa8d3ae0274ddac56750fe6d2871c6000b8235b12ec3ccb1f541e2866`. A
+  copy is kept outside the repository.
+- The proposal's "No roadmap writes" boundary applies to planning and
+  delivery. The Done Status entry is the only completion write the kit
+  allows, as item P's completion (`6d9d48646`) also did. The cutover cost
+  recommendation and the proposal's "Notes for the Roadmap Develop lane"
+  go to Roadmap Develop separately.
+
+### Practice archive and pre-integration check
+
+- `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+  weight-design-catalogue --target-ref 816f08697… --run-integration-check
+  --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed` in
+  2 min 16 s. Paths: none. Whitespace: the `synchronized-specs` and
+  `prospective-integration` checks exit 0 with no findings.
+  `specCombination`: `passed`, with no comparisons.
+- **integrationCheck:** `pass` on checked tree
+  `7c24360b3f8550d407ade3d5e1a8ad0f10159e47`, **T** `816f08697…`. There was
+  one run, because the declaration is the same on **T** and on the branch:
+  `node scripts/pre-integration-check.mjs`, exit 0, 131555 ms, declaration
+  digest `8064a6c3b1e4…`.
+- **Saved rehearsal JSON:** `/tmp/wdc-complete.JP5o/rehearsal.json`
+  (sha256 `e5ebacd6245ea369159884ff8e02b39790bf31973bf3b77bfdb021e9b493217d`).
+
+### Archive
+
+- `node .openspec-kit/bin/openspec-native.mjs archive weight-design-catalogue --json --yes`:
+  exit 0, `archivedAs: 2026-11-18-weight-design-catalogue`,
+  `specsUpdated: false`, no warnings.
+- `--compare-synced /tmp/wdc-complete.JP5o/rehearsal.json`: `passed`, no
+  paths.
+- No active `openspec/changes/weight-design-catalogue/` remains. The change
+  is present only at `openspec/changes/archive/2026-11-18-weight-design-catalogue/`.
+- `validate --specs --strict`: 29 passed, 0 failed.
+- Links: all 12 internal links resolve from the archived location, and
+  the roadmap's W1 archive link resolves. No rewrite was applied.
+- Roadmap: the W1 Done Status entry is the only roadmap write. Roadmap
+  Develop reconciles the rest separately: the cutover cost recommendation
+  and the proposal's "Notes for the Roadmap Develop lane".
