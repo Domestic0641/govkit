@@ -218,6 +218,14 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
     can switch to rules in full by replacing the two paragraphs of S §8b
     and CW. C3's first live run, or a later item, is where repeated runs
     would fit.
+  - A card gives no single command that prints every rule it lists as
+    given earlier. Helper `rule` takes many ids in one call, but the card
+    shows only `osgk rule <id>`, and the agent must gather the ids itself.
+    In run P-once four rules were lost at the compaction and the agent
+    made no `osgk rule` call. C3, which builds the detection of lost
+    rules, can have the card print the one command with the listed ids
+    filled in, and test it in its live run (owner, "approve.",
+    2026-11-18).
   - The worker card `execute.worker` was not followed on two points in
     both live worker runs, from the old card and from the new one: no
     start line was posted for the second task, and both tasks' edits were

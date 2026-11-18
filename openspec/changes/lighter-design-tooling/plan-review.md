@@ -434,3 +434,8 @@ The presiding session read both diffs (`R/W/diff.patch`,
   bounded; strict validation valid). The answer goes to a fresh executor
   session through the helper, which resumes at task 8.1 by recording the
   owner's words, then tasks 8.2 and 9.1.
+- **A further note for C3 (owner, "approve.", 2026-11-18):** the card
+  gives no single command that prints all the rules it lists as given
+  earlier. Recorded in the proposal's notes for the Roadmap Develop lane
+  after the executor's last commit (`2c03af585`, all 30 tasks complete).
+  No task, wording or evidence changed.
