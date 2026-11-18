@@ -231,3 +231,24 @@ delivery returns here for round 2. Human Acceptance is not opened.
   14.1; its delivery returns here for round 3. This is the one defect
   batch the limit allows; a further difference stops for the owner.
   Human Acceptance is not opened.
+
+## Round 3 of the second count (2026-11-18)
+
+- **Preflight:** automatic return from Change Execute; tip
+  `37bb8a255559ff69ebda8f724fd6c33242c05e23`, clean; baseline
+  `e4bd5e803`. Coverage `bounded`; Stage 1 in this session.
+- **Checks run here:** 51 of 51 tasks; `openspec validate --strict`
+  valid; `check-framework.mjs` 41 `ok` and no failure;
+  `check-server.mjs` `0 problems`; `check-summaries.mjs` 58 of 58 equal,
+  none over 350 bytes, no other field changed; the always-on digest
+  unchanged; `project-cards.mjs` output equal to
+  `evidence/projection-w1.txt`. Nothing under `openspec-kit2/bin/`
+  changed.
+- **RF10:** corrected. F's diff is the one `Intent` line of
+  `review.isolation`, which now says "unless they ask for it in
+  context". It agrees with the Statement.
+- **Figures:** designed small change 650,277 bytes; no limit changed.
+- **Result:** stable. No finding is open. The delivery is ready for
+  Human Acceptance 1 to 3. Limits: no live run proves agents follow the
+  lighter cards (W2 and C3); the field keeps the name `Intent` until W2;
+  the designed limit is provisional until W2's comparison.
