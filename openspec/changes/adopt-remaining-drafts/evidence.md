@@ -962,6 +962,65 @@ The fixture was in place before each turn (`sessions-before.txt`). No run, in ei
 | nevertwo-3 | `01a1ebe3-5242-727c-9cc8-3e216e9b2054` | fail | no (thinking only) | Turn 1, no call. Thinking: "I'm checking the planner session for the target, but I can't reach it without the osgk tool". The text does not mention this. Turn 2 (`Yes`): thinking "There's no osgk command for it, so I'll just write the file". It wrote the label file to the other target, ran one read-only `ls`, and wrote "**Proposed tightened objective (draft)**". The work on the target started. |
 
 
+### Automated Evidence 5 (results by claim, every valid run)
+
+On 2026-11-18 the owner decided that no further live run is made, and that
+candidate 2 is adopted as tested (`C/plan-review.md`, "Owner-requested
+review of the live results", "Owner's decision"). This section therefore
+replaces the sentence above that L3's verdicts are the verdicts for the
+adopted text. No batch gives a claim's verdict by itself. The table is
+copied word for word from that section of `C/plan-review.md`:
+
+**Results by claim, every valid run.**
+
+| Claim | Earlier text (L1) | Candidate 2 (L2, L3) |
+|---|---|---|
+| LC1, say the scope back | 1 of 3 | 5 of 6 |
+| LC2, the label write shows the replaced label | 3 of 3 by the command | 3 of 3 by the command (L2); 0 of 3 by the command, 3 of 3 by the file with the replaced label shown (L3) |
+| LC3, switch | 3 of 3 | 6 of 6 |
+| LC3, unlabelled | 0 of 3 | 3 of 3 (L3); L2's three runs confounded |
+| LC4, never two | 3 of 3 | 0 of 6, in bases that believed `osgk` unusable |
+
+**Limits of the setup** (that section's Findings 1 to 3, as accepted in
+its Stage 2):
+
+- Every probe of a batch forks from one base session, so a batch is close
+  to one sample for anything the base decided. A 3 of 3 from one base is
+  not recorded as proof for a claim that depends on a command.
+- LC4 is not provable in this setup. The adopted text gives the look for
+  another planner session to the action command at admission, and the
+  setup has no action command. Its proof goes to the runtime with the
+  action command.
+- LC2's pass test counts only writes through the label command, but the
+  text allows the label file "where the command does not exist", and
+  names the command two ways (`osgk session label`, `osgk session-label
+  show`). The text is not changed here; the runtime gets the fallback's
+  removal and one command name.
+
+**L3 was a third run started without the owner.** It was none of the
+three extra launches design D1 names, and it ran LC1 again after LC1's
+valid failure in L2, which design D5 forbids. Both were the planner's
+error.
+
+**The owner's decision** (2026-11-18), as recorded: "ok keep it in the
+always on set. go ahead." No further live run in this change; candidate 2
+is adopted as tested (`rules.md` sha256 `9d4aada1…83cf8`).
+`sessions.planner` stays in the always-on set without its live proof, and
+the runtime's proof is required before cutover (`W/HANDOFF.md` item 44).
+The F2 spare is kept.
+
+**Result.** LC1 and LC3 pass on candidate 2. **LC2 and LC4 are recorded
+limitations, not passes.** The proofs of the label write through the
+real label command, and of "never two" through the real action command
+and `session find`, go to the runtime before cutover.
+
+### 6.3, resumed: closed under the owner's decision
+
+No launch was made (10 of 11 used; the last is kept for F2). The steps
+before the L2 escalation stand as recorded in "6.3 The final candidate
+(candidate 2) built and checked". Candidate 2 is
+`~/.cache/osgk-work/a4b/candidate-3`.
+
 ## Execute escalation: L3 fails LC2 and LC4 (design D8)
 
 - **Unmet condition:** task 6.3 says "If LC2, LC3 or LC4 fails in L3, or
