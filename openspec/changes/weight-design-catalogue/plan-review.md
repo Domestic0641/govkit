@@ -74,3 +74,27 @@ is the new `K/docs/card-weight.md`.
   Rigor: **Deep**, because several credible approaches exist for each main
   decision and the decisions interact. Stage 1 is isolated, as the rule
   requires for an automatic `new` Deep review.
+- **Isolated Stage 1:** `session-handoff.mjs start --kind plan --coverage
+  new --round 1`, on checkpoint `1eb2a0242` (the plan with this record's
+  Preflight section).
+  - Session `97fe38a7-a97a-4472-a1a0-591a6956d6fe`, "Review #1
+    [2559e0f2]", `paseo-session: contained (pi-reviewer)`.
+  - Requested and observed: `claude-bridge/claude-opus-5-5`, high; the
+    role `plan-reviewer` comes from the change overlay `model-roles.yaml`.
+    One start attempt, classified `started`.
+  - Status `refused`, reason `review-result-empty`. The session ran from
+    12:31 to 12:37 UTC, read the plan and K, and ended without a final
+    result. The helper returned the external-reviewer handoff.
+  - The repository post-check completed. Its limit: it cannot detect
+    pushes, writes outside the reviewed worktree, or changes to other
+    branches, worktrees or the stash.
+  - **Usability:** no result is admitted. An empty result admits nothing
+    in part. The presiding session read the end of the reviewer's activity
+    log to find the cause. The log holds the reviewer's working notes, not
+    findings, and none of it is used as Stage 1.
+  - **Consequence:** Stage 1 has not run. A workflow run dispatches at
+    most one isolated Stage 1 for the same target and baseline, so no
+    second reviewer was started. The owner chooses how Stage 1 runs:
+    another isolated review at the owner's request, Stage 1 in the
+    presiding session, or an external reviewer with the handoff packet.
+    The plan is not stable.
