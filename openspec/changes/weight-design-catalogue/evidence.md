@@ -1,0 +1,495 @@
+# Evidence: weight-design-catalogue
+
+Short names as in `design.md`. Independent review and Human Acceptance are
+pending; nothing here records an owner answer.
+
+## 1. Start state and an early projection
+
+### 1.1 Start state
+
+- **Branch / HEAD:** `change/weight-design-catalogue` at
+  `f5b76c4a473719c592c44b797df3e2b687a35267` (the reviewed plan). K had no
+  uncommitted change.
+- **Preflight:** `node .openspec-kit/bin/openspec-preflight.mjs --change
+  weight-design-catalogue` passed (`placed-here`, clean).
+- **Checker:** `node bin/check-framework.mjs` printed 41 `ok` lines and no
+  failure; `node bin/check-server.mjs` printed `0 problems`. Output:
+  [`evidence/start-checker.txt`](evidence/start-checker.txt).
+- **Card sizes:** `node openspec/changes/weight-design-catalogue/evidence/planning-card-sizes.mjs openspec-kit2`
+  output is [`evidence/start-card-sizes.txt`](evidence/start-card-sizes.txt).
+  Every card's bytes, rules-in-full bytes and remainder equal the table in
+  design, "Planning measurements". Topics 6 / 23,320 bytes; always-on rules
+  11 / 24,136 bytes; `always=11 pasted=28 linked=18` of 58 rules; reference
+  small change 1,247,017 / 987,215 / 667,712. Result: matches.
+
+### 1.2 Projection script
+
+- **Apparatus:** [`evidence/project-cards.mjs`](evidence/project-cards.mjs).
+  It reads K and writes nothing. It post-processes C1's `renderCard` output
+  into four card forms (today, full, repeat and interim) as design D7
+  defines them. It also prints the static rule text (headings plus
+  Statements) and the reference small change's designed, full and interim
+  totals. `--applies id=value,...` and `--all-linked-pasted` change
+  `Applies` in memory only. A one-line form is `- **title** (`id`): Intent`,
+  plus the delivering command for a `linked` rule. The repeat card adds one
+  heading and one sentence for D3.
+- **Base run, no option:** [`evidence/projection-base.txt`](evidence/projection-base.txt).
+  Each card's "today" and "rules in full today" bytes equal
+  `planning-card-sizes.mjs` (task 1.1), and so do the topic and always-on
+  Statement bytes (23,320 and 24,136). The static rule text with headings
+  is 48,312 bytes, against 47,456 for the Statements alone. With no option
+  the 18 `linked` rules are counted as one line each. Result: agrees.
+
+### 1.3 Early projection on the base with D2's planned values
+
+- **Command:** `node openspec/changes/weight-design-catalogue/evidence/project-cards.mjs openspec-kit2 --all-linked-pasted`
+  (all 18 rules that are `linked` at the base are taken as `pasted`). The
+  output is in [`evidence/projection-base-planned.txt`](evidence/projection-base-planned.txt).
+- **Reference small change:** today 1,247,017; designed **655,712**
+  (47.4% below today); full 958,657 (23.1% below); interim 1,005,465. The
+  threshold is 935,262 (a quarter below today). The designed total meets
+  it. This figure is taken before D4's moves, D5's splits and D6's new
+  facts, helpers and `Ref` lines. The first two lower the projection, and
+  the third raises it. Task 8.1 measures the result.
+- **Note:** the "full" total is the D3 failure case (every card in full).
+  On the base it is 23.1% below today. D7's threshold applies to the
+  designed total only.
+
+## 2. The v1 baseline (design D1)
+
+### 2.1 Session-weight script
+
+- **Apparatus:** [`evidence/session-weight.mjs`](evidence/session-weight.mjs).
+  It reads only the record files named as arguments, writes nothing, and
+  prints no message text. The record format was read from Pi's entry
+  types: `session`, `model_change`, `thinking_level_change`, `message`
+  (`system`, `user`, `assistant` with `usage`, `toolResult`), `compaction`
+  (with its own `usage`) and `custom` (`osgk.cgf-delivery` with
+  `bodyBytes`).
+- **How each class is read:**
+  - **Static:** the system message's `project_context` section, which
+    holds the `AGENTS.md` files. When a record has no system message the
+    class is reported "not in record" and derived as D1 says.
+  - **Workflow:** each tool call that names a file under the four D1
+    folders, counted by its result's bytes. A call that names several
+    files has its bytes split evenly across them. This counts `grep`
+    output as well as whole-file reads, because both are workflow text
+    that entered the session.
+  - **Routing:** `osgk.cgf-delivery` `bodyBytes` plus each
+    `governance.confirm-frame` output.
+  - **Launch:** user messages carrying the session-handoff launch markers.
+  - **Tokens:** the assistant messages' `usage`, with each compaction's
+    `usage` added to the sums.
+- **Self-test:** run on this change's planner session record
+  (`01a1ee93-124c-710a-a5b5-2dbefec7b7c2`), the output is
+  [`evidence/session-weight-selftest.txt`](evidence/session-weight-selftest.txt):
+  static 22,306; workflow 138,746 across nine named skill and standard
+  files; routing 18,890; launch 1,611; 95 requests; largest request
+  372,667 tokens. The output holds counts, ids, times, model ids and
+  repository paths only. Result: plausible, and no message text.
+- **Limitation:** the launch class is recognised by marker text, so a
+  launch packet worded otherwise counts nowhere. Workflow text that
+  reaches a session in some other way, such as a `codemode` script that
+  reads a file, counts only when the call names the path.
+
+### 2.2 The two runs selected
+
+What was opened: folder names under `~/.pi/agent/sessions/`, and record
+files only in this repository's folders. Those are
+`--home-ubuntu-Dev-openspec-governance-kit--` and
+`--home-ubuntu-.paseo-worktrees-2zzjpg1o-*--`, and `git worktree list`
+confirms `2zzjpg1o` is this repository's Paseo prefix. No other project's
+record was opened, and nothing was written under `~/.pi/`.
+
+**The small change.** Candidates are changes archived from 2026-10-19 to
+2026-11-18 whose worktree session folder exists. A candidate qualifies
+when its sessions, taken together, read the skills of all five workflows
+(Change Initiate, Plan Review, Change Execute, Change Review, Change
+Complete) and its plan names no paid experiment. Tasks are the checkbox
+lines of the archived `tasks.md`.
+
+| Change (archive date) | Tasks | Sessions | Qualifies |
+|---|---|---|---|
+| `fix-rehearsal-without-spec-deltas` (2026-10-23) | 3 | 4 | yes: **picked** |
+| `guard-repeated-session-launch` (2026-10-29) | 4 | 3 | no: no session read the Change Review skill |
+| `isolate-test-git-identity` (2026-10-29) | 6 | 6 | yes |
+| `recoverable-session-handoff-interruption` (2026-10-29) | 6 | 5 | yes |
+| `allow-bracket-paths-in-integrate` (2026-11-05) | 6 | 4 | yes (tied at 6 tasks) |
+
+- **Pick:** `fix-rehearsal-without-spec-deltas`. It has the fewest tasks
+  of the qualifying changes, and its plan does not mention an experiment.
+  The three smallest that qualify are it and two of the three tied at
+  six tasks. All three tied changes are listed above.
+- **Its sessions** (the workflow comes from each launch packet's entry,
+  and the skills from the files each session read):
+
+  | Session | Started | Workflow(s) |
+  |---|---|---|
+  | `01a1696f-1580-7523-b318-fe932897ad83` | 2026-10-23T15:44:10Z, in worktree `fix-confirmation-tool-error-status` | the session that began this change's Change Initiate before its workspace existed: counted part only |
+  | `01a1697d-9788-70c3-ac8e-b2e500ccf56d` | 16:00:00Z | planner: Change Initiate, Plan Review (also read the Change Execute skill) |
+  | `01a16980-4d1e-7263-9e48-70027bd0062f` | 16:02:58Z | Change Execute, then Change Review |
+  | `01a16985-4a44-7464-ab3b-447dc3c2c558` | 16:08:25Z | isolated Stage 1 reviewer (launch packet); read no skill |
+  | `01a169a1-6d51-72f1-a93e-990fea0f8fcc` | 16:39:09Z | Change Complete |
+
+- **The first session's counted part:** it was found by the session-handoff
+  launch it made for the change, which returned at 2026-10-23T16:00:07.658Z.
+  The window starts at the owner's message asking for the fix,
+  2026-10-23T15:53:54.888Z, and ends at that launch result. Earlier
+  messages of that session belonged to another change.
+
+**The improvement capture.** These are sessions in this repository that
+read `osgk-improvement-capture/SKILL.md` and later made an `improvement:`
+commit.
+
+| Session | Window | Commit |
+|---|---|---|
+| `01a1d181-aa53-7001-8f2c-e551287b9067` (worktree `test-sonnet-progress-reporting-mechanisms`, started 2026-11-12T20:44:58Z) | 2026-11-12T21:28:08.586Z (owner's request to capture) to 21:29:06.592Z (commit result) | `b79a347d5` |
+| `01a1c108-b2a4-7582-bbf9-402328e896a5` (2026-11-09) | launch to commit | `d4fadebbc` |
+| `01a1c087-d4c2-7663-be07-8d3c361aefb4` (2026-11-09) | launch to commit | `bfee68efc` |
+
+- **Pick:** the 2026-11-12 run, the most recent. The commit
+  `2d401a043` (2026-11-11) adds a packet, but no record in this
+  repository's Pi folders holds that commit call, so another harness made
+  it; it is not counted.
+- **Limit:** the picked capture is an update to an existing packet and ran
+  inside a long session, so its counted part is short (about one minute),
+  but every counted request carries that session's full context. Task 2.3
+  states what this means.
+
+### 2.3 The v1 baseline, measured
+
+Full outputs, with the workflow files each session read:
+[`evidence/baseline-small-change.txt`](evidence/baseline-small-change.txt)
+and [`evidence/baseline-capture.txt`](evidence/baseline-capture.txt).
+
+**Run 1: `fix-rehearsal-without-spec-deltas`**, from the owner's request
+(2026-10-23T15:53:54Z) to the end of Change Complete (16:46:55Z).
+
+Instruction load, in bytes:
+
+| Session | Model · reasoning | Static | Workflow | Routing | Launch | Total |
+|---|---|---|---|---|---|---|
+| `01a1696f…` counted part | Opus 5.5 · low | 20,940 | 5,835 | 16,222 | 0 | 42,997 |
+| `01a1697d…` planner | Opus 5.5 · low | 20,939 | 74,539 | 11,283 | 1,305 | 108,066 |
+| `01a16980…` execute and review | Sonnet 5.5 · medium | 20,939 | 70,344 | 26,919 | 1,052 | 119,254 |
+| `01a16985…` isolated Stage 1 | Opus 5.5 · low | 0 | 0 | 0 | 104 | 104 |
+| `01a169a1…` complete | Sonnet 5.5 · medium | 21,244 | 67,902 | 6,332 | 933 | 96,411 |
+| **Run total** | | **84,062** | **218,620** | **60,756** | **3,394** | **366,832** |
+
+Tokens:
+
+| Session | Requests | Input | Output | Cache read | Cache write | Largest request | Compactions |
+|---|---|---|---|---|---|---|---|
+| `01a1696f…` counted part | 14 | 28 | 5,446 | 1,305,400 | 24,983 | 106,060 | 0 |
+| `01a1697d…` | 23 | 46 | 11,423 | 1,172,746 | 77,605 | 83,407 | 0 |
+| `01a16980…` | 37 | 74 | 17,011 | 2,417,560 | 104,462 | 103,850 | 0 |
+| `01a16985…` | 4 | 8 | 1,815 | 21,433 | 10,145 | 12,353 | 0 |
+| `01a169a1…` | 18 | 36 | 7,034 | 863,346 | 63,236 | 69,246 | 0 |
+| **Run total** | **96** | **192** | **42,729** | **5,780,485** | **280,431** | **106,060** | **0** |
+
+**Run 2: the improvement capture** in session `01a1d181…`, from
+2026-11-12T21:28:08Z to 21:29:06Z, on Opus 5.5 · low.
+
+- **Instruction load:** static 21,628; workflow 24,225 (one read of
+  `osgk-improvement-capture/SKILL.md`); routing 11,937; launch 0. Total
+  57,790 bytes.
+- **Tokens:** 8 requests; input 16; output 5,300; cache read 937,367;
+  cache write 22,984; largest request 125,951; no compaction.
+
+**The span.** Run 1 covers the owner's request to the archive. The first
+session was found and cut, so the comparable v2 total is the whole
+reference small change, `idea.intent` included. Nothing is left out.
+The v1 run had no correction and one isolated reviewer; v2's reference
+change has no isolated reviewer. That difference in span remains and is
+small (104 bytes, 4 requests).
+
+**Static class.** Every record holds its system prompt, so the Static
+class is recorded, not derived. The isolated reviewer's prompt carries no
+project context, so its Static is 0.
+
+**What the records could not show, or what the measure leaves out:**
+
+- Command output that is not a read of a workflow file, such as
+  `openspec instructions apply` or the session-handoff helper's report,
+  is in no class. v2's action command output will be in the Workflow
+  class, so v1's figure understates it a little.
+- The rest of the system prompt (the tool list and the skill list, about
+  10 KB) is outside D1's Static class on both sides.
+- A file that a `codemode` script read without naming its path is not
+  counted.
+- Run 2's tokens are those of a short window late in a long session, so
+  its cache-read figure reflects that session's earlier context, not the
+  capture alone. Its instruction bytes are not affected.
+- No money figure: every record's cost fields are zero.
+
+## 3. Rule delivery in the schema, and the `Applies` values
+
+### 3.1 S §8b "Rule delivery"
+
+- **Added:** S §8b, between §8a and §9. It covers:
+  - the table of the three places, and the static text with its seventeen
+    items and what stays on the card (D2);
+  - full text once per session, how the command knows, and the heavy
+    default (D3);
+  - printing a rule again: helper `rule` and the full-card option (D3);
+  - the three-part test for `linked`, and how a `linked` rule names its
+    command (D2);
+  - what a card shows of a command, pointing to §8 (D5, D6).
+- **Provenance:** the owner's direction of 2026-11-16, the roadmap
+  principle and B1b H2/H3, in S's "(owner, date)" form. It states that W2
+  builds the rendering.
+- **Checked against D2 and D3:** no decision is missing. One sentence goes
+  slightly beyond D2's wording. "A rule that fails any part is `pasted`,
+  even when a step does not cite it" restates D2's paragraph on the two
+  uncited rules as a general rule. It adds no new behaviour.
+- **Checker:** 41 `ok`, `0 problems`.
+
+### 3.2 S agrees
+
+- **§2:** the Rules row now shows rules by `Applies` (§8b). The Facts row
+  gives a selective fact its Definition, its Use and its helper's first
+  paragraph, in place of "linked by the helper". The Commands row shows
+  each command by its first paragraph.
+- **§8:** the Rules row gives the three meanings of `Applies` from D2. A
+  new paragraph, "A command's first paragraph", carries D5's rule.
+  D5 says S §8's "Statement style" gains these rules; it is a separate
+  paragraph directly after "Statement style", so that paragraph's
+  approved wording stays unchanged. Task 7.2 adds D6's not-built rule to
+  §8.
+- **Invariant 9:** it does not say how a rule is shown, so it is unchanged.
+- **Proof:** `grep -n "referenced by id and location\|shown whole\|whole Definition"`
+  finds only §8b's sentence on the not-built exception. No sentence says
+  every helper Definition is shown whole. Checker: 41 `ok`,
+  `0 problems`.
+
+### 3.3 The `Applies` values
+
+- **Changed:** 16 rules from `linked` to `pasted`. These are all the rules
+  that are `linked` at the base and that a step cites. Left as they are:
+  `sessions.from-a-follow-up` and `sessions.another-repository` (cited by
+  no step; task 4.6 tests them), and `docs.agent-instructions`.
+- **`follow-ups` Kit source:** "The common-purpose paragraph is pasted with
+  every action and is not in the instruction file" now says the paragraph
+  is in the static instruction file with the rest of the topic, as this
+  change's design D2 and S §8b decided.
+- **Proof:** the checker gives 41 `ok` and `0 problems`.
+  `planning-card-sizes.mjs` gives every card the same bytes, rules-in-full
+  bytes and remainder as in task 1.1; only the pasted/linked split
+  changed. Kit source is not rendered.
+
+**Table of every rule that is not always-on.** Task 4.6 updates its last
+column for the seven candidates.
+
+| Rule | At the base | Now | Reason |
+|---|---|---|---|
+| `routing.close-with-a-trace` | pasted | pasted | 4.6: **pasted**. Part 1 fails: the trace table and the settling of open items are judged at the approval stop, before the route's command. Part 2 fails: the steps of `idea.intent` and `change.propose` that cite it decide from it whether the closing route may be taken and what to ask the owner (dropped parts). Part 3: no single command. |
+| `routing.follow-up-outcomes` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.planner-session` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.route-kinds` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.context` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.owner-questions` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.launches` | pasted | pasted | 4.6: **pasted**. Part 1 fails: "Who approves which launch", "A session outside a route" and "The launch setting" apply before `session start` runs. Part 2 fails: the delegate steps that cite it decide from it what to ask the owner before the launch (`always-ask`, escalation). Part 3 would hold (`session` `start`). |
+| `sessions.from-a-follow-up` | linked | pasted | 4.6: **pasted** (was `linked`), still on no card; no step citation added. Part 1 fails: "Before the call" and "Fresh, or a branch" apply before the call. Part 2 fails: the agent decides from it between `start` and `branch` and runs `follow-up point` with the owner's words first. Part 3 would hold (`session` `start --from-follow-up`). |
+| `sessions.waiting` | pasted | pasted | 4.6: **pasted**. Part 1 fails: "A long session: end your turn", "Picking up a result" and "Say what is running" apply at the end of a turn and at the owner's next message, not while `session wait` runs. Part 2 fails: the citing steps decide from it whether to wait or end the turn. Part 3 fails for those paragraphs. |
+| `sessions.orchestration` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `sessions.cleanup` | pasted | pasted | 4.6: **pasted**. Part 1 fails: "When the list is shown" applies before the acceptance stop, before `integrate` runs. Part 2 fails: `change.complete`'s steps take the inventory from it and decide what to ask the owner at that stop. Part 3 would hold (`branch-cleanup`). |
+| `sessions.another-repository` | linked | pasted | 4.6: **pasted** (was `linked`), still on no card; no step citation added. Part 1 fails: "Only after the owner's yes" and "No qualified checkout" apply before any call. Part 2 fails: it decides whether to ask and whether to start. Part 3 fails: the command that runs is the other repository's, never this repository's. |
+| `planning.explore-stance` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `planning.minimum-sufficiency` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `planning.outcome-fidelity` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `planning.protected-meaning` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `planning.change-boundaries` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `planning.unique-meaning` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `planning.compose-existing` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `roadmap.relationship` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `roadmap.sequencing` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `research.sources-and-depth` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `research.credible-choices` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `evidence.validate-relative-to-claim` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `evidence.exploratory-vs-confirmatory` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `evidence.least-elaborate-method` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `evidence.reuse-truthfully` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `evidence.experiments` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `evidence.live-behaviour-check` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `verification.by-risk` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `verification.proportionate-tests` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `verification.observable-completion` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `build.coding` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `review.rigor` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `review.isolation` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `review.correction-routing` | linked | pasted | 4.6: **pasted**. Part 1 fails: it governs `review.dispose`'s judgment, which no command runs. Part 2 fails: the dispose steps decide the route from it. Part 3 fails: no command delivers it. |
+| `recovery.bounded` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `recovery.mechanical-resolution` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `recovery.spec-restoration` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `recovery.archived-change` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `owner.authority` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `owner.continue-or-stop` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `owner.clear-communication` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `work.delegation` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `docs.one-owner` | linked | pasted | cited by a step; C1 prints it in full and B1b H2 found a fetched reference saves nothing (D2) |
+| `docs.quality` | pasted | pasted | unchanged; cited rule, delivered with the card |
+| `docs.agent-instructions` | kit maintenance only | kit maintenance only | unchanged; kit maintenance only, on no card (D2) |
+
+### 3.4 Helper `rule`
+
+- **Added:** F Commands, `rule · Rule`, placed alphabetically between
+  `reviewer-dispatch` and `sequence-status`. It has Kind `helper` and
+  Status `draft`. Its Definition opens with the not-built paragraph
+  ("Until it is built, read the rule's or topic's Statement in this
+  file."), then a first paragraph of what it is for, when a step calls it
+  and its call form (`osgk rule <id>…`), then what it prints. Effects
+  "None.". The Kit source names W1 and design D3.
+- **Checker:** 41 `ok`, `0 problems`.
+
+### 3.5 F's opening on commands
+
+- **Added**, at the end of the "Commands:" paragraph of F's opening: "A
+  command prints, at use, the part of its Definition that a card does not
+  show and the text of each rule it delivers (schema §8, "A command's
+  first paragraph"; §8b)."
+- **Proof:** the sentence is there once (`grep -c` gives 1). Checker: 41
+  `ok`, `0 problems`.
+
+## 4. How-to text moved into the commands (design D4)
+
+### 4.1 Sentence check
+
+- **Apparatus:** `evidence/project-cards.mjs --sentences`. It splits the
+  Statements of the four rules into sentences, both at the base (read with
+  `git show`) and in the working tree. It reads `mechanics-mapping.md` and
+  lists every base sentence that is not in its rule and is not a mapping
+  row whose destination text is in F. Exit code 1 when any is listed.
+- **Before any move:** 280 base sentences; 0 moved; 0 listed. Result:
+  lists nothing.
+- **Negative check:** one `follow-ups` sentence was deleted from a working
+  copy and the check run; it listed that sentence, with exit code 1. The
+  file was then restored from a byte copy, and a rerun listed nothing.
+
+### 4.2 `follow-ups` and command `follow-up`
+
+- **Moved:** six how sentences, each with a row in `mechanics-mapping.md`.
+  - **Already there:** four. These cover who writes and who commits the
+    file, `open` when the owner's words are given, drafts left
+    uncommitted, and the A1d open point.
+  - **Verbatim:** one, the checkout a draft is written in. It went into
+    "Committing.".
+  - **Edited:** one. The clause "even though the action's Records do not
+    name it" was added to the existing commit sentence.
+- **Pointer:** "In every action." keeps its judgment sentence word for
+  word and gains the pointer "Command `follow-up` says where a draft is
+  written and how the route commits it."
+- **Kept:** sentences that are both how and judgment. Examples are "For a
+  yes, run `osgk follow-up point` …, which makes the follow-up `open`" and
+  the next action reporting uncommitted drafts as a finding. The
+  `.gitignore` sentence also stays, because no catalogued command
+  carries it.
+- **D5 first paragraph:** "What it is." now gives the call form (`osgk
+  follow-up <verb> …`). It says what the command is for, when it is called
+  (from a step of any action; by each action command at the start) and
+  that workers do not run it. It is under the 600-byte limit.
+- **Proof:**
+  - The sentence check gives 280 base sentences, 6 moved and 0 listed.
+  - Every paragraph lead is the same as at the base (`diff` of the leads
+    is empty).
+  - Checker: 41 `ok`, `0 problems`.
+
+### 4.3 `open-items`
+
+- **Moved:** none. The only catalogued command the topic names is
+  `follow-up`. The topic's how sentences describe what every action command
+  observes and pastes: the header line, the closing list, the separate
+  follow-ups heading, and hiding `unconfirmed` follow-ups. F catalogues no
+  command for those, and the topic does not name `record-header`. So they
+  stay, and `mechanics-mapping.md`, section "Kept", lists each with its
+  reason. Each `osgk follow-up done|drop` sentence says when to run the
+  call; that is judgment, so it stays.
+- **Not a destination:** S §6b is not a destination. The schema diff
+  against Base has no line naming §6b.
+- **Proof:**
+  - The sentence check lists nothing (280; 6 moved; 0).
+  - The checker's render check "open items sit under How to work this
+    action: the slot, the Summary and the pointer, once; the Statement
+    sits under Rules in full" is `ok`.
+  - Checker: 41 `ok`, `0 problems`.
+
+### 4.4 `sessions.launches`
+
+- **Moved:** five how sentences. Command `session` already said each one
+  (rows in `mechanics-mapping.md`):
+  - passing the owner's words once;
+  - the packet noting a covered launch;
+  - the overlap check;
+  - naming the session found;
+  - marking the agent's task text.
+- **Pointers:** "Record the approval once." gains "Command `session`
+  takes the owner's words once and puts the approval in the packet.". "No
+  second session for the same work." gains "Command `session` refuses a
+  start that would overlap an open session, and names that session.".
+- **Kept:** the table "Who approves which launch", "The model", "The
+  launch setting", "No setting covers authority", "A refused or
+  uncertain start" and "Limits". These are judgment: what the agent
+  decides, asks or must never do.
+- **Kept as both how and judgment, or needed as a pointer:**
+  - "Any other place is named in the launch, and is checked …";
+  - the `osgk session find` overview pointer;
+  - the unit exception;
+  - "A session for governed work is labelled …". This was first moved,
+    then restored, because the next sentence's "Either way" needs it.
+- **Destination:** `session-launch` received nothing. Its Definition does
+  not state any of these sentences.
+- **Proof:**
+  - The sentence check lists nothing (280; 11 moved; 0).
+  - Paragraph leads are the same as at the base.
+  - Checker: 41 `ok`, `0 problems`.
+
+### 4.5 `sessions.cleanup`
+
+- **Moved:** five how sentences. `branch-cleanup` Effects already said
+  each one (rows in `mechanics-mapping.md`):
+  - the fast-forward of the primary checkout;
+  - keeping a checkout that is not clean;
+  - reporting a kept item;
+  - the remote-copy condition;
+  - the local-only route.
+- **Pointers:** "From where." gains "Command `branch-cleanup` also brings
+  the primary checkout's default branch up to date when it can, and says
+  when it cannot.". "Every removal is guarded." gains "The command reports
+  each item it keeps, with the reason, and says when it deletes a branch's
+  remote copy.".
+- **Kept:**
+  - "Removed without asking", the listed leftovers and the release
+    wording, and "Never removed". These are judgment, as task 4.5 states.
+  - The guard sentence "Whatever the owner released, nothing is removed
+    that …". It says what must never happen, so it is judgment.
+  - The session-closing sentences. They are both how and judgment.
+  - "A later answer". It says which command applies each answer, so it
+    is both.
+- **Destinations:** `integrate` and `session` received nothing. They
+  already carry their part, and no sentence of the rule restates it as
+  pure how.
+- **Proof:**
+  - The sentence check lists nothing (280; 16 moved; 0).
+  - Paragraph leads are the same as at the base.
+  - Checker: 41 `ok`, `0 problems`.
+
+### 4.6 The test for `linked`
+
+- **Tested:** the seven candidates, as they read after tasks 4.2 to 4.5,
+  against D2's three parts. Each result and its reason is in the table
+  of task 3.3.
+- **Count:** 0 rules ended `linked`; all seven are `pasted`. The two
+  uncited rules, `sessions.from-a-follow-up` and
+  `sessions.another-repository`, changed from `linked` to `pasted`. They
+  stay on no card, and no step citation was added. The `follow-ups` topic
+  still names them, and helper `rule` prints them.
+- **Not built:** no "Delivers." sentence and no "What carries it" change
+  were made, since no rule is `linked`.
+- **For the planner:** other rules that seem to qualify. Neither was
+  changed.
+  - `recovery.mechanical-resolution` and `recovery.spec-restoration`. Each
+    names one command, `openspec-archive-rehearsal`, in "What carries it".
+    Whether a step decides from them before that command runs (part 2)
+    was not tested.
+- **Proof:** no rule in F is `linked`
+  (`grep -A1 '^\*\*Applies:\*\*' | grep -c linked` gives 0). Checker:
+  41 `ok`, `0 problems`.

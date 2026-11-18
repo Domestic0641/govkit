@@ -7,7 +7,7 @@ Catalogues: actions reference rules, artifacts and records by id and can
 add how each applies. Status `owner` means the wording is the owner's,
 `draft` means the agent wrote it for the owner to replace.
 
-Commands: every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text. The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class.
+Commands: every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text. The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class. A command prints, at use, the part of its Definition that a card does not show and the text of each rule it delivers (schema §8, "A command's first paragraph"; §8b).
 
 What belongs in Decisions: a judge step is a *deciding* step, with Options, only if at least
 one of these holds: (1) it selects a route (a route's "Decided by" names it with
@@ -190,9 +190,9 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 - a possible fix, or, for a new idea, its outline;
 - what you did not check.
 
-Write "not applicable" under a heading that does not fit, such as the likely cause of a new idea that fixes no defect. The helper writes the file, and the route this action leaves by commits it.
+Write "not applicable" under a heading that does not fit, such as the likely cause of a new idea that fixes no defect.
 
-**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. It is `open` at once. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point` to it with their words. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and for the target the owner named. It is not stored.
+**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point` to it with their words. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and for the target the owner named. It is not stored.
 
 **You raised it.** When the item comes from your own work, or from a review finding that belongs to another target, add the follow-up without the owner's words. It is `unconfirmed`, and its destination does not see it yet.
 
@@ -233,12 +233,12 @@ Write "not applicable" under a heading that does not fit, such as the likely cau
 
 **Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
 
-**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper writes the file, and the route the action leaves by commits it onto the `ideas` branch without a checkout, by the method of schema §7 ("Where a commit lands"), even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. The default branch's `.gitignore` lists `/ideas/` and `/follow-ups/`, anchored at the repository root, so a draft never reaches the default branch. If an action ends without a route's commit, its drafts stay uncommitted. `git status` does not list paths under `/ideas/` and `/follow-ups/`, so neither fact `git.changes` nor the rule "Governed commits" sees them. The next action reads the draft paths themselves and reports what is uncommitted as a finding, and the owner decides what to do with it. How it reads them is left open for roadmap item A1d (command `follow-up`).
+**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. Command `follow-up` says where a draft is written and how the route commits it. The default branch's `.gitignore` lists `/ideas/` and `/follow-ups/`, anchored at the repository root, so a draft never reaches the default branch. `git status` does not list paths under `/ideas/` and `/follow-ups/`, so neither fact `git.changes` nor the rule "Governed commits" sees them. The next action reads the draft paths themselves and reports what is uncommitted as a finding, and the owner decides what to do with it.
 
 **What carries it.** This rule reads and writes through command `follow-up` and fact `idea.summary`; its writes are the record template's and the route's.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The note's headings are the owner's answers after Change Review round 4 (design D11). The primary target and the proposed ideas are the owner's direction after the review of D11 (design D12). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). Two paragraphs that made a rule every session carries agree with design D10 inside an action were removed at adoption, because `routing.primary-idea-first` and `routing.feedback` now say it themselves (mapping, "Reconciling sentences"); the last two sentences of "During execution" stay, as the rule for a follow-up. The common-purpose paragraph is pasted with every action and is not in the instruction file; moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `history/adopted-drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
+Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The note's headings are the owner's answers after Change Review round 4 (design D11). The primary target and the proposed ideas are the owner's direction after the review of D11 (design D12). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). Two paragraphs that made a rule every session carries agree with design D10 inside an action were removed at adoption, because `routing.primary-idea-first` and `routing.feedback` now say it themselves (mapping, "Reconciling sentences"); the last two sentences of "During execution" stay, as the rule for a follow-up. The common-purpose paragraph is in the static instruction file with the rest of this topic, as change `weight-design-catalogue` decided (its design D2; schema §8b); moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `history/adopted-drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
 
 # Actions
 
@@ -1791,11 +1791,11 @@ A session outside any route needs the owner's request or yes, or a plan or an or
 
 No setting covers authority. A launch setting never implies an approval of meaning, an acceptance or a publication.
 
-**Record the approval once.** Pass the owner's words to `start` once, as they were said. Where the setting needs no words for a covered launch, the packet says so and names the owner act that covers it. Ask the owner for a launch yes only when no act in the table covers the launch.
+**Record the approval once.** Command `session` takes the owner's words once and puts the approval in the packet. Ask the owner for a launch yes only when no act in the table covers the launch.
 
-**No second session for the same work.** Before it starts a session, `start` looks for an open session with the same target, action and profile. When it finds one, it starts nothing and names that session. Use that session, or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
+**No second session for the same work.** Command `session` refuses a start that would overlap an open session, and names that session. Use that session, or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
 
-**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's. Such a session starts fresh, because no session holds its work yet. More work for a session that you started goes to that session (command `session`, `send`), under `sessions.context`.
+**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. Such a session starts fresh, because no session holds its work yet. More work for a session that you started goes to that session (command `session`, `send`), under `sessions.context`.
 
 **The new session's label.** A session for governed work is labelled at its start with its target and action. A session for work that is not governed has no label until it gets its own (`routing.focus`). Either way, the new session runs its own admission and inherits no authority.
 
@@ -1824,7 +1824,7 @@ Owner, 2026-11-15 and 2026-11-16 (roadmap source direction; roadmap item A6b: "R
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: a follow-up the owner wants started now gets its own planner session in one step, while this session keeps its own target. Prevent: this session switched away from its work, a second planner session for the follow-up's target, or a new session that starts with nothing to read.
@@ -1935,7 +1935,7 @@ Encourage: every integration leaves the repository and the list of sessions tidy
 **Statement:**
 **When.** Every route that integrates a branch into the default branch ends with cleanup, whatever its target. Cleanup runs after the integration is verified, never before. A cleanup that fails, or that is unsure, keeps what it could not remove and reports it. It never undoes the integration or makes it fail.
 
-**From where.** The target's planner session runs the integration and the cleanup from the project's primary checkout, where it works (`sessions.planner-session`, "Where planner actions run"). A step that still writes the change, such as its archive, runs inside the change's worktree, like every command for the change. No command of the cleanup runs inside the worktree that it removes, so removing that worktree takes no planner session's place away. The cleanup also brings the primary checkout's default branch up to date, by a fast-forward, when that checkout is clean and on the default branch. Otherwise it keeps the checkout as it is (`branch-cleanup`). No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`).
+**From where.** The target's planner session runs the integration and the cleanup from the project's primary checkout, where it works (`sessions.planner-session`, "Where planner actions run"). A step that still writes the change, such as its archive, runs inside the change's worktree, like every command for the change. No command of the cleanup runs inside the worktree that it removes, so removing that worktree takes no planner session's place away. Command `branch-cleanup` also brings the primary checkout's default branch up to date when it can, and says when it cannot. No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`).
 
 **Removed without asking.** The operation removes what the integration has finished with:
 
@@ -1971,7 +1971,7 @@ Each one is removed only on the owner's answer. The answer releases exactly what
 
 **A later answer.** The owner's reply to a list in a closing message is an ordinary owner message. Apply each answer through the same commands: `branch-cleanup` for a branch or a worktree, with the owner's words as the release; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea. An item the owner does not answer stays, and is listed again at the next cleanup.
 
-**Every removal is guarded.** Each removal is checked again when it is made (`branch-cleanup`). Whatever the owner released, nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation. It is kept, and reported with the reason. A branch's remote copy is deleted only when the published default branch contains it. On a route that publishes nothing, as `change.complete`'s local-only route, the cleanup makes no remote query and changes nothing remote: the remote copy stays, and is reported as kept.
+**Every removal is guarded.** Each removal is checked again when it is made (`branch-cleanup`). Whatever the owner released, nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation. The command reports each item it keeps, with the reason, and says when it deletes a branch's remote copy.
 
 **Report.** The closing message reports every candidate as removed, or as kept with the command's own reason, and says what became of the local default branch. If the cleanup kept the primary checkout as it was, the message says why, and what is left to do: bring its default branch up to date once the checkout is clean and on the default branch.
 
@@ -1986,7 +1986,7 @@ Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: something that belongs to another repository is raised there, under that repository's own rules, with the owner's knowledge. Prevent: sensitive detail leaving this project, work in a checkout that is not verified, or this session acting under another repository's authority.
@@ -2046,7 +2046,7 @@ Encourage: the agent works the objective, sequence or solution out with the owne
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: every planning and implementation decision chooses the smallest complete result and shows what was removed and why. Prevent: speculative generality, disproportionate refactoring, or a "smaller" candidate that weakens required behaviour, safety, delivery, documentation or proof.
@@ -2091,7 +2091,7 @@ Encourage: every planning and implementation decision chooses the smallest compl
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: everything planned, built, proved and accepted serves the result the owner confirmed, and every partial or negative result is read against it. Prevent: a change declared done because tasks finished, work shifted silently to the user, or supporting work treated as an outcome of its own.
@@ -2174,7 +2174,7 @@ Encourage: the owner understands and confirms every write that establishes or ch
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: each change is one sufficient outcome that can be delivered, proved and accepted on its own. Prevent: bundles joined by timing, splits by kind of task, or a separate change that pretends the original objective is complete.
@@ -2212,7 +2212,7 @@ Encourage: each change is one sufficient outcome that can be delivered, proved a
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: each piece of meaning lives in one target, and concurrent work that could collide is sequenced or tested together before anyone relies on it. Prevent: competing targets for the same problem, or evidence silently invalidated by overlapping work.
@@ -2287,7 +2287,7 @@ Encourage: every record and report keeps what locates a cause and nothing that e
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: a change and the sequence item it serves keep their own authority, with item status derived from the records and dependencies read from those statuses. Prevent: written statuses, sequence edits that silently invalidate a change, or execution inferred from a sequence's existence.
@@ -2345,7 +2345,7 @@ Encourage: a sequence is the fewest bounded, independently valuable changes that
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: research starts from the decision it must resolve, uses the cheapest sources that can settle it, and stops when it has. Prevent: research for appearance, assumed access to sources, or evidence treated as authority.
@@ -2401,7 +2401,7 @@ Encourage: a decision is developed to the depth its consequence warrants, among 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: every claim rests on evidence that was actually inspected, fits the claim, and is reported with its provenance, applicability and limits. Prevent: external support or a tool's state passed off as local proof, a lower-level pass taken for a higher-level one, or a skipped check scored as passing.
@@ -2459,7 +2459,7 @@ Encourage: a claim's prediction and criteria are frozen before results are seen 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: each decision is resolved by the cheapest safe, faithful evidence that can resolve it, and proof work is reassessed when it stops yielding evidence. Prevent: experiments or proof machinery chosen for rigor's appearance, or a proof workstream that displaces the outcome.
@@ -2517,7 +2517,7 @@ Encourage: earlier evidence is reused for exactly what it showed, under its cond
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: an experiment is run only when a plausible result would change action and earn its total effort, with its claim, measures and setup frozen and checked before scoring. Prevent: experiments justified by interest, apparatus or sunk cost, or scores produced by an unchecked route.
@@ -2556,7 +2556,7 @@ Encourage: an experiment is run only when a plausible result would change action
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: a claim about agent behaviour is checked by running the real agent, in the real runtime, on a hidden realistic scenario, judged from what it did. Prevent: a toy repository, a named rule under test, a verdict from the agent's own claims, or a scored experiment where one run would answer.
@@ -2610,7 +2610,7 @@ Encourage: every task's proof and every test exists for a named claim and the ri
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: tests and apparatus exist for a named accepted behaviour and a credible risk, at the cost that risk earns. Prevent: broad reruns without a shared risk, exact-text tests of prose, or test registries, scores and quotas.
@@ -2755,7 +2755,7 @@ Encourage: an independent, fresh review happens exactly where the stakes earn it
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: every open finding and piece of owner feedback is verified against the whole change and routed once to the earliest action it reaches, with the owner deciding whenever meaning could change. Prevent: feedback collapsed into direction, a correction mutating beyond its qualified scope, or a whole review restarted by default.
@@ -2819,7 +2819,7 @@ Encourage: every open finding and piece of owner feedback is verified against th
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: a failing attempt is corrected for a known cause, within scope, with a new reason each time, and escalated as soon as correction stops working. Prevent: blind retries, a fixed subject changed to improve a result, or sunk effort used as a reason to continue.
@@ -2935,7 +2935,7 @@ Encourage: for an archived change, a step applies only what remains of its work,
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: every mutation, effect and lifecycle step rests on an explicit owner decision whose reach the agent can name. Prevent: authority inferred from records, tool results, feedback, repository state or an unfinished phase, or an approval stretched past what it names.
@@ -3068,7 +3068,7 @@ Encourage: what the agent says to the owner leads with the practical point, in p
 owner
 
 **Applies:**
-linked
+pasted
 
 **Statement:**
 To protect the presiding context and conserve tokens, delegate bounded, independent work to a fresh worker when it would consume significant context. Keep work that later steps depend on, or that is small.
@@ -3084,7 +3084,7 @@ To protect the presiding context and conserve tokens, delegate bounded, independ
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
 Encourage: each piece of reusable knowledge has one maintained home and every consumer carries only the local context it needs. Prevent: copied content that drifts, appendices that ignore a document's outline, or documentation written for no continuing reader.
@@ -3732,7 +3732,7 @@ helper
 draft
 
 **Definition:**
-**What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
+**What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
 
 **`add`.** `osgk follow-up add` writes a new file. It takes the primary target, exactly one (`idea <slug>`, `change <name>` or `new idea: <working name>`), a short slug, the one-line summary, the analysis note under its nine headings and, when the owner raised or confirmed the item, the owner's words. The follow-up is `open` when the owner's words are given and `unconfirmed` when they are not.
 
@@ -3752,7 +3752,7 @@ draft
 
 **`drop`.** `osgk follow-up drop <id>` takes the owner's words. It sets `status` to `dropped` and writes the words in `note`.
 
-**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. How it does so is left open for roadmap item A1d.
+**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records, even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. How it does so is left open for roadmap item A1d.
 
 **Effects:**
 `add`, `point`, `done` and `drop` each write one file of the follow-up list and commit nothing. `list` is read-only.
@@ -4031,6 +4031,27 @@ Starts and ends one read-only reviewer session and returns its result to the wai
 
 **Kit source:**
 `conversion/frame/distillation.md` G45 (R307, R309, R310, R311–R313 (the usable-or-unusable decision, re-targeted in pass 4b from the plan review, which 4b had drafted inside `change.write` and 4c re-pointed to `review.planning`), R314, R1751b, R1759, R1761, R1844, R1845, R1851, R1852, R1853, R1854, R1855, R1856, R1857, R1859, R1860, R1866, R1867); `conversion/frame/catalogue-additions.md` `command:reviewer-dispatch`. Pass 5b: the batch rule cites schema §3 (AU9); the packet names the calling steps' criteria, references, coverage and rigor as structured fields, from `framework.md`'s `review.worker` (Notes and `read-product`'s Blocked if) and schema §3's step fields (AU2); the failure handling by mode is the owner's decision of 2026-10-26 on Q1 (AU1; R1845, R1856, narrowed: the kit's external route is M7).
+
+## rule · Rule
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, read the rule's or topic's Statement in this file.
+
+**What it is for.** `osgk rule <id>…` prints the Statement of each rule or preamble topic named, in full. The agent calls it when it no longer has a rule's full text that a step cites, for example after the conversation was compacted, before that step; a card lists the rules the session was given in full earlier with this call (schema §8b).
+
+**What it prints.** For each id, the rule's or topic's title, id and Statement, as the catalogue holds them. It refuses an id that names no rule or topic. It writes nothing, and records nothing about what the session was given.
+
+**Effects:**
+None.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D3: each rule's full text reaches a session once, and a rule can be printed again on demand (schema §8b).
 
 ## sequence-status · Sequence status
 

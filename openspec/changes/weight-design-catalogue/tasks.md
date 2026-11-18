@@ -13,27 +13,27 @@ returns to the planner".
 
 ## 1. Start state and an early projection
 
-- [ ] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
+- [x] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
   K, the checker's output (41 `ok`, no failure; `0 problems`), and the
   output of `node openspec/changes/weight-design-catalogue/evidence/planning-card-sizes.mjs openspec-kit2`.
   Proof: the outputs are recorded and the card sizes equal the table in
   design, "Planning measurements". Any other result stops the work and
   goes to the planner.
-- [ ] 1.2 Write `evidence/project-cards.mjs` as design D7 defines it: for
+- [x] 1.2 Write `evidence/project-cards.mjs` as design D7 defines it: for
   each action the full card and the repeat card, the static rule text, and
   the designed and full totals for the reference small change. It reads K
   and writes nothing. It takes an option that applies a list of planned
   `Applies` values without editing F. Proof: run on the base with no
   option, its always-on and per-card figures agree with
   `planning-card-sizes.mjs`; the output is recorded.
-- [ ] 1.3 Run it on the base with the planned values of design D2 (every
+- [x] 1.3 Run it on the base with the planned values of design D2 (every
   rule that is `linked` at the base as `pasted`). Proof: the designed total is recorded and is at least a
   quarter below 1,247,017 bytes. If it is not, stop and return to the
   planner (design D7, "If a figure surprises").
 
 ## 2. The v1 baseline (design D1)
 
-- [ ] 2.1 Write `evidence/session-weight.mjs` as design D1 defines it. It
+- [x] 2.1 Write `evidence/session-weight.mjs` as design D1 defines it. It
   reads only the session files named as arguments, and prints for each
   session its id, start time, model and reasoning level, its instruction
   bytes in the four classes with the repository path of each instruction
@@ -41,7 +41,7 @@ returns to the planner".
   request and the compaction count. It prints no message text. Proof: run
   on this change's own planner session record, it prints a plausible
   table; its output holds no message text.
-- [ ] 2.2 Select the small change and the improvement capture by D1's two
+- [x] 2.2 Select the small change and the improvement capture by D1's two
   rules. Record in `evidence.md` the candidates considered (for the
   change, the three smallest that qualify), the pick and its reason, and
   for the pick the session files with the workflow each ran, including
@@ -50,7 +50,7 @@ returns to the planner".
   picks are recorded, or the exact shortfall is, with the most complete
   run taken instead. Only folders and records of this repository's
   sessions were opened.
-- [ ] 2.3 Measure both runs with the script and record the tables and the
+- [x] 2.3 Measure both runs with the script and record the tables and the
   run totals in `evidence.md`, with what the records could not show.
   Count the Static class by D1's rule when the record lacks the system
   prompt, and mark it "derived". State the span each total covers, and
@@ -60,7 +60,7 @@ returns to the planner".
 
 ## 3. Rule delivery in the schema, and the `Applies` values (design D2, D3)
 
-- [ ] 3.1 Add S §8b "Rule delivery" after §8a: the table of the three
+- [x] 3.1 Add S §8b "Rule delivery" after §8a: the table of the three
   places; the seventeen static items and what stays on the card; full
   text once per session for a `pasted` rule, how the command knows, and
   the heavy default; printing a rule again; the three-part test for `linked` and how
@@ -68,12 +68,12 @@ returns to the planner".
   Give the owner's direction and B1b as provenance, in the form S uses.
   Proof: the section says everything design D2 and D3 decide and nothing
   they do not; the checker is clean.
-- [ ] 3.2 Make S agree: §2's rows for Rules, Facts and Commands; §8's
+- [x] 3.2 Make S agree: §2's rows for Rules, Facts and Commands; §8's
   Rules row (the three `Applies` meanings); invariant 9 if its wording
   names how a rule is shown. Proof: no sentence of S says a `linked` rule
   is "referenced by id and location" or that every helper Definition is
   shown whole; the checker is clean.
-- [ ] 3.3 In F, change `Applies` from `linked` to `pasted` on each of the
+- [x] 3.3 In F, change `Applies` from `linked` to `pasted` on each of the
   16 rules marked `linked` at the base that a step cites. Leave
   `sessions.from-a-follow-up` and `sessions.another-repository` as they
   are until task 4.6 tests them. Leave `docs.agent-instructions` as it
@@ -85,45 +85,45 @@ returns to the planner".
   table explains each difference; the checker is clean; every
   card's rendered size is unchanged from task 1.1, because the renderer
   prints both values in full.
-- [ ] 3.4 Add helper `rule` to F's Commands in its alphabetical place:
+- [x] 3.4 Add helper `rule` to F's Commands in its alphabetical place:
   Kind `helper`, Status `draft`, a Definition that opens with the
   not-built paragraph of design D6 and then says what it prints and its
   call form, Effects "None.", and a Kit source naming W1 and design D3.
   Proof: the checker is clean.
-- [ ] 3.5 Add to F's opening paragraph on commands the sentence of design
+- [x] 3.5 Add to F's opening paragraph on commands the sentence of design
   D5, "The command must say it": a command prints, at use, the part of its
   Definition that a card does not show and the text of each rule it
   delivers. Proof: the sentence is there once; the checker is clean.
 
 ## 4. How-to text moved into the commands (design D4)
 
-- [ ] 4.1 Add a sentence mode to `evidence/project-cards.mjs` (or a small
+- [x] 4.1 Add a sentence mode to `evidence/project-cards.mjs` (or a small
   script beside it): it splits the Statements of `follow-ups`,
   `open-items`, `sessions.launches` and `sessions.cleanup` into sentences
   at the base and at the working tree, reads `mechanics-mapping.md`, and
   lists every base sentence that is neither unchanged in its rule nor a
   mapping row whose destination text is in F. Proof: run before any move,
   it lists nothing.
-- [ ] 4.2 `follow-ups` (F:168) and command `follow-up` (F:3726): apply
+- [x] 4.2 `follow-ups` (F:168) and command `follow-up` (F:3726): apply
   D4's test to every sentence, move each how sentence, and write its row
   in `mechanics-mapping.md`. Give `follow-up` a first paragraph that
   follows design D5. Proof: the sentence check lists nothing; the checker
   is clean; every paragraph lead that still has judgment under it is
   still there.
-- [ ] 4.3 `open-items` (F:141): the same, with only the catalogued
+- [x] 4.3 `open-items` (F:141): the same, with only the catalogued
   commands the topic names as destinations. S §6b is not a destination,
   and S §6b is not edited. A how sentence that no catalogued command
   carries stays, and is noted in the mapping as kept. Proof: as 4.2. The checker's render
   check on the open-items Summary and Statement still passes.
-- [ ] 4.4 `sessions.launches` (F:1753) with commands `session` (F:4052)
+- [x] 4.4 `sessions.launches` (F:1753) with commands `session` (F:4052)
   and `session-launch` (F:4244): the same. The table "Who approves which
   launch", "The model", "The launch setting" and "No setting covers
   authority" are judgment and stay. Proof: as 4.2.
-- [ ] 4.5 `sessions.cleanup` (F:1924) with commands `branch-cleanup`
+- [x] 4.5 `sessions.cleanup` (F:1924) with commands `branch-cleanup`
   (F:3674), `integrate` (F:3797) and `session`: the same. What is removed
   without asking, what needs the owner's answer and what is never removed
   are judgment and stay. Proof: as 4.2.
-- [ ] 4.6 Apply D2's three-part test to `sessions.launches`,
+- [x] 4.6 Apply D2's three-part test to `sessions.launches`,
   `sessions.cleanup`, `sessions.waiting`, `routing.close-with-a-trace`,
   `review.correction-routing`, `sessions.from-a-follow-up` and
   `sessions.another-repository` as they now read. For one that passes,
