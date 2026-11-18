@@ -40,7 +40,7 @@
 //   ## item-id · Name
 //   **Field:** ...
 //   Information items also have **Entries:** - **name** / - Write: / - Template: / - Properties: a, b
-//   A property may declare its values: `kind (answered | supplied)`, with an optional note after `;` inside the brackets (`name (v1 | v2; note)`).
+//   A property may declare its values: `basis (answered | supplied)`, with an optional note after `;` inside the brackets (`name (v1 | v2; note)`).
 //   Line endings: CR LF is read as LF.
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';

@@ -1,0 +1,99 @@
+// Writes and reads record entries (idea and change ledgers, the idea artifact, research, follow-ups), shows the grouped view,
+// and commits and publishes records without a checkout. Node built-ins only.
+// Usage: node bin/record.mjs <write|read> … [--json]   (see `node bin/record.mjs help`)
+// Exit codes: 0 success; 1 a record or Git step was refused or failed (one line on stderr names the cause); 2 unknown command or option.
+import {readFileSync} from 'node:fs';
+import {contractBlock, withContract} from './lib/contract.mjs';
+import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
+import {buildView, renderView} from './lib/view.mjs';
+import {catalogue, parseRecord, validateRecord, writeEntry, numberOf, body} from './lib/records.mjs';
+
+const BOOLEAN = new Set(['json']);
+export function parseArgs(argv, known) {
+  const flags = {}, rest = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) { rest.push(a); continue; }
+    const eq = a.indexOf('='), name = eq > 0 ? a.slice(2, eq) : a.slice(2);
+    if (BOOLEAN.has(name)) { flags[name] = true; continue; }
+    const v = eq > 0 ? a.slice(eq + 1) : argv[++i];
+    if (v === undefined) throw Object.assign(new Error(`option --${name} needs a value`), {code: 2});
+    if (known && !known(name)) throw Object.assign(new Error(`unknown option --${name}`), {code: 2});
+    flags[name] = v;
+  }
+  return {flags, rest};
+}
+const FIXED = ['action', 'route', 'session', 'source', 'purpose', 'authority', 'base', 'summary', 'date'];
+const USAGE = `usage:
+  node bin/record.mjs write --file <path> --record <id> --kind <entry> (--idea <slug> | --change <name>) --action … --route … --session … --source … --purpose … --authority … --base … --summary … [--date yyyy-mm-dd] [--number <id>] [--<property> <value> …] [--json]
+  node bin/record.mjs read <file> [--json]
+  node bin/record.mjs commit --branch <name> --message-file <file> [--repo <path>] [--remote origin] [--json] <path>…
+  node bin/record.mjs view <file>… [--json]
+  node bin/record.mjs drafts [--repo <path>] [--remote origin] [--json]
+  node bin/record.mjs publish --remote <name> [--branch ideas] [--repo <path>] [--json]`;
+
+const commands = {
+  view(argv) {
+    const {flags, rest} = parseArgs(argv);
+    if (!rest.length) throw Object.assign(new Error('view needs at least one record file'), {code: 2});
+    const cat = catalogue(), files = rest.map(path => ({path, text: readFileSync(path, 'utf8')}));
+    for (const f of files) { const errs = validateRecord(parseRecord(f.text), cat); if (errs.length) throw new Error(`${f.path}: ${errs[0]}`); }
+    const v = buildView(files);
+    return flags.json ? JSON.stringify(v, null, 2) : renderView(v);
+  },
+  drafts(argv) {
+    const {flags} = parseArgs(argv, n => ['repo', 'remote', 'json'].includes(n));
+    const r = listDrafts({repo: flags.repo ?? process.cwd(), remote: flags.remote ?? 'origin'});
+    if (flags.json) return JSON.stringify({...r, limit: DRAFTS_LIMIT}, null, 2);
+    return [...(r.drafts.length ? r.drafts.map(d => `${d.kind} ${d.path} in ${d.checkout} (${d.branch ?? 'no branch'}) — ${d.committed}${d.diverged ? ' (local and published ideas have diverged; compared with the local one)' : ''}`) : ['no uncommitted drafts.']),
+      ...r.stale.map(d => `stale copy: ${d.path} in ${d.checkout}`),
+      ...r.unreadable.map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT].join('\n');
+  },
+  publish(argv) {
+    const {flags} = parseArgs(argv, n => ['repo', 'remote', 'branch', 'json'].includes(n));
+    if (!flags.remote) throw Object.assign(new Error('publish needs --remote <name>'), {code: 2});
+    const r = publishBranch({repo: flags.repo ?? process.cwd(), remote: flags.remote, branch: flags.branch ?? 'ideas'});
+    return flags.json ? JSON.stringify(r) : `${flags.branch ?? 'ideas'}: published to ${flags.remote} in ${r.attempts} attempt${r.attempts > 1 ? 's' : ''}${r.rebuilt ? `, ${r.rebuilt} local commit${r.rebuilt > 1 ? 's' : ''} rebuilt` : ''}`;
+  },
+  commit(argv) {
+    const {flags, rest} = parseArgs(argv, n => ['repo', 'branch', 'message-file', 'remote', 'json'].includes(n));
+    if (!flags.branch || !flags['message-file'] || !rest.length) throw Object.assign(new Error('commit needs --branch, --message-file and at least one path'), {code: 2});
+    const r = commitFiles({repo: flags.repo ?? process.cwd(), branch: flags.branch, paths: rest, message: readFileSync(flags['message-file'], 'utf8'), remote: flags.remote ?? 'origin'});
+    return flags.json ? JSON.stringify(r) : r.unchanged ? `${flags.branch}: nothing to commit (${r.commit})` : `${flags.branch}: committed ${r.commit} (attempt ${r.attempts})`;
+  },
+  write(argv) {
+    const {flags} = parseArgs(argv);
+    const need = k => { if (!flags[k]) throw new Error(`--${k} is missing`); return flags[k]; };
+    const file = need('file'), record = need('record'), kind = need('kind');
+    // --idea / --change name the target; for an entry that declares `idea` as a property (the change origin), only its own target key is the target
+    const tk = catalogue().def(record, kind)?.targetKey, tkeys = tk ? [tk] : ['idea', 'change'];
+    const target = Object.fromEntries(tkeys.filter(k => flags[k] !== undefined).map(k => [k, flags[k]]));
+    const fields = Object.fromEntries(FIXED.filter(k => flags[k] !== undefined).map(k => [k, flags[k]]));
+    const skip = new Set(['file', 'record', 'kind', ...tkeys, 'number', 'json', ...FIXED]);
+    const props = Object.fromEntries(Object.entries(flags).filter(([k]) => !skip.has(k)));
+    const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {})});
+    return flags.json ? JSON.stringify(r) : `${r.path}: wrote entry ${r.number} (${record} › ${kind})`;
+  },
+  read(argv) {
+    const {flags, rest} = parseArgs(argv);
+    if (rest.length !== 1) throw Object.assign(new Error('read takes one file'), {code: 2});
+    const rec = parseRecord(readFileSync(rest[0], 'utf8')), errs = validateRecord(rec, catalogue());
+    if (errs.length) throw new Error(errs.join('\n'));
+    const rows = rec.entries.map(e => ({number: numberOf(e), header: Object.fromEntries(e.header.map(h => [h.key, h.value])), body: body(e)}));
+    if (flags.json) return JSON.stringify(rows, null, 2);
+    return rows.map(r => `${r.number} · ${r.header.kind} · ${r.header.action} / ${r.header.route}: ${r.header.summary}`).join('\n');
+  },
+};
+
+const [cmd, ...args] = process.argv.slice(2);
+// `write` is the one record.mjs command that is an F command (record-header); it prints that contract at use. With --json nothing more.
+const isWrite = cmd === 'write' || !cmd || cmd === 'help' || cmd === '--help', json = args.includes('--json');
+const usage = isWrite ? withContract(USAGE, 'record-header') : USAGE;
+if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
+if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${USAGE}`); process.exit(2); }
+try { const out = commands[cmd](args); console.log(cmd === 'write' && !json ? withContract(out, 'record-header') : out); }
+catch (e) {
+  const contract = cmd === 'write' && !json ? contractBlock('record-header') : '';
+  console.error(e.code === 2 ? `${e.message}\n${cmd === 'write' ? usage : USAGE}` : e.message.split('\n')[0] + (e.message.includes('\n') ? '\n' + e.message.split('\n').slice(1).join('\n') : '') + (contract ? `\n${contract}` : ''));
+  process.exit(e.code === 2 ? 2 : 1);
+}
