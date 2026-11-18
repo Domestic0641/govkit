@@ -135,8 +135,10 @@ Information catalogue)
 
 **Where things live in git.** (decided)
 
-- **Canonical on the default branch, pre-formal on `ideas`.** The change
-  folder and its ledger live on the default branch. The idea's artifacts and
+- **Each change on its own branch, ideas on `ideas`.** The change folder
+  and its ledger live on the change's branch `change/<name>`, in its
+  worktree, and reach the default branch when the change completes. The
+  idea's artifacts and
   ledger live on one orphan branch, `ideas`, under `ideas/<slug>/`:
   `idea.md`, `research.md`, `ledger.md`, and support material under
   `evidence/`. Locations and write rules are `framework.md`'s Information
@@ -146,14 +148,24 @@ Information catalogue)
   a copy of the repository, so it cannot go out of date, and it is never
   merged into the default branch.
 - **Records never move.** When an idea becomes a change, `change.propose`
-  creates the change folder (`openspec/changes/<name>/`) on the default
-  branch under the approved name and writes the proposal and design whole;
-  the change ledger's origin entry links back, and the idea's records stay
-  on `ideas`.
-- **The branch and worktree come at execution.** `change.execute` creates
-  or resolves the change's branch and worktree (helper `worktree`,
-  `framework.md`); planning writes only its own folder on `ideas` and the
-  change folder on the default branch (brief M10).
+  creates the change's branch `change/<name>` and its worktree, and the
+  change folder (`openspec/changes/<name>/`) there under the approved name,
+  and writes the proposal and design whole; the change ledger's origin entry
+  links back, and the idea's records stay on `ideas`.
+- **The branch and worktree come at meaning approval.** `change.propose`'s
+  `write-meaning` step creates the change's branch and worktree (helper
+  `worktree`, `framework.md`) once the owner has approved the meaning;
+  `change.write`, the reviews and `change.execute` reuse them. Planning an
+  idea writes only its own folder on `ideas` (brief M10; placement
+  decision, option 3, 2026-11-17).
+- **Drafts stay off the default branch.** The default branch's `.gitignore`
+  lists `/ideas/` and `/follow-ups/`, anchored at the repository root. A
+  draft is written in the checkout of the target it belongs to: the primary
+  checkout for an idea's records and follow-ups, and the change's worktree
+  for a change's follow-ups. Idea and follow-up drafts are committed
+  onto `ideas` only by a route's command, without a checkout, and no
+  governed commit is made from the primary checkout's working tree
+  (placement decision, condition 3).
 
 **How an idea moves through git** (proposed).
 
@@ -166,27 +178,41 @@ Information catalogue)
    sequence entry or the sequencing decision, and each action's review
    entry onto `ideas` the same way.
 3. **Meaning approval.** `change.propose`'s route commits the change folder
-   (proposal and design) and the change ledger's origin entry on the default
-   branch, and the review entry and the became disposition on `ideas`: one
-   transition that commits on two branches, each commit naming the other.
+   (proposal and design) and the change ledger's origin entry on the
+   change's branch `change/<name>`, in its worktree, and the review entry
+   and the became disposition on `ideas`: one transition that commits on
+   two branches. The change's commit is made first, and the `ideas` commit
+   names it.
 4. **Withdrawn.** A withdrawn disposition is committed onto `ideas`; no
-   change folder exists.
+   change branch or folder exists. A change withdrawn after it was created
+   keeps its tip on the branch `archive/change/<name>` when its branch is
+   removed (`branch-cleanup`), so the became disposition's link still
+   resolves.
 
 - **Reading and writing need no checkout.** Readers use
   `git show ideas:ideas/<slug>/idea.md`; the helper commits onto `ideas`
-  directly, leaving the owner's working copy alone. (proposed)
-- **Concurrent writers.** Each idea writes only its own directory; the
-  helper rebases on the current tip of `ideas` before pushing, so conflicts
-  are practically impossible. (proposed)
+  directly by B3's method (`hash-object`, a temporary index outside every
+  working tree, `commit-tree`, then `update-ref` with the old tip as a
+  guard; schema §7, "Where a commit lands"), leaving the owner's working
+  copy alone. (proposed)
+- **Concurrent writers.** Each idea writes only its own directory. A commit
+  onto `ideas` is guarded by the old tip. When the tip moved and the new
+  commits touch none of the route's paths, the command rebuilds its commit
+  on the new tip and tries again. When they touch one of them, it stops
+  with nothing lost, and the action re-reads those paths from the new tip
+  before its route commits again. A rejected push is handled by the same
+  rule after a fetch, and the push is never forced (schema §7). (proposed)
 - **Protected.** Changes link to idea commits, so `ideas` is never
   rewritten or deleted: push only, no force-push. (proposed)
 - **Tied to repository state.** Idea entries record the default-branch
   commit they were based on, which the comparison in 3.1 reads. (proposed)
 - **Readers know about it.** Routing, overlap checks, the `sequence-status`
-  helper and the control panel read `ideas` as well as the default branch.
-  (proposed)
+  helper and the control panel read `ideas` as well as the default branch,
+  and read the active changes from their `change/*` branches through helper
+  `active-changes`. (proposed)
 - **Meaning reaches the default branch through the change.** The proposal
-  and design carry the approved meaning onto the default branch; the idea
+  and design carry the approved meaning onto the default branch when the
+  change completes and is integrated; the idea
   stays on `ideas` as its objective and history. (decided)
 
 ### 3.3 Catalogues of artifacts and records
@@ -311,7 +337,12 @@ Kept for context; none of these are current:
   gate review actions and one `review.dispose`.
 - The change branch and the change's artifacts created by Write the plan.
   Replaced (2026-10-25): the change folder at `change.propose`, the branch
-  and worktree at execution.
+  and worktree at execution; then replaced (2026-11-17, option 3 of the
+  placement decision): the branch, worktree and folder at `change.propose`.
+- Planning on the default branch, forking at execution (2026-10-25): the
+  change folder on the default branch at `change.propose`, the branch and
+  worktree created at execution. Superseded (2026-11-17) by option 3 of the
+  placement decision: a change forks when its meaning is approved.
 - One-line entry headers (`## E7 · plan-review · <date>` with a bullet
   list). Replaced (2026-10-27): numbered entries headed by front matter.
 
@@ -328,10 +359,12 @@ Each needs governed work in the kit before it is adopted:
   name these files).
 - Governed commits carry route trailers (schema §7).
 - Ideas live on an orphan `ideas` branch, which routing, overlap checks
-  and the control panel read alongside the default branch (the kit reads
-  only the published default branch today).
-- The change folder is created at `change.propose`, the branch and worktree
-  at execution (the kit creates the worktree at Initiate).
+  and the control panel read alongside the default branch, and active
+  changes are read from their `change/*` branches (the kit reads only the
+  published default branch today).
+- The change's branch, worktree and folder are created at
+  `change.propose`, when the meaning is approved (the kit creates them at
+  Initiate).
 - Review is a step type in every producing action, with two gate review
   actions and one `review.dispose` (brief M14).
 
@@ -369,9 +402,9 @@ Each needs governed work in the kit before it is adopted:
   §3, §3a, §6b; brief M14). (decided)
 - **Propose writes the meaning; Write the plan writes the plan.**
   `change.propose` fixes the target name with the meaning, creates the
-  change folder and writes the proposal and design; `change.write` writes
-  the specs and tasks from them; `change.execute` creates the branch and
-  worktree. (decided)
+  change's branch and worktree, creates the change folder in that worktree
+  and writes the proposal and design; `change.write` writes the specs and
+  tasks from them there. (decided)
 - **Steps, Records and route Information lines replace Required reading and
   Repo effects.** Steps name what they produce; Records name the action's
   own entries; each route's Information lines say what it writes, sets,
@@ -407,7 +440,8 @@ Each needs governed work in the kit before it is adopted:
   owner's condition for this is **one kit helper, `sequence-status`**: one
   command that shows each sequence's items with their latest derived status
   and the change behind each one. It reads the sequence entry on the `ideas`
-  branch and the origin and completion entries of the active and archived
+  branch and the origin and completion entries of the active changes, read
+  from their branches through helper `active-changes`, and of the archived
   changes (`openspec/changes/<name>/ledger.md` and the archive), needs no
   agent judgment, and is what the dependency check ("executes only when the
   item's dependencies are met", rule `roadmap.relationship`, read at
@@ -424,7 +458,7 @@ Each needs governed work in the kit before it is adopted:
 the equivalent Pi tool). An action ends by running its route's command;
 there is no separate "finish" call. The lifecycle is schema §1's: the
 command commits the preceding route, runs the action's helpers (admission,
-the worktree at execution, the always-used facts), renders the action, and
+the worktree at meaning approval, the always-used facts), renders the action, and
 the agent works the procedure and chooses a route.
 
 **The successor's command commits the predecessor's route.** (decided; the
@@ -439,8 +473,8 @@ route to `idea.research`. The command:
    (the intent, the review entry and, when evidence was supplied, a report).
    The command validates each against its template, has the helper write the
    header (attributed to `idea.intent`, with session and base commit, and the
-   owner's words as authority), commits onto `ideas` with trailers and
-   pushes. Writes the predecessor does not declare are refused.
+   owner's words as authority), commits onto `ideas` with trailers,
+   without a checkout (3.2), and pushes. Writes the predecessor does not declare are refused.
 3. **Admission** for its own action: an intent exists; the idea is not
    withdrawn.
 4. **Starts the action** per its Context and Profile: `same` renders the
@@ -459,7 +493,7 @@ route to `idea.research`. The command:
   entry in the same turn as the approval, and the route commits it.
   (decided)
 - **A transition that commits on two branches.** `change.propose`'s route
-  commits on the default branch and on `ideas` (3.2).
+  commits on the change's branch `change/<name>` and on `ideas` (3.2).
 
 **Input is the repository.** (decided) Every action reads its input from
 the repository at the commit the command observed, never from the

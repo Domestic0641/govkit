@@ -380,7 +380,7 @@ Where each part of conversion handoff item 44 goes:
 
 ### P. Where ideas and changes live in Git
 
-- **Status:** Proposed.
+- **Status:** Done; [adopt-placement-decision](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/).
 - **Outcome:** The adopted design text carries the owner's placement
   decision of 2026-11-17 ([placement-decision.md](placement-decision.md)):
   - `change.propose`'s route creates the change's branch and worktree and
@@ -399,9 +399,10 @@ Where each part of conversion handoff item 44 goes:
     `ideas` use B3's method, which commits without a checkout, with the
     old-tip guard: the commit is refused if `ideas` moved since it was read.
     They retry when the tip moved or a push was rejected.
-  - A change withdrawn before completion keeps its tip reachable under an
-    archive ref (a Git reference kept outside the branch list, a new
-    mechanism), so the idea ledger's link to it still resolves.
+  - A change withdrawn before completion keeps its tip reachable on the
+    branch `archive/change/<name>`, so the idea ledger's link to it still
+    resolves. (The owner's decision said "an archive ref"; design D5 of
+    `adopt-placement-decision` chose a branch.)
   - Principle 15 (`openspec-kit2/docs/principles.md`) and
     `openspec-kit2/docs/infrastructure-requirements.md` §3.2 and §3.7 to
     §3.10 are restated to match.
@@ -552,7 +553,12 @@ Where each part of conversion handoff item 44 goes:
   reaches C2 as a bounded update. The ledger query, the chain reader and
   the ledger and follow-up facts wait for W1's adoption; C2's other parts
   may start earlier. Publishing the `ideas` branch (the part of helper
-  H14 that the follow-up helper needs) is built here.
+  H14 that the follow-up helper needs) is built here. C2 also settles how
+  the next action finds drafts not yet committed: idea drafts and
+  follow-up drafts under the ignored `ideas/` and `follow-ups/` folders,
+  which `git status` does not show. The adopted text leaves this to
+  conversion A1d, which is Done, so C2 owns it (`adopt-placement-decision`,
+  design D3).
 - **Why here:** Action commands write and read records through it.
   Follow-ups are records written by the same guarded commit, and every
   card names the follow-up helper.
@@ -577,6 +583,8 @@ Where each part of conversion handoff item 44 goes:
     tip moved. If C2 is built before P, this proof belongs to the bounded
     update.
   - A follow-up is written from a checkout on another branch and listed.
+  - An uncommitted idea draft and an uncommitted follow-up draft are each
+    found by the next action that reads them.
   - The ledger query answers the questions the adopted steps now read by
     hand: the review rounds so far, and whether a review entry exists for
     a baseline.
@@ -599,8 +607,9 @@ Where each part of conversion handoff item 44 goes:
   - continues in the same context where the route says so;
   - at `change.propose`, creates the change's branch and worktree and
     commits the change folder there, as P adopts.
-  C3 also builds the `osgk session` command with its `label`, `read` and
-  `find` operations, and the Paseo adapter parts they need: storing the
+  C3 also builds the `osgk session-label` command, the `osgk session`
+  command's `read` and `find` operations, and the Paseo adapter parts
+  they need: storing the
   label and the profile with the session (in the Pi session, as B3
   proved), setting the session's name, and reading the caller's own
   reference for commit trailers. Admission and the label depend on them,
