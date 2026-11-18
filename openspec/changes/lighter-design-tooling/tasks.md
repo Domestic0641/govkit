@@ -121,7 +121,7 @@ ends in one commit that leaves the checkers clean.
 
 ## 6. The adapter sections, and the README
 
-- [ ] 6.1 Add `K/bin/lib/adapters.mjs` and its lines in `check-framework`
+- [x] 6.1 Add `K/bin/lib/adapters.mjs` and its lines in `check-framework`
   (design D6): the round trip of both documents, the references, and
   three failing examples made in memory (a dotted id F does not have, a
   rule name after "rule" that F does not have, a command name after

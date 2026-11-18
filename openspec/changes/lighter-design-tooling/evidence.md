@@ -131,3 +131,13 @@ FAIL budget: every card, the static rule text and the reference small change are
 ```
 
 (Neither total is reported: the rule is cited only by the executor and worker sessions' cards, so the totals rise by less than their margins.) The scratch copy was removed; the repository's K is unchanged by the run (`git status` shows only this change's edits).
+
+## 6.1 The adapter documents are read (Automated Evidence 3 and 4, adapter part)
+
+`K/bin/lib/adapters.mjs` (`parseAdapter`, `serializeAdapter`, `referencesIn`, `resolves`, `adapterProblems`) and three lines in `check-framework`:
+
+- both documents serialize back to their own text byte for byte, reparse to the same parse, and every reference resolves in `framework.md` (`ok`);
+- references found, printed by the second line: `cutover-adapter.md` **41** (1 helper, 4 command, 2 preamble, 34 dotted ids; 7 sections), `harness-adapters.md` **10** (6 command, 4 dotted ids; 3 sections). These match the base figures;
+- three failing examples made in memory (a dotted id `no.such.id`, a rule name `nosuchrule`, a command name `nosuchcommand`) are each reported by name, and "the RPC command `clone`" raises nothing (`ok`).
+
+`git status` shows neither document changed. No reference failed to resolve (return condition 5 does not apply). Checkers: 63 `ok` lines and no other line; `check-server` `0 problems`.

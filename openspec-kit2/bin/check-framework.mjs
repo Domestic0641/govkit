@@ -8,6 +8,7 @@ import {deepStrictEqual} from 'node:assert';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
 import {budgetProblems, readBudget} from './lib/budget.mjs';
+import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
 import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -279,6 +280,18 @@ run('budget: a missing card-weight.md, a missing limit row and a missing table a
   if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^(\| `idea\.intent` )/gm, '| `no.such.action` | 1 |\n$1')), /^no\.such\.action: a limit row names no action/)) p.push('a limit row naming no action is not reported');
   if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^\| Static rule text .*$/m, '')), /no usable row "Static rule text"/)) p.push('a missing "Static rule text" row is not reported');
   if (!has(budgetProblems(doc, templatesDir, cwText.replace('## The reference small change', '## Another')), /no "## The reference small change" table/)) p.push('a missing reference table is not reported');
+  return p; });
+
+// ---- the two adapter documents (design D6)
+const adapterText = Object.fromEntries(ADAPTER_DOCS.map(n => [n, readFileSync(join(dirname(frameworkPath), 'docs', n), 'utf8')]));
+run('adapters: both documents serialize back to their own text and every reference resolves in framework.md', () => adapterProblems(doc, frameworkPath).problems);
+run('adapters: the references found in each document (recorded, not a limit)', () => { const c = adapterProblems(doc, frameworkPath).counts; console.log(`     references: ${ADAPTER_DOCS.map(n => `${n} ${c[n]}`).join(', ')}`); return ADAPTER_DOCS.some(n => !(c[n] > 0)) ? ['a document yields no reference'] : []; });
+run('adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing', () => {
+  const p = [], t = {...adapterText}, k = ADAPTER_DOCS[0], mk = extra => adapterProblems(doc, frameworkPath, {...t, [k]: t[k] + '\n' + extra + '\n'}).problems;
+  if (!mk('See `no.such.id`.').some(m => /the id `no\.such\.id`/.test(m))) p.push('a dotted id F does not have is not reported');
+  if (!mk('The rule `nosuchrule` applies.').some(m => /rule `nosuchrule`/.test(m))) p.push('a rule name F does not have is not reported');
+  if (!mk('The command `nosuchcommand` runs.').some(m => /command `nosuchcommand`/.test(m))) p.push('a command name F does not have is not reported');
+  if (mk('Use the RPC command `clone` here.').length) p.push('"the RPC command `clone`" raised a problem');
   return p; });
 
 process.exit(results.some(r => r.problems.length) ? 1 : 0);
