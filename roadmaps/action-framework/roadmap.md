@@ -522,7 +522,7 @@ section 3).
 
 ### W2. Renderer, parser and checker for the lighter design
 
-- **Status:** Proposed.
+- **Status:** Done; [lighter-design-tooling](../../openspec/changes/archive/2026-11-18-lighter-design-tooling/).
 - **Outcome:** The kit tooling from C1 renders and checks what W1 adopted.
   - The renderer produces the card under W1's delivery design, and the
     text for the static instruction file.

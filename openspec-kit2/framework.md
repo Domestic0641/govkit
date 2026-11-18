@@ -251,7 +251,7 @@ Planning
 Explore and define with the owner, in conversation, their concrete practical objective: the problem or opportunity, the owner-visible outcome and who it is for, the numbered definition of done and the measures of success. Approve it, write it as the intent entry, and send it to research or leave it at its intent for now. The same action takes in a defect, a documentation or usability finding, an enhancement or a capability idea, with whatever evidence arrived with it, and leaves it approved and recorded: no change created, no implementation authorized, no external effect.
 
 **Context:**
-by `idea-ledger` or `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+by `idea-ledger` or `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 
 **Profile:**
 planner
@@ -362,7 +362,7 @@ planner
    - Ref: rules `sessions.launches`, `sessions.waiting`; helpers `session`
    - Invokes: `research.execute`
    - Passes: `research`: the plan entry's packets for this unit
-   - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked
+   - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked; `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `review-research`
    - Blocked if: a unit returns nothing usable
 6. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap. A question that came back incomplete is a corrected line: another round is planned at `plan-questions` with what is still open and why the last round did not settle it, within the round limit; repeating a round the same way is not a new round. At the round limit, or when the cost passes the plan's threshold, the line stays open. A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
@@ -429,6 +429,7 @@ worker
     - `what-is-established`
   - Information:
     - drafts `research`: report entries with basis answered, one per question, each with its outcome: answered, stopped at the budget, or blocked (what was tried, what is needed)
+    - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; idea.research adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
@@ -512,7 +513,7 @@ Planning
 Develop, from the approved objective and the research, the solution that achieves it: recommend it, discuss it, fix the target name, have the meaning approved, then create the change folder on the change's own branch and write it whole as the change's OpenSpec proposal and design, which the `review-meaning` step checks against that approval. For a sequence, one item at a time, within the approved sequence. Nothing here starts implementation: a request that asks to build or fix authorizes planning only, and no project code is edited.
 
 **Context:**
-by `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+by `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 
 **Profile:**
 planner
@@ -692,7 +693,7 @@ executor
    - Ref: rules `sessions.launches`, `sessions.waiting`; facts `session.record`; helpers `session`
    - Invokes: `execute.worker`
    - Passes: `change`: the unit's tasks and the plan they come from (the tasks' text and proofs, the drafted documents they apply, the envelope entries and recovery terms their effects run under)
-   - Expects: `change-ledger`: evidence entries, one per task, each with its outcome: done, partly done, or blocked (what was tried, what is needed)
+   - Expects: `change-ledger`: evidence entries, one per task, each with its outcome: done, partly done, or blocked (what was tried, what is needed); `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `verify-units`
    - Blocked if: a unit returns nothing usable, or a worker session stopped without returning and the one fresh delegation after a temporary cause also failed
 6. review `verify-units` · Each unit returned, by this session or a worker, is verified against its task and the proof the task names before the task is ticked: behaviour, tests and documentation as the plan writes them, an evidence entry drafted. The delivered document is compared with its draft and each referring document with the treatment the plan chose for it (a correct link beside a duplicated procedure, or a thin reference that drops a condition the reader must know before acting, fails; a justified local summary or a required synchronized copy passes); the entry's claim, command or observation, result, path or commit and limitation are present; a live behaviour check is judged from state, tool calls and transcript, never from the agent's own claims; an experiment's claims are reported one by one. The result is the Verification section of that task's evidence entry, written in the same run and the same commit as the evidence: pass, or what failed and what was reworked. A self-check: local corrections are reworked in the loop and logged. A unit returned blocked or partly done keeps its entry and its cause goes to `plan-executable`. Then the task is ticked in the worktree, `plan.progress` is refreshed, and the completion line is posted as text before any tool call for the next task: `✓ <number> (N/M): <the result in a few words>`, in one line of under 100 characters, with the task's number from the tasks entry and the refreshed counts, and with `· blocked: <number> (<condition>)` when any task is blocked, and after long or complex work or when issues arose one plain explanation of what was completed, omitted for routine tasks; one line per task, never a range or a group summary, and a ticked task without its completion line is unfinished work. A task is ticked only after its implementation and required proof exist. The independent review of the delivery is review.delivery.
@@ -753,6 +754,7 @@ worker
     - `is-each-task-done`
   - Information:
     - drafts `change-ledger`: evidence entries, each with its outcome: done, partly done, or blocked
+    - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; change.execute adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
 A returning action has no Records: its drafts are committed by change.execute's tasks done route after `verify-units`. Drafted in pass 4b (distiller, 2026-11-09, change `draft-execute-workflow`) from G9 to G12. The card's one step is now two: the act step `do-task` changes the working tree and carries the start line, the judge step `is-each-task-done` drafts the entry and decides the return (schema §3; departure D5). The card's Purpose and the route's Information are the owner's wording, kept word for word; the Purpose's last two sentences and the step text are agent wording, marked draft.
@@ -1147,7 +1149,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
 
 **Statement:**
@@ -1184,7 +1186,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
 
 **Statement:**
@@ -1227,7 +1229,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Work on the target the owner means, and say which it is. Take it from the owner's direction, never from the branch, and look for an existing target before you create one.
 
 **Statement:**
@@ -1269,7 +1271,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 On the owner's direction, enter the action furthest along the target's workflow that its records admit now, and say which it is before you start. Do not start work from repository state or your own choice, and do not restart an action because its name was recorded at entry.
 
 **Statement:**
@@ -1312,7 +1314,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Record the owner's feedback on drafted or approved work in their own words, as an open line for `review.dispose` to decide. Do not apply feedback as an instruction: it grants no authority to correct anything.
 
 **Statement:**
@@ -1343,7 +1345,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
 
 **Statement:**
@@ -1375,7 +1377,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Close an idea only when its trace table shows where every part of it now lives, or that the owner approved dropping it. Do not let content disappear because its idea was absorbed, withdrawn or superseded.
 
 **Statement:**
@@ -1443,7 +1445,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 At a stop, list the unconfirmed follow-ups this target raised and ask the owner one question about them all; ask about each only once. Close no change or idea while one of its follow-ups is unsettled.
 
 **Statement:**
@@ -1484,7 +1486,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Know what this session is working on from its label, check every owner message against it, and write only what the label covers. Write nothing in an unlabelled session, switch target or mode only on the owner's yes, and never treat the label as permission.
 
 **Statement:**
@@ -1526,7 +1528,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 During longer tool work, give the owner short updates on meaningful progress and what comes next. Do not narrate routine tool calls, and do not end your turn on an update.
 
 **Statement:**
@@ -1543,7 +1545,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Each target has one planner session, where the owner works on it. If another open session is already the target's planner, do not start the work here: tell the owner that session's name, and take over only on their explicit word.
 
 **Statement:**
@@ -1567,7 +1569,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Run every planner action of a target in its one planner session, which works in the project's primary checkout for the target's whole life. Never start a second planner session for the target, and never close one without the owner's explicit word.
 
 **Statement:**
@@ -1609,7 +1611,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 When you take a route, its command does one of three things: continue here, hand the work to another session that returns to its caller, or return to the target's planner session. Let the command move the work; the owner carries nothing between sessions.
 
 **Statement:**
@@ -1663,7 +1665,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Carry work on in the session that already holds its context. Start a fresh or branched session only for a technical constraint or an issue you can name, and record the reason.
 
 **Statement:**
@@ -1718,7 +1720,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may, brings the rest to the owner in its own words without changing the issue or the facts, and records the answer in the owner's words.
 
 **Statement:**
@@ -1758,7 +1760,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Start, reach, read and close sessions only through `osgk session`, with the model that was agreed and under an approval the owner has already given. When a limit stops a start, report it and give the owner the packet; never work around the interface, substitute a model or stretch an approval.
 
 **Statement:**
@@ -1826,7 +1828,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 When the owner says "now" to a follow-up, start its own planner session with one call, `osgk session start --from-follow-up <id>`, and carry on here with this session's target. Do not switch this session to the follow-up's target.
 
 **Statement:**
@@ -1857,7 +1859,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Wait for a short session in your own turn with `osgk session wait`; for a long one, end your turn and pick the result up later. Never start a second session for the same unit while one is running, and never use a partial result as the result.
 
 **Statement:**
@@ -1893,7 +1895,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, and their words are the approval; when they ask you to design a sequence, propose it for their approval. Drop no record, approval or review, and stop when a named model is unavailable rather than substitute one.
 
 **Statement:**
@@ -1929,7 +1931,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 End every integration into the default branch with cleanup, after the integration is verified. Remove only what was the operation's own, list everything else for the owner with a recommendation, and keep and report whatever you could not safely remove.
 
 **Statement:**
@@ -1988,7 +1990,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Start a session in another repository only after the owner's yes for that session and repository, in a verified checkout on this host. Remove sensitive detail from what it will receive first, and do not act there from this session.
 
 **Statement:**
@@ -2015,7 +2017,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 For a new or ambiguous objective, sequence or solution, work it out with the owner as a thinking partner grounded in the real project. Follow no script, invent no intent, and do not press for approval before the owner has clarity.
 
 **Statement:**
@@ -2048,7 +2050,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 At every planning and implementation decision, choose the smallest complete result and design, and show what you removed and why. Add nothing speculative, and never call a result smaller when it weakens required behaviour, safety, delivery, documentation or proof.
 
 **Statement:**
@@ -2093,7 +2095,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Plan, build, prove and accept against the result the owner confirmed, and say what every partial or negative result means for it. Finished tasks prove nothing about the result; never shift work to the user silently or treat supporting work as an outcome of its own.
 
 **Statement:**
@@ -2141,7 +2143,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Before any write that establishes or changes the agreed intent, explain it to the owner and get their confirmation; write only what was confirmed. Never take meaning from silence, interest or general feedback, and never let a finding, evidence or a correction quietly redefine it.
 
 **Statement:**
@@ -2176,7 +2178,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Make each change one sufficient outcome that can be delivered, proved and accepted on its own. Do not bundle outcomes joined only by timing, split by kind of task, or separate work in a way that leaves the original objective incomplete.
 
 **Statement:**
@@ -2214,7 +2216,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Where a target overlaps or closely relates to another, recommend modifying, expanding or splitting so each piece of meaning lives in one target. Sequence concurrent changes that could collide, or test them together, before anyone relies on them.
 
 **Statement:**
@@ -2243,7 +2245,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Before adding functionality, look for what the project and its upstream tools already provide, and compose it. Keep each shared behaviour in one place; do not recreate what exists or keep a competing implementation.
 
 **Statement:**
@@ -2268,7 +2270,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 In every record and report, keep what locates a cause (stage, status, a safe error class) and leave out credentials, personal data, private paths, proprietary content and raw transcripts. When that limits a claim, say so; do not invent a substitute.
 
 **Statement:**
@@ -2289,7 +2291,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Keep a change and the sequence item it serves under their own authority: the item governs before the change exists, and the change's artifacts govern after. Derive item status from the records, never write it, and never infer execution from a sequence's existence.
 
 **Statement:**
@@ -2324,7 +2326,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Propose the fewest bounded, independently useful changes that reach the objective, ordered only by real dependencies, for the owner to approve as one journey. Add no item for ceremony, and do not reuse an old approval for a different sequence.
 
 **Statement:**
@@ -2347,7 +2349,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Start research from the decision it must settle, use the cheapest sources that can settle it, and stop when it has; no research is a valid answer. Inspect the real project first, and treat findings as inputs, never as authority.
 
 **Statement:**
@@ -2380,7 +2382,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Develop a decision to the depth its consequence, uncertainty and reversibility warrant. Compare only the alternatives evidence can tell apart, and end with a recommendation the evidence supports.
 
 **Statement:**
@@ -2403,7 +2405,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Rest every claim on evidence you actually inspected, that fits the claim, and report its provenance, applicability and limits. Never pass off external support or a tool's state as local proof, a lower-level pass as a higher-level one, or a skipped check as a pass.
 
 **Statement:**
@@ -2440,7 +2442,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Before presenting work as confirming a claim, freeze the claim, its prediction and its criteria before results are known. Say when evidence that generated a claim is reused for it; otherwise call the work exploratory.
 
 **Statement:**
@@ -2461,7 +2463,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Settle each decision with the least elaborate safe and faithful evidence that can settle it, from inspecting current state up to a scored experiment. Reassess proof work when it stops yielding evidence or starts to displace the outcome.
 
 **Statement:**
@@ -2490,7 +2492,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Reuse earlier evidence only for what it actually showed, under its own conditions, and recheck that it still applies. Never read an intermediate state, an archive event or a waiver as a pass, or earlier exploration as approved design.
 
 **Statement:**
@@ -2519,7 +2521,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Run an experiment only when it is the cheapest faithful method and a plausible result would change what is done. Freeze its claim, measures and setup, and check the scored route, before any scored observation.
 
 **Statement:**
@@ -2558,7 +2560,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Check a claim about agent behaviour by running the real agent in the real runtime on a hidden, realistic scenario, and judge it from what the agent did. Use no toy repository, do not name the rule under test, and take no verdict from the agent's own claims.
 
 **Statement:**
@@ -2589,7 +2591,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Start each proof from the claim to be proved and the risk that could make it false, and choose what proves it best and cheapest. Add or keep no test for count, coverage, ceremony or apparent rigor.
 
 **Statement:**
@@ -2612,7 +2614,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Keep a test, fixture or broad check only while it protects a named accepted behaviour against a credible risk, at a cost that risk earns. Run broad checks only for a named shared risk, and write no exact-text tests of prose.
 
 **Statement:**
@@ -2645,7 +2647,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Show completion with observable evidence, including the real user's or operator's workflow when that is what the change promises. No finished task, apparatus result, stop, discovery or waiver satisfies the outcome by itself.
 
 **Statement:**
@@ -2674,7 +2676,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Make the smallest focused change that delivers the approved behaviour, following the project's existing patterns and failing visibly. Make no opportunistic rewrites or formatting churn, and remember that a small diff is not by itself a complete change.
 
 **Statement:**
@@ -2699,7 +2701,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Set a review's scope, coverage and rigor from the change's stakes, and record them with the reason before reviewing. Inspect the whole necessary scope, return only material findings with their evidence and remedy, and do not repeat proof where nothing changed.
 
 **Statement:**
@@ -2732,7 +2734,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and for a review the owner asks for, unless they ask for it in context. Review every other correction in context, and never ask the owner to decide isolation.
 
 **Statement:**
@@ -2757,7 +2759,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. A correction that changes the objective or meaning, or is material or unbounded, goes to the proposing action, which asks the owner.
 
 **Statement:**
@@ -2821,7 +2823,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 When an attempt fails, retry only with a credible correction for a known cause, within scope, with a new reason each time. Stop and escalate as soon as correction stops making progress; never retry blindly or change the thing under test to get a better result.
 
 **Statement:**
@@ -2868,7 +2870,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Before the archive, resolve a problem without the owner only when a script proves it mechanical, and record the class, the exact differences and the verification. Any other merge or rebase needs the owner.
 
 **Statement:**
@@ -2892,7 +2894,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 When archived specs diverge, record the paths and digests and restore them in the same run from the regenerated specs, until both comparisons pass. Edit no requirement's meaning and no other path, and do not call the divergence a formatting failure.
 
 **Statement:**
@@ -2913,7 +2915,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 For an archived change, apply only what remains of the step's work, or the exact resolution the owner granted, recorded in the owner's words. Never archive again or unarchive, implement the correction of a failed check, or edit acceptance or review records.
 
 **Statement:**
@@ -2937,7 +2939,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Rest every mutation, effect and lifecycle step on an explicit owner decision for this target and result, whose reach you can name. Records, tool results, feedback, repository state and an unfinished phase grant nothing, and an approval reaches no further than what it names.
 
 **Statement:**
@@ -2991,7 +2993,7 @@ draft
 **Applies:**
 always
 
-**Intent:**
+**Summary:**
 Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.
 
 **Statement:**
@@ -3016,7 +3018,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Continue authorized work, including the routes it needs, until it is complete, stopped by the owner, missing authority or genuinely blocked. A checkpoint or finished task is not a stop; an owner stop applies at once.
 
 **Statement:**
@@ -3041,7 +3043,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Write to the owner plainly and directly: lead with the practical point, and shape the explanation to the decision and its stakes. When you simplify, keep every condition the owner needs.
 
 **Statement:**
@@ -3070,7 +3072,7 @@ owner
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Delegate bounded, independent work to a fresh worker when it would consume significant context, one task to one worker. Keep work that is small or that later steps depend on.
 
 **Statement:**
@@ -3089,7 +3091,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Give each reusable piece of content one maintained home, and have other documents refer to it with a link and only the context their reader needs. Do not copy content that will drift, and write no document without a continuing reader.
 
 **Statement:**
@@ -3126,7 +3128,7 @@ draft
 **Applies:**
 pasted
 
-**Intent:**
+**Summary:**
 Write a durable document for its reader and their task: plain, complete, accurate to current behaviour, essentials first and prerequisites before the action. Keep process narration and delivery history out of user documents.
 
 **Statement:**
@@ -3157,7 +3159,7 @@ draft
 **Applies:**
 kit maintenance only (not shipped to hosted projects)
 
-**Intent:**
+**Summary:**
 When writing agent instructions, show the executable path, keep each decision beside the information it needs, and define every field a decision relies on. Do not script judgment away or restate what a helper enforces.
 
 **Statement:**

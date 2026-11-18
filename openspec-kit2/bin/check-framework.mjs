@@ -1,13 +1,16 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
-// examples, and the card renderer. Writes nothing. Needs Node only.
+// examples, and the card renderer. Writes nothing in the repository (one failing example uses a temporary directory). Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
-import {renderCard, actionData, namedRules} from './lib/render.mjs';
+import {budgetProblems, readBudget} from './lib/budget.mjs';
+import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
+import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fi = process.argv.indexOf('--framework');
@@ -59,6 +62,8 @@ run('parser forms: two-record contingency', () => {
   const one = parseContingent('by `a` › e.p → x: fresh | y: same'), two = parseContingent('by `a` or `b` › e.p → x: fresh | y: same'), p = [];
   if (one?.id !== 'a' || JSON.stringify(one.ids) !== '["a"]') p.push('single form: ids wrong');
   if (two?.id !== 'a' || JSON.stringify(two.ids) !== '["a","b"]' || two.entry !== 'e' || two.property !== 'p' || two.map.length !== 2) p.push('two-record form: not read');
+  const sp = parseContingent('by `a` or `b` › review disposition.coverage → x: fresh | y: same');
+  if (sp?.entry !== 'review disposition' || sp.property !== 'coverage' || sp.map.length !== 2) p.push('an entry name with a space is not read');
   const ctx = doc.actions.find(a => a.id === 'idea.intent').fields.Context;
   if (JSON.stringify(parseContingent(ctx)?.ids) !== '["idea-ledger","change-ledger"]') p.push("idea.intent's Context does not read as the two-record form");
   return p; });
@@ -102,6 +107,7 @@ const examples = [
   [13, /no Context/, d => { act(d, 'idea.intent').fields.Context = ''; }],
   [14, /produces no `review` entry line \(schema invariant 14\)/, d => { const s = act(d, 'review.planning').steps.find(s => s.type === 'review'); s.produces = []; }],
   [16, /has Isolation but no review step to isolate/, d => { act(d, 'research.execute').fields.Isolation = 'by review.isolation'; }],
+  ['D8', /owner\.requests: Summary is empty/, d => { d.rules.find(r => r.id === 'owner.requests').fields.Summary = ' '; }],
   [17, /whose Kind is helper; a route command is Kind: route/, d => { act(d, 'change.write').routes[0].command = 'plan-readiness'; }],
 ];
 for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {
@@ -109,6 +115,27 @@ for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced:
   return check(d).some(m => expect.test(m)) ? [] : ['check() did not report the mutation']; });
 // A route command on a Kind: route command is not a problem.
 run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
+
+// A return route may draft a preamble topic's record (design D5): the follow-up list is stated once in the preamble.
+const returnOf = (d, id) => act(d, id).routes.find(r => r.kind === 'return');
+run('invariant 6 accepts a return route that drafts the preamble topic follow-ups', () => {
+  const d = clone(doc); returnOf(d, 'execute.worker').info.push({mode: 'drafts', id: 'follow-ups', detail: 'one for each thing noticed'});
+  return check(d).filter(m => /follow-ups/.test(m)); });
+run('invariant 6 still reports a drafted record that is no topic and that no caller commits', () => {
+  const d = clone(doc); returnOf(d, 'execute.worker').info.push({mode: 'drafts', id: 'no-such-record', detail: 'x'});
+  return check(d).some(m => /drafts `no-such-record`, but no caller commits it/.test(m)) ? [] : ['check() did not report the draft']; });
+
+// A `linked` rule has one delivering command, named by its Statement (design D5). F has no linked rule yet, so each example makes one in a copy.
+const linkedCopy = () => { const d = clone(doc), r = d.rules.find(r => r.id === 'owner.requests'), c = d.commands.find(c => c.id === 'rule');
+  r.fields.Applies = 'linked'; r.fields.Statement += '\n\n**What carries it.** The command `rule` prints it.';
+  c.fields.Definition += '\n\n**Delivers.** It prints `owner.requests` at the moment the rule applies.'; return {d, r, c}; };
+run('linked rules: a copy with all three parts right raises no problem', () => check(linkedCopy().d));
+run('linked rules: a linked rule that no command delivers is reported', () => { const {d, c} = linkedCopy(); c.fields.Definition = c.fields.Definition.replace(/\n\n\*\*Delivers\.\*\*.*$/s, '');
+  return check(d).some(m => /owner\.requests: Applies is linked.*found none/.test(m)) ? [] : ['not reported']; });
+run('linked rules: a linked rule whose "What carries it." paragraph does not name the command is reported', () => { const {d, r} = linkedCopy(); r.fields.Statement = r.fields.Statement.replace('The command `rule` prints it.', 'A command prints it.');
+  return check(d).some(m => /owner\.requests: its Statement has no "\*\*What carries it\.\*\*" paragraph naming command `rule`/.test(m)) ? [] : ['not reported']; });
+run('linked rules: a "Delivers." paragraph that names a rule that is not linked is reported', () => { const {d, r} = linkedCopy(); r.fields.Applies = 'pasted';
+  return check(d).some(m => /`rule`: a "\*\*Delivers\.\*\*" paragraph names `owner\.requests`, which is not a linked rule/.test(m)) ? [] : ['not reported']; });
 
 // ---- the card renderer (design D5, D6 item 5)
 const templatesDir = join(dirname(frameworkPath), 'templates');
@@ -130,28 +157,90 @@ const templateText = d => readdirSync(d, {withFileTypes: true}).map(e => e.isDir
 const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) delete a.fields.Notes; return (serialize(d) + '\n' + templateText(templatesDir)).replace(/\s+/g, ' '); })();
 const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
 perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
-perAction('each cited rule and always-on topic or rule has its heading once', (a, c) => {
-  const always = [...doc.topics.filter(t => !['how-to-work', 'how-to-read-a-step'].includes(t.id)).map(t => t.id), ...doc.rules.filter(r => String(r.fields.Applies).trim() === 'always').map(r => r.id)];
-  return [...new Set([...always, ...rulesOf(a)])].filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`); });
-perAction('each rule a rendered template names has its heading once', (a, c) => {
-  const fences = [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n');
-  return namedRules(doc, fences).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`); });
+const isStatic = new Set(staticItems(doc).map(x => x.id));
+const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(cardOf(a.id)))])].filter(id => !isStatic.has(id) && doc.rules.some(r => r.id === id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked');
+function cardFences(c) { return [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n'); }
+perAction('each cited pasted rule has its heading once, in full', (a, c) => pastedOf(a).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`));
+perAction('no Statement of a static item is on the card', (a, c) => staticItems(doc).filter(x => c.includes(x.fields.Statement)).map(x => `the Statement of static item ${x.id} is on the card`));
+perAction('every static item has its line in the always-on list, open-items under How to work this action', (a, c) => {
+  const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
+  return staticItems(doc).filter(x => x.id !== 'open-items').filter(x => count(sec, `(\`${x.id}\`): ${x.fields.Summary}`) !== 1).map(x => `static item ${x.id}: its line (title, id, Summary) is not there exactly once`); });
+perAction('each rule a rendered template names, and that is not static, has its heading once', (a, c) =>
+  namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked').filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
+perAction('--given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given', (a, c) => {
+  const ids = pastedOf(a), p = [];
+  if (!ids.length) return p;
+  const g = renderCard(doc, a.id, templatesDir, {given: ids}), sec = g.split('\n## Rules given in full earlier in this session\n')[1] ?? '';
+  for (const id of ids) { const r = doc.rules.find(x => x.id === id);
+    if (count(g, `\n## Rule \`${id}\` · `) !== 0) p.push(`rule ${id}: still has its heading when given`);
+    if (count(sec, `- **${r.title}** (\`${id}\`): ${r.fields.Summary}\n`) !== 1) p.push(`rule ${id}: its one line is not there exactly once`); }
+  if (renderCard(doc, a.id, templatesDir, {given: ids, full: true}) !== c) p.push('a card rendered with given and full differs from the default card');
+  if (renderCard(doc, a.id, templatesDir, {given: []}) !== c) p.push('an empty given differs from the default card');
+  return p; });
+run('render: --given refuses an id that is no rule, and ignores a rule the card does not show', () => {
+  const p = [];
+  try { renderCard(doc, 'idea.intent', templatesDir, {given: ['no.such.rule']}); p.push('no error for an id that is no rule'); } catch (e) { if (!/no rule no\.such\.rule/.test(e.message)) p.push('wrong error: ' + e.message); }
+  const other = doc.rules.find(r => String(r.fields.Applies).trim() === 'pasted' && !pastedOf(doc.actions.find(a => a.id === 'idea.intent')).includes(r.id));
+  if (renderCard(doc, 'idea.intent', templatesDir, {given: [other.id]}) !== cardOf('idea.intent')) p.push('a given rule the card does not show changed the card');
+  return p; });
+run('render: a linked rule is one line under "Rules delivered by a command", naming the command', () => {
+  const d = clone(doc), r = d.rules.find(r => r.id === 'planning.minimum-sufficiency'), c = d.commands.find(c => c.id === 'rule');
+  r.fields.Applies = 'linked'; r.fields.Statement += '\n\n**What carries it.** The command `rule` prints it.'; c.fields.Definition += '\n\n**Delivers.** It prints `planning.minimum-sufficiency`.';
+  const card = renderCard(d, 'idea.intent', templatesDir), want = `- **${r.title}** (\`${r.id}\`): ${r.fields.Summary} Delivered by command \`rule\`.\n`, p = [];
+  if (count(card, '\n## Rules delivered by a command\n\n' + want) !== 1) p.push('the linked line is not there exactly once under its heading');
+  if (count(card, `\n## Rule \`${r.id}\` · `) !== 0) p.push('a linked rule has its heading');
+  return p; });
+perAction('each route command is shown once, in route order, under its Command heading', (a, c) => {
+  const cmds = [...new Set(a.routes.map(r => r.command).filter(Boolean))], p = [];
+  let last = -1;
+  for (const id of cmds) { const cmd = doc.commands.find(x => x.id === id), head = `\n## Command \`${id}\` · ${cmd.title}\n\n${commandText(cmd, false)}\n`;
+    if (count(c, head) !== 1) p.push(`command ${id}: not shown exactly once under its heading`);
+    const at = c.indexOf(head); if (at < last) p.push(`command ${id}: not in route order`); last = at; }
+  return p; });
+run('render: a built command shows its first paragraph; a command not built shows its whole Definition, or with asBuilt the paragraph after the mark', () => {
+  const p = [], built = doc.commands.find(c => c.id === 'follow-up'), notBuilt = doc.commands.find(c => c.id === 'integrate');
+  const paras = d => d.split(/\n[ \t]*\n/).map(x => x.trim()).filter(Boolean);
+  if (commandText(built, false) !== paras(built.fields.Definition)[0] || commandText(built, true) !== paras(built.fields.Definition)[0]) p.push('a built command does not show its first paragraph');
+  const np = paras(notBuilt.fields.Definition);
+  if (!/^\*\*Not built yet\.\*\*/.test(np[0])) p.push('integrate is expected to be not built');
+  if (commandText(notBuilt, false) !== notBuilt.fields.Definition.trim()) p.push('a command not built does not show its whole Definition');
+  if (commandText(notBuilt, true) !== np[1]) p.push('asBuilt does not show the paragraph after the mark');
+  const lone = {fields: {Definition: '**Not built yet.** only the mark.'}};
+  if (commandText(lone, true) !== '**Not built yet.** only the mark.') p.push('asBuilt does not fall back to the mark paragraph');
+  const card = renderCard(doc, 'change.complete', templatesDir, {asBuilt: true});
+  if (!card.includes('\n## Command `integrate` · ' + notBuilt.title + '\n\n' + np[1] + '\n')) p.push('change.complete --as-built does not show integrate by its paragraph');
+  return p; });
+run('render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else', () => {
+  const t = renderStatic(doc), p = [], items = staticItems(doc);
+  if (items.length !== 17) p.push(`${items.length} static items, not 17`);
+  const heads = [...t.matchAll(/^## Rule `([^`]+)` · /gm)].map(m => m[1]);
+  if (JSON.stringify(heads) !== JSON.stringify(items.map(x => x.id))) p.push('the headings are not the static items in order');
+  if (t !== items.map(x => `## Rule \`${x.id}\` · ${x.title}\n\n${x.fields.Statement}\n\n`).join('')) p.push('the text is not the headings and Statements alone');
+  if (execFileSync(process.execPath, [join(root, 'bin', 'render.mjs'), '--static', '--framework', frameworkPath], {encoding: 'utf8'}) !== t) p.push('render.mjs --static differs from renderStatic');
+  return p; });
+run('rule: prints a named rule or topic in full, refuses an unknown id, and with no id prints its usage and its Definition without the mark', () => {
+  const rule = (...a) => spawnSync(process.execPath, [join(root, 'bin', 'rule.mjs'), ...a, '--framework', frameworkPath], {encoding: 'utf8'}), p = [];
+  const ok = rule('owner.requests', 'open-items'), want = ['owner.requests', 'open-items'].map(id => { const x = doc.rules.find(r => r.id === id) ?? doc.topics.find(t => t.id === id); return `## Rule \`${id}\` · ${x.title}\n\n${x.fields.Statement}\n`; }).join('\n');
+  if (ok.status !== 0 || ok.stdout !== want) p.push('a named rule and a named topic are not printed in full, in the order given');
+  const bad = rule('owner.requests', 'no.such.rule');
+  if (bad.status !== 2 || bad.stdout !== '' || !/unknown-rule-id/.test(bad.stderr) || !/retry-safe/.test(bad.stderr) || !/no\.such\.rule/.test(bad.stderr) || bad.stderr.trim().split('\n').length !== 1) p.push('an unknown id is not refused with the code, class and id on one stderr line and nothing on stdout');
+  const none = rule(), def = doc.commands.find(c => c.id === 'rule').fields.Definition;
+  if (none.status !== 2 || !/^usage:/.test(none.stdout) || none.stdout.includes('Not built yet') || !none.stdout.includes(def.split(/\n\s*\n/)[1].trim())) p.push('no id: usage and the Definition without the "Not built yet" paragraph are not printed');
+  return p; });
 run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
 const openItems = doc.topics.find(t => t.id === 'open-items');
-perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement sits under Rules in full', (a, c) => {
+perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card', (a, c) => {
   const head = c.split('\n# Always-on rules')[0], p = [];
-  if (!head.includes('\n## Open items\n\n<!-- slot: open items -->\n\n' + openItems.fields.Summary + '\n\n(full rule: `open-items`, under Rules in full)\n')) p.push('## Open items does not show the slot, the Summary and the pointer');
+  if (!head.includes('\n## Open items\n\n<!-- slot: open items -->\n\n' + openItems.fields.Summary + '\n\n(full rule: `open-items`, in the session\'s instruction file)\n')) p.push('## Open items does not show the slot, the Summary and the pointer');
   if (count(c, '<!-- slot: open items -->') !== 1) p.push('open items slot is not there exactly once');
   if (count(c, '\n## Open items\n') !== 1) p.push('## Open items heading is not there exactly once');
-  if (count(c, '\n## Rule `open-items` · ') !== 1) p.push('the open-items heading under Rules in full is not there exactly once');
-  const full = c.split('\n# Rules in full\n')[1] ?? '';
-  if (count(full, openItems.fields.Statement) !== 1 || count(c, openItems.fields.Statement) !== 1) p.push('the open-items Statement is not there exactly once, under Rules in full');
+  if (count(c, '\n## Rule `open-items` · ') !== 0 || c.includes(openItems.fields.Statement)) p.push('the open-items rule is on the card in full');
   if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
   return p; });
 perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
   const items = sec.split('\n').filter(l => l.startsWith('- ')), p = [];
-  if (!sec.startsWith('Each rule is given in full under Rules in full below.\n\n')) p.push('the lead-in line is missing');
+  if (!sec.startsWith('Each of these is given in full in the session\'s instruction file, which was loaded when the session started.\n\n')) p.push('the lead-in line is missing');
   if (items.some(l => !/^- \*\*[^*]+\*\* \(`[^`]+`\): \S/.test(l))) p.push('a line is not `**<title>** (`<id>`): <text>`');
   return p; });
 perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
@@ -171,4 +260,45 @@ run('render: --json parses and carries the same action as parse()', () => {
   try { deepStrictEqual(j, JSON.parse(JSON.stringify(actionData(doc, 'idea.intent')))); } catch { p.push('the JSON differs from parse()'); }
   return p; });
 
+// ---- the card budget (design D4): the limits are CW's, found beside the framework file
+const cwPath = join(dirname(frameworkPath), 'docs', 'card-weight.md'), cwText = existsSync(cwPath) ? readFileSync(cwPath, 'utf8') : null;
+run('budget: every card, the static rule text and the reference small change are within the limits of card-weight.md', () => budgetProblems(doc, templatesDir, cwText));
+run('budget: a rule made 120,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
+  // The rule is planning.minimum-sufficiency, or if the reference planner session no longer cites it on two cards, the pasted rule most of its cards cite.
+  const planner = readBudget(cwText).sessions[0]?.cards ?? [], cites = id => planner.filter(c => rulesOf(doc.actions.find(a => a.id === c) ?? {steps: []}).includes(id)).length;
+  const pasted = doc.rules.filter(r => String(r.fields.Applies).trim() === 'pasted').map(r => r.id);
+  const id = cites('planning.minimum-sufficiency') >= 2 ? 'planning.minimum-sufficiency' : pasted.sort((x, y) => cites(y) - cites(x))[0];
+  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(120000);
+  const out = budgetProblems(d, templatesDir, cwText), p = [];
+  if (!out.some(m => /^idea\.intent: the card is \d+ bytes, over its limit/.test(m))) p.push('idea.intent is not named as over its limit');
+  if (!out.some(m => /^the reference small change, designed, is \d+ bytes, over/.test(m))) p.push('the designed total is not named as over its limit');
+  if (!out.some(m => /^the reference small change, in full, is \d+ bytes, over/.test(m))) p.push('the full total is not named as over its limit');
+  return p; });
+run('budget: a missing card-weight.md, a missing limit row and a missing table are each reported (never passes by finding nothing)', () => {
+  const p = [], has = (out, re) => out.some(m => re.test(m));
+  if (!has(budgetProblems(doc, templatesDir, null), /not beside the framework file/)) p.push('a missing card-weight.md is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^\| `idea\.intent` .*$/gm, '')), /^idea\.intent: no limit row/)) p.push('an action with no limit row is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^(\| `idea\.intent` )/gm, '| `no.such.action` | 1 |\n$1')), /^no\.such\.action: a limit row names no action/)) p.push('a limit row naming no action is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^\| Static rule text .*$/m, '')), /no usable row "Static rule text"/)) p.push('a missing "Static rule text" row is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace('## The reference small change', '## Another')), /no "## The reference small change" table/)) p.push('a missing reference table is not reported');
+  return p; });
+
+// ---- the two adapter documents (design D6)
+const adapterFile = n => join(dirname(frameworkPath), 'docs', n), adapterText = Object.fromEntries(ADAPTER_DOCS.map(n => [n, existsSync(adapterFile(n)) ? readFileSync(adapterFile(n), 'utf8') : '']));
+run('adapters: both documents serialize back to their own text and every reference resolves in framework.md', () => adapterProblems(doc, frameworkPath).problems);
+run('adapters: the references found in each document (recorded, not a limit)', () => { const c = adapterProblems(doc, frameworkPath).counts; console.log(`     references: ${ADAPTER_DOCS.map(n => `${n} ${c[n]}`).join(', ')}`); return ADAPTER_DOCS.some(n => !(c[n] > 0)) ? ['a document yields no reference'] : []; });
+run('adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing', () => {
+  const p = [], t = {...adapterText}, k = ADAPTER_DOCS[0], mk = extra => adapterProblems(doc, frameworkPath, {...t, [k]: t[k] + '\n' + extra + '\n'}).problems;
+  if (!mk('See `no.such.id`.').some(m => /the id `no\.such\.id`/.test(m))) p.push('a dotted id F does not have is not reported');
+  if (!mk('The rule `nosuchrule` applies.').some(m => /rule `nosuchrule`/.test(m))) p.push('a rule name F does not have is not reported');
+  if (!mk('The command `nosuchcommand` runs.').some(m => /command `nosuchcommand`/.test(m))) p.push('a command name F does not have is not reported');
+  if (mk('Use the RPC command `clone` here.').length) p.push('"the RPC command `clone`" raised a problem');
+  return p; });
+
+run('adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-framework-')), keep = ADAPTER_DOCS[1], gone = ADAPTER_DOCS[0];
+  try { mkdirSync(join(dir, 'docs')); writeFileSync(join(dir, 'docs', keep), adapterText[keep]);
+    const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
+    return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
+  finally { rmSync(dir, {recursive: true, force: true}); } });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

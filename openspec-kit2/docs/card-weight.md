@@ -66,7 +66,7 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   schema §8b's test.
 
 Every card that cites a rule shows that rule's summary, the rule's
-`Intent` field (schema §8): in the always-on list, as the one line for a
+`Summary` field (schema §8): in the always-on list, as the one line for a
 `pasted` rule given in full earlier in the session, and as the one line
 for a `linked` rule. The summary is one or two sentences for the agent,
 at most 350 bytes, and the projection counts it in each one-line form.
@@ -161,19 +161,19 @@ the largest without anyone seeing it.
 | `review.worker` | 73,429 | 23,670 | 27,000 |
 | `review.dispose` | 164,760 | 113,046 | 125,000 |
 | Static rule text | — | 47,749 | 53,000 |
-| Reference small change, designed (provisional) | 1,325,837 | 650,277 | 716,000 |
+| Reference small change, designed | 1,325,837 | 650,277 | 716,000 |
 | Reference small change, in full | 1,325,837 | 956,237 | 1,052,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the
 total. "Today" is the renderer's figure now, for comparison only.
 
-**The designed limit is provisional.** The limit for the reference small
-change, designed, assumes that a `pasted` rule is printed in full once in
-each session. Schema §8b makes that conditional on the runtime telling
-that the session still holds the rule, and W2 tests it in a live
-comparison. Until that comparison supports it, the designed limit is
-provisional. If the design reverts to printing every cited rule in full,
-the limit for the reference small change in full is the one that holds.
+**The designed limit is confirmed (owner, 2026-11-18).** The limit for the
+reference small change, designed, assumes that a `pasted` rule is printed
+in full once in each session. The live comparison of change
+`lighter-design-tooling` (roadmap item W2) supports that design, under
+schema §8b's condition that the runtime can tell the session still holds
+the rule. Where it cannot tell, cards are printed in full and the limit
+for the reference small change in full applies.
 
 ## How the budget changes
 

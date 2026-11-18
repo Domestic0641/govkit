@@ -1,0 +1,55 @@
+# Change overlay for lighter-design-tooling. The owner accepted these models on
+# 2026-11-18 (confirmed-meaning.md, "Models the owner accepted"). They are the
+# pairs of build-ledger-layer. The kit's defaults, the project file and the
+# host file are not changed: this file sets the pairs for this change's
+# launches only. Every Claude model uses the claude-bridge provider. Change
+# Initiate ran on Fable 5.2 medium, as the owner launched it; the planner role
+# below covers any later Change Update (Opus 5.5 medium). The reviewer roles
+# are Opus 5.5 high. The kit runs Plan Review and Change Review in the
+# change's planner session and launches only their isolated Stage 1, so the
+# high pair applies to that Stage 1 and to any review session the helper
+# starts; the first Plan Review presided in the Initiate session on Fable 5.2
+# medium (plan-review.md, round 1, RF6). The worker
+# role runs Execute and Change Complete on Sonnet 5.5 medium; its first-line
+# tier, Opus 5.5 low, is the owner's fallback when Sonnet fails the same proof
+# twice or Change Review finds procedure problems rather than code bugs.
+# The live runs of the comparison are not launched through these roles: their
+# pairs are in live-comparison.md, "Models".
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-change-update
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - osgk-plan-review
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  change-reviewer:
+    workflows:
+      - osgk-change-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    workflows:
+      - osgk-change-execute
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low

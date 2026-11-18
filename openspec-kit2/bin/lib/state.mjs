@@ -49,15 +49,15 @@ export function changeState({archived, branch, withdrawn}) {
 
 // ---- idea state
 const CLOSING = ['absorbed', 'withdrawn', 'superseded'];
-// ledgerEntries: the idea ledger's entries; hasIntent: the idea artifact has an intent; naming: [{name, state}] changes whose origin names the idea.
-export function ideaState({ledgerEntries, hasIntent, naming}) {
+// ledgerEntries: the idea ledger's entries; intentEntered: the idea artifact has an intent; naming: [{name, state}] changes whose origin names the idea.
+export function ideaState({ledgerEntries, intentEntered, naming}) {
   const disp = ofKind(ledgerEntries, 'disposition').map(e => ({outcome: get(e, 'outcome'), target: get(e, 'target') ?? null, entry: Number(numberOf(e))}));
   const became = disp.filter(d => d.outcome === 'became'), ends = disp.filter(d => d.outcome !== 'became');
   const base = {changes: naming, became};
   const outcomes = new Set(ends.map(d => d.outcome));
   if (outcomes.size > 1) return {...base, state: 'undetermined', gap: 'G11', note: `dispositions with different outcomes: ${[...outcomes].join(', ')}`};   // G11
   if (outcomes.size === 1) { const o = ends[0].outcome; return {...base, state: o === 'realized' ? 'realized' : 'closed', outcome: o, closing: CLOSING.includes(o)}; }
-  if (!hasIntent) return {...base, state: 'undetermined', gap: 'G5', note: 'the idea has no intent entry'};   // G5
+  if (!intentEntered) return {...base, state: 'undetermined', gap: 'G5', note: 'the idea has no intent entry'};   // G5
   return {...base, state: naming.length ? 'started' : 'not started'};
 }
 
@@ -92,8 +92,8 @@ export function loadIdea(repo, slug, opts = {}, changes = loadChanges(repo, opts
   const ideaText = readAt(repo, ideas.ref, `ideas/${slug}/idea.md`), ledger = readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`);
   if (ideaText === null && ledger === null) return {slug, state: 'unknown', note: 'no records for this idea'};
   const naming = changes.filter(c => c.origin?.idea === slug).map(c => ({name: c.name, state: c.state, completed: c.completed}));
-  const hasIntent = ideaText !== null && ofKind(entriesOf(ideaText), 'intent').length > 0;
-  return {slug, ...ideaState({ledgerEntries: ledger ? entriesOf(ledger) : [], hasIntent, naming}), read: {tip: ideas.tip, source: ideas.source, diverged: ideas.diverged}};
+  const intentEntered = ideaText !== null && ofKind(entriesOf(ideaText), 'intent').length > 0;
+  return {slug, ...ideaState({ledgerEntries: ledger ? entriesOf(ledger) : [], intentEntered, naming}), read: {tip: ideas.tip, source: ideas.source, diverged: ideas.diverged}};
 }
 // Status of every sequence on `ideas` (or of one idea's): [{idea, version, items: [{number, name, status, …}]}] and the commits read.
 export function sequenceStatus(repo, {idea, ...opts} = {}) {
