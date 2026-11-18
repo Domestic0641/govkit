@@ -874,3 +874,6 @@ sentence.
 --strict` passes; the trial above. No finding.
 
 **Result:** stable. Change Execute resumes at task 8.1's resume step.
+
+**Practice archive at `280642ed`:** `passed`; no paths; spec combination
+`passed`.
