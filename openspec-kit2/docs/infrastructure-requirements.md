@@ -159,7 +159,10 @@ Information catalogue)
   idea writes only its own folder on `ideas` (brief M10; placement
   decision, option 3, 2026-11-17).
 - **Drafts stay off the default branch.** The default branch's `.gitignore`
-  lists `ideas/` and `follow-ups/`. Idea and follow-up drafts are committed
+  lists `/ideas/` and `/follow-ups/`, anchored at the repository root. A
+  draft is written in the checkout of the target it belongs to: the primary
+  checkout for an idea's records and follow-ups, and the change's worktree
+  for a change's follow-ups. Idea and follow-up drafts are committed
   onto `ideas` only by a route's command, without a checkout, and no
   governed commit is made from the primary checkout's working tree
   (placement decision, condition 3).

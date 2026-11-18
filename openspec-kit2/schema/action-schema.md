@@ -436,7 +436,13 @@ commit contains.
   the drafts stay where they were written. The runtime sets the number of
   tries.
 - `change.propose`'s route makes one commit on `change/<name>` and one on
-  `ideas`.
+  `ideas`. A draft is written in the checkout of the target it belongs to.
+  The change folder and the change ledger's origin entry are written in the
+  change's worktree. The idea's drafts (its review entries, its `became`
+  disposition and the follow-ups it settles) are written in the primary
+  checkout, the idea's place, even when `osgk follow-up done` runs from the
+  change's worktree; the route's command reads each draft from the checkout
+  it was written in.
 - So no route's command commits from a working tree that another session
   shares. That is why three questions the A4b adoption left open fall away:
   Q4 (commit only one's own paths), Q5 (a commit landing between admission

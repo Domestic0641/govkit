@@ -144,4 +144,4 @@ Out: the plain-text format, which drops footnotes by design; the PDF format, whi
 ## Evidence at hand
 The supplied report of 2026-11-03 in `ideas/export-footnotes/research.md`: the owner's observation of the lost footnotes in the 30 October reading note, with the input and the exported HTML.
 
-*No later version: on 2026-12-02 the idea became change `export-footnotes` (ledger disposition, `target: change export-footnotes @ 2f7d8c4`). The artifact stays here unchanged and the change's origin entry links back to it at `9b3e5f1`.*
+*No later version: on 2026-12-02 the idea became change `export-footnotes` (ledger disposition, `target: change export-footnotes @ 2f7d8c4`). The artifact stays here unchanged and the change's origin entry links back to it at `a6c91d2`.*

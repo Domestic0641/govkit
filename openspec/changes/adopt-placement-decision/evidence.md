@@ -444,3 +444,224 @@ No live check: K governs no installed agent (design, "Agent-behaviour
 surfaces"). `skip_specs: true` holds: delivery changed only K's design
 text, and no accepted behaviour contract under `openspec/specs/` changed.
 Independent review and Human Acceptance 1 are pending.
+
+## Change Review round 1 corrections
+
+Base: `227523bc8` (`update:`), which succeeds the reviewed `execute:`
+`b8360088f`. The entries above are the history of the first delivery and
+stay as they are. Line numbers below are at this delivery.
+
+### 11.1 RF2 and RF7: anchored lines and the placement sentence
+
+- F `follow-ups` rule › "In every action" (F:236): the lines read
+  `/ideas/` and `/follow-ups/`, "anchored at the repository root"; D3's
+  placement sentence added: "A draft is written in the checkout of the
+  target it belongs to: the primary checkout for an idea's records and
+  follow-ups, and the change's worktree for a change's follow-ups."
+- F `kit-update` Definition (F:3857) and Effects (F:3860): the anchored
+  lines; the Definition says why they are anchored.
+- IR §3.2 "Drafts stay off the default branch" (IR:161): the anchored lines
+  and the same placement sentence.
+- Proof: `grep -n -i gitignore K/framework.md K/docs/infrastructure-requirements.md`
+  shows only `/ideas/` and `/follow-ups/` (F:236, 3857, 3860; IR:161-162;
+  F:3863 names no line). The placement sentence is found once in F and once
+  in IR (IR counted with line breaks joined). Result: met.
+
+### 11.2 RF1: uncommitted drafts
+
+- F `follow-ups` rule › "In every action" (F:236) and `follow-up` ›
+  "Committing" (F:3755): the claim that the next action reports
+  uncommitted drafts through "Governed commits" is replaced. Each now says
+  `git status` and fact `git.changes` do not show the ignored paths, the
+  next action reads the draft paths themselves, and how it does so is left
+  open for roadmap item A1d (command `follow-up`). The wording avoids the
+  words "Kit source", which the checker forbids on a rendered card (see
+  11.9).
+- `follow-up` Kit source (F:3761): A1d's open point now covers "idea drafts
+  as well as follow-up files", citing D3 and RF1.
+- Rule "Governed commits" (F:1513): one added sentence names the ignored
+  paths `/ideas/` and `/follow-ups/` as outside `git.changes` and points at
+  A1d's open point.
+- Proof: `grep -n '"Governed commits"' K/framework.md` finds only F:236,
+  where the rule is named as a rule that does *not* show drafts. "Committing"
+  no longer cites it. No other passage in K says uncommitted drafts are
+  reported through it (`grep -rn -i -E "reports them as a finding|stay
+  uncommitted"`). Result: met.
+
+### 11.3 RF3: `branch-cleanup` for a withdrawn change
+
+- Definition (F `branch-cleanup`): "Acts only after verified integration"
+  now opens "Except for a withdrawn change (below)". "Under every other
+  guard" is replaced by the guards that apply to a withdrawn change: the
+  archive branch verified at the observed tip, a clean worktree of that
+  branch, no recovery artifacts, no other worktree or running session
+  needing the branch, and no unresolved Git operation. A new sentence says
+  the integration guards (completion tip, accepted checkpoint, exact
+  parents) do not apply, since the branch is unmerged.
+- Effects: the local `change/<name>` is deleted with force, only after the
+  archive branch has been verified at the same tip; the remote copy only
+  when its tip is the one observed. Publication of the archive branch still
+  comes first.
+- Proof: "under every other guard" no longer appears in `branch-cleanup`
+  (`grep -c` over the item = 0); the Effects state the forced local delete
+  and its condition. Result: met.
+
+### 11.4 RF4: the examples name the idea at `a6c91d2`
+
+- Changed `9b3e5f1` to `a6c91d2` (timeline item 6's commit, the last
+  `ideas` commit before the transition) on these lines of
+  `K/templates/examples/`: `timeline.md:26` (item 8),
+  `change-ledger/origin.md:13,20`, `change-ledger-run.md:18,25`,
+  `idea-ledger/review.md:14`, `idea-ledger-run.md:211,262`,
+  `idea-ledger/disposition.md:22`, `idea-run.md:147`.
+- Unchanged: `timeline.md:22` (item 7, the commit itself), and the change
+  ledger review entry, which reads `ideas` at `9b3e5f1` after the
+  transition: `change-ledger/review.md:27` and `change-ledger-run.md:97`
+  (baseline). Extra passage in the same review entry, left unchanged for
+  the same reason: `change-ledger/review.md:30` and `change-ledger-run.md:100`
+  ("the reviewer saw the planning records on the `ideas` branch at
+  `9b3e5f1`"), a later read of the commit.
+- Word-for-word copies: every non-empty line of `change-ledger/origin.md`,
+  `change-ledger/review.md`, `idea-ledger/review.md` and
+  `idea-ledger/disposition.md` is found verbatim in its `-run.md`, except
+  the files' own header comments, as before.
+- Proof: `grep -rn 9b3e5f1 K/templates/examples` gives `timeline.md:22`,
+  `change-ledger/review.md:27,30` and `change-ledger-run.md:97,100` only,
+  all in timeline item 7 or the change ledger review entry.
+  `node bin/check-server.mjs`: `0 problems`. Result: met.
+
+### 11.5 RF5: the withdrawn-change window
+
+The same rule, from D2, is stated in four passages: a change withdrawn
+after it was created counts as active until `branch-cleanup`, on the
+owner's release, has moved its tip to `archive/change/<name>` and removed
+`change/<name>`.
+
+- `active-changes` Definition: the rule, "until then it is listed like any
+  other", no withdrawal record to read, and the window as a stated limit of
+  the result.
+- `session` overview (F:4172): "until it is archived, or, when it is
+  withdrawn, until `branch-cleanup` has moved its tip to
+  `archive/change/<name>` on the owner's release (`active-changes`)".
+- `routing.follow-up-outcomes` › "Orphaned follow-ups" (F:1460): the rule,
+  and "only then do its open follow-ups become orphaned".
+- `follow-up list --orphaned` (F:3747): the rule, and its open follow-ups
+  are listed only after that.
+- Proof: `grep -n "archived or withdrawn" K/framework.md` gives no hit. The
+  rule's sentence is found three times (`grep -c` = 3), and the overview
+  states it in its own words with the cleanup condition. Result: met.
+
+### 11.6 RF6: `target-creation-check` at `write-meaning`
+
+- `write-meaning` (F:540): after the definition of the change's own branch,
+  "Helper `target-creation-check` runs here only on a first run, before
+  `worktree`, and treats this change's own branch as reuse, not a
+  collision; a rerun after an interrupted first run still checks for every
+  other collision. On re-entry it does not run: that is work on an existing
+  target." The step's `Ref:` adds the helper.
+- `target-creation-check` Definition (F:4270): runs at `write-meaning` only
+  on a first run, treats the change's own branch (as `write-meaning`
+  defines it) as reuse, not a collision, and does not run on re-entry.
+- Rule "Before creating a target" (F:1248): the same, in one sentence.
+- Proof: the three passages agree (`grep -n -o "only on a first run[^.]*"`
+  finds F:540, F:1248, F:4270, each with first run, own branch as reuse,
+  no run on re-entry). Result: met.
+
+### 11.7 RF7: where `change.propose`'s `ideas` drafts are written
+
+- `write-meaning` (F:540), at the end of the step: the change folder and
+  the origin entry are written in the worktree; "The idea's drafts (its
+  review entries, its `became` disposition and the follow-ups it settles)
+  are written in the primary checkout, the idea's place, even when `osgk
+  follow-up done` runs from the change's worktree; the route's command
+  reads each draft from the checkout it was written in."
+- `meaning written` route, Information, `idea-ledger` disposition bullet:
+  written in the primary checkout, like the review entries and the settled
+  follow-ups, even when `osgk follow-up done` runs from the worktree, and
+  the route's command reads each of them there. The `change-ledger` bullet
+  already said "in the change's worktree on `change/<name>`".
+- S §7 "Where a commit lands", `change.propose` bullet: D3's placement
+  sentence, then the same split and reading rule.
+- Proof: the sentence "the route's command reads each draft from the
+  checkout it was written in" is found once in F's `change.propose` and once
+  in S §7 (S counted with line breaks joined). Result: met.
+- Note: S §7 gains the sentence as part of its existing `change.propose`
+  bullet, with the placement sentence before it, rather than as a new
+  paragraph.
+
+### 11.8 RF8: how the label is written
+
+- `session` › `start` (F:4100-4101): step 3 stores the label "by
+  `session-label`'s rules, through its adapter (`session-label` acts only on
+  the calling session)"; step 4 names the session "by `session-label`'s
+  rules ("The session's name"), through its adapter". Step 4 also said
+  "through `session-label`", so it is changed the same way (extra passage).
+- `session-label` › "Where it is kept" (F:4222): read and written only
+  through `osgk`, this command for the calling session and `session start`
+  for the session it starts, by this command's rules.
+- `K/docs/harness-adapters.md` intro: both opening sentences name commands
+  `session` and `session-label`. Line numbers: D8 and the task say lines 1
+  and 5; line 1 is the title, and the two sentences are on lines 3 and 5
+  (the lines the 10.1 entry named), so those are the ones changed.
+- Proof: ``grep -n "through `session-label`" K/framework.md`` gives no hit
+  anywhere, so none in `session start`; the harness-adapters intro names
+  `session-label`. Result: met.
+
+### 11.9 Automated Evidence 1 to 6, rerun
+
+All commands ran from K unless stated, after every edit of tasks 11.1 to
+11.8, including the writing pass below. Base for the diff: `227523bc8`.
+
+- **Automated Evidence 1.** `node bin/check-framework.mjs`: exit 0, 41 `ok`
+  lines, no other line. `node bin/check-server.mjs`: `0 problems`.
+  The first run failed twice, and both were ordinary defects in this
+  delivery's wording, fixed before the rerun: (a) the `meaning written`
+  route's `idea-ledger` bullet said "the idea's review entries", which the
+  checker reads as the route writing record `review`; the bullet now says
+  "with the idea's other drafts" and points at `write-meaning`. (b) The
+  new sentences in the `follow-ups` rule, rule "Governed commits" and
+  `follow-up` › "Committing" named "Kit source", which must not appear on
+  a rendered card; they now say "left open for roadmap item A1d". Result:
+  met.
+- **Automated Evidence 2.** Each listed pattern with `grep -rn -i -E` over
+  `framework.md schema docs/principles.md docs/infrastructure-requirements.md
+  docs/rule-mechanics.md templates`, plus `on .main.` with
+  `2f7d8c4|4a1c9e7`, and `grep -rn "openspec list" templates/examples`. One
+  hit, as in 10.1: IR:343 (the line moved from 340 with 11.1's added lines),
+  pattern `change folder[^.]{0,80}default branch`, in the IR §3.7 bullet
+  that records the earlier design as superseded. Allowed exception. Result:
+  met.
+- **Automated Evidence 3.** The label search gives no hit anywhere in K.
+  Command `session`: "It has eight operations: `start`, `branch`, `send`,
+  `return`, `wait`, `read`, `find` and `close`." Result: met.
+- **Automated Evidence 4.** `git diff --name-only 227523bc8` lists 11 files
+  under K and this change's `evidence.md` and `tasks.md`; none outside K
+  and this change folder. `git diff --check 227523bc8` is clean. Each
+  passage of D8's "Change Review round 1 corrections" block → its entry:
+  RF1, RF2, RF7 (D3) → 11.1, 11.2; RF3 → 11.3; RF4 → 11.4; RF5 → 11.5;
+  RF6 → 11.6; RF7 (D1, S §7) → 11.7; RF8 → 11.8. Extra passages, each
+  listed in its entry: `kit-update` Effects' line names (11.1); the
+  `follow-up` Kit source's A1d sentence (11.2); `change-ledger/review.md:30`
+  and `change-ledger-run.md:100`, left at `9b3e5f1` (11.4); `session` ›
+  `start` step 4 (11.8); the `write-meaning` `Ref:` line, which now names
+  `target-creation-check` (11.6). Result: met.
+- **Automated Evidence 5.** Each Q2, Q3, Q7, Q8 and Q9 sentence: `grep -c
+  -F` in F = 1. The Q7 sentence still follows "no unresolved Git
+  operation." in `branch-cleanup`'s Definition. The Q4 to Q6 reason: `grep
+  -c "Q4 (commit only one's own paths)" schema/action-schema.md` = 1.
+  Result: met.
+- **Automated Evidence 6.** `openspec validate adopt-placement-decision
+  --strict`, from the worktree root: "Change 'adopt-placement-decision' is
+  valid", with the `skip_specs` info line. Result: met.
+
+**Writing pass.** A same-context rewrite pass ran over the new sentences
+of 11.1 to 11.8. One sentence was rewritten: the `follow-ups` rule's
+sentence on what `git status` shows is now two plain sentences. The others
+are kept as written, because they state exact guards, conditions or
+identifiers from D1 to D7 (the withdrawn-change guards, the first-run rule,
+the window rule, the draft placement). Both checkers were rerun after the
+pass: 41 `ok`, `0 problems`.
+
+**Specs and agent surfaces.** `skip_specs: true` still holds: only K's
+design text changed. No live check (design, "Agent-behaviour surfaces").
+Independent review and Human Acceptance 1 remain pending.

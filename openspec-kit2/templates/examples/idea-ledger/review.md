@@ -11,7 +11,7 @@ action: change.propose
 route: meaning written
 date: 2026-12-02
 session: planner-20261202-1
-source: the intent, the reports and the sequencing decision at 9b3e5f1; the solution as presented; the proposal and design written at 2f7d8c4
+source: the intent, the reports and the sequencing decision at a6c91d2; the solution as presented; the proposal and design written at 2f7d8c4
 purpose: check the solution before approval and the written proposal and design after
 authority: owner, 2026-12-02, "Approve the meaning as presented. Start now."
 base: e5f3a02

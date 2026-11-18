@@ -19,7 +19,7 @@ outcome: became
 target: change export-footnotes @ 2f7d8c4
 
 ## Why
-The owner approved the meaning and chose "start now". The same transition created the branch `change/export-footnotes` from `main` at `e5f3a02`, its worktree, and the change folder `openspec/changes/export-footnotes/` there at `2f7d8c4` with the proposal and design, and wrote the change ledger's origin entry, which links back to this idea at `9b3e5f1`. The idea's records stay on the `ideas` branch; nothing moves.
+The owner approved the meaning and chose "start now". The same transition created the branch `change/export-footnotes` from `main` at `e5f3a02`, its worktree, and the change folder `openspec/changes/export-footnotes/` there at `2f7d8c4` with the proposal and design, and wrote the change ledger's origin entry, which links back to this idea at `a6c91d2`. The idea's records stay on the `ideas` branch; nothing moves.
 
 ## How far it got
 Not applicable: the idea became the change.

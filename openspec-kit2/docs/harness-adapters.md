@@ -1,8 +1,8 @@
 # Harness adapters
 
-This document belongs to the design text `../framework.md`: the operations are those of its command `session`, and the rules it names are items of that file.
+This document belongs to the design text `../framework.md`: the operations are those of its commands `session` and `session-label`, and the rules it names are items of that file.
 
-An adapter is the part of `osgk session` that speaks to one harness. The operations of command `session` are the same for every harness; only the adapter differs. Which adapter an installation uses is a setting of that installation, and no rule or command text depends on the choice. There are three tables. Pi was the first adapter designed. Claude Code is not built. Paseo is the adapter that the owner's installation uses (owner, 2026-11-16).
+An adapter is the part of `osgk session` and `osgk session-label` that speaks to one harness. The operations of commands `session` and `session-label` are the same for every harness; only the adapter differs. Which adapter an installation uses is a setting of that installation, and no rule or command text depends on the choice. There are three tables. Pi was the first adapter designed. Claude Code is not built. Paseo is the adapter that the owner's installation uses (owner, 2026-11-16).
 
 No adapter's titles, names or labels are ever read as the record. What a session did is read from the commits and the target's records. What a session is, its label, its profile and the session that started it, is stored with the session. A harness's own titles and labels only show these.
 
