@@ -952,6 +952,12 @@ Acceptance 1 comes after Change Review.
   that K equals what the operations produce. If the always-on set
   changes, the live proofs' claim covers the earlier set only, and the
   correction's plan says whether a live run is needed.
+- **The correction after Change Review round 1.** Eight operations,
+  OP-C1 to OP-C8, reword orientation sentences of the two adapter
+  documents; the planner wrote them in `C/corrections/60-corrections.md`
+  and tried them on a build. The always-on set and `framework.md` do not
+  change, so no live run is needed. LC1 is recorded as a limitation in
+  the evidence, STATUS and HANDOFF (tasks group 10).
 
 ## Specification impact
 

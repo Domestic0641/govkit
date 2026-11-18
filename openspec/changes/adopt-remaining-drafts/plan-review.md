@@ -877,3 +877,46 @@ sentence.
 
 **Practice archive at `280642ed`:** `passed`; no paths; spec combination
 `passed`.
+
+## Change Review round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Review Stage 2 in this planner
+  session (`C/findings.md`, round 1, at `fecf1cea`). Two findings need
+  new tasks, which is a plan change.
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `fecf1cea`; worktree clean.
+- **Count:** the originating Change Review round starts a new count;
+  round 1 of it. Coverage `bounded`; Verification; Stage 1 in this
+  session.
+
+### Stage 2
+
+| Finding | Disposition |
+|---|---|
+| 1. LC1 recorded as a pass | Accepted. LC1 is a recorded limitation under OA12. Task 10.2 gives the sentences for `C/evidence.md`, the STATUS table and HANDOFF item 44 (e) |
+| 2. No roadmap owns the before-cutover conditions | Not a plan defect. Strategic, for the owner: recommended as a Roadmap Develop run on `action-framework` |
+| 3. The adapter documents read as draft sections | Accepted. Eight operations, OP-C1 to OP-C8, in `C/corrections/60-corrections.md`: a title and one orienting sentence for each file, and replacements for "the draft text", "The operations above" and four uses of "this design". No content changes. Within "no new design": the sentences only name where the items already are |
+
+**Tried here.** With the file copied to `N/ops/` and then removed:
+`check ops` `ok` (442 operations); a build and `verify --candidate`
+`ok`; the always-on sha256 unchanged (`9d4aada1…83cf8`); `framework.md`
+byte for byte the adopted one.
+
+**Minimum-sufficiency.** One operations file of eight replacements and
+three tasks. No sitting and no launch: the operations are exact, so the
+orchestrator applies them as it applied the others. No live run,
+because the tested set does not change.
+
+**Corrections (Change Update, bounded, this session).**
+
+- `corrections/60-corrections.md`: new, the eight operations.
+- `tasks.md`: group 10.
+- `design.md` D8: the paragraph on this correction.
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes; the CLI reports 25 of 28 tasks complete. No finding.
+
+**Result:** stable. Change Execute runs group 10 and returns to Change
+Review round 2.

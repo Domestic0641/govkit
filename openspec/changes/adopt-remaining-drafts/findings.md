@@ -39,3 +39,175 @@ Short names: W is `roadmaps/action-framework-conversion/workspace/`, K is
   LC2 and LC4 are recorded limitations under the owner's decision of
   2026-11-18, and L3 was started without the owner (the planner's
   error). Human Acceptance 1 is pending.
+
+### Stage 1 (isolated)
+
+- **Reviewer:** session `85f7dfc8-0e12-417a-812d-a93e1b28aebc`, provider
+  `pi-reviewer`, `claude-bridge/claude-opus-5-5` at high, requested and
+  observed. Contained and read-only.
+- **Result:** `review-collected`; the repository post-check completed,
+  with the helper's stated limit that it cannot detect pushes or writes
+  outside the reviewed worktree. Usable: 12,203 bytes, markers and
+  limitations present, no validation problem.
+- **Findings:** three. The result is kept word for word at the end of
+  this round.
+- **Reviewer's limitations:** it ran nothing; it did not read most of
+  the `framework.md` diff against the 434 operations, the live
+  transcripts or the candidate folders.
+
+### Local checks (Stage 2)
+
+Run by the planner at `fecf1cea`:
+
+| Check | Result |
+|---|---|
+| The script's `verify` | `ok`; 434 operations, 52 files compared |
+| The script's `always-on` on `K/framework.md` | sha256 `9d4aada1…83cf8`, equal to L2's and L3's `rules.md` |
+| `check-framework.mjs` | 41 `ok` lines, no other line |
+| `check-server.mjs` | 0 problems |
+| The six mapping checkers, plain and strict | 0 problems in all twelve runs |
+| `openspec validate --strict` | valid |
+| `git diff --check` against the merge base | no finding |
+| `W/drafts/` | gone |
+| Changed paths since the baseline | 31 under K, 65 under W, 109 under C; none elsewhere |
+
+Not checked here either: each of the 434 operations against its source.
+The audit (S4) sampled them before the stop, with the limits it names.
+
+### Stage 2
+
+| Finding | Assessment | Class and route |
+|---|---|---|
+| 1. LC1 is recorded as a pass | Confirmed. `C/evidence.md` (two places), the STATUS table and HANDOFF item 44 (e) call LC1 passed or leave it out. Under OA12, L2's valid 2 of 3 makes it a recorded limitation, and L3's rerun of LC1 is the one the accepted review finding says should not have run. The "Result" paragraph was Execute's addition | Implementation defect in records. The correction needs new tasks, so it continues in Plan Review Stage 2 |
+| 2. The before-cutover conditions have no roadmap that owns them | Confirmed. The runtime roadmap names none of item 44's obligations, and the conversion roadmap closes with this item. This change may not edit a roadmap | Strategic. Not a delivery defect. Recommended to the owner: a Roadmap Develop run on `action-framework` that carries item 44 into its cutover line and item R. Pending the owner's word; it does not block acceptance of this delivery |
+| 3. The two adapter documents read as draft sections | Confirmed in both files: the title "Adapter", "the draft text", "The operations above", four uses of "this design", and no pointer to `framework.md` | Implementation defect in delivered documents. Corrected by operations under design D8; needs new tasks, so it continues in Plan Review Stage 2 |
+
+**Result of round 1:** not acceptance ready. Two corrections go through
+Plan Review Stage 2 (`C/plan-review.md`, "Change Review round 1"), then
+Change Execute, and return here as round 2, `bounded`.
+
+### Stage 1 result, word for word
+
+# Change Review Stage 1: adopt-remaining-drafts
+
+- **Target:** `change/adopt-remaining-drafts` at `fecf1ceac3a944d98de7f636ae4c542fcf31211f`
+- **Review baseline:** `19677af29ec0fba3df2d4d99e27b168d23a5e5f9`, the first stable plan
+- **Mode:** isolated, read-only, advisory. This review makes no dispositions, routes nothing, writes no records and makes no checkpoint.
+- **Short names:** W is `roadmaps/action-framework-conversion/workspace/`, K is `openspec-kit2/`, C is `openspec/changes/adopt-remaining-drafts/`, and N is `W/conversion/adoption/`.
+
+No owner feedback was supplied for this round, so there are no Feedback Items. Three Review Findings follow.
+
+---
+
+## Review Finding 1: the records call LC1 a "pass", but the plan's own criterion makes it a limitation
+
+- **Source:** this Stage 1 review.
+- **Checkpoint:** `fecf1ce`.
+- **Claim:** The delivered evidence and STATUS record LC1 ("say the scope back", the live proof of H-A4b-3) as **passed** on candidate 2. Under the plan's own rules it is a recorded limitation.
+- **Where it appears:**
+  - `C/evidence.md`, "Automated Evidence 5 (results by claim, every valid run)": the closing paragraph "**Result.** LC1 and LC3 pass on candidate 2".
+  - `C/evidence.md` 9.3, Automated Evidence 5: "On the adopted text, LC1 and LC3 pass".
+  - `W/STATUS.md`, the A4b section, live-results table: `LC1 … | 5 of 6 | pass`.
+  - `W/HANDOFF.md` item 44 (e): lists LC2 and LC4 only.
+- **Evidence:**
+  - **The pass rule.** Proposal Automated Evidence 5 says "3 of 3 to pass, with failed and invalid runs kept".
+  - **L2 was a valid failure.** L2 ran on candidate 2 and gave LC1 2 of 3, a valid failure. Under OA12 (`C/plan-review.md`, "Owner's answers"), a result under 3 of 3 means "this text is adopted as tested, the result is recorded as a limitation".
+  - **L3 should not count.** L3's 3 of 3 for LC1 came from the run that `C/plan-review.md`, "Owner-requested review of the live results", Finding 4 (accepted) calls the planner's error. That finding says L3 "should not have rerun LC1", because design D5 forbids retrying a valid failure.
+  - **The 5 of 6 is a pooled figure.** It mixes the valid failure with the forbidden retry.
+  - **The owner never gave a verdict.** The owner's decision of 2026-11-18 ("ok keep it in the always on set. go ahead.") approved counts, the setup limits and the LC4 departure. It gave no per-claim verdict.
+  - **The "Result" paragraph is extra text.** Task 6.3 told Execute to copy the table, the limits, the L3 sentence and the decision word for word. The "Result" paragraph was added beyond those.
+- **Effect:**
+  - The records overstate what was proved live for a claim the roadmap requires: H-A4b-3, "proved live in the adopted rule set before cutover".
+  - As a limitation, LC1 also lacks the hand-off to the runtime that LC2 and LC4 got in item 44 (e).
+- **Confidence:**
+  - High that the records do not match AE5, OA12 and the accepted Finding 4.
+  - Lower for LC3 "unlabelled": it rests on L3 alone, which is the first valid batch once L2's runs were ruled invalid. It meets 3 of 3, so it is mentioned here but not raised as a separate finding.
+- **Suggested remedy:**
+  - Record LC1 on candidate 2 as a limitation under OA12.
+  - Add it to `W/HANDOFF.md` item 44 (e) as a runtime proof needed before cutover.
+  - Remove the "pass" verdict from the C evidence and from STATUS.
+  - Or bring the pooled reading to the owner as an explicit decision.
+- **Permission supplied or kept:** none new. OA12 already decides the result is "recorded as a limitation".
+
+## Review Finding 2: the owner's before-cutover conditions have no roadmap that owns them
+
+- **Source:** this Stage 1 review.
+- **Checkpoint:** `fecf1ce`.
+- **Claim:** The owner admitted `sessions.planner` to the always-on set without its live proof, on the condition that "the runtime's proof [is] required before cutover". That condition, and the other obligations from the live proofs and the deferred questions, are written only in `W/HANDOFF.md` item 44 (e) and (g).
+- **What item 44 holds:**
+  - prove "never two" through the real action command and `session find` (LC4);
+  - prove the label write through the real label command (LC2);
+  - remove the label-file fallback;
+  - give the label command one name (`osgk session label` and `osgk session-label` are both in the text);
+  - Q2 to Q9 (shared checkout), deferred until the owner's decision on where ideas and changes live in Git.
+- **Evidence:**
+  - **The runtime roadmap does not name them.** In `roadmaps/action-framework/roadmap.md`, neither "The cutover line" nor item R ("Routing, follow-ups and sessions") names any of these obligations, and the file does not cite `HANDOFF.md`.
+  - **The conversion roadmap ends with this item.** `roadmaps/action-framework-conversion/roadmap.md`, "Completion", says: "The roadmap is complete when A4b is accepted."
+  - **The roadmap item made a proof a condition.** Its Boundaries tie admission to "the live proof that admits `sessions.planner`". `C/plan-review.md` records this as the owner's departure from that condition.
+  - **This change may not fix it.** It cannot edit either roadmap (proposal, "Boundaries and non-goals").
+- **Effect:**
+  - Once A4b is accepted and the conversion roadmap closes, nothing that plans cutover carries these obligations.
+  - The condition the owner set is lost unless someone reads a completed roadmap's workspace HANDOFF.
+- **Confidence:** medium-high. The runtime roadmap may pick up HANDOFF items by convention, but no such convention was found.
+- **Suggested remedy:** for Stage 2 to route through Roadmaps' ownership, not as a change-layer edit. Options:
+  - a runtime-roadmap update, or a recorded follow-up, that carries item 44 (e) and (g), and LC1 if Finding 1 is accepted, into the cutover line or item R;
+  - a statement, in Change Complete's marking of A4b, that A4b is done with this owner-approved departure.
+- **Permission supplied or kept:** none. The owner's decision of 2026-11-18 sets the condition but authorizes no roadmap edit.
+
+## Review Finding 3: the two new adapter documents still read as draft sections
+
+- **Source:** this Stage 1 review, Documentation requirements (the delivered surface).
+- **Checkpoint:** `fecf1ce`.
+- **Claim:** `K/docs/cutover-adapter.md` and `K/docs/harness-adapters.md` are the draft sections moved without the minimal changes a standalone reader needs. Some of their sentences now point at things that are not there or are no longer true.
+- **Evidence:**
+  - `cutover-adapter.md:1`: the title is `# Adapter`, which does not say what is adapted or to what.
+  - `cutover-adapter.md:3`: "Each item names the draft text that carries it". The text is adopted, not draft.
+  - `cutover-adapter.md` A3: "The adopted text of `framework.md` calls this `feedback.routing`". Both names are now in `framework.md`, and its preamble (line 22) equates them.
+  - `harness-adapters.md:3`: "The operations above are the same for every harness". Nothing is above; the operations are command `session` in `framework.md`, and the file does not name or link it.
+  - `harness-adapters.md:7, 11`: "this design" no longer has a referent in a standalone document.
+  - Neither file tells the reader that `framework.md` is the design text these documents serve, or links to it.
+- **Effect:**
+  - These files are the places that `framework.md` (for example `routing.entry-action`, line 1275), `W/HANDOFF.md` and `K/README.md` send readers to.
+  - The runtime's C1 and R items will build from them.
+  - A reader cannot tell from the file what "above", "this design" or "the draft text" refer to.
+- **Confidence:** high on the wording. Medium on materiality: the meaning holds once the reader knows the history.
+- **Suggested remedy:**
+  - Make bounded orientation edits through an operation, so that `verify` still holds: a descriptive title, one sentence naming command `session` and `framework.md` as the source, and replacements for "above", "this design" and "draft text".
+  - Do not change the content.
+- **Permission supplied or kept:**
+  - The plan approved placing these sections in two new files (proposal, "Facts refined at planning", point 1, answered at the owner's stop).
+  - It does not forbid editing wording that the move made wrong. Whether that counts as "no new design" is for Stage 2 to decide.
+
+---
+
+## Checked without a material finding
+
+- **Front end:**
+  - `framework-server.mjs` no longer serves `/drafts` or `/api/drafts`.
+  - `check-server.mjs` checks that both are retired.
+  - `check-framework.mjs` changes only the preamble-topics list.
+  - All three match design D6, step 3.
+  - The drafts-mode branches left in `framework-server.mjs` are recorded in item 44 (a).
+- **`K/README.md`:** the `/drafts` item is replaced, and the `docs/` row is updated as design D6, step 4, says. Residue `grep` finds no `/drafts` outside `adopted-drafts`.
+- **Paseo:** in `K/framework.md`, Paseo appears only in Kit source and Notes text (lines 1559, 1601, 1655, 1818, 1849, 4191), not in rule or command statements.
+- **Pointers into the drafts folder:** the `drafts/` pointers left in K are historical (`docs/review-design.md`), mean change-folder drafts (`templates/change/tasks.md:20`), or sit in a template comment (`templates/change-ledger/origin.md`).
+- **Escalations:** each one (S2, S3, the owner's stop, L2, L3, the owner-requested review, the planning mapping rows) has a Plan Review Stage 2 with a disposition, a bounded Change Update, `openspec validate --strict` and a practice archive.
+- **Owner's answers:** OA1 to OA14 are kept word for word. The owner approved deferring Q2 to Q9, and that is recorded.
+- **Script change:** the change to `C/bin/adopt.mjs` after the baseline (`⟨sp⟩` normalization and `supersedes`) is change-local apparatus and stays within tasks 3.2 and D2.
+- **Planning ledger rows:** R1258 and R1259 were added by a bounded correction. The cause is recorded honestly: Automated Evidence 2's planning run read the base `framework.md`.
+- **L3:** L3 was launched without the owner. This is disclosed in the evidence, STATUS and Plan Review, and the owner ratified the result.
+- **Effect envelope and records:** STATUS has one A4b section in the right place. HANDOFF 43 (d) is done, item 44 was added, and §c says 44 items.
+
+## Limitations
+
+- **Nothing was run.** No shell was available, so I ran none of the script's commands (`units`, `check register/sweep/ops`, `build`, `verify`, `always-on`), nor `check-framework.mjs`, `check-server.mjs`, the twelve mapping-checker runs, `openspec validate`, `git log`, `git diff --check` or the practice archive. Every pass result is taken from `C/evidence.md` and its saved outputs, not reproduced.
+- **The sha256 equality was not recomputed.** I did not check that the adopted always-on set equals L3's `rules.md`. The candidate folders under `~/.cache/osgk-work/a4b/` are outside the repository and were not read.
+- **Most of the `framework.md` diff was not read.** It runs to about 2,200 lines. I did not check it operation by operation against the 434 operations, `register.md`, `sweep.md` or `ops/*.md`. Correctness of placement and wording, apart from the passages named above, is not verified.
+- **Live-proof transcripts and the apparatus** under `C/live-check/` were not inspected beyond the summaries in `evidence.md` and `plan-review.md`.
+- **Mapping-checker strength after the move:** HANDOFF item 43 (e) says the review, execute and complete checkers skip drafts-only checks once the drafts are gone. Whether they still trace the routes and steps that K-only operations (S3, F1) added to those actions was not checked.
+- **Sessions:** I did not check sitting session ids, archives or requested-versus-observed model pairs.
+- **Not reviewed:** the two copies of the template examples (`templates/examples/**`) and `schema/action-schema.md` beyond the diff headers.
+- **Other limits:**
+  - The full pre-integration check was not run by Execute either; Change Complete owns it.
+  - Human Acceptance 1 is pending, and this review infers nothing about it.
+  - I did not check whether the runtime roadmap picks up HANDOFF items by some convention other than citing them (relevant to Finding 2).

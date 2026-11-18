@@ -169,3 +169,23 @@ After 9.4, Change Execute closes under its own rules: the pre-integration
 check, the `execute:` checkpoint, and the handoff to Change Review. The
 handoff names `K/framework.md` and `N/for-owner.md` as what the owner
 reads for Human Acceptance 1.
+
+## 10. Corrections after Change Review round 1
+
+`C/findings.md`, round 1, and `C/plan-review.md`, "Change Review round 1".
+
+- [ ] 10.1 Correct the two adapter documents (Review Finding 3; design D8, "Later corrections").
+  - Copy `C/corrections/60-corrections.md` to `N/ops/60-corrections.md`, byte for byte (`cmp` prints nothing).
+  - Run the script's `check ops`. Expected: `ok`, 442 operations. Run `apply kit`. Expected: `ok`, and `git status` shows changes only to `K/docs/cutover-adapter.md` and `K/docs/harness-adapters.md`.
+  - Run the script's `verify`, saved as `C/evidence/verify-2.txt`. Expected: `ok`. Run `always-on` on `K/framework.md`. Expected: sha256 `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`, unchanged, so no live run is needed. From K, `node bin/check-framework.mjs` (41 `ok`) and `node bin/check-server.mjs` (0 problems).
+  - In `W/history/adopted-drafts/README.md`, section "Adopted by A4b", add one sentence: the two adapter documents under `K/docs/` were reworded after adoption by OP-C1 to OP-C8 (`conversion/adoption/ops/60-corrections.md`), and the retired drafts keep the sections as drafted.
+  - Commit `A4b corrections`.
+- [ ] 10.2 Record LC1 as a limitation (Review Finding 1; `C/plan-review.md`, OA12).
+  - `C/evidence.md`: in the paragraph that starts "**Result.** LC1 and LC3 pass on candidate 2", and in the sentence of section 9.3 that says "LC1 and LC3 pass", replace the verdict with: "LC3 passes on candidate 2; its unlabelled probe rests on L3 alone. LC1 is a recorded limitation: L2, its valid run on candidate 2, gave 2 of 3, which the owner's answer OA12 records as a limitation. L3's 3 of 3 for LC1 came from a rerun that design D5 forbids, and is context, not the verdict." Leave each batch's own summary line as it is.
+  - `W/STATUS.md`, the A4b section: in the live-results table, LC1's verdict becomes "recorded limitation (L2: 2 of 3; L3's 3 of 3 was a rerun the design forbids)". The sentence that says the runtime must prove LC2 and LC4 before cutover names LC1, LC2 and LC4.
+  - `W/HANDOFF.md` item 44 (e): add, as the first proof it lists: "prove the say-back before a DIRECT change in the adopted rule set (LC1: 2 of 3 on the adopted text in its valid run)".
+  - Commit `A4b records corrected`.
+- [ ] 10.3 Close the correction.
+  - Run the checkpoint whitespace check against `git merge-base HEAD main`, and `openspec validate adopt-remaining-drafts --strict`. Expected: no finding; valid.
+  - Record tasks 10.1 and 10.2 in `C/evidence.md` under "Corrections after Change Review round 1", with each check's result and which earlier results are reused (the mapping checkers and the live proofs are not affected: no ledger, action or always-on text changed).
+  - Checkpoint, and hand off to Change Review.
