@@ -78,3 +78,60 @@ this session, then Change Update. The corrections then run in a new
 Change Execute session under the plan's confirmed execution authority,
 and its delivery returns here for round 2. Human Acceptance is not
 opened.
+
+## Round 2 (2026-11-18)
+
+### Preflight
+
+- **Entry:** automatic, the corrected delivery returned from Change
+  Execute to this planner session. Round 2 of the current count.
+- **Placement:** branch `change/weight-design-catalogue`, the same
+  worktree, tip `97b6435ffd6af4ec68cebbfe987cb07a79a23a33`, clean.
+  Baseline: `559e2bcb0`, the plan Plan Review round 3 returned stable.
+- **Scope packet:** nine commits, 13 files: F, S, RM and CW in K;
+  `evidence.md`, three evidence files, `mechanics-mapping.md`,
+  `w2-input.md`, `cutover-cost-recommendation.md` and `tasks.md` in this
+  folder.
+- **Coverage:** `bounded`, a delivery returned after a review
+  correction. Stage 1 runs in this session; no reviewer is dispatched.
+- **Checks run here:** 42 of 42 tasks complete; `openspec validate
+  --strict` valid; `check-framework.mjs` 41 `ok` and no failure;
+  `check-server.mjs` `0 problems`. `skip_specs` still holds.
+
+### Stage 1 (context-integrated) and Stage 2
+
+| Finding | Observed at `97b6435ff` | Result |
+|---|---|---|
+| RF1 | The old sentence is nowhere in F. All 37 not-built sentences were read: 7 say stop and report, 18 name today's command or the call wrapped, 12 say what to read or do by hand where nothing reserves it | Corrected |
+| RF2 | F:1794 says "once, as they were said"; `branch-cleanup` Effects has "a route that publishes nothing, as `change.complete`'s local-only route"; `evidence.md` 11.2 records the reading of the "already there" rows | Corrected |
+| RF3 | No path into this change folder and no "map above" remains in K | Corrected |
+| RF4 | S §8 states the rule and the mark; S §8b cites "A command's first paragraph"; `w2-input.md` lists the exceptions | Corrected, with the limits below |
+| RF5 | The script counts the packet message; the v1 run is 374,911 bytes (launch 11,473) | Corrected |
+| RF6 | The prompts and CW carry the corrected wording; Human Acceptance 1 lists the six cards over their limit until their commands are built | Corrected |
+
+No new defect that blocks acceptance was found.
+
+**Nonblocking, recorded:**
+
+- `evidence.md` 10.3 still gives round 1's interim total (1,086,598; it
+  is 1,090,260) and names three long first paragraphs; `w2-input.md`
+  holds the current list, which adds `plan-readiness` and
+  `change.write`.
+- Twelve continuation paragraphs in `session` and `session-label` have
+  no lead; listed for W2.
+- The C1 renderer shows no route command; noted for W2.
+- The executor's `close-source` was refused as already archived. No
+  effect on the delivery.
+
+**Automated Evidence 1 to 10:** the executor's round 2 results are in
+`evidence.md`, "Round 2". The presiding session reran the checkers and
+the validation, and read the corrected text. The projection and the
+sentence check were not rerun here.
+
+**Result:** stable. The delivery is ready for Human Acceptance 1 to 3.
+What it means for the confirmed outcome: the baseline, the budget, the
+delivery design, the catalogue and the W2 input are delivered. The
+designed small change is heavier than the measured v1 run (656,452
+against 374,911 bytes), which the budget admits as a growth limit and
+the owner decides at acceptance. No live run proves agents follow the
+lighter cards; that is W2's and C3's.
