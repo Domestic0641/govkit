@@ -123,3 +123,29 @@ Recorded in `plan-review.md`, round 1, "Owner decision".
   recommended, the owner answered "Ok". The approved mutation surface
   "framework.md (research item only)" becomes "framework.md (research item,
   plus these two phrases)". Nothing else in the authority block changes.
+
+## Owner answer at Plan Review round 3 (2026-11-18)
+
+Recorded in `plan-review.md`, round 3, items E3 and E4.
+
+- **Question.** "Do you approve A and B as recommended, along with running
+  the corrected plan?"
+  - **A:** derive a `withdrawn` change state from P's branch
+    `archive/change/<name>`, and treat its open follow-ups as orphaned
+    (gap G4).
+  - **B:** find uncommitted idea and follow-up drafts in every registered
+    worktree of the repository, through a new `record.mjs drafts`,
+    `follow-up list` and `sequence-status`. This is gap G10 and the
+    roadmap's proof line from `42d0bb2cb`. The question showed the simpler
+    option of the primary and current checkouts only, and why it was not
+    recommended.
+- **Answer.** The owner answered "Approve".
+- **Effect on the authority block.** It adds Automated Evidence 10 and
+  the read-only reading of the registered worktrees' draft folders. The
+  approved mutation surfaces do not change: the new code is under
+  `openspec-kit2/bin/**`, and `README.md` and this change folder were
+  already approved. The approval also covers Change Execute once Plan
+  Review finds the corrected plan stable.
+- **Merge of `origin/main` (task 10.1).** It falls under the operations
+  standard and Plan Review's correction authority, not this answer. It
+  adds no edit surface.

@@ -52,7 +52,7 @@ than the `basis` rename, and anything W1 defines (D10).
 | `K/bin/lib/state.mjs` | Derived idea state, change state and sequence item status (D6). |
 | `K/bin/lib/view.mjs` | The grouped view (D8). |
 | `K/bin/lib/follow-ups.mjs` | The five verbs of the follow-up helper (D9). |
-| `K/bin/record.mjs` | CLI: `write`, `read`, `view`, `commit`, `publish`. |
+| `K/bin/record.mjs` | CLI: `write`, `read`, `view`, `commit`, `publish`, `drafts` (round 3). |
 | `K/bin/sequence-status.mjs` | CLI for helper `sequence-status`. |
 | `K/bin/follow-up.mjs` | CLI for helper `follow-up`. |
 | `K/bin/check-records.mjs` | The check (D12). |
@@ -240,6 +240,38 @@ are read from `openspec/changes/archive/<yyyy-mm-dd>-<name>/` at the
 default ref. The function does not fetch: the caller decides when to fetch,
 under the publication policy.
 
+**Withdrawn changes** (owner, Plan Review round 3, A).
+`archiveBranches(repo, {remote = 'origin'})` lists
+`refs/heads/archive/change/*` and `refs/remotes/<remote>/archive/change/*`
+by change name, each with its tip. D6 uses it only to derive `withdrawn`.
+An archive branch is never read as an active change, and its records are
+not read (D6).
+
+**Drafts** (owner, Plan Review round 3, B; roadmap C2 at `42d0bb2cb`).
+`listDrafts({repo, remote = 'origin'})` finds the drafts not yet committed:
+
+1. It reads `git worktree list --porcelain`. That gives the primary
+   checkout and every registered worktree, each with its branch or
+   `detached`. A `bare` entry is skipped. An entry whose folder is missing
+   or marked `prunable` is reported as not readable.
+2. In each checkout's working tree it lists the files under `ideas/` (any
+   depth) and the `*.md` files directly under `follow-ups/`. It reads them
+   from disk, and runs no Git command that writes.
+3. It compares each file with the same path at the `ideas` tip that
+   "Which `ideas` tip is read" chooses. The result is `same`, `changed` or
+   `new`. Only `changed` and `new` are uncommitted.
+4. It returns `{kind: idea | follow-up, path, checkout, branch, committed}`
+   for each draft, plus the checkouts it could not read. A file that
+   disappears while it is read is reported as not readable, not as an
+   error.
+
+Only this host's registered worktrees are seen. A draft on another host,
+or in a clone that is not a worktree of this repository, is not, and every
+caller's output says so in one line. F's `follow-ups` rule says that the
+next action reads the draft paths and reports what is uncommitted as a
+finding. These callers do that: `record.mjs drafts`, `follow-up list` (D9)
+and `sequence-status` (D7).
+
 **Which `ideas` tip is read.** The local `ideas` branch, unless it does not
 exist or is an ancestor of the published `<remote>/ideas`; then the
 published one. When the two have diverged, both are read, the local file
@@ -277,10 +309,17 @@ for scratch change branches. B3's method, as P's D4 states it:
    the local branch's value read in step 1, or the all-zero id when the
    local branch did not exist. Git refuses the update if the local branch
    moved or appeared: that is the old-tip guard.
-8. If the guard refused, read the new tip. If any of this call's paths has
-   a different blob at the new tip than at `old`, another session wrote the
-   same file: stop with a conflict error naming the paths. Otherwise go
-   back to step 3 on the new tip. After `tries` attempts, stop and report.
+8. If the guard refused, read the new tip. If any commit the new tip has
+   and `old` lacks touched one of this call's paths (`git log --format=
+   --name-only <old>..<new tip> -- <paths>` names one), stop with a
+   conflict error naming the paths. When there was no `old`, every commit
+   reachable from the new tip counts. Otherwise go back to step 3 on the
+   new tip. After `tries` attempts, stop and report. This is P's adopted
+   rule (S §7, "Where a commit lands"; `docs/infrastructure-requirements.md`
+   §3): rebuild only when the new commits "touch none of the route's
+   paths". A file changed and then changed back still counts as touched.
+   The executor compared this rule with P at task 8.3, and the comparison
+   at Plan Review round 3 replaced an earlier rule that compared blobs.
 
 Every stop leaves the drafts in place and the branch as another session
 left it: nothing is lost. A path missing from the working tree is refused;
@@ -304,12 +343,15 @@ no deletion is needed (follow-ups keep their file; ledgers are append-only).
    rebuilt from its own changed paths (`git diff-tree -r --no-commit-id
    --no-renames --root <commit>`) in a temporary index, with its message, author and author
    date kept (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_AUTHOR_DATE`). If
-   a path it changes was also changed on the remote since the merge base,
-   stop with a conflict error naming it. When the local and fetched tips
-   have no merge base (two histories started apart, for example before
-   step 1 of the guarded commit existed on one host), every local commit
-   the remote lacks is rebuilt the same way, and a path conflicts when the
-   fetched tip holds it with a different blob.
+   any remote commit since the merge base touched a path it changes (`git
+   log --format= --name-only <base>..<remote>/<branch> -- <path>`), stop
+   with a conflict error naming it. Whether the blobs are equal does not
+   matter: this is the same touched-paths rule as step 8 of the guarded
+   commit. When the local and fetched tips have no merge base (two
+   histories started apart, for example before step 1 of the guarded
+   commit existed on one host), every local commit the remote lacks is
+   rebuilt the same way. A path then conflicts when any commit reachable
+   from the fetched tip touched it.
 4. Move the local branch to the rebuilt tip with the old-tip guard, then
    push again. After `tries` attempts, stop and report. The local commits
    stay on the local branch until a rebuild succeeds.
@@ -357,12 +399,24 @@ archived or withdrawn"; P's D2):
 | State | When |
 |---|---|
 | archived | A folder `openspec/changes/archive/<yyyy-mm-dd>-<name>/` exists at the default ref. |
-| active | Not archived, and either a `change/<name>` branch (local or published) is not merged into the default ref, or `openspec/changes/<name>/` exists at the default ref (the placement before P). |
-| unknown | Neither. |
+| active | Not archived, and a `change/<name>` branch (local or published) is not merged into the default ref (F `active-changes`: "until completion its folder exists only on that branch"). |
+| withdrawn | Not archived, not active, and a branch `archive/change/<name>` exists, local or published (F `active-changes` and `branch-cleanup`; owner, Plan Review round 3, A). |
+| unknown | None of these. |
+
+A change with both `change/<name>` and `archive/change/<name>` is active.
+F says it "counts as active until `branch-cleanup` … has moved its tip to
+`archive/change/<name>` and removed `change/<name>`". A change folder on
+the default ref with no branch is not active. That was the placement before
+P, and round 3 removed the rule (task 8.3).
 
 Each result also says whether the change's ledger has a completion entry,
-which item status needs. A withdrawn change is not derived yet: P's D5
-decides how a withdrawn change is kept, and P is not adopted (gap G4).
+which item status needs. Item status and idea state read origin and
+completion entries only from active and archived changes, as F's
+`sequence.item-status` says ("The entries of active changes are read from
+their branches …, those of archived changes from the default branch's
+archive"). A withdrawn change is listed with its state, but its ledger is
+not read. An item named only by a withdrawn change is therefore not
+started.
 
 **Idea state** (F Information `idea-ledger`, Definition; routing "What
 closing is", F ~1381; S §7):
@@ -395,6 +449,10 @@ as a property: S §7 and F forbid a written state.
   of `ideas` read; then one line per item: number, name, status, and the
   change behind it with its state and the commit its ledger was read at.
   With `--json`, the same as an object.
+- After each sequence, it prints that idea's uncommitted drafts from
+  `listDrafts` (D5) as finding lines: `uncommitted: <path> in <checkout>`.
+  Statuses are derived from committed records only, so a draft never
+  changes a status (owner, Plan Review round 3, B).
 - Read-only. It needs no agent judgment (F, `sequence-status`).
 
 ### D8. The grouped view
@@ -470,8 +528,12 @@ that checkout's working tree. Committed follow-ups are the files under
   without it; `authority` is the owner's words or `none yet`; `note` is
   empty. The body must have the nine headings of the template, in order;
   the helper refuses a note without them. It prints the id.
-- **`list`** returns committed follow-ups and drafts together. A draft that
-  differs from the committed file, or has none, is marked `uncommitted`.
+- **`list`** returns committed follow-ups and drafts together, the drafts
+  from every checkout `listDrafts` reads (D5). A draft that differs from
+  the committed file, or has none, is marked `uncommitted`, with the
+  checkout it is in. When two checkouts hold different drafts of the same
+  id, both are listed, each with its checkout. `point`, `done` and `drop`
+  act on the current checkout's draft only.
   Filters (F, `follow-up`):
   - `--for <target>`: `status: open` and `for` equal to the target;
   - `--origin <target>`: the header's `idea` or `change` equals the target,
@@ -479,8 +541,10 @@ that checkout's working tree. Committed follow-ups are the files under
   - `--new-idea`: `status: open` and `for` starting `new idea:`;
   - `--unconfirmed`: `status: unconfirmed`;
   - `--orphaned`: `status: open`, `for` not a new idea, and the destination
-    is a closed idea (D6), an archived change (D6), or a name that matches
-    no idea on `ideas` and no change (D6 `unknown`).
+    is a closed idea (D6), an archived or withdrawn change (D6), or a name
+    that matches no idea on `ideas` and no change (D6 `unknown`). F's
+    "Orphaned follow-ups" makes a withdrawn change's open follow-ups
+    orphaned once `change/<name>` is removed.
 - **`point <id> <destination> --owner "<words>"`** sets `for` and
   `status: open`. When the follow-up was `unconfirmed`, it sets `authority`
   to the owner's words. When the destination differs from `for`, it adds
@@ -502,12 +566,12 @@ a duplicate key. Until the design settles it, each addition is a clause
 appended to the one line, separated by ` · ` (gap G1).
 
 **Alternatives considered.** (i) Write drafts under `.git/`: P's D3
-rejects it. (ii) Read drafts from every worktree, for example through
-`git worktree list`: F's `follow-up` Kit source leaves "how it makes
-uncommitted follow-up files visible to the next action" to item A1d, which
-is done and built none of it, and `K/docs/rule-mechanics.md` lists finding
-the files not yet committed as still to build. This change reads the
-current checkout's drafts only and records the limit as gap G10.
+rejects it. (ii) Read drafts from the primary checkout and the current
+one only: it misses a follow-up for change X drafted in change Y's
+worktree. The owner chose every registered worktree (Plan Review round 3,
+B). F's `follow-ups` rule still says how the next action reads drafts "is
+left open for roadmap item A1d". The roadmap now gives the question to C2
+(`42d0bb2cb`), but this change does not edit that sentence (gap G13).
 
 **The header of `add`.** F says `add` "writes the record header from the
 session's label". Session labels do not exist until C3's `session-label`,
@@ -534,8 +598,9 @@ Review reviews it. That update:
   helper. The built parts are the writer of `record-header`,
   `sequence-status`, the `follow-up` verbs and filters, the derived state
   and `git-store`. Any difference is planned in that update;
-- compares the storage parts with P's adopted text (D11), since P is
-  adopted before W1;
+- checks P's adopted text again only where it changed after the merge of
+  task 10.1. The full comparison was made at task 8.3, and group 10
+  corrects its differences (D11);
 - reruns the full check set, including Automated Evidence 4 to 6, on a
   base that contains P and W1.
 
@@ -568,6 +633,19 @@ the default branch before P is adopted, and the storage proofs are rerun
 after P in the Change Update of D10. That rerun is the bounded update the
 roadmap names.
 
+**What happened (Plan Review round 3).** P was archived before task 8.3.
+The comparison found that points 1 and 5 matched. Point 2 differed, and
+with it point 3: the rebuild rule compared blobs, where P says "touch none
+of the route's paths". Point 4 differed too: a change folder on the default
+branch counted as active. Group 10 makes the bounded update now:
+
+- it merges `origin/main`, which contains P, into this branch (task 10.1);
+- it corrects both rules (D5 step 8 and publish step 3; D6);
+- it reruns the full check set on that base, including Automated Evidence
+  4 to 6.
+
+The update after W1 no longer needs to make the P comparison (D10).
+
 **Gaps.** `design-gaps.md` in this folder lists each case the adopted text
 does not settle. For each: an id, the passage, the case, what the tool does
 now, and a suggested destination. The owner routes them at acceptance
@@ -581,15 +659,17 @@ owner then. Known at planning:
 | G1 | `note` "gains one line" per pointing, but the header allows one `note` line. | Clauses on one line, separated by ` · `. |
 | G2 | The form of the origin entry's `item` value is not fixed. | Accept the item number or its heading text. |
 | G3 | The follow-up header's `route` is "the route that committed it", but `add` runs before any route. | `add` requires `--route` from the caller. |
-| G4 | A withdrawn change is not derivable until P is adopted. | Not derived; such a change is `unknown`. |
+| G4 | A withdrawn change is not derivable until P is adopted. | Closed at round 3 (owner, A): `withdrawn` from `archive/change/<name>` (D6). |
 | G5 | The state of an idea with no intent entry. | `undetermined`. |
 | G6 | An item named by more than one change whose states disagree. | `undetermined`. |
 | G7 | Whether a `realized` idea counts as closed for `--orphaned`. "What closing is" lists only absorbed, withdrawn and superseded. | Not closed, so not orphaned. |
 | G8 | A concurrent update to the same follow-up between its draft and its commit is not detected, because the draft records no base. | The guard covers moves during the commit call only. |
 | G9 | F `follow-up`, "What `add` fills in": the header comes "from the session's label", which does not exist until C3's `session-label`. | `add` takes the header fields from the caller. Suggested destination: C3. |
-| G10 | F `follow-up`, Kit source: visibility of uncommitted follow-ups is left to A1d, which is done and built none of it; `K/docs/rule-mechanics.md` lists it as still to build. | Drafts in the current checkout only. Suggested destination: the owner (C3 or later; candidate: `git worktree list`). |
+| G10 | F `follow-up`, Kit source: visibility of uncommitted follow-ups is left to A1d, which is done and built none of it; `K/docs/rule-mechanics.md` lists it as still to build. | Closed at round 3 (owner, B): `listDrafts` reads every registered worktree (D5). |
+| G13 | F `follow-ups` rule, "In every action": how the next action reads drafts "is left open for roadmap item A1d", but the roadmap now gives it to C2 (`42d0bb2cb`), and this change builds it. | F is not edited (design text changes only for D4). Suggested destination: W1, or the next F edit, to point the sentence at C2's `listDrafts`. |
 
-The executor adds any further gap found while building.
+The executor adds any further gap found while building. G11 and G12 were
+added at execution and are in `design-gaps.md`.
 
 ### D12. `check-records.mjs`
 
@@ -627,7 +707,10 @@ Sections:
 5. **Change branch read.** In a scratch repository with a default branch
    and a bare remote: a ledger on an unmerged local `change/x`, and one on
    `change/y` that exists only as `origin/change/y`. Both are read; a merged
-   `change/z` is reported merged; `archive/change/w` is not listed; `git
+   `change/z` is reported merged; `archive/change/w` is not listed as a
+   change branch, and change `w` is `withdrawn`; a change `v` with both
+   `change/v` and `archive/change/v` is active; a change `u` with only a
+   folder `openspec/changes/u/` on the default branch is not active; `git
    status --porcelain`, the index and `HEAD` are the same before and after.
 6. **Guarded commit.** `commitFiles` on `ideas` with a `beforeUpdate` that
    commits another file to `ideas` once. The first update is refused, the
@@ -637,7 +720,9 @@ Sections:
    commits in a clone that has only `origin/ideas`: the result's parent is
    the `origin/ideas` tip, and no new root exists. A fourth case commits to
    a branch checked out in a worktree: it is refused, naming the worktree,
-   and no ref moves.
+   and no ref moves. A fifth case changes the same path in `beforeUpdate`
+   and then changes it back in a second commit: the call stops with a
+   conflict naming the path (round 3).
 7. **Publish retry.** Clone A and clone B of a bare repository. B commits
    and publishes to `ideas`; A commits a different file and publishes. A's
    first push is rejected; the retry succeeds without force; the bare
@@ -646,6 +731,8 @@ Sections:
    `origin/ideas`, commits and publishes: the push is a fast-forward. Two
    repositories whose `ideas` histories have no common commit: disjoint
    paths are rebuilt and published; the same path stops with a conflict.
+   A remote that changed A's path and changed it back: the publish stops
+   with a conflict (round 3).
 8. **Sequence status replay.** Make a scratch clone of this repository
    (`git clone --no-local`), and at once point its `origin` at a new bare
    repository in the temporary folder (the rule in "Scratch clones" above).
@@ -680,10 +767,23 @@ Sections:
     follow-up; `done` and `drop` others; publish; a second clone fetches and
     lists them. Each filter returns exactly the expected ids, including
     `--orphaned` for a follow-up whose destination is an archived change,
-    one for a closed idea and one for a name that matches nothing. Each verb
-    changes only the header lines D9 names, and never the body.
+    one for a closed idea, one for a withdrawn change and one for a name
+    that matches nothing. Each verb changes only the header lines D9 names,
+    and never the body.
+    **Drafts (round 3, Automated Evidence 10).** Write an idea draft under
+    `ideas/` in the primary checkout and a follow-up draft in the
+    `change/x` worktree. Then, from a worktree on `change/y`:
+    - `record.mjs drafts` lists both, each with its checkout;
+    - `follow-up list` lists the follow-up draft as `uncommitted`;
+    - `sequence-status` prints the idea draft as a finding, and every
+      status is unchanged.
+    After both are committed with `commitFiles`, none is reported as
+    uncommitted. A worktree whose folder was deleted is reported as not
+    readable.
 11. **Derived states.** Fixture ledgers for each row of D6's idea and change
-    tables, and each gap case returning `undetermined` with its gap id.
+    tables, including `withdrawn` and the both-branches case, and each gap
+    case returning `undetermined` with its gap id. A sequence item named
+    only by a withdrawn change is not started.
 
 Sections 1 to 4 and 9 read K's files; the rest use only the temporary
 folder. Section 8 also reads this repository (the clone source and the
@@ -707,8 +807,14 @@ seconds and needs no network. It is not added to v1's `tests/`.
   the planner; it does not edit examples beyond D4.
 - [The replay depends on the roadmap at `001383614`] → pinned to that
   commit, so later roadmap edits do not change the check.
-- [A rebuild on retry could hide another session's write] → D5 stops on any
-  path both sides changed.
+- [A rebuild on retry could hide another session's write] → D5 stops when
+  another commit touched any of the paths, even if the content ends up the
+  same (P's rule).
+- [Another checkout's drafts change while they are read] → each file is
+  read once; a file that disappears is reported as not readable, and the
+  result says which checkouts were read.
+- [The merge of `origin/main` conflicts] → `git merge-tree` showed it clean
+  at round 3. A conflict at task 10.1 stops the work for the planner.
 - [Git's output differs by locale or version] → the publish reads
   `--porcelain` status flags with `LC_ALL=C` and treats anything but a
   `[rejected]` fetch-first or non-fast-forward line as a non-retryable
@@ -732,9 +838,9 @@ changes. `.openspec.yaml` sets `skip_specs: true`.
 
 | Document | Treatment | Owner and readers | Proof |
 |---|---|---|---|
-| `K/README.md` | Add rows to the "What is here" table for `bin/record.mjs`, `bin/sequence-status.mjs`, `bin/follow-up.mjs` and `bin/check-records.mjs`, and one short section "Records" with the three commands and the check, in the style of "Render a card". | Kit maintainers; C3's builders | Task 8.1; read at Change Review. |
+| `K/README.md` | Add rows to the "What is here" table for `bin/record.mjs`, `bin/sequence-status.mjs`, `bin/follow-up.mjs` and `bin/check-records.mjs`, and one short section "Records" with the three commands and the check, in the style of "Render a card". Round 3 adds `record.mjs drafts` and one sentence on what drafts are found and the host limit. | Kit maintainers; C3's builders | Tasks 8.1 and 10.5; read at Change Review. |
 | F, research item and the two phrases of D4, and the research templates and examples | The `basis` rename only (D4). | Design readers | Task 2.1; D4's search finds nothing. |
-| `design-gaps.md` (this folder) | New support record (D11). | The owner, at acceptance | Task 8.2. |
+| `design-gaps.md` (this folder) | New support record (D11). Round 3 marks G4 and G10 closed and adds G13. | The owner, at acceptance | Tasks 8.2 and 10.5. |
 
 No other document changes. `K/docs/rule-mechanics.md` still says how
 follow-ups are committed "is not designed"; P's plan replaces that sentence,
@@ -754,8 +860,20 @@ Beyond editing, building, testing and recording in the approved paths
 and `K/bin/lib/` of D1; the D4 edits to F's research item and the two
 phrases in `idea.intent` and `research.execute`,
 `K/bin/check-framework.mjs`, `K/bin/lib/framework.mjs` and the three
-research template and example files; `K/README.md`), delivery needs one
-kind of effect:
+research template and example files; `K/README.md`), delivery needs these
+effects:
+
+- **One merge** of `origin/main` into `change/build-ledger-layer` (task
+  10.1, Plan Review round 3), after `git fetch origin`, which updates only
+  remote-tracking refs. It brings P and the roadmap's reconciliation into
+  the branch, under the operations standard ("merge default history; do
+  not rebase"). The merge adds no edit surface: the files it brings are
+  not edited. A conflict stops the work for the planner.
+- **Reading draft folders.** `listDrafts` reads, without writing, the
+  `ideas/` and `follow-ups/` folders of this repository's registered
+  worktrees when the executor runs the helpers here while debugging.
+
+Throwaway Git repositories:
 
 - **Host:** this Linux VPS only.
 - **Kind:** throwaway Git repositories: scratch repositories, clones of
@@ -770,10 +888,12 @@ kind of effect:
   bare repository inside the temporary folder immediately after `git
   clone`, before any other command; the check does this through one
   function. The executor never runs `record.mjs publish` in a clone whose
-  remotes were not set this way. No network, no paid model calls, no
-  change to this repository's refs, configuration, index or working tree
-  (the clone source is read only), and no change to Git configuration
-  outside the scratch repositories.
+  remotes were not set this way. No network except the `git fetch origin`
+  of task 10.1; no paid model calls; no change to this repository's refs,
+  configuration, index or working tree except the commits and the merge on
+  `change/build-ledger-layer` and the remote-tracking refs that fetch
+  updates (the clone source is otherwise read only); and no change to Git
+  configuration outside the scratch repositories.
 - **Recovery terms:** each run starts from a new temporary folder and holds
   the repository's committed state fixed. A failed run may be rerun freely;
   leftover folders under `os.tmpdir()` whose names start with the check's

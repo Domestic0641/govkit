@@ -546,3 +546,62 @@ Not stable. E1, E2 and E5 go to a bounded Change Update in this session.
 E3 and E4 need an owner decision first, because they change protected
 meaning. One question goes to the owner, and the Change Update waits for
 the answer. Expected coverage: `bounded`.
+
+### Owner decision (2026-11-18)
+
+The owner answered "Approve", which approves A (E3) and B (E4) as
+recommended and covers running the corrected plan. The answer is recorded
+in `confirmed-meaning.md`.
+
+**Minimum sufficiency, after the meaning changed.**
+
+- **Baseline:** C2's outcome, plus the roadmap's new proof line for drafts.
+- **Material difference:** C2 now has one more derived state, a reader for
+  drafts with three callers, and one more Automated Evidence line (10).
+- **Work removed or routed:**
+  - P's comparison leaves the update after W1 and moves to group 10.
+  - F's A1d sentence is routed as G13 and not edited.
+- **Complexity retained, and why:** the reader covers all registered
+  worktrees, because P places a change's follow-up drafts in that change's
+  worktree. A cheaper reader would miss them.
+
+### Change Update (same session, bounded)
+
+Changed paths, all in `openspec/changes/build-ledger-layer/`:
+
+- **`proposal.md`:**
+  - Origin: what happened with P at execution, the roadmap reconciliation,
+    the owner's decision, and the base, now published;
+  - What Changes 2, 5 and 6;
+  - Boundaries: the archive branch is read, never created; the host limit
+    on drafts; G4, G10 and G13;
+  - Impact: the merge;
+  - Automated Evidence 4, 5 and 6 gain cases, and 10 is new.
+- **`design.md`:**
+  - D1: `drafts`;
+  - D5: "Withdrawn changes", "Drafts", step 8 and publish step 3 (E1);
+  - D6: change state and the withdrawn-change reading (E2, E3);
+  - D7: draft findings;
+  - D9: `list`, `--orphaned` and alternative (ii) (E4);
+  - D10: the P bullet;
+  - D11: "What happened", and G4, G10 and G13;
+  - D12: sections 5, 6, 7, 10 and 11;
+  - Risks, the Documentation Plan, and the Effect envelope (merge and
+    draft reads; E5).
+- **`tasks.md`:** group 10 (tasks 10.1 to 10.7) and the Workflow
+  follow-up. Ticked tasks are unchanged.
+- **`confirmed-meaning.md`:** the owner's answer.
+
+**Preserved:**
+
+- decisions 1 to 4;
+- RF1 to RF8;
+- D2 to D4 and D8;
+- Automated Evidence 1 to 3 and 7 to 9, and Human Acceptance 1;
+- the models;
+- `skip_specs: true`.
+
+**Invalidated proof:** the evidence for sections 5, 6, 7, 10 and 11 at
+`93c4ef790` stands as a record of the old rules. Task 10.6 reruns
+everything on the merged base. Expected coverage of the return:
+`bounded`.

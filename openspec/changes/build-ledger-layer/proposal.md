@@ -35,11 +35,36 @@ cannot be built until this layer exists.
     storage parts with P's adopted text and reruns Automated Evidence 4 to 6
     on a base that contains P (design D10, D11). That is the bounded update
     the roadmap names.
+
+    P was archived during execution
+    (`openspec/changes/archive/2026-11-18-adopt-placement-decision/`, on
+    `origin/main` at `8e92a4ed2`). Task 8.3 compared its adopted text with
+    the build and found two differences: the rebuild rule and the
+    default-branch folder rule. Plan Review round 3 routed both to a bounded
+    Change Update. The bounded update is therefore group 10 of the tasks,
+    which merges the default branch into this one and reruns the checks,
+    not the update after W1 (design D11).
   - **W1** defines the ledger query (H9), the chain reader (H17) and the
     catalogue entries for the ledger and follow-up facts. It has not
     started. The roadmap says those parts wait for W1, and the rest of C2
     may start earlier.
   No other roadmap applies. Planning writes no roadmap file.
+- **Roadmap reconciliation of P's completion** (`origin/main@42d0bb2cb`,
+  reviewed at `1b0d3ccc9`). It gives C2 the job of deciding how the next
+  action finds idea and follow-up drafts that are not committed yet, with
+  the proof line "An uncommitted idea draft and an uncommitted follow-up
+  draft are each found by the next action that reads them". Its review
+  says C2's plan takes the point up through its own update route.
+- **Owner decision, Plan Review round 3 (2026-11-18): "Approve".** The
+  owner approved two additions as recommended (`plan-review.md`, round 3,
+  E3 and E4; `confirmed-meaning.md`):
+  - **A:** derive a `withdrawn` change state from the branch
+    `archive/change/<name>`, as P's adopted text keeps it. This closes gap
+    G4.
+  - **B:** find uncommitted idea and follow-up drafts in every registered
+    worktree of the repository. This closes gap G10 and meets the
+    roadmap's proof line.
+  The approval also covers running the corrected plan.
 - **Owner confirmation, 2026-11-18.** The owner confirmed the protected
   meaning and decisions 1 to 4 as recommended ("Approve and what model
   selections are recommended ."), then the models and the launch of this
@@ -53,9 +78,10 @@ cannot be built until this layer exists.
   worktree, `--verify-session` returned `ready-for-scaffold`, and the
   ordinary preflight passed after the scaffold.
 - **Base and publication.** The base is `origin/main@0d9942017` plus one
-  unpublished docs commit, `001383614`. That commit must be published to
-  `origin/main` before this change integrates. When to publish it is the
-  owner's decision. Policy: balanced.
+  docs commit, `001383614`, which was unpublished at planning. By Plan
+  Review round 3 it had been published: `origin/main` contains it. Task
+  10.1 merges `origin/main`, which contains P, into this branch. Policy:
+  balanced.
 - **Session trace.** The planner session that agreed the meaning with the
   owner is Paseo agent `26fdb52c` (Pi session
   `01a1eca4-9a47-710f-8e60-2e6c1bc0f38d`). This plan was written in the
@@ -95,7 +121,12 @@ only, as C1 did. Nothing is wired into `./osgk`.
    or a property the catalogue does not declare.
 2. **Derived state.** Idea state, change state and sequence item status
    (not started, underway, delivered, dropped) are derived only from what
-   the adopted text states. Where the text does not settle a case, the tool
+   the adopted text states. Change state follows P's adopted text:
+   - active while an unmerged `change/<name>` branch exists;
+   - archived once its archive folder is on the default branch;
+   - withdrawn when only `archive/change/<name>` holds it (owner, round 3,
+     A).
+   A change folder on the default branch no longer counts as active. Where the text does not settle a case, the tool
    reports the case as undetermined and the gap is written up for the owner
    to route. No state is invented here. The confirmed meaning said such a
    gap is "written up as a follow-up". The v2 follow-up list does not exist
@@ -111,8 +142,10 @@ only, as C1 did. Nothing is wired into `./osgk`.
    `task` (open items 7 and 8).
 5. **Git storage, by the owner's option 3 and P's conditions.**
    - Commits to `ideas` use B3's plumbing method, with no checkout. The
-     old-tip guard refuses the commit if `ideas` moved since it was read,
-     and the commit is rebuilt on the new tip and retried.
+     old-tip guard refuses the commit if `ideas` moved since it was read.
+     The commit is then rebuilt on the new tip and retried, but only when
+     the new commits touch none of its paths; otherwise it stops and names
+     them (P's adopted rule).
    - Publishing `ideas` (the part of helper H14 that follow-ups need)
      retries when a push is rejected, and never forces.
    - The reader reads records on `change/*` branches, local and published,
@@ -122,7 +155,10 @@ only, as C1 did. Nothing is wired into `./osgk`.
    `--orphaned`), `point`, `done` and `drop`. Drafts are files in the
    working tree's `follow-ups/` folder, which P makes ignored on the default
    branch. `list` shows the committed `ideas` tip and any drafts not yet
-   committed.
+   committed, from every registered worktree of the repository, each with
+   the checkout it is in. A new command, `record.mjs drafts`, lists the
+   uncommitted idea and follow-up drafts. `sequence-status` reports an
+   idea's uncommitted drafts as a finding (owner, round 3, B).
 7. **The research report's `kind` property becomes `basis`.** The report
    entry has the header line `kind: report` and also a property
    `kind: answered | supplied`, so a reader cannot tell them apart and the
@@ -158,16 +194,22 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   `osgk <name>` is C3's command skeleton.
 - No action or route commands, and no commit trailers chosen here. The
   route commands that call the commit and publish functions are C3's.
-- The archive ref for a withdrawn change and the `.gitignore` lines on the
-  default branch belong to the routes and commands that P assigns them to
-  (C3 and C6).
+- Creating the branch `archive/change/<name>` for a withdrawn change, and
+  the `.gitignore` lines on the default branch, belong to the routes and
+  commands that P assigns them to. This change only reads that branch.
+- Drafts are found on this host only: in the primary checkout and the
+  registered worktrees of the repository. A draft on another host, or in a
+  clone that is not a worktree of the repository, is not seen, and the
+  output says so.
 - How `change.complete` settles follow-ups is C6's. A planner session
   started from a follow-up is R2's.
 - The helper `active-changes` that P proposes is not built here as a
   command. This change builds the function that reads change branches; P's
   helper can wrap it later.
-- Design text changes only for the `basis` rename (design D4). Gaps found in the
-  adopted text are reported, not fixed here.
+- Design text changes only for the `basis` rename (design D4). Gaps found
+  in the adopted text are reported, not fixed here, except G4 and G10,
+  which the owner took into this change at round 3. F's sentence that
+  leaves draft reading to A1d is not edited; that is gap G13.
 - No roadmap writes. No push to a real remote: every push in the checks
   goes to a bare repository in a temporary folder. No Windows host.
 
@@ -187,6 +229,8 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   The owner reads results through the scripts' output.
 - **Checks:** `node bin/check-framework.mjs` and `node bin/check-server.mjs`
   in K must stay clean; `node bin/check-records.mjs` is new.
+- **Branch:** one merge of `origin/main` into `change/build-ledger-layer`
+  (task 10.1). Nothing is rebased.
 
 ## Evidence and Acceptance Plan
 
@@ -197,7 +241,7 @@ edit renames a property (design, "Agent-behaviour surfaces").
 
 ### Automated Evidence
 
-Items 1 to 6 are sections of `node bin/check-records.mjs`, run from K. It
+Items 1 to 6 and 10 are sections of `node bin/check-records.mjs`, run from K. It
 prints one `ok` or `FAIL` line per section and exits 1 on any failure. Its
 other sections (numbering, derived states) are listed in design D12.
 
@@ -236,7 +280,10 @@ other sections (numbering, derived states) are listed in design D12.
 - **Check:** a ledger on an unmerged `change/*` branch is read once from a
   local branch and once from a published branch with no local copy.
 - **Expected result:** both are read; the working tree, index and `HEAD`
-  of the reading checkout are unchanged.
+  of the reading checkout are unchanged. A change kept only on
+  `archive/change/<name>` is reported `withdrawn`, not active. A change
+  with both branches is active. A change folder on the default branch
+  with no branch is not active.
 
 #### Automated Evidence 5: Guarded commit and publish retry
 
@@ -249,8 +296,9 @@ other sections (numbering, derived states) are listed in design D12.
   succeeds on the new tip; both writes are present. The rejected push is
   retried after a fetch and a rebuild, without force; both writes are on
   the bare repository's `ideas`. A rebuild that would overwrite another
-  write to the same file stops and reports, with the drafts kept. The
-  fresh clone's commit has the published tip as its parent, not a new
+  write to the same file stops and reports, with the drafts kept. So does
+  a rebuild where another commit changed the file and then changed it
+  back. The fresh clone's commit has the published tip as its parent, not a new
   root, and its publish is a fast-forward. The commit to a checked-out
   branch is refused.
 
@@ -261,8 +309,22 @@ other sections (numbering, derived states) are listed in design D12.
   then the follow-up is published and listed from a second clone. Each
   filter and each verb is run.
 - **Expected result:** the follow-up is listed in both places; each filter
-  returns exactly the expected ids; each verb changes only the header fields
-  the design names.
+  returns exactly the expected ids, and `--orphaned` includes a follow-up
+  for a withdrawn change; each verb changes only the header fields the
+  design names.
+
+#### Automated Evidence 10: Uncommitted drafts are found
+
+- **Check:** an idea draft is written in the primary checkout and a
+  follow-up draft in a worktree on `change/x`. Then, from a worktree on
+  `change/y`, run `record.mjs drafts`, `follow-up list` and
+  `sequence-status`. Commit both drafts and run the three again.
+- **Expected result:** before the commit, each draft is reported as
+  uncommitted, with the checkout it is in. `record.mjs drafts` lists both;
+  `follow-up list` lists the follow-up; `sequence-status` names the idea
+  draft as a finding and does not change any status because of it. After
+  the commit, none is reported as uncommitted. This is the roadmap's proof
+  line for C2.
 
 #### Automated Evidence 7: The design text still checks clean
 
