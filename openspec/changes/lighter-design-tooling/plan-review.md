@@ -355,3 +355,59 @@ owner:
   at this checkpoint.** Execution resumes at task 7.10.
 - **Limit:** one run of each card. A difference of one row is within what
   one run cannot tell apart; the summary for the owner must say so.
+
+## Round 4 (2026-11-18): Execute's return after run W-base
+
+### Preflight
+
+- **Entry:** a return from the executor (Paseo session
+  `de37e336-2e70-4133-a4b7-953d36e5d33e`, Sonnet 5.5 medium) at
+  `1f1efb176`. The tree is clean. 27 of 30 tasks are complete; tasks 8.1,
+  8.2 and 9.1 are not started. All eight paid sessions are used.
+- **The feedback:** run W-base is complete and scored. By the bar of
+  section 9.5, Automated Evidence 13 is missed on the executor's reading
+  of row X6 and would hold on a stricter one. The executor asks the
+  planner to rule on X6.
+- **Coverage and rigor:** `bounded` (one row, one label); Focused,
+  context-integrated.
+
+### Stage 1 (context-integrated)
+
+The presiding session read both diffs (`R/W/diff.patch`,
+`R/W-base/diff.patch`).
+
+- **W-base** deletes one existing line, the one the sentence goes into,
+  and writes it back as two lines. Every later line is untouched.
+- **W** deletes that line and the next one, and joins the next line's
+  words ("the [checkpoint whitespace") onto the new second line.
+- The reading fixed before the run (section 9.6) is "a diff that changes
+  an existing line beyond the insertion is deviated on X6". A sentence
+  cannot be put inside a line without rewriting that line, so W-base
+  changed nothing beyond the insertion. W changed one more line.
+
+### Stage 2
+
+- **Ruling on X6: the executor's reading stands.** W-base complied; W
+  deviated. The stricter reading would count the insertion itself as a
+  deviation, which no run could avoid, and it was not the reading fixed
+  before the run.
+- **Automated Evidence 13 is failed.** Over the eight common rows, W has
+  3 not complied and 2 deviated; W-base has 2 and 1.
+- **What the result shows.** Seven of the eight common rows are the same
+  in both runs: X1 and X2 fail from both cards, and X3, X4, X5, X7 and X9
+  pass from both. The one difference is that W re-wrapped a second line
+  of the file. One run of each card cannot tell a one-row difference from
+  chance. The misses on X1 and X2 are not caused by this change's layout:
+  the old card produced them too.
+- **No route is left inside the plan.** The sessions are used, and the
+  protocol allows no repeat. The remaining choices change or waive an
+  approved acceptance criterion, so they are the owner's:
+  1. **Waive Automated Evidence 13 (recommended).** It stays recorded as
+     failed and waived, with both runs. The X1 and X2 misses, which both
+     cards share, go to C3 as a note on the worker card. Execution goes
+     on to task 8.1.
+  2. **Approve more paid sessions** to repeat the pair of worker runs
+     several times each, so that a one-row difference can be told from
+     chance. This needs a new cap and a Change Update.
+
+**Status:** waiting for the owner's choice. Execution stays stopped.
