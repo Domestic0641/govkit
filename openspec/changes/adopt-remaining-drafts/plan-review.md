@@ -818,3 +818,59 @@ step. 10 of 11 launches are used; the last is F2's.
 
 **Practice archive at `d8cb4513`:** `passed`; no paths; spec combination
 `passed`.
+
+## Execute escalation: the planning mapping check after adoption (task 8.1)
+
+### Preflight
+
+- **Entry:** automatic, an Execute escalation returned by the helper to
+  this planner session on 2026-11-18 (checkpoint `b80f8196`). Source:
+  `C/evidence.md`, "8.1 The drafts retired: the mapping check fails for
+  planning (not ticked)".
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `b80f8196`; worktree clean.
+- **Blocker count:** a new blocker; cycle 1 of 2.
+- **Execution state:** tasks 6.3, 6.4 (adoption at `bf5d8f92`:
+  `check-framework` 41 `ok`, `check-server` 0 problems) and 7.1 (F2 not
+  needed) done. The drafts are moved and the two READMEs edited; task
+  8.1 is not ticked. 10 of 11 launches used.
+
+### Stage 2
+
+**The blocker.** After adoption the planning mapping checker reports 2
+problems, plain and strict: `idea.intent` routes "left for now" and
+"withdraw" have no ledger row. The adoption caused it, not the move: a
+snapshot before adoption gives 0 problems, one after gives 2.
+
+**Cause.** Routing H-R1 (register AD77; OP-P112, OP-P113) adds the two
+routes to `idea.intent`, which A4a had adopted. The planning ledger has
+rows for that action's two earlier routes (R1174, R1205) and none for
+the new ones. The plan missed it: `check-mapping.mjs` reads
+`framework.md` from the kit and has no `--framework` option, so task
+6.3's "final" run for planning read the base text. That run was not the
+proof of traceability it was planned to be for adopted actions; the run
+after adoption is.
+
+**Disposition: Execute's option A.** Two rows are added to the planning
+ledger, R1258 and R1259, with the exact text in `C/tasks.md` 8.1. Tried
+here on the ledger and then restored: both checker runs report 0
+problems, with two new warnings ("no distillation group lists it"), the
+same kind the sweep's new rows have. Within protected meaning: the rows
+are records of the kind the sweep added, in an approved path, and they
+state what the adopted text already says. Option B would leave an
+adopted route with no trace.
+
+**Limit.** The other five checkers report 0 problems after the move, so
+no other adopted action gained an untraced step or route. That rests on
+the checkers, which trace steps and routes and not every changed
+sentence.
+
+**Corrections (Change Update, bounded, this session).**
+
+- `tasks.md` 8.1: the resume step, with the two rows.
+- `design.md` D6: the paragraph "Two ledger rows at adoption".
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes; the trial above. No finding.
+
+**Result:** stable. Change Execute resumes at task 8.1's resume step.

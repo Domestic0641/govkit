@@ -695,6 +695,15 @@ adapter and the harness adapters" before "and the framework's history". If
 the owner chose the parser route at the stop, this step follows the
 updated plan instead.
 
+**Two ledger rows at adoption.** The adoption adds the routes "left for
+now" and "withdraw" to `idea.intent` (routing H-R1), an action that A4a
+had adopted. The planning mapping checker traces every route of an
+adopted action to a ledger row, and it reads `K/framework.md` from the
+kit, so it reports the two routes only once K is written. The
+orchestrator adds the two rows that `C/tasks.md` 8.1 gives, R1258 and
+R1259, to `W/conversion/planning/ledger.md`. No other ledger is
+affected: the other five checkers report 0 problems after the move.
+
 **5. Retirement.** `git mv` every file under `W/drafts/` to the same
 relative path under `W/history/adopted-drafts/` (11 files and the
 `templates/` folder). No name there is taken: the folder holds the
