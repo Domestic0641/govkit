@@ -122,17 +122,17 @@ Windows host.
 
 ## 5. The install and the test environment
 
-- [ ] 5.1 Write `K/bin/agents-block.mjs` as design D3 gives it and add it
+- [x] 5.1 Write `K/bin/agents-block.mjs` as design D3 gives it and add it
   to the entry point. Proof: group 7 of `check-session` passes: equal,
   edited, one marker missing, two blocks, over the limit, a file with no
   block, and text outside the markers unchanged.
-- [ ] 5.2 Write `K/install-manifest.txt` and `K/bin/install.mjs` as
+- [x] 5.2 Write `K/install-manifest.txt` and `K/bin/install.mjs` as
   design D2 gives them. Proof: in group 8, an install into a scratch Git
   folder writes exactly the four kinds of path of D2's table; every
   command of the entry point runs from the installed copy; an install
   into a folder with `.openspec-kit/` is refused. A script that needs a
   file outside `bin/` is return condition 3.
-- [ ] 5.3 Write `K/bin/test-env.mjs` with `build`, `check` and `reset` as
+- [x] 5.3 Write `K/bin/test-env.mjs` with `build`, `check` and `reset` as
   design D1 gives them, and finish groups 8 and 9 of `check-session`.
   Proof: on a small scratch project with a v1-shaped install, the build
   makes the three commits, passes its own checks, gives the same commit

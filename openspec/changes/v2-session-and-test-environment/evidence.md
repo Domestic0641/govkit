@@ -170,3 +170,56 @@ Observations, for the adapter table (task 6.3):
   figure `ok` (static rule text 47,749 of 53,000; review.planning
   143,243 of 158,000). The digest is unchanged:
   `1034e590…c0b6`.
+
+## Group 5: the install and the test environment
+
+- **5.1** `K/bin/agents-block.mjs` (`write`, `check`; `--file`, `--kit`),
+  already in the entry point's table; `NOT_YET` of group 5 now empty.
+  Block 47,926 bytes = static text 47,749 + 177 (the design's estimate
+  was 178: one newline fewer). Group 7 `ok`: missing file, write creates
+  the file, equal, no block (added at the top, rest kept), edited (first
+  differing line), text outside unchanged after write, END missing
+  (check fails, write refused `owner-action`), two blocks, size under
+  53,000, unknown verb exit 2. Group 5 `ok` with agents-block answering.
+- **5.2** `K/install-manifest.txt` (framework.md, templates/,
+  pi/session-store.js, bin/osgk.mjs, bin/lib/ and the ten scripts of the
+  entry point) and `K/bin/install.mjs`. No listed script needs a file
+  outside the manifest (no import outside `bin/` and `bin/lib/`), so
+  nothing was added. Group 8 `ok`: an install into a scratch Git folder
+  writes exactly `.openspec-kit2/` (equal to the manifest), `osgk` (no
+  absolute path), `.pi/extensions/osgk-session.js` (re-exports the
+  store) and `AGENTS.md` (block first, own text kept). Every command of
+  the entry point answers `help` from the installed copy, and
+  `./osgk agents-block check` passes. Installs into a folder with
+  `.openspec-kit/` and into a subfolder are refused. The checker's
+  `cleanEnv` keeps the calling session's `PI_`, `PASEO_` and `OSGK_`
+  variables out of every test.
+- **5.3** `K/bin/test-env.mjs` (`build`, `check`, `reset`; the marker
+  `.git/osgk-test-env.json` holds the three commits, the tree and v1's
+  list). Group 8, second part, `ok` on a scratch project with a v1-shaped
+  install (distribution list with a folder, a glob, `osgk` and
+  `.pi/extensions/osgk.ts`; a v1 AGENTS.md block):
+  - three `kit <kit@localhost>` commits at the source's date, with the
+    D1 messages;
+  - v1 removed exactly, and the project's own `openspec-own` skill kept;
+  - AGENTS.md with the static block first and the v1 block gone;
+  - the source unchanged;
+  - the same commit ids from a second build into another folder;
+  - refused: an existing destination without `--replace`, and a folder
+    without the marker, which is left as it was; `--replace` of a built
+    folder works;
+  - `check`: 13 `ok` lines on the fresh build; with no Paseo project it
+    says so; it names each planted fault (a changed installed file, a
+    dirty work tree, a restored v1 path, an edited static block);
+  - `reset` restores the built commit and removes the request folder of
+    a session placed in the checkout; reset of an unmarked folder is
+    refused.
+
+  Group 9 `ok`. It first found that `session.mjs` and `given.mjs` called
+  the adapter through exports named `paseo…`. The exports were renamed
+  to `host…` (`hostSession`, `hostName`, `hostLastReply`, `hostByTarget`,
+  `hostCopy`), which kept the fix inside the adapter's interface, and
+  group 9 then passed. v1's wrapper is also called `osgk`, so `check`
+  does not count that one path as v1 once v2's wrapper replaces it.
+  `check-records`, `check-server` and `check-session` give
+  `0 problems`; `check-framework` gives only `ok`.

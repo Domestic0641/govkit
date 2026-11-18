@@ -59,9 +59,10 @@ console.error('stub: unknown call');process.exit(2);
   chmodSync(bin, 0o755);
   return {bin, log, data, calls: () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [], agents: () => JSON.parse(readFileSync(data, 'utf8'))};
 }
+// The checker's own environment without the calling session's variables (a session's PI_, PASEO_ and OSGK_ never reach a test).
+export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
 export function node(script, args, {env = {}, cwd = TMP, input} = {}) {
-  const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
-  const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, input, env: {...base, ...env}});
+  const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, input, env: cleanEnv(env)});
   return {status: r.status, out: r.stdout, err: r.stderr};
 }
 
@@ -290,7 +291,7 @@ await group(4, 'given: W2\'s known answers, a cut tool result, and a tool result
 });
 
 // Group 5: the entry point (design D4).
-const NOT_YET = new Set(['agents-block']);   // scripts later tasks of this change add; emptied when they exist
+const NOT_YET = new Set([]);   // scripts later tasks of this change add; emptied when they exist
 await group(5, 'the entry point: every command of the table answers, and the three refusals', async () => {
   const p = [], {COMMANDS} = await import(pathToFileURL(join(K, 'bin/osgk.mjs')).href + '?table').catch(() => ({}));
   const osgk = (args, env = {}) => node('bin/osgk.mjs', args, {env});
@@ -346,6 +347,158 @@ await group(6, 'follow-up add in each of the four cases: GOVERNED label, DIRECT 
   r = add('outside', ['--source', 's', '--idea', 'x', '--action', 'idea.intent', '--session', 'manual', '--base', head]);
   h = r.status === 0 ? header(JSON.parse(r.out).id) : {};
   expect(p, h.idea === 'x' && h.session === 'manual', `outside a session with the options: ${r.err.split('\n')[0]}`);
+  return p;
+});
+
+// Group 7: the static rule block (design D3).
+await group(7, 'agents-block: equal, edited, one marker missing, two blocks, over the limit, no block, text outside unchanged', async () => {
+  const p = [], AB = await import(pathToFileURL(join(K, 'bin/agents-block.mjs')).href), dir = join(TMP, 'g7');
+  mkdirSync(dir, {recursive: true});
+  const f = join(dir, 'AGENTS.md'), ab = (...a) => node('bin/agents-block.mjs', [...a, '--file', f]);
+  let r = ab('check');
+  expect(p, r.status === 1 && /does not exist/.test(r.err), 'a missing file passes check');
+  r = ab('write');
+  expect(p, r.status === 0 && readFileSync(f, 'utf8') === AB.block(), 'write does not create the file holding the block');
+  expect(p, ab('check').status === 0, 'an equal block fails check');
+  const before = '# Project\n\nOwn text.\n', after = '\n## More\n\nTail text.\n';
+  writeFileSync(f, before + after);
+  r = ab('check'); expect(p, r.status === 1 && /no static rule block/.test(r.err), 'a file with no block passes check');
+  ab('write');
+  expect(p, readFileSync(f, 'utf8') === AB.block() + '\n' + before + after, 'write into a file with no block does not add it at the top, leaving the rest');
+  writeFileSync(f, before + AB.block() + after);
+  const edited = readFileSync(f, 'utf8').replace('## Rule `', '## Rule  `');
+  writeFileSync(f, edited);
+  r = ab('check'); expect(p, r.status === 1 && /line \d+ of the block differs/.test(r.err), `an edited block passes check: ${r.err}`);
+  ab('write');
+  expect(p, readFileSync(f, 'utf8') === before + AB.block() + after, 'write changes text outside the markers');
+  writeFileSync(f, before + AB.block().replace(AB.END, '') + after);
+  r = ab('check'); expect(p, r.status === 1 && /no END marker/.test(r.err), 'a missing END marker passes check');
+  r = ab('write'); expect(p, r.status === 1 && /owner-action/.test(r.err), 'write over a missing marker is not refused');
+  writeFileSync(f, AB.block() + before + AB.block());
+  r = ab('check'); expect(p, r.status === 1 && /two blocks/.test(r.err), 'two blocks pass check');
+  const size = Buffer.byteLength(AB.block());
+  expect(p, size <= AB.LIMIT, `the block is over the limit: ${size} > ${AB.LIMIT}`);
+  expect(p, ab('bogus').status === 2, 'an unknown verb is not exit 2');
+  return p;
+});
+
+// Group 8: the install (design D2). Task 5.3 adds the build of a test checkout.
+await group(8, 'install: the four kinds of path, every command from the installed copy, the refusals', async () => {
+  const p = [], I = await import(pathToFileURL(join(K, 'bin/install.mjs')).href), dir = join(TMP, 'g8-project');
+  mkdirSync(dir, {recursive: true}); spawnSync('git', ['-C', dir, 'init', '-q']);
+  writeFileSync(join(dir, 'AGENTS.md'), '# Own\n\nKept.\n');
+  let r = node('bin/install.mjs', ['--project', dir, '--json']);
+  const written = r.status === 0 ? JSON.parse(r.out).written : [];
+  const status = spawnSync('git', ['-C', dir, 'status', '--porcelain', '--untracked-files=all'], {encoding: 'utf8'}).stdout.split('\n').filter(Boolean).map(l => l.slice(3));
+  const kinds = new Set(status.map(f => f.startsWith('.openspec-kit2/') ? 'kit' : f));
+  expect(p, [...kinds].sort().join() === ['.pi/extensions/osgk-session.js', 'AGENTS.md', 'kit', 'osgk'].sort().join(), `the install wrote other paths: ${[...kinds].join(', ')}`);
+  const listed = I.manifest(), copied = status.filter(f => f.startsWith('.openspec-kit2/')).map(f => f.slice(15));
+  expect(p, copied.every(f => listed.some(m => m.endsWith('/') ? f.startsWith(m) : f === m)) && listed.every(m => copied.some(f => m.endsWith('/') ? f.startsWith(m) : f === m)), 'the kit copy is not the manifest');
+  expect(p, !readFileSync(join(dir, 'osgk'), 'utf8').includes(dir) && !readFileSync(join(dir, 'osgk'), 'utf8').includes(K), 'the wrapper holds an absolute path');
+  expect(p, readFileSync(join(dir, 'AGENTS.md'), 'utf8').endsWith('\n# Own\n\nKept.\n'), 'the install changed the rest of AGENTS.md');
+  const {COMMANDS} = await import(pathToFileURL(join(K, 'bin/osgk.mjs')).href);
+  for (const c of Object.keys(COMMANDS)) {
+    const h = spawnSync(join(dir, 'osgk'), [c, 'help'], {cwd: dir, encoding: 'utf8', env: cleanEnv()});
+    expect(p, h.status === 0, `./osgk ${c} help fails in the installed copy: ${h.stderr.split('\n')[0]}`);
+  }
+  r = spawnSync(join(dir, 'osgk'), ['agents-block', 'check'], {cwd: dir, encoding: 'utf8', env: cleanEnv()});
+  expect(p, r.status === 0, `./osgk agents-block check fails after the install: ${r.stderr}`);
+  const ext = await import(pathToFileURL(join(dir, '.pi/extensions/osgk-session.js')).href);
+  expect(p, typeof ext.default === 'function', 'the installed extension does not re-export the session store');
+  const v1 = join(TMP, 'g8-v1'); mkdirSync(join(v1, '.openspec-kit'), {recursive: true}); spawnSync('git', ['-C', v1, 'init', '-q']);
+  r = node('bin/install.mjs', ['--project', v1]);
+  expect(p, r.status === 1 && /\.openspec-kit\//.test(r.err) && !existsSync(join(v1, 'osgk')), 'an install over v1 is not refused');
+  const sub = join(dir, 'sub'); mkdirSync(sub);
+  r = node('bin/install.mjs', ['--project', sub]);
+  expect(p, r.status === 1 && /not the root of a Git checkout/.test(r.err), 'an install into a subfolder is not refused');
+  return p;
+});
+
+// Group 8, second part: the test environment (design D1) on a small scratch project with a v1-shaped install.
+await group(8, 'test-env: the three commits, its own checks, the same ids in another folder, the refusals, check and its four faults, reset', async () => {
+  const p = [], src = join(TMP, 'g8-source'), dests = [join(TMP, 'g8-env-a'), join(TMP, 'g8-env-b')];
+  const files = {
+    'README.md': '# Small project\n', 'src/app.js': 'console.log(1);\n',
+    'AGENTS.md': '# Agents\n\nOwn words.\n\n<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nv1 rules\n<!-- END OPENSPEC GOVERNANCE KIT -->\n\nMore own words.\n',
+    '.openspec-kit/distribution.txt': '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\n.pi/extensions/osgk.ts\n',
+    '.openspec-kit/bin/x.mjs': '1\n', '.agents/skills/osgk-plan/SKILL.md': 'v1\n', '.agents/skills/openspec-own/SKILL.md': 'own\n',
+    'osgk': '#!/bin/sh\necho v1\n', '.pi/extensions/osgk.ts': 'v1\n', 'openspec/changes/a/proposal.md': 'a\n',
+  };
+  for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(src, f)), {recursive: true}); writeFileSync(join(src, f), t); }
+  const g = (dir, ...a) => spawnSync('git', ['-C', dir, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 'o', GIT_AUTHOR_EMAIL: 'o@o', GIT_COMMITTER_NAME: 'o', GIT_COMMITTER_EMAIL: 'o@o', GIT_COMMITTER_DATE: '2026-11-01T10:00:00+00:00'})});
+  g(src, 'init', '-q', '-b', 'main'); g(src, 'add', '-A'); g(src, 'commit', '-q', '-m', 'source');
+  const at = g(src, 'rev-parse', 'HEAD').stdout.trim(), srcStatus = () => g(src, 'status', '--porcelain').stdout + g(src, 'rev-parse', 'HEAD').stdout;
+  const before = srcStatus();
+  const piDir = join(TMP, 'g8-pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
+  const stub = join(TMP, 'g8-paseo'); writeFileSync(stub, `#!/usr/bin/env node
+const a=process.argv.slice(2).join(' ');
+if(a==='project ls --json'){console.log(JSON.stringify([{projectId:'prj_t',path:${JSON.stringify(dests[0])}}]));process.exit(0)}
+if(a==='workspace ls --json'){console.log(JSON.stringify([{workspaceId:'wks_t',cwd:${JSON.stringify(dests[0])}}]));process.exit(0)}
+process.exit(2);
+`); chmodSync(stub, 0o755);
+  const env = {PI_CODING_AGENT_DIR: piDir, OSGK_PASEO_CLI: stub};
+  const te = (...a) => node('bin/test-env.mjs', a, {env});
+  let r = te('build', '--source', src, '--at', at, '--dest', dests[0], '--json');
+  const a = r.status === 0 ? JSON.parse(r.out) : null;
+  expect(p, a?.commits.length === 3, `the build fails: ${r.err}`);
+  if (!a) return p;
+  const log = g(dests[0], 'log', '--format=%s|%an <%ae>|%cn|%cI').stdout.trim().split('\n');
+  expect(p, log.length === 3 && log.every(l => l.endsWith('|kit <kit@localhost>|kit|2026-11-01T10:00:00Z') || l.includes('|kit <kit@localhost>|kit|2026-11-01T10:00:00+00:00')), `the commits are not three kit commits at the source's date: ${log.join(' / ')}`);
+  expect(p, log[2].startsWith(`Import g8-source at ${at.slice(0, 8)}`) && log[1].startsWith('Remove the Governance Kit (v1)') && log[0].startsWith('Install the Governance Kit (action framework)'), 'the commit messages are wrong');
+  const tree = g(dests[0], 'ls-files').stdout;
+  expect(p, !/^\.openspec-kit\/|^\.agents\/skills\/osgk-|^\.pi\/extensions\/osgk\.ts$/m.test(tree) && /^\.agents\/skills\/openspec-own\/SKILL\.md$/m.test(tree) && /^osgk$/m.test(tree), `v1 is not removed exactly: ${tree.replace(/\n/g, ' ')}`);
+  const agents = readFileSync(join(dests[0], 'AGENTS.md'), 'utf8');
+  expect(p, !agents.includes('OPENSPEC GOVERNANCE KIT') && agents.endsWith('# Agents\n\nOwn words.\n\n\nMore own words.\n') && agents.startsWith('<!-- BEGIN OSGK STATIC RULES'), 'AGENTS.md is not v1-free with the static block first');
+  expect(p, srcStatus() === before, 'the build wrote to the source');
+  r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--json');
+  expect(p, r.status === 0 && JSON.stringify(JSON.parse(r.out).commits) === JSON.stringify(a.commits), 'a second build into another folder gives other commit ids');
+  r = te('build', '--source', src, '--at', at, '--dest', dests[1]);
+  expect(p, r.status === 1 && /exists; pass --replace/.test(r.err), 'an existing destination without --replace is not refused');
+  const foreign = join(TMP, 'g8-foreign'); mkdirSync(join(foreign, '.git'), {recursive: true}); writeFileSync(join(foreign, 'keep'), 'x');
+  r = te('build', '--source', src, '--at', at, '--dest', foreign, '--replace');
+  expect(p, r.status === 1 && /no test-environment marker/.test(r.err) && existsSync(join(foreign, 'keep')), 'a destination without the marker is not refused');
+  r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--replace');
+  expect(p, r.status === 0, `--replace of a built folder fails: ${r.err}`);
+  r = te('check', '--dest', dests[0]);
+  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 13, `check fails on the fresh build: ${r.out}`);
+  r = te('check', '--dest', dests[1]);
+  expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
+  const planted = [
+    ['a changed installed file', () => writeFileSync(join(dests[0], '.openspec-kit2/bin/rule.mjs'), '// changed\n', {flag: 'a'}), /FAIL the installed kit equals this kit: bin\/rule\.mjs/],
+    ['a dirty work tree', () => writeFileSync(join(dests[0], 'stray.txt'), 'x'), /FAIL the work tree is clean: \?\? stray\.txt/],
+    ['a restored v1 path', () => { mkdirSync(join(dests[0], '.pi/extensions'), {recursive: true}); writeFileSync(join(dests[0], '.pi/extensions/osgk.ts'), 'v1'); g(dests[0], 'add', '-A'); g(dests[0], 'commit', '-q', '-m', 'v1 back'); }, /FAIL no path of v1: \.pi\/extensions\/osgk\.ts/],
+    ['an edited static block', () => writeFileSync(join(dests[0], 'AGENTS.md'), readFileSync(join(dests[0], 'AGENTS.md'), 'utf8').replace('## Rule `', '## Rule  `')), /FAIL \.\/osgk agents-block check passes: line \d+/],
+  ];
+  for (const [what, plant, want] of planted) {
+    plant(); r = te('check', '--dest', dests[0]);
+    expect(p, r.status === 1 && want.test(r.out), `check does not name ${what}: ${r.out.split('\n').filter(l => l.startsWith('FAIL')).join(' / ')}`);
+    // reset: restores the built commit and removes the request folders of the checkout's sessions.
+    const sess = join(TMP, 'g8-sessions'), tmp = join(TMP, 'g8-tmp');
+    fixtureSession(join(sess, '--x--'), {cwd: dests[0], reference: 'agent-r', id: 'pi-r', states: [{label: null, profile: 'worker'}]});
+    A.leaveRequest('agent-r', {state: {label: null}}, {TMPDIR: tmp});
+    r = node('bin/test-env.mjs', ['reset', '--dest', dests[0]], {env: {...env, PI_CODING_AGENT_SESSION_DIR: sess, TMPDIR: tmp}});
+    expect(p, r.status === 0 && !existsSync(A.requestDir('agent-r', {TMPDIR: tmp})), `reset fails or leaves the request folder: ${r.err}`);
+    expect(p, g(dests[0], 'rev-parse', 'HEAD').stdout.trim() === a.commits[2] && !g(dests[0], 'status', '--porcelain').stdout.trim(), 'reset does not restore the built commit');
+  }
+  r = te('check', '--dest', dests[0]);
+  expect(p, r.status === 0, `check fails after reset: ${r.out}`);
+  r = te('reset', '--dest', foreign);
+  expect(p, r.status === 1 && /no test-environment marker/.test(r.err), 'reset of a folder without the marker is not refused');
+  return p;
+});
+
+// Group 9: no harness name where the design says none may be (design D13, item 9).
+await group(9, 'no harness name in the command scripts, the modules other than the adapter, and F\'s three commands', async () => {
+  const p = [];
+  const scan = ['osgk.mjs', 'session-label.mjs', 'session.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs'].map(f => `bin/${f}`)
+    .concat(readdirSync(join(K, 'bin/lib')).filter(f => f.endsWith('.mjs') && f !== 'session-adapter.mjs').map(f => `bin/lib/${f}`));
+  for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_/.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
+  const F = readFileSync(join(K, 'framework.md'), 'utf8');
+  for (const h of ['## session-label · ', '## session · ', '## rule · ']) {
+    const i = F.indexOf('\n' + h), j = F.indexOf('\n## ', i + 1), text = F.slice(i, j);
+    const nonSource = text.slice(0, text.indexOf('**Kit source:**') >= 0 ? text.indexOf('**Kit source:**') : undefined);
+    for (const name of ['Paseo', 'paseo', 'Pi ', 'Claude Code', 'PASEO_', 'PI_']) if (nonSource.includes(name)) p.push(`F ${h.trim()} names ${name.trim()} outside its Kit source`);
+  }
   return p;
 });
 

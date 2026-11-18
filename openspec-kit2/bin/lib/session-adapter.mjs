@@ -115,7 +115,7 @@ const labelPairs = state => {
     .map(([k, v]) => `${k}=${String(v ?? '').replace(/,/g, ' ')}`);
 };
 // Copies the name and the label keys to Paseo. Returns null, or one line saying the copy failed (the copy is never the record).
-export function paseoCopy(id, state, name, env = process.env) {
+export function hostCopy(id, state, name, env = process.env) {
   const args = ['agent', 'update', id];
   if (name) args.push('--name', name);
   for (const p of labelPairs(state)) args.push('--label', p);
@@ -124,20 +124,20 @@ export function paseoCopy(id, state, name, env = process.env) {
 }
 const json = r => { try { return JSON.parse(r.out); } catch { return null; } };
 // One session as Paseo reports it: state, place, pair and parent. state is missing when Paseo does not know it.
-export function paseoSession(id, env = process.env) {
+export function hostSession(id, env = process.env) {
   const r = paseo(['inspect', id, '--json'], env), d = r.ok ? json(r) : null;
   if (!d) return {state: 'missing'};
   return {state: d.Archived ? 'closed' : d.Status === 'running' ? 'running' : d.Status === 'idle' ? 'idle' : String(d.Status ?? 'missing'),
     place: d.Cwd ?? null, pair: d.Model ? `${d.Provider}/${d.Model} ${d.Thinking ?? ''}`.trim() : null, parent: d.ParentAgentId ?? null};
 }
-export function paseoName(id, env = process.env) {
+export function hostName(id, env = process.env) {
   const list = json(paseo(['ls', '--all', '--json'], env)) ?? [];
   return list.find(x => x.id === id)?.name ?? null;
 }
-export function paseoByTarget(target, env = process.env) {
+export function hostByTarget(target, env = process.env) {
   return (json(paseo(['ls', '--all', '--json', '--label', `osgk-target=${target}`], env)) ?? []).map(x => x.id);
 }
-export function paseoLastReply(id, env = process.env) {
+export function hostLastReply(id, env = process.env) {
   const r = paseo(['logs', id, '--filter', 'text'], env);
   return r.ok ? r.out.trim().split('\n').slice(-40).join('\n') : null;
 }
@@ -146,7 +146,7 @@ export function paseoLastReply(id, env = process.env) {
 // next event. Both copy the name and the label keys to Paseo under the Paseo adapter. Returns {request, warning}.
 export function store({reference, adapter}, state, {name, env = process.env} = {}) {
   const request = leaveRequest(reference, {state: {schema: SCHEMA, ...state, reference}, ...(name ? {name} : {})}, env);
-  const warning = adapter === 'paseo' ? paseoCopy(reference, state, name, env) : null;
+  const warning = adapter === 'paseo' ? hostCopy(reference, state, name, env) : null;
   return {request, warning};
 }
 // Stores the first or a later state of another session, by its reference (S's `start`; the live check's starting label).

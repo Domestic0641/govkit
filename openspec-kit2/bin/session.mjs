@@ -5,7 +5,7 @@
 // Exit codes: 0 done; 1 refused (one line: code, recovery class, fix); 2 unknown operation or option.
 import {withContract, contractBlock} from './lib/contract.mjs';
 import {git, branchTip} from './lib/git-store.mjs';
-import {caller, currentState, storedState, findSessionFile, paseoSession, paseoName, paseoLastReply, paseoByTarget} from './lib/session-adapter.mjs';
+import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
 import {labelText} from './lib/label.mjs';
 
 const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'node bin/session.mjs';
@@ -16,14 +16,14 @@ const NO_RECORD = 'not found: the session has stored no state';
 // One session, as `read` returns it. `me` is the caller, whose session file is known.
 export function readSession(reference, me = caller()) {
   const self = me.reference === reference;
-  const h = paseoSession(reference);
+  const h = hostSession(reference);
   const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place));
   const state = self ? currentState(me).state : storedState(file);
   return {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,
-    name: h.state === 'missing' ? null : paseoName(reference), place: h.place ?? null,
+    name: h.state === 'missing' ? null : hostName(reference), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null,
-    lastReply: h.state === 'idle' || h.state === 'closed' ? paseoLastReply(reference) : null,
+    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference) : null,
     record: file && (self || state) ? file : NO_RECORD,
   };
 }
@@ -57,7 +57,7 @@ function trailerSessions(repo, target) {
 }
 export function findSessions(target, repo = process.cwd(), me = caller()) {
   const fromCommits = trailerSessions(repo, target);
-  const refs = new Set([...fromCommits.map(s => s.reference), ...paseoByTarget(target)]);
+  const refs = new Set([...fromCommits.map(s => s.reference), ...hostByTarget(target)]);
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
     const s = readSession(ref, me);
