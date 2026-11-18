@@ -909,3 +909,15 @@ The findings and their dispositions are in `findings.md`, round 1.
 - `openspec validate build-ledger-layer --strict`: `Change 'build-ledger-layer' is valid`.
 - `git diff --cached --check $(git merge-base HEAD origin/main)` over the staged paths: exit 0, no whitespace error.
 - No edit to `openspec-kit2/framework.md` (F) in group 12.
+
+## Change Review round 2 (presiding session reruns)
+
+At `fb56ead0f`, from `openspec-kit2/`:
+
+- `node bin/check-records.mjs`: sections 1 to 15 `ok`, `0 problems`.
+- `node bin/check-framework.mjs`: 41 `ok`, `0 problems`.
+- `node bin/check-server.mjs`: `0 problems`.
+- `openspec validate build-ledger-layer --strict`: valid.
+- `git diff --check $(git merge-base HEAD origin/main) HEAD`: no error.
+
+The findings are in `findings.md`, round 2.

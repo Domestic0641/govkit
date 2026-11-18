@@ -79,3 +79,66 @@ All five findings were checked against the code at `62a4480ba` and hold.
 **Route:** Plan Review Stage 2 → Change Update (bounded, this session) →
 Plan Review → Change Execute (group 12) → Change Review round 2, bounded and
 in this session.
+
+## Change Review round 2 (2026-11-18): group 12 corrections
+
+### Preflight
+
+- **Entry:** automatic, from Change Execute (session `f5275d49`), which
+  delivered group 12 at `fb56ead0f`. Placement checked: branch
+  `change/build-ledger-layer`, tree clean, contains `origin/main`
+  `2c949aa19`. Tasks: 41 of 41 complete.
+- **Round count:** round 2 of the count that round 1 started.
+- **Coverage:** `bounded`. The delivery corrects round 1's findings and
+  replaces neither the result nor its framing. Stage 1 runs in this
+  session. **Rigor:** Focused.
+- **Scope:** the diff `40491ed38..fb56ead0f` (the six code files, five
+  entry guards, `check-records.mjs`, the README and `evidence.md`), and
+  the proof that depends on it.
+
+### Stage 1 (context-integrated)
+
+- **CR1-1, fixed.**
+  - `listDrafts` returns `stale` for a changed file whose content equals
+    an earlier committed version of its path. When the two `ideas` tips
+    have diverged, it searches the history of both.
+  - `record.mjs drafts` prints `stale copy:` lines and gives `stale` in
+    its JSON.
+  - `listFollowUps` always lists the committed row, lists each draft
+    beside it, and filters each row by its own header lines.
+  - `draftFor` treats a stale copy in the current checkout as no draft.
+  - Section 10 now leaves the leftover copies in place and asserts all
+    four points from design D12 §10.
+- **CR1-2, fixed.** Section 10 runs the planned case from a `change/y`
+  worktree: the idea draft in the primary checkout and the follow-up
+  draft in the `change/x` worktree, before and after the commit.
+- **CR1-3, fixed.** All five commands compare `import.meta.url` with
+  `pathToFileURL(realpathSync(resolve(process.argv[1]))).href`. Section
+  12 runs each command through a symlinked folder, and through a symlink
+  that sits in a folder whose name has a space.
+- **CR1-4, fixed.** `loadChange` reads no ledger for an `unknown` change.
+  The section 11 fixture covers it.
+- **CR1-5.1 to .3, fixed.** The README is split by subject and wrapped.
+  It names the commands that print a contract. `evidence.md` 12.5
+  records the reconciliation pass.
+- **New, nonblocking:**
+  - **CR2-1.** The README ends with "only `write` is an F command …
+    so only it prints a contract". At W1, `record-header` has nothing
+    after its first paragraph (G16), so `write` prints nothing either.
+    The sentence before it states the general rule correctly. Only this
+    sentence's ending overstates.
+  - **CR2-2.** The entry-guard test reaches a folder whose name has a
+    space only through a symlink. Node resolves the symlink, so the
+    real script path has no space. The `pathToFileURL` form handles
+    such a path by construction. Limitation recorded, no correction.
+- **Reruns** (presiding session, at `fb56ead0f`): see `evidence.md`,
+  "Change Review round 2".
+
+### Stage 2
+
+- Every round 1 correction is delivered and proved. CR2-1 and CR2-2 are
+  nonblocking. CR2-1 is offered to the owner at acceptance as an
+  optional one-line fix. No plan change.
+- **Result:** stable. Ready for Human Acceptance 1. Automated Evidence 1
+  to 12 pass on the final tree: task 11.10 and 12.6, plus this round's
+  reruns.
