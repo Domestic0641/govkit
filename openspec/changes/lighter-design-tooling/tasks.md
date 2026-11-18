@@ -181,7 +181,7 @@ the owner replies, the scoring rows and the limits.
   detection output of Automated Evidence 10. Proof: every row has a
   result and its evidence; Automated Evidence 12 and 13 state whether their bar
   held; a missed bar returns to the planner (return condition 7).
-- [ ] 7.9 Write the comparison: the three tables and three statements of
+- [x] 7.9 Write the comparison: the three tables and three statements of
   the protocol, section 10, in `evidence.md`. Proof: each statement names
   the rows it rests on, and the limits of one run per option are stated.
 
