@@ -1549,3 +1549,103 @@ round 2". Records only; nothing under `K` changed.
   action or always-on text changed, so no other check is affected. The
   project's full declared pre-integration check was not run; Change
   Complete runs it.
+
+## Change Complete
+
+### Completion guard (2026-11-18)
+
+- **Authority:** Human Acceptance 1 passed with the owner's "Approve and
+  complete" (2026-11-18), recorded in `findings.md`, "Owner's acceptance
+  (2026-11-18)". Round 3 of `findings.md` records the result as stable and
+  accepted.
+- **Review record:** round 3 of `findings.md`, stable at the delivery
+  `55c960ea`. The accepted checkpoint is **A** = `fef42992`. Between
+  `55c960ea` and **A** only `findings.md` changed. No review blocker is
+  open, so no waiver applies. Round 1's Finding 2 (the owner's
+  before-cutover conditions have no owning roadmap) stays with the owner;
+  it is carried to strategy reconciliation below.
+- **Diagnostics at A:** `openspec status` reports planning complete, with
+  specs `skipped` (`skip_specs: true`, no delta files). 29 of 29 tasks are
+  done. `openspec validate --strict` passes.
+- **Evidence labels:** Automated Evidence 1 to 11 and Human Acceptance 1
+  have terminal results in `findings.md`, rounds 2 and 3. Automated
+  Evidence 5 is `partly met`, with LC1, LC2 and LC4 recorded as
+  limitations under the owner's decisions.
+- **Target:** **T** = `origin/main` = `e72e30a5`. Paths that **T** changed
+  since the base `03d40b79` are the three files under
+  `roadmaps/action-framework/`; this change touches none of them. The local
+  `main` holds one unpublished commit, `f012f622`, above **T**; it is not
+  part of this completion and is not published by it.
+- **Links:** the five Markdown links in the change folder all point inside
+  it, so the archive move leaves them working. No Markdown link elsewhere
+  points to the active change folder, and no script outside the folder
+  runs `bin/adopt.mjs`. The code-span mentions of the change folder in
+  `W/STATUS.md`, `W/conversion/drift/register.md` and the files under
+  `N` record where things were at the time. They are left unchanged.
+- **Used improvement packets:** none (proposal, "Improvement packet scan").
+
+### Roadmap status
+
+- **Item:** `roadmaps/action-framework-conversion/roadmap.md`, "A4b.
+  Adopt the remaining drafts", read at **T**.
+- **State before the edit:** the file was the same at **T** and on this
+  branch, sha256
+  `c55c4798196d364eb542020271cb7d526fa746cd0c0aa9cc9f4a3ac6fc88384e`.
+- **Edit:** the Status list item changes from "Proposed." to
+  `Done; [adopt-remaining-drafts](../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/).`
+
+### Practice archive and pre-integration check
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+adopt-remaining-drafts --target-ref e72e30a5139206fbe7984ebc7278f39e40e318dc
+--run-integration-check --roadmap-file
+roadmaps/action-framework-conversion/roadmap.md --json`
+
+- **Result:** `passed`. The whitespace checks `synchronized-specs` and
+  `prospective-integration` both returned status 0, with no findings.
+  `specCombination`: `passed`, no comparisons (no spec deltas).
+- **Pre-integration check:** `pass`, on tree
+  `7c4df7db544bfc271d8c9d2a0aa29c491a388709` over **T** `e72e30a5`. The
+  declaration came from **T**, digest
+  `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, and
+  is the same on the change branch, so it ran once. The command was
+  `node scripts/pre-integration-check.mjs`; it exited 0 after 209772 ms.
+- **Saved rehearsal:** `/tmp/a4b-complete/rehearsal.json`, which is outside
+  the repository.
+
+### Archive
+
+- **Command:** `node .openspec-kit/bin/openspec-native.mjs archive
+  adopt-remaining-drafts --json --yes`. It exited 0 with `archivedAs`
+  `2026-11-18-adopt-remaining-drafts` and `specsUpdated: false`, with no
+  warnings. No `--skip-specs` and no `--no-validate` flag was used,
+  because the `skip_specs: true` metadata covers it.
+- **Comparison:** `openspec-archive-rehearsal.mjs --compare-synced
+  /tmp/a4b-complete/rehearsal.json` returned `passed`, with no divergent
+  paths.
+- **State:** `openspec/changes/adopt-remaining-drafts/` no longer exists.
+  The change is only at
+  `openspec/changes/archive/2026-11-18-adopt-remaining-drafts/`. No
+  accepted specification changed. `openspec validate --specs --strict`
+  passed 29 of 29.
+- **Links:** no rewrites were needed. The five internal links still
+  resolve from the archive path. The roadmap's A4b Status link now
+  resolves to the archive folder.
+
+### Strategy reconciliation
+
+The published strategy at **T** was compared with the accepted delivery.
+Besides the Done edit, two consequences are material. Nothing else in a
+roadmap is written in this completion.
+
+- **Every item of `action-framework-conversion` is now Done.** A4b was
+  the roadmap's last item, so all twelve items are Done. Closing or
+  archiving the objective belongs to Roadmap Develop, which follows
+  integration as a separate step.
+- **The before-cutover conditions have no owning roadmap.** Round 1's
+  Review Finding 2 stays with the owner: the conditions from the live
+  proofs and the deferred questions are written only in `W/HANDOFF.md`
+  item 44, and the runtime roadmap `action-framework` at **T** does not
+  cite them. Change Review recommended a Roadmap Develop run on
+  `action-framework`. That is the owner's decision; this completion does
+  not start it.
