@@ -650,9 +650,10 @@ at.
     An archived change's is read from its archive folder at the default
     ref (D5, D6).
   - The idea ledger is read at the `ideas` tip D5 chooses.
-  - `--at <commit>` reads the change ledger at that commit instead. The
-    idea ledger stays at the `ideas` tip, because the two ledgers are on
-    different branches.
+  - `--at <commit>` reads the target's own ledger at that commit
+    instead: the change ledger for a change, the idea ledger for an idea.
+    For a change, the idea ledger stays at the `ideas` tip, because the
+    two ledgers are on different branches (Plan Review round 7, Z4).
 - **Result.** Each entry comes with its ledger path, the commit read, its
   header fields and its body.
 - **Order.** "Latest" means the latest `date`, then the highest entry
@@ -715,17 +716,21 @@ returns:
   and the idea ledger's entries.
 - **Change records.** These are read at `--at`, or else at the change's
   tip, with the same choice of branch or archive as the ledger query.
-  They are `proposal.md`, `design.md`, every file under `specs/`, and
-  `tasks.md` with each task's id and tick. They also include every file
+  They are every file under `specs/`, and `tasks.md` with each task's id
+  and tick. They also include every file
   under `drafts/` and the change ledger's entries.
 - **Approval commit.** This is the latest commit, in the history of the
   commit read, that adds a change-ledger entry whose `action` is
   `change.propose`. The reader finds it by comparing the ledger's entries
   at each commit that changed it with those at that commit's parent. For
-  each of the proposal and the design, `changedSince` says whether the
-  file differs between that commit and the commit read. When no such
-  commit is found, the approval is `unknown` and `changedSince` is
-  `undetermined`, with gap G17.
+  an archived change it searches the history of both the change-folder
+  path and the archive path of the ledger.
+- **Proposal and design.** These are read at the approval commit, as F
+  says. For each of them, `changedSince` says whether the file differs
+  between the approval commit and the commit read. When no approval
+  commit is found, the approval is `unknown`, the two files are read at
+  the commit read, and `changedSince` is `undetermined`, with gap G17
+  (round 7, Z1).
 - **Delivered work.** For an active or withdrawn change, the files changed
   between the merge base with the default ref and the commit read, outside
   the change folder. The ticks and the evidence entries are already in the
@@ -772,7 +777,9 @@ sentence after item 44's table say the same.
   (framework.md, command <id>):`, in three places:
   - in its usage text (`help`, `--help`, and with the usage line on exit
     2);
-  - after its readable output;
+  - after its readable output, following one blank line. The output's
+    own lines are unchanged, so a caller that reads them, such as one
+    reading the id `add` prints, is not affected (round 7, Z2);
   - after a refusal's first stderr line, which stays the one line naming
     the cause.
 - The six commands, and where each prints:
@@ -1075,7 +1082,8 @@ Sections:
     design. A later commit adds tasks, one of them ticked, and a code file
     outside the folder. A third commit changes the design.
     - The result has every record with its path and commit.
-    - The approval commit is the origin commit, and `changedSince` is
+    - The approval commit is the origin commit. The proposal and design
+      are returned as they were at that commit, and `changedSince` is
       false for the proposal and true for the design.
     - The ticks, and the delivered work (the code file), are listed.
     - `--at` the second commit gives that state.

@@ -275,8 +275,8 @@ reopened. Run every check from K.
     --of <baseline>` from the section's scratch repository.
 - [ ] 11.6 Build the chain reader (`K/bin/lib/chain.mjs`,
   `K/bin/chain-reader.mjs`) as D10 says: the idea records, the change
-  records, the approval commit with `changedSince`, the delivered work,
-  and its contract. Add check section 14.
+  records, the approval commit, the proposal and design read at that
+  commit with `changedSince`, the delivered work, and its contract. Add check section 14.
   - Proof: section 14 prints `ok` (Automated Evidence 11).
 - [ ] 11.7 Build `K/bin/idea-state.mjs` on `loadIdea`, as D10 says, with
   its contract. Add check section 15.
@@ -292,8 +292,10 @@ reopened. Run every check from K.
 - [ ] 11.9 Records and documents:
   - In `K/README.md`, apply D10's round-6 row of the Documentation Plan.
   - `design-gaps.md` already carries G13 closed and G14 to G18 from this
-    update. Keep the gap ids in code (G14 in `ledger.mjs`, G17 in
-    `chain.mjs`) matching that list, so section 11's id check passes.
+    update. Name G14 in `ledger.mjs` and G17 in `chain.mjs`, and add
+    those two, and only those, to section 11's fixed list of gaps that a
+    code path must name. G15, G16 and G18 have no code path (round 7,
+    Z3).
   - Proof: section 11 prints `ok`, and the README is reread against D10.
 - [ ] 11.10 Run the full set on the final tree: `node
   bin/check-records.mjs`, `node bin/check-framework.mjs`, `node

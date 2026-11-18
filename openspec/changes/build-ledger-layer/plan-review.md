@@ -1047,3 +1047,62 @@ Findings:
   or make the plan executable, and they change no outcome, boundary,
   acceptance or effect. Route: Change Update, in this session.
 - No owner question.
+
+### Change Update (same session, bounded)
+
+- **Run base:** `36c99096f` (the round 7 record).
+- **Applied:**
+  - Z1: D10, the chain reader reads the proposal and design at the
+    approval commit, and searches both ledger paths for an archived
+    change. Section 14 and task 11.6 follow.
+  - Z2: D10, the contract follows the output after one blank line, and
+    the output's own lines are unchanged.
+  - Z3: task 11.9 adds G14 and G17, and only those, to section 11's
+    list.
+  - Z4: D10, `--at` reads the target's own ledger.
+- **Changed paths:** `design.md` (D10 and D12 section 14), `tasks.md`
+  (11.6 and 11.9), this file.
+- **Claims affected:** Automated Evidence 11's chain-reader part (the
+  proposal and design come from the approval commit). No other proof,
+  effect or boundary changes.
+
+## Round 8 (2026-11-18): verification of the round 7 update
+
+### Preflight
+
+- **Entry:** automatic, from the round 7 Change Update. It is round 2 of
+  the current count.
+- **Coverage:** `bounded`. **Rigor:** Verification. Four local
+  corrections, each from F's text or the check code.
+- **Plan readiness:** `openspec validate --strict` is valid. Nothing
+  outside this change folder changed since round 7's rehearsal, which
+  `passed`.
+
+### Stage 1 (context-integrated)
+
+- Z1: D10's chain reader now matches F's "at their approval commit, and
+  whether either has changed since". The `unknown` case still has a
+  defined result. Section 14 asserts the content at the approval commit.
+- Z2: the text is in D10's list of where the contract is printed.
+- Z3: task 11.9 names the two gaps and why the other three are not
+  listed. This matches `check-records.mjs` (the fixed list in section
+  11).
+- Z4: `--at` is defined for both kinds of target. The rest of the
+  ledger query is unchanged.
+- No new finding. Proposal, design, tasks and gaps agree: AE9, AE11 and
+  AE12 correspond to sections 13, 14 and 15, and 12. Every group 11 task
+  names its proof.
+
+### Stage 2
+
+The plan is **stable**. Execution is approved by the owner's confirmed
+meaning and the Q6-1 answer (`confirmed-meaning.md`). Next is Change
+Execute for group 11 (Sonnet 5.5 medium, with Opus 5.5 low as fallback,
+from `model-roles.yaml`).
+
+### Acceptance preview
+
+- Automated Evidence 1 to 12 are checked by group 11's full rerun
+  (task 11.10) and by sections 12 to 15.
+- Human Acceptance 1: the owner routes G1 to G3, G5 to G9, G11, G12 and
+  G14 to G18. G4, G10 and G13 are closed.
