@@ -20,7 +20,7 @@ Windows host.
 
 ## 1. The harness behaves as the design assumes
 
-- [ ] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
+- [x] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
   K, each checker's output with its count; the sha256 of
   `~/.pi/agent/settings.json` and `~/.pi/agent/trust.json`; in P,
   `git status --short` and `git rev-parse HEAD`; `pi --version` and
@@ -28,7 +28,7 @@ Windows host.
   planning inspected", exists. Proof: the checkers are clean; P is clean
   at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. If P's HEAD differs,
   keep the commit of the plan: the builder reads that commit, not HEAD.
-- [ ] 1.2 Prove the harness behaviour with one short session, before
+- [x] 1.2 Prove the harness behaviour with one short session, before
   anything is built on it. Make a throwaway Git folder
   `~/Dev/c3a-spike` with a probe extension of a few lines in
   `.pi/extensions/` that, on `tool_result`, applies a request file as
