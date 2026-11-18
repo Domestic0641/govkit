@@ -91,8 +91,10 @@ adopts that design.
   decision into the design text before C3 and S build on it.
 - **Owner, 2026-11-18: weight, and the shortest path to cutover.** After
   conversion A4b adopted the remaining drafts, the owner asked for a review
-  of the adopted framework against this roadmap, and agreed to its five
-  recommendations. The measurements and comparisons are in
+  of the adopted framework against this roadmap, and agreed to its recommendations: the four
+  strategy decisions below and the ownership of item 44. (Publication
+  and cleanup, the fifth decision put to the owner, are in the review
+  record.) The measurements and comparisons are in
   [weight-assessment.md](weight-assessment.md).
   - **The sequence is re-cut** into thirteen changes: P, W1, W2, C2, C3,
     S, C4, E, C5, C6, R2, C9 and C7. The former item R is divided among
@@ -118,8 +120,9 @@ adopts that design.
   adoption is adopted into `framework.md` by its own item before the items
   that build it, as P does for the placement decision and W1 for the
   weight design.
-- **Weight is measured and bounded.** A rule reaches a session once.
-  Where a command does the work, the command says how at the moment of
+- **Weight is measured and bounded.** Each rule's full text reaches a
+  session once. Where the design shows rules again at an action start,
+  the second showing may be short. Where a command does the work, the command says how at the moment of
   use, and the rule keeps only the judgment. Each card stays within a
   budget that a check enforces, so weight cannot grow unseen.
 - **The v2 test environment.** Before cutover, every live run of v2 happens
@@ -130,10 +133,11 @@ adopts that design.
   not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
   `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
   `plan-readiness`, `target-creation-check`, the OpenSpec CLI and the parts
-  of the kit's Pi extension that conversion A1d keeps in the Pi adapter. The draft's list of adapted and new tooling is the starting
+  of the kit's Pi extension that conversion A1d keeps for the Pi side of
+  session storage. The draft's list of adapted and new tooling is the starting
   inventory. Each helper is confirmed against `.openspec-kit/bin/` when an
   item uses it.
-- **The front end stays working.** `bin/framework-server.mjs` must work after
+- **The front end stays working.** `openspec-kit2/bin/framework-server.mjs` must work after
   every item. Any item that moves, renames or retires something the server
   reads updates the server in the same change. Its verification includes
   `node bin/check-server.mjs` with 0 problems.
@@ -142,9 +146,10 @@ adopts that design.
   before that build starts.
 - **Move things upstream.** Use what the harness, Git and OpenSpec provide
   natively, and write kit code only where they lack something. Until
-  cutover, Paseo is a display and convenience layer, never the record or
-  the launcher of record. After cutover no rule depends on Paseo; it is one
-  adapter of the session interface, the one the owner's installation uses.
+  cutover, Paseo is a display and convenience layer for the kit in use
+  (v1), never the record. In the v2 test environment and after cutover,
+  it is one adapter of the session interface, the one the owner's
+  installation uses, and no rule depends on it.
 - **Simplest design first; no governance in harness extensions.** Build the
   simplest design that meets the goal. Rules live in the static instruction
   file; admission, the session label and governed commits live in `osgk`
@@ -196,9 +201,13 @@ once it is revised:**
 - B6 (the Paseo panel spike); whether it returns, now that Paseo stays as
   one adapter, is that roadmap's decision;
 - C8 (the session graph, control panel and inbox);
-- the Pi adapter, a working `branch` operation, and the live proof of an
-  owner-prescribed or agent-designed orchestrated sequence (owner,
-  2026-11-18). The adopted rules for them stay in the design;
+- the Pi adapter as a harness of its own (start, send and wait through
+  Pi directly), a working `branch` operation, and the live proof of an
+  owner-prescribed or agent-designed orchestrated sequence of several
+  sessions (owner, 2026-11-18). The adopted rules stay in the design and
+  in force: a launch may still use a pair that an approved orchestration
+  names. What the Paseo adapter stores in the Pi session is built before
+  cutover, in C3 and S;
 - moving an active change under a new sequence (register entry AD124).
 
 Until that revision, those items stay recorded in the `osgk-design` draft and
@@ -212,8 +221,10 @@ are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R.
 
 The order of the remaining items is P, W1, W2, C2, C3, S, C4, E, C5, C6,
-R2, C9, C7. C2 can run alongside P, W1 and W2. C9 can run at any point
-after W2.
+R2, C9, C7. C2 can start alongside P, W1 and W2, except for the parts
+that W1 defines. C9 can run at any point after W2. P comes before W1,
+although the owner asked for the catalogue as the runtime's first step,
+because P edits the same text and decides where the Git facts are read.
 
 Where each part of conversion handoff item 44 goes:
 
@@ -221,10 +232,10 @@ Where each part of conversion handoff item 44 goes:
 |---|---|---|
 | (a) | front-end leftovers | C9 |
 | (b) | adapter text outside `framework.md` | W2 |
-| (c) | held Context words (Q10) | W1 for the text, W2 for the parser |
-| (d) | workers' drafted follow-ups (Q11) | W1 for the text, W2 for the checker |
-| (e) | live claims and the label command | P for the two text fixes; C3 for LC1 and LC2; S for LC4 |
-| (f) | held register entries | E for AD278; after cutover for AD124; AD125 was offered to the owner at A4b's acceptance and needs no item |
+| (c) | held Context words (Q10) | W1 records the final wording; W2 changes the parser and adopts the words |
+| (d) | workers' drafted follow-ups (Q11) | W1 records the final wording; W2 changes the checker and adopts the words |
+| (e) | live claims and the label command | P for the two text fixes; C3 for the label command, LC1 and LC2; S for LC4 |
+| (f) | held register entries | E for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
@@ -292,8 +303,8 @@ Where each part of conversion handoff item 44 goes:
 - **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Result used:** B3 passed, so the fallback below to "today's Paseo
   launcher" no longer applies. S builds the Paseo adapter from today's
-  helper. The Pi adapter, on Pi's own session creation, comes after
-  cutover (owner, 2026-11-18). No session index is stored: sessions are
+  helper, with the Pi-session storage this spike proved. The Pi adapter
+  as a harness of its own comes after cutover (owner, 2026-11-18). No session index is stored: sessions are
   found from the commit trailers this spike proved. Where the lines below
   name R, they mean the former item R, now S and R2.
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
@@ -405,7 +416,8 @@ Where each part of conversion handoff item 44 goes:
     problems.
   - No adopted passage still has a change planned on the default branch.
   - The owner confirms the answers to Q2 to Q9.
-  - The label command has one name throughout the adopted text.
+  - The label command has one name throughout the adopted text, and no
+    adopted passage names the label-file fallback.
 
 ### W1. Weight design: catalogue, rule delivery and the budget
 
@@ -429,14 +441,28 @@ Where each part of conversion handoff item 44 goes:
   - **Rule delivery** (the owner's Q1, item 44 (h)). The design says
     which rules load once from the static instruction file, which stay on
     a card, and which a route command delivers when its route is taken.
+    It reconciles this with the schema's `Applies` values (`always`,
+    `pasted`, `linked`) and with C1's recorded choice to render the
+    `linked` rules in full. Admission shows the always-on rules again at
+    each action start, as part of focus without a hook; W1 may shorten
+    that second showing and keeps its focus function.
+  - **Helpers not yet built.** W1 says whether steps gain a `Ref` to a
+    helper or fact when its definition is adopted. If they do, the card
+    marks one that is not yet built as "read by hand until built", and
+    the adopted sentence "No step's `Ref:` names a helper of this list
+    until it is built" (`openspec-kit2/docs/rule-mechanics.md`) is
+    updated to match.
   - **Mechanics out of rules.** Where a command does the work, the rule
     keeps the judgment and the command's definition carries the how. The
     first candidates are `follow-ups`, `sessions.launches`,
     `sessions.cleanup` and `open-items`. No judgment is removed.
-  - **The held words** of item 44 (c) and (d) are written into the text in
-    the form W2's parser and checker will read: the two missing coverage
-    values for the Context of `idea.intent` and `change.propose`, and the
-    workers' drafted follow-ups.
+  - **The held words** of item 44 (c) and (d) get their final wording,
+    recorded as W2's input and not yet adopted, because today's check
+    refuses them: the Context of `idea.intent` and `change.propose`
+    decided by the coverage on the review disposition entry, with all
+    four coverage values, and the four lines for the workers' drafted
+    follow-ups. The first changes which coverage decides between a fresh
+    and the same session, so the owner confirms it (Q10).
 - **Why here:** The cost test is part of the cutover bar. Running it only
   at C7 would find a failure after everything is built. The owner asked on
   2026-11-18 for the catalogue as the runtime's first step.
@@ -450,6 +476,8 @@ Where each part of conversion handoff item 44 goes:
     delivered may change.
   - Hypotheses B1b already tested are not rerun. Its results are input:
     thin references that the agent fetches save nothing.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
 - **Primary real-use proof:**
   - `framework.md`'s check is at zero and `check-server` reports 0
     problems.
@@ -470,18 +498,23 @@ Where each part of conversion handoff item 44 goes:
     in `docs/cutover-adapter.md` and `docs/harness-adapters.md` (item 44
     (b)), the entry name in a Context line (item 44 (c)), and a worker's
     drafted follow-ups, which the checker treats as it treats a blocker
-    entry (item 44 (d)).
+    entry (item 44 (d)). The item decides whether the adapter text moves
+    into `framework.md` or is read where it is.
+  - Once the parser and checker accept them, the held words W1 recorded
+    are adopted into `framework.md` in this change.
 - **Why here:** C3's first live run should use cards within the budget.
 - **Dependencies:** W1; C1.
-- **Boundaries:** Tooling only; no action commands. The front end keeps
-  working.
+- **Boundaries:** Tooling only, with one exception: adopting the held
+  words above. No action commands. The front end keeps working.
 - **Primary real-use proof:**
   - Every card renders within the budget, and a card deliberately over it
     fails the check.
   - `framework.md` round-trips without loss, including the newly parsed
     sections.
   - One planning action and one worker action each run live from the new
-    card and comply no worse than B1b's accepted card did.
+    card, in a scratch clone as in B1b, and comply no worse than B1b's
+    accepted card did.
+  - The check is at zero with the held words adopted.
 
 ### C2. Ledger layer
 
@@ -503,14 +536,17 @@ Where each part of conversion handoff item 44 goes:
   records on `change/*` branches, local and published, without a checkout;
   the writer keeps idea and follow-up drafts off the default branch and
   commits to `ideas` with the old-tip guard, retrying when the tip moved or
-  a push was rejected. If C2 is built before P or W1 is adopted, what they
-  change reaches C2 as a bounded update.
+  a push was rejected. If C2 is built before P is adopted, what P changes
+  reaches C2 as a bounded update. The ledger query, the chain reader and
+  the ledger and follow-up facts wait for W1's adoption; C2's other parts
+  may start earlier. Publishing the `ideas` branch (the part of helper
+  H14 that the follow-up helper needs) is built here.
 - **Why here:** Action commands write and read records through it.
   Follow-ups are records written by the same guarded commit, and every
   card names the follow-up helper.
 - **Dependencies:** B3; conversion A4a and A4b for the adopted templates
-  and the `of:` shape; P for where records are stored and W1 for the
-  catalogue entries, or a bounded update if C2 comes first.
+  and the `of:` shape; P for where records are stored, or a bounded
+  update if C2 comes first; W1 for the parts it defines.
 - **Input from B1:** the record writer writes the header and the agent
   writes only the body; a duplicate `kind` key is a hazard. Also settle the
   derived status of ideas, sequences and changes, and whether a helper
@@ -538,8 +574,9 @@ Where each part of conversion handoff item 44 goes:
 - **Status:** Proposed.
 - **Outcome:** There is one command skeleton, and one command per planning
   action built on it. Each command:
-  - checks the session label and runs admission; the label command writes
-    the label, and a session with no label writes nothing;
+  - checks the session label and runs admission, which looks for the
+    target's planner session before it writes the label; a session with
+    no label writes nothing;
   - reads the records;
   - pastes the rendered card with its open-items block (header line, lines,
     diffs against the base commit, downstream list);
@@ -550,7 +587,13 @@ Where each part of conversion handoff item 44 goes:
   - continues in the same context where the route says so;
   - at `change.propose`, creates the change's branch and worktree and
     commits the change folder there, as P adopts.
-  Routes that start another session are built in S, on the session
+  C3 also builds the `osgk session` command with its `label`, `read` and
+  `find` operations, and the Paseo adapter parts they need: storing the
+  label and the profile with the session (in the Pi session, as B3
+  proved), setting the session's name, and reading the caller's own
+  reference for commit trailers. Admission and the label depend on them,
+  and P removes the label-file fallback.
+  Routes that start another session are built in S, on the same
   interface, so no launch is built twice. This item also sets up the v2
   test environment.
 - **Why here:** It is the first end-to-end use of C1, W2 and C2.
@@ -563,11 +606,14 @@ Where each part of conversion handoff item 44 goes:
   survives compaction.
 - **Boundaries:** Planning actions only, and same-context routes only.
   `idea.research`'s delegation to `research.execute` is proven in S.
+  If Change Initiate finds the item too large for one change, it splits
+  through a roadmap update into consecutive items.
   Today's Governance routing reaches the actions through R2, which comes
   later. Until then the owner starts them directly in the test
   environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
-  `idea.intent` to `change.propose` with no manual handoff step. Each
+  `idea.intent` to `change.propose` with no manual handoff step; the idea
+  needs no research, or its research is already recorded. Each
   transition makes one commit and writes correct records. When the idea
   becomes a change, the change's planning commits land on its own branch:
   the test checkout's default branch gets none, and its primary checkout's
@@ -581,15 +627,17 @@ Where each part of conversion handoff item 44 goes:
   Two live claims that A4b recorded as limitations are proven here (item
   44 (e)): the label write through the real label command, showing the
   label it replaced (LC2), and the say-back before a DIRECT change in the
-  adopted rule set (LC1).
+  adopted rule set (LC1). Each passes at 3 of 3 valid runs, the bar A4b
+  used, with failed and invalid runs kept; LC1 was 2 of 3 on the adopted
+  text.
 
 ### S. The session interface and the Paseo adapter
 
 - **Status:** Proposed.
 - **Outcome:** Conversion A6b's session design, as A4b adopted it.
-  - **The session interface.** One `osgk session` command with the
-    operations start, send, return, wait, read, find, label and close.
-    `branch` is defined with its written fallback, a fresh session; a
+  - **The session interface.** The remaining operations of the
+    `osgk session` command that C3 began: start, send, return, wait and
+    close. `branch` is defined with its written fallback, a fresh session; a
     working `branch` comes after cutover.
   - **The Paseo adapter**, built from today's helper, with one Paseo
     workspace for each idea and each change. It carries today's recovery
@@ -605,7 +653,10 @@ Where each part of conversion handoff item 44 goes:
     caller; or return to the target's planner session. Work goes back to
     the session that already holds it by default (resume); a reset is a
     fresh session. A worker's question for the owner comes back through
-    the planner.
+    the planner. A launch takes the model and reasoning pair, and needs
+    the approval, that `sessions.launches` sets out under "The model" and
+    the project's `launch-approval` setting, including a pair named by
+    the plan or by an approved orchestration.
   - No session index is stored: a target's sessions are found from its
     commits and their trailers. The facts whose source is a session are
     built here.
@@ -616,8 +667,14 @@ Where each part of conversion handoff item 44 goes:
 - **Dependencies:** C3, B3, P; conversion A4b. It can run alongside the
   later part of C3.
 - **Boundaries:**
-  - No Pi adapter, no working `branch` and no live orchestrated sequence:
-    these come after cutover (owner, 2026-11-18). No Claude Code adapter.
+  - After cutover (owner, 2026-11-18): the Pi adapter as a harness of
+    its own (start, send and wait through Pi directly), a working
+    `branch`, and the live proof of an orchestrated sequence of several
+    sessions. The storage the Paseo adapter keeps in the Pi session
+    (label, profile, starting session, the caller's reference) is built
+    in C3 and here. No Claude Code adapter.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
   - No session graph, panel, inbox or escalation ladder.
   - No rule or command text names a harness. A static check enforces it.
 - **Primary real-use proof:** In the test environment:
@@ -625,8 +682,11 @@ Where each part of conversion handoff item 44 goes:
     another session, which returns to its caller with no manual step;
   - the target's sessions are found from its commits;
   - a second planner session is never started for a target that has one,
-    proven through the real action command and `session find` (LC4, item
-    44 (e));
+    proven through the real action command and `session find` at 3 of 3
+    valid runs (LC4, item 44 (e));
+  - against today's helper on the same launches, the adapter needs no
+    more owner steps and has no more failed launches, and the record
+    says what it improved;
   - every adapter line not yet proven is proven live, or returned to the
     design as a gap;
   - the static check finds no harness name in any rule or command text.
@@ -703,6 +763,9 @@ Where each part of conversion handoff item 44 goes:
 - **Dependencies:** C3 and C4. B2's example run can come earlier.
 - **Boundaries:** Experiments and scenarios only. Model choice follows the
   kit's model roles. If one experiment fails, the other's result stands.
+  A failure's fix is a bounded update of C3 or C4, or of `change.write`'s
+  adopted text, made before C5 or C6 starts. A larger fix goes through a
+  roadmap update.
 - **Primary real-use proof:** The three entry cases and the executor run,
   live in the test environment on a real change.
 
@@ -801,7 +864,7 @@ Where each part of conversion handoff item 44 goes:
 ### C9. The front end stays read-only
 
 - **Status:** Proposed.
-- **Outcome:** `bin/framework-server.mjs` is the kit's supported way to
+- **Outcome:** `openspec-kit2/bin/framework-server.mjs` is the kit's supported way to
   read and review the framework. The owner decided on 2026-11-18:
   - **It is read-only.** It already refuses every write. `framework.md`
     is edited only inside a governed change.
@@ -820,8 +883,11 @@ Where each part of conversion handoff item 44 goes:
 - **Boundaries:** Any host or gateway change follows `~/Dev/vps-infra`'s
   `AGENTS.md` and is approved in the change's plan. An editing front end
   would be a new idea after cutover.
-- **Primary real-use proof:** Every write request is refused. The page
-  loads with no outside request. The flowchart shows the three workers.
+- **Primary real-use proof:** Every write request is refused, and the
+  server's unreachable write handlers and editing page are removed. The
+  page loads with no outside request. The flowchart shows the three
+  workers. `.openspec-kit/distribution.txt` leaves the server out, and
+  C7 keeps it out.
 
 ### C7. Governed cutover
 
@@ -829,7 +895,8 @@ Where each part of conversion handoff item 44 goes:
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
-  - the parts of `openspec-kit2/` that the specs rely on become normative.
+  - the parts of `openspec-kit2/` that the specs rely on become normative;
+    the front end stays outside the release payload.
   Work in flight is handled under a migration rule decided in the change:
   - each active improvement packet becomes an idea or is closed with its
     content traced;

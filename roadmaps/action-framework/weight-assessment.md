@@ -12,8 +12,13 @@ is evidence, not design: W1 sets the design and the budget.
 - **Method:** each action's card was rendered with
   `node openspec-kit2/bin/render.mjs <action>` and counted in bytes. v1
   figures are the byte sizes of the files a workflow loads.
-- **Limit:** these are sizes of instruction text, not measured run costs.
-  A token is taken as about four bytes. W1 measures real runs.
+- **Limits:** these are sizes of instruction text, not measured run
+  costs. A token is taken as about four bytes. Adding card sizes compares
+  what separate sessions load; a billed run also sends its context again
+  on each turn. v1's figures leave out its per-message Governance
+  instructions, the frame-confirmation output, the same-context-rewrite
+  skill and the change-update skill, so v1's cost is understated. W1
+  measures real runs.
 
 ## Result
 
@@ -37,12 +42,16 @@ how the renderer delivers the text.
 | `change.execute` | 174,673 |
 | `review.planning` | 190,593 |
 
-- **Where the bytes go.** Between 65% and 87% of each card is its "Rules
+- **Where the bytes go.** Between about 65% and 90% of each card, depending on where the
+  section is split, is its "Rules
   in full" section.
 - **Repetition.** Seventeen rules, 47 KB together, are pasted on all
   thirteen cards. `follow-ups` alone is 11 KB on each.
 - **Growth.** The `idea.intent` card was 81 KB at B1 and is 141 KB now. No
   check reported the growth.
+- **A renderer choice.** The schema marks 18 rules `linked`. C1 renders
+  them in full, a departure it recorded in its design. W1 reconciles the
+  two.
 
 ## Comparison with v1
 
@@ -50,7 +59,7 @@ how the renderer delivers the text.
 |---|---|---|---|---|
 | Start an idea | capture skill 18 KB, improvement standard 18 KB | `idea.intent` card, 141 KB | a ledger entry, a built-in review, one stop | over weight |
 | Review a plan | skill 38 KB, review standard 48 KB | `review.planning` 190 KB, `review.worker` 73 KB | six named judgments, an isolation rule | over weight |
-| One small change, start to finish | five skills 191 KB, `AGENTS.md` 17 KB, standards as triggered (410 KB at most) | eight cards, 1.22 MB | nothing can be skipped | two to six times v1 |
+| One small change, start to finish | five skills 191 KB, `AGENTS.md` 17 KB, standards as triggered (369 KB at most) | eight cards, 1.22 MB: `idea.intent`, `change.propose`, `change.write`, `review.planning`, `change.execute`, `execute.worker`, `review.delivery`, `change.complete` | nothing can be skipped | two to six times v1 |
 | Route each owner message | frame command, declaration, footer | static rule, session label, admission at action start | the same focus with less ceremony | earns its weight |
 | Correct reviewed work | `osgk-change-update` and review loops | one `review.dispose` route and whole-action re-entry | one mechanism | earns its weight if B2 passes |
 | Keep records | prose files for each workflow | ledgers with derived state | `sequence-status`, mechanical reads | earns its weight |
@@ -83,8 +92,8 @@ rendered on 2026-11-18 it would fail.
 ## Alternatives considered
 
 - **Keep the sequence and fold item 44 into existing items.** Two changes
-  fewer. Every live run from C3 to C6 would then use cards of 140 to 190
-  KB, and the cost test would come only at C7, after everything is built.
+  fewer. Every live run from C3 to C6 would then use cards of 73 to 191
+  KB (planner cards 129 to 191, worker cards 73 to 106), and the cost test would come only at C7, after everything is built.
   Not chosen.
 - **Cut over the planning half first.** It needs a selector between v1
   and v2, which the owner ruled out on 2026-10-28. Not chosen.

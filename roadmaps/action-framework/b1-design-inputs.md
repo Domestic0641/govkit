@@ -55,7 +55,7 @@ Where it goes:
   source. The proof wording "reproduces B1's card", in A4a and in this
   roadmap's C1, may need to change to the card B1b accepts.
 
-## Questions for conversion A6, then R
+## Questions for conversion A6, then R2
 
 - A related-targets view that shows ideas and changes together.
 
