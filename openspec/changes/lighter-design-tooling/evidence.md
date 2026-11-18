@@ -622,3 +622,23 @@ worktree:
   copy was removed. Met.
 - **Not rerun:** Evidence 2, 12, 13 and 14. The correction does not touch
   `render.mjs`, the cards or the live runs, so round 1's results stand.
+
+## Human Acceptance (2026-11-18)
+
+- **Human Acceptance 1, the owner accepts the delivery: passed.** Change
+  Review round 2 presented the summary that Human Acceptance 1 names:
+  - the two forms of `review.worker` and their sizes;
+  - the budget table;
+  - S §8b and CW as they now stand;
+  - the limits of the live runs;
+  - the run folder that can be removed.
+
+  The owner was also told about CR4 and CR2 (`findings.md`, round 1).
+  Asked whether they accept the delivery and approve starting Change
+  Complete, the owner answered, word for word: "accept and complete."
+- **CR4:** the owner accepted S §8b and CW as written. The request to
+  revisit stays in the change records only.
+- **CR2:** left to the owner, outside this change. It does not block
+  completion.
+- **Completion:** the same answer approves starting Change Complete. The
+  launch uses the worker role's default pair.
