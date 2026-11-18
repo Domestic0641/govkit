@@ -957,3 +957,14 @@ authoritative entry is `findings.md`, "Human Acceptance".
   `specsUpdated: false`. `--compare-synced` against the saved rehearsal:
   `passed`, no divergence. The active folder is gone. The Paseo workspace
   and worktree are retained.
+- **Pre-integration gate at integration (step 11):** `pre-integration
+  check: reused from 2b4ac7b1cb7a59ff9155423d9d6a90d83b8071c2` (X). I (C's
+  tree, T being an ancestor of C) was `2acab424d1a8d5689b246924aea0ee72efb2ab0b`;
+  T `2c949aa19`; declaration digest `8064a6c3...d41d`; reason
+  `only-evidence-differs`. This is a reuse, not a pass.
+- **Route:** local-only. The owner said not to push, so no remote
+  publication and no remote verification. Local no-fast-forward merge M
+  into `main`, first parent T, second parent C.
+- **Roadmap reconciliation:** the C2 Done edit alone is not material; no
+  priority, sequence, dependency, boundary or objective change, and not
+  every item is Done. No Roadmap Develop follow-up.
