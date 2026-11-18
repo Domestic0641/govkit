@@ -592,3 +592,33 @@ Run in this worktree on the CR6 commit:
 - **9 Only planned files:** `git diff --name-only 2165809c3` lists 31 paths. The one new path since 9.1 is this change's `findings.md`. All 31 are under `openspec-kit2/` or this change's folder, and 0 are under `.openspec-kit/`, `.agents/`, `tests/`, `scripts/`, `roadmaps/` or `improvements/`. Met.
 - **11 The plan validates:** `openspec validate lighter-design-tooling --strict` printed "Change 'lighter-design-tooling' is valid". Met.
 - **Scratch copy:** K was copied to a temporary directory under `/tmp`, outside the repository, and `docs/harness-adapters.md` was removed from the copy. `check-framework.mjs` then exited 1 with no stack trace. It printed `docs/harness-adapters.md is not beside the framework file` under the adapters line, and two further `FAIL` lines followed from the same missing document: the reference count was `undefined`, and the mutation example inherited the missing-document problem. The copy was then removed. Met.
+
+## Change Review, round 2 (2026-11-18)
+
+Change Review checked the CR6 correction at `f8893cdcb` (bounded,
+context-integrated; `findings.md`, round 2). Rerun by the review in this
+worktree:
+
+- **1:** `node bin/check-framework.mjs` exits 0 with 64 `ok` lines, the
+  references note line (`cutover-adapter.md 41, harness-adapters.md 10`)
+  and no `FAIL`. The new line `adapters: a framework path whose docs/
+  lacks one adapter document reports it as not beside the framework file`
+  is `ok`. `node bin/check-server.mjs` prints `0 problems`. Met.
+- **3 and 4:** every round-trip, parser-form and refusal line is in the
+  64 `ok` lines. Met.
+- **8:** `evidence/text-digest.mjs` prints `1034e590…c0b6`, unchanged. Met.
+- **9:** `git diff --name-only 2165809c3` lists 31 paths, none outside
+  `openspec-kit2/` or this change's folder. Met, with CR3's disclosed
+  exception.
+- **11:** `openspec validate lighter-design-tooling --strict` reports the
+  change is valid. Met.
+- **Scratch copy:** a copy of K under `/tmp`, with
+  `docs/cutover-adapter.md` removed. The executor removed the other
+  document. `check-framework.mjs` exits 1 with no stack trace. Under the
+  round-trip line it prints `docs/cutover-adapter.md is not beside the
+  framework file`. Two follow-on `FAIL` lines come from the same missing
+  document: the references count `undefined`, and the mutation example
+  injects into the now-empty document. The new example stays `ok`. The
+  copy was removed. Met.
+- **Not rerun:** Evidence 2, 12, 13 and 14. The correction does not touch
+  `render.mjs`, the cards or the live runs, so round 1's results stand.

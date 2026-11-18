@@ -152,3 +152,62 @@ choice does not rest on them. **Nonblocking; disclosed.**
     prints the problem line and exits 1 without a stack trace; the
     checkers are clean.
   - Delivery returns here as a `bounded` round 2.
+
+## Round 2 (2026-11-18)
+
+### Preflight
+
+- **Provenance:** automatic. Change Execute returned the CR6 correction
+  at `f8893cdcb`. The owner approved that Execute launch with "yes"; the
+  launch message carried round 1's exact remediation. It ran on
+  `claude-opus-5-5` thinking `low`, the owner's worker fallback that
+  CR1 triggers.
+- **Placement:** branch `change/lighter-design-tooling` in this change's
+  worktree, clean, tip `f8893cdcb`. Baseline `a6bf20da6` (merge-base with
+  `main`) is unchanged.
+- **Round and coverage:** round 2 overall. It is also round 1 of the count
+  that the owner's approval of the CR6 correction started. Coverage is
+  `bounded`: a delivery returned after a review correction. Stage 1 is
+  context-integrated in this session, with no helper call.
+- **Diagnostics:** `openspec instructions apply` reports `all_done`, 30 of
+  30 tasks. `skip_specs: true` still holds: the correction touches only
+  `openspec-kit2/bin/check-framework.mjs`.
+
+### Stage 1 (context-integrated)
+
+The correction changes `check-framework.mjs` only:
+
+- the import line;
+- the header comment ("writes nothing in the repository");
+- the top-level adapter read, which now uses `existsSync` and reads a
+  missing document as empty text;
+- one new failing example, using a temporary directory that it removes.
+
+`adapterProblems` itself is unchanged, so a missing document now reaches
+its existing "not beside the framework file" branch (design D6). No other
+check line, rule, F, S, CW or adapter document changed. The plan sets no
+rule against the checker writing to a temporary directory.
+
+Round 1's done conditions, checked independently (`evidence.md`,
+"Change Review, round 2"):
+
+- the new line is `ok`;
+- a scratch copy with a missing document prints the problem line and
+  exits 1, with no stack trace;
+- the checkers are clean.
+
+The review removed the other document from the scratch copy
+(`cutover-adapter.md`), not the one the executor removed, and the
+condition still holds.
+
+One observation, not a defect: in a run with a document missing, the
+references line prints `undefined` for that document, and the mutation
+example adds follow-on `FAIL` lines. The first problem line names the
+missing document, and the run fails either way.
+
+### Stage 2
+
+**CR6: resolved.** No new or exposed defect. The round 1 dispositions of
+CR1, CR3, CR5, CR7 and CR8 stand. CR2 and CR4 remain owner decisions. CR2
+does not block. CR4 belongs to Human Acceptance 1. Stage 2 is stable, and
+delivery is ready for Human Acceptance 1.
