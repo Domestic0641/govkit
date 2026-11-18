@@ -138,9 +138,21 @@ known.
 - **W2 and C3:** the live proof that an agent complies with a card whose
   rules it was given earlier in the session (D3).
 - **Open points from W1 for the item that takes them:**
-  - three first paragraphs stay over 600 bytes, because reaching 600 needs
-    a wording change: `reviewer-dispatch`, `target-creation-check` and
-    `openspec-archive-rehearsal` (`evidence.md`, 5.4);
+  - every command a card shows whose first paragraph stays over 600
+    bytes, because reaching 600 needs a wording change (`evidence.md`,
+    5.4 and 11.4). Sizes exclude the not-built paragraph:
+    - `reviewer-dispatch`, 792 bytes, a helper a step cites;
+    - `target-creation-check`, 866 bytes, a helper a step cites;
+    - `openspec-archive-rehearsal`, 606 bytes, a helper a step cites;
+    - `plan-readiness`, 1,369 bytes, the command of `change.write`'s plan
+      written route (named in that action's Notes). Its purpose sentence
+      ends at 1,008 bytes, so no split within 600 bytes keeps it;
+    - `change.write`, 1,532 bytes, the action command its own card shows
+      (S §2). D5's rule names helpers, observers and route commands, not
+      action commands, so W1 left it as it is;
+  - C1's renderer shows no route command on a card, though S §2's
+    Commands row says a card shows the route commands. W2's renderer
+    shows them by first paragraph, like a helper;
   - `recovery.mechanical-resolution` and `recovery.spec-restoration` may
     pass S §8b's test for `linked`. Whether a step decides from them
     before `openspec-archive-rehearsal` runs was not tested (4.6);

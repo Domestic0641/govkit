@@ -475,7 +475,8 @@ command by its id, its title and this paragraph (§8b). The rest of the
 Definition is the command's contract: what it reads, checks, refuses and
 writes. The command prints that part at use, in its usage text, with its
 output and with each refusal's fix text, together with the text of each
-rule it delivers.
+rule it delivers. The rule covers every command a card shows: a helper a
+step cites, the observer of a fact a step cites, and a route's command.
 
 **A command not built yet (W1, 2026-11-18).** Steps name a fact or helper
 in `Ref:` as soon as its catalogue entry exists, built or not. While a
@@ -485,10 +486,21 @@ first paragraph above:
 > **Not built yet.** <What to do or read by hand until it is built, in
 > one sentence.>
 
-For a command that today's kit already has in another form, the sentence
-names that command. A card shows the paragraph and, with it, the whole
-Definition, since no command prints the rest at use. The item that builds
-the command removes the paragraph in its own change.
+The sentence never tells the agent to do what the Definition or a rule
+reserves for the command. It is one of three, in this order. When today's
+kit does the same work, it names that command or CLI call. When the
+command only reads and nothing forbids the reading, it says what to read
+by hand. When the work is the command's alone, it is "Until it is built,
+an action that needs it cannot go on: stop and report it."
+
+A card shows the paragraph and, with it, the whole Definition, since no
+command prints the rest at use. The item that builds the command removes
+the paragraph in its own change.
+
+The paragraph is a mark, not a paragraph of the Definition. It needs no
+lead of its own beyond "Not built yet", it does not count toward the
+first paragraph's 600 bytes, and a Definition with one paragraph besides
+it needs no lead.
 
 Profiles stay a catalogue (Status, Model, Definition): actions reference them,
 and a contingent `Profile` maps to more than one.
@@ -615,7 +627,8 @@ it.**" paragraph naming the command. The framework is the one place each
 pairing is stated.
 
 **What a card shows of a command.** A card shows a helper by its id, its
-title and the first paragraph of its Definition (§8, "Statement style").
+title and the first paragraph of its Definition (§8, "A command's first
+paragraph").
 The command itself says the rest of its Definition at use, with each rule
 it delivers. While a command's Definition opens with its "Not built yet"
 paragraph, the card shows the whole Definition (§8).

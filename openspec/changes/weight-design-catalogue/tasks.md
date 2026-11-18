@@ -305,7 +305,7 @@ returns to the planner".
   under `openspec/changes/archive/`. Replace "the map above" in RM by the
   same citation. Proof: `grep -rn "openspec/changes/weight-design-catalogue" openspec-kit2`
   finds nothing; the checker is clean.
-- [ ] 11.4 RF4. Apply design D5's rule to every command a card shows that
+- [x] 11.4 RF4. Apply design D5's rule to every command a card shows that
   task 5.4 did not cover: the observers of facts a step cites, and the
   routes' commands. Split where D5 allows, with leads. State in S §8 what
   D5 says of the not-built paragraph, and correct the cross-reference in

@@ -1354,3 +1354,75 @@ paragraph at `816f08697`.
   openspec-kit2` finds nothing; `grep -n "map above"` in RM finds nothing.
   From K: `check-framework.mjs` 41 `ok`, no failure; `check-server.mjs`
   `0 problems`.
+
+### 11.4 RF4: the first-paragraph rule for every command a card shows
+
+**Which commands.** Each command whose Definition C1's renderer prints on
+some card was found by searching every rendered card for each Definition.
+The route commands are those that a route's `Command:` field names
+(`execution-stop` on five routes, `integrate` on one), `plan-readiness`
+(named in `change.write`'s Notes, since the parser has no field for it),
+and `session-launch`, which the route command of every `next` and
+`re-route` route runs. Task 5.4 covered the twelve helpers a step cites.
+The others are below. Sizes are the first paragraph after the not-built
+mark, in bytes, with its lead.
+
+| Command | Shown as | Before | Outcome | After |
+|---|---|---|---|---|
+| `active-change-paths` | helper a step cites (W1, 5.2) | 297 | within 600 | 297 |
+| `chain-reader` | helper a step cites (W1, 5.2) | 383 | within 600 | 383 |
+| `link-inventory` | helper a step cites (W1, 5.2) | 354 | within 600 | 354 |
+| `review-baseline` | helper a step cites; observer (W1, 5.2) | 210 | within 600 | 210 |
+| `ledger-query` | helper a step cites; observer (W1, 5.2) | 624 | split; lead "At every action's start." | 415 |
+| `git-changes` | observer of `git.changes` | 286 | within 600; one paragraph, no lead needed | 286 |
+| `project-context` | observer of `project.*` | 370 | within 600; one paragraph | 370 |
+| `integrate-paths` | observer of `git.default-tip`, `git.spec-drift` | 703 | split; leads "What it is for." / "What else it returns." | 408 |
+| `openspec-apply-instructions` | observer of `plan.progress` | 1,009 | split; leads "What it is for." / "When a store applies." | 464 |
+| `execution-stop` | route command | 1,206 | split; second lead "What it keeps." (the first had one) | 520 |
+| `integrate` | route command | 3,050 | split; leads "What it is for." / "How it integrates." | 363 |
+| `session-launch` | route command (of every `next` and `re-route` route) | 2,342 | split; leads "What it is for." / "How it settles and launches." | 495 |
+| `plan-readiness` | route command (Notes of `change.write`) | 1,369 | **left as it is**: its first sentence says when it runs and its purpose sentence ends at 1,008 bytes, so no split within 600 keeps what it is for | 1,369 |
+
+Each split is at an existing sentence boundary, and the part before it
+says what the command is for and when it runs. The words do not change:
+`git diff --word-diff=porcelain` on F shows only the ten added leads.
+These leads are form edits.
+
+**Not reached by the rule.** No card shows `branch-cleanup`,
+`github-repository-policy`, `idea-state`, `kit-update`, `model-roles`,
+`openspec-preflight`, `record-header`, `rule`, `session-label`,
+`checkpoint-publish` or `experiment-runs`. No step cites them, no step
+cites a fact they observe, and no route names them. `change.write` is an
+action command (1,532 bytes). D5's rule names helpers, observers and
+route commands, so it was left as it is and listed for W2.
+
+**Leads.** With the not-built mark not counted (D5), every Definition of
+more than one paragraph now has a lead on each paragraph, except
+`session` and `session-label`, which task 5.4 covered. Their unled
+paragraphs are continuations of a list or of a code block.
+
+**S.**
+
+- §8, "A command's first paragraph" gains: "The rule covers every command
+  a card shows: a helper a step cites, the observer of a fact a step
+  cites, and a route's command."
+- §8, "A command not built yet" gains D5's sentence on the mark: "The
+  paragraph is a mark, not a paragraph of the Definition. It needs no
+  lead of its own beyond "Not built yet", it does not count toward the
+  first paragraph's 600 bytes, and a Definition with one paragraph
+  besides it needs no lead." The paragraph's old sentence on the not-built
+  sentence was replaced by D6's three cases, as task 11.1 applied them.
+  Before, it named only the first case.
+- §8b, "What a card shows of a command": the cross-reference now reads
+  "(§8, "A command's first paragraph")".
+
+**`w2-input.md`** lists every command a card shows whose first paragraph
+stays over 600 bytes: `reviewer-dispatch` 792, `target-creation-check`
+866, `openspec-archive-rehearsal` 606, `plan-readiness` 1,369 and
+`change.write` 1,532. It also notes that C1's renderer shows no route
+command, which S §2 says a card shows.
+
+**Proof.** The table above names every command a card shows that task
+5.4 did not cover, with its size and outcome. From K:
+`check-framework.mjs` prints 41 `ok` and no failure; `check-server.mjs`
+prints `0 problems`.
