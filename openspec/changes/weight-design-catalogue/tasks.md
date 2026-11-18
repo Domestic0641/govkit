@@ -212,7 +212,7 @@ returns to the planner".
   the not-built rule in S §8. Proof: RM lists no helper the map does not,
   and the map none RM does not; no sentence of K says a `Ref` waits for
   the build.
-- [ ] 7.3 Search K, outside `bin/` and dated history, for `Rules in full`,
+- [x] 7.3 Search K, outside `bin/` and dated history, for `Rules in full`,
   `in full`, `linked`, `pasted` and `until it is built`. Correct each
   sentence that contradicts design D2 to D6, and list every hit in
   `evidence.md` with its disposition. Proof: the list is complete against

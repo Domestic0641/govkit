@@ -742,3 +742,26 @@ column for the seven candidates.
     in the id sets, and no difference in disposition or catalogue ids.
   - `grep "No step's \`Ref:\`"` in K outside `history/` finds nothing.
   - Checker: 41 `ok`, `0 problems`.
+
+### 7.3 Search for delivery terms
+
+- **Search:** `grep -rnE "Rules in full|in full|linked|pasted|until it is
+  built" --include=*.md .` from K, without `bin/` and `history/`. It
+  gives 109 hits; `evidence/7.3-search-hits.md` lists each one with its
+  disposition.
+  - `Rules in full`: 0 hits.
+  - The 37 "**Not built yet.** Until it is built" paragraphs are
+    capitalized, so the case-sensitive search does not count them. They
+    are D6's own text.
+- **Dispositions:**
+  - consistent, 74: 46 `Applies: pasted` lines, W1 text in S and RM, the
+    open items "pasted" by the action command, Kit sources and `rule`;
+  - unrelated, 30: reading a spec or record in full, linked records and
+    footnote examples;
+  - no change, 3: `docs/kit-map.md`, which describes today's kit;
+  - corrected, 2: `runtime.md:34` and `:44`. They said the rules are
+    "rendered in full (not links)". Both now say the rules come "as schema
+    §8b delivers them". Line 44 also gives the `pasted` and `linked`
+    forms.
+- **Proof:** after the correction the search gives 108 hits, the same
+  list without `runtime.md:34`. Checker: 41 `ok`, `0 problems`.
