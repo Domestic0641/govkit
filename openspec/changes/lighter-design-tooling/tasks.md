@@ -14,14 +14,14 @@ ends in one commit that leaves the checkers clean.
 
 ## 1. The start state, after C2
 
-- [ ] 1.1 Confirm the owner's hold is lifted: `main` holds C2's archive
+- [x] 1.1 Confirm the owner's hold is lifted: `main` holds C2's archive
   (`ls openspec/changes/archive | grep build-ledger-layer` prints one
   folder on `main`), and this branch holds that `main`. If the branch is
   behind, bring `main` into it by the governed-lineage procedure before
   any edit. Proof: `git merge-base --is-ancestor main HEAD` succeeds, and
   the archive folder is in this worktree. If C2 is not merged, stop: the
   hold stands (design, return condition 1).
-- [ ] 1.2 Record the start state in `evidence.md`: branch, HEAD, a clean
+- [x] 1.2 Record the start state in `evidence.md`: branch, HEAD, a clean
   K, the checkers' output with the count of `ok` lines, and the output of
   `node openspec/changes/archive/2026-11-18-weight-design-catalogue/evidence/project-cards.mjs openspec-kit2`.
   Write `evidence/text-digest.mjs`: it reads F and prints one sha256 over
@@ -30,7 +30,7 @@ ends in one commit that leaves the checkers clean.
   nothing. Record its output. Proof: the checkers are clean; the digest
   and the projection figures are recorded. A projection figure that
   differs from CW's table is recorded with the C2 edit that explains it.
-- [ ] 1.3 Check that the plan still fits the merged text. For each "from"
+- [x] 1.3 Check that the plan still fits the merged text. For each "from"
   text in the drafts, sections 1, 2 and 4, run a `grep -c` in its file.
   List every use of the field in code: `grep -n "Intent" -r openspec-kit2/bin`.
   Proof: each "from" text is found exactly once (the F field label 58
