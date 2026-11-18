@@ -1,0 +1,67 @@
+1597 rows
+drafts: framework.md restricted to the 5 actions adopted in history/adopted-drafts/planning.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
+  action:change.complete: 2
+  action:change.execute: 1
+  action:change.propose: 35
+  action:change.write: 23
+  action:idea.intent: 62
+  action:idea.propose-sequence: 30
+  action:idea.research: 14
+  action:research.execute: 4
+  action:review.delivery: 2
+  action:review.dispose: 1
+  action:review.planning: 15
+  command: 35
+  dropped: 3
+  fact: 6
+  information: 84
+  left-to: 48
+  out-of-scope: 363
+  preamble: 33
+  profile: 2
+  routing-layer: 94
+  rule: 447
+  superseded: 252
+  tool: 41
+40 warnings:
+ - R4a: preamble topic `batching` is not a topic of framework.md
+ - R84a: preamble topic `batching` is not a topic of framework.md
+ - R1145: preamble topic `batching` is not a topic of framework.md
+ - R1222: goes to command:change.write but no distillation group lists it
+ - R1223a: goes to command:change.write but no distillation group lists it
+ - R1223c: goes to command:change.write but no distillation group lists it
+ - R1223d: goes to preamble:blocked-route but no distillation group lists it
+ - R1226: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1227a: goes to action:idea.propose-sequence but no distillation group lists it
+ - R1227b: goes to rule:planning.minimum-sufficiency but no distillation group lists it
+ - R1227c: goes to rule:roadmap.sequencing but no distillation group lists it
+ - R1227d: goes to rule:planning.minimum-sufficiency but no distillation group lists it
+ - R1228a: goes to rule:planning.explore-stance but no distillation group lists it
+ - R1228b: goes to rule:research.sources-and-depth but no distillation group lists it
+ - R1229d: goes to information:research but no distillation group lists it
+ - R1229e: goes to rule:docs.one-owner but no distillation group lists it
+ - R1231b: goes to action:idea.propose-sequence but no distillation group lists it
+ - R1231c: goes to preamble:record-header but no distillation group lists it
+ - R1232a: goes to rule:owner.authority but no distillation group lists it
+ - R1234: goes to action:idea.propose-sequence but no distillation group lists it
+ - R1235: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1237: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1238: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1239: goes to command:branch-cleanup but no distillation group lists it
+ - R1241: goes to command:branch-cleanup but no distillation group lists it
+ - R1242: goes to command:branch-cleanup but no distillation group lists it
+ - R1243: goes to command:branch-cleanup but no distillation group lists it
+ - R1244: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1248: goes to command:integrate but no distillation group lists it
+ - R1249: goes to command:branch-cleanup but no distillation group lists it
+ - R1250: goes to command:integrate but no distillation group lists it
+ - R1251: goes to command:branch-cleanup but no distillation group lists it
+ - R1252: goes to command:integrate but no distillation group lists it
+ - R1253a: goes to preamble:blocked-route but no distillation group lists it
+ - R1254: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1255: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1256: goes to command:integrate but no distillation group lists it
+ - R1257: goes to rule:sessions.cleanup but no distillation group lists it
+ - R1258: goes to action:idea.intent but no distillation group lists it
+ - R1259: goes to action:idea.intent but no distillation group lists it
+0 problems

@@ -1,6 +1,7 @@
-// Smoke test for bin/framework-server.mjs: starts it on 127.0.0.1 on a free port, requests every route once, checks that a
-// PUT to /api/data returns 405 (the server is read-only), then stops it. Writes nothing. Run it after any change that moves or edits what the server reads (framework.md,
-// drafts/, templates/, bin/lib/, the kit location).
+// Smoke test for bin/framework-server.mjs: starts it on 127.0.0.1 on a free port, requests every route once, checks that the
+// retired /drafts and /api/drafts no longer answer 200 and that a PUT to /api/data returns 405 (the server is read-only), then
+// stops it. Writes nothing. Run it after any change that moves or edits what the server reads (framework.md, templates/,
+// bin/lib/, the kit location).
 // Usage: node bin/check-server.mjs [--kit <kit>]
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:net';
@@ -21,7 +22,7 @@ const problems = [];
 if (!up) problems.push(`server did not start:\n${log}`);
 else {
   const base = `http://127.0.0.1:${port}`;
-  const routes = [['/', 'html'], ['/drafts', 'html'], ['/api/data', 'json'], ['/api/drafts', 'json']];
+  const routes = [['/', 'html'], ['/api/data', 'json']];
   if (existsSync(join(kit, 'AGENTS.md'))) routes.push(['/kit?path=AGENTS.md', 'html']);
   else problems.push(`no kit at ${kit} (AGENTS.md missing): /kit not checked`);
   for (const [path, kind] of routes) {
@@ -30,6 +31,12 @@ else {
       if (r.status !== 200) { problems.push(`${path}: HTTP ${r.status} ${text.slice(0, 200)}`); continue; }
       if (kind === 'json') { const d = JSON.parse(text); console.log(`${path}: 200, ${d.doc.actions.length} actions, ${d.problems.length} problems reported`); }
       else console.log(`${path}: 200, ${text.length} bytes`);
+    } catch (e) { problems.push(`${path}: ${e.message}`); }
+  }
+  for (const path of ['/drafts', '/api/drafts']) {   // retired with the conversion drafts: a 200 is a problem
+    try {
+      const r = await fetch(base + path); await r.text();
+      if (r.status === 200) problems.push(`${path}: HTTP 200, but the route is retired`); else console.log(`${path}: ${r.status} (retired)`);
     } catch (e) { problems.push(`${path}: ${e.message}`); }
   }
 }

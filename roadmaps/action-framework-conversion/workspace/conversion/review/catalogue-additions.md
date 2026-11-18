@@ -35,3 +35,15 @@ The `idea-ledger` record is `framework.md`'s item; this declaration adds the sam
 **Property `of` on the `review` entry** (Properties: subject, coverage, rigor, result, of). As the change ledger's.
 
 **Rows.** R66c, R67c, R285b (the entry, read for the idea layer: a line raised against the idea is disposed in the idea's ledger, as `framework.md`'s `review.dispose` Records already say); R165b (the `of` line); owner direction 2026-10-27.
+
+## rule:sessions.launches
+
+Redeclared (A4b, S2, 2026-11-17). Drafted in `drafts/sessions.md`. For this ledger it carries the retry rule for a review start: "A refused or uncertain start".
+
+**Rows.** R786 (sessions rows DR10, SD7).
+
+## rule:sessions.waiting
+
+Redeclared (A4b, S2, 2026-11-17). Drafted in `drafts/sessions.md`: a short session is waited for in the same turn, a stall or the ceiling gives no partial result, and a reviewer that nobody waits for is closed.
+
+**Rows.** R787, R794 (sessions row SD7).

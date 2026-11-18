@@ -1,0 +1,51 @@
+# Change overlay for adopt-remaining-drafts (design D1). The owner approved
+# these models with the protected planning meaning on 2026-11-17 (decision 3,
+# with the two changes in the owner's reply). The kit's defaults, the project
+# file and the host file are not changed: this file sets the pairs for this
+# change's launches only. Every Claude model uses the claude-bridge provider,
+# never anthropic/ unless the owner names it. The planner role covers Change
+# Initiate, Plan Review, Change Update and Change Review; the owner named
+# Fable 5.2 at low for planning. Isolated Change Review Stage 1
+# (stage-1-change-review) is taken from the planner role and given its own
+# role, so that it runs on Opus 5.5 high as the owner approved. The worker
+# role is the Execute orchestrator and Change Complete. Sittings are work
+# launches with the explicit pairs that design D1 names; these roles cover
+# the lifecycle sessions only.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-change-review
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+    first-line:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  change-reviewer:
+    workflows:
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    workflows:
+      - osgk-change-execute
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium

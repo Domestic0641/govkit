@@ -187,3 +187,27 @@ How the kit's two large helpers were split. `session-handoff.mjs` (144 rows) doe
 **Definition.** Writes the record header the `record-header` preamble topic describes, from the structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block; numbers ledger entries chronologically within their ledger. The agent never composes the header by hand. Writes the block in the working tree; the route commits the entry.
 
 **Rows.** R336, R622, R1814a (planning: R45d, R50c, R51–R58, R113–R121, R133c, R506b, R1216).
+
+## rule:sessions.launches
+
+Redeclared (A4b, sitting S2 of change `adopt-remaining-drafts`, 2026-11-17) so that the frame rows added at the move to `03d40b79` resolve. The rule is drafted in `drafts/sessions.md` (roadmap item A6b) and adopted by A4b: sessions start only through the session interface; one owner act covers each launch; the launch setting; the approval is recorded once; a refused or uncertain start is tried again at most three times; and the limits of a launch.
+
+**Rows.** R2392, R2393, R2394, R2395, R2403, R2405, R2425, R2460, R2464 (sessions rows DR3, DR4, DR5, DR9, DR10, SD1 and SD3 of `conversion/sessions/rows.md`).
+
+## rule:sessions.waiting
+
+Redeclared (A4b, S2, 2026-11-17), as above. Drafted in `drafts/sessions.md`: a short session is waited for in the same turn, in calls of up to ten minutes; a stalled session, or one still running at its ceiling, gives no partial result; a long session is not waited for.
+
+**Rows.** R2442 (sessions row SD7).
+
+## rule:sessions.orchestration
+
+Redeclared (A4b, S2, 2026-11-17), as above. Drafted in `drafts/sessions.md`: the routes, profiles and models are a default pattern; the owner may prescribe or approve another; and a project that orchestrates work of its own uses the same interface.
+
+**Rows.** R2418, R2419 (sessions row DR8).
+
+## command:session
+
+Redeclared (A4b, S2, 2026-11-17), as above. Drafted in `drafts/sessions.md` as the session interface, `osgk session`: `start`, `branch`, `wait`, `read`, `send`, `return`, `close`, `find` and `label`, with what `start` checks before any effect and what the packet holds.
+
+**Rows.** R2410, R2420, R2457, R2458, R2461, R2463, R2465, R2466, R2467 (sessions rows DR6, DR8, SD2, SD4, SD6 and SD8).

@@ -3,7 +3,7 @@
 These are the working files for the
 [action-framework conversion roadmap](../roadmap.md): the mapping ledgers, the
 action and catalogue drafts, the mapping method, the status log and the
-handoffs. Roadmap items A2, A3 and A4a edit and run them. They state no kit
+handoffs. Roadmap items A2 to A4b edited and ran them. They state no kit
 behavior and are not normative.
 
 The current design is in [`openspec-kit2/`](../../../openspec-kit2/README.md),
@@ -23,8 +23,9 @@ through `imported/migration-manifest.tsv`.
 | Path | What it is |
 | --- | --- |
 | `conversion/<workflow>/` | One folder per workflow: its sources, ledger, candidates and the sheet for the owner. |
-| `drafts/`, `drafts.md` | The drafts not yet adopted into `framework.md` and their mapping files (none since A4a), and the 2026-10-19 reference drafts. |
-| `history/adopted-drafts/` | The planning, frame, change and rules drafts and their mapping files, as A4a adopted them into `framework.md`. |
+| `drafts.md` | The 2026-10-19 reference drafts. Every conversion draft is adopted; the `drafts/` folder is gone. |
+| `history/adopted-drafts/` | The drafts and their mapping files as A4a and A4b adopted them into `framework.md`. |
+| `conversion/adoption/` | The register, the sweep, the operations and the owner sheet of the last adoption (A4b). |
 | `docs/` | The mapping brief and method, the conversion brief, and the roadmap, task, routing and rule drafts. Handoffs are in `docs/handoffs/` and review prompts in `docs/review-prompts/`. |
 | `STATUS.md`, `HANDOFF.md` | The former workspace's status log and numbered handoff decisions. They are history and context; the roadmap ([`../roadmap.md`](../roadmap.md)) is the plan of record. |
 | `bin/` | The mapping scripts (below). |

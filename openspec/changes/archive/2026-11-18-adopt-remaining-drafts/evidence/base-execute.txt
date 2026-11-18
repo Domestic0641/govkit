@@ -1,0 +1,33 @@
+662 rows
+drafts: drafts/execute.md; the strict, tracing and cross-ledger checks run
+  action:change.complete: 9
+  action:change.execute: 84
+  action:change.write: 7
+  action:execute.worker: 14
+  action:review.delivery: 4
+  action:review.dispose: 5
+  command: 41
+  fact: 1
+  information: 23
+  left-to: 16
+  out-of-scope: 152
+  preamble: 10
+  routing-layer: 8
+  rule: 239
+  superseded: 34
+  tool: 15
+10 warnings:
+ - R222: source ".openspec-kit/standards/testing-and-evidence.md#Keep tests and verification proportionate over time ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R224: source ".openspec-kit/standards/testing-and-evidence.md#Choose verification that earns its cost ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R226: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R227: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R228: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶3" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R229: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶4" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R230: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶5" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R231: source ".openspec-kit/standards/testing-and-evidence.md#Keep expensive groups of tests only when justified ¶6" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R233: source ".openspec-kit/standards/testing-and-evidence.md#Run broader checks only when needed ¶1" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+ - R234: source ".openspec-kit/standards/testing-and-evidence.md#Run broader checks only when needed ¶2" is not a heading or paragraph of the source set (fine for a new paragraph row; check the locator)
+3 problems:
+ - not in ledger: openspec/specs/change-execution/spec.md#Requirement: Execution runs targeted tests before its checkpoint
+ - not in ledger: .openspec-kit/standards/testing-and-evidence.md#Declare a test-suite contract
+ - not in ledger: .openspec-kit/standards/testing-and-evidence.md#Share the host test lock

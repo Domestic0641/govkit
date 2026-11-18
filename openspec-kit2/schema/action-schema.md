@@ -1,8 +1,8 @@
 # Action schema
 
-Draft for the owner's review (agent, 2026-10-24, from the owner's direction of
-2026-10-23/24). Supersedes `card-template.md` and the Decisions list in
-`framework.md`'s preamble once accepted. The parser (`bin/lib/framework.mjs`)
+The schema of the action framework (agent, 2026-10-24, from the owner's direction of
+2026-10-23/24). It supersedes `card-template.md` and the Decisions list in
+`framework.md`'s preamble. The parser (`bin/lib/framework.mjs`)
 and the browser tool implement exactly what this document states; the header
 comment there points here rather than restating it.
 
@@ -141,7 +141,7 @@ Checks the output of earlier steps and leaves a line in the action's review entr
 - `Blocked if:` optional (the worker returned nothing usable).
 A review step has no Options and no Stop: it reports; `review.dispose` decides. Isolation is not the step's: the two gate actions carry it (§6a); a review step in any other action is a self-check and runs in that action's context.
 
-Two kinds of review step. A **self-check** sits in the producing action after the step it checks (the developed objective before the approval, the written entry after the write, the plan's fidelity to the design, each worker's unit before it is ticked); its findings are local by the Records test and are corrected there. A **gate review** is its own action, `review.planning` (the whole chain from objective to tasks, then the execution approval) or `review.delivery` (the delivery against the plan, producing the evidence per done item that acceptance reads); nothing there is the action's own Record, so every finding is prior and goes to `review.dispose`. This is where principle 10 bites: the reviewer that may change nothing is a different action from the writer.
+Two kinds of review step. A **self-check** sits in the producing action after the step it checks (the developed objective before the approval, the written entry after the write, the plan's fidelity to the design, each worker's unit before it is ticked); its findings are local by the Records test and are corrected there. A **gate review** is its own action, `review.planning` (the whole chain from objective to tasks, then whether execution starts or the plan is held) or `review.delivery` (the delivery against the plan, producing the evidence per done item that acceptance reads); nothing there is the action's own Record, so every finding is prior and goes to `review.dispose`. This is where principle 10 bites: the reviewer that may change nothing is a different action from the writer.
 
 **Batches and interruption (owner, 2026-10-26).** Consecutive review steps run as one batch. An open line stops the procedure at the first non-review step that follows it, and the findings route leaves there; the agent does not carry a known prior finding into an approval or a write. Local findings never interrupt: they are corrected in place. `review.dispose` receives the whole entry, so a batch's open lines are disposed together.
 
@@ -180,8 +180,7 @@ returns to the same step. A stop is not a route.
 developed in conversation, approved at a stop, written by an act step after
 the stop, and then reviewed as a written artifact against the approval.
 `review.dispose`, the one Stage 2, therefore holds no owner approval of a
-finding. The execution approval is `review.planning`'s, asked after the plan
-passes; `review.dispose` stops only at the round limit, when two correction
+finding. Execution follows the approval of the meaning: when the plan passes, `review.planning` settles from that approval whether execution starts or the plan is held, and asks nothing more (owner, 2026-11-16); `review.dispose` stops only at the round limit, when two correction
 rounds have run unattended and the owner continues another round or decides
 the open findings themselves (owner, 2026-10-27, remediation R1+R5).
 
@@ -240,9 +239,12 @@ judge step is not yet in the working tree; the act step after the approval
 writes it (M1). So a re-route taken before that write, or an owner escape at
 the approval stop (route elsewhere, withdraw; owner, 2026-10-25), commits
 nothing for that record, and a conditional record whose condition did not
-hold is simply absent. The three today: `research › report` at `idea.intent`,
+hold is simply absent. Examples: `research › report` at `idea.intent`,
 `idea › sequence` at `idea.propose-sequence`, `change › proposal` and
-`design` at `change.propose`.
+`design` at `change.propose`, `change › drafts` at `change.write`, and the
+`idea-ledger › review` entries of `idea.research` and `idea.propose-sequence`.
+Every conditional record is a Records line of `framework.md` with a `when:` part.
+Like the blocker entry, a follow-up is a conditional record of every action that is stated once in the preamble (`follow-ups`) and is listed in no action's Records. The action writes or changes the file through helper `follow-up`, and its terminal route commits it to the `ideas` branch.
 
 **The `when:` part.** A conditional record carries its condition as a
 `when:` part at the end of its Records line, after the producing steps:
@@ -319,11 +321,7 @@ settings and the records, before rendering. Routes do not carry them.
 
 Two stored fields on the action, each a fixed value or contingent:
 
-- `Context:` `same` (the invoking session continues) | `fresh` (a new session
-  with the payload only) | `fork` (a new session carrying the invoking one's
-  context). How many sessions a delegation opens is the delegate step's
-  business (§3): the presiding agent decides the units, and each unit starts the
-  worker with the worker's own `Context`.
+- `Context:` `same` (the session of this action's profile for this target: for a `planner` action, the target's planner session, whichever session took the route; when that profile has no open session for the target, one is started) | `fresh` (a new session with the payload only) | `fork` (a new session that starts from a copy of another session's conversation, which is left as it was). How many sessions a delegation opens is the delegate step's business (§3): the presiding agent decides the units, and each unit starts the worker with the worker's own `Context`. A unit that is handed back to the worker that did it continues in that worker's session (rule `sessions.context`).
 - `Profile:` the profile rendered for (Profiles catalogue: planner, researcher,
   reviewer, executor, ...).
 
@@ -362,6 +360,8 @@ Context rules that hold for every action (principle 13: fresh when the
 reasoning must not be inherited; same when the conversation is the input) are
 stated once in the preamble; an action states only its value or contingency.
 
+**The field is the default, and the route settles the session (owner, 2026-11-16).** An action's `Context` and `Profile` say where the action belongs. When a route to the action is taken, rule `sessions.context` settles which session runs it. Resume is the default: the work continues in the session that already holds it, which for `same` is the session the field names. A reset needs one of that rule's reasons. It is `fresh`, or `fork` when the conversation itself is needed and the same session cannot continue. An action that a route enters with `Context: fresh` states such a reason itself, and is not resumed. A reset that the fields do not require is written as one line with the route's commit (§7). An action whose incoming routes carry this choice gives its own considerations in its Notes, in a paragraph that begins "**Session context.**". The tool shows that paragraph with every route that leads to the action.
+
 A missing entry behind a `Context:` contingency reads `same` (owner,
 2026-10-27): on a first run no earlier action has written it, and there is no
 earlier judgment to be fresh from. The mapping therefore lists only the values
@@ -370,11 +370,11 @@ command depends on (a `Profile:` contingency, an observed fact) that is missing
 makes the action `blocked` at step 0 (before the procedure), with the missing
 entry as the cause.
 
-**Isolation (owner, 2026-10-26).** A third stored field, on the gate review actions only: `Isolation: by review.isolation`. The action itself runs in the planner's session (`Context: same`), because it reads the records, settles coverage and rigor, records findings and, for the plan, asks the execution approval; when rule `review.isolation` says isolate, its review steps run as a delegation to `review.worker` (fresh, `reviewer` profile) and the action waits for the drafts. Isolation is therefore neither a Context value nor a step field.
+**Isolation (owner, 2026-10-26).** A third stored field, on the gate review actions only: `Isolation: by review.isolation`. The action itself runs in the planner's session (`Context: same`), because it reads the records, settles coverage and rigor, records findings and, for the plan, settles whether execution starts or the plan is held; when rule `review.isolation` says isolate, its review steps run as a delegation to `review.worker` (fresh, `reviewer` profile) and the action waits for the drafts. Isolation is therefore neither a Context value nor a step field.
 
 ## 6b. Corrections re-enter as findings (owner, 2026-10-26)
 
-One version of each action serves first runs and corrections; the difference is data the command pastes. Every action command observes one always-used fact, stated once in the preamble: the **open items addressed to this action**. It holds the lines `review.dispose` routed here (each with the entry it corrects, its class and reach), any blocker that stopped this action, and the lines the command derives itself by comparing each entry this action reads at the base commit recorded on the action's own latest Record with that entry now, with the diff (an artifact is rewritten in place and git keeps every version, so the diff is always available). The preamble rule for the agent: treat each open item as a finding of this action (§3a). The items are the action's input, not a start marker (owner, 2026-10-27; replaces the start step of 2026-10-26): on every entry, first run or not, the procedure runs from its first step, and each step confirms the Record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context; an approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop (§4, where a step may stop). A corrected objective therefore flows forward through the ordinary routes, each downstream action reviewing its own records against the changed input. The record header on everything written says the action was entered from `review.dispose`. Context and Profile stay the action's own settings (§6a); where a fresh planner is wanted for an effectively new correction, it is a contingency on the finding's coverage property.
+One version of each action serves first runs and corrections; the difference is data the command pastes. Every action command observes one always-used fact, stated once in the preamble: the **open items addressed to this action**. It holds the lines `review.dispose` routed here (each with the entry it corrects, its class and reach), any blocker that stopped this action, the open follow-ups for the action's target (fact `follow-ups.open`), and the lines the command derives itself by comparing each entry this action reads at the base commit recorded on the action's own latest Record with that entry now, with the diff (an artifact is rewritten in place and git keeps every version, so the diff is always available). The preamble rule for the agent: treat each open item as a finding of this action (§3a). The items are the action's input, not a start marker (owner, 2026-10-27; replaces the start step of 2026-10-26): on every entry, first run or not, the procedure runs from its first step, and each step confirms the Record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context; an approval stop is not re-asked when what was approved is unchanged, unless an open item routed to it is an owner question for that stop (§4, where a step may stop). A corrected objective therefore flows forward through the ordinary routes, each downstream action reviewing its own records against the changed input. The record header on everything written says the action was entered from `review.dispose`. Context and Profile stay the action's own settings (§6a); where a fresh planner is wanted for an effectively new correction, it is a contingency on the finding's coverage property.
 
 ## 7. Commit convention
 
@@ -389,6 +389,8 @@ Osgk-Route: pursue now
 Osgk-Decided: approve-and-pursue-now=approve and pursue now
 Osgk-To: idea.research
 Osgk-Target: idea/<id>
+Osgk-Session: planner <reference>
+Osgk-Context: fresh, <reason>
 Osgk-Writes: idea/intent, research/report, idea-ledger/review
 ```
 
@@ -399,6 +401,10 @@ however far its planning got; no state property is written; owner,
 2026-10-27). The tool checks that each disposition or blocker entry has a
 commit whose trailers name it, and that a trailer names only entries the
 commit contains.
+
+`Osgk-Session` names the session that made the commit: its profile, then its reference, as `osgk session` issued it. The line is repeated for each worker session whose drafts the commit carries. A target's sessions are found from these lines (command `session`, `find`). A line records who made a commit. It never says which session is the target's planner session now: the session's own label says that.
+
+`Osgk-Context` is written only when the session context was reset for a reason that the target action's own fields do not require (rule `sessions.context`, "Record a reset"). It names the choice, `fresh` or `branch`, and its reason, in one line. The route's command writes it in the route's commit. When a reset follows a delivery that failed after that commit, the line is stored with the session that was started, and that session's first commit carries it. A route that resumes writes no such line.
 
 ## 8. Catalogues
 

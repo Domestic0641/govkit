@@ -72,7 +72,7 @@ run('parser forms: property values', () => {
   return p; });
 
 run('parser forms: preamble topics', () => {
-  const want = ['blocked-route', 'context-rules', 'record-header', 'findings-route', 'how-to-work', 'how-to-read-a-step', 'open-items'], p = [];
+  const want = ['blocked-route', 'context-rules', 'record-header', 'findings-route', 'how-to-work', 'how-to-read-a-step', 'open-items', 'follow-ups'], p = [];
   if (JSON.stringify(doc.topics.map(t => t.id)) !== JSON.stringify(want)) p.push(`topic ids are ${doc.topics.map(t => t.id).join(', ')}`);
   for (const t of doc.topics) { if (!t.title) p.push(`${t.id}: no title`); for (const f of ['Summary', 'Statement']) if (!t.fields[f]) p.push(`${t.id}: empty ${f}`); }
   if (!doc.preamble.includes('## blocked-route')) p.push('doc.preamble is not kept whole');

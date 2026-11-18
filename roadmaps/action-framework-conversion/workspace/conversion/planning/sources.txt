@@ -1,6 +1,7 @@
 # Source set for the Planning workflow (idea.intent, idea.research, research.execute,
 # idea.propose-sequence, change.propose). Kit at the commit named in STATUS.md.
 # Format: <kit path> (whole file) | <kit path>#<exact heading> (one section) | <path>.yaml | <dir>/
+# Moved to 03d40b79 by change adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).
 # Skills: the planning halves of the three proposing workflows, and the upstream Explore stance.
 .agents/skills/osgk-change-initiate/SKILL.md
 .agents/skills/osgk-roadmap-develop/SKILL.md

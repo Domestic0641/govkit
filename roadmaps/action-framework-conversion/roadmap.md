@@ -857,7 +857,7 @@ where the two meet.
 
 ### A4b. Adopt the remaining drafts
 
-- **Status:** Proposed.
+- **Status:** Done; [adopt-remaining-drafts](../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/).
 - **Outcome:** `framework.md` holds all thirteen actions and the A6a and A6b
   designs.
   All drafts are retired to history. `framework.md` is the one design text.

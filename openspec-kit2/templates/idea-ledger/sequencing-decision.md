@@ -14,6 +14,7 @@ authority: <the owner's words it rests on, or none needed>
 base: <commit observed at entry>
 summary: <the result, in one line>
 decision: single change
+of: <the review entry and line this decision resolves, or none>
 
 ## Why
 Why one change is sufficient: the one outcome it delivers, and why no part needs separate delivery (rules `planning.change-boundaries`, `roadmap.sequencing`). Name any alternative sequencing considered and why it was not taken.

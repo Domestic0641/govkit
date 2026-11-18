@@ -97,3 +97,9 @@ Ids declared by the distiller (pass 2b, 2026-10-25) that `framework.md` does not
 **Definition.** Before rendering `change.write`: admission; ordinary preflight of the change folder that `change.propose` created (bootstrap preflight and the scaffold belong to `change.propose`'s write step, owner 2026-10-25); the schema-reported artifact paths; the destination session where the context calls for one (M3). The branch and worktree are created at execution, not here (M10 as amended). Its route command validates the plan (strict OpenSpec validation, links, structure, coherence) and commits it. The change workflow refines this item.
 
 **Rows.** R9a, R47, R60b, R61a, R61c, R62a, R75, R800.
+
+## rule:sessions.cleanup
+
+Redeclared (A4b, sitting S2 of change `adopt-remaining-drafts`, 2026-11-17) so that the planning rows added at the move to `03d40b79` resolve. The rule is drafted in `drafts/sessions.md` (roadmap item A6b) and adopted by A4b: every integration ends with cleanup; the operation removes what the integration has finished with; every other leftover is listed for the owner with a recommendation and removed only on the owner's answer; and the closing message reports each candidate as removed or kept.
+
+**Rows.** R1226, R1235, R1237, R1238, R1244, R1254, R1255, R1257 (the roadmap skill's entry inventory, release question, cleanup and report; sessions rows SD10 and SD11 of `conversion/sessions/rows.md`).
