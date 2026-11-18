@@ -166,7 +166,7 @@ Windows host.
   first and pass SETUP-OK on the rebuilt T. Proof: every bullet of
   section 5 holds, each quoted briefly in `evidence.md` (Automated
   Evidence 5 and the live part of 6).
-- [ ] 6.3 Write the adapter table in `evidence.md`: one row for each
+- [x] 6.3 Write the adapter table in `evidence.md`: one row for each
   line of HA's Pi and Paseo tables that the built code relies on, with
   the operation, what was observed, where (1.2, SETUP-OK or a run), and
   `proven`, `corrected` or `gap`. Add each gap to `design-gaps.md`. Proof

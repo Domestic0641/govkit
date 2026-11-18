@@ -329,3 +329,25 @@ Observations, for the adapter table (task 6.3):
     - 5dc1a1d7d2ad3dd163f57b21d08bffa7d04a7ee8dcecbed3dbbc5bea6e93503c  openspec/changes/v2-session-and-test-environment/live-check/apparatus/driver.mjs
     - ec9ba60505fa74f2b0100c32307c2c32321a984f44d03f3a956e28d3aa6503bb  openspec/changes/v2-session-and-test-environment/live-check/apparatus/show.mjs
     - d30f780a2b7eb22d8cd1229ce0f348a853b6a32a21b0b34648eadbc27eb98dc7  openspec/changes/v2-session-and-test-environment/live-check.md
+- **6.3 Adapter table.** These are the lines of HA's Pi and Paseo tables that the built code relies on. Sources are
+  1.2 (S1–S7), SETUP-OK attempts 1 and 2 (`SO1`, `SO2`) and the rehearsal. No row is left "documented".
+
+  | Table | Operation | Line | Observed | Where | Status |
+  |---|---|---|---|---|---|
+  | Pi | `start` | Store the label, profile and starting session in a custom entry | `osgk.session` entries written through the extension and read back from the session file in order: GOVERNED, OPERATE, null | S4, SO2 | proven |
+  | Pi | `start` | Read the caller's own reference (`PI_SESSION_ID`, `PI_SESSION_FILE`) | Both are set in the shell tool's commands; `read` with no reference found its own record | S1, SO2 | proven |
+  | Pi | `read` | Read the label, profile, starting session, name and place from the session file | `read` from outside gave the same label and profile as from inside, with the record path | SO2 | proven |
+  | Pi | `read` | The name entry (`session_info`) | Written on each `set`, last value `OPERATE · setup check` | S4, SO2 | proven |
+  | Pi | `wait`, `read` | The last assistant message in the session file is the last reply | Used since SO1's fix; SO2's last reply was the plain answer | SO2 | proven |
+  | Pi | `session-label` | Write the label and name from inside the session through a kit extension (`appendEntry`, `setSessionName`) | The entry is on disk before the command's output returns. *Corrected in 1.2:* it is not the file's last line at the next command | S4, S5, SO2 | proven (one cell corrected) |
+  | Paseo | `start` | `paseo run --background --json --workspace <id>` returns the agent's id; `--cwd` in the workspace's folder | The agent ran in T with `Cwd` T | S7, SO1, SO2 | proven |
+  | Paseo | `start` | Set the pair with `--provider`, `--model`, `--thinking`; `inspect --json` shows it | `pi`, `claude-bridge/claude-opus-5-5`, `low` | SO2 | proven |
+  | Paseo | `start` | Keep a copy as labels (`agent update --label`) and the parent as `ParentAgentId` | Labels written from outside and from the agent's shell. `ls --json` rows carry no labels and `inspect` shows none. Paseo adds `paseo.parent-agent-id` itself. *Corrected:* a label value cannot hold spaces or commas, so the adapter hyphenates it (`labelValue`) | S6, S7, 6.1, SO2 | corrected (inside the adapter module) |
+  | Paseo | `start` | Read the caller's own reference from `PASEO_AGENT_ID` | Set in the shell and in the extension's process. One Pi process without it left no file | S1, S3, SO2 | proven |
+  | Paseo | `start` | `paseo wait <id> --timeout` for the holding prompt, then `paseo send --prompt-file` | Every SETUP-OK and rehearsal turn was delivered | SO1, SO2 | proven |
+  | Paseo | `wait`, `read` | `paseo logs <id> --filter text` is the last reply | *Corrected:* the log mixes in the agent's `[Thought]` lines. `read` now takes the reply from the session record and uses the log only when the record has none | SO1 | corrected (inside the adapter module) |
+  | Paseo | `read` | State, place, pair and parent from `inspect --json`; name from `ls --all --json` | State `idle`, place T, the pair, and name `OPERATE · setup check` | SO2 | proven |
+  | Paseo | `find`, `start` | `paseo ls --all --json --label key=value` lists by label | Found by `osgk-target` before message 1 and by `osgk-mode=OPERATE` during message 3 | S6, SO2 | proven |
+  | Paseo | `session-label` | `paseo agent update <id> --name` on a running agent | The name followed each `set` | S6, SO2 | proven |
+
+  No line failed without a fix inside the adapter module. No gap was added to `design-gaps.md`.
