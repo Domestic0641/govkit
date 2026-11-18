@@ -142,3 +142,29 @@ in this session.
 - **Result:** stable. Ready for Human Acceptance 1. Automated Evidence 1
   to 12 pass on the final tree: task 11.10 and 12.6, plus this round's
   reruns.
+
+## Human Acceptance (2026-11-18)
+
+- **Question asked:** may the change be finished with the suggested
+  destination for each open gap, or with destinations the owner names?
+  The options offered were "Yes", "Yes, but…" and "Fix the README line
+  first".
+- **Owner's answer:** "ok approve". This chooses "Yes": the suggested
+  destinations are accepted as they are, and the change may be finished.
+- **Human Acceptance 1, the gaps are routed: `passed`.** Each open gap
+  keeps its interim behaviour, and the suggested destination in
+  `design-gaps.md` becomes the owner's destination:
+
+  | Gaps | Destination |
+  |---|---|
+  | G1, G2, G5, G6, G7, G11, G12 | F (G2 also the origin template) |
+  | G3, G8, G9, G14, G15, G17 | C3 |
+  | G16 | W2's card budget check, or the next F edit |
+  | G18, G19 | the next F edit |
+
+  G4, G10 and G13 were already closed. Accepting a destination starts no
+  work there.
+- **CR2-1** (the README sentence): not fixed. The owner did not choose
+  the fix. It stays a recorded nonblocking finding.
+- **Completion approved:** the same answer approves Change Complete,
+  which archives the change and integrates it without pushing.

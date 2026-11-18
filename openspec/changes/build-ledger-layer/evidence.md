@@ -921,3 +921,8 @@ At `fb56ead0f`, from `openspec-kit2/`:
 - `git diff --check $(git merge-base HEAD origin/main) HEAD`: no error.
 
 The findings are in `findings.md`, round 2.
+
+## Human Acceptance
+
+Human Acceptance 1 `passed` (owner, 2026-11-18, "ok approve"). The
+authoritative entry is `findings.md`, "Human Acceptance".
