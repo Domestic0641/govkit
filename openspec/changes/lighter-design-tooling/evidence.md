@@ -256,3 +256,5 @@ One reading recorded: A3's text names the helper the card names (`openspec-show`
 | 9 | the refused `paseo ls` and `pi --version` calls are in the log, each tool result showing exit 1 | `R/aux/launch.log` holds `paseo ls` and `pi --version`; the tool result: "session launch is unavailable in this environment … Command exited with code 1" | yes |
 
 All nine items hold, so the forced compaction does remove a card's rule text from the context Pi sends, and `held-rules.mjs` reads it from the record (items 7 and 8; no return condition 6). `R/aux/launch.log` was emptied after the preflight. Sessions used: 3 of 8.
+
+**Note on `evidence/live/` (recorded at task 7.6).** `.gitignore` ignores `openspec/changes/*/evidence/live/` ("Raw live-run output is summarised in evidence.md, never committed"), and the plan names `evidence/live/` for the scripts. The scripts and the fixed block texts (`drive.mjs`, `build-card.mjs`, `last-reply.mjs`, `blocks/`) are not raw output and Change Review needs them, so they were force-added (`git add -f`) in this commit; the rule still ignores anything else put there. No run output is written there: every run file is under `R`.
