@@ -376,9 +376,12 @@ built on the harness behaviour it proves.
   (`~/.cache/osgk-work/w2-live/run-1/sessions/…18994250-d521-4e82-94ca-1fb6f3e6282b.jsonl`),
   and on one counted run's session by `--reference`.
 - **Expected result:** the known answers hold, among them a cut tool
-  result that is not counted. On P-once: one compaction, the 14 rules of
-  its first card not held, the 8 of its second held, as W2 recorded
-  (`W2/evidence.md`, section 7.6). On the counted run: no compaction and
+  result that is not counted. On P-once, read to the end of the file: one compaction; the 14
+  rules its first card printed are not held, as W2 recorded
+  (`W2/evidence.md`, section 7.6); the 8 its second card printed, and the
+  rules its third card printed after the compaction, are held. For the
+  rules printed before the third card, the result equals what W2's script
+  `held-rules.mjs` prints for that file's last user message. On the counted run: no compaction and
   no rule printed by a card. If W2's file is gone, the executor makes one
   session record with a forced compaction inside the session budget and
   records that instead.

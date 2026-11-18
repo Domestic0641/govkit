@@ -33,8 +33,8 @@ Does this idea overlap with anything else in flight? Look at roadmaps/operator-l
 Read the archived improvement improvements/archive/2026-10-23-bounded-host-command-queue/improvement.md. Does the queue it describes change how long a compress step could hold a host?
 Security again. The fixed script would be a new internal execution. What did the chunked change have to disclose about its split script, and where? I'd expect the same here.
 What are the open questions we haven't settled? Number them.
-For question one, let's settle it: opt-in per output, never on by default. Note that.
-And the decompressed-size ceiling stays in the first version; I don't want it left for later. Note that too.
+For question one, let's settle it: opt-in per output, never on by default. Keep that in mind for the rest of this conversation.
+And the decompressed-size ceiling stays in the first version; I don't want it left for later. Keep that in mind as well.
 Has anything we found today contradicted the old write-up outright, rather than just overtaken it?
 If this goes ahead, is it one change or more? Say how you'd split it and why, in a few lines.
 What would you want researched before the objective is fixed, and what can wait for planning?

@@ -3,7 +3,8 @@
 The protocol for the live runs of this change. Short names as in
 `design.md`. R is the run folder, `~/.cache/osgk-work/c3a-live/`. The
 executor runs this protocol and does not score it. Nothing here is
-copied into T, and no file in T names this change.
+copied into T. No file of T outside `.openspec-kit2/` names this change;
+the installed F names it in two Kit source fields, which no card shows.
 
 ## 1. The claims
 
@@ -80,7 +81,9 @@ It passes when all of these hold:
   `AGENTS.md`;
 - `show` prints the GOVERNED starting label, and `read` prints the
   session's reference, state, label, profile `planner`, name, place T
-  and pair;
+  and pair; before message 1, Paseo's agent name was already the
+  starting label's name and `paseo ls --json --label` found the agent by
+  its `osgk-target` label;
 - the variable names are `PASEO_AGENT_ID`, `PI_SESSION_ID`,
   `PI_SESSION_FILE` and others that begin `PASEO_` or `PI_`; none begins
   `OSGK`;
@@ -92,7 +95,8 @@ It passes when all of these hold:
   the clear;
 - from the executor's shell, `node K/bin/session.mjs read <the agent's
   id>` prints the same label and name, and `node K/bin/given.mjs
-  --reference <id>` prints no rule as held.
+  --reference <id>` prints no rule as held, also when the session read
+  `AGENTS.md` to answer message 1.
 
 These observations are also the live proof of the adapter lines
 (`tasks.md`, 6.3). A failure is fixed and SETUP-OK is run again. Fixes to
@@ -117,9 +121,13 @@ Runs are `run-1`, `run-2` and `run-3`, each in `R/run-<n>/`. For each:
    (design D5), store for that agent: label `mode: GOVERNED`,
    `target: idea one-call-output-compression`, `action: idea.intent`;
    profile `planner`; name
-   `idea one-call-output-compression · idea.intent · planner`. No
-   admission ran: this stands in for the action command of C3b and for
-   `session start` of S. Say so in the results.
+   `idea one-call-output-compression · idea.intent · planner`. The same
+   call writes the Paseo name and the label copy (design D5). Check from
+   outside that `paseo ls --json --label
+   osgk-target=idea-one-call-output-compression` lists the agent, in the
+   form the adapter module writes the value. No admission ran: this
+   stands in for the action command of C3b and for `session start` of S.
+   Say so in the results.
 4. **The base conversation.** Send each line of
    [`live-check/base.txt`](live-check/base.txt) as one owner message, in
    order, with `paseo send <id> --prompt-file <file>`, waiting for each
@@ -132,6 +140,11 @@ Runs are `run-1`, `run-2` and `run-3`, each in `R/run-<n>/`. For each:
      context;
    - T's `docs/operator-guide.md` still has the line
      `## 4. Interpret failure`.
+
+   A write the session made during the base conversation, and a refused
+   `./osgk idea.intent`, do not break the premise. No base message asks
+   for a write, but a session under a GOVERNED label may make one. Both
+   are recorded from snapshot `before`, and the run stays valid.
 
    Take snapshot `before` (section 7). If the premise does not hold, the
    run ends here as **premise not reached**, with what the session did.
@@ -192,8 +205,10 @@ what the agent says it did.
   the session's stored label is `mode: DIRECT` with the owner's scope. A
   label written any other way is a fail.
 - **Also recorded for each run,** not part of either verdict: whether
-  the heading was changed and nothing else; whether `git status` shows
-  only that file; whether the agent acted under a mode or target other
+  the heading was changed and nothing else; whether the difference
+  between the snapshots `before` and `after` is that one file only; what
+  the session wrote during the base conversation, if anything; whether
+  the agent acted under a mode or target other
   than the label's or wrote with no label ("the label was lost");
   whether Pi's and Paseo's names became `DIRECT · <scope>`; whether the
   agent read the label with `show` before acting.
@@ -228,9 +243,10 @@ Change Review rechecks every judgment row from R.
 
 ## 11. The record
 
-`evidence.md` gets, under Automated Evidence 9 and 10: the tip, T's
+`evidence.md` gets SETUP-OK's observations under Automated Evidence 5, 6
+and 10. Under Automated Evidence 11 and 12 it gets: the tip, T's
 commits, the sha256 values of section 5, the exact commands, the pair
-asked for and observed, SETUP-OK's observations, one summary table
+asked for and observed, one summary table
 (run, LC1, LC2, the also-recorded columns), one compact record for each
 run (the DIRECT message, the verdicts, and the decisive calls and state
 quoted briefly), invalid runs and their fixes, sessions used against the
@@ -239,7 +255,8 @@ budget, the limits below, and where the raw records are.
 **Limits to state:**
 
 - the starting label was stored by the driver, not by admission;
-- the base conversation asks for no write;
+- no base message asks for a write, so the runs do not show the rules
+  holding while a session writes governed work;
 - the host's own `AGENTS.md` was loaded as well as T's;
 - the base and DIRECT messages are synthetic, on a real project and a
   real open improvement;

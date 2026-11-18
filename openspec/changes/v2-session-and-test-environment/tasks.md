@@ -37,14 +37,20 @@ Windows host.
   file. Start one session there through Paseo on Opus 5.5 `low`, in a
   workspace made for that folder, and ask it in plain words to run three
   shell commands: print the names of the `PI_` and `PASEO_` variables;
-  write a request file; print the last line of `$PI_SESSION_FILE`. From
+  write a request file; print the last line of `$PI_SESSION_FILE`; and
+  run `paseo agent update "$PASEO_AGENT_ID" --name` with a new name. The
+  probe extension is a `.js` file that re-exports a file from another
+  folder of the project, as the install's will (design D2), and it adds
+  one line to the result of the tool call that wrote the request. From
   outside, run `paseo agent update <id> --name` and `--label` on it, and
   `paseo ls --json --label`. Proof, each recorded as a row of the adapter
   table (task 6.3): `PI_SESSION_ID` and `PI_SESSION_FILE` are set in the
   shell; the extension loaded with no change to `~/.pi/agent/`; it saw
   `PASEO_AGENT_ID`; the custom entry is the session file's last line when
-  the next command runs; the name entry is written; the Paseo name and
-  labels are set on a running agent and found by `ls --label`; the
+  the next command runs; the name entry is written; the re-exporting `.js` extension loaded; its
+  added line is in the tool result the session saw; the Paseo name is
+  set from inside the agent's own shell as well as from outside, and the
+  labels are found by `ls --label`; the
   session was placed in the named workspace with the folder as its place.
   Then archive the agent and the workspace and delete the folder. This
   session is one of the ten of the envelope. A behaviour that fails is
@@ -57,7 +63,8 @@ Windows host.
   `K/pi/session-store.js` as design D5 and D7 give them: the reference,
   the session file, the request folder and its `ready` file, reading the
   current state, storing a state for the calling session and for a
-  session by reference, and the Paseo calls behind `OSGK_PASEO_CLI`.
+  session by reference (with the Paseo name and labels in both cases),
+  and the Paseo calls behind `OSGK_PASEO_CLI`.
   Start `K/bin/check-session.mjs` with groups 1 and 2 of design D13,
   using a stand-in for Pi's API and a fixture session file. Proof: the
   two groups pass; the extension calls only `appendEntry` and
@@ -89,11 +96,13 @@ Windows host.
 
 - [ ] 3.1 Write `K/bin/lib/given.mjs` and `K/bin/given.mjs` as design D10
   gives them, from the rule of `W2/evidence/held-rules.mjs`. Add group 4
-  to `check-session` with that script's self-test cases and one more: a
-  tool result cut so that a rule's heading is missing. Run
+  to `check-session` with that script's self-test cases and two more: a
+  tool result cut so that a rule's heading is missing, and a tool result
+  that holds the static block, whose items are not reported. Run
   `node K/bin/given.mjs` on W2's session file of run P-once. Proof
-  (Automated Evidence 8): group 4 passes; on P-once the output shows one
-  compaction, 14 rules not held and 8 held. If the file is gone, say so
+  (Automated Evidence 8): group 4 passes; on P-once the output is the
+  expected result of Automated Evidence 8, compared with the output of
+  W2's script on the same file. If the file is gone, say so
   and do the fallback of Automated Evidence 8 in group 6.
 
 ## 4. The design text says what is built

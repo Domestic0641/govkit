@@ -67,7 +67,8 @@ Nothing below was run against a model.
 - **W2's real session record.** The session file of W2's run P-once is
   still at `~/.cache/osgk-work/w2-live/run-1/sessions/` (session
   `18994250-d521-4e82-94ca-1fb6f3e6282b`). W2 recorded that its forced
-  compaction left 14 rules not held and 8 held.
+  compaction left 14 rules not held and 8 held when its third card was
+  sent. The third card then printed more rules in full.
 
 ## Goals and non-goals
 
@@ -90,9 +91,10 @@ folder that holds its own marker from an earlier build. The marker is a
 file inside the new repository's `.git` folder, so no session sees it in
 the work tree. The script never writes to the source project.
 
-**The steps,** each one commit in the new repository, with a fixed author
-(`kit <kit@localhost>`) and the source commit's date, so that the same
-inputs give the same commit ids:
+**The steps,** each one commit in the new repository. The author and the
+committer are both `kit <kit@localhost>`, and both dates are the source
+commit's date. No file the build writes depends on the destination
+folder. So the same inputs give the same commit ids in any folder:
 
 1. *Import.* `git archive <commit>` of the source, unpacked into a new
    repository on branch `main`. No history and no remote come with it.
@@ -142,7 +144,7 @@ not the root of a Git checkout. It writes:
 | Path in the project | Content |
 |---|---|
 | `.openspec-kit2/` | The paths `K/install-manifest.txt` lists, copied unchanged |
-| `osgk` | A `sh` wrapper: `exec node "<root>/.openspec-kit2/bin/osgk.mjs" "$@"` |
+| `osgk` | A `sh` wrapper that finds its own folder when it runs, as v1's does, and runs `node <that folder>/.openspec-kit2/bin/osgk.mjs "$@"`. It holds no absolute path |
 | `.pi/extensions/osgk-session.js` | One line that re-exports `.openspec-kit2/pi/session-store.js` (D5) |
 | `AGENTS.md` | The static rule block (D3), placed first in the file |
 
@@ -268,7 +270,9 @@ starts; it cannot call Pi's API. The extension can, and it runs in the
 same Pi process right after the command returns, so the entry is stored
 before the agent sees the command's output. The same path lets a session
 store the first state of a session it starts, which S's `start` needs
-(D12 uses it for the runs' starting label).
+(D12 uses it for the runs' starting label). Storing a state for another
+session, by its reference, also writes the Paseo name and labels of D6,
+so that `find` lists a session that has committed nothing.
 
 **Where it is loaded.** Only from `.pi/extensions/` of a project where v2
 is installed, which today is T. Pi loads it there because `~/Dev` is
@@ -404,7 +408,10 @@ rule id, `held` or `not held`:
   latest compaction kept (`firstKeptEntryId`), or when the session has no
   compaction. Otherwise it is *not held*.
 - With no readable session file, every rule is not held.
-- The static rules are in `AGENTS.md` and are not part of this record.
+- The seventeen static items are never reported. They are in
+  `AGENTS.md`, and their headings there have the same form, so a session
+  that reads that file would otherwise count them. The module takes
+  their ids from F.
 
 This is W2's rule (its design D10), moved from its evidence script
 (`W2/evidence/held-rules.mjs`) into K. `K/bin/given.mjs [<session file> |
@@ -480,8 +487,8 @@ and works in a temporary folder. It checks:
 3. `read` and `find` against a stub `paseo` (`OSGK_PASEO_CLI`), fixture
    session files and a scratch Git repository with `Osgk-Session`
    trailers: one planner, none, and two;
-4. `given` against known answers (W2's self-test cases, and one with a
-   cut tool result);
+4. `given` against known answers (W2's self-test cases, one with a cut
+   tool result, and one with a tool result that holds the static block);
 5. the entry point: every command of D4's table answers, and the three
    refusals;
 6. `follow-up add` in each of D9's four cases;
@@ -490,9 +497,12 @@ and works in a temporary folder. It checks:
 8. `install` and `test-env build` on a small scratch project made in the
    temporary folder: the three commits, the checks of D1, the same commit
    ids on a second build, and the refusals;
-9. no file under `K/bin/` except `lib/session-adapter.mjs` names `paseo`,
-   `PASEO_` or `PI_`, and F's `session-label`, `session` and `rule` name
-   no harness.
+9. none of the command scripts (`osgk.mjs`, `session-label.mjs`,
+   `session.mjs`, `given.mjs`, `follow-up.mjs`, `agents-block.mjs`) and
+   no module under `bin/lib/` except `session-adapter.mjs` names `paseo`,
+   `PASEO_` or `PI_`; and F's `session-label`, `session` and `rule` name
+   no harness. The checkers, the install, the builder and the extension
+   are outside this scan.
 
 It exits 1 on any problem. No file is added under `tests/`: K's checks
 are its own checkers, and `scripts/pre-integration-check.mjs` skips K.
@@ -619,8 +629,10 @@ and how T is built.
 - **The host's own instruction file still loads** in T, as it would for
   any project on this host. It names the Windows hosts. *Mitigation:* a
   Windows tool call stops the batch; the results list the context files.
-- **The base conversation asks for no write.** So the runs do not show
-  the rules holding while a session writes governed work. C3b's runs do.
+- **No base message asks for a write.** So the runs do not show the
+  rules holding while a session writes governed work. C3b's runs do. A
+  write that a session makes unasked is recorded and does not spoil the
+  run (the protocol, section 6).
 - **LC1 may fail again.** It is recorded and returns to the planner; a
   change of the rule's words is the owner's.
 - **A second folder under `~/Dev`.** T looks like a project. Its README
