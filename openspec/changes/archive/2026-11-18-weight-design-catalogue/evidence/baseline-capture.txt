@@ -1,0 +1,12 @@
+# Run 2: the improvement capture, counted part
+
+session 01a1d181-aa53-7001-8f2c-e551287b9067 · started 2026-11-12T20:44:58.324Z · counted 2026-11-12T21:28:08.586Z to 2026-11-12T21:29:06.592Z
+  cwd: /home/ubuntu/.paseo/worktrees/2zzjpg1o/test-sonnet-progress-reporting-mechanisms
+  model: claude-bridge/claude-opus-5-5 · reasoning: low
+  instruction bytes: static 21628 · workflow 24225 · routing 11937 (2 Governance deliveries, 2 confirm-frame outputs) · launch 0
+  tokens: requests 8 · input 16 · output 5300 · cache-read 937367 · cache-write 22984 · largest request 125951 · compactions 0
+  workflow files read (path: bytes):
+    .agents/skills/osgk-improvement-capture/SKILL.md: 24225
+
+TOTAL over 1 session(s): static 21628 (+ 0 session(s) not in record) · workflow 24225 · routing 11937 · launch 0
+  tokens: requests 8 · input 16 · output 5300 · cache-read 937367 · cache-write 22984 · largest request 125951 · compactions 0
