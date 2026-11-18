@@ -966,6 +966,11 @@ column for the seven candidates.
 - **Result: passed.** `project-cards.mjs openspec-kit2 --sentences`:
   280 sentences at the base; 16 moved by a mapping row; 0 neither kept
   nor mapped.
+- **What it proves.** The script proves presence: each moved sentence
+  has a row whose destination text is in F. It does not prove that the
+  destination says everything the base sentence said. That equivalence
+  rests on reading each row, recorded in section 11.2 (Change Review
+  round 1, RF2).
 
 #### Automated Evidence 6: The always-on rules and the other rules keep their text
 
@@ -1278,3 +1283,56 @@ rule forbids their reading; the one reading reservation found
   "never asked of the agent" and "Without the helper".
 - From K: `node bin/check-framework.mjs` prints 41 `ok` and no failure;
   `node bin/check-server.mjs` prints `0 problems`.
+
+### 11.2 RF2: the lost duty and the narrowed clause
+
+**Restored in F.**
+
+- `sessions.launches`, "Record the approval once.": "Pass the owner's
+  words to command `session` once, as they were said; it puts the
+  approval in the packet." The agent's duty is conduct a command cannot
+  enforce, so it stays in the rule (design D4).
+- `branch-cleanup`, Effects: "except on a route that publishes nothing,
+  as `change.complete`'s local-only route, which makes no remote query
+  and changes nothing remote;".
+- `sessions.cleanup`, Kit source: the clause now reads "the local-only
+  route's rule of no remote query and no remote change is kept, now in
+  `branch-cleanup`'s Effects, to which change `weight-design-catalogue`
+  (design D4) moved it from this rule".
+- `mechanics-mapping.md`: the two rows are now `edited`, each with the
+  destination text F holds.
+
+**The "already there" rows, read against their destinations.** Each
+destination was read in its paragraph in F, with the base sentence's
+paragraph at `816f08697`.
+
+| Rule, lead | Base sentence (short) | Reading |
+|---|---|---|
+| `follow-ups`, Write it at the time. | The helper writes the file, and the route … commits it. | Says everything: `follow-up`, "Committing.", has the helper write and the action's route commit |
+| `follow-ups`, The owner raised it. | It is `open` at once. | Says everything: `add` makes it `open` when the owner's words are given, which is the case when the owner raised it |
+| `follow-ups`, In every action. | If an action ends without a route's commit, its drafts stay uncommitted. | Says everything, and more: "the files it wrote or changed" |
+| `follow-ups`, In every action. | How it reads them is left open for A1d. | Says everything: "How it does so is left open for roadmap item A1d", after the sentence on the next action reading the drafts |
+| `sessions.launches`, Record the approval once. | Pass the owner's words to `start` once, as they were said. | **Restored** (above): the destination lacked "as they were said". Now `edited` |
+| `sessions.launches`, Record the approval once. | Where the setting needs no words …, the packet says so and names the owner act. | Says everything: "a note that the setting needed none, with the owner act that covers the launch" |
+| `sessions.launches`, No second session. | Before it starts a session, `start` looks for an open session with the same target, action and profile. | Says everything: the refusal of an overlapping start. Its unit exception was in the base rule too and is still in the rule |
+| `sessions.launches`, No second session. | When it finds one, it starts nothing and names that session. | Says everything: "A refusal starts nothing"; "The refusal names the session it found" |
+| `sessions.launches`, A session outside a route. | The packet marks a task text that the agent wrote as the agent's. | Says everything: "the task text, marked as the owner's or the agent's" |
+| `sessions.cleanup`, From where. | The cleanup also brings the primary checkout's default branch up to date … | Says everything: same fast-forward and the same two conditions |
+| `sessions.cleanup`, From where. | Otherwise it keeps the checkout as it is. | Says everything, and more: kept and reported with the reason |
+| `sessions.cleanup`, Every removal is guarded. | It is kept, and reported with the reason. | Says everything: "Every candidate is reported as removed, or as kept with the reason" |
+| `sessions.cleanup`, Every removal is guarded. | A branch's remote copy is deleted only when the published default contains it. | Says everything, and adds a condition: the tip is the one observed |
+| `sessions.cleanup`, Every removal is guarded. | On a route that publishes nothing, as `change.complete`'s local-only route, … | **Restored** (above): the destination named only the local-only route. Now `edited` |
+
+**Proof.**
+
+- `grep -n "as they were said" openspec-kit2/framework.md`: line 1794,
+  the rule.
+- `project-cards.mjs openspec-kit2 --sentences`: 280 at the base; 16
+  moved by a mapping row; 0 neither kept nor mapped.
+- The always-on digest is unchanged. `evidence/always-on-digest.mjs`
+  (SHA-256 of the JSON list of the 11 always-on rules' ids and
+  Statements) prints `f4b9edf9…c1637c4e` at the base `816f08697` and in
+  the working tree. The round 1 digest's serialization was not saved, so
+  this script uses its own; it compares the same two states.
+- From K: `check-framework.mjs` 41 `ok`, no failure; `check-server.mjs`
+  `0 problems`.

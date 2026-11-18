@@ -286,7 +286,7 @@ returns to the planner".
   `evidence.md`. Proof: `grep` finds the old sentence nowhere in K; no
   entry's sentence tells the agent to do what its Definition or a rule
   reserves for the command; the checker is clean.
-- [ ] 11.2 RF2. In `sessions.launches`, "Record the approval once", say
+- [x] 11.2 RF2. In `sessions.launches`, "Record the approval once", say
   again that the agent passes the owner's words "as they were said". In
   `branch-cleanup` Effects, restore "a route that publishes nothing, as
   `change.complete`'s local-only route". Correct the clause of the
