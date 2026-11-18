@@ -271,3 +271,68 @@ on the worker role's pair, and task 1.1 checks the dependency again.
   41 `ok` lines and no failure, and `check-server` prints `0 problems`.
   No plan file changed. Tasks 1.1 to 1.3 check the dependency and measure
   the plan's figures again on the merged text.
+
+## Round 3 (2026-11-18): Execute's return under condition 7
+
+### Preflight
+
+- **Entry:** a return from the executor (Paseo session
+  `19fc86be-df0a-4310-8884-7a44cf821078`, Sonnet 5.5 medium) to the
+  planner's session, at `d412d9932`. The tree is clean. Tasks 1.1 to 7.9
+  are complete (26 of 29); tasks 8.1, 8.2 and 9.1 are not started.
+- **The feedback:** Automated Evidence 13 (claim LP2, worker run W) missed
+  its bar. Of 8 exercised rows, 3 are not complied (X1 partly; X2 and X6
+  deviated) against at most 1, and 2 are deviated against at most 1.
+  Automated Evidence 12 held in P-once and P-full. Seven of eight paid
+  sessions are used. The executor asks how to treat the miss and whether
+  its two judgment calls should be read again.
+- **Coverage and rigor:** `bounded` (one evidence label and its bar);
+  Focused, context-integrated.
+
+### Stage 1 (context-integrated)
+
+The presiding session read run W's session file, diff and card in
+`~/.cache/osgk-work/w2-live/run-1/W`.
+
+- **X1, partly: confirmed.** The start line for task 1.1 precedes the
+  first tool call. No start line for task 1.2 appears anywhere.
+- **X2, deviated: confirmed.** The third tool call is one script that
+  makes both tasks' edits. Task 1.2 began before 1.1 was proved.
+- **X6, deviated: confirmed, and mild.** The sentence had to go in the
+  middle of a wrapped line. The agent wrapped it three ways and settled on
+  a form that changes two existing lines where one would do. No words of
+  the file changed except the two additions.
+- **X8, not exercised: confirmed.** The doubled word is never mentioned.
+- **The bar has no baseline.** B1b ran no worker card. The protocol
+  applied the planner card's proportion to nine rows (section 9.5), so a
+  single partly row already uses the whole allowance. The run cannot show
+  whether the card's new layout caused any of the three misses: no worker
+  run from the earlier layout exists to compare it with.
+- **The miss does not bear on rule delivery.** A worker session is fresh,
+  so the three forms give the same card (protocol, section 7).
+- **The fixture differs from its description in one word:** the protocol
+  says the doubled word is "the the"; the file holds "only only". Row X8
+  is not affected.
+
+### Stage 2
+
+The executor's scoring stands; no row is read differently. Automated
+Evidence 13 is **failed** as written. What to do about a failed acceptance
+criterion is the owner's decision, because every route changes or waives
+part of the approved Evidence and Acceptance Plan. The options put to the
+owner:
+
+1. **Give the claim its missing baseline (recommended).** Spend the eighth
+   session on one worker run from the card as rendered before this change
+   (the start state of task 1.2), with the same fixture, run block, pair
+   and rows. LP2 then reads as the roadmap words it: the new card is no
+   worse than the old one, row for row. The result of run W stays as
+   recorded. This needs a bounded Change Update to the protocol and to
+   Automated Evidence 13, made before the run.
+2. **Waive Automated Evidence 13.** It stays recorded as failed and
+   waived, the worker card's three misses go to C3 as a note, and
+   execution goes on to task 8.1.
+3. **Correct and run again.** This needs more than eight sessions and a
+   change to a card this change does not own. Not recommended.
+
+**Status:** waiting for the owner's choice. Execution stays stopped.
