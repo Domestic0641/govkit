@@ -1,0 +1,110 @@
+# Confirmed meaning: build-ledger-layer (roadmap action-framework item C2)
+
+This file keeps the protected planning meaning the owner confirmed, copied
+from the planner session that presented it, and the owner's later answers on
+models. It is a support record of the change. It grants nothing beyond what
+the owner said.
+
+## Where it comes from
+
+- Planner session: Paseo agent `26fdb52c` (Pi session
+  `01a1eca4-9a47-710f-8e60-2e6c1bc0f38d`), file
+  `~/.pi/agent/sessions/--home-ubuntu-Dev-openspec-governance-kit--/2026-11-18T03-12-52-808Z_01a1eca4-9a47-710f-8e60-2e6c1bc0f38d.jsonl`.
+- Launch approval for that session (row 9): "1a C2", initiate roadmap
+  action-framework item C2 as new change `build-ledger-layer`, alongside
+  item P, aligning with P or planning a bounded update if C2 lands first;
+  publication policy balanced.
+- The preview below is row 94. The owner's reply, row 96 (2026-11-18):
+  "Approve and what model selections are recommended ." This confirmed the
+  meaning and decisions 1 to 4 as recommended.
+- Models: rows 112 to 124. The owner's words, row 114: "Induisant use
+  sonnet medium for execution with a strong revriwr , woukd sue / Opus low
+  if necessary but why". Row 118: "Appprve", which approved the revised
+  models in row 116 and the launch of this planning session.
+
+## Models the owner accepted
+
+All through `claude-bridge`:
+
+| Step | Model |
+|---|---|
+| Planning | Opus 5.5, medium |
+| Plan Review | Opus 5.5, high, fresh session |
+| Execution | Sonnet 5.5, medium. Switch to Opus 5.5 low if Sonnet fails the same proof twice, or if Change Review finds procedure problems rather than code bugs. |
+| Change Review | Opus 5.5, high, fresh session |
+
+`model-roles.yaml` in this folder carries these pairs for this change's
+launches. The row 94 preview below still names execution at Opus 5.5
+medium; the owner's later approval (rows 114 to 118) replaced it.
+
+## The preview as confirmed (row 94)
+
+### Proposed meaning for change `build-ledger-layer` (roadmap item C2)
+
+**Problem.** The v2 design says that commands write and read every record: idea and change ledgers, the idea artifact, research and follow-ups. But nothing can do that yet. Today an agent would have to write record headers by hand, number entries itself and work out statuses by reading files. C3's action commands can't be built until this layer exists.
+
+**What this change builds.** It's v2 tooling only, under `openspec-kit2/bin/`. It uses Node's built-in modules only, like C1.
+
+1. **Record writer and reader.** The writer writes the `key: value` header (number or version, kind, record, target, action, route, date, session, source, purpose, authority, base, summary, then the entry's properties). It numbers ledger entries in order, increments the version of update-mode entries and pre-fills the template's headings, so the agent writes only the bodies. This is the input from B1 and C1, and I recommend adopting it. The reader parses each entry back into its header fields and body. It refuses a duplicate header key or a property the catalogue doesn't declare.
+2. **Derived state.** It derives idea state and change state, and sequence item status (not started, underway, delivered, dropped). The rules come only from what the adopted text states: disposition entries, origin and completion entries, and the sequence entry's `dropped` line. Where the text doesn't settle a case, the gap is written up as a follow-up rather than a state invented here.
+3. **`sequence-status`.** This is the helper that open item 34 makes a condition of deriving status. It prints each item with its status, the change behind it and the commit it read.
+4. **The grouped view.** It shows an entry with the reviews, dispositions and supersessions under it, using `of:` and `task` (open items 7 and 8).
+5. **Git storage.** This follows your option 3 and P's confirmed conditions:
+   - Commits to `ideas` use B3's plumbing method, with no checkout. The old-tip guard refuses the commit if `ideas` moved since it was read, and the commit then retries.
+   - Publishing `ideas` (the part of H14 that follow-ups need) also retries when a push is rejected.
+   - The reader reads records on `change/*` branches, local and published, without a checkout.
+6. **`follow-up` helper.** It has the five verbs (`add`, `list` with its five filters, `point`, `done`, `drop`). Drafts are files in the working tree's ignored `follow-ups/` folder. `list` shows the committed `ideas` tip plus any drafts not yet committed.
+7. **The parts W1 defines.** These are the ledger query (H9), the chain reader (H17), and the facts whose source is a ledger or the follow-up list. They are built once W1's definitions are adopted (see decision 1).
+
+**Not included.**
+- v1 is unchanged: no `./osgk`, `.openspec-kit/`, `tests/` or release-payload changes. Wiring these helpers into `osgk <name>` belongs to C3's command skeleton.
+- No action commands.
+- Creating the archive ref for a withdrawn change, and the `.gitignore` entry on the default branch, belong to the routes that build them (C3/C6).
+- How `change.complete` settles follow-ups is C6's work, and a planner session started from a follow-up is R2's.
+- No roadmap writes.
+
+### Decisions I need from you
+
+1. **The parts W1 defines (H9, H17 and the ledger and follow-up facts).**
+   - **Recommended:** keep them in this change, as the roadmap places them. Execution builds everything else first. These tasks then stop at a recorded blocker until W1 is adopted. A Change Update then writes them from W1's definitions, and the change completes only after that. This delays nothing: C3 needs W2, and W2 needs W1, anyway. The cost is that C2's branch stays open for a while.
+   - *Alternative:* a separate roadmap update moves them to a later item, so C2 can complete sooner. That is a strategy change, made through Roadmap Develop, not here.
+2. **Alignment with P.** I recommend building to option 3 now. Almost all of the layer works under either placement. The one addition is reading `change/*` branches, which is harmless under the current text. If P's adopted text ends up differing, a bounded update reconciles it, as the roadmap allows.
+3. **The duplicate `kind` key (B1's hazard).** The research report entry has the header `kind: report` and also a `kind: answered | supplied` property, so a mechanical reader can't tell them apart. I recommend renaming the property to `basis` in `framework.md`'s research item, `templates/research/report.md` and its examples. That is a small design-text edit made inside this change. Without it, the report template can't round-trip. P and W1 edit other sections of the file, so the risk of conflicting edits is low.
+4. **"A real sequence" for the `sequence-status` proof.** I recommend replaying this roadmap's own items (action-framework) as a v2 sequence entry in a scratch clone. Origin and completion entries for the done items would be taken from their archived changes.
+
+### How the plan was sized
+
+- **Smallest complete result:** the roadmap's C2 outcome list, built as library modules with thin command-line wrappers and one check script. There is no database, index or second machine-readable copy; the design rules those out.
+- **Kept, and why:**
+  - The plumbing commits with the guard and retry, because agents commit to `ideas` concurrently, and B3 proved the method works.
+  - Reading `change/*` branches, because it's a condition of your option 3.
+  - The `kind` rename, because without it the round-trip proof can't pass.
+- **Removed or routed elsewhere:** the archive ref, `osgk` wiring, `.gitignore` and settling follow-ups, as listed above.
+
+### Evidence and acceptance
+
+These are the roadmap's proofs, run with a new `openspec-kit2/bin/check-records.mjs` in temporary Git repositories and a scratch clone:
+- every template's entries are written and read back mechanically;
+- `sequence-status` shows derived statuses for the replayed sequence;
+- the grouped view works on the example runs;
+- the reader finds a record on an unmerged change branch without a checkout;
+- a guarded commit to `ideas` succeeds on retry after the tip moved, and a publish succeeds after a rejected push (against a local bare repository; nothing is pushed to a real remote);
+- a follow-up is written from a checkout on another branch and then listed;
+- once W1 is adopted, the ledger query reports the review rounds so far and whether a review entry exists for a baseline;
+- `check-framework` stays at 0, and `check-server` reports 0 problems.
+
+**Specs:** I'll mark `skip_specs: true`, because `openspec-kit2/` is non-normative and outside the payload. No live agent-behaviour checks apply: no agent instructions change apart from the property name.
+
+### Practical points
+
+- **Base.** The branch will start from local `main@001383614`, which is `origin/main` plus your one unpublished docs commit. That commit has to be published before C2 can integrate. That decision comes later and is yours.
+- **Publication policy:** `balanced`, already recorded.
+- **Models** (all through `claude-bridge`): planner Opus 5.5 medium; Plan Review Opus 5.5 high in a fresh session; execution Opus 5.5 medium; Change Review Opus 5.5 high in a fresh session.
+
+### Authority block of the preview
+
+- **Scope:** the first complete plan for C2, as described above, with decisions 1–4 as recommended or as you change them.
+- **Authority:** your confirmation of this meaning. It also approves Change Execute once Plan Review finds the plan stable, unless you say "plan only".
+- **Intended mutation surfaces:** branch `change/build-ledger-layer` and its Paseo worktree; `openspec/changes/build-ledger-layer/**`; during execution, `openspec-kit2/bin/**` (new modules and `check-records.mjs`), `openspec-kit2/README.md`, and the `basis` rename in `openspec-kit2/framework.md` (research item only), `templates/research/report.md` and its examples; temporary scratch repositories outside the checkout.
+- **Excluded authority:** roadmap writes; v1 kit or payload changes; pushing or publishing anything; acceptance, completion, archive or integration; any Windows host.
+- **Requested sequence:** the workspace helper creates the branch and worktree from `main@001383614`. A continuation session (Opus 5.5 medium) then scaffolds the change, writes the plan with the `openspec-propose` cadence, checkpoints it and hands it to Plan Review. Execution follows when the plan is stable.

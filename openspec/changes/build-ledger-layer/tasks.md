@@ -1,0 +1,141 @@
+# Tasks
+
+Short names as in `design.md`: K is `openspec-kit2/`, F is
+`K/framework.md`. The tasks come from the design at this plan's checkpoint.
+Run every command from this change's worktree; run K's scripts from K.
+Record each task's result in `evidence.md` in this folder. Each section of
+`K/bin/check-records.mjs` is added by the task that builds what it checks,
+so the check grows with the work.
+
+## 1. A known start state
+
+- [ ] 1.1 Record the start state in `evidence.md`: branch, `HEAD`, a clean
+  K, from K `node bin/check-framework.mjs` (41 `ok`, no failure) and
+  `node bin/check-server.mjs` (`0 problems`), and the status of P and W1
+  (each: branch tip, and whether its change is archived on the default
+  branch). Proof: the outputs recorded. Any other check result stops the
+  work and goes to the planner.
+
+## 2. The research report's property is `basis` (design D4)
+
+- [ ] 2.1 Make exactly the seven edits in D4's table. Proof: from K,
+  `grep -rn "kind (answered\|kind: answered\|kind: supplied" .` finds
+  nothing; `node bin/check-framework.mjs` gives 41 `ok` and no failure;
+  `node bin/check-server.mjs` prints `0 problems`; `git diff --stat` shows
+  only the six files D4 names. A property reference to `kind` found
+  elsewhere in K stops the task and goes to the planner (D4).
+
+## 3. Records are written and read mechanically (design D1 to D3)
+
+- [ ] 3.1 Build the reader and the lossless writer-back in
+  `K/bin/lib/records.mjs`: the two file shapes, the entry grammar, header
+  validation against the catalogue, sequence items and review lines, all as
+  D2 says. Create `K/bin/check-records.mjs` with its output format and
+  temporary-folder handling (D12) and sections 2 (examples round-trip) and
+  3 (refusals). Proof: `node bin/check-records.mjs` prints `ok` for both
+  sections and `0 problems`. An example that does not round-trip is
+  recorded in `evidence.md` and `design-gaps.md` and stops the task for the
+  planner (design, Risks).
+- [ ] 3.2 Build the writer in `records.mjs` (D3): numbering, versions, new
+  file titles, appending, pre-filled `## ` headings, refusals. Add check
+  sections 1 (templates round-trip, all 17 entries) and 4 (numbering and
+  versions). Proof: the check prints `ok` for sections 1 to 4.
+- [ ] 3.3 Build `K/bin/record.mjs` with `write` and `read` (D1, D3). Proof:
+  in a temporary folder, `record.mjs write` appends a change-ledger
+  evidence entry twice (entries 1 and 2), `record.mjs read --json` returns
+  both headers; a run with a missing `--summary` exits 1 and names it. The
+  commands and outputs are recorded in `evidence.md`.
+
+## 4. Records are stored in Git without a checkout (design D5)
+
+- [ ] 4.1 Build the readers in `K/bin/lib/git-store.mjs`: `readAt`,
+  `listAt`, the default-ref rule and `changeBranches`, with the reading of
+  a change's records local, published or both, and of archived changes.
+  Add check section 5 (change branch read). Proof: the section prints `ok`,
+  including the unchanged status, index and `HEAD`.
+- [ ] 4.2 Build `commitFiles` (D5, steps 1 to 8) and the `record.mjs
+  commit` command (`--branch`, `--message-file`, paths). Add check section
+  6 (guarded commit). Proof: section 6 prints `ok` for the retry case and
+  the conflict case.
+- [ ] 4.3 Build `publishBranch` (D5, publish steps 1 to 4) and the
+  `record.mjs publish --remote <name>` command. Add check section 7 and the
+  push guard of D12. Proof: section 7 prints `ok` for the retry case and
+  the conflict case; a test push to a remote outside the temporary folder
+  is refused by the guard before Git runs (recorded in `evidence.md`).
+
+## 5. Statuses are derived from the records (design D6 and D7)
+
+- [ ] 5.1 Build `K/bin/lib/state.mjs`: item status, change state and idea
+  state, each rule as D6's tables say, with `undetermined` and the gap id
+  for each gap case. Create `design-gaps.md` with G1 to G8 of D11, each with
+  the passage, the case, the interim behaviour and a suggested destination.
+  Add check section 11 (derived states). Proof: section 11 prints `ok`;
+  each D6 row has a fixture; each `undetermined` result names a gap listed
+  in `design-gaps.md`.
+- [ ] 5.2 Build `K/bin/sequence-status.mjs` (D7). Add check section 8 (the
+  replay of roadmap action-framework at `001383614`, and the synthetic
+  dropped item). Proof: section 8 prints `ok`: B1, B1b, B3 and C1
+  delivered, P and C2 underway, the other eleven not started, the dropped
+  item dropped. The printed output of the replay is copied into
+  `evidence.md`.
+
+## 6. Entries are shown with what refers to them (design D8)
+
+- [ ] 6.1 Build `K/bin/lib/view.mjs` (the `of:` grammar and the groups) and
+  `record.mjs view`. Confirm each row of D8's table against the examples
+  first, and record any correction. Add check section 9. Proof: section 9
+  prints `ok` for every row; `record.mjs view` on `change-ledger-run.md`
+  is recorded in `evidence.md`.
+
+## 7. Follow-ups are written, committed and listed (design D9)
+
+- [ ] 7.1 Build `add` and `list` with its five filters in
+  `K/bin/lib/follow-ups.mjs`, and `K/bin/follow-up.mjs`. Proof: in a
+  temporary repository, `add` writes a draft whose header passes the reader
+  and whose body has the nine headings; a second `add` with the same slug
+  on the same day gets `-2`; a note without the nine headings is refused;
+  `list` shows the draft as `uncommitted`.
+- [ ] 7.2 Build `point`, `done` and `drop` (D9), including the copy of a
+  committed file into the drafts and the `note` clauses of gap G1. Add
+  check section 10 (follow-ups across branches and clones, every filter,
+  every verb). Proof: section 10 prints `ok`.
+
+## 8. The delivery is documented and reconciled
+
+- [ ] 8.1 Update `K/README.md` as the Documentation Plan says. Proof: the
+  four scripts are in the table, the "Records" section names the three
+  commands and the check, and every command in it runs as shown.
+- [ ] 8.2 Complete `design-gaps.md` with any gap found during groups 3 to 7.
+  Proof: every `undetermined` code path and every interim choice in the new
+  modules names a gap in the file (a `grep -n "G[0-9]"` over `K/bin/lib`
+  matches the file's ids).
+- [ ] 8.3 Check P's status (D11). If P is archived, compare its adopted
+  text with D11's points and record each point as matching or different;
+  any difference stops the work for a bounded Change Update. If P is not
+  archived, record that. Proof: the record in `evidence.md`.
+- [ ] 8.4 Run the full set: from K, `node bin/check-records.mjs`,
+  `node bin/check-framework.mjs`, `node bin/check-server.mjs`; and
+  `openspec validate build-ledger-layer --strict`. Proof: `0 problems`; 41
+  `ok` and no failure; `0 problems`; valid. Outputs recorded in
+  `evidence.md`.
+
+## 9. The parts W1 defines (design D10)
+
+- [ ] 9.1 Check W1's status. If W1's change is not archived on the default
+  branch, record a blocker in `evidence.md`: the unmet condition (W1 not
+  adopted), what was delivered (groups 1 to 8, with the commit), and the
+  next step (a Change Update after W1's adoption that plans H9, H17 and
+  the ledger and follow-up facts from W1's text). Checkpoint, and return to
+  the planner. If W1 is archived, record that, checkpoint, and return to
+  the planner for the same Change Update. Proof: the record in
+  `evidence.md` and the checkpoint commit. This task does not build the
+  W1 parts.
+
+## Workflow follow-up
+
+- After the Change Update for the W1 parts, Plan Review, and their
+  delivery: Change Review (Opus 5.5 high, fresh session), then acceptance,
+  where the owner routes the gaps in `design-gaps.md` (Human Acceptance 1).
+- Before integration, commit `001383614` must be published to
+  `origin/main`. The owner decides when.
+- If P is adopted after task 8.3, repeat its comparison before completion.
