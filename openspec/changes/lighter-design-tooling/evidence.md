@@ -46,3 +46,12 @@ Applied `design-text-drafts.md` section 1 to F (1.1, 1.2) and S (1.3), copying e
 - Follow-up draft lines: `change.execute adds them with \`osgk follow-up add\`, as unconfirmed` 1 (on `execute.worker`'s return, after the `change-ledger` drafts line); `idea.research adds them …` 1 (on `research.execute`'s return, after the `research` drafts line). The `; \`follow-ups\`: the follow-ups the worker drafted, if any` addition: 2, at F lines 365 (step `delegate-research`) and 696 (step `delegate-tasks`), each at the end of that step's `Expects:` line.
 - S: `git diff -U0` shows three hunks, all in §6a: the two example Context lines and the one sentence (reflowed over the same lines as the draft's "To" text). The fact `review.coverage` in F is untouched.
 - Checkers: 47 `ok` lines, nothing else (the round trip keeps every word); `check-server` `0 problems`. No problem the design did not predict.
+
+## 3.1 The field is `Summary` (Automated Evidence 6)
+
+- Code: `lib/framework.mjs` (field list now `Summary`; the field leaves `optional`; comment gives the present form), `lib/render.mjs` (reads `fields.Summary`; the Statement-first-sentence fallback and `firstSentence` are removed), `framework-server.mjs` (three lines; hint "No Summary yet."; CSS class `intent` kept). C2 added no file that reads the field. New check in `check()`: a rule whose Summary is empty is reported, with one failing example (`invariant D8 … owner.requests: Summary is empty`), `ok`.
+- Text: 58 field labels in F, the seven sentences in S (rows at §8, §8b), the one in CW, per `design-text-drafts.md` section 2.
+- `grep -c '^\*\*Intent:\*\*' framework.md` → 0; `grep -c '^\*\*Summary:\*\*' framework.md` → 66 (58 rules + 8 preamble topics); `grep -n Intent schema/action-schema.md docs/card-weight.md` → only S line 464 (the new §8 lead, "was named Intent") and S line 737 (history); `grep -rn Intent bin` → no hit.
+- One addition beyond the drafts, to meet the literal expected result of Automated Evidence 6 ("no hit in `bin`"): the local parameter `hasIntent` (the idea has an intent entry; not the rule field) in `bin/lib/state.mjs` and `bin/check-records.mjs` (6 occurrences) is renamed `intentEntered`. No behaviour change: `node bin/check-records.mjs` result lines still all `ok`.
+- `node evidence/text-digest.mjs` prints `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`, the digest of task 1.2 (Statements, Summary texts and Applies unchanged by the rename).
+- Checkers: 48 `ok` lines, nothing else; `check-server` `0 problems`.

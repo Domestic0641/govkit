@@ -66,7 +66,7 @@ ends in one commit that leaves the checkers clean.
 
 ## 3. The field is `Summary`
 
-- [ ] 3.1 Rename the field in the code and the text together (design D8;
+- [x] 3.1 Rename the field in the code and the text together (design D8;
   the drafts, section 2): the parser's field list and comment, the
   `optional` list, the renderer and its fallback, the two places in the
   catalogue browser, any use task 1.3 listed in a file C2 added, the 58

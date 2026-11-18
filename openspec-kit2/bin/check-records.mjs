@@ -681,7 +681,7 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   // idea state
   const ledger = list => { let text = null; for (const [kind, props] of list) text = appendEntry(cat, text, {...sampleSpec(cat.def('idea-ledger', kind)), props: {...sampleProps(cat.def('idea-ledger', kind)), ...props}}).text; return text ? parseRecord(text).entries : []; };
   const disp = (outcome, target = 'none') => ['disposition', {outcome, target}];
-  const st = (list, hasIntent = true, naming = []) => seenGap(ideaState({ledgerEntries: ledger(list), hasIntent, naming}));
+  const st = (list, intentEntered = true, naming = []) => seenGap(ideaState({ledgerEntries: ledger(list), intentEntered, naming}));
   for (const o of ['withdrawn', 'absorbed', 'superseded']) same(`closed: ${o}`, st([disp(o)]), {state: 'closed', outcome: o, closing: true});
   same('realized', st([disp('realized', 'change c @ abc')]), {state: 'realized', closing: false});
   same('not started', st([['review', {}]]), {state: 'not started', changes: []});

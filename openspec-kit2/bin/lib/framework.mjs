@@ -65,10 +65,10 @@ export const MODES = ['writes', 'sets', 'passes', 'drafts'];   // sets: a proper
 export const WRITE_MODES = ['append', 'update', 'rewrite', 'tick'];   // tick: unticked tasks are the writer's; a tick marks a task or question complete (tasks, research questions), the one artifact part act steps mutate
 export const CATEGORIES = ['artifact', 'record', 'payload'];
 // optional: fields serialized only when they hold text, so a file that never had them round-trips unchanged.
-// Intent: one sentence before the Statement, "Encourage: … Prevent: …" (schema §8, owner 2026-10-26). Kit source on facts,
-// commands and profiles: the drafts carry it (frame for-owner T5); framework.md items may leave it out.
+// Kit source on facts, commands and profiles: the drafts carry it (frame for-owner T5); framework.md items may leave it out.
+// A rule's Summary is required, not optional: one or two sentences for the agent, at most 350 bytes (schema §8); check() reports an empty one.
 export const CATALOGUES = [
-  {key: 'rules', heading: 'Rules', fields: ['Status', 'Applies', 'Intent', 'Statement', 'Kit source'], optional: ['Intent'], applies: ['always', 'pasted', 'linked']},
+  {key: 'rules', heading: 'Rules', fields: ['Status', 'Applies', 'Summary', 'Statement', 'Kit source'], applies: ['always', 'pasted', 'linked']},
   {key: 'information', heading: 'Information', fields: ['Category', 'Status', 'Definition', 'Location', 'Write rules', 'Kit source']},   // plus Entries, after Write rules
   {key: 'facts', heading: 'Facts', fields: ['Status', 'Definition', 'Observed by', 'Use', 'Kit source'], optional: ['Kit source'], use: ['always', 'selective']},
   {key: 'commands', heading: 'Commands', fields: ['Kind', 'Status', 'Definition', 'Effects', 'Kit source'], optional: ['Kit source'], kinds: ['action', 'route', 'helper']},
@@ -371,6 +371,7 @@ export function check(doc) {
   for (const a of doc.actions) for (const t of strings(a, ['Notes', 'notes'])) { const m = t.match(PROVENANCE); if (m) { out.push(`${a.id}: carries a provenance note ("${t.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"); move it to Notes or the working records`); break; } }
   for (const c of CATALOGUES) for (const x of doc[c.key]) for (const t of strings(x, ['Kit source'])) { const m = t.match(PROVENANCE); if (m) { out.push(`${x.id}: carries a provenance note ("${t.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"); move it to Kit source or the working records`); break; } }
   for (const c of doc.facts) if (c.fields['Observed by'] && !doc.commands.some(x => x.id === c.fields['Observed by']) && !parseEntries('`' + c.fields['Observed by'].replace(/^`|`$/g, '') + '`').length && !/›/.test(c.fields['Observed by'])) out.push(`fact ${c.id}: observed by \`${c.fields['Observed by']}\`, which is neither a helper nor an entry property`);
+  for (const r of doc.rules) if (!String(r.fields.Summary ?? '').trim()) out.push(`${r.id}: Summary is empty; every rule carries a Summary (schema §8)`);
   // A `linked` rule is delivered by one command (S §8b, design D5).
   const linked = doc.rules.filter(r => String(r.fields.Applies).trim() === 'linked');
   const delivers = deliveredBy(doc);

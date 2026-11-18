@@ -12,9 +12,6 @@ const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m
 // A template as the agent sees it: the file without its comment lines (H6).
 const templateBody = file => readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\n/, '').replace(/^(?:[ \t]*\n)+/, '').trimEnd();
 
-// A rule with no Intent line is summarized by its Statement's first sentence.
-const firstSentence = t => String(t).trim().split(/(?<=\.)\s/)[0];
-
 // Catalogue rule ids that a rendered template's text names as a whole token (D5, owner decision 6). Comments are already gone.
 export const namedRules = (doc, text) => doc.rules.map(r => r.id).filter(id => new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-]|\\.\\w)`).test(text));
 
@@ -36,7 +33,7 @@ export function renderCard(doc, actionId, templatesDir) {
   if (how) out.push('# How to work this action', '', how.fields.Statement, '');
   if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Summary, '', '(full rule: `open-items`, under Rules in full)', '');
 
-  out.push('# Always-on rules', '', 'Each rule is given in full under Rules in full below.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Intent || firstSentence(r.fields.Statement)}`), '');
+  out.push('# Always-on rules', '', 'Each rule is given in full under Rules in full below.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Summary}`), '');
 
   out.push('# Procedure', '', ...(a.steps ?? []).flatMap((s, i) => stepLines(s, i)), '');
 

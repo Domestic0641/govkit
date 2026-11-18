@@ -104,6 +104,7 @@ const examples = [
   [13, /no Context/, d => { act(d, 'idea.intent').fields.Context = ''; }],
   [14, /produces no `review` entry line \(schema invariant 14\)/, d => { const s = act(d, 'review.planning').steps.find(s => s.type === 'review'); s.produces = []; }],
   [16, /has Isolation but no review step to isolate/, d => { act(d, 'research.execute').fields.Isolation = 'by review.isolation'; }],
+  ['D8', /owner\.requests: Summary is empty/, d => { d.rules.find(r => r.id === 'owner.requests').fields.Summary = ' '; }],
   [17, /whose Kind is helper; a route command is Kind: route/, d => { act(d, 'change.write').routes[0].command = 'plan-readiness'; }],
 ];
 for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {

@@ -66,7 +66,7 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   schema §8b's test.
 
 Every card that cites a rule shows that rule's summary, the rule's
-`Intent` field (schema §8): in the always-on list, as the one line for a
+`Summary` field (schema §8): in the always-on list, as the one line for a
 `pasted` rule given in full earlier in the session, and as the one line
 for a `linked` rule. The summary is one or two sentences for the agent,
 at most 350 bytes, and the projection counts it in each one-line form.
