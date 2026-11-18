@@ -5,6 +5,45 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Item W1 completion reconciliation (2026-11-18)
+
+- **Source:** Change Complete of `weight-design-catalogue`
+  ([archive](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/)),
+  merged as `origin/main@baea776cf`, which marked W1 Done. Two inputs
+  needed roadmap decisions: the change's recommendation on the cutover
+  cost rule, and its proposal's "Notes for the Roadmap Develop lane".
+- **Owner confirmation:** "Appprve" (2026-11-18). This approved three
+  things: the cost rule recommended below, the edits below with review
+  and publication, and the release of `change/adopt-placement-decision`.
+- **Simpler option shown and not chosen:** keep "no worse than v1 on
+  cost". W1's projection already fails it on instruction bytes (650,277
+  against 374,911), so it would block cutover or force cuts to the rules.
+- **Base:** `origin/main@baea776cf`.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry and the edited cutover line and C7
+     boundaries state the new cost rule. Cost must be no worse than v1's,
+     or carry a stated premium that the owner accepts for a named
+     benefit. It is judged class by class in tokens, by W1's method.
+     Correctness and authority handling stay "no worse".
+  2. A new paragraph under the item 44 table: every item that builds a
+     command makes the command print what the card leaves out, and
+     removes its "Not built yet" paragraph (W1, design D5 and D6).
+  3. W1's outcome now matches what was delivered: the baseline came from
+     an improvement capture, the budget is a growth limit compared with
+     the baseline, and the designed limit for a small change is
+     provisional until W2.
+  4. W2 renders once-per-session rule delivery, builds helper `rule`, and
+     runs the live comparison of the three delivery options. It takes the
+     rest of its input from W1's `w2-input.md`. Its boundary now names
+     the `Intent` to `Summary` rename as a second design-text exception.
+  5. C3 builds the record of which rules each session was given in full,
+     and decides how the static rule text reaches `AGENTS.md`.
+- **Improvement packets:** none is used, edited or given a disposition.
+- **Overlap:** C2 is in delivery as `build-ledger-layer`, which is waiting
+  on W1. This edit changes no file of that change. Its plan picks up the
+  command-printing paragraph through its own update route.
+- **Sequence, dependencies and objective:** unchanged.
+
 ## Item P completion reconciliation (2026-11-18)
 
 - **Source:** Change Complete of `adopt-placement-decision`
