@@ -157,12 +157,16 @@ authority.
   no proof ran the whole chain in one run, and custom orchestration
   stayed in force with no live run. The reason given for deferring it,
   that v1 has no equivalent, does not show it works.
-- **Reading of the second answer, to be corrected by the owner if
-  wrong:** it restates the decision of 2026-11-16. Paseo is the session
-  core and runs Pi sessions, so the Pi side the Paseo adapter needs is
-  built before cutover (C3 and S). A Pi adapter that works without
-  Paseo, a working `branch` and a Claude Code adapter come after
-  cutover; the interface stays compatible with them.
+- **The second answer is not a new decision.** The owner corrected the
+  presiding session, which had recorded it as a reading to be confirmed:
+  "in the session management design session we changed from pi as the
+  session engine with a paseo projection layer to using paseo as the
+  orchestration engine with pi as the underlying harness." That is the
+  decision of 2026-11-16, already in the adopted design. The roadmap's
+  2026-11-16 entry now says so in those terms, the separate 2026-11-18
+  entry is removed, and the principle "Move things upstream" matches.
+  Nothing in the sequence changes: the Paseo adapter with its Pi side
+  is built before cutover (C3 and S).
 - **Changes in `roadmap.md`:** source direction records both statements;
   the cutover line requires one unbroken run from `idea.intent` to
   `change.complete` and one owner-prescribed orchestrated sequence; the
