@@ -923,3 +923,20 @@ Review round 2.
 
 **Practice archive at `6da84f59`:** `passed`; no paths; spec combination
 `passed`.
+
+## Change Review round 2
+
+- **Entry:** automatic, from Change Review Stage 2 in this planner
+  session (`C/findings.md`, round 2, "Owner's acceptance"). Placement:
+  branch `change/adopt-remaining-drafts`; base `03d40b79`; tip
+  `dad7c4d6`; worktree clean. Coverage `bounded`; Stage 1 here.
+- **Disposition:** the owner approved recording the 39 uncatalogued
+  facts, the 18 helpers and the flowchart gap for the runtime. Three
+  sentences in two record files; nothing under `K`, no operation, no
+  live run. Counts checked here: 48 `FN` rows, 9 with a `fact:` id; 18
+  rows in the helper table.
+- **Correction (Change Update, bounded):** `tasks.md` group 11.
+- **Stage 1:** `openspec validate --strict` passes; 28 of 29 tasks. No
+  finding.
+- **Result:** stable. Change Execute runs task 11.1 and returns to
+  Change Review round 3.

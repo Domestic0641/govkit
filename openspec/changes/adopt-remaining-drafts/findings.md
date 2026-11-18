@@ -311,3 +311,24 @@ Change Review ran in two rounds; this entry is its record.
   Requested: the owner reads the adopted review, execute and complete
   actions and the routing and sessions rules in `K/framework.md`, with
   `N/for-owner.md`, and accepts or names items to restore or change.
+
+### Owner's acceptance (2026-11-18)
+
+- **Human Acceptance 1: The owner accepts the adopted text.** `passed`.
+  The owner read the text in the front end served from this worktree
+  ("It looks good"), asked where the helper and fact candidates are and
+  why the workers have no arrows in the flowchart, and then answered
+  "Approve and complete". Limitation: the owner's read was through the
+  front end, which does not show the two adapter documents.
+- **The same answer approves** the recommended record correction below
+  and the start of Change Complete once that correction is reviewed.
+
+**Raised by the owner's read, and its disposition.**
+
+| Item | Disposition |
+|---|---|
+| The catalogue shows 9 facts and no helpers, while the mechanics inventory found 48 facts and 23 helpers. The owner sheet names nine uncatalogued facts where there are 39 | Record correction, owner-approved: HANDOFF item 44 gains (i), and the owner sheet's line gains the count. Needs a task, so it goes through Plan Review Stage 2 (`C/plan-review.md`, "Change Review round 2") and Change Execute, and returns as round 3, `bounded`, records only |
+| The flowchart draws no arrow to `research.execute`, `execute.worker` or `review.worker`: it draws routes only, not a step's `Invokes` or the reviewer dispatch | Not a defect of the adopted text; the drawing code is unchanged by this change. Recorded for the runtime in the same task, in item 44 (a) |
+
+**Planner's error, recorded.** The planner first told the owner that
+nine facts have no catalogue entry. The inventory's count is 39.
