@@ -1,0 +1,438 @@
+# Design: adopt the placement decision (item P)
+
+Short names: K is `openspec-kit2/`; F is `K/framework.md`; S is
+`K/schema/action-schema.md`; IR is `K/docs/infrastructure-requirements.md`;
+"the base" is `origin/main@0d9942017e91`. Line numbers are F's at the base
+and only help to find a passage; the item id and heading are the locator.
+
+## Context
+
+See the proposal for why. At the base, F plans a change on the default
+branch: `change.propose`'s `write-meaning` creates the change folder there,
+the change artifact and the change ledger have "default branch" as their
+Location, and the `worktree` helper creates the branch and worktree at
+execution entry. `sessions.planner-session` says the same in "A change's
+commands run in its worktree". Principle 15 and IR §3.2 and §3.7 to §3.10
+give the reasons.
+
+The planner session already stays in the primary checkout and runs every
+command for its change inside the change's worktree (owner, 2026-11-16).
+Option 3 keeps that and moves the moment the worktree is made from
+execution entry to meaning approval.
+
+The baseline checks are clean: `node bin/check-framework.mjs` prints 41
+`ok` lines and no failure, and `node bin/check-server.mjs` prints
+`0 problems`. In F, `check-framework` flags a date or an owner attribution
+outside a `Kit source` or `Notes` field, so every new provenance note goes
+in one of those fields.
+
+## Goals and non-goals
+
+**Goals:** every passage of K that is adopted design text places a change's
+planning on its own branch from meaning approval; Q2 to Q9 are recorded as
+the owner answered them; there is one label command; and both checks stay
+clean.
+
+**Non-goals (design level):** nothing in the conversion workspace
+(`roadmaps/action-framework-conversion/`) is edited. Dated history in
+`K/docs/framework-history.md`, `K/docs/review-design.md`, Kit source and
+Notes fields, and IR §3.7 is kept; a superseded statement there is marked
+superseded, never rewritten. `K/docs/artifacts.md` (which describes today's
+kit), `K/docs/harness-adapters.md` L1 to L7, `K/runtime.md` and the checkers
+in `K/bin/` are not changed.
+
+## Decisions
+
+### D1. Where and when the change's branch and worktree are made
+
+**Decision.** At `change.propose`'s `write-meaning` step, once the owner
+has approved the meaning, the step runs helper `worktree`. The helper
+creates `change/<name>` from the qualified default at the commit the action
+observed, and creates its one worktree. The step then writes the change
+folder (proposal and design) inside that worktree. The `meaning written`
+route's commit (made by `change.write`'s command, which commits the
+preceding route) lands on `change/<name>` in that worktree, with the change
+ledger's origin entry. The idea's review entry and its `became` disposition
+are committed onto `ideas` without a checkout (D4). `change.write`,
+`review.planning`, `review.dispose`, `change.execute`, `review.delivery`
+and `change.complete` reuse the same branch and worktree. At execution
+entry, `worktree` verifies that the branch and worktree exist and reuses
+them; it no longer creates them.
+
+**Why the step makes the worktree, not the route's command.** The owner
+said that "change.propose's route creates the change's branch and worktree
+… and commits the change folder there". In the schema, act steps write the
+working tree and only a route's command commits (S §1, "The one commit
+invariant"). `write-meaning` writes the folder before the route commits it,
+so the worktree must exist when `write-meaning` runs. The branch and
+worktree are still made only on the approved route: after the owner's
+approval, and never on the escapes (`route elsewhere`, `withdraw`). Plan
+Review should confirm this reading (see "Risks and trade-offs").
+
+**Alternatives considered.**
+
+| Alternative | Commits to `main` | Conflicts between agents | Overhead and complexity | Verdict |
+|---|---|---|---|---|
+| (a) `write-meaning` runs `worktree`, then writes there; the route commits there (chosen) | None from planning | None: the folder is never in the primary checkout | One helper call moves from execution entry to `write-meaning` | Chosen |
+| (b) `write-meaning` drafts the folder in the primary checkout; the route's command creates the worktree and moves the drafts | None | The draft folder sits untracked in the shared checkout, where OpenSpec and other sessions see it | A move step and its failure modes | Rejected |
+| (c) Create the branch when `change.propose` starts, before the approval | None | None | A branch for every solution that is never approved: the sprawl the owner rejected with option 2 | Rejected: not the owner's moment |
+| (d) Create the branch at the route, and write the folder by B3's checkout-less method; make the worktree at execution | None | None | Two write methods for one change, and planning commands would run with no worktree for the change | Rejected: the owner named the worktree at propose |
+
+### D2. Reading active changes: one read helper
+
+**Decision.** A new helper, `active-changes`, carries condition 1. It
+lists every branch named `change/<name>`, local and remote-tracking, that
+the qualified default does not contain. For each it gives the name, the
+tip, where the branch is (local, published or both, and whether the two
+tips differ), and the change's files read at the tip with `git show`
+(proposal, design, tasks and ledger), without a checkout. It ignores
+`archive/` branches (D5). Under a policy that permits remote reads it
+fetches first; a host that cannot see another host's unpublished branch is
+a stated limit, not an error. It is read-only.
+
+Its readers:
+
+- `project-context`, for `project.inventory`'s active changes (and so
+  `idea.intent`'s `read-context`);
+- `change.propose` › `review-solution`, for the solution overlap check
+  against every active change's design;
+- `sequence-status`, for the origin and completion entries of active changes
+  (archived changes are still read from the default branch's archive);
+- the routing layer: `routing.target` ("Resolving a reference") and the
+  `session` overview's "targets that are underway".
+
+**Alternatives considered.** (i) Extend each reader to read branches
+itself: four copies of the same Git reading, against "one small read
+helper" in the decision. (ii) A stored index of active changes: forbidden by
+`planning.unique-meaning` › "Coexistence without machinery". (iii) Keep
+reading only the default branch: misses every change in planning, which is
+the problem condition 1 fixes. The helper is the smallest that covers all
+four readers.
+
+### D3. Idea and follow-up drafts stay off the default branch
+
+**Decision.** The default branch's `.gitignore` lists `ideas/` and
+`follow-ups/`. Command `kit-update` adds the two lines when it installs or
+upgrades the kit, with its other managed writes. Drafts are written
+wherever the action runs (the primary checkout for an idea, the change's
+worktree for a change's follow-ups) and are committed onto `ideas` only by a
+route's command, through D4. No governed commit is made from the primary
+checkout's working tree.
+
+**Alternatives considered.** (i) A path outside the repository (for
+example under `.git/`): drafts would not show in the working tree, but
+`follow-up list` and the next action could not find them by the same paths
+the `ideas` branch uses. (ii) A per-user global exclude: depends on each
+host's setup and is not seen by other hosts. The `.gitignore` lines are the
+example the owner gave and need no host setup.
+
+### D4. How a commit lands, and why Q4 to Q6 fall away
+
+**Decision.** S §7 gains a paragraph, "Where a commit lands":
+
+- A change's commits are made in its worktree, on `change/<name>`, from
+  `change.propose`'s route to `change.complete`'s.
+- Commits onto `ideas` are made without a checkout, by B3's method:
+  `hash-object`, a temporary index outside every working tree (`read-tree`
+  of the current `ideas` tip, `update-index` with the route's paths,
+  `write-tree`), `commit-tree`, then `update-ref` with the old tip as a
+  guard. If the tip moved, the command rebuilds the commit on the new tip and
+  tries again. Each idea writes only its own folder and each follow-up is
+  its own file, so a rebuild never takes in another session's write. The
+  push (under the publication policy) is never forced. If it is rejected,
+  the command fetches, rebuilds on the published tip, and tries again. After
+  a few tries it stops and reports, with nothing lost: the drafts stay where
+  they were written. The runtime sets the number of tries.
+- `change.propose`'s route makes one commit on `change/<name>` and one on
+  `ideas`.
+- So no route's command commits from a working tree that another session
+  shares. That is why Q4 (commit only one's own paths), Q5 (a commit
+  landing between admission and commit) and Q6 (two commands in one
+  checkout in turn) fall away. The one shared target, `ideas`, is covered by
+  the old-tip guard.
+
+The same method replaces IR §3.2's "the helper rebases on the current tip
+of `ideas` before pushing". It settles the first of the three points that
+`follow-up`'s Kit source left to roadmap item A1d (writing `ideas` without a
+checkout) and the matching sentence of `K/docs/rule-mechanics.md`. Finding
+uncommitted follow-ups and publishing `ideas` stay A1d's.
+
+**Alternatives considered.** (i) Rebase then push (IR's wording at the
+base): needs a checkout of `ideas` or a rebase without one, which Git does
+not do. (ii) A lock around `ideas` writes: forbidden by "Coexistence
+without machinery". (iii) One branch per idea: option 2, rejected by the
+owner.
+
+### D5. A withdrawn change stays reachable
+
+**Decision.** A withdrawn change keeps its tip on the branch
+`archive/change/<name>`. Withdrawing a change stays the routing layer's;
+P adds only what keeps the link resolvable. `branch-cleanup` gets one
+exception to "An unmerged branch is listed and never removed": on the
+owner's release naming a withdrawn change, it first creates
+`archive/change/<name>` at the branch's observed tip and verifies it, then
+removes `change/<name>` and its worktree under every other guard. Where the
+change branch was published, the archive branch is published too, under
+the policy, before the remote `change/<name>` is deleted. `archive/` branches
+are never removed (the existing refusal of `archive` prefixes) and are not
+active changes (D2).
+
+**Alternatives considered.** (i) `refs/archive/change/<name>` outside
+`refs/heads`: hidden from branch lists and not pushed by default, so the
+link would not resolve on another host. (ii) A tag: tags read as releases,
+and today's cleanup guards are written for branches. (iii) Never remove a
+withdrawn change's branch: keeps the link, but leaves a `change/*` branch
+that `active-changes` would list as active. The branch form matches the
+`archive/change/*` branches this repository already keeps.
+
+### D6. The answers to Q2 to Q9, placed
+
+Each answer goes where the A4b owner file's "Text it would adopt" puts it.
+The sentence is that file's, adapted to option 3 where the file assumed
+option 1. Provenance goes in the item's `Kit source`.
+
+| Q | Answer | Where in K | Text |
+|---|---|---|---|
+| Q2 | (a) | `branch-cleanup`, Effects, after "is kept as it is and reported with the reason." | "Clean means that no tracked file of the checkout has a change, staged or not, whichever session made it. An untracked file counts only when the update would write over it." |
+| Q3 | (a) | `integrate`, Definition, after "runs `branch-cleanup` in its local-only mode with the default branch and the merge it was given." | "On this route it builds the merge outside the working tree of every checkout. It moves the local default branch to the merge only when the checkout that holds that branch is clean (`branch-cleanup`). Otherwise it stops with nothing merged and reports the reason, and the action runs again once the checkout is clean. Since no governed commit is made from the primary checkout's working tree, this stop is rare." |
+| Q4, Q5, Q6 | Fall away | S §7, "Where a commit lands" (D4) | The reason, as in D4 |
+| Q7 | (a) | `branch-cleanup`, Definition, after "no unresolved Git operation." | "The clean worktree it asks for is the worktree of the branch it removes, never the checkout it runs from." |
+| Q8 | (a) | `sessions.cleanup`, "From where", at the end | "No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`)." |
+| Q9 | (a) | `branch-cleanup`, Effects, after "may fast-forward an idle, clean primary checkout that is not the caller." | "Idle means that the checkout has no unfinished Git operation." |
+
+### D7. One label command
+
+**Decision.** Command `session-label` (`osgk session-label`, with `show`,
+`set` and `clear`) is the only label command. It takes in what the `label`
+operation of command `session` said: the name written into the harness's
+own list (`<target> · <action> · <profile>` and the DIRECT, OPERATE and
+no-label forms), and when the name is rewritten. Command `session` then has
+eight operations (`start`, `branch`, `send`, `return`, `wait`, `read`,
+`find`, `close`). Its `start` stores and names a session's label through
+`session-label`. Every "command `session`, `label`" becomes "command
+`session-label`". The fallback sentence about `.osgk-session-label` is
+removed, with nothing in its place: where the command does not exist, the
+kit is not installed and no label exists. `K/docs/harness-adapters.md`
+renames its `label` rows to `session-label`. The Kit source of `session`
+keeps its history, noting that the operation moved to `session-label`.
+
+**Alternative considered.** Keep the `label` operation and drop the
+`session-label` command: more references to change (the rules
+`routing.focus`, `routing.working-mode`, `routing.entry-action` and
+`K/docs/cutover-adapter.md` all name `session-label`), and conversion item
+44 (e) named `session-label` as the one to keep.
+
+### D8. The passage inventory
+
+Every passage below is changed. The executor may find more passages with
+the same meaning; each one found is changed the same way and listed in
+`evidence.md`.
+
+**F, change planning and placement:**
+
+1. `change.propose`: the Purpose ("create the change folder" gains "on the
+   change's own branch"); `approve-meaning`'s "State what approval does"
+   (approval creates the change's branch and worktree and writes the folder
+   there); `write-meaning` (D1: run `worktree`, write inside it; replace
+   "on the default branch" and "The branch and worktree come at execution";
+   `Mutates:` becomes "the change's new branch and worktree, and the change
+   folder in it: proposal and design"; `Blocked if:` adds "or a branch
+   `change/<name>` or `archive/change/<name>` exists"; `Ref:` adds helper
+   `worktree`); the `meaning written` route's Information (the origin entry
+   is written in the worktree; the `became` disposition names the commit on
+   `change/<name>`); and the item's Notes or Kit source (provenance for P).
+2. `review.planning` (line ~953): "the branch and worktree are execution's"
+   becomes "execution runs in the change's worktree, made at
+   `change.propose`".
+3. `sessions.planner-session`, "A change's commands run in its worktree":
+   the worktree is made when the owner approves the meaning
+   (`change.propose`, `worktree`). From then on every command that reads or
+   writes the change runs inside the worktree. No planning action writes the
+   change on the default branch. Kit source: provenance for P.
+4. `change.write` ("What it does not do", line ~3683): "(execution does)"
+   becomes "(`change.propose` did)". Its admission notes that the folder is
+   on `change/<name>` in the worktree.
+5. `worktree` helper: Definition and Effects follow D1. "Run at
+   `change.propose`'s `write-meaning`, once the meaning is approved, and by
+   every command before a change-relative mutation." The create-or-reuse
+   paragraph moves from "At execution entry" to `write-meaning`, and the
+   branch is created from the qualified default at the commit
+   `change.propose`'s command observed. At execution entry the helper
+   verifies and reuses; a missing branch or worktree is a blocker, not a
+   create. Kit source: provenance for P.
+6. `target-creation-check`: "before the change folder is created" becomes
+   "before the change's branch, worktree and folder are created".
+7. Information `change` (Location, line ~3191) and `change-ledger`
+   (Location, line ~3357): "default branch, `openspec/changes/<name>/`"
+   becomes "the change's branch `change/<name>`, in its worktree,
+   `openspec/changes/<name>/` (integrated into the default branch at
+   completion)", and the same for `ledger.md`.
+8. `session` › `find` and its overview: the sentence "a change counts
+   from the commit that creates it until it is archived or withdrawn" is
+   kept, and the overview reads the changes underway through
+   `active-changes` (D2).
+
+**F, reading active changes (D2):** the new helper `active-changes` in the
+Commands catalogue, in its alphabetical place, with Kind, Status `draft`,
+Definition, Effects ("Read-only") and Kit source; `project-context`
+(Definition: it runs `active-changes` for `project.inventory`);
+`project.inventory` (Definition: the active changes are read from their
+branches through `active-changes`); `change.propose` › `review-solution`
+(`Ref:` adds helper `active-changes`); `sequence-status` and
+`sequence.item-status` (active changes from their branches, archived ones
+from the default branch's archive); `routing.target` › "Resolving a
+reference" (candidates from the records and `active-changes`).
+
+**F, drafts and ideas commits (D3, D4):** `follow-ups` rule › "In every
+action" (the route commits by the method of S §7); `follow-up` helper ›
+"Committing" and its Kit source (the A1d point settled); `kit-update`
+(Definition and Effects: it writes the two `.gitignore` lines).
+
+**F, withdrawn changes (D5):** `branch-cleanup` Definition (the exception)
+and Effects.
+
+**F, Q2 to Q9 (D6):** `branch-cleanup`, `integrate`, `sessions.cleanup`.
+
+**F, labels (D7):** `sessions.planner` › "No state line" (~1555);
+`sessions.planner-session` › "An idea has one too" (~1579); `session`
+Definition (operation list ~4043), `start` step 4 (~4083), the `label`
+paragraph and its name block (~4156 to ~4172, moved to `session-label`),
+Effects (~4188), Kit source (~4191); `session-label` Definition, "Where it
+is kept" (~4222, the fallback sentence removed) and Effects.
+
+**S:** §7 "Where a commit lands" (D4).
+
+**`K/docs/principles.md`, principle 15:** restated as below.
+
+> 15. **Isolate only where work can collide.** A branch and worktree exist
+> to separate work that could overlap with other concurrent work. An idea's
+> records (the objective, research and the sequence) touch only its own
+> folder, so every idea lives on the one orphan `ideas` branch. Its records
+> are written there without a checkout, where every session can find them,
+> and an idea never forks. A change forks when the owner approves its
+> meaning at `change.propose`: its branch and worktree are created then,
+> its folder is written there, and it keeps them until it completes.
+> Planning a change on the default branch would put every planning commit
+> on that branch and every change planner in the shared primary checkout.
+> (Owner, 2026-10-19; "planning does not fork", settled 2026-10-25, is
+> reversed for changes by the placement decision, owner 2026-11-17, option
+> 3: `roadmaps/action-framework/placement-decision.md`.) Today's kit also
+> gives each change a branch and worktree, but creates them at Initiate,
+> before the objective is approved.
+
+**IR:**
+
+- §3.2 "Where things live in git": "Canonical on the default branch,
+  pre-formal on `ideas`" becomes "Each change on its own branch, ideas on
+  `ideas`"; "Records never move" names the change's branch; "The branch and
+  worktree come at execution" becomes "The branch and worktree come at
+  meaning approval" (D1); a new bullet states condition 3 (drafts off the
+  default branch, D3).
+- §3.2 "How an idea moves through git": item 3 commits on the change's
+  branch and on `ideas`; item 4 adds the archive branch for a change
+  withdrawn after it was created (D5); "Reading and writing need no
+  checkout" names B3's method; "Concurrent writers" replaces the rebase with
+  the old-tip guard and retry (D4); "Readers know about it" adds
+  `active-changes` (D2); "Meaning reaches the default branch through the
+  change" says it does so at completion.
+- §3.7: the bullet "The change branch and the change's artifacts created by
+  Write the plan …" gains "; then replaced (2026-11-17, option 3 of the
+  placement decision): the branch, worktree and folder at `change.propose`".
+  A new bullet records "planning on the default branch, forking at
+  execution (2026-10-25)" as superseded by option 3.
+- §3.8: the departure bullet becomes "The change's branch, worktree and
+  folder are created at `change.propose`, when the meaning is approved (the
+  kit creates them at Initiate)"; the `ideas` bullet adds that active
+  changes are read from `change/*` branches.
+- §3.9: "Propose writes the meaning …" says that `change.propose` creates
+  the branch and worktree and writes the folder in it; "`change.execute`
+  creates the branch and worktree" goes. "A sequence item's status is
+  derived" reads active changes through `active-changes`.
+- §3.10: "the worktree at execution" becomes "the worktree at meaning
+  approval"; step 2 commits onto `ideas` "without a checkout (3.2)"; "A
+  transition that commits on two branches" names the change's branch and
+  `ideas`.
+
+**`K/docs/rule-mechanics.md`** line ~125: the sentence "How it writes a
+file for a branch that is not checked out is not designed; whoever builds
+it decides." is replaced by a pointer to S §7.
+
+**`K/docs/harness-adapters.md`:** the `label` rows (~41, 42, 69, 71, 111,
+112) are renamed `session-label` (D7). Nothing else in that file changes.
+
+**Worked examples under `K/templates/examples/`:** the change folder and
+plan were "on `main`"; they are now on `change/export-footnotes`, and
+`main` does not move until the merge.
+
+- `idea-ledger-run.md` (~223, ~262), `idea-ledger/review.md` (~26),
+  `idea-ledger/disposition.md` (~22): "at `2f7d8c4` on `main`" becomes "at
+  `2f7d8c4` on `change/export-footnotes`", and "created the change folder …
+  on `main`" becomes "created the branch `change/export-footnotes` from
+  `main` at `e5f3a02`, its worktree, and the change folder there".
+- `change-ledger-run.md` (~54, ~97), `change-ledger/review.md` (~27): "on
+  `main`" becomes "on `change/export-footnotes`".
+- `timeline.md`: item 7's "`2f7d8c4` on `main`" becomes "on
+  `change/export-footnotes`"; the heading "(branch `main`, then
+  `change/export-footnotes`; …)" becomes "(branch `change/export-footnotes`;
+  …)"; item 11's "on `change/export-footnotes`" stays; item 13's merge
+  parents become "`e5f3a02` then `1f6b3d7`".
+- `change-ledger/completion.md` (~21, ~24, ~33) and `change-ledger-run.md`
+  (~405, ~408, ~417): "`main` at `6c0d2b8`" becomes "`main` at `e5f3a02`".
+  `6c0d2b8` is now `review.planning`'s commit on the change branch, and
+  `main` has not moved since `change.propose` read it.
+
+## Specification impact
+
+None. K is outside the release payload (`.openspec-kit/distribution.txt`)
+and its README calls it non-normative: it governs nothing. No accepted
+requirement or scenario under `openspec/specs/` describes K's design text,
+and no kit behaviour changes. Every accepted behaviour contract is
+preserved, so `.openspec.yaml` sets `skip_specs: true` and no delta is
+written. The runtime items that later build this text will carry their own
+specification impact.
+
+## Agent-behaviour surfaces
+
+None changes. K's rules are rendered only by K's own renderer and server;
+no installed agent reads them, so no live check is planned.
+
+## Effect envelope
+
+Local delivery only: editing files under K and this change folder,
+running K's two checkers, `grep`, `git` reads and `openspec` validation in
+this worktree on the VPS. No Windows host, no remote effect, no paid model
+call made by delivery itself.
+
+## Documentation Plan
+
+The whole delivery is documentation inside K. The documentation result is
+the restated passages in D8, written to the writing rules of
+`.openspec-kit/standards/documentation.md`. No document outside K, and no
+root or kit documentation, changes. `K/README.md` needs no change: it does
+not describe placement.
+
+## Risks and trade-offs
+
+- **[Missed passages]** F is 4,350 lines and the old placement is stated in
+  many places. → D8 lists every passage found at planning; the executor
+  repeats the searches of the Evidence plan and lists each extra hit with
+  its disposition.
+- **[Example consistency]** The worked examples share commit ids. →
+  D8 states the one id that changes meaning (`6c0d2b8` as `main`) and its
+  replacement; the evidence lists every changed example line.
+- **[Reading D1 against the owner's words]** The owner said the route
+  creates the branch and worktree; D1 has the approved `write-meaning` step
+  create them and the route commit there. → Stated in D1 for Plan Review to
+  confirm. If Plan Review reads "route" as needing (b) or (d), that is a
+  meaning question for the owner.
+- **[Cross-host visibility]** `active-changes` sees another host's change
+  only once it is published. → Stated as a limit in the helper. The
+  decision's "when to revisit" names this condition.
+- **[OpenSpec in the primary checkout]** `openspec list` there no longer
+  shows changes in planning. → Every reader of active changes goes through
+  `active-changes`, and a change's own commands run in its worktree.
+
+## Migration and rollback
+
+Nothing is deployed. The text is adopted by this change's merge. Rollback is
+a revert of the delivery commit.
