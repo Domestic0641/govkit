@@ -59,6 +59,19 @@ and `change.complete` reuse the same branch and worktree. At execution
 entry, `worktree` verifies that the branch and worktree exist and reuses
 them; it no longer creates them.
 
+**Re-entry and an interrupted run.** `write-meaning` creates or reuses;
+it never refuses the change's own branch. On re-entry (a fidelity finding,
+or a correction from `review.dispose`, which runs the procedure whole), the
+branch and worktree are reused and the proposal and design are rewritten
+whole. A branch `change/<name>` with no commit of its own, left at the
+observed default commit by a first run that stopped before its route, is
+reused the same way; drafts left uncommitted in its worktree are rewritten
+whole. `write-meaning` is blocked only when a branch
+`archive/change/<name>` exists, or when a branch `change/<name>` exists
+that is not this change's own. It is this change's own when its change
+ledger's origin entry names this idea, or when it is the empty branch left
+by an interrupted first run.
+
 **Why the step makes the worktree, not the route's command.** The owner
 said that "change.propose's route creates the change's branch and worktree
 … and commits the change folder there". In the schema, act steps write the
@@ -67,7 +80,10 @@ invariant"). `write-meaning` writes the folder before the route commits it,
 so the worktree must exist when `write-meaning` runs. The branch and
 worktree are still made only on the approved route: after the owner's
 approval, and never on the escapes (`route elsewhere`, `withdraw`). Plan
-Review should confirm this reading (see "Risks and trade-offs").
+Review confirmed this reading (round 1, `plan-review.md`). The step
+creating a branch and worktree is an exception to "Steps only change the
+working tree", so S §3's `act` exception and S §1 are extended to say so
+(D8, "S").
 
 **Alternatives considered.**
 
@@ -77,6 +93,8 @@ Review should confirm this reading (see "Risks and trade-offs").
 | (b) `write-meaning` drafts the folder in the primary checkout; the route's command creates the worktree and moves the drafts | None | The draft folder sits untracked in the shared checkout, where OpenSpec and other sessions see it | A move step and its failure modes | Rejected |
 | (c) Create the branch when `change.propose` starts, before the approval | None | None | A branch for every solution that is never approved: the sprawl the owner rejected with option 2 | Rejected: not the owner's moment |
 | (d) Create the branch at the route, and write the folder by B3's checkout-less method; make the worktree at execution | None | None | Two write methods for one change, and planning commands would run with no worktree for the change | Rejected: the owner named the worktree at propose |
+| (e) Split `change.propose` so that a route after `approve-meaning` creates the worktree and a further action writes the folder | None | None | One more route or action for the same result | Rejected: same result as (a) at a higher cost |
+| (f) Create only the branch at approval and the worktree when first needed | None | None | Needs checkout-less writes for the folder, as (d) | Rejected |
 
 ### D2. Reading active changes: one read helper
 
@@ -88,7 +106,13 @@ tips differ), and the change's files read at the tip with `git show`
 (proposal, design, tasks and ledger), without a checkout. It ignores
 `archive/` branches (D5). Under a policy that permits remote reads it
 fetches first; a host that cannot see another host's unpublished branch is
-a stated limit, not an error. It is read-only.
+a stated limit, not an error. Its Effects: "No working-tree, record or
+branch write; under a policy that permits remote reads, its fetch updates
+remote-tracking refs."
+
+"The active changes" is defined once, as what `active-changes` returns, in
+the helper and in `project.inventory`. Every passage that reads the active
+changes reads them through it.
 
 Its readers:
 
@@ -99,15 +123,23 @@ Its readers:
 - `sequence-status`, for the origin and completion entries of active changes
   (archived changes are still read from the default branch's archive);
 - the routing layer: `routing.target` ("Resolving a reference") and the
-  `session` overview's "targets that are underway".
+  `session` overview's "targets that are underway";
+- `idea.intent` › `objective-sound` ("unique among existing ideas and
+  active changes"), the rule paragraph "Reading related ideas", and the
+  `follow-ups` rule's "Choose the primary target";
+- the orphan check: `routing.follow-up-outcomes` › "Orphaned follow-ups"
+  and `follow-up list --orphaned`. A change name matches when it names an
+  active change or an archived one, so a follow-up for a change still in
+  planning is never reported as orphaned.
 
 **Alternatives considered.** (i) Extend each reader to read branches
 itself: four copies of the same Git reading, against "one small read
 helper" in the decision. (ii) A stored index of active changes: forbidden by
 `planning.unique-meaning` › "Coexistence without machinery". (iii) Keep
 reading only the default branch: misses every change in planning, which is
-the problem condition 1 fixes. The helper is the smallest that covers all
-four readers.
+the problem condition 1 fixes. (iv) `git worktree list` or `openspec list`
+in each worktree: local only, so it misses other hosts. The helper is the
+smallest that covers every reader.
 
 ### D3. Idea and follow-up drafts stay off the default branch
 
@@ -136,13 +168,18 @@ example the owner gave and need no host setup.
   `hash-object`, a temporary index outside every working tree (`read-tree`
   of the current `ideas` tip, `update-index` with the route's paths,
   `write-tree`), `commit-tree`, then `update-ref` with the old tip as a
-  guard. If the tip moved, the command rebuilds the commit on the new tip and
-  tries again. Each idea writes only its own folder and each follow-up is
-  its own file, so a rebuild never takes in another session's write. The
-  push (under the publication policy) is never forced. If it is rejected,
-  the command fetches, rebuilds on the published tip, and tries again. After
-  a few tries it stops and reports, with nothing lost: the drafts stay where
-  they were written. The runtime sets the number of tries.
+  guard. If the tip moved, the command looks at what moved: when the new
+  commits touch none of the route's paths, it rebuilds the commit on the
+  new tip and tries again. When they touch one of them (for example
+  another session's `follow-up done` on the same follow-up file), it does
+  not rebuild: it stops with nothing lost, names the paths, and the action
+  re-reads them from the new tip and applies its writes again before its
+  route commits. So a rebuild never takes in or overwrites another
+  session's write. The push (under the publication policy) is never
+  forced. If it is rejected, the command fetches and applies the same rule
+  to the published tip. After a few tries it stops and reports, with
+  nothing lost: the drafts stay where they were written. The runtime sets
+  the number of tries.
 - `change.propose`'s route makes one commit on `change/<name>` and one on
   `ideas`.
 - So no route's command commits from a working tree that another session
@@ -161,7 +198,12 @@ uncommitted follow-ups and publishing `ideas` stay A1d's.
 base): needs a checkout of `ideas` or a rebase without one, which Git does
 not do. (ii) A lock around `ideas` writes: forbidden by "Coexistence
 without machinery". (iii) One branch per idea: option 2, rejected by the
-owner.
+owner. (iv) Rebuild whatever moved: simplest, but it can overwrite another
+session's change to the same file (`point`, `done` and `drop` change
+existing follow-up files). (v) A three-way merge when paths overlap: more
+machinery for a rare case; stopping and re-reading is enough. (vi) A
+persistent checkout of `ideas`: brings back the shared-index problems of
+Q4 to Q6.
 
 ### D5. A withdrawn change stays reachable
 
@@ -183,7 +225,24 @@ link would not resolve on another host. (ii) A tag: tags read as releases,
 and today's cleanup guards are written for branches. (iii) Never remove a
 withdrawn change's branch: keeps the link, but leaves a `change/*` branch
 that `active-changes` would list as active. The branch form matches the
-`archive/change/*` branches this repository already keeps.
+`archive/change/*` branches this repository already keeps. (iv) Record
+the tip only in a ledger: the commit becomes unreachable and can be
+garbage-collected. (v) Make the change's tip a second parent of the
+`ideas` commit that records the withdrawal: it joins the orphan `ideas`
+history to the default branch's whole history, and it changes how `ideas`
+is designed, which this change's boundary forbids. (vi) Integrate the
+withdrawn change into the default branch: adds commits to `main`.
+
+**Departure from the roadmap's gloss.** Roadmap item P describes the
+archive ref as "a Git reference kept outside the branch list, a new
+mechanism". That gloss was added by the roadmap's review pass (N6). The
+owner's decision (`placement-decision.md`, condition 3) and this change's
+confirmed meaning say only "an archive ref", and `archive/change/<name>`
+is one (`refs/heads/archive/change/<name>`). D5 keeps it inside the branch
+list because the default fetch carries it to other hosts and because
+existing guards already protect `archive/` branches. The proposal records
+the difference for the Roadmap Develop lane, and Human Acceptance 1 shows
+it to the owner.
 
 ### D6. The answers to Q2 to Q9, placed
 
@@ -235,9 +294,13 @@ the same meaning; each one found is changed the same way and listed in
    (approval creates the change's branch and worktree and writes the folder
    there); `write-meaning` (D1: run `worktree`, write inside it; replace
    "on the default branch" and "The branch and worktree come at execution";
-   `Mutates:` becomes "the change's new branch and worktree, and the change
-   folder in it: proposal and design"; `Blocked if:` adds "or a branch
-   `change/<name>` or `archive/change/<name>` exists"; `Ref:` adds helper
+   `Mutates:` becomes "the change's branch and worktree, created or
+   reused, and the change folder in it: proposal and design"; `Blocked
+   if:` becomes "a branch `archive/change/<name>` exists, or a branch
+   `change/<name>` or a change folder of the approved name exists that is
+   not this change's own" (D1, "Re-entry and an interrupted run"); the
+   step's text says that re-entry reuses the branch and worktree and
+   rewrites the proposal and design whole; `Ref:` adds helper
    `worktree`); the `meaning written` route's Information (the origin entry
    is written in the worktree; the `became` disposition names the commit on
    `change/<name>`); and the item's Notes or Kit source (provenance for P).
@@ -274,14 +337,23 @@ the same meaning; each one found is changed the same way and listed in
 
 **F, reading active changes (D2):** the new helper `active-changes` in the
 Commands catalogue, in its alphabetical place, with Kind, Status `draft`,
-Definition, Effects ("Read-only") and Kit source; `project-context`
+Definition, Effects (as D2 words them: no working-tree, record or branch
+write; a fetch under a remote-read policy updates remote-tracking refs)
+and Kit source; `project-context`
 (Definition: it runs `active-changes` for `project.inventory`);
 `project.inventory` (Definition: the active changes are read from their
 branches through `active-changes`); `change.propose` › `review-solution`
 (`Ref:` adds helper `active-changes`); `sequence-status` and
 `sequence.item-status` (active changes from their branches, archived ones
 from the default branch's archive); `routing.target` › "Resolving a
-reference" (candidates from the records and `active-changes`).
+reference" (candidates from the records and `active-changes`);
+`idea.intent` › `objective-sound` (~888); the rule paragraph "Reading
+related ideas" (~1349); the `follow-ups` rule › "Choose the primary
+target" (~182); `routing.follow-up-outcomes` › "Orphaned follow-ups"
+(~1459) and `follow-up` › `list --orphaned` (~3729): "an idea or change
+name that matches nothing" becomes a name that matches no idea, no active
+change (`active-changes`) and no archived change. `project.inventory` and
+the helper carry the one definition of "the active changes".
 
 **F, drafts and ideas commits (D3, D4):** `follow-ups` rule › "In every
 action" (the route commits by the method of S §7); `follow-up` helper ›
@@ -300,7 +372,17 @@ paragraph and its name block (~4156 to ~4172, moved to `session-label`),
 Effects (~4188), Kit source (~4191); `session-label` Definition, "Where it
 is kept" (~4222, the fallback sentence removed) and Effects.
 
-**S:** §7 "Where a commit lands" (D4).
+**S:**
+
+- §7 "Where a commit lands" (D4).
+- §3, `act`: the existing exception ("it may create the artifact's folder
+  (the change folder at `change.propose`; owner, 2026-10-25)") is extended
+  with "and, at `change.propose`'s `write-meaning`, the change's branch and
+  worktree, through helper `worktree`", with provenance for P (owner,
+  2026-11-17, placement decision, option 3).
+- §1, "The one commit invariant": the consequence "Act steps mutate the
+  worktree; they never commit" gains a pointer to that exception (creating
+  the change's branch and worktree is not a commit).
 
 **`K/docs/principles.md`, principle 15:** restated as below.
 
@@ -313,7 +395,8 @@ is kept" (~4222, the fallback sentence removed) and Effects.
 > meaning at `change.propose`: its branch and worktree are created then,
 > its folder is written there, and it keeps them until it completes.
 > Planning a change on the default branch would put every planning commit
-> on that branch and every change planner in the shared primary checkout.
+> on that branch and every change's planning writes and commits in the
+> shared primary checkout.
 > (Owner, 2026-10-19; "planning does not fork", settled 2026-10-25, is
 > reversed for changes by the placement decision, owner 2026-11-17, option
 > 3: `roadmaps/action-framework/placement-decision.md`.) Today's kit also
@@ -329,10 +412,12 @@ is kept" (~4222, the fallback sentence removed) and Effects.
   meaning approval" (D1); a new bullet states condition 3 (drafts off the
   default branch, D3).
 - §3.2 "How an idea moves through git": item 3 commits on the change's
-  branch and on `ideas`; item 4 adds the archive branch for a change
+  branch and on `ideas`, and "each commit naming the other" becomes "the
+  `ideas` commit names the change's commit" (the change's commit is made
+  first, and a commit cannot name a later one); item 4 adds the archive branch for a change
   withdrawn after it was created (D5); "Reading and writing need no
   checkout" names B3's method; "Concurrent writers" replaces the rebase with
-  the old-tip guard and retry (D4); "Readers know about it" adds
+  the old-tip guard and the path-overlap retry rule (D4); "Readers know about it" adds
   `active-changes` (D2); "Meaning reaches the default branch through the
   change" says it does so at completion.
 - §3.7: the bullet "The change branch and the change's artifacts created by
@@ -371,6 +456,10 @@ plan were "on `main`"; they are now on `change/export-footnotes`, and
   `main` at `e5f3a02`, its worktree, and the change folder there".
 - `change-ledger-run.md` (~54, ~97), `change-ledger/review.md` (~27): "on
   `main`" becomes "on `change/export-footnotes`".
+- `idea-ledger-run.md` (~232) and `idea-ledger/review.md` (~35): "(none;
+  `openspec list` shows no active change)" becomes "(none;
+  `active-changes` lists no change branch)", word for word the same in
+  both files.
 - `timeline.md`: item 7's "`2f7d8c4` on `main`" becomes "on
   `change/export-footnotes`"; the heading "(branch `main`, then
   `change/export-footnotes`; …)" becomes "(branch `change/export-footnotes`;
@@ -422,9 +511,13 @@ not describe placement.
   replacement; the evidence lists every changed example line.
 - **[Reading D1 against the owner's words]** The owner said the route
   creates the branch and worktree; D1 has the approved `write-meaning` step
-  create them and the route commit there. → Stated in D1 for Plan Review to
-  confirm. If Plan Review reads "route" as needing (b) or (d), that is a
-  meaning question for the owner.
+  create them and the route commit there. → Plan Review round 1 confirmed
+  the reading against alternatives (b) to (f); S §1 and §3 are extended to
+  allow the step to do it.
+- **[Re-entry and interrupted runs]** Creating the branch before the
+  route's commit could leave an empty branch if the action stops. → D1
+  reuses the change's own branch, including that empty one, and blocks
+  only on an archive branch or another change's branch.
 - **[Cross-host visibility]** `active-changes` sees another host's change
   only once it is published. → Stated as a limit in the helper. The
   decision's "when to revisit" names this condition.

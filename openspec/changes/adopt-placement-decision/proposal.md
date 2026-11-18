@@ -76,19 +76,24 @@ All edits are design text in K. Nothing is built.
    that still plan a change on the default branch are rewritten to match.
 2. **Active changes are read from their branches.** A new helper,
    `active-changes`, reads every unmerged `change/*` branch, local and
-   published, without a checkout. `idea.intent`'s `read-context` (through
-   `project-context`), the solution overlap check at `change.propose`,
-   `sequence-status` and routing read active changes through it.
+   published, without a checkout. "The active changes" is defined once, as
+   what this helper returns. `idea.intent`'s `read-context` (through
+   `project-context`) and `objective-sound`, the solution overlap check at
+   `change.propose`, `sequence-status`, routing, the rule paragraphs that
+   read related ideas and choose a follow-up's target, and the orphaned
+   follow-up check read active changes through it.
 3. **Idea and follow-up drafts stay off the default branch.** The default
    branch's `.gitignore` lists `ideas/` and `follow-ups/`. A route commits
    them onto `ideas` by B3's method, which needs no checkout, with the
    old-tip guard. The command retries when the tip moved or a push was
-   rejected. No governed commit is made from the primary checkout's working
-   tree.
+   rejected. It rebuilds on a moved tip only when the new commits touch
+   none of its own paths; otherwise it stops with nothing lost, and the
+   action re-reads those paths before it commits again. No governed commit
+   is made from the primary checkout's working tree.
 4. **A withdrawn change stays reachable.** Before the branch of a change
-   withdrawn before completion is removed, its tip is kept under the archive
-   ref `refs/archive/change/<name>`, so the idea ledger's "became" link
-   still resolves.
+   withdrawn before completion is removed, its tip is kept on the archive
+   branch `archive/change/<name>`, so the idea ledger's "became" link still
+   resolves. It is a branch so that other hosts fetch it (design D5).
 5. **Principle 15 and the infrastructure requirements are restated.**
    `docs/principles.md` principle 15, and
    `docs/infrastructure-requirements.md` §3.2 and §3.7 to §3.10.
@@ -127,6 +132,15 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   label command itself, stay with C3 and S.
 - `docs/framework-history.md`, `docs/review-design.md` and other dated
   history are not rewritten.
+- **Notes for the Roadmap Develop lane** (no roadmap write; the lane that
+  reconciles P's status reads them):
+  - Item P's outcome describes the archive ref as "a Git reference kept
+    outside the branch list, a new mechanism". The owner's decision and
+    this change's confirmed meaning say only "an archive ref"; design D5
+    keeps the tip on the branch `archive/change/<name>` instead.
+  - Item C3 says it builds "the `osgk session` command with its `label`,
+    `read` and `find` operations". After item 7 the label command is
+    `osgk session-label`, and `session` has no `label` operation.
 
 ## Impact
 
@@ -167,15 +181,20 @@ surfaces").
   `At execution entry it resolves or creates`;
   `change folder[^.]{0,80}default branch`; `^default branch, .openspec/changes`;
   `on .main.` together with `2f7d8c4|4a1c9e7`; and `main. at .6c0d2b8`.
+  Also `grep -rn "openspec list" templates/examples`.
 - **Expected result:** no hit, except in a `Kit source` or `Notes` field
   or an IR §3.7 bullet that records the earlier design as superseded. Each
-  such hit is listed in `evidence.md` with its field.
+  such hit is listed in `evidence.md` with its field. No example says what
+  the active changes are by `openspec list`.
 
 #### Automated Evidence 3: One label command, and no fallback
 
-- **Check:** from K, `grep -rn -E "osgk session label|command .session.,
-  .label.|\`label\` operation|osgk-session-label"`, and a read of command
-  `session`'s operation list.
+- **Check:** from K, a read of command `session`'s operation list, and
+  this search on one line:
+
+  ```sh
+  grep -rn -E 'osgk session label|command .session., .label.|`label` operation|osgk-session-label'
+  ```
 - **Expected result:** no hit outside `docs/framework-history.md` and
   dated provenance; command `session` lists eight operations, without
   `label`.
@@ -209,8 +228,10 @@ The owner's answers to Q2 to Q9 were given at planning and are kept in
 
 - **Check:** at acceptance, the owner reads a short summary: for each of
   the seven parts of "What Changes", the passages changed (from
-  `evidence.md`), the principle 15 text, and the D6 table with the
-  sentence adopted for each question.
+  `evidence.md`), the principle 15 text, the D6 table with the
+  sentence adopted for each question, and the archive branch
+  `archive/change/<name>` for a withdrawn change, with its departure from
+  the roadmap's "outside the branch list" gloss (design D5).
 - **Expected result:** the owner accepts that the text places each change
   on its own branch from meaning approval, keeps ideas on `ideas`, and
   records Q2 to Q9 as answered; or names what differs.
