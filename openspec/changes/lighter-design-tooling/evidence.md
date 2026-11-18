@@ -130,4 +130,4 @@ FAIL budget: every card, the static rule text and the reference small change are
        execute.worker: the card is 63438 bytes, over its limit of 48000
 ```
 
-(The two totals stay under their limits: the rule is cited on one card of the planner-free sessions, so they rise by less than their margins.) The scratch copy was removed; the repository's K is unchanged by the run (`git status` shows only this change's edits).
+(Neither total is reported: the rule is cited only by the executor and worker sessions' cards, so the totals rise by less than their margins.) The scratch copy was removed; the repository's K is unchanged by the run (`git status` shows only this change's edits).
