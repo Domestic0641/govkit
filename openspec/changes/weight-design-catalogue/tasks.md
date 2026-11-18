@@ -257,11 +257,11 @@ returns to the planner".
 
 ## 10. Closing checks
 
-- [ ] 10.1 Run Automated Evidence 1 to 10 of the proposal in order and
+- [x] 10.1 Run Automated Evidence 1 to 10 of the proposal in order and
   record each result under its full label in `evidence.md`, with the
   digest comparison of Automated Evidence 6 and the `git diff --stat` of
   Automated Evidence 9. Proof: each label has one result.
-- [ ] 10.2 Prepare the three Human Acceptance prompts in `evidence.md`,
+- [x] 10.2 Prepare the three Human Acceptance prompts in `evidence.md`,
   each under its full label: the budget table with the comparison; the
   two Context lines with the behaviour that changes; and the summary of
   the delivery design with the static text's size and its lighter
@@ -270,7 +270,7 @@ returns to the planner".
   marking and the cutover recommendation. Do not ask the owner and do not
   record an answer. Proof: the three prompts are there, each readable
   without opening another file.
-- [ ] 10.3 State in `evidence.md` what each partial or negative result
+- [x] 10.3 State in `evidence.md` what each partial or negative result
   means for the confirmed outcome (`confirmed-meaning.md`): anything the
   baseline could not show, any candidate left `pasted`, any sentence kept
   in a rule, any first paragraph left long, and anything listed for the

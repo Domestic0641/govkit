@@ -923,3 +923,302 @@ column for the seven candidates.
 - **Proof:** a script finds all 34 numbers of the file in this file, and
   none missing. `git status` shows only the new file in the change folder.
   No roadmap file changed.
+
+## 10. Closing checks
+
+### 10.1 Automated Evidence 1 to 10, at commit `b5e3ab075`
+
+#### Automated Evidence 1: The design text checks clean
+
+- **Result: passed.** From K, `node bin/check-framework.mjs` prints 41
+  lines, all `ok`. `node bin/check-server.mjs` prints `0 problems`.
+
+#### Automated Evidence 2: The baseline is measured from real v1 runs
+
+- **Result: passed.** Section 2.2 names both runs and how each was
+  selected. Section 2.3 gives each session's instruction bytes by class
+  and its tokens by class, and states what the records could not show.
+  CW's "The v1 baseline" holds the summary. The evidence files hold
+  counts, session id prefixes and file paths only.
+
+#### Automated Evidence 3: Every fact and helper has one disposition
+
+- **Result: passed.** A script reads `catalogue-map.md` and F:
+  - helpers: 18 rows, 18 distinct ids; define 8, merge 3, drop 7; each
+    row has a reason. Each defined helper and each merge receiver is in F
+    (H4's two receivers, fact `idea.summary` and command `active-changes`,
+    are both there);
+  - facts: 39 rows, FN10 to FN48 each once; entry 36, not a fact 3, merged
+    0. Each entry is a fact in F with its Definition;
+  - RM lists the same 18 helpers as the map (section 7.2's script).
+
+#### Automated Evidence 4: Every fact and helper a step names is in the catalogue
+
+- **Result: passed.** Invariant 9 passes (41 `ok`). A script reads the
+  map's "Reading steps and their references" (44 rows) and finds each
+  named step's `Ref` in F: 41 references checked, 0 missing. Every row
+  with no reading step gives the reason.
+
+#### Automated Evidence 5: Every moved sentence is mapped, and none is lost
+
+- **Result: passed.** `project-cards.mjs openspec-kit2 --sentences`:
+  280 sentences at the base; 16 moved by a mapping row; 0 neither kept
+  nor mapped.
+
+#### Automated Evidence 6: The always-on rules and the other rules keep their text
+
+- **Result: passed.** A script parses F at the base and at the tip:
+  - the digest (SHA-256) of the 11 always-on rules' ids and Statements is
+    `cedc801e89e9627edbbeca169bd4076c80283f18caa221bbd2392f6f1933bfda`
+    at both;
+  - outside the four D4 items, the 62 other topics and rules: 44 are
+    unchanged and 18 changed only in their `Applies` line (`linked` to
+    `pasted`). No other field changed;
+  - F's opening changes only in line 10, which gains the one D5 sentence:
+    "A command prints, at use, the part of its Definition that a card does
+    not show and the text of each rule it delivers (schema §8, "A
+    command's first paragraph"; §8b)."
+
+#### Automated Evidence 7: Every projected card is within its limit
+
+- **Result: passed.** The projection at the tip equals
+  `evidence/projection-w1.txt`. CW's budget table has the same 16
+  projected figures, and each is at or under its limit (section 8.3).
+  Section 8.1 compares the totals with today's render, and CW and
+  `cutover-cost-recommendation.md` compare them with the v1 baseline.
+
+#### Automated Evidence 8: The held words are recorded and not adopted
+
+- **Result: passed.** `w2-input.md` holds both Context lines with the four
+  coverage values and the four H-R9 lines, each with where it goes and
+  what the tooling must accept first. From K, `grep -rn "review
+  disposition.coverage →" framework.md` and `grep -rn "drafts
+  .follow-ups." framework.md` find nothing.
+
+#### Automated Evidence 9: Only the planned files changed
+
+- **Result: passed.** `git diff --stat 816f0869 HEAD`:
+
+```
+ openspec-kit2/README.md                            |    2 +-
+ openspec-kit2/docs/card-weight.md                  |  175 +++
+ openspec-kit2/docs/rule-mechanics.md               |   60 +-
+ openspec-kit2/framework.md                         | 1322 ++++++++++++++++----
+ openspec-kit2/runtime.md                           |    4 +-
+ openspec-kit2/schema/action-schema.md              |  100 +-
+ openspec/changes/weight-design-catalogue/...       |  (25 files in the change folder)
+ 31 files changed, 5336 insertions(+), 252 deletions(-)
+```
+
+  - Every K file is in D10's table. `runtime.md` is "other K documents":
+    its two contradicting sentences were found by the search (7.3).
+  - No file under `K/bin/`, `roadmaps/`, `.openspec-kit/` or `.agents/`
+    changed.
+
+#### Automated Evidence 10: The plan validates
+
+- **Result: passed.** `openspec validate weight-design-catalogue
+  --strict`: "Change 'weight-design-catalogue' is valid". It reports that
+  `skip_specs` is set, so zero deltas are accepted.
+
+### 10.2 The Human Acceptance prompts
+
+These are prepared for the owner at acceptance. The owner has not been
+asked, and no answer is recorded.
+
+#### Human Acceptance 1: The owner confirms the budget
+
+**Prompt.** W1 set a limit on each card's weight, on the static rule text
+and on two totals for a small change. Each limit is the projected size
+plus 10%, rounded up to the next 1,000 bytes. A projected size assumes
+every command is built. "Today" is what the current renderer shows, which
+pastes every cited rule in full.
+
+| Limit | Today (C1 render) | Projected | × 1.1 | Limit (next whole kB) |
+|---|---|---|---|---|
+| `idea.intent` | 148,407 | 93,138 | 102,451.8 | 103,000 |
+| `idea.research` | 132,080 | 70,238 | 77,261.8 | 78,000 |
+| `research.execute` | 85,229 | 37,481 | 41,229.1 | 42,000 |
+| `idea.propose-sequence` | 131,582 | 80,112 | 88,123.2 | 89,000 |
+| `change.propose` | 164,790 | 108,086 | 118,894.6 | 119,000 |
+| `change.write` | 151,367 | 102,698 | 112,967.8 | 113,000 |
+| `change.execute` | 178,645 | 111,231 | 122,354.1 | 123,000 |
+| `execute.worker` | 105,288 | 43,446 | 47,790.6 | 48,000 |
+| `change.complete` | 192,498 | 111,250 | 122,375.0 | 123,000 |
+| `review.planning` | 211,018 | 143,758 | 158,133.8 | 159,000 |
+| `review.delivery` | 173,322 | 106,107 | 116,717.7 | 117,000 |
+| `review.worker` | 73,824 | 24,065 | 26,471.5 | 27,000 |
+| `review.dispose` | 165,044 | 114,047 | 125,451.7 | 126,000 |
+| Static rule text | — | 47,749 | 52,523.9 | 53,000 |
+| Reference small change, designed | 1,325,335 | 660,016 | 726,017.6 | 727,000 |
+| Reference small change, in full | 1,325,335 | 962,961 | 1,059,257.1 | 1,060,000 |
+
+Comparison:
+
+- The designed total for a small change, 660,016 bytes, is 47.1% below the
+  1,247,017 bytes today's render gave before W1. The target was a quarter
+  below.
+- It is heavier than the whole v1 run that was measured: 366,832 bytes
+  over all four classes, against v2's 660,016 for the cards and static
+  rule text alone.
+- The headroom is 10% on every limit.
+
+**Question.** Do you confirm these limits and the 10% headroom, or name
+other numbers or another headroom?
+
+#### Human Acceptance 2: The owner confirms the Q10 coverage wording
+
+**Prompt.** W2 will change the `Context:` line of two planning actions.
+These are the words:
+
+For `change.propose`:
+
+```
+by `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+```
+
+For `idea.intent`:
+
+```
+by `idea-ledger` or `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+```
+
+What changes: when a correction is routed back to `idea.intent` or
+`change.propose`, the choice between a fresh session and the same session
+follows the coverage that `review.dispose` set for that correction on its
+`review disposition` entry. Today the line reads the coverage on the
+`review` entry, which is the coverage the review itself ran at. So a
+correction that `review.dispose` classed as effectively new gets a fresh
+planner, and a bounded correction stays in the same session, whatever the
+earlier review ran at. A first run has no such entry and stays in the same
+session, as today. Your yes at the proposing action still covers the fresh
+session.
+
+**Question.** Do you confirm this wording for W2, or name what differs?
+
+#### Human Acceptance 3: The owner accepts the delivery design and the catalogue decisions
+
+**Prompt.**
+
+- **Where each class of rule is delivered** (schema §8b):
+  - the static instruction file holds the 11 always-on rules and the 6
+    preamble topics, in full, loaded once per session;
+  - a card carries each `pasted` rule its steps cite: in full the first
+    time the session is given it, then in one line;
+  - a command delivers a `linked` rule when it applies. No rule is
+    `linked` after W1.
+- **The static text** is 47,749 bytes: 22,757 for the 6 topics and 24,136
+  for the 11 always-on rules (Statements). The lighter alternative is to
+  keep only the 11 always-on rules static and give the topics on a
+  session's first card. A session that runs no action would then load
+  about 23 KB less. Every session that runs an action loads the same bytes
+  either way, and the topics would be lost at compaction. W1 did not choose
+  it; you can.
+- **`Applies` values changed:** 18 rules, all from `linked` to `pasted`. 0
+  ended `linked`.
+  - 15 are cited by a step. C1 already prints them in full, and B1b's H2
+    found that a fetched reference saves nothing:
+    `planning.minimum-sufficiency`, `planning.outcome-fidelity`,
+    `planning.change-boundaries`, `planning.unique-meaning`,
+    `roadmap.relationship`, `research.sources-and-depth`,
+    `evidence.validate-relative-to-claim`,
+    `evidence.least-elaborate-method`, `evidence.experiments`,
+    `evidence.live-behaviour-check`, `verification.proportionate-tests`,
+    `recovery.bounded`, `owner.authority`, `work.delegation`,
+    `docs.one-owner`.
+  - 3 were tested against the test for `linked` and failed it:
+    `review.correction-routing`, which governs `review.dispose`'s judgment
+    and no command runs; and `sessions.from-a-follow-up` and
+    `sessions.another-repository`, which apply before any command runs.
+    The last two are still on no card.
+  - Four rules that were already `pasted` were tested too and stay
+    `pasted`: `routing.close-with-a-trace`, `sessions.launches`,
+    `sessions.waiting` and `sessions.cleanup`.
+  - The test is worded wider than the confirmed meaning. The confirmed
+    meaning says a rule for one route is delivered "by that route's
+    command when the route is taken". The test says "one named catalogued
+    command", which also admits a helper.
+- **Helpers:** of the 18 candidates, 8 defined, 3 merged and 7 dropped.
+  - Defined: `ledger-query`, `chain-reader`, `active-change-paths`,
+    `review-baseline`, `checkpoint-publish`, `link-inventory`,
+    `idea-state`, `experiment-runs`.
+  - Merged: H2 into `plan-readiness`; H4 into fact `idea.summary` and
+    helper `active-changes`; H7 into `sequence-status`.
+  - Dropped, with the reason:
+    - H16, roadmap content protection: v2 has no roadmap file to protect.
+    - H1, authorization summary: each approval's Ask and template state
+      the scope.
+    - H5, used-idea drift check: an absorbed idea is closed with its trace
+      table, and drift at completion is checked by `integration-check`.
+    - H8, roadmap Done line: an item's status is derived, never written.
+    - H10, completion readiness: `change.complete` reads fact
+      `plan.progress` and the delivery review's evidence.
+    - H13, attempt counter: `recovery.bounded` counts attempts in the
+      agent's own entries.
+    - H15, amend safety: no route or command of v2 amends a commit.
+- **Unbuilt entries:** every one of the 37 commands opens with a
+  "**Not built yet.**" paragraph. While it is there, a card shows the
+  command's whole Definition. The item that builds the command removes the
+  paragraph. Steps may name an unbuilt helper.
+- **Cutover cost rule:** W1 recommends changing "no worse than v1 on cost"
+  to "correctness and authority handling no worse, and cost no worse or a
+  stated premium the owner accepts for a named benefit". On the
+  projection, v2 is heavier than v1 for a small change, so the strict rule
+  would block cutover. A live v2 run no worse than v1 in every token class
+  would change this recommendation.
+
+**Question.** Do you accept the delivery design and the helper drops, and
+should the recommendation go to Roadmap Develop? Or name what differs.
+
+### 10.3 What the partial and negative results mean for the confirmed outcome
+
+- **What the baseline could not show.** Command output that is not a file
+  read, the rest of the system prompt and script reads without a path are
+  not counted, and the capture's tokens include its long session's earlier
+  context. This means v1's instruction bytes are a little low, so the
+  comparison is, if anything, harsher on v2; the baseline still meets
+  outcome 1, since both runs are measured in tokens and bytes from real
+  records.
+- **v2 is heavier than the measured v1 run.** The designed small change
+  (660,016 bytes, cards and static text only) is above v1's whole run
+  (366,832 bytes). This does not break outcome 2, because the budget is a
+  growth limit compared with v1, not a parity target; it is reported in CW,
+  in Human Acceptance 1 and in the cutover recommendation.
+- **Every candidate was left `pasted`; 0 rules ended `linked`.** Outcome 3
+  asked W1 to decide which of the 18 changes: all 18 became `pasted`, so no
+  rule is today delivered only by its route's command, and that lever
+  saves nothing in W1; the savings come from the static file, the
+  once-per-session delivery, the moved how-to text and the first
+  paragraphs.
+- **Sentences kept in their rules.** Of the four rules' 280 sentences, 16
+  moved and 264 stayed, because they carry judgment, are both how and
+  judgment, or would break the text if removed; this meets outcome 4,
+  which asks that each rule keep its judgment, and every moved sentence is
+  in `mechanics-mapping.md`.
+- **Three first paragraphs are still over 600 bytes**
+  (`reviewer-dispatch`, `target-creation-check`,
+  `openspec-archive-rehearsal`). The projection and budget include them as
+  they are, so the budget is met; reaching 600 bytes needs a wording
+  change, which is left to the planner or the item that builds each
+  command.
+- **For the planner, not acted on:**
+  - `recovery.mechanical-resolution` and `recovery.spec-restoration` may
+    qualify as `linked`; part 2 of the test was not checked. If they do,
+    they could later move off the cards, which would lower the projection
+    a little.
+  - Decision J24 names `follow-up list` as the observer of uncommitted
+    drafts, which F leaves open for item A1d. Nothing in the catalogue
+    depends on the answer.
+  - The interim card sizes, while commands are unbuilt, have no limit (D7)
+    and reach 1,086,598 bytes for the small change. Until the commands are
+    built, the cards are heavier than the budget assumes.
+
+## Checks before the delivery checkpoint
+
+- `node bin/check-framework.mjs` (from K): 41 `ok`.
+- `node bin/check-server.mjs` (from K): `0 problems`.
+- `project-cards.mjs openspec-kit2 --sentences`: 280 / 16 / 0.
+- `project-cards.mjs openspec-kit2`: equals `evidence/projection-w1.txt`.
+- `openspec validate weight-design-catalogue --strict`: valid.
+- The project's full pre-integration check was not run; Change Complete
+  runs it.
