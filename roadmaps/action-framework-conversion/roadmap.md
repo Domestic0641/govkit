@@ -914,3 +914,16 @@ The roadmap is complete when A4b is accepted. The runtime roadmap's cutover
 then decides how and when `framework.md` becomes normative. This roadmap
 grants no implementation, planning or publication authority. Each item starts
 only through Change Initiate.
+
+- **Status (2026-11-18):** Realized. A4b was accepted and completed as
+  [adopt-remaining-drafts](../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/),
+  merged as `main@85b167f0`, so every item is Done. `framework.md` is the
+  one design text, and the drafts are retired to
+  `workspace/history/adopted-drafts/`. A4b's live proofs are partly met:
+  claim LC3 is proved live, and LC1, LC2 and LC4 are recorded limitations
+  that the owner handed to the runtime to prove before cutover
+  (`workspace/HANDOFF.md`, item 44 (e)).
+- **This collection stays in place.** The runtime roadmap, `AGENTS.md`,
+  the documentation map, the `openspec-kit2` README and docs and two
+  improvement packets link into `workspace/`. Archiving the collection is
+  a separate Roadmap Develop decision, taken when those links can move.

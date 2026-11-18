@@ -5,6 +5,40 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A4b completion reconciliation (2026-11-18)
+
+- **Source:** Change Complete for `adopt-remaining-drafts` (archived at
+  `openspec/changes/archive/2026-11-18-adopt-remaining-drafts/`, merged
+  as `main@85b167f0`) marked A4b Done. A4b was the last item, so every
+  item is Done, which is a material consequence. The completion continued
+  into Roadmap Develop. The owner was offered two options: record that
+  the objective is realized and keep the collection in place, or move it
+  to `roadmaps/archive/` now with every inbound link. The owner chose the
+  first, with its review and publication, with "Approve" (2026-11-18).
+- **Base:** `main` at `85b167f0`. Step 0's cleanup inventory kept
+  `change/adopt-remaining-drafts` (the completing session's worktree) and
+  `change/report-only-ci` (its local and remote tips differ). No release
+  was named.
+- **Change in `roadmap.md`, the Completion section only:** two list
+  items. The first records the objective as realized, with the archived
+  change, the merge and the partly met live proofs (LC3 proved; LC1, LC2
+  and LC4 handed to the runtime before cutover). The second keeps the
+  collection in place and names why. No item, Status, dependency,
+  boundary, proof or order changes.
+- **Reason corrected after the owner's decision:** the option put to the
+  owner said `openspec-kit2/bin/framework-server.mjs` still reads
+  `workspace/`. That was read from an older checkout; at the base it does
+  not. The decision stands on the other references, which the roadmap
+  names: the runtime roadmap, `AGENTS.md`, the documentation map, the
+  `openspec-kit2` README and `docs/roadmap-as-idea.md`, and two
+  improvement packets.
+- **Not changed here:** round 1 of A4b's Change Review (Finding 2) found
+  that the before-cutover conditions in `workspace/HANDOFF.md` item 44
+  have no roadmap that owns them, and recommended a Roadmap Develop run on
+  `action-framework`. That stays with the owner; this record only cites
+  item 44.
+- **Improvement packets:** none is used or changed.
+
 ## A1d completion reconciliation (2026-11-17)
 
 - **Source:** Change Complete for `account-for-mechanics-and-code`
