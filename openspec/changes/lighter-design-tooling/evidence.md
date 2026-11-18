@@ -140,4 +140,4 @@ FAIL budget: every card, the static rule text and the reference small change are
 - references found, printed by the second line: `cutover-adapter.md` **41** (1 helper, 4 command, 2 preamble, 34 dotted ids; 7 sections), `harness-adapters.md` **10** (6 command, 4 dotted ids; 3 sections). These match the base figures;
 - three failing examples made in memory (a dotted id `no.such.id`, a rule name `nosuchrule`, a command name `nosuchcommand`) are each reported by name, and "the RPC command `clone`" raises nothing (`ok`).
 
-`git status` shows neither document changed. No reference failed to resolve (return condition 5 does not apply). Checkers: 63 `ok` lines and no other line; `check-server` `0 problems`.
+`git status` shows neither document changed. No reference failed to resolve (return condition 5 does not apply). Checkers: 63 `ok` lines and one note line (the reference counts); `check-server` `0 problems`.
