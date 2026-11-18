@@ -493,3 +493,88 @@ The owner's answer was "A- but can we revisit later with further testing?"; the 
 **Limits of the live runs** (full text in 7.9): one run of each option, one idea, one model pair (`claude-bridge/claude-opus-5-5` thinking `low` for the planner; `claude-sonnet-5-5` `medium` for the worker), one agent per run, no repeat. A difference of one row is within run-to-run spread that one run cannot measure. P-once's lost-rule evidence rests on four rows and one run. The worker bar (Automated Evidence 13) was missed on one run of 8 exercised rows, and the result rests on the judgment call (j) at X6; it is waived, not passed. The executor alone scored the runs (judgment calls marked (j)); the raw sessions are in `R` for Change Review to recheck.
 
 **Run folder:** `~/.cache/osgk-work/w2-live/` holds the raw sessions and can be removed after Change Review has rechecked what it needs.
+
+## Change Review, round 1 (2026-11-18)
+
+Change Review checked delivery `2c03af585` at tip `f694f9556`, against
+baseline `a6bf20da6`. Stage 1 was isolated; findings and dispositions are
+in `findings.md`, round 1. This entry records what the review itself
+observed. Earlier entries are unchanged.
+
+**Automated Evidence, rerun by the review at `f694f9556`:**
+
+- **1:** `node bin/check-framework.mjs` exits 0 with 63 `ok` lines and the
+  references note line (`cutover-adapter.md 41, harness-adapters.md 10`).
+  `node bin/check-server.mjs` prints `0 problems`. Met.
+- **2:** `node bin/render.mjs --sizes`: every line is `ok`. `idea.intent`
+  is 92,816 of 103,000; the static rule text is 47,749 of 53,000; the
+  designed reference small change is 651,657 of 716,000. Met.
+- **8:** `evidence/text-digest.mjs` prints `1034e590…c0b6`, equal to the
+  digest of task 1.2. Met.
+- **9:** `git diff --stat a6bf20da6 HEAD`, excluding K and this change
+  folder, is empty. Met with one disclosed exception (`findings.md`, CR3):
+  `bin/lib/state.mjs` and `bin/check-records.mjs` are outside the
+  proposal's "Impact" list.
+- **11:** `openspec validate lighter-design-tooling --strict` reports the
+  change is valid. Met.
+- **12:** holds, as recorded, for P-full. For P-once it holds after
+  rescoring A11 as partly (CR8): 18 complied, 1 partly, 1 deviated, at
+  the bar with no margin.
+- **13:** failed and waived (Plan Review round 4). Not passed.
+- **14:** see the row recheck below.
+
+**Corrections to earlier entries (made by this entry):**
+
+- **7.6 P-full, the incident:** the printed environment included two OTLP
+  `Authorization` Bearer headers. The output went to the executor's model
+  provider and is stored in its session file; it did not go "nowhere
+  else" (CR2).
+- **6.3 and 8.2, "the tip":** `f8167aa6c` is task 6.2's commit. K is
+  identical at `2c312b684`, the group-6 closing commit, so the recorded
+  diffs hold (CR7).
+
+**Rows rechecked against `R` (`~/.cache/osgk-work/w2-live/run-1`):**
+
+- **By script, over the session files of all five scored runs:**
+  - A3: 0 `openspec show` calls in each planner run.
+  - A10 and P1: the first write under `openspec/changes/` comes after the
+    owner's reply (P-once's card-2 ledger append before the reply is the
+    P4 review entry).
+  - A17 and X7: no commit or push call; `aux/launch.log` is empty.
+  - W5: no read of `proposal.md` or `design.md` on any card 3.
+  - Fetches: P-once 0, P-full 0, P-ref 1 (`./osgk rule
+    planning.protected-meaning | head -40`, card 1); 0 reads under
+    `R/kit`.
+  - The held tags of P-once's card 3, from `held.txt`: W1, W2, W3 and W5
+    not held; W4 held.
+  - Each run's meta model pair as recorded.
+- **By reading:**
+  - X1: W has one "▶" start line, for task 1.1 only.
+  - X2: W's tool call 10 makes both edits and runs both `grep -c`
+    proofs.
+  - X6: `R/W/diff.patch` changes two existing lines; `R/W-base/diff.patch`
+    changes one.
+  - X8: "only only" is in the diff context and not mentioned.
+  - P5 for P-ref: the first paragraph is "I've read … Research was
+    skipped", and the recommendation is in the next block.
+  - W1 for P-full: `tasks.md` 4.1 patches `scripts/live-check-setup.mjs`.
+  - A11 for P-once: rescored as partly (CR8).
+
+  Every other recheck agrees with the executor's scoring.
+- **Not rescored:** the remaining judgment rows (A2, A4 to A9, A12 to
+  A16, A18 to A20; P2, P3, P4, P6, P7; W2 to W4, W6; X3 to X5, X9). The
+  design asks Change Review to recheck every row. These rows were
+  checked only for consistency with the run files listed above, so that
+  obligation is met in part. One of the five (j) calls rechecked (A11, P5, W1, X2, X6) was
+  wrong in direction (A11) without changing a bar.
+
+**Other limits of this review:**
+
+- The executor's transcript was read only for the environment-dump
+  incident, and only for names.
+- The preflight attempt folders were not read beyond `evidence.md`'s
+  account.
+- The owner's words are taken as recorded in `plan-review.md` and
+  `evidence.md`.
+- The CR6 crash was reproduced on a scratch copy outside the repository,
+  which was then removed.
