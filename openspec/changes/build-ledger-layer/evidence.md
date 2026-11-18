@@ -816,3 +816,15 @@ change-ledger openspec/changes/c1/ledger.md @ 04530ac18 · entry 2 · review · 
   `openspec-kit2` and `.openspec-kit`): one hit, `bin/check-records.mjs:130`, the refusal case.
 - `openspec validate build-ledger-layer --strict`: `Change 'build-ledger-layer' is valid`.
 - `git diff --cached --check $(git merge-base HEAD origin/main)` over the staged paths: exit 0, no whitespace error.
+
+## Change Review round 1 (presiding session reruns)
+
+At `62a4480ba`, from `openspec-kit2/`:
+
+- `node bin/check-records.mjs`: sections 1 to 15 `ok`, `0 problems`.
+- `node bin/check-framework.mjs`: 41 `ok`, `0 problems`.
+- `node bin/check-server.mjs`: `0 problems`.
+- `openspec validate build-ledger-layer --strict`: valid.
+- `git status --short`: empty.
+
+The findings and their dispositions are in `findings.md`, round 1.
