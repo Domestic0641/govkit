@@ -17,7 +17,7 @@ read-only.
 | `framework.md` | The action framework: the actions, then the rules, information, facts, commands and profiles they cite. Start here. |
 | `runtime.md` | The data formats the kit's action runtime moves between actions, such as the handoff packet. |
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
-| `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
+| `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
 | `templates/` | The record templates the framework names, with examples. |
 | `bin/framework-server.mjs` | The read-only front end (see below). |
 | `bin/check-server.mjs` | A smoke test for the front end. |

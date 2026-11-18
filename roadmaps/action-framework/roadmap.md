@@ -121,6 +121,15 @@ adopts that design.
     assigned to an item below. The owner also said on 2026-11-18 that the
     runtime gives the uncatalogued facts and helpers their catalogue
     definitions as its first step.
+- **Owner, 2026-11-18, at W1's completion.** The cost part of the
+  promotion rule changes. v2's cost must be no worse than v1's, or carry
+  a stated premium that the owner accepts for a named benefit.
+  Correctness and authority handling must still be no worse than v1's.
+  W1 projected a small change at 650,277 instruction bytes against v1's
+  measured 374,911, and that projection leaves out part of v2, so a strict
+  "no worse on cost" would block cutover or force cuts to the rules. The
+  reasons and the token comparison method are in
+  [W1's recommendation](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/cutover-cost-recommendation.md).
 
 ## Principles
 
@@ -204,7 +213,8 @@ adopts that design.
   governed change;
 - B1, B2, B3 and B5 passed;
 - a v1-versus-v2 comparison that meets the promotion rule, with cost
-  judged against W1's measured baseline;
+  judged against W1's measured baseline: no worse, or at a stated premium
+  the owner accepts for a named benefit;
 - a migration rule for work in flight.
 
 **After cutover, under the
@@ -251,6 +261,13 @@ Where each part of conversion handoff item 44 goes:
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
+
+Every item that builds a command (C2, C3, S and later) has the command
+print, when it is used, the part of its Definition that a card does not
+show, the how-to text W1 moved into it, and each rule it delivers. The
+same item removes the command's "**Not built yet.**" paragraph (W1,
+design D5 and D6; [W2's input](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
+section 3).
 
 ### B1. Hand-rendered card run
 
@@ -434,17 +451,21 @@ Where each part of conversion handoff item 44 goes:
 
 ### W1. Weight design: catalogue, rule delivery and the budget
 
-- **Status:** Proposed.
+- **Status:** Done; [weight-design-catalogue](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/).
 - **Outcome:** The adopted design text is lighter to deliver, and its
   catalogue is complete. The evidence and the mitigations are in
   [weight-assessment.md](weight-assessment.md).
   - **A measured v1 baseline.** On at least one real small change and one
     real idea already run under v1, the item records what v1 loaded and
     what the run cost, as far as the session records allow. The same
-    measure is defined for v2.
+    measure is defined for v2. (v1 has no ideas, so the run measured was
+    an improvement capture, as the owner confirmed.)
   - **The card budget.** A size limit for each rendered card and for the
-    cards of one small change from start to finish, set from the
-    baseline. The owner confirms the numbers.
+    cards of one small change from start to finish. As delivered, each
+    limit is a growth limit: the projected figure plus 10%, compared with
+    the baseline rather than set from it (owner, 2026-11-18). The owner
+    confirmed the numbers. The designed limit for a small change (716,000
+    bytes) stays provisional until W2's live comparison.
   - **Catalogue entries** for the 39 facts FN10 to FN48, grouped by
     source (Git, the ledgers, sessions, follow-ups, project settings), and
     for the helpers still needed. The mechanics inventory's decisions (J26
@@ -515,10 +536,24 @@ Where each part of conversion handoff item 44 goes:
     into `framework.md` or is read where it is.
   - Once the parser and checker accept them, the held words W1 recorded
     are adopted into `framework.md` in this change.
+  - The renderer can render a card in W1's once-per-session form (design
+    D3): a rule the session was already given in full appears as its
+    summary line. W2 also builds helper `rule`, which prints a named rule
+    in full. The record of what a session was given is C3's.
+  - One live comparison of the three ways to deliver a rule: once per
+    session, in full on every card, and by reference. It also settles how
+    the runtime tells that a session no longer holds a rule. The owner
+    decides on the result, which confirms W1's provisional designed limit
+    or reverts to the limit for every card in full.
+  - W2 takes the rest of its input from
+    [W1's input for W2](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
+    including the held words and the rename of the rule field `Intent` to
+    `Summary`.
 - **Why here:** C3's first live run should use cards within the budget.
 - **Dependencies:** W1; C1.
-- **Boundaries:** Tooling only, with one exception: adopting the held
-  words above. No action commands. The front end keeps working.
+- **Boundaries:** Tooling only, with two exceptions in the design text:
+  adopting the held words above, and renaming the field `Intent` to
+  `Summary`. No action commands. The front end keeps working.
 - **Primary real-use proof:**
   - Every card renders within the budget, and a card deliberately over it
     fails the check.
@@ -615,7 +650,11 @@ Where each part of conversion handoff item 44 goes:
   reference for commit trailers. Admission and the label depend on them,
   and P removes the label-file fallback.
   Routes that start another session are built in S, on the same
-  interface, so no launch is built twice. This item also sets up the v2
+  interface, so no launch is built twice. C3 also builds the record of
+  which rules each session was given in full, which the action command
+  reads to print a rule in full only once (W1, design D3). C3 decides how
+  the static rule text reaches `AGENTS.md`: the seventeen universal
+  items, projected at 47,749 bytes. This item also sets up the v2
   test environment.
 - **Why here:** It is the first end-to-end use of C1, W2 and C2.
 - **Dependencies:** C1, C2, P, W2; conversion A4a.
@@ -950,10 +989,12 @@ Where each part of conversion handoff item 44 goes:
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
-    worse than v1 on correctness, authority handling and cost. Automatic
-    handoffs must need no more owner steps than v1's.
-  - Cost is judged against W1's baseline, and every card is within W1's
-    budget.
+    worse than v1 on correctness and authority handling. On cost, it
+    must be no worse, or carry a stated premium that the owner accepts
+    for a named benefit. Automatic handoffs must need no more owner steps
+    than v1's.
+  - Cost is judged against W1's baseline, class by class, by the method
+    in W1's recommendation, and every card is within W1's budget.
   - The evidence comes from B1, B2 and B5, the live runs of C3 to C6, S
     and R2, and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.

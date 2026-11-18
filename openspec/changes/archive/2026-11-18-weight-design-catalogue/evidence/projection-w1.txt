@@ -1,0 +1,27 @@
+K: /home/ubuntu/.paseo/worktrees/2zzjpg1o/weight-design-catalogue/openspec-kit2
+Applies overrides: none
+always=11 pasted=46 linked=0 other=1 of 58 rules; facts 45; commands 37
+static items: 6 topics (22757 bytes of Statement) + 11 always-on rules (24136 bytes of Statement)
+static rule text (headings and Statements): 47749 bytes
+
+card | today | rules in full today | full | repeat | interim | rules shown (non-static)
+idea.intent | 148452 | 110283 | 92743 | 34658 | 100704 | 14
+idea.research | 131940 | 100882 | 69864 | 21521 | 84192 | 15
+research.execute | 84834 | 77107 | 37086 | 10142 | 37086 | 7
+idea.propose-sequence | 131359 | 108265 | 79717 | 23559 | 83611 | 14
+change.propose | 164986 | 124599 | 107691 | 36756 | 117238 | 19
+change.write | 151306 | 123332 | 101758 | 31986 | 103558 | 19
+change.execute | 178702 | 125776 | 110103 | 38309 | 130954 | 20
+execute.worker | 105127 | 81787 | 43051 | 11936 | 57379 | 9
+change.complete | 192978 | 110418 | 109511 | 51274 | 145230 | 14
+review.planning | 210928 | 165757 | 143175 | 33445 | 163180 | 27
+review.delivery | 173358 | 129446 | 104958 | 29148 | 125610 | 19
+review.worker | 73429 | 63565 | 23670 | 9383 | 25681 | 4
+review.dispose | 164760 | 135896 | 113046 | 31208 | 117012 | 19
+
+reference small change, 8 cards in 3 sessions (static text counted once per session):
+  as rendered today: 1325837
+  designed (each pasted rule in full once per session): 650277  (51.0% below today)
+  full (every card in full): 956237  (27.9% below today)
+  interim full (whole Definitions while commands are unbuilt): 1087100
+  threshold (a quarter below today's 1247017): 935262; designed meets it

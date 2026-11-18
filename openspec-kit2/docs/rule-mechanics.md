@@ -5,7 +5,9 @@ Draft by the agent, 2026-10-21. Companion to `docs/rule-catalogue-draft.md`.
 Update, same day: rule ids below are from the first catalogue draft;
 `provenance/rules-ledger.md` maps every kit section to its new place. H4, H6
 and H7 become one read-only helper, `osgk targets`
-(`docs/routing-table-draft.md`).
+(`docs/routing-table-draft.md`). Change `weight-design-catalogue` replaced
+that plan: "Future helper candidates" below gives each candidate's
+disposition and catalogue id.
 
 Every kit section cited by the draft rule catalogue (kit at `25154c6b`) was
 read for steps that read or write something by fixed procedure: files,
@@ -95,34 +97,42 @@ Each step is put in one of five places:
 
 ## Future helper candidates
 
-Ordered by when the ideas workflow, then the change workflow, needs them.
+The list after change `weight-design-catalogue` (design D6). Each
+candidate is defined as a catalogue entry, merged into one, or dropped.
+Change `weight-design-catalogue`, `catalogue-map.md`, gives each one's
+reason, and for a drop the condition under which it would return. Once
+the change is archived, its folder is under `openspec/changes/archive/`.
 
-| Id | Helper | Reads / writes | Used by | Notes |
-|---|---|---|---|---|
-| H4 | **Target inventory** | Reads title and summary of every active idea, roadmap item and change (and packets while they exist) | governance.routing D2, idea.intent D3, change.propose D6 | Extends `./osgk actions facts --fact target.catalog`. The rule `planning.unique-meaning` keeps only the judgment of overlap |
-| H6 | **Target state** | Reads a target's kind and lifecycle position (idea status, OpenSpec status, roadmap item) | governance.routing D3 | Makes the entry action follow mechanically once target-type workflow routing is written |
-| H7 | **Strategy reader** | Resolves the remote default sha and reads the roadmap at it | idea.intent D2, roadmap work | Already mechanics candidate R273 |
-| H1 | **Authorization summary** | Renders Scope, Mutation surfaces, Excluded authority and Sequence from the route about to be taken | change.propose, every owner approval | Needs routes to say what they write (they do) |
-| H2 | **Plan readiness check** | Required sections present once, evidence labels, effect envelope, delta applicability; writes nothing | change.write, plan.review preflight | Replaces most of `planning.complete-plan` |
-| H9 | **Ledger query** | Finds ledger entries by label or kind: evidence for a claim, review rounds so far, next finding number | evidence reuse, review rounds | Simple once there is one ledger |
-| H12 | **Review preflight facts** | Git facts and ledger labels for the review baseline | plan.review, change review | |
-| H10 | **Completion readiness** | Every planned label has exactly one terminal result | change review, completion | |
-| H3 | **Concurrent-work overlap** | Compares this action's write set with paths changed on other active branches | before planning, Apply, review, completion | |
-| H5 | **Used-idea drift check** | Was an absorbed idea or packet changed since the planning base | completion, roadmap publication | |
-| H8 | **Roadmap Done line** | Writes only the origin item's Done line | completion | |
-| H16 | **Roadmap content protection** | Prospective merge-tree check over roadmap paths | completion | |
-| H14 | **Checkpoint publish and receive** | Push a topic checkpoint and verify; fetch and verify containment | cross-machine handoff | |
-| H15 | **Amend safety** | Was this commit relied on | any amend | Not needed if transitions never amend |
-| H11 | **Experiment run record** | Setup and generation identities, exactly-once terminal state | experiments only | Specialist |
-| H13 | **Attempt counter** | Retry count and cumulative limits for paid runs | recovery | Only if needed |
-| H17 | **Chain reader** | Reads a target's records at a named commit: intent, research, proposal, design, specs, tasks, drafts and ledger entries, with the commit each was read at | change.write, change.execute, change.complete, review.planning | Added by the mechanics inventory |
-| H19 | **Link inventory** | Reads every Markdown link in a change folder, records each link's class and computes the rewrites for the archived location; also reads the links into the change folder from the rest of the repository and the executable dependencies on its paths | change.complete | Added by the mechanics inventory |
+| Id | Helper | Disposition | Catalogue id |
+|---|---|---|---|
+| H9 | Ledger query | Defined | command `ledger-query` |
+| H17 | Chain reader | Defined | command `chain-reader` |
+| H3 | Concurrent-work overlap | Defined | command `active-change-paths` |
+| H12 | Review preflight facts | Defined | command `review-baseline` |
+| H14 | Checkpoint publish and receive | Defined | command `checkpoint-publish` |
+| H19 | Link inventory | Defined | command `link-inventory` |
+| H6 | Target state | Defined | command `idea-state` |
+| H11 | Experiment run record | Defined | command `experiment-runs` |
+| H2 | Plan readiness check | Merged | command `plan-readiness` |
+| H4 | Target inventory | Merged | fact `idea.summary` (ideas); command `active-changes` (changes) |
+| H7 | Strategy reader | Merged | command `sequence-status` |
+| H16 | Roadmap content protection | Dropped | none |
+| H1 | Authorization summary | Dropped | none |
+| H5 | Used-idea drift check | Dropped | none |
+| H8 | Roadmap Done line | Dropped | none |
+| H10 | Completion readiness | Dropped | none |
+| H13 | Attempt counter | Dropped | none |
+| H15 | Amend safety | Dropped | none |
 
-**The list after the mechanics inventory.** `conversion/mechanics/helpers.md` lists every command the design defines, every helper above and every `osgk` subcommand of today's kit, with the rows that name each. Its result for this list: H2 is covered by command `plan-readiness`. H4, H6 and H7 are `osgk targets`, as the opening says; the ideas part of H4 is fact `idea.summary`, and the target state (H6) is still needed for an idea's derived state (`idea-ledger`). H3, H9, H12, H14 and H16 are still needed. H1, H5, H8, H10 and H11 are still listed, and no row of the inventory names them. H13 and H15 stay conditional. H17 and H19 are added.
+**Steps name what they read.** A step's `Ref:` names a fact or helper as
+soon as its catalogue entry exists, built or not. An entry that is not
+built yet opens its Definition with a "**Not built yet.**" paragraph that
+says what to do or read by hand until it is built (schema §8). The item
+that builds it removes the paragraph. The steps that read each fact and
+helper are listed in change `weight-design-catalogue`, `catalogue-map.md`,
+"Reading steps and their references".
 
-No step's `Ref:` names a helper of this list until it is built. Until then the steps that need one read by hand: H9 for the earlier entries that `change.execute` (`are-the-tasks-done`), `change.complete` (`owner-acceptance`) and `review.dispose` (`read-open-items`, `correction-reach`, with the count of review rounds) read, for whether a review entry for the baseline already exists (`review.planning` › `read-plan`, `review.delivery` › `read-delivery`; the query `--kind review --of <baseline>`), and for the coverage on a review disposition entry; H12 for `review.delivery` › `read-delivery`; H14 for publishing a checkpoint or the `ideas` branch (`sessions.cleanup`); H17 for `change.write` (`read-approved-meaning`), `change.execute` (`are-the-tasks-done`), `change.complete` (`owner-acceptance`) and `review.planning` (`read-plan`, `solution-follows`); H19 for `change.complete` (`links-and-integration-check`).
-
-The write side of command `follow-up` is also still to build: writing a follow-up file for the `ideas` branch from a checkout on another branch, finding the files that are written and not yet committed (`follow-up list`), and publishing the `ideas` branch (H14, under the publication policy that `project-context` reads). It writes the `ideas` branch without checking it out, by the method in the action schema's §7, "Where a commit lands" (`schema/action-schema.md`).
+The write side of command `follow-up` is also still to build: writing a follow-up file for the `ideas` branch from a checkout on another branch, finding the files that are written and not yet committed (`follow-up list`), and publishing the `ideas` branch (command `checkpoint-publish`, under the publication policy that `project-context` reads). It writes the `ideas` branch without checking it out, by the method in the action schema's §7, "Where a commit lands" (`schema/action-schema.md`).
 
 ## Framework gaps this exposes
 

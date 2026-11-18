@@ -31,7 +31,7 @@ that the packet is delivered to a new session instead of the current one.
    agent calls them.
 3. **Judgments and tasks** are not effects: they are what the agent produces
    by following the procedure with the context it was given (packet, facts,
-   rules rendered in full).
+   and rules as schema §8b delivers them).
 
 ## Agent profile as input
 The packet's `profile` (planner, deep planner, architect, worker, supervisor,
@@ -41,7 +41,7 @@ per the proportional-review change's agent naming (3b/3c).
 ## Materialization
 The receiving action takes the packet as input; the runtime renders the
 agent-facing materialization of that action: its procedure, the facts it
-requested, the rules it references rendered in full (not links), and the packet. This is what the existing
+requested, the rules it references as schema §8b delivers them (a `pasted` rule in full the first time the session is given it, then in one line; a `linked` rule in one line), and the packet. This is what the existing
 runtime does today for `governance.confirm-frame`.
 
 ## Session metadata

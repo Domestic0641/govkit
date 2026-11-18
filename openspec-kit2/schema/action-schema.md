@@ -64,9 +64,9 @@ In file order. Derived sections are not stored; the tool renders them.
 | Routes | yes | How the action is left (§6). |
 | Stop conditions | derived | Every `Stop` on a step, collected: condition and what is asked. |
 | Reviews | derived | Every review step, collected: what it checks, against what, its isolation, and the line it leaves in the action's review entry (§3, owner 2026-10-26). |
-| Rules | derived | Every rule a step `Ref`s, shown in full (`Applies: always` or `pasted`) or linked. |
-| Facts | derived | Every fact a step `Ref`s. Always-used facts are observed by the command and pasted; selectively-used facts are linked by the helper that observes them. |
-| Commands | derived | The action command, the route commands, and every helper a step `Ref`s. |
+| Rules | derived | Every rule a step `Ref`s, shown by its `Applies` (§8b): a `pasted` rule in full the first time the session is given it and in one line after; a `linked` rule in one line naming the command that delivers it. `Applies: always` rules are in the static instruction file and listed at the action start. |
+| Facts | derived | Every fact a step `Ref`s, with its Definition and Use. Always-used facts are observed by the command and pasted into their slot; a selectively-used fact shows the first paragraph of the helper that observes it, which the agent calls. |
+| Commands | derived | The action command, the route commands, and every helper a step `Ref`s, each shown by the first paragraph of its Definition (§8); the command says the rest at use. |
 | Notes | yes | Free text, after the routes. |
 
 Retired: Decisions (now judge steps with ids), Agent profile as a free field
@@ -455,18 +455,52 @@ Four. Steps reference items by id; the derived sections collect them.
 
 | Catalogue | Item fields | Notes |
 |---|---|---|
-| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Intent, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: shown in full where cited. `linked`: referenced by id and location. |
+| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Intent, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
 | Information | Category (artifact \| record \| payload), Status, Definition, Location, Write rules, Entries | What actions *write*. Entries carry Write (append \| update \| rewrite \| tick), Template, and Properties (§8a). `tick`: an entry with two writers (tasks, research questions): its writing action rewrites the body, unticked items only, and the executing action adds the completion marks; a ticked item is never edited or removed (undoing its work is a new item). |
 | Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
 | Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
 
-**Intent (owner, 2026-10-26).** Every rule carries one sentence, before its Statement, saying what the rule is for in behavioural terms: the agent behaviour it is meant to produce and the behaviour it is meant to prevent, as an observable outcome. The Statement says what to do; the Intent says what should be true of the agent's conduct when it is followed, so a spec can test the rule and the owner can read a catalogue of rules without the dense paragraphs. Form: "Encourage: … Prevent: …", one clause each, no conditions (those are the Statement's). Example, `owner.requests`: *Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.*
+**Intent (owner, 2026-11-18; replaces the form of 2026-10-26).** Every rule carries an Intent before its Statement: a summary of the rule written for the agent. It is one or two sentences addressed to the agent in the imperative, saying what the rule requires in general and the main thing it forbids. It is drawn only from the Statement: it adds no duty, no condition and no exception, and where it is shorter than the Statement, the Statement governs. It is at most 350 bytes of UTF-8 text. A card shows it wherever it shows a rule in one line (§8b). Example, `owner.requests`: *Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.*
 
 **Statement style (owner, 2026-10-26).** A Statement is written to be read, not only to be complete. It is split into paragraphs of one idea each, at most about 80 words or four sentences; a longer run of conditions becomes two paragraphs or a list. Every paragraph opens with a bold lead phrase of two to five words naming the idea it introduces, followed by a full stop, so the rule can be scanned by its leads. The Intent gives the purpose; the leads give the map; the sentences give the conditions. The same style applies to the Definition of a command or profile when it exceeds one paragraph. Example, the first two paragraphs of `owner.requests`:
 
 > **One request per moment.** Group every owner question or decision that can be asked at the same point into a single request. Ask separately only when an earlier answer could change or reframe a later question, or when the owner asks to go step by step. This governs discovery questions in conversation as well as stops.
 >
 > **Consequential questions only.** Ask the owner only questions whose answer can change the objective, design, sequence, boundary, risk treatment, proof or choice among credible approaches, and say why each matters and what its answer changes. An internally correctable failure is corrected and rechecked, never presented as an owner decision.
+
+**A command's first paragraph (W1, 2026-11-18).** The first paragraph of a
+command's Definition says what the command is for, when a step calls it and
+the form of the call, in about 80 words (600 bytes) at most. A card shows a
+command by its id, its title and this paragraph (§8b). The rest of the
+Definition is the command's contract: what it reads, checks, refuses and
+writes. The command prints that part at use, in its usage text, with its
+output and with each refusal's fix text, together with the text of each
+rule it delivers. The rule covers every command a card shows: a helper a
+step cites, the observer of a fact a step cites, and a route's command.
+
+**A command not built yet (W1, 2026-11-18).** Steps name a fact or helper
+in `Ref:` as soon as its catalogue entry exists, built or not. While a
+command is not built, its Definition opens with one paragraph before the
+first paragraph above:
+
+> **Not built yet.** <What to do or read by hand until it is built, in
+> one sentence.>
+
+The sentence never tells the agent to do what the Definition or a rule
+reserves for the command. It is one of three, in this order. When today's
+kit does the same work, it names that command or CLI call. When the
+command only reads and nothing forbids the reading, it says what to read
+by hand. When the work is the command's alone, it is "Until it is built,
+an action that needs it cannot go on: stop and report it."
+
+A card shows the paragraph and, with it, the whole Definition, since no
+command prints the rest at use. The item that builds the command removes
+the paragraph in its own change.
+
+The paragraph is a mark, not a paragraph of the Definition. It needs no
+lead of its own beyond "Not built yet", it does not count toward the
+first paragraph's 600 bytes, and a Definition with one paragraph besides
+it needs no lead.
 
 Profiles stay a catalogue (Status, Model, Definition): actions reference them,
 and a contingent `Profile` maps to more than one.
@@ -527,6 +561,81 @@ are.
 The tool checks that a property named anywhere (a fact's `Observed by`, a
 contingency) is declared on that entry, and that a route write for an entry with
 required properties supplies them.
+
+## 8b. Rule delivery (W1, 2026-11-18)
+
+Each rule's full text reaches a session once. A rule is delivered in one
+of three places, by its `Applies` value. W2 builds the rendering this
+section describes; until then C1's renderer prints every cited rule in
+full on every card. Provenance: the owner's direction of 2026-11-16 to
+"keep always-on only what is essential, and show the rest when needed"
+(`sessions.planner`, Kit source); the roadmap's principle that weight is
+measured and bounded; and B1b
+(`openspec/changes/archive/2026-10-29-runtime-card-efficiency/report.md`),
+which found that a reference the agent must fetch saves nothing (H2) and
+that text in the instruction file survives compaction (H3).
+
+| What | Delivered | What the card shows |
+|---|---|---|
+| The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | The always-on list at each action start: one line for each, with its title, id and Intent or Summary. |
+| A rule with `Applies: pasted` | With the card of each action that has a step citing it. | The Statement in full the first time the session is given it; one line on later cards. |
+| A rule with `Applies: linked` | By a command, in that command's output, at the moment the rule applies. | One line: title, id, Intent and the command that delivers it. |
+
+**The static text.** The static instruction file holds the eleven rules
+with `Applies: always` and six preamble topics: `blocked-route`,
+`context-rules`, `record-header`, `findings-route`, `open-items` and
+`follow-ups`. Their full text is not on a card. The card keeps the
+always-on list at the top, which is the second showing and keeps the
+rules in view at each action start. `open-items` keeps its slot and
+Summary under "How to work this action". `how-to-work` stays its own
+section, and `how-to-read-a-step` stays off the card.
+
+**Every card shows the summary.** Every card that cites a rule shows that rule's Intent, whatever else it shows: in the always-on list, as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule.
+
+**Full text once per session.** When an action command renders a card
+for a session, it prints a `pasted` rule in full only if that session has
+not been given it in full. Otherwise it prints one line: title, id and
+Intent. These lines sit together under one heading that says the session
+was given them in full earlier and how to print one again.
+
+**How the command knows.** The runtime records each invocation by session
+reference, with the ids that invocation printed in full. With no session
+reference or no record, the command prints everything in full: it errs on
+the heavy side, never the light side. A session started `fresh` has no
+record, so its first card is complete.
+
+**Printing a rule again.** Helper `rule` prints the Statement of each rule
+or topic named, and writes nothing. The action command also takes an
+option that renders the whole card in full. The card says, under the
+heading for rules given earlier: if you no longer have a rule's full
+text, for example after the conversation was compacted, print it before
+the step that cites it.
+
+**Once per session is conditional (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. A runtime that cannot tell treats the rule as not given and prints it in full. Until W2's live comparison supports it, once-per-session printing is the recommended design, not a proven one, and printing every cited rule in full on every card is the fallback that needs no proof.
+
+**When a rule is `linked`.** A rule is `linked` only when all three hold:
+
+1. every paragraph of its Statement applies only while one named
+   catalogued command runs, or directly after it;
+2. no step needs the rule to decide whether to run that command, which
+   route to take, or what to ask the owner before the command runs; and
+3. the command's Definition can name the moment it delivers the rule.
+
+A rule that fails any part is `pasted`, even when a step does not cite
+it.
+
+**How a `linked` rule names its command.** The delivering command's
+Definition has one sentence under the lead "**Delivers.**", naming the
+rule and the moment. The rule's Statement ends with its "**What carries
+it.**" paragraph naming the command. The framework is the one place each
+pairing is stated.
+
+**What a card shows of a command.** A card shows a helper by its id, its
+title and the first paragraph of its Definition (§8, "A command's first
+paragraph").
+The command itself says the rest of its Definition at use, with each rule
+it delivers. While a command's Definition opens with its "Not built yet"
+paragraph, the card shows the whole Definition (§8).
 
 ## 9. Invariants the tool checks
 

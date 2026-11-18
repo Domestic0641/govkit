@@ -7,7 +7,7 @@ Catalogues: actions reference rules, artifacts and records by id and can
 add how each applies. Status `owner` means the wording is the owner's,
 `draft` means the agent wrote it for the owner to replace.
 
-Commands: every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text. The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class.
+Commands: every `osgk` command that refuses returns its code and one recovery class, `retry-safe`, `re-establish`, `new-session`, `owner-action` or `stop`, with its fix text. The runtime refuses an action whose sources fail to load or validate, renders only declared fields, and records each invocation; each refusal has a code and a recovery class. A command prints, at use, the part of its Definition that a card does not show and the text of each rule it delivers (schema §8, "A command's first paragraph"; §8b).
 
 What belongs in Decisions: a judge step is a *deciding* step, with Options, only if at least
 one of these holds: (1) it selects a route (a route's "Decided by" names it with
@@ -190,9 +190,9 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 - a possible fix, or, for a new idea, its outline;
 - what you did not check.
 
-Write "not applicable" under a heading that does not fit, such as the likely cause of a new idea that fixes no defect. The helper writes the file, and the route this action leaves by commits it.
+Write "not applicable" under a heading that does not fit, such as the likely cause of a new idea that fixes no defect.
 
-**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. It is `open` at once. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point` to it with their words. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and for the target the owner named. It is not stored.
+**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point` to it with their words. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and for the target the owner named. It is not stored.
 
 **You raised it.** When the item comes from your own work, or from a review finding that belongs to another target, add the follow-up without the owner's words. It is `unconfirmed`, and its destination does not see it yet.
 
@@ -233,12 +233,12 @@ Write "not applicable" under a heading that does not fit, such as the likely cau
 
 **Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
 
-**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper writes the file, and the route the action leaves by commits it onto the `ideas` branch without a checkout, by the method of schema §7 ("Where a commit lands"), even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. The default branch's `.gitignore` lists `/ideas/` and `/follow-ups/`, anchored at the repository root, so a draft never reaches the default branch. If an action ends without a route's commit, its drafts stay uncommitted. `git status` does not list paths under `/ideas/` and `/follow-ups/`, so neither fact `git.changes` nor the rule "Governed commits" sees them. The next action reads the draft paths themselves and reports what is uncommitted as a finding, and the owner decides what to do with it. How it reads them is left open for roadmap item A1d (command `follow-up`).
+**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. Command `follow-up` says where a draft is written and how the route commits it. The default branch's `.gitignore` lists `/ideas/` and `/follow-ups/`, anchored at the repository root, so a draft never reaches the default branch. `git status` does not list paths under `/ideas/` and `/follow-ups/`, so neither fact `git.changes` nor the rule "Governed commits" sees them. The next action reads the draft paths themselves and reports what is uncommitted as a finding, and the owner decides what to do with it.
 
 **What carries it.** This rule reads and writes through command `follow-up` and fact `idea.summary`; its writes are the record template's and the route's.
 
 **Kit source:**
-Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The note's headings are the owner's answers after Change Review round 4 (design D11). The primary target and the proposed ideas are the owner's direction after the review of D11 (design D12). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). Two paragraphs that made a rule every session carries agree with design D10 inside an action were removed at adoption, because `routing.primary-idea-first` and `routing.feedback` now say it themselves (mapping, "Reconciling sentences"); the last two sentences of "During execution" stay, as the rule for a follow-up. The common-purpose paragraph is pasted with every action and is not in the instruction file; moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `history/adopted-drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
+Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The note's headings are the owner's answers after Change Review round 4 (design D11). The primary target and the proposed ideas are the owner's direction after the review of D11 (design D12). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). Two paragraphs that made a rule every session carries agree with design D10 inside an action were removed at adoption, because `routing.primary-idea-first` and `routing.feedback` now say it themselves (mapping, "Reconciling sentences"); the last two sentences of "During execution" stay, as the rule for a follow-up. The common-purpose paragraph is in the static instruction file with the rest of this topic, as change `weight-design-catalogue` decided (its design D2; schema §8b); moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `history/adopted-drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
 
 # Actions
 
@@ -258,7 +258,7 @@ planner
 
 **Procedure:**
 1. observe `read-context` · Before asking the owner anything, read what exists: the project's active changes with their task status and the list of its specs, the project's own context and conventions, and the idea's own intent, research and ledger, which every action re-reads on entry, whether the owner has returned to the idea or a correction brought it back. Read every idea's current summary (fact `idea.summary`, the intent's `summary` line) to find related targets and overlapping work without opening bodies. Read in full, with their scenarios, the specs and existing changes the objective rests on, rather than the inventory line; for a very large spec, read the requirements that match the objective with their scenarios, and say so. Gather only read-only input relevant to the objective, so the conversation builds on what the repository already holds instead of asking the owner for it. Read also the proposed ideas (`osgk follow-up list --new-idea`), and compare each with what the owner says they want to work on. Bring forward only those that align with it, connect to it or overlap it, and say how. Leave the others unmentioned (`routing.follow-up-outcomes`, 'Proposed ideas').
-   - Ref: rules `sessions.planner-session`; facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`; helpers `openspec-show`, `follow-up`
+   - Ref: rules `sessions.planner-session`; facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`, `follow-ups.new-ideas`; helpers `openspec-show`, `follow-up`
 2. judge `develop-objective` · Develop the objective with the owner in ordinary conversation, at a depth proportional to the idea's uncertainty and consequence: the actual problem or opportunity; the owner-visible outcome and the audience it serves; boundaries and non-goals; constraints and assumptions; the consequential choices still unresolved, as the open questions research should settle; and the numbered definition of done and the measures of success, each one observable claim that says who observes it. For an idea the owner leaves at its intent for now, settle the objective, the evidence and its limits, the likely value, the boundaries and the open points; alternatives and a recommendation wait for change.propose. Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. Once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
    - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`
    - Produces: `idea` › intent
@@ -270,7 +270,7 @@ planner
 4. judge `approve-and-pursue-now` · Approve and pursue now?
    When the objective has crystallized, summarize it as the intent entry would record it: the problem; the outcome and who it is for; boundaries; the evidence, its limitations and what it does not show; likely value; the numbered done items and measures of success; the open questions and which are deferred; and that approval creates no change and authorizes no implementation or external effect. Show it in prose adapted to the owner and the idea, never as files. Approval is the owner's explicit yes to the entry as presented, in their own message; it covers only that entry, and an entry whose outcome, boundaries, done items or measures differ needs a new approval. Answers to discovery questions, interest, deferral or agreement to revisit are not approval. The owner may approve the entry and leave the idea at its intent for now: the entry is written and committed exactly as for pursuing it, and the action ends there. If the objective, once discussed, overlaps substantially with an existing idea or target, the owner may route the idea there instead; nothing is written here, and the existing target takes the substance through its own governed update. When the overlap is with an item of another idea's sequence, present it for the owner's disposition. Withdraw this idea, because the work is already sequenced there: the idea is dropped and nothing is recorded. Or split the work between them: the owner approves here the planning operations that achieve the split. A split is carried as `routing.primary-idea-first` says: each side is a follow-up for the idea it affects. For an idea that already has committed records, the two escapes close it: route elsewhere, when another idea takes or replaces its content, and withdraw. Either needs the trace table of `routing.close-with-a-trace`, shown here with every cell filled, and every open follow-up for the idea settled. With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question, and the proposed ideas brought forward: those this idea would take and, for each other one that overlaps it, how the overlap is managed. A stop that closes the idea also lists the orphaned follow-ups, each with a recommendation (`routing.follow-up-outcomes`, 'At a stop', 'Proposed ideas', 'Closing an idea' and 'Cleanup'). After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop; stop again only for a change to one of them. For an objective, the meaning `planning.protected-meaning` protects is this shape; its wording and the other details are the agent's under the approval, and the rule's new approval is needed for a change to the shape.
    - Options: approve and pursue now / approve and leave for now / revise / route elsewhere / withdraw
-   - Ref: rules `planning.protected-meaning`, `owner.authority`, `owner.clear-communication`, `routing.close-with-a-trace`, `routing.follow-up-outcomes`, `sessions.context`; helpers `follow-up`; steps `develop-objective`
+   - Ref: rules `planning.protected-meaning`, `owner.authority`, `owner.clear-communication`, `routing.close-with-a-trace`, `routing.follow-up-outcomes`, `sessions.context`; facts `follow-ups.raised`; helpers `follow-up`; steps `develop-objective`
    - Stop: always
    - Ask: approve the intent entry as it would be written, including its open questions and which are deferred, or approve it and leave the idea at its intent for now, or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work.; and answer the follow-ups listed. Recommend one.
 5. act `write-intent` · Write the intent entry exactly as approved; its Open questions name what research should settle and which the owner deferred. Then compare the written entry with what the owner approved: content, boundaries and effects. A material difference stops everything that would follow; repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision, then compare again. Report what was written and any residual difference. No review covers the intent, so this step carries the fidelity check the reviews carry for the sequence, proposal and design. Then point at this idea each proposed idea that the owner said it takes (`osgk follow-up point <id> idea <slug>`).
@@ -524,7 +524,7 @@ planner
 2. review `review-solution` · before approval, a distinct proportional pass on the solution with the assessment the reviews use: sound and justified by the objective and the research, with no material research gap; a simpler solution considered, with the credible baseline and the material differences, and no work absorbed from a later sequence item; alternatives not considered; unique, with related ideas and changes identified and absorption or routing elsewhere explored or ruled out; the proposed ideas (`osgk follow-up list --new-idea`) compared with what the owner wants this change to do, only those that align with it, connect to it or overlap it brought forward, and every overlap stated with how it is managed (`routing.follow-up-outcomes`, 'Proposed ideas'); every done item and measure of success in the intent reached and observable; supporting work and proof tied to the objective; one change, not several; the effect envelope complete, each sensitive effect named; how the proposal and design will read to the owner. Correct supported defects within the approved objective and recheck what they affect; carry every other material finding into the approval. Overlap is checked at two layers: the objective at idea.intent; the solution here, from the proposed surface against every active change's design (the files and state it may change) and the ideas whose summaries (fact `idea.summary`) name the same capabilities.
    - Of: `what-solution`
    - Against: `idea` › intent; `research` › plan; `research` › report
-   - Ref: rules `review.rigor`, `planning.minimum-sufficiency`, `planning.explore-stance`; helpers `follow-up`, `active-changes`
+   - Ref: rules `review.rigor`, `planning.minimum-sufficiency`, `planning.explore-stance`; helpers `follow-up`, `active-changes`, `active-change-paths`
    - Produces: `idea-ledger` › review
 3. judge `target-name` · Fix the target name: the change's name, as the change folder will carry it, naming the outcome. It is approved with the meaning, and the change's branch and folder are created under it at once.
 4. judge `single-change-or-sequence` · Single change or sequence item?
@@ -609,7 +609,7 @@ planner
 
 **Procedure:**
 1. observe `read-approved-meaning` · Read the proposal and design at their approval commit, the intent's numbered done items and measures of success, the accepted specs the design names in full with their scenarios (the inventory is only an overview), the project's context and conventions, and, on re-entry, the current specs and tasks with their ticks, the evidence entries and the open items pasted with the action. Read the artifact a correction touches and the change's other artifacts, not only the touched one. Investigate in the repository only what the plan needs: the code, the interfaces, where the change fits; record what the plan rests on in the specs or tasks, never in the design.
-   - Ref: rules `research.sources-and-depth`, `sessions.planner-session`; facts `project.context`, `plan.progress`; helpers `openspec-show`
+   - Ref: rules `research.sources-and-depth`, `sessions.planner-session`; facts `project.context`, `plan.progress`; helpers `openspec-show`, `chain-reader`
 2. act `plan-documentation` · Decide the documentation (what is required, why, for whom, where it belongs; the owner, the affected consumers and the treatment of each; the action or none; the proof), and remake the decision on re-entry when a correction changes a scope element's audience, durable need, canonical owner, location, action, references to update, proof, deferral or required acceptance. Before writing, inspect the smallest complete related-document set the decision selects: confirm current facts, ownership, placement, entry points, references, affected consumers and any synchronized-copy mechanism; expand only when concrete evidence shows a broader relationship or risk, and record a useful unrelated finding through its normal route (an idea), not here. Then draft each new or materially revised procedural or technical document from its execution path: establish the reader, the starting condition, the intended outcome, the authority boundaries and the canonical sources; derive the smallest complete execution path before drafting prose and organize around it rather than historical source order; separate orientation from execution; use headings for phases or actors, numbered steps for ordered actions, bullets for criteria or boundaries and prose for rationale or invariants; define shared requirements once when several routes use them; keep prerequisites, evidence, authority, stops and failure consequences with the step they constrain; separate actor and lifecycle responsibilities; when composing only part of another procedure, identify the exact start, stop and remaining owner boundary; for a significant structural problem rewrite a coherent document or section rather than patching sentences; use concrete procedural language; test the finished procedure from the intended reader's starting point. Write or revise the canonical owner first, then the affected consumers and navigation, applying the documentation requirements before the draft is presented as ready. The target is the smallest complete document that does not require the reader to reconstruct sequence, ownership or consequences. Preserve every draft in the change folder as the drafts entry, whole and in the target's form, and state in the task that applies it whether it is a complete replacement, a section replacement or a supporting draft; a draft that exists only in the conversation when the tasks are written is not preserved, and the plan is not complete.
    - Ref: rules `docs.one-owner`, `docs.quality`
    - Produces: `change` › drafts
@@ -674,7 +674,7 @@ executor
 1. judge `are-the-tasks-done` · Are the tasks done and verified?
    Read the plan at its commit (the specs, the tasks with their proofs, the drafted documents), the ledger (the evidence entries, the earlier review and disposition entries, the open items addressed here, the blocker on re-entry after one), `plan.progress` and `git.changes`. On a first entry the answer is no and every task is open. On re-entry, verify claimed completion, do not redo it: compare the ticks with the evidence entries and the Git history only far enough to establish the remaining tasks, settling a conflict between a tick and its evidence by focused inspection; an unticked task whose evidence shows it done goes to `verify-units` to be verified and ticked; a ticked task whose evidence does not support completion is finished and proved under its own task number with the discrepancy recorded, since a tick is never removed; work with a drafted evidence entry and no passing verification is verified, not redone. With a revised plan, read from the revised tasks entry what stays (the ticked tasks, frozen) and what is reverted (the unwind and re-proof tasks change.write added) and record it in the evidence entry. When execution was stopped for that revision, only the stopped units' own uncommitted edits were discarded; the delivered work, the ticks and the evidence entries stand as the transition commit recorded them. Each stopped unit's drafted evidence entry is kept with the outcome it had, its Result saying the plan revision superseded it where the revision changed or removed its task, and is never verified, since its edits are gone; drafted work that survived the stop (a unit that returned before it) is verified only against an unchanged task. After the branch has taken a qualified default update, requalify only the meaning, scope, proof and authority the update affects. For an archived change admitted under a recorded pre-integration-check stop, the plan and its records are frozen, `plan.progress` does not apply, and the one unit of work is the recorded check failure, read from the archived ledger's blocker entry. Keep valid earlier evidence and rerun only the proof a correction invalidated. The answer is yes only when every tracked task is ticked and verified, the delivered behaviour agrees with the design's specification-impact statement (a delta for every capability whose behaviour changed; an accepted behaviour changed while the design says every contract is preserved is a blocked cause, never a delta written here), and the delivered documents' relationships have been re-read against the plan with the focused factual, structural, link, generation and behaviour checks recorded, and no open item addressed here remains; execution never asks the owner to perform work the system can reliably observe, calculate, restore or perform itself.
    - Options: yes / no
-   - Ref: rules `build.coding`, `verification.by-risk`, `verification.observable-completion`, `docs.one-owner`, `docs.quality`, `evidence.reuse-truthfully`, `sessions.context`, `sessions.route-kinds`; facts `plan.progress`, `git.changes`
+   - Ref: rules `build.coding`, `verification.by-risk`, `verification.observable-completion`, `docs.one-owner`, `docs.quality`, `evidence.reuse-truthfully`, `sessions.context`, `sessions.route-kinds`; facts `plan.progress`, `git.changes`; helpers `ledger-query`, `chain-reader`
    - Produces: `change-ledger` › evidence
 2. observe `plan-executable` · Check that the plan can be executed as written. Run it before and while the loop runs, and classify each discovery before any route.
    recovery.bounded: retry while making progress; when the plan itself is wrong or a task cannot be done as written, stop: this is a blocked cause, and the blocked route takes the blocker entry to review.dispose, which routes it as far back as it reaches; it is a blocker, not a finding, since a finding is what a review produces. Read the design's effect envelope: it is the grant for every effect delivery needs, including its environment-readiness work; a missing prerequisite that readiness work covers is an ordinary defect to prepare and continue, as is a defect in implementation, test, fixture or method that the plan and the grant cover, corrected in the loop; an unclear task or design question an approved source answers is read and continued. Everything else stops the affected tasks only, while independent tasks continue, and the executor never implements past a CLI blocked state, guesses past an unsettled question, absorbs or narrows scope to finish a task, or edits the plan to make it fit: it records the difference in the evidence entry and takes the blocked route. A privacy, permission, safety or containment failure stops the affected work at once, with no retry, and is marked a safety escalation on the blocker. Explore is never activated; the observation is kept in the evidence entry. **Follow-ups for the change:** at each task boundary, the first before the first unit is handed out and the others after `verify-units`, run `osgk follow-up list --for <change>`. An open follow-up is new unless a review disposition entry in the change ledger already names its id. Do not take up a new follow-up, do not judge what it touches, and pass none to a worker. When one is new, start no further unit, finish and verify the units in hand, and take the blocked route: `review.dispose` decides what the follow-up touches.
@@ -689,7 +689,7 @@ executor
    - Ref: rules `build.coding`, `docs.quality`, `recovery.bounded`, `evidence.live-behaviour-check`, `evidence.experiments`
    - Mutates: worktree files per task, and the drafted evidence entries
 5. delegate `delegate-tasks` · Hand each unit to a fresh execute.worker session and wait; several units run in parallel when `next-tasks` chose so. The worker never calls the CLI, ticks a task, changes the plan or talks to the owner. General rule: whenever a worker session stops, the dispatching session inspects that session's record to see what it actually did, before acting on the result. Its worktree is also checked. This covers execution, review and any other delegated work. It includes a normal return, because a worker's reply can misstate what it did. A worker that stops without returning is treated as a blocked return. If its record can't be read, the evidence says so. Next step after inspecting: (a) if the cause is temporary, such as a rate-limit reset, give the task to a fresh worker once, and take the blocked route only if that also fails. The stopped unit's evidence entry is drafted by this session from what the record and the worktree show, with its outcome blocked; the fresh delegation is the ordinary loop, `are-the-tasks-done` verifying what the stopped worker left and `next-tasks` handing the unit to a fresh worker once, after the stated reset.
-   - Ref: rules `sessions.launches`, `sessions.waiting`; helpers `session`
+   - Ref: rules `sessions.launches`, `sessions.waiting`; facts `session.record`; helpers `session`
    - Invokes: `execute.worker`
    - Passes: `change`: the unit's tasks and the plan they come from (the tasks' text and proofs, the drafted documents they apply, the envelope entries and recovery terms their effects run under)
    - Expects: `change-ledger`: evidence entries, one per task, each with its outcome: done, partly done, or blocked (what was tried, what is needed)
@@ -788,7 +788,7 @@ planner
    **Follow-ups:** With the same ask, present three lists. First, the unconfirmed follow-ups the change raised, as one list with one question (`routing.follow-up-outcomes`, 'At a stop'). Second, each follow-up for the change that is still open: the owner drops it in their words, points it at another idea or change, or answers 'not accepted', which sends it to `review.dispose` ('Follow-ups for a closing change'). A 'not accepted' on a follow-up is a no to this ask: the action leaves by the not accepted route, and the open line that route writes names the follow-up's id. Third, the orphaned follow-ups (`osgk follow-up list --orphaned`), each with a recommendation to drop it or to point it at a target that will take it ('Cleanup'). Apply each answer with the helper. One yes takes every recommendation; the owner may answer any of them differently, and a drop is made only on the owner's yes, in their words.\
    **The acceptance entry:** The acceptance entry names in `of` the delivery review entry and the evidence entries read, and records each item's result, the delivery commit, the owner's answer in their words and, when asked, the realized answer.
    - Options: yes / no
-   - Ref: rules `owner.authority`, `verification.observable-completion`, `planning.outcome-fidelity`, `roadmap.relationship`, `routing.follow-up-outcomes`, `sessions.context`, `sessions.cleanup`; facts `sequence.item-status`; helpers `sequence-status`, `follow-up`
+   - Ref: rules `owner.authority`, `verification.observable-completion`, `planning.outcome-fidelity`, `roadmap.relationship`, `routing.follow-up-outcomes`, `sessions.context`, `sessions.cleanup`; facts `sequence.item-status`, `change.acceptance-results`, `project.publication-policy`; helpers `sequence-status`, `follow-up`, `ledger-query`, `chain-reader`
    - Stop: always
    - Ask: confirm each done item marked for the owner's observation, and approve completion (integration and publication under the installed policy); for the last item of a sequence not dropped, read against the derived statuses (`sequence-status`), confirm that the sequence's objective is realized or say what remains; and answer the follow-ups listed, each shown with its recommendation
    - Produces: `change-ledger` › acceptance
@@ -803,7 +803,7 @@ planner
    **Drift:** a default update that changed only sequence or strategy content is no veto; change-owned drift (a dependency, requirement, compatibility, effect, evidence premise or accepted result) requalifies only what it affects.\
    **The follow-ups:** no follow-up the change raised is `unconfirmed`, and no follow-up for the change is `open` (`osgk follow-up list`).\
    **After a recorded stop:** For an archived change admitted under a recorded stop, establish what the earlier run already applied and what remains: a link rewrite that already resolves to the archive and a result already recorded are skipped; after a pre-integration-check stop the correction's reviewed descendant is what completes, and nothing archived is reopened.
-   - Ref: rules `review.rigor`, `roadmap.relationship`, `owner.authority`, `sessions.planner-session`; facts `plan.progress`; helpers `openspec-archive-rehearsal`, `integration-check`, `openspec-show`, `follow-up`, `admission`
+   - Ref: rules `review.rigor`, `roadmap.relationship`, `owner.authority`, `sessions.planner-session`; facts `plan.progress`, `git.head`, `git.default-tip`, `git.delivery-difference`, `git.spec-drift`, `review.baseline`, `follow-ups.status`, `follow-ups.raised`, `project.pre-integration-check`; helpers `openspec-archive-rehearsal`, `integration-check`, `openspec-show`, `follow-up`, `admission`, `link-inventory`
    - Blocked if: no delivery review entry for this change, or one whose delivery commit the branch has changed since outside the records and this action's own earlier effects; a tracked task not done; the specification-impact statement, the delivered behaviour, the metadata or the delta inventory contradict one another, a plan defect never repaired here; a strict scenario loss; an unresolved or ambiguous link target, an archive-path collision, an unapproved rewrite, unsupported syntax the move could affect, or an overlap that cannot be separated; an incoming dependency with no durable replacement; a practice archive that fails for a cause no script proves mechanical, or that cannot be set up, the practice archive never being bypassed; a difference between the specs the practice archive produces on the merged tree and on the default branch's own specs, or a comparison that cannot be computed; a pre-integration gate result of `fail` or `invalid-declaration` that the owner has not exactly waived; change-owned drift that cannot be requalified within the accepted plan; a follow-up the change raised that is unconfirmed; an open follow-up for the change
 3. act `resolve-before-archive` · Before the archive, resolve a problem only as `recovery.mechanical-resolution` allows.
    For an archived change, as `recovery.archived-change` requires.
@@ -815,7 +815,7 @@ planner
    Immediately after the archive succeeds, before any correction, link rewrite or record, compare the real specs with the practice archive's saved result. On a divergence, restore as `recovery.spec-restoration` requires.
    Only after a passing comparison: verify every accepted-spec addition, modification, removal, rename, migration and retirement, and that the change exists only at its archive location; disposition every warning before any link effect; apply the plan's exact normalization of duplicate scenarios where the plan has one, removing only those duplicates.
    For an archived change, as `recovery.archived-change` requires.
-   - Ref: rules `recovery.spec-restoration`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority`; helpers `openspec-archive`, `openspec-archive-rehearsal`
+   - Ref: rules `recovery.spec-restoration`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority`; facts `git.archive-location`; helpers `openspec-archive`, `openspec-archive-rehearsal`
    - Mutates: the accepted specs the deltas update; the change's folder, moved to its archive location
    - Blocked if: the archive returns a warning, a blocked or an error result, or rolled back (the exact result and the rerun command are recorded, the reported state is kept, and no link effect begins); a divergence whose restoration fails or is unavailable, or a comparison that cannot be set up, never treated as a pass; a resolution that would change accepted requirements, behaviour, design, policies or workflow rules, which is never applied here
 5. act `links-and-integration-check` · Apply the link rewrites, check the archived result and run the pre-integration check on the tree integration will produce.\
@@ -823,13 +823,13 @@ planner
    **A moved default branch:** If the default branch moved and a conflict appears, check the final tree, never a raw merge; when it is mechanical and the accepted truth is unaffected, take one default update at this stage, verified as `recovery.mechanical-resolution` requires.\
    **The pre-integration check:** Then run `integration-check` on the tree integration will produce, as it stands before the completion entry is written: the default branch's declaration and, when the change holds a different or a new one, the change's. The check covers everything that will be integrated except the change's ledger; after it only that ledger changes before the route's commit, and any other change means the check is run again. Give the helper the practice archive's saved result. Only the helper decides whether the pass before the archive is reused; otherwise it runs the check. A saved result that is unavailable does not stop the step: the helper then runs the check. Every run must end `pass` or `reused`, and a waiver before the archive never carries over.\
    **Already archived:** For an archived change, as `recovery.archived-change` requires.
-   - Ref: rules `recovery.mechanical-resolution`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority`; helpers `openspec-archive-rehearsal`, `integration-check`
+   - Ref: rules `recovery.mechanical-resolution`, `recovery.archived-change`, `recovery.bounded`, `planning.protected-meaning`, `owner.authority`; facts `git.default-tip`, `git.spec-drift`, `project.pre-integration-check`; helpers `openspec-archive-rehearsal`, `integration-check`, `link-inventory`
    - Mutates: the precomputed link rewrites; the formatting corrections proved mechanical; at most one default update before the archive and one after it
    - Blocked if: a failed validation or final-tree check after the archive that no proved formatting correction clears; a link rewrite or link verification that fails after the archive; a conflict or failed proof involving the default branch that is not mechanical; a spec path the change touched that changed on the default branch since the practice archive, which the practice archive cannot prove after the archive; a pre-integration check on the integrated tree that fails or has an invalid declaration; a resolution that would change accepted requirements, behaviour, design, policies or workflow rules, which is never applied here
 6. act `record-completion` · Record completion: the completion entry, with success measures that need real use marked pending. Nothing is written to the sequence entry: for a sequence item, this completion entry is what makes the item delivered.
    The entry records what is true when the route's commit is made: the binding and the checkpoints relied on (the delivery commit accepted, the default branch's tip read for the practice archive and for the last check); the practice archive's result with its raw diagnostics, byte proofs and dispositions, a policy pass never written as a clean raw check; each correction proved mechanical, with its class, exact differences and verification; the archive location and what the synchronization did to each capability (requirements added, modified, removed or renamed; a capability retired, with its recovery guidance); the link results; each validation result and its limitation; each pre-integration check record with its checked tree id, the tree checked before the archive and the integrated tree each with every run's result, or `pre-integration check: none declared` once, or `pre-integration check: waived` with the tree id and the owner's words; a reused result as `pre-integration check: reused from <practice tree id>`, with the integrated tree id and the reason, never as a pass on the integrated tree, and any other result with the helper's reason why the reuse did not apply; the path of the saved practice result; both results of an invocation error that was corrected; what integration is given (the target and the installed policy's mode); and each success measure of the intent, confirmed with what confirmed it, or pending with what real use will show and when it is read, to be confirmed or reopened later. The integrated tree's record is the last check's, made before this entry was written: it covers everything that is integrated except the change's ledger, and this step changes nothing else. On re-entry after a blocked stop it also records the blocker entry it follows, what the earlier run had applied and what this run completed. Nothing is recorded after the commit: the integration, publication and cleanup results are the command's report and the verified refs.
    Record no follow-up in the entry (preamble `follow-ups`). By this step the owner has answered the follow-ups at the acceptance stop, as rule `routing.follow-up-outcomes` says. The unconfirmed follow-ups the change raised are each confirmed for their target or dropped. The open follow-ups for the change are each dropped in the owner's words, pointed at another idea or change, or answered "not accepted". The helper `osgk follow-up` has applied each answer to the follow-up's own file, and the archived route commits those files with the completion. `ready-to-archive` checked, before anything was written, that no follow-up the change raised was unconfirmed and that no follow-up for the change was open. Look again now: a follow-up of either kind that is found at this step appeared after that check. If one is found, do not take the archived route. Leave by the blocked route, which commits the archived state as it is. The missing answer is then an owner question for the acceptance stop on re-entry, under `recovery.archived-change`.
-   - Ref: rules `verification.observable-completion`, `recovery.bounded`, `routing.follow-up-outcomes`, `sessions.cleanup`; helpers `follow-up`
+   - Ref: rules `verification.observable-completion`, `recovery.bounded`, `routing.follow-up-outcomes`, `sessions.cleanup`; facts `git.default-tip`; helpers `follow-up`
    - Mutates: the change ledger's completion entry
    - Produces: `change-ledger` › completion
    - Blocked if: a follow-up the change raised that is unconfirmed, or an open follow-up for the change, which appeared after `ready-to-archive`
@@ -883,7 +883,7 @@ by review.isolation
 
 **Procedure:**
 1. observe `read-plan` · Read the chain at the plan commit: the intent with its done items, measures and open questions; the research plan and reports; the proposal and design at their approval commit; the specs, the tasks and the drafted documents; the origin entry, the approvals in the entry headers and the prerequisites the change inherits, read and not re-decided; the readiness result the plan written route recorded; and the earlier review and disposition entries (the open items addressed here, the retained findings, the coverage the disposition set, the limitations and evidence dependencies recorded). Settle coverage from the records (first review: new; after a correction: bounded, or effectively new when the owner approved it so) and rigor from the change's scope, risk, uncertainty, reversibility and invalidated claims, and record both, with the baseline and the reviewed commit, as the review entry's first line. At bounded coverage repeat only the checks the correction invalidated. A readiness defect the route recorded (strict validation, archive applicability, whitespace with an unlabelled finding) is an open line reaching the plan. When the review runs isolated (`review.isolation`), pass the aligned proposed ideas, with their analysis notes, into the worker's packet: the worker does not run the helper (preamble `follow-ups`, "Workers").
-   - Ref: rules `review.rigor`, `review.isolation`, `sessions.planner-session`
+   - Ref: rules `review.rigor`, `review.isolation`, `sessions.planner-session`; facts `git.head`, `review.coverage`; helpers `ledger-query`, `chain-reader`
    - Produces: `change-ledger` › review
    - Blocked if: a correction classified bounded has replaced the result or its framing, since whether it is effectively new is the owner's to decide and no step here can ask
 2. review `objective-sound` · The objective is sound, justified and sufficient for its audience, and unique among existing ideas and active changes (every idea's summary, the active changes through helper `active-changes`, and the accepted specs read); every overlap with an aligned proposed idea (`osgk follow-up list --new-idea`) is managed: taken in, kept separate with the boundary stated, or dropped with the owner's words; its done items and measures of success are observable claims; the intent as approved is the one the plan rests on.
@@ -899,7 +899,7 @@ by review.isolation
 4. review `solution-follows` · The proposal and design follow from the objective and the research: the outcome serves the objective, credible simpler alternatives were compared across behaviour, dependencies, risk, reversibility, documentation, proof and sequence effects, and the simplest sufficient one chosen without treating fewer files or tasks as sufficient; no other idea or change should absorb this one; no aligned proposed idea is left overlapping it unmanaged; where the user's workflow or burden is material, work shifted to the user and the system-owned alternatives were weighed; the proposal and design are unchanged since their approval commit and, as planning artifacts, meet the documentation requirements and read to the owner as the recommendation, the decisions and the file list, a readable artifact proving nothing about the documentation decision.
    - Of: `read-plan`
    - Against: `change` › proposal; `change` › design; `idea` › intent; `research` › report
-   - Ref: rules `review.rigor`, `planning.outcome-fidelity`, `planning.minimum-sufficiency`, `planning.unique-meaning`, `planning.protected-meaning`, `docs.quality`, `planning.explore-stance`, `routing.follow-up-outcomes`; helpers `follow-up`
+   - Ref: rules `review.rigor`, `planning.outcome-fidelity`, `planning.minimum-sufficiency`, `planning.unique-meaning`, `planning.protected-meaning`, `docs.quality`, `planning.explore-stance`, `routing.follow-up-outcomes`; helpers `follow-up`, `chain-reader`
    - Produces: `change-ledger` › review
 5. review `done-items-reached` · Every done item in the intent is reached by the plan and has its proof on a task or is marked for the owner's observation, none dropped or weakened; the plan includes the requirements and prerequisites the confirmed outcome needs, and each material partial or terminal result maps honestly to it; the planned proof per task and the owner's own items are assessed as planned proof, never as observed results, for a clear claim, a proportional and feasible method, an expected result, timing, stable numbering, relationship to material risk and coverage without duplication (the whole plan at coverage new, the affected items at bounded); where the user's burden is material, the planned check starts where the real user or operator starts and precedes any claim that tests of parts prove the whole; a planned change to agent-facing instructions whose claim, live-check plan, faithful mechanical proof or recorded waiver is missing is an evidence gap; an absent object or empty set satisfies no assessment, and nothing is marked passed or accepted before delivery.
    - Of: `read-plan`
@@ -973,7 +973,7 @@ by review.isolation
 
 **Procedure:**
 1. observe `read-delivery` · Read the delivery at its commit against the review baseline (the plan commit, or the last reviewed delivery commit for a correction): the diff, the tasks with their completion marks as the CLI reports them and their evidence entries, the specs with each delta section, the design, the drafted documents and the documentation decision, the intent's done items, the accepted requirements, the reviewed corrections, and the earlier review and disposition entries (the open items addressed here, the retained findings, coverage, round). Establish from them the approved result the delivery is held to, documentation included. Settle coverage (first complete delivery: new; a later correction: bounded, unless the owner approved the plan it delivers as effectively new, which carries forward) and rigor, and record them as the review entry's first line; security, permission or other high-rigor factors raise rigor, not coverage. Scope the review to the whole delivery at new or effectively new coverage, and to the changed surfaces and the proof that depends on them at bounded. When the change is archived and the open item is an execution correction after a pre-integration check stop, the scope is that correction since the recovery checkpoint only: nothing archived is reopened and acceptance is not re-asked.
-   - Ref: rules `review.rigor`, `review.isolation`, `sessions.planner-session`; facts `plan.progress`, `git.changes`
+   - Ref: rules `review.rigor`, `review.isolation`, `sessions.planner-session`; facts `plan.progress`, `git.changes`, `git.head`, `review.coverage`, `review.baseline`; helpers `ledger-query`, `review-baseline`
    - Produces: `change-ledger` › review
    - Blocked if: a correction classified bounded has replaced the result or its framing, since whether it is effectively new is the owner's to decide and no step here can ask
 2. review `review-delivery` · Every task is done with evidence that it was done, each incomplete task as the CLI reports it a finding; every accepted requirement and scenario of the specs is implemented as its delta section asks: an added or modified requirement by the delta's text, a removed requirement gone with no code path still delivering it (matches in artifacts, documents or code that serves only the migration note or an added requirement are not evidence of it), a renamed requirement by the unchanged behaviour under its new name without requiring symbols or files renamed; the behaviour and tests match the design's decisions; the code follows the project's patterns; the delivery holds to the reviewed meaning, its authority and its actual prerequisites, without recurring strategy-fit checks; a delivery that changes an accepted requirement or scenario the design said it preserves is an open line reaching the plan; the project's declared pre-integration check is never run here, and no record of a run is checked; for an archived change's correction, the diff since the recovery checkpoint touches implementation files only, and the evidence records a passing rerun of the failing part that change.complete's record names, or says that the record named none and records the tests run instead, with no test run here; in that correction, an edit to the project's integration-check declaration is an open line with the exact difference, unless the owner's approval of that edit is recorded. Intentional omissions (no delta where the design states every contract preserved, an optional design section) are respected, not invented. A follow-up for the change that the delivery carries out is verified with the delivery and settled with `osgk follow-up done`, naming the change and the delivery commit. One it does not carry out stays open for the acceptance stop.
@@ -1062,14 +1062,14 @@ planner
 
 **Procedure:**
 1. observe `read-open-items` · Read the open lines addressed here with their source kept apart (a review step's finding; owner feedback written as a line; a blocker, including an execution blocker that says the plan cannot be followed or that names a new follow-up for the change; an open follow-up for the target, with its id and its analysis note) and the records they concern: the intent and its done items, the research, the approvals in the entry headers, the proposal and design, the plan, the evidence, the review entries of this and earlier rounds and the earlier disposition entries (retained findings, the resolutions the addressed actions recorded, applied or overtaken, coverage, the round number within the current count). Every open line of the run is read before anything is decided.
-   - Ref: rules `review.rigor`
+   - Ref: rules `review.rigor`; facts `ledger.open-items`; helpers `ledger-query`
 2. judge `verify-each-finding` · For each line, in order: state the concern, request or alternative; verify its claim against the records; recover the settled decisions and protected meaning it may affect and the evidence, rationale, assumptions, constraints and rejected paths behind them; inspect the current implementation and primary evidence when they bear on it; state exactly what the response would change and every requirement, behaviour, architecture, documentation, dependency, operation, security, permission, migration, recovery, validation, evidence, acceptance, sequence and risk directly affected. Then accept, narrow or reject it with the reason, and record it on the disposition entry: a finding is accepted only for a concrete current consequence (a claim, safety, permission, correctness, recovery or terminal-evidence consequence that makes deferral unacceptable), technical usefulness alone making nothing a prerequisite; a separate valuable outcome is rejected here with its reason and noted as a follow-up for a new or an existing idea (preamble `follow-ups`); optional assurance and a non-useful opportunity are rejected with the reason; owner feedback is accepted or narrowed, never rejected; ambiguous input is clarified by the action that owns it, not guessed. A blocker that claims a safety, privacy, containment or permission problem is first verified as real; a real one is corrected within protected meaning where a safe correction exists, and otherwise goes to the owner at once, through the earliest action whose stop can ask it, without spending correction rounds. When a line nothing in the plan or delivery needs any more (the upstream revision already made it moot) it is rejected as overtaken, with the reason. An unresolved contradiction between authoritative owners prevents any pass. A follow-up for the target is verified as a finding is, and its analysis note is a claim to check, not a result. One that changes the plan is accepted or narrowed, and its correction is routed before execution resumes; the action that makes the correction runs `osgk follow-up done`. One that concerns only the delivery needs no correction here: it stays open for `review.delivery`, and execution resumes by the resume route. One that is wrong or no longer needed is rejected with the reason, and it stays open until the owner drops it.
    - Ref: rules `review.correction-routing`, `review.rigor`, `planning.protected-meaning`, `planning.unique-meaning`, `planning.minimum-sufficiency`, `planning.change-boundaries`, `evidence.validate-relative-to-claim`, `evidence.reuse-truthfully`, `owner.authority`, `sessions.owner-questions`
    - Produces: `change-ledger` › review disposition; `idea-ledger` › review disposition
 3. judge `correction-reach` · How far back does each accepted line reach?
    The earliest layer whose result it changes: objective, research, sequence, meaning, plan, delivery; or none, when every line was rejected or overtaken. Class: fidelity (the artifact differs from what was approved; rewritten under the existing approval) or substance (the approved content is wrong; developed and approved again). Ordinary implementation detail the plan already allows is execution's and reaches no plan; a correction within the plan's meaning (tasks, setup, a test method proving the same obligation, ordering, retry or time limits inside the envelope) reaches the plan and routes without the owner; a change to protected meaning reaches the meaning, where the proposing action asks. Coverage: bounded, or effectively new when the correction replaces the result or its framing, proposed here with its reason and taking effect only on the owner's yes at the proposing action, whose yes also covers the fresh planner and the isolated review that follows; a delivery is never effectively new on its own. Produce the exact affected-surface set and the authority each correction rests on; the delivery route needs the plan it corrects to have passed review with `execution-approved: yes`, and without that the correction reaches the plan. Every line is disposed before one route is taken, to the earliest action any accepted line reaches; the other lines wait in their committed entries and reach their actions through the ordinary routes, each addressed action recording the resolution, applied or overtaken with the reason, so a stale correction is never applied. An owner decision, permission or direction a line or blocker needs goes, like any accepted item, to the earliest action whose stop can ask it, and that stop asks it even when its approval is otherwise unchanged; a line reaching the sequence that idea.propose-sequence resolves as a single change is resolved in the sequencing decision entry its single change route writes, since no review step runs on that path. Another target: an overlap or duplicate needs merging, splitting or a boundary correction in another idea or change; fix this change's own side here, and note what the other target needs as a follow-up for it; the other target changes only through its own action. For every accepted line that could change the plan's or the sequence's meaning, classify the sequence impact too. The round: two correction rounds run unattended within one count; when this would be the third, or the same finding returns after its correction, route nothing and stop for the owner with what is still blocking, the corrections tried with their evidence, the options and a recommendation; only the owner's decision to continue past the limit continues the count. A line the owner decides to complete past at this stop is recorded on the disposition entry as waived, with the owner's exact words, the risk stated before the answer and the known limitation, never as passed; the review entry's finding and any unresolved outcome stay unchanged, the waiver clears no other guard, and change.complete conveys the finding and the waiver unchanged at its acceptance stop. A blocker of change.complete whose only need is the owner's decision (an exact waiver of a failed pre-integration check, a resolution of a default-branch conflict that leaves accepted meaning unchanged, a project-configuration fault) reaches no earlier layer: it returns by `resume` to change.complete, whose acceptance stop asks it. Resume's target then is change.complete, as the action that raised the blocker.
    - Options: objective / research / sequence / meaning / plan / delivery / none
-   - Ref: rules `review.correction-routing`, `review.isolation`, `review.rigor`, `roadmap.relationship`, `recovery.bounded`, `owner.continue-or-stop`, `owner.authority`, `sessions.context`, `sessions.planner-session`, `sessions.route-kinds`, `sessions.launches`, `sessions.waiting`
+   - Ref: rules `review.correction-routing`, `review.isolation`, `review.rigor`, `roadmap.relationship`, `recovery.bounded`, `owner.continue-or-stop`, `owner.authority`, `sessions.context`, `sessions.planner-session`, `sessions.route-kinds`, `sessions.launches`, `sessions.waiting`; facts `review.round-count`, `review.execution-approval`; helpers `ledger-query`
    - Stop: only if the round limit is reached without owner direction
    - Ask: choose: continue with another correction round, or decide the open lines yourself; what is still blocking, the corrections tried with their evidence, the options and a recommendation are presented
    - Produces: `change-ledger` › review disposition; `idea-ledger` › review disposition
@@ -1148,7 +1148,7 @@ draft
 always
 
 **Intent:**
-Encourage: every owner message is read once for what it asks, and when it asks for work outside what the session is doing, the agent first finds the target that work belongs to and asks before switching to it. Prevent: a new request or a switch of target carried out in place, or a question treated as an instruction.
+Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
 
 **Statement:**
 **Classify once.** Read every owner message once, in its conversation and against the session label. It is one or more of: an answer to a pending stop or question; a question or discussion; feedback on drafted or approved work; a new request, or a switch of target or mode. Keep every part of a mixed message. A question that also asks for work is not only a question. Decide separately whether the message changes what the session is working on or only answers the action at hand.
@@ -1185,7 +1185,7 @@ draft
 always
 
 **Intent:**
-Encourage: project-changing work runs in GOVERNED unless the owner chose DIRECT knowingly, an established capability is used in OPERATE for its accepted purpose, questions and inspection stay READ-ONLY, and each mode keeps to what it allows. Prevent: DIRECT inferred from urgency or size, an operation that changes the capability it uses, or a write in a session that is READ-ONLY.
+Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
 
 **Statement:**
 **Protected meaning.** Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behaviour, architecture, policies and workflow rules that define or govern them. A substantive change to it is project-changing work even when made only in documentation.
@@ -1228,7 +1228,7 @@ draft
 always
 
 **Intent:**
-Encourage: the agent works on the target the owner means, says which it is, and finds an existing target before creating one. Prevent: a target taken from the branch, a duplicate target, or strategy written into a change.
+Work on the target the owner means, and say which it is. Take it from the owner's direction, never from the branch, and look for an existing target before you create one.
 
 **Statement:**
 **From the owner's direction.** Identify the target, its kind and the repository it belongs to from the owner's direction. Branch and repository state can help read a reference such as "the current change"; they never establish intent or permission.
@@ -1270,7 +1270,7 @@ draft
 always
 
 **Intent:**
-Encourage: on the owner's direction, work enters the latest admitted action and continues where it stands; "latest" means the action furthest along the target's workflow that its records admit now. Prevent: work started by repository state or by the agent's own choice, an action chosen because it was the one run most recently, or an action restarted because its name was recorded at entry.
+On the owner's direction, enter the action furthest along the target's workflow that its records admit now, and say which it is before you start. Do not start work from repository state or your own choice, and do not restart an action because its name was recorded at entry.
 
 **Statement:**
 **Latest admitted action.** Enter the latest admitted action of the target's workflow: the action furthest along the workflow that the target's records allow to start now, not the action run most recently. Enter another admitted action only when the owner asks. Choose the action from what the owner wants to do with the target, with the entry table (item A2 of the kit's `docs/cutover-adapter.md`). When several items of a sequence are admitted, offer the earliest and let the owner pick another. A closed idea admits nothing: new work is a new idea, and an idea that became a change is routed as that change.
@@ -1313,7 +1313,7 @@ draft
 always
 
 **Intent:**
-Encourage: the owner's feedback on drafted or approved work is kept in their words and decided by `review.dispose`. Prevent: feedback applied as an instruction, or lost because no review was running.
+Record the owner's feedback on drafted or approved work in their own words, as an open line for `review.dispose` to decide. Do not apply feedback as an instruction: it grants no authority to correct anything.
 
 **Statement:**
 **An open line.** Owner feedback on drafted or approved work (an intent, research, a sequence, a plan, a delivery) is written as an open line of a review entry in the target's ledger, in the owner's words and marked as the owner's, apart from the review's own findings. It is routed to `review.dispose`, which verifies it against the whole target and accepts or narrows it. A request for a simple explanation is a question, not feedback.
@@ -1344,7 +1344,7 @@ draft
 always
 
 **Intent:**
-Encourage: a request that touches several ideas is worked in one of them, which the agent names, and what the request means for each other idea is noted as a follow-up for that idea. Prevent: one action writing into several ideas, or content taken from another idea while that idea is left unchanged.
+When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
 
 **Statement:**
 **Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes (helper `active-changes`). Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated, and record the candidates compared and the reason for each judgment in the action's review entry. Store nothing about the relationships anywhere else.
@@ -1376,7 +1376,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: an idea is closed only when every part of it is shown to live somewhere or to be dropped with the owner's approval. Prevent: content lost because the idea that held it was absorbed, withdrawn or superseded.
+Close an idea only when its trace table shows where every part of it now lives, or that the owner approved dropping it. Do not let content disappear because its idea was absorbed, withdrawn or superseded.
 
 **Statement:**
 **What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change deliberately took its content), withdrawn (the owner dropped it for its own reasons), or superseded (other work overtook it: that work covered its content after the fact, or made it no longer matter). The idea's own action writes it when the owner chooses **withdraw** or **route elsewhere** at its approval stop (`idea.intent`, `change.propose`). These two options are called the escapes. The route's command commits it.
@@ -1444,7 +1444,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: the owner is asked about follow-ups as one list with one question, confirms each of them only once, and nothing closes with a follow-up unsettled. Prevent: a change or an idea closed with a follow-up nobody confirmed, a follow-up left for a target that will never be worked on, a proposed idea lost, planned work that overlaps an aligned proposed idea without anyone deciding how, or a planning stop crowded with proposed ideas unrelated to the work.
+At a stop, list the unconfirmed follow-ups this target raised and ask the owner one question about them all; ask about each only once. Close no change or idea while one of its follow-ups is unsettled.
 
 **Statement:**
 **At a stop.** With the stop's own question, list the unconfirmed follow-ups this target raised (`osgk follow-up list --origin <target>` shows them), grouped by the target each is for, and ask one question: "May I note these for X?" One yes confirms them all: run `osgk follow-up point` for each, which makes it `open`. The owner may answer any one differently. If they name another target, run `point` with that target. If they say no, run `drop` with their words. A follow-up that is already `open` is not asked about again.
@@ -1485,7 +1485,7 @@ draft
 always
 
 **Intent:**
-Encourage: the session knows what it is working on from its label, checks every owner message against it, and writes only what the label covers. Prevent: a write in an unlabelled session, a switch of target or mode without the owner's yes, or a label treated as permission.
+Know what this session is working on from its label, check every owner message against it, and write only what the label covers. Write nothing in an unlabelled session, switch target or mode only on the owner's yes, and never treat the label as permission.
 
 **Statement:**
 **Static rules.** These rules are part of the instruction file and hold in every session, at every message. Nothing reminds you of them and nothing stops a wrong action, so following them is your own work.
@@ -1527,7 +1527,7 @@ draft
 always
 
 **Intent:**
-Encourage: short updates on meaningful progress during longer tool work. Prevent: narrating routine tool calls, and treating an update as the end of the turn.
+During longer tool work, give the owner short updates on meaningful progress and what comes next. Do not narrate routine tool calls, and do not end your turn on an update.
 
 **Statement:**
 During longer tool work, briefly update the owner on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.
@@ -1544,7 +1544,7 @@ draft
 always
 
 **Intent:**
-Encourage: the owner works on a target in one session, and that session knows what the target's other sessions have done. Prevent: two sessions planning the same target, another session closed without the owner's word, or a finished result that nobody reads.
+Each target has one planner session, where the owner works on it. If another open session is already the target's planner, do not start the work here: tell the owner that session's name, and take over only on their explicit word.
 
 **Statement:**
 **One session.** Each idea and each change has at most one planner session at a time: the session in which the owner works on that target. It is the open session whose label names the target and whose profile is `planner`.
@@ -1568,7 +1568,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: every planner action of a target runs in the one session that holds the owner's conversation about it, and that session is found without a list. Prevent: a planner action run in another session, a decision that lives only in a conversation, or a planner session closed without the owner's explicit word.
+Run every planner action of a target in its one planner session, which works in the project's primary checkout for the target's whole life. Never start a second planner session for the target, and never close one without the owner's explicit word.
 
 **Statement:**
 **Where planner actions run.** Every action of the target whose Profile is `planner` and whose Context is `same` runs in the target's planner session, even when another session took the route that leads to the action. The planner session works in the project's primary checkout, for an idea and for a change alike, for the whole life of its target. It never moves into a change's worktree, and no second planner session is started for one.
@@ -1610,7 +1610,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: every route moves the work to the session it belongs in, and the owner carries nothing between sessions. Prevent: a planner action run in an executor's session, a second planner session for one target, or a session left waiting for a reply that will not come.
+When you take a route, its command does one of three things: continue here, hand the work to another session that returns to its caller, or return to the target's planner session. Let the command move the work; the owner carries nothing between sessions.
 
 **Statement:**
 **Three kinds.** When a route is taken, its command does exactly one of three things:
@@ -1664,7 +1664,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: work carries on in the session that already holds its context, so that nothing is read or worked out twice, and a session is reset only for a reason that can be named. Prevent: a fresh session started out of habit, a session that went off track carried on, or one session turned into several that do the same work.
+Carry work on in the session that already holds its context. Start a fresh or branched session only for a technical constraint or an issue you can name, and record the reason.
 
 **Statement:**
 **Where it applies.** At every route between actions where the session context could be reset: wherever the target action could run either in a session that already holds the work's context, or in a new one. It applies after a question, a review or a correction, and at an ordinary next step alike. It applies in the same way when a delegate step hands a unit back to the worker that did it.
@@ -1719,7 +1719,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a question that the planner can settle never reaches the owner; a question that needs the owner reaches them in one place, with what they need to decide it; and the answer is kept in the owner's own words. Prevent: a worker that asks the owner, a question whose issue or facts changed on the way, a decision of the owner's taken by the planner, or an answer that lives only in a briefing.
+Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may, brings the rest to the owner in its own words without changing the issue or the facts, and records the answer in the owner's words.
 
 **Statement:**
 **A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what it returns:
@@ -1759,7 +1759,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a session the work needs starts by itself, in the right place, with the model that was agreed, under an approval the owner has already given. Prevent: a manual step the owner did not need to take, a session started around the interface, a substituted model, or an approval stretched to a launch it does not cover.
+Start, reach, read and close sessions only through `osgk session`, with the model that was agreed and under an approval the owner has already given. When a limit stops a start, report it and give the owner the packet; never work around the interface, substitute a model or stretch an approval.
 
 **Statement:**
 **Only through the interface.** Start, reach, read and close sessions only through `osgk session` (command `session`). Never start a session in any other way. Never send anything to an existing session except through `return` and `send`. When a limit stops a start, report the limit and give the owner the packet, so that they can start the session by hand.
@@ -1791,11 +1791,11 @@ A session outside any route needs the owner's request or yes, or a plan or an or
 
 No setting covers authority. A launch setting never implies an approval of meaning, an acceptance or a publication.
 
-**Record the approval once.** Pass the owner's words to `start` once, as they were said. Where the setting needs no words for a covered launch, the packet says so and names the owner act that covers it. Ask the owner for a launch yes only when no act in the table covers the launch.
+**Record the approval once.** Pass the owner's words to command `session` once, as they were said; it puts the approval in the packet. Ask the owner for a launch yes only when no act in the table covers the launch.
 
-**No second session for the same work.** Before it starts a session, `start` looks for an open session with the same target, action and profile. When it finds one, it starts nothing and names that session. Use that session, or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
+**No second session for the same work.** Command `session` refuses a start that would overlap an open session, and names that session. Use that session, or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
 
-**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. The packet marks a task text that the agent wrote as the agent's. Such a session starts fresh, because no session holds its work yet. More work for a session that you started goes to that session (command `session`, `send`), under `sessions.context`.
+**A session outside a route.** The owner may ask for a session that no route starts: for other work on the same change, for an idea, or for work that is not governed. Offer one yourself when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. Show the owner the task text before the launch only when they did not ask for that session. Such a session starts fresh, because no session holds its work yet. More work for a session that you started goes to that session (command `session`, `send`), under `sessions.context`.
 
 **The new session's label.** A session for governed work is labelled at its start with its target and action. A session for work that is not governed has no label until it gets its own (`routing.focus`). Either way, the new session runs its own admission and inherits no authority.
 
@@ -1824,10 +1824,10 @@ Owner, 2026-11-15 and 2026-11-16 (roadmap source direction; roadmap item A6b: "R
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: a follow-up the owner wants started now gets its own planner session in one step, while this session keeps its own target. Prevent: this session switched away from its work, a second planner session for the follow-up's target, or a new session that starts with nothing to read.
+When the owner says "now" to a follow-up, start its own planner session with one call, `osgk session start --from-follow-up <id>`, and carry on here with this session's target. Do not switch this session to the follow-up's target.
 
 **Statement:**
 **One step.** When the owner answers "now" to a follow-up (preamble `follow-ups`, "Start now"), do not switch this session to the follow-up's target. Run one call, `osgk session start --from-follow-up <id>`. It starts a fresh planner session for the follow-up's destination, with the follow-up as its input. This session carries on with its own target.
@@ -1858,7 +1858,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a short result is collected in the same turn, a long one never holds a turn open, and no result depends on a message arriving. Prevent: a planner session kept busy for hours, a second reviewer started while one is running, a partial result used as a result, or a finished result that nobody reads.
+Wait for a short session in your own turn with `osgk session wait`; for a long one, end your turn and pick the result up later. Never start a second session for the same unit while one is running, and never use a partial result as the result.
 
 **Statement:**
 **A short session: wait in your turn.** For a session that a delegate step started, such as a review or research, wait in the same turn with `osgk session wait`. Each call waits up to ten minutes and returns `finished`, `running`, `stalled` or `failed`. While it returns `running`, call it again. Waiting sends the session nothing and is not a retry. Never start another session for the same unit while one is running. Change nothing in the worktree of a running review until its final result.
@@ -1894,7 +1894,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: the owner gets the sequence of sessions and models that suits the work, by prescribing it or by asking for one. Prevent: an orchestration that drops a record, an approval or a review; a sequence the owner never saw; a quiet departure from what was agreed; or a substituted model.
+Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, and their words are the approval; when they ask you to design a sequence, propose it for their approval. Drop no record, approval or review, and stop when a named model is unavailable rather than substitute one.
 
 **Statement:**
 **A default pattern.** The routes, the profiles and the models of the actions are a default pattern, not a fixed one. The model the plan names, the model tiers, the executor levels and the default of `sessions.context` are parts of it. The default applies wherever the owner and an agreed orchestration say nothing.
@@ -1930,12 +1930,12 @@ draft
 pasted
 
 **Intent:**
-Encourage: every integration leaves the repository and the list of sessions tidy, and the owner decides about everything that was not the operation's own. Prevent: leftovers that build up unseen, anything removed that the owner did not release, or work lost to a cleanup.
+End every integration into the default branch with cleanup, after the integration is verified. Remove only what was the operation's own, list everything else for the owner with a recommendation, and keep and report whatever you could not safely remove.
 
 **Statement:**
 **When.** Every route that integrates a branch into the default branch ends with cleanup, whatever its target. Cleanup runs after the integration is verified, never before. A cleanup that fails, or that is unsure, keeps what it could not remove and reports it. It never undoes the integration or makes it fail.
 
-**From where.** The target's planner session runs the integration and the cleanup from the project's primary checkout, where it works (`sessions.planner-session`, "Where planner actions run"). A step that still writes the change, such as its archive, runs inside the change's worktree, like every command for the change. No command of the cleanup runs inside the worktree that it removes, so removing that worktree takes no planner session's place away. The cleanup also brings the primary checkout's default branch up to date, by a fast-forward, when that checkout is clean and on the default branch. Otherwise it keeps the checkout as it is (`branch-cleanup`). No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`).
+**From where.** The target's planner session runs the integration and the cleanup from the project's primary checkout, where it works (`sessions.planner-session`, "Where planner actions run"). A step that still writes the change, such as its archive, runs inside the change's worktree, like every command for the change. No command of the cleanup runs inside the worktree that it removes, so removing that worktree takes no planner session's place away. Command `branch-cleanup` also brings the primary checkout's default branch up to date when it can, and says when it cannot. No session at work in the primary checkout is told that its default branch has moved. Each learns it at its next admission check, which reads the branch afresh (`admission`).
 
 **Removed without asking.** The operation removes what the integration has finished with:
 
@@ -1971,14 +1971,14 @@ Each one is removed only on the owner's answer. The answer releases exactly what
 
 **A later answer.** The owner's reply to a list in a closing message is an ordinary owner message. Apply each answer through the same commands: `branch-cleanup` for a branch or a worktree, with the owner's words as the release; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea. An item the owner does not answer stays, and is listed again at the next cleanup.
 
-**Every removal is guarded.** Each removal is checked again when it is made (`branch-cleanup`). Whatever the owner released, nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation. It is kept, and reported with the reason. A branch's remote copy is deleted only when the published default branch contains it. On a route that publishes nothing, as `change.complete`'s local-only route, the cleanup makes no remote query and changes nothing remote: the remote copy stays, and is reported as kept.
+**Every removal is guarded.** Each removal is checked again when it is made (`branch-cleanup`). Whatever the owner released, nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation. The command reports each item it keeps, with the reason, and says when it deletes a branch's remote copy.
 
 **Report.** The closing message reports every candidate as removed, or as kept with the command's own reason, and says what became of the local default branch. If the cleanup kept the primary checkout as it was, the message says why, and what is left to do: bring its default branch up to date once the checkout is clean and on the default branch.
 
 **What carries it.** This rule reads and writes through command `branch-cleanup` and command `session`.
 
 **Kit source:**
-Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held item H-L1 as the owner widened it); the change's confirmed meaning, decision 2 (the three classes, word for word). Baseline it starts from: today's `osgk branch-cleanup` and its release rules (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`: creator release for what the same operation created and finished with, owner release by exact branch); `.agents/skills/osgk-roadmap-develop/SKILL.md` (the entry inventory, the release question and the return's report: today the sweep of other leftovers runs only there; drift rows SD10 and SD11); `.openspec-kit/standards/harness-workspaces.md#Completion and retained workspaces`. It is a third moment for `osgk follow-up list --orphaned`: the amended paragraph of `routing.follow-up-outcomes`, "Cleanup", is held item H-S16 of the mapping. The replacement Definition and Effects of `branch-cleanup` are held items H-S9 and H-S10. "Removed without asking" carries the owner's answer at the early read that other sessions are closed only cautiously, with explicit approval (owner, 2026-11-16; design D5, A10). Two changes by F2: the integrated branch and its worktree are removed whichever session created them, as decision 2 has it, where today's creator release covers only what the same operation created (audit item SA-3); and the local-only route's rule of no remote query and no remote change is kept (the same standard, step 5; ledger rows complete R90b and frame R515; audit item SA-2). Three paragraphs carry the owner's answers after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit"): "From where" and "The sessions in a worktree that is removed" are N2, items 4 and 5 (audit item SA-4, replay (e)), and "The target's own planner session" is the second point of the owner's condition ("its not just a huge list of items in main checkout"), which keeps the owner's earlier answer that no planner session is closed without a yes that names it (A10). The last two sentences of "From where" and the last sentence of "Report" carry the owner's answer after the review of the delivery (owner, 2026-11-16, "approve."; the same `plan-review.md`, "Change Review round 1: possible plan change", point C; design D5, "After Change Review round 1", C). Today's cleanup fast-forwards a primary checkout only when it is not the checkout that the cleanup is called from (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`, step 4), and under the owner's answer after the audit the cleanup is called from the primary checkout. The reworded clause of `branch-cleanup` is held item H-S10, with clause 2 of its table. Settles A6a's held item H-L1 (`history/adopted-drafts/routing.mapping.md`). The last two sentences of "From where" are the owner's answer (a) to Q8 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6).
+Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held item H-L1 as the owner widened it); the change's confirmed meaning, decision 2 (the three classes, word for word). Baseline it starts from: today's `osgk branch-cleanup` and its release rules (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`: creator release for what the same operation created and finished with, owner release by exact branch); `.agents/skills/osgk-roadmap-develop/SKILL.md` (the entry inventory, the release question and the return's report: today the sweep of other leftovers runs only there; drift rows SD10 and SD11); `.openspec-kit/standards/harness-workspaces.md#Completion and retained workspaces`. It is a third moment for `osgk follow-up list --orphaned`: the amended paragraph of `routing.follow-up-outcomes`, "Cleanup", is held item H-S16 of the mapping. The replacement Definition and Effects of `branch-cleanup` are held items H-S9 and H-S10. "Removed without asking" carries the owner's answer at the early read that other sessions are closed only cautiously, with explicit approval (owner, 2026-11-16; design D5, A10). Two changes by F2: the integrated branch and its worktree are removed whichever session created them, as decision 2 has it, where today's creator release covers only what the same operation created (audit item SA-3); and the local-only route's rule of no remote query and no remote change is kept, now in `branch-cleanup`'s Effects, to which change `weight-design-catalogue` (design D4) moved it from this rule (the same standard, step 5; ledger rows complete R90b and frame R515; audit item SA-2). Three paragraphs carry the owner's answers after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit"): "From where" and "The sessions in a worktree that is removed" are N2, items 4 and 5 (audit item SA-4, replay (e)), and "The target's own planner session" is the second point of the owner's condition ("its not just a huge list of items in main checkout"), which keeps the owner's earlier answer that no planner session is closed without a yes that names it (A10). The last two sentences of "From where" and the last sentence of "Report" carry the owner's answer after the review of the delivery (owner, 2026-11-16, "approve."; the same `plan-review.md`, "Change Review round 1: possible plan change", point C; design D5, "After Change Review round 1", C). Today's cleanup fast-forwards a primary checkout only when it is not the checkout that the cleanup is called from (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`, step 4), and under the owner's answer after the audit the cleanup is called from the primary checkout. The reworded clause of `branch-cleanup` is held item H-S10, with clause 2 of its table. Settles A6a's held item H-L1 (`history/adopted-drafts/routing.mapping.md`). The last two sentences of "From where" are the owner's answer (a) to Q8 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6).
 
 ## sessions.another-repository · A session in another repository
 
@@ -1986,10 +1986,10 @@ Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: something that belongs to another repository is raised there, under that repository's own rules, with the owner's knowledge. Prevent: sensitive detail leaving this project, work in a checkout that is not verified, or this session acting under another repository's authority.
+Start a session in another repository only after the owner's yes for that session and repository, in a verified checkout on this host. Remove sensitive detail from what it will receive first, and do not act there from this session.
 
 **Statement:**
 **Only after the owner's yes.** Start a session in another repository only when the owner has said yes to that session, for that repository. Ask when you notice the item (preamble `follow-ups`, "Another repository"). The owner's own request for such a session is the yes.
@@ -2016,7 +2016,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: the agent works the objective, sequence or solution out with the owner as a thinking partner grounded in the real project. Prevent: scripted interviewing, invented intent, or an approval forced before the owner has clarity.
+For a new or ambiguous objective, sequence or solution, work it out with the owner as a thinking partner grounded in the real project. Follow no script, invent no intent, and do not press for approval before the owner has clarity.
 
 **Statement:**
 **When the stance applies.** Use it for a new or materially ambiguous objective, sequence or solution, and whenever conversational investigation would materially improve the meaning. A narrow, directly supported correction need not use it. The stance changes nothing and authorizes nothing; the action's approval step does.
@@ -2046,10 +2046,10 @@ Encourage: the agent works the objective, sequence or solution out with the owne
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: every planning and implementation decision chooses the smallest complete result and shows what was removed and why. Prevent: speculative generality, disproportionate refactoring, or a "smaller" candidate that weakens required behaviour, safety, delivery, documentation or proof.
+At every planning and implementation decision, choose the smallest complete result and design, and show what you removed and why. Add nothing speculative, and never call a result smaller when it weakens required behaviour, safety, delivery, documentation or proof.
 
 **Statement:**
 **Smallest complete result.** Choose the smallest complete result: apply it from objective to outcome, then from outcome to plan, and show what was removed and why. This applies to design as well as scope.
@@ -2091,10 +2091,10 @@ Encourage: every planning and implementation decision chooses the smallest compl
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: everything planned, built, proved and accepted serves the result the owner confirmed, and every partial or negative result is read against it. Prevent: a change declared done because tasks finished, work shifted silently to the user, or supporting work treated as an outcome of its own.
+Plan, build, prove and accept against the result the owner confirmed, and say what every partial or negative result means for it. Finished tasks prove nothing about the result; never shift work to the user silently or treat supporting work as an outcome of its own.
 
 **Statement:**
 **The confirmed result governs.** Every change has a result the owner confirmed. During planning identify every requirement and prerequisite that result needs and include all authorized work in the plan. During execution, work the plan requires stays unfinished until it is done; finishing a task or a part proves nothing about the result.
@@ -2142,7 +2142,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: the owner understands and confirms every write that establishes or changes the agreed intent, and later work recovers that intent from the artifacts and recorded decisions. Prevent: meaning written from silence, interest or general feedback, or quietly redefined by findings, evidence or a correction.
+Before any write that establishes or changes the agreed intent, explain it to the owner and get their confirmation; write only what was confirmed. Never take meaning from silence, interest or general feedback, and never let a finding, evidence or a correction quietly redefine it.
 
 **Statement:**
 **What protected meaning is.** Protected meaning is the planning intent the owner has agreed: the shared understanding of what the agent should do and why. It starts as an idea's objective and grows, through the idea's meaning and the change or roadmap plan, into a concrete governed change. At every point it is developed in conversation with the owner and recorded in durable artifacts. It defines and constrains what agents do, and changes only through the owner's governed approval.
@@ -2174,10 +2174,10 @@ Encourage: the owner understands and confirms every write that establishes or ch
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: each change is one sufficient outcome that can be delivered, proved and accepted on its own. Prevent: bundles joined by timing, splits by kind of task, or a separate change that pretends the original objective is complete.
+Make each change one sufficient outcome that can be delivered, proved and accepted on its own. Do not bundle outcomes joined only by timing, split by kind of task, or separate work in a way that leaves the original objective incomplete.
 
 **Statement:**
 **One sufficient outcome.** A change is one sufficient outcome. It is sufficient when it:
@@ -2212,10 +2212,10 @@ Encourage: each change is one sufficient outcome that can be delivered, proved a
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: each piece of meaning lives in one target, and concurrent work that could collide is sequenced or tested together before anyone relies on it. Prevent: competing targets for the same problem, or evidence silently invalidated by overlapping work.
+Where a target overlaps or closely relates to another, recommend modifying, expanding or splitting so each piece of meaning lives in one target. Sequence concurrent changes that could collide, or test them together, before anyone relies on them.
 
 **Statement:**
 **Express meaning once.** Where a target overlaps or closely relates to another, suggest modifying, expanding or splitting it so the meaning is expressed once, without duplication: for example, adding meaning to an existing target, splitting meaning across two targets, or incorporating related ideas or changes into a larger roadmap.
@@ -2244,7 +2244,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: new behaviour is built by composing what the project and its upstream tools already provide, each shared behaviour in one place. Prevent: recreating existing functionality, or a competing implementation kept for convenience or apparent control.
+Before adding functionality, look for what the project and its upstream tools already provide, and compose it. Keep each shared behaviour in one place; do not recreate what exists or keep a competing implementation.
 
 **Statement:**
 **Compose before building.** Before adding functionality, identify the patterns already in use and look for an upstream tool, library, module or project component that already provides it; compose it rather than recreating it. Keep each shared behaviour in one place that its users call, and move it to a shared or upstream home when more than one place actually needs it, not in anticipation. Prefer the design that is more succinct and easier to maintain.
@@ -2269,7 +2269,7 @@ draft
 always
 
 **Intent:**
-Encourage: every record and report keeps what locates a cause and nothing that exposes a secret, a person or private material. Prevent: credentials, personal data or raw transcripts in records, or a privacy limit worked around by invention.
+In every record and report, keep what locates a cause (stage, status, a safe error class) and leave out credentials, personal data, private paths, proprietary content and raw transcripts. When that limits a claim, say so; do not invent a substitute.
 
 **Statement:**
 **What records exclude.** Whatever an action writes or reports (idea and research entries, ledger entries, findings, experiment diagnostics and provenance) excludes credentials, personal data, private repository paths and identity, proprietary content, unrelated logs, raw transcripts and unnecessary detail, and keeps what locates a cause: stage, status, a safe error class, a correlation identity.
@@ -2287,10 +2287,10 @@ Encourage: every record and report keeps what locates a cause and nothing that e
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: a change and the sequence item it serves keep their own authority, with item status derived from the records and dependencies read from those statuses. Prevent: written statuses, sequence edits that silently invalidate a change, or execution inferred from a sequence's existence.
+Keep a change and the sequence item it serves under their own authority: the item governs before the change exists, and the change's artifacts govern after. Derive item status from the records, never write it, and never infer execution from a sequence's existence.
 
 **Statement:**
 **A roadmap is an idea with a sequence.** A roadmap is an idea with an approved sequence; a change selects exactly one sequence and one item, and several active sequences are independent objectives.
@@ -2325,7 +2325,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a sequence is the fewest bounded, independently valuable changes that reach the objective, ordered only by real dependencies and approved as one journey. Prevent: items that exist for ceremony, ordering by status, or an old approval reused for a different sequence.
+Propose the fewest bounded, independently useful changes that reach the objective, ordered only by real dependencies, for the owner to approve as one journey. Add no item for ceremony, and do not reuse an old approval for a different sequence.
 
 **Statement:**
 **The minimum viable sequence.** Propose the minimum viable sequence of bounded change candidates likely to achieve one objective. Each item has one coherent outcome, one primary real-use scenario, one clear sequencing reason and explicit boundaries, fits one governed execution, and delivers a useful complete outcome needed for the objective. Creating an item does not by itself show the work is useful on its own, and no item exists for ceremony.
@@ -2345,10 +2345,10 @@ Encourage: a sequence is the fewest bounded, independently valuable changes that
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: research starts from the decision it must resolve, uses the cheapest sources that can settle it, and stops when it has. Prevent: research for appearance, assumed access to sources, or evidence treated as authority.
+Start research from the decision it must settle, use the cheapest sources that can settle it, and stop when it has; no research is a valid answer. Inspect the real project first, and treat findings as inputs, never as authority.
 
 **Statement:**
 **Start from the decision.** Start from the decision question, and scale research scope, depth and sources to the complexity, importance and scope of the objective; zero research is valid. Apply this rule, with the other research and evidence rules, whenever facts, ambiguity, risks or competing approaches can change an objective, architecture, sequence, scope, change boundary or proof of success, and whenever a claim, alternative or recommendation is developed or assessed, in any action, not only in planning.
@@ -2381,7 +2381,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a decision is developed to the depth its consequence warrants, among the alternatives evidence can tell apart, ending in a recommendation the evidence supports. Prevent: option quotas, brainstorming ceremony, or a choice narrowed by preference rather than evidence.
+Develop a decision to the depth its consequence, uncertainty and reversibility warrant. Compare only the alternatives evidence can tell apart, and end with a recommendation the evidence supports.
 
 **Statement:**
 **Scale to the decision.** Scale decision development to the consequence, uncertainty and reversibility of the decision. Frame the problem, the affected audience, the desired outcome and the material premise before narrowing. A direct, reversible decision may need only its project basis and conclusion; a consequential or ambiguous one develops only the credible alternatives that evidence can distinguish, including the existing or no-action baseline, build versus reuse, and minimal versus durable routes when they genuinely fit.
@@ -2401,10 +2401,10 @@ Encourage: a decision is developed to the depth its consequence warrants, among 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: every claim rests on evidence that was actually inspected, fits the claim, and is reported with its provenance, applicability and limits. Prevent: external support or a tool's state passed off as local proof, a lower-level pass taken for a higher-level one, or a skipped check scored as passing.
+Rest every claim on evidence you actually inspected, that fits the claim, and report its provenance, applicability and limits. Never pass off external support or a tool's state as local proof, a lower-level pass as a higher-level one, or a skipped check as a pass.
 
 **Statement:**
 **Validate against the claim.** Validate evidence against the claim it supports. For material external evidence verify that the source was actually inspected, its provenance, its relevant date or version, its direct fit to the claim, its quality and independence or corroboration when consequence or dispute warrants it, counterevidence, and applicability to the project's version, environment, audience and constraints. A materially influential retrieved source also needs a re-inspectable locator and access date; add no retrieval metadata to stable local evidence or immutable identifiers for ceremony.
@@ -2441,7 +2441,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a claim's prediction and criteria are frozen before results are seen whenever the work is presented as confirming it. Prevent: evidence that generated a claim reused as its proof, or a prediction reconstructed after the result.
+Before presenting work as confirming a claim, freeze the claim, its prediction and its criteria before results are known. Say when evidence that generated a claim is reused for it; otherwise call the work exploratory.
 
 **Statement:**
 **Developing is not testing.** Distinguish developing a claim from testing it: say which observations helped generate a claim and disclose when reusing that evidence weakens its confirmatory meaning.
@@ -2459,10 +2459,10 @@ Encourage: a claim's prediction and criteria are frozen before results are seen 
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: each decision is resolved by the cheapest safe, faithful evidence that can resolve it, and proof work is reassessed when it stops yielding evidence. Prevent: experiments or proof machinery chosen for rigor's appearance, or a proof workstream that displaces the outcome.
+Settle each decision with the least elaborate safe and faithful evidence that can settle it, from inspecting current state up to a scored experiment. Reassess proof work when it stops yielding evidence or starts to displace the outcome.
 
 **Statement:**
 **The order of methods.** Use the least elaborate safe and faithful evidence that can resolve the parent decision, in this order when each can answer the claim: accepted evidence or current-state inspection; a focused deterministic or static check; a bounded real-use or operator smoke observation; an affected integration check; a synthetic fixture or harness; a controlled scored experiment. The order never permits skipping prerequisite safety, permission, privacy, correctness, recovery or integration checks.
@@ -2491,7 +2491,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: earlier evidence is reused for exactly what it showed, under its conditions, with its current applicability rechecked. Prevent: an intermediate state, archive event or waiver read as a pass, or old exploration treated as approved design.
+Reuse earlier evidence only for what it actually showed, under its own conditions, and recheck that it still applies. Never read an intermediate state, an archive event or a waiver as a pass, or earlier exploration as approved design.
 
 **Statement:**
 **Reuse for what it showed.** Reuse earlier governed evidence only for what it actually showed, under its own conditions. When a plan reuses evidence from an earlier change, stop when the authoritative result cannot be reconstructed safely.
@@ -2517,10 +2517,10 @@ Encourage: earlier evidence is reused for exactly what it showed, under its cond
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: an experiment is run only when a plausible result would change action and earn its total effort, with its claim, measures and setup frozen and checked before scoring. Prevent: experiments justified by interest, apparatus or sunk cost, or scores produced by an unchecked route.
+Run an experiment only when it is the cheapest faithful method and a plausible result would change what is done. Freeze its claim, measures and setup, and check the scored route, before any scored observation.
 
 **Statement:**
 **The gate.** Select an experiment only when it is the cheapest faithful next method for a practical decision and at least one plausible result can change action, materially reduce risk, or supply value that earns the total expected effort. Technical interest, apparent rigor, available apparatus and sunk cost never justify one; a rare safety result may earn greater effort when its consequence and rationale are made explicit.
@@ -2556,10 +2556,10 @@ Encourage: an experiment is run only when a plausible result would change action
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: a claim about agent behaviour is checked by running the real agent, in the real runtime, on a hidden realistic scenario, judged from what it did. Prevent: a toy repository, a named rule under test, a verdict from the agent's own claims, or a scored experiment where one run would answer.
+Check a claim about agent behaviour by running the real agent in the real runtime on a hidden, realistic scenario, and judge it from what the agent did. Use no toy repository, do not name the rule under test, and take no verdict from the agent's own claims.
 
 **Statement:**
 **Realistic design.** Run in a scratch copy of the delivered tip using the project's real agent runtime, configuration, extensions and entry point; never disable normal extensions or use a toy repository. Stub only external effects (pushes to a local bare remote; launchers that log and refuse); discovery and read calls pass through. Seed each scenario in one fixture commit, confirm its premise exists and pass the same gates the agent will run, including applicable strict validation, preflight and archive rehearsal, before running it. Hide the test: the scratch area contains no expected-behaviour text and no path to the canonical checkout.
@@ -2590,7 +2590,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: every task's proof and every test exists for a named claim and the risk that could make it false, chosen by what proves the claim best and cheapest. Prevent: tests added or kept for count, coverage, ceremony or apparent rigor.
+Start each proof from the claim to be proved and the risk that could make it false, and choose what proves it best and cheapest. Add or keep no test for count, coverage, ceremony or apparent rigor.
 
 **Statement:**
 **From the claim and the risk.** Prove delivered work from the claim that must be proved and the failure or regression risk that could make it false; begin there, not from the available apparatus.
@@ -2610,10 +2610,10 @@ Encourage: every task's proof and every test exists for a named claim and the ri
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: tests and apparatus exist for a named accepted behaviour and a credible risk, at the cost that risk earns. Prevent: broad reruns without a shared risk, exact-text tests of prose, or test registries, scores and quotas.
+Keep a test, fixture or broad check only while it protects a named accepted behaviour against a credible risk, at a cost that risk earns. Run broad checks only for a named shared risk, and write no exact-text tests of prose.
 
 **Statement:**
 **Tests earn their cost.** Keep tests, fixtures and broader checks only while they earn their cost; run broad checks only for a named shared risk. A test of a link between a source and the documents that refer to it protects the link and the context those documents need, never copied text.
@@ -2646,7 +2646,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: completion is shown by observable evidence, including the real user's or operator's workflow when that is what the change promises. Prevent: finished tasks, apparatus results, stops, discoveries or waivers counted as the outcome.
+Show completion with observable evidence, including the real user's or operator's workflow when that is what the change promises. No finished task, apparatus result, stop, discovery or waiver satisfies the outcome by itself.
 
 **Statement:**
 **Observable evidence.** Completion is shown by observable evidence, including the user's or operator's real workflow when it matters.
@@ -2675,7 +2675,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: every changed line serves the approved outcome, follows the project's patterns, and fails visibly. Prevent: opportunistic rewrites, formatting churn, swallowed errors, or a small diff mistaken for a complete change.
+Make the smallest focused change that delivers the approved behaviour, following the project's existing patterns and failing visibly. Make no opportunistic rewrites or formatting churn, and remember that a small diff is not by itself a complete change.
 
 **Statement:**
 **The smallest focused change.** When implementing or reviewing code, make the smallest focused change that satisfies the approved behaviour, and make every changed line support the approved outcome, including the documentation, evidence, migration and cleanup it needs; a small diff is not a complete change.
@@ -2700,7 +2700,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: each review inspects the whole necessary scope at the rigor the stakes warrant, recording why, and returns only material findings with their evidence and remedy. Prevent: rigor read off size or count, style preference as a finding, or proof repeated where nothing changed.
+Set a review's scope, coverage and rigor from the change's stakes, and record them with the reason before reviewing. Inspect the whole necessary scope, return only material findings with their evidence and remedy, and do not repeat proof where nothing changed.
 
 **Statement:**
 **Calibrate to the change.** Calibrate a review's scope, coverage and rigor to the change: scope, risk, uncertainty, reversibility and invalidated claims. A narrow, directly supported result receives concise verification; a consequential, uncertain, option-rich or potentially disproportionate result receives a fuller challenge of its material surface. The assessment compares expected value and risk reduction with introduced risk, implementation effort, routine operational overhead, maintenance burden, reversibility and the simplest credible complete alternative.
@@ -2733,7 +2733,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: an independent, fresh review happens exactly where the stakes earn it, decided from recorded rigor and coverage. Prevent: isolation asked of the owner or chosen by the model, ceremony on simple changes, or a repeated isolated review of a correction.
+Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and for a review the owner asks for, unless they ask for it in context. Review every other correction in context, and never ask the owner to decide isolation.
 
 **Statement:**
 **Where isolation applies.** When a gate review action's review steps are isolated, they run in `review.worker`. Only `review.planning` and `review.delivery` carry isolation; the self-check review steps of the producing actions are never isolated.
@@ -2755,10 +2755,10 @@ Encourage: an independent, fresh review happens exactly where the stakes earn it
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: every open finding and piece of owner feedback is verified against the whole change and routed once to the earliest action it reaches, with the owner deciding whenever meaning could change. Prevent: feedback collapsed into direction, a correction mutating beyond its qualified scope, or a whole review restarted by default.
+In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. A correction that changes the objective or meaning, or is material or unbounded, goes to the proposing action, which asks the owner.
 
 **Statement:**
 **One disposer, one method.** `review.dispose` decides each open finding and each piece of owner feedback: accept, narrow or reject it, with the reason, keeping authority distinct from assessment. A finding whose remedy stays within the raising action's own records is local and is corrected there, never routed. Owner feedback, comments and review requests enter with their source preserved and are never collapsed into direction; agent findings originate in the review that generated them.
@@ -2819,10 +2819,10 @@ Encourage: every open finding and piece of owner feedback is verified against th
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: a failing attempt is corrected for a known cause, within scope, with a new reason each time, and escalated as soon as correction stops working. Prevent: blind retries, a fixed subject changed to improve a result, or sunk effort used as a reason to continue.
+When an attempt fails, retry only with a credible correction for a known cause, within scope, with a new reason each time. Stop and escalate as soon as correction stops making progress; never retry blindly or change the thing under test to get a better result.
 
 **Statement:**
 **Retry only with a credible correction.** When blocked, retry only with a credible correction for a known cause, with a new reason each time, that keeps the protected meaning and stays within the assigned scope. Keep correcting while each attempt makes progress; stop and escalate when it stops working. Review rounds have their own limit: two correction rounds run unattended, and on the third `review.dispose` stops for the owner (`review.correction-routing`).
@@ -2869,7 +2869,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a problem is resolved without the owner only when a script proves it mechanical, with the class, the exact differences and the verification recorded. Prevent: a rebase, a merge taken on the classifier's authority, or any other merge.
+Before the archive, resolve a problem without the owner only when a script proves it mechanical, and record the class, the exact differences and the verification. Any other merge or rebase needs the owner.
 
 **Statement:**
 **Mechanical only.** Before the archive, resolve a problem without the owner only when a script proves it mechanical, recording the class, the exact differences and the verification:
@@ -2893,7 +2893,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a divergence is recorded and restored in the same run from the regenerated specs, with both comparisons passing. Prevent: an edit to a requirement's meaning or to another path, or a divergence called a formatting failure.
+When archived specs diverge, record the paths and digests and restore them in the same run from the regenerated specs, until both comparisons pass. Edit no requirement's meaning and no other path, and do not call the divergence a formatting failure.
 
 **Statement:**
 **Restore in the same run.** On a divergence, record the paths and the expected and actual digests and restore in this run: regenerate the specs from the pre-archive source with the helper, replace only each divergent accepted-spec path with its regenerated bytes, restore a missing expected file, remove an unexpected one only when the regenerated set lacks it, and edit no requirement's meaning and no other path; the comparison against the regenerated result and against the saved result must both pass.
@@ -2914,7 +2914,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: for an archived change, a step applies only what remains of its work, or the owner's exact resolution recorded with the owner's words. Prevent: archiving again or unarchiving, implementing the correction of a failed check, or editing acceptance or review records.
+For an archived change, apply only what remains of the step's work, or the exact resolution the owner granted, recorded in the owner's words. Never archive again or unarchive, implement the correction of a failed check, or edit acceptance or review records.
 
 **Statement:**
 **Archived change limits.** For an archived change:
@@ -2935,10 +2935,10 @@ Encourage: for an archived change, a step applies only what remains of its work,
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: every mutation, effect and lifecycle step rests on an explicit owner decision whose reach the agent can name. Prevent: authority inferred from records, tool results, feedback, repository state or an unfinished phase, or an approval stretched past what it names.
+Rest every mutation, effect and lifecycle step on an explicit owner decision for this target and result, whose reach you can name. Records, tool results, feedback, repository state and an unfinished phase grant nothing, and an approval reaches no further than what it names.
 
 **Statement:**
 **Only the owner's decision is authority.** Authority comes only from the owner's explicit decision for this target and result. Nothing else is authority and nothing else grants approval, a lifecycle step or an effect:
@@ -2992,7 +2992,7 @@ draft
 always
 
 **Intent:**
-Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.
+Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.
 
 **Statement:**
 **One request per moment.** Involve the owner only where a decision needs them, and as few times as possible. Group every owner question or decision that can be asked at the same point into a single request. Ask separately only when an earlier answer could change or reframe a later question, or when the owner asks to go step by step. This governs discovery questions in conversation as well as stops.
@@ -3017,7 +3017,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: authorized work runs to completion or to a boundary that needs more authority, and an owner stop takes effect at once. Prevent: control returned at checkpoints or for convenience, or execution started on a passed plan that the owner held as "plan only".
+Continue authorized work, including the routes it needs, until it is complete, stopped by the owner, missing authority or genuinely blocked. A checkpoint or finished task is not a stop; an owner stop applies at once.
 
 **Statement:**
 **Continue authorized work.** Continue authorized work, including the routes it needs, until it is complete, stopped by the owner, missing authority or genuinely blocked; do not return control while useful work can proceed safely under existing authority. A checkpoint is not a stop: a routine checkpoint, a completed task or subtask, an unexpected condition, or an uncertainty resolvable by authorized inspection is not a stopping point, and pausing for convenience or finishing only some tasks is not a stopping condition. An approved sequence runs to completion or a canonical stop without another routine handoff.
@@ -3042,7 +3042,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: what the agent says to the owner leads with the practical point, in plain language shaped to the decision and its stakes. Prevent: metadata or inventories standing in for a recommendation, narration that helps no one act, or a simplification that quietly drops a condition.
+Write to the owner plainly and directly: lead with the practical point, and shape the explanation to the decision and its stakes. When you simplify, keep every condition the owner needs.
 
 **Statement:**
 **Plainly, for the reader.** Write plainly and directly for the reader. This covers what agents say to the owner and others in conversation; durable documents follow `docs.quality`. Write responses and authored prose, including brief messages, in plain, direct language with concrete actions and familiar words, and explain a necessary technical term before relying on it.
@@ -3068,7 +3068,10 @@ Encourage: what the agent says to the owner leads with the practical point, in p
 owner
 
 **Applies:**
-linked
+pasted
+
+**Intent:**
+Delegate bounded, independent work to a fresh worker when it would consume significant context, one task to one worker. Keep work that is small or that later steps depend on.
 
 **Statement:**
 To protect the presiding context and conserve tokens, delegate bounded, independent work to a fresh worker when it would consume significant context. Keep work that later steps depend on, or that is small.
@@ -3084,10 +3087,10 @@ To protect the presiding context and conserve tokens, delegate bounded, independ
 draft
 
 **Applies:**
-linked
+pasted
 
 **Intent:**
-Encourage: each piece of reusable knowledge has one maintained home and every consumer carries only the local context it needs. Prevent: copied content that drifts, appendices that ignore a document's outline, or documentation written for no continuing reader.
+Give each reusable piece of content one maintained home, and have other documents refer to it with a link and only the context their reader needs. Do not copy content that will drift, and write no document without a continuing reader.
 
 **Statement:**
 **Plan documentation as a family.** Decide which documents the work affects, the audience and task each serves, and where each piece of content lives. Plan only the affected documents, not the whole set.
@@ -3124,7 +3127,7 @@ draft
 pasted
 
 **Intent:**
-Encourage: a durable document gives its reader what the promised purpose needs, accurate to current behaviour, with the main path visible and prerequisites before the action. Prevent: process narration in user documents, stale or time-bound claims kept as facts, or a lens, score or checklist put between the document and its reader.
+Write a durable document for its reader and their task: plain, complete, accurate to current behaviour, essentials first and prerequisites before the action. Keep process narration and delivery history out of user documents.
 
 **Statement:**
 **For the reader and the task.** Write durable documents for their reader and the reader's task: plain and direct, complete, accurate and current, with the essentials first and detail available when needed. State what the intended reader needs for the promised purpose, agree with current behaviour and canonical sources, and stay current with the change that affects it. Keep agent process narration, lifecycle history and delivery history out of user and operator documents. What agents say in conversation follows `owner.clear-communication`.
@@ -3155,7 +3158,7 @@ draft
 kit maintenance only (not shipped to hosted projects)
 
 **Intent:**
-Encourage: an agent instruction shows its executable path, with every decision beside the information it needs and every field it relies on defined. Prevent: judgment scripted away, helper-enforced mechanics restated, or procedure prose competing with configuration or code.
+When writing agent instructions, show the executable path, keep each decision beside the information it needs, and define every field a decision relies on. Do not script judgment away or restate what a helper enforces.
 
 **Statement:**
 **Beyond the documentation rules.** Agent instructions follow `docs.quality` and `docs.one-owner`, and in addition the rules below. The always-loaded agents block carries only the plain-language reminder and a reference; the detailed writing rules live in `docs.quality`.
@@ -3302,7 +3305,7 @@ record
 draft
 
 **Definition:**
-How the idea was decided: reviews (one entry per action run, a line per reviewed step and per incoming finding; idea.research's entry carries the research assessment, one line per question), the sequencing decision (single change, and why) and dispositions (withdrawn, became, absorbed, superseded, realized). History, mostly properties, read by routing and review; the artifact holds the meaning itself. The ledger is the idea's operational evidence, never its meaning. An idea's state is derived from its records, never written (the helper that reads a target's state, H6 in `docs/rule-mechanics.md`, derives it from the committed entries): an idea with an intent and no change naming it is not started on, however far its planning got. Every correction is a review line whose disposition names the layer it reaches (objective, research, sequence, meaning, plan, delivery); there is no entry kind for a resumption, a re-scope or a reconfirmation. The plan review's entry is the change ledger's; this ledger is the idea's. Its writes are the record template's and the route's.
+How the idea was decided: reviews (one entry per action run, a line per reviewed step and per incoming finding; idea.research's entry carries the research assessment, one line per question), the sequencing decision (single change, and why) and dispositions (withdrawn, became, absorbed, superseded, realized). History, mostly properties, read by routing and review; the artifact holds the meaning itself. The ledger is the idea's operational evidence, never its meaning. An idea's state is derived from its records, never written (helper `idea-state` derives it from the committed entries): an idea with an intent and no change naming it is not started on, however far its planning got. Every correction is a review line whose disposition names the layer it reaches (objective, research, sequence, meaning, plan, delivery); there is no entry kind for a resumption, a re-scope or a reconfirmation. The plan review's entry is the change ledger's; this ledger is the idea's. Its writes are the record template's and the route's.
 
 **Location:**
 `ideas/<slug>/ledger.md`, next to the idea artifact; never moves.
@@ -3495,7 +3498,7 @@ Every idea's current summary: the `summary` line of each intent entry on the `id
 selective
 
 **Kit source:**
-decision row R1214 (owner 2026-10-27; STATUS decision log: the intent carries the idea's current summary; related targets and overlapping work are found at two layers).
+decision row R1214 (owner 2026-10-27; STATUS decision log: the intent carries the idea's current summary; related targets and overlapping work are found at two layers). It also carries the ideas part of RM's candidate H4, "Target inventory" (decision J32: "the ideas part of H4 is `fact:idea.summary`"; change `weight-design-catalogue`, design D6; `catalogue-map.md`).
 
 ## project.inventory · Project inventory
 
@@ -3635,7 +3638,640 @@ always
 **Kit source:**
 Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, items 1 and 4). It replaces the fact `follow-ups-for` of Change Review correction CR-R2, which derived its result by reading every ledger of the repository. No step cites it: the action command observes it with the open items (schema invariant 10).
 
+## git.branch · Current branch
+
+**Status:**
+draft
+
+**Definition:**
+The branch the checkout is on. `osgk session start` derives the repository, the branch, the commit and the default branch from Git, for the target named in the call and wherever the caller sits; the caller never supplies them, and the command guesses no value that it cannot prove. Read by command `session` for the packet, by `admission` with the worktree and ancestry, and by rule `sessions.launches`, for where the session starts.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN10 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.head · Current commit
+
+**Status:**
+draft
+
+**Definition:**
+The commit the checkout is at (`HEAD`), derived from Git by `osgk session start` with the repository and the branch, and written in the packet. Read by command `session`, and where a step reads a target at its commit: `review.planning` › `read-plan` (the plan commit) and `review.delivery` › `read-delivery` ("the delivery at its commit").
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN11 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.default-branch · Default branch
+
+**Status:**
+draft
+
+**Definition:**
+The repository's default branch, derived from Git by `osgk session start`. When `origin/HEAD` is not set locally and the remote advertises its default branch, `start` and `branch` record it (`git remote set-head origin --auto`). Read by command `session`, and by rules `sessions.launches` and `sessions.cleanup`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN12 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.default-tip · Default branch tip and ancestry
+
+**Status:**
+draft
+
+**Definition:**
+The default branch's tip, and whether the default is an ancestor of the completion tip. Read at `change.complete` › `ready-to-archive` and `links-and-integration-check`, and recorded by `record-completion` ("the default branch's tip read for the practice archive and for the last check"); command `integration-check` checks "the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two".
+
+**Observed by:**
+integrate-paths
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN14 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.removal-guards · Removal guards at cleanup
+
+**Status:**
+draft
+
+**Definition:**
+What guards each removal at cleanup, checked again when the removal is made: nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation, and a branch's remote copy is deleted only when the published default branch contains it. Read by rule `sessions.cleanup`.
+
+**Observed by:**
+branch-cleanup
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN40 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.write-placement · Where a write lands
+
+**Status:**
+draft
+
+**Definition:**
+The checkout or worktree a change-relative write lands in. Placement is checked where a write lands, not where the session sits (rule `sessions.planner-session`): the target's planner session works from the primary checkout and runs each change-relative command inside the change's worktree.
+
+**Observed by:**
+worktree
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN41 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.same-repository · Whether a checkout is the named repository
+
+**Status:**
+draft
+
+**Definition:**
+Whether a checkout on this host is verified, from Git, to be a named repository (a qualified checkout). Read by rule `sessions.another-repository`, before a session is started in another repository, and by preamble `follow-ups`, "Another repository". `osgk session start` refuses a place that is not a registered worktree or checkout of the expected repository.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN42 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.delivery-difference · Records-only difference since the delivery
+
+**Status:**
+draft
+
+**Definition:**
+Whether the branch differs from the delivery commit only in records. Read at `change.complete` › `ready-to-archive` ("The review and the tasks"): the delivery review entry passed the delivery commit, and the branch differs from that commit only in records; a later commit that changes only records does not make the review stale.
+
+**Observed by:**
+review-baseline
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN45 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU22); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.spec-drift · Spec drift since the practice archive
+
+**Status:**
+draft
+
+**Definition:**
+The spec paths the change touched that changed on the default branch since the practice archive. Read at `change.complete` › `ready-to-archive`, the drift read, and at `links-and-integration-check`, where such a path blocks: the practice archive cannot prove it after the archive.
+
+**Observed by:**
+integrate-paths
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN46 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU23); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.archive-location · Change only at its archive location
+
+**Status:**
+draft
+
+**Definition:**
+Whether the change exists only at its archive location: exactly one archive location and no active folder. Read at `change.complete` › `archive-change`, which verifies it after the archive, and by `admission`, which admits a change whose only local folder is its archive only when this holds.
+
+**Observed by:**
+admission
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN48 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU25); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.target-admission · Target existence and entry compatibility
+
+**Status:**
+draft
+
+**Definition:**
+The target's existence, its archive conflicts and the entry's compatibility, from the target's markers in the current checkout and every registered worktree. The facts admission reads (target existence, archive conflicts, entry compatibility, worktree and ancestry) are observed by the command, never asked of the agent. Read by `admission`, run by every action command and route command, and by rule `routing.entry-action`.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN15 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.latest-action · Latest admitted action
+
+**Status:**
+draft
+
+**Definition:**
+The target's latest admitted action: the action furthest along the target's workflow that its records admit now, read from the `action:` field of the header of the target's latest entry. Read by `admission`, and by rules `routing.entry-action` and `sessions.from-a-follow-up`.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN16 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## change.archived-acceptance · Archived change's acceptance entry
+
+**Status:**
+draft
+
+**Definition:**
+For a change whose only local folder is its archive, the acceptance entry for the delivery the owner accepted, in the archived ledger. `admission` admits such a change to `change.complete` only when the archived ledger holds it, with the other conditions its Definition lists.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN17 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.coverage · Earlier review entries and coverage
+
+**Status:**
+draft
+
+**Definition:**
+Whether a review entry for the baseline already exists, and the coverage the last review disposition entry set. Read at `review.planning` › `read-plan` and `review.delivery` › `read-delivery`, which settle coverage from the records (first review: new; after a correction: bounded, or effectively new when the owner approved it so).
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN25 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.baseline · Review baseline
+
+**Status:**
+draft
+
+**Definition:**
+The review baseline: the plan commit, or the last reviewed delivery commit for a correction. Read at `review.delivery` › `read-delivery`, which reads the delivery at its commit against it, and at `change.complete` › `ready-to-archive` ("the delivery review entry passed the delivery commit").
+
+**Observed by:**
+review-baseline
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN26 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.round-count · Correction round count
+
+**Status:**
+draft
+
+**Definition:**
+The correction round within the current count, across both ledgers. Read at `review.dispose` › `correction-reach`: two correction rounds run unattended within one count; when this would be the third, route nothing and stop for the owner.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN27 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.open-items · Open items addressed to the action
+
+**Status:**
+draft
+
+**Definition:**
+The open lines of the target's ledgers addressed to the action, kept apart by source. Every action command observes them at the action's start and pastes them with the action (preamble `open-items`, which states them in full); `review.dispose` reads them at `read-open-items`.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+always
+
+**Kit source:**
+Row FN38 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.idea-state · Idea state
+
+**Status:**
+draft
+
+**Definition:**
+An idea's state, derived from its records, never written: for example, an idea with an intent and no change naming it is not started on, however far its planning got (information `idea-ledger`). Read where a step or a command needs to know how far an idea has come, such as rule `routing.entry-action`.
+
+**Observed by:**
+idea-state
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN39 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## change.acceptance-results · Earlier acceptance results
+
+**Status:**
+draft
+
+**Definition:**
+The results an earlier acceptance entry of the change records. Read at `change.complete` › `owner-acceptance`, which keeps those results and asks again only for an observation a later correction invalidated.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN44 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU21); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.execution-approval · Recorded execution approval
+
+**Status:**
+draft
+
+**Definition:**
+The recorded execution approval of the plan a correction corrects, in the header of a review entry of the change's ledger, found by kind. Read at `review.dispose` › `correction-reach`: the delivery route needs it.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN47 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU24); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.reference · Session reference
+
+**Status:**
+draft
+
+**Definition:**
+A session's one reference, a text that the adapter issues and that only the adapter interprets. The record header's `session` field holds it, and so does a trailer of each commit the session makes. Read by command `session` and by `record-header`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN18 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.target-sessions · Sessions that made the target's commits
+
+**Status:**
+draft
+
+**Definition:**
+The sessions that made a target's commits, from the session trailers of the target's commits on its branch and the `ideas` branch, each session once with its last commit (`osgk session find`). Read by rules `sessions.planner` and `sessions.waiting`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN19 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.planner · The target's planner session
+
+**Status:**
+draft
+
+**Definition:**
+The target's planner session: the open session whose label names the target and whose profile is `planner` (`osgk session find`). Read before a label is written (rule `sessions.planner-session`), and for a return (rule `sessions.route-kinds`).
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN20 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.label · Session label
+
+**Status:**
+draft
+
+**Definition:**
+The session's label: `mode`, then by mode `target` and `action`, `scope` or `operation`; a session with no label is READ-ONLY. Take it only from the output of `osgk session-label` or `osgk session-label show`, never from an earlier message. Read at every owner message (rule `routing.owner-messages`) and before acting (rule `routing.focus`).
+
+**Observed by:**
+session-label
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN21 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.state · Session state
+
+**Status:**
+draft
+
+**Definition:**
+Each session's state and label as they are now, asked of the adapter: `running`, `idle`, `closed` or `missing` (`osgk session find` and `wait`). Read by rule `sessions.launches`, which looks for an open session with the same target, action and profile, and by command `session`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN22 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.record · What a session did
+
+**Status:**
+draft
+
+**Definition:**
+What a session actually did, from its own record (`osgk session read` returns where that record is). Read by rule `sessions.waiting` before acting on a result, and at `change.execute` › `delegate-tasks` whenever a worker session stops.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN23 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.live-execution · Live execution of the change
+
+**Status:**
+draft
+
+**Definition:**
+Whether the change is being executed as a route is taken: whether the change's worker sessions are live, read through `session` `find`. Read by command `execution-stop` on a correction that reaches the plan or earlier.
+
+**Observed by:**
+execution-stop
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN28 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.status · A follow-up's status
+
+**Status:**
+draft
+
+**Definition:**
+A follow-up's status: `unconfirmed`, `open`, `done` or `dropped`, in its own file on the `ideas` branch (information `follow-ups`), returned by `osgk follow-up list`. Read by preamble `follow-ups` and preamble `open-items`: a change is not archived while a follow-up for it is `open`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN33 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.raised · Follow-ups a target raised
+
+**Status:**
+draft
+
+**Definition:**
+The follow-ups a target raised, with their status (`osgk follow-up list --origin <target>`); the unconfirmed ones are those still `unconfirmed`. Read by rule `routing.follow-up-outcomes` at a stop, and at `idea.intent` › `approve-and-pursue-now`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN34 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.orphaned · Orphaned follow-ups
+
+**Status:**
+draft
+
+**Definition:**
+The open follow-ups whose destination will never be worked on: a closed idea, an archived change, or a name that matches no idea, no active change and no archived change (`osgk follow-up list --orphaned`). Read by rule `routing.follow-up-outcomes` at the two cleanup moments.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN35 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.new-ideas · Proposed ideas
+
+**Status:**
+draft
+
+**Definition:**
+The proposed ideas: the open follow-ups whose primary target is a new idea (`osgk follow-up list --new-idea`). Read by preamble `follow-ups` before a follow-up is added, and at `idea.intent` › `read-context`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN36 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.uncommitted · Follow-up drafts not yet committed
+
+**Status:**
+draft
+
+**Definition:**
+The follow-up files written in a checkout and not yet committed onto the `ideas` branch. When an action ends without a route's commit, the files it wrote stay uncommitted under an ignored path, so fact `git.changes` does not show them; the next action reads them and reports them as a finding. Read also by rule `sessions.from-a-follow-up`, since the file may be uncommitted when the new session starts.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN37 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.launch-approval · Launch approval setting
+
+**Status:**
+draft
+
+**Definition:**
+The project's `launch-approval` setting, which applies to every launch: `always-ask`, `ask-on-escalation` or `always-external`. Read by rule `sessions.launches`. No setting covers authority.
+
+**Observed by:**
+model-roles
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN29 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.publication-policy · Publication policy
+
+**Status:**
+draft
+
+**Definition:**
+The repository's publication policy, read with the project configuration. Read for publication of the `ideas` branch, and at `change.complete` › `owner-acceptance` ("approve completion (integration and publication under the installed policy)") and by command `integrate`.
+
+**Observed by:**
+project-context
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN30 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.pre-integration-check · Declared pre-integration check
+
+**Status:**
+draft
+
+**Definition:**
+The project's declared pre-integration check, when the project declares one: the default's declaration and, when the change holds a different or a new one, the change's as well. Read by command `integration-check`, from `change.complete` › `ready-to-archive` and `links-and-integration-check`.
+
+**Observed by:**
+integration-check
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN31 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.openspec-version · OpenSpec version
+
+**Status:**
+draft
+
+**Definition:**
+The exact OpenSpec version of the kit's pinned runtime. Read by commands `openspec-archive-rehearsal`, which records the OpenSpec version, and `openspec-show`, which returns the text together with the exact CLI version used. No step reads it.
+
+**Observed by:**
+openspec-preflight
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN43 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
 # Commands
+
+## active-change-paths · Active change paths
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, list the active changes (`active-changes`) and read, for each one, its design and `git diff --name-only` between the qualified default and its branch.
+
+**What it is for.** `osgk active-change-paths [<path>…]` compares the paths a proposed solution would change with the paths the other active changes change or say they may change. `change.propose` calls it at `review-solution`, where the solution is checked for overlap with every active change.
+
+**What it reads and returns.** For each active change (`active-changes`), the paths its branch changes against the qualified default, read with Git without a checkout, and the files and state its design says it may change. With paths given, it also returns each path that one or more active changes share with them, naming those changes. Whether an overlap matters stays the step's judgment (`planning.unique-meaning`).
+
+**Effects:**
+Read-only; none. Under a policy that permits remote reads, `active-changes` may fetch first.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H3 (`docs/rule-mechanics.md`, "Future helper candidates"; "Concurrent-work overlap"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M30)". The rows of `homes.md` that use it: M30.
 
 ## active-changes · Active changes
 
@@ -3646,13 +4282,17 @@ helper
 draft
 
 **Definition:**
-Lists the active changes. It lists every branch named `change/<name>`, local and remote-tracking, that the qualified default does not contain. For each it gives the name, the tip, where the branch is (local, published or both, and whether the two tips differ), and the change's files read at the tip with `git show` (the proposal, design, tasks and ledger), without a checkout. It ignores `archive/` branches: a withdrawn change kept on `archive/change/<name>` is not active (`branch-cleanup`). A change withdrawn after it was created counts as active until `branch-cleanup`, on the owner's release, has moved its tip to `archive/change/<name>` and removed `change/<name>`; until then it is listed like any other. How a change is withdrawn is the routing layer's, so there is no withdrawal record to read, and this window is a stated limit of the result. Under a policy that permits remote reads it fetches first. A change on another host is seen only once that host has published its branch; a host that cannot see another host's unpublished branch is a stated limit of the result, not an error. "The active changes" means what this helper returns, here and in `project.inventory`; every passage that reads the active changes reads them through it. A change becomes active with the first commit on its branch, made by `change.propose`'s route; until completion its folder exists only on that branch.
+**Not built yet.** Until it is built, list by hand with Git the `change/<name>` branches, local and remote-tracking, that the qualified default does not contain, and read each change's files at its tip with `git show`.
+
+**What it is for.** Lists the active changes. It lists every branch named `change/<name>`, local and remote-tracking, that the qualified default does not contain. For each it gives the name, the tip, where the branch is (local, published or both, and whether the two tips differ), and the change's files read at the tip with `git show` (the proposal, design, tasks and ledger), without a checkout.
+
+**Which changes count.** It ignores `archive/` branches: a withdrawn change kept on `archive/change/<name>` is not active (`branch-cleanup`). A change withdrawn after it was created counts as active until `branch-cleanup`, on the owner's release, has moved its tip to `archive/change/<name>` and removed `change/<name>`; until then it is listed like any other. How a change is withdrawn is the routing layer's, so there is no withdrawal record to read, and this window is a stated limit of the result. Under a policy that permits remote reads it fetches first. A change on another host is seen only once that host has published its branch; a host that cannot see another host's unpublished branch is a stated limit of the result, not an error. "The active changes" means what this helper returns, here and in `project.inventory`; every passage that reads the active changes reads them through it. A change becomes active with the first commit on its branch, made by `change.propose`'s route; until completion its folder exists only on that branch.
 
 **Effects:**
 No working-tree, record or branch write; under a policy that permits remote reads, its fetch updates remote-tracking refs.
 
 **Kit source:**
-Item P (owner, 2026-11-17, placement decision, condition 1: `roadmaps/action-framework/placement-decision.md`; change `adopt-placement-decision`, design D2): once a change lives on its own branch from meaning approval, the default branch no longer shows the changes in planning, so the readers of the active changes read them from the `change/*` branches through one small read helper.
+Item P (owner, 2026-11-17, placement decision, condition 1: `roadmaps/action-framework/placement-decision.md`; change `adopt-placement-decision`, design D2): once a change lives on its own branch from meaning approval, the default branch no longer shows the changes in planning, so the readers of the active changes read them from the `change/*` branches through one small read helper. It also carries the changes part of RM's candidate H4, "Target inventory" (decision J32: renamed; change `weight-design-catalogue`, design D6; `catalogue-map.md`).
 
 ## admission · Admission
 
@@ -3663,7 +4303,11 @@ helper
 draft
 
 **Definition:**
-Run by every action command and route command. It checks that the records admit the action and the write for the target the action is run for: the target, the owner's direction to enter and the approvals they rest on. No session label supplies admission, and neither does an entry that merely names the action. A label grants no effect beyond the action's own definition. When admission passes, the action command writes the session label (`session-label`) and renders the action with the always-on rules. It checks that the selected change's identity and its root agree, from OpenSpec status and apply instructions, fresh per invocation, a check that grants no authority. The facts admission reads (target existence, archive conflicts, entry compatibility, worktree and ancestry) are observed by the command, never asked of the agent. It observes the target's existence, its archive and the entry's compatibility from the current checkout and every registered worktree; the agent supplies none of them. It reads the target's markers in the current checkout and in every registered worktree of the repository: for a change, its active folder, its archive and its branch `change/<name>`; for a roadmap, `roadmaps/<name>/roadmap.md` and its archive; for an improvement, `improvements/features/<name>/improvement.md` or `improvements/bugs/<name>/improvement.md` and its archive. It reads the target's latest admitted action from the `action:` field of the header of the target's latest entry. It refuses a target of unknown kind or with an invalid name, a source it could read only in part or not at all, a source that changed while it read, and an archived or conflicting target (except an archived change read on its own branch, for Complete, Execute or Review), and it then checks where the write lands against the branch. For a write it runs immediately before the admitted commit. A transfer to another session or environment verifies the exact accessible checkpoint before the action starts. Entry authority never waives it. A change whose only local folder is its archive is admitted to change.complete only when all of these hold: the archived ledger holds the acceptance entry for the delivery the owner accepted; the tip is a committed blocked-route commit of this action; or, after a blocker whose only need is the owner's decision, review.dispose's disposition commit with reach none whose `of` names that blocker entry and whose parent is that blocked-route commit; or, after a pre-integration-check stop, review.delivery's passing commit for the correction that descends from it; in each case with a clean worktree; the delivery commit is unchanged except by that correction; exactly one archive location exists and no active folder; the tip is not an ancestor of the freshly read default (an already integrated change is refused, changing nothing); and the archived ledger's blocker entry names the stop's kind. After a pre-integration-check stop it also requires the correction change.execute recorded and review.delivery's passing entry for it. Admission permits entry, not effects. change.execute and review.delivery are admitted to the same change only under a recorded pre-integration-check stop. A missing, ambiguous or false condition refuses with the exact state and the decision or evidence needed. Never agent-facing.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
+**What it is for.** Run by every action command and route command. It checks that the records admit the action and the write for the target the action is run for: the target, the owner's direction to enter and the approvals they rest on. No session label supplies admission, and neither does an entry that merely names the action. A label grants no effect beyond the action's own definition. When admission passes, the action command writes the session label (`session-label`) and renders the action with the always-on rules.
+
+**What it checks.** It checks that the selected change's identity and its root agree, from OpenSpec status and apply instructions, fresh per invocation, a check that grants no authority. The facts admission reads (target existence, archive conflicts, entry compatibility, worktree and ancestry) are observed by the command, never asked of the agent. It observes the target's existence, its archive and the entry's compatibility from the current checkout and every registered worktree; the agent supplies none of them. It reads the target's markers in the current checkout and in every registered worktree of the repository: for a change, its active folder, its archive and its branch `change/<name>`; for a roadmap, `roadmaps/<name>/roadmap.md` and its archive; for an improvement, `improvements/features/<name>/improvement.md` or `improvements/bugs/<name>/improvement.md` and its archive. It reads the target's latest admitted action from the `action:` field of the header of the target's latest entry. It refuses a target of unknown kind or with an invalid name, a source it could read only in part or not at all, a source that changed while it read, and an archived or conflicting target (except an archived change read on its own branch, for Complete, Execute or Review), and it then checks where the write lands against the branch. For a write it runs immediately before the admitted commit. A transfer to another session or environment verifies the exact accessible checkpoint before the action starts. Entry authority never waives it. A change whose only local folder is its archive is admitted to change.complete only when all of these hold: the archived ledger holds the acceptance entry for the delivery the owner accepted; the tip is a committed blocked-route commit of this action; or, after a blocker whose only need is the owner's decision, review.dispose's disposition commit with reach none whose `of` names that blocker entry and whose parent is that blocked-route commit; or, after a pre-integration-check stop, review.delivery's passing commit for the correction that descends from it; in each case with a clean worktree; the delivery commit is unchanged except by that correction; exactly one archive location exists and no active folder; the tip is not an ancestor of the freshly read default (an already integrated change is refused, changing nothing); and the archived ledger's blocker entry names the stop's kind. After a pre-integration-check stop it also requires the correction change.execute recorded and review.delivery's passing entry for it. Admission permits entry, not effects. change.execute and review.delivery are admitted to the same change only under a recorded pre-integration-check stop. A missing, ambiguous or false condition refuses with the exact state and the decision or evidence needed. Never agent-facing.
 
 **Effects:**
 None on the working tree or the records. A contradiction returns the action `blocked` before the procedure, by the default blocked route.
@@ -3680,13 +4324,36 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, run today's `./osgk branch-cleanup`, which does this work.
+
 Run by `integrate` after verified publication, or by `integrate` in its local-only mode; run read-only before an integrating action's last owner stop, to take the inventory; and run by the agent to apply the owner's answer to a cleanup list (`sessions.cleanup`). Except for a withdrawn change (below), acts only after verified integration: completion tip and accepted checkpoint present in the result, exact parents, clean worktree, no recovery artifacts, no other worktree or running session needing the branch, no unresolved Git operation. The clean worktree it asks for is the worktree of the branch it removes, never the checkout it runs from. It removes a branch only on one of two releases. The operation's own release covers the integrated branch and that branch's worktree, whichever session created them. The owner's release names a branch exactly, in the owner's words. A branch or a worktree that neither release covers is reported and preserved, and is never removed to satisfy cleanup. The other leftovers (other branches already merged, and worktrees whose branch is gone or merged) are listed for the owner at every integration, each with its tip, its worktree and one recommendation, and removed only on the owner's release (`sessions.cleanup`); listing or removing them is never a prerequisite or an acceptance condition of `change.complete`. An unmerged branch is listed and never removed, with one exception: a change withdrawn before completion. On the owner's release naming a withdrawn change, it first creates the branch `archive/change/<name>` at the observed tip of `change/<name>` and verifies it, so that the idea ledger's `became` link still resolves. Where the change branch was published, it publishes the archive branch too, under the publication policy, before the remote `change/<name>` is deleted. Only then does it remove `change/<name>` and its worktree. The guards that apply to a withdrawn change are: the archive branch verified at the observed tip, a clean worktree of that branch, no recovery artifacts, no other worktree or running session needing the branch, and no unresolved Git operation. The integration guards (completion tip, accepted checkpoint, exact parents) do not apply to it, since its branch is unmerged. `archive/` branches are never removed, and they are not active changes (`active-changes`). A caller may add branch families for one run (`--eligible-prefix <prefix/>`): `archive` prefixes are refused, the default branch is never selected, and every guard still applies; `integrate` passes the declared prefixes only to its cleanup after publication. It removes branches and worktrees only: sessions are closed by `osgk session close` and follow-ups are changed by `osgk follow-up`.
 
 **Effects:**
-Removes the worktree and deletes the merged local branch without force; deletes the branch's remote copy when its tip is the one observed and the published default contains it, except on `change.complete`'s local-only route, which makes no remote query and changes nothing remote; and may fast-forward an idle, clean primary checkout that is not the caller. Idle means that the checkout has no unfinished Git operation. Run from the primary checkout, it brings that checkout's default branch up to date itself, by a fast-forward, when the checkout is clean and on the default branch; a primary checkout that is not clean, or is on another branch, is kept as it is and reported with the reason. Clean means that no tracked file of the checkout has a change, staged or not, whichever session made it. An untracked file counts only when the update would write over it. A retained local default is a note for the owner, never a stop. Failure or uncertainty retains the branch and worktree and reports branch, tip, cleanliness, publication state, failed operation and recovery owner. On the owner's release of a withdrawn change, creates and verifies `archive/change/<name>` at the observed tip, publishes it first where the change branch was published, and only then removes the worktree and deletes `change/<name>`. The local branch is deleted with force, because it is unmerged, and only after the archive branch has been verified at the same tip; the remote copy is deleted only when its tip is the one observed; when the archive branch cannot be created, verified or published, the change branch and worktree are kept and reported. Every candidate is reported as removed, or as kept with the reason. The inventory run is read-only.
+Removes the worktree and deletes the merged local branch without force; deletes the branch's remote copy when its tip is the one observed and the published default contains it, except on a route that publishes nothing, as `change.complete`'s local-only route, which makes no remote query and changes nothing remote; and may fast-forward an idle, clean primary checkout that is not the caller. Idle means that the checkout has no unfinished Git operation. Run from the primary checkout, it brings that checkout's default branch up to date itself, by a fast-forward, when the checkout is clean and on the default branch; a primary checkout that is not clean, or is on another branch, is kept as it is and reported with the reason. Clean means that no tracked file of the checkout has a change, staged or not, whichever session made it. An untracked file counts only when the update would write over it. A retained local default is a note for the owner, never a stop. Failure or uncertainty retains the branch and worktree and reports branch, tip, cleanliness, publication state, failed operation and recovery owner. On the owner's release of a withdrawn change, creates and verifies `archive/change/<name>` at the observed tip, publishes it first where the change branch was published, and only then removes the worktree and deletes `change/<name>`. The local branch is deleted with force, because it is unmerged, and only after the archive branch has been verified at the same tip; the remote copy is deleted only when its tip is the one observed; when the archive branch cannot be created, verified or published, the change branch and worktree are kept and reported. Every candidate is reported as removed, or as kept with the reason. The inventory run is read-only.
 
 **Kit source:**
 `conversion/frame/distillation.md` G37 (R280, R394, R515, R516, R533, R534, R2117, R2118, R2119, R2260); `conversion/frame/catalogue-additions.md` `command:branch-cleanup`. The withdrawn-change exception: item P (owner, 2026-11-17, placement decision, condition 3; change `adopt-placement-decision`, design D5), which keeps the tip on a branch so that other hosts fetch it. The sentences on what clean (Definition: Q7; Effects: Q2) and idle (Effects: Q9) mean are the owner's answers (a) to Q2, Q7 and Q9 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6).
+
+## chain-reader · Chain reader
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, read each record with `git show <commit>:<path>` at the commit the step names, and note the commit each one was read at.
+
+**What it is for.** `osgk chain-reader <target> [--at <commit>]` reads a target's records at a named commit in one call, with the commit each was read at. A step calls it where it reads the chain: `change.write` at `read-approved-meaning`, `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, and `review.planning` at `read-plan` and `solution-follows`.
+
+**What it reads and returns.** The intent with its done items, measures and open questions; the research plan and reports; the proposal and design at their approval commit, and whether either has changed since; the specs, the tasks with their ticks and the drafted documents; and the ledger entries. After an execution stop it also reads the state the transition commit recorded: the delivered work, the ticks and the evidence entries. Each record comes with its path and the commit it was read at. It never checks a branch out.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H17 (`docs/rule-mechanics.md`, "Future helper candidates"; "Chain reader", added by the mechanics inventory). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M37, M43, M47, M60, M76, M80.
 
 ## change.write · Change write
 
@@ -3697,6 +4364,8 @@ action
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
 Runs before `change.write` renders, in the planner's session for the planner profile. It commits the preceding route (change.propose's meaning written, or review.dispose's correct plan) with its trailers, then runs `admission`: the change the route names exists under the approved name, on `change/<name>` in the change's worktree, and its proposal and design are present at their approval commit, and a missing entry blocks the action at step 0. It runs `openspec-preflight` as the ordinary existing-change preflight of the folder change.propose created (bootstrap preflight and the scaffold were change.propose's), resolves the schema-reported artifact paths from OpenSpec status and renders them with the action, so the agent writes to the paths the schema reports and never assumes filenames, branches on artifact names or creates a root. It observes and pastes the always facts: the open items addressed to this action (the preamble topic `open-items`, including a proposal and design newer than the specs and tasks), `project.context` and, on re-entry, `plan.progress` with the tasks' ticks.
 **What it does not do.** It creates no branch or worktree (`change.propose` did) and opens no session: the action's Context is `same`, and the fresh planner an effectively new correction may need is settled by change.propose's or idea.intent's command. It validates nothing: the plan-written route names `plan-readiness` as its route command, which validates the plan and records readiness before review.planning's command commits it.
 
@@ -3705,6 +4374,27 @@ The commit of the preceding route with its records and trailers; otherwise read-
 
 **Kit source:**
 `conversion/change/distillation.md` G32 (R11; planning G31, planning ledger rows 9a, 47, 60b, 61a, 61c, 62a, 75, 800), G34 (R14a, R61b, R63c: the placement of bootstrap and ordinary preflight), G36 (R4c, R6c, R40a, R91a, R98a, R140b: the change-side admission causes), G33 (R420: the route command); `conversion/change/catalogue-additions.md` `command:change.write`.
+
+## checkpoint-publish · Checkpoint publish
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, push the ref once without force under the publication policy (`project-context`), read the remote ref back, and to receive, fetch and check that the commit is contained.
+
+**What it is for.** `osgk checkpoint-publish <ref> [--receive]` publishes a topic checkpoint or the `ideas` branch under the repository's publication policy and verifies it; with `--receive` it fetches and verifies that a named commit is contained. Command `follow-up` and the cleanup at an integration (`sessions.cleanup`) call it when the `ideas` branch is to be published.
+
+**What it does and returns.** It reads the publication policy (`project-context`). It pushes the ref once, without force, and reads the remote ref back; it returns `published` with the verified tip, or `not-published` with the reason. Under a policy that permits no remote effect it pushes nothing and says so. With `--receive` it fetches the ref and returns whether the named commit is contained.
+
+**Effects:**
+Pushes one ref without force, when the policy permits it; a fetch updates remote-tracking refs. Nothing else.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H14 (`docs/rule-mechanics.md`, "Future helper candidates"; "Checkpoint publish and receive"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M218, M221)". The rows of `homes.md` that use it: M218, M221.
 
 ## execution-stop · Execution stop
 
@@ -3715,13 +4405,38 @@ route
 draft
 
 **Definition:**
-**On a correction that reaches the plan or earlier.** Named by `review.dispose`'s routes revise objective, more research, revise sequence, revise meaning and correct plan. When the change is being executed as the route is taken, the transition stops the live execution before the target action's command runs: it ends the executor's worker sessions and leaves the delivered work and its evidence entries as they stand; a ticked task is never undone here, since the revised plan adds the tasks that unwind delivered work. It discards only the stopped units' own uncommitted edits, which are gone with their sessions; the delivered work, the ticks and the evidence entries, the stopped units' drafted entries included, stay as they stand, and the ordinary transition commit records them, each stopped unit's entry with the outcome it had and, where the revision changed or removed its task, a Result saying the plan revision superseded it; the disposition line names the stopped units. It reads whether the execution is live from the change's worker sessions, through `session` `find`. It has no effect when nothing is executing. The commit is the ordinary transition commit; this command adds only the stop.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
+**On a correction that reaches the plan or earlier.** Named by `review.dispose`'s routes revise objective, more research, revise sequence, revise meaning and correct plan. When the change is being executed as the route is taken, the transition stops the live execution before the target action's command runs: it ends the executor's worker sessions and leaves the delivered work and its evidence entries as they stand; a ticked task is never undone here, since the revised plan adds the tasks that unwind delivered work.
+
+**What it keeps.** It discards only the stopped units' own uncommitted edits, which are gone with their sessions; the delivered work, the ticks and the evidence entries, the stopped units' drafted entries included, stay as they stand, and the ordinary transition commit records them, each stopped unit's entry with the outcome it had and, where the revision changed or removed its task, a Result saying the plan revision superseded it; the disposition line names the stopped units. It reads whether the execution is live from the change's worker sessions, through `session` `find`. It has no effect when nothing is executing. The commit is the ordinary transition commit; this command adds only the stop.
 
 **Effects:**
 Ends the worker sessions of a live execution of the change; discards the stopped units' own uncommitted edits and nothing else, keeps the delivered work, the ticks and the evidence entries as they stand for the transition commit, and records on the review disposition entry that execution was stopped, at which commit and which units were stopped; nothing when no execution is live.
 
 **Kit source:**
 `conversion/review/catalogue-additions.md` `command:execution-stop`; `conversion/review/distillation.md` G30 (R735d, R72a, R732); STATUS decision log 2026-10-26 (night), route commands on any route (first use named by the owner); `framework.md` `review.dispose` Notes; HANDOFF §c item 30.
+
+## experiment-runs · Experiment runs
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, record each assignment before dispatch and each generation's one terminal state by hand, in the experiment's evidence entry (`evidence.experiments`, "One state per generation.").
+
+**What it is for.** `osgk experiment-runs <experiment> <verb> …` keeps an experiment's run record: the assignments, and the one terminal state each generation ends in. A step that runs a controlled experiment calls it, under `evidence.experiments`: to record an assignment before dispatch, to record a generation's state, and to read which generations are complete.
+
+**What it reads and returns.** For each generation, its setup and generation identities, its assignment and its state: `complete`, `invalid` or `failed-safety`. A generation ends in exactly one state; a second terminal state is refused. Only `complete` generations are returned as admitted to the comparison.
+
+**Effects:**
+Writes the experiment's run record and commits nothing; the route's command commits it.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H11 (`docs/rule-mechanics.md`, "Future helper candidates"; "Experiment run record"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still listed. No row names it"; W1 defines it because a rule sentence of the adopted text needs the record kept and read by hand (`evidence.experiments`, "One state per generation."). The rows of `homes.md` that use it: none.
 
 ## follow-up · Follow-up
 
@@ -3732,7 +4447,9 @@ helper
 draft
 
 **Definition:**
-**What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
+**What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
 
 **`add`.** `osgk follow-up add` writes a new file. It takes the primary target, exactly one (`idea <slug>`, `change <name>` or `new idea: <working name>`), a short slug, the one-line summary, the analysis note under its nine headings and, when the owner raised or confirmed the item, the owner's words. The follow-up is `open` when the owner's words are given and `unconfirmed` when they are not.
 
@@ -3746,13 +4463,15 @@ draft
 - `--unconfirmed`: the unconfirmed follow-ups;
 - `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, or a name that matches no idea, no active change (`active-changes`) and no archived change. A change withdrawn after it was created counts as active until `branch-cleanup`, on the owner's release, has moved its tip to `archive/change/<name>` and removed `change/<name>`, so its open follow-ups are listed only after that. A proposed idea is never orphaned.
 
+`list` also gives the follow-up files written in this checkout and not yet committed onto the `ideas` branch, marked as drafts (fact `follow-ups.uncommitted`). How it finds them is left open for roadmap item A1d.
+
 **`point`.** `osgk follow-up point <id> <destination>` takes the owner's words, because it needs the owner's yes. It sets `for` to the destination and makes the follow-up `open`. When the follow-up was `unconfirmed`, it also writes the owner's words in `authority`. Run with the destination the follow-up already names, it confirms an unconfirmed follow-up. Run with another destination, it points the follow-up there and adds one line to `note`.
 
 **`done`.** `osgk follow-up done <id>` takes the target that carried the item out, with the entry or the commit that did so. It sets `status` to `done` and writes them in `note`.
 
 **`drop`.** `osgk follow-up drop <id>` takes the owner's words. It sets `status` to `dropped` and writes the words in `note`.
 
-**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. How it does so is left open for roadmap item A1d.
+**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records, even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. How it does so is left open for roadmap item A1d.
 
 **Effects:**
 `add`, `point`, `done` and `drop` each write one file of the follow-up list and commit nothing. `list` is read-only.
@@ -3769,7 +4488,9 @@ helper
 draft
 
 **Definition:**
-Called from a step: `review.delivery`'s `read-delivery` and `change.complete`'s cleanliness checks. Observes `git.changes`: runs `git status --porcelain=v1 --untracked-files=all` in the change's worktree and returns the changed and untracked paths with their status, fresh at each call. To build: the kit observes this fact only inside its action runtime, with no helper a step can call.
+**Not built yet.** Until it is built, run `git status --porcelain=v1 --untracked-files=all` in the change's worktree, the call it wraps.
+
+Called from a step: `review.delivery`'s `read-delivery` and `change.complete`'s cleanliness checks. Observes `git.changes`: runs `git status --porcelain=v1 --untracked-files=all` in the change's worktree and returns the changed and untracked paths with their status, fresh at each call.
 
 **Effects:**
 Read-only; none.
@@ -3786,6 +4507,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/github-repository-policy.mjs`, which does this work.
+
 Run by `integrate` before and immediately before integration. Read-only report of a GitHub repository's effective integration policy: default branch, merge strategies, every active rule for the branch including organization rulesets, classic protection and delete-on-merge. Returns only `direct-eligible`, `pull-request`, `incompatible` or `unresolved`; empty rulesets or a 404 never prove protection absent; a required pull request, disabled merge commits or an unsupported route is never `direct-eligible`. Settings constrain the route.
 
 **Effects:**
@@ -3793,6 +4516,27 @@ Read-only; none.
 
 **Kit source:**
 `conversion/frame/distillation.md` G38 (R396, R493, R495, R2106, R2107, R2108); `conversion/frame/catalogue-additions.md` `command:github-repository-policy`.
+
+## idea-state · Idea state
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, derive the idea's state by hand from its committed records, as information `idea-ledger` says.
+
+**What it is for.** `osgk idea-state <idea>` derives an idea's state from its committed records and returns it. An idea's state is never written. A step or a command calls it where it needs to know how far an idea has come, for example to choose the entry action (`routing.entry-action`).
+
+**What it reads and returns.** The idea's records on the `ideas` branch, read without a checkout: its intent, research and sequence, the approvals in the entry headers and the dispositions, and the origin entries of the changes that name it. It returns the state those records give, by the rules of information `idea-ledger`: for example, an idea with an intent and no change naming it is not started on, however far its planning got.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H6 (`docs/rule-mechanics.md`, "Future helper candidates"; "Target state"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Renamed with H4 and H7, and still needed: an idea's derived state (M100, FN39)". The rows of `homes.md` that use it: M100, FN39.
 
 ## integrate · Integrate
 
@@ -3803,7 +4547,11 @@ route
 draft
 
 **Definition:**
-Run by `change.complete`'s `archived` route command after the acceptance stop. Integrates the accepted completion tip into the qualified default with a verified no-fast-forward merge whose parents are the target then the completion commit, preserving every relied-upon checkpoint; recovery checkpoints the result needs must be contained first. Resolves one publishing destination from Git configuration; requires a direct-eligible repository policy, re-read immediately before integration (`github-repository-policy`); any other result stops with no pull-request fallback, bypass or settings change. A remote-aware view keeps three roles apart: the qualified published default or prerequisite ref is the comparison base, the local change branch is the governed lineage, the same-named remote topic branch is the publication destination; tracking configuration, push remotes and an older topic checkpoint never change the first. A bounded diff is reported as unavailable only when the relationship is insufficient or unknown and cannot be corrected safely. Fetches and compares the target before merging, verifies parents and tree scope, pushes once without force and reads the result back. Verified refs establish the result. Takes the paths from the read-only `integrate-paths` report and runs `branch-cleanup` once after verified publication. Updates from the default merge, never rebase: an active branch that must take a default update merges default history and never rebases or rewrites relied-upon checkpoints; drift that touches meaning or evidence returns to its owning action. Authority is the calling action's. Publication cadences are the install-time policy. Under a policy that permits no remote effect, or with no compatible remote, the command integrates locally: it creates and verifies the same merge on the local default, publishes nothing, claims no remote verification and runs `branch-cleanup` in its local-only mode with the default branch and the merge it was given. On this route it builds the merge outside the working tree of every checkout. It moves the local default branch to the merge only when the checkout that holds that branch is clean (`branch-cleanup`). Otherwise it stops with nothing merged and reports the reason, and the action runs again once the checkout is clean. Since no governed commit is made from the primary checkout's working tree, this stop is rare. It integrates only a completion commit whose completion entry records a passing pre-integration check on the tree it is about to produce, the change's ledger excluded, or the owner's recorded waiver for that tree, and stops when the default has moved past the tree that was checked, or when the tree it is about to produce differs from the checked tree outside that ledger, so that the action runs again. Every integration path is an exact repository-relative string, compared as a string and never passed to Git as a pathspec. A caller-declared branch-family prefix is passed only to the cleanup after publication and changes no integration check.
+**Not built yet.** Until it is built, run today's `./osgk integrate`, which does this work.
+
+**What it is for.** Run by `change.complete`'s `archived` route command after the acceptance stop. Integrates the accepted completion tip into the qualified default with a verified no-fast-forward merge whose parents are the target then the completion commit, preserving every relied-upon checkpoint; recovery checkpoints the result needs must be contained first.
+
+**How it integrates.** Resolves one publishing destination from Git configuration; requires a direct-eligible repository policy, re-read immediately before integration (`github-repository-policy`); any other result stops with no pull-request fallback, bypass or settings change. A remote-aware view keeps three roles apart: the qualified published default or prerequisite ref is the comparison base, the local change branch is the governed lineage, the same-named remote topic branch is the publication destination; tracking configuration, push remotes and an older topic checkpoint never change the first. A bounded diff is reported as unavailable only when the relationship is insufficient or unknown and cannot be corrected safely. Fetches and compares the target before merging, verifies parents and tree scope, pushes once without force and reads the result back. Verified refs establish the result. Takes the paths from the read-only `integrate-paths` report and runs `branch-cleanup` once after verified publication. Updates from the default merge, never rebase: an active branch that must take a default update merges default history and never rebases or rewrites relied-upon checkpoints; drift that touches meaning or evidence returns to its owning action. Authority is the calling action's. Publication cadences are the install-time policy. Under a policy that permits no remote effect, or with no compatible remote, the command integrates locally: it creates and verifies the same merge on the local default, publishes nothing, claims no remote verification and runs `branch-cleanup` in its local-only mode with the default branch and the merge it was given. On this route it builds the merge outside the working tree of every checkout. It moves the local default branch to the merge only when the checkout that holds that branch is clean (`branch-cleanup`). Otherwise it stops with nothing merged and reports the reason, and the action runs again once the checkout is clean. Since no governed commit is made from the primary checkout's working tree, this stop is rare. It integrates only a completion commit whose completion entry records a passing pre-integration check on the tree it is about to produce, the change's ledger excluded, or the owner's recorded waiver for that tree, and stops when the default has moved past the tree that was checked, or when the tree it is about to produce differs from the checked tree outside that ledger, so that the action runs again. Every integration path is an exact repository-relative string, compared as a string and never passed to Git as a pathspec. A caller-declared branch-family prefix is passed only to the cleanup after publication and changes no integration check.
 
 **Effects:**
 Merges into the qualified default and pushes once without force; no extra evidence commit, tag or note. `stopped` or `partial` is not success, a conflicted or unverified worktree is retained and reported, and nothing is rolled back.
@@ -3820,7 +4568,11 @@ helper
 draft
 
 **Definition:**
-Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself.
+**Not built yet.** Until it is built, run today's `./osgk integrate-paths`, which does this work.
+
+**What it is for.** Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself.
+
+**What else it returns.** It also returns the qualified default's tip that it read, and whether the default is an ancestor of the completion tip (fact `git.default-tip`). Given the default tip recorded for the practice archive, it returns the spec paths the change touched that changed on the default since that tip (fact `git.spec-drift`).
 
 **Effects:**
 Read-only; none.
@@ -3837,7 +4589,11 @@ helper
 draft
 
 **Definition:**
-Called from `change.complete`'s steps and by no other action: `change.execute` and `review.delivery` never run it, and `review.delivery` checks no record of a run. Runs the project's declared pre-integration check, when the project declares one, in a clean checkout of one given tree, and returns one result record: the status (`pass`, `fail`, `invalid-declaration`, `none-declared` or `reused`), the checked tree id, the commit and digest of the declaration used, the command, the exit code, the duration and a sanitized tail of the output. The status is `pass` only on exit 0 within the timeout; a non-zero exit, a timeout, a start failure or a dirty checkout is `fail`. At `change.complete` it is called twice: before the archive, through the practice archive's gate (`openspec-archive-rehearsal`, from `ready-to-archive`), on the default merged with the change; and after the archive, from `links-and-integration-check`, on the tree integration will produce (the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two) as it stands before the completion entry is written, built without creating a commit that any ref names. That last check covers everything that will be integrated except the change's ledger: the completion entry is written after it, so the integrated tree differs from the checked tree in that ledger and in nothing else. Each time it takes the default's declaration and, when the change holds a different or a new one, the change's as well, and every run must end `pass` or `reused`. The second call is given the practice archive's saved result, which holds the tree that the first call checked. The helper returns `reused`, and runs nothing, only when all four of these hold: the practice run passed, and its saved tree listing rebuilds its tree id; the default branch's commit is unchanged; the declaration digests are the same; and the integrated tree differs from the practice tree only in the change's ledger. Otherwise it runs the check on the integrated tree and states the first condition that failed. When the saved result is unavailable, it runs the check. A project turns the reuse off in its declaration (`reuse-practice-pass: false`) when its check reads the change's records, `HEAD`, the history, refs, the time or the environment. A `reused` result is never a pass on the integrated tree. Only a pass is reused: a waiver before the archive never carries over. A project-specific command runs only through the declaration. Before the completion entry is written, it builds the tree that integration will produce, the default branch merged with the completion when the default is not the completion's ancestor, and checks that tree; the agent does not build it by hand.
+**Not built yet.** Until it is built, run today's `./osgk integration-check`, which does this work.
+
+**What it is for.** Called from `change.complete`'s steps and by no other action: `change.execute` and `review.delivery` never run it, and `review.delivery` checks no record of a run. Runs the project's declared pre-integration check, when the project declares one, in a clean checkout of one given tree, and returns one result record: the status (`pass`, `fail`, `invalid-declaration`, `none-declared` or `reused`), the checked tree id, the commit and digest of the declaration used, the command, the exit code, the duration and a sanitized tail of the output.
+
+**Its result and calls.** The status is `pass` only on exit 0 within the timeout; a non-zero exit, a timeout, a start failure or a dirty checkout is `fail`. At `change.complete` it is called twice: before the archive, through the practice archive's gate (`openspec-archive-rehearsal`, from `ready-to-archive`), on the default merged with the change; and after the archive, from `links-and-integration-check`, on the tree integration will produce (the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two) as it stands before the completion entry is written, built without creating a commit that any ref names. That last check covers everything that will be integrated except the change's ledger: the completion entry is written after it, so the integrated tree differs from the checked tree in that ledger and in nothing else. Each time it takes the default's declaration and, when the change holds a different or a new one, the change's as well, and every run must end `pass` or `reused`. The second call is given the practice archive's saved result, which holds the tree that the first call checked. The helper returns `reused`, and runs nothing, only when all four of these hold: the practice run passed, and its saved tree listing rebuilds its tree id; the default branch's commit is unchanged; the declaration digests are the same; and the integrated tree differs from the practice tree only in the change's ledger. Otherwise it runs the check on the integrated tree and states the first condition that failed. When the saved result is unavailable, it runs the check. A project turns the reuse off in its declaration (`reuse-practice-pass: false`) when its check reads the change's records, `HEAD`, the history, refs, the time or the environment. A `reused` result is never a pass on the integrated tree. Only a pass is reused: a waiver before the archive never carries over. A project-specific command runs only through the declaration. Before the completion entry is written, it builds the tree that integration will produce, the default branch merged with the completion when the default is not the completion's ancestor, and checks that tree; the agent does not build it by hand.
 
 **Effects:**
 Read-only on the repository: the check runs in a temporary checkout that is removed afterward, and no commit, ref or record is written. The caller records the result.
@@ -3854,6 +4610,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, install or upgrade through today's repository-root `./osgk`, which does this work.
+
 Installs or upgrades the kit, outside any action, from a published release or a verified candidate archive. Refuses a release that is a draft, a prerelease or not immutable, an archive whose digest or paths fail the checks, a change in the checkout outside the approved paths, and a base that differs from the approved one. Writes only the managed files, the managed block of `AGENTS.md`, the install state and the two lines `/ideas/` and `/follow-ups/` of the default branch's `.gitignore` (added when missing, anchored at the repository root so that no other directory of those names is ignored), which keep idea and follow-up drafts off the default branch; then runs the Pi adapter's compatibility check on the result.
 
 **Effects:**
@@ -3861,6 +4619,59 @@ Writes and commits in a temporary worktree on its own branch, including the two 
 
 **Kit source:**
 `bin/osgk-updater.mjs`, `bin/osgk.mjs` and `bin/osgk-upgrade.mjs` (today's `osgk install` and `osgk upgrade`); `sh/profiles.mjs` for the host's model-roles file. The two `.gitignore` lines: item P (owner, 2026-11-17, placement decision, condition 3; change `adopt-placement-decision`, design D3).
+
+## ledger-query · Ledger query
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, read the entries in the change's ledger and the idea ledger by hand, at the commit the step names, archived ledgers included.
+
+**What it is for.** `osgk ledger-query <query> [--target <name>]` finds entries in a target's ledgers and answers the counts the review steps need. A step calls it where it reads earlier entries: `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, `review.dispose` at `read-open-items` and `correction-reach`, `review.planning` at `read-plan` and `review.delivery` at `read-delivery`.
+
+**At every action's start.** Every action command also runs it at the action's start for the open lines of the target's ledgers addressed to the action, which it pastes as the open items (fact `ledger.open-items`; preamble `open-items`).
+
+**The queries.**
+
+- `--kind <kind> [--of <entry or commit>]`: the entries of a kind, or those that are `of` a named entry or commit; for example `--kind review --of <baseline>`, whether a review entry for the baseline exists.
+- `rounds`: the review round within the current count, across both ledgers, baselines and sessions (`review.correction-routing`, "The round count").
+- `next-finding`: the next finding number.
+- `coverage <entry>`: the coverage recorded on a review disposition entry.
+- `acceptance`: the change's earlier acceptance entry and the results it records.
+- `execution-approval`: the recorded execution approval of the plan a correction corrects.
+
+**What it returns.** Each entry with its header, its commit and its body, read with Git at the named commit or the tip, without a checkout; for an archived change, from its archived ledger. It refuses an unknown kind and a query that names no entry.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H9 (`docs/rule-mechanics.md`, "Future helper candidates"; "Ledger query"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed". The rows of `homes.md` that use it: M46, M92, M94, M230, M231, M232, FN25, FN27, FN38, FN44, FN47.
+
+## link-inventory · Link inventory
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, inventory the links by hand as `change.complete` says at `ready-to-archive` ("The links", "Link resolution and rewrites", "Incoming links").
+
+**What it is for.** `osgk link-inventory <change> [--archived]` reads every Markdown link in a change's folder and the links into it, and computes the rewrites for the folder's archived location. `change.complete` calls it at `ready-to-archive`, and with `--archived` at `links-and-integration-check`, to verify the inventory from the archived locations.
+
+**What it reads and returns.** Every inline and reference-style link and image destination in the folder, with its class: repository-local relative path, fragment-only, external or protocol-relative, root-relative, or unsupported or ambiguous. For a repository-local relative path: the source, the literal destination, the resolved target, the expected archived source and target, and the rewrite needed. It also returns the incoming links and the executable dependencies on the folder's path. It applies no rewrite; the step does.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H19 (`docs/rule-mechanics.md`, "Future helper candidates"; "Link inventory", added by the mechanics inventory and widened by audit item A9). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M65, M71, M237.
 
 ## model-roles · Model roles
 
@@ -3871,7 +4682,9 @@ helper
 draft
 
 **Definition:**
-Run read-only by `osgk session start` (command `session`), which `session-launch` and `reviewer-dispatch` call, and by the presiding agent to compose a launch statement. Resolves the model and reasoning pair for a profile from the kit's role configuration and the project overlay: a role names its default, first-line and extraordinary tiers; the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile. The `live-check` role serves a live behaviour check's agent (`evidence.live-behaviour-check`), its pair resolved like any role's from the kit's role configuration (`.openspec-kit/config/model-roles.yaml`, `live-check`) and the project overlay unless the plan or the owner names a pair. Roles choose only model and reasoning, never whether a review is isolated. An owner-named pair overrides the role and counts as approval (`user-selected`). A tier above default is a situational recommendation with reasons and needs the owner's recorded approval under every setting; no automatic criterion selects a tier. No usable profile (missing, malformed, cyclic, uncovered) refuses before any launch and asks the owner for one pair, recommending one with a short reason and listing the options; an in-context review asks no reviewer question, and nothing is inferred from the producer, provider defaults or earlier reviews. The producer's current harness, model and reasoning are resolved only after isolation is selected and only as a diagnostic record; an earlier configuration transition in the thread stays diagnostic and never replaces an unambiguous current value or selects the reviewer. The pair is validated against the live inventory by exact id and thinking option; an unavailable pair stops and is never substituted.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs profile --entry <entry>` (or `--kind plan|change` for a reviewer), which resolves the pair and the launch-approval setting from the same role layers.
+
+Run read-only by `osgk session start` (command `session`), which `session-launch` and `reviewer-dispatch` call, and by the presiding agent to compose a launch statement. Resolves the model and reasoning pair for a profile from the kit's role configuration and the project overlay: a role names its default, first-line and extraordinary tiers; the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile. The `live-check` role serves a live behaviour check's agent (`evidence.live-behaviour-check`), its pair resolved like any role's from the kit's role configuration (`.openspec-kit/config/model-roles.yaml`, `live-check`) and the project overlay unless the plan or the owner names a pair. Roles choose only model and reasoning, never whether a review is isolated. An owner-named pair overrides the role and counts as approval (`user-selected`). A tier above default is a situational recommendation with reasons and needs the owner's recorded approval under every setting; no automatic criterion selects a tier. No usable profile (missing, malformed, cyclic, uncovered) refuses before any launch and asks the owner for one pair, recommending one with a short reason and listing the options; an in-context review asks no reviewer question, and nothing is inferred from the producer, provider defaults or earlier reviews. The producer's current harness, model and reasoning are resolved only after isolation is selected and only as a diagnostic record; an earlier configuration transition in the thread stays diagnostic and never replaces an unambiguous current value or selects the reviewer. The pair is validated against the live inventory by exact id and thinking option; an unavailable pair stops and is never substituted. From the same layers it returns the project's `launch-approval` setting (fact `project.launch-approval`), the most specific layer that sets it winning; with none set, or with a layer it cannot read, the setting is `always-ask`.
 
 **Effects:**
 Read-only; none.
@@ -3888,7 +4701,11 @@ helper
 draft
 
 **Definition:**
-Run by the action commands of `change.execute`, `review.delivery` and `change.complete`, which paste the result with the action; a step may call it again after ticking a task. Observes `plan.progress`: runs `openspec instructions apply --change <name> --json` for the selected change and returns the task totals, the next task's location in the tasks entry and the CLI's state (blocked, ready, all done) with its completion criteria, unchanged. When the owner names a store or the environment reliably detects one, verify first that the installed CLI supports store discovery and `--store` propagation; with a capable CLI, discover the store id and pass it to status, instructions and every applicable follow-up call. When a store is required and the CLI lacks the capability, fail closed and report it; never fall back to the nearest local root. When no store applies, record the local-root result and the exact capability limitation, and claim no store-handling proof. To build: the kit's apply skill called the CLI directly and no kit helper wraps it; the CLI's own behaviour is OpenSpec's.
+**Not built yet.** Until it is built, run `openspec instructions apply --change <name> --json`, the call it wraps.
+
+**What it is for.** Run by the action commands of `change.execute`, `review.delivery` and `change.complete`, which paste the result with the action; a step may call it again after ticking a task. Observes `plan.progress`: runs `openspec instructions apply --change <name> --json` for the selected change and returns the task totals, the next task's location in the tasks entry and the CLI's state (blocked, ready, all done) with its completion criteria, unchanged.
+
+**When a store applies.** When the owner names a store or the environment reliably detects one, verify first that the installed CLI supports store discovery and `--store` propagation; with a capable CLI, discover the store id and pass it to status, instructions and every applicable follow-up call. When a store is required and the CLI lacks the capability, fail closed and report it; never fall back to the nearest local root. When no store applies, record the local-root result and the exact capability limitation, and claim no store-handling proof. The CLI's own behaviour is OpenSpec's.
 
 **Effects:**
 Read-only; none.
@@ -3905,7 +4722,11 @@ helper
 draft
 
 **Definition:**
-Called from `change.complete` › `archive-change`, once, after every guard and the pre-integration gate have passed or been exactly waived. Runs the pinned OpenSpec archive transaction for one named change through the kit's exact-version runtime entry, non-interactive and with a structured result: it merges the change's deltas into the accepted specs, retires a capability only under valid retirement metadata, validates the rebuilt specs, moves the change's folder to its dated archive location, and rolls back on failure. A change whose specs artifact is validly skipped archives without delta files. Skipping the spec update, or skipping validation, is an option the step passes only on the exact decision its text names. The result is success, success with warnings, blocked or error, with the archive location and the specs it touched. The transaction's own behaviour is OpenSpec's; the kit pins the version and the entry. The practice run in a temporary copy is `openspec-archive-rehearsal`.
+**Not built yet.** Until it is built, run today's `node .openspec-kit/bin/openspec-native.mjs archive <name> --json --yes`, the kit's exact-version entry to the OpenSpec archive.
+
+**What it is for.** Called from `change.complete` › `archive-change`, once, after every guard and the pre-integration gate have passed or been exactly waived. Runs the pinned OpenSpec archive transaction for one named change through the kit's exact-version runtime entry, non-interactive and with a structured result: it merges the change's deltas into the accepted specs, retires a capability only under valid retirement metadata, validates the rebuilt specs, moves the change's folder to its dated archive location, and rolls back on failure.
+
+**Options and result.** A change whose specs artifact is validly skipped archives without delta files. Skipping the spec update, or skipping validation, is an option the step passes only on the exact decision its text names. The result is success, success with warnings, blocked or error, with the archive location and the specs it touched. The transaction's own behaviour is OpenSpec's; the kit pins the version and the entry. The practice run in a temporary copy is `openspec-archive-rehearsal`.
 
 **Effects:**
 Changes the working tree only: the accepted specs the deltas update, and the change's folder, moved to its archive location. Commits nothing. A failed transaction rolls back and leaves the change active.
@@ -3922,7 +4743,11 @@ helper
 draft
 
 **Definition:**
-Run by `plan-readiness`, by `review.delivery`, and from `change.complete`'s `ready-to-archive` before the archive and `archive-change` after it. Rehearses the pinned archive in a temporary copy: records the OpenSpec version, compares each `MODIFIED` requirement's complete accepted scenario set with the delta (never titles or a passing validator alone), requires explicit replacement operations for an intended scenario-set replacement, validates the specs strictly, checks the prospective tree and merge against the target, and fails closed when validator and archive guards disagree. A rehearsal that cannot be set up fails readiness; merge conflicts it finds are reported and do not block. It adds evidence and never replaces the direct comparison; the judgment Show cannot establish (notes, migration meaning, authority, recovery) stays with the review. Every run, at readiness before the plan commit, at the delivery review and at completion, applies the full-tree whitespace policy to the prospective tree against the qualified default ref, not only the completion run. A finding on captured evidence proven byte-identical to its reviewed source is recorded as non-blocking with its raw diagnostics and byte proof, never as a clean result or a waiver; a finding without that proof, or without a helper label, blocks: a plan defect at readiness, a finding at the delivery review. The completion-owned formatting corrections stay completion's. At completion, under the same policy: preserved captured evidence proven byte-identical is non-blocking, the synchronized-spec end-of-file correction is rehearsed first, and the final prepared commit is checked against the target with the accepted checkpoint as baseline. Never ignore whitespace globally. Labelled findings are not review findings and never go to the owner. At change.complete the helper is called from `ready-to-archive` before the archive and from `archive-change` after it, not run by the route's command. Before the archive it can also run the pre-integration gate, running `integration-check` on the merged tree on top of the real default commit with no commit created; it compares each accepted spec the change touches in the prospective merge with the result of archiving the same delta onto the default's own specs, a difference or a comparison it cannot compute being a failure; and it records digests of the synchronized specs. After the archive it compares the real specs with a saved passing result, reporting a divergence with the paths and the expected and actual digests, and can regenerate the specs from a named pre-archive source into a directory outside the repository for restoration. It blocks on a file with mixed line endings, and reads CR LF as LF.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/openspec-archive-rehearsal.mjs`, which does this work.
+
+**What it is for.** Run by `plan-readiness`, by `review.delivery`, and from `change.complete`'s `ready-to-archive` before the archive and `archive-change` after it. Rehearses the pinned archive in a temporary copy: records the OpenSpec version, compares each `MODIFIED` requirement's complete accepted scenario set with the delta (never titles or a passing validator alone), requires explicit replacement operations for an intended scenario-set replacement, validates the specs strictly, checks the prospective tree and merge against the target, and fails closed when validator and archive guards disagree.
+
+**What a run checks.** A rehearsal that cannot be set up fails readiness; merge conflicts it finds are reported and do not block. It adds evidence and never replaces the direct comparison; the judgment Show cannot establish (notes, migration meaning, authority, recovery) stays with the review. Every run, at readiness before the plan commit, at the delivery review and at completion, applies the full-tree whitespace policy to the prospective tree against the qualified default ref, not only the completion run. A finding on captured evidence proven byte-identical to its reviewed source is recorded as non-blocking with its raw diagnostics and byte proof, never as a clean result or a waiver; a finding without that proof, or without a helper label, blocks: a plan defect at readiness, a finding at the delivery review. The completion-owned formatting corrections stay completion's. At completion, under the same policy: preserved captured evidence proven byte-identical is non-blocking, the synchronized-spec end-of-file correction is rehearsed first, and the final prepared commit is checked against the target with the accepted checkpoint as baseline. Never ignore whitespace globally. Labelled findings are not review findings and never go to the owner. At change.complete the helper is called from `ready-to-archive` before the archive and from `archive-change` after it, not run by the route's command. Before the archive it can also run the pre-integration gate, running `integration-check` on the merged tree on top of the real default commit with no commit created; it compares each accepted spec the change touches in the prospective merge with the result of archiving the same delta onto the default's own specs, a difference or a comparison it cannot compute being a failure; and it records digests of the synchronized specs. After the archive it compares the real specs with a saved passing result, reporting a divergence with the paths and the expected and actual digests, and can regenerate the specs from a named pre-archive source into a directory outside the repository for restoration. It blocks on a file with mixed line endings, and reads CR LF as LF.
 
 **Effects:**
 Never mutates the active change or accepted specs. At completion, completion-owned output gets only the supported formatting corrections with the original failure and byte diff preserved, and the synchronized-spec end-of-file correction is applied only as recorded. The result is recorded in the completion entry.
@@ -3939,6 +4764,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/openspec-preflight.mjs`, which does this work.
+
 Run by the action command of every action that writes OpenSpec artifacts or records, before the write. Compatibility preflight against the pinned OpenSpec contract: the kit pins one OpenSpec version and contract (supported tools, the commands the kit uses, the structured fields it reads, the skill roots). Resolves the exact runtime and consumes `doctor --json`; uses Status for the selected root and action context and `context --json` only when Status leaves the relationship ambiguous, stopping rather than inventing a root selector. When a store applies, it passes the discovered store id to Status, as `openspec-apply-instructions` states. Admits only that one mutation boundary; it is not reused as proof later in the run. Its three results (runtime version and compatibility, Doctor health, schema identity) are the command's own, never agent-facing: an action reads none of them. Runtime identity, health and schema agreement establish neither plan quality nor readiness. The selected change's identity agreement is checked by `admission`. The exact runtime lives in a private store prepared by `osgk runtime prepare`; on Windows the store is under the user's local data folder; every OpenSpec call that a kit command makes runs through it, and an `openspec` typed by hand in a shell is not redirected.
 
 **Effects:**
@@ -3956,6 +4783,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, run `openspec show <name> --json` (with `--type spec|change`, and `--deltas-only` for a change's delta inventory), the call it wraps.
+
 Called from a step. Shows one spec in full, with scenarios, or one existing change's artifacts, for `project.spec-text`, including the `--deltas-only` inventory of changed requirements and scenarios that the archive-applicability check preserves for `plan-readiness` and `review.delivery`, together with the exact CLI version used. The CLI's own behaviour is OpenSpec's.
 
 **Effects:**
@@ -3973,13 +4802,15 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, make its checks by hand from `openspec status --change <name> --json` and the plan's files, run today's `.openspec-kit/bin/openspec-archive-rehearsal.mjs` for archive applicability, and state the result, ready or the exact failure.
+
 Run by `change.write`'s route command before the plan's commit and by `review.planning`'s command, whose `read-plan` reads the result; `review.delivery` and `change.complete`'s `ready-to-archive` re-run the archive rehearsal rather than the whole readiness check; an upstream pass waives neither. Complete-plan readiness check: from OpenSpec's status result, confirm every required artifact exists, the proposal and design are unchanged since the approval commit, every task names its proof, every numbered done item in the intent is named by a task's proof or marked for the owner's observation, the task ledger matches the plan, and every planned delta passes archive applicability (`openspec-archive-rehearsal`), comparing the plan's stated specification result with the actual accepted requirements, their complete scenarios and the proposed operations, including planned removals of duplicate scenarios, so a later phase is never the first to find a discrepancy already visible in the planning sources. Unresolved repeated scenario names are a failure even when strict validation passes, unless the current OpenSpec runtime demonstrably requires temporary pre-archive multiplicity and the plan contains one exact completion-owned post-synchronization normalization task with direct final-inventory proof. Content is `review.planning`'s business, not this helper's.
 
 **Effects:**
 Records one readiness result: ready, or the exact failure.
 
 **Kit source:**
-`conversion/frame/distillation.md` G44 (R559, R565, R1991, R2129); `conversion/frame/catalogue-additions.md` `command:plan-readiness` (re-homed from planning: R532, R533, R538a, R539, R561b, R821, R832). `conversion/change/distillation.md` G33 (R138: the repeated-name rejection and its runtime exception; change remediation B, owner leave 2026-10-27).
+`conversion/frame/distillation.md` G44 (R559, R565, R1991, R2129); `conversion/frame/catalogue-additions.md` `command:plan-readiness` (re-homed from planning: R532, R533, R538a, R539, R561b, R821, R832). `conversion/change/distillation.md` G33 (R138: the repeated-name rejection and its runtime exception; change remediation B, owner leave 2026-10-27). It also carries RM's candidate H2, "Plan readiness check" (decision J32: covered; change `weight-design-catalogue`, design D6; `catalogue-map.md`).
 
 ## project-context · Project context
 
@@ -3990,6 +4821,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, read by hand OpenSpec's lists (`openspec list --json` and `openspec list --specs --json`), the active changes (`active-changes`) and the project's configuration with its publication policy.
+
 Run by the action commands of idea.intent, idea.propose-sequence and change.propose. Observes `project.inventory` and `project.context` (the active changes, which it reads by running `active-changes`, OpenSpec's list of specs, and the project's configuration) and renders them with the action. It reads the repository's publication policy with the project configuration.
 
 **Effects:**
@@ -4007,6 +4840,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
 Run by every action command and route command that writes an entry, before the agent writes the body. Writes the record header, the block of `key: value` lines the `record-header` preamble topic describes, from structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block. Numbers ledger entries chronologically within their ledger. The agent never composes the header by hand.
 
 **Effects:**
@@ -4014,6 +4849,27 @@ Writes the header block of one entry in the working tree; commits nothing (the r
 
 **Kit source:**
 `conversion/frame/catalogue-additions.md` `command:record-header`; the `record-header` preamble topic and its Kit source (frame G57, planning G81); schema §8a "the helper". Declared by A2 (clean-planning-mapping, 2026-11), audit PA29.
+
+## review-baseline · Review baseline
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, read the review baseline from the change's ledger (the plan commit, or the last reviewed delivery commit for a correction) and the diff from it with Git.
+
+**What it is for.** `osgk review-baseline <change>` returns a change's review baseline and the Git facts for it. `review.delivery` calls it at `read-delivery`, before it reads the delivery against the baseline.
+
+**What it reads and returns.** The baseline: the plan commit, or, for a correction, the last reviewed delivery commit, found from the change's ledger (`ledger-query`). The delivery commit, the paths changed between the two, and whether the branch differs from the delivery commit only in records.
+
+**Effects:**
+Read-only; none.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H12 (`docs/rule-mechanics.md`, "Future helper candidates"; "Review preflight facts"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M85, FN26)". The rows of `homes.md` that use it: M85, FN26.
 
 ## reviewer-dispatch · Reviewer dispatch
 
@@ -4024,13 +4880,38 @@ helper
 draft
 
 **Definition:**
-Invoked by the tool for the review steps of `review.planning` and `review.delivery`, the actions whose `Isolation` is `by review.isolation`, when that rule says isolate; it starts `review.worker`, and the action waits for the drafts. The action's consecutive review steps are one batch, so one dispatch serves them all, as the one-reviewer-per-target-and-baseline rule below already requires. Starts exactly one fresh, contained, read-only reviewer session (the `reviewer` profile) in the change's workspace through `osgk session start`, delivers only the frozen packet, waits for the result in the same turn with `osgk session wait` (each call up to ten minutes, and sixty minutes in all; `sessions.waiting`), collects one labelled advisory result and closes the session. The packet is the shared review contract (inserted by the helper so the presiding agent cannot omit it), a review identity block built from structured fields (review kind, change, branch, checkpoint and, for a delivery review, the baseline), the calling action's review steps as defined (each step's criteria sentence and its `Against` entries, which are the product and the references `review.worker` reads), the coverage and rigor from the review entry's first line, and any owner feedback verbatim; it carries no presiding-agent summaries, claim maps, risk lists or conversation. The reviewer reads the artifacts, the diff from the baseline and the evidence at the checkpoint itself. Before dispatch the helper verifies the reviewer profile's command, binary and bridge entry against the documented snippet; it edits no host configuration. It refuses to start unless the request states coverage `new` or `effectively new` and a round number of at most three (an owner decision lifts the limit); the round guard counts rounds within one count, so an owner request, which starts a new count, is admitted at a baseline an earlier automatic review already covered. At most one isolated reviewer per target and baseline; a finding starts no reviewer. After collection the presiding agent's command compares the repository snapshot with the frozen baseline (HEAD, refs, index, working tree, worktree entry, shared configuration, apart from a versioned harness-residue allowlist); any change makes the result inadmissible. A result that follows the packet is returned with a validation report; format problems are warnings, returned with the decision text under Effects; an unlocated packet, empty or oversized text is refused. No follow-up, model substitution or send to an existing session; one retry only as the Effects say.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, which do this work.
+
+**What it is for.** Invoked by the tool for the review steps of `review.planning` and `review.delivery`, the actions whose `Isolation` is `by review.isolation`, when that rule says isolate; it starts `review.worker`, and the action waits for the drafts. The action's consecutive review steps are one batch, so one dispatch serves them all, as the one-reviewer-per-target-and-baseline rule below already requires. Starts exactly one fresh, contained, read-only reviewer session (the `reviewer` profile) in the change's workspace through `osgk session start`, delivers only the frozen packet, waits for the result in the same turn with `osgk session wait` (each call up to ten minutes, and sixty minutes in all; `sessions.waiting`), collects one labelled advisory result and closes the session.
+
+**The packet and checks.** The packet is the shared review contract (inserted by the helper so the presiding agent cannot omit it), a review identity block built from structured fields (review kind, change, branch, checkpoint and, for a delivery review, the baseline), the calling action's review steps as defined (each step's criteria sentence and its `Against` entries, which are the product and the references `review.worker` reads), the coverage and rigor from the review entry's first line, and any owner feedback verbatim; it carries no presiding-agent summaries, claim maps, risk lists or conversation. The reviewer reads the artifacts, the diff from the baseline and the evidence at the checkpoint itself. Before dispatch the helper verifies the reviewer profile's command, binary and bridge entry against the documented snippet; it edits no host configuration. It refuses to start unless the request states coverage `new` or `effectively new` and a round number of at most three (an owner decision lifts the limit); the round guard counts rounds within one count, so an owner request, which starts a new count, is admitted at a baseline an earlier automatic review already covered. At most one isolated reviewer per target and baseline; a finding starts no reviewer. After collection the presiding agent's command compares the repository snapshot with the frozen baseline (HEAD, refs, index, working tree, worktree entry, shared configuration, apart from a versioned harness-residue allowlist); any change makes the result inadmissible. A result that follows the packet is returned with a validation report; format problems are warnings, returned with the decision text under Effects; an unlocated packet, empty or oversized text is refused. No follow-up, model substitution or send to an existing session; one retry only as the Effects say.
 
 **Effects:**
 Starts and ends one read-only reviewer session and returns its result to the waiting action. A failure is handled by its mode. When the post-check finds the repository moved, the collected report is returned marked inadmissible as a result and reusable as input: the presiding agent runs the action's review steps in context starting from it, re-checks each finding against the current state, and records the review as in context from the isolated report at its commit. For a technical failure (no start, no or blank result, oversized text, a refused dispatch) the presiding agent assesses the cause under `recovery.bounded`: a credible correction within its own authority and scope (a mis-invocation, for example) is made and the dispatch retried once; a mysterious cause, a failed retry or anything beyond its authority stops and asks the owner to choose retry or review in context. No partial result is ever used as a review result; no model substitution; a failed attempt does not count against the one-reviewer-per-target-and-baseline guard. With a flagged result the helper inserts, after the result and its validation report, the one decision the presiding agent records before relying on the drafts: usable, admitting them with the format problems as limitations; or unusable, with the reason; neither permits a retry, a follow-up or a model substitution. The decision and its reason go in the review entry's first section, so the text travels with the result and reaches the presiding agent only when the decision has to be made. The containment limits (configured read-only access plus the repository post-check, not a sandbox; extensions run with the process's permissions; the post-check cannot see pushes or writes outside the repository; missing external evidence is a reported limitation and no reason to widen tools) are recorded in the review entry with the result.
 
 **Kit source:**
 `conversion/frame/distillation.md` G45 (R307, R309, R310, R311–R313 (the usable-or-unusable decision, re-targeted in pass 4b from the plan review, which 4b had drafted inside `change.write` and 4c re-pointed to `review.planning`), R314, R1751b, R1759, R1761, R1844, R1845, R1851, R1852, R1853, R1854, R1855, R1856, R1857, R1859, R1860, R1866, R1867); `conversion/frame/catalogue-additions.md` `command:reviewer-dispatch`. Pass 5b: the batch rule cites schema §3 (AU9); the packet names the calling steps' criteria, references, coverage and rigor as structured fields, from `framework.md`'s `review.worker` (Notes and `read-product`'s Blocked if) and schema §3's step fields (AU2); the failure handling by mode is the owner's decision of 2026-10-26 on Q1 (AU1; R1845, R1856, narrowed: the kit's external route is M7).
+
+## rule · Rule
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**Not built yet.** Until it is built, read the rule's or topic's Statement in this file.
+
+**What it is for.** `osgk rule <id>…` prints the Statement of each rule or preamble topic named, in full. The agent calls it when it no longer has a rule's full text that a step cites, for example after the conversation was compacted, before that step; a card lists the rules the session was given in full earlier with this call (schema §8b).
+
+**What it prints.** For each id, the rule's or topic's title, id and Statement, as the catalogue holds them. It refuses an id that names no rule or topic. It writes nothing, and records nothing about what the session was given.
+
+**Effects:**
+None.
+
+**Kit source:**
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D3: each rule's full text reaches a session once, and a rule can be printed again on demand (schema §8b).
 
 ## sequence-status · Sequence status
 
@@ -4041,13 +4922,15 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
 Called from a step. One command that shows each sequence's items with their latest derived status and the change behind each one, for `sequence.item-status`: it reads the sequence entry on the `ideas` branch and the origin and completion entries of the active changes, read from their branches through `active-changes`, and of the archived changes, read from the default branch's archive, and needs no agent judgment. The owner's condition for deriving item status instead of writing it.
 
 **Effects:**
 Read-only; none.
 
 **Kit source:**
-`conversion/planning/catalogue-additions.md` `command:sequence-status`; `conversion/planning/distillation.md` G88 (R1201). Item P (owner, 2026-11-17, placement decision, condition 1; change `adopt-placement-decision`, design D2): the active changes are read from their branches through helper `active-changes`.
+`conversion/planning/catalogue-additions.md` `command:sequence-status`; `conversion/planning/distillation.md` G88 (R1201). Item P (owner, 2026-11-17, placement decision, condition 1; change `adopt-placement-decision`, design D2): the active changes are read from their branches through helper `active-changes`. It also carries RM's candidate H7, "Strategy reader": a v2 sequence is an entry on the `ideas` branch, read here, and no step reads a roadmap file at the remote default (decision J32: renamed; change `weight-design-catalogue`, design D6; `catalogue-map.md`).
 
 ## session · Session interface
 
@@ -4058,6 +4941,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs`, which does this work for `start` (its `start`), `return` (its `return`) and `close` (its `close-source`); an operation it does not provide cannot be done any other way, so an action that needs one stops and reports it.
+
 **What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has eight operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find` and `close`. A session's label is read and written by command `session-label`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 
 **No list of sessions.** The interface keeps no list or index of sessions. A target's sessions are found from the target's commits. What a session is (its label, its profile and the session that started it) is stored with the session itself. The overview that `find` gives with no target is put together at each call, and is stored nowhere.
@@ -4199,6 +5084,8 @@ helper
 draft
 
 **Definition:**
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
+
 **What it is.** `osgk session-label` shows the session's label; `set` writes it and `clear` removes it. The label is a block of `key: value` lines: `mode`, then by mode `target` and `action` (GOVERNED), `scope` (DIRECT) or `operation` (OPERATE). A session with no label is READ-ONLY, so READ-ONLY is never written.
 
 ```
@@ -4250,7 +5137,11 @@ route
 draft
 
 **Definition:**
-Run by the route command of every `next` and `re-route` route; also the manual fallback. Before the route's commit, it settles the route's kind from the target action's Profile and Context (`sessions.route-kinds`): continue here, hand the work to another session, or return to the target's planner session. It also settles which session receives the work (`sessions.context`): the session that already holds it, which is the default; a branch of that session; or a fresh one. It settles a reset itself where the records and the sessions show the reason, takes one that the session taking the route names with its reason, and writes a reset as one line in the route's commit. It shows the target action's own considerations with the route (schema §6a). After the route's commit, where a session is started or reached, it calls `osgk session` (command `session`): `send` for a session that already holds the work; `start` for a fresh session and `branch` for a branch, in the place that `sessions.launches` gives for it ("Where a session runs"); `return` for the target's planner session, which starts a fresh planner session when none is open. The command composes the packet from structured fields: the approval the transition rests on (the owner's words, or the owner act that covers the launch), the target action and its target, the branch and checkpoint. The smallest transfer that gives the receiving session the exact governed state it needs is the route's commit plus this packet. The packet routes the session and restates no scope, tasks, procedure or plan content; the receiver reads the repository and takes its authority from its own action and records. One command from the worktree derives repository, branch, change and checkpoint; the caller never supplies them. A launch confirmation setting (`always-ask`, `ask-on-escalation`, `always-external`) is the command's install-time configuration, applied to lifecycle and reviewer launches alike; when it asks, the question is part of the transition, not a stop of the work. The recorded approval covers that one handoff only. The receiver's command runs its own admission and placement checks; a mismatch means the approval does not apply. Nothing is sent to an existing session except through `send` and `return`; no session is started, reached or closed around `osgk session`.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs start`, which does this work.
+
+**What it is for.** Run by the route command of every `next` and `re-route` route; also the manual fallback. Before the route's commit, it settles the route's kind from the target action's Profile and Context (`sessions.route-kinds`): continue here, hand the work to another session, or return to the target's planner session. It also settles which session receives the work (`sessions.context`): the session that already holds it, which is the default; a branch of that session; or a fresh one.
+
+**How it settles and launches.** It settles a reset itself where the records and the sessions show the reason, takes one that the session taking the route names with its reason, and writes a reset as one line in the route's commit. It shows the target action's own considerations with the route (schema §6a). After the route's commit, where a session is started or reached, it calls `osgk session` (command `session`): `send` for a session that already holds the work; `start` for a fresh session and `branch` for a branch, in the place that `sessions.launches` gives for it ("Where a session runs"); `return` for the target's planner session, which starts a fresh planner session when none is open. The command composes the packet from structured fields: the approval the transition rests on (the owner's words, or the owner act that covers the launch), the target action and its target, the branch and checkpoint. The smallest transfer that gives the receiving session the exact governed state it needs is the route's commit plus this packet. The packet routes the session and restates no scope, tasks, procedure or plan content; the receiver reads the repository and takes its authority from its own action and records. One command from the worktree derives repository, branch, change and checkpoint; the caller never supplies them. A launch confirmation setting (`always-ask`, `ask-on-escalation`, `always-external`) is the command's install-time configuration, applied to lifecycle and reviewer launches alike; when it asks, the question is part of the transition, not a stop of the work. The recorded approval covers that one handoff only. The receiver's command runs its own admission and placement checks; a mismatch means the approval does not apply. Nothing is sent to an existing session except through `send` and `return`; no session is started, reached or closed around `osgk session`.
 
 **Effects:**
 Continues in this session; or hands the work to the target action's session, which it resumes, branches or starts fresh, and delivers the packet; or delivers the packet to the target's planner session, starting a fresh planner session when none is open and leaving the result in the records when the packet cannot be delivered now. A declined or unavailable launch returns the same packet as a copyable manual handoff. A verified shared-local or same-session transfer verifies the exact local checkpoint and never pushes merely for a handoff, and a handoff never publishes because another agent is taking over.
@@ -4267,7 +5158,11 @@ helper
 draft
 
 **Definition:**
-Run by `change.propose`'s write step (`write-meaning`) before the change's branch, worktree and folder are created, and by the routing layer for a new target. At `write-meaning` it runs only on a first run, and it treats the change's own branch, as `write-meaning` defines it (the branch whose change ledger's origin entry names the idea, or the empty branch left by an interrupted first run), as reuse, not a collision. It does not run on re-entry, which is work on an existing target. Before the first effect that creates a new target, one bounded read-only observation of the default branch, every accessible live branch head and every open unmerged pull request head (drafts and necessary forks included), pagination exhausted and content reads pinned to immutable ids, plus the active and archive marker paths for the same kind and identity. Returns `clear`, `collision`, `changed` or `incomplete` with its coverage limits; only `clear` is eligible, and inaccessible sources, truncation, rate limits or uncertain identity stop creation with a diagnostic. The observation is bound to repository, identity, default, branch and PR membership and object ids; an earlier observation is reused only after its mutable dependencies are rechecked, and a timestamp is not freshness. Code search and already-fetched refs alone never clear remote duplicates. A negative result shows only no demonstrated duplicate within the evidenced coverage; it is not authority or a reservation.
+**Not built yet.** Until it is built, run today's `./osgk target-creation-check`, which does this work.
+
+**What it is for.** Run by `change.propose`'s write step (`write-meaning`) before the change's branch, worktree and folder are created, and by the routing layer for a new target. At `write-meaning` it runs only on a first run, and it treats the change's own branch, as `write-meaning` defines it (the branch whose change ledger's origin entry names the idea, or the empty branch left by an interrupted first run), as reuse, not a collision. It does not run on re-entry, which is work on an existing target. Before the first effect that creates a new target, one bounded read-only observation of the default branch, every accessible live branch head and every open unmerged pull request head (drafts and necessary forks included), pagination exhausted and content reads pinned to immutable ids, plus the active and archive marker paths for the same kind and identity.
+
+**What it returns.** Returns `clear`, `collision`, `changed` or `incomplete` with its coverage limits; only `clear` is eligible, and inaccessible sources, truncation, rate limits or uncertain identity stop creation with a diagnostic. The observation is bound to repository, identity, default, branch and PR membership and object ids; an earlier observation is reused only after its mutable dependencies are rechecked, and a timestamp is not freshness. Code search and already-fetched refs alone never clear remote duplicates. A negative result shows only no demonstrated duplicate within the evidenced coverage; it is not authority or a reservation.
 
 **Effects:**
 Read-only; the scanner polls nothing and moves no refs.
@@ -4284,7 +5179,11 @@ helper
 draft
 
 **Definition:**
-Run at `change.propose`'s `write-meaning`, once the meaning is approved, by the action command of `change.execute` at entry, and by every command before a change-relative mutation. Before any change-relative mutation it verifies from Git that the command itself runs in the one registered non-primary worktree for the canonical `change/<change-name>` branch at the required checkpoint, and refuses the primary checkout and any missing, wrong, duplicate, detached or ambiguous placement; ordinary authorized dirt is neutral to placement. It checks where the write lands, not where the session that runs the command was started: the target's planner session works from the primary checkout for the change's whole life, and runs each change-relative command inside the worktree (`sessions.planner-session`). At `change.propose`'s `write-meaning` it creates or reuses the change's branch and worktree, once: reuse exactly one matching worktree; an absent branch is created with branch-off from the qualified default at the commit `change.propose`'s command observed; an existing unoccupied branch that is this change's own (`write-meaning`) is checked out with its exact history and a disclosed comparison limitation; an occupied foreign checkout is never attached, duplicated, deleted or recreated. At execution entry it verifies that the branch and worktree exist and reuses them; a missing branch or worktree is a blocker there, not a create. One branch per change, reused across sessions and corrections; no second branch or nested worktree. Transfer precedes mutation for a session outside the change's worktree: the helper reuses the worktree (or, at `write-meaning`, creates it), verifies path, branch and checkpoint, and stops; it starts no session and moves none (that is `session-launch`, through `osgk session`), and where no session can be started it returns one complete copyable continuation. The destination verifies its own placement. Immediately before a runnable handoff the recipient's exact local access is verified read-only (the qualified repository, a registered accessible worktree on the named branch, the exact checkpoint present), requalifying and reporting the actual checkpoint if state moved and refusing while an active Git operation, divergence or occupancy conflict makes access unreliable. When automation is unavailable or one attempt stays unresolved after read-only reconciliation, it returns one exact manual command for one owner-run attempt after a fresh precheck, never fabricated. Git and OpenSpec are the live sources of operational state, rediscovered at entry, resumption, handoff, completion and cleanup; later actions rediscover the live branch, tip, worktree, cleanliness and OpenSpec state rather than reading a copied label, and handoffs carry only refreshed facts. No registry or disposition machine. A caller outside the governed actions may name another branch prefix for a branch of its own (`<prefix>/<name>`); the actions never do, and `change/` stays the default.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/paseo-workspace.mjs --change <name> --checkpoint <commit>`, which creates or reuses the change's worktree with `--apply` and checks placement with `--verify-session`.
+
+**When it runs.** Run at `change.propose`'s `write-meaning`, once the meaning is approved, by the action command of `change.execute` at entry, and by every command before a change-relative mutation. Before any change-relative mutation it verifies from Git that the command itself runs in the one registered non-primary worktree for the canonical `change/<change-name>` branch at the required checkpoint, and refuses the primary checkout and any missing, wrong, duplicate, detached or ambiguous placement; ordinary authorized dirt is neutral to placement.
+
+**What it checks and does.** It checks where the write lands, not where the session that runs the command was started: the target's planner session works from the primary checkout for the change's whole life, and runs each change-relative command inside the worktree (`sessions.planner-session`). At `change.propose`'s `write-meaning` it creates or reuses the change's branch and worktree, once: reuse exactly one matching worktree; an absent branch is created with branch-off from the qualified default at the commit `change.propose`'s command observed; an existing unoccupied branch that is this change's own (`write-meaning`) is checked out with its exact history and a disclosed comparison limitation; an occupied foreign checkout is never attached, duplicated, deleted or recreated. At execution entry it verifies that the branch and worktree exist and reuses them; a missing branch or worktree is a blocker there, not a create. One branch per change, reused across sessions and corrections; no second branch or nested worktree. Transfer precedes mutation for a session outside the change's worktree: the helper reuses the worktree (or, at `write-meaning`, creates it), verifies path, branch and checkpoint, and stops; it starts no session and moves none (that is `session-launch`, through `osgk session`), and where no session can be started it returns one complete copyable continuation. The destination verifies its own placement. Immediately before a runnable handoff the recipient's exact local access is verified read-only (the qualified repository, a registered accessible worktree on the named branch, the exact checkpoint present), requalifying and reporting the actual checkpoint if state moved and refusing while an active Git operation, divergence or occupancy conflict makes access unreliable. When automation is unavailable or one attempt stays unresolved after read-only reconciliation, it returns one exact manual command for one owner-run attempt after a fresh precheck, never fabricated. Git and OpenSpec are the live sources of operational state, rediscovered at entry, resumption, handoff, completion and cleanup; later actions rediscover the live branch, tip, worktree, cleanliness and OpenSpec state rather than reading a copied label, and handoffs carry only refreshed facts. No registry or disposition machine. A caller outside the governed actions may name another branch prefix for a branch of its own (`<prefix>/<name>`); the actions never do, and `change/` stays the default.
 
 **Effects:**
 At `change.propose`'s `write-meaning`, creates or reuses the change's one branch and worktree. At execution entry, verifies and reuses them, and blocks when either is missing. Otherwise refuses a wrong placement before any change-relative mutation.
