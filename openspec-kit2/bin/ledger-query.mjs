@@ -5,7 +5,7 @@
 import {pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {contractBlock, withContract} from './lib/contract.mjs';
+import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {ledgerQuery, renderResult} from './lib/ledger.mjs';
 
 const USAGE = `usage: node bin/ledger-query.mjs <query> --target <"change <name>" | "idea <slug>" | name> [--at <commit>] [--repo <path>] [--default <ref>] [--remote <name>] [--json]
@@ -43,7 +43,7 @@ export function main(argv) {
   return f.json ? JSON.stringify(r, null, 2) : withContract(renderResult(r), 'ledger-query');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
-  const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(USAGE, 'ledger-query');
+  const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/ledger-query.mjs'), 'ledger-query');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
   try { console.log(main(argv)); }
   catch (e) {

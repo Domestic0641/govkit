@@ -29,3 +29,10 @@ export function withContract(text, id, root = KIT) {
   const b = contractBlock(id, root);
   return b ? `${text}\n\n${b}` : text;
 }
+
+// A script's usage names `osgk <command>` when the entry point runs it (it sets OSGK_COMMAND), and the script itself when it
+// is run directly (design D4). `script` is how the usage names it, such as `node bin/rule.mjs`.
+export function asCommand(usage, script, env = process.env) {
+  if (!env.OSGK_COMMAND) return usage;
+  return usage.split(script).join(`osgk ${env.OSGK_COMMAND}`).replace(/[ \t]+\(osgk [^)\n]*\)/g, '');
+}

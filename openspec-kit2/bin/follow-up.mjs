@@ -4,8 +4,10 @@
 import {pathToFileURL} from 'node:url';
 import {readFileSync, realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {contractBlock, withContract} from './lib/contract.mjs';
+import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {DRAFTS_LIMIT} from './lib/git-store.mjs';
+import {caller, currentState} from './lib/session-adapter.mjs';
+import {git} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
 
 const USAGE = `usage:
@@ -14,7 +16,9 @@ const USAGE = `usage:
   node bin/follow-up.mjs point <id> "<destination>" --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs done <id> --by "<target>" --ref "<entry or commit>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs drop <id> --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
-  (a target is "idea <slug>", "change <name>" or "new idea: <working name>")`;
+  (a target is "idea <slug>", "change <name>" or "new idea: <working name>")
+  (in an agent session, add takes --idea or --change, --action, --session and --base from the session's label and refuses them)`;
+const USAGE_SHOWN = asCommand(USAGE, 'node bin/follow-up.mjs');
 const BOOL = new Set(['json', 'new-idea', 'unconfirmed', 'orphaned']);
 const bad = m => Object.assign(new Error(m), {code: 2});
 function parse(argv, known, positional = 0) {
@@ -34,6 +38,22 @@ function parse(argv, known, positional = 0) {
 }
 const opts = f => ({...(f.default ? {defaultRef: f.default} : {}), ...(f.remote ? {remote: f.remote} : {})});
 const show = (f, r, verb) => f.json ? JSON.stringify(r) : `${r.id}: ${verb}; status ${r.status}, for ${r.for}${r.copied ? ' (copied into the drafts)' : ''}`;
+// In a session (its reference can be read), `add` takes the header from the session's label (design D9; C2's gap G9): session from
+// the reference, base from Git, and idea or change and action from a GOVERNED label; the mode as action, and as source when none
+// is given, from a DIRECT or OPERATE label. Outside a session the options are required as before.
+const refusal = m => Object.assign(new Error(m), {code: 1});
+function fromLabel(f) {
+  const me = caller();
+  if (!me.reference) return;
+  const given = ['action', 'session', 'idea', 'change', 'base'].filter(k => f[k] !== undefined);
+  if (given.length) throw refusal(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
+  const label = currentState(me).state?.label;
+  if (!label) throw refusal('no-label (owner-action): this session has no label, so it writes nothing; the owner chooses the work first (osgk session-label)');
+  f.session = me.reference;
+  f.base = git(f.repo ?? process.cwd(), ['rev-parse', 'HEAD']).trim();
+  if (label.mode === 'GOVERNED') { const [kind, name] = label.target.split(' '); f[kind] = name; f.action = label.action; }
+  else { f.action = label.mode; f.source ??= label.mode; }
+}
 export const commands = {
   point(argv) {
     const f = parse(argv, ['owner', 'repo', 'default', 'remote', 'json'], 2);
@@ -52,6 +72,7 @@ export const commands = {
   },
   add(argv) {
     const f = parse(argv, ['for', 'slug', 'summary', 'note-file', 'owner', 'idea', 'change', 'action', 'route', 'session', 'source', 'purpose', 'base', 'date', 'repo', 'default', 'remote', 'json']);
+    fromLabel(f);
     for (const k of ['for', 'slug', 'summary', 'note-file', 'action', 'route', 'session', 'source', 'purpose', 'base']) if (!f[k]) throw bad(`add needs --${k}`);
     const r = addFollowUp({repo: f.repo ?? process.cwd(), for: f.for, slug: f.slug, summary: f.summary, noteText: readFileSync(f['note-file'], 'utf8'), owner: f.owner,
       header: {idea: f.idea, change: f.change, action: f.action, route: f.route, session: f.session, source: f.source, purpose: f.purpose, base: f.base, date: f.date}, opts: opts(f)});
@@ -67,7 +88,7 @@ export const commands = {
 };
 const [cmd, ...args] = process.argv.slice(2);
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
-  const json = args.includes('--json'), usage = withContract(USAGE, 'follow-up');   // the contract is printed at use; with --json nothing more
+  const json = args.includes('--json'), usage = withContract(USAGE_SHOWN, 'follow-up');   // the contract is printed at use; with --json nothing more
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
   if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${usage}`); process.exit(2); }
   try {

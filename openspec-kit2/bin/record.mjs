@@ -3,7 +3,7 @@
 // Usage: node bin/record.mjs <write|read> … [--json]   (see `node bin/record.mjs help`)
 // Exit codes: 0 success; 1 a record or Git step was refused or failed (one line on stderr names the cause); 2 unknown command or option.
 import {readFileSync} from 'node:fs';
-import {contractBlock, withContract} from './lib/contract.mjs';
+import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {buildView, renderView} from './lib/view.mjs';
 import {catalogue, parseRecord, validateRecord, writeEntry, numberOf, body} from './lib/records.mjs';
@@ -88,7 +88,9 @@ const commands = {
 const [cmd, ...args] = process.argv.slice(2);
 // `write` is the one record.mjs command that is an F command (record-header); it prints that contract at use. With --json nothing more.
 const isWrite = cmd === 'write' || !cmd || cmd === 'help' || cmd === '--help', json = args.includes('--json');
-const usage = isWrite ? withContract(USAGE, 'record-header') : USAGE;
+// Through the entry point (`osgk record-header`) only the write line is shown, named as the command.
+const SHOWN = process.env.OSGK_COMMAND ? 'usage:\n' + asCommand(USAGE.split('\n').find(l => l.includes('record.mjs write')), 'node bin/record.mjs write') : USAGE;
+const usage = isWrite ? withContract(SHOWN, 'record-header') : SHOWN;
 if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
 if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${USAGE}`); process.exit(2); }
 try { const out = commands[cmd](args); console.log(cmd === 'write' && !json ? withContract(out, 'record-header') : out); }

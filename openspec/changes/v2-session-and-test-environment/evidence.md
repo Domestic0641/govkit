@@ -67,3 +67,56 @@ Observations, for the adapter table (task 6.3):
   Paseo project `prj_4b1b0215eb3db172` (`c3a-spike`) by itself. Deleting
   it needs `paseo project delete`, which the envelope does not list, so
   it is left and reported.
+
+## Group 2: the entry point and the session's state
+
+- **2.1** `K/bin/lib/session-adapter.mjs` (reference, session file and
+  current branch, request folder `<tmp>/osgk-session-<uid>/<reference>`
+  mode 700, `ready`, stored and pending state, store for the caller and
+  by reference with the Paseo name and labels, the Paseo calls behind
+  `OSGK_PASEO_CLI`) and `K/pi/session-store.js` (applies requests on
+  `session_start`, `before_agent_start`, `tool_result`; failed request
+  kept as `<n>.failed` with the failure line). `node bin/check-session.mjs`:
+  groups 1 and 2 `ok`, `0 problems`. Group 2 loads the extension with a
+  Proxy stand-in for Pi's API that records any other access: only
+  `on`, `appendEntry` and `setSessionName` are used.
+  Spike S3 is reflected: with no `PASEO_AGENT_ID` the extension uses
+  Pi's session id.
+- **2.2** `K/bin/session-label.mjs` and `K/bin/lib/label.mjs` (shape
+  checks of A4b's stand-in, the name cut to 120). Group 1 now also runs
+  the command: `show` with no label, `set` refused without `ready`
+  (`session-store-missing (stop)`), `set` by arguments and on standard
+  input with `replaced:`/`now:`, a pending request read before the file,
+  `clear` printing the replaced label and leaving the name, five
+  `bad-label (retry-safe)` cases naming the line, `no-session (stop)`,
+  the 120-character cut, the Paseo name and labels through the stub, a
+  failed copy reported in one line without failing the write, and exit
+  2 for an unknown verb. `0 problems`.
+- **2.3** `K/bin/osgk.mjs` with D4's table; `asCommand` in
+  `bin/lib/contract.mjs` makes the usage of `follow-up`, `record`
+  (only its `write` line, as `osgk record-header`), `rule`,
+  `sequence-status`, `ledger-query`, `chain-reader` and `idea-state`
+  name `osgk <command>` when `OSGK_COMMAND` is set. `rule` gained
+  `help`/`--help` (exit 0) so that `osgk rule help` answers. Group 5
+  `ok` (with `session` and `agents-block` waiting for tasks 2.4 and
+  5.1); `check-framework` all `ok`; `check-records` `0 problems`.
+- **2.4** `K/bin/session.mjs` (`read [<reference>]`, `find <target>`;
+  `start`, `branch`, `send`, `return`, `wait`, `close` and `find` with no
+  target refused `not-built (stop)`). `C/design-gaps.md` started with G1
+  (where the adapter setting is kept) and G2 (a session with no stored
+  state). Group 3 `ok` with the stub `paseo`: one planner (`idea one`,
+  with its actions and last commit, and an anchored grep that skips
+  `idea/one-more`), none (`idea three`, found by the label copy), two
+  (`change two`); a session with no stored state; a missing agent
+  (`missing`) and an archived one (`closed`); the session file chosen by
+  the header's place.
+- **2.5** `follow-up add` takes its header from the label in a session
+  (`fromLabel` in `K/bin/follow-up.mjs`, through the adapter). Group 6
+  `ok`: GOVERNED (`change`, `action`, `session`, `base` from the label,
+  the reference and Git), `--action` refused `header-from-label
+  (retry-safe)`, DIRECT (no target, `action` and `source` `DIRECT`), no
+  label refused `no-label (owner-action)` with no file written, and
+  outside a session the options required as before. The follow-up
+  template accepted the DIRECT header, so no gap was needed.
+  `check-records` `0 problems`; `check-framework` all `ok`;
+  `check-server` and `check-session` `0 problems`.

@@ -59,7 +59,7 @@ Windows host.
 
 ## 2. One entry point, and the session's state stored in Pi
 
-- [ ] 2.1 Write `K/bin/lib/session-adapter.mjs` and
+- [x] 2.1 Write `K/bin/lib/session-adapter.mjs` and
   `K/pi/session-store.js` as design D5 and D7 give them: the reference,
   the session file, the request folder and its `ready` file, reading the
   current state, storing a state for the calling session and for a
@@ -69,17 +69,17 @@ Windows host.
   using a stand-in for Pi's API and a fixture session file. Proof: the
   two groups pass; the extension calls only `appendEntry` and
   `setSessionName`.
-- [ ] 2.2 Write `K/bin/session-label.mjs` as design D6 gives it: `show`,
+- [x] 2.2 Write `K/bin/session-label.mjs` as design D6 gives it: `show`,
   `set`, `clear`, the shape checks of A4b's stand-in, the name, the Paseo
   copy, the three refusals and the contract printed at use. Proof: group
   1 covers each verb's output, each refusal, a pending request read
   before the file, and a name cut to 120 characters.
-- [ ] 2.3 Write `K/bin/osgk.mjs` as design D4 gives it, and make each
+- [x] 2.3 Write `K/bin/osgk.mjs` as design D4 gives it, and make each
   script it runs name `osgk <command>` in its usage when `OSGK_COMMAND`
   is set. Proof: group 5 of `check-session` passes; `check-records` and
   `check-framework` are still clean, which shows the scripts run directly
   as before.
-- [ ] 2.4 Write `K/bin/session.mjs` with `read` and `find <target>` as
+- [x] 2.4 Write `K/bin/session.mjs` with `read` and `find <target>` as
   design D8 gives them, and refuse the other operations and `find` with
   no target as not built. Start `C/design-gaps.md` in the form of C2's
   (`C2/design-gaps.md`: passage, case, interim behaviour, suggested
@@ -87,7 +87,7 @@ Windows host.
   gap on a session that has stored no state. Proof: group 3 passes with
   the stub `paseo`: one planner, none, two; a session with no stored
   state; a missing and an archived agent.
-- [ ] 2.5 Make `follow-up add` take its header from the label as design
+- [x] 2.5 Make `follow-up add` take its header from the label as design
   D9 gives it. Proof: group 6 passes in the four cases; `check-records`
   is clean. A case the template refuses is added to `design-gaps.md` and
   left refusing (return condition 4 if the fix would change a template).
