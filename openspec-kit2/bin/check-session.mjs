@@ -446,6 +446,7 @@ process.exit(2);
   expect(p, log.length === 3 && log.every(l => l.endsWith('|kit <kit@localhost>|kit|2026-11-01T10:00:00Z') || l.includes('|kit <kit@localhost>|kit|2026-11-01T10:00:00+00:00')), `the commits are not three kit commits at the source's date: ${log.join(' / ')}`);
   expect(p, log[2].startsWith(`Import g8-source at ${at.slice(0, 8)}`) && log[1].startsWith('Remove the Governance Kit (v1)') && log[0].startsWith('Install the Governance Kit (action framework)'), 'the commit messages are wrong');
   const tree = g(dests[0], 'ls-files').stdout;
+  expect(p, !existsSync(join(dests[0], '.agents/skills/osgk-plan')), 'the build leaves the folder it emptied');
   expect(p, !/^\.openspec-kit\/|^\.agents\/skills\/osgk-|^\.pi\/extensions\/osgk\.ts$/m.test(tree) && /^\.agents\/skills\/openspec-own\/SKILL\.md$/m.test(tree) && /^osgk$/m.test(tree), `v1 is not removed exactly: ${tree.replace(/\n/g, ' ')}`);
   const agents = readFileSync(join(dests[0], 'AGENTS.md'), 'utf8');
   expect(p, !agents.includes('OPENSPEC GOVERNANCE KIT') && agents.endsWith('# Agents\n\nOwn words.\n\n\nMore own words.\n') && agents.startsWith('<!-- BEGIN OSGK STATIC RULES'), 'AGENTS.md is not v1-free with the static block first');
@@ -467,6 +468,7 @@ process.exit(2);
     ['a changed installed file', () => writeFileSync(join(dests[0], '.openspec-kit2/bin/rule.mjs'), '// changed\n', {flag: 'a'}), /FAIL the installed kit equals this kit: bin\/rule\.mjs/],
     ['a dirty work tree', () => writeFileSync(join(dests[0], 'stray.txt'), 'x'), /FAIL the work tree is clean: \?\? stray\.txt/],
     ['a restored v1 path', () => { mkdirSync(join(dests[0], '.pi/extensions'), {recursive: true}); writeFileSync(join(dests[0], '.pi/extensions/osgk.ts'), 'v1'); g(dests[0], 'add', '-A'); g(dests[0], 'commit', '-q', '-m', 'v1 back'); }, /FAIL no path of v1: \.pi\/extensions\/osgk\.ts/],
+    ['an empty v1 folder, which Git does not track', () => mkdirSync(join(dests[0], '.agents/skills/osgk-plan'), {recursive: true}), /FAIL no path of v1: \.agents\/skills\/osgk-plan\//],
     ['an edited static block', () => writeFileSync(join(dests[0], 'AGENTS.md'), readFileSync(join(dests[0], 'AGENTS.md'), 'utf8').replace('## Rule `', '## Rule  `')), /FAIL \.\/osgk agents-block check passes: line \d+/],
   ];
   for (const [what, plant, want] of planted) {

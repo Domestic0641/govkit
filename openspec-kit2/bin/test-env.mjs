@@ -65,7 +65,10 @@ export function build({source, at, dest, replace = false, kit = K}) {
   // 2. Remove v1: the paths of its own distribution list, and its AGENTS.md block.
   const listFile = join(dest, '.openspec-kit', 'distribution.txt');
   const v1 = existsSync(listFile) ? readFileSync(listFile, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
-  for (const p of inV1(tracked(dest), v1)) rmSync(join(dest, p), {force: true});
+  for (const p of inV1(tracked(dest), v1)) {
+    rmSync(join(dest, p), {force: true});
+    for (let d = dirname(p); d !== '.' && readdirSync(join(dest, d)).length === 0; d = dirname(d)) rmSync(join(dest, d), {recursive: true});   // folders it emptied
+  }
   for (const l of v1) { const d = join(dest, l.replace(/\/$/, '')); if (!l.includes('*') && existsSync(d) && statSync(d).isDirectory()) rmSync(d, {recursive: true, force: true}); }
   const agents = join(dest, 'AGENTS.md');
   if (existsSync(agents)) {
@@ -90,7 +93,9 @@ function buildChecks(dest, marker) {
   const remotes = git(dest, ['remote']).trim();
   add('no remote', !remotes, remotes);
   // v1's wrapper is named `osgk` too: v2's install writes its own there, so `osgk` alone is not a path of v1.
-  const left = [...inV1(tracked(dest), marker.v1), ...marker.v1.filter(l => !l.includes('*') && existsSync(join(dest, l.replace(/\/$/, ''))))].filter(p => p !== 'osgk');
+  // Every path on disk, folders included (Git does not track an empty folder), outside .git.
+  const onDisk = walkAll(dest);
+  const left = [...inV1(tracked(dest), marker.v1), ...inV1(onDisk, marker.v1)].filter(p => p !== 'osgk');
   add('no path of v1', !left.length, [...new Set(left)].join(', '));
   add('no .pi/mcp.json', !existsSync(join(dest, '.pi', 'mcp.json')));
   const u = spawnSync(join(dest, 'osgk'), [], {cwd: dest, encoding: 'utf8', env: clean()});
@@ -144,6 +149,7 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   add('a Paseo workspace exists for it', !!workspace, workspace ? workspace.workspaceId : workspaces ? 'none has this folder' : 'paseo workspace ls failed');
   return out;
 }
+const walkAll = (root, rel = '') => { const out = []; for (const e of readdirSync(join(root, rel), {withFileTypes: true})) { const p = rel ? `${rel}/${e.name}` : e.name; if (p === '.git') continue; out.push(e.isDirectory() ? `${p}/` : p); if (e.isDirectory() && !e.isSymbolicLink()) out.push(...walkAll(root, p)); } return out; };
 const walk = dir => { if (!existsSync(dir)) return []; const out = []; for (const e of readdirSync(dir, {withFileTypes: true})) { if (e.isDirectory()) out.push(...walk(join(dir, e.name)).map(f => `${e.name}/${f}`)); else out.push(e.name); } return out; };
 
 // The references of the Pi sessions whose place is the folder: each session id, and each reference its stored states carry.

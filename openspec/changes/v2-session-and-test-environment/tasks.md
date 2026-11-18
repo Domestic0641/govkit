@@ -141,7 +141,7 @@ Windows host.
   passes on the fresh build and names each of the four planted faults of
   D13, group 8; `reset` restores the built commit; group 9 finds no
   harness name in the files it scans.
-- [ ] 5.4 Build T from P at
+- [x] 5.4 Build T from P at
   `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, with the kit as it is after
   group 4. Make T's Paseo project and its one workspace (design D1), and
   record their ids. Run `node K/bin/test-env.mjs check --dest T`. Record

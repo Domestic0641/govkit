@@ -223,3 +223,52 @@ Observations, for the adapter table (task 6.3):
   does not count that one path as v1 once v2's wrapper replaces it.
   `check-records`, `check-server` and `check-session` give
   `0 problems`; `check-framework` gives only `ok`.
+- **5.4** T (`~/Dev/paseo-remote-exec-v2`) was built from P at
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. Paseo project
+  `prj_3e30999d6a681b98` and workspace `wks_a850d49e01ffe4c8` (local,
+  title `paseo-remote-exec-v2`).
+  - **Fault met and fixed.** The first build left empty
+    `.agents/skills/osgk-*/` folders. `git rm` of their files emptied
+    the folders, and Git does not track an empty folder, so the "no path
+    of v1" check, which read only tracked paths, passed. Now the build
+    removes every folder it empties, `check` reads every path on disk
+    (folders included, outside `.git`), and group 8 plants an empty v1
+    folder as a fifth fault. T was rebuilt with `--replace` before any
+    session ran in it, and the commit ids are unchanged. This is a row
+    for the known faults of `docs/test-environment.md`.
+  - **Automated Evidence 2.** The commits are
+    `f13a9fa7` Import paseo-remote-exec at 46aa3f71, `3cb24525` Remove
+    the Governance Kit (v1), and `44f7145a` Install the Governance Kit
+    (action framework), with tree `2b48435d`. `git remote` is empty.
+    `.openspec-kit`, `.agents/skills/osgk-*`, `osgk.cmd`,
+    `.pi/extensions/osgk.ts` and `.pi/mcp.json` are all absent. T has
+    `osgk`, `.pi/extensions/osgk-session.js`, and `.openspec-kit2/`
+    whose files equal the manifest's expansion. The check that no file
+    names the kit's design or this repository gives `ok`. A second
+    build into a scratch folder gave the same three ids. `test-env.mjs
+    check --dest T` passes all 13 lines (Pi trusts T through
+    `/home/ubuntu/Dev: true`). The planted faults are group 8's. P is
+    clean and still at `46aa3f71…`.
+  - **Automated Evidence 3.** In T with the session variables unset:
+    - `./osgk help` lists the 10 commands;
+    - `rule sessions.context`, `sequence-status --repo . --default
+      main`, `follow-up list` and `agents-block check` run with exit 0;
+    - `help` of `idea-state`, `ledger-query`, `chain-reader`,
+      `record-header`, `session-label` and `session` gives exit 0, and
+      each usage names `osgk <command>`;
+    - `./osgk idea.intent` and `./osgk session start` are refused with
+      exit 1 and `not-built (stop)`, and `session start` prints its
+      contract;
+    - `./osgk nonsense` gives exit 2 with `unknown-command
+      (retry-safe)` and the usage;
+    - T's work tree is still clean.
+  - **Automated Evidence 4.** `./osgk agents-block check` passes in T.
+    The text between the markers, after the added line, equals
+    `node K/bin/render.mjs --static` byte for byte. The block is 47,926
+    bytes, under 53,000. T's `AGENTS.md` outside the block equals P's
+    `AGENTS.md` at the commit with v1's block removed. With one byte
+    changed in a scratch copy, the check fails at "line 4 of the block
+    differs" with exit 1.
+  - `~/.pi/agent/settings.json` (`18f1d8257c12…`) and `trust.json`
+    (`78c14257d43f…`) are unchanged since 1.1, and P is as it was in
+    1.1.
