@@ -87,7 +87,7 @@ await group(1, 'the label: shape, name, show, set and clear against a fixture se
   const stub = stubPaseo(join(TMP, 'g1-paseo'));
   A.store({adapter: 'paseo', reference: 'agent-2'}, {label: {mode: 'GOVERNED', target: 'idea a,b', action: 'idea.intent'}, profile: 'planner'}, {name: 'n', env: {...env, OSGK_PASEO_CLI: stub.bin}});
   const ag = stub.agents()['agent-2'];
-  expect(p, ag?.name === 'n' && ag.labels['osgk-target'] === 'idea a b' && ag.labels['osgk-profile'] === 'planner' && ag.labels['osgk-mode'] === 'GOVERNED', 'storing by reference does not copy the name and labels to Paseo');
+  expect(p, ag?.name === 'n' && ag.labels['osgk-target'] === 'idea-a-b' && ag.labels['osgk-profile'] === 'planner' && ag.labels['osgk-mode'] === 'GOVERNED', 'storing by reference does not copy the name and labels to Paseo');
   const failing = stubPaseo(join(TMP, 'g1-paseo-fail'), {__fail: 'agent'});
   const w = A.store({adapter: 'paseo', reference: 'agent-3'}, {label: null}, {env: {...env, OSGK_PASEO_CLI: failing.bin}});
   expect(p, /not written/.test(w.warning ?? '') && existsSync(w.request), 'a failed Paseo copy fails the write or is not reported');
@@ -206,11 +206,11 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   fixtureSession(join(sessDir, '--work-proj--'), {cwd: place, reference: 'plan-d', id: 's-d', states: gov('change two')});
   fixtureSession(join(sessDir, '--elsewhere--'), {cwd: '/elsewhere', reference: 'plan-a', id: 's-x', states: gov('idea wrong')});
   const agents = {
-    'plan-a': {id: 'plan-a', name: 'idea one · idea.intent · planner', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea one'}},
+    'plan-a': {id: 'plan-a', name: 'idea one · idea.intent · planner', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea-one'}},
     'work-b': {id: 'work-b', name: 'w', status: 'running', cwd: place},
-    'plan-c': {id: 'plan-c', name: 'c', status: 'idle', cwd: place, labels: {'osgk-target': 'change two'}},
-    'plan-d': {id: 'plan-d', name: 'd', status: 'running', cwd: place, labels: {'osgk-target': 'change two'}},
-    'bare-e': {id: 'bare-e', name: 'e', status: 'idle', cwd: place, labels: {'osgk-target': 'idea three'}},
+    'plan-c': {id: 'plan-c', name: 'c', status: 'idle', cwd: place, labels: {'osgk-target': 'change-two'}},
+    'plan-d': {id: 'plan-d', name: 'd', status: 'running', cwd: place, labels: {'osgk-target': 'change-two'}},
+    'bare-e': {id: 'bare-e', name: 'e', status: 'idle', cwd: place, labels: {'osgk-target': 'idea-three'}},
     'old-f': {id: 'old-f', name: 'f', status: 'idle', archived: true, cwd: place},
   };
   const stub = stubPaseo(join(TMP, 'g3-paseo'), agents);

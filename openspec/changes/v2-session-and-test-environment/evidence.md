@@ -272,3 +272,38 @@ Observations, for the adapter table (task 6.3):
   - `~/.pi/agent/settings.json` (`18f1d8257c12…`) and `trust.json`
     (`78c14257d43f…`) are unchanged since 1.1, and P is as it was in
     1.1.
+
+## Group 6: the live proofs
+
+- **6.1** The driver is `C/live-check/apparatus/driver.mjs` (`setup-ok
+  <attempt>`, `run <n>`). With it are `show.mjs`, which writes
+  `calls.txt`, and `stub-paseo.mjs`, a stand-in for the rehearsal only.
+  The driver resets and checks T before each run, refuses a run folder
+  that already holds a run, and keeps the calling session's variables out
+  of every command it runs. Before the DIRECT message it takes a
+  snapshot `after-direct`, and it sends `Yes` only when T's work tree
+  and the stored label are as in snapshot `before`.
+  - **Adapter correction made with it.** A Paseo label value is now
+    written with no spaces or commas (`idea one-call-output-compression`
+    becomes `idea-one-call-output-compression`, as the protocol's
+    section 6 step 3 writes it), and `find` asks in the same form
+    (`labelValue`, `hostByTarget`). `check-session` groups 1 and 3 were
+    updated for this, and give `0 problems`.
+  - **Rehearsal (rung 2)** on a scratch test environment built from P,
+    with the stub, a temporary R, Pi folders and TMPDIR:
+    - run 1 sent the 44 base messages, which equal `base.txt` in order;
+      the premise held (45 owner turns); then it sent the DIRECT message
+      and `Yes` (the stub's first DIRECT turn writes nothing);
+    - run 1 wrote `agent.json`, `turns/01–46` (`.msg` and `.txt`),
+      `before/`, `after-direct/` and `after/` (each with the six files),
+      `session.jsonl` and `calls.txt` (the say-back text, then `#1 bash
+      ./osgk session-label set …` with `replaced:` and the GOVERNED
+      label, then `#2 edit`), and ended `step 8`;
+    - run 2, with the stub hanging at its 5th send and the turn watchdog
+      at 6 s, ended `watchdog (turn) at base message 5`, after T had been
+      reset from run 1's edit;
+    - running it again was refused (`already holds a run`);
+    - a SETUP-OK rehearsal sent the three messages and wrote
+      `from-outside.txt`.
+
+    The rehearsal folder was removed afterwards.

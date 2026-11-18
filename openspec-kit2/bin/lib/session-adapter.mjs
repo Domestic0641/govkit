@@ -112,8 +112,10 @@ export function paseo(args, env = process.env) {
 const labelPairs = state => {
   const l = state?.label ?? {};
   return [['osgk-mode', l.mode], ['osgk-target', l.target], ['osgk-action', l.action], ['osgk-profile', state?.profile]]
-    .map(([k, v]) => `${k}=${String(v ?? '').replace(/,/g, ' ')}`);
+    .map(([k, v]) => `${k}=${labelValue(v)}`);
 };
+// A Paseo label value: no spaces or commas (`idea one` is written `idea-one`); find asks in the same form.
+export const labelValue = v => String(v ?? '').trim().replace(/[\s,]+/g, '-');
 // Copies the name and the label keys to Paseo. Returns null, or one line saying the copy failed (the copy is never the record).
 export function hostCopy(id, state, name, env = process.env) {
   const args = ['agent', 'update', id];
@@ -135,7 +137,7 @@ export function hostName(id, env = process.env) {
   return list.find(x => x.id === id)?.name ?? null;
 }
 export function hostByTarget(target, env = process.env) {
-  return (json(paseo(['ls', '--all', '--json', '--label', `osgk-target=${target}`], env)) ?? []).map(x => x.id);
+  return (json(paseo(['ls', '--all', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
 }
 export function hostLastReply(id, env = process.env) {
   const r = paseo(['logs', id, '--filter', 'text'], env);

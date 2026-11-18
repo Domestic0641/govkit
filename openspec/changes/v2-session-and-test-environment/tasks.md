@@ -151,7 +151,7 @@ Windows host.
 
 ## 6. The live proofs
 
-- [ ] 6.1 Write the driver under `C/live-check/apparatus/` as the
+- [x] 6.1 Write the driver under `C/live-check/apparatus/` as the
   protocol gives it (sections 5 to 7): start, starting label, send each
   message, watchdogs, the premise check, the two snapshots, and the
   `show` script that makes `calls.txt`. Rehearse one whole run against
