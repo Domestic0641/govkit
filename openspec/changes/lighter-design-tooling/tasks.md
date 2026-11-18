@@ -78,7 +78,7 @@ ends in one commit that leaves the checkers clean.
 
 ## 4. The card, the static text and helper `rule`
 
-- [ ] 4.1 Give `renderCard` the options `given`, `full` and `asBuilt`,
+- [x] 4.1 Give `renderCard` the options `given`, `full` and `asBuilt`,
   the command rule, the route commands and the new layout of "Rules in
   full" (design D1), with the sentences of the drafts, section 3, copied
   exactly. Give `bin/render.mjs` the options `--given`, `--full` and
@@ -86,17 +86,17 @@ ends in one commit that leaves the checkers clean.
   Statement of a static item and holds each cited `pasted` rule's heading
   once; `node bin/render.mjs change.complete --as-built` shows
   `## Command \`integrate\`` with one paragraph.
-- [ ] 4.2 Replace the render checks in `check-framework` that describe
+- [x] 4.2 Replace the render checks in `check-framework` that describe
   C1's layout (the heading of every static item under "Rules in full",
   the open-items Statement and pointer, the always-on lead-in) with the
   checks of Automated Evidence 7, for every action. Keep every render
   check the new layout does not change. Proof: each line Automated
   Evidence 7 lists is present and `ok`; the checkers are clean.
-- [ ] 4.3 Add `renderStatic` and `node bin/render.mjs --static` (design
+- [x] 4.3 Add `renderStatic` and `node bin/render.mjs --static` (design
   D2). Proof: the output has seventeen `## Rule` headings, each static
   item once, in D2's order; its size is recorded beside CW's 47,749 and
   its limit of 53,000.
-- [ ] 4.4 Add `K/bin/rule.mjs` (design D3). Proof, each recorded:
+- [x] 4.4 Add `K/bin/rule.mjs` (design D3). Proof, each recorded:
   `node bin/rule.mjs owner.requests open-items` prints both Statements
   under their headings and exits 0; `node bin/rule.mjs no.such.rule`
   prints nothing to standard output, exits 2, and its error line holds

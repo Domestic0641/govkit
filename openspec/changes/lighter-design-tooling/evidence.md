@@ -55,3 +55,32 @@ Applied `design-text-drafts.md` section 1 to F (1.1, 1.2) and S (1.3), copying e
 - One addition beyond the drafts, to meet the literal expected result of Automated Evidence 6 ("no hit in `bin`"): the local parameter `hasIntent` (the idea has an intent entry; not the rule field) in `bin/lib/state.mjs` and `bin/check-records.mjs` (6 occurrences) is renamed `intentEntered`. No behaviour change: `node bin/check-records.mjs` result lines still all `ok`.
 - `node evidence/text-digest.mjs` prints `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`, the digest of task 1.2 (Statements, Summary texts and Applies unchanged by the rename).
 - Checkers: 48 `ok` lines, nothing else; `check-server` `0 problems`.
+
+## 4.1 The card's options and layout
+
+- `lib/render.mjs`: `renderCard(doc, id, templatesDir, {given, full, asBuilt})`; `commandText` (the command rule, exported); `staticItems` (exported); the sentences of `design-text-drafts.md` section 3 copied exactly (always-on lead-in, open-items pointer, `## Command` heading, `## Rules delivered by a command` and its line, `## Rules given in full earlier in this session`, its paragraph and line); route commands shown once in route order after the route lines; no static item under "Rules in full". An id in `given` that is no rule throws (`--given: no rule <id>`); an id the card does not show is ignored. `bin/render.mjs` takes `--given <id>,<id>…`, `--full`, `--as-built`.
+- `node bin/render.mjs idea.intent`: 92,404 bytes by default (92,002 with `--as-built`); no `## Rule` heading for `owner.requests`, `follow-ups`, `open-items` or `routing.target` (count 0).
+- `node bin/render.mjs change.complete --as-built` shows `## Command \`integrate\` · Integrate` followed by one paragraph ("What it is for. …").
+- `--given planning.minimum-sufficiency,review.rigor` turns those two into lines under the "given earlier" heading; `--given …,nosuch` exits 1 with `--given: no rule nosuch`.
+- The render checks that replace C1's layout (task 4.2) were written in the same pass; see 4.2.
+
+## 4.2 Render checks for the new layout (Automated Evidence 7)
+
+C1's checks of the layout (every static item's heading under "Rules in full", the open-items Statement and pointer, the always-on lead-in) are replaced. Present and `ok` in `node bin/check-framework.mjs`, for every action unless noted: each cited `pasted` rule has its heading once; no Statement of a static item is on the card; every static item has its line in the always-on list (open-items sits under "How to work this action" with its slot, Summary and the new pointer, and its Statement is not on the card); each rule a template names that is not static has its heading once; with `--given`, a given pasted rule is one line under "Rules given in full earlier in this session" and has no heading, and `given`+`full` and an empty `given` equal the default card; `--given` refuses an id that is no rule and ignores a rule the card does not show; a linked rule (made in a copy) is one line under "Rules delivered by a command" naming its command; each route command is shown once under its `## Command` heading, in route order; a built command (`follow-up`) shows its first paragraph, a command not built (`integrate`) its whole Definition, and with `asBuilt` the paragraph after the mark (the mark's paragraph when it is alone). Kept unchanged: no comment outside a slot, balanced fences, no Profile/Context/Kit source, no Notes text, run-block and fact slots, template fields, openspec templates, `--json`.
+Checkers: 55 `ok` lines, nothing else; `check-server` `0 problems`.
+
+## 4.3 The static rule text
+
+- `renderStatic(doc)` in `lib/render.mjs` and `node bin/render.mjs --static` (design D2). Output: 17 `## Rule` headings (`grep -c '^## Rule'` → 17), the six topics in F's order then the eleven `always` rules in catalogue order, each followed by its Statement only.
+- Size: **47,749 bytes** (`node bin/render.mjs --static | wc -c`), equal to CW's 47,749 and 5,251 under its limit of 53,000.
+- A check line ("the static text holds the seventeen static items once each…") is added to `check-framework`, `ok` (56 `ok` lines).
+
+## 4.4 Helper `rule`
+
+`K/bin/rule.mjs` (design D3). Observed:
+
+- `node bin/rule.mjs owner.requests open-items` prints both under ``## Rule `<id>` · <Title>`` headings (a rule and a topic, in the order given) and exits 0.
+- `node bin/rule.mjs no.such.rule` prints nothing to standard output and exits 2; its one error line is `unknown-rule-id (retry-safe): "no.such.rule" names no rule or topic; name a rule or topic id of framework.md`.
+- With no id it prints `usage: node bin/rule.mjs <id>… [--framework <path>]   (osgk rule <id>…)` and the Definition's two paragraphs ("What it is for", "What it prints"); the "Not built yet" paragraph is not printed (`grep -c 'Not built yet'` → 0); exit 2 (the design gives no code for this case; 2 follows `follow-up`'s usage case).
+- `git status` after the runs shows only the files this task edits plus the new `bin/rule.mjs`: the tool wrote nothing. `git diff` of `framework.md` since group 3: empty, so F's entry for `rule` (with its "Not built yet" paragraph) is unchanged.
+- One `check-framework` line covers the three cases (`ok`). Checkers: 57 `ok` lines, nothing else; `check-server` `0 problems`.
