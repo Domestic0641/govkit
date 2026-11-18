@@ -2,9 +2,7 @@
 // and their routes, the selected action's card (procedure, records, routes), a rendered view (the action as its command
 // would show it to the agent), a table, and the catalogues (rules, information, facts, commands, profiles). Read-only: it never saves;
 // every non-GET request to /api returns 405, and framework.md is edited through governed changes.
-// /drafts: the same views over every drafts/*.md (mapping files excluded) parsed as framework.md is, each item
-// beside the framework.md item of the same id; plus the drafts' preambles and the templates (templates/**, with
-// templates/examples/ beside them when it exists). The drafts are read from roadmaps/action-framework-conversion/workspace/drafts of the kit.
+// The Templates tab shows the entry templates (templates/**), with templates/examples/ beside them when it exists.
 // Usage: node bin/framework-server.mjs [--host <host>] [--port 8765] [--kit <kit>]   (host defaults to 127.0.0.1)
 import {createServer} from 'node:http';
 import {readFileSync, writeFileSync, renameSync, existsSync, readdirSync} from 'node:fs';
@@ -24,13 +22,6 @@ const readTemplates = doc => Object.fromEntries(doc.information.flatMap(i => (i.
   .map(t => [t, resolve(root, t)]).filter(([, f]) => f.startsWith(root + sep) && existsSync(f)).map(([t, f]) => [t, readFileSync(f, 'utf8')]));
 
 const read = () => parse(readFileSync(file, 'utf8'));
-// Drafts, read-only: every drafts/*.md but the mapping files, each item tagged with its file; drafts/rules.md first, as it holds the whole rules.
-const draftsDir = join(kit, 'roadmaps', 'action-framework-conversion', 'workspace', 'drafts');   // the conversion workspace's drafts; an empty view if absent
-const readDrafts = () => {
-  const files = (existsSync(draftsDir) ? readdirSync(draftsDir) : []).filter(f => /^[a-z0-9-]+\.md$/.test(f) && !f.endsWith('.mapping.md')).sort((a, b) => (b === 'rules.md') - (a === 'rules.md') || a.localeCompare(b));
-  const parts = files.map(f => ({file: 'drafts/' + f, doc: parse(readFileSync(join(draftsDir, f), 'utf8'))})), tag = src => x => ({...x, src});
-  return {doc: {title: 'Drafts', preamble: '', actions: parts.flatMap(p => p.doc.actions.map(tag(p.file))), ...Object.fromEntries(CATALOGUES.map(c => [c.key, parts.flatMap(p => p.doc[c.key].map(tag(p.file)))]))},
-    preambles: parts.map(p => ({file: p.file, text: p.doc.preamble})).filter(p => p.text)}; };
 // Templates by record (folder) and entry kind (file); an example is templates/examples/<record>/<entry>.md (or <entry>.example.md,
 // <record>-<entry>.md); any other file under templates/examples/ is shown whole, as a run (the example ledger runs).
 const walk = d => existsSync(d) ? readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : /\.md$/.test(e.name) ? [join(d, e.name)] : []) : [];
@@ -73,17 +64,9 @@ createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     const m = url.pathname.match(/^\/api\/([a-z]+)(?:\/([^/]+))?$/), known = m && (m[1] === 'action' || CATALOGUES.some(c => c.key === m[1]));
-    if (url.pathname === '/' || url.pathname === '/drafts') { res.writeHead(200, {'content-type': 'text/html; charset=utf-8'}); return res.end(PAGE.replace('__BUILD__', BUILD).replace('__MODE__', url.pathname === '/drafts' ? 'drafts' : 'framework')); }
+    if (url.pathname === '/') { res.writeHead(200, {'content-type': 'text/html; charset=utf-8'}); return res.end(PAGE.replace('__BUILD__', BUILD).replace('__MODE__', 'framework')); }
     // Read-only: nothing is saved. Every non-GET request to /api returns 405.
     if (url.pathname.startsWith('/api/') && req.method !== 'GET') return json(res, 405, {error: 'read-only'});
-    // The drafts, checked as check-mapping checks them (with framework.md's items behind them), and framework.md for comparison.
-    if (url.pathname === '/api/drafts') { const {doc, preambles} = readDrafts(), fw = read(), mine = new Set(doc.actions.map(a => a.id));
-      const merged = {...doc, actions: [...doc.actions, ...fw.actions.filter(a => !mine.has(a.id))]};
-      for (const c of CATALOGUES) { merged[c.key] = []; for (const x of [...doc[c.key].filter(x => !/\(addendum\)\s*$/.test(x.title)), ...doc[c.key], ...fw[c.key]]) if (!merged[c.key].some(y => y.id === x.id)) merged[c.key].push(x); }
-      const templates = {...readTemplates(fw), ...readTemplates(doc)};
-      const missing = doc.information.flatMap(i => (i.entries ?? []).filter(e => e.template && !e.template.startsWith('openspec:') && !(e.template in templates)).map(e => `${i.id}: entry "${e.name}" template \`${e.template}\` not found`));
-      return json(res, 200, {doc, fw, preambles, fwPreamble: fw.preamble, templates, templateSet: readTemplateSet(), problems: [...check(merged).filter(p => mine.has(p.split(':')[0]) || /^fact /.test(p)), ...missing],
-        fields: FIELDS, catalogues: CATALOGUES, stepTypes: STEP_TYPES, stepParts: STEP_PARTS, refKinds: REF_KINDS, contexts: CONTEXTS, modes: MODES, kinds: KINDS, terminal: TERMINAL, blockedTarget: BLOCKED_TARGET}); }
     if (m && req.method !== 'GET' && req.headers['x-build'] !== BUILD) return json(res, 409, {error: 'this page is out of date: copy any unsaved text, then reload'});
     if (url.pathname === '/api/data') { const doc = read(), templates = readTemplates(doc);
       const missing = doc.information.flatMap(i => (i.entries ?? []).filter(e => e.template && !e.template.startsWith('openspec:') && !(e.template in templates)).map(e => `${i.id}: entry "${e.name}" template \`${e.template}\` not found`));
@@ -173,8 +156,8 @@ table.props{border-collapse:collapse;margin:8px 0;font:13.5px ui-monospace,monos
 const BUILD = '__BUILD__', _fetch = window.fetch.bind(window);
 const MODE = '__MODE__', RO = true, FW = MODE === 'framework';   // read-only in every mode; nothing is saved. FW: framework.md itself; else the drafts
 document.body.classList.add('readonly'); document.title = FW ? 'Action framework (read-only)' : 'Drafts (read-only)';
-if (FW) { navTitle.textContent = 'Action framework (read-only)'; navLink.textContent = 'Drafts and templates'; } else navLink.textContent = 'framework.md';
-navLink.href = FW ? '/drafts' : '/'; if (FW) vFw.parentElement.style.display = 'none';
+if (FW) navTitle.textContent = 'Action framework (read-only)';
+if (FW) vFw.parentElement.style.display = 'none';
 window.fetch = (u, o = {}) => (o.method && o.method !== 'GET') ? _fetch(u, {...o, headers: {...(o.headers ?? {}), 'x-build': BUILD}}) : _fetch(u, o);
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 mermaid.initialize({startOnLoad:false,securityLevel:'loose',flowchart:{htmlLabels:true,useMaxWidth:false,nodeSpacing:45,rankSpacing:60},themeVariables:{fontSize:'17px'}});
@@ -647,7 +630,7 @@ const tabs = Object.fromEntries(TABS.slice(1).map(t => [t.toLowerCase(), t]));
 if (tabs[h]) show(tabs[h]); else if (h) pick(h);
 </script></head>
 <body><nav><b class="only-rw" style="margin-right:12px">Action framework</b><b class="only-ro" id="navTitle" style="margin-right:12px">Drafts (read-only)</b><button class="tab on" id="tGraph">Flowchart</button><button class="tab" id="tTable">Table</button><button class="tab" id="tRules">Rules</button><button class="tab" id="tInformation">Information</button><button class="tab" id="tFacts">Facts</button><button class="tab" id="tCommands">Commands</button><button class="tab" id="tProfiles">Profiles</button><button class="tab only-ro" id="tPreamble">Preamble</button><button class="tab only-ro" id="tTemplates">Templates</button>
-<span style="flex:1"></span><span id="problems" class="problems"></span><a class="only-ro" id="navLink" href="/drafts">Drafts and templates</a><button class="only-rw" id="addA">Add action</button></nav>
+<span style="flex:1"></span><span id="problems" class="problems"></span><button class="only-rw" id="addA">Add action</button></nav>
 <main><div class="view on" id="vGraph"><div id="g"><p class="hint">Boxes = actions (title · id · profile · context · → what they produce · ✋ owner stops · ⏸ ⏹ ends · ↪ re-routes · ↩ returns); arrows = routes, each one commit · thick = next · dashed orange = re-route. <span class="only-rw">Click an action to edit it; "Rendered" shows it as its command would render it for the agent. Saves automatically. </span><span class="only-ro">Drafted actions only, read-only. Click an action to read its card; "Rendered" shows it as its command would render it for the agent. </span><label class="only-ro"><input type="checkbox" onchange="setView('withFw', this.checked)" id="vFw"> with framework.md's undrafted actions (dashed)</label> <label><input type="checkbox" onchange="setView('showInfo', this.checked)" id="vInfo"> show what each route writes</label> <label><input type="checkbox" onchange="setView('groupWf', this.checked)" id="vGrp"> group by workflow</label> <label><input type="checkbox" onchange="setView('rerouteArrows', this.checked)" id="vRer"> full re-route arrows</label></p><div id="chart"></div></div>
 <div id="card"><p>Click an action in the flowchart to read it.</p></div></div>
 <div class="view" id="vTable"></div><div class="view" id="vCat"></div></main>

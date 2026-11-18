@@ -1,5 +1,6 @@
 # Idea ledger · idea export-footnotes · `ideas/export-footnotes/ledger.md`
 
+<!-- Replacement drafted by the review workflow (S2, change draft-review-workflow): every review entry carries the `of` property and every line opens with its own `of:` line (HANDOFF §c item 7); the delivery review's one line became three, for its three review steps. Otherwise the templates sitting's example, unchanged. -->
 <!-- Example run (templates sitting, 2026-10-26; rewritten in the propagation sitting, 2026-10-27, under the owner's decisions of that day: no parked state, no resumption, no re-scope or meaning reconfirmed entries, the research assessment as the research review's lines, the ledger renamed idea-ledger). The whole idea ledger of the imagined idea export-footnotes in the project notebook, every entry kind in the order the actions wrote it: idea.intent, idea.research, idea.propose-sequence (a two-item sequence); the idea then rests, with no entry saying so, until the owner returns a month later; idea.intent again (the intent rewritten to what remains after another change delivered item 2), idea.research (no research: no ledger entry), idea.propose-sequence (single change) and change.propose (reviewed, became). Each entry carries the header the helper writes, then its properties, then its body in the template's shape. The single examples under templates/examples/idea-ledger/ are these entries where the kinds coincide. -->
 
 ---
@@ -23,6 +24,7 @@ subject: intent
 coverage: new
 rigor: Focused
 result: pass
+of: idea › intent v1; research › report 1
 
 ## Coverage and rigor
 Reviewed: the objective as developed in conversation, then the intent entry written at `3a9e77b` on the `ideas` branch, against the owner's approval of 2026-11-03. Coverage new: the first review of this idea. Rigor Focused: scope is one export format of a small tool; risk is that the renderer configuration is shared by three formats; reversibility easy; invalidated claims none; credible alternatives not yet developed (they wait for change.propose); direct provability of done items 1 and 3 by tests the plan will name, of done item 2 by the owner's publish. Focused rather than Verification because the single supplied observation is the only evidence of the problem and the shared configuration can affect every export. Round 1.
@@ -33,9 +35,11 @@ none. idea.intent carries no Isolation.
 ## Lines
 
 ### review-objective · the developed objective, before approval
+of: the objective as developed; research › report 1
 Checked at `7c2e4a1`, in conversation. Reference: the supplied report of 2026-11-03, the project's specs (`export` spec, which says nothing about footnotes), every other idea's summary and the list of active changes (none concerns the export capability), rules `planning.minimum-sufficiency`, `planning.unique-meaning`. Result: pass. The objective is sound for the owner's publishing use and unique at the objective layer: no other idea's summary names the export capability; the evidence and its limits are stated (one note, cause unknown); every done item and measure is an observable claim with its observer; two open questions are named, one deferred by the owner with a reopening condition.
 
 ### review-intent · the written intent
+of: idea › intent v1
 Checked at `3a9e77b`. Reference: the approval of 2026-11-03. Result: pass. The entry says what the owner approved: the objective and audience, the boundaries (text format out; no change to note syntax), done items 1 to 4, measures 1 to 3, questions 1 (now) and 2 (deferred), the pointer to the supplied report, and a summary line that names the `export` capability.
 
 ## Limitations
@@ -62,6 +66,7 @@ subject: research
 coverage: new
 rigor: Focused
 result: pass
+of: research › plan 2, report 3; idea › intent v1
 
 ## Coverage and rigor
 Reviewed: the research plan and the answered report for question 1, drafted at `5d04c1e` on the `ideas` branch, against the intent's open questions. Coverage new. Rigor Focused, as recorded at the intent review: the same scope, risk and provability; the one question was cheap to answer from the project files and one external source, which does not lower the rigor the change needs. Round 1: the round came back complete, so no corrected line and no second round.
@@ -72,9 +77,11 @@ none. idea.research carries no Isolation.
 ## Lines
 
 ### review-research · question 1 (which library renders the HTML export, and does it support footnotes without a new dependency?)
+of: research › plan 2, report 3
 Checked at `5d04c1e`. Reference: the plan's budget and stop condition for question 1, the report's sources, rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`. Result: pass. Answered within its budget (20 of 30 minutes; the project files and the library's documentation at version 3.7, accessed 2026-11-04) to the confidence the decision needs: the fix is a configuration change, not new rendering code. Spot checks: the claim that the renderer is Python-Markdown 3.7, against `pyproject.toml` (`markdown = "3.7"`) and the lock file at `7c2e4a1`; the claim that the `footnotes` extension is built in and takes a configurable section heading, against the library's own documentation for 3.7; the claim that `notebook/export.py` enables only `tables` and `fenced_code`, read in the file at `7c2e4a1`, line 14. Observed (the configuration line, the pinned version) is kept apart from inferred (that enabling the extension renders the owner's note correctly, to be shown by the plan's test).
 
 ### review-research · question 2 (should the plain-text format carry footnotes as endnotes?)
+of: research › plan 2; idea › intent v1
 Checked at `5d04c1e`. Reference: the intent's open questions and the plan. Result: pass. Deferred by the owner with the objective, with its reopening condition recorded in the plan (the owner exports a note to text for a reader who needs the sources); nothing the decision rests on depends on it. No material gap for the decision, which is whether the fix is configuration or code; nothing puts the objective in question.
 
 ## Limitations
@@ -101,6 +108,7 @@ subject: sequence
 coverage: new
 rigor: Focused
 result: corrected
+of: idea › sequence v2; idea › intent v1; research › report 3
 
 ## Coverage and rigor
 Reviewed: the sequence entry written at `8e21f6a` on the `ideas` branch, against the owner's approval of 2026-11-04. Coverage new. Rigor Focused, as recorded: two items, the second depending on the first's construct inventory; the risk of a wrong order is small and reversible, the shared-configuration risk of item 1 stands. Round 1.
@@ -111,6 +119,7 @@ none. idea.propose-sequence carries no Isolation.
 ## Lines
 
 ### review-sequence · the written sequence
+of: idea › sequence v2; idea › intent v1; research › report 3
 Checked at `8e21f6a`. Reference: the approval of 2026-11-04, the research report for question 1, rules `roadmap.sequencing`, `planning.change-boundaries`. Result: corrected, attempt 1. Found: item 2's `depends-on` line said "none", while the conversation and the approved order rest on item 2 needing item 1's construct inventory; a fidelity defect in the written entry, not a change of the sequence. Changed: the line now reads "item 1, for the inventory of constructs the HTML export supports", with the reason it comes second. Rechecked: every item has a result, scope, real-use scenario, dependencies and at least one key research finding; the order follows the real dependency; the simpler alternative (one change) is recorded with why it was not chosen; item 1 is marked as the owner's start.
 
 ## Limitations
@@ -141,6 +150,7 @@ subject: intent
 coverage: bounded
 rigor: Focused
 result: pass
+of: idea › intent v3; idea › sequence v2
 
 ## Coverage and rigor
 Reviewed: the objective as narrowed in conversation, then the intent rewritten at `f02b7e4` on the `ideas` branch, against the owner's approval of 2026-12-01. Coverage bounded: the objective is the approved one of 2026-11-03 with the pre-export check removed, since change `export-check` (idea `export-check`, completed 2026-11-27, `main` at `b91d0f3`) delivered it; the result and framing of what remains are unchanged. Rigor Focused, unchanged: the shared configuration and the absence of export tests still hold at `e5f3a02`. Round 1 of a new count, opened by the owner's direction.
@@ -151,9 +161,11 @@ none.
 ## Lines
 
 ### review-objective · the narrowed objective, before approval
+of: the objective as narrowed; idea › intent v1; idea › sequence v2
 Checked at `e5f3a02`, in conversation. Reference: the intent of 2026-11-03, the sequence of 2026-11-04 (item 2's result and scope), the archived change `export-check` (its specs and completion entry), every other idea's summary, rule `planning.minimum-sufficiency`. Result: pass. What `export-check` took on is item 2 of the sequence, "Pre-export check for unsupported syntax": the `notebook export --check` command, the construct inventory per format read from the renderer configuration, and its documentation; it built the inventory from the configuration directly, so the dependency on item 1 no longer exists and nothing of item 2 is left to deliver here. What remains is sound and still unique: no other idea's summary names footnotes or the export capability; done items 1 to 3 and measures 1 and 2 concern the footnotes only; done item 4 and measure 3 are delivered elsewhere and go; question 2 stays deferred; the boundaries now name the check as out.
 
 ### review-intent · the rewritten intent
+of: idea › intent v3
 Checked at `f02b7e4`. Reference: the approval of 2026-12-01. Result: pass. The entry is the whole statement rewritten in place, no dated addendum; it says exactly what the owner approved, keeps the slug and path, and its summary line says the check is delivered elsewhere and names the `export` capability.
 
 ## Limitations
@@ -205,6 +217,7 @@ subject: proposal and design
 coverage: new
 rigor: Focused
 result: corrected
+of: idea › intent v3; research › reports 1, 3; entry 5; change › proposal v1, design v1
 
 ## Coverage and rigor
 Reviewed: the solution as presented to the owner, then the proposal and design written at `2f7d8c4` on `main`, against the owner's approval of 2026-12-02. Coverage new: the first solution of this idea; no meaning was developed before (the idea rested after its sequence). Rigor Focused: scope is one module, its tests and one document; risk is that the renderer configuration is shared by all three export formats, so a wrong option changes every export; reversibility is one line, easily reverted; invalidated claims none; credible alternatives compared in research (a pre-processor, rejected); direct provability is not yet given, since the project has no export tests, so the plan's tests are the first proof. A narrow result with one shared risk and no existing proof: Focused rather than Verification. Round 1.
@@ -215,9 +228,11 @@ none. change.propose carries no Isolation; its review steps are self-checks run 
 ## Lines
 
 ### review-solution · the solution as presented, before approval
+of: the solution as presented; idea › intent v3; research › reports 1, 3; entry 5
 Checked at `e5f3a02`, before anything was written. Reference: the intent as rewritten on 2026-12-01 (done items 1 to 3, measures 1 and 2), the supplied report of 2026-11-03, the answered report of 2026-11-04, the sequencing decision of 2026-12-01, the designs of the active changes (none; `openspec list` shows no active change), the ideas whose summaries name the export capability (none besides this one), rules `planning.minimum-sufficiency` and `research.credible-choices`. Result: pass. The solution enables the built-in `footnotes` extension in the shared renderer configuration of `notebook/export.py`, with the footnotes section headed "Notes", and adds the tests and the documentation; the simpler baseline (enable the extension, no regression test) was considered and the regression test kept because the configuration is shared; the pre-processor and the renderer switch are rejected on evidence; every done item is reached by a named check or the owner's publish; no overlap at the solution layer, since no active change's design touches the export module and `export-check`, completed, reads the configuration without changing it; the effect envelope is "Local delivery only" and no sensitive effect exists; the proposal and design will read to the owner as the recommendation, the decisions and the file list.
 
 ### review-meaning · the written proposal and design
+of: change › proposal v1, design v1
 Checked at `2f7d8c4`. Reference: the approval of 2026-12-02 and the solution as presented. Result: corrected, attempt 1. Found: the design's list of files the change may change included `notebook/cli.py`, which the solution does not touch; the file came from the sequence's item 2, where the check would have needed it. Changed: the file removed from the list; nothing else. Rechecked: the proposal and design now say exactly what was approved, the proposal pure OpenSpec, the design carrying the decisions, the file list and the effect envelope; the change folder exists under the approved name.
 
 ## Limitations

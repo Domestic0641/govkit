@@ -1092,3 +1092,49 @@ before the L2 escalation stand as recorded in "6.3 The final candidate
   target, and it has now failed twice on the adopted text. Recording it
   as a limitation (A) would adopt a rule that live runs show is not
   followed.
+
+## Execute session 6 (resumed after the owner's decision on the live results)
+
+- **Entry:** the planner's launch at `299edf56`, after the owner's decision
+  of 2026-11-18 (`C/plan-review.md`, "Owner-requested review of the live
+  results"). The earlier executor session (`91cba737`) was closed
+  through `session-handoff.mjs close-source` (`closed`).
+- Task 6.3's last resume step is recorded above, in "Automated Evidence 5
+  (results by claim, every valid run)", at commit `c5cc6060`.
+
+### 6.4 The text adopted
+
+- **`apply kit`:** `ok`. It changed 18 files and added 9 paths
+  (`docs/cutover-adapter.md`, `docs/harness-adapters.md`, the new
+  templates under `templates/change/`, `templates/follow-ups/` and the
+  `blocker` and `review-disposition` entries). Every path is under
+  `K/framework.md`, `K/schema/`, `K/templates/` or `K/docs/`; no operation
+  wrote `K/README.md`. `diff -rq` between `K` and candidate 2's
+  `openspec-kit2` printed nothing, and `always-on` on `K/framework.md`
+  gives sha256 `9d4aada1…83cf8`, the tested `rules.md`.
+- **`K/bin/` (design D6, step 3):** `git diff --stat -- openspec-kit2/bin`
+  lists `check-framework.mjs`, `framework-server.mjs` and
+  `check-server.mjs` only.
+  - `check-framework.mjs`: the preamble-topics `want` list gains
+    `follow-ups` at the end, the adopted text's order. Nothing else.
+  - `framework-server.mjs`: `draftsDir`, `readDrafts` and the
+    `/api/drafts` handler removed; the page is served for `/` only, in the
+    `framework` mode; `navLink` and the two statements that set its text
+    and `href` removed; the `navTitle` and `vFw` statements kept; the
+    header comment's `/drafts` paragraph replaced by a line on the
+    Templates tab. The unreachable drafts-mode branches are left for
+    `W/HANDOFF.md` (C1, C9).
+  - `check-server.mjs`: routes answering 200 are `/`, `/api/data` and
+    `/kit?path=AGENTS.md`; a new check that `/drafts` and `/api/drafts`
+    do not answer 200; the header comment updated.
+- **`K/README.md` (design D6, step 4):** the `/drafts` list item replaced
+  with the design's text. In the `docs/` row, the design's insertion reads
+  "domain packs, the cutover adapter, the harness adapters and the
+  framework's history", in list form so that the sentence has one "and"
+  (same meaning, plain-language pass by this session).
+- **Checks, from K:**
+  - `node bin/check-framework.mjs`: exit 0, 41 `ok` lines, nothing else
+    ([`evidence/adoption-check-framework.txt`](evidence/adoption-check-framework.txt)).
+  - `node bin/check-server.mjs`: `/drafts: 404 (retired)`,
+    `/api/drafts: 404 (retired)`, last line `0 problems`
+    ([`evidence/adoption-check-server.txt`](evidence/adoption-check-server.txt)).
