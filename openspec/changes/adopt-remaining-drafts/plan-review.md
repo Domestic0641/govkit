@@ -679,3 +679,22 @@ way. Not known: whether a fourth base behaves; two of the five so far
 went off the script.
 
 **Owner's decision:** pending.
+
+## Owner-requested review of the live results
+
+### Preflight
+
+- **Entry:** human. The owner answered the decision packet of the L3
+  escalation on 2026-11-18: "I am not convinced that we are going to get
+  valuable evdience at this point. I need an indepenent assessment of
+  the results to date and the credible path forward. Trying over and
+  over with no improvement doesn't seem wise." This starts a new count;
+  round 1 of it.
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; worktree clean. No option of the L3 escalation is chosen,
+  and no launch is started for one.
+- **Coverage and rigor:** `bounded` (the live-proof method, its results
+  in `C/live-check/results.md`, and the options of the L3 escalation);
+  Deep. Isolated and read-only, at the owner's request, on the change
+  overlay's `plan-reviewer` pair (Opus 5.5 high). The owner's words go
+  to the reviewer verbatim.
