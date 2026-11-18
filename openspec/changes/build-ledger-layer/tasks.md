@@ -156,7 +156,7 @@ Groups 1 to 9 are delivered at `93c4ef790`. This group makes the bounded
 update that design D11 describes, plus the owner's additions A and B from
 round 3. Ticked tasks above are not reopened.
 
-- [ ] 10.1 Bring P into the branch. Run `git fetch origin` and then
+- [x] 10.1 Bring P into the branch. Run `git fetch origin` and then
   `git merge --no-edit origin/main` in this worktree, with no rebase. Then,
   from K, run `node bin/check-records.mjs`, `node bin/check-framework.mjs`
   and `node bin/check-server.mjs`.
@@ -167,14 +167,14 @@ round 3. Ticked tasks above are not reopened.
   - Proof: the merge commit and its parents, and the three outputs, are
     recorded in `evidence.md`. `check-framework` gives 41 `ok`
     (`git merge-tree` of the merged tree gave 41 at round 3).
-- [ ] 10.2 Apply P's touched-paths rule in `commitFiles` (D5, step 8) and
+- [x] 10.2 Apply P's touched-paths rule in `commitFiles` (D5, step 8) and
   in `publishBranch` (D5, publish step 3, including the case with no merge
   base). Add the round-3 cases to check sections 6 and 7.
   - Proof: sections 6 and 7 print `ok`, with every earlier case still
     passing.
   - A file changed and then changed back stops with a conflict, both in
     the commit and in the publish.
-- [ ] 10.3 Change state per D6:
+- [x] 10.3 Change state per D6:
   - remove the rule that counts a change folder on the default ref as
     active;
   - add `archiveBranches` (D5), the `withdrawn` state, and the
@@ -184,7 +184,7 @@ round 3. Ticked tasks above are not reopened.
   Add the round-3 cases to sections 5, 10 and 11.
   - Proof: sections 5, 10 and 11 print `ok`.
   - A sequence item named only by a withdrawn change is not started.
-- [ ] 10.4 Build `listDrafts` (D5) and the `record.mjs drafts` command
+- [x] 10.4 Build `listDrafts` (D5) and the `record.mjs drafts` command
   (text and `--json`). Make `follow-up list` read drafts from every
   checkout (D9), and make `sequence-status` print an idea's uncommitted
   drafts as findings (D7). Add the drafts part of section 10, which is
@@ -192,7 +192,7 @@ round 3. Ticked tasks above are not reopened.
   - Proof: section 10 prints `ok`. The output of `record.mjs drafts` in
     the check's scratch repository, before and after the commit, is copied
     into `evidence.md`.
-- [ ] 10.5 Records and documents:
+- [x] 10.5 Records and documents:
   - In `design-gaps.md`, mark G4 and G10 closed, each with the owner's
     round-3 decision and the code that replaces the interim behaviour. Add
     G13 as D11 states it, and keep the gap ids in code matching the list,
@@ -206,7 +206,7 @@ round 3. Ticked tasks above are not reopened.
     against the merge base, `git diff --cached --check $(git merge-base
     HEAD origin/main) -- openspec/changes/build-ledger-layer`, finds
     nothing.
-- [ ] 10.6 Run the full set on the merged base: from K, `node
+- [x] 10.6 Run the full set on the merged base: from K, `node
   bin/check-records.mjs`, `node bin/check-framework.mjs` and `node
   bin/check-server.mjs`; then `openspec validate build-ledger-layer
   --strict`.
@@ -215,7 +215,7 @@ round 3. Ticked tasks above are not reopened.
   - This is the rerun of Automated Evidence 4 to 6 on a base that
     contains P. Section 8 still reads the fixed commit `001383614`, on
     purpose.
-- [ ] 10.7 Check W1's status again, as task 9.1 did. If W1 is not archived
+- [x] 10.7 Check W1's status again, as task 9.1 did. If W1 is not archived
   on the default branch, record the blocker in `evidence.md`: what group 10
   delivered (with the commit), the next step from task 9.1 without the P
   comparison (D10), and the gaps that bear on W1. Checkpoint, and return to

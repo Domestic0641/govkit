@@ -1,9 +1,9 @@
-// The follow-up helper's library (design D9): add, list. Drafts are the files under follow-ups/ in the checkout's working tree;
-// committed follow-ups are the files under follow-ups/ at the `ideas` tip D5 chooses. Nothing here commits (F, `follow-up`, Effects).
+// The follow-up helper's library (design D9): add, list. Drafts are the files under follow-ups/ in a working tree; `add`, `point`,
+// `done` and `drop` use the current checkout's, and `list` reads every registered worktree's (listDrafts, D5). Committed follow-ups are the files under follow-ups/ at the `ideas` tip D5 chooses. Nothing here commits (F, `follow-up`, Effects).
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {catalogue, parseRecord, serializeRecord, validateRecord, buildEntry, get, body, setHeader} from './records.mjs';
-import {listAt, readAt, git} from './git-store.mjs';
+import {listAt, readAt, git, listDrafts, DRAFTS_LIMIT} from './git-store.mjs';
 import {ideasRead, loadChanges, resolveTarget} from './state.mjs';
 
 export const HEADINGS = ['Primary target', 'Why it matters', "Owner's intent", 'What happened', 'Evidence', 'Related targets', 'Likely cause', 'Possible fix', 'Not checked'];
@@ -35,7 +35,8 @@ export function addFollowUp({repo, for: target, slug, summary, noteText, owner, 
   if (!summary || /[\r\n]/.test(summary)) throw new Error('--summary needs one line');
   if (header.idea && header.change) throw new Error('a follow-up names an idea or a change where it was noticed, not both');
   const note = checkNote(noteText ?? '');
-  const date = header.date ?? today(), taken = new Set([...draftIds(top), ...committedIds(repo, opts)]);
+  const date = header.date ?? today(), otherDrafts = listDrafts({repo, remote: opts.remote}).drafts.filter(d => d.kind === 'follow-up').map(d => d.path.slice(11, -3));
+  const taken = new Set([...draftIds(top), ...otherDrafts, ...committedIds(repo, opts)]);
   let id = `${date}-${slug}`;
   for (let n = 2; taken.has(id); n++) id = `${date}-${slug}-${n}`;
   const fields = {action: header.action, route: header.route, session: header.session, source: header.source, purpose: header.purpose, base: header.base, date, summary, authority: owner ? owner : 'none yet'};
@@ -55,20 +56,21 @@ export function readFollowUp(text, id) {
   const e = parseRecord(text).entries[0], h = k => get(e, k) ?? '';
   return {id, summary: h('summary'), origin: h('idea') ? `idea ${h('idea')}` : h('change') ? `change ${h('change')}` : null, action: h('action'), for: h('for'), status: h('status'), authority: h('authority'), note: h('note'), date: h('date'), body: body(e)};
 }
-// G10: drafts are the current checkout's follow-ups/ folder only; another worktree's drafts are not seen. G8: nothing here detects that
-// another session changed a committed follow-up after a draft was copied; the commit's same-path check (commitFiles) is the only guard.
-// Committed follow-ups and drafts together. A draft that differs from the committed file, or has no committed file, is `uncommitted`.
+// G8: nothing here detects that another session changed a committed follow-up after a draft was copied; the commit's same-path check
+// (commitFiles) is the only guard.
+// Committed follow-ups and drafts together. The drafts come from every registered worktree (D5 listDrafts); a draft that differs from the
+// committed file, or has none, is `uncommitted` and carries its checkout. Two checkouts holding different drafts of one id give two rows.
+// The array has a non-enumerable `unreadable` property: the checkouts listDrafts could not read.
 export function listFollowUps({repo, filters = {}, opts = {}}) {
-  const top = toplevel(repo), ideas = ideasRead(repo, opts), rows = new Map();
-  if (ideas) for (const p of listAt(repo, ideas.ref, 'follow-ups').filter(p => /^follow-ups\/[^/]+\.md$/.test(p))) {
-    const id = p.slice(11, -3), text = readAt(repo, ideas.ref, p);
-    rows.set(id, {text, committed: text, draft: null});
+  const ideas = ideasRead(repo, opts), rows = new Map(), found = listDrafts({repo, remote: opts.remote}), drafts = new Map();
+  if (ideas) for (const p of listAt(repo, ideas.ref, 'follow-ups').filter(p => /^follow-ups\/[^/]+\.md$/.test(p))) rows.set(p.slice(11, -3), {text: readAt(repo, ideas.ref, p), checkout: null});
+  for (const d of found.drafts.filter(d => d.kind === 'follow-up')) {
+    let text; try { text = readFileSync(join(d.checkout, d.path), 'utf8'); } catch { continue; }   // gone since it was listed
+    const id = d.path.slice(11, -3);
+    drafts.set(id, [...(drafts.get(id) ?? []), {text, checkout: d.checkout}]);
   }
-  for (const id of draftIds(top)) {
-    const text = readFileSync(join(draftDir(top), `${id}.md`), 'utf8'), r = rows.get(id);
-    rows.set(id, {text, committed: r?.committed ?? null, draft: text});
-  }
-  let list = [...rows].sort(([a], [b]) => a.localeCompare(b)).map(([id, r]) => ({...readFollowUp(r.text, id), uncommitted: r.draft !== null && r.draft !== r.committed, source: r.draft !== null ? 'draft' : 'committed'}));
+  let list = [...new Set([...rows.keys(), ...drafts.keys()])].sort().flatMap(id => (drafts.get(id) ?? [{...rows.get(id), committed: true}])
+    .map(r => ({...readFollowUp(r.text, id), uncommitted: !r.committed, source: r.committed ? 'committed' : 'draft', ...(r.checkout ? {checkout: r.checkout} : {})})));
   const f = filters;
   if (f.for) list = list.filter(x => x.status === 'open' && x.for === f.for);
   if (f.origin) list = list.filter(x => x.origin === f.origin);
@@ -79,14 +81,15 @@ export function listFollowUps({repo, filters = {}, opts = {}}) {
     list = list.filter(x => {
       if (x.status !== 'open' || x.for.startsWith('new idea:')) return false;
       const [kind, ...rest] = x.for.split(' '), t = resolveTarget(repo, kind, rest.join(' '), opts, ctx);
-      return kind === 'change' ? ['archived', 'unknown'].includes(t.state) : t.closing === true || t.state === 'unknown';   // G7: a realized idea is not closing
+      return kind === 'change' ? ['archived', 'withdrawn', 'unknown'].includes(t.state) : t.closing === true || t.state === 'unknown';   // G7: a realized idea is not closing
     });
   }
-  return list;
+  return Object.defineProperty(list, 'unreadable', {value: found.unreadable});
 }
 export function renderList(list) {
-  if (!list.length) return 'no follow-ups.';
-  return list.map(x => `${x.id}${x.uncommitted ? ' [uncommitted]' : ''} · ${x.status} · for ${x.for} · from ${x.origin ?? 'outside GOVERNED'} · ${x.summary}${x.authority !== 'none yet' ? `\n    owner: ${x.authority}` : ''}`).join('\n');
+  const tail = [...(list.unreadable ?? []).map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT];
+  const rows = list.length ? list.map(x => `${x.id}${x.uncommitted ? ` [uncommitted in ${x.checkout}]` : ''} · ${x.status} · for ${x.for} · from ${x.origin ?? 'outside GOVERNED'} · ${x.summary}${x.authority !== 'none yet' ? `\n    owner: ${x.authority}` : ''}`) : ['no follow-ups.'];
+  return [...rows, ...tail].join('\n');
 }
 
 // ---- point, done, drop (design D9): change only the header lines named there, in the draft; the body is never touched.

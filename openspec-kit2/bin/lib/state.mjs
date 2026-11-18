@@ -3,7 +3,7 @@
 // with the id of the gap in design-gaps.md (change build-ledger-layer), and an interim choice names its gap in a comment.
 // The pure functions take parsed entries; the loaders read through git-store.mjs without a checkout.
 import {parseRecord, get, numberOf, readItems, catalogue} from './records.mjs';
-import {branchTip, changeBranches, readChangeFile, archivedChange, listAt, readAt, childrenAt, defaultRef} from './git-store.mjs';
+import {branchTip, changeBranches, archiveBranches, readChangeFile, archivedChange, listAt, readAt, childrenAt, defaultRef, listDrafts} from './git-store.mjs';
 
 const entriesOf = text => parseRecord(text).entries;
 const ofKind = (entries, kind) => entries.filter(e => get(e, 'kind') === kind);
@@ -35,14 +35,16 @@ export function itemStatus(idea, item, changes) {
   return {status: [...statuses][0], changes: naming};
 }
 
-// ---- change state
-// archived: a folder under openspec/changes/archive at the default ref. active: not archived, and a change/<name> branch not merged into
-// the default ref, or openspec/changes/<name>/ at the default ref (the placement before P). unknown: neither; a withdrawn change is not
-// derivable until P is adopted (G4).
-export function changeState({archived, branch, atDefault}) {
+// ---- change state (design D6)
+// archived: a folder under openspec/changes/archive at the default ref. active: not archived, and a change/<name> branch (local or
+// published) not merged into the default ref; a change with both change/<name> and archive/change/<name> is active until branch-cleanup
+// has removed change/<name>. withdrawn: neither, and an archive/change/<name> branch exists. unknown: none of these. A change folder on
+// the default ref counts for nothing: since P an active change lives only on its branch.
+export function changeState({archived, branch, withdrawn}) {
   if (archived) return {state: 'archived'};
-  if ((branch && !branch.merged) || atDefault) return {state: 'active'};
-  return {state: 'unknown', gap: 'G4', note: 'no branch, folder or archive found; a withdrawn change cannot be told apart yet'};   // G4
+  if (branch && !branch.merged) return {state: 'active'};
+  if (withdrawn) return {state: 'withdrawn'};
+  return {state: 'unknown'};
 }
 
 // ---- idea state
@@ -61,22 +63,21 @@ export function ideaState({ledgerEntries, hasIntent, naming}) {
 
 // ---- loaders: read through git-store.mjs
 const ledgerText = r => r.text;
-// Every change the repository knows: branches (local and published), folders at the default ref, archived folders.
+// Every change the repository knows: change branches (local and published), archive branches (withdrawn) and archived folders.
 export function changeNames(repo, opts = {}) {
-  const def = defaultRef(repo, opts), names = new Set(changeBranches(repo, opts).map(b => b.name));
-  for (const d of childrenAt(repo, def, 'openspec/changes')) if (d !== 'archive') names.add(d);
+  const def = defaultRef(repo, opts), names = new Set([...changeBranches(repo, opts), ...archiveBranches(repo, opts)].map(b => b.name));
   for (const d of childrenAt(repo, def, 'openspec/changes/archive')) { const m = d.match(/^\d{4}-\d\d-\d\d-(.+)$/); if (m) names.add(m[1]); }
   return [...names].sort();
 }
-export function loadChange(repo, name, opts = {}, branches = changeBranches(repo, opts)) {
-  const def = defaultRef(repo, opts), reads = readChangeFile(repo, name, 'ledger.md', opts);
-  const facts = reads.map(r => ledgerFacts(ledgerText(r)));
-  const st = changeState({archived: archivedChange(repo, name, opts) !== null, branch: branches.find(b => b.name === name), atDefault: listAt(repo, def, `openspec/changes/${name}`).length > 0});
+// A withdrawn change is listed with its state, but its ledger is not read (design D6).
+export function loadChange(repo, name, opts = {}, branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts)) {
+  const st = changeState({archived: archivedChange(repo, name, opts) !== null, branch: branches.find(b => b.name === name), withdrawn: archives.some(b => b.name === name)});
+  const reads = st.state === 'withdrawn' ? [] : readChangeFile(repo, name, 'ledger.md', opts), facts = reads.map(r => ledgerFacts(ledgerText(r)));
   return {name, ...st, origin: facts.map(f => f.origin).find(Boolean) ?? null, completed: facts.some(f => f.completed), reads: reads.map(r => ({source: r.source, tip: r.tip, ref: r.ref}))};
 }
 export function loadChanges(repo, opts = {}) {
-  const branches = changeBranches(repo, opts);
-  return changeNames(repo, opts).map(n => loadChange(repo, n, opts, branches));
+  const branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts);
+  return changeNames(repo, opts).map(n => loadChange(repo, n, opts, branches, archives));
 }
 // The `ideas` tip a reader uses (design D5), or null when the branch exists nowhere.
 export function ideasRead(repo, opts = {}) {
@@ -96,17 +97,18 @@ export function loadIdea(repo, slug, opts = {}, changes = loadChanges(repo, opts
 }
 // Status of every sequence on `ideas` (or of one idea's): [{idea, version, items: [{number, name, status, …}]}] and the commits read.
 export function sequenceStatus(repo, {idea, ...opts} = {}) {
-  const ideas = ideasRead(repo, opts);
-  if (!ideas) return {ideas: null, sequences: [], changes: []};
+  const ideas = ideasRead(repo, opts), found = listDrafts({repo, remote: opts.remote});   // D7: an idea's uncommitted drafts are findings; they never change a status
+  if (!ideas) return {ideas: null, sequences: [], changes: [], unreadable: found.unreadable};
   const changes = loadChanges(repo, opts), cat = catalogue(), sequences = [];
   for (const slug of idea ? [idea] : ideaSlugs(repo, ideas)) {
     const text = readAt(repo, ideas.ref, `ideas/${slug}/idea.md`);
     if (text === null) continue;
     const seq = latestSequence(text, cat);
     if (!seq) continue;
-    sequences.push({idea: slug, version: seq.version, items: seq.items.map(item => ({number: item.number, name: item.name, ...itemStatus(slug, item, changes)}))});
+    sequences.push({idea: slug, version: seq.version, items: seq.items.map(item => ({number: item.number, name: item.name, ...itemStatus(slug, item, changes)})),
+      drafts: found.drafts.filter(d => d.kind === 'idea' && d.path.split('/')[1] === slug)});
   }
-  return {ideas, sequences, changes};
+  return {ideas, sequences, changes, unreadable: found.unreadable};
 }
 // Where a follow-up's destination stands: {kind: 'idea'|'change', name, state, …}.
 export function resolveTarget(repo, kind, name, opts = {}, ctx = {}) {

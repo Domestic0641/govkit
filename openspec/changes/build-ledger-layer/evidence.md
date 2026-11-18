@@ -446,11 +446,11 @@ check-records output:
 ```
 ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged
 ok   2. examples round-trip: every example entry parses, validates and writes back unchanged
-ok   3. refusals: a duplicate key, an undeclared property, the old report kind and a duplicate item field are 
+ok   3. refusals: a duplicate key, an undeclared property, the old report kind and a duplicate item field are
 ok   4. numbering and versions: ledger entries get 1, 2, 3; the next idea artifact entry is version 4; refusal
 ok   5. change branch read: ledgers on unmerged local and published-only branches are read without a checkout
 ok   6. guarded commit: a moved tip is retried, a same-path write is a conflict, a clone with only origin/idea
-ok   7. publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, hook refusals 
+ok   7. publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, hook refusals
 ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underw
 ok   9. grouped view: every row of D8's table holds for the examples; the of: grammar; unresolved and external
 ok   10. follow-ups: add in a worktree, commit with commitFiles, list from main and a second clone, every filt
@@ -494,6 +494,38 @@ ok   11. derived states: every row of D6 has a fixture, and every undetermined r
     `add`).
 - This task did not build any W1 part.
 
+## 10.7 W1 status again: planned blocker recorded
+
+- **Unmet condition: W1 is not adopted.** After `git fetch origin`,
+  `origin/main` is still `816f08697`. W1's roadmap entry reads `Proposed`;
+  no W1 change is under `openspec/changes/` or its `archive/`, on `origin/main`
+  or here. The local branch `change/weight-design-catalogue` exists and is
+  not archived. This task did not build any W1 part.
+- **Delivered by group 10:** tasks 10.1 to 10.6, all ticked. The merge of
+  `origin/main` (P) is `f9fe06902`. The group's changes are in the `execute:`
+  commit at the branch tip when this record was made (the return packet names
+  its hash): the touched-paths rule in `commitFiles` and `publishBranch`; the
+  `withdrawn` state and `archiveBranches`; `listDrafts`, `record.mjs drafts` and
+  the draft findings in `follow-up list` and `sequence-status`; `design-gaps.md`
+  (G4 and G10 closed, G13 added); the README; the whitespace fix. The full
+  check set is under 10.6.
+- **Next step (the planner's), from task 9.1 without the P comparison (D10):**
+  a Change Update after W1's adoption that (1) plans H9, H17 and the ledger
+  and follow-up facts from W1's text; (2) compares the built parts with W1's
+  adopted text and plans any difference, and checks only P text that changed
+  after task 10.1; and (3) reruns the full check set on a base that contains
+  P and W1. `check-records.mjs` section 8 reads the fixed commit
+  `001383614`, so the rerun must keep that source commit or replace it on
+  purpose.
+- **Gaps that bear on W1, for the planner to raise with the owner:**
+  - **G2** (the form of the origin entry's `item` value): W1's definition of
+    `sequence.item-status` should fix it.
+  - **G9** (`add` takes its header from the caller because session labels do
+    not exist yet): W1's facts for the follow-up list and C3's
+    `session-label` decide it.
+  - Also touching W1's facts: G6, G5, G11, G1 and G3. G13 (F's `follow-ups`
+    sentence still naming A1d) goes to W1 or the next edit of F.
+
 ## Writing-target reconciliation
 
 Same-context rewrite pass over the new or revised durable writing: the
@@ -504,3 +536,138 @@ passages and header fields were kept as written. Wording was unchanged
 beyond what is in the entries above; no meaning, scope or authority changed,
 and no ambiguity was left open for the parent workflow. Source code comments
 and `evidence.md` entries are working records, not rewritten targets.
+
+## 10.1 Merge of origin/main (P)
+
+- `git fetch origin`; `git merge --no-edit origin/main` (no rebase), no
+  conflict. Merge commit `f9fe06902`; parents `2cafd7126` (plan) and
+  `816f08697` (origin/main).
+- From K: `node bin/check-records.mjs` ended `0 problems` (11 `ok` lines in
+  the tail shown, sections 1 to 11); `node bin/check-framework.mjs` gave 41
+  `ok` and no other line; `node bin/check-server.mjs` ended `0 problems`.
+  No failure caused by P's text.
+
+## 10.2 Touched-paths rule (D5 step 8 and publish step 3)
+
+- `git-store.mjs`: a new `touchedSince(repo, from, to, paths)` (`git log -z
+  --format= --name-only --no-renames from..to -- :(literal)path`; `from`
+  null means every commit reachable from `to`). `commitFiles` uses it after
+  a refused ref update; `publishBranch` uses it per rebuilt commit against
+  the merge base, or the whole fetched history when there is no merge base.
+  The blob comparison is removed from both.
+- `check-records.mjs`: section 6 gained a changed-and-changed-back case and
+  a same-content-written-by-another-session case; section 7 gained a
+  changed-and-changed-back publish case (two clones, remote V0 → V9 → V0).
+- Result: `node bin/check-records.mjs` prints `ok` for sections 1 to 11 and
+  `0 problems`. With the previous `git-store.mjs` restored for one run, the
+  new cases fail (section 6: 3 problems, section 7: 2), so they exercise
+  the rule. The new file was restored.
+
+## 10.3 Change state per D6 (withdrawn)
+
+- `git-store.mjs`: new `archiveBranches(repo, {remote})` (local and published
+  `archive/change/<name>`); `readChangeFile` no longer reads a change folder
+  on the default ref (since P an active change lives only on its branch).
+- `state.mjs`: `changeState({archived, branch, withdrawn})` returns archived;
+  active (a `change/<name>` branch, local or published, not merged, also when
+  `archive/change/<name>` exists); withdrawn; else unknown with no gap. The
+  default-folder rule and the G4 interim code are removed. `changeNames`
+  lists withdrawn changes and no longer lists default-ref folders;
+  `loadChange` does not read a withdrawn change's ledger, so an item named
+  only by it stays not started. `follow-ups.mjs`: `--orphaned` now counts a
+  withdrawn change (with archived and unknown).
+- `check-records.mjs`: section 5 covers archive branches, a folder-only
+  change `v` (unknown, not read), both branches (active), a withdrawn
+  change whose ledger is not read, and the names list; section 10 adds a
+  follow-up for a withdrawn change that `--orphaned` lists (main checkout
+  and second clone, text and `--json`); section 11 replaces the change-state
+  rows and drops the G4 and G10 expectations (G10's code reference is
+  removed in 10.4).
+- Result: `node bin/check-records.mjs` ends `0 problems`, sections 5, 10
+  and 11 `ok`.
+
+## 10.4 listDrafts, `record.mjs drafts` and the three callers (Automated Evidence 10, drafts part)
+
+- `git-store.mjs`: `listDrafts({repo, remote})` reads `git worktree list
+  --porcelain` (bare entries skipped; a missing or prunable folder, and a
+  file that disappears while read, go to `unreadable`), lists the files under
+  `ideas/` (any depth) and the `*.md` files directly under `follow-ups/` in
+  each working tree, and compares each file's blob id (`git hash-object
+  --no-filters`, which writes nothing) with the same path at the `ideas` tip
+  that "Which `ideas` tip is read" chooses. It returns only `new` and
+  `changed` drafts, with kind, path, checkout, branch (`detached` when
+  detached) and a `diverged` mark. `DRAFTS_LIMIT` is the one host-limit line.
+- `record.mjs drafts [--repo] [--remote] [--json]`: text, or JSON with
+  `drafts`, `unreadable` and `limit`. `follow-up list` reads drafts from every
+  checkout (two different drafts of one id give two rows, each with its
+  checkout; text marks `[uncommitted in <checkout>]`); `add` also avoids ids
+  taken by other worktrees' drafts. `sequence-status` prints
+  `  uncommitted: <path> in <checkout>` after the idea's items, and its JSON has
+  `drafts` per sequence; no status changes. Text output of all three ends
+  with the host-limit line; `follow-up list --json` keeps its array shape and
+  carries `checkout` on each draft row (the limit line is in the text output
+  only).
+- `check-records.mjs` section 10 gained the drafts part: main, a detached
+  worktree and a registered worktree whose folder was removed; new, changed
+  and nested drafts; a non-`.md` file ignored; two different drafts of one
+  follow-up id; the three callers' text and JSON; the stale copies left in a
+  worktree after a commit from another checkout; a repository with no `ideas`
+  branch (every draft `new`). Section 10 earlier expected the main checkout to
+  see no worktree draft; it now expects the draft with its checkout (G10).
+- Result: `node bin/check-records.mjs` ends `0 problems`; section 10 `ok`.
+- Output of `node bin/record.mjs drafts` in the check's scratch repository
+  (`<tmp>` is the check's temporary folder):
+
+```text
+$ node bin/record.mjs drafts --repo <scratch>   (before the commit)
+idea ideas/live/notes.md in <tmp>/s10 (main) — changed
+follow-up follow-ups/2026-11-18-six.md in <tmp>/s10 (main) — changed
+idea ideas/live/deep/extra.md in <tmp>/s10-wt2 (detached) — new
+follow-up follow-ups/2026-11-18-six.md in <tmp>/s10-wt2 (detached) — changed
+follow-up follow-ups/2026-11-18-ten.md in <tmp>/s10-wt2 (detached) — new
+not readable: <tmp>/s10-wt3 (the folder is missing or prunable)
+drafts: this host's registered worktrees were read; a draft on another host, or in a clone that is not a worktree of this repository, is not seen.
+
+$ node bin/record.mjs drafts --repo <scratch>   (after the commit)
+no uncommitted drafts.
+not readable: <tmp>/s10-wt3 (the folder is missing or prunable)
+drafts: this host's registered worktrees were read; a draft on another host, or in a clone that is not a worktree of this repository, is not seen.
+```
+
+## 10.5 Records and documents
+
+- `design-gaps.md`: G4 and G10 are marked closed, each with the owner's
+  round-3 decision ("Approve", decisions A and B) and the code that replaces
+  the interim behaviour; G13 is added as D11 states it. A sentence in the
+  introduction says what a closed entry holds. The gap ids in `bin/lib` are
+  G1 to G3, G5 to G9, G11 and G12, all listed, so section 11's id check passes.
+- `K/README.md`, "Records": `record.mjs drafts` is in the command list and a
+  sentence says which drafts are found (files under `ideas/` and `*.md` files
+  directly under `follow-ups/` that differ from, or are missing at, the `ideas`
+  tip, in the primary checkout and every registered worktree) and the host
+  limit. Reread against D5 and D9: it matches.
+- `evidence.md`: the trailing spaces are removed from the two lines of the 8.4
+  output block that had them (the section 5 and section 7 lines); the text is
+  otherwise unchanged.
+- Whitespace: `git diff --cached --check $(git merge-base HEAD origin/main) --
+  openspec/changes/build-ledger-layer` finds nothing. `node bin/check-records.mjs`
+  ends `0 problems` (section 11 `ok`).
+
+## 10.6 Full set on the merged base (rerun of Automated Evidence 4 to 6)
+
+Base: the merge commit of task 10.1 (contains P), plus this group's changes.
+Section 8 still reads the fixed commit `001383614`, on purpose.
+
+- `node bin/check-records.mjs` (from K): sections 1 to 11 `ok`, `0 problems`.
+- `node bin/check-framework.mjs`: 41 `ok`, no other line, exit 0.
+- `node bin/check-server.mjs`: `0 problems`.
+- `openspec validate build-ledger-layer --strict`: `Change 'build-ledger-layer'
+  is valid`.
+
+Group 10 repeated the pass over the revised durable writing: the `K/README.md`
+"Records" paragraph and command row for `record.mjs drafts`, and
+`design-gaps.md` (G4 and G10 closed, G13 added, the introduction sentence on
+closed gaps). Commands, identifiers, gap ids and quoted passages were kept as
+written; the owner's round-3 decision is cited as recorded in
+`plan-review.md`. No meaning, scope or authority changed beyond what tasks
+10.3 to 10.5 state, and no ambiguity was left open for the parent workflow.

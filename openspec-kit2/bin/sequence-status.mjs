@@ -3,10 +3,12 @@
 // Usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]
 // Exit codes: 0 success; 1 a Git step failed (one line on stderr); 2 unknown option or missing value.
 import {sequenceStatus} from './lib/state.mjs';
+import {DRAFTS_LIMIT} from './lib/git-store.mjs';
 
 const USAGE = 'usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]';
 export function render(r) {
-  if (!r.ideas) return 'no ideas branch found (local or published): no sequences.';
+  const tail = [...(r.unreadable ?? []).map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT];
+  if (!r.ideas) return ['no ideas branch found (local or published): no sequences.', ...tail].join('\n');
   const short = c => (c ?? '').slice(0, 9), lines = [];
   for (const s of r.sequences) {
     lines.push(`${s.idea} · sequence version ${s.version} · ideas read at ${short(r.ideas.tip)} (${r.ideas.source})${r.ideas.diverged ? ' · local and published ideas have diverged; the other tip was not read' : ''}`);
@@ -14,8 +16,9 @@ export function render(r) {
       const behind = i.changes.map(c => `${c.name} (${c.state}${c.completed ? ', completed' : ''}; ledger read at ${c.reads.map(x => `${short(x.tip)} ${x.source}`).join(', ') || 'nothing'})`).join('; ');
       lines.push(`  ${i.number}. ${i.name} — ${i.status}${i.gap ? ` (${i.gap}: ${i.note})` : ''}${behind ? ` — ${behind}` : ''}`);
     }
+    for (const d of s.drafts ?? []) lines.push(`  uncommitted: ${d.path} in ${d.checkout}`);
   }
-  return lines.length ? lines.join('\n') : 'no sequences found.';
+  return [...(lines.length ? lines : ['no sequences found.']), ...tail].join('\n');
 }
 function main(argv) {
   const f = {};

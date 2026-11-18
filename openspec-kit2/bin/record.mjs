@@ -3,7 +3,7 @@
 // Usage: node bin/record.mjs <write|read> … [--json]   (see `node bin/record.mjs help`)
 // Exit codes: 0 success; 1 a record or Git step was refused or failed (one line on stderr names the cause); 2 unknown command or option.
 import {readFileSync} from 'node:fs';
-import {commitFiles, publishBranch} from './lib/git-store.mjs';
+import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {buildView, renderView} from './lib/view.mjs';
 import {catalogue, parseRecord, validateRecord, writeEntry, numberOf, body} from './lib/records.mjs';
 
@@ -28,6 +28,7 @@ const USAGE = `usage:
   node bin/record.mjs read <file> [--json]
   node bin/record.mjs commit --branch <name> --message-file <file> [--repo <path>] [--remote origin] [--json] <path>…
   node bin/record.mjs view <file>… [--json]
+  node bin/record.mjs drafts [--repo <path>] [--remote origin] [--json]
   node bin/record.mjs publish --remote <name> [--branch ideas] [--repo <path>] [--json]`;
 
 const commands = {
@@ -38,6 +39,13 @@ const commands = {
     for (const f of files) { const errs = validateRecord(parseRecord(f.text), cat); if (errs.length) throw new Error(`${f.path}: ${errs[0]}`); }
     const v = buildView(files);
     return flags.json ? JSON.stringify(v, null, 2) : renderView(v);
+  },
+  drafts(argv) {
+    const {flags} = parseArgs(argv, n => ['repo', 'remote', 'json'].includes(n));
+    const r = listDrafts({repo: flags.repo ?? process.cwd(), remote: flags.remote ?? 'origin'});
+    if (flags.json) return JSON.stringify({...r, limit: DRAFTS_LIMIT}, null, 2);
+    return [...(r.drafts.length ? r.drafts.map(d => `${d.kind} ${d.path} in ${d.checkout} (${d.branch ?? 'no branch'}) — ${d.committed}${d.diverged ? ' (local and published ideas have diverged; compared with the local one)' : ''}`) : ['no uncommitted drafts.']),
+      ...r.unreadable.map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT].join('\n');
   },
   publish(argv) {
     const {flags} = parseArgs(argv, n => ['repo', 'remote', 'branch', 'json'].includes(n));

@@ -5,6 +5,8 @@ design text (`openspec-kit2/framework.md`, F) does not settle. The tool does
 not invent an answer: it takes the interim behaviour below, and the code that
 does so carries the gap id in a comment. The owner routes the gaps at
 acceptance (Human Acceptance 1). A suggested destination is a suggestion only.
+A closed gap (G4, G10) keeps its entry, with the owner's decision and the
+code that replaced the interim behaviour.
 
 Short names: K is `openspec-kit2/`, F is `K/framework.md`.
 
@@ -49,9 +51,16 @@ Short names: K is `openspec-kit2/`, F is `K/framework.md`.
   is decided by P (`adopt-placement-decision`, D5).
 - **Case:** a change that was withdrawn: no branch, no folder and no archive
   folder at the default ref.
-- **Interim behaviour:** change state is `unknown`, with gap `G4` in the
-  result. A follow-up pointed at such a name counts as orphaned.
-- **Suggested destination:** P's adopted text; bears on P (task 8.3).
+- **Status: closed** (owner, Plan Review round 3, decision A: "Approve").
+  P is adopted. A withdrawn change is one that is not archived and has no
+  unmerged `change/<name>` branch, but has an `archive/change/<name>` branch,
+  local or published (F `active-changes` and `branch-cleanup`). With both
+  branches the change is still active. A withdrawn change is listed, its
+  ledger is not read, and an item named only by it is not started.
+- **Code that replaces the interim behaviour:** `archiveBranches` in
+  `bin/lib/git-store.mjs`; `changeState`, `changeNames` and `loadChange` in
+  `bin/lib/state.mjs`; `--orphaned` in `bin/lib/follow-ups.mjs`. The default-ref
+  folder rule and the `G4` tag in the code are gone.
 
 ## G5. The state of an idea with no intent entry
 
@@ -110,10 +119,13 @@ Short names: K is `openspec-kit2/`, F is `K/framework.md`.
   become visible to the next action is left to A1d, which is done and built
   none of it; `K/docs/rule-mechanics.md` lists it as still to build.
 - **Case:** a draft written in another worktree or checkout.
-- **Interim behaviour:** `list` reads the current checkout's `follow-ups/`
-  folder and the committed list only.
-- **Suggested destination:** the owner (C3 or later; a candidate is
-  `git worktree list`).
+- **Status: closed** (owner, Plan Review round 3, decision B: "Approve").
+  Drafts are visible across every worktree registered with this repository,
+  on this host. A draft in another host's checkout, or in a clone that is not
+  a worktree of this repository, is not seen, and each caller says so.
+- **Code that replaces the interim behaviour:** `listDrafts` in
+  `bin/lib/git-store.mjs`, used by `record.mjs drafts`, `follow-up list` and
+  `sequence-status`. The `G10` tag in the code is gone.
 
 ## G11. An idea ledger with dispositions of different outcomes
 
@@ -135,3 +147,15 @@ Short names: K is `openspec-kit2/`, F is `K/framework.md`.
 - **Interim behaviour:** all three refuse a done or dropped follow-up with a
   line naming its status; `done` and `drop` accept an unconfirmed or open one.
 - **Suggested destination:** F, `follow-up` (the verbs' allowed states).
+
+## G13. F's `follow-ups` rule leaves open how the next action reads drafts
+
+- **Passage:** F, `follow-ups` rule, "In every action": how the next action
+  reads the draft paths "is left open for roadmap item A1d".
+- **Case:** the roadmap now gives that question to C2 (`42d0bb2cb`), and this
+  change builds the reader (`listDrafts`, D5), but the sentence still names
+  A1d.
+- **Interim behaviour:** none needed in the code. F is not edited: the only
+  adopted text this change edits is the `basis` rename (D4).
+- **Suggested destination:** W1, or the next edit of F, to point the sentence at
+  C2's `listDrafts`.

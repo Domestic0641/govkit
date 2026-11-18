@@ -8,12 +8,12 @@ import {join, dirname, relative} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {git, changeBranches, readChangeFile, archivedChange, readAt, listAt, branchTip, defaultRef, commitFiles, publishBranch, ConflictError} from './lib/git-store.mjs';
+import {git, changeBranches, archiveBranches, readChangeFile, archivedChange, readAt, listAt, branchTip, defaultRef, listDrafts, DRAFTS_LIMIT, commitFiles, publishBranch, ConflictError} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, pointFollowUp, doneFollowUp, dropFollowUp, HEADINGS} from './lib/follow-ups.mjs';
 import {buildView, renderView, parseOf} from './lib/view.mjs';
 import {sequenceStatus} from './lib/state.mjs';
 import {render} from './sequence-status.mjs';
-import {itemStatus, changeState, ideaState, ledgerFacts, latestSequence, itemMatches} from './lib/state.mjs';
+import {loadChange, loadChanges, changeNames, itemStatus, changeState, ideaState, ledgerFacts, latestSequence, itemMatches} from './lib/state.mjs';
 import {catalogue, parseRecord, serializeRecord, validateRecord, get, numberOf, body, appendEntry, buildEntry, K} from './lib/records.mjs';
 
 // The check must not depend on the user's Git configuration, and must have an identity.
@@ -174,13 +174,16 @@ section(5, 'change branch read: ledgers on unmerged local and published-only bra
   branchWith('z', false); git(repo, ['merge', '-q', '--ff-only', 'change/z']);   // merged
   git(repo, ['switch', '-q', '-c', 'archive/change/w']); commitFile(repo, 'openspec/changes/w/ledger.md', ledgerFor('w')); git(repo, ['push', '-q', 'origin', 'archive/change/w']); git(repo, ['switch', '-q', 'main']);
   commitFile(repo, 'openspec/changes/archive/2026-01-05-q/ledger.md', ledgerFor('q'), 'archive q');
+  commitFile(repo, 'openspec/changes/v/ledger.md', ledgerFor('v'), 'a change folder on the default ref, no branch');   // round 3: not active, not read
+  branchWith('b', false); git(repo, ['branch', '-q', 'archive/change/b', 'change/b']);   // round 3: both branches -> active
+  git(repo, ['branch', '-q', 'archive/change/m', 'change/z']);   // an archive branch alone (its change/ branch removed) -> withdrawn
   git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['fetch', '-q', 'origin']);   // the default ref is the published main
   // a dirty working tree and index, to prove the readers leave them alone
   writeFileSync(join(repo, 'untracked.txt'), 'u\n'); writeFileSync(join(repo, 'staged.txt'), 's\n'); git(repo, ['add', 'staged.txt']);
   const snap = () => [g(repo, 'status', '--porcelain=v2', '--branch'), g(repo, 'ls-files', '-s'), g(repo, 'rev-parse', 'HEAD'), g(repo, 'symbolic-ref', 'HEAD')].join('\n');
   const before = snap();
   const bs = changeBranches(repo), by = Object.fromEntries(bs.map(b => [b.name, b]));
-  if (bs.map(b => b.name).join() !== 'x,y,z') problems.push(`change branches are ${bs.map(b => b.name).join()}, expected x,y,z (archive/change/w is not one)`);
+  if (bs.map(b => b.name).join() !== 'b,x,y,z') problems.push(`change branches are ${bs.map(b => b.name).join()}, expected b,x,y,z (archive/change/w is not one)`);
   if (!by.x?.local || !by.x?.published || !by.x?.differ || by.x?.merged) problems.push(`x: expected local and published tips that differ, unmerged: ${JSON.stringify(by.x)}`);
   if (by.y?.local !== null || !by.y?.published || by.y?.merged) problems.push(`y: expected a published-only unmerged branch: ${JSON.stringify(by.y)}`);
   if (!by.z?.merged) problems.push('z: expected merged');
@@ -193,6 +196,17 @@ section(5, 'change branch read: ledgers on unmerged local and published-only bra
   if (archivedChange(repo, 'q') !== 'openspec/changes/archive/2026-01-05-q') problems.push('archived change q not found');
   if (readChangeFile(repo, 'q', 'ledger.md')[0]?.source !== 'archive') problems.push('q ledger is not read from the archive');
   if (readChangeFile(repo, 'w', 'ledger.md').length) problems.push('archive/change/w was read as change w');
+  if (readChangeFile(repo, 'v', 'ledger.md').length) problems.push('the change folder on the default ref (no branch) was read');
+  // round 3 (owner, A): withdrawn comes from archive/change/<name>; a folder on the default ref is not active; both branches -> active
+  const ab = archiveBranches(repo);
+  if (ab.map(b => b.name).join() !== 'b,m,w' || !ab.find(b => b.name === 'w')?.local || !ab.find(b => b.name === 'w')?.published || !ab.find(b => b.name === 'b')?.local || ab.find(b => b.name === 'm')?.published) problems.push(`archive branches are ${JSON.stringify(ab)}, expected b (local), m (local), w (local and published)`);
+  const stateOf = n => loadChange(repo, n).state;
+  const states = Object.fromEntries(['q', 'v', 'w', 'x', 'y', 'z', 'b', 'm', 'nope'].map(n => [n, stateOf(n)]));
+  if (JSON.stringify(states) !== JSON.stringify({q: 'archived', v: 'unknown', w: 'withdrawn', x: 'active', y: 'active', z: 'unknown', b: 'active', m: 'withdrawn', nope: 'unknown'})) problems.push(`change states are ${JSON.stringify(states)}`);
+  const lw = loadChange(repo, 'w');
+  if (lw.origin !== null || lw.completed || lw.reads.length) problems.push(`a withdrawn change's ledger was read: ${JSON.stringify(lw)}`);
+  const names = changeNames(repo).join();
+  if (names !== 'b,m,q,w,x,y,z') problems.push(`change names are ${names}, expected b,m,q,w,x,y,z (withdrawn included, the folder-only v not)`);
   if (readAt(repo, 'main', 'nope.md') !== null) problems.push('readAt of a missing path is not null');
   if (listAt(repo, 'change/x', 'openspec/changes/x').join() !== 'openspec/changes/x/ledger.md,openspec/changes/x/note.md') problems.push('listAt of change/x is wrong');
   if (defaultRef(repo) !== 'origin/main') problems.push('default ref is not origin/main from refs/remotes/origin/HEAD');
@@ -231,6 +245,22 @@ section(6, 'guarded commit: a moved tip is retried, a same-path write is a confl
   if (!(err instanceof ConflictError) || !err.paths?.includes('ideas/d/idea.md')) problems.push(`conflict: expected a ConflictError naming ideas/d/idea.md, got ${err?.message ?? 'success'}`);
   if (readFileSync(join(repo, 'ideas/d/idea.md'), 'utf8') !== 'draft D\n') problems.push('conflict: the draft changed');
   if (g(repo, 'rev-parse', 'refs/heads/ideas') !== theirs || theirs === tipBefore) problems.push('conflict: the branch is not as the other session left it');
+  // round 3: a file another session changed and then changed back still counts as touched (P's rule: rebuild only when the new commits touch none of the paths)
+  draft(repo, 'ideas/f/idea.md', 'F0\n'); commitFiles({repo, branch: 'ideas', paths: ['ideas/f/idea.md'], message: 'f0\n'});
+  draft(repo, 'ideas/f/idea.md', 'F mine\n');
+  const tipF = g(repo, 'rev-parse', 'refs/heads/ideas'); let backTip; err = null;
+  try {
+    commitFiles({repo, branch: 'ideas', paths: ['ideas/f/idea.md'], message: 'mine f\n', beforeUpdate: ({attempt}) => {
+      if (attempt === 1) for (const text of ['F other\n', 'F0\n']) { draft(repo, 'ideas/f/idea.md', text); backTip = commitFiles({repo, branch: 'ideas', paths: ['ideas/f/idea.md'], message: `f ${text.trim()}\n`}).commit; }
+      draft(repo, 'ideas/f/idea.md', 'F mine\n'); } });
+  } catch (e) { err = e; }
+  if (!(err instanceof ConflictError) || !err.paths?.includes('ideas/f/idea.md')) problems.push(`changed and changed back: expected a ConflictError naming ideas/f/idea.md, got ${err?.message ?? 'success'}`);
+  if (!backTip || g(repo, 'rev-parse', 'refs/heads/ideas') !== backTip || backTip === tipF) problems.push('changed and changed back: the branch is not as the other session left it');
+  if (readFileSync(join(repo, 'ideas/f/idea.md'), 'utf8') !== 'F mine\n') problems.push('changed and changed back: the draft changed');
+  // round 3: another session writing the same content to a path we also write is a touch too
+  draft(repo, 'ideas/g/idea.md', 'same\n'); err = null;
+  try { commitFiles({repo, branch: 'ideas', paths: ['ideas/g/idea.md'], message: 'mine g\n', beforeUpdate: ({attempt}) => { if (attempt === 1) commitFiles({repo, branch: 'ideas', paths: ['ideas/g/idea.md'], message: 'theirs g\n'}); } }); } catch (e) { err = e; }
+  if (!(err instanceof ConflictError) || !err.paths?.includes('ideas/g/idea.md')) problems.push(`same content written by another session: expected a ConflictError, got ${err?.message ?? 'success'}`);
   // a clone that has only origin/ideas: the parent is that tip, no new root
   git(repo, ['push', '-q', 'origin', 'ideas']);
   const clone = scratchClone(join(tmp, 's6.git'), 's6-clone');
@@ -286,6 +316,14 @@ section(7, 'publish retry: a rejected push is fetched, rebuilt and pushed withou
   if (!(err instanceof ConflictError) || !err.paths?.includes('ideas/same.md')) problems.push(`conflict: expected a ConflictError naming ideas/same.md, got ${err?.message ?? 'success'}`);
   if (g(shared, 'rev-parse', 'refs/heads/ideas') !== remoteBefore) problems.push('conflict: the remote moved');
   if (g(A, 'rev-parse', 'refs/heads/ideas') !== aLocal) problems.push('conflict: the local commits changed');
+  // round 3: a path the remote changed and changed back is touched, so the publish stops (P's rule; the blobs are equal at both ends)
+  const E = scratchClone(shared, 's7e', {origin: shared}), F = scratchClone(shared, 's7f', {origin: shared});
+  commitIdeas(E, 'ideas/back.md', 'V0\n', 'back V0\n'); publish(E); git(F, ['fetch', '-q', 'origin']);
+  const fLocal = commitIdeas(F, 'ideas/back.md', 'V1\n', 'back V1 from F\n').commit;
+  commitIdeas(E, 'ideas/back.md', 'V9\n', 'back V9\n'); commitIdeas(E, 'ideas/back.md', 'V0\n', 'back V0 again\n'); publish(E);
+  const eRemote = g(shared, 'rev-parse', 'refs/heads/ideas'); err = null; try { publish(F); } catch (e) { err = e; }
+  if (!(err instanceof ConflictError) || !err.paths?.includes('ideas/back.md')) problems.push(`changed and changed back: expected a ConflictError naming ideas/back.md, got ${err?.message ?? 'success'}`);
+  if (g(shared, 'rev-parse', 'refs/heads/ideas') !== eRemote || g(F, 'rev-parse', 'refs/heads/ideas') !== fLocal) problems.push('changed and changed back: the remote or the local commits moved');
   // a fresh clone with only origin/ideas commits and publishes: a fast-forward
   const C = scratchClone(shared, 's7c', {origin: shared}); const cBefore = g(shared, 'rev-parse', 'refs/heads/ideas');
   commitIdeas(C, 'ideas/c.md', 'C\n', 'from C\n'); const rc = publish(C);
@@ -318,7 +356,7 @@ section(7, 'publish retry: a rejected push is fetched, rebuilt and pushed withou
 });
 
 // 8. sequence status replay
-let replayOutput = '';
+let replayOutput = '', draftsOutput = '';
 section(8, 'sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)', () => {
   const problems = [], BASE = '001383614', root = join(K, '..');
   const clone = scratchClone(root, 's8');   // origin is repointed at a bare repository in tmp at once, before any other command
@@ -442,6 +480,7 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   const problems = [], repo = scratchRepo('s10'), wt = join(tmp, 's10-wt'), O = {defaultRef: 'main'}, bareDir = join(tmp, 's10.git');
   commitFile(repo, 'README.md', 'scratch\n'); git(repo, ['push', '-q', 'origin', 'main']);
   commitFile(repo, 'openspec/changes/archive/2026-01-01-old-done/proposal.md', 'archived\n');   // an archived change at the default ref
+  git(repo, ['branch', '-q', 'archive/change/gone', 'main']);   // round 3: a withdrawn change (its change/ branch is gone)
   git(repo, ['worktree', 'add', '-q', '-b', 'change/x', wt]);
   commitFile(wt, 'openspec/changes/x/ledger.md', ledgerFor('x'), 'origin of x');   // change x is active: an unmerged branch with its own commit
   const note = HEADINGS.map(h => `## ${h}\n${h === 'Primary target' ? 'a target' : 'text'}\n`).join('\n');
@@ -461,20 +500,20 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   // add in the worktree: no owner words -> unconfirmed; the main checkout cannot see the draft (G10)
   const f1 = add(wt, 'change old-done', 'one', null, {change: 'x'});
   if (listFollowUps({repo: wt, filters: {unconfirmed: true}, opts: O}).length !== 1 || !listFollowUps({repo: wt, opts: O})[0].uncommitted) problems.push('the draft is not listed as uncommitted in its worktree');
-  eq('main sees no draft before the commit', listFollowUps({repo, opts: O}).length, 0);
-  const more = [['idea shut', 'two', 'yes'], ['idea ghost', 'three', 'yes'], ['new idea: a thing', 'four', 'yes'], ['change x', 'five', 'yes'], ['idea live', 'six', 'yes'], ['idea live', 'seven', null], ['change old-done', 'eight', 'yes']];
+  eq('main sees the worktree draft before the commit, marked uncommitted with its checkout', listFollowUps({repo, opts: O}).map(x => [x.uncommitted, x.checkout]), [[true, wt]]);   // round 3, B (G10 closed)
+  const more = [['idea shut', 'two', 'yes'], ['idea ghost', 'three', 'yes'], ['new idea: a thing', 'four', 'yes'], ['change x', 'five', 'yes'], ['idea live', 'six', 'yes'], ['idea live', 'seven', null], ['change old-done', 'eight', 'yes'], ['change gone', 'nine', 'yes']];
   const id = {one: f1}; for (const [t, slug, owner] of more) id[slug] = add(wt, t, slug, owner, slug === 'six' ? {idea: 'live'} : {});
   const paths = Object.values(id).map(i => `follow-ups/${i}.md`);
   commitFiles({repo: wt, branch: 'ideas', paths, message: 'follow-ups from change/x\n'});
   const L = (r, f = {}) => ids(listFollowUps({repo: r, filters: f, opts: O}));
-  eq('main lists all committed, none uncommitted', [L(repo).length, listFollowUps({repo, opts: O}).some(x => x.uncommitted)], [8, false]);
+  eq('main lists all committed, none uncommitted', [L(repo).length, listFollowUps({repo, opts: O}).some(x => x.uncommitted)], [9, false]);
   eq('--unconfirmed from the main checkout', L(repo, {unconfirmed: true}), ids([{id: id.one}, {id: id.seven}]));
   eq('--for', L(repo, {for: 'idea live'}), [id.six]);                         // seven is unconfirmed, so not open
   eq('--for a change', L(repo, {for: 'change x'}), [id.five]);
   eq('--origin', L(repo, {origin: 'change x'}), [id.one]);
   eq('--origin idea', L(repo, {origin: 'idea live'}), [id.six]);
   eq('--new-idea', L(repo, {newIdea: true}), [id.four]);
-  eq('--orphaned: closed idea, no such idea, archived change', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}]));
+  eq('--orphaned: closed idea, no such idea, archived change, withdrawn change', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   // verbs change only the header lines D9 names
   const headerOf = t => t.split('\n## ')[0].split('\n'), bodyOf = t => t.slice(t.indexOf('\n## '));
   const lines = (path) => readFileSync(path, 'utf8');
@@ -502,21 +541,66 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   // filters after the verbs (drafts count): one is now for a new idea, five is done, four is dropped
   eq('--new-idea after the verbs', L(repo, {newIdea: true}), [id.one]);
   eq('--for a change after done', L(repo, {for: 'change x'}), []);
-  eq('--orphaned after the verbs', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}]));
+  eq('--orphaned after the verbs', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   // commit the drafts, publish, and list from a second clone that has only origin/ideas
   commitFiles({repo, branch: 'ideas', paths: [id.one, id.five, id.four].map(i => `follow-ups/${i}.md`), message: 'pointed, done, dropped\n'});
-  if (listFollowUps({repo, opts: O}).some(x => x.uncommitted)) problems.push('after the commit no draft should differ');
+  // the worktree's old copies of the three follow-ups now differ from what was committed from the main checkout: listed, with their checkout
+  eq('the worktree\'s three stale copies are listed as uncommitted in the worktree', listFollowUps({repo, opts: O}).filter(x => x.uncommitted).map(x => [x.id, x.checkout]).sort(), [id.one, id.five, id.four].map(i => [i, wt]).sort());
+  for (const i of [id.one, id.five, id.four]) rmSync(join(wt, 'follow-ups', `${i}.md`));
+  if (listFollowUps({repo, opts: O}).some(x => x.uncommitted)) problems.push('after the commit and the removal of the stale copies no draft should differ');
   publishBranch({repo, remote: 'origin', beforePush: ({repo: r, remote}) => pushGuard(r, remote)});
   const clone = scratchClone(bareDir, 's10-clone', {origin: bareDir});
   if (revParseLocal(clone, 'refs/heads/ideas')) problems.push('the second clone should have only origin/ideas');
-  eq('the second clone lists all eight', [L(clone).length, listFollowUps({repo: clone, opts: O}).filter(x => x.uncommitted).length], [8, 0]);
+  eq('the second clone lists all nine', [L(clone).length, listFollowUps({repo: clone, opts: O}).filter(x => x.uncommitted).length], [9, 0]);
   eq('second clone: --unconfirmed', L(clone, {unconfirmed: true}), [id.seven]);
   eq('second clone: --new-idea', L(clone, {newIdea: true}), [id.one]);
-  eq('second clone: --orphaned', L(clone, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}]));
+  eq('second clone: --orphaned', L(clone, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   eq('second clone: --for idea live', L(clone, {for: 'idea live'}), [id.six]);
   // the command prints the same ids
   const cli = execFileSync('node', [join(K, 'bin/follow-up.mjs'), 'list', '--repo', clone, '--default', 'main', '--orphaned', '--json'], {encoding: 'utf8'});
-  eq('the command: --orphaned --json', JSON.parse(cli).map(x => x.id).sort(), ids([{id: id.two}, {id: id.three}, {id: id.eight}]));
+  eq('the command: --orphaned --json', JSON.parse(cli).map(x => x.id).sort(), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
+  // ---- drafts across worktrees (round 3, B; Automated Evidence 10): listDrafts, `record.mjs drafts`, `follow-up list`, `sequence-status`
+  const wt2 = join(tmp, 's10-wt2'), wt3 = join(tmp, 's10-wt3'), w = (r, p, text) => { mkdirSync(join(r, dirname(p)), {recursive: true}); writeFileSync(join(r, p), text); };
+  const node = (script, ...a) => execFileSync('node', [join(K, 'bin', script), ...a], {encoding: 'utf8'});
+  let t = readFileSync(join(repo, 'ideas/live/idea.md'), 'utf8');   // a sequence for idea live, committed, so sequence-status has something to print
+  t = appendEntry(cat, t, {...sampleSpec(cat.def('idea', 'sequence')), target: {idea: 'live'}, props: {}}).text;
+  const at = t.lastIndexOf('# version 2'); t = t.slice(0, at) + t.slice(at).replace(/^## Items\n\n/m, '## Items\n\n### 1. Item one\nresult: one\n\n');
+  w(repo, 'ideas/live/idea.md', t); w(repo, 'ideas/live/notes.md', 'v1\n');
+  commitFiles({repo, branch: 'ideas', paths: ['ideas/live/idea.md', 'ideas/live/notes.md'], message: 'sequence for live\n'});
+  eq('a clean tree: no drafts', listDrafts({repo}).drafts.length, 0);
+  git(repo, ['worktree', 'add', '-q', '--detach', wt2]); git(repo, ['worktree', 'add', '-q', '-b', 'change/gone2', wt3]); rmSync(wt3, {recursive: true, force: true});   // wt3: registered, folder missing
+  w(repo, 'ideas/live/notes.md', 'v2\n');                      // changed, in the main checkout
+  w(wt2, 'ideas/live/deep/extra.md', 'extra\n');               // new, nested, in a detached worktree
+  w(wt2, 'follow-ups/notes.txt', 'not a follow-up\n');         // not *.md: ignored
+  const ten = add(wt2, 'idea live', 'ten', 'yes');             // a new follow-up draft in wt2
+  pointFollowUp({repo: wt2, id: id.six, destination: 'idea shut', owner: 'a', opts: O}); pointFollowUp({repo, id: id.six, destination: 'idea ghost', owner: 'b', opts: O});   // two different drafts of one id
+  const name = c => c === repo ? 'main' : c === wt2 ? 'wt2' : c;
+  const sum = d => d.drafts.map(x => `${x.kind}|${x.path}|${name(x.checkout)}|${x.branch}|${x.committed}`).sort();
+  const dr = listDrafts({repo});
+  eq('listDrafts before the commit', sum(dr), [`follow-up|follow-ups/${id.six}.md|main|main|changed`, `follow-up|follow-ups/${id.six}.md|wt2|detached|changed`, `follow-up|follow-ups/${ten}.md|wt2|detached|new`, 'idea|ideas/live/deep/extra.md|wt2|detached|new', 'idea|ideas/live/notes.md|main|main|changed'].sort());
+  eq('listDrafts: the checkout it could not read', dr.unreadable.map(u => u.checkout), [wt3]);
+  const lst = listFollowUps({repo, opts: O}), six = lst.filter(x => x.id === id.six);
+  eq('follow-up list: two different drafts of one id are both listed, each with its checkout', six.map(x => [name(x.checkout), x.for, x.uncommitted]).sort(), [['main', 'idea ghost', true], ['wt2', 'idea shut', true]]);
+  eq('follow-up list: a draft from another worktree', lst.filter(x => x.id === ten).map(x => [name(x.checkout), x.status, x.uncommitted]), [['wt2', 'open', true]]);
+  const flText = node('follow-up.mjs', 'list', '--repo', repo, '--default', 'main');
+  if (!flText.includes(`[uncommitted in ${wt2}]`) || !flText.includes(DRAFTS_LIMIT) || !flText.includes(`not readable: ${wt3}`)) problems.push('follow-up list: the text lacks an uncommitted mark, the host-limit line or the unreadable checkout');
+  const seqR = sequenceStatus(repo, O), seqLive = seqR.sequences.find(x => x.idea === 'live');
+  eq('sequence-status: the idea\'s drafts are findings and the status is unchanged', [seqLive?.items.map(x => x.status), seqLive?.drafts.map(d => `${d.path}|${name(d.checkout)}`).sort()], [['not started'], ['ideas/live/deep/extra.md|wt2', 'ideas/live/notes.md|main']]);
+  const seqText = node('sequence-status.mjs', '--repo', repo, '--default', 'main');
+  if (!seqText.includes(`  uncommitted: ideas/live/notes.md in ${repo}`) || !seqText.includes(`  uncommitted: ideas/live/deep/extra.md in ${wt2}`) || !seqText.includes(DRAFTS_LIMIT)) problems.push('sequence-status: the text lacks the finding lines or the host-limit line');
+  const before = {text: node('record.mjs', 'drafts', '--repo', repo), json: JSON.parse(node('record.mjs', 'drafts', '--repo', repo, '--json'))};
+  if (before.json.drafts.length !== 5 || before.json.unreadable.length !== 1 || before.json.limit !== DRAFTS_LIMIT || !before.text.includes(DRAFTS_LIMIT)) problems.push(`record.mjs drafts before the commit: ${before.json.drafts.length} drafts, ${before.json.unreadable.length} unreadable`);
+  // commit them: the other worktrees' copies of the pointed follow-up are dropped (they would be stale), the main checkout's is committed
+  for (const d of [wt, wt2]) rmSync(join(d, 'follow-ups', `${id.six}.md`));
+  commitFiles({repo, branch: 'ideas', paths: ['ideas/live/notes.md', `follow-ups/${id.six}.md`], message: 'notes and a pointed follow-up\n'});
+  commitFiles({repo: wt2, branch: 'ideas', paths: ['ideas/live/deep/extra.md', `follow-ups/${ten}.md`], message: 'from wt2\n'});
+  const after = {text: node('record.mjs', 'drafts', '--repo', repo), json: JSON.parse(node('record.mjs', 'drafts', '--repo', repo, '--json'))};
+  if (after.json.drafts.length !== 0 || !after.text.startsWith('no uncommitted drafts.') || after.json.unreadable.length !== 1) problems.push(`record.mjs drafts after the commit: ${after.json.drafts.length} drafts`);
+  if (listFollowUps({repo, opts: O}).some(x => x.uncommitted) || node('sequence-status.mjs', '--repo', repo, '--default', 'main').includes('uncommitted:')) problems.push('after the commit a follow-up or a finding line is still uncommitted');
+  eq('after the commit the pointed id is one row', listFollowUps({repo, opts: O}).filter(x => x.id === id.six).map(x => x.for), ['idea ghost']);
+  const bare = scratchRepo('s10-noideas'); w(bare, 'ideas/a/idea.md', 'x\n');
+  eq('no ideas branch anywhere: every draft is new', sum(listDrafts({repo: bare})), [`idea|ideas/a/idea.md|${bare}|main|new`]);
+  draftsOutput = `$ node bin/record.mjs drafts --repo <scratch>   (before the commit)\n${before.text.split(tmp).join('<tmp>')}\n\n$ node bin/record.mjs drafts --repo <scratch>   (after the commit)\n${after.text.split(tmp).join('<tmp>')}`;
   return problems;
 });
 
@@ -541,11 +625,16 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   same('two changes disagree (G6)', seenGap(itemStatus('i', item(1, 'First'), [ch('c', '1', true), ch('d', '1', false)])), {status: 'undetermined', gap: 'G6'});
   if (!itemMatches(item(3, 'A'), '3. A') || itemMatches(item(3, 'A'), 'A') || itemMatches(item(3, 'A'), '3.A')) problems.push('itemMatches: the forms accepted are not the number and the heading text');
   // change state
-  same('archived', changeState({archived: true, branch: {merged: true}, atDefault: false}), {state: 'archived'});
-  same('active: unmerged branch', changeState({archived: false, branch: {merged: false}, atDefault: false}), {state: 'active'});
-  same('active: folder at the default ref', changeState({archived: false, branch: undefined, atDefault: true}), {state: 'active'});
-  same('merged branch and no folder', seenGap(changeState({archived: false, branch: {merged: true}, atDefault: false})), {state: 'unknown', gap: 'G4'});
-  same('nothing found (G4)', seenGap(changeState({archived: false, branch: undefined, atDefault: false})), {state: 'unknown', gap: 'G4'});
+  same('archived', seenGap(changeState({archived: true, branch: {merged: true}, withdrawn: true})), {state: 'archived'});
+  same('active: unmerged branch', seenGap(changeState({archived: false, branch: {merged: false}, withdrawn: false})), {state: 'active'});
+  same('active: both branches (change/ unmerged, archive/change/ exists)', seenGap(changeState({archived: false, branch: {merged: false}, withdrawn: true})), {state: 'active'});
+  same('withdrawn: only an archive branch', seenGap(changeState({archived: false, branch: undefined, withdrawn: true})), {state: 'withdrawn'});
+  same('withdrawn: the change/ branch is merged and an archive branch exists', seenGap(changeState({archived: false, branch: {merged: true}, withdrawn: true})), {state: 'withdrawn'});
+  same('unknown: a merged branch alone', seenGap(changeState({archived: false, branch: {merged: true}, withdrawn: false})), {state: 'unknown'});
+  same('unknown: nothing found', seenGap(changeState({archived: false, branch: undefined, withdrawn: false})), {state: 'unknown'});
+  if (changeState({archived: false, branch: undefined, withdrawn: false}).gap) problems.push('an unknown change state should name no gap: G4 is closed');
+  // an item named only by a withdrawn change is not started: the withdrawn change's ledger is not read, so it names nothing
+  same('item named only by a withdrawn change', seenGap(itemStatus('i', item(1, 'First'), [{name: 'w', state: 'withdrawn', completed: false, origin: null, reads: []}])), {status: 'not started', changes: []});
   // idea state
   const ledger = list => { let text = null; for (const [kind, props] of list) text = appendEntry(cat, text, {...sampleSpec(cat.def('idea-ledger', kind)), props: {...sampleProps(cat.def('idea-ledger', kind)), ...props}}).text; return text ? parseRecord(text).entries : []; };
   const disp = (outcome, target = 'none') => ['disposition', {outcome, target}];
@@ -568,8 +657,8 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   if (seq?.version !== 2 || seq.items.length < 1) problems.push(`latest sequence of idea-run.md: ${JSON.stringify(seq && {version: seq.version, items: seq.items.length})}, expected version 2 with items`);
   const used = new Set(readdirSync(join(K, 'bin/lib')).flatMap(f => [...readFileSync(join(K, 'bin/lib', f), 'utf8').matchAll(/\bG(\d+)\b/g)].map(m => `G${m[1]}`)));
   for (const u of used) if (!listed.includes(u)) problems.push(`bin/lib names ${u}, which design-gaps.md does not list`);
-  for (const g of ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'G12']) if (!used.has(g)) problems.push(`no code path in bin/lib names ${g}`);
-  for (const g of ['G4', 'G5', 'G6', 'G11']) if (!gapsSeen.has(g)) problems.push(`no fixture returns undetermined with gap ${g}`);
+  for (const g of ['G1', 'G2', 'G3', 'G5', 'G6', 'G7', 'G8', 'G9', 'G11', 'G12']) if (!used.has(g)) problems.push(`no code path in bin/lib names ${g}`);
+  for (const g of ['G5', 'G6', 'G11']) if (!gapsSeen.has(g)) problems.push(`no fixture returns undetermined with gap ${g}`);
   return problems;
 });
 
@@ -586,5 +675,6 @@ for (const s of sections.sort((a, b) => a.n - b.n)) {
 }
 if (keep) console.log(`kept ${tmp}`); else rmSync(tmp, {recursive: true, force: true});
 if (process.argv.includes('--show') && replayOutput) console.log(replayOutput);
+if (process.argv.includes('--show') && draftsOutput) console.log(draftsOutput);
 console.log(`${failed} problems`);
 process.exit(failed ? 1 : 0);

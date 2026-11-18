@@ -3,7 +3,7 @@
 // Nothing here reads or changes a working tree, the index or HEAD. Git runs through execFileSync with an argument array,
 // never a shell string, and GIT_TERMINAL_PROMPT=0. Node built-ins only.
 import {execFileSync, spawnSync} from 'node:child_process';
-import {readFileSync, existsSync, mkdtempSync, rmSync} from 'node:fs';
+import {readFileSync, readdirSync, statSync, existsSync, mkdtempSync, rmSync} from 'node:fs';
 import {join, isAbsolute, relative} from 'node:path';
 import {tmpdir} from 'node:os';
 
@@ -82,6 +82,18 @@ export function changeBranches(repo, opts = {}) {
     merged: [c.local, c.published].filter(Boolean).every(t => isAncestor(repo, t, def))}));
 }
 
+// The archive branches, local and published, by change name (design D5): `archive/change/<name>`. D6 uses them only to derive
+// `withdrawn`. Their records are never read. Each: {name, local, published}. Does not fetch.
+export function archiveBranches(repo, {remote = 'origin'} = {}) {
+  const byName = new Map(), out = git(repo, ['for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads/archive/change/', `refs/remotes/${remote}/archive/change/`]);
+  for (const line of out.split('\n').filter(Boolean)) {
+    const [ref, sha] = line.split(' '), local = ref.startsWith('refs/heads/archive/change/'), name = ref.slice(local ? 'refs/heads/archive/change/'.length : `refs/remotes/${remote}/archive/change/`.length);
+    const c = byName.get(name) ?? {name, local: null, published: null};
+    c[local ? 'local' : 'published'] = sha; byName.set(name, c);
+  }
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 // A change's archive folder at the default ref (`openspec/changes/archive/<yyyy-mm-dd>-<name>`), or null.
 export function archivedChange(repo, name, opts = {}) {
   const def = defaultRef(repo, opts), re = new RegExp(`^\\d{4}-\\d\\d-\\d\\d-${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
@@ -89,8 +101,8 @@ export function archivedChange(repo, name, opts = {}) {
   return hit ? `openspec/changes/archive/${hit}` : null;
 }
 // A file of a change, read where the change lives: on its branch (local, published, or both when they differ), else in the
-// folder at the default ref (the placement before P), else in the archive. Returns [{source, ref, tip, text}], possibly empty.
-// source: 'local' | 'published' | 'default' | 'archive'. Does not fetch.
+// archive at the default ref. Returns [{source, ref, tip, text}], possibly empty. source: 'local' | 'published' | 'archive'.
+// A change folder on the default ref is not read: since P, an active change lives only on its branch. Does not fetch.
 export function readChangeFile(repo, name, file, opts = {}) {
   const {remote = 'origin'} = opts, rel = `openspec/changes/${name}/${file}`, out = [];
   const b = changeBranches(repo, opts).find(c => c.name === name);
@@ -102,10 +114,42 @@ export function readChangeFile(repo, name, file, opts = {}) {
     }
     if (out.length) return out;
   }
-  const def = defaultRef(repo, opts), tip = revParse(repo, def), here = readAt(repo, def, rel);
-  if (here !== null) return [{source: 'default', ref: def, tip, text: here}];
-  const arch = archivedChange(repo, name, opts), text = arch ? readAt(repo, def, `${arch}/${file}`) : null;
+  const def = defaultRef(repo, opts), tip = revParse(repo, def), arch = archivedChange(repo, name, opts), text = arch ? readAt(repo, def, `${arch}/${file}`) : null;
   return text !== null ? [{source: 'archive', ref: def, tip, text, path: arch}] : [];
+}
+
+// ---- drafts (design D5): uncommitted files under ideas/ and follow-ups/ in every registered worktree of this repository
+// One line every caller prints so that nobody reads "no drafts" as "no drafts anywhere".
+export const DRAFTS_LIMIT = "drafts: this host's registered worktrees were read; a draft on another host, or in a clone that is not a worktree of this repository, is not seen.";
+const worktrees = repo => git(repo, ['worktree', 'list', '--porcelain']).split('\n\n').map(b => b.trim()).filter(Boolean).map(block => {
+  const lines = block.split('\n'), field = k => lines.find(l => l === k || l.startsWith(`${k} `))?.slice(k.length + 1) ?? null;
+  const branch = field('branch');
+  return {path: field('worktree'), bare: lines.includes('bare'), prunable: lines.some(l => l === 'prunable' || l.startsWith('prunable ')), branch: branch ? branch.replace(/^refs\/heads\//, '') : lines.includes('detached') ? 'detached' : null};
+});
+const filesUnder = (top, dir, deep) => {   // file paths below top/dir, relative to top, with / separators; [] when the folder is missing
+  const out = [], walk = rel => {
+    let entries; try { entries = readdirSync(join(top, rel), {withFileTypes: true}); } catch (e) { if (e.code === 'ENOENT' || e.code === 'ENOTDIR') return; throw e; }
+    for (const e of entries) { if (e.isDirectory()) { if (deep) walk(`${rel}/${e.name}`); } else if (e.isFile()) out.push(`${rel}/${e.name}`); }
+  };
+  walk(dir); return out;
+};
+// Finds the drafts not yet committed. Reads the working trees and the `ideas` tip; runs no Git command that writes.
+// Returns {drafts: [{kind: 'idea'|'follow-up', path, checkout, branch, committed: 'new'|'changed', diverged?}], unreadable: [{checkout, reason}]}.
+export function listDrafts({repo, remote = 'origin'}) {
+  const t = branchTip(repo, 'ideas', {remote}), drafts = [], unreadable = [];
+  for (const wt of worktrees(repo)) {
+    if (wt.bare) continue;
+    if (wt.prunable || !existsSync(wt.path)) { unreadable.push({checkout: wt.path, reason: 'the folder is missing or prunable'}); continue; }
+    const found = [...filesUnder(wt.path, 'ideas', true).map(path => ({kind: 'idea', path})), ...filesUnder(wt.path, 'follow-ups', false).filter(p => p.endsWith('.md')).map(path => ({kind: 'follow-up', path}))];
+    for (const f of found) {
+      let blob;   // a file that disappears while it is read is reported as not readable, not as an error
+      try { blob = git(wt.path, ['hash-object', '--no-filters', '--', join(wt.path, f.path)]).trim(); } catch { unreadable.push({checkout: wt.path, reason: `${f.path} disappeared or could not be read`}); continue; }
+      const there = t.ref ? blobAt(repo, t.ref, f.path) : null;
+      if (blob === there) continue;
+      drafts.push({...f, checkout: wt.path, branch: wt.branch, committed: there === null ? 'new' : 'changed', ...(t.diverged ? {diverged: true} : {})});
+    }
+  }
+  return {drafts, unreadable};
 }
 
 // ---- the guarded commit (design D5): B3's checkout-less method with the old-tip guard
@@ -119,6 +163,12 @@ const worktreeOf = (repo, branch) => {   // the worktree that has `branch` check
     if (lines.includes(`branch refs/heads/${branch}`)) path = lines.find(l => l.startsWith('worktree '))?.slice(9) ?? '?';
   }
   return path;
+};
+// The given paths that any commit in `from..to` touched (`from` null: every commit reachable from `to`). This is P's adopted rule
+// (design D5, step 8): rebuild only when the new commits touch none of the paths. A file changed and then changed back still counts.
+const touchedSince = (repo, from, to, paths) => {
+  const hit = new Set(git(repo, ['log', '-z', '--format=', '--name-only', '--no-renames', from ? `${from}..${to}` : to, '--', ...paths.map(p => `:(literal)${p}`)]).split('\0').filter(Boolean));
+  return paths.filter(p => hit.has(p));
 };
 // Commits the working-tree content of `paths` (relative to the repository root) to `branch` without a checkout.
 // Returns {commit, parent, attempts, unchanged}. Throws ConflictError when another session wrote the same path, GitError otherwise.
@@ -143,8 +193,7 @@ export function commitFiles({repo, branch, paths, message, remote = 'origin', tr
       const commit = git(repo, ['commit-tree', tree, ...(old ? ['-p', old] : []), '-F', '-'], {input: message}).trim();
       beforeUpdate?.({attempt, old, repo});
       if (git(repo, ['update-ref', `refs/heads/${branch}`, commit, expected], {soft: true}) !== null) return {commit, parent: old, attempts: attempt, unchanged: false};
-      const now = branchTip(repo, branch, {remote}).tip;
-      const clash = rels.filter((p, i) => blobAt(repo, now, p) !== (old ? blobAt(repo, old, p) : null) && blobAt(repo, now, p) !== blobs[i]);
+      const clash = touchedSince(repo, old, branchTip(repo, branch, {remote}).tip, rels);
       if (clash.length) throw new ConflictError(`another session changed ${clash.join(', ')} on "${branch}" since it was read; nothing was committed and the drafts are unchanged`, clash);
     }
     throw new GitError(`"${branch}" moved on each of ${tries} attempts; nothing was committed and the drafts are unchanged`);
@@ -190,8 +239,8 @@ export function publishBranch({repo, remote, branch = 'ideas', tries = 3, before
       let tip = theirs;
       for (const c of git(repo, ['rev-list', '--reverse', `${theirs}..${mine}`]).trim().split('\n').filter(Boolean)) {
         const paths = changedPaths(repo, c);
-        // a path conflicts when the remote's blob differs from the merge base's (none: absent) and from the one this commit writes
-        const clash = paths.filter(p => { const t = blobAt(repo, theirs, p.path), was = base ? blobAt(repo, base, p.path) : null; return t !== was && t !== (p.status === 'D' ? null : p.blob); }).map(p => p.path);
+        // a path conflicts when any remote commit since the merge base touched it (every commit reachable from the remote tip when there is no merge base)
+        const clash = touchedSince(repo, base, theirs, paths.map(p => p.path));
         if (clash.length) throw new ConflictError(`${clash.join(', ')} changed on ${remote}/${branch} and in local commit ${c.slice(0, 9)}; nothing was published and the local commits are unchanged`, clash);
         rmSync(idx, {force: true});
         git(repo, ['read-tree', tip], {env});

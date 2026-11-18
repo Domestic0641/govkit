@@ -81,6 +81,7 @@ node bin/record.mjs write --file /tmp/demo-ledger.md --record change-ledger --ki
   --idea none --item none                                       # appends entry 1, 2, 3… in the template's key order
 node bin/sequence-status.mjs --repo ..                          # sequence items: not started, underway, delivered, dropped
 node bin/follow-up.mjs list --repo ..                           # committed follow-ups and drafts
+node bin/record.mjs drafts --repo ..                            # uncommitted drafts in every worktree of this repository
 node bin/check-records.mjs                                      # every check; exit 1 on any problem
 ```
 
@@ -88,8 +89,12 @@ node bin/check-records.mjs                                      # every check; e
 (`commit`) and publishes the `ideas` branch with a retry that never forces
 (`publish`); `node bin/record.mjs help` shows every form. `follow-up.mjs`
 has five verbs: `add`, `list`, `point`, `done` and `drop` (`node
-bin/follow-up.mjs help`). State is always derived from the records and
-never written. Cases the design text does not settle are listed in
+bin/follow-up.mjs help`). `record.mjs drafts` lists the files under `ideas/` and the `*.md` files directly
+under `follow-ups/` that differ from, or are missing at, the `ideas` tip, in the
+primary checkout and in every worktree registered with the repository; it sees
+only this host's worktrees, so a draft on another host or in a clone that is
+not a worktree is not found, and the output says so. State is always derived
+from the records and never written. Cases the design text does not settle are listed in
 `design-gaps.md` of the change `build-ledger-layer`, and the tools report them
 as `undetermined` with the gap id.
 
