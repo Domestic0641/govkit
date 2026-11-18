@@ -2331,3 +2331,20 @@ and the file that holds all 58, not the 58 lines themselves.
 - Roadmap: the W1 Done Status entry is the only roadmap write. Roadmap
   Develop reconciles the rest separately: the cutover cost recommendation
   and the proposal's "Notes for the Roadmap Develop lane".
+
+### Before integration
+
+- **C (first):** `35c11653adbe6f03c1aed14ad193486ba2afab3f`, the only
+  first-parent commit after A. Its diff from A is the archive move, this
+  evidence and the W1 Status line.
+- **T** refetched: `origin/main@816f08697…` is unchanged and is an
+  ancestor of **C**, so the integrated tree **I** is **C**'s tree. No spec
+  path changed on **T** since the rehearsal.
+- Pre-integration gate: `./osgk integration-check run --ref <throwaway
+  T+C commit> --practice /tmp/wdc-complete.JP5o/rehearsal.json` on **I**
+  `ac1f7a470e0323901eced6e654d03572ff123e74`. Result: pre-integration
+  check reused from `7c24360b3f8550d407ade3d5e1a8ad0f10159e47` (**X**),
+  reason `only-evidence-differs`, declaration `8064a6c3b1e4…`, command
+  `node scripts/pre-integration-check.mjs`. This is a reuse, not a new
+  pass. The gate is rerun on the final **I** after this record is added.
+- Publication policy: `balanced`, so the publishing route applies.
