@@ -251,3 +251,54 @@ corrections of `findings.md` to a new Change Execute session.
   adds the reading that proves equivalence.
 - **Result:** stable. Execution authority: the owner's confirmation of
   the meaning (`confirmed-meaning.md`); the corrections stay inside it.
+
+## Round 4 (2026-11-18): the owner's amendment after delivery
+
+This round starts a new count: it follows owner direction given after
+control returned (`findings.md`, "Owner feedback after round 2").
+
+### Stage 2
+
+| Item | Assessment | Disposition |
+|---|---|---|
+| A summary for each rule, addressed to the agent, in one field, on every card that cites the rule; drafted by the planner | S §8b already shows Intent in each one-line form, but Intent is written for the owner ("Encourage: … Prevent: …"), and `work.delegation` has none. Renaming the field needs code, which W1 excludes | **Accepted on the owner's direction.** It adds to the confirmed meaning; the owner's words are recorded there. Design D11; the drafts are in `rule-summaries.md`; the rename is asked of W2 |
+| Revert to full text or a reference where the runtime cannot detect that a rule is still held; test that against the recommended design | D3's fallback covers a missing record, not a stale one. W1 has no renderer and excludes live checks | **Accepted on the owner's direction.** Design D12: the condition is stated in S §8b, the comparison is asked of W2, and the designed budget is provisional |
+
+The planner read the owner's "Ok" as taking both recommendations it had
+put: the field is renamed in W2, and the test is W2's. Both are stated
+to the owner in the handoff.
+
+### Change Update return and bounded review
+
+- **Changed:** `confirmed-meaning.md` (the amendment); design D11 and D12
+  (new), D10 (three rows) and one return condition; the proposal's What
+  Changes, Automated Evidence 6's expected result and Human Acceptance
+  3's check; `tasks.md`, new group 12; `rule-summaries.md` (new).
+- **Coverage:** `bounded`. The amendment adds to the result and replaces
+  none of it or its framing. Stage 1 is context-integrated; no reviewer
+  is dispatched. Rigor: Verification, with each draft read as below.
+- **Readiness:** `openspec validate --strict` is valid; 48 tasks, 42
+  complete. One Documentation Plan, one Effect envelope, one Evidence and
+  Acceptance Plan; labels Automated Evidence 1 to 10 and Human Acceptance
+  1 to 3 unchanged. `skip_specs: true` holds: K is not described by an
+  accepted requirement.
+- **Effect envelope:** unchanged. The edits are in S, F, CW and this
+  folder, which the envelope covers. No file under `openspec-kit2/bin/`
+  is edited.
+- **Stage 1 (context-integrated):**
+  - The 58 drafts were written from each rule's earlier Intent and the
+    opening and paragraph leads of its Statement, not from every
+    sentence. That is the limit of the planner's reading. Task 12.2 has
+    the executor read each draft against its whole Statement and return
+    any that differs, and Change Review reads them again.
+  - All 58 rule ids of F have a draft; the longest is 327 bytes.
+  - D11 and D12 contradict no earlier decision. D3's text stays; D12
+    conditions it. Automated Evidence 6 allows the `Intent` change and
+    still requires equal Statement digests.
+  - Each task of group 12 names its target and its proof.
+- **Minimum sufficiency:** one field, no code, no new document in K. The
+  only new file is the drafts, which the owner asked for.
+- **Roadmap effect:** none by this change. W2 gains three inputs through
+  `w2-input.md`.
+- **Result:** stable. Execution authority: the owner, 2026-11-18, "Ok.
+  You update the plan", with the drafts supplied for the executor.

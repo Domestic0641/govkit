@@ -335,3 +335,54 @@ returns to the planner".
   record each result under its full label in a section "Round 2" of
   `evidence.md`. Proof: each label has one round 2 result; CW agrees with
   the projection.
+
+## 12. The owner's amendment after delivery (design D11, D12)
+
+- [ ] 12.1 Rewrite S §8's paragraph "Intent" as design D11 defines the
+  field: one or two sentences addressed to the agent, drawn only from
+  the Statement, at most 350 bytes, on every rule; dated owner,
+  2026-11-18, replacing the form of 2026-10-26. In S §8b add one
+  sentence that every card citing a rule shows that rule's summary, and
+  the condition of design D12 on once-per-session printing. Search K for
+  "Encourage:" and for a description of Intent as written for the owner;
+  correct a sentence that now contradicts D11, and list each hit with its
+  disposition. Dated history is not rewritten. Edit no file under
+  `openspec-kit2/bin/`: a comment there that describes the old form is
+  listed for W2. Proof: the checker is clean; the hits are listed in
+  `evidence.md`.
+- [ ] 12.2 In F, replace the text of each rule's `Intent` field by its
+  draft in `rule-summaries.md`, as written, and add the field to
+  `work.delegation` in the position S §8 gives it. Then read each draft
+  against its rule's Statement. Do not reword a draft: list any that
+  says something the Statement does not, or contradicts it, and return
+  to the planner if there is one. Proof: a script finds each of the 58
+  rules' `Intent` equal to its draft; no "Encourage:" remains in a
+  rule's `Intent`; none is over 350 bytes; the always-on digest is
+  unchanged; `evidence.md` records the reading, rule by rule, as "agrees"
+  or the difference; the checker is clean.
+- [ ] 12.3 Add to `w2-input.md`: the rename of the field `Intent` to
+  `Summary` in the parser, the renderer and the catalogue browser, with
+  the checker requiring it on every rule; the live comparison of design
+  D12, with its three options, what it measures and that the owner
+  decides on the result; and the question of how the runtime detects
+  that a session no longer holds a rule. Proof: each of the three is in
+  the file under its own heading.
+- [ ] 12.4 Rerun `evidence/project-cards.mjs` on K and replace
+  `evidence/projection-w1.txt`. Recompute the limits by D7's rule and
+  update CW's tables. In CW, mark the "designed" limit for the reference
+  small change provisional until W2's comparison, name the "in full"
+  limit as the one that holds if the design reverts, and say in one
+  paragraph that every card citing a rule shows its summary. Carry
+  changed totals into `cutover-cost-recommendation.md`. Proof: every
+  figure in CW's tables is in the rerun output or follows from it by
+  D7's rule; no projected figure is over its limit.
+- [ ] 12.5 Update the Human Acceptance prompts in `evidence.md`. Prompt
+  1: the recomputed table and the provisional mark. Prompt 3: the 58
+  summaries, each with its rule's id, readable without opening another
+  file; the condition; and the W2 comparison. Do not ask the owner and
+  record no answer. Proof: the prompts are there under their full
+  labels.
+- [ ] 12.6 Rerun Automated Evidence 1 to 10 and record each result under
+  its full label in a section "Round 3" of `evidence.md`. For Automated
+  Evidence 9, the planned files now include `rule-summaries.md`, which
+  the planner added. Proof: each label has one round 3 result.

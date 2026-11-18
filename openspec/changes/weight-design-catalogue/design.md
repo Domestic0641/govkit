@@ -672,6 +672,9 @@ Acceptance 3).
 | S | New §8b "Rule delivery" (D2, D3). §2: the rows for Rules, Facts and Commands. §8: the Rules row's `Applies` meanings, the first-paragraph rule and the not-built rule (D5, D6). §9: invariant 9's wording if it names how a rule is shown |
 | F, opening | One sentence on what a command prints at use (D5) |
 | F, preamble | `follow-ups` and `open-items`: sentences moved out (D4). The `follow-ups` Kit source clause on the instruction file (D2) |
+| F, Rules, `Intent` fields | Each replaced by its draft from `rule-summaries.md`; `work.delegation` gains one (D11) |
+| S §8, "Intent" | Rewritten as the agent-facing summary every rule has (D11) |
+| S §8b | Every card that cites a rule shows its summary (D11). The condition on once-per-session printing (D12) |
 | F, Rules | `sessions.launches` and `sessions.cleanup`: sentences moved out (D4). `Applies` lines changed (D2). A "What carries it" clause on each `linked` rule |
 | F, Actions | `Ref` lines gained (D6). Nothing else in an action changes |
 | F, Facts | New entries (D6) |
@@ -683,9 +686,106 @@ Acceptance 3).
 
 This change folder gains `evidence.md`, `evidence/session-weight.mjs`,
 `evidence/project-cards.mjs`, `catalogue-map.md`, `mechanics-mapping.md`,
-`w2-input.md` and `cutover-cost-recommendation.md`.
+`w2-input.md` and `cutover-cost-recommendation.md`. The planner adds
+`rule-summaries.md` (D11).
+
+### D11. One summary for each rule, written for the agent
+
+**The owner's direction** (`confirmed-meaning.md`, "Owner amendment after
+delivery"). The one line a card shows for a rule must tell the agent what
+the rule asks of it. Intent was written for the owner, as "Encourage: …
+Prevent: …". The owner wants one field, in agent-facing words, which the
+owner can read as easily.
+
+**The decision.** Each rule's `Intent` text is replaced by a summary:
+
+- one or two sentences, addressed to the agent in the imperative;
+- what the rule requires in general, and the main thing it forbids;
+- drawn only from the rule's Statement: it adds no duty, no condition and
+  no exception, and where it is shorter than the Statement, the Statement
+  governs;
+- at most 350 bytes.
+
+`rule-summaries.md` in this change folder holds the 58 drafts, written by
+the planner. The executor copies them and does not write them.
+`work.delegation`, which has no Intent today, gains one. No Statement
+changes, so the always-on digest of Automated Evidence 6 still holds.
+
+**Where it shows.** Wherever S §8b says "Intent": the always-on list at
+the top of every card, the one line for a `pasted` rule given in full
+earlier in the session, and the one line for a `linked` rule. So every
+card that cites a rule shows that rule's summary, whatever else it shows.
+S §8b says this in one sentence.
+
+**The schema.** S §8's paragraph "Intent (owner, 2026-10-26)" is rewritten
+to this definition, dated with the owner's direction of 2026-11-18, and
+it says that every rule has one. The Statement style rule that follows it
+is unchanged.
+
+**The field's name.** The owner asked for one "summary" field. The name
+`Intent` is in the parser's field list, the renderer and the catalogue
+browser (`bin/lib/framework.mjs`, `bin/lib/render.mjs`,
+`bin/framework-server.mjs`), and W1 writes no code. So the field keeps
+the name `Intent` in W1 and `w2-input.md` asks W2 to rename it to
+`Summary` and to make the checker require it on every rule. The preamble
+topics already have a field named Summary.
+
+**Alternatives.** A second field beside Intent was the planner's first
+proposal; the owner rejected it as the same content twice. Renaming now
+needs code. Leaving Intent as it was keeps a line that describes the
+rule to the owner without instructing the agent.
+
+**The budget.** The drafts average 236 bytes against a median of 273 for
+the Intents, so the one-line forms get a little lighter. The projection
+is rerun and the limits recomputed by D7's rule.
+
+### D12. Once-per-session printing is conditional, and is tested in W2
+
+**The owner's direction.** If the runtime cannot detect whether a rule is
+still held in the session's context, the design reverts to printing the
+rule in full or to a reference. That option is tested against the
+recommended design.
+
+**The gap.** D3's fallback covers a session with no record of what was
+printed. It does not cover a record that says a rule was printed in full
+when the text is no longer in the agent's context, as after a
+compaction. D3 leaves that to the agent, who is told to print the rule
+again.
+
+**The condition.** S §8b states it: once-per-session printing is used
+only where the runtime can tell that the session still holds the rule's
+full text. A runtime that cannot tell treats the rule as not given.
+Until W2's test supports it, once-per-session printing is the
+recommended design, not a proven one, and "Rules in full" is the
+fallback that needs no proof.
+
+**The test, for W2.** `w2-input.md` asks W2 for one live comparison on
+the same work, under `evidence.live-behaviour-check`:
+
+1. once per session, then the summary line (D3);
+2. in full on every card;
+3. a reference: the summary line and the id on every card, with the full
+   text printed by helper `rule` when the agent asks.
+
+It measures whether the agent follows the cited rules, including after a
+compaction, and the tokens each option costs. B1b's H2 found that a
+fetched reference saved nothing; the test confirms or overturns that for
+this design. W2 also says how the runtime detects that a session no
+longer holds a rule, or that it cannot. The owner decides on the result.
+
+**The budget.** D7's limit for the reference small change "designed"
+assumes option 1. CW and the Human Acceptance 1 prompt mark that limit
+provisional until the test, and name the "in full" limit as the one that
+holds if the design reverts.
+
+**Why not in W1.** W1 has no renderer and the confirmed meaning excludes
+live agent checks. A hand-assembled card would test less than W2's real
+one.
 
 ### When execution returns to the planner
+
+- A draft in `rule-summaries.md` that says something its rule's Statement
+  does not, or contradicts it (D11).
 
 - A fact for which neither `homes.md` nor the catalogue gives an observer.
 - A helper whose J32 state and the adopted text disagree in a way the

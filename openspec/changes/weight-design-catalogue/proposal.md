@@ -88,6 +88,13 @@ everything is built.
 All edits are design text in K, plus records in this change folder. Nothing
 is built. The design gives each decision its reasons and alternatives.
 
+Added by the owner after delivery (`confirmed-meaning.md`, "Owner
+amendment after delivery"): each rule's `Intent` becomes a summary of one
+or two sentences addressed to the agent, shown on every card that cites
+the rule (design D11); and once-per-session printing becomes conditional
+on the runtime knowing the session still holds the rule, with a live
+comparison of the alternatives asked of W2 (design D12).
+
 1. **A measured v1 baseline.** One real small change and one real
    improvement capture, both run under v1 in this repository, are measured
    from the Pi session records on this host: the instruction text each
@@ -270,7 +277,8 @@ apparatus kept in `evidence/`. They are not promoted into the kit's tests.
   catalogue and the preamble, and a digest of the eleven always-on
   Statements at the base and at the tip.
 - **Expected result:** the two digests are equal. Outside the four rules
-  of design D4, a rule or topic changes only in its `Applies` line, by
+  of design D4, a rule or topic changes only in its `Intent` field, which
+  equals its draft in `rule-summaries.md` (design D11), in its `Applies` line, by
   one sentence that names its delivering command, or in a Kit source
   clause that records this change (design D2). F's opening gains the one
   sentence of design D5.
@@ -335,7 +343,9 @@ apparatus kept in `evidence/`. They are not promoted into the kit's tests.
   changed with the count that ended `linked` and the wider wording of
   that test (design D2), the helpers defined, merged and dropped with the reason for
   each drop, how an unbuilt entry is marked, and the recommendation on
-  the cutover cost rule.
+  the cutover cost rule. The owner also reads the 58 rule summaries
+  (design D11), and the condition and the W2 test for once-per-session
+  printing (design D12).
 - **Expected result:** the owner accepts the design and the drops, and
   says whether the recommendation goes to Roadmap Develop; or names what
   differs.

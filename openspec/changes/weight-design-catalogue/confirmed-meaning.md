@@ -135,6 +135,52 @@ All through `claude-bridge`:
 The source session assumed that Change Complete uses the executor's pair and
 told the owner so. The owner did not object.
 
+## Owner amendment after delivery (2026-11-18)
+
+After Change Review round 2 returned the delivery stable, the owner asked
+how the lighter cards could be known not to degrade performance and
+reliability, and then directed three additions. The owner's words:
+
+- "It seems important that each rule has a one to two sentence summary
+  that is printed on each card that refeneces it so the agent knows in
+  general what it is".
+- "Also if it isn't possible to detect whether a rule was already
+  retained in current context then we shoukd just revert to printing it
+  in full or making it a refenece . That option shoukd be tested against
+  the recommended design".
+- "Intent is written for the owner. The summary should be addressed to
+  the agent. Maybe they can be rewritten".
+- "Let's just have one summary field since the content woud be the same
+  as itnnt just written in agent facing terms which wil be legible to the
+  owner just as easily".
+- On the planner's question whether to rename the field now, which would
+  edit code, or to rewrite now and rename in W2 (recommended): "Ok. You
+  update the plan . Include the rewritten draft intent statements in your
+  plan update so the executor doesn't have to write it".
+
+What this adds to the meaning:
+
+1. **One summary for each rule, written for the agent.** Each rule's
+   `Intent` text is rewritten as one or two sentences addressed to the
+   agent. There is one field, not two. Every card that cites a rule shows
+   this line. The planner drafts all 58. This replaces the owner's
+   decision of 2026-10-26 on the form of Intent ("Encourage: … Prevent:
+   …"). It changes the Intent line of the eleven always-on rules; their
+   Statements still do not change.
+2. **A condition on once-per-session printing.** It is used only if the
+   runtime can tell that the session still holds a rule's full text.
+   Where it cannot, the design reverts to printing in full or to a
+   reference, whichever the test supports.
+3. **A test of the alternatives.** Once per session, in full on every
+   card, and a reference are compared live. The planner reads "Ok" as
+   taking its recommendations: the test is W2's, because W1 has no
+   renderer and runs no live agent check, and the field keeps the name
+   `Intent` until W2 renames it to `Summary`, because W1 writes no code.
+   The designed budget is provisional until the test passes.
+
+The limits of the first confirmation otherwise stand: no code, no live
+agent check, no roadmap write, no Statement's judgment changed.
+
 ## What confirmation covers
 
 The confirmation covers the planning writes, the effect envelope in the

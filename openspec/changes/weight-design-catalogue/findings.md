@@ -135,3 +135,23 @@ designed small change is heavier than the measured v1 run (656,452
 against 374,911 bytes), which the budget admits as a growth limit and
 the owner decides at acceptance. No live run proves agents follow the
 lighter cards; that is W2's and C3's.
+
+## Owner feedback after round 2 (2026-11-18)
+
+Round 2 returned the delivery stable and presented Human Acceptance 1 to
+3. The owner did not answer them. The owner asked how the lighter cards
+could be known not to degrade performance and reliability, and then
+directed additions (the owner's words are in `confirmed-meaning.md`,
+"Owner amendment after delivery"):
+
+- each rule has a one- to two-sentence summary, addressed to the agent,
+  printed on every card that cites the rule; one field, not two; the
+  planner drafts them;
+- once-per-session printing reverts to full text or a reference where
+  the runtime cannot detect that a rule is still held, and that option is
+  tested against the recommended design.
+
+This is owner direction that changes the plan, not a finding. It is a
+possible plan change and is continued in Plan Review Stage 2
+(`plan-review.md`, round 4). No Human Acceptance result is recorded. The
+next delivery starts a new count of rounds here.
