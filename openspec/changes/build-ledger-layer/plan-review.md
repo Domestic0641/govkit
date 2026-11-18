@@ -963,3 +963,87 @@ frame unchanged.
 The corrected plan returns to Plan Review round 7. Round 7 has an isolated
 Stage 1 (Opus 5.5 high, fresh session), because the update adds
 substantial scope.
+
+## Round 7 (2026-11-18): the post-W1 Change Update
+
+### Preflight
+
+- **Entry:** automatic, from the Change Update at `76e573a5b`. Governance
+  continued the frame unchanged.
+- **Placement:** branch `change/build-ledger-layer`, same worktree. `HEAD`
+  is `76e573a5b` and the tree is clean. No other `change/*` branch is
+  unmerged into `origin/main` (`2c949aa19`).
+- **Plan readiness:** `openspec validate --strict` is valid.
+  `openspec-preflight` is `ready`. The archive rehearsal against
+  `origin/main` `passed`, with no paths, no whitespace findings and
+  `synchronized-specs` and `prospective-integration` at status 0.
+  `skip_specs: true` holds.
+- **Round count:** the owner's answer to Q6-1 came after control returned
+  at round 6, so round 7 is round 1 of a new count.
+- **Coverage:** `bounded`. The update adds the parts that decision 1
+  always kept in this change, and the owner-approved edits of Q6-1. It
+  replaces neither the result nor its framing. Every changed surface is
+  listed in round 6's Change Update record.
+- **Correction to round 6's Result:** round 6 said round 7 would have an
+  isolated Stage 1. That was wrong. A Change Update return is `bounded` and
+  is reviewed context-integrated. An isolated Stage 1 would need either an
+  owner yes to an explicit `effectively new` question, or an owner
+  request for review. Neither was given. Stage 1 therefore runs in this
+  session.
+- **Rigor:** Focused. The update has new interfaces that C3 will call,
+  interim forms where F is silent, and edits to adopted text.
+
+### Stage 1 (context-integrated)
+
+The update was checked against:
+
+- F's `ledger-query`, `chain-reader` and `idea-state` entries, and FN25,
+  FN27, FN33 to FN39, FN44 and FN47, at `origin/main`;
+- S §8 and §8b;
+- the change-ledger templates and examples: review, review disposition,
+  blocker and acceptance;
+- `check-records.mjs` section 11's gap-id check;
+- the tasks, for whether a fresh executor can carry them out.
+
+Findings:
+
+- **Z1. The chain reader reads the proposal and design at the wrong
+  commit.** F says the chain reader reads "the proposal and design at
+  their approval commit, and whether either has changed since". D10
+  reads them at the commit read and reports `changedSince`. It should
+  return them as they are at the approval commit, with `changedSince`,
+  and at the commit read only when the approval commit is `unknown`. D10
+  also does not say that for an archived change the search covers both
+  the change-folder path and the archive path of the ledger.
+- **Z2. Appending the contract may break output that callers read.**
+  D10 appends the contract after readable output. D9 says `add` "prints
+  the id", and a caller reading the readable output would get more lines
+  than before. D10 should say that the output's own lines are unchanged
+  and that the contract follows after one blank line.
+- **Z3. Task 11.9 is incomplete for section 11.** Section 11 has a fixed
+  list of gaps that some code path must name (`check-records.mjs`, the
+  list `G1` to `G12`). Task 11.9 does not say to add G14 and G17 to that
+  list, or that G15, G16 and G18 have no code path. An executor could add
+  all five to the list and fail the check.
+- **Z4. `--at` is defined only for change targets.** D10's `--at` reads
+  the change ledger at the named commit, so for an idea target it would
+  do nothing. It should read the idea ledger at that commit.
+- **Checked, no finding:**
+  - The FN25, FN27, FN38, FN44 and FN47 mappings follow F's Definitions.
+  - `open-items` uses the disposition template's **Disposition** and
+    **Class and reach** wording ("addressed to `<action>`").
+  - The `round` value's form matches the disposition template.
+  - FN35 includes withdrawn changes by F's own words.
+  - The order of group 11 puts the merge first and the cheap contract
+    work before the three new helpers.
+  - The envelope adds no host, network use, publication or paid call.
+  - Section 12 names `checkpoint-publish` as a command that keeps its
+    mark.
+  - No rule is `linked`.
+
+### Stage 2
+
+- Z1 to Z4 are fidelity corrections within meaning. They follow F's text
+  or make the plan executable, and they change no outcome, boundary,
+  acceptance or effect. Route: Change Update, in this session.
+- No owner question.
