@@ -1043,8 +1043,8 @@ asked, and no answer is recorded.
 and on two totals for a small change. Each limit is the projected size
 plus 10%, rounded up to the next 1,000 bytes. A projected size assumes
 every command is built. "Today" is what the current renderer shows, which
-pastes every cited rule in full. The figures are round 4's, after five
-of the rules' one-line summaries were corrected (task 13.2).
+pastes every cited rule in full. The figures are round 5's, after five
+of the rules' one-line summaries were corrected (tasks 13.2 and 14.1).
 
 | Limit | Today (C1 render) | Projected | × 1.1 | Limit (next whole kB) |
 |---|---|---|---|---|
@@ -1062,7 +1062,7 @@ of the rules' one-line summaries were corrected (task 13.2).
 | `review.worker` | 73,429 | 23,670 | 26,037.0 | 27,000 |
 | `review.dispose` | 164,760 | 113,046 | 124,350.6 | 125,000 |
 | Static rule text | — | 47,749 | 52,523.9 | 53,000 |
-| Reference small change, designed (provisional) | 1,325,837 | 650,157 | 715,172.7 | 716,000 |
+| Reference small change, designed (provisional) | 1,325,837 | 650,277 | 715,304.7 | 716,000 |
 | Reference small change, in full | 1,325,837 | 956,237 | 1,051,860.7 | 1,052,000 |
 
 **The designed limit is provisional.** It assumes that a `pasted` rule is
@@ -1075,11 +1075,11 @@ that holds.
 
 Comparison:
 
-- The designed total for a small change, 650,157 bytes, is 47.9% below the
+- The designed total for a small change, 650,277 bytes, is 47.9% below the
   1,247,017 bytes today's render gave before W1. The target was a quarter
   below.
 - It is heavier than the whole v1 run that was measured: 374,911 bytes
-  over all four classes, against v2's 650,157 for the cards and static
+  over all four classes, against v2's 650,277 for the cards and static
   rule text alone.
 - The headroom is 10% on every limit.
 - Until their commands are built, a card shows each command's whole
@@ -1190,7 +1190,7 @@ session.
   - `verification.observable-completion`: Show completion with observable evidence, including the real user's or operator's workflow when that is what the change promises. No finished task, apparatus result, stop, discovery or waiver satisfies the outcome by itself.
   - `build.coding`: Make the smallest focused change that delivers the approved behaviour, following the project's existing patterns and failing visibly. Make no opportunistic rewrites or formatting churn, and remember that a small diff is not by itself a complete change.
   - `review.rigor`: Set a review's scope, coverage and rigor from the change's stakes, and record them with the reason before reviewing. Inspect the whole necessary scope, return only material findings with their evidence and remedy, and do not repeat proof where nothing changed.
-  - `review.isolation`: Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and whenever the owner asks for a review. Review every other correction in context, and never ask the owner to decide isolation.
+  - `review.isolation`: Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and for a review the owner asks for, unless they ask for it in context. Review every other correction in context, and never ask the owner to decide isolation.
   - `review.correction-routing`: In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. A correction that changes the objective or meaning, or is material or unbounded, goes to the proposing action, which asks the owner.
   - `recovery.bounded`: When an attempt fails, retry only with a credible correction for a known cause, within scope, with a new reason each time. Stop and escalate as soon as correction stops making progress; never retry blindly or change the thing under test to get a better result.
   - `recovery.mechanical-resolution`: Before the archive, resolve a problem without the owner only when a script proves it mechanical, and record the class, the exact differences and the verification. Any other merge or rebase needs the owner.
@@ -1292,7 +1292,7 @@ name what differs.
   outcome 1, since both runs are measured in tokens and bytes from real
   records.
 - **v2 is heavier than the measured v1 run.** The designed small change
-  (650,157 bytes, cards and static text only) is above v1's whole run
+  (650,277 bytes, cards and static text only) is above v1's whole run
   (374,911 bytes). This does not break outcome 2, because the budget is a
   growth limit compared with v1, not a parity target; it is reported in CW,
   in Human Acceptance 1 and in the cutover recommendation.
@@ -2136,3 +2136,86 @@ follow from them, which those labels do not cover.
   changed.
 - **Automated Evidence 10: The plan validates. Passed.**
   `openspec validate weight-design-catalogue --strict`: valid.
+
+## Group 14: one corrected summary (RF10, round 2 of the second count)
+
+Started from `e4bd5e803`. Nothing under `openspec-kit2/bin/` was edited.
+
+### 14.1 The `review.isolation` draft copied into F
+
+The `Intent` text of `review.isolation` in `openspec-kit2/framework.md`
+was replaced by its corrected draft in `rule-summaries.md`, as written, by
+a script outside the repository that matched the rule's heading and
+`Intent` field. The draft was not reworded; F differs from `e4bd5e803` in
+that one line.
+
+Reading against the rule's whole Statement: **agrees.** "For a review the
+owner asks for, unless they ask for it in context" matches "When the owner
+asks" ("one isolated review, always given ... unless the owner asks for an
+in-context review"). The other clauses are unchanged from round 4, where
+they agreed with "By rigor, once each", "Effectively new" and "Decided
+from facts".
+
+**Projection.** `project-cards.mjs openspec-kit2` was rerun. Its output
+replaces `evidence/projection-w1.txt`. Only the Repeat figure of nine
+cards rose, by 30 bytes each, and the designed total
+rose by 120 bytes. The Today, Full and Interim figures, the static rule
+text and the other totals are unchanged.
+
+| Figure | Round 4 | Round 5 |
+|---|---|---|
+| Designed | 650,157 | 650,277 (51.0% below this render; 47.9% below 1,247,017) |
+
+**Limits, by D7's rule.** No limit changed: the designed limit is
+650,277 × 1.1 = 715,304.7, which is still 716,000. The Repeat figure has
+no limit.
+
+**Updated** by a script outside the repository: CW's projection table
+(the nine Repeat figures), its totals table, its "Against v1" sentence
+and its budget table; `cutover-cost-recommendation.md` (the total row and
+the rule 1 comparison); the Human Acceptance 1 prompt (its table, the
+comparison and the label, now round 5's); and §10.3's designed total. In
+the Human Acceptance 3 prompt the `review.isolation` summary is replaced
+by the text now in F. Dated round records above are not rewritten.
+
+### Round 5: Automated Evidence 1, 6, 7, 9 and 10 after group 14
+
+Run on the working tree after task 14.1, against the base `816f08697`.
+The round 3 results of Automated Evidence 2, 3, 4, 5 and 8 stand: group
+14 changes one `Intent` field and the figures that follow from it, which
+those labels do not cover.
+
+- **Automated Evidence 1: The design text checks clean. Passed.** From K,
+  `node bin/check-framework.mjs` prints 41 lines, all `ok`;
+  `node bin/check-server.mjs` prints `0 problems`.
+- **Automated Evidence 6: The always-on rules and the other rules keep
+  their text. Passed.** `always-on-digest.mjs` prints
+  `11 f4b9edf9…c1637c4e`, the digest at the base. `check-summaries.mjs
+  rule-summaries.md`: 58 of 58 `Intent` fields equal their draft, none
+  over 350 bytes (largest 346, mean 239), no field other than `Intent`
+  changed, topics unchanged.
+- **Automated Evidence 7: Every projected card is within its limit.
+  Passed.** The projection at the tip equals `evidence/projection-w1.txt`
+  byte for byte. A script finds each card's row of figures and its limit
+  row in CW, the static text's limit row, the two total limit rows and the
+  four totals, as the projection and D7's rule give them (33 of 33). Every
+  projected figure is at or under its limit; the designed limit stays
+  provisional (D12).
+- **Automated Evidence 9: Only the planned files changed. Passed.**
+  Against the base, outside this change folder, only K's `README.md`,
+  `runtime.md`, `framework.md`, `schema/action-schema.md`,
+  `docs/card-weight.md` and `docs/rule-mechanics.md` changed, the files of
+  D10. No file under `K/bin/`, `roadmaps/`, `.openspec-kit/` or `.agents/`
+  changed.
+- **Automated Evidence 10: The plan validates. Passed.**
+  `openspec validate weight-design-catalogue --strict`: valid.
+
+### Checks before the group 14 checkpoint
+
+The staged change touches `openspec-kit2/framework.md` (one line),
+`openspec-kit2/docs/card-weight.md` (figures only) and this change's
+`evidence.md`, `tasks.md`, `cutover-cost-recommendation.md` and
+`evidence/projection-w1.txt`. Nothing else in the repository has a test
+that covers it: Automated Evidence 1, 6, 7, 9 and 10 above are the
+targeted checks. `git diff --cached --check` against the merge base:
+clean.

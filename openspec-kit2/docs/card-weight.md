@@ -104,19 +104,19 @@ The projection models schema §8b and the first-paragraph rule of schema
 
 | Card | Today | Full | Repeat | Interim |
 |---|---|---|---|---|
-| `idea.intent` | 148,452 | 92,743 | 34,628 | 100,704 |
-| `idea.research` | 131,940 | 69,864 | 21,491 | 84,192 |
+| `idea.intent` | 148,452 | 92,743 | 34,658 | 100,704 |
+| `idea.research` | 131,940 | 69,864 | 21,521 | 84,192 |
 | `research.execute` | 84,834 | 37,086 | 10,142 | 37,086 |
-| `idea.propose-sequence` | 131,359 | 79,717 | 23,529 | 83,611 |
-| `change.propose` | 164,986 | 107,691 | 36,726 | 117,238 |
-| `change.write` | 151,306 | 101,758 | 31,956 | 103,558 |
-| `change.execute` | 178,702 | 110,103 | 38,279 | 130,954 |
+| `idea.propose-sequence` | 131,359 | 79,717 | 23,559 | 83,611 |
+| `change.propose` | 164,986 | 107,691 | 36,756 | 117,238 |
+| `change.write` | 151,306 | 101,758 | 31,986 | 103,558 |
+| `change.execute` | 178,702 | 110,103 | 38,309 | 130,954 |
 | `execute.worker` | 105,127 | 43,051 | 11,936 | 57,379 |
 | `change.complete` | 192,978 | 109,511 | 51,274 | 145,230 |
-| `review.planning` | 210,928 | 143,175 | 33,415 | 163,180 |
-| `review.delivery` | 173,358 | 104,958 | 29,118 | 125,610 |
+| `review.planning` | 210,928 | 143,175 | 33,445 | 163,180 |
+| `review.delivery` | 173,358 | 104,958 | 29,148 | 125,610 |
 | `review.worker` | 73,429 | 23,670 | 9,383 | 25,681 |
-| `review.dispose` | 164,760 | 113,046 | 31,178 | 117,012 |
+| `review.dispose` | 164,760 | 113,046 | 31,208 | 117,012 |
 
 The static rule text is 47,749 bytes.
 
@@ -125,7 +125,7 @@ For the reference small change:
 | Total | Bytes |
 |---|---|
 | As rendered today | 1,325,837 |
-| Designed | 650,157 |
+| Designed | 650,277 |
 | Full | 956,237 |
 | Interim full | 1,087,100 |
 
@@ -135,7 +135,7 @@ had to reach at least a quarter below it (935,262 bytes).
 
 **Against v1.** The two figures do not cover the same text. v1's run loaded
 374,911 bytes of instructions, counting all four classes. v2's designed
-total of 650,157 bytes counts only the cards and the static rule text, and
+total of 650,277 bytes counts only the cards and the static rule text, and
 is larger.
 
 ## The budget
@@ -161,7 +161,7 @@ the largest without anyone seeing it.
 | `review.worker` | 73,429 | 23,670 | 27,000 |
 | `review.dispose` | 164,760 | 113,046 | 125,000 |
 | Static rule text | — | 47,749 | 53,000 |
-| Reference small change, designed (provisional) | 1,325,837 | 650,157 | 716,000 |
+| Reference small change, designed (provisional) | 1,325,837 | 650,277 | 716,000 |
 | Reference small change, in full | 1,325,837 | 956,237 | 1,052,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the

@@ -410,7 +410,7 @@ returns to the planner".
 
 ## 14. One corrected summary (`findings.md`, round 2 of the second count)
 
-- [ ] 14.1 In F, replace the `Intent` text of `review.isolation` by its
+- [x] 14.1 In F, replace the `Intent` text of `review.isolation` by its
   corrected draft in `rule-summaries.md`, as written. Read it against the
   rule's whole Statement and record "agrees" or the difference in
   `evidence.md`; do not reword it. Rerun `evidence/project-cards.mjs`; if

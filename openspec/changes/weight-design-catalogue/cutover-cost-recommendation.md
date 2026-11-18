@@ -18,7 +18,7 @@ archive (`idea.intent` to `change.complete` in v2).
 | Workflow text | 218,620 | the cards |
 | Routing | 60,756 | not projected |
 | Launch | 11,473 | not projected |
-| **Total** | **374,911** | **650,157** (designed); 956,237 if every card is in full |
+| **Total** | **374,911** | **650,277** (designed); 956,237 if every card is in full |
 
 **What each side leaves out.**
 
@@ -71,7 +71,7 @@ No class is weighted against another.
 **Reasons.**
 
 - On the projection, v2 would fail rule 1 on instruction bytes for a small
-  change (650,157 against 374,911). Rule 1 would then block cutover, or
+  change (650,277 against 374,911). Rule 1 would then block cutover, or
   push later items to cut words that carry the framework's guarantees.
 - v2's extra weight buys named benefits: each rule a step depends on is in
   front of the agent when it acts, instead of in a file it may not read.
