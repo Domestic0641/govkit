@@ -69,11 +69,16 @@ adopts that design.
     and models that the owner prescribes or asks the agent to design. Every
     route that integrates a branch ends with cleanup (conversion A6b; the
     owner's direction of 2026-11-16 is in that roadmap's review record).
-  - **Paseo stays, as one adapter (after A6b's audit, 2026-11-16).** The
-    owner works through Paseo and chose to keep it as one adapter of the
+  - **Paseo is the orchestration engine, and Pi the harness under it
+    (after A6b's audit, 2026-11-16).** The session design changed here.
+    Before, Pi was the session engine and Paseo a layer that displayed
+    its sessions. Since this decision, Paseo starts, holds and
+    orchestrates the sessions, and each session is a Pi session that
+    Paseo runs. In the design text this is the Paseo adapter of the
     session interface, with one Paseo workspace for each idea and each
-    change. No rule or command text depends on Paseo, and the kit can still
-    run through another adapter.
+    change. No rule or command text depends on Paseo, so another
+    harness, such as Claude Code, can be added later as another
+    adapter.
   - **Fork.** "The session index and fork" becomes no stored index, a new
     planner session from a follow-up, and the interface's `branch`
     operation: a new session that carries a
@@ -109,10 +114,6 @@ adopts that design.
     and processes work." The live proof of an orchestrated sequence
     returns to before cutover, in R2, with one unbroken run of a real
     idea from `idea.intent` to `change.complete`.
-  - **Paseo is the core of session management.** The owner restated the
-    decision of 2026-11-16: Paseo stays as the session core, with Pi as
-    the harness it runs, and the interface stays compatible with a
-    future Claude Code adapter.
   - **A card size budget is a cutover condition.** W1 sets the number
     from a measured v1 baseline.
   - **The front end stays read-only** and does not ship to projects.
@@ -158,8 +159,8 @@ adopts that design.
   natively, and write kit code only where they lack something. Until
   cutover, Paseo is a display and convenience layer for the kit in use
   (v1), never the record. In the v2 test environment and after cutover,
-  it is one adapter of the session interface, the one the owner's
-  installation uses, and no rule depends on it.
+  it is the orchestration engine behind the session interface, running
+  Pi as the harness under it, and no rule depends on it.
 - **Simplest design first; no governance in harness extensions.** Build the
   simplest design that meets the goal. Rules live in the static instruction
   file; admission, the session label and governed commits live in `osgk`
