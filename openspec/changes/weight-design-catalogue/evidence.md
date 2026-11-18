@@ -883,3 +883,26 @@ column for the seven candidates.
   - **Numbers:** a script finds all 124 numbers of CW in this file, and
     none missing.
   - Checker: 41 `ok`, `0 problems`.
+
+## 9. The input for W2 and the cutover recommendation
+
+### 9.1 `w2-input.md`
+
+- **Context lines:** both lines of D8, with all four coverage values,
+  where each goes (F lines 254 and 515), and what the parser must accept.
+- **Checked:** both ledgers declare `review disposition` with property
+  `coverage`. Its templates allow `bounded | effectively new`, and the
+  mapping covers both; `new` and `unbounded` are unreachable but harmless.
+  S §6a's two examples and its sentence on "the review entry" must change
+  with the adoption; the fact `review.coverage` already names the
+  disposition entry.
+- **The behaviour that changes:** the field follows the coverage that
+  `review.dispose` set for the correction, not the coverage the reviewing
+  action wrote about its own review. A paragraph for the owner says so.
+- **H-R9:** the four lines, word for word. A script finds each of the four
+  in both the mapping and `w2-input.md`. H-R13's checker change is stated.
+- **Build list:** D8's list, with the three open points listed for the
+  planner (5.4, 4.6, 6.2). Nothing was refused by the parser or checker.
+- **Automated Evidence 8:** from K, `grep -rn "review disposition.coverage
+  →" framework.md` and `grep -rn "drafts .follow-ups." framework.md` each
+  find nothing (exit 1). No held line is adopted.

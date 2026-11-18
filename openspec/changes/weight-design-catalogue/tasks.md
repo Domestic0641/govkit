@@ -241,7 +241,7 @@ returns to the planner".
 
 ## 9. The input for W2 and the cutover recommendation (design D8, D9)
 
-- [ ] 9.1 Write `w2-input.md`: the two Context lines of design D8, checked
+- [x] 9.1 Write `w2-input.md`: the two Context lines of design D8, checked
   against the `coverage` property that both ledgers' review disposition
   entries declare and against S §6a, with the one behaviour that changes
   stated in a paragraph for the owner; the four lines of held item H-R9,
