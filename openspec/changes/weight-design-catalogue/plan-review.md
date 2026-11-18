@@ -302,3 +302,28 @@ to the owner in the handoff.
   `w2-input.md`.
 - **Result:** stable. Execution authority: the owner, 2026-11-18, "Ok.
   You update the plan", with the drafts supplied for the executor.
+
+## Round 5 (2026-11-18): five drafts corrected
+
+Round 2 of the count that the owner's amendment started. It takes RF7 to
+RF11 of `findings.md`.
+
+- **Stage 2:** each of the five drafts in `rule-summaries.md` said
+  something its rule's Statement does not. The planner had drafted from
+  each Statement's opening and paragraph leads; round 4 recorded that
+  limit. **Accepted.** Each is rewritten from the Statement paragraphs
+  the finding cites. Within the amended meaning; coverage `bounded`.
+- **Change Update:** `rule-summaries.md` (five drafts and a note) and
+  `tasks.md` (new group 13). Nothing else in the plan changed.
+- **Bounded review (context-integrated):** each corrected draft was read
+  against the cited paragraphs: questions about work under way keep the
+  mode; the planner asks in its own words and keeps the issue and facts;
+  the owner's prescription is the approval; a further isolated review
+  follows an effectively new plan correction the owner approved; a
+  correction that changes meaning, or is material or unbounded, goes to
+  the proposing action, which asks. Each is at most 350 bytes. The other
+  53 drafts are unchanged and were read whole by the executor.
+- **Readiness:** `openspec validate --strict` is valid; 50 tasks, 48
+  complete; labels and `skip_specs` unchanged.
+- **Result:** stable. Execution authority: the owner's direction of
+  2026-11-18 for the amendment; the corrections stay inside it.

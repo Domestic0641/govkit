@@ -155,3 +155,55 @@ This is owner direction that changes the plan, not a finding. It is a
 possible plan change and is continued in Plan Review Stage 2
 (`plan-review.md`, round 4). No Human Acceptance result is recorded. The
 next delivery starts a new count of rounds here.
+
+## Round 1 of the second count (2026-11-18)
+
+### Preflight
+
+- **Entry:** automatic, the delivery of the owner's amendment returned
+  from Change Execute to this planner session. The owner's direction
+  after round 2 started a new count; this is its round 1.
+- **Placement:** branch `change/weight-design-catalogue`, the same
+  worktree, tip `09b439de88808127eb953587b339e2e2733915de`, clean.
+  Baseline: `ae3da12d1`, the plan Plan Review round 4 returned stable.
+- **Scope packet:** nine files. In K: F (the 58 `Intent` fields), S (§8
+  and §8b) and CW. In this folder: `evidence.md`, `tasks.md`,
+  `w2-input.md`, `cutover-cost-recommendation.md`,
+  `evidence/projection-w1.txt` and `evidence/check-summaries.mjs` (new).
+  Nothing under `openspec-kit2/bin/` changed.
+- **Coverage:** `bounded`: the amendment adds to the delivered result and
+  replaces none of it. Stage 1 runs in this session; no reviewer is
+  dispatched.
+- **Checks run here:** 48 of 48 tasks complete; `openspec validate
+  --strict` valid; `check-framework.mjs` 41 `ok` and no failure;
+  `check-server.mjs` `0 problems`; the always-on digest is the same in
+  the working tree and at the base `816f08697`. `skip_specs` holds.
+
+### Stage 1 (context-integrated) and Stage 2
+
+- Tasks 12.1 and 12.3 to 12.6 are delivered as planned. The designed
+  small change is 649,573 bytes; the limits were recomputed.
+- The executor read each draft against its rule's whole Statement, as
+  task 12.2 asked, copied all 58 unchanged, and reported five that
+  differ. The presiding session read the cited Statement paragraphs. All
+  five reports are right.
+
+| Finding | Checked | Disposition and route |
+|---|---|---|
+| RF7. `routing.working-mode`: "keep questions and inspection READ-ONLY" | "Questions keep the mode": a question about work under way is answered in that work's mode | **Accepted.** The draft is the plan's, so a plan change: Plan Review Stage 2 (`plan-review.md`, round 5) |
+| RF8. `sessions.owner-questions`: "brings the rest to the owner unchanged" | "Bring it in your own words"; only the issue and the facts stay unchanged | **Accepted,** as RF7 |
+| RF9. `sessions.orchestration`: adds a duty to show the owner a sequence the owner prescribed | "Their words are the approval. Ask nothing more" | **Accepted,** as RF7 |
+| RF10. `review.isolation`: omits the further isolated review of an effectively new plan correction the owner approved | "Effectively new" | **Accepted,** as RF7 |
+| RF11. `review.correction-routing`: has `review.dispose` bring a correction to the owner "whenever meaning could change" | "When the owner decides", "The proposing action asks" | **Accepted,** as RF7 |
+
+**Nonblocking, recorded:** the comment at `bin/lib/framework.mjs` line 68
+still describes the old form of Intent; it is listed for W2
+(`w2-input.md`). `evidence/check-summaries.mjs` needs
+`rule-summaries.md` as its argument.
+
+**Outcome so far.** Not acceptance ready: five summaries in F would tell
+an agent something their rules do not say. The other 53 agree.
+
+**Route.** Plan Review Stage 2 in this session, Change Update of the five
+drafts, then a new Change Execute session for tasks 13.1 and 13.2, whose
+delivery returns here for round 2. Human Acceptance is not opened.
