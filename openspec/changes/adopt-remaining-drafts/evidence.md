@@ -1315,3 +1315,115 @@ not launched; the eleventh launch is unused.
 
   No agent-read text was written in this task; the records are for human
   readers.
+
+### 9.1 `verify` and the residue checks
+
+- **Automated Evidence 8:** `node C/bin/adopt.mjs verify` exits 0 and ends
+  with `ok` (434 operations applied, 52 files compared, 53 files read in the
+  text checks, 53 draft-file pointers rewritten). The output is in
+  [`evidence/verify.txt`](evidence/verify.txt).
+- **Residue checks (design D6, step 7):** `grep -n "/drafts"
+  openspec-kit2/README.md | grep -v "adopted-drafts"` prints nothing, and
+  `ls roadmaps/action-framework-conversion/workspace/drafts` prints
+  nothing because the folder does not exist.
+
+### 9.2 The always-on set of `K/framework.md`
+
+- **Automated Evidence 5:** `node C/bin/adopt.mjs always-on --framework
+  openspec-kit2/framework.md` exits 0 and ends with `ok`. Its standard
+  output without the `ok` line has sha256
+  `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`, and
+  the script prints the same value on standard error. That equals the
+  `rules.md` sha256 that the last live run records (`C/live-check/results.md`,
+  "L3, 2026-11-17", line 275). The set was taken the same way as in tasks
+  4.2 and 6.3.
+
+### 9.3 Automated Evidence 1 to 11 on the final text
+
+Checked at `0a3e0b6c` (`A4b records`) plus the 9.1 and 9.2 records. Where
+nothing that a check reads has changed since an earlier result, that result
+is reused and named.
+
+- **Automated Evidence 1: Every unit is in the register.** Pass. Rerun now:
+  `units` prints `units: 75 DI, 224 HI, 433 MN, 371 HK` and `ok`; `check
+  register` prints `register entries: 282` and `ok`. The base checker
+  counts are reused from 1.3 (31 "not in ledger" problems; 41 `ok` lines;
+  `0 problems`). The audit's part 1 (`N/audit.md`, "1. The register") is
+  reused from 5.1. It found no missing item; AU1 to AU4 are minor and
+  disposed in `C/plan-review.md`.
+- **Automated Evidence 2: The sweep covers every kit change.** Pass, with
+  the note below. Rerun now: `check sweep` prints `sweep entries: 169` and
+  `ok`. The twelve mapping-checker runs with the drafts in place are reused
+  from 6.3 (`C/evidence/final-*.txt`, 0 problems plain and strict). The
+  warning counts are explained in 4.1. Every sweep entry has a decision
+  (S2: 51 corrected, 89 placed, 29 outside with a class). The audit's part
+  2 is reused from 5.1.
+  - **Note:** this run could not see the two `idea.intent` routes that the
+    adoption added, because the planning checker reads `K/framework.md`.
+    It reported them after adoption. Rows R1258 and R1259 now trace them
+    (8.1, resumed); the planning checker reports 0 problems on the final
+    text.
+- **Automated Evidence 3: Every entry is carried by an exact operation.**
+  Pass. Rerun now: `check ops` prints `ops: 434 (201 on the drafts, 233 on
+  the kit text)` and `ok`. `build --out ~/.cache/osgk-work/a4b/final-check`
+  prints `ok` (52 files changed by operations). `diff -rq` against K lists
+  only `K/README.md` and the three `K/bin/` files, which design D6, steps
+  3 and 4, edit by hand.
+- **Automated Evidence 4: The candidate text checks clean.** Pass. Reused:
+  before the stop, 4.2 (`candidate-1-check.txt`, `candidate-1-text.txt`);
+  after the owner's answers, 6.3 (`candidate-2-check.txt`,
+  `candidate-2-text.txt`). Each has 40 `ok` lines and only the expected
+  `FAIL parser forms: preamble topics`, and `verify --candidate` prints
+  `ok`. The candidate has not changed since then: 6.4 found K equal to
+  candidate 2.
+- **Automated Evidence 5: The always-on set is proved live.** Partly met;
+  the owner decided the rest. Every run has its record in this file (L1
+  in 4.3, L2 and L3 in 6.3), with failed runs kept. On the adopted text,
+  LC1 and LC3 pass. **LC2 and LC4 are recorded as limitations, not as
+  passes**, under the owner's decision of 2026-11-18 ("Automated Evidence
+  5 (results by claim, every valid run)" above). Their proof goes to the
+  runtime before cutover (`W/HANDOFF.md` item 44 (e)). The sha256 of the
+  adopted set equals that of the last live run's `rules.md` (9.2).
+- **Automated Evidence 6: The audit ran on the final pre-stop text.**
+  Pass. Reused from 5.1: `N/audit.md` has the nine parts, each with what
+  was sampled, and 0 material items. `C/plan-review.md` disposes AU1 to
+  AU4, copied word for word into `N/decisions.md` (6.1).
+- **Automated Evidence 7: Nothing was adopted before the owner's
+  answers.** Pass. Rerun now: `git log --format=%H 03d40b79..2bcb22a2 --
+  openspec-kit2` lists no commit. The first commit that touches K is
+  `bf5d8f92` (`A4b adoption`), after `A4b decisions`.
+- **Automated Evidence 8: The kit text equals what the operations
+  produce.** Pass: `verify` prints `ok` (9.1). `W/drafts/` does not exist.
+- **Automated Evidence 9: The checks and the front end pass.** Pass. Rerun
+  now: from K, `node bin/check-framework.mjs` exits 0 with 41 `ok` lines
+  and no other line; `node bin/check-server.mjs` prints `/drafts: 404
+  (retired)` and `/api/drafts: 404 (retired)` and ends with `0 problems`.
+  From W, the six mapping checkers, plain and strict, report 0 problems.
+  The planning outputs are from 8.1, resumed; the other five are from 8.1,
+  and 8.2 reconfirmed all six as byte-identical. The differences from
+  Automated Evidence 2's run are explained in 8.1: for complete, execute
+  and review, only the source line changes once the drafts move; planning
+  gains R1258 and R1259 and their two warnings; change and frame are
+  unchanged.
+- **Automated Evidence 10: Scope held, and the records are up to date.**
+  Pass on the parts checked here; 9.4 records the rest. `git diff
+  --name-only 03d40b79 HEAD` lists 212 paths, and every one is inside the
+  approved paths of the design's "Effect envelope" (checked by script
+  against the list). `verify` passes, including its search of K for
+  pointers into the drafts folder, and both residue checks print nothing
+  (9.1). `W/HANDOFF.md` marks item 43 (d) and the items A4b closes, and
+  adds item 44 (8.2). `W/STATUS.md` has one A4b section (8.2). Both
+  READMEs describe the retired drafts (8.1). Strict validation, the
+  whitespace check and the practice archive are recorded in 9.4.
+- **Automated Evidence 11: Each sitting is recorded.** Pass. This file has
+  a record for each of the ten launches: S0 (2.1), S1 (2.2), P1 (3.1), S2
+  (3.2), S3 (3.3), L1 (4.3), S4 (5.1), F1 (6.2), L2 and L3 (6.3). Each
+  names the launch command, the requested and observed pair (equal to
+  design D1), the helper's result and session id, the check's result and
+  the archive. F2 is recorded as not needed, with the reason (7.1). The
+  number of launches is 10, within the limit of 11. L3 was started
+  without the owner; the owner's decision of 2026-11-18 records this as
+  the planner's error.
+- **Human Acceptance 1: The owner accepts the adopted text.** Pending. The
+  owner reads `K/framework.md` and `N/for-owner.md` after independent
+  review.

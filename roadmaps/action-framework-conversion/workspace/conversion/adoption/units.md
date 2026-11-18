@@ -8,12 +8,12 @@ Counts: 75 draft items and template files (DI), 224 held items (HI), 433 mention
 
 | Name | From | To | Applies to | Hunks | Checker: problems | of which "not in ledger" |
 |---|---|---|---|---|---|---|
-| planning | `64424a6f` | `03d40b79` | the planning ledger | 10 | 7 | 7 |
-| frame | `64424a6f` | `03d40b79` | the frame ledger | 104 | 17 | 17 |
-| change | `64424a6f` | `03d40b79` | the change ledger | 8 | 2 | 2 |
-| review | `9fd9aedd` | `03d40b79` | the review ledger | 41 | 1 | 1 |
-| execute | `d4fadebb` | `03d40b79` | the execute ledger | 40 | 3 | 3 |
-| complete | `d359e0e3` | `03d40b79` | the complete ledger | 11 | 1 | 1 |
+| planning | `64424a6f` | `03d40b79` | the planning ledger | 10 | 0 | 0 |
+| frame | `64424a6f` | `03d40b79` | the frame ledger | 104 | 0 | 0 |
+| change | `64424a6f` | `03d40b79` | the change ledger | 8 | 0 | 0 |
+| review | `9fd9aedd` | `03d40b79` | the review ledger | 41 | 0 | 0 |
+| execute | `d4fadebb` | `03d40b79` | the execute ledger | 40 | 0 | 0 |
+| complete | `d359e0e3` | `03d40b79` | the complete ledger | 11 | 0 | 0 |
 | seg1 | `2a15af7a` | `137ebaa3` | routing | 95 | — | — |
 | seg2 | `137ebaa3` | `9c653ade` | routing, sessions | 34 | — | — |
 | seg3 | `9c653ade` | `03d40b79` | routing, sessions, mechanics | 28 | — | — |
