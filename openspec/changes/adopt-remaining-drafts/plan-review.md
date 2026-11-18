@@ -920,3 +920,6 @@ because the tested set does not change.
 
 **Result:** stable. Change Execute runs group 10 and returns to Change
 Review round 2.
+
+**Practice archive at `6da84f59`:** `passed`; no paths; spec combination
+`passed`.
