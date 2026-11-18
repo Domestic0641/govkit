@@ -65,6 +65,12 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   "**Delivers.**". After W1 no rule is `linked`: every candidate failed
   schema §8b's test.
 
+Every card that cites a rule shows that rule's summary, the rule's
+`Intent` field (schema §8): in the always-on list, as the one line for a
+`pasted` rule given in full earlier in the session, and as the one line
+for a `linked` rule. The summary is one or two sentences for the agent,
+at most 350 bytes, and the projection counts it in each one-line form.
+
 ## The reference small change
 
 No research, no sequence, no isolated reviewer, one execution unit and no
@@ -98,19 +104,19 @@ The projection models schema §8b and the first-paragraph rule of schema
 
 | Card | Today | Full | Repeat | Interim |
 |---|---|---|---|---|
-| `idea.intent` | 148,847 | 93,138 | 35,698 | 101,099 |
-| `idea.research` | 132,335 | 70,259 | 22,428 | 84,587 |
-| `research.execute` | 85,229 | 37,481 | 10,815 | 37,481 |
-| `idea.propose-sequence` | 131,754 | 80,112 | 24,561 | 84,006 |
-| `change.propose` | 165,381 | 108,086 | 37,935 | 117,633 |
-| `change.write` | 151,701 | 102,153 | 32,976 | 103,953 |
-| `change.execute` | 179,097 | 110,498 | 39,299 | 131,349 |
-| `execute.worker` | 105,522 | 43,446 | 12,737 | 57,774 |
-| `change.complete` | 193,373 | 109,906 | 52,340 | 145,625 |
-| `review.planning` | 211,323 | 143,570 | 34,906 | 163,575 |
-| `review.delivery` | 173,753 | 105,353 | 30,163 | 126,005 |
-| `review.worker` | 73,824 | 24,065 | 9,945 | 26,076 |
-| `review.dispose` | 165,155 | 113,441 | 32,167 | 117,407 |
+| `idea.intent` | 148,389 | 92,680 | 34,545 | 100,641 |
+| `idea.research` | 131,877 | 69,801 | 21,341 | 84,129 |
+| `research.execute` | 84,771 | 37,023 | 10,035 | 37,023 |
+| `idea.propose-sequence` | 131,296 | 79,654 | 23,446 | 83,548 |
+| `change.propose` | 164,923 | 107,628 | 36,620 | 117,175 |
+| `change.write` | 151,243 | 101,695 | 31,873 | 103,495 |
+| `change.execute` | 178,639 | 110,040 | 38,129 | 130,891 |
+| `execute.worker` | 105,064 | 42,988 | 11,829 | 57,316 |
+| `change.complete` | 192,915 | 109,448 | 51,211 | 145,167 |
+| `review.planning` | 210,865 | 143,112 | 33,332 | 163,117 |
+| `review.delivery` | 173,295 | 104,895 | 29,035 | 125,547 |
+| `review.worker` | 73,366 | 23,607 | 9,276 | 25,618 |
+| `review.dispose` | 164,697 | 112,983 | 31,043 | 116,949 |
 
 The static rule text is 47,749 bytes.
 
@@ -118,18 +124,18 @@ For the reference small change:
 
 | Total | Bytes |
 |---|---|
-| As rendered today | 1,328,997 |
-| Designed | 656,452 |
-| Full | 959,397 |
-| Interim full | 1,090,260 |
+| As rendered today | 1,325,333 |
+| Designed | 649,573 |
+| Full | 955,733 |
+| Interim full | 1,086,596 |
 
 **Against today's render.** Before W1 the renderer gave the reference small
-change 1,247,017 bytes. The designed total is 47.4% below that. The design
+change 1,247,017 bytes. The designed total is 47.9% below that. The design
 had to reach at least a quarter below it (935,262 bytes).
 
 **Against v1.** The two figures do not cover the same text. v1's run loaded
 374,911 bytes of instructions, counting all four classes. v2's designed
-total of 656,452 bytes counts only the cards and the static rule text, and
+total of 649,573 bytes counts only the cards and the static rule text, and
 is larger.
 
 ## The budget
@@ -141,25 +147,33 @@ the largest without anyone seeing it.
 
 | Limit | Today | Projected | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,847 | 93,138 | 103,000 |
-| `idea.research` | 132,335 | 70,259 | 78,000 |
-| `research.execute` | 85,229 | 37,481 | 42,000 |
-| `idea.propose-sequence` | 131,754 | 80,112 | 89,000 |
-| `change.propose` | 165,381 | 108,086 | 119,000 |
-| `change.write` | 151,701 | 102,153 | 113,000 |
-| `change.execute` | 179,097 | 110,498 | 122,000 |
-| `execute.worker` | 105,522 | 43,446 | 48,000 |
-| `change.complete` | 193,373 | 109,906 | 121,000 |
-| `review.planning` | 211,323 | 143,570 | 158,000 |
-| `review.delivery` | 173,753 | 105,353 | 116,000 |
-| `review.worker` | 73,824 | 24,065 | 27,000 |
-| `review.dispose` | 165,155 | 113,441 | 125,000 |
+| `idea.intent` | 148,389 | 92,680 | 102,000 |
+| `idea.research` | 131,877 | 69,801 | 77,000 |
+| `research.execute` | 84,771 | 37,023 | 41,000 |
+| `idea.propose-sequence` | 131,296 | 79,654 | 88,000 |
+| `change.propose` | 164,923 | 107,628 | 119,000 |
+| `change.write` | 151,243 | 101,695 | 112,000 |
+| `change.execute` | 178,639 | 110,040 | 122,000 |
+| `execute.worker` | 105,064 | 42,988 | 48,000 |
+| `change.complete` | 192,915 | 109,448 | 121,000 |
+| `review.planning` | 210,865 | 143,112 | 158,000 |
+| `review.delivery` | 173,295 | 104,895 | 116,000 |
+| `review.worker` | 73,366 | 23,607 | 26,000 |
+| `review.dispose` | 164,697 | 112,983 | 125,000 |
 | Static rule text | — | 47,749 | 53,000 |
-| Reference small change, designed | 1,328,997 | 656,452 | 723,000 |
-| Reference small change, in full | 1,328,997 | 959,397 | 1,056,000 |
+| Reference small change, designed (provisional) | 1,325,333 | 649,573 | 715,000 |
+| Reference small change, in full | 1,325,333 | 955,733 | 1,052,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the
 total. "Today" is the renderer's figure now, for comparison only.
+
+**The designed limit is provisional.** The limit for the reference small
+change, designed, assumes that a `pasted` rule is printed in full once in
+each session. Schema §8b makes that conditional on the runtime telling
+that the session still holds the rule, and W2 tests it in a live
+comparison. Until that comparison supports it, the designed limit is
+provisional. If the design reverts to printing every cited rule in full,
+the limit for the reference small change in full is the one that holds.
 
 ## How the budget changes
 

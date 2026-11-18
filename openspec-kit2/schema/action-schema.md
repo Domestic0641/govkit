@@ -460,7 +460,7 @@ Four. Steps reference items by id; the derived sections collect them.
 | Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
 | Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
 
-**Intent (owner, 2026-10-26).** Every rule carries one sentence, before its Statement, saying what the rule is for in behavioural terms: the agent behaviour it is meant to produce and the behaviour it is meant to prevent, as an observable outcome. The Statement says what to do; the Intent says what should be true of the agent's conduct when it is followed, so a spec can test the rule and the owner can read a catalogue of rules without the dense paragraphs. Form: "Encourage: … Prevent: …", one clause each, no conditions (those are the Statement's). Example, `owner.requests`: *Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.*
+**Intent (owner, 2026-11-18; replaces the form of 2026-10-26).** Every rule carries an Intent before its Statement: a summary of the rule written for the agent. It is one or two sentences addressed to the agent in the imperative, saying what the rule requires in general and the main thing it forbids. It is drawn only from the Statement: it adds no duty, no condition and no exception, and where it is shorter than the Statement, the Statement governs. It is at most 350 bytes of UTF-8 text. A card shows it wherever it shows a rule in one line (§8b). Example, `owner.requests`: *Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.*
 
 **Statement style (owner, 2026-10-26).** A Statement is written to be read, not only to be complete. It is split into paragraphs of one idea each, at most about 80 words or four sentences; a longer run of conditions becomes two paragraphs or a list. Every paragraph opens with a bold lead phrase of two to five words naming the idea it introduces, followed by a full stop, so the rule can be scanned by its leads. The Intent gives the purpose; the leads give the map; the sentences give the conditions. The same style applies to the Definition of a command or profile when it exceeds one paragraph. Example, the first two paragraphs of `owner.requests`:
 
@@ -590,6 +590,8 @@ rules in view at each action start. `open-items` keeps its slot and
 Summary under "How to work this action". `how-to-work` stays its own
 section, and `how-to-read-a-step` stays off the card.
 
+**Every card shows the summary.** Every card that cites a rule shows that rule's Intent, whatever else it shows: in the always-on list, as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule.
+
 **Full text once per session.** When an action command renders a card
 for a session, it prints a `pasted` rule in full only if that session has
 not been given it in full. Otherwise it prints one line: title, id and
@@ -608,6 +610,8 @@ option that renders the whole card in full. The card says, under the
 heading for rules given earlier: if you no longer have a rule's full
 text, for example after the conversation was compacted, print it before
 the step that cites it.
+
+**Once per session is conditional (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. A runtime that cannot tell treats the rule as not given and prints it in full. Until W2's live comparison supports it, once-per-session printing is the recommended design, not a proven one, and printing every cited rule in full on every card is the fallback that needs no proof.
 
 **When a rule is `linked`.** A rule is `linked` only when all three hold:
 

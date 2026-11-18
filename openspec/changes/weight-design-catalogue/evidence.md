@@ -1043,52 +1043,62 @@ asked, and no answer is recorded.
 and on two totals for a small change. Each limit is the projected size
 plus 10%, rounded up to the next 1,000 bytes. A projected size assumes
 every command is built. "Today" is what the current renderer shows, which
-pastes every cited rule in full.
+pastes every cited rule in full. The figures are round 3's, after each
+rule's one-line summary was rewritten for the agent (task 12.4).
 
 | Limit | Today (C1 render) | Projected | × 1.1 | Limit (next whole kB) |
 |---|---|---|---|---|
-| `idea.intent` | 148,847 | 93,138 | 102,451.8 | 103,000 |
-| `idea.research` | 132,335 | 70,259 | 77,284.9 | 78,000 |
-| `research.execute` | 85,229 | 37,481 | 41,229.1 | 42,000 |
-| `idea.propose-sequence` | 131,754 | 80,112 | 88,123.2 | 89,000 |
-| `change.propose` | 165,381 | 108,086 | 118,894.6 | 119,000 |
-| `change.write` | 151,701 | 102,153 | 112,368.3 | 113,000 |
-| `change.execute` | 179,097 | 110,498 | 121,547.8 | 122,000 |
-| `execute.worker` | 105,522 | 43,446 | 47,790.6 | 48,000 |
-| `change.complete` | 193,373 | 109,906 | 120,896.6 | 121,000 |
-| `review.planning` | 211,323 | 143,570 | 157,927.0 | 158,000 |
-| `review.delivery` | 173,753 | 105,353 | 115,888.3 | 116,000 |
-| `review.worker` | 73,824 | 24,065 | 26,471.5 | 27,000 |
-| `review.dispose` | 165,155 | 113,441 | 124,785.1 | 125,000 |
+| `idea.intent` | 148,389 | 92,680 | 101,948.0 | 102,000 |
+| `idea.research` | 131,877 | 69,801 | 76,781.1 | 77,000 |
+| `research.execute` | 84,771 | 37,023 | 40,725.3 | 41,000 |
+| `idea.propose-sequence` | 131,296 | 79,654 | 87,619.4 | 88,000 |
+| `change.propose` | 164,923 | 107,628 | 118,390.8 | 119,000 |
+| `change.write` | 151,243 | 101,695 | 111,864.5 | 112,000 |
+| `change.execute` | 178,639 | 110,040 | 121,044.0 | 122,000 |
+| `execute.worker` | 105,064 | 42,988 | 47,286.8 | 48,000 |
+| `change.complete` | 192,915 | 109,448 | 120,392.8 | 121,000 |
+| `review.planning` | 210,865 | 143,112 | 157,423.2 | 158,000 |
+| `review.delivery` | 173,295 | 104,895 | 115,384.5 | 116,000 |
+| `review.worker` | 73,366 | 23,607 | 25,967.7 | 26,000 |
+| `review.dispose` | 164,697 | 112,983 | 124,281.3 | 125,000 |
 | Static rule text | — | 47,749 | 52,523.9 | 53,000 |
-| Reference small change, designed | 1,328,997 | 656,452 | 722,097.2 | 723,000 |
-| Reference small change, in full | 1,328,997 | 959,397 | 1,055,336.7 | 1,056,000 |
+| Reference small change, designed (provisional) | 1,325,333 | 649,573 | 714,530.3 | 715,000 |
+| Reference small change, in full | 1,325,333 | 955,733 | 1,051,306.3 | 1,052,000 |
+
+**The designed limit is provisional.** It assumes that a `pasted` rule is
+printed in full once in each session. That holds only where the runtime
+can tell that the session still holds the rule's full text (schema §8b),
+and W2 tests it in a live comparison. Until that comparison supports it,
+the designed limit is provisional. If the design reverts to printing
+every cited rule in full, the "in full" limit (1,052,000) is the one
+that holds.
 
 Comparison:
 
-- The designed total for a small change, 656,452 bytes, is 47.4% below the
+- The designed total for a small change, 649,573 bytes, is 47.9% below the
   1,247,017 bytes today's render gave before W1. The target was a quarter
   below.
 - It is heavier than the whole v1 run that was measured: 374,911 bytes
-  over all four classes, against v2's 656,452 for the cards and static
+  over all four classes, against v2's 649,573 for the cards and static
   rule text alone.
 - The headroom is 10% on every limit.
 - Until their commands are built, a card shows each command's whole
   Definition, so these cards are over their limit (interim size, then
   limit):
-  - `idea.research`: 84,587, limit 78,000;
-  - `change.execute`: 131,349, limit 122,000;
-  - `execute.worker`: 57,774, limit 48,000;
-  - `change.complete`: 145,625, limit 121,000;
-  - `review.planning`: 163,575, limit 158,000;
-  - `review.delivery`: 126,005, limit 116,000;
-  - the reference small change: 1,090,260, against 723,000 (designed) and
-    1,056,000 (in full).
+  - `idea.research`: 84,129, limit 77,000;
+  - `change.execute`: 130,891, limit 122,000;
+  - `execute.worker`: 57,316, limit 48,000;
+  - `change.complete`: 145,167, limit 121,000;
+  - `review.planning`: 163,117, limit 158,000;
+  - `review.delivery`: 125,547, limit 116,000;
+  - the reference small change: 1,086,596, against 715,000 (designed) and
+    1,052,000 (in full).
 
   Each falls within its limit once the commands it shows are built.
 
-**Question.** Do you confirm these limits and the 10% headroom, or name
-other numbers or another headroom?
+**Question.** Do you confirm these limits and the 10% headroom, including
+the designed limit as provisional until W2's comparison, or name other
+numbers or another headroom?
 
 #### Human Acceptance 2: The owner confirms the Q10 coverage wording
 
@@ -1131,6 +1141,82 @@ session.
     time the session is given it, then in one line;
   - a command delivers a `linked` rule when it applies. No rule is
     `linked` after W1.
+- **One summary for each rule** (schema §8, "Intent"; design D11). Every
+  card that cites a rule shows that rule's summary. Each is one or two
+  sentences for the agent, drawn only from the rule's Statement, at most
+  350 bytes. The field is still named `Intent`; W2 renames it `Summary`.
+  The 58 summaries, by rule:
+  - `routing.owner-messages`: Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
+  - `routing.working-mode`: Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep questions and inspection READ-ONLY. Stay within what the current mode allows, and never infer DIRECT from urgency or small size.
+  - `routing.target`: Work on the target the owner means, and say which it is. Take it from the owner's direction, never from the branch, and look for an existing target before you create one.
+  - `routing.entry-action`: On the owner's direction, enter the action furthest along the target's workflow that its records admit now, and say which it is before you start. Do not start work from repository state or your own choice, and do not restart an action because its name was recorded at entry.
+  - `routing.feedback`: Record the owner's feedback on drafted or approved work in their own words, as an open line for `review.dispose` to decide. Do not apply feedback as an instruction: it grants no authority to correct anything.
+  - `routing.primary-idea-first`: When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
+  - `routing.close-with-a-trace`: Close an idea only when its trace table shows where every part of it now lives, or that the owner approved dropping it. Do not let content disappear because its idea was absorbed, withdrawn or superseded.
+  - `routing.follow-up-outcomes`: At a stop, list the unconfirmed follow-ups this target raised and ask the owner one question about them all; ask about each only once. Close no change or idea while one of its follow-ups is unsettled.
+  - `routing.focus`: Know what this session is working on from its label, check every owner message against it, and write only what the label covers. Write nothing in an unlabelled session, switch target or mode only on the owner's yes, and never treat the label as permission.
+  - `routing.progress`: During longer tool work, give the owner short updates on meaningful progress and what comes next. Do not narrate routine tool calls, and do not end your turn on an update.
+  - `sessions.planner`: Each target has one planner session, where the owner works on it. If another open session is already the target's planner, do not start the work here: tell the owner that session's name, and take over only on their explicit word.
+  - `sessions.planner-session`: Run every planner action of a target in its one planner session, which works in the project's primary checkout for the target's whole life. Never start a second planner session for the target, and never close one without the owner's explicit word.
+  - `sessions.route-kinds`: When you take a route, its command does one of three things: continue here, hand the work to another session that returns to its caller, or return to the target's planner session. Let the command move the work; the owner carries nothing between sessions.
+  - `sessions.context`: Carry work on in the session that already holds its context. Start a fresh or branched session only for a technical constraint or an issue you can name, and record the reason.
+  - `sessions.owner-questions`: Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may and brings the rest to the owner unchanged, and records the answer in the owner's words.
+  - `sessions.launches`: Start, reach, read and close sessions only through `osgk session`, with the model that was agreed and under an approval the owner has already given. When a limit stops a start, report it and give the owner the packet; never work around the interface, substitute a model or stretch an approval.
+  - `sessions.from-a-follow-up`: When the owner says "now" to a follow-up, start its own planner session with one call, `osgk session start --from-follow-up <id>`, and carry on here with this session's target. Do not switch this session to the follow-up's target.
+  - `sessions.waiting`: Wait for a short session in your own turn with `osgk session wait`; for a long one, end your turn and pick the result up later. Never start a second session for the same unit while one is running, and never use a partial result as the result.
+  - `sessions.orchestration`: Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, or ask you to design a sequence. Whatever is agreed, drop no record, approval or review, show the owner the sequence, and stop when a named model is unavailable rather than substitute one.
+  - `sessions.cleanup`: End every integration into the default branch with cleanup, after the integration is verified. Remove only what was the operation's own, list everything else for the owner with a recommendation, and keep and report whatever you could not safely remove.
+  - `sessions.another-repository`: Start a session in another repository only after the owner's yes for that session and repository, in a verified checkout on this host. Remove sensitive detail from what it will receive first, and do not act there from this session.
+  - `planning.explore-stance`: For a new or ambiguous objective, sequence or solution, work it out with the owner as a thinking partner grounded in the real project. Follow no script, invent no intent, and do not press for approval before the owner has clarity.
+  - `planning.minimum-sufficiency`: At every planning and implementation decision, choose the smallest complete result and design, and show what you removed and why. Add nothing speculative, and never call a result smaller when it weakens required behaviour, safety, delivery, documentation or proof.
+  - `planning.outcome-fidelity`: Plan, build, prove and accept against the result the owner confirmed, and say what every partial or negative result means for it. Finished tasks prove nothing about the result; never shift work to the user silently or treat supporting work as an outcome of its own.
+  - `planning.protected-meaning`: Before any write that establishes or changes the agreed intent, explain it to the owner and get their confirmation; write only what was confirmed. Never take meaning from silence, interest or general feedback, and never let a finding, evidence or a correction quietly redefine it.
+  - `planning.change-boundaries`: Make each change one sufficient outcome that can be delivered, proved and accepted on its own. Do not bundle outcomes joined only by timing, split by kind of task, or separate work in a way that leaves the original objective incomplete.
+  - `planning.unique-meaning`: Where a target overlaps or closely relates to another, recommend modifying, expanding or splitting so each piece of meaning lives in one target. Sequence concurrent changes that could collide, or test them together, before anyone relies on them.
+  - `planning.compose-existing`: Before adding functionality, look for what the project and its upstream tools already provide, and compose it. Keep each shared behaviour in one place; do not recreate what exists or keep a competing implementation.
+  - `records.privacy`: In every record and report, keep what locates a cause (stage, status, a safe error class) and leave out credentials, personal data, private paths, proprietary content and raw transcripts. When that limits a claim, say so; do not invent a substitute.
+  - `roadmap.relationship`: Keep a change and the sequence item it serves under their own authority: the item governs before the change exists, and the change's artifacts govern after. Derive item status from the records, never write it, and never infer execution from a sequence's existence.
+  - `roadmap.sequencing`: Propose the fewest bounded, independently useful changes that reach the objective, ordered only by real dependencies, for the owner to approve as one journey. Add no item for ceremony, and do not reuse an old approval for a different sequence.
+  - `research.sources-and-depth`: Start research from the decision it must settle, use the cheapest sources that can settle it, and stop when it has; no research is a valid answer. Inspect the real project first, and treat findings as inputs, never as authority.
+  - `research.credible-choices`: Develop a decision to the depth its consequence, uncertainty and reversibility warrant. Compare only the alternatives evidence can tell apart, and end with a recommendation the evidence supports.
+  - `evidence.validate-relative-to-claim`: Rest every claim on evidence you actually inspected, that fits the claim, and report its provenance, applicability and limits. Never pass off external support or a tool's state as local proof, a lower-level pass as a higher-level one, or a skipped check as a pass.
+  - `evidence.exploratory-vs-confirmatory`: Before presenting work as confirming a claim, freeze the claim, its prediction and its criteria before results are known. Say when evidence that generated a claim is reused for it; otherwise call the work exploratory.
+  - `evidence.least-elaborate-method`: Settle each decision with the least elaborate safe and faithful evidence that can settle it, from inspecting current state up to a scored experiment. Reassess proof work when it stops yielding evidence or starts to displace the outcome.
+  - `evidence.reuse-truthfully`: Reuse earlier evidence only for what it actually showed, under its own conditions, and recheck that it still applies. Never read an intermediate state, an archive event or a waiver as a pass, or earlier exploration as approved design.
+  - `evidence.experiments`: Run an experiment only when it is the cheapest faithful method and a plausible result would change what is done. Freeze its claim, measures and setup, and check the scored route, before any scored observation.
+  - `evidence.live-behaviour-check`: Check a claim about agent behaviour by running the real agent in the real runtime on a hidden, realistic scenario, and judge it from what the agent did. Use no toy repository, do not name the rule under test, and take no verdict from the agent's own claims.
+  - `verification.by-risk`: Start each proof from the claim to be proved and the risk that could make it false, and choose what proves it best and cheapest. Add or keep no test for count, coverage, ceremony or apparent rigor.
+  - `verification.proportionate-tests`: Keep a test, fixture or broad check only while it protects a named accepted behaviour against a credible risk, at a cost that risk earns. Run broad checks only for a named shared risk, and write no exact-text tests of prose.
+  - `verification.observable-completion`: Show completion with observable evidence, including the real user's or operator's workflow when that is what the change promises. No finished task, apparatus result, stop, discovery or waiver satisfies the outcome by itself.
+  - `build.coding`: Make the smallest focused change that delivers the approved behaviour, following the project's existing patterns and failing visibly. Make no opportunistic rewrites or formatting churn, and remember that a small diff is not by itself a complete change.
+  - `review.rigor`: Set a review's scope, coverage and rigor from the change's stakes, and record them with the reason before reviewing. Inspect the whole necessary scope, return only material findings with their evidence and remedy, and do not repeat proof where nothing changed.
+  - `review.isolation`: Isolate a review only where the recorded rigor and coverage call for it: once at the first plan review and once at the first delivery review when rigor is above Verification, or when the owner asks. Do not ask the owner to arrange isolation, and do not repeat an isolated review for a correction.
+  - `review.correction-routing`: In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. Bring it to the owner whenever meaning could change; never treat feedback as direction or restart a whole review by default.
+  - `recovery.bounded`: When an attempt fails, retry only with a credible correction for a known cause, within scope, with a new reason each time. Stop and escalate as soon as correction stops making progress; never retry blindly or change the thing under test to get a better result.
+  - `recovery.mechanical-resolution`: Before the archive, resolve a problem without the owner only when a script proves it mechanical, and record the class, the exact differences and the verification. Any other merge or rebase needs the owner.
+  - `recovery.spec-restoration`: When archived specs diverge, record the paths and digests and restore them in the same run from the regenerated specs, until both comparisons pass. Edit no requirement's meaning and no other path, and do not call the divergence a formatting failure.
+  - `recovery.archived-change`: For an archived change, apply only what remains of the step's work, or the exact resolution the owner granted, recorded in the owner's words. Never archive again or unarchive, implement the correction of a failed check, or edit acceptance or review records.
+  - `owner.authority`: Rest every mutation, effect and lifecycle step on an explicit owner decision for this target and result, whose reach you can name. Records, tool results, feedback, repository state and an unfinished phase grant nothing, and an approval reaches no further than what it names.
+  - `owner.requests`: Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.
+  - `owner.continue-or-stop`: Continue authorized work, including the routes it needs, until it is complete, stopped by the owner, missing authority or genuinely blocked. A checkpoint or finished task is not a stop; an owner stop applies at once.
+  - `owner.clear-communication`: Write to the owner plainly and directly: lead with the practical point, and shape the explanation to the decision and its stakes. When you simplify, keep every condition the owner needs.
+  - `work.delegation`: Delegate bounded, independent work to a fresh worker when it would consume significant context, one task to one worker. Keep work that is small or that later steps depend on.
+  - `docs.one-owner`: Give each reusable piece of content one maintained home, and have other documents refer to it with a link and only the context their reader needs. Do not copy content that will drift, and write no document without a continuing reader.
+  - `docs.quality`: Write a durable document for its reader and their task: plain, complete, accurate to current behaviour, essentials first and prerequisites before the action. Keep process narration and delivery history out of user documents.
+  - `docs.agent-instructions`: When writing agent instructions, show the executable path, keep each decision beside the information it needs, and define every field a decision relies on. Do not script judgment away or restate what a helper enforces.
+- **Once per session is conditional** (schema §8b; design D12). A card
+  prints a `pasted` rule once per session only where the runtime can tell
+  that the session still holds the rule's full text. A runtime that cannot
+  tell treats the rule as not given and prints it in full. Until W2's test
+  supports it, once per session is the recommended design, not a proven
+  one, and printing every cited rule in full is the fallback.
+- **W2's live comparison** (`w2-input.md` §4.2). On the same work, W2
+  compares three options: once per session, then the summary line; every
+  cited rule in full on every card; and the summary line and id on every
+  card, with the full text printed by helper `rule` when the agent asks.
+  It measures whether the agent follows the cited rules, including after
+  a compaction, and the tokens each costs. You decide on the result. W2
+  also says how the runtime detects that a session no longer holds a rule.
 - **The static text** is 47,749 bytes: 22,757 for the 6 topics' Statements,
   24,136 for the 11 always-on rules' Statements and 856 for their headings. The lighter alternative is to
   keep only the 11 always-on rules static and give the topics on a
@@ -1191,8 +1277,10 @@ session.
   would block cutover. A live v2 run no worse than v1 in every token class
   would change this recommendation.
 
-**Question.** Do you accept the delivery design and the helper drops, and
-should the recommendation go to Roadmap Develop? Or name what differs.
+**Question.** Do you accept the delivery design, the 58 summaries, the
+condition on once-per-session printing and W2's comparison, and the
+helper drops, and should the recommendation go to Roadmap Develop? Or
+name what differs.
 
 ### 10.3 What the partial and negative results mean for the confirmed outcome
 
@@ -1204,7 +1292,7 @@ should the recommendation go to Roadmap Develop? Or name what differs.
   outcome 1, since both runs are measured in tokens and bytes from real
   records.
 - **v2 is heavier than the measured v1 run.** The designed small change
-  (656,452 bytes, cards and static text only) is above v1's whole run
+  (649,573 bytes, cards and static text only) is above v1's whole run
   (374,911 bytes). This does not break outcome 2, because the budget is a
   growth limit compared with v1, not a parity target; it is reported in CW,
   in Human Acceptance 1 and in the cutover recommendation.
@@ -1701,3 +1789,257 @@ The checks ran on the working tree that the 11.7 commit records.
 - `openspec instructions apply`: 42 of 42 tasks complete.
 - The project's full pre-integration check was not run. Change Complete
   runs it.
+
+## 12. The owner's amendment after delivery (tasks 12.1 to 12.6, design D11, D12)
+
+Start: `change/weight-design-catalogue` at `ae3da12d1`, clean. Plan Review
+round 4 returned the plan stable at that commit.
+
+### 12.1 S §8 "Intent" and S §8b
+
+- S §8's paragraph is now "Intent (owner, 2026-11-18; replaces the form of
+  2026-10-26)": one or two imperative sentences for the agent, drawn only
+  from the Statement, at most 350 bytes, on every rule. Its example is the
+  `owner.requests` draft from `rule-summaries.md`. The Statement style
+  paragraph after it is unchanged (D11).
+- S §8b gains "Every card shows the summary." (one sentence) and "Once per
+  session is conditional (owner, 2026-11-18)." (the D12 condition, the
+  fallback, and that the design is recommended until W2's comparison).
+- Search of K for `Encourage:` and for descriptions of Intent written for
+  the owner:
+
+| Hit | Disposition |
+|---|---|
+| `framework.md`, the 57 rule `Intent` fields | Replaced in task 12.2 |
+| S §8 "Intent (owner, 2026-10-26)" | Rewritten (above) |
+| S §8 Statement style, "The Intent gives the purpose" | Kept: D11 leaves the Statement style rule unchanged; a summary of what the rule requires does not contradict it |
+| S §11 history line, "§8 Intent and Statement style" adopted by A4a | Kept: dated history |
+| `framework.md` Kit source of `owner.requests`, "the Intent and the first two leads are the owner's example in §8" | Kept: provenance of the earlier text, dated history. S §8's example is now the new summary, so the clause still points to the right place |
+| `framework.md` Kit source of `owner.continue-or-stop`, "the Intent's last clause were reworded by A6b" | Kept: dated history |
+| `bin/lib/framework.mjs:68`, comment giving the "Encourage: … Prevent: …" form | Not edited (no edits under `bin/`); listed for W2 in `w2-input.md` (task 12.3) |
+| `bin/lib/render.mjs:15`, "A rule with no Intent line is summarized by its Statement's first sentence" | Not the old form; no change. Falls away when W2 requires the field |
+| `docs/review-design.md` "## 1. Intent", `docs/principles.md` "owner's intent" | Not the rule field; no change |
+
+- Proof: `node bin/check-framework.mjs` printed 41 `ok` lines and nothing
+  else; `node bin/check-server.mjs` printed `0 problems`.
+
+### 12.2 The 58 summaries in F
+
+- The script `evidence/check-summaries.mjs` (read-only; from the
+  repository root, with `rule-summaries.md` as its argument) parses F
+  with K's parser and compares it with the drafts and with F at
+  `ae3da12d1`. Result: 58 rules, 58 drafts, 58 `Intent` fields equal to
+  their draft, 0 not equal, 0 containing `Encourage:`, 0 over 350 bytes
+  (largest 327, mean 236), and 0 changes to any other field of any rule.
+- `work.delegation` gained `**Intent:**` between `Applies` and
+  `Statement`, the order of S §8's Rules row.
+- `evidence/always-on-digest.mjs` prints
+  `11 f4b9edf93161bcac74b552e315d940196d66e6b76bd0f809fbfa2e03c1637c4e`
+  in the working tree and at `ae3da12d1`, the same as round 2.
+- The checker is clean: 41 `ok` lines, `0 problems`.
+- `git diff --stat` on F: 60 insertions, 57 deletions (57 replaced
+  lines, and three lines for the new field).
+
+**The reading, rule by rule.** Each draft was read against its rule's
+whole Statement in F. No draft was reworded. Five differ; they return to
+the planner with the delivery handoff (design, "When execution returns
+to the planner").
+
+| # | Rule | Reading |
+|---|---|---|
+| 1 | `routing.owner-messages` | Agrees. |
+| 2 | `routing.working-mode` | Differs. "keep questions and inspection READ-ONLY" contradicts the Statement's "Questions keep the mode": a question about work under way is answered in that work's mode, and only standalone information or inspection is READ-ONLY. |
+| 3 | `routing.target` | Agrees. |
+| 4 | `routing.entry-action` | Agrees. |
+| 5 | `routing.feedback` | Agrees. |
+| 6 | `routing.primary-idea-first` | Agrees. |
+| 7 | `routing.close-with-a-trace` | Agrees. |
+| 8 | `routing.follow-up-outcomes` | Agrees. |
+| 9 | `routing.focus` | Agrees. |
+| 10 | `routing.progress` | Agrees. |
+| 11 | `sessions.planner` | Agrees. |
+| 12 | `sessions.planner-session` | Agrees. |
+| 13 | `sessions.route-kinds` | Agrees. |
+| 14 | `sessions.context` | Agrees. |
+| 15 | `sessions.owner-questions` | Differs. "brings the rest to the owner unchanged" contradicts "Bring it in your own words": the planner presents the question in its own words, adds context and may correct a worker's assumption; only the core issue and the facts stay unchanged. |
+| 16 | `sessions.launches` | Agrees. |
+| 17 | `sessions.from-a-follow-up` | Agrees. |
+| 18 | `sessions.waiting` | Agrees. |
+| 19 | `sessions.orchestration` | Differs (minor). "Whatever is agreed, ... show the owner the sequence" adds a duty: the Statement has the agent propose a sequence it designs for the owner's approval, but asks nothing more when the owner prescribed it ("Their words are the approval"). |
+| 20 | `sessions.cleanup` | Agrees. |
+| 21 | `sessions.another-repository` | Agrees. |
+| 22 | `planning.explore-stance` | Agrees. |
+| 23 | `planning.minimum-sufficiency` | Agrees. |
+| 24 | `planning.outcome-fidelity` | Agrees. |
+| 25 | `planning.protected-meaning` | Agrees. |
+| 26 | `planning.change-boundaries` | Agrees. |
+| 27 | `planning.unique-meaning` | Agrees. |
+| 28 | `planning.compose-existing` | Agrees. |
+| 29 | `records.privacy` | Agrees. |
+| 30 | `roadmap.relationship` | Agrees. |
+| 31 | `roadmap.sequencing` | Agrees. |
+| 32 | `research.sources-and-depth` | Agrees. |
+| 33 | `research.credible-choices` | Agrees. |
+| 34 | `evidence.validate-relative-to-claim` | Agrees. |
+| 35 | `evidence.exploratory-vs-confirmatory` | Agrees. |
+| 36 | `evidence.least-elaborate-method` | Agrees. |
+| 37 | `evidence.reuse-truthfully` | Agrees. |
+| 38 | `evidence.experiments` | Agrees. |
+| 39 | `evidence.live-behaviour-check` | Agrees. |
+| 40 | `verification.by-risk` | Agrees. |
+| 41 | `verification.proportionate-tests` | Agrees. |
+| 42 | `verification.observable-completion` | Agrees. |
+| 43 | `build.coding` | Agrees. |
+| 44 | `review.rigor` | Agrees. |
+| 45 | `review.isolation` | Differs. The summary lists only the first plan review, the first delivery review and an owner request, and says "do not repeat an isolated review for a correction". The Statement adds a further isolated review when `review.dispose` classes a plan correction effectively new and the owner approves that plan. |
+| 46 | `review.correction-routing` | Differs. "In `review.dispose`, ... Bring it to the owner whenever meaning could change" contradicts "The proposing action asks": a correction that needs the owner is not briefed by `review.dispose`; it goes to the proposing action, which asks. The Statement's trigger is a correction that changes the objective or meaning, or a material or unbounded one, not one that "could" change it. |
+| 47 | `recovery.bounded` | Agrees. |
+| 48 | `recovery.mechanical-resolution` | Agrees. |
+| 49 | `recovery.spec-restoration` | Agrees. |
+| 50 | `recovery.archived-change` | Agrees. |
+| 51 | `owner.authority` | Agrees. |
+| 52 | `owner.requests` | Agrees. |
+| 53 | `owner.continue-or-stop` | Agrees. |
+| 54 | `owner.clear-communication` | Agrees. |
+| 55 | `work.delegation` | Agrees. |
+| 56 | `docs.one-owner` | Agrees. |
+| 57 | `docs.quality` | Agrees. |
+| 58 | `docs.agent-instructions` | Agrees. |
+
+### 12.3 `w2-input.md`
+
+`w2-input.md` gains section 4, "The owner's amendment after delivery",
+with each item under its own heading: 4.1 the rename of `Intent` to
+`Summary` in the parser, renderer and browser, with the checker requiring
+it on every rule (and the `bin/` comment listed in 12.1); 4.2 the live
+comparison of D12, its three options, what it measures and that the owner
+decides; 4.3 how the runtime detects that a session no longer holds a
+rule. `grep -n '^### 4\.' w2-input.md` finds the three headings (lines
+169, 187, 207).
+
+### 12.4 The projection rerun, the limits and CW
+
+**Projection.** `project-cards.mjs openspec-kit2` was rerun after 12.2.
+Its output replaces `evidence/projection-w1.txt`. Only the cards' sizes
+and the totals changed: each rule's one-line form now carries the shorter
+summary. The static rule text is unchanged at 47,749, and the Applies
+counts are unchanged.
+
+| Figure | Round 2 | Round 3 |
+|---|---|---|
+| Reference small change, today | 1,328,997 | 1,325,333 |
+| Designed | 656,452 | 649,573 (51.0% below this render; 47.9% below 1,247,017) |
+| Full | 959,397 | 955,733 |
+| Interim full | 1,090,260 | 1,086,596 |
+
+Each card's Full figure fell by 458 bytes and its Repeat figure by 669
+to 1,574 bytes.
+
+**Limits, by D7's rule** (projected × 1.1, rounded up to the next
+1,000). These changed:
+
+- `idea.intent`: 103,000 → 102,000;
+- `idea.research`: 78,000 → 77,000;
+- `research.execute`: 42,000 → 41,000;
+- `idea.propose-sequence`: 89,000 → 88,000;
+- `change.write`: 113,000 → 112,000;
+- `review.worker`: 27,000 → 26,000;
+- the reference small change, designed: 723,000 → 715,000;
+- the reference small change, in full: 1,056,000 → 1,052,000.
+
+The rest are unchanged.
+
+**Updated.**
+
+- **CW:** the projection and totals tables, the budget table, "47.9%
+  below" and "Against v1" (649,573). The budget row is now "Reference
+  small change, designed (provisional)", and a paragraph "The designed
+  limit is provisional" says it holds only until W2's comparison and
+  names the "in full" limit as the one that holds if the design reverts.
+  A paragraph under "Where each rule is delivered" says that every card
+  citing a rule shows its summary.
+- **`cutover-cost-recommendation.md`:** the designed, full and interim
+  totals, "47.9% below" and the figure under rule 2.
+- **§10.3:** 649,573. Sections 8, 10.1 and 11.7 keep their figures as the
+  record of those rounds; Human Acceptance 1 is updated in 12.5.
+
+**Proof that CW agrees.** A script reads the rerun output and finds in CW
+every projection row (13), every budget row (13 cards, the static text and
+the two totals, each limit computed by D7's rule), the four totals and the
+static text: 34 lines checked, none missing. No projected figure is over
+its limit.
+
+### 12.5 The Human Acceptance prompts
+
+In §10.2, under their full labels:
+
+- **Human Acceptance 1: The owner confirms the budget** now carries
+  round 3's table (the 13 cards, the static text and the two totals, each
+  with × 1.1 and its limit), the row "Reference small change, designed
+  (provisional)", a paragraph saying why it is provisional and that the
+  "in full" limit holds if the design reverts, the comparison (649,573,
+  47.9%) and the interim list (the same six cards and the small change,
+  against round 3's limits). Its question names the provisional limit.
+- **Human Acceptance 3: The owner accepts the delivery design and the
+  catalogue decisions** now lists the 58 summaries, each after its rule's
+  id, copied from `rule-summaries.md`; the condition on once-per-session
+  printing; and W2's comparison with its three options. Its question
+  names all three.
+
+The owner was not asked and no answer is recorded.
+
+### 12.6 Round 3: Automated Evidence 1 to 10 after the owner's amendment
+
+Run on the working tree after tasks 12.1 to 12.5, against the base
+`816f08697`. Every result passed.
+
+- **Automated Evidence 1: The design text checks clean. Passed.** From K,
+  `node bin/check-framework.mjs` prints 41 lines, all `ok`;
+  `node bin/check-server.mjs` prints `0 problems`.
+- **Automated Evidence 2: The baseline is measured from real v1 runs.
+  Passed.** `evidence/session-weight.mjs` was rerun on both runs with the
+  windows of §2.2. Its data lines equal `evidence/baseline-small-change.txt`
+  (44 lines) and `evidence/baseline-capture.txt` (9 lines); only the
+  heading lines, written by hand, differ in placement. The baseline is
+  unchanged.
+- **Automated Evidence 3: Every fact and helper has one disposition.
+  Passed.** A script reads `catalogue-map.md` and F: 18 helper rows, 18
+  distinct, define 8, merge 3, drop 7, each with a reason, and each
+  defined helper and merge receiver in F; 39 fact rows, FN10 to FN48 each
+  once, entry 36 and not a fact 3, each entry a fact in F with its
+  Definition; RM names the same 18 helpers.
+- **Automated Evidence 4: Every fact and helper a step names is in the
+  catalogue. Passed.** Invariant 9 passes. The map's 44 reading-step rows
+  give 41 references, each found in its step's `Ref` in F; every row
+  with no reading step gives its reason.
+- **Automated Evidence 5: Every moved sentence is mapped, and none is
+  lost. Passed.** `project-cards.mjs openspec-kit2 --sentences`: 280 at
+  the base, 16 moved by a mapping row, 0 neither kept nor mapped.
+- **Automated Evidence 6: The always-on rules and the other rules keep
+  their text. Passed.**
+  - `always-on-digest.mjs` prints `11 f4b9edf9…c1637c4e`, the digest at
+    the base.
+  - Of the 66 topics and rules, compared with the base: 7 topics are
+    unchanged; 38 rules changed only in `Intent`; 18 changed only in
+    `Applies` and `Intent`; the three D4 items `follow-ups`,
+    `sessions.launches` and `sessions.cleanup` changed as D4 and, for the
+    two rules, in `Intent`. No other field changed.
+  - `check-summaries.mjs rule-summaries.md`: 58 of 58 `Intent` fields
+    equal their draft; none over 350 bytes; no other field changed by
+    task 12.2.
+- **Automated Evidence 7: Every projected card is within its limit.
+  Passed.** The projection at the tip equals `evidence/projection-w1.txt`
+  byte for byte, and CW's tables carry its figures with the limits of
+  §12.4. Each projected figure is at or under its limit; the designed
+  total's limit is marked provisional (D12).
+- **Automated Evidence 8: The held words are recorded and not adopted.
+  Passed.** `w2-input.md` still holds both Context lines and the four
+  follow-up lines. From K, both `grep` commands find nothing in F.
+- **Automated Evidence 9: Only the planned files changed. Passed.**
+  Against the base, outside this change folder, only K's `README.md`,
+  `runtime.md`, `framework.md`, `schema/action-schema.md`,
+  `docs/card-weight.md` and `docs/rule-mechanics.md` changed, the files of
+  D10. No file under `K/bin/`, `roadmaps/`, `.openspec-kit/` or `.agents/`
+  changed.
+- **Automated Evidence 10: The plan validates. Passed.**
+  `openspec validate weight-design-catalogue --strict`: valid.

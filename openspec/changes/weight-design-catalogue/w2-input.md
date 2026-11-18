@@ -163,3 +163,52 @@ known.
 was checked with `node bin/check-framework.mjs` (41 `ok`) and
 `node bin/check-server.mjs` (`0 problems`). The held words above were not
 tried in F.
+
+## 4. The owner's amendment after delivery (2026-11-18; design D11, D12)
+
+### 4.1 Rename the field `Intent` to `Summary`
+
+The owner asked for one "summary" field for each rule, written for the
+agent (`confirmed-meaning.md`, "Owner amendment after delivery"). W1
+writes no code, so the field keeps the name `Intent` in F and S. W2:
+
+- renames the field to `Summary` in the parser's field list
+  (`bin/lib/framework.mjs`), the renderer (`bin/lib/render.mjs`) and the
+  catalogue browser (`bin/framework-server.mjs`), and in F and S;
+- makes the checker require the field on every rule (today it is in the
+  parser's `optional` list);
+- corrects the comment at `bin/lib/framework.mjs:68`, which still gives
+  the old form "Encourage: … Prevent: …";
+- drops the renderer's fallback for a rule with no Intent line
+  (`bin/lib/render.mjs:15`), which no rule then needs.
+
+The preamble topics already have a field named Summary.
+
+### 4.2 The live comparison of once-per-session printing
+
+S §8b makes once-per-session printing conditional (D12): it is the
+recommended design, not a proven one, until this comparison supports it.
+W2 runs one live comparison on the same work, under
+`evidence.live-behaviour-check`, of three options:
+
+1. **Once per session.** A `pasted` rule in full the first time the
+   session is given it, then its summary line (D3).
+2. **In full.** Every cited rule in full on every card.
+3. **A reference.** The summary line and the id on every card, with the
+   full text printed by helper `rule` when the agent asks.
+
+It measures whether the agent follows the cited rules, including after a
+compaction, and the tokens each option costs. B1b's H2 found that a
+fetched reference saved nothing; the comparison confirms or overturns
+that for this design. CW's "designed" limit for the reference small
+change assumes option 1 and is provisional until then; the "in full"
+limit holds if the design reverts. The owner decides on the result.
+
+### 4.3 How the runtime detects that a session no longer holds a rule
+
+D3's fallback covers a session with no record of what was printed. It
+does not cover a record that says a rule was printed in full when the
+text is no longer in the agent's context, as after a compaction. W2 says
+how the runtime detects that a session no longer holds a rule's full
+text, or that it cannot. Under S §8b, a runtime that cannot tell treats
+the rule as not given.

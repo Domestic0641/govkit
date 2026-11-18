@@ -5,23 +5,23 @@ static items: 6 topics (22757 bytes of Statement) + 11 always-on rules (24136 by
 static rule text (headings and Statements): 47749 bytes
 
 card | today | rules in full today | full | repeat | interim | rules shown (non-static)
-idea.intent | 148847 | 110283 | 93138 | 35698 | 101099 | 14
-idea.research | 132335 | 100882 | 70259 | 22428 | 84587 | 15
-research.execute | 85229 | 77107 | 37481 | 10815 | 37481 | 7
-idea.propose-sequence | 131754 | 108265 | 80112 | 24561 | 84006 | 14
-change.propose | 165381 | 124599 | 108086 | 37935 | 117633 | 19
-change.write | 151701 | 123332 | 102153 | 32976 | 103953 | 19
-change.execute | 179097 | 125776 | 110498 | 39299 | 131349 | 20
-execute.worker | 105522 | 81787 | 43446 | 12737 | 57774 | 9
-change.complete | 193373 | 110418 | 109906 | 52340 | 145625 | 14
-review.planning | 211323 | 165757 | 143570 | 34906 | 163575 | 27
-review.delivery | 173753 | 129446 | 105353 | 30163 | 126005 | 19
-review.worker | 73824 | 63565 | 24065 | 9945 | 26076 | 4
-review.dispose | 165155 | 135896 | 113441 | 32167 | 117407 | 19
+idea.intent | 148389 | 110283 | 92680 | 34545 | 100641 | 14
+idea.research | 131877 | 100882 | 69801 | 21341 | 84129 | 15
+research.execute | 84771 | 77107 | 37023 | 10035 | 37023 | 7
+idea.propose-sequence | 131296 | 108265 | 79654 | 23446 | 83548 | 14
+change.propose | 164923 | 124599 | 107628 | 36620 | 117175 | 19
+change.write | 151243 | 123332 | 101695 | 31873 | 103495 | 19
+change.execute | 178639 | 125776 | 110040 | 38129 | 130891 | 20
+execute.worker | 105064 | 81787 | 42988 | 11829 | 57316 | 9
+change.complete | 192915 | 110418 | 109448 | 51211 | 145167 | 14
+review.planning | 210865 | 165757 | 143112 | 33332 | 163117 | 27
+review.delivery | 173295 | 129446 | 104895 | 29035 | 125547 | 19
+review.worker | 73366 | 63565 | 23607 | 9276 | 25618 | 4
+review.dispose | 164697 | 135896 | 112983 | 31043 | 116949 | 19
 
 reference small change, 8 cards in 3 sessions (static text counted once per session):
-  as rendered today: 1328997
-  designed (each pasted rule in full once per session): 656452  (50.6% below today)
-  full (every card in full): 959397  (27.8% below today)
-  interim full (whole Definitions while commands are unbuilt): 1090260
+  as rendered today: 1325333
+  designed (each pasted rule in full once per session): 649573  (51.0% below today)
+  full (every card in full): 955733  (27.9% below today)
+  interim full (whole Definitions while commands are unbuilt): 1086596
   threshold (a quarter below today's 1247017): 935262; designed meets it
