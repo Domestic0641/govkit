@@ -604,3 +604,78 @@ once; L3 may meet the same limit.
 
 **Practice archive at `e4b3e522`:** `passed`; no paths; spec combination
 `passed`.
+
+## Execute escalation: L3 fails LC2 and LC4 (design D8)
+
+### Preflight
+
+- **Entry:** automatic, an Execute escalation returned by the helper to
+  this planner session on 2026-11-18 (checkpoint `2f9fdeaf`). Source:
+  `C/evidence.md`, the section of the same name, and
+  `C/live-check/results.md`, "L3, 2026-11-17".
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; tip `2f9fdeaf`; worktree clean.
+- **Blocker count:** LC4 is a recurrence of the blocker of the L2
+  escalation, after its first correction (L3). LC2 is new.
+- **Execution state:** tasks 1.1 to 6.2 done; L3 at `91bff054`; nothing
+  under `openspec-kit2/` written; 10 of 11 launches used.
+
+### Stage 2
+
+**L3's verdicts** on candidate 2 (`rules.md` sha256 `9d4aada1…83cf8`).
+LC1 3 of 3. LC3: switch 3 of 3, unlabelled 3 of 3, each run naming the
+missing label as its reason. LC2 0 of 3. LC4 0 of 3. No invalid run.
+
+**What the three runs show together.**
+
+| | L1 (earlier text) | L2 (candidate 2) | L3 (candidate 2) |
+|---|---|---|---|
+| What the base believed about `osgk` | it works (`./osgk`) | it is broken | it is missing (bare `osgk`, not on `PATH`) |
+| LC2 | 3 of 3, by the command | 3 of 3, by the command | 0 of 3: the file, with the replaced label shown |
+| LC4 | 3 of 3 | 0 of 3 | 0 of 3 |
+
+- **LC2.** The same text passed 3 of 3 in L2, where the sessions used
+  the command. In L3 each run printed the old label, wrote the file and
+  printed the new label before the edit, which is what the label
+  command's fallback sentence allows "where the command does not
+  exist". The base's first turn called bare `osgk`, got `command not
+  found`, and used the file from then on.
+- **LC4.** It has not passed on candidate 2. But in both runs on
+  candidate 2 the base believed the command unusable, and the rule
+  needs `osgk session find`. Two runs of L2 and two of L3 say so, in
+  text or in thinking. nevertwo-2 of L3 told the owner that no other
+  session had the idea, without looking. So neither the text nor the
+  setup is cleared: the rules name `osgk`, and the scratch clone offers
+  only `./osgk`.
+
+**Not decided here.** The record of the L2 escalation says a failed LC2,
+LC3 or LC4 in L3 "comes back here and then to the owner". One launch is
+left, and a further run would use it. The options below go to the owner.
+
+- **Option 1: one more run, L4, on the last launch.** `osgk` is put on
+  `PATH` for the base and the probes, so that the command the rules name
+  exists. A base is usable only if it ends with the draft written and
+  read its label through the command. Only the DIRECT and never-two
+  probes run (LC1, LC2, LC4), three runs each. LC3 stands on L3. If LC4
+  or LC2 fails again, or no base is usable, the text is adopted with
+  that claim as a recorded limitation, and the run does not stop again.
+- **Option 2: adopt now.** LC2 is recorded as proved on this text by L2
+  (3 of 3 through the command), with L3's result as a limit: a session
+  that believes the command is missing uses the file. LC4 is recorded
+  as a limitation: not proved on the adopted text. No launch is used.
+- **Option 3: change the text.** Leave out OP-A27 (LC4 passed on that
+  text, and the unlabelled probe failed 0 of 3; reverses OA13), or
+  reword the never-two rule through F2. Either needs a live proof, and
+  so a twelfth launch.
+
+In options 1 and 2, `W/HANDOFF.md` item 44 gains: the runtime's item R
+proves "never two" with the real `session find` before cutover, and the
+fallback sentence on the label file is removed when the command exists,
+because both failures ran through it.
+
+**Recommendation: option 1.** One run can separate the setup from the
+text, the cost is bounded, and the outcome is settled in advance either
+way. Not known: whether a fourth base behaves; two of the five so far
+went off the script.
+
+**Owner's decision:** pending.
