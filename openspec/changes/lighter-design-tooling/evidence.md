@@ -422,3 +422,74 @@ Rows exercised in both runs: X1 to X7 and X9 (8 rows; X8 not exercised in either
 - W-base, X6 read strictly (deviated): 3 not complied, 2 deviated. W has no more of either. **The bar would hold.**
 
 **Verdict: Automated Evidence 13 was missed on the reading recorded above, and the whole result rests on the single judgment call (j) at X6.** The comparison is one run each, so it measures nothing finer than one row. The other seven common rows are equal in the two runs (X1 and X2 fail in both; X3, X4, X5, X7, X9 pass in both); the old card's 26 full rules did not make the worker comply better on any of them. The result goes to the planner under return condition 7, with the X6 reading for it to rule on; the run is not repeated (session 8 of 8 used).
+
+## 8.1 The owner's decision on rule delivery (design D11)
+
+The comparison of task 7.9 and the worker result of task 7.10 were shown to the owner by the planner. The owner's answer, given in the planner's session on 2026-11-18, word for word: "A- but can we revisit later with further testing?"
+
+The choice is **wording A: once per session** (design D11; drafts section 4). It is one of the two choices D11 gives, so return condition 8 does not apply. The request to revisit is already recorded in `proposal.md` and `plan-review.md` and changes no wording. Automated Evidence 13 stays failed and waived (Plan Review round 4).
+
+## 8.2 Wording A applied to S §8b and CW
+
+Applied `design-text-drafts.md` section 4, wording A, with the date 2026-11-18, to `K/schema/action-schema.md` (the §8b paragraph, replaced whole) and `K/docs/card-weight.md` (the paragraph "The designed limit is confirmed (owner, 2026-11-18)." and the row label "Reference small change, designed"). The S heading's draft date text "2026-11-18 and \<date\>" would read "2026-11-18 and 2026-11-18" because the owner's decision date is the same date; it is written once as "(owner, 2026-11-18)". The wording is the drafted, owner-chosen text; no other words were changed, so no further rewrite was made.
+
+- `git diff f8167aa6c -- openspec-kit2` (f8167aa6c is the task 6.3 tip) shows only the replaced paragraph in each file and the one row label (S: 1 line; CW: 1 label line, 1 paragraph).
+- `node bin/check-framework.mjs`: 63 `ok` lines, no `FAIL`; the budget lines `ok` and the budget check still finds its three rows. `node bin/check-server.mjs`: `0 problems`.
+
+## 9.1 Final automated evidence and the summary for Human Acceptance 1
+
+Run in this worktree at the tree the `execute:` closing commit records (the commit after `506ce4d4b`; its only changes since are tasks 8.1, 8.2 and 9.1 in `tasks.md`, this file, and the two K passages).
+
+- **1 Checkers:** `node bin/check-framework.mjs` prints 63 `ok` lines and the one note line (the adapter reference counts), no `FAIL`; `node bin/check-server.mjs` prints `0 problems`. Met.
+- **2 Budget:** the three budget lines are `ok` and every figure is at or under its limit (table below); the budget lines still find their three rows after task 8.2. Met.
+- **8 Rule text unchanged:** `node evidence/text-digest.mjs ../../../openspec-kit2` → `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`, equal to task 1.2's. Met.
+- **9 Only planned files:** `git diff --name-only 2165809c3` lists 30 paths, all under `openspec-kit2/` (README, the planned `bin/` files, `docs/card-weight.md`, `framework.md`, `schema/action-schema.md`) or this change's folder; the count of paths under `.openspec-kit/`, `.agents/`, `tests/`, `scripts/`, `roadmaps/` and `improvements/` is 0. Met.
+- **11 The plan validates:** `openspec validate lighter-design-tooling --strict` → "Change 'lighter-design-tooling' is valid". Met.
+- Not part of this task: Automated Evidence 13 stays failed and waived (Plan Review round 4); Evidence 12 and 14 are as recorded in 7.8.
+
+### Summary for Human Acceptance 1
+
+**One card, two forms** (`review.worker`, the smallest card; four `pasted` rules): default form (`node bin/render.mjs review.worker`) **25,749 bytes**; once-per-session form (`--given review.rigor,evidence.validate-relative-to-claim,planning.explore-stance,sessions.owner-questions`, all four already given) **11,473 bytes**. For this card the once-per-session form drops the four rules to one pointer line each. The "as built" sizes in the budget table (`--sizes`) count the card with its slots and template: review.worker 23,738.
+
+**Budget table** (`node bin/render.mjs --sizes`; bytes of UTF-8, as built):
+
+| item | bytes (as built) | limit | status |
+|---|---|---|---|
+| idea.intent | 92816 | 103000 | ok |
+| idea.research | 69989 | 77000 | ok |
+| research.execute | 37473 | 41000 | ok |
+| idea.propose-sequence | 79785 | 88000 | ok |
+| change.propose | 107759 | 119000 | ok |
+| change.write | 101826 | 112000 | ok |
+| change.execute | 110228 | 122000 | ok |
+| execute.worker | 43436 | 48000 | ok |
+| change.complete | 109981 | 121000 | ok |
+| review.planning | 143243 | 158000 | ok |
+| review.delivery | 105026 | 116000 | ok |
+| review.worker | 23738 | 27000 | ok |
+| review.dispose | 113683 | 125000 | ok |
+| static rule text | 47749 | 53000 | ok |
+| reference small change, designed | 651657 | 716000 | ok |
+| reference small change, in full | 957562 | 1052000 | ok |
+
+**The passages as they now stand**
+
+S §8b (`K/schema/action-schema.md`):
+
+> **Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. C3 builds the detection with its record of what a session was given.
+
+CW (`K/docs/card-weight.md`), table row label "Reference small change, designed" and:
+
+> **The designed limit is confirmed (owner, 2026-11-18).** The limit for the
+> reference small change, designed, assumes that a `pasted` rule is printed
+> in full once in each session. The live comparison of change
+> `lighter-design-tooling` (roadmap item W2) supports that design, under
+> schema §8b's condition that the runtime can tell the session still holds
+> the rule. Where it cannot tell, cards are printed in full and the limit
+> for the reference small change in full applies.
+
+The owner's answer was "A- but can we revisit later with further testing?"; the request to revisit is recorded in `proposal.md` and `plan-review.md` and changes no wording.
+
+**Limits of the live runs** (full text in 7.9): one run of each option, one idea, one model pair (`claude-bridge/claude-opus-5-5` thinking `low` for the planner; `claude-sonnet-5-5` `medium` for the worker), one agent per run, no repeat. A difference of one row is within run-to-run spread that one run cannot measure. P-once's lost-rule evidence rests on four rows and one run. The worker bar (Automated Evidence 13) was missed on one run of 8 exercised rows, and the result rests on the judgment call (j) at X6; it is waived, not passed. The executor alone scored the runs (judgment calls marked (j)); the raw sessions are in `R` for Change Review to recheck.
+
+**Run folder:** `~/.cache/osgk-work/w2-live/` holds the raw sessions and can be removed after Change Review has rechecked what it needs.

@@ -195,21 +195,21 @@ the owner replies, the scoring rows and the limits.
 
 ## 8. The owner's decision, recorded in the design text
 
-- [ ] 8.1 Stop and show the owner the comparison of task 7.9, with the
+- [x] 8.1 Stop and show the owner the comparison of task 7.9, with the
   worker result of task 7.10, and ask for
   the choice design D11 gives: once per session, or every cited rule in
   full. This is the owner's decision on the design, not acceptance of the
   delivery. Proof: the owner's words are recorded in `evidence.md`. An
   answer that is neither choice returns to the planner (return condition
   8).
-- [ ] 8.2 Apply the chosen wording of the drafts, section 4, to S §8b and
+- [x] 8.2 Apply the chosen wording of the drafts, section 4, to S §8b and
   CW, with the date. Proof: `git diff` of S and CW since task 6.3 shows
   only the replaced paragraph in each and the one row label; the checkers
   are clean, and the budget lines still find their three rows.
 
 ## 9. Closing evidence
 
-- [ ] 9.1 Record Automated Evidence 1, 2, 8, 9 and 11 again at the final
+- [x] 9.1 Record Automated Evidence 1, 2, 8, 9 and 11 again at the final
   commit, and prepare the summary Human Acceptance 1 describes (one card
   in its default form and its once-per-session form with their sizes, the
   budget table, the passages as they now stand, the limits of the live

@@ -612,7 +612,7 @@ heading for rules given earlier: if you no longer have a rule's full
 text, for example after the conversation was compacted, print it before
 the step that cites it.
 
-**Once per session is conditional (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. A runtime that cannot tell treats the rule as not given and prints it in full. Until W2's live comparison supports it, once-per-session printing is the recommended design, not a proven one, and printing every cited rule in full on every card is the fallback that needs no proof.
+**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. C3 builds the detection with its record of what a session was given.
 
 **When a rule is `linked`.** A rule is `linked` only when all three hold:
 
