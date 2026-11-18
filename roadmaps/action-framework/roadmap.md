@@ -380,7 +380,7 @@ Where each part of conversion handoff item 44 goes:
 
 ### P. Where ideas and changes live in Git
 
-- **Status:** Proposed.
+- **Status:** Done; [adopt-placement-decision](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/).
 - **Outcome:** The adopted design text carries the owner's placement
   decision of 2026-11-17 ([placement-decision.md](placement-decision.md)):
   - `change.propose`'s route creates the change's branch and worktree and

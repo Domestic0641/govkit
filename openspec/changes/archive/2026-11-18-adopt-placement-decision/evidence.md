@@ -665,3 +665,93 @@ pass: 41 `ok`, `0 problems`.
 **Specs and agent surfaces.** `skip_specs: true` still holds: only K's
 design text changed. No live check (design, "Agent-behaviour surfaces").
 Independent review and Human Acceptance 1 remain pending.
+
+## Change Complete (2026-11-18)
+
+### Completion guards
+
+- **A:** `6a1206432df8e84e939dc32317dec21852a7de9d` (`execute:` Change
+  Review round 2 record), clean worktree on `change/adopt-placement-decision`.
+- **T:** `origin/main@0d9942017e918d89488302fbd66c4987e6ade660`, also the
+  merge base. Local `main` (`001383614`) is one docs commit ahead of
+  `origin/main`, outside this change's paths; it is not touched.
+- **Review record:** `findings.md`, Change Review round 2: stable, covering
+  delivery `3fa8a72ff`; `6a1206432` adds only that record. No blockers.
+- **Acceptance:** Human Acceptance 1 passed ("Ok approve and complete",
+  2026-11-18). Automated Evidence 1 to 6: met (round 2 table).
+- **Diagnostics:** `status` reports `isPlanningComplete: true`; apply
+  reports 26 of 26 tasks done; `validate --strict` valid with the
+  `skip_specs` info line.
+- **Specs:** `skip_specs: true`, no delta files, delivery changes only K
+  design text and this change folder. No accepted spec is synchronized.
+- **Links:** one internal link (`proposal.md` → `confirmed-meaning.md`, a
+  sibling), unchanged by the move; no reference-style, angle-bracket or
+  image links. No incoming link or executable dependency names the active
+  change path. No link rewrite is needed.
+- **Recovery tips:** none.
+
+### Origin item status
+
+- **Item:** `roadmaps/action-framework/roadmap.md`, heading
+  "### P. Where ideas and changes live in Git", read at **T** with
+  `git show`; the file at A is identical to **T**.
+- **Edit unit:** the single line `- **Status:** Proposed.` replaced by
+  `- **Status:** Done; [adopt-placement-decision](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/).`
+- **Preparation-entry state:** the file existed, clean, sha256
+  `042374c2a4bf9d9ada553f9ee6e540913ff903e7f00d63a1f76d87d5d9f6bf81`
+  (copy kept outside the repository).
+
+### Practice archive and pre-integration check
+
+- First run: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+  adopt-placement-decision --target-ref 0d9942017e91… --run-integration-check
+  --roadmap-file roadmaps/action-framework/roadmap.md --json` was killed by
+  the agent tool's 120 s time limit (Completion's own invocation, not a
+  rehearsal result). Its temporary integration-check worktree at **T**
+  (`/tmp/osgk-integration-check-54b32d20-…`) was removed with
+  `git worktree remove --force` and `git worktree prune`. The prepared
+  roadmap bytes were unchanged.
+- Rerun, same arguments, longer limit: `passed` in 2 min 6 s. Paths: none.
+  Whitespace: `synchronized-specs` and `prospective-integration` checks
+  exit 0, no findings. `specCombination`: `passed`, no comparisons.
+- **integrationCheck:** `pass`; checked tree
+  `7a42f896fef4409627b6ab1180199166337f609e` on **T**
+  `0d9942017e91…`; one run (declaration from **T**, same on the branch),
+  `node scripts/pre-integration-check.mjs`, exit 0, 120546 ms, declaration
+  digest `8064a6c3b1e4…`.
+- **Saved rehearsal JSON:** `/tmp/apd-complete.LhAY/rehearsal.json`
+  (sha256 `7efd8358a41be4acdffb25feee27a32e23af74fd003820e10eb1d9f600f9caad`).
+
+### Archive
+
+- `node .openspec-kit/bin/openspec-native.mjs archive adopt-placement-decision --json --yes`:
+  exit 0, `archivedAs: 2026-11-18-adopt-placement-decision`,
+  `specsUpdated: false`, no warnings.
+- `--compare-synced /tmp/apd-complete.LhAY/rehearsal.json`: `passed`, no
+  paths.
+- No active `openspec/changes/adopt-placement-decision/` remains; the change
+  is present only at `openspec/changes/archive/2026-11-18-adopt-placement-decision/`.
+- `validate --specs --strict`: 29 passed, 0 failed.
+- Links: the internal `confirmed-meaning.md` link and the roadmap's item P
+  archive link both resolve. No rewrite was applied.
+- Roadmap: the item P Done Status entry is the only roadmap write. The
+  Roadmap Develop lane reconciles the rest of item P separately, using the
+  proposal's "Notes for the Roadmap Develop lane".
+
+### Before integration
+
+- **T** refetched: `origin/main@0d9942017e91…`, unchanged and an ancestor of
+  **C**, so the integrated tree **I** is **C**'s tree. No spec path changed
+  on **T** since the rehearsal.
+- Used-packet drift check: not applicable; the proposal records that no
+  improvement packet is used, edited or given a disposition.
+- Overlap: no other active change folder; the only other remote
+  `change/*` branch (`origin/change/report-only-ci`) is merged into
+  `origin/main`. No incoming links or recovery state.
+- Pre-integration gate: `./osgk integration-check run --ref <throwaway
+  T+C commit> --practice /tmp/apd-complete.LhAY/rehearsal.json`.
+  Pre-integration check: reused from
+  `7a42f896fef4409627b6ab1180199166337f609e` (**X**), reason
+  `only-evidence-differs`; declaration `8064a6c3b1e4…`, command
+  `node scripts/pre-integration-check.mjs`. It is not described as a new
+  pass. The gate is rerun on the final **I** after this record is added.
