@@ -352,3 +352,76 @@ no accepted behaviour change and no delta). Invalidated: none of the
 earlier proof claims. Automated Evidence 5 gains cases, and 4 to 6 are
 also rerun after P and W1 by the post-W1 update. Expected coverage of the
 return: `bounded`.
+
+## Round 2 (2026-11-18)
+
+### Preflight
+
+- **Entry:** the return from the same-session Change Update
+  (`e3476c6b8`). This is the first round after the owner's answers on the
+  review, so it starts a new count (position 1).
+- **Placement:** branch `change/build-ledger-layer`, same worktree. `HEAD`
+  is `e3476c6b8`, the tree is clean, and the merge base with `main` is
+  `001383614`.
+- **Plan readiness:** `isPlanningComplete: true`. `openspec validate
+  --strict` is valid. The task ledger has 18 open tasks: groups 1 to 9 hold
+  1, 1, 3, 3, 2, 1, 2, 4 and 1. Round 1 wrote "16"; that was a counting
+  slip, and no task was added or removed. `skip_specs: true` still holds.
+- **Practice archive:** `passed` against `main`, with no paths, no detail,
+  no whitespace findings and spec combination `passed`.
+- **Coverage and rigor:** coverage `bounded`. Every changed surface is
+  listed in round 1's Change Update section, and none replaces the result
+  or its framing. Rigor stays Focused. Stage 1 is context-integrated, as
+  the rule requires for a later bounded round.
+
+### Stage 1 (context-integrated)
+
+Read the full diff `39125b43e..e3476c6b8` of the proposal, design and
+tasks, and re-read the affected passages for coherence. Checked:
+
+- **RF1 to RF8:** each correction carries the round-1 realization at
+  equal or greater detail, in the owning artifact and its task.
+- **`commitFiles`:** step 1's three cases agree with "Which `ideas` tip is
+  read"; step 7's expected value matches step 1; step 0 does not block any
+  D12 section, because section 8's change branches are never checked out,
+  and section 10 commits only `ideas`.
+- **Publish:** the no-merge-base rule is consistent with the conflict rule.
+- **Section 8:** the setup order (repoint `origin`, switch to `main`,
+  delete the other branches) is valid in a `--no-local` clone.
+- **Task 2.1:** it still names six files; D4's nine rows cover those six
+  files.
+- **Envelope:** it gains only the two phrase edits the owner approved and
+  the narrowing scratch-clone rule.
+- **Automated Evidence:** 5 gains cases, and 9 is unchanged.
+
+No new or exposed defect.
+
+### Stage 2
+
+No item needs a disposition. The plan is **stable** at `e3476c6b8`.
+
+### Acceptance preview
+
+| Label | Preview |
+|---|---|
+| Automated Evidence 1 | Delivered by tasks 3.1 and 3.2: `check-records` sections 1 to 3. |
+| Automated Evidence 2 | Task 5.2: section 8 replay, with its output in `evidence.md`. |
+| Automated Evidence 3 | Task 6.1: section 9, D8's rows confirmed against the examples first. |
+| Automated Evidence 4 | Task 4.1: section 5. Rerun after P and W1 by the post-W1 Change Update. |
+| Automated Evidence 5 | Tasks 4.2 and 4.3: sections 6 and 7, with the fresh-clone, checked-out and no-merge-base cases. Rerun after P and W1. |
+| Automated Evidence 6 | Tasks 7.1 and 7.2: section 10. Rerun after P and W1. |
+| Automated Evidence 7 | Tasks 2.1 and 8.4: `check-framework` 41 `ok`, `check-server` 0 problems. |
+| Automated Evidence 8 | Task 8.4: `openspec validate --strict`. |
+| Automated Evidence 9 | Not in this execution. It is planned by the Change Update after W1 (task 9.1, D10). |
+| Human Acceptance 1 | At acceptance, after the W1 parts. The owner routes `design-gaps.md` (G1 to G10 and any found). Gaps bearing on P and W1 are raised earlier at 8.3 and 9.1. |
+
+Execution stops at task 9.1 with a recorded blocker unless W1 is adopted;
+that stop is planned, not a failure.
+
+### Return
+
+The owner's confirmed meaning (`confirmed-meaning.md`, row 96) covers
+Change Execute once Plan Review finds the plan stable. The worker role in
+`model-roles.yaml` is Sonnet 5.5 medium, with Opus 5.5 low as the
+first-line fallback. Change Execute is launched in a fresh session through
+the session-handoff helper.
