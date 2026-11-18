@@ -629,6 +629,8 @@ column for the seven candidates.
   part or only as a library: `openspec-archive` (in part, through
   `openspec-native.mjs archive`), and `model-roles` and `worktree` (no
   entry point).
+  Change Review round 1 (RF1) found that this sentence contradicts
+  several Definitions; section 11.1 replaces it in all 17 entries.
 - **Ad hoc notes replaced:** two.
   - `git-changes`: "To build: the kit observes this fact only inside its
     action runtime, with no helper a step can call." It was removed.
@@ -1222,3 +1224,57 @@ should the recommendation go to Roadmap Develop? Or name what differs.
 - `openspec validate weight-design-catalogue --strict`: valid.
 - The project's full pre-integration check was not run; Change Complete
   runs it.
+
+## 11. Corrections from Change Review round 1 (`findings.md`, RF1 to RF6)
+
+### 11.1 RF1: the not-built sentences
+
+Every one of the 17 entries that said "Until it is built, do by hand what
+this Definition says" now has a sentence chosen by design D6's three
+cases, in their order. Case 1 was checked first for each, against INV
+`helpers.md`, "Today's kit", against `.openspec-kit/bin/`, and against
+what the entry wraps. The case 3 sentence is "Until it is built, an
+action that needs it cannot go on: stop and report it."
+
+| Entry | Case | Why | New sentence (after "**Not built yet.**") |
+|---|---|---|---|
+| `active-changes` | 2 | Reads only. Today's `target.catalog` (H4, "in part") reads no `change/*` branches, so it is not the same work | Until it is built, list by hand with Git the `change/<name>` branches, local and remote-tracking, that the qualified default does not contain, and read each change's files at its tip with `git show`. |
+| `admission` | 3 | "observed by the command, never asked of the agent"; "Never agent-facing" | case 3 |
+| `change.write` | 3 | No command today. It commits the route with its trailers and runs `admission`, which no agent does by hand | case 3 |
+| `execution-stop` | 3 | It ends worker sessions; `sessions.launches`: "Start, reach, read and close sessions only through `osgk session`" | case 3 |
+| `follow-up` | 3 | `follow-ups`: a follow-up is "written through `osgk follow-up`"; `add` writes the record header, which `record-header` reserves | case 3 |
+| `git-changes` | 1 | The call it wraps; D6 names it | Until it is built, run `git status --porcelain=v1 --untracked-files=all` in the change's worktree, the call it wraps. |
+| `model-roles` | 1 | `session-handoff.mjs profile` reads the same role layers and returns the pair and the `launch-approval` setting (checked: `profile --kind change` returns `setting` and each tier's pair) | Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs profile --entry <entry>` (or `--kind plan\|change` for a reviewer), which resolves the pair and the launch-approval setting from the same role layers. |
+| `openspec-apply-instructions` | 1 | The `openspec` CLI call it wraps | Until it is built, run `openspec instructions apply --change <name> --json`, the call it wraps. |
+| `openspec-archive` | 1 | Today's exact-version entry, as `osgk-change-complete` runs it | Until it is built, run today's `node .openspec-kit/bin/openspec-native.mjs archive <name> --json --yes`, the kit's exact-version entry to the OpenSpec archive. |
+| `openspec-show` | 1 | The `openspec` CLI call it wraps (`openspec show --help` lists `--type` and `--deltas-only`) | Until it is built, run `openspec show <name> --json` (with `--type spec\|change`, and `--deltas-only` for a change's delta inventory), the call it wraps. |
+| `plan-readiness` | 2 | No command today does the whole check. Its checks are reads, and nothing reserves them | Until it is built, make its checks by hand from `openspec status --change <name> --json` and the plan's files, run today's `.openspec-kit/bin/openspec-archive-rehearsal.mjs` for archive applicability, and state the result, ready or the exact failure. |
+| `project-context` | 2 | Reads only; no command today | Until it is built, read by hand OpenSpec's lists (`openspec list --json` and `openspec list --specs --json`), the active changes (`active-changes`) and the project's configuration with its publication policy. |
+| `record-header` | 3 | "The agent never composes the header by hand" | case 3 |
+| `sequence-status` | 3 | `change.complete` › `owner-acceptance`: "Derived statuses are read only through `sequence-status`. … the statuses are never worked out by reading the records" | case 3 |
+| `session` | 1 | D6 names `session-handoff.mjs`. It provides only `start`, `return` and `close-source`, and `sessions.launches` forbids any other way, so the sentence says the other operations stop | Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs`, which does this work for `start` (its `start`), `return` (its `return`) and `close` (its `close-source`); an operation it does not provide cannot be done any other way, so an action that needs one stops and reports it. |
+| `session-label` | 3 | "read and written only through `osgk`"; D6 names it. Today's `governance.confirm-frame` records v1's frame with a v1 entry, not v2's label, so it is not the same work | case 3 |
+| `worktree` | 1 | Today's `paseo-workspace.mjs`, built on `lib/governed-workspace.mjs`, creates or reuses the change's worktree (`--apply`) and checks placement (`--verify-session`) | Until it is built, run today's `.openspec-kit/bin/paseo-workspace.mjs --change <name> --checkpoint <commit>`, which creates or reuses the change's worktree with `--apply` and checks placement with `--verify-session`. |
+
+**The other 20 entries, checked against case 1.** The 11 case-1 entries
+of section 5.5 keep their sentences. The nine W1 helpers
+(`active-change-paths`, `chain-reader`, `checkpoint-publish`,
+`experiment-runs`, `idea-state`, `ledger-query`, `link-inventory`,
+`review-baseline` and `rule`) have no command today that does the same
+work: `helpers.md` gives H3, H9, H11 and H12 as "not built", and H6 and
+H14 only "in part" (H14 publishes the default only). They stay case 2. No
+rule forbids their reading; the one reading reservation found
+(`sequence-status`, above) is not among them.
+
+**Proof.**
+
+- `grep -rn "do by hand what this Definition says" openspec-kit2` finds
+  nothing.
+- No entry's sentence tells the agent to do what its Definition or a rule
+  reserves for the command. The seven case-3 entries are those whose
+  Definition or a rule reserves the work, each quoted above. The case-1
+  and case-2 sentences name a command or a reading that nothing reserves.
+  The search for reservations covered "only through", "never … by hand",
+  "never asked of the agent" and "Without the helper".
+- From K: `node bin/check-framework.mjs` prints 41 `ok` and no failure;
+  `node bin/check-server.mjs` prints `0 problems`.

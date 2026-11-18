@@ -279,7 +279,7 @@ returns to the planner".
 
 ## 11. Corrections from Change Review round 1 (`findings.md`, RF1 to RF6)
 
-- [ ] 11.1 RF1. Rewrite the not-built sentence of every command entry
+- [x] 11.1 RF1. Rewrite the not-built sentence of every command entry
   that says "Until it is built, do by hand what this Definition says", by
   design D6's three cases in their order. Check every other entry against
   case 1 as well. List each entry with its case and sentence in

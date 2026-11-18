@@ -4279,7 +4279,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, list by hand with Git the `change/<name>` branches, local and remote-tracking, that the qualified default does not contain, and read each change's files at its tip with `git show`.
 
 **What it is for.** Lists the active changes. It lists every branch named `change/<name>`, local and remote-tracking, that the qualified default does not contain. For each it gives the name, the tip, where the branch is (local, published or both, and whether the two tips differ), and the change's files read at the tip with `git show` (the proposal, design, tasks and ledger), without a checkout.
 
@@ -4300,7 +4300,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 **What it is for.** Run by every action command and route command. It checks that the records admit the action and the write for the target the action is run for: the target, the owner's direction to enter and the approvals they rest on. No session label supplies admission, and neither does an entry that merely names the action. A label grants no effect beyond the action's own definition. When admission passes, the action command writes the session label (`session-label`) and renders the action with the always-on rules.
 
@@ -4361,7 +4361,7 @@ action
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 Runs before `change.write` renders, in the planner's session for the planner profile. It commits the preceding route (change.propose's meaning written, or review.dispose's correct plan) with its trailers, then runs `admission`: the change the route names exists under the approved name, on `change/<name>` in the change's worktree, and its proposal and design are present at their approval commit, and a missing entry blocks the action at step 0. It runs `openspec-preflight` as the ordinary existing-change preflight of the folder change.propose created (bootstrap preflight and the scaffold were change.propose's), resolves the schema-reported artifact paths from OpenSpec status and renders them with the action, so the agent writes to the paths the schema reports and never assumes filenames, branches on artifact names or creates a root. It observes and pastes the always facts: the open items addressed to this action (the preamble topic `open-items`, including a proposal and design newer than the specs and tasks), `project.context` and, on re-entry, `plan.progress` with the tasks' ticks.
 **What it does not do.** It creates no branch or worktree (`change.propose` did) and opens no session: the action's Context is `same`, and the fresh planner an effectively new correction may need is settled by change.propose's or idea.intent's command. It validates nothing: the plan-written route names `plan-readiness` as its route command, which validates the plan and records readiness before review.planning's command commits it.
@@ -4402,7 +4402,7 @@ route
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 **On a correction that reaches the plan or earlier.** Named by `review.dispose`'s routes revise objective, more research, revise sequence, revise meaning and correct plan. When the change is being executed as the route is taken, the transition stops the live execution before the target action's command runs: it ends the executor's worker sessions and leaves the delivered work and its evidence entries as they stand; a ticked task is never undone here, since the revised plan adds the tasks that unwind delivered work. It discards only the stopped units' own uncommitted edits, which are gone with their sessions; the delivered work, the ticks and the evidence entries, the stopped units' drafted entries included, stay as they stand, and the ordinary transition commit records them, each stopped unit's entry with the outcome it had and, where the revision changed or removed its task, a Result saying the plan revision superseded it; the disposition line names the stopped units. It reads whether the execution is live from the change's worker sessions, through `session` `find`. It has no effect when nothing is executing. The commit is the ordinary transition commit; this command adds only the stop.
 
@@ -4442,7 +4442,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 **What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
 
@@ -4483,7 +4483,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run `git status --porcelain=v1 --untracked-files=all` in the change's worktree, the call it wraps.
 
 Called from a step: `review.delivery`'s `read-delivery` and `change.complete`'s cleanliness checks. Observes `git.changes`: runs `git status --porcelain=v1 --untracked-files=all` in the change's worktree and returns the changed and untracked paths with their status, fresh at each call.
 
@@ -4671,7 +4671,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs profile --entry <entry>` (or `--kind plan|change` for a reviewer), which resolves the pair and the launch-approval setting from the same role layers.
 
 Run read-only by `osgk session start` (command `session`), which `session-launch` and `reviewer-dispatch` call, and by the presiding agent to compose a launch statement. Resolves the model and reasoning pair for a profile from the kit's role configuration and the project overlay: a role names its default, first-line and extraordinary tiers; the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile. The `live-check` role serves a live behaviour check's agent (`evidence.live-behaviour-check`), its pair resolved like any role's from the kit's role configuration (`.openspec-kit/config/model-roles.yaml`, `live-check`) and the project overlay unless the plan or the owner names a pair. Roles choose only model and reasoning, never whether a review is isolated. An owner-named pair overrides the role and counts as approval (`user-selected`). A tier above default is a situational recommendation with reasons and needs the owner's recorded approval under every setting; no automatic criterion selects a tier. No usable profile (missing, malformed, cyclic, uncovered) refuses before any launch and asks the owner for one pair, recommending one with a short reason and listing the options; an in-context review asks no reviewer question, and nothing is inferred from the producer, provider defaults or earlier reviews. The producer's current harness, model and reasoning are resolved only after isolation is selected and only as a diagnostic record; an earlier configuration transition in the thread stays diagnostic and never replaces an unambiguous current value or selects the reviewer. The pair is validated against the live inventory by exact id and thinking option; an unavailable pair stops and is never substituted. From the same layers it returns the project's `launch-approval` setting (fact `project.launch-approval`), the most specific layer that sets it winning; with none set, or with a layer it cannot read, the setting is `always-ask`.
 
@@ -4690,7 +4690,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run `openspec instructions apply --change <name> --json`, the call it wraps.
 
 Run by the action commands of `change.execute`, `review.delivery` and `change.complete`, which paste the result with the action; a step may call it again after ticking a task. Observes `plan.progress`: runs `openspec instructions apply --change <name> --json` for the selected change and returns the task totals, the next task's location in the tasks entry and the CLI's state (blocked, ready, all done) with its completion criteria, unchanged. When the owner names a store or the environment reliably detects one, verify first that the installed CLI supports store discovery and `--store` propagation; with a capable CLI, discover the store id and pass it to status, instructions and every applicable follow-up call. When a store is required and the CLI lacks the capability, fail closed and report it; never fall back to the nearest local root. When no store applies, record the local-root result and the exact capability limitation, and claim no store-handling proof. The CLI's own behaviour is OpenSpec's.
 
@@ -4709,7 +4709,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run today's `node .openspec-kit/bin/openspec-native.mjs archive <name> --json --yes`, the kit's exact-version entry to the OpenSpec archive.
 
 **What it is for.** Called from `change.complete` › `archive-change`, once, after every guard and the pre-integration gate have passed or been exactly waived. Runs the pinned OpenSpec archive transaction for one named change through the kit's exact-version runtime entry, non-interactive and with a structured result: it merges the change's deltas into the accepted specs, retires a capability only under valid retirement metadata, validates the rebuilt specs, moves the change's folder to its dated archive location, and rolls back on failure.
 
@@ -4770,7 +4770,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run `openspec show <name> --json` (with `--type spec|change`, and `--deltas-only` for a change's delta inventory), the call it wraps.
 
 Called from a step. Shows one spec in full, with scenarios, or one existing change's artifacts, for `project.spec-text`, including the `--deltas-only` inventory of changed requirements and scenarios that the archive-applicability check preserves for `plan-readiness` and `review.delivery`, together with the exact CLI version used. The CLI's own behaviour is OpenSpec's.
 
@@ -4789,7 +4789,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, make its checks by hand from `openspec status --change <name> --json` and the plan's files, run today's `.openspec-kit/bin/openspec-archive-rehearsal.mjs` for archive applicability, and state the result, ready or the exact failure.
 
 Run by `change.write`'s route command before the plan's commit and by `review.planning`'s command, whose `read-plan` reads the result; `review.delivery` and `change.complete`'s `ready-to-archive` re-run the archive rehearsal rather than the whole readiness check; an upstream pass waives neither. Complete-plan readiness check: from OpenSpec's status result, confirm every required artifact exists, the proposal and design are unchanged since the approval commit, every task names its proof, every numbered done item in the intent is named by a task's proof or marked for the owner's observation, the task ledger matches the plan, and every planned delta passes archive applicability (`openspec-archive-rehearsal`), comparing the plan's stated specification result with the actual accepted requirements, their complete scenarios and the proposed operations, including planned removals of duplicate scenarios, so a later phase is never the first to find a discrepancy already visible in the planning sources. Unresolved repeated scenario names are a failure even when strict validation passes, unless the current OpenSpec runtime demonstrably requires temporary pre-archive multiplicity and the plan contains one exact completion-owned post-synchronization normalization task with direct final-inventory proof. Content is `review.planning`'s business, not this helper's.
 
@@ -4808,7 +4808,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, read by hand OpenSpec's lists (`openspec list --json` and `openspec list --specs --json`), the active changes (`active-changes`) and the project's configuration with its publication policy.
 
 Run by the action commands of idea.intent, idea.propose-sequence and change.propose. Observes `project.inventory` and `project.context` (the active changes, which it reads by running `active-changes`, OpenSpec's list of specs, and the project's configuration) and renders them with the action. It reads the repository's publication policy with the project configuration.
 
@@ -4827,7 +4827,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 Run by every action command and route command that writes an entry, before the agent writes the body. Writes the record header, the block of `key: value` lines the `record-header` preamble topic describes, from structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block. Numbers ledger entries chronologically within their ledger. The agent never composes the header by hand.
 
@@ -4909,7 +4909,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 Called from a step. One command that shows each sequence's items with their latest derived status and the change behind each one, for `sequence.item-status`: it reads the sequence entry on the `ideas` branch and the origin and completion entries of the active changes, read from their branches through `active-changes`, and of the archived changes, read from the default branch's archive, and needs no agent judgment. The owner's condition for deriving item status instead of writing it.
 
@@ -4928,7 +4928,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs`, which does this work for `start` (its `start`), `return` (its `return`) and `close` (its `close-source`); an operation it does not provide cannot be done any other way, so an action that needs one stops and reports it.
 
 **What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has eight operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find` and `close`. A session's label is read and written by command `session-label`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 
@@ -5071,7 +5071,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
 
 **What it is.** `osgk session-label` shows the session's label; `set` writes it and `clear` removes it. The label is a block of `key: value` lines: `mode`, then by mode `target` and `action` (GOVERNED), `scope` (DIRECT) or `operation` (OPERATE). A session with no label is READ-ONLY, so READ-ONLY is never written.
 
@@ -5164,7 +5164,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, do by hand what this Definition says.
+**Not built yet.** Until it is built, run today's `.openspec-kit/bin/paseo-workspace.mjs --change <name> --checkpoint <commit>`, which creates or reuses the change's worktree with `--apply` and checks placement with `--verify-session`.
 
 **When it runs.** Run at `change.propose`'s `write-meaning`, once the meaning is approved, by the action command of `change.execute` at entry, and by every command before a change-relative mutation. Before any change-relative mutation it verifies from Git that the command itself runs in the one registered non-primary worktree for the canonical `change/<change-name>` branch at the required checkpoint, and refuses the primary checkout and any missing, wrong, duplicate, detached or ambiguous placement; ordinary authorized dirt is neutral to placement.
 
