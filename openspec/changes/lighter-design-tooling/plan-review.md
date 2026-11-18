@@ -253,3 +253,21 @@ on the worker role's pair, and task 1.1 checks the dependency again.
   edits, which needs the owner's yes and a bounded update (RF4).
 - The planner's decisions inside the meaning
   (`confirmed-meaning.md`, "What the plan settled inside this meaning").
+
+### After round 2 (2026-11-18)
+
+- **The review's models.** The owner was told that round 1's deciding
+  stage, the corrections and round 2 ran in the planner's session on
+  Fable 5.2 medium, and that only round 1's isolated Stage 1 ran on Opus
+  5.5 high. Offered a fresh Plan Review on Opus 5.5 high, the owner
+  declined: "no it is fine. opus did the initial isolated review." The
+  plan stays stable as recorded.
+- **The dependency is met.** On the owner's direction ("merge the latest
+  main...c2 is now merged."), local `main` at `a6bf20da6`, which holds C2
+  (`build-ledger-layer`, archived as `2026-11-18-build-ledger-layer`), was
+  merged into this branch as `e77de8427`, with no conflict. `origin/main`
+  is still at `2c949aa19`: C2 was integrated locally without a push.
+  After the merge, strict validation is valid, `check-framework` prints
+  41 `ok` lines and no failure, and `check-server` prints `0 problems`.
+  No plan file changed. Tasks 1.1 to 1.3 check the dependency and measure
+  the plan's figures again on the merged text.
