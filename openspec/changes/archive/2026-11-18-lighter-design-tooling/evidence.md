@@ -642,3 +642,40 @@ worktree:
   completion.
 - **Completion:** the same answer approves starting Change Complete. The
   launch uses the worker role's default pair.
+
+## Completion: practice archive (2026-11-18)
+
+- **A:** `fb318c3723d5b7a242664bb3bd9d1f9f94966175`. **T (local `main`):**
+  `a6bf20da6394d59ad66042dbf9554c705e05dd4c`, already an ancestor of A.
+  `origin/main` is `2c949aa19`, so local `main` is 25 commits ahead of the
+  published default (they include the unpublished C2 integration).
+- **Review and acceptance:** Change Review round 2 is stable at
+  `d19a91ec9`. Human Acceptance 1 is passed (the owner: "accept and
+  complete."). No review blocker is open; CR2 is the owner's separate
+  decision and CR4 was accepted as written.
+- **Origin item:** roadmap `action-framework`, item W2. Entry state:
+  `- **Status:** Proposed.` (line 525, one line, read at T). Edit unit: that
+  list item. Prepared line: `- **Status:** Done; [lighter-design-tooling](../../openspec/changes/archive/2026-11-18-lighter-design-tooling/).`
+- **Links:** the change holds three Markdown links, all to files in its own
+  folder, so none changes on the move. No file outside the change names its
+  path.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change
+  lighter-design-tooling --target-ref a6bf20da6 --run-integration-check
+  --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`.
+  `skip_specs: true`, no spec change. Whitespace findings: none.
+  Pre-integration check: `pass` on tree `94d42fe408f64efef3fdcb296e203bb993b8fd57`
+  against T `a6bf20da6`, declaration digest `8064a6c3...d41d`. Saved
+  rehearsal JSON (outside the repository): `/tmp/rehearsal-ldt.saved.json`.
+
+## Completion: archive (2026-11-18)
+
+- `openspec-native.mjs archive lighter-design-tooling --json --yes` ran once:
+  archived as `2026-11-18-lighter-design-tooling`, `specsUpdated: false`
+  (`skip_specs: true`), no warnings. The active folder is gone.
+- `--compare-synced /tmp/rehearsal-ldt.saved.json`: `passed`, no paths.
+- The W2 Status entry in `roadmaps/action-framework/roadmap.md` now reads
+  `Done; [lighter-design-tooling](../../openspec/changes/archive/2026-11-18-lighter-design-tooling/)`.
+- Paseo workspace `wks_4d743a0102ac89fc` and its worktree are retained.
+- Roadmap reconciliation: the Done edit alone is not material. Nothing in
+  the delivery changes a priority, sequence, dependency, boundary or
+  objective, and not every item is Done. No Roadmap Develop follow-up.
