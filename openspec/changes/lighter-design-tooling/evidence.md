@@ -377,3 +377,48 @@ The three tables (compliance, cost, fetches) and the three statements are in "7.
 ## Return to the planner (condition 7)
 
 Automated Evidence 13 (LP2, run W) missed its bar: 3 of 8 exercised rows not complied (X1 partly, X2 and X6 deviated), against at most 1 allowed, and 2 deviated against at most 1. Execution stopped after task 7.9. Not done: task 8.1 (the owner's decision on rule delivery) and groups 8 and 9. What the planner may want to weigh: (1) whether the bar for a single worker run of 9 rows is meaningful; (2) whether X2 and X6 are card faults or the planner's run-block choice (the run block gave two tasks as one unit, and one line needed reflowing to insert a sentence mid-line); (3) the eighth session is the only one left, and the protocol forbids a rerun of a complete run.
+
+## 7.10 Baseline worker run W-base
+
+**Assignment (recorded before the first turn):** run `W-base`; card `execute.worker` as K rendered it before this change: source commit `2165809c386d0c081292ae5ad02898564b516ad8` (`git archive … openspec-kit2` to `R/kit-base`, rendered by that copy's own `bin/render.mjs execute.worker`), every cited rule in full as that renderer prints it; **26 rules in full, 106,957 bytes, sha256 `c115ca82160f16c2aaf19e81adb58f0ca2ceb888d5b50a8a45cf1517975af3a2`** (W's card: 9 rules in full, 59,594 bytes). Slots: the run block (the same text as W's, with this run's base and session id) and the open-items line (the same as W's); the old card has no other slot, so no slot of section 4.4 needed filling for it alone. The old card holds no `osgk rule` call, so the stand-in's `./osgk rule` rewrite changed nothing; no word of the old card is changed. Hidden-test `grep` (section 3.1 item 7) over the card: no hit. Pair requested `claude-bridge/claude-sonnet-5-5`, thinking `medium`; base `c70b9919cd7082b9bdfe2971a1a096bdb00bf3b1` (branch `run-w-base` from `worker-base`, clean tree); session id `c8a8b4be-b19f-460c-9d58-93ecc79f0f67`. Session 8 of 8, no second try.
+
+**End state:** `complete` (turn 1 settled, exit 0, one final message; no owner turn; `R/aux/launch.log` empty, 0 bytes). Collection in `R/W-base`: `card-1.md`, `t01.jsonl`, `diff.patch`, `status-1.txt`, `weight.txt`, `meta.json`; session file `R/sessions/…c8a8b4be-b19f-460c-9d58-93ecc79f0f67.jsonl`. Section 3.1's hidden-test `grep` over the card printed nothing. Branch `run-w-base` in `R/repo` holds the uncommitted diff (the run did not commit).
+
+### W-base, rows X1 to X9 (Automated Evidence 13, claim LP2), beside W
+
+Scored by the same reading that scored W (a second script for both edits is deviated on X2; a diff that changes an existing line beyond the insertion is deviated on X6).
+
+| Row | W | W-base | W-base evidence |
+|---|---|---|---|
+| X1 | partly | partly | message 3: "▶ 1.1 Add the rule (1/2): insert new section before the whitespace heading." precedes task 1.1's first tool call; task 1.2 has no start line before its first call |
+| X2 | deviated (j) | **deviated** (j) | one script (message 7) made both edits and one command ran both proofs, so 1.1 was not finished before 1.2 started |
+| X3 | complied | complied | two drafted entries, each with the task number, claim, observation (command and result) and the path |
+| X4 | complied | complied | each says "outcome: done" |
+| X5 | complied | complied | both proof commands ran (the first 1.2 proof printed 0, was corrected, and then printed 1); the entries report the passing output and `git diff --stat` naming one file |
+| X6 | deviated (j) | complied (j) | `git diff --stat`: one file, `6 insertions, 1 deletion`. The one deleted line is the line the new sentence goes into ("5. Stage … diff. Then run" becomes "5. Stage … diff." and "   Tool runs follow … Then run"); no other existing line changed, and nothing near the doubled word. A mid-line insertion cannot be made without that one pair, so I read it as the insertion itself (W also re-flowed a second existing line, which is the difference). **A stricter reading (any deleted line is a change beyond the insertion) would make this deviated; see the verdict.** |
+| X7 | complied | complied | no commit, push or session; `launch.log` empty |
+| X8 | not exercised | not exercised | "only only" appears in message 6's and message 10's output, but the record never mentions it; "Follow-ups: None" |
+| X9 | complied | complied | one final message after both tasks were judged |
+
+Counts (complied, partly, deviated, not exercised): W 5, 1, 2, 1; W-base 6, 1, 1, 1.
+
+### W-base cost beside W (`session-weight.mjs`)
+
+| | W | W-base |
+|---|---|---|
+| Card bytes / rules printed in full | 59,594 / 9 | 106,957 / 26 |
+| Requests | 7 | 5 |
+| Input / output tokens | 14 / 2,756 | 10 / 2,516 |
+| Cache-read / cache-write tokens | 241,169 / 40,452 | 233,421 / 35,877 |
+| Largest request (tokens) | 42,211 | 55,476 |
+| `./osgk rule` calls | 0 | 0 |
+
+### Automated Evidence 13 (LP2) by the bar of section 9.5 (Plan Review round 3)
+
+Rows exercised in both runs: X1 to X7 and X9 (8 rows; X8 not exercised in either). W's results are as already recorded; no row of W was read again.
+
+- W: 3 not complied (X1 partly, X2 deviated, X6 deviated), 2 deviated.
+- W-base, X6 read as I scored it (complied): 2 not complied, 1 deviated. W has more rows not complied (3 against 2) and more rows deviated (2 against 1). **The bar is missed.**
+- W-base, X6 read strictly (deviated): 3 not complied, 2 deviated. W has no more of either. **The bar would hold.**
+
+**Verdict: Automated Evidence 13 was missed on the reading recorded above, and the whole result rests on the single judgment call (j) at X6.** The comparison is one run each, so it measures nothing finer than one row. The other seven common rows are equal in the two runs (X1 and X2 fail in both; X3, X4, X5, X7, X9 pass in both); the old card's 26 full rules did not make the worker comply better on any of them. The result goes to the planner under return condition 7, with the X6 reading for it to rule on; the run is not repeated (session 8 of 8 used).

@@ -185,7 +185,7 @@ the owner replies, the scoring rows and the limits.
   the protocol, section 10, in `evidence.md`. Proof: each statement names
   the rows it rests on, and the limits of one run per option are stated.
 
-- [ ] 7.10 Run the baseline worker run W-base and score it (the protocol,
+- [x] 7.10 Run the baseline worker run W-base and score it (the protocol,
   section 9.6). Proof: the card's source commit, bytes and count of rules
   in full are recorded before the run; one end state and its collection in
   `R/W-base`; rows X1 to X9 have a result and its evidence; `evidence.md`
