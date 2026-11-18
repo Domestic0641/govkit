@@ -176,7 +176,7 @@ the owner replies, the scoring rows and the limits.
   collection in `R`.
 - [x] 7.7 Run the worker run W (the protocol, section 7). Proof: one end
   state, and its collection in `R`.
-- [ ] 7.8 Score every complete run on the sheet and write each run's
+- [x] 7.8 Score every complete run on the sheet and write each run's
   record in `evidence.md` (the protocol, sections 9 and 12), with the
   detection output of Automated Evidence 10. Proof: every row has a
   result and its evidence; Automated Evidence 12 and 13 state whether their bar

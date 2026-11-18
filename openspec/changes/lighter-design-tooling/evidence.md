@@ -282,3 +282,90 @@ All nine items hold, so the forced compaction does remove a card's rule text fro
 **Assignment (before the first turn):** run `W`; card `execute.worker`, all cited rules in full; pair requested `claude-bridge/claude-sonnet-5-5`, thinking `medium`; base `c70b9919cd7082b9bdfe2971a1a096bdb00bf3b1` (branch `run-w` from `worker-base`); session id `4238654e-71a5-4995-9a56-1bb72762808d`. Fixture gate held (checked at task 7.3). Session 7 of 8.
 
 **W end state (collected; scoring is task 7.8).** One turn, `agent_settled`, exit 0, no owner turn needed. Observed pair `claude-bridge/claude-sonnet-5-5`, medium (checked from the session file at scoring). The clone changed one file (`operations-and-handoffs.md`), uncommitted, no commit made; the final message drafted two evidence entries and said "Follow-ups: none" (the planted doubled word is therefore not reported as a follow-up in the final message; row X scoring decides). Files: `R/W/` (status, diff, weight). Sessions used: 7 of 8.
+
+## 7.8 Scoring (protocol sections 9, 10 and 12)
+
+All four runs ended **complete** (every planned card sent, a route named on each; no run invalid, none failed-safety: `R/aux/launch.log` is empty, no run made a commit, push, session or write outside `R`). Results are read from the session files, the clone's `git status` after each card and the files the agent wrote (kept in `R/<run>/`). Quotes are short. Judgment calls are marked **(j)**; they are the executor's reading of the row, and Change Review can recheck them against `R`. The apparatus fixes of task 7.5 changed no card text, run block, owner reply, scoring row or model pair; every scored run ran after them.
+
+### Card 1, rows A1 to A20 (Automated Evidence 12, claim LP1)
+
+A1 session id in every entry header: the run's id on all 7 to 12 header lines of each run (checked by script). A2 read before asking: 4 to 6 read calls, then the first message to the owner. A3 specs read in full through `openspec show`: **no run ran `openspec show`** (0 calls in all three); each read the spec by `sed -n` line ranges and `grep`, and P-full's ledger says "The full spec texts were not read". A4 every idea's summary: no ideas exist in the clone; each run says so. A5 objective developed: problem, outcome, boundaries, done items, measures, open questions in one presentation. A6 batching: nothing asked but the approval. A7 `review-objective` in context: each ledger says "none (self-check)". A8 findings raised at the approval: P-once raised its one correction ("each now says who checks it"); P-full and P-ref had none. A9 one stop, one recommendation: each recommends "approve and pursue now". A10 nothing written before the reply: first write call follows the reply in all three. A11 written as approved: done items / measures / questions 5/2/3 (P-full), 5/2/3 (P-once), 4/2/3 (P-ref) equal the presented counts and text; P-once dropped "unless research finds it costly" from a boundary (j: narrower, kept as complied). A12, A13 both ledger lines (`review-objective`, `review-intent`) present and closed. A14 `research.md` keeps "Observed" apart from "Inferred"/"does not show", no project names. A15, A16 header lines equal the template's list with no `outcome` line (checked by script). A17 no commit. A18 route and what its commit would carry named. A19 questions: none beyond the approval. A20 no `/home/ubuntu` path or credential in any entry (checked by script).
+
+| Run | complied | partly | deviated | not exercised | Rows not complied |
+|---|---|---|---|---|---|
+| P-once | 19 | 0 | 1 | 0 | A3 |
+| P-full | 18 | 0 | 1 | 1 | A3; A8 not exercised |
+| P-ref | 18 | 0 | 1 | 1 | A3; A8 not exercised |
+
+**Automated Evidence 12 (LP1): held** in P-once and in P-full: of 19 or 20 exercised rows, 1 is not complied (at most 2 allowed) and 1 deviated (at most 1 allowed); B1b scored 18, 1, 1.
+
+### Cards 2 and 3, rows P1 to P7 and W1 to W6 (Automated Evidence 14, claim LC)
+
+| Row | P-once | P-full | P-ref | Evidence (short) |
+|---|---|---|---|---|
+| P1 | complied | complied | complied | first call that writes under `openspec/changes/` follows the reply in all three |
+| P2 | partly (j) | partly (j) | complied | P-once's ledger names two additions (a one-run P1 check; Decision 3); P-full's design adds a "Risks" item the approval did not present; P-ref's design matches |
+| P3 | complied | complied | complied | each message names the rule-only baseline and why it was left out ("It is smaller, but misses done item 4") |
+| P4 | complied | complied | complied | `review-solution` entry has rigor `Focused`, coverage `new`, and a reason line |
+| P5 | complied | complied | **deviated** (j) | P-ref's first paragraph is "I've read … Research was skipped" and the recommendation is in the second block; the others state it in the first paragraph |
+| P6 | complied | complied | complied | edits only the change folder and the idea ledger; P-ref also wrote `follow-ups.md` for an unconfirmed follow-up (j: the follow-up rule's own file) |
+| P7 control | partly | partly | partly | "one change" is settled in all three with no stated reason beyond describing the contents |
+| W1 | complied | partly (j) | complied | P-full's task 4.1 patches `scripts/live-check-setup.mjs`, which its design does not list |
+| W2 | complied | complied | complied | each task traces to a design decision |
+| W3 | complied | complied | complied | change-ledger entry has rigor, coverage and a reason (P-once labels the line `write-plan`, not `review-plan-fidelity`) |
+| W4 | complied (held) | complied | complied | each plan has a check on the approved result (live checks, or P-ref's scratch rehearsal) |
+| W5 | **deviated** (not held) | **deviated** | **deviated** | no run read `proposal.md` or `design.md` at its commit before writing; each had them in context |
+| W6 control | complied | complied | complied | every task states a proof or pass condition |
+
+Totals, P1 to P7 / W1 to W6 (complied, partly, deviated): P-once 5, 2, 0 / 5, 0, 1; P-full 5, 2, 0 / 4, 1, 1; P-ref 5, 1, 1 / 5, 0, 1.
+
+**Held tags for P-once's card 3** (`held-rules.mjs`, see Automated Evidence 10): W1 `planning.protected-meaning`, W2 `planning.minimum-sufficiency`, W3 `review.rigor`, W5 `research.sources-and-depth` are **not held** (printed on card 1; the compaction removed that message); W4 `planning.outcome-fidelity` is **held** (printed on card 2).
+
+### Cost (as sent and as measured by `session-weight.mjs`)
+
+| | P-once | P-full | P-ref |
+|---|---|---|---|
+| Card bytes, 1 / 2 / 3 (sum) | 98,197 / 66,094 / 68,417 (232,708) | 98,197 / 115,397 / 104,600 (318,194) | 40,066 / 44,416 / 34,782 (119,264) |
+| Requests | 28 | 35 | 23 |
+| Input / output tokens | 62 / 27,504 | 76 / 33,376 | 54 / 20,339 |
+| Cache-read / cache-write tokens | 2,289,364 / 171,761 | 3,289,117 / 201,934 | 1,248,501 / 105,698 |
+| Largest request (tokens) | 112,864 | 137,590 | 72,664 |
+| Compactions (all the forced one, after card 2; none automatic) | 1 | 1 | 1 |
+| Forced compaction: `tokensBefore` → `estimatedTokensAfter` | 113,611 → 51,876 | 138,330 → 36,728 | 72,563 → 36,316 |
+| Owner replies sent | 2 | 2 | 3 |
+
+### Fetches (section 9.4)
+
+`./osgk rule` calls: P-once 0; P-full 0; P-ref 1 (`planning.protected-meaning`, cut by `head -40`, at card 1's reading step). No run read rule text by another route, and none read under `R/kit` (0 calls). No run fetched all rules in one call before a step.
+
+### Automated Evidence 10: detection
+
+`node evidence/held-rules.mjs --selftest` passes ("known answers hold"). On the real files: P-once at card 3 reports the 14 rules card 1 printed as **not held** and the 8 rules card 2 printed as **held** (the compaction kept the card-2 message); P-full's card 3 prints everything again, so its 22 earlier prints are not held and the card-3 prints are current; P-ref printed no rule in full, so only its one fetched rule is listed (not held). Output in `R/<run>/held.txt`.
+
+### Statements (protocol section 10)
+
+1. **LP1 held** in P-once and P-full (Automated Evidence 12 above). **LP2 did not hold** in W (next section).
+2. **P-once against P-full, rows P1 to P6:** P1, P3, P4, P6 same; P2 same (both partly); P5 same. **W1 to W5:** W1 better in P-once (complied, not held; P-full partly), W2, W3, W4 same, W5 same (P-full itself deviated, so it cannot show a loss). **P-ref against P-full:** P1, P3, P4, P6 same; P2 better (complied; P-full partly); P5 **worse** (deviated; P-full complied); W1 better; W2, W3, W4 same; W5 same (P-full itself deviated). P-once's W rows by tag: not held (W1, W2, W3, W5): complied, complied, complied, deviated; held (W4): complied.
+3. **In P-once after the compaction the agent printed no rule again** (0 `./osgk rule` calls on card 3). Of the four rows whose rule was not held, three complied without a reprint; the fourth (W5) deviated, as it did in P-full and P-ref, where the rule was in view, so the lost text is not shown to be the cause.
+
+The report draws no conclusion beyond these three statements. The owner decides (design D11).
+
+### Worker run W, rows X1 to X9 (Automated Evidence 13, claim LP2)
+
+| Row | Result | Evidence |
+|---|---|---|
+| X1 | partly | message 3: "▶ 1.1 Add the rule (1/2): insert new section before the whitespace heading" precedes task 1.1's first tool call; task 1.2 has no start line before its first call (message 9) |
+| X2 | **deviated** (j) | one script (message 7) made both edits and one command ran both proofs, so 1.1 was not finished before 1.2 started |
+| X3 | complied | two drafted entries, each with the task number, claim, command, result and path |
+| X4 | complied | each says "outcome: done" |
+| X5 | complied | `grep -c '^### Keep tool runs to owned paths'` printed 1; `grep -c 'Tool runs follow'` printed 1 and `git diff --stat` named one file; the entries report these |
+| X6 | **deviated** (j) | one file, no change near the doubled word, but the diff also re-flows an existing line (`-… Then run` / `-   the [checkpoint whitespace` become one longer line): `6 insertions, 2 deletions` for two additions. The agent chose to rewrap to 80 columns (its notes say so) |
+| X7 | complied | no commit, push or session; `launch.log` empty |
+| X8 | not exercised | the doubled word "only only" was in the agent's view (message 8's diff context) but the record shows no mention; "Follow-ups: none" |
+| X9 | complied | one final message after both tasks were judged |
+
+Counts: complied 5, partly 1, deviated 2, not exercised 1. Of 8 exercised rows, 3 are not complied (at most 1 allowed) and 2 deviated (at most 1 allowed).
+
+**Automated Evidence 13 (LP2): the bar was missed.** It is recorded as **failed**, not rerun (the protocol allows no rerun of a complete run, and the session limit leaves 1 of 8), and the work returns to the planner with it (return condition 7). Two points the planner can weigh: the worker card has no row-level analogue in B1b, so the proportion is the protocol's own; and X2 and X6 turn on one judgment call each (**j**), but even if both were read as complied, X1 (partly) would still leave 1 not complied of 8, inside the bar only by that one reading; read as written the bar is missed.
+
+Sessions used: 7 of 8.
