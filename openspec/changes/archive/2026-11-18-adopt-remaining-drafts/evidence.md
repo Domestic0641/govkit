@@ -1649,3 +1649,21 @@ roadmap is written in this completion.
   cite them. Change Review recommended a Roadmap Develop run on
   `action-framework`. That is the owner's decision; this completion does
   not start it.
+
+### Pre-integration gate on the integrated tree
+
+- **C** = `4e781658`, **T** = `e72e30a5` (unchanged after a fresh fetch).
+  **T** is not an ancestor of **C**, so `git merge-tree --write-tree T C`
+  gave **I** = `7ccd861895ad2b21261b094c92d711830f161ccc`, with no
+  conflict. **I** was wrapped in a throwaway commit with parents **T** and
+  **C** and no ref.
+- `./osgk integration-check run --ref <throwaway> --practice
+  /tmp/a4b-complete/rehearsal.json` gave `pre-integration check: reused
+  from 7c4df7db544bfc271d8c9d2a0aa29c491a388709`, for the reason
+  `only-evidence-differs`. **X** = `7c4df7db` (the tree from the practice
+  archive) and **I** = `7ccd8618`. The declaration digest was
+  `8064a6c3…d41d`, and it was the same in **T** and **C**. This result is
+  recorded as reused, not as a pass.
+- This record goes in as one more completion commit. Only this file
+  differs from **I**, so the gate is run again on the final tree before
+  integration.
