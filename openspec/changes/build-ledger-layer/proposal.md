@@ -19,9 +19,22 @@ cannot be built until this layer exists.
   (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/`) and
   conversion A4a and A4b. Two dependencies are open:
   - **P** (change `adopt-placement-decision`) decides where records are
-    stored. It is being planned in its own worktree and is not adopted. The
-    roadmap allows C2 to come first, with a bounded update if P's adopted
-    text differs.
+    stored. It is not adopted: at Plan Review round 1 it had executed
+    (`b8360088f` on `change/adopt-placement-decision`) and was not
+    archived. The roadmap's principle "Build only from adopted text" says an
+    item "never builds from drafts still in progress"
+    (`roadmaps/action-framework/roadmap.md:127-133`). C2's own text says
+    that if C2 is built before P is adopted, "what P changes reaches C2 as a
+    bounded update" (`:551-552`), and that the proofs of the change-branch
+    read and the guarded commit then belong to that bounded update
+    (`:576-577`). The owner's decision 2 (`confirmed-meaning.md`) chose to
+    build the storage parts to P's planned option 3 now. The principle still
+    holds where it matters: C2 completes only after W1 is adopted
+    (decision 1), and W1 depends on P, so no C2 code reaches the default
+    branch before P is adopted. The Change Update after W1 compares the
+    storage parts with P's adopted text and reruns Automated Evidence 4 to 6
+    on a base that contains P (design D10, D11). That is the bounded update
+    the roadmap names.
   - **W1** defines the ledger query (H9), the chain reader (H17) and the
     catalogue entries for the ledger and follow-up facts. It has not
     started. The roadmap says those parts wait for W1, and the rest of C2
@@ -84,7 +97,12 @@ only, as C1 did. Nothing is wired into `./osgk`.
    (not started, underway, delivered, dropped) are derived only from what
    the adopted text states. Where the text does not settle a case, the tool
    reports the case as undetermined and the gap is written up for the owner
-   to route. No state is invented here.
+   to route. No state is invented here. The confirmed meaning said such a
+   gap is "written up as a follow-up". The v2 follow-up list does not exist
+   in this repository yet, so each gap is an entry in `design-gaps.md` that
+   the owner routes to a follow-up, an improvement packet, W1, W2 or C3.
+   The gaps that bear on P or W1 are raised with the planner at the P check
+   (task 8.3) and the W1 stop (task 9.1), not only at acceptance.
 3. **`sequence-status`.** The helper that open item 34 makes a condition of
    derived status. It prints each item with its status, the change behind
    it and the commit it read.
@@ -109,8 +127,10 @@ only, as C1 did. Nothing is wired into `./osgk`.
    entry has the header line `kind: report` and also a property
    `kind: answered | supplied`, so a reader cannot tell them apart and the
    template cannot round-trip. The property is renamed in F's research item,
-   `K/templates/research/report.md` and its two examples, and in the two
-   lines of `K/bin` that name it.
+   in two phrases of F that name its value as a `kind` (`idea.intent` ›
+   `record-evidence` and `research.execute`'s return; owner, Plan Review
+   round 1, RF3), in `K/templates/research/report.md` and its two
+   examples, and in the two lines of `K/bin` that name it.
 8. **The parts W1 defines.** The ledger query (H9), the chain reader (H17)
    and the facts whose source is a ledger or the follow-up list stay in this
    change. Execution builds everything else first, then stops at a recorded
@@ -146,7 +166,7 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
 - The helper `active-changes` that P proposes is not built here as a
   command. This change builds the function that reads change branches; P's
   helper can wrap it later.
-- Design text changes only for the `basis` rename. Gaps found in the
+- Design text changes only for the `basis` rename (design D4). Gaps found in the
   adopted text are reported, not fixed here.
 - No roadmap writes. No push to a real remote: every push in the checks
   goes to a bare repository in a temporary folder. No Windows host.
@@ -157,7 +177,8 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   `K/bin/lib/state.mjs`, `K/bin/lib/view.mjs`, `K/bin/lib/follow-ups.mjs`,
   `K/bin/record.mjs`, `K/bin/sequence-status.mjs`, `K/bin/follow-up.mjs`
   and `K/bin/check-records.mjs`.
-- **Changed files:** F (research item only), `K/templates/research/report.md`,
+- **Changed files:** F (the research item, and one phrase each in
+  `idea.intent` and `research.execute`), `K/templates/research/report.md`,
   `K/templates/examples/research/report.md`,
   `K/templates/examples/research-run.md`, `K/bin/check-framework.mjs` (the
   property-value check), `K/bin/lib/framework.mjs` (one comment) and
@@ -221,12 +242,17 @@ other sections (numbering, derived states) are listed in design D12.
 
 - **Check:** a commit to `ideas` while another commit moves the tip
   between read and update; a publish to a local bare repository whose
-  `ideas` moved since the last fetch.
+  `ideas` moved since the last fetch. A fresh clone that has only the
+  published `ideas` commits and publishes. A commit to a branch checked
+  out in a worktree.
 - **Expected result:** the guard refuses the first attempt; the retry
   succeeds on the new tip; both writes are present. The rejected push is
   retried after a fetch and a rebuild, without force; both writes are on
   the bare repository's `ideas`. A rebuild that would overwrite another
-  write to the same file stops and reports, with the drafts kept.
+  write to the same file stops and reports, with the drafts kept. The
+  fresh clone's commit has the published tip as its parent, not a new
+  root, and its publish is a fast-forward. The commit to a checked-out
+  branch is refused.
 
 #### Automated Evidence 6: A follow-up from another branch is listed
 
@@ -262,7 +288,8 @@ other sections (numbering, derived states) are listed in design D12.
 
 - **Check:** at acceptance, the owner reads `design-gaps.md`: each case the
   adopted text did not settle, what the tool does now and a suggested
-  destination.
+  destination. Gaps that bear on P or W1 may already have been raised at
+  tasks 8.3 and 9.1; the owner's earlier answers are recorded there.
 - **Expected result:** the owner names a destination for each gap (for
-  example W1, W2 or an improvement packet), or accepts the interim
-  behaviour.
+  example a follow-up, W1, W2, C3 or an improvement packet), or accepts the
+  interim behaviour.

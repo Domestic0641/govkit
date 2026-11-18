@@ -200,14 +200,17 @@ owner chose the name `basis` (decision 3). The edits are exactly these:
 |---|---|
 | F, research item, Entries, `report` › Properties | `kind (answered \| supplied)` becomes `basis (answered \| supplied)`. |
 | F, research item, Kit source | Add one sentence: the property was renamed from `kind` to `basis` by change `build-ledger-layer` (owner, 2026-11-18, decision 3), because the header already has `kind`. |
+| F, `idea.intent` › `record-evidence`, Mutates (line 288 at the base) | "a report entry of kind supplied" becomes "a report entry with basis supplied" (owner, Plan Review round 1, RF3). |
+| F, `research.execute`, route `return`, Information (line 431 at the base) | "report entries of kind answered" becomes "report entries with basis answered" (owner, Plan Review round 1, RF3). |
 | `K/templates/research/report.md` | Line 16 `kind: answered \| supplied` becomes `basis: answered \| supplied`; in the comment on line 1, "the `kind` and `outcome` properties" becomes "the `basis` and `outcome` properties" and "kind: answered (…) \| supplied (…)" becomes "basis: answered (…) \| supplied (…)", with "(renamed from `kind`, change build-ledger-layer, 2026-11-18)" added. |
 | `K/templates/examples/research/report.md` | Line 18 `kind: supplied` becomes `basis: supplied`; in the comment on line 3, "`kind: answered`" becomes "`basis: answered`". |
 | `K/templates/examples/research-run.md` | Lines 22 and 77: `kind: supplied` and `kind: answered` become `basis: …`; any comment naming the property is changed the same way. |
 | `K/bin/check-framework.mjs`, "parser forms: property values" | Reads `basis` instead of `kind`; the expected property list is `["basis","outcome"]`. |
 | `K/bin/lib/framework.mjs` line 43 | The comment's example `kind (answered \| supplied)` becomes `basis (answered \| supplied)`. |
 
-The search `grep -rn "kind (answered\|kind: answered\|kind: supplied"`
-over K must then find nothing. The words "supplied report" and "answered
+The search `grep -rn "kind (answered\|kind: answered\|kind: supplied\|kind answered\|kind supplied"`
+over K must then find nothing. The last two alternatives catch prose that
+names the value as a `kind`, as the two phrases above did. The words "supplied report" and "answered
 report" in prose stay: they name the report, not the property. Archived
 changes are history and are not edited. If the search finds a property
 reference anywhere else in K, the executor stops and returns it to the
@@ -243,23 +246,37 @@ published one. When the two have diverged, both are read, the local file
 wins, and each result read from a diverged pair is marked `diverged`. The
 same rule applies to every reader of `ideas` (D7, D9).
 
-**The guarded commit.** `commitFiles({repo, branch, paths, message, tries =
-3, beforeUpdate})`, used for `ideas` and, in the check, for scratch change
-branches. B3's method, as P's D4 states it:
+**The guarded commit.** `commitFiles({repo, branch, paths, message, remote =
+'origin', tries = 3, beforeUpdate})`, used for `ideas` and, in the check,
+for scratch change branches. B3's method, as P's D4 states it:
 
-1. Read the branch tip (`old`), or note that the branch does not exist.
+0. Refuse a branch that is checked out in any worktree of the repository
+   (`git worktree list --porcelain`, a `branch refs/heads/<branch>` line),
+   with an error naming the worktree. Updating such a branch's ref would
+   leave that worktree's index out of step. `ideas` is never checked out.
+1. Choose `old` by the rule in "Which `ideas` tip is read":
+   - the local tip, when the local branch exists and is not a strict
+     ancestor of `<remote>/<branch>`;
+   - the published tip `<remote>/<branch>`, when the local branch is
+     missing or is a strict ancestor of it. Step 7 then creates the local
+     branch (expected value all-zero) or moves it from the value read here;
+   - no parent, only when neither the local nor the published branch
+     exists.
+   A commit therefore never starts a new root while a published history
+   exists, as on a fresh clone or a second host.
 2. Write each path's working-tree content with `git hash-object -w`.
 3. Build a tree in a temporary index file under `os.tmpdir()`
    (`GIT_INDEX_FILE`), outside every working tree: `read-tree <old>` (or
    `read-tree --empty`), `update-index --add --cacheinfo
    100644,<blob>,<path>` for each path, `write-tree`.
 4. If the tree equals `old`'s tree, stop: nothing to commit.
-5. `commit-tree <tree> -p <old> -F -` (no parent when the branch is new),
-   with the caller's message on stdin, unchanged.
+5. `commit-tree <tree> -p <old> -F -` (no parent only in step 1's last
+   case), with the caller's message on stdin, unchanged.
 6. Call `beforeUpdate` if given (the check uses it to move the tip once).
-7. `update-ref refs/heads/<branch> <new> <old>`, or with the all-zero id
-   when the branch must not exist yet. Git refuses the update if the tip
-   moved: that is the old-tip guard.
+7. `update-ref refs/heads/<branch> <new> <expected>`, where `<expected>` is
+   the local branch's value read in step 1, or the all-zero id when the
+   local branch did not exist. Git refuses the update if the local branch
+   moved or appeared: that is the old-tip guard.
 8. If the guard refused, read the new tip. If any of this call's paths has
    a different blob at the new tip than at `old`, another session wrote the
    same file: stop with a conflict error naming the paths. Otherwise go
@@ -272,19 +289,27 @@ no deletion is needed (follow-ups keep their file; ledgers are append-only).
 **The publish.** `publishBranch({repo, remote, branch = 'ideas', tries =
 3})`, the part of H14 that follow-ups need:
 
-1. `git push <remote> refs/heads/<branch>:refs/heads/<branch>`, never with
-   `--force` or `+`.
-2. If Git reports the push as rejected (`rejected`, `non-fast-forward` or
-   `fetch first` in its output), fetch the branch into
-   `refs/remotes/<remote>/<branch>`. Any other push failure stops at once
-   and is reported, with no retry.
+1. `git push --porcelain <remote> refs/heads/<branch>:refs/heads/<branch>`,
+   with `LC_ALL=C` in the environment, never with `--force` or `+`. This is
+   the stable machine output v1 already uses
+   (`.openspec-kit/lib/integrate.mjs`).
+2. The push counts as rejected only when its ref's status line has the flag
+   `!`, the summary `[rejected]` and the reason `(fetch first)` or
+   `(non-fast-forward)`. Then fetch the branch into
+   `refs/remotes/<remote>/<branch>`. `[remote rejected]` (for example a
+   hook's refusal) and every other failure stop at once and are reported,
+   with no retry.
 3. Rebuild the local commits the remote lacks (`git rev-list --reverse
    <remote>/<branch>..<branch>`) on the fetched tip, oldest first. Each is
    rebuilt from its own changed paths (`git diff-tree -r --no-commit-id
    --no-renames --root <commit>`) in a temporary index, with its message, author and author
    date kept (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_AUTHOR_DATE`). If
    a path it changes was also changed on the remote since the merge base,
-   stop with a conflict error naming it.
+   stop with a conflict error naming it. When the local and fetched tips
+   have no merge base (two histories started apart, for example before
+   step 1 of the guarded commit existed on one host), every local commit
+   the remote lacks is rebuilt the same way, and a path conflicts when the
+   fetched tip holds it with a different blob.
 4. Move the local branch to the rebuilt tip with the old-tip guard, then
    push again. After `tries` attempts, stop and report. The local commits
    stay on the local branch until a rebuild succeeds.
@@ -477,9 +502,16 @@ a duplicate key. Until the design settles it, each addition is a clause
 appended to the one line, separated by ` · ` (gap G1).
 
 **Alternatives considered.** (i) Write drafts under `.git/`: P's D3
-rejects it. (ii) Read drafts from every worktree: P leaves finding
-uncommitted follow-ups to A1d; this change reads the current checkout's
-drafts only.
+rejects it. (ii) Read drafts from every worktree, for example through
+`git worktree list`: F's `follow-up` Kit source leaves "how it makes
+uncommitted follow-up files visible to the next action" to item A1d, which
+is done and built none of it, and `K/docs/rule-mechanics.md` lists finding
+the files not yet committed as still to build. This change reads the
+current checkout's drafts only and records the limit as gap G10.
+
+**The header of `add`.** F says `add` "writes the record header from the
+session's label". Session labels do not exist until C3's `session-label`,
+so `add` takes the header fields from the caller (gap G9).
 
 ### D10. The parts W1 defines
 
@@ -492,9 +524,22 @@ not adopted.
 Execution builds groups 1 to 8 of `tasks.md`, then reaches task 9.1. If W1
 is not yet adopted (its change is not archived on the default branch), the
 executor records a blocker in `evidence.md`, checkpoints, and returns to the
-planner. When W1 is adopted, the planner runs a Change Update that adds the
-tasks and evidence for these parts from W1's text, and Plan Review reviews
-it. The change completes only after these parts are delivered. The two
+planner. When W1 is adopted, the planner runs a Change Update, and Plan
+Review reviews it. That update:
+
+- adds the tasks and evidence for these parts from W1's text;
+- compares the parts already built with W1's adopted definitions: each
+  helper W1 defines, merges or drops; mechanics moved out of rules into
+  command definitions (`follow-ups` first); and steps gaining a `Ref` to a
+  helper. The built parts are the writer of `record-header`,
+  `sequence-status`, the `follow-up` verbs and filters, the derived state
+  and `git-store`. Any difference is planned in that update;
+- compares the storage parts with P's adopted text (D11), since P is
+  adopted before W1;
+- reruns the full check set, including Automated Evidence 4 to 6, on a
+  base that contains P and W1.
+
+The change completes only after these parts are delivered. The two
 facts already in F's catalogue, `sequence.item-status` and
 `follow-ups.open`, are built now by `sequence-status` and `follow-up list
 --for`.
@@ -511,12 +556,25 @@ never forced; active changes read from `change/*` branches, local and
 published, without a checkout; `archive/` branches excluded. A difference
 is a blocker: the planner makes a bounded Change Update. If P is not
 adopted, the executor records that in `evidence.md`, and the comparison is
-repeated before completion.
+made by the Change Update after W1 (D10). C2 cannot complete before W1 is
+adopted, and W1 depends on P, so that comparison always happens.
+
+**Why this build order is allowed.** The roadmap's principle "Build only
+from adopted text" (`roadmaps/action-framework/roadmap.md:127-133`) and
+C2's sentences on building before P (`:551-552`, `:576-577`) place P's
+reconciliation and the storage proofs in a bounded update. The owner's
+decision 2 chose to build to P's planned option 3 now. No C2 code reaches
+the default branch before P is adopted, and the storage proofs are rerun
+after P in the Change Update of D10. That rerun is the bounded update the
+roadmap names.
 
 **Gaps.** `design-gaps.md` in this folder lists each case the adopted text
 does not settle. For each: an id, the passage, the case, what the tool does
 now, and a suggested destination. The owner routes them at acceptance
-(Human Acceptance 1). Known at planning:
+(Human Acceptance 1). The return to the planner at task 8.3 names the gaps
+that bear on P (at least G4), and the return at task 9.1 names those that
+bear on W1 (at least G2 and G9), so the planner can raise them with the
+owner then. Known at planning:
 
 | Id | Gap | Interim behaviour |
 |---|---|---|
@@ -528,6 +586,8 @@ now, and a suggested destination. The owner routes them at acceptance
 | G6 | An item named by more than one change whose states disagree. | `undetermined`. |
 | G7 | Whether a `realized` idea counts as closed for `--orphaned`. "What closing is" lists only absorbed, withdrawn and superseded. | Not closed, so not orphaned. |
 | G8 | A concurrent update to the same follow-up between its draft and its commit is not detected, because the draft records no base. | The guard covers moves during the commit call only. |
+| G9 | F `follow-up`, "What `add` fills in": the header comes "from the session's label", which does not exist until C3's `session-label`. | `add` takes the header fields from the caller. Suggested destination: C3. |
+| G10 | F `follow-up`, Kit source: visibility of uncommitted follow-ups is left to A1d, which is done and built none of it; `K/docs/rule-mechanics.md` lists it as still to build. | Drafts in the current checkout only. Suggested destination: the owner (C3 or later; candidate: `git worktree list`). |
 
 The executor adds any further gap found while building.
 
@@ -540,6 +600,12 @@ Git work happens in a new folder from `fs.mkdtempSync(os.tmpdir() + …)`,
 removed at the end unless `--keep`. Before any push, the check verifies
 that the remote's URL is a path inside that folder, and fails otherwise:
 no push can reach a real remote.
+
+**Scratch clones.** One function makes every clone the check needs: it runs
+`git clone` into the temporary folder and, before any other command,
+removes the clone's `origin` or points it at a bare repository inside that
+folder. The executor uses the same function, or the same two commands,
+for any clone made while debugging (Effect envelope).
 
 Sections:
 
@@ -567,16 +633,25 @@ Sections:
    commits another file to `ideas` once. The first update is refused, the
    retry succeeds, the result's parent is the other commit, and both files
    are on `ideas`. A second case changes the same path in `beforeUpdate`:
-   the call stops with a conflict, and the draft is unchanged.
+   the call stops with a conflict, and the draft is unchanged. A third case
+   commits in a clone that has only `origin/ideas`: the result's parent is
+   the `origin/ideas` tip, and no new root exists. A fourth case commits to
+   a branch checked out in a worktree: it is refused, naming the worktree,
+   and no ref moves.
 7. **Publish retry.** Clone A and clone B of a bare repository. B commits
    and publishes to `ideas`; A commits a different file and publishes. A's
    first push is rejected; the retry succeeds without force; the bare
    repository's `ideas` has both files, A's commit message and author are
-   kept. A same-path case stops with a conflict.
+   kept. A same-path case stops with a conflict. A fresh clone C, with only
+   `origin/ideas`, commits and publishes: the push is a fast-forward. Two
+   repositories whose `ideas` histories have no common commit: disjoint
+   paths are rebuilt and published; the same path stops with a conflict.
 8. **Sequence status replay.** Make a scratch clone of this repository
-   (`git clone --no-local`). In it, reset `main` to `001383614`, delete
-   every other local branch and every remote-tracking ref, and point
-   `origin` at a new bare repository in the temporary folder. Pass
+   (`git clone --no-local`), and at once point its `origin` at a new bare
+   repository in the temporary folder (the rule in "Scratch clones" above).
+   In it, run `git switch -C main 001383614`, then delete every other local
+   branch (the clone's checked-out branch is now `main`) and every
+   remote-tracking ref. Pass
    `--default main` to every call: the clone's own `origin/HEAD` would
    name this worktree's branch. Read `roadmaps/action-framework/roadmap.md`
    at `001383614` with `git show`. Then write, through the writer:
@@ -590,8 +665,9 @@ Sections:
    - an origin entry on a local branch `change/build-ledger-layer`, and one
      on `change/adopt-placement-decision`, which is pushed to the bare
      repository, fetched, and then deleted locally, so it exists only as
-     `origin/change/adopt-placement-decision`. Both branches start at
-     `main` and use `commitFiles`.
+     `origin/change/adopt-placement-decision`. Both branches are created
+     fresh at `main`, are never checked out, and are written with
+     `commitFiles`.
    Run `sequence-status`. Expected: B1, B1b, B3 and C1 delivered; P and C2
    underway; the other eleven not started; each line names its change and
    the commits read. A second, synthetic sequence with a `dropped:` item
@@ -619,8 +695,10 @@ seconds and needs no network. It is not added to v1's `tests/`.
 
 ## Risks / Trade-offs
 
-- [P's adopted text differs from its plan] → D11: compare at 8.3 and before
-  completion; a difference is a bounded Change Update.
+- [P's adopted text differs from its plan] → D11: compare at 8.3, and in
+  the Change Update after W1 (D10); a difference is a bounded Change Update.
+- [W1 redefines a built helper] → the Change Update after W1 compares the
+  built parts with W1's adopted text and plans the differences (D10).
 - [W1 takes long] → the change stays open, as decision 1 accepted; built
   parts are checkpointed and wait.
 - [Examples do not round-trip byte for byte] → D2's parse is lossless, so a
@@ -631,11 +709,13 @@ seconds and needs no network. It is not added to v1's `tests/`.
   commit, so later roadmap edits do not change the check.
 - [A rebuild on retry could hide another session's write] → D5 stops on any
   path both sides changed.
-- [Git's rejection wording changes] → the publish matches three phrases from
-  Git 2.43 and treats anything else as a non-retryable failure, which stops
-  safely.
-- [The `basis` rename conflicts with P or W1] → neither edits the research
-  item or the research templates at their current plans.
+- [Git's output differs by locale or version] → the publish reads
+  `--porcelain` status flags with `LC_ALL=C` and treats anything but a
+  `[rejected]` fetch-first or non-fast-forward line as a non-retryable
+  failure, which stops safely.
+- [The `basis` rename conflicts with P or W1] → P's diff touches neither
+  the research item, the two phrases of D4, nor the research templates. W1
+  has not started.
 
 ## Migration Plan
 
@@ -653,7 +733,7 @@ changes. `.openspec.yaml` sets `skip_specs: true`.
 | Document | Treatment | Owner and readers | Proof |
 |---|---|---|---|
 | `K/README.md` | Add rows to the "What is here" table for `bin/record.mjs`, `bin/sequence-status.mjs`, `bin/follow-up.mjs` and `bin/check-records.mjs`, and one short section "Records" with the three commands and the check, in the style of "Render a card". | Kit maintainers; C3's builders | Task 8.1; read at Change Review. |
-| F, research item, and the research templates and examples | The `basis` rename only (D4). | Design readers | Task 2.1; D4's search finds nothing. |
+| F, research item and the two phrases of D4, and the research templates and examples | The `basis` rename only (D4). | Design readers | Task 2.1; D4's search finds nothing. |
 | `design-gaps.md` (this folder) | New support record (D11). | The owner, at acceptance | Task 8.2. |
 
 No other document changes. `K/docs/rule-mechanics.md` still says how
@@ -671,7 +751,8 @@ no live check is planned.
 
 Beyond editing, building, testing and recording in the approved paths
 (`openspec/changes/build-ledger-layer/**`; the new files under `K/bin/`
-and `K/bin/lib/` of D1; the D4 edits to F's research item,
+and `K/bin/lib/` of D1; the D4 edits to F's research item and the two
+phrases in `idea.intent` and `research.execute`,
 `K/bin/check-framework.mjs`, `K/bin/lib/framework.mjs` and the three
 research template and example files; `K/README.md`), delivery needs one
 kind of effect:
@@ -684,7 +765,12 @@ kind of effect:
 - **Targets and purpose:** the proofs of D12.
 - **Limits:** only under a fresh folder from `fs.mkdtempSync` in
   `os.tmpdir()`. A push goes only to a bare repository inside that folder,
-  checked before each push (D12). No network, no paid model calls, no
+  checked before each push (D12). Every scratch clone, including one the
+  executor makes while debugging, has its `origin` removed or pointed at a
+  bare repository inside the temporary folder immediately after `git
+  clone`, before any other command; the check does this through one
+  function. The executor never runs `record.mjs publish` in a clone whose
+  remotes were not set this way. No network, no paid model calls, no
   change to this repository's refs, configuration, index or working tree
   (the clone source is read only), and no change to Git configuration
   outside the scratch repositories.

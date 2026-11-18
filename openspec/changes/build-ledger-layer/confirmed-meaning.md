@@ -108,3 +108,18 @@ These are the roadmap's proofs, run with a new `openspec-kit2/bin/check-records.
 - **Intended mutation surfaces:** branch `change/build-ledger-layer` and its Paseo worktree; `openspec/changes/build-ledger-layer/**`; during execution, `openspec-kit2/bin/**` (new modules and `check-records.mjs`), `openspec-kit2/README.md`, and the `basis` rename in `openspec-kit2/framework.md` (research item only), `templates/research/report.md` and its examples; temporary scratch repositories outside the checkout.
 - **Excluded authority:** roadmap writes; v1 kit or payload changes; pushing or publishing anything; acceptance, completion, archive or integration; any Windows host.
 - **Requested sequence:** the workspace helper creates the branch and worktree from `main@001383614`. A continuation session (Opus 5.5 medium) then scaffolds the change, writes the plan with the `openspec-propose` cadence, checkpoints it and hands it to Plan Review. Execution follows when the plan is stable.
+
+## Owner answers at Plan Review round 1 (2026-11-18)
+
+Recorded in `plan-review.md`, round 1, "Owner decision".
+
+- After an explanation of `kind` and `basis` and three options (keep the
+  property renamed to `basis`; drop it and infer it from `outcome`; split
+  the report into two entry kinds), the owner chose "Ok option 1": decision
+  3 stands as confirmed.
+- RF3: asked whether to widen the rename to the two phrases of F that name
+  the value as a `kind` (line 288, `idea.intent` › `record-evidence`; line
+  431, `research.execute`'s return) or record them as a gap, with widening
+  recommended, the owner answered "Ok". The approved mutation surface
+  "framework.md (research item only)" becomes "framework.md (research item,
+  plus these two phrases)". Nothing else in the authority block changes.

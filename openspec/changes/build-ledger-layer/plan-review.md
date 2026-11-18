@@ -281,3 +281,74 @@ RF3: widen the `basis` rename to the two phrases at F:288 and F:431
 
 The plan is not stable. No acceptance preview is given until the
 corrected plan returns.
+
+**Owner answers (2026-11-18).** The owner asked what `kind` and `basis`
+are for, whether `supplied` and `answered` separate evidence inside and
+outside the repository, and whether a plain provenance statement would do.
+The answer explained the following:
+
+- `basis` records why a report exists: an answer to a planned question,
+  or evidence that arrived with the idea. It is not about where the
+  evidence came from.
+- Provenance per source is already required in the body.
+- The property is read mechanically: `outcome` is required only on
+  answered reports, supplied reports are read first, and answered reports
+  are matched to questions.
+- There were three options: keep and rename (recommended), infer from
+  `outcome`, or split into two entry kinds.
+
+The owner answered:
+
+- "Ok option 1": the rename to `basis` stands (decision 3).
+- RF3: "Ok", which accepts the recommendation to **widen** the rename to
+  the two phrases.
+
+This approves the protected-meaning correction for RF3. The other
+corrections were dispositioned within protected meaning. Execution
+authority is unchanged: Change Execute starts after a stable Plan Review.
+
+### Change Update (same session, bounded)
+
+Applied RF1 to RF8 as realized above. Changed paths, all in
+`openspec/changes/build-ledger-layer/`:
+
+- `proposal.md`:
+  - Origin, the P bullet (RF1);
+  - What Changes 2 (RF8) and 7 (RF3);
+  - Boundaries, the `basis` bullet;
+  - Impact, Changed files (RF3);
+  - Automated Evidence 5, which gains the fresh-clone and checked-out
+    cases (RF2);
+  - Human Acceptance 1 (RF8).
+- `design.md`:
+  - D4: two table rows and the widened search (RF3);
+  - D5: guarded commit step 0, steps 1, 5 and 7 (RF2); publish steps 1
+    and 2 (RF6) and step 3 with no merge base (RF2);
+  - D9: alternative (ii) restated, and "The header of `add`" (RF4);
+  - D10: the post-W1 Change Update's scope (RF5, RF1);
+  - D11: the P paragraph and "Why this build order is allowed" (RF1); the
+    gap returns at 8.3 and 9.1 (RF8); G9 and G10 (RF4);
+  - D12: "Scratch clones" (RF7); sections 6 and 7 gain cases, and section
+    8's setup is fixed (RF2);
+  - Risks: P, W1, Git output and the rename rows (RF1, RF5, RF6);
+  - Documentation Plan row (RF3);
+  - Effect envelope: the approved paths gain the two phrases (RF3), and
+    Limits gain the scratch-clone rule (RF7, which narrows the envelope).
+- `tasks.md`:
+  - 2.1: nine edits and the widened search (RF3);
+  - 4.2 and 4.3: the new cases, `--porcelain`, the scratch-clone function
+    (RF2, RF6, RF7);
+  - 5.1: G1 to G10 (RF4);
+  - 5.2: the clone setup (RF2);
+  - 8.3: the P comparison route and the P gaps (RF1, RF8);
+  - 9.1: the full post-W1 scope and the W1 gaps (RF5, RF8);
+  - Workflow follow-up (RF1).
+- `confirmed-meaning.md`: the owner's answers above.
+
+Preserved: decisions 1 to 4, the outcome, boundaries and non-goals; D1 to
+D3, D6 to D8; Automated Evidence 1 to 9 and Human Acceptance 1 (labels and
+meaning); the models; task labels (16 tasks); `skip_specs: true` (still
+no accepted behaviour change and no delta). Invalidated: none of the
+earlier proof claims. Automated Evidence 5 gains cases, and 4 to 6 are
+also rerun after P and W1 by the post-W1 update. Expected coverage of the
+return: `bounded`.

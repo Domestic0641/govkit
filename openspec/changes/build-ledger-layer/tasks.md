@@ -18,9 +18,11 @@ so the check grows with the work.
 
 ## 2. The research report's property is `basis` (design D4)
 
-- [ ] 2.1 Make exactly the seven edits in D4's table. Proof: from K,
-  `grep -rn "kind (answered\|kind: answered\|kind: supplied" .` finds
-  nothing; `node bin/check-framework.mjs` gives 41 `ok` and no failure;
+- [ ] 2.1 Make exactly the nine edits in D4's table, including the two
+  phrases of F in `idea.intent` › `record-evidence` and `research.execute`'s
+  return. Proof: from K,
+  `grep -rn "kind (answered\|kind: answered\|kind: supplied\|kind answered\|kind supplied" .`
+  finds nothing; `node bin/check-framework.mjs` gives 41 `ok` and no failure;
   `node bin/check-server.mjs` prints `0 problems`; `git diff --stat` shows
   only the six files D4 names. A property reference to `kind` found
   elsewhere in K stops the task and goes to the planner (D4).
@@ -53,28 +55,38 @@ so the check grows with the work.
   a change's records local, published or both, and of archived changes.
   Add check section 5 (change branch read). Proof: the section prints `ok`,
   including the unchanged status, index and `HEAD`.
-- [ ] 4.2 Build `commitFiles` (D5, steps 1 to 8) and the `record.mjs
-  commit` command (`--branch`, `--message-file`, paths). Add check section
-  6 (guarded commit). Proof: section 6 prints `ok` for the retry case and
-  the conflict case.
-- [ ] 4.3 Build `publishBranch` (D5, publish steps 1 to 4) and the
+- [ ] 4.2 Build `commitFiles` (D5, steps 0 to 8, including the choice of
+  `old` from the published tip and the refusal of a checked-out branch) and
+  the `record.mjs commit` command (`--branch`, `--message-file`, paths). Add
+  check section 6 (guarded commit) and the scratch-clone function of D12.
+  Proof: section 6 prints `ok` for the retry case, the conflict case, the
+  clone with only `origin/ideas` (parent is that tip, no new root) and the
+  checked-out branch refusal.
+- [ ] 4.3 Build `publishBranch` (D5, publish steps 1 to 4: `--porcelain`
+  with `LC_ALL=C`, retry only on a `[rejected]` fetch-first or
+  non-fast-forward line, and the rebuild with no merge base) and the
   `record.mjs publish --remote <name>` command. Add check section 7 and the
-  push guard of D12. Proof: section 7 prints `ok` for the retry case and
-  the conflict case; a test push to a remote outside the temporary folder
-  is refused by the guard before Git runs (recorded in `evidence.md`).
+  push guard of D12. Proof: section 7 prints `ok` for the retry case, the
+  conflict case, the fresh-clone fast-forward and both no-merge-base cases;
+  a test push to a remote outside the temporary folder is refused by the
+  guard before Git runs; every clone the executor made while debugging had
+  its `origin` set by the scratch-clone rule (both recorded in
+  `evidence.md`).
 
 ## 5. Statuses are derived from the records (design D6 and D7)
 
 - [ ] 5.1 Build `K/bin/lib/state.mjs`: item status, change state and idea
   state, each rule as D6's tables say, with `undetermined` and the gap id
-  for each gap case. Create `design-gaps.md` with G1 to G8 of D11, each with
+  for each gap case. Create `design-gaps.md` with G1 to G10 of D11, each with
   the passage, the case, the interim behaviour and a suggested destination.
   Add check section 11 (derived states). Proof: section 11 prints `ok`;
   each D6 row has a fixture; each `undetermined` result names a gap listed
   in `design-gaps.md`.
 - [ ] 5.2 Build `K/bin/sequence-status.mjs` (D7). Add check section 8 (the
-  replay of roadmap action-framework at `001383614`, and the synthetic
-  dropped item). Proof: section 8 prints `ok`: B1, B1b, B3 and C1
+  replay of roadmap action-framework at `001383614`, with the clone set up
+  as D12 section 8 says: `origin` repointed at once, `main` checked out, the
+  two change branches never checked out; and the synthetic dropped item).
+  Proof: section 8 prints `ok`: B1, B1b, B3 and C1
   delivered, P and C2 underway, the other eleven not started, the dropped
   item dropped. The printed output of the replay is copied into
   `evidence.md`.
@@ -112,7 +124,10 @@ so the check grows with the work.
 - [ ] 8.3 Check P's status (D11). If P is archived, compare its adopted
   text with D11's points and record each point as matching or different;
   any difference stops the work for a bounded Change Update. If P is not
-  archived, record that. Proof: the record in `evidence.md`.
+  archived, record that; the comparison then belongs to the Change Update
+  after W1 (D10, D11). In either case, list the gaps in `design-gaps.md`
+  that bear on P (at least G4) in the record, for the planner to raise
+  with the owner. Proof: the record in `evidence.md`.
 - [ ] 8.4 Run the full set: from K, `node bin/check-records.mjs`,
   `node bin/check-framework.mjs`, `node bin/check-server.mjs`; and
   `openspec validate build-ledger-layer --strict`. Proof: `0 problems`; 41
@@ -124,8 +139,12 @@ so the check grows with the work.
 - [ ] 9.1 Check W1's status. If W1's change is not archived on the default
   branch, record a blocker in `evidence.md`: the unmet condition (W1 not
   adopted), what was delivered (groups 1 to 8, with the commit), and the
-  next step (a Change Update after W1's adoption that plans H9, H17 and
-  the ledger and follow-up facts from W1's text). Checkpoint, and return to
+  next step: a Change Update after W1's adoption that plans H9, H17 and
+  the ledger and follow-up facts from W1's text, compares the built parts
+  with W1's and P's adopted text and plans any difference, and reruns the
+  full check set on a base that contains P and W1 (D10). The record also
+  lists the gaps in `design-gaps.md` that bear on W1 (at least G2 and G9),
+  for the planner to raise with the owner. Checkpoint, and return to
   the planner. If W1 is archived, record that, checkpoint, and return to
   the planner for the same Change Update. Proof: the record in
   `evidence.md` and the checkpoint commit. This task does not build the
@@ -138,4 +157,5 @@ so the check grows with the work.
   where the owner routes the gaps in `design-gaps.md` (Human Acceptance 1).
 - Before integration, commit `001383614` must be published to
   `origin/main`. The owner decides when.
-- If P is adopted after task 8.3, repeat its comparison before completion.
+- If P is adopted after task 8.3, its comparison is made by the Change
+  Update after W1 (task 9.1, design D10), before completion.
