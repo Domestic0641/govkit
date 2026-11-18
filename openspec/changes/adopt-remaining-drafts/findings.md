@@ -332,3 +332,25 @@ Change Review ran in two rounds; this entry is its record.
 
 **Planner's error, recorded.** The planner first told the owner that
 nine facts have no catalogue entry. The inventory's count is 39.
+
+## Round 3
+
+- **Entry:** automatic; Change Execute's delivery of task 11.1 returned
+  to this planner session at `55c960ea`.
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; delivered tip `55c960ea`; worktree clean. Baseline
+  `90ddaf65`, one commit.
+- **Coverage:** `bounded`, records only; Stage 1 in this session.
+- **Read:** the whole diff. Four paths: `W/HANDOFF.md` (item 44 (a) one
+  sentence, new (i)), `N/for-owner.md` (the count of 39),
+  `C/evidence.md` and `C/tasks.md`. The three sentences are the task's,
+  word for word. Nothing under `K` changed.
+- **Checks rerun here:** the script's `verify` `ok`; `openspec validate
+  --strict` valid; `git diff --check` against the merge base clean; 29
+  of 29 tasks.
+- **Finding:** none. Earlier evidence and the owner's acceptance stand:
+  the successor changes records only.
+
+**Result of round 3:** stable and accepted at `55c960ea`. Human
+Acceptance 1 `passed` (round 2). The owner's "Approve and complete" of
+2026-11-18 approves Change Complete.
