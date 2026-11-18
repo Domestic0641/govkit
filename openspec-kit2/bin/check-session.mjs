@@ -229,7 +229,12 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
     `read gives the wrong session: ${r.out || r.err}`);
   r = run(['read', 'work-b']);
   expect(p, r.json?.state === 'running' && r.json.lastReply === null, 'a running session gives a last reply');
+  {
+    const m = (role, text) => ({type: 'message', message: {role, content: role === 'user' ? text : [{type: 'thinking', thinking: 'thought'}, {type: 'text', text}]}});
+    expect(p, A.replyFrom([m('user', 'q1'), m('assistant', 'old'), m('user', 'q2'), m('assistant', 'part'), m('assistant', 'final')]) === 'final' && A.replyFrom([m('user', 'q')]) === null, 'the last reply is not the last assistant text after the last owner message, without thinking');
+  }
   r = run(['read', 'bare-e']);
+  expect(p, r.json?.lastReply === '', `a session with no record does not fall back to the harness's log: ${r.out}`);
   expect(p, r.json?.label === null && r.json.record === 'not found: the session has stored no state', `a session with no stored state: ${r.out}`);
   r = run(['read', 'gone-g']);
   expect(p, r.json?.state === 'missing', 'a missing agent is not missing');

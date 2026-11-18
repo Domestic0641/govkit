@@ -139,7 +139,16 @@ export function hostName(id, env = process.env) {
 export function hostByTarget(target, env = process.env) {
   return (json(paseo(['ls', '--all', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
 }
-export function hostLastReply(id, env = process.env) {
+// The last reply: the text of the last assistant message after the last owner message, read from the session's record
+// (Paseo's logs mix in the agent's thinking, SETUP-OK attempt 1). Paseo's text log only when the record cannot be read.
+export const replyFrom = entries => {
+  const at = entries.findLastIndex(e => e.type === 'message' && e.message?.role === 'user');
+  const texts = entries.slice(at + 1).filter(e => e.type === 'message' && e.message?.role === 'assistant')
+    .map(e => (Array.isArray(e.message.content) ? e.message.content : []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim()).filter(Boolean);
+  return texts.length ? texts.at(-1) : null;
+};
+export function hostLastReply(id, file = null, env = process.env) {
+  if (file) { const reply = replyFrom(currentBranch(readEntries(file))); if (reply !== null) return reply; }
   const r = paseo(['logs', id, '--filter', 'text'], env);
   return r.ok ? r.out.trim().split('\n').slice(-40).join('\n') : null;
 }

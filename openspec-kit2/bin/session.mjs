@@ -23,7 +23,7 @@ export function readSession(reference, me = caller()) {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,
     name: h.state === 'missing' ? null : hostName(reference), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null,
-    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference) : null,
+    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file) : null,
     record: file && (self || state) ? file : NO_RECORD,
   };
 }
