@@ -145,3 +145,61 @@ change's worktree. Record results in `evidence.md`.
   passage found, each with its disposition. Proof: every expected result is
   met; a result that is not met is fixed inside D8's scope or goes to the
   planner as a blocker.
+
+## 11. Change Review round 1 corrections (`findings.md`; design D8, "Change Review round 1 corrections")
+
+- [ ] 11.1 RF2 and RF7 (D3): write the `.gitignore` lines as `/ideas/` and
+  `/follow-ups/` wherever they are quoted (the `follow-ups` rule › "In
+  every action", `kit-update` Definition and Effects, IR §3.2 "Drafts stay
+  off the default branch"). Add D3's placement sentence to the `follow-ups`
+  rule and to IR §3.2: a draft is written in the checkout of the target it
+  belongs to. Proof: `grep -n -i gitignore K/framework.md
+  K/docs/infrastructure-requirements.md` shows only the anchored forms;
+  the placement sentence is found once in F and once in IR.
+- [ ] 11.2 RF1 (D3, "Uncommitted drafts"): in the `follow-ups` rule ›
+  "In every action" and `follow-up` › "Committing", replace the claim that
+  the next action reports uncommitted drafts through "Governed commits"
+  with D3's wording: `git status` does not show ignored drafts, the next
+  action reads the draft paths themselves, and how it does so is A1d's
+  open point. Widen that open point in `follow-up`'s Kit source to idea
+  drafts. Add the pointer to rule "Governed commits". Proof: neither
+  passage still cites "Governed commits" as the way drafts are found;
+  "Governed commits" names the ignored draft paths.
+- [ ] 11.3 RF3 (D5): rewrite `branch-cleanup`'s exception and Effects so
+  that they name the guards that apply to a withdrawn change, say that the
+  integration guards do not apply, and say that the local delete is forced
+  only after the archive branch has been verified at the same tip. Proof:
+  the phrase "under every other guard" no longer appears in
+  `branch-cleanup`; the Effects describe the forced local delete and its
+  condition.
+- [ ] 11.4 RF4 (D8, examples): name the idea at `a6c91d2` in the lines D8
+  lists for RF4, and leave the change ledger review baselines at
+  `9b3e5f1`. Keep each entry and its `-run.md` copy word for word the
+  same. Proof: `grep -rn 9b3e5f1 K/templates/examples` gives hits only in
+  `timeline.md` item 7 and the two change ledger review lines (baselines);
+  `node bin/check-server.mjs` prints `0 problems`.
+- [ ] 11.5 RF5 (D2): state the withdrawn-change window in `active-changes`,
+  the `session` overview, `routing.follow-up-outcomes` › "Orphaned
+  follow-ups" and `follow-up list --orphaned`. Proof: the overview no
+  longer says a change stops counting when it is "withdrawn" without the
+  cleanup condition; each of the four passages states the same rule.
+- [ ] 11.6 RF6 (D1): `target-creation-check` and the rule "Before
+  creating a target" say that the check runs at `write-meaning` only on a
+  first run, treats the change's own branch as reuse, and does not run on
+  re-entry. Proof: the three passages (`write-meaning`,
+  `target-creation-check`, "Before creating a target") agree.
+- [ ] 11.7 RF7 (D1): `write-meaning` and the `meaning written` route's
+  Information say where each of `change.propose`'s `ideas` drafts is
+  written (the primary checkout, even for `osgk follow-up done` run from
+  the worktree) and that the route's command reads them there. Add one
+  sentence to S §7. Proof: the sentence is found in F's `change.propose`
+  and in S §7.
+- [ ] 11.8 RF8 (D7): `session start` step 3 stores the label by
+  `session-label`'s rules through its adapter. `session-label` › "Where it
+  is kept" names both ways the label is written. `K/docs/harness-adapters.md`
+  lines 1 and 5 name both commands. Proof: `grep -n "through
+  \`session-label\`" K/framework.md` gives no hit in `session start`; the
+  harness-adapters intro names `session-label`.
+- [ ] 11.9 Rerun Automated Evidence 1 to 6 and record the commands, the
+  results and every extra passage in a new `evidence.md` section, "Change
+  Review round 1 corrections". Proof: every expected result is met.

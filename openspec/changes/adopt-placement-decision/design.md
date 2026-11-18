@@ -72,6 +72,22 @@ that is not this change's own. It is this change's own when its change
 ledger's origin entry names this idea, or when it is the empty branch left
 by an interrupted first run.
 
+`target-creation-check` runs at `write-meaning` only on a first run. It
+treats the change's own branch, as defined above, as reuse, not a
+collision. So a rerun after an interrupted first run checks afresh for
+other collisions, but not for its own empty branch. Re-entry is work on an
+existing target, and the check does not run (the rule "Before creating a
+target" says the same). Change Review round 1, RF6.
+
+**Where `change.propose`'s `ideas` drafts are written.** The route
+commits on two branches, from two checkouts. The idea's drafts are the
+review entries, the `became` disposition and the follow-ups the idea
+settles. They are written in the primary checkout, the idea's place (D3),
+even when `osgk follow-up done` runs from the change's worktree. The change
+folder and the change ledger's origin entry are written in the worktree.
+The route's command reads each draft from its checkout. Change Review
+round 1, RF7.
+
 **Why the step makes the worktree, not the route's command.** The owner
 said that "change.propose's route creates the change's branch and worktree
 … and commits the change folder there". In the schema, act steps write the
@@ -132,6 +148,14 @@ Its readers:
   active change or an archived one, so a follow-up for a change still in
   planning is never reported as orphaned.
 
+**A withdrawn change.** A change withdrawn after it was created counts as
+active until `branch-cleanup`, on the owner's release, has moved its tip
+to `archive/change/<name>` and removed `change/<name>` (D5). The `session`
+overview and the orphaned-follow-ups classification state the same rule,
+and the window is a stated limit of the result. How a change is withdrawn
+stays the routing layer's, so there is no withdrawal record for the helper
+to read. Change Review round 1, RF5.
+
 **Alternatives considered.** (i) Extend each reader to read branches
 itself: four copies of the same Git reading, against "one small read
 helper" in the decision. (ii) A stored index of active changes: forbidden by
@@ -143,13 +167,26 @@ smallest that covers every reader.
 
 ### D3. Idea and follow-up drafts stay off the default branch
 
-**Decision.** The default branch's `.gitignore` lists `ideas/` and
-`follow-ups/`. Command `kit-update` adds the two lines when it installs or
-upgrades the kit, with its other managed writes. Drafts are written
-wherever the action runs (the primary checkout for an idea, the change's
-worktree for a change's follow-ups) and are committed onto `ideas` only by a
-route's command, through D4. No governed commit is made from the primary
-checkout's working tree.
+**Decision.** The default branch's `.gitignore` lists `/ideas/` and
+`/follow-ups/`, anchored at the repository root so that no other directory
+of those names is ignored (Change Review round 1, RF2). Command
+`kit-update` adds the two lines when it installs or upgrades the kit, with
+its other managed writes. A draft is written in the checkout of the target
+it belongs to: the primary checkout for an idea's records and follow-ups,
+and the change's worktree for a change's follow-ups (D1, "Where
+`change.propose`'s `ideas` drafts are written"). Drafts are committed onto
+`ideas` only by a route's command, through D4. No governed commit is made
+from the primary checkout's working tree. F and IR state this placement
+(RF7).
+
+**Uncommitted drafts.** `git status` does not show ignored paths. So fact
+`git.changes`, and with it the rule "Governed commits", does not see a
+draft left uncommitted when an action ends without a route's commit. The
+passages that say "the next action reports them" say instead that the next
+action reads the draft paths themselves. How it does so stays roadmap item
+A1d's open point (`follow-up` Kit source), which names idea drafts as well
+as follow-up files. "Governed commits" points at that open point. Change
+Review round 1, RF1.
 
 **Alternatives considered.** (i) A path outside the repository (for
 example under `.git/`): drafts would not show in the working tree, but
@@ -213,7 +250,15 @@ P adds only what keeps the link resolvable. `branch-cleanup` gets one
 exception to "An unmerged branch is listed and never removed": on the
 owner's release naming a withdrawn change, it first creates
 `archive/change/<name>` at the branch's observed tip and verifies it, then
-removes `change/<name>` and its worktree under every other guard. Where the
+removes `change/<name>` and its worktree. The guards that apply to a
+withdrawn change are named: the archive branch verified at the observed
+tip, a clean worktree of that branch, no recovery artifacts, no other
+worktree or running session needing the branch, and no unresolved Git
+operation. The integration guards (completion tip, accepted checkpoint,
+exact parents) do not apply to it. The local delete is forced only after
+the archive branch has been verified at the same tip, and the remote copy
+is deleted only when its tip is the one observed (Change Review round 1,
+RF3). Where the
 change branch was published, the archive branch is published too, under
 the policy, before the remote `change/<name>` is deleted. `archive/` branches
 are never removed (the existing refusal of `archive` prefixes) and are not
@@ -267,12 +312,16 @@ operation of command `session` said: the name written into the harness's
 own list (`<target> · <action> · <profile>` and the DIRECT, OPERATE and
 no-label forms), and when the name is rewritten. Command `session` then has
 eight operations (`start`, `branch`, `send`, `return`, `wait`, `read`,
-`find`, `close`). Its `start` stores and names a session's label through
-`session-label`. Every "command `session`, `label`" becomes "command
+`find`, `close`). Its `start` names and stores a new session's label by
+`session-label`'s rules, through its adapter, because `session-label` acts
+only on the calling session. The label is read and written only through
+`osgk`: `session-label` for the calling session, and `session start` for
+the session it starts (Change Review round 1, RF8). Every "command `session`, `label`" becomes "command
 `session-label`". The fallback sentence about `.osgk-session-label` is
 removed, with nothing in its place: where the command does not exist, the
 kit is not installed and no label exists. `K/docs/harness-adapters.md`
-renames its `label` rows to `session-label`. The Kit source of `session`
+renames its `label` rows to `session-label`, and its opening lines (1 and
+5) name both commands, `session` and `session-label` (RF8). The Kit source of `session`
 keeps its history, noting that the operation moved to `session-label`.
 
 **Alternative considered.** Keep the `label` operation and drop the
@@ -443,7 +492,8 @@ file for a branch that is not checked out is not designed; whoever builds
 it decides." is replaced by a pointer to S §7.
 
 **`K/docs/harness-adapters.md`:** the `label` rows (~41, 42, 69, 71, 111,
-112) are renamed `session-label` (D7). Nothing else in that file changes.
+112) are renamed `session-label` (D7). Lines 1 and 5 name both commands,
+`session` and `session-label` (RF8). Nothing else in that file changes.
 
 **Worked examples under `K/templates/examples/`:** the change folder and
 plan were "on `main`"; they are now on `change/export-footnotes`, and
@@ -469,6 +519,34 @@ plan were "on `main`"; they are now on `change/export-footnotes`, and
   (~405, ~408, ~417): "`main` at `6c0d2b8`" becomes "`main` at `e5f3a02`".
   `6c0d2b8` is now `review.planning`'s commit on the change branch, and
   `main` has not moved since `change.propose` read it.
+
+**Change Review round 1 corrections (passages at `b8360088f`):**
+
+- RF1, RF2 and RF7 (D3): the `follow-ups` rule › "In every action"
+  (~236); `follow-up` › "Committing" (~3755) and its Kit source (~3761:
+  A1d's open point names idea drafts as well as follow-up files); rule
+  "Governed commits" (~1513: drafts under the ignored paths are not in
+  `git.changes`; pointer to that open point); `kit-update` Definition and
+  Effects (~3857, anchored lines); IR §3.2 "Drafts stay off the default
+  branch" (~161, anchored lines and the placement sentence).
+- RF3 (D5): `branch-cleanup` Definition (~3683) and Effects (~3686).
+- RF4 (D8, examples): the idea is named at `a6c91d2`, not `9b3e5f1`, in
+  `timeline.md` (~26), `change-ledger/origin.md` (~13, ~20),
+  `change-ledger-run.md` (~18, ~25), `idea-ledger/review.md` (~14),
+  `idea-ledger-run.md` (~211, ~262), `idea-ledger/disposition.md` (~22)
+  and `idea-run.md` (~147). The change ledger review lines that read
+  `9b3e5f1` as their baseline (`change-ledger/review.md` ~27,
+  `change-ledger-run.md` ~97) are unchanged.
+- RF5 (D2): `active-changes` Definition (~3649); the `session` overview
+  (~4172); `routing.follow-up-outcomes` › "Orphaned follow-ups" (~1460)
+  and `follow-up list --orphaned` (~3747).
+- RF6 (D1): `write-meaning` (~540); `target-creation-check` (~4270); rule
+  "Before creating a target" (~1248).
+- RF7 (D1): `write-meaning` (~540) and the `meaning written` route's
+  Information (where each `ideas` draft is written, and that the route's
+  command reads it there); S §7 gains one sentence on draft placement.
+- RF8 (D7): `session` › `start` step 3 (~4100); `session-label` › "Where
+  it is kept" (~4222); `K/docs/harness-adapters.md` lines 1 and 5.
 
 ## Specification impact
 

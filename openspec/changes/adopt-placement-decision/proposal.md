@@ -83,7 +83,9 @@ All edits are design text in K. Nothing is built.
    read related ideas and choose a follow-up's target, and the orphaned
    follow-up check read active changes through it.
 3. **Idea and follow-up drafts stay off the default branch.** The default
-   branch's `.gitignore` lists `ideas/` and `follow-ups/`. A route commits
+   branch's `.gitignore` lists `/ideas/` and `/follow-ups/`, anchored at
+   the repository root. A draft is written in the checkout of the target
+   it belongs to. A route commits
    them onto `ideas` by B3's method, which needs no checkout, with the
    old-tip guard. The command retries when the tip moved or a push was
    rejected. It rebuilds on a moved tip only when the new commits touch
@@ -141,12 +143,17 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   - Item C3 says it builds "the `osgk session` command with its `label`,
     `read` and `find` operations". After item 7 the label command is
     `osgk session-label`, and `session` has no `label` operation.
+  - Item A1d holds an open point: how uncommitted follow-up files are
+    made visible to the next action. Once drafts are ignored (item 3),
+    `git status` no longer shows them, and the same open point now covers
+    idea drafts too (design D3, "Uncommitted drafts"; Change Review round 1,
+    RF1).
 
 ## Impact
 
 - **Files:** `K/framework.md`, `K/schema/action-schema.md`,
   `K/docs/principles.md`, `K/docs/infrastructure-requirements.md`,
-  `K/docs/rule-mechanics.md`, `K/docs/harness-adapters.md`, and seven
+  `K/docs/rule-mechanics.md`, `K/docs/harness-adapters.md`, and nine
   worked-example files under `K/templates/examples/`. The design lists every passage.
 - **Readers:** the runtime items that build from this text (W1, W2, C2, C3,
   S and later). The owner reads the result through the front end.

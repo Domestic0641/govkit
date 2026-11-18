@@ -365,3 +365,91 @@ Checkpoint action: `481da452c` has had no reliance beyond this presiding
 session's own bounded recheck, and it is unpublished. So this record is
 amended into it, as the run's one durable commit, after the amendment
 safety checks.
+
+## Round 1, new count (2026-11-18): Plan Review for Change Review round 1
+
+This count starts because a Change Review finding entered Plan Review. The
+originating round is Change Review round 1 of delivery `b8360088f`
+(`findings.md`, "Change Review round 1"). One Change Update, then Plan
+Review, then Change Execute, then a return to Change Review, is one Change
+Review correction.
+
+- **Reviewed checkpoint:** the plan at `f57ffed99`, as delivered at
+  `b8360088f`.
+- **Provenance:** the automatic return from Change Execute to this planner
+  session, under the owner's execution authority.
+- **Coverage:** bounded: RF1 to RF8 and the plan passages they touch.
+  **Rigor:** Deep.
+- **Stage 1:** the Change Review isolated reviewer's findings, read in
+  `findings.md`. Plan Review runs no second Stage 1 for the same items.
+
+### Stage 2: dispositions
+
+Every item is accepted. None changes the confirmed meaning: items 1 to 7,
+the Q2 to Q9 answers and the boundaries stay as they are. So no owner
+approval is needed first, and the correction is made inside the meaning by
+a bounded Change Update. Each remedy below is the smallest that removes the
+defect, judged against the owner's criteria: no new commits to `main`, no
+new conflicts between agents, and the least added mechanism.
+
+| Item | Disposition | Correction (plan) | Alternative rejected |
+|---|---|---|---|
+| RF1 | Accept | D3: the text states that `git status`, and so fact `git.changes` and rule "Governed commits", does not show drafts under the ignored paths. The passages that promise "the next action reports them" say the next action reads the draft paths themselves. How it does so stays A1d's open point (`follow-up` Kit source), which now names idea drafts as well as follow-up files. | Specify a detection command now: that would settle part of A1d's held item, which is the roadmap lane's. |
+| RF2 | Accept | D3: the lines are anchored, `/ideas/` and `/follow-ups/`, in every passage that quotes them. | A per-directory exclude: needs host setup, as D3 (ii). |
+| RF3 | Accept | D5: `branch-cleanup` names the guards that apply to a withdrawn change: the archive branch is verified at the observed tip, the branch's worktree is clean, there are no recovery artifacts, no other worktree or running session needs the branch, and no Git operation is unresolved. The integration guards (completion tip, accepted checkpoint, exact parents) do not apply to it. The local delete is forced only after the archive branch is verified at the same tip, and the remote copy is deleted only when its tip is the one observed. | Merge the withdrawn branch somewhere before deleting it: adds commits, as D5 (vi). |
+| RF4 | Accept | D8, worked examples: the origin entry, and the idea ledger's review entry and disposition, name the idea at `a6c91d2`, the last `ideas` commit before the transition, which `change.propose` read. `9b3e5f1` stays only as the commit that records the review entry and the disposition. Later entries that read `9b3e5f1` (change ledger review, baseline) are unchanged. | Reverse the commit order: contradicts IR §3.2 item 3 (RF8 of the first count). |
+| RF5 | Accept | D2 and D5: a withdrawn change counts as active until `branch-cleanup` has moved its tip to `archive/change/<name>` on the owner's release. The `session` overview and the orphan classification state the same rule, and the window is a stated limit of the result. | Read a withdrawal record in `active-changes`: how a change is withdrawn after creation is the routing layer's and is not designed, so there is no record to read. |
+| RF6 | Accept | D1: `target-creation-check` runs at `write-meaning` only on a first run, and treats the change's own branch, as `write-meaning` defines it, as reuse, not a collision. On re-entry it is work on an existing target, and the check does not run. The rule "Before creating a target" (F:1248) says the same. | Delete the empty branch on a rerun: a destructive step for no gain. |
+| RF7 | Accept | D3 and D1: D3's placement sentence is adopted into F and IR. A draft is written in the checkout of the target it belongs to. The idea's drafts, which are the review entry, the `became` disposition and the follow-ups the idea settles, are written in the primary checkout, even when `osgk follow-up done` runs from the change's worktree. A change's own follow-ups are written in its worktree. The route's command reads each draft from that checkout. | Drafts wherever the command runs: one route's `ideas` drafts would be split across two checkouts. |
+| RF8 | Accept | D7: `session start` stores a new session's label by `session-label`'s rules, through its adapter. "Where it is kept" says the label is read and written only through `osgk`: `session-label` for the calling session, and `session start` for the session it starts. The harness-adapters intro (lines 1 and 5) names both commands. | Give `session-label` a session-reference argument: one more parameter for one caller. |
+
+The plan changes go into `design.md` (D1, D2, D3, D5, D7, D8),
+`proposal.md` (the `.gitignore` lines, plus one Boundaries note for the
+Roadmap Develop lane: A1d's open point now covers idea drafts too) and
+`tasks.md` (section 11).
+
+### Checkpoint action
+
+- **Entry route:** Change Review Stage 2, then this Stage 2, then a
+  bounded Change Update, all in the same context.
+- **Source mutation owner:** Change Execute, at `b8360088f`. It has been
+  relied on, so it is preserved.
+- **Selected action:** one linked successor with prefix `update:`. It
+  holds `findings.md`, this section and the corrected plan.
+- **Why a commit is needed:** the Change Execute session needs the exact
+  checkpoint.
+
+## Round 2, new count (2026-11-18): bounded recheck of the correction
+
+- **Reviewed:** the working-tree correction to `design.md`, `proposal.md`
+  and `tasks.md`, before its checkpoint. The record is committed with it.
+- **Coverage:** bounded: the corrected passages, and the plan passages
+  they touch. The recheck ran in this presiding session, with no helper
+  call.
+
+### Recheck
+
+| Item | Check | Result |
+|---|---|---|
+| RF1 | D3 "Uncommitted drafts" states the gap and leaves the mechanism to A1d. The proposal's Boundaries note records the widened open point for the Roadmap Develop lane. No roadmap write. | Resolved |
+| RF2 | The anchored lines are in D3, the proposal and task 11.1. The owner's unanchored words stay in `confirmed-meaning.md`, which is a record, and the earlier `evidence.md` entry, which is history. Anchoring is within "for example". | Resolved |
+| RF3 | The withdrawn-change guards in D5 cover the guards that the integration path keeps and nothing more. The forced delete has a precondition. Publication comes first, as before. | Resolved |
+| RF4 | `a6c91d2` is timeline item 6's commit, the last `ideas` commit before item 7. Item 5 makes no commit. The baselines kept at `9b3e5f1` are in later commits, so the IR §3.2 ordering holds. | Resolved |
+| RF5 | After cleanup, the withdrawn change matches no active change and no archived change. Its open follow-ups become orphaned, which is the intended result. | Resolved |
+| RF6 | A rerun after an interrupted first run still checks for every other collision, so the check keeps its protection. | Resolved |
+| RF7 | Every `ideas` draft of `change.propose` has exactly one checkout. The helper finds the primary checkout through Git's worktree list, and no new mechanism is needed. | Resolved |
+| RF8 | Removing the sense of "only" removes the contradiction without adding a parameter. D7 and D8 both name harness-adapters lines 1 and 5. | Resolved |
+
+The recheck found no newly introduced defect. The effect envelope
+(files under K), the boundaries, confirmed meaning items 1 to 7 and the Q2
+to Q9 table are unchanged. Automated Evidence 4 covers the new D8 block.
+`openspec validate --strict` is valid.
+
+### Result
+
+**Stable.** The corrected plan is Apply-ready at the checkpoint that
+carries this record. Execution authority: the owner's protected-meaning
+confirmation covers Change Execute once Plan Review is stable
+(`confirmed-meaning.md`). Next: start Change Execute for tasks 11.1 to 11.9
+in a fresh session through the session-handoff helper, with the worker
+role. Its delivery returns to Change Review round 2 (`findings.md`).
