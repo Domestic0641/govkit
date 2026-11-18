@@ -134,9 +134,11 @@ const filesUnder = (top, dir, deep) => {   // file paths below top/dir, relative
   walk(dir); return out;
 };
 // Finds the drafts not yet committed. Reads the working trees and the `ideas` tip; runs no Git command that writes.
-// Returns {drafts: [{kind: 'idea'|'follow-up', path, checkout, branch, committed: 'new'|'changed', diverged?}], unreadable: [{checkout, reason}]}.
+// Returns {drafts: [{kind: 'idea'|'follow-up', path, checkout, branch, committed: 'new'|'changed', diverged?}], stale: [{kind, path, checkout, branch}], unreadable: [{checkout, reason}]}.
+// A `changed` file whose content equals an earlier committed version of its path on the tip's history is a stale copy (CR1-1): already committed, so not a draft.
 export function listDrafts({repo, remote = 'origin'}) {
-  const t = branchTip(repo, 'ideas', {remote}), drafts = [], unreadable = [];
+  const t = branchTip(repo, 'ideas', {remote}), drafts = [], stale = [], unreadable = [];
+  const earlier = (path, blob) => git(repo, ['log', '--format=%H', ...[t.tip, t.other].filter(Boolean), '--', `:(literal)${path}`], {soft: true})?.split('\n').filter(Boolean).some(c => blobAt(repo, c, path) === blob);
   for (const wt of worktrees(repo)) {
     if (wt.bare) continue;
     if (wt.prunable || !existsSync(wt.path)) { unreadable.push({checkout: wt.path, reason: 'the folder is missing or prunable'}); continue; }
@@ -146,10 +148,11 @@ export function listDrafts({repo, remote = 'origin'}) {
       try { blob = git(wt.path, ['hash-object', '--no-filters', '--', join(wt.path, f.path)]).trim(); } catch { unreadable.push({checkout: wt.path, reason: `${f.path} disappeared or could not be read`}); continue; }
       const there = t.ref ? blobAt(repo, t.ref, f.path) : null;
       if (blob === there) continue;
+      if (there !== null && earlier(f.path, blob)) { stale.push({...f, checkout: wt.path, branch: wt.branch}); continue; }
       drafts.push({...f, checkout: wt.path, branch: wt.branch, committed: there === null ? 'new' : 'changed', ...(t.diverged ? {diverged: true} : {})});
     }
   }
-  return {drafts, unreadable};
+  return {drafts, stale, unreadable};
 }
 
 // ---- the guarded commit (design D5): B3's checkout-less method with the old-tip guard

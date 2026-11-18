@@ -1,7 +1,7 @@
 // The follow-up helper's library (design D9): add, list. Drafts are the files under follow-ups/ in a working tree; `add`, `point`,
 // `done` and `drop` use the current checkout's, and `list` reads every registered worktree's (listDrafts, D5). Committed follow-ups are the files under follow-ups/ at the `ideas` tip D5 chooses. Nothing here commits (F, `follow-up`, Effects).
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, relative, sep} from 'node:path';
 import {catalogue, parseRecord, serializeRecord, validateRecord, buildEntry, get, body, setHeader} from './records.mjs';
 import {listAt, readAt, git, listDrafts, DRAFTS_LIMIT} from './git-store.mjs';
 import {ideasRead, loadChanges, resolveTarget} from './state.mjs';
@@ -58,19 +58,18 @@ export function readFollowUp(text, id) {
 }
 // G8: nothing here detects that another session changed a committed follow-up after a draft was copied; the commit's same-path check
 // (commitFiles) is the only guard.
-// Committed follow-ups and drafts together. The drafts come from every registered worktree (D5 listDrafts); a draft that differs from the
-// committed file, or has none, is `uncommitted` and carries its checkout. Two checkouts holding different drafts of one id give two rows.
-// The array has a non-enumerable `unreadable` property: the checkouts listDrafts could not read.
+// Committed follow-ups and drafts together (D9). Every committed follow-up is a row. Each draft (a file that differs from the committed
+// one, or has none) is a row beside it, `uncommitted` and carrying its checkout; a stale copy (D5) is no draft and is ignored here.
+// Every filter judges each row by its own header lines. The array has a non-enumerable `unreadable` property: the checkouts listDrafts could not read.
 export function listFollowUps({repo, filters = {}, opts = {}}) {
-  const ideas = ideasRead(repo, opts), rows = new Map(), found = listDrafts({repo, remote: opts.remote}), drafts = new Map();
-  if (ideas) for (const p of listAt(repo, ideas.ref, 'follow-ups').filter(p => /^follow-ups\/[^/]+\.md$/.test(p))) rows.set(p.slice(11, -3), {text: readAt(repo, ideas.ref, p), checkout: null});
+  const ideas = ideasRead(repo, opts), found = listDrafts({repo, remote: opts.remote}), rows = [];
+  if (ideas) for (const p of listAt(repo, ideas.ref, 'follow-ups').filter(p => /^follow-ups\/[^/]+\.md$/.test(p))) rows.push({id: p.slice(11, -3), text: readAt(repo, ideas.ref, p), committed: true});
   for (const d of found.drafts.filter(d => d.kind === 'follow-up')) {
     let text; try { text = readFileSync(join(d.checkout, d.path), 'utf8'); } catch { continue; }   // gone since it was listed
-    const id = d.path.slice(11, -3);
-    drafts.set(id, [...(drafts.get(id) ?? []), {text, checkout: d.checkout}]);
+    rows.push({id: d.path.slice(11, -3), text, committed: false, checkout: d.checkout});
   }
-  let list = [...new Set([...rows.keys(), ...drafts.keys()])].sort().flatMap(id => (drafts.get(id) ?? [{...rows.get(id), committed: true}])
-    .map(r => ({...readFollowUp(r.text, id), uncommitted: !r.committed, source: r.committed ? 'committed' : 'draft', ...(r.checkout ? {checkout: r.checkout} : {})})));
+  let list = rows.sort((a, b) => a.id.localeCompare(b.id) || Number(b.committed) - Number(a.committed))
+    .map(r => ({...readFollowUp(r.text, r.id), uncommitted: !r.committed, source: r.committed ? 'committed' : 'draft', ...(r.checkout ? {checkout: r.checkout} : {})}));
   const f = filters;
   if (f.for) list = list.filter(x => x.status === 'open' && x.for === f.for);
   if (f.origin) list = list.filter(x => x.origin === f.origin);
@@ -98,8 +97,9 @@ const NOTE_SEP = ' · ';
 // G12: the design does not say what point, done or drop do to a follow-up that is already done or dropped, or to an unconfirmed one for done;
 // interim: point, done and drop refuse a done or dropped follow-up; done accepts an unconfirmed one.
 function draftFor(repo, id, opts) {   // the draft's path and text; a committed file is first copied into the drafts
-  const top = toplevel(repo), path = join(draftDir(top), `${id}.md`);
-  if (existsSync(path)) return {path, text: readFileSync(path, 'utf8'), copied: false};
+  const top = toplevel(repo), path = join(draftDir(top), `${id}.md`), here = relative(top, path).split(sep).join('/');
+  const isStale = listDrafts({repo, remote: opts.remote}).stale.some(s => s.checkout === top && s.path === here);   // a stale copy counts as no draft (CR1-1)
+  if (existsSync(path) && !isStale) return {path, text: readFileSync(path, 'utf8'), copied: false};
   const ideas = ideasRead(repo, opts), text = ideas ? readAt(repo, ideas.ref, `follow-ups/${id}.md`) : null;
   if (text === null) throw new Error(`no follow-up "${id}" in the drafts or on the ideas branch`);
   mkdirSync(draftDir(top), {recursive: true});

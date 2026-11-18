@@ -46,6 +46,7 @@ const commands = {
     const r = listDrafts({repo: flags.repo ?? process.cwd(), remote: flags.remote ?? 'origin'});
     if (flags.json) return JSON.stringify({...r, limit: DRAFTS_LIMIT}, null, 2);
     return [...(r.drafts.length ? r.drafts.map(d => `${d.kind} ${d.path} in ${d.checkout} (${d.branch ?? 'no branch'}) — ${d.committed}${d.diverged ? ' (local and published ideas have diverged; compared with the local one)' : ''}`) : ['no uncommitted drafts.']),
+      ...r.stale.map(d => `stale copy: ${d.path} in ${d.checkout}`),
       ...r.unreadable.map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT].join('\n');
   },
   publish(argv) {

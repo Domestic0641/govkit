@@ -3,10 +3,10 @@
 // Prints one line per section, `ok   <name>` or `FAIL <name>: <problem>`, then `<n> problems`; exits 1 on any failure.
 // All Git work happens in a new folder under the system temporary directory, removed at the end unless --keep.
 // Usage: node bin/check-records.mjs [--keep]
-import {readFileSync, readdirSync, statSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync, realpathSync} from 'node:fs';
+import {readFileSync, readdirSync, statSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync, realpathSync, symlinkSync} from 'node:fs';
 import {join, dirname, relative} from 'node:path';
 import {tmpdir} from 'node:os';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {git, changeBranches, archiveBranches, readChangeFile, archivedChange, readAt, listAt, branchTip, defaultRef, listDrafts, DRAFTS_LIMIT, commitFiles, publishBranch, ConflictError} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, pointFollowUp, doneFollowUp, dropFollowUp, HEADINGS} from './lib/follow-ups.mjs';
@@ -544,15 +544,25 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
     { try { fn(); problems.push(`${name}: not refused`); } catch { /* refused */ } }
   eq('the draft now differs from the committed file', listFollowUps({repo, opts: O}).filter(x => x.uncommitted).map(x => x.id).sort(), ids([{id: id.one}, {id: id.five}, {id: id.four}]));
   // filters after the verbs (drafts count): one is now for a new idea, five is done, four is dropped
-  eq('--new-idea after the verbs', L(repo, {newIdea: true}), [id.one]);
-  eq('--for a change after done', L(repo, {for: 'change x'}), []);
+  eq('--new-idea after the verbs: the committed row and the draft row, each by its own header lines', L(repo, {newIdea: true}), ids([{id: id.four}, {id: id.one}]));
+  eq('--for a change after done: the committed row is still open; the done draft is not', listFollowUps({repo, filters: {for: 'change x'}, opts: O}).map(x => [x.id, x.uncommitted]), [[id.five, false]]);
   eq('--orphaned after the verbs', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   // commit the drafts, publish, and list from a second clone that has only origin/ideas
   commitFiles({repo, branch: 'ideas', paths: [id.one, id.five, id.four].map(i => `follow-ups/${i}.md`), message: 'pointed, done, dropped\n'});
-  // the worktree's old copies of the three follow-ups now differ from what was committed from the main checkout: listed, with their checkout
-  eq('the worktree\'s three stale copies are listed as uncommitted in the worktree', listFollowUps({repo, opts: O}).filter(x => x.uncommitted).map(x => [x.id, x.checkout]).sort(), [id.one, id.five, id.four].map(i => [i, wt]).sort());
-  for (const i of [id.one, id.five, id.four]) rmSync(join(wt, 'follow-ups', `${i}.md`));
-  if (listFollowUps({repo, opts: O}).some(x => x.uncommitted)) problems.push('after the commit and the removal of the stale copies no draft should differ');
+  // Stale copies (Change Review round 1, CR1-1): the worktree still holds the three files it committed first; each equals an earlier committed
+  // version of its path, so none is a draft. They are not deleted by hand.
+  const staleAt = r => listDrafts({repo: r}).stale.map(x => [x.path.slice(11, -3), x.checkout === wt ? 'wt' : x.checkout]).sort();
+  eq('Stale copies: listDrafts gives the three files of the worktree as stale copies and no draft', [staleAt(repo), listDrafts({repo}).drafts.length], [[id.one, id.five, id.four].map(i => [i, 'wt']).sort(), 0]);
+  eq('Stale copies: `record.mjs drafts` lists them as stale copies, in the JSON too', [execFileSync('node', [join(K, 'bin/record.mjs'), 'drafts', '--repo', repo], {encoding: 'utf8'}).split('\n').filter(l => l.startsWith('stale copy: ')).sort(), JSON.parse(execFileSync('node', [join(K, 'bin/record.mjs'), 'drafts', '--repo', repo, '--json'], {encoding: 'utf8'})).stale.length],
+    [[id.one, id.five, id.four].map(i => `stale copy: follow-ups/${i}.md in ${wt}`).sort(), 3]);
+  eq('Stale copies: `follow-up list` shows each committed row once, with its new status', [listFollowUps({repo, opts: O}).filter(x => [id.one, id.five, id.four].includes(x.id)).map(x => [x.id, x.status, x.uncommitted]).sort()], [[[id.five, 'done', false], [id.four, 'dropped', false], [id.one, 'open', false]].sort()]);
+  eq('Stale copies: --for, --new-idea and --orphaned read the committed state', [L(repo, {for: 'change x'}), L(repo, {for: 'idea live'}), L(repo, {newIdea: true}), L(repo, {orphaned: true})],
+    [[], [id.six], [id.one], ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}])]);
+  // point run in the worktree replaces the stale copy with the committed file before it edits
+  const stalePoint = pointFollowUp({repo: wt, id: id.one, destination: 'idea live', owner: 'again from the worktree', date: '2026-11-21', opts: O}), sp = lines(stalePoint.path);
+  eq('Stale copies: point replaced the stale copy with the committed file (header lines from the commit, then its own)', [stalePoint.copied, sp.includes('pointed from new idea: other to idea live on 2026-11-21'), sp.includes('pointed from idea live to new idea: other on 2026-11-20')], [true, true, true]);
+  rmSync(stalePoint.path);   // discard that draft; the other two stale copies stay where they are
+  if (listFollowUps({repo, opts: O}).some(x => x.uncommitted)) problems.push('after the commit no follow-up should be uncommitted, with the stale copies left in place');
   publishBranch({repo, remote: 'origin', beforePush: ({repo: r, remote}) => pushGuard(r, remote)});
   const clone = scratchClone(bareDir, 's10-clone', {origin: bareDir});
   if (revParseLocal(clone, 'refs/heads/ideas')) problems.push('the second clone should have only origin/ideas');
@@ -597,7 +607,7 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   eq('listDrafts before the commit', sum(dr), [`follow-up|follow-ups/${id.six}.md|main|main|changed`, `follow-up|follow-ups/${id.six}.md|wt2|detached|changed`, `follow-up|follow-ups/${ten}.md|wt2|detached|new`, 'idea|ideas/live/deep/extra.md|wt2|detached|new', 'idea|ideas/live/notes.md|main|main|changed'].sort());
   eq('listDrafts: the checkout it could not read', dr.unreadable.map(u => u.checkout), [wt3]);
   const lst = listFollowUps({repo, opts: O}), six = lst.filter(x => x.id === id.six);
-  eq('follow-up list: two different drafts of one id are both listed, each with its checkout', six.map(x => [name(x.checkout), x.for, x.uncommitted]).sort(), [['main', 'idea ghost', true], ['wt2', 'idea shut', true]]);
+  eq('follow-up list: the committed row and both different drafts of one id are listed, each with its checkout', six.map(x => [name(x.checkout), x.for, x.uncommitted]).sort(), [['main', 'idea ghost', true], ['wt2', 'idea shut', true], [null, 'idea live', false]].sort());
   eq('follow-up list: a draft from another worktree', lst.filter(x => x.id === ten).map(x => [name(x.checkout), x.status, x.uncommitted]), [['wt2', 'open', true]]);
   const flText = node('follow-up.mjs', 'list', '--repo', repo, '--default', 'main');
   if (!flText.includes(`[uncommitted in ${wt2}]`) || !flText.includes(DRAFTS_LIMIT) || !flText.includes(`not readable: ${wt3}`)) problems.push('follow-up list: the text lacks an uncommitted mark, the host-limit line or the unreadable checkout');
@@ -607,14 +617,30 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   if (!seqText.includes(`  uncommitted: ideas/live/notes.md in ${repo}`) || !seqText.includes(`  uncommitted: ideas/live/deep/extra.md in ${wt2}`) || !seqText.includes(DRAFTS_LIMIT)) problems.push('sequence-status: the text lacks the finding lines or the host-limit line');
   const before = {text: node('record.mjs', 'drafts', '--repo', repo), json: JSON.parse(node('record.mjs', 'drafts', '--repo', repo, '--json'))};
   if (before.json.drafts.length !== 5 || before.json.unreadable.length !== 1 || before.json.limit !== DRAFTS_LIMIT || !before.text.includes(DRAFTS_LIMIT)) problems.push(`record.mjs drafts before the commit: ${before.json.drafts.length} drafts, ${before.json.unreadable.length} unreadable`);
-  // commit them: the other worktrees' copies of the pointed follow-up are dropped (they would be stale), the main checkout's is committed
-  for (const d of [wt, wt2]) rmSync(join(d, 'follow-ups', `${id.six}.md`));
+  // commit them. The worktree `wt` keeps its older copy of the pointed follow-up: it becomes a stale copy, with no hand deletion.
+  // wt2's pointed copy is a different draft that was never committed; it is discarded by hand, as an owner would.
+  rmSync(join(wt2, 'follow-ups', `${id.six}.md`));
   commitFiles({repo, branch: 'ideas', paths: ['ideas/live/notes.md', `follow-ups/${id.six}.md`], message: 'notes and a pointed follow-up\n'});
   commitFiles({repo: wt2, branch: 'ideas', paths: ['ideas/live/deep/extra.md', `follow-ups/${ten}.md`], message: 'from wt2\n'});
   const after = {text: node('record.mjs', 'drafts', '--repo', repo), json: JSON.parse(node('record.mjs', 'drafts', '--repo', repo, '--json'))};
-  if (after.json.drafts.length !== 0 || !after.text.startsWith('no uncommitted drafts.') || after.json.unreadable.length !== 1) problems.push(`record.mjs drafts after the commit: ${after.json.drafts.length} drafts`);
+  if (after.json.drafts.length !== 0 || !after.text.startsWith('no uncommitted drafts.') || after.json.unreadable.length !== 1 || after.json.stale.length !== 3 || !after.text.includes(`stale copy: follow-ups/${id.six}.md in ${wt}`)) problems.push(`record.mjs drafts after the commit: ${after.json.drafts.length} drafts, ${after.json.stale.length} stale copies`);
   if (listFollowUps({repo, opts: O}).some(x => x.uncommitted) || node('sequence-status.mjs', '--repo', repo, '--default', 'main').includes('uncommitted:')) problems.push('after the commit a follow-up or a finding line is still uncommitted');
   eq('after the commit the pointed id is one row', listFollowUps({repo, opts: O}).filter(x => x.id === id.six).map(x => x.for), ['idea ghost']);
+  // ---- Automated Evidence 10 as the plan words it (Change Review round 1, CR1-2): an idea draft in the primary checkout and a follow-up
+  // draft in the `change/x` worktree; every command runs from a worktree on `change/y`, before and after the commit.
+  const wy = join(tmp, 's10-wy'), ward = add(wt, 'idea live', 'eleven', 'yes');
+  git(repo, ['worktree', 'add', '-q', '-b', 'change/y', wy]);
+  w(repo, 'ideas/live/notes.md', 'v3\n');
+  const fromY = {drafts: JSON.parse(node('record.mjs', 'drafts', '--repo', wy, '--json')), text: node('record.mjs', 'drafts', '--repo', wy),
+    list: listFollowUps({repo: wy, opts: O}), seq: sequenceStatus(wy, O).sequences.find(x => x.idea === 'live'), seqText: node('sequence-status.mjs', '--repo', wy, '--default', 'main')};
+  eq('from change/y: record.mjs drafts lists the idea draft and the follow-up draft, each with its checkout', fromY.drafts.drafts.map(d => `${d.path}|${name(d.checkout) === wt ? 'change/x worktree' : name(d.checkout)}`).sort(), [`follow-ups/${ward}.md|change/x worktree`, 'ideas/live/notes.md|main'].sort());
+  if (!fromY.text.includes(`follow-up follow-ups/${ward}.md in ${wt}`) || !fromY.text.includes(`idea ideas/live/notes.md in ${repo}`)) problems.push('from change/y: the drafts text lacks a draft or its checkout');
+  eq('from change/y: follow-up list gives the follow-up draft as uncommitted, with its checkout', fromY.list.filter(x => x.uncommitted).map(x => [x.id, x.checkout]), [[ward, wt]]);
+  eq('from change/y: sequence-status prints the idea draft as a finding and the status is unchanged', [fromY.seq.items.map(x => x.status), fromY.seq.drafts.map(d => d.path), fromY.seqText.includes(`  uncommitted: ideas/live/notes.md in ${repo}`)], [['not started'], ['ideas/live/notes.md'], true]);
+  eq('from change/y: the stale copies are no finding (neither a draft row nor a sequence finding)', [fromY.seqText.includes('follow-ups/'), fromY.drafts.stale.length > 0], [false, true]);
+  commitFiles({repo, branch: 'ideas', paths: ['ideas/live/notes.md'], message: 'notes v3\n'}); commitFiles({repo: wt, branch: 'ideas', paths: [`follow-ups/${ward}.md`], message: 'a follow-up from change/x\n'});
+  const afterY = {drafts: JSON.parse(node('record.mjs', 'drafts', '--repo', wy, '--json')), list: listFollowUps({repo: wy, opts: O}), seqText: node('sequence-status.mjs', '--repo', wy, '--default', 'main')};
+  eq('from change/y after the commit: none is uncommitted', [afterY.drafts.drafts.length, afterY.list.some(x => x.uncommitted), afterY.seqText.includes('uncommitted:'), afterY.list.filter(x => x.id === ward).length], [0, false, false, 1]);
   const bare = scratchRepo('s10-noideas'); w(bare, 'ideas/a/idea.md', 'x\n');
   eq('no ideas branch anywhere: every draft is new', sum(listDrafts({repo: bare})), [`idea|ideas/a/idea.md|${bare}|main|new`]);
   draftsOutput = `$ node bin/record.mjs drafts --repo <scratch>   (before the commit)\n${before.text.split(tmp).join('<tmp>')}\n\n$ node bin/record.mjs drafts --repo <scratch>   (after the commit)\n${after.text.split(tmp).join('<tmp>')}`;
@@ -665,6 +691,20 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   same('closed without an intent entry', st([disp('withdrawn')], false), {state: 'closed'});
   same('different outcomes (G11)', st([disp('withdrawn'), disp('realized')]), {state: 'undetermined', gap: 'G11'});
   same('the same outcome twice', st([disp('withdrawn'), disp('withdrawn')]), {state: 'closed', outcome: 'withdrawn'});
+  // an unknown change's ledger is not read (Change Review round 1, CR1-4): a merged change/<name> branch with no archive folder is `unknown`,
+  // and its origin entry makes neither the item `underway` nor the idea `started`
+  {
+    const r = scratchRepo('s11-unknown'), O11 = {defaultRef: 'main'};
+    commitFile(r, 'README.md', 'x\n'); git(r, ['push', '-q', 'origin', 'main']);
+    git(r, ['checkout', '-q', '-b', 'change/m']);
+    commitFile(r, 'openspec/changes/m/ledger.md', appendEntry(cat, null, {...sampleSpec(cat.def('change-ledger', 'origin')), target: {change: 'm'}, props: {idea: 'i', item: '1'}}).text, 'origin of m');
+    git(r, ['checkout', '-q', 'main']); git(r, ['merge', '-q', '--ff-only', 'change/m']);
+    const ideaText = appendEntry(cat, null, {...sampleSpec(cat.def('idea', 'intent')), target: {idea: 'i'}, props: {}}).text;
+    mkdirSync(join(r, 'ideas/i'), {recursive: true}); writeFileSync(join(r, 'ideas/i/idea.md'), ideaText);
+    commitFiles({repo: r, branch: 'ideas', paths: ['ideas/i/idea.md'], message: 'idea i\n'});
+    same('unknown: a merged branch and no archive folder', loadChange(r, 'm', O11), {state: 'unknown', origin: null, completed: false, reads: []});
+    same('the idea is not started by an unknown change', loadIdea(r, 'i', O11), {state: 'not started', changes: []});
+  }
   // facts from a ledger and the latest sequence
   const origin = appendEntry(cat, null, {...sampleSpec(cat.def('change-ledger', 'origin')), target: {change: 'c'}, props: {idea: 'i', item: '3'}}).text;
   const done = appendEntry(cat, origin, sampleSpec(cat.def('change-ledger', 'completion'))).text;
@@ -779,6 +819,19 @@ section(12, 'contract printing and F edits: each command prints its Definition a
     if (count(kit, 'under the repository policy. ' + three) !== 1) problems.push('follow-up: the Kit source does not carry the appended text right after "…under the repository policy."');
     if (def.includes('A1d') && /left open for roadmap item A1d/.test(def)) problems.push('follow-up: a "left open for roadmap item A1d" sentence is still in the Definition');
     if (count(F, 'left open for roadmap item A1d') !== 1 || !/\*\*Governed commits\.\*\*[^\n]*left open for roadmap item A1d/.test(F)) problems.push('F: the one remaining "left open for roadmap item A1d" is not the routing.focus sentence (gap G18)');
+  }
+  // ---- the entry guard (Change Review round 1, CR1-3): each of the five commands prints its output when run through a symlink and from a
+  // path that contains a space. A symlink is resolved by node, so the guard compares real paths.
+  {
+    const dir = join(tmp, 's12 guard dir'), link = join(tmp, 's12-guard-link'); mkdirSync(dir, {recursive: true});
+    rmSync(link, {force: true, recursive: true}); symlinkSync(join(K, 'bin'), link, 'dir');
+    for (const [name, args] of [['follow-up', ['help']], ['sequence-status', ['--help']], ['ledger-query', ['help']], ['chain-reader', ['help']], ['idea-state', ['help']]]) {
+      mkdirSync(join(dir, 'bin'), {recursive: true}); rmSync(join(dir, `${name}-link.mjs`), {force: true}); symlinkSync(join(K, 'bin', `${name}.mjs`), join(dir, `${name}-link.mjs`));
+      for (const [how, path] of [['a symlinked folder', join(link, `${name}.mjs`)], ['a symlink to the file, in a folder with a space', join(dir, `${name}-link.mjs`)]]) {
+        const r = spawnSync('node', [path, ...args], {encoding: 'utf8'});
+        if (!r.stdout.includes('usage')) problems.push(`${name} printed no usage through ${how}: stdout ${JSON.stringify(r.stdout.slice(0, 80))}, stderr ${JSON.stringify(r.stderr.slice(0, 80))}`);
+      }
+    }
   }
   return problems;
 });

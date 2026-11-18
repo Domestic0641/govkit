@@ -311,7 +311,7 @@ reopened. Run every check from K.
 
 ## 12. Change Review round 1 corrections
 
-- [ ] 12.1 Stale copies (design D5 and D9, CR1-1). In `listDrafts`,
+- [x] 12.1 Stale copies (design D5 and D9, CR1-1). In `listDrafts`,
   classify a `changed` file whose content equals an earlier committed
   version of that path on the tip's history as `stale`, and return the
   stale copies separately. `record.mjs drafts` prints them as
@@ -324,30 +324,30 @@ reopened. Run every check from K.
     Remove the hand deletion of the leftover copies before the commit,
     and update the assertions that relied on a draft replacing the
     committed row.
-- [ ] 12.2 Run the planned Automated Evidence 10 case (CR1-2): the idea
+- [x] 12.2 Run the planned Automated Evidence 10 case (CR1-2): the idea
   draft in the primary checkout, the follow-up draft in the `change/x`
   worktree, and `record.mjs drafts`, `follow-up list` and
   `sequence-status` run from a worktree on `change/y`, before and after
   the commit.
   - Proof: section 10 prints `ok`. `evidence.md` records the run and
     notes that 10.4 had run every command from the primary checkout.
-- [ ] 12.3 Use `pathToFileURL(resolve(process.argv[1])).href` for the
+- [x] 12.3 Use `pathToFileURL(resolve(process.argv[1])).href` for the
   "run as a script" test in `follow-up.mjs`, `sequence-status.mjs`,
   `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs` (CR1-3).
   - Proof: a check case runs one of them through a symlink and through a
     path that contains a space, and each prints its output.
-- [ ] 12.4 `state.mjs` `loadChange` reads no ledger for an `unknown`
+- [x] 12.4 `state.mjs` `loadChange` reads no ledger for an `unknown`
   change, as D6 says (CR1-4).
   - Proof: a section 11 fixture with a merged `change/<name>` branch and
     no archive folder; the change's origin entry does not make the item
     `underway` or the idea `started`.
-- [ ] 12.5 `K/README.md` (CR1-5.1 to .3). Say that each command prints
+- [x] 12.5 `K/README.md` (CR1-5.1 to .3). Say that each command prints
   the rest of its Definition when there is one, and that for `record.mjs`
   only `write` is an F command. Split the "Records" paragraph by subject
   and wrap it like the rest of the README. Run the same-context rewrite
   over the new text and record it in `evidence.md`.
   - Proof: the README reread against D10; the reconciliation is recorded.
-- [ ] 12.6 Run the full set as in 11.10, and the whitespace check.
+- [x] 12.6 Run the full set as in 11.10, and the whitespace check.
   - Proof: as 11.10. Checkpoint, and return to the planner for Change
     Review round 2.
 

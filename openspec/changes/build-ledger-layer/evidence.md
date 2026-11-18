@@ -828,3 +828,84 @@ At `62a4480ba`, from `openspec-kit2/`:
 - `git status --short`: empty.
 
 The findings and their dispositions are in `findings.md`, round 1.
+
+## 12.1 Stale copies (CR1-1; design D5, D9, D12 §10)
+
+- `git-store.mjs` `listDrafts` classifies a `changed` file whose blob equals an earlier committed version of
+  that path on the `ideas` tip's history (both tips when diverged) as `stale`, and returns
+  `{drafts, stale, unreadable}`. `record.mjs drafts` prints `stale copy: <path> in <checkout>` and gives
+  `stale` in its JSON. `sequence-status` and `follow-up list` read only `drafts`.
+- `follow-ups.mjs` `listFollowUps` lists every committed row and every draft beside it, and filters each row
+  by its own header lines. `draftFor` (so `point`, `done`, `drop`) replaces a stale copy with the committed
+  file before editing.
+- Section 10: the hand deletion of the leftover copies before the commit is gone for the worktree `wt`
+  (they are now stale copies). The one hand deletion left is wt2's pointed copy of follow-up six, a
+  different draft that was never committed, so it is not stale. Assertions that relied on a draft
+  replacing the committed row were updated: `--new-idea` and `--for` after the verbs now give the committed
+  row and the draft row, and the two-drafts case also lists the committed row. New "Stale copies"
+  assertions: `listDrafts` gives three stale copies and no draft; `record.mjs drafts` text and JSON; the
+  committed rows once with the new status; `--for`, `--new-idea` and `--orphaned` read the committed state;
+  `point` run in `wt` replaces the stale copy (copied, both clauses present).
+- Before the section 10 update the check failed with the four expected assertions (4 problems); after, section 10 prints `ok`.
+
+## 12.2 Automated Evidence 10 as planned (CR1-2)
+
+- Section 10 now also runs the planned case: an idea draft in the primary checkout, a follow-up draft in
+  the `change/x` worktree, and `record.mjs drafts`, `follow-up list` and `sequence-status` run with
+  `--repo` set to a worktree on `change/y`, before and after both are committed with `commitFiles`. Before:
+  both drafts listed with their checkouts; the follow-up is `uncommitted`; the idea draft is a
+  `sequence-status` finding and the item status is unchanged; the stale copies are no finding. After: no
+  draft, no finding, the follow-up one row.
+- Departure noted: task 10.4 had run every command from the primary checkout and put the new follow-up
+  draft in a detached worktree (CR1-2). The earlier cases are kept; this one is added.
+- `node bin/check-records.mjs` section 10 prints `ok`.
+
+## 12.3 Entry guards (CR1-3)
+
+- `follow-up.mjs`, `sequence-status.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs` use
+  `process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href`.
+- Correction of the planned wording: the task names `pathToFileURL(resolve(process.argv[1])).href`. Run
+  through a symlink to the file, that form is still false, because node sets `import.meta.url` to the real
+  path (observed: false through a symlink, true directly). The proof the task asks for (each prints its
+  output through a symlink) needs `realpathSync`, so it is added. The old guard printed nothing through
+  a symlink (observed on a copy of the old `idea-state.mjs`).
+- Section 12: each of the five prints its usage through a symlinked folder and through a symlink to the file in a folder whose name has a space. Prints `ok`.
+
+## 12.4 No ledger for an unknown change (CR1-4; D6)
+
+- `state.mjs` `loadChange` reads no ledger for a `withdrawn` or `unknown` change.
+- Section 11: a scratch repository with `change/m` merged into `main`, an origin entry naming idea `i` item
+  1, and no archive folder. `loadChange` gives `unknown`, origin `null`, no reads; `loadIdea` gives `not started`.
+  With the fix reverted the fixture fails with three problems (observed), restored and passing.
+
+## 12.5 `K/README.md` (CR1-5.1 to .3)
+
+- Target: the "Records" section of `openspec-kit2/README.md`, from "`record.mjs` also commits files" to
+  "tools report them as `undetermined`". Reader: someone running the ledger commands for the first time;
+  they need to know what each command prints and what a stale copy is. Written over the old paragraph.
+- CR1-5.1: the contract sentence no longer lists `record.mjs` and `sequence-status.mjs` among the commands
+  that print a contract. It says each command whose Definition has more than its first paragraph prints
+  the rest at use (usage, output, each refusal; `--json` nothing more), names `follow-up`, `ledger-query`,
+  `chain-reader` and `idea-state`, says `sequence-status` has nothing more to print yet, and says that of
+  `record.mjs` only `write` is an F command (`record-header`). Checked against `record.mjs` (contract
+  printed for `write` only), `contractText('sequence-status') === ''` (section 12) and D10.
+- CR1-5.2: one paragraph of four subjects is now five short ones (`record.mjs commit` and `publish`; the
+  `follow-up.mjs` verbs; `drafts` and stale copies; contract printing; derived state and gaps), wrapped
+  at about 80 columns like the rest of the README. No line is over 80 characters.
+- Same-context rewrite (producer reconciliation): meaning kept: every command, option, file name, the
+  host-limit statement, the gap pointer and `--json` rule. Added: the stale-copy sentence, from D5 and D9
+  as revised for CR1-1 (12.1). Nothing removed except the wrong sentence. No claim about F beyond D10;
+  CR1-5.5 (F's `follow-up` wording) is gap G19, not changed here. This also covers CR1-5.3, the missing
+  reconciliation record for group 11's README text: the rows and the Records block of 11.9 are unchanged
+  and were reread against D10 here.
+- Proof: README reread against D10: it agrees. No test covers prose.
+
+## 12.6 Full rerun on the final tree
+
+- `node bin/check-records.mjs`: sections 1 to 15 `ok`, `0 problems` (section 8 still reads `001383614`).
+- `node bin/check-framework.mjs`: 41 `ok`, no failure.
+- `node bin/check-server.mjs`: `0 problems`.
+- D4 search (same `grep` as 11.10): one hit, `bin/check-records.mjs:130`, the refusal case.
+- `openspec validate build-ledger-layer --strict`: `Change 'build-ledger-layer' is valid`.
+- `git diff --cached --check $(git merge-base HEAD origin/main)` over the staged paths: exit 0, no whitespace error.
+- No edit to `openspec-kit2/framework.md` (F) in group 12.

@@ -1,7 +1,9 @@
 // Writes and lists the files of the project's follow-up list (design D9). Run it from the checkout where the action runs.
 // Usage: node bin/follow-up.mjs add … | list …   (see `node bin/follow-up.mjs help`)
 // Exit codes: 0 success; 1 refused or failed (one line on stderr names the cause); 2 unknown command or option.
-import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {readFileSync, realpathSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {contractBlock, withContract} from './lib/contract.mjs';
 import {DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
@@ -64,7 +66,7 @@ export const commands = {
   },
 };
 const [cmd, ...args] = process.argv.slice(2);
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
   const json = args.includes('--json'), usage = withContract(USAGE, 'follow-up');   // the contract is printed at use; with --json nothing more
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
   if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${usage}`); process.exit(2); }

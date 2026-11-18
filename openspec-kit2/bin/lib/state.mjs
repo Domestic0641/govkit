@@ -69,10 +69,10 @@ export function changeNames(repo, opts = {}) {
   for (const d of childrenAt(repo, def, 'openspec/changes/archive')) { const m = d.match(/^\d{4}-\d\d-\d\d-(.+)$/); if (m) names.add(m[1]); }
   return [...names].sort();
 }
-// A withdrawn change is listed with its state, but its ledger is not read (design D6).
+// A withdrawn or unknown change is listed with its state, but its ledger is not read (design D6: origin and completion entries come only from active and archived changes).
 export function loadChange(repo, name, opts = {}, branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts)) {
   const st = changeState({archived: archivedChange(repo, name, opts) !== null, branch: branches.find(b => b.name === name), withdrawn: archives.some(b => b.name === name)});
-  const reads = st.state === 'withdrawn' ? [] : readChangeFile(repo, name, 'ledger.md', opts), facts = reads.map(r => ledgerFacts(ledgerText(r)));
+  const reads = ['withdrawn', 'unknown'].includes(st.state) ? [] : readChangeFile(repo, name, 'ledger.md', opts), facts = reads.map(r => ledgerFacts(ledgerText(r)));
   return {name, ...st, origin: facts.map(f => f.origin).find(Boolean) ?? null, completed: facts.some(f => f.completed), reads: reads.map(r => ({source: r.source, tip: r.tip, ref: r.ref}))};
 }
 export function loadChanges(repo, opts = {}) {

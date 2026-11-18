@@ -93,16 +93,31 @@ node bin/check-records.mjs                                      # every check; e
 
 `record.mjs` also commits files to a branch without checking it out
 (`commit`) and publishes the `ideas` branch with a retry that never forces
-(`publish`); `node bin/record.mjs help` shows every form. `follow-up.mjs`
-has five verbs: `add`, `list`, `point`, `done` and `drop` (`node
-bin/follow-up.mjs help`). `record.mjs drafts` lists the files under `ideas/` and the `*.md` files directly
-under `follow-ups/` that differ from, or are missing at, the `ideas` tip, in the
-primary checkout and in every worktree registered with the repository; it sees
-only this host's worktrees, so a draft on another host or in a clone that is
-not a worktree is not found, and the output says so. `record.mjs`, `follow-up.mjs`, `sequence-status.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs` print their contract, the part of their Definition in `framework.md` after the first paragraph, in their usage text, with their output and with each refusal; `--json` prints nothing more. State is always derived
-from the records and never written. Cases the design text does not settle are listed in
-`design-gaps.md` of the change `build-ledger-layer`, and the tools report them
-as `undetermined` with the gap id.
+(`publish`); `node bin/record.mjs help` shows every form.
+
+`follow-up.mjs` has five verbs: `add`, `list`, `point`, `done` and `drop`
+(`node bin/follow-up.mjs help`).
+
+`record.mjs drafts` lists the files under `ideas/` and the `*.md` files
+directly under `follow-ups/` that differ from, or are missing at, the `ideas`
+tip, in the primary checkout and in every worktree registered with the
+repository. A file that equals an earlier committed version of its path is not
+a draft: `drafts` lists it as a stale copy so that it can be deleted, and
+`follow-up list` and `sequence-status` ignore it. Only this host's worktrees
+are seen, so a draft on another host or in a clone that is not a worktree is
+not found, and the output says so.
+
+Each command whose Definition in `framework.md` has more than its first
+paragraph prints the rest of it at use: in its usage text, with its output and
+with each refusal. `--json` prints nothing more. This holds for
+`follow-up.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs`.
+`sequence-status.mjs` has no more to print yet. Of `record.mjs`, only `write`
+is an F command (`record-header`), so only it prints a contract.
+
+State is always derived from the records and never written. Cases the design
+text does not settle are listed in `design-gaps.md` of the change
+`build-ledger-layer`, and the tools report them as `undetermined` with the gap
+id.
 
 `check-records.mjs` works in a temporary folder and never pushes outside it.
 Its replay of the roadmap `action-framework` at commit `001383614` reads
