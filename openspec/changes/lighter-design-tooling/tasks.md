@@ -143,7 +143,7 @@ ends in one commit that leaves the checkers clean.
 Follow the protocol exactly. It fixes every text sent to a test session,
 the owner replies, the scoring rows and the limits.
 
-- [ ] 7.1 Write `evidence/held-rules.mjs` with its `--selftest` (the
+- [x] 7.1 Write `evidence/held-rules.mjs` with its `--selftest` (the
   protocol, section 11; design D10). Proof:
   `node evidence/held-rules.mjs --selftest` passes, and the three known
   answers are in the script beside their inputs.
