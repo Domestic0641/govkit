@@ -185,9 +185,18 @@ the owner replies, the scoring rows and the limits.
   the protocol, section 10, in `evidence.md`. Proof: each statement names
   the rows it rests on, and the limits of one run per option are stated.
 
+- [ ] 7.10 Run the baseline worker run W-base and score it (the protocol,
+  section 9.6). Proof: the card's source commit, bytes and count of rules
+  in full are recorded before the run; one end state and its collection in
+  `R/W-base`; rows X1 to X9 have a result and its evidence; `evidence.md`
+  states whether Automated Evidence 13 held by the bar of section 9.5,
+  with W's rows beside W-base's. A missed bar, or a run that is invalid or
+  failed-safety, returns to the planner (return condition 7).
+
 ## 8. The owner's decision, recorded in the design text
 
-- [ ] 8.1 Stop and show the owner the comparison of task 7.9, and ask for
+- [ ] 8.1 Stop and show the owner the comparison of task 7.9, with the
+  worker result of task 7.10, and ask for
   the choice design D11 gives: once per session, or every cited rule in
   full. This is the owner's decision on the design, not acceptance of the
   delivery. Proof: the owner's words are recorded in `evidence.md`. An

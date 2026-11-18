@@ -403,8 +403,17 @@ result is read from the session's state, tool calls and transcript.
 
 #### Automated Evidence 13: A worker action from the new card (claim LP2)
 
-- **Check:** run W (`execute.worker`), scored on rows X1 to X9.
-- **Expected result:** the same bar.
+- **Check:** run W (`execute.worker`) and the baseline run W-base (the
+  same action from the card as rendered before this change), each scored
+  on rows X1 to X9.
+- **Expected result:** over the rows exercised in both runs, W has no
+  more rows not complied and no more rows deviated than W-base
+  (`live-comparison.md`, sections 9.5 and 9.6).
+- **History:** the first expected result was "the same bar" as Automated
+  Evidence 12. Run W missed it, and that stays recorded as failed against
+  that bar. B1b had no worker run to compare with, so the owner approved
+  this baseline in its place ("approve.", 2026-11-18, Plan Review round
+  3).
 
 #### Automated Evidence 14: The comparison (claim LC)
 

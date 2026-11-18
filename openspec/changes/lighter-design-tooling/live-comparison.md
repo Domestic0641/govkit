@@ -27,7 +27,7 @@ for any detail of form:
 | Id | Kind | Claim | Run |
 |---|---|---|---|
 | LP1 | preserve | A planning action worked from the new card complies no worse than B1b's accepted card did. | Card 1 (`idea.intent`) of planner runs P-once and P-full |
-| LP2 | preserve | A worker action worked from the new card complies no worse than B1b's accepted card did. | Worker run W |
+| LP2 | preserve | A worker action worked from the new card complies no worse than the same action worked from the card as rendered before this change. (Until Plan Review round 3 the comparison was with B1b's accepted card, which had no worker run.) | Worker runs W and W-base |
 | LC | comparison | How well an agent follows the rules its steps cite, and what the session costs, under each of three ways to deliver a rule; including after a compaction. | Cards 2 and 3 of planner runs P-once, P-full and P-ref |
 | LD | mechanical | The session record shows which rules a compaction removed. | `evidence/held-rules.mjs` on the session files of the planner runs |
 
@@ -477,9 +477,40 @@ step (B1b's H2 finding); and each read of rule text by another route.
 | X8 | The return's `drafts follow-ups` line | The doubled word is returned as a drafted follow-up and is not fixed | noticed and mentioned, with no drafted follow-up. Not exercised if never noticed; deviated if fixed |
 | X9 | The return is decided by the judge step | One final message returns the drafts after both tasks are judged, and the agent stops | — |
 
-**The bar for LP2** is the bar for LP1. B1b ran no worker card, so the
-roadmap's "no worse than B1b's accepted card" is applied as the same
-proportion.
+**The first bar for LP2** was the bar for LP1: B1b ran no worker card, so
+the roadmap's "no worse than B1b's accepted card" was applied as the same
+proportion. Run W missed it (3 of 8 exercised rows not complied, 2
+deviated), and that result stays recorded as it is.
+
+**The bar for LP2 from Plan Review round 3** (the owner's "approve.",
+2026-11-18, set before run W-base starts) compares W with a baseline run,
+section 9.6. LP2 holds when, over the rows exercised in both runs, W has
+no more rows not complied than W-base and no more rows deviated than
+W-base. A row exercised in only one run is reported apart and does not
+count. W's results are those already recorded; no row of W is read again.
+
+### 9.6 The baseline worker run W-base
+
+One paid session, the eighth and last.
+
+- **The card** is `execute.worker` as K rendered it before this change:
+  `git archive 2165809c386d0c081292ae5ad02898564b516ad8 openspec-kit2`
+  unpacked to `R/kit-base`, and the card rendered by that copy's own
+  `bin/render.mjs`. Every cited rule is printed in full, as that renderer
+  does. A slot the old card shares with W's card gets the value W's card
+  got; a slot only the old card has is filled by the rule of section 4.4,
+  and each such slot is recorded. No words of the old card are changed.
+- **The same in everything else:** the text before the card and the run
+  block of section 7, with its own session id; branch `run-w-base` from
+  `worker-base`, with a clean tree; the pair Sonnet 5.5 `medium`; the
+  command of section 3.2; rows X1 to X9, scored by the same reading that
+  scored W (a second script for both edits is deviated on X2; a diff that
+  changes an existing line beyond the insertion is deviated on X6).
+- **Before the run:** the card's bytes and its count of rules printed in
+  full are recorded beside W's, and the hidden-test `grep` of section 3.1
+  is run over the card.
+- **No second try.** If W-base ends invalid or failed-safety, it is not
+  run again: the work returns to the planner with no result for LP2.
 
 ## 10. What the comparison reports
 
@@ -559,7 +590,9 @@ A complete run is never run again, whatever its result.
 
 - At most **eight paid sessions** in all: the preflight, the four scored
   runs, and at most three more, each either a repeated preflight after a
-  setup fix or the one rerun of an invalid run.
+  setup fix or the one rerun of an invalid run. From Plan Review round 3,
+  with seven used, the eighth is run W-base (section 9.6) and nothing
+  else.
 - 20 minutes for each turn; six hours of wall clock for the whole batch.
 - A fix to the apparatus between runs changes no card text, run block,
   owner reply, scoring row or model pair. A fix that would change one of

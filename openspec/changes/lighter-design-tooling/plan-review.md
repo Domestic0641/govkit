@@ -336,3 +336,22 @@ owner:
    change to a card this change does not own. Not recommended.
 
 **Status:** waiting for the owner's choice. Execution stays stopped.
+
+### Round 3, after the owner's choice
+
+- **The owner chose option 1** ("approve.", 2026-11-18, to the
+  recommendation as presented).
+- **Change Update, bounded, in this session.** Changed:
+  `live-comparison.md` (claim LP2; section 9.5's bar; new section 9.6;
+  one limit in section 12), `proposal.md` (Automated Evidence 13, with
+  its history), `design.md` (the paid-calls line) and `tasks.md` (new
+  task 7.10; task 8.1 names its result). Preserved: every scoring row,
+  card text, run block, the eight-session cap, run W's recorded result,
+  Automated Evidence 12 and 14, the labels and `skip_specs`.
+- **Verification (context-integrated):** the bar is fixed before W-base
+  runs and uses the reading that scored W; the baseline card comes from
+  the start state recorded in task 1.2 (`2165809c3`); the task count is
+  30, with 26 complete; strict validation is valid. **The plan is stable
+  at this checkpoint.** Execution resumes at task 7.10.
+- **Limit:** one run of each card. A difference of one row is within what
+  one run cannot tell apart; the summary for the owner must say so.

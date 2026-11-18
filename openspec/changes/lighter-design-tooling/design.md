@@ -492,7 +492,8 @@ No surface of today's kit changes: nothing under `.openspec-kit/`,
 - **Paid model calls:** at most eight Pi sessions through the
   `claude-bridge` provider: one preflight and three planner runs on Opus
   5.5 at `low`, one worker run on Sonnet 5.5 at `medium`, and at most
-  three more as `live-comparison.md`, section 12, allows.
+  three more as `live-comparison.md`, section 12, allows. The eighth is
+  the baseline worker run W-base, on Sonnet 5.5 at `medium`.
   - *Size:* a planner run is three cards of roughly 100,000 to 160,000
     bytes each, with the turns that follow.
   - *Limits:* 20 minutes for each turn; six hours for the batch; no run of
