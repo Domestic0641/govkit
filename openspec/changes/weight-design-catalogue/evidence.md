@@ -1336,3 +1336,21 @@ paragraph at `816f08697`.
   this script uses its own; it compares the same two states.
 - From K: `check-framework.mjs` 41 `ok`, no failure; `check-server.mjs`
   `0 problems`.
+
+### 11.3 RF3: paths into the change folder
+
+- **RM**, "Future helper candidates": "Change `weight-design-catalogue`,
+  `catalogue-map.md`, gives each one's reason, and for a drop the
+  condition under which it would return. Once the change is archived,
+  its folder is under `openspec/changes/archive/`."
+- **RM**, "Steps name what they read": "the map above" became "change
+  `weight-design-catalogue`, `catalogue-map.md`, "Reading steps and their
+  references"".
+- **CW**, opening paragraph: adds "Once the change is archived, its folder
+  is under `openspec/changes/archive/`."
+- **CW**, "Where the figures come from": "The projection script is change
+  `weight-design-catalogue`, `evidence/project-cards.mjs`."
+- **Proof.** `grep -rn "openspec/changes/weight-design-catalogue"
+  openspec-kit2` finds nothing; `grep -n "map above"` in RM finds nothing.
+  From K: `check-framework.mjs` 41 `ok`, no failure; `check-server.mjs`
+  `0 problems`.

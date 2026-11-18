@@ -4,7 +4,8 @@ This document gives the weight of the action cards: how it is measured, what
 v1 weighs, what the cards are projected to weigh once their commands are
 built, and the limit on each. The figures come from change
 `weight-design-catalogue` (W1 of the conversion roadmap). Its
-`evidence.md` shows how each one was found.
+`evidence.md` shows how each one was found. Once the change is archived,
+its folder is under `openspec/changes/archive/`.
 
 ## The measure
 
@@ -168,8 +169,8 @@ Only through a governed change that the owner approves.
 
 - **The limits** come from W1's projection on the renderer of C1
   (`bin/lib/render.mjs`). W2's check compares its own render with them.
-- **The projection script** is
-  `openspec/changes/weight-design-catalogue/evidence/project-cards.mjs`. Run
-  on this folder, it prints every figure in "The projection".
+- **The projection script** is change `weight-design-catalogue`,
+  `evidence/project-cards.mjs`. Run on this folder, it prints every figure
+  in "The projection".
 - **The v1 baseline** was measured from the Pi session records of the two
   runs. The method is in the change's `evidence.md`, sections 2.1 to 2.3.

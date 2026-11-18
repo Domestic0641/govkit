@@ -99,8 +99,9 @@ Each step is put in one of five places:
 
 The list after change `weight-design-catalogue` (design D6). Each
 candidate is defined as a catalogue entry, merged into one, or dropped.
-`openspec/changes/weight-design-catalogue/catalogue-map.md` gives each one's
-reason, and for a drop the condition under which it would return.
+Change `weight-design-catalogue`, `catalogue-map.md`, gives each one's
+reason, and for a drop the condition under which it would return. Once
+the change is archived, its folder is under `openspec/changes/archive/`.
 
 | Id | Helper | Disposition | Catalogue id |
 |---|---|---|---|
@@ -128,7 +129,8 @@ soon as its catalogue entry exists, built or not. An entry that is not
 built yet opens its Definition with a "**Not built yet.**" paragraph that
 says what to do or read by hand until it is built (schema §8). The item
 that builds it removes the paragraph. The steps that read each fact and
-helper are listed in the map above, "Reading steps and their references".
+helper are listed in change `weight-design-catalogue`, `catalogue-map.md`,
+"Reading steps and their references".
 
 The write side of command `follow-up` is also still to build: writing a follow-up file for the `ideas` branch from a checkout on another branch, finding the files that are written and not yet committed (`follow-up list`), and publishing the `ideas` branch (command `checkpoint-publish`, under the publication policy that `project-context` reads). It writes the `ideas` branch without checking it out, by the method in the action schema's §7, "Where a commit lands" (`schema/action-schema.md`).
 

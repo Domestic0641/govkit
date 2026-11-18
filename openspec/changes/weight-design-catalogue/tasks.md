@@ -298,7 +298,7 @@ returns to the planner".
   that the script proves presence and this reading proves equivalence.
   Proof: `grep "as they were said"` finds the rule; the sentence check
   lists nothing; the always-on digest is unchanged; the checker is clean.
-- [ ] 11.3 RF3. In RM and CW, replace each path into
+- [x] 11.3 RF3. In RM and CW, replace each path into
   `openspec/changes/weight-design-catalogue/` by the change's name and
   the file ("change `weight-design-catalogue`, `catalogue-map.md`"), as
   K's Kit sources cite a change, and say once that an archived change is
