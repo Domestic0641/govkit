@@ -477,6 +477,19 @@ writes. The command prints that part at use, in its usage text, with its
 output and with each refusal's fix text, together with the text of each
 rule it delivers.
 
+**A command not built yet (W1, 2026-11-18).** Steps name a fact or helper
+in `Ref:` as soon as its catalogue entry exists, built or not. While a
+command is not built, its Definition opens with one paragraph before the
+first paragraph above:
+
+> **Not built yet.** <What to do or read by hand until it is built, in
+> one sentence.>
+
+For a command that today's kit already has in another form, the sentence
+names that command. A card shows the paragraph and, with it, the whole
+Definition, since no command prints the rest at use. The item that builds
+the command removes the paragraph in its own change.
+
 Profiles stay a catalogue (Status, Model, Definition): actions reference them,
 and a contingent `Profile` maps to more than one.
 

@@ -95,3 +95,60 @@ FN22, FN34 with FN35) the readers differ, so D6's merge test fails.
 Count: 39 rows. Entries 36; merged 0; not a fact 3 (FN13, FN24, FN32).
 Observers: every one is a catalogued command; no fact lacks one, so none
 went to the planner.
+
+## Reading steps and their references
+
+Task 7.1. One row for each fact and helper entry W1 added. Reading steps
+come from INV `facts-needed.md`, "Read by", and for helpers from RM's
+last paragraphs and the helper's own Definition. A step gains the `Ref`.
+A reader that is a rule, a preamble topic or a command gains none: its
+text names the fact or helper (design D6).
+
+| Entry | Reading steps that gained the `Ref` | Readers with no `Ref`, and why |
+|---|---|---|
+| fact `git.branch` (FN10) | none | not a step: command `session`; rule `sessions.launches` |
+| fact `git.head` (FN11) | `change.complete` › `ready-to-archive`, `review.delivery` › `read-delivery`, `review.planning` › `read-plan` | not a step: command `session`; rule `sessions.route-kinds` |
+| fact `git.default-branch` (FN12) | none | not a step: command `session`; rule `sessions.cleanup`; rule `sessions.launches` |
+| fact `git.default-tip` (FN14) | `change.complete` › `links-and-integration-check`, `change.complete` › `ready-to-archive`, `change.complete` › `record-completion` | not a step: command `integration-check` |
+| fact `git.removal-guards` (FN40) | none | not a step: rule `sessions.cleanup` |
+| fact `git.write-placement` (FN41) | none | not a step: rule `sessions.planner-session` |
+| fact `git.same-repository` (FN42) | none | not a step: preamble `follow-ups`; rule `sessions.another-repository` |
+| fact `git.delivery-difference` (FN45) | `change.complete` › `ready-to-archive` | none |
+| fact `git.spec-drift` (FN46) | `change.complete` › `links-and-integration-check`, `change.complete` › `ready-to-archive` | none |
+| fact `git.archive-location` (FN48) | `change.complete` › `archive-change` | none |
+| fact `ledger.target-admission` (FN15) | none | not a step: rule `routing.entry-action`; command `admission` |
+| fact `ledger.latest-action` (FN16) | none | not a step: rule `routing.entry-action`; rule `sessions.from-a-follow-up` |
+| fact `change.archived-acceptance` (FN17) | none | not a step: command `admission`, at `change.complete` (held item H-K1) |
+| fact `review.coverage` (FN25) | `review.delivery` › `read-delivery`, `review.planning` › `read-plan` | none |
+| fact `review.baseline` (FN26) | `change.complete` › `ready-to-archive`, `review.delivery` › `read-delivery` | none |
+| fact `review.round-count` (FN27) | `review.dispose` › `correction-reach` | none |
+| fact `ledger.open-items` (FN38) | `review.dispose` › `read-open-items` | not a step: every action command, at the action's start (preamble `open-items`) |
+| fact `ledger.idea-state` (FN39) | none | not a step: rule `routing.entry-action` and information `idea-ledger`, through helper `idea-state`; facts-needed names no reader |
+| fact `change.acceptance-results` (FN44) | `change.complete` › `owner-acceptance` | none |
+| fact `review.execution-approval` (FN47) | `review.dispose` › `correction-reach` | none |
+| fact `session.reference` (FN18) | none | not a step: command `session` |
+| fact `session.target-sessions` (FN19) | none | not a step: command `session`; rule `sessions.planner`; rule `sessions.waiting` |
+| fact `session.planner` (FN20) | none | not a step: rule `sessions.planner-session`; rule `sessions.planner`; rule `sessions.route-kinds` |
+| fact `session.label` (FN21) | none | not a step: command `follow-up`; rule `routing.entry-action`; rule `routing.focus-reminder`; rule `routing.focus`; rule `routing.owner-messages` |
+| fact `session.state` (FN22) | none | not a step: command `session`; rule `sessions.cleanup`; rule `sessions.launches`; rule `sessions.waiting` |
+| fact `session.record` (FN23) | `change.execute` › `delegate-tasks` | not a step: rule `sessions.waiting` |
+| fact `session.live-execution` (FN28) | none | not a step: command `execution-stop` |
+| fact `follow-ups.status` (FN33) | `change.complete` › `ready-to-archive` | not a step: preamble `follow-ups`; preamble `open-items` |
+| fact `follow-ups.raised` (FN34) | `change.complete` › `ready-to-archive`, `idea.intent` › `approve-and-pursue-now` | not a step: rule `routing.follow-up-outcomes` |
+| fact `follow-ups.orphaned` (FN35) | none | not a step: rule `routing.follow-up-outcomes` |
+| fact `follow-ups.new-ideas` (FN36) | `idea.intent` › `read-context` | not a step: preamble `follow-ups` |
+| fact `follow-ups.uncommitted` (FN37) | none | not a step: rule `sessions.from-a-follow-up` |
+| fact `project.launch-approval` (FN29) | none | not a step: rule `sessions.launches` |
+| fact `project.publication-policy` (FN30) | `change.complete` › `owner-acceptance` | not a step: held item H-A1d-1 (publication of the `ideas` branch) and command `integrate` (held item H-K3) |
+| fact `project.pre-integration-check` (FN31) | `change.complete` › `links-and-integration-check`, `change.complete` › `ready-to-archive` | not a step: command `integration-check` |
+| fact `project.openspec-version` (FN43) | none | not a step: commands `openspec-archive-rehearsal` and `openspec-show` |
+| helper `ledger-query` | `change.complete` › `owner-acceptance`, `change.execute` › `are-the-tasks-done`, `review.delivery` › `read-delivery`, `review.dispose` › `correction-reach`, `review.dispose` › `read-open-items`, `review.planning` › `read-plan` | none |
+| helper `chain-reader` | `change.complete` › `owner-acceptance`, `change.execute` › `are-the-tasks-done`, `change.write` › `read-approved-meaning`, `review.planning` › `read-plan`, `review.planning` › `solution-follows` | none |
+| helper `review-baseline` | `review.delivery` › `read-delivery` | none |
+| helper `link-inventory` | `change.complete` › `links-and-integration-check`, `change.complete` › `ready-to-archive` | none |
+| helper `active-change-paths` | `change.propose` › `review-solution` | none |
+| helper `checkpoint-publish` | none | not a step: command `follow-up` and rule `sessions.cleanup` (RM: H14 "for publishing a checkpoint or the `ideas` branch (`sessions.cleanup`)") |
+| helper `idea-state` | none | not a step: rule `routing.entry-action` and information `idea-ledger`; RM names no step for H6 |
+| helper `experiment-runs` | none | not a step: rule `evidence.experiments`, which a step that runs a controlled experiment applies; no step of F runs one |
+
+Count: 41 references added, on 16 steps. Nothing else in a step changed.

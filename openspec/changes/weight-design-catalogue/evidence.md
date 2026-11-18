@@ -694,3 +694,51 @@ column for the seven candidates.
     tests only that a `›` is present; a script confirmed that the
     property is declared.
   - Checker: 41 `ok`, `0 problems`. Sentence check: 280 / 16 / 0.
+
+### 7.1 Step references
+
+- **Added:** 41 references on 16 steps: 26 fact references and 15 helper
+  references. Each comes from INV `facts-needed.md`'s "Read by" or from
+  RM's last paragraphs. Two helpers' reading steps come from their own
+  Definitions: `link-inventory` (`ready-to-archive`, as well as RM's
+  `links-and-integration-check`) and `active-change-paths`
+  (`change.propose` › `review-solution`).
+- **No reference, with the reason in the map:** readers that are rules,
+  preamble topics or commands. Nineteen fact entries and three helpers
+  (`checkpoint-publish`, `idea-state` and `experiment-runs`) have no
+  reading step.
+- **Nothing else in a step changed:** `diff` against the file before the
+  task shows 16 changed lines, all `   - Ref:` lines.
+- **Automated Evidence 4:** a script reads each step the map lists from
+  F's parsed `Ref`. Result: 41 checked, 0 missing. Checker: 41 `ok`,
+  `0 problems`. That includes invariant 9. Invariant 10 is checked only
+  for an action with its own `Kind: action` command (`change.write`), and
+  `change.write` cites no `always` fact that W1 added. The one `always`
+  fact cited by a step is `ledger.open-items`, at `review.dispose`, which
+  has no command entry yet.
+
+### 7.2 The helper list and the not-built rule
+
+- **RM "Future helper candidates":** now the list after W1, with 18 rows
+  (id, helper, disposition, catalogue id) and a pointer to the map for
+  reasons and return conditions.
+  - The paragraph "The list after the mechanics inventory" was replaced.
+  - The sentence "No step's `Ref:` names a helper of this list until it
+    is built" and the paragraph that followed it were replaced by D6's
+    rule, "**Steps name what they read.**", which points to the map's
+    reading steps.
+  - The write-side paragraph of command `follow-up` is kept. Its "H14"
+    became command `checkpoint-publish`.
+  - RM's opening said "H4, H6 and H7 become one read-only helper, `osgk
+    targets`". It gained one sentence saying that this change replaced
+    that plan, with a pointer to the list. RM's "By rule" table, an
+    earlier inventory, still names candidates by H id.
+- **S §8:** new paragraph "**A command not built yet (W1, 2026-11-18).**".
+  Steps name an entry as soon as it exists. The "**Not built yet.**"
+  paragraph is the Definition's first; a card shows the whole Definition
+  while the paragraph stands; the building item removes it.
+- **Proof:**
+  - A script compares RM's list with the map: 18 ids each, no difference
+    in the id sets, and no difference in disposition or catalogue ids.
+  - `grep "No step's \`Ref:\`"` in K outside `history/` finds nothing.
+  - Checker: 41 `ok`, `0 problems`.

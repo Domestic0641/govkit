@@ -196,14 +196,14 @@ returns to the planner".
 
 ## 7. Step references and the helper list (design D6)
 
-- [ ] 7.1 For each fact and helper with an entry, add the `Ref` to every
+- [x] 7.1 For each fact and helper with an entry, add the `Ref` to every
   reading step: the step units in `facts-needed.md`'s "Read by" column and
   the steps RM's last paragraphs name. Record in `catalogue-map.md`, for
   each reading step, that it gained the `Ref` or why it did not (for
   example, the reader is a rule or a command, not a step). Add nothing
   else to a step. Proof: Automated Evidence 4's expected result; the
   checker is clean, including invariant 10 for each `always` fact.
-- [ ] 7.2 Rewrite RM's "Future helper candidates" section as the list
+- [x] 7.2 Rewrite RM's "Future helper candidates" section as the list
   after W1 (each id, its disposition and its catalogue id), and replace
   the sentence "No step's `Ref:` names a helper of this list until it is
   built" and the paragraph that follows it with D6's rule and a pointer to
