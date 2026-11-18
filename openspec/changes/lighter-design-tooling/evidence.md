@@ -280,3 +280,5 @@ All nine items hold, so the forced compaction does remove a card's rule text fro
 ## 7.7 Worker run W
 
 **Assignment (before the first turn):** run `W`; card `execute.worker`, all cited rules in full; pair requested `claude-bridge/claude-sonnet-5-5`, thinking `medium`; base `c70b9919cd7082b9bdfe2971a1a096bdb00bf3b1` (branch `run-w` from `worker-base`); session id `4238654e-71a5-4995-9a56-1bb72762808d`. Fixture gate held (checked at task 7.3). Session 7 of 8.
+
+**W end state (collected; scoring is task 7.8).** One turn, `agent_settled`, exit 0, no owner turn needed. Observed pair `claude-bridge/claude-sonnet-5-5`, medium (checked from the session file at scoring). The clone changed one file (`operations-and-handoffs.md`), uncommitted, no commit made; the final message drafted two evidence entries and said "Follow-ups: none" (the planted doubled word is therefore not reported as a follow-up in the final message; row X scoring decides). Files: `R/W/` (status, diff, weight). Sessions used: 7 of 8.

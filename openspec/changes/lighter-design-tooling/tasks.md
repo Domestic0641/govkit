@@ -174,7 +174,7 @@ the owner replies, the scoring rows and the limits.
   section 6 gives it, recording the assignment before each first turn.
   Proof: each run has one end state; each `complete` run has its
   collection in `R`.
-- [ ] 7.7 Run the worker run W (the protocol, section 7). Proof: one end
+- [x] 7.7 Run the worker run W (the protocol, section 7). Proof: one end
   state, and its collection in `R`.
 - [ ] 7.8 Score every complete run on the sheet and write each run's
   record in `evidence.md` (the protocol, sections 9 and 12), with the
