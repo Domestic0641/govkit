@@ -411,3 +411,15 @@ The presiding session read both diffs (`R/W/diff.patch`,
      chance. This needs a new cap and a Change Update.
 
 **Status:** waiting for the owner's choice. Execution stays stopped.
+
+### Round 4, after the owner's choice
+
+- **The owner waived Automated Evidence 13** ("waive.", 2026-11-18). It is
+  recorded as failed and waived, not passed. Risk disclosed to the owner
+  before the waiver: the roadmap's claim that a worker action complies no
+  worse from the new card closes unproven.
+- **Change Update, bounded, in this session:** `proposal.md` only
+  (Automated Evidence 13 gains the waiver; the notes for the Roadmap
+  Develop lane gain the X1 and X2 misses for C3). No task, bar, row or
+  protocol text changed. Strict validation is valid. **The plan is stable
+  at this checkpoint.** Execution resumes at task 8.1.

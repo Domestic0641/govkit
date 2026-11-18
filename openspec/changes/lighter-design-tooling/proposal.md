@@ -210,6 +210,12 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
   - F's Notes for `idea.intent` still describe the earlier Context field
     ("names `idea-ledger` only because the parser reads one record"). They
     are history text outside this change's three edits.
+  - The worker card `execute.worker` was not followed on two points in
+    both live worker runs, from the old card and from the new one: no
+    start line was posted for the second task, and both tasks' edits were
+    made in one script (rows X1 and X2, `evidence.md`, sections 7.8 and
+    7.10). C3, which runs the worker card live first, can weigh whether
+    the card's `do-task` step needs different words.
   - S §8b's opening still says "W2 builds the rendering this section
     describes; until then C1's renderer prints every cited rule in full".
     After this change that is no longer the state. C3 edits the sentence
@@ -414,6 +420,11 @@ result is read from the session's state, tool calls and transcript.
   that bar. B1b had no worker run to compare with, so the owner approved
   this baseline in its place ("approve.", 2026-11-18, Plan Review round
   3).
+- **Waived by the owner** ("waive.", 2026-11-18, Plan Review round 4).
+  The result is recorded as failed and waived, not passed: W had 3 rows
+  not complied and 2 deviated, W-base 2 and 1, and the one row of
+  difference is a re-wrapped line. The claim that a worker action
+  complies no worse from the new card closes unproven.
 
 #### Automated Evidence 14: The comparison (claim LC)
 
