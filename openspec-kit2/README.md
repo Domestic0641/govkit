@@ -21,7 +21,8 @@ read-only.
 | `templates/` | The record templates the framework names, with examples. |
 | `bin/framework-server.mjs` | The read-only front end (see below). |
 | `bin/check-server.mjs` | A smoke test for the front end. |
-| `bin/render.mjs` | Prints one action as the card an agent works from, or its parse as JSON (see below). |
+| `bin/render.mjs` | Prints one action as the card an agent works from, in full or with the rules a session was already given in one line; the static rule text; the card sizes beside their limits; or an action's parse as JSON (see below). |
+| `bin/rule.mjs` | Prints a named rule or preamble topic in full (helper `rule`). |
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
 | `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
 | `bin/follow-up.mjs` | Adds, lists, points, finishes and drops follow-ups (see "Records"). |
@@ -29,7 +30,7 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/check-framework.mjs` | Checks `framework.md`: the round trip, the invariants, the failing examples and the rendered cards. |
+| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards and the card budget. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -61,6 +62,12 @@ Run these from `openspec-kit2/`:
 ```
 node bin/render.mjs idea.intent            # the card, as Markdown
 node bin/render.mjs idea.intent --json     # the same action as parsed data
+node bin/render.mjs idea.intent --given a,b  # each pasted rule in the ids a, b, given in full earlier, as one line
+node bin/render.mjs idea.intent --full     # ignore --given: the whole card in full
+node bin/render.mjs idea.intent --as-built # show every command as if built (the budget check uses this)
+node bin/render.mjs --static               # the static rule text
+node bin/render.mjs --sizes                # every card, the static text and the totals beside their limits
+node bin/rule.mjs owner.requests           # one rule or topic, in full
 node bin/check-framework.mjs               # every check; exit 1 on any FAIL
 ```
 

@@ -130,7 +130,7 @@ ends in one commit that leaves the checkers clean.
   references found in each document is recorded (41 and 10 at the base);
   the two documents are unchanged. A reference that does not resolve
   returns to the planner (return condition 5).
-- [ ] 6.2 Update `K/README.md` as the design's Documentation Plan gives
+- [x] 6.2 Update `K/README.md` as the design's Documentation Plan gives
   it: the three rows, and the renderer's usage lines. Proof: each option
   of design D1, D2 and D4 is named once in the usage lines; the checkers
   are clean.

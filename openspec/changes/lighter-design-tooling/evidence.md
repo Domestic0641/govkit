@@ -141,3 +141,7 @@ FAIL budget: every card, the static rule text and the reference small change are
 - three failing examples made in memory (a dotted id `no.such.id`, a rule name `nosuchrule`, a command name `nosuchcommand`) are each reported by name, and "the RPC command `clone`" raises nothing (`ok`).
 
 `git status` shows neither document changed. No reference failed to resolve (return condition 5 does not apply). Checkers: 63 `ok` lines and one note line (the reference counts); `check-server` `0 problems`.
+
+## 6.2 `K/README.md`
+
+Edited as the Documentation Plan gives: the `bin/render.mjs` row reworded, a `bin/rule.mjs` row added, the `bin/check-framework.mjs` row reworded (all three in the wording of design "Documentation Plan"), and the renderer's usage lines now name each option of D1 (`--given`, `--full`, `--as-built`), D2 (`--static`) and D4 (`--sizes`) once, plus the `rule.mjs` call. `git diff --stat` shows `README.md` only. Checkers: 63 `ok` lines and the reference-count note; `check-server` `0 problems`.
