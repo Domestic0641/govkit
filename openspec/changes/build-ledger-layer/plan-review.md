@@ -1,0 +1,283 @@
+# Plan Review: build-ledger-layer
+
+Short names as in `design.md`: K is `openspec-kit2/`, F is
+`K/framework.md`, P is change `adopt-placement-decision`, and RF1 to RF8
+are the Stage 1 findings below.
+
+## Round 1 (2026-11-18)
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate. The handoff came through the
+  session-handoff helper (launch approval: ask-on-escalation; model role
+  `plan-reviewer`, Opus 5.5 high, through `claude-bridge`, from this
+  change's `model-roles.yaml`).
+- **Placement:** branch `change/build-ledger-layer`, worktree
+  `/home/ubuntu/.paseo/worktrees/2zzjpg1o/build-ledger-layer`, Paseo
+  workspace `wks_22ddb57b39a1b6ec`. `HEAD` is `5e3e935f6879`, the tree is
+  clean and the branch is unpublished. The merge base with local `main` is
+  `001383614757` (one unpublished docs commit on `origin/main@0d9942017`).
+- **Source session close:** `close-source` for planner agent
+  `174d37e2-bf34-4656-bbac-91233cc4e551` was run once. Its output was not
+  captured. Afterwards the agent no longer appears in `paseo ls`.
+- **Plan readiness:** `openspec status` reports `isPlanningComplete: true`
+  (proposal, design and tasks done; specs skipped). The action context is
+  repository-local. `openspec validate --strict` is valid.
+  `openspec-preflight --change build-ledger-layer` is `ready`. The task
+  ledger has 16 open tasks in groups 1 to 9.
+- **`skip_specs`:** `true` holds. K is outside
+  `.openspec-kit/distribution.txt`, no accepted requirement under
+  `openspec/specs/` describes K, and no delta exists.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref main`
+  returned `passed`, with no paths, no detail, no whitespace findings and
+  spec combination `passed`.
+- **Overlap:** P is the only other active change. It has executed
+  (`b8360088f` on `change/adopt-placement-decision`) and is not archived. Its
+  diff does not touch F lines 288 or 431, the research item or the research
+  templates. Its edits to the worked examples change body prose only, with
+  no header, `of:` or `task` line, so D8's rows and the examples round-trip
+  are unaffected. Its new F text for `follow-up` (Committing) matches D5
+  step 8.
+- **Coverage and rigor:** round 1 of the current count. Coverage is `new`
+  (no earlier review baseline). Factors:
+  - Scope: new v2 tooling under `K/bin/`, plus one property rename in
+    non-normative design text.
+  - Risk: concurrent Git writes to `ideas`, which C3 will build on.
+  - Uncertainty: P and W1 are not adopted.
+  - Reversibility: fully reversible by revert.
+  - Alternatives: few credible ones, and the owner settled the main
+    choices (decisions 1 to 4).
+
+  Rigor: **Focused**. Stage 1 is isolated, as the rule requires for an
+  automatic `new` Focused review.
+- **Isolated Stage 1:** `session-handoff.mjs start --kind plan --coverage
+  new --round 1`.
+  - Session `92c712da-0b2a-4f35-91ef-c60927746b6c`,
+    `paseo-session: contained (pi-reviewer)`.
+  - Requested and observed: `claude-bridge/claude-opus-5-5`, high.
+  - Status `completed` (`review-collected`). Validation found no problems
+    (12,806 bytes).
+  - The repository post-check completed. Its limit: it cannot detect
+    pushes, writes outside the reviewed worktree, or changes to other
+    branches, worktrees or the stash.
+  - The result is not flagged, so it is usable.
+
+### Stage 1 result (isolated reviewer, advisory)
+
+The reviewer confirmed these points:
+
+- the base refs;
+- the roadmap's 17 items (4 done, P, C2, 11 not started);
+- the 17 header templates;
+- D4's line numbers;
+- D8's rows against the examples;
+- the 10 improvement packets;
+- the `model-roles.yaml` overlay;
+- sequential evidence labels.
+
+Its limitations: no commands were run; ancestry was not confirmed; it read
+P from P's worktree; it could not inspect the owner's session file; the
+duration of section 8 is unmeasured. It raised eight findings:
+
+- **RF1:** the storage parts are built from P's unadopted design. This is
+  against the roadmap principle "Build only from adopted text"
+  (`roadmaps/action-framework/roadmap.md:127-133`) and C2's sentence "If C2
+  is built before P, this proof belongs to the bounded update" (`:576-577`).
+  The proposal paraphrases the roadmap as allowing it.
+- **RF2:** `commitFiles` treats a missing local `ideas` as a new branch.
+  Where only `origin/ideas` exists, as on a fresh clone, it creates an
+  unrelated root, and publish then has no merge base. It also does not
+  refuse a branch that is checked out in a worktree. Section 8 commits
+  `change/build-ledger-layer`, which is checked out in a `--no-local` clone
+  of this worktree.
+- **RF3:** F:288 ("a report entry of kind supplied") and F:431 ("report
+  entries of kind answered") name the renamed property as `kind`. D4's
+  search does not match them, so its stop never fires, and they are
+  outside the approved surfaces.
+- **RF4:** F's `follow-up` says `add` writes the header "from the session's
+  label", but D9 takes the fields from the caller without recording a gap.
+  The current-checkout-only drafts limit rests on A1d, which is done and
+  built none of it.
+- **RF5:** no planned reconciliation of the already-built parts with W1's
+  adopted text.
+- **RF6:** push rejection is detected by matching English output. v1's
+  `.openspec-kit/lib/integrate.mjs:123` uses `git push --porcelain`.
+- **RF7:** the push guard covers only runs of `check-records.mjs`. A
+  debugging clone's `origin` is this repository.
+- **RF8:** the confirmed meaning said gaps are "written up as a follow-up".
+  The plan uses `design-gaps.md`, routed only at final acceptance.
+
+### Stage 2 assessment (presiding session)
+
+Independent checks: the roadmap lines cited by RF1 and RF5; F:288, F:431,
+F:3721 and F:3743; `K/docs/rule-mechanics.md:125`; P's diff and P's F text
+for `active-changes` and `follow-up`; `integrate.mjs:123`.
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| RF1 | Partly accepted: the trace is corrected; the build order stands on owner decision 2 | Plan correction within protected meaning | Change Update (bounded) |
+| RF2 | Accepted | Plan correction within protected meaning | Change Update (bounded) |
+| RF3 | Accepted; the remedy needs the owner, because it widens the approved surfaces | Protected-meaning correction | Owner decision, then Change Update (bounded) |
+| RF4 | Accepted | Plan correction within protected meaning | Change Update (bounded) |
+| RF5 | Accepted | Plan correction within protected meaning | Change Update (bounded) |
+| RF6 | Accepted | Plan correction within protected meaning | Change Update (bounded) |
+| RF7 | Accepted; it narrows the envelope | Plan correction within protected meaning | Change Update (bounded) |
+| RF8 | Accepted | Plan correction within protected meaning | Change Update (bounded) |
+
+Roadmap impact: none. No roadmap write is needed; RF1 is a trace and
+sequencing statement inside this change. Expected coverage of the Change
+Update return: `bounded`. It stays in this session, and the next round is
+context-integrated.
+
+#### Realization for Change Update
+
+**RF1.** The owner's decision 2 (`confirmed-meaning.md`, row 96) chose to
+build the storage parts to P's planned option 3 now. The preview disclosed
+that choice, but not the principle or the proof-placement sentence. The
+principle is still met where it matters: C2 completes only after W1 is
+adopted (decision 1), and W1 depends on P (`roadmap.md`, W1
+Dependencies), so no C2 code reaches the default branch before P is
+adopted. Edits:
+
+- `proposal.md`, Origin, the P bullet: replace "The roadmap allows C2 to
+  come first, with a bounded update if P's adopted text differs." with a
+  statement that:
+  - cites the principle (`roadmap.md:127-133`) and C2's sentences
+    (`:551-552`, `:576-577`);
+  - records owner decision 2 as the choice to build to P's planned text
+    now;
+  - says why integration still waits for P's adopted text (the W1
+    dependency);
+  - says that the post-W1 Change Update reruns Automated Evidence 4 to 6
+    on a base that contains P. That rerun is the bounded update the
+    roadmap names.
+- `design.md` D11: the same statement. The "repeat before completion"
+  comparison moves from the tasks' Workflow follow-up into the post-W1
+  Change Update's scope (see RF5).
+
+**RF2.** Edits:
+
+- `design.md` D5, guarded commit:
+  - **Step 1, choosing `old`.** `commitFiles` takes `remote` (default
+    `origin`) and applies the rule in "Which `ideas` tip is read":
+    - When the local branch is missing and `<remote>/<branch>` exists,
+      `old` is the published tip. Step 7 creates the local branch with the
+      all-zero expected value.
+    - When the local branch is a strict ancestor of the published tip,
+      `old` is the published tip. Step 7 updates the local branch from
+      the value it read.
+    - Only when neither exists does the commit have no parent.
+  - **New refusal.** A branch that is checked out in any worktree of the
+    repository (`git worktree list --porcelain`) is refused with an error
+    naming the worktree.
+- `design.md` D5, publish step 3: when the local and fetched tips have no
+  merge base, every local commit that the remote lacks is rebuilt onto the
+  fetched tip. A path conflicts when the fetched tip holds it with a
+  different blob.
+- `design.md` D12:
+  - **Section 6 gains two cases.** A clone that has only `origin/ideas`
+    commits: the result's parent is the `origin/ideas` tip, with no new
+    root. The checked-out branch refusal.
+  - **Section 7 gains two cases.** A fresh clone commits and publishes as
+    a fast-forward. Two unrelated roots: disjoint paths rebuild, and the
+    same path stops.
+  - **Section 8 setup.** First `git switch -C main 001383614` in the
+    clone, then delete every other local branch, then create
+    `change/build-ledger-layer` and `change/adopt-placement-decision`
+    through `commitFiles`. Neither is checked out.
+- `tasks.md` 4.2, 4.3 and 5.2: the proofs name these cases.
+- Not adopted: limiting `record.mjs commit` to `ideas`. The checked-out
+  refusal removes the hazard, and the check and C3 need other branches.
+
+**RF3.** This needs the owner's decision (see "Owner decision" below).
+
+- **Recommended:** widen D4 by two phrase edits in F. F:288 "a report entry
+  of kind supplied" becomes "a report entry with basis supplied". F:431
+  "report entries of kind answered" becomes "report entries with basis
+  answered". D4's search pattern adds `of kind supplied\|of kind answered`.
+  Task 2.1's file list is unchanged (still six files). The confirmed-meaning
+  surface "framework.md (research item only)" becomes "framework.md
+  (research item, plus these two phrases in `idea.intent` and
+  `research.execute`)".
+- **Alternative:** no widening. Record both lines in `design-gaps.md` as
+  G11 and widen the search so that task 2.1 records them knowingly instead
+  of stopping. The two lines then stay stale until a later item.
+
+**RF4.** Edits:
+
+- `design.md` D11 gap table and task 5.1's list (G1 to G10) gain two gaps:
+  - **G9.** F `follow-up`, "What `add` fills in": the header comes from
+    the session's label, which does not exist until C3's `session-label`.
+    Interim: the caller passes the fields. Suggested destination: C3.
+  - **G10.** F `follow-up`, Kit source: visibility of uncommitted
+    follow-ups is left to A1d, which is done and built none of it.
+    `K/docs/rule-mechanics.md:125` lists it as still to build. Interim:
+    the current checkout's drafts only. Suggested destination: the owner
+    (C3 or later; candidate: `git worktree list`).
+- D9, alternative (ii): restate it as above instead of "P leaves finding
+  uncommitted follow-ups to A1d".
+
+**RF5.** Edits to `design.md` D10 and D11, and to `tasks.md` 9.1 (the
+next-step record) and its Workflow follow-up. The post-W1 Change Update:
+
+- plans H9, H17 and the ledger and follow-up facts from W1's text;
+- compares the already-built parts with W1's adopted definitions and with
+  P's adopted text (D11's points), and plans any difference. The built
+  parts are the writer for `record-header`, `sequence-status`, the
+  `follow-up` verbs and filters, the derived state and `git-store`. W1's
+  definitions cover each helper defined, merged or dropped, mechanics
+  moved out of rules (`follow-ups` first), and `Ref` to helpers;
+- reruns the full check set on a base that contains P and W1.
+
+Add a Risks row: "[W1 redefines a built helper] → the post-W1 Change
+Update compares and plans the differences."
+
+**RF6.** Edits to `design.md` D5, publish steps 1 and 2: `git push
+--porcelain <remote> refs/heads/<b>:refs/heads/<b>`, with `LC_ALL=C` in
+the environment. A retry happens only when the ref's status line has flag
+`!`, summary `[rejected]` and reason `(fetch first)` or
+`(non-fast-forward)`. `[remote rejected]` and every other failure stop
+with no retry. The Risks row "[Git's rejection wording changes]" is
+replaced to match.
+
+**RF7.** Edits to `design.md`, Effect envelope (Limits), and D12: every
+scratch clone, including any the executor makes while debugging, has its
+`origin` removed or pointed at a bare repository inside the temporary
+folder immediately after `git clone`, before any other command. The check
+does this through one function. The executor never runs `record.mjs
+publish` in a clone whose remotes were not set this way. Task 4.3's proof
+records it. This narrows the confirmed envelope; it does not widen it.
+
+**RF8.** Edits:
+
+- `proposal.md`, What Changes 2 and Human Acceptance 1: the confirmed
+  "written up as a follow-up" becomes entries in `design-gaps.md`, each
+  routed by the owner to a follow-up, an improvement packet, W1, W2 or C3,
+  because the v2 follow-up list does not exist in this repository yet.
+- `tasks.md` 8.3 and 9.1: the return to the planner names the gaps that
+  bear on P (for example G4) and on W1 (for example G2 and G9), so the
+  planner can raise them with the owner at that point, not only at
+  acceptance.
+
+#### Preserved meaning
+
+These are unchanged:
+
+- decisions 1 to 4;
+- the outcome, boundaries and non-goals;
+- the module layout (D1);
+- the grammar (D2) and the writer (D3);
+- the derived-state rules (D6);
+- the grouped view (D8);
+- Automated Evidence 1 to 9 and Human Acceptance 1, whose labels and
+  meaning stay;
+- the models;
+- the effect envelope, which RF7 only narrows.
+
+#### Owner decision
+
+RF3: widen the `basis` rename to the two phrases at F:288 and F:431
+(recommended), or record them as gap G11 and leave them.
+
+The plan is not stable. No acceptance preview is given until the
+corrected plan returns.
