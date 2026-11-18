@@ -185,7 +185,7 @@ reads for Human Acceptance 1.
   - `W/STATUS.md`, the A4b section: in the live-results table, LC1's verdict becomes "recorded limitation (L2: 2 of 3; L3's 3 of 3 was a rerun the design forbids)". The sentence that says the runtime must prove LC2 and LC4 before cutover names LC1, LC2 and LC4.
   - `W/HANDOFF.md` item 44 (e): add, as the first proof it lists: "prove the say-back before a DIRECT change in the adopted rule set (LC1: 2 of 3 on the adopted text in its valid run)".
   - Commit `A4b records corrected`.
-- [ ] 10.3 Close the correction.
+- [x] 10.3 Close the correction.
   - Run the checkpoint whitespace check against `git merge-base HEAD main`, and `openspec validate adopt-remaining-drafts --strict`. Expected: no finding; valid.
   - Record tasks 10.1 and 10.2 in `C/evidence.md` under "Corrections after Change Review round 1", with each check's result and which earlier results are reused (the mapping checkers and the live proofs are not affected: no ledger, action or always-on text changed).
   - Checkpoint, and hand off to Change Review.

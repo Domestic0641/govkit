@@ -1504,3 +1504,19 @@ Finding 2 is not a plan defect and goes to the owner).
   and the opening list of limitations names LC1 beside LC2 and LC4. These
   two wording fixes follow from the added proof and add no obligation.
 - Commit `A4b records corrected`.
+
+### 10.3 The correction closed
+
+- Checkpoint whitespace check: `git diff --check 03d40b79 HEAD` (the
+  merge-base with `main`) prints nothing (exit 0).
+- `openspec validate adopt-remaining-drafts --strict`: valid.
+- **Targeted tests for this correction (step 11):** `check ops`, `apply
+  kit`, `verify`, `always-on`, `check-framework.mjs` and
+  `check-server.mjs`, all passing (10.1). The rest of 10.2 is records
+  only.
+- **Reused, not rerun:** the twelve mapping-checker runs (8.1, 8.2, 9.3),
+  the live proofs L1 to L3 and their results, and the practice archive
+  (9.4). No ledger, action or always-on text changed: `verify` holds over
+  the 442 operations, and the always-on sha256 is unchanged.
+- The project's full declared pre-integration check was not run; Change
+  Complete runs it.
