@@ -171,3 +171,126 @@ pass marks are as before.
 
 The plan is **not stable** until both are answered. Change Execute is not
 started.
+
+### The owner's answers (2026-11-18)
+
+Both decisions were put to the owner with the scoring task text in full.
+The owner answered: "Proceed as you recommended . Would be good to have a
+formal and repeatable process for building a test environment that we
+can refine and adapt for future chnages Z most often when doing live
+tests they fail do to fault env."
+
+| Item | Disposition | Class and route |
+|---|---|---|
+| RF1 | Settled: the owner approved option A, direct Paseo control for the test sessions only, with the commands, scope and limits the message listed. They are recorded in `confirmed-meaning.md` and in the design's effect envelope. | Authority supplied by the owner; bounded; Change Update |
+| RF2 | Settled: the message asked the owner to approve or change the text as shown, and recommended nothing else. The planner reads "Proceed as you recommended" as approval of that text. Task 6.5 passes these words as the launch approval. *Limit:* the owner did not write "approve the text". | Authority supplied by the owner; bounded; Change Update |
+| The owner's request (OR1) | Accepted. The builder gains `check` and `reset`, and `openspec-kit2/docs/test-environment.md` holds the procedure and a list of known faults that later changes extend. | Owner direction; protected meaning grows by the owner's own words; bounded; Change Update |
+
+**Minimum sufficiency, for OR1.** The baseline was a build script and a
+README section. The owner asks for a process that later changes refine,
+because faulty environments are the usual cause of failed live tests.
+The smallest complete answer is a check that says with no model whether
+an environment is fit, a reset, and one document that owns the
+procedure and the faults met. No registry, service or new test tier is
+added, no session is added, and nothing outside T is affected. A wider
+answer, a change to the kit's testing standard for every project, is
+what the packet `live-check-design-lessons` proposes; it stays there.
+
+**Corrections applied (Change Update, in this session, coverage
+`bounded`), commit `2c72c93d0`:** `confirmed-meaning.md` (the owner's
+answers; planner decision 3 reworded), `design.md` (D1, D12, D13 group
+8, the effect envelope, the Documentation Plan), `proposal.md` (origin,
+"What Changes" 1, Impact, Automated Evidence 2), `tasks.md` (5.3, 5.4,
+6.5, 7.2, 7.3), `live-check.md` (sections 3, 4 and 12) and
+`design-text-drafts.md` (section 7, and a new section 8).
+
+## Round 2 (2026-11-18)
+
+### Preflight
+
+- **Entry:** automatic, the return of Change Update to Plan Review, in
+  the same planner session. It is the first round after the owner's
+  direction on the review, so it starts a new count.
+- **Placement:** as in round 1. The tree was clean at `2c72c93d0`, the
+  checkpoint reviewed. The branch is unpublished.
+- **Review baseline:** `9ad9cac45`, which the isolated Stage 1 reviewed.
+- **Changed paths since the baseline:** `confirmed-meaning.md`,
+  `design.md`, `design-text-drafts.md`, `live-check.md`,
+  `live-check/base.txt`, `proposal.md`, `tasks.md` and this record.
+- **Coverage:** `bounded`. Every changed passage is listed in round 1.
+  The outcome and its framing are the same; the corrections add a check,
+  a reset and a document to one outcome part, on the owner's request,
+  and name an approval the owner gave.
+- **Rigor:** Verification. Stage 1 is context-integrated; no reviewer is
+  dispatched.
+- **Plan readiness:** `openspec status` reports `isPlanningComplete:
+  true`; strict validation is valid; `openspec instructions apply`
+  reports 24 tasks, none complete, state `ready`. One Documentation Plan
+  and one Effect envelope in the design; one Evidence and Acceptance
+  Plan in the proposal, labels Automated Evidence 1 to 14 and Human
+  Acceptance 1 in order. `skip_specs: true` still holds. Every local
+  link in the change's documents resolves. Result: `ready`.
+- **Practice archive:** `passed` at `2c72c93d0` against `main`
+  (`3704dfcbc`), with no paths, detail or whitespace findings.
+
+### Stage 1 (in this session)
+
+Each correction was read in place against its finding.
+
+- **RF1, RF2.** The envelope names the approved commands and their scope
+  and limits. Design D12 no longer argues an exception; it cites the
+  approval. Task 6.5 carries the owner's words. Nothing in the plan uses
+  a Paseo command outside the approved list.
+- **RF3.** Design D5, task 2.1 and the protocol (section 5, and section
+  6, step 3) agree: storing for another session writes the Paseo name
+  and labels, and it is checked before the first message.
+- **RF4.** Design D10, D13 group 4, task 3.1 and SETUP-OK agree.
+- **RF5.** Design D1 fixes author, committer and both dates; D2's wrapper
+  holds no absolute path; group 8 builds into two folders.
+- **RF6, RF11.** The protocol's labels and its opening sentence are
+  correct.
+- **RF7.** `base.txt` still has 44 messages, none asking for a write.
+  The protocol says how an unasked write and a refused action command
+  are treated, and the scorer reads those sections.
+- **RF8, RF9, RF10.** Design D13 group 9, Automated Evidence 8 with task
+  3.1, and task 1.2 are as the dispositions say.
+- **OR1.** Design D1 gives `check` and `reset` their contracts; group 8
+  proves `check` on four planted faults; the protocol uses both; the
+  drafts, section 8, give the document its seven parts; tasks 5.3, 5.4,
+  7.2 and 7.3 carry the work and its proof. The Documentation Plan names
+  the document as the one owner of the procedure.
+
+No new defect was found. One limit stays as recorded: the reading of the
+owner's words for RF2.
+
+### Stage 2
+
+Nothing needs a disposition or a correction.
+
+**Acceptance preview.**
+
+| Label | What will show it |
+|---|---|
+| Automated Evidence 1 | The four checkers at the tip |
+| Automated Evidence 2 | The checker's group 8; T's commits; `test-env check` on T; a second build |
+| Automated Evidence 3 | The checker's group 5; calls in T |
+| Automated Evidence 4 | The checker's group 7; `agents-block check` in T and on a changed copy |
+| Automated Evidence 5 | Groups 1 and 2; the SETUP-OK session |
+| Automated Evidence 6 | Group 3; `read` and `find` on live sessions |
+| Automated Evidence 7 | Group 6 |
+| Automated Evidence 8 | Group 4; W2's session file of run P-once |
+| Automated Evidence 9 | `grep` counts, diffs, sizes and the rule digest |
+| Automated Evidence 10 | The adapter table |
+| Automated Evidence 11 | Three counted runs, scored by the scoring session: LC1 at 3 of 3 |
+| Automated Evidence 12 | The same runs: LC2 at 3 of 3 |
+| Automated Evidence 13 | `git diff --stat`; P unchanged |
+| Automated Evidence 14 | Strict validation |
+| Human Acceptance 1 | The owner reads the summary after Change Review and accepts or names what differs |
+
+**Result: the plan is stable** at the commit that holds this record.
+Execution authority: the owner's confirmation of the meaning covers
+Change Execute once Plan Review returns the plan stable
+(`confirmed-meaning.md`, "What the confirmation covers"), and the owner
+answered the two open decisions without withholding it. Change Execute
+starts in a fresh session through the session helper, on the `worker`
+role of `model-roles.yaml` (Opus 5.5, low).
