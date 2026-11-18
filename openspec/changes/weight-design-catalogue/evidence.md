@@ -2219,3 +2219,29 @@ The staged change touches `openspec-kit2/framework.md` (one line),
 that covers it: Automated Evidence 1, 6, 7, 9 and 10 above are the
 targeted checks. `git diff --cached --check` against the merge base:
 clean.
+
+## Human Acceptance results (owner, 2026-11-18)
+
+Change Review returned the delivery stable at `37bb8a255`
+(`findings.md`, "Round 3 of the second count") and put the three
+acceptance questions and the completion question to the owner in one
+message, with the round 5 budget table, the Q10 wording and the summary
+of the delivery design. The owner answered all four at once: "Approve
+and complete".
+
+- **Human Acceptance 1: The owner confirms the budget.** `passed`. The
+  limits and the 10% headroom are confirmed, with the designed limit for
+  the reference small change provisional until W2's comparison.
+- **Human Acceptance 2: The owner confirms the Q10 coverage wording.**
+  `passed`. The two `Context:` lines are confirmed for W2.
+- **Human Acceptance 3: The owner accepts the delivery design and the
+  catalogue decisions.** `passed`. The delivery design, the 58
+  summaries and the helper drops are accepted. The static text stays as
+  designed; the owner did not choose the lighter alternative. The
+  cutover cost recommendation goes to Roadmap Develop; this change
+  writes nothing to the roadmap.
+- **Completion.** The owner approved Change Complete in the same words.
+
+Limit: the owner answered the questions as presented in the
+conversation, which gave the summaries by count, three examples earlier
+and the file that holds all 58, not the 58 lines themselves.
