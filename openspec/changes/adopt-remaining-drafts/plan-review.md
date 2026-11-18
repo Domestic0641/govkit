@@ -815,3 +815,6 @@ failed probe as failed, with the owner's answer.
 
 **Result:** stable. Change Execute resumes at task 6.3's last resume
 step. 10 of 11 launches are used; the last is F2's.
+
+**Practice archive at `d8cb4513`:** `passed`; no paths; spec combination
+`passed`.
