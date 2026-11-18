@@ -637,3 +637,60 @@ column for the seven candidates.
     behaviour is OpenSpec's." It became "The CLI's own behaviour is
     OpenSpec's.", which keeps the fact.
 - **Proof:** `grep -c "To build"` gives 0. Checker: 41 `ok`, `0 problems`.
+
+### 6.1 The fact rows
+
+- **Rows:** `catalogue-map.md`, "The facts FN10 to FN48", has 39 rows.
+  Each has one disposition: 36 are entries and 3 are not facts (FN13,
+  FN24 and FN32). Nothing is merged; the map gives the reason.
+- **Decisions:** a script compares each row's decision with the last
+  column of INV `homes.md`. It finds 0 mismatches.
+- **Observers:** every observer is a catalogued command in F's Commands
+  (the script finds 0 missing). No fact lacks an observer, so none went
+  to the planner.
+- **New readings:** four observers' Definitions get the reading in task
+  6.2: `integrate-paths` (FN14, FN46), `follow-up` (FN37), `model-roles`
+  (FN29) and `ledger-query` (FN38).
+- **Use `always`, 4:** FN15, FN16 and FN17 are read by `admission`
+  ("observed by the command, never asked of the agent"). FN38 is the open
+  items, which every action command observes (preamble `open-items`).
+
+### 6.2 The fact entries
+
+- **Entries:** F's Facts now has 45 entries: the nine from before, then
+  36 new ones in D6's group order:
+  - Git: 10 (`git.branch` … `git.archive-location`);
+  - ledgers: 10 (`ledger.`, `change.`, `review.`);
+  - sessions: 7;
+  - follow-ups: 5;
+  - project: 4.
+- **Fields:** each entry has Status `draft`, a Definition in the words of
+  the F text that reads the fact, Observed by, Use, and a Kit source that
+  names its FN row, its `homes.md` decision and D6.
+- **Readings added to observers, 4:**
+  - `integrate-paths`: the default tip with its ancestry (FN14), and the
+    spec paths changed since the practice archive's default tip (FN46).
+  - `model-roles`: the `launch-approval` setting from the same layers,
+    `always-ask` when none is set. This follows today's
+    `session-handoff/profiles.mjs:62-78`.
+  - `ledger-query`: every action command runs it for the open lines
+    (FN38).
+  - `follow-up` `list`: the drafts not yet committed (FN37). How `list`
+    finds them is left open for roadmap item A1d, as F already says for
+    the next action's reading. **For the planner:** decision J24 names
+    `follow-up list` as the observer, which narrows that open point
+    (J28; INV `decisions.md`, H-A1d-1).
+- **Readings already stated, 32 entries.** For example: `session`
+  "derives the repository, the branch, the commit and the default
+  branch from Git"; `execution-stop` "reads whether the execution is live
+  … through `session` `find`"; `review-baseline` returns "whether the
+  branch differs from the delivery commit only in records"; and
+  `admission` reads "the target's latest admitted action from the
+  `action:` field".
+- **Proof:**
+  - All 36 entry ids in the map are in F (a script finds 0 missing).
+  - The only fact observed through `record › entry.property` is
+    `idea.summary`, and `idea` › intent declares `summary`. The checker
+    tests only that a `›` is present; a script confirmed that the
+    property is declared.
+  - Checker: 41 `ok`, `0 problems`. Sentence check: 280 / 16 / 0.

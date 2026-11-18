@@ -178,14 +178,14 @@ returns to the planner".
 
 ## 6. The facts FN10 to FN48 (design D6)
 
-- [ ] 6.1 Add to `catalogue-map.md` the 39 rows FN10 to FN48 of INV
+- [x] 6.1 Add to `catalogue-map.md` the 39 rows FN10 to FN48 of INV
   `facts-needed.md`, each with its decided home and decision from INV
   `homes.md`, its disposition (an entry with its id, merged into a named
   entry, or not a fact with the reason and where the value is read), its
   observer and its Use. Proof: 39 rows, one disposition each; FN13, FN24
   and FN32 are not facts; every observer is a catalogued command or a
   `record › entry.property`; a fact with no observer went to the planner.
-- [ ] 6.2 Add the entries to F's Facts after the existing nine, grouped
+- [x] 6.2 Add the entries to F's Facts after the existing nine, grouped
   by source in D6's order, with the fields of S §8 and a Kit source naming
   the FN rows and the decision. Where an observer is a helper task 5.2
   defined, nothing more is needed; where it is an existing command whose

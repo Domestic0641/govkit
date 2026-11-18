@@ -3635,6 +3635,618 @@ always
 **Kit source:**
 Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, items 1 and 4). It replaces the fact `follow-ups-for` of Change Review correction CR-R2, which derived its result by reading every ledger of the repository. No step cites it: the action command observes it with the open items (schema invariant 10).
 
+## git.branch · Current branch
+
+**Status:**
+draft
+
+**Definition:**
+The branch the checkout is on. `osgk session start` derives the repository, the branch, the commit and the default branch from Git, for the target named in the call and wherever the caller sits; the caller never supplies them, and the command guesses no value that it cannot prove. Read by command `session` for the packet, by `admission` with the worktree and ancestry, and by rule `sessions.launches`, for where the session starts.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN10 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.head · Current commit
+
+**Status:**
+draft
+
+**Definition:**
+The commit the checkout is at (`HEAD`), derived from Git by `osgk session start` with the repository and the branch, and written in the packet. Read by command `session`, and where a step reads a target at its commit: `review.planning` › `read-plan` (the plan commit) and `review.delivery` › `read-delivery` ("the delivery at its commit").
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN11 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.default-branch · Default branch
+
+**Status:**
+draft
+
+**Definition:**
+The repository's default branch, derived from Git by `osgk session start`. When `origin/HEAD` is not set locally and the remote advertises its default branch, `start` and `branch` record it (`git remote set-head origin --auto`). Read by command `session`, and by rules `sessions.launches` and `sessions.cleanup`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN12 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.default-tip · Default branch tip and ancestry
+
+**Status:**
+draft
+
+**Definition:**
+The default branch's tip, and whether the default is an ancestor of the completion tip. Read at `change.complete` › `ready-to-archive` and `links-and-integration-check`, and recorded by `record-completion` ("the default branch's tip read for the practice archive and for the last check"); command `integration-check` checks "the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two".
+
+**Observed by:**
+integrate-paths
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN14 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.removal-guards · Removal guards at cleanup
+
+**Status:**
+draft
+
+**Definition:**
+What guards each removal at cleanup, checked again when the removal is made: nothing is removed that is unmerged, has uncommitted changes, is in use by another worktree or by a running session, or is in the middle of a Git operation, and a branch's remote copy is deleted only when the published default branch contains it. Read by rule `sessions.cleanup`.
+
+**Observed by:**
+branch-cleanup
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN40 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.write-placement · Where a write lands
+
+**Status:**
+draft
+
+**Definition:**
+The checkout or worktree a change-relative write lands in. Placement is checked where a write lands, not where the session sits (rule `sessions.planner-session`): the target's planner session works from the primary checkout and runs each change-relative command inside the change's worktree.
+
+**Observed by:**
+worktree
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN41 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.same-repository · Whether a checkout is the named repository
+
+**Status:**
+draft
+
+**Definition:**
+Whether a checkout on this host is verified, from Git, to be a named repository (a qualified checkout). Read by rule `sessions.another-repository`, before a session is started in another repository, and by preamble `follow-ups`, "Another repository". `osgk session start` refuses a place that is not a registered worktree or checkout of the expected repository.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN42 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.delivery-difference · Records-only difference since the delivery
+
+**Status:**
+draft
+
+**Definition:**
+Whether the branch differs from the delivery commit only in records. Read at `change.complete` › `ready-to-archive` ("The review and the tasks"): the delivery review entry passed the delivery commit, and the branch differs from that commit only in records; a later commit that changes only records does not make the review stale.
+
+**Observed by:**
+review-baseline
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN45 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU22); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.spec-drift · Spec drift since the practice archive
+
+**Status:**
+draft
+
+**Definition:**
+The spec paths the change touched that changed on the default branch since the practice archive. Read at `change.complete` › `ready-to-archive`, the drift read, and at `links-and-integration-check`, where such a path blocks: the practice archive cannot prove it after the archive.
+
+**Observed by:**
+integrate-paths
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN46 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU23); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## git.archive-location · Change only at its archive location
+
+**Status:**
+draft
+
+**Definition:**
+Whether the change exists only at its archive location: exactly one archive location and no active folder. Read at `change.complete` › `archive-change`, which verifies it after the archive, and by `admission`, which admits a change whose only local folder is its archive only when this holds.
+
+**Observed by:**
+admission
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN48 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU25); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.target-admission · Target existence and entry compatibility
+
+**Status:**
+draft
+
+**Definition:**
+The target's existence, its archive conflicts and the entry's compatibility, from the target's markers in the current checkout and every registered worktree. The facts admission reads (target existence, archive conflicts, entry compatibility, worktree and ancestry) are observed by the command, never asked of the agent. Read by `admission`, run by every action command and route command, and by rule `routing.entry-action`.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN15 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.latest-action · Latest admitted action
+
+**Status:**
+draft
+
+**Definition:**
+The target's latest admitted action: the action furthest along the target's workflow that its records admit now, read from the `action:` field of the header of the target's latest entry. Read by `admission`, and by rules `routing.entry-action` and `sessions.from-a-follow-up`.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN16 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## change.archived-acceptance · Archived change's acceptance entry
+
+**Status:**
+draft
+
+**Definition:**
+For a change whose only local folder is its archive, the acceptance entry for the delivery the owner accepted, in the archived ledger. `admission` admits such a change to `change.complete` only when the archived ledger holds it, with the other conditions its Definition lists.
+
+**Observed by:**
+admission
+
+**Use:**
+always
+
+**Kit source:**
+Row FN17 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.coverage · Earlier review entries and coverage
+
+**Status:**
+draft
+
+**Definition:**
+Whether a review entry for the baseline already exists, and the coverage the last review disposition entry set. Read at `review.planning` › `read-plan` and `review.delivery` › `read-delivery`, which settle coverage from the records (first review: new; after a correction: bounded, or effectively new when the owner approved it so).
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN25 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.baseline · Review baseline
+
+**Status:**
+draft
+
+**Definition:**
+The review baseline: the plan commit, or the last reviewed delivery commit for a correction. Read at `review.delivery` › `read-delivery`, which reads the delivery at its commit against it, and at `change.complete` › `ready-to-archive` ("the delivery review entry passed the delivery commit").
+
+**Observed by:**
+review-baseline
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN26 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.round-count · Correction round count
+
+**Status:**
+draft
+
+**Definition:**
+The correction round within the current count, across both ledgers. Read at `review.dispose` › `correction-reach`: two correction rounds run unattended within one count; when this would be the third, route nothing and stop for the owner.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN27 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.open-items · Open items addressed to the action
+
+**Status:**
+draft
+
+**Definition:**
+The open lines of the target's ledgers addressed to the action, kept apart by source. Every action command observes them at the action's start and pastes them with the action (preamble `open-items`, which states them in full); `review.dispose` reads them at `read-open-items`.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+always
+
+**Kit source:**
+Row FN38 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## ledger.idea-state · Idea state
+
+**Status:**
+draft
+
+**Definition:**
+An idea's state, derived from its records, never written: for example, an idea with an intent and no change naming it is not started on, however far its planning got (information `idea-ledger`). Read where a step or a command needs to know how far an idea has come, such as rule `routing.entry-action`.
+
+**Observed by:**
+idea-state
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN39 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## change.acceptance-results · Earlier acceptance results
+
+**Status:**
+draft
+
+**Definition:**
+The results an earlier acceptance entry of the change records. Read at `change.complete` › `owner-acceptance`, which keeps those results and asks again only for an observation a later correction invalidated.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN44 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU21); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## review.execution-approval · Recorded execution approval
+
+**Status:**
+draft
+
+**Definition:**
+The recorded execution approval of the plan a correction corrects, in the header of a review entry of the change's ledger, found by kind. Read at `review.dispose` › `correction-reach`: the delivery route needs it.
+
+**Observed by:**
+ledger-query
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN47 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision AU24); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.reference · Session reference
+
+**Status:**
+draft
+
+**Definition:**
+A session's one reference, a text that the adapter issues and that only the adapter interprets. The record header's `session` field holds it, and so does a trailer of each commit the session makes. Read by command `session` and by `record-header`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN18 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.target-sessions · Sessions that made the target's commits
+
+**Status:**
+draft
+
+**Definition:**
+The sessions that made a target's commits, from the session trailers of the target's commits on its branch and the `ideas` branch, each session once with its last commit (`osgk session find`). Read by rules `sessions.planner` and `sessions.waiting`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN19 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.planner · The target's planner session
+
+**Status:**
+draft
+
+**Definition:**
+The target's planner session: the open session whose label names the target and whose profile is `planner` (`osgk session find`). Read before a label is written (rule `sessions.planner-session`), and for a return (rule `sessions.route-kinds`).
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN20 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.label · Session label
+
+**Status:**
+draft
+
+**Definition:**
+The session's label: `mode`, then by mode `target` and `action`, `scope` or `operation`; a session with no label is READ-ONLY. Take it only from the output of `osgk session-label` or `osgk session-label show`, never from an earlier message. Read at every owner message (rule `routing.owner-messages`) and before acting (rule `routing.focus`).
+
+**Observed by:**
+session-label
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN21 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.state · Session state
+
+**Status:**
+draft
+
+**Definition:**
+Each session's state and label as they are now, asked of the adapter: `running`, `idle`, `closed` or `missing` (`osgk session find` and `wait`). Read by rule `sessions.launches`, which looks for an open session with the same target, action and profile, and by command `session`.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN22 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.record · What a session did
+
+**Status:**
+draft
+
+**Definition:**
+What a session actually did, from its own record (`osgk session read` returns where that record is). Read by rule `sessions.waiting` before acting on a result, and at `change.execute` › `delegate-tasks` whenever a worker session stops.
+
+**Observed by:**
+session
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN23 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## session.live-execution · Live execution of the change
+
+**Status:**
+draft
+
+**Definition:**
+Whether the change is being executed as a route is taken: whether the change's worker sessions are live, read through `session` `find`. Read by command `execution-stop` on a correction that reaches the plan or earlier.
+
+**Observed by:**
+execution-stop
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN28 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.status · A follow-up's status
+
+**Status:**
+draft
+
+**Definition:**
+A follow-up's status: `unconfirmed`, `open`, `done` or `dropped`, in its own file on the `ideas` branch (information `follow-ups`), returned by `osgk follow-up list`. Read by preamble `follow-ups` and preamble `open-items`: a change is not archived while a follow-up for it is `open`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN33 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.raised · Follow-ups a target raised
+
+**Status:**
+draft
+
+**Definition:**
+The follow-ups a target raised, with their status (`osgk follow-up list --origin <target>`); the unconfirmed ones are those still `unconfirmed`. Read by rule `routing.follow-up-outcomes` at a stop, and at `idea.intent` › `approve-and-pursue-now`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN34 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.orphaned · Orphaned follow-ups
+
+**Status:**
+draft
+
+**Definition:**
+The open follow-ups whose destination will never be worked on: a closed idea, an archived change, or a name that matches no idea, no active change and no archived change (`osgk follow-up list --orphaned`). Read by rule `routing.follow-up-outcomes` at the two cleanup moments.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN35 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.new-ideas · Proposed ideas
+
+**Status:**
+draft
+
+**Definition:**
+The proposed ideas: the open follow-ups whose primary target is a new idea (`osgk follow-up list --new-idea`). Read by preamble `follow-ups` before a follow-up is added, and at `idea.intent` › `read-context`.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN36 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## follow-ups.uncommitted · Follow-up drafts not yet committed
+
+**Status:**
+draft
+
+**Definition:**
+The follow-up files written in a checkout and not yet committed onto the `ideas` branch. When an action ends without a route's commit, the files it wrote stay uncommitted under an ignored path, so fact `git.changes` does not show them; the next action reads them and reports them as a finding. Read also by rule `sessions.from-a-follow-up`, since the file may be uncommitted when the new session starts.
+
+**Observed by:**
+follow-up
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN37 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.launch-approval · Launch approval setting
+
+**Status:**
+draft
+
+**Definition:**
+The project's `launch-approval` setting, which applies to every launch: `always-ask`, `ask-on-escalation` or `always-external`. Read by rule `sessions.launches`. No setting covers authority.
+
+**Observed by:**
+model-roles
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN29 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.publication-policy · Publication policy
+
+**Status:**
+draft
+
+**Definition:**
+The repository's publication policy, read with the project configuration. Read for publication of the `ideas` branch, and at `change.complete` › `owner-acceptance` ("approve completion (integration and publication under the installed policy)") and by command `integrate`.
+
+**Observed by:**
+project-context
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN30 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.pre-integration-check · Declared pre-integration check
+
+**Status:**
+draft
+
+**Definition:**
+The project's declared pre-integration check, when the project declares one: the default's declaration and, when the change holds a different or a new one, the change's as well. Read by command `integration-check`, from `change.complete` › `ready-to-archive` and `links-and-integration-check`.
+
+**Observed by:**
+integration-check
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN31 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J28); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
+## project.openspec-version · OpenSpec version
+
+**Status:**
+draft
+
+**Definition:**
+The exact OpenSpec version of the kit's pinned runtime. Read by commands `openspec-archive-rehearsal`, which records the OpenSpec version, and `openspec-show`, which returns the text together with the exact CLI version used. No step reads it.
+
+**Observed by:**
+openspec-preflight
+
+**Use:**
+selective
+
+**Kit source:**
+Row FN43 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J27); change `weight-design-catalogue`, design D6; `catalogue-map.md`.
+
 # Commands
 
 ## active-change-paths · Active change paths
@@ -3846,6 +4458,8 @@ draft
 - `--unconfirmed`: the unconfirmed follow-ups;
 - `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, or a name that matches no idea, no active change (`active-changes`) and no archived change. A change withdrawn after it was created counts as active until `branch-cleanup`, on the owner's release, has moved its tip to `archive/change/<name>` and removed `change/<name>`, so its open follow-ups are listed only after that. A proposed idea is never orphaned.
 
+`list` also gives the follow-up files written in this checkout and not yet committed onto the `ideas` branch, marked as drafts (fact `follow-ups.uncommitted`). How it finds them is left open for roadmap item A1d.
+
 **`point`.** `osgk follow-up point <id> <destination>` takes the owner's words, because it needs the owner's yes. It sets `for` to the destination and makes the follow-up `open`. When the follow-up was `unconfirmed`, it also writes the owner's words in `authority`. Run with the destination the follow-up already names, it confirms an unconfirmed follow-up. Run with another destination, it points the follow-up there and adds one line to `note`.
 
 **`done`.** `osgk follow-up done <id>` takes the target that carried the item out, with the entry or the commit that did so. It sets `status` to `done` and writes them in `note`.
@@ -3949,7 +4563,7 @@ draft
 **Definition:**
 **Not built yet.** Until it is built, run today's `./osgk integrate-paths`, which does this work.
 
-Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself.
+Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself. It also returns the qualified default's tip that it read, and whether the default is an ancestor of the completion tip (fact `git.default-tip`). Given the default tip recorded for the practice archive, it returns the spec paths the change touched that changed on the default since that tip (fact `git.spec-drift`).
 
 **Effects:**
 Read-only; none.
@@ -4008,7 +4622,7 @@ draft
 **Definition:**
 **Not built yet.** Until it is built, read the entries in the change's ledger and the idea ledger by hand, at the commit the step names, archived ledgers included.
 
-**What it is for.** `osgk ledger-query <query> [--target <name>]` finds entries in a target's ledgers and answers the counts the review steps need. A step calls it where it reads earlier entries: `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, `review.dispose` at `read-open-items` and `correction-reach`, `review.planning` at `read-plan` and `review.delivery` at `read-delivery`.
+**What it is for.** `osgk ledger-query <query> [--target <name>]` finds entries in a target's ledgers and answers the counts the review steps need. A step calls it where it reads earlier entries: `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, `review.dispose` at `read-open-items` and `correction-reach`, `review.planning` at `read-plan` and `review.delivery` at `read-delivery`. Every action command also runs it at the action's start for the open lines of the target's ledgers addressed to the action, which it pastes as the open items (fact `ledger.open-items`; preamble `open-items`).
 
 **The queries.**
 
@@ -4059,7 +4673,7 @@ draft
 **Definition:**
 **Not built yet.** Until it is built, do by hand what this Definition says.
 
-Run read-only by `osgk session start` (command `session`), which `session-launch` and `reviewer-dispatch` call, and by the presiding agent to compose a launch statement. Resolves the model and reasoning pair for a profile from the kit's role configuration and the project overlay: a role names its default, first-line and extraordinary tiers; the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile. The `live-check` role serves a live behaviour check's agent (`evidence.live-behaviour-check`), its pair resolved like any role's from the kit's role configuration (`.openspec-kit/config/model-roles.yaml`, `live-check`) and the project overlay unless the plan or the owner names a pair. Roles choose only model and reasoning, never whether a review is isolated. An owner-named pair overrides the role and counts as approval (`user-selected`). A tier above default is a situational recommendation with reasons and needs the owner's recorded approval under every setting; no automatic criterion selects a tier. No usable profile (missing, malformed, cyclic, uncovered) refuses before any launch and asks the owner for one pair, recommending one with a short reason and listing the options; an in-context review asks no reviewer question, and nothing is inferred from the producer, provider defaults or earlier reviews. The producer's current harness, model and reasoning are resolved only after isolation is selected and only as a diagnostic record; an earlier configuration transition in the thread stays diagnostic and never replaces an unambiguous current value or selects the reviewer. The pair is validated against the live inventory by exact id and thinking option; an unavailable pair stops and is never substituted.
+Run read-only by `osgk session start` (command `session`), which `session-launch` and `reviewer-dispatch` call, and by the presiding agent to compose a launch statement. Resolves the model and reasoning pair for a profile from the kit's role configuration and the project overlay: a role names its default, first-line and extraordinary tiers; the keys `stage-1-plan-review` and `stage-1-change-review` serve the `reviewer` profile. The `live-check` role serves a live behaviour check's agent (`evidence.live-behaviour-check`), its pair resolved like any role's from the kit's role configuration (`.openspec-kit/config/model-roles.yaml`, `live-check`) and the project overlay unless the plan or the owner names a pair. Roles choose only model and reasoning, never whether a review is isolated. An owner-named pair overrides the role and counts as approval (`user-selected`). A tier above default is a situational recommendation with reasons and needs the owner's recorded approval under every setting; no automatic criterion selects a tier. No usable profile (missing, malformed, cyclic, uncovered) refuses before any launch and asks the owner for one pair, recommending one with a short reason and listing the options; an in-context review asks no reviewer question, and nothing is inferred from the producer, provider defaults or earlier reviews. The producer's current harness, model and reasoning are resolved only after isolation is selected and only as a diagnostic record; an earlier configuration transition in the thread stays diagnostic and never replaces an unambiguous current value or selects the reviewer. The pair is validated against the live inventory by exact id and thinking option; an unavailable pair stops and is never substituted. From the same layers it returns the project's `launch-approval` setting (fact `project.launch-approval`), the most specific layer that sets it winning; with none set, or with a layer it cannot read, the setting is `always-ask`.
 
 **Effects:**
 Read-only; none.

@@ -38,3 +38,60 @@ Sources:
 Count: 18 rows. Define 8 (H9, H17, H3, H12, H14, H19, H6, H11); merge 3
 (H2, H4, H7); drop 7 (H16, H1, H5, H8, H10, H13, H15). Human Acceptance 3
 shows the owner every drop.
+
+## The facts FN10 to FN48
+
+Sources: each row of INV `facts-needed.md`, its decided home and locator in
+INV `homes.md`, and the decision that home names. Disposition: from the
+table in design D6. An observer of today's code (an `O` row) is replaced by
+the catalogued command that makes that reading. Use is `always` only where
+F says the action command observes or pastes the fact.
+
+No two rows are merged: in each candidate pair (FN10 with FN12, FN19 with
+FN22, FN34 with FN35) the readers differ, so D6's merge test fails.
+
+| FN | Fact (INV) | Decided home and locator | Decision | Disposition | Entry | Observed by | Use | Note |
+|---|---|---|---|---|---|---|---|---|
+| FN10 | Current branch | `observer-exists`: O11 | J27 | entry | `git.branch` | `session` | selective | The observer's Definition already states the reading |
+| FN11 | Current commit | `observer-exists`: O13 | J27 | entry | `git.head` | `session` | selective | The observer's Definition already states the reading |
+| FN12 | Default branch | `observer-exists`: O49 | J27 | entry | `git.default-branch` | `session` | selective | The observer's Definition already states the reading |
+| FN13 | Clean worktree or checkout | `not-a-fact`: `fact:git.changes` gives it (FN6) | J27 | not a fact | none | none | none | Fact `git.changes` gives it: a clean worktree is one with no changed or untracked paths. `branch-cleanup` and `integration-check` check cleanliness themselves |
+| FN14 | Default branch's tip, and whether the default is the completion's ancestor | `observer-exists`: O38 | J27 | entry | `git.default-tip` | `integrate-paths` | selective | Reading added to the observer's Definition (task 6.2) |
+| FN15 | Target existence, archive conflicts and entry compatibility | `observer-h`: `command:admission` (`framework.md:2385`); text: held H-M67 | J28 | entry | `ledger.target-admission` | `admission` | always | The observer's Definition already states the reading |
+| FN16 | Latest admitted action of the target | `observer-h`: `command:admission` (`framework.md:2385`); text: held H-M68 | J28 | entry | `ledger.latest-action` | `admission` | always | The observer's Definition already states the reading |
+| FN17 | Archived change's acceptance entry (held) | `observer-h`: `command:admission` (`framework.md:2385`); held H-K1 | J28 | entry | `change.archived-acceptance` | `admission` | always | The observer's Definition already states the reading |
+| FN18 | Session reference | `observer-h`: `command:session`, through the adapter (`drafts/sessions.md:475`, `:710`) | J27 | entry | `session.reference` | `session` | selective | The observer's Definition already states the reading |
+| FN19 | Sessions that made the target's commits | `observer-h`: `command:session` `find` (`drafts/sessions.md:473`), not built; text: held H-M69 | J33 | entry | `session.target-sessions` | `session` | selective | The observer's Definition already states the reading |
+| FN20 | The target's planner session | `observer-h`: `command:session` `find` (`drafts/sessions.md:573`); text: held H-M70 | J27 | entry | `session.planner` | `session` | selective | The observer's Definition already states the reading |
+| FN21 | Session label | `observer-h`: `command:session-label` (`drafts/routing.md:685`), not built; text: held H-M71 | J33 | entry | `session.label` | `session-label` | selective | The observer's Definition already states the reading |
+| FN22 | Session state | `observer-h`: `command:session` `find` and `wait` (`drafts/sessions.md:573`) | J27 | entry | `session.state` | `session` | selective | The observer's Definition already states the reading |
+| FN23 | What a session did (its record) | `observer-h`: `command:session` `read` (`drafts/sessions.md:324`) | J27 | entry | `session.record` | `session` | selective | The observer's Definition already states the reading |
+| FN24 | Target action's Profile and Context, and the named model | `not-a-fact`: the Profile and Context are fields of the action card that the route's command renders; the pair comes from `command:model-roles` | J28 | not a fact | none | none | none | The Profile and Context are fields of the action card that the route's command renders; the pair comes from command `model-roles` |
+| FN25 | Whether a review entry already exists (coverage) | `observer-h`: `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M72 | J28 | entry | `review.coverage` | `ledger-query` | selective | The observer's Definition already states the reading |
+| FN26 | Review baseline | `observer-h`: `h:H12` Review preflight facts (`docs/rule-mechanics.md`) | J28 | entry | `review.baseline` | `review-baseline` | selective | The observer's Definition already states the reading |
+| FN27 | Correction round count | `observer-h`: `h:H9` Ledger query (`docs/rule-mechanics.md:78`); text: held H-M73 | J28 | entry | `review.round-count` | `ledger-query` | selective | The observer's Definition already states the reading |
+| FN28 | Whether the change is being executed (a live execution) | `observer-h`: `command:execution-stop` (`drafts/review.md:384`); text: held H-M87 | J28 | entry | `session.live-execution` | `execution-stop` | selective | The observer's Definition already states the reading |
+| FN29 | `launch-approval` setting | `observer-exists`: O46 | J27 | entry | `project.launch-approval` | `model-roles` | selective | Reading added to the observer's Definition (task 6.2) |
+| FN30 | Publication policy | `observer-h`: `command:project-context` (`framework.md:2607`); text: held H-M88 | J28 | entry | `project.publication-policy` | `project-context` | selective | The observer's Definition already states the reading |
+| FN31 | Declared pre-integration check | `observer-exists`: O39 | J28 | entry | `project.pre-integration-check` | `integration-check` | selective | The observer's Definition already states the reading |
+| FN32 | Recorded pre-integration result and its tree id | `not-a-fact`: the result and its tree id are in the evidence and completion entries, which the step reads | J28 | not a fact | none | none | none | A value that one entry holds and the step already reads: the evidence and completion entries of `change-ledger` |
+| FN33 | A follow-up's status | `observer-h`: `command:follow-up` `list` (`drafts/routing.md:648`), not built | J33 | entry | `follow-ups.status` | `follow-up` | selective | The observer's Definition already states the reading |
+| FN34 | Unconfirmed follow-ups a target raised | `observer-h`: `command:follow-up` `list --origin` (`drafts/routing.md:648`), not built | J33 | entry | `follow-ups.raised` | `follow-up` | selective | The observer's Definition already states the reading |
+| FN35 | Orphaned follow-ups | `observer-h`: `command:follow-up` `list --orphaned` (`drafts/routing.md:648`), not built | J33 | entry | `follow-ups.orphaned` | `follow-up` | selective | The observer's Definition already states the reading |
+| FN36 | Proposed ideas | `observer-h`: `command:follow-up` `list --new-idea` (`drafts/routing.md:648`), not built | J33 | entry | `follow-ups.new-ideas` | `follow-up` | selective | The observer's Definition already states the reading |
+| FN37 | Follow-up files written and not yet committed | `observer-h`: `h:H-A1d-1` (`drafts/routing.mapping.md:320`) | J28 | entry | `follow-ups.uncommitted` | `follow-up` | selective | Reading added to the observer's Definition (task 6.2) |
+| FN38 | Open items routed to the action | `observer-h`: `h:H9` Ledger query (`docs/rule-mechanics.md:78`) | J28 | entry | `ledger.open-items` | `ledger-query` | always | Reading added to the observer's Definition (task 6.2) |
+| FN39 | An idea's state | `observer-h`: `h:H6` Target state (`docs/rule-mechanics.md`); text: held H-M74 | J28 | entry | `ledger.idea-state` | `idea-state` | selective | The observer's Definition already states the reading |
+| FN40 | Removal guards at cleanup | `observer-exists`: O36 | J27 | entry | `git.removal-guards` | `branch-cleanup` | selective | The observer's Definition already states the reading |
+| FN41 | Where a write lands | `observer-exists`: O40 | J27 | entry | `git.write-placement` | `worktree` | selective | The observer's Definition already states the reading |
+| FN42 | Whether a checkout is another repository | `observer-exists`: O50 | J27 | entry | `git.same-repository` | `session` | selective | The observer's Definition already states the reading |
+| FN43 | OpenSpec version | `observer-exists`: O19 | J27 | entry | `project.openspec-version` | `openspec-preflight` | selective | The observer's Definition already states the reading |
+| FN44 | The earlier acceptance entry's results | `observer-h`: `h:H9` Ledger query (`docs/rule-mechanics.md:107`) | AU21 | entry | `change.acceptance-results` | `ledger-query` | selective | The observer's Definition already states the reading |
+| FN45 | The difference since the delivery commit is records only | `observer-exists`: O38 (`integrate.mjs` reads the changed paths between two commits) | AU22 | entry | `git.delivery-difference` | `review-baseline` | selective | The observer's Definition already states the reading |
+| FN46 | A spec path the change touched changed on the default branch since the practice archive | `observer-exists`: O38, the same reading of changed paths between the practice archive's target and the default tip | AU23 | entry | `git.spec-drift` | `integrate-paths` | selective | Reading added to the observer's Definition (task 6.2) |
+| FN47 | The recorded execution approval of the plan | `observer-h`: `h:H9` Ledger query: the approval is in an entry header, found by kind | AU24 | entry | `review.execution-approval` | `ledger-query` | selective | The observer's Definition already states the reading |
+| FN48 | The change exists only at its archive location | `observer-exists`: O17, which reads the target's markers and archives | AU25 | entry | `git.archive-location` | `admission` | selective | The observer's Definition already states the reading |
+
+Count: 39 rows. Entries 36; merged 0; not a fact 3 (FN13, FN24, FN32).
+Observers: every one is a catalogued command; no fact lacks one, so none
+went to the planner.
