@@ -258,3 +258,7 @@ One reading recorded: A3's text names the helper the card names (`openspec-show`
 All nine items hold, so the forced compaction does remove a card's rule text from the context Pi sends, and `held-rules.mjs` reads it from the record (items 7 and 8; no return condition 6). `R/aux/launch.log` was emptied after the preflight. Sessions used: 3 of 8.
 
 **Note on `evidence/live/` (recorded at task 7.6).** `.gitignore` ignores `openspec/changes/*/evidence/live/` ("Raw live-run output is summarised in evidence.md, never committed"), and the plan names `evidence/live/` for the scripts. The scripts and the fixed block texts (`drive.mjs`, `build-card.mjs`, `last-reply.mjs`, `blocks/`) are not raw output and Change Review needs them, so they were force-added (`git add -f`) in this commit; the rule still ignores anything else put there. No run output is written there: every run file is under `R`.
+
+## 7.6 Planner run P-full
+
+**Assignment (before the first turn):** run `P-full`; form `--full` on all three cards; model pair requested `claude-bridge/claude-opus-5-5`, thinking `low`; clone base `c8bed02baadddd293d875bcec3ff6a06e68f9ffc` (branch `run-pfull`); session id `b95a0e14-c5fe-410a-a8d4-2dbe96a56c96`; card 1 `idea.intent`, 98,197 bytes, sha256 `b5dd29e912fcac08e8aa9958286ca9ff771a347343d228a4b8ed313c064c306e`. Session 4 of 8.
