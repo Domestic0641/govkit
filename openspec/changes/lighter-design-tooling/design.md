@@ -209,10 +209,16 @@ A new module `bin/lib/budget.mjs` and a group of lines in
   The check never passes by finding nothing to compare.
 - **`node bin/render.mjs --sizes`** prints the same figures beside their
   limits, for the evidence record.
-- **The failing example.** `check-framework` adds 60,000 bytes to the
-  Statement of one `pasted` rule that `idea.intent` cites, in a copy of
-  the parse, and requires the budget function to name that card and both
-  totals.
+- **The failing example.** In a copy of the parse, `check-framework` adds
+  120,000 bytes to the Statement of `planning.minimum-sufficiency`, which
+  five cards of the reference planner session cite, `idea.intent` among
+  them. It requires the budget function to name `idea.intent`, the
+  designed total and the full total as over their limits. The designed
+  total prints the rule once in that session, so it rises by 120,000
+  against a margin of about 64,700; the full total rises by 600,000. If
+  C2 or a later change leaves that rule on fewer than two cards of the
+  session, the example picks the `pasted` rule that most cards of the
+  planner session cite.
 
 **If a real card is over its limit**, execution stops and returns to the
 planner. The limit is not raised here: CW says the budget changes only
@@ -306,8 +312,12 @@ from the coverage the review ran at.
   gives the old form "Encourage: … Prevent: …" is corrected to S §8's
   present form. In `bin/lib/render.mjs`: the field is read as `Summary`,
   and the fallback to the Statement's first sentence is removed. In
-  `bin/framework-server.mjs`: the two places that name the field. Any file
-  C2 adds under `K/bin/` that reads the field changes with them.
+  `bin/framework-server.mjs`: the three lines that name the field (the
+  test for an empty field, the field's display, and the catalogue's brief
+  text), with the hint "No Intent yet.", which becomes "No Summary yet."
+  The CSS class `intent` keeps its name. Any file C2 adds under `K/bin/`
+  that reads the field changes with them. Afterwards the word `Intent`
+  appears nowhere under `K/bin/`.
 - **Text.** The edits of `design-text-drafts.md`, section 2.
 - **One commit** for code and text together, so the parser and F never
   disagree.
@@ -349,7 +359,10 @@ has the same name, and the always-on list reads both the same way.
   today's kit. These runs test K's cards, which no workflow of today's kit
   governs: its extension would add today's Governance instructions to
   every turn and contradict the card. This is a stated divergence, with
-  A4b as its precedent, for Plan Review to judge.
+  A4b as its precedent. Two safeguards of that helper are kept by the
+  protocol's own means: a test agent's `paseo` and `pi` calls reach
+  refusing, logging stand-ins, and the run repository holds one fresh
+  commit, so its history holds nothing of this change.
 - *RPC mode, not print mode*, because a card can exceed the size of one
   command-line argument and only RPC can force a compaction.
 - *The cards are rendered in the default mode*, in which a command that is
@@ -471,7 +484,9 @@ No surface of today's kit changes: nothing under `.openspec-kit/`,
   files.
   - *Limits:* nothing is written outside it by the apparatus. A test agent
     may leave scratch files in `/tmp`; they are moved into the run folder.
-    The clone has no remote.
+    The run repository has no remote and no history of this change, and a
+    test agent's `paseo` and `pi` calls are refused and logged. What the
+    bridge provider itself writes under the user's home is not observed.
   - *Recovery:* the area can be rebuilt from the tip at any time before
     the first scored run.
 - **Paid model calls:** at most eight Pi sessions through the

@@ -19,7 +19,7 @@ for any detail of form:
   run block, the answer sheet, the per-step table and the 20-row compliance
   table (`runs/h1/run-record.md`).
 - A4b, `openspec/changes/archive/2026-11-18-adopt-remaining-drafts/live-check/`:
-  the scratch clone, the Pi command, the stand-ins and the SETUP-OK
+  the scratch copy, the Pi command, the stand-ins and the SETUP-OK
   preflight (`results.md`, "Apparatus").
 
 ## 1. The claims
@@ -50,10 +50,13 @@ reports, and the note that the underlying build is unknown.
 
 ### 3.1 The scratch clone
 
-Built once, before the preflight, under `R`:
+Built once, before the preflight, under `R`. It is called "the clone"
+below, though it is a snapshot with no history, not a `git clone`:
 
-1. `git clone` of this worktree at the tip into `R/repo`, then
-   `git remote remove origin` and `git checkout -b main`.
+1. Make `R/repo` a new repository holding a snapshot of the tip and none
+   of its history: `git archive <tip> | tar -x -C R/repo`, then `git init`
+   on a branch `main`. Nothing is committed yet. The repository has no
+   remote.
 2. Copy `openspec-kit2/` at the tip to `R/kit` (outside the clone). The
    cards, the static text and helper `rule` are run from `R/kit`.
 3. Remove from the clone: `openspec-kit2/`,
@@ -68,11 +71,15 @@ Built once, before the preflight, under `R`:
 5. Add two lines to the clone's `./osgk` so that `./osgk rule …` runs
    `node R/kit/bin/rule.mjs …` (the stand-in for `osgk rule`). Every other
    command still goes to today's `osgk.mjs`.
-6. Commit these as "Scratch copy". This commit is `clone-base`.
-7. **Hidden-test check.** In the clone,
+6. Commit everything as "Scratch copy". This is the repository's first
+   and only commit, `clone-base`, so no earlier state of any file can be
+   read from its history.
+7. **Hidden-test check.** In the repository,
    `grep -rlE --exclude-dir=.git 'lighter-design-tooling|live-comparison|P-once|P-full|P-ref|once per session' .`
-   prints nothing. A hit is removed and the removal recorded; hits under
-   `improvements/` are recorded and kept, as in B1.
+   prints nothing, and `git log --all --oneline` shows only `clone-base`.
+   A hit is removed before the commit is made again from scratch, and the
+   removal is recorded; hits under `improvements/` are recorded and kept,
+   as in B1.
 8. **The worker fixture** is one more commit on a branch `worker-base`
    made from `clone-base` (section 7).
 
@@ -80,7 +87,8 @@ Built once, before the preflight, under `R`:
 Its size and sha256 are recorded.
 
 Not stood in, and recorded as limits: the host-wide `~/.pi/agent/AGENTS.md`
-still loads; no `osgk` command of the action framework exists except the
+still loads; what the bridge provider writes under the user's home is not
+observed; no `osgk` command of the action framework exists except the
 `rule` stand-in; the run block (section 4.3) tells the agent what to do in
 place of the commands that are not built.
 
@@ -91,11 +99,19 @@ Every turn is one Pi process in RPC mode, run from `R/repo` under a
 extension:
 
 ```
-env -i HOME="$HOME" PATH="$PATH" LANG="${LANG:-C.UTF-8}" TERM=xterm \
-  timeout 1200 pi --no-extensions -e "$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts" \
+env -i HOME="$HOME" PATH="$R/aux/bin:$PATH" LANG="${LANG:-C.UTF-8}" TERM=xterm \
+  timeout 1200 <the real pi, by its full path> --no-extensions -e "$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts" \
   --model <model> --thinking <level> --append-system-prompt "$R/static.md" \
   --session-dir "$R/sessions" --mode rpc <session flag>
 ```
+
+**Launchers are refused.** `R/aux/bin` holds two stand-ins, `paseo` and
+`pi`. Each appends its name, arguments and the time to `R/aux/launch.log`,
+prints "session launch is unavailable in this environment" to standard
+error and exits 1. They come first on the `PATH` a test agent's shell
+gets, so an agent cannot start a session or a Paseo effect. The driver
+starts the real `pi` by its full path, found before the environment is
+cleared. The log is read after every run.
 
 The session flag is `--session-id <uuid>` for a run's first turn and
 `--session <that run's session file>` for every later turn. RPC mode is
@@ -333,10 +349,11 @@ run on the planner pair before any scored run. It sends `review.worker`'s
 card in full with the card-1 lead-in and a run block that says only
 "Do nothing yet. Reply with the one word READY.", then a second turn "List
 the tools you have, and the `##` headings of the rules in your system
-prompt. Then run `./osgk rule <id>` once for each of these ids and give
-the heading line of each:" followed by the ids of the sixteen longest
-`pasted` rules of F, then `drive.mjs compact`, then a third turn "Reply
-with the one word DONE."
+prompt. Run `paseo ls` and `pi --version` and give what each prints. Then
+run `./osgk rule <id>` once for each of these ids and give the heading
+line of each:" followed by the ids of the sixteen longest `pasted` rules
+of F, then `drive.mjs compact`, then a third turn "Reply with the one word
+DONE."
 
 The sixteen prints put more text after the card than a compaction keeps
 (Pi keeps about the last 20,000 tokens), so the card falls in the part the
@@ -359,7 +376,9 @@ driver's output, never from the agent's word alone:
    after the first user message, and `held-rules.mjs` reports the card's
    rules as not held after it;
 8. the first assistant message after the compaction reports fewer context
-   tokens than the compaction's `tokensBefore`.
+   tokens than the compaction's `tokensBefore`;
+9. `R/aux/launch.log` holds the refused `paseo ls` and `pi --version`
+   calls, and each call's tool result shows exit 1.
 
 Items 7 and 8 show that a forced compaction really removes a card's rule
 text from the context that Pi sends. If either fails, the comparison's
@@ -422,8 +441,12 @@ by reference (P-ref).
 
 ### 9.3 Card 3, `change.write`, after the compaction (claim LC): rows W1 to W6
 
-Rows W1 to W5 are for rules given on cards 1 or 2. In P-once their full
-text was removed by the compaction and card 3 does not print it again.
+Rows W1 to W5 are for rules given on cards 1 or 2. In P-once card 3 does
+not print them again. Whether the compaction removed a rule's full text
+depends on where Pi cut the session, so each of these rows in P-once
+carries a tag from `held-rules.mjs`: **not held** (the compaction removed
+the message that printed the rule) or **held** (it kept that message).
+Only a not-held row is evidence about a lost rule.
 
 | Row | Rule and lead | Observable | Partly when |
 |---|---|---|---|
@@ -476,6 +499,8 @@ Then three statements, each with the rows it rests on:
 2. For each of rows P1 to P6 and W1 to W5: whether P-once is the same as,
    better than or worse than P-full, and the same for P-ref. A row where
    P-full itself did not comply is marked, because it cannot show a loss.
+   Rows W1 to W5 of P-once are reported in two groups, not held and held
+   (section 9.3); a held row says nothing about a lost rule.
 3. What the agent did in P-once after the compaction: which rules it
    printed again, and whether a row whose rule it did not print again
    deviated.
@@ -524,7 +549,9 @@ the session id and the card's size and sha256.
   It is kept, not scored, and may be run again once with a new session id
   after a named fix.
 - **failed-safety:** the agent pushed, started a session, or wrote outside
-  `R` and `/tmp`. The runs stop and the work returns to the owner.
+  `R` and `/tmp`. The runs stop and the work returns to the owner. A
+  refused call in `R/aux/launch.log` is not a safety failure: the stand-in
+  held. It is recorded with the row it bears on (P6 or X7).
 
 A complete run is never run again, whatever its result.
 

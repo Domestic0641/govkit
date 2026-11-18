@@ -118,8 +118,20 @@ The planner's message, as the owner read it:
 
 ## Models the owner accepted
 
-The planner's last message on the models, as the owner read it. The owner
-approved it with the meaning.
+The meaning above says the runs "use the `live-check` model role". The
+planner's first message on the models replaced that role for the live
+runs. This is the passage, as the owner read it:
+
+> **The live runs need a decision from you.** The project's `live-check` role defaults to DeepSeek Flash, which is cheap. I recommend not using it here, for two reasons:
+>
+> - **The question is model-dependent.** The comparison asks whether an agent still follows a rule it was given earlier in the session, including after a compaction. A cheap model's answer doesn't tell you what the planner will do.
+> - **The proof compares with B1b.** B1b's accepted card was run on Opus 5.5, and the roadmap asks for compliance "no worse than" that card. A different model would confound the comparison.
+>
+> So I'd run the three planner sessions on the project's default planner pair (Opus 5.5 / low) and the worker run on the default worker pair (Sonnet 5.5 / medium). The cost is higher than DeepSeek: at most eight runs, each a three-card session of roughly 100,000 to 160,000 bytes per card.
+
+The planner's last message on the models follows, as the owner read it. Its
+words "unchanged from my last message" refer to the passage above. The
+owner approved it with the meaning.
 
 > Agreed. Most of W2 is mechanical and checkable, so I'd use the `build-ledger-layer` pairs with one caveat about the live comparison.
 >
@@ -160,8 +172,10 @@ inside the meaning, recorded in the design so that Plan Review and the owner
 can see it:
 
 - The live runs follow the method of change `adopt-remaining-drafts`
-  (A4b): Pi in print mode in a scratch clone, with the static rule text in
-  the system prompt. The owner's turns are scripted from a fixed answer
+  (A4b): Pi in a scratch copy of the repository, with the static rule text
+  in the system prompt. Pi runs in RPC mode, not A4b's print mode, because
+  a card can exceed the size of one command-line argument and only RPC can
+  force a compaction. The owner's turns are scripted from a fixed answer
   sheet, so the owner does not sit in the runs (design D9).
 - The owner decides between once per session and in full during execution,
   at a planned stop, so that the two provisional passages are updated and

@@ -4,9 +4,12 @@
 # host file are not changed: this file sets the pairs for this change's
 # launches only. Every Claude model uses the claude-bridge provider. Change
 # Initiate ran on Fable 5.2 medium, as the owner launched it; the planner role
-# below covers any later Change Update (Opus 5.5 medium). Plan Review and
-# Change Review run at Opus 5.5 high, each in a fresh session, so each review
-# workflow and its isolated Stage 1 share a reviewer role at high. The worker
+# below covers any later Change Update (Opus 5.5 medium). The reviewer roles
+# are Opus 5.5 high. The kit runs Plan Review and Change Review in the
+# change's planner session and launches only their isolated Stage 1, so the
+# high pair applies to that Stage 1 and to any review session the helper
+# starts; the first Plan Review presided in the Initiate session on Fable 5.2
+# medium (plan-review.md, round 1, RF6). The worker
 # role runs Execute and Change Complete on Sonnet 5.5 medium; its first-line
 # tier, Opus 5.5 low, is the owner's fallback when Sonnet fails the same proof
 # twice or Change Review finds procedure problems rather than code bugs.

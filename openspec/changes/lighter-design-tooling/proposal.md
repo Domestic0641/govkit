@@ -212,7 +212,10 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
     are history text outside this change's three edits.
   - S §8b's opening still says "W2 builds the rendering this section
     describes; until then C1's renderer prints every cited rule in full".
-    After this change the first half is done.
+    After this change that is no longer the state. C3 edits the sentence
+    when it builds the action command the section describes; this change
+    does not, because the owner approved three edits to the design text
+    and this would be a fourth.
   - W1's open points that W2 does not take: the five commands whose first
     paragraph is over 600 bytes; whether `recovery.mechanical-resolution`
     and `recovery.spec-restoration` are `linked`; and decision J24.
@@ -300,9 +303,10 @@ run, and no rerun of a complete run.
   designed and full totals of the reference small change is at or under
   its limit in CW. `evidence.md` holds the table, with W1's projection
   beside each figure and the difference explained (route commands and the
-  two changed sentences). The check's own failing example passes: with one
-  cited rule's Statement made 60,000 bytes longer in memory, the check
-  names that card and the totals as over their limits.
+  two changed sentences). The check's own failing example passes: with
+  the Statement of `planning.minimum-sufficiency` made 120,000 bytes
+  longer in memory, the check names `idea.intent`, the designed total and
+  the full total as over their limits (design D4).
 
 #### Automated Evidence 3: F and the two adapter documents round-trip
 
@@ -338,7 +342,7 @@ run, and no rerun of a complete run.
 
 - **Check:** from K, `grep -c '^\*\*Intent:\*\*' framework.md`,
   `grep -c '^\*\*Summary:\*\*' framework.md`, `grep -n 'Intent' schema/action-schema.md docs/card-weight.md`,
-  and `grep -n "'Intent'\|\.Intent" -r bin`.
+  and `grep -rn 'Intent' bin`.
 - **Expected result:** 0; at least 58 (the 58 rules, plus the preamble
   topics' own Summary lines); only the two history mentions in S that
   `design-text-drafts.md`, section 2, names; no hit in `bin`.

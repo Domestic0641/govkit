@@ -154,17 +154,21 @@ the owner replies, the scoring rows and the limits.
   each card holds no unfilled slot comment; the P-ref card holds the
   reference paragraph and no "given in full earlier" paragraph; the sizes
   are recorded.
-- [ ] 7.3 Build the scratch clone, `R/kit`, `R/static.md` and the worker
-  fixture (the protocol, sections 3.1 and 7). Proof: the hidden-test
-  `grep` prints nothing, or each hit is recorded as kept or removed; the
-  fixture gate holds; `./osgk rule owner.requests` in the clone prints the
-  rule; the clone has no remote.
+- [ ] 7.3 Build the run repository, `R/kit`, `R/static.md`, the refusing
+  stand-ins and the worker fixture (the protocol, sections 3.1, 3.2 and
+  7). Proof: the hidden-test `grep` prints nothing, or each hit is
+  recorded as kept or removed; `git log --oneline` in the repository
+  shows the one commit `clone-base` (and the fixture commit on
+  `worker-base`); the fixture gate holds; `./osgk rule owner.requests`
+  prints the rule; the repository has no remote; with the runs' `PATH`,
+  `paseo ls` and `pi --version` each exit 1 and leave a line in
+  `R/aux/launch.log`.
 - [ ] 7.4 Check the scoring rows against the cards as built, and record
   the struck rows with their reasons (the protocol, section 9, "Before
   any scored run"). Proof: every row kept names text that is on its card
   or in `R/static.md`, with the line recorded.
 - [ ] 7.5 Run the SETUP-OK preflight (the protocol, section 8). Proof:
-  all eight items hold, each with its observation recorded. A failure of
+  all nine items hold, each with its observation recorded. A failure of
   item 7 or 8 returns to the planner (return condition 6).
 - [ ] 7.6 Run P-full, then P-once, then P-ref, each as the protocol's
   section 6 gives it, recording the assignment before each first turn.
