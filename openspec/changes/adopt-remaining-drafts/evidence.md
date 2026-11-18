@@ -1427,3 +1427,38 @@ is reused and named.
 - **Human Acceptance 1: The owner accepts the adopted text.** Pending. The
   owner reads `K/framework.md` and `N/for-owner.md` after independent
   review.
+
+### 9.4 The closing checks
+
+Run at `3566ba8c` (`A4b delivery checks (tasks 9.1 to 9.3)`):
+
+- `git diff --name-only 03d40b79 HEAD`: 213 paths, every one inside the
+  approved paths of the design's effect envelope. The one path added since
+  9.3 is `C/evidence/verify.txt`, under `C/**`.
+- `openspec validate adopt-remaining-drafts --strict`: `Change
+  'adopt-remaining-drafts' is valid` (`skip_specs` is set: no spec deltas).
+- Checkpoint whitespace check: `git diff --check $(git merge-base HEAD
+  main) HEAD`, with base `03d40b79`, prints nothing (exit 0).
+- Practice archive: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+  --change adopt-remaining-drafts --target-ref main --json` reports
+  `passed`. Its `synchronized-specs` and `prospective-integration` checks
+  have status 0, and it reports no whitespace finding (target
+  `f012f622`).
+
+These complete Automated Evidence 10.
+
+### Targeted tests before the `execute:` checkpoint (step 11)
+
+This session changed records and one ledger:
+`W/conversion/planning/ledger.md` (two rows), `W/STATUS.md`,
+`W/HANDOFF.md`, the six `sources.txt`, and files under C. The tests that
+cover them were run above and pass:
+
+- the six mapping checkers, plain and strict: 0 problems (8.1 and 8.2);
+- `verify`: `ok` (9.1);
+- `check-framework.mjs`: 41 `ok` lines; `check-server.mjs`: `0 problems`
+  (9.3);
+- strict validation and the practice archive: `passed` (9.4).
+
+The project's full declared pre-integration check was not run; Change
+Complete runs it.

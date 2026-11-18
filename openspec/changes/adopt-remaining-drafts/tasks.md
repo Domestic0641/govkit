@@ -159,7 +159,7 @@ the application of the answers, and never tick these tasks.
 - [x] 9.1 Run the script's `verify`, and save the output as `C/evidence/verify.txt`. Expected: `ok` (Automated Evidence 8). Run the two residue checks of design D6, step 7. Expected: each prints nothing.
 - [x] 9.2 Run the script's `always-on` on `K/framework.md`. Expected: its sha256 equals that of the last live run's `rules.md` (Automated Evidence 5).
 - [x] 9.3 Check Automated Evidence 1 to 11 of `C/proposal.md` on the final text, one by one, and record each result in `C/evidence.md` under its full label. Where nothing changed after an earlier check, say which earlier result is reused. Mark Human Acceptance 1 as pending.
-- [ ] 9.4 Run the closing checks and record each result:
+- [x] 9.4 Run the closing checks and record each result:
   - `git diff --name-only 03d40b79 HEAD`, with every path inside the approved paths of the design's effect envelope;
   - `openspec validate adopt-remaining-drafts --strict`;
   - the checkpoint whitespace check against `git merge-base HEAD main`;
