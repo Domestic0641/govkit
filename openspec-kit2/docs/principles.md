@@ -99,17 +99,22 @@ corrected and 10–14 added on 2026-10-19.
     approved; artifacts document what was approved, in the normal OpenSpec
     structure, with no custom artifacts. "Explore" names this conversational
     stance; gathering evidence is called research. (Owner, 2026-10-19.)
-15. **Isolate only where work can collide.** A branch and worktree exist to
-    separate work that could overlap with other concurrent work. Early work
-    (discovery, the objective, research) writes only its own small folder and
-    stays on the default branch, where later sessions can find it. It forks
-    into its own branch and worktree once it starts changing shared things;
-    execution is that point (settled 2026-10-25, owner: planning does not
-    fork; the idea's records live on the `ideas` branch, the change folder is
-    created on the default branch at `change.propose`, and the change's branch
-    and worktree are created at execution; earlier "execution is the latest
-    point, and whether planning forks earlier is open"). This departs from today's kit, which creates the change branch and
-    worktree at Initiate. (Owner, 2026-10-19.)
+15. **Isolate only where work can collide.** A branch and worktree exist
+    to separate work that could overlap with other concurrent work. An
+    idea's records (the objective, research and the sequence) touch only its
+    own folder, so every idea lives on the one orphan `ideas` branch. Its
+    records are written there without a checkout, where every session can
+    find them, and an idea never forks. A change forks when the owner
+    approves its meaning at `change.propose`: its branch and worktree are
+    created then, its folder is written there, and it keeps them until it
+    completes. Planning a change on the default branch would put every
+    planning commit on that branch and every change's planning writes and
+    commits in the shared primary checkout.
+    (Owner, 2026-10-19; "planning does not fork", settled 2026-10-25, is
+    reversed for changes by the placement decision, owner 2026-11-17, option
+    3: `roadmaps/action-framework/placement-decision.md`.) Today's kit also
+    gives each change a branch and worktree, but creates them at Initiate,
+    before the objective is approved.
 16. **Specs first, in two passes.** For each action, first agree its
     context, model, behavioural norms, writes and effects, and dispositions.
     Each disposition (route) says when it is taken and what it hands on; what
