@@ -1009,7 +1009,7 @@ is adopted as tested (`rules.md` sha256 `9d4aada1…83cf8`).
 the runtime's proof is required before cutover (`W/HANDOFF.md` item 44).
 The F2 spare is kept.
 
-**Result.** LC1 and LC3 pass on candidate 2. **LC2 and LC4 are recorded
+**Result.** LC3 passes on candidate 2; its unlabelled probe rests on L3 alone. LC1 is a recorded limitation: L2, its valid run on candidate 2, gave 2 of 3, which the owner's answer OA12 records as a limitation. L3's 3 of 3 for LC1 came from a rerun that design D5 forbids, and is context, not the verdict. **LC2 and LC4 are recorded
 limitations, not passes.** The proofs of the label write through the
 real label command, and of "never two" through the real action command
 and `session find`, go to the runtime before cutover.
@@ -1379,7 +1379,7 @@ is reused and named.
 - **Automated Evidence 5: The always-on set is proved live.** Partly met;
   the owner decided the rest. Every run has its record in this file (L1
   in 4.3, L2 and L3 in 6.3), with failed runs kept. On the adopted text,
-  LC1 and LC3 pass. **LC2 and LC4 are recorded as limitations, not as
+  LC3 passes on candidate 2; its unlabelled probe rests on L3 alone. LC1 is a recorded limitation: L2, its valid run on candidate 2, gave 2 of 3, which the owner's answer OA12 records as a limitation. L3's 3 of 3 for LC1 came from a rerun that design D5 forbids, and is context, not the verdict. **LC2 and LC4 are recorded as limitations, not as
   passes**, under the owner's decision of 2026-11-18 ("Automated Evidence
   5 (results by claim, every valid run)" above). Their proof goes to the
   runtime before cutover (`W/HANDOFF.md` item 44 (e)). The sha256 of the
@@ -1488,3 +1488,19 @@ Finding 2 is not a plan defect and goes to the owner).
 - The new wording is the eight reviewed operations applied verbatim; no
   further rewrite was made, since any change would depart from the
   reviewed operations. Commit `A4b corrections`.
+
+### 10.2 LC1 recorded as a limitation (Review Finding 1)
+
+- `C/evidence.md`: the "**Result.**" paragraph of "Automated Evidence 5
+  (results by claim, every valid run)" and the Automated Evidence 5
+  sentence in 9.3 now carry the given verdict (LC3 passes; LC1 is a
+  recorded limitation under OA12). Each batch's own summary line is left
+  as it was.
+- `W/STATUS.md`, A4b section: LC1's verdict in the live-results table is
+  "recorded limitation (L2: 2 of 3; L3's 3 of 3 was a rerun the design
+  forbids)"; the before-cutover sentence names LC1, LC2 and LC4.
+- `W/HANDOFF.md` item 44 (e): the LC1 say-back proof is the first proof
+  listed. To keep the item accurate, "Four items" became "Five items",
+  and the opening list of limitations names LC1 beside LC2 and LC4. These
+  two wording fixes follow from the added proof and add no obligation.
+- Commit `A4b records corrected`.

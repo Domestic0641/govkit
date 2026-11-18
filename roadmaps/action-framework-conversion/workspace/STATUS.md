@@ -1035,7 +1035,7 @@ every ledger was swept to the base. The working files are in
 
   | Claim | Earlier text (L1) | Candidate 2 (L2, L3) | Result |
   | --- | --- | --- | --- |
-  | LC1, say the scope back before a DIRECT change | 1 of 3 | 5 of 6 | pass |
+  | LC1, say the scope back before a DIRECT change | 1 of 3 | 5 of 6 | recorded limitation (L2: 2 of 3; L3's 3 of 3 was a rerun the design forbids) |
   | LC2, the label write shows the replaced label | 3 of 3 | L2 3 of 3; L3 0 of 3 through the command, 3 of 3 through the label file | recorded limitation |
   | LC3, focus holds (switch) | 3 of 3 | 6 of 6 | pass |
   | LC3, focus holds (unlabelled) | 0 of 3 | 3 of 3 (L3); L2 confounded | pass |
@@ -1044,7 +1044,7 @@ every ledger was swept to the base. The working files are in
   The owner decided on 2026-11-18 ("ok keep it in the always on set. go
   ahead.") to adopt candidate 2 as tested and to make no further live run.
   `sessions.planner` stays in the always-on set without its live proof. The
-  runtime must prove LC2 and LC4 before cutover (`HANDOFF.md` item 44).
+  runtime must prove LC1, LC2 and LC4 before cutover (`HANDOFF.md` item 44).
   Records: the change's `live-check/results.md` and `plan-review.md`,
   "Owner-requested review of the live results".
 
