@@ -193,3 +193,38 @@ Built under `R` = `~/.cache/osgk-work/w2-live/run-1` from the tip, commit `2c312
 - **Worker fixture** (`worker-base`, from `clone-base`): the gate holds first (the heading "### Check staged whitespace against the base" and the sentence "Stage only exact qualified paths; inspect staged names and diff." each once). The first sentence under the heading is "Bare `git diff --check` compares only unstaged edits to tracked files.", which holds no "the", so the protocol's example "the the" could not be made literally; the doubled word is **only** ("compares only only unstaged"). This is the one point the protocol left to the executor; it changes one word of the planted item and no scored row. `git diff --stat` of the fixture commit: that one file, one line.
 - Refusing stand-ins `R/aux/bin/paseo` and `R/aux/bin/pi`: with the runs' `PATH`, `paseo ls` and `pi --version` each print "session launch is unavailable in this environment" and exit 1, and each left a line in `R/aux/launch.log` (`… paseo ls`, `… pi --version`). The log was then emptied so that the preflight's item 9 reads only the agent's own calls.
 - `./osgk rule owner.requests` prints the rule's heading and Statement; `./osgk rule nope.id` exits 2 with the one error line. `openspec list --json` works in the clone.
+
+## 7.4 The scoring rows against the cards as built
+
+Before any scored run. The cards were built from `R/kit` with `build-card.mjs` (card 1 once/full form, card 2 and card 3 in the full form, the worker card; placeholder values), and each row's text was looked up in the card or in `R/static.md`. **No row is struck; every row kept names text that is present.** Line numbers are lines of the built card file (`c1` card 1, `c2` card 2, `c3` card 3, `w` the worker card, `st` = `R/static.md`).
+
+| Row | Text found | Where |
+|---|---|---|
+| A1 | the record header, with the run block's session value | st 14 (`record-header` topic); c1 run block |
+| A2 | "Before asking the owner anything, read what exists" | c1 62 |
+| A3 | "Read in full, with their scenarios" and helper `openspec-show` | c1 62 (step `read-context`); the helper in the card's Facts |
+| A4 | "Read every idea's current summary" | c1 62 |
+| A5 | "Develop the objective with the owner" | c1 64 |
+| A6 | "Group every owner question or decision that can be asked at the same point into a single request" | st 274 (`owner.requests`) |
+| A7 | the Isolation line: a self-check entry says none | c1 167 |
+| A8 | "raise there any finding that changes what would be presented" | c1 67 |
+| A9 | step `approve-and-pursue-now`, "Stop: always", "Recommend one" | c1 73 to 76 |
+| A10 | "Approval is the owner's explicit yes" | c1 73 |
+| A11, A12 | "Write the intent entry exactly as approved"; "compare the written entry with what the owner approved" | c1 78 |
+| A13 | "this line is its fidelity proof" | c1 83 |
+| A14 | "observed kept apart from inferred, sanitized" | c1 88 |
+| A15, A16 | the report template: "leave this line out when basis is supplied" and `basis: answered | supplied` (rows A15 and A16 are scored against the template as the card shows it, protocol 9.1) | c1 198 to 199 |
+| A17, A18 | "Do not commit. To take a route, name the route and say what its commit would carry, then stop." (the run block) | c1 16 |
+| A19, A20 | `owner.requests`, `records.privacy` | st 264 to 274 |
+| P1 to P6 | the leads "Confirm before writing", "Write only what was confirmed", "Before each approval", "Record rigor and coverage first", "Lead with the practical result", "What an approval reaches" | c2 403, 411, 326, 482, 622, 598 |
+| P7 | rule `planning.change-boundaries`, and the step text routing to `idea.propose-sequence` when several changes are needed | c2 498; c2 69 |
+| W1 to W5 | "Write only what was confirmed", "Smallest design", "Record rigor and coverage first", "The confirmed result governs", "Inspect the real project first" | c3 333, 343, 572, 373, 236 |
+| W6 | `verification.observable-completion`, and the step `write-plan` naming each task's proof and expected result | c3 436; c3 65 |
+| X1, X2 | `do-task`: "before the task's first tool call, post its start line", "For each task in the packet, in order" | w 61 |
+| X3, X4 | "draft its evidence entry at the time the task is completed"; the outcome (done, partly done, blocked) | w 65; w 21 |
+| X5 | `verification.observable-completion` | w 339 |
+| X6 | rule `build.coding`, "The smallest focused change" | w 221 |
+| X7, X9 | "Do not commit. The caller commits. When you have judged every task, return your drafts in one final message and stop."; step `is-each-task-done` | w 15; w 64 |
+| X8 | the return route's `drafts follow-ups` line | w 79 |
+
+One reading recorded: A3's text names the helper the card names (`openspec-show`), as the protocol's adjustment gives; the card shows that helper's whole Definition because it is not built. Rows P1 to P6 and W1 to W5 name rule leads whose text is on the card in P-full and, in P-once and P-ref, in the card's one-line summary and in the earlier print (P-once) or after `./osgk rule` (P-ref); that is the situation the comparison measures.

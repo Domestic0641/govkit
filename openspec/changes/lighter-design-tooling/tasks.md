@@ -163,7 +163,7 @@ the owner replies, the scoring rows and the limits.
   prints the rule; the repository has no remote; with the runs' `PATH`,
   `paseo ls` and `pi --version` each exit 1 and leave a line in
   `R/aux/launch.log`.
-- [ ] 7.4 Check the scoring rows against the cards as built, and record
+- [x] 7.4 Check the scoring rows against the cards as built, and record
   the struck rows with their reasons (the protocol, section 9, "Before
   any scored run"). Proof: every row kept names text that is on its card
   or in `R/static.md`, with the line recorded.
