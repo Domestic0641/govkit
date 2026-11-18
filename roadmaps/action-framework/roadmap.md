@@ -99,10 +99,20 @@ adopts that design.
   - **The sequence is re-cut** into thirteen changes: P, W1, W2, C2, C3,
     S, C4, E, C5, C6, R2, C9 and C7. The former item R is divided among
     S, C2, C6 and R2. B2 and B5 run as one change, E.
-  - **After cutover:** the Pi adapter, a working `branch` operation and
-    the live proof of an orchestrated sequence. v1 launches only through
-    Paseo, so cutover keeps parity. This changes the entries of
-    2026-10-28 and 2026-11-16 above, which asked for them before cutover.
+  - **After cutover:** the Pi adapter as a harness of its own and a
+    working `branch` operation. v1 launches only through Paseo, so
+    cutover keeps parity. This changes the entries of 2026-10-28 and
+    2026-11-16 above, which asked for them before cutover.
+  - **Later the same day: every pass-off is proven before cutover.** The
+    owner corrected the deferral of the orchestration proof: "Need to
+    prove that all the session pass off and orchestration infrastructure
+    and processes work." The live proof of an orchestrated sequence
+    returns to before cutover, in R2, with one unbroken run of a real
+    idea from `idea.intent` to `change.complete`.
+  - **Paseo is the core of session management.** The owner restated the
+    decision of 2026-11-16: Paseo stays as the session core, with Pi as
+    the harness it runs, and the interface stays compatible with a
+    future Claude Code adapter.
   - **A card size budget is a cutover condition.** W1 sets the number
     from a measured v1 baseline.
   - **The front end stays read-only** and does not ship to projects.
@@ -173,8 +183,12 @@ adopts that design.
 - all thirteen actions running from action commands, with route commits;
 - automatic route handoffs, in the same context or a fresh one, at least as
   good as the current kit's, through one harness-neutral session interface
-  with the Paseo adapter, and a static check that no rule or command text
-  names a harness;
+  with the Paseo adapter, which runs Pi sessions, and a static check
+  that no rule or command text names a harness, so a Claude Code adapter
+  can be added later;
+- every pass-off proven live: one real idea run from `idea.intent` to
+  `change.complete` with no manual step, and one owner-prescribed
+  orchestrated sequence of several sessions and models;
 - every card within W1's size budget, and every fact and helper a step
   names defined in the catalogue;
 - focus without a hook: the static scope rule, the session label and
@@ -202,12 +216,9 @@ once it is revised:**
   one adapter, is that roadmap's decision;
 - C8 (the session graph, control panel and inbox);
 - the Pi adapter as a harness of its own (start, send and wait through
-  Pi directly), a working `branch` operation, and the live proof of an
-  owner-prescribed or agent-designed orchestrated sequence of several
-  sessions (owner, 2026-11-18). The adopted rules stay in the design and
-  in force: a launch may still use a pair that an approved orchestration
-  names. What the Paseo adapter stores in the Pi session is built before
-  cutover, in C3 and S;
+  Pi directly, without Paseo), a working `branch` operation, and a
+  Claude Code adapter (owner, 2026-11-18). What the Paseo adapter stores
+  in the Pi session is built before cutover, in C3 and S;
 - moving an active change under a new sequence (register entry AD124).
 
 Until that revision, those items stay recorded in the `osgk-design` draft and
@@ -668,11 +679,13 @@ Where each part of conversion handoff item 44 goes:
   later part of C3.
 - **Boundaries:**
   - After cutover (owner, 2026-11-18): the Pi adapter as a harness of
-    its own (start, send and wait through Pi directly), a working
-    `branch`, and the live proof of an orchestrated sequence of several
-    sessions. The storage the Paseo adapter keeps in the Pi session
-    (label, profile, starting session, the caller's reference) is built
-    in C3 and here. No Claude Code adapter.
+    its own (start, send and wait through Pi directly, without Paseo)
+    and a working `branch`. The storage the Paseo adapter keeps in the
+    Pi session (label, profile, starting session, the caller's
+    reference) is built in C3 and here. No Claude Code adapter is built;
+    the interface stays compatible with one, and the adopted table of
+    what it would need (`openspec-kit2/docs/harness-adapters.md`) is
+    kept current. The live proof of an orchestrated sequence is R2's.
   - If Change Initiate finds the item too large for one change, it splits
     through a roadmap update into consecutive items.
   - No session graph, panel, inbox or escalation ladder.
@@ -826,9 +839,10 @@ Where each part of conversion handoff item 44 goes:
 ### R2. The routing adapter and related ideas
 
 - **Status:** Proposed.
-- **Outcome:** Conversion A6a's design, as A4b adopted it. This is what
-  remains of the former item R after S, C2 and C6 took the session
-  interface, the follow-up helper and cleanup.
+- **Outcome:** Conversion A6a's design, as A4b adopted it, and the live
+  proof that every pass-off works together. This is what remains of the
+  former item R after S, C2 and C6 took the session interface, the
+  follow-up helper and cleanup.
   - **The routing adapter.** The routing rules and adapter items A1 to A6
     replace today's Governance routing: the target kinds idea and change,
     the entry-action table, owner feedback written as an open line for
@@ -842,7 +856,13 @@ Where each part of conversion handoff item 44 goes:
     of its content.
   - **A planner session from a follow-up.** A follow-up taken "now"
     starts a new planner session for its target in one step.
-- **Why here:** It needs every action it routes to. The cutover needs it.
+  - **Flexible orchestration.** An owner-prescribed or agent-designed
+    sequence of agents, sessions and models runs in place of the default
+    pattern, under the adopted rule `sessions.orchestration`. Anything
+    the run shows missing in S's interface is fixed here.
+- **Why here:** It needs every action it routes to, and it is the last
+  build item, so the whole chain of pass-offs exists. The cutover needs
+  it.
 - **Dependencies:** C3, S, C6; conversion A4b.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
@@ -853,13 +873,24 @@ Where each part of conversion handoff item 44 goes:
   - Moving an active change under a new sequence (A6a's held item H-X2,
     register entry AD124) is an open question left for after cutover; R2
     does not design it.
+  - If Change Initiate finds the item too large for one change, the
+    end-to-end and orchestration proofs split into a following item
+    through a roadmap update.
 - **Primary real-use proof:** In the test environment:
   - late in a long session, an owner message that switches target is
     routed with no hook, and a session with no label writes nothing;
   - each owner intent in the entry table reaches its action;
   - a follow-up taken "now" starts a new planner session for its target;
   - two real overlapping ideas are handled under *primary idea first*, and
-    the trace accounts for every part of the closed idea.
+    the trace accounts for every part of the closed idea;
+  - one real idea runs from `idea.intent` to `change.complete` through
+    the session interface in one unbroken run: every pass-off is
+    automatic, each session returns to its caller or to the planner, and
+    nothing is done by hand in between. The record lists each pass-off,
+    the sessions it used and any that failed;
+  - one real owner-prescribed orchestrated sequence of several sessions
+    and models runs through the interface, and its sessions are found
+    from the commits.
 
 ### C9. The front end stays read-only
 
