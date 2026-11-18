@@ -42,7 +42,9 @@ Consequences:
 - No committed mutation before the action's last owner stop.
 - Act steps mutate the worktree; they never commit. (`osgk-change-execute`
   makes one `execute:` commit at the end, through its route, and so does every
-  other action.)
+  other action.) The one step that also creates something outside the working
+  tree is `change.propose`'s `write-meaning`, which creates the change's branch
+  and worktree (§3, `act`); creating them is not a commit.
 - A `return` route commits nothing: its drafts are committed by a route of the
   caller.
 - `git log` is the routing log. There is no separate log; see §7.
@@ -111,7 +113,10 @@ Changes the working tree as the action's work (implementation, writing an
 artifact in place). Never commits. The act step that writes an approved entry
 follows the stop that approved it and writes exactly what was approved; it may
 create the artifact's folder (the change folder at `change.propose`; owner,
-2026-10-25).
+2026-10-25) and, at `change.propose`'s `write-meaning`, the change's branch
+and worktree, through helper `worktree` (item P: owner, 2026-11-17, placement
+decision, option 3; change `adopt-placement-decision`, design D1). The
+folder is then written inside that worktree, and the route commits it there.
 - `Ref:` the plan, tasks or template the step follows; helpers.
 - `Mutates:` what changes, as a class ("worktree files per task N", "the
   proposal artifact").
@@ -405,6 +410,38 @@ commit contains.
 `Osgk-Session` names the session that made the commit: its profile, then its reference, as `osgk session` issued it. The line is repeated for each worker session whose drafts the commit carries. A target's sessions are found from these lines (command `session`, `find`). A line records who made a commit. It never says which session is the target's planner session now: the session's own label says that.
 
 `Osgk-Context` is written only when the session context was reset for a reason that the target action's own fields do not require (rule `sessions.context`, "Record a reset"). It names the choice, `fresh` or `branch`, and its reason, in one line. The route's command writes it in the route's commit. When a reset follows a delivery that failed after that commit, the line is stored with the session that was started, and that session's first commit carries it. A route that resumes writes no such line.
+
+### Where a commit lands
+
+(Item P: owner, 2026-11-17, placement decision, option 3,
+`roadmaps/action-framework/placement-decision.md`; change
+`adopt-placement-decision`, design D4.)
+
+- A change's commits are made in its worktree, on `change/<name>`, from
+  `change.propose`'s route to `change.complete`'s.
+- Commits onto `ideas` are made without a checkout, by B3's method:
+  `hash-object`, a temporary index outside every working tree (`read-tree`
+  of the current `ideas` tip, `update-index` with the route's paths,
+  `write-tree`), `commit-tree`, then `update-ref` with the old tip as a
+  guard. If the tip moved, the command looks at what moved. When the new
+  commits touch none of the route's paths, it rebuilds the commit on the new
+  tip and tries again. When they touch one of them (for example another
+  session's `follow-up done` on the same follow-up file), it does not
+  rebuild: it stops with nothing lost and names the paths, and the action
+  re-reads them from the new tip and applies its writes again before its
+  route commits. So a rebuild never takes in or overwrites another
+  session's write. The push, under the publication policy, is never forced.
+  If it is rejected, the command fetches and applies the same rule to the
+  published tip. After a few tries it stops and reports, with nothing lost:
+  the drafts stay where they were written. The runtime sets the number of
+  tries.
+- `change.propose`'s route makes one commit on `change/<name>` and one on
+  `ideas`.
+- So no route's command commits from a working tree that another session
+  shares. That is why three questions the A4b adoption left open fall away:
+  Q4 (commit only one's own paths), Q5 (a commit landing between admission
+  and commit) and Q6 (two commands in one checkout in turn). The one shared
+  target, `ideas`, is covered by the old-tip guard.
 
 ## 8. Catalogues
 

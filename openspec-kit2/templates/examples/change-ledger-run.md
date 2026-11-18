@@ -51,7 +51,7 @@ result: corrected
 of: change › specs v1, tasks v1, drafts v1; change › proposal v1, design v1; idea › intent v3
 
 ## Coverage and rigor
-Reviewed: the specs delta and the tasks written at `4a1c9e7` on `main`, with the drafted documentation in the change folder, against the proposal and design at `2f7d8c4`. Coverage new: the first plan of this change. Rigor Focused, consumed from the planning reviews' classification: one module, shared renderer configuration, no existing export tests. Round 1.
+Reviewed: the specs delta and the tasks written at `4a1c9e7` on `change/export-footnotes`, with the drafted documentation in the change folder, against the proposal and design at `2f7d8c4`. Coverage new: the first plan of this change. Rigor Focused, consumed from the planning reviews' classification: one module, shared renderer configuration, no existing export tests. Round 1.
 
 ## Isolation
 none. change.write's review step is a self-check, never isolated; the independent review is review.planning's.
@@ -94,7 +94,7 @@ execution-approved: yes
 of: idea › intent v3; research › plan 2, report 3; idea-ledger entries 2, 5; change › proposal v1, design v1, specs v1, tasks v1, drafts v1; entry 2
 
 ## Coverage and rigor
-Reviewed: the plan at `4a1c9e7` on `main` (specs and tasks written by change.write on 2026-12-02), with the proposal and design at `2f7d8c4` and the idea's records at `9b3e5f1` as the baseline. Coverage new: the first review of this plan; no earlier review entry of this change beyond change.write's self-check. Rigor Focused, consumed from the classification the planning reviews recorded and confirmed here: scope is one module, two tests, one document; risk is the shared renderer configuration, so a wrong option changes every export; reversibility is one line; invalidated claims none; credible alternatives compared in research; direct provability not given before this change, since the project has no export tests, so the plan's two tests are the proof of done items 1 and 3. Round 1.
+Reviewed: the plan at `4a1c9e7` on `change/export-footnotes` (specs and tasks written by change.write on 2026-12-02), with the proposal and design at `2f7d8c4` and the idea's records at `9b3e5f1` as the baseline. Coverage new: the first review of this plan; no earlier review entry of this change beyond change.write's self-check. Rigor Focused, consumed from the classification the planning reviews recorded and confirmed here: scope is one module, two tests, one document; risk is the shared renderer configuration, so a wrong option changes every export; reversibility is one line; invalidated claims none; credible alternatives compared in research; direct provability not given before this change, since the project has no export tests, so the plan's two tests are the proof of done items 1 and 3. Round 1.
 
 ## Isolation
 The review steps ran isolated in review.worker, as one batch, by rule review.isolation (first plan review at Focused rigor). Selection source: the role `reviewer` at tier standard through `model-roles`; no owner-named pair. Selected pair after validation: `claude-opus-5-5`, reasoning medium. Requested pair sent to the harness: the same. Actual pair: model `claude-opus-5-5` as the harness's session record reports; reasoning level unknown, since the harness exposes no independent source for it. No override, no frozen-condition conflict, no unsupported choice, no request mismatch. Validation report from reviewer-dispatch: result admitted; numbered lines, no format problem, not flagged. Containment limits disclosed with the result: a read-only worktree at `4a1c9e7`, no network, no shell beyond file reads; the reviewer saw the planning records on the `ideas` branch at `9b3e5f1` and nothing else.
@@ -402,10 +402,10 @@ summary: archived, specs synchronized, pre-integration check: none declared; suc
 pending: 2
 
 ## Binding and checkpoints
-Repository `notebook`, change `export-footnotes`, branch `change/export-footnotes` at `0b7a6e3` at entry, worktree `.worktrees/export-footnotes`. Checkpoints the result relied on: the plan at `4a1c9e7` (review.planning, 2026-12-02); the delivery at `d8e4f21`, passed by review.delivery (entry 8); the acceptance of 2026-12-04 (entry 9); `main` at `6c0d2b8`, read for the practice archive and again for the last pre-integration check, unchanged between them.
+Repository `notebook`, change `export-footnotes`, branch `change/export-footnotes` at `0b7a6e3` at entry, worktree `.worktrees/export-footnotes`. Checkpoints the result relied on: the plan at `4a1c9e7` (review.planning, 2026-12-02); the delivery at `d8e4f21`, passed by review.delivery (entry 8); the acceptance of 2026-12-04 (entry 9); `main` at `e5f3a02`, read for the practice archive and again for the last pre-integration check, unchanged between them.
 
 ## Practice archive and corrections
-`openspec-archive-rehearsal` against `main` at `6c0d2b8`: passed, raw whitespace check clean, no finding labelled; the specs it produced on the merged tree and on `main`'s own specs are the same. No correction was needed and no default update was taken. No invocation error.
+`openspec-archive-rehearsal` against `main` at `e5f3a02`: passed, raw whitespace check clean, no finding labelled; the specs it produced on the merged tree and on `main`'s own specs are the same. No correction was needed and no default update was taken. No invocation error.
 
 ## Archive
 The archive moved the change to `openspec/changes/archive/2026-12-04-export-footnotes/`, this ledger with it. Synchronization: capability `export`, in `openspec/specs/export/spec.md`: one requirement added ("Footnotes in HTML export", two scenarios) and one scenario added under "HTML export of plain notes"; nothing modified, removed, renamed or retired. The real specs match the practice archive's saved result. Links: the change's folder held three relative links, all to targets inside the folder, which resolve unchanged from the archived location; no incoming link or executable dependency named the active path; no rewrite was needed. Strict validation passed after the archive; the final tree checked clean against `main`.
@@ -414,7 +414,7 @@ The archive moved the change to `openspec/changes/archive/2026-12-04-export-foot
 pre-integration check: none declared
 
 ## Integration
-Given to the route's command: target `main` at `6c0d2b8`, publishing mode under the installed policy (push on completion, no pull request). The merge, the push and the cleanup follow this entry's commit and are not recorded here.
+Given to the route's command: target `main` at `e5f3a02`, publishing mode under the installed policy (push on completion, no pull request). The merge, the push and the cleanup follow this entry's commit and are not recorded here.
 
 ## Success measures
 - Measure 1 (the site's HTML validation step passes on exported notes with footnotes): confirmed, by the owner's run of `publish.sh` on 2026-12-04, whose validation step reported no error.
