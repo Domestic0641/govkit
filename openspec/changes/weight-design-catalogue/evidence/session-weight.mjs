@@ -13,7 +13,9 @@
 //                or .openspec-kit/templates/, by the bytes of its result (split evenly when one call names several files);
 //     routing  - the per-message Governance instructions (custom osgk.cgf-delivery bodyBytes) and the output of each
 //                `governance.confirm-frame` call;
-//     launch   - user messages that are a session-handoff launch packet.
+//     launch   - user messages that are a session-handoff launch packet: a message with a launch marker, and the user
+//                message that follows the "OSGK session-handoff launch" marker message, which carries the packet (for an
+//                isolated reviewer it holds none of the markers; Change Review round 1, RF5).
 //   Run tokens: requests (assistant messages), input, output, cache-read and cache-write sums, the largest single request
 //   (input + cache-read + cache-write) and compactions (whose own usage is added to the sums).
 import {readFileSync} from 'node:fs';
@@ -32,7 +34,7 @@ for (const f of files) {
   const head = lines.find(o => o.type === 'session') ?? {};
   const s = {static: null, workflow: 0, routing: 0, launch: 0, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, compactions: 0, largest: 0};
   const models = new Set(), levels = new Set(), reads = new Map(), calls = new Map();
-  let first = null, last = null, cgf = 0, confirm = 0;
+  let first = null, last = null, cgf = 0, confirm = 0, packetNext = false;
   const use = u => { if (!u) return; s.input += u.input ?? 0; s.output += u.output ?? 0; s.cacheRead += u.cacheRead ?? 0; s.cacheWrite += u.cacheWrite ?? 0;
     s.largest = Math.max(s.largest, (u.input ?? 0) + (u.cacheRead ?? 0) + (u.cacheWrite ?? 0)); };
   for (const o of lines) {
@@ -47,7 +49,8 @@ for (const f of files) {
     if (o.type === 'custom' && o.customType === 'osgk.cgf-delivery') { s.routing += o.data?.bodyBytes ?? 0; cgf++; continue; }
     if (o.type !== 'message') continue;
     const m = o.message;
-    if (m.role === 'user' && LAUNCH.test(textOf(m.content))) { s.launch += B(textOf(m.content)); continue; }
+    if (m.role === 'user') { const x = textOf(m.content);
+      if (packetNext || LAUNCH.test(x)) { s.launch += B(x); packetNext = !packetNext && /OSGK session-handoff launch/.test(x); continue; } }
     if (m.role === 'assistant') { s.requests++; use(m.usage); if (m.model) models.add(`${m.provider}/${m.model}`); if (m.thinkingLevel) levels.add(m.thinkingLevel);
       for (const b of m.content ?? []) if (b.type === 'toolCall') calls.set(b.id, b); continue; }
     if (m.role === 'toolResult') {

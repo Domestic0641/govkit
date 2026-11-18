@@ -37,8 +37,8 @@ request to the end of Change Complete, in five sessions:
 | Static | 84,062 |
 | Workflow text | 218,620 |
 | Routing | 60,756 |
-| Launch | 3,394 |
-| **Total** | **366,832** |
+| Launch | 11,473 |
+| **Total** | **374,911** |
 
 The run made 96 requests, with 5,780,485 cache-read tokens. Its largest
 single request was 106,060 tokens, and there were no compactions.
@@ -128,7 +128,7 @@ change 1,247,017 bytes. The designed total is 47.1% below that. The design
 had to reach at least a quarter below it (935,262 bytes).
 
 **Against v1.** The two figures do not cover the same text. v1's run loaded
-366,832 bytes of instructions, counting all four classes. v2's designed
+374,911 bytes of instructions, counting all four classes. v2's designed
 total of 660,016 bytes counts only the cards and the static rule text, and
 is larger.
 

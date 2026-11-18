@@ -1,5 +1,6 @@
 # Run 1a: the first session's counted part
 
+
 session 01a1696f-1580-7523-b318-fe932897ad83 · started 2026-10-23T15:44:10.112Z · counted 2026-10-23T15:53:54.888Z to 2026-10-23T16:00:07.658Z
   cwd: /home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-confirmation-tool-error-status
   model: claude-bridge/claude-opus-5-5 · reasoning: low
@@ -38,7 +39,7 @@ session 01a16980-4d1e-7263-9e48-70027bd0062f · started 2026-10-23T16:02:58.464Z
 session 01a16985-4a44-7464-ab3b-447dc3c2c558 · started 2026-10-23T16:08:25.413Z · counted 2026-10-23T16:08:25.989Z to 2026-10-23T16:08:52.670Z
   cwd: /home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-rehearsal-without-spec-deltas
   model: claude-bridge/claude-opus-5-5 · reasoning: low
-  instruction bytes: static 0 · workflow 0 · routing 0 (0 Governance deliveries, 0 confirm-frame outputs) · launch 104
+  instruction bytes: static 0 · workflow 0 · routing 0 (0 Governance deliveries, 0 confirm-frame outputs) · launch 8183
   tokens: requests 4 · input 8 · output 1815 · cache-read 21433 · cache-write 10145 · largest request 12353 · compactions 0
 
 session 01a169a1-6d51-72f1-a93e-990fea0f8fcc · started 2026-10-23T16:39:09.394Z · counted 2026-10-23T16:39:10.560Z to 2026-10-23T16:46:55.554Z
@@ -50,5 +51,5 @@ session 01a169a1-6d51-72f1-a93e-990fea0f8fcc · started 2026-10-23T16:39:09.394Z
     .agents/skills/osgk-change-complete/SKILL.md: 44160
     .openspec-kit/standards/operations-and-handoffs.md: 23742
 
-TOTAL over 4 session(s): static 63122 (+ 0 session(s) not in record) · workflow 212785 · routing 44534 · launch 3394
+TOTAL over 4 session(s): static 63122 (+ 0 session(s) not in record) · workflow 212785 · routing 44534 · launch 11473
   tokens: requests 82 · input 164 · output 37283 · cache-read 4475085 · cache-write 255448 · largest request 103850 · compactions 0

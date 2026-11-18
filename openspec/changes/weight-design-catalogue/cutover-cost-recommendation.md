@@ -17,8 +17,8 @@ archive (`idea.intent` to `change.complete` in v2).
 | Static | 84,062 | static rule text, 47,749 per session |
 | Workflow text | 218,620 | the cards |
 | Routing | 60,756 | not projected |
-| Launch | 3,394 | not projected |
-| **Total** | **366,832** | **660,016** (designed); 962,961 if every card is in full |
+| Launch | 11,473 | not projected |
+| **Total** | **374,911** | **660,016** (designed); 962,961 if every card is in full |
 
 **What each side leaves out.**
 
@@ -35,8 +35,9 @@ archive (`idea.intent` to `change.complete` in v2).
 - **Recorded or derived:** v1's figures are recorded from the session
   records, not derived. v2's figures are projected from today's renderer;
   none is recorded.
-- **Span difference:** v1's run had one isolated reviewer session (104
-  bytes, 4 requests) that v2's reference change does not have. It is small.
+- **Span difference:** v1's run had one isolated reviewer session (8,183
+  bytes, 4 requests, 2.2% of the run's instruction bytes) that v2's
+  reference change does not have.
 - **Tokens:** v1 has token figures (96 requests; 5,780,485 cache-read
   tokens; largest request 106,060). v2 has none until a live run.
 
@@ -70,7 +71,7 @@ No class is weighted against another.
 **Reasons.**
 
 - On the projection, v2 would fail rule 1 on instruction bytes for a small
-  change (660,016 against 366,832). Rule 1 would then block cutover, or
+  change (660,016 against 374,911). Rule 1 would then block cutover, or
   push later items to cut words that carry the framework's guarantees.
 - v2's extra weight buys named benefits: each rule a step depends on is in
   front of the agent when it acts, instead of in a file it may not read.

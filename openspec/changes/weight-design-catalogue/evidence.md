@@ -87,8 +87,10 @@ pending; nothing here records an owner answer.
   files; routing 18,890; launch 1,611; 95 requests; largest request
   372,667 tokens. The output holds counts, ids, times, model ids and
   repository paths only. Result: plausible, and no message text.
-- **Limitation:** the launch class is recognised by marker text, so a
-  launch packet worded otherwise counts nowhere. Workflow text that
+- **Limitation:** the launch class is recognised by marker text and by
+  following the "OSGK session-handoff launch" marker message (11.5), so a
+  launch packet worded otherwise, with no marker message before it,
+  counts nowhere. Workflow text that
   reaches a session in some other way, such as a `codemode` script that
   reads a file, counts only when the call names the path.
 
@@ -172,9 +174,9 @@ Instruction load, in bytes:
 | `01a1696f…` counted part | Opus 5.5 · low | 20,940 | 5,835 | 16,222 | 0 | 42,997 |
 | `01a1697d…` planner | Opus 5.5 · low | 20,939 | 74,539 | 11,283 | 1,305 | 108,066 |
 | `01a16980…` execute and review | Sonnet 5.5 · medium | 20,939 | 70,344 | 26,919 | 1,052 | 119,254 |
-| `01a16985…` isolated Stage 1 | Opus 5.5 · low | 0 | 0 | 0 | 104 | 104 |
+| `01a16985…` isolated Stage 1 | Opus 5.5 · low | 0 | 0 | 0 | 8,183 | 8,183 |
 | `01a169a1…` complete | Sonnet 5.5 · medium | 21,244 | 67,902 | 6,332 | 933 | 96,411 |
-| **Run total** | | **84,062** | **218,620** | **60,756** | **3,394** | **366,832** |
+| **Run total** | | **84,062** | **218,620** | **60,756** | **11,473** | **374,911** |
 
 Tokens:
 
@@ -200,8 +202,9 @@ Tokens:
 session was found and cut, so the comparable v2 total is the whole
 reference small change, `idea.intent` included. Nothing is left out.
 The v1 run had no correction and one isolated reviewer; v2's reference
-change has no isolated reviewer. That difference in span remains and is
-small (104 bytes, 4 requests).
+change has no isolated reviewer. That difference in span remains: the
+reviewer session loaded 8,183 bytes in 4 requests, 2.2% of the run's
+instruction bytes (corrected in 11.5).
 
 **Static class.** Every record holds its system prompt, so the Static
 class is recorded, not derived. The isolated reviewer's prompt carries no
@@ -871,7 +874,7 @@ column for the seven candidates.
   - how the budget changes;
   - where the figures come from.
 - **`K/README.md`:** the `docs/` row now names "card weight".
-- **Against v1:** CW states that the v1 run loaded 366,832 bytes across
+- **Against v1:** CW states that the v1 run loaded 374,911 bytes across
   all four classes, and that v2's designed total of 660,016 bytes counts
   only the cards and the static rule text, and is larger. **For the owner
   and W2:** the design meets its threshold against today's render, but
@@ -921,7 +924,7 @@ column for the seven candidates.
   worse, and cost no worse or a stated premium the owner accepts for a
   named benefit"). The main reason: the designed v2 small change (660,016
   bytes, cards and static rule text only) is heavier than v1's whole
-  measured run (366,832 bytes), so rule 1 would block cutover.
+  measured run (374,911 bytes), so rule 1 would block cutover.
 - **Proof:** a script finds all 34 numbers of the file in this file, and
   none missing. `git status` shows only the new file in the change folder.
   No roadmap file changed.
@@ -1065,7 +1068,7 @@ Comparison:
 - The designed total for a small change, 660,016 bytes, is 47.1% below the
   1,247,017 bytes today's render gave before W1. The target was a quarter
   below.
-- It is heavier than the whole v1 run that was measured: 366,832 bytes
+- It is heavier than the whole v1 run that was measured: 374,911 bytes
   over all four classes, against v2's 660,016 for the cards and static
   rule text alone.
 - The headroom is 10% on every limit.
@@ -1188,7 +1191,7 @@ should the recommendation go to Roadmap Develop? Or name what differs.
   records.
 - **v2 is heavier than the measured v1 run.** The designed small change
   (660,016 bytes, cards and static text only) is above v1's whole run
-  (366,832 bytes). This does not break outcome 2, because the budget is a
+  (374,911 bytes). This does not break outcome 2, because the budget is a
   growth limit compared with v1, not a parity target; it is reported in CW,
   in Human Acceptance 1 and in the cutover recommendation.
 - **Every candidate was left `pasted`; 0 rules ended `linked`.** Outcome 3
@@ -1431,3 +1434,59 @@ command, which S §2 says a card shows.
 5.4 did not cover, with its size and outcome. From K:
 `check-framework.mjs` prints 41 `ok` and no failure; `check-server.mjs`
 prints `0 problems`.
+
+### 11.5 RF5: the whole launch packet counts as Launch
+
+**Script.** `evidence/session-weight.mjs` now counts as Launch a user
+message with a launch marker and the user message that follows an "OSGK
+session-handoff launch" marker message. That second message carries the
+packet. For an isolated reviewer it holds none of the markers, so before
+this change only the 104-byte marker was counted.
+
+**Rerun.** Both runs were rerun with the same windows (§2.2). The outputs
+replace `evidence/baseline-small-change.txt` and confirm
+`evidence/baseline-capture.txt`.
+
+- **Run 2 (capture):** the output is byte for byte the same. Its window
+  holds no launch.
+- **Run 1 (small change):** only the reviewer session `01a16985…` changed.
+  Its Launch went from 104 to 8,183 bytes: the 104-byte marker and the
+  8,079-byte Stage 1 packet. No other session has a user message after its
+  marker that the old pattern missed. Each one's next message already
+  carried "Launch approval:".
+
+| Figure | Round 1 | Corrected |
+|---|---|---|
+| Reviewer session Launch and Total | 104 | 8,183 |
+| Run 1 Launch | 3,394 | 11,473 |
+| Run 1 Total | 366,832 | 374,911 |
+
+**Size check.** The reviewer's record shows a cache write of 615 tokens
+on its first request, after the marker. Its second request, after the
+packet, shows 3,363 tokens. An 8,079-byte packet is 2,000 to 3,400
+tokens at 2.4 to 4 bytes a token, which accounts for that growth. A
+104-byte Launch would not.
+
+**Carried.**
+
+- **`evidence.md`:** the §2.3 table now reads 8,183 and 11,473 / 374,911.
+  The sentence in "The span" that called the reviewer's load small now
+  says "the reviewer session loaded 8,183 bytes in 4 requests, 2.2% of
+  the run's instruction bytes". §2.1's limitation now names the
+  follow-on message. Every later mention of v1's total (§8, §9, §10) now
+  reads 374,911.
+- **CW:** the baseline table's Launch and Total and "Against v1".
+- **`cutover-cost-recommendation.md`:** the comparison table's Launch and
+  Total, the reason under rule 2, and the span bullet. "It is small" is
+  gone. The bullet now gives the size and the share.
+- **Unchanged conclusion:** v2's designed 660,016 bytes is still above
+  v1's 374,911, so the recommendation (rule 2) and outcome 2's reading
+  stand.
+- **Not rerun:** the self-test on the planner session (§2.1). That record
+  has grown since, so a rerun would measure a different span. The self-test
+  only proved the script is plausible and prints no message text.
+
+**Proof.** A script (`/tmp`, not kept) collects every number of three or
+more digits in CW's "The v1 baseline" section (with "Against v1") and in
+the recommendation, and looks for each in this file. CW: 70 numbers, none
+missing. Recommendation: 21 numbers, none missing.

@@ -313,7 +313,7 @@ returns to the planner".
   in `w2-input.md` every command a card shows whose first paragraph stays
   over 600 bytes. Proof: the list in `evidence.md` names every such
   command with its size and outcome; the checker is clean.
-- [ ] 11.5 RF5. In `evidence/session-weight.mjs`, count as Launch the
+- [x] 11.5 RF5. In `evidence/session-weight.mjs`, count as Launch the
   whole packet of a launched session: the marker message and the message
   that follows it. Rerun both baseline runs. Carry every changed figure
   into `evidence.md`, CW's baseline summary and
