@@ -120,3 +120,25 @@ Observations, for the adapter table (task 6.3):
   template accepted the DIRECT header, so no gap was needed.
   `check-records` `0 problems`; `check-framework` all `ok`;
   `check-server` and `check-session` `0 problems`.
+
+## Group 3: the record of rules held
+
+- **3.1** `K/bin/lib/given.mjs` and `K/bin/given.mjs` (W2's rule in file
+  order; static items never reported; no readable record: nothing held).
+  Group 4 `ok`: W2's self-test cases, a print repeated after the
+  compaction, a cut tool result (only the whole rule counts), a tool
+  result holding the static block (17 static ids, none reported), no
+  record, and the script on a file.
+- **Automated Evidence 8 (P-once part).** `node K/bin/given.mjs` on W2's
+  P-once file: `compactions: 1 (latest kept f9ac7a32)`; `not held (14)`:
+  the 14 rules of the first card (evidence.exploratory-vs-confirmatory,
+  evidence.validate-relative-to-claim, owner.authority,
+  owner.clear-communication, planning.explore-stance,
+  planning.minimum-sufficiency, planning.protected-meaning,
+  research.sources-and-depth, review.isolation, review.rigor,
+  routing.close-with-a-trace, routing.follow-up-outcomes,
+  sessions.context, sessions.planner-session); `held (18)`: the 8 of the
+  second card and the 10 the third card printed after the compaction.
+  Compared with W2's `held-rules.mjs` for the file's last user message
+  (message 5, 22 ids printed before the third card): 0 differences. None
+  of W2's printed ids is a static item. The counted-run part is task 6.4.

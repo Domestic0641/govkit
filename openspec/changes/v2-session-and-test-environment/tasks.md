@@ -94,7 +94,7 @@ Windows host.
 
 ## 3. The record of which rules a session holds
 
-- [ ] 3.1 Write `K/bin/lib/given.mjs` and `K/bin/given.mjs` as design D10
+- [x] 3.1 Write `K/bin/lib/given.mjs` and `K/bin/given.mjs` as design D10
   gives them, from the rule of `W2/evidence/held-rules.mjs`. Add group 4
   to `check-session` with that script's self-test cases and two more: a
   tool result cut so that a rule's heading is missing, and a tool result

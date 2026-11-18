@@ -253,6 +253,42 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   return p;
 });
 
+// Group 4: the record of rules held (design D10), against known answers: W2's self-test cases and two more.
+await group(4, 'given: W2\'s known answers, a cut tool result, and a tool result holding the static block', async () => {
+  const p = [], G = await import(pathToFileURL(join(K, 'bin/lib/given.mjs')).href);
+  const msg = (id, role, text) => ({type: 'message', id, message: {role, content: [{type: 'text', text}]}});
+  const rule = (id, body = 'The statement.') => `## Rule \`${id}\` · Title\n\n${body}\n`;
+  const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) p.push(`${name}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
+  const none = new Set();
+  eq('printedIn full', G.printedIn(rule('a.b') + '\n' + rule('c')), ['a.b', 'c']);
+  eq('printedIn empty', G.printedIn('## Rule `x` · T\n\n## Rule `y` · T\n\ntext'), ['y']);
+  eq('printedIn one-line', G.printedIn('- `x`: a summary line'), []);
+  const s1 = [msg('e1', 'user', rule('r.old')), msg('e2', 'assistant', 'ok'), msg('e3', 'user', rule('r.kept')), msg('e4', 'assistant', 'ok'),
+    {type: 'compaction', id: 'c1', firstKeptEntryId: 'e3', tokensBefore: 100}, msg('e5', 'user', 'next')];
+  eq('before the kept entry', G.given(s1, none).rules['r.old'], 'not held');
+  eq('at the kept entry', G.given(s1, none).rules['r.kept'], 'held');
+  const s2 = [...s1, msg('e6', 'toolResult', rule('r.late')), msg('e7', 'user', 'again')];
+  eq('after the compaction', G.given(s2, none).rules['r.late'], 'held');
+  eq('old stays not held', G.given(s2, none).rules['r.old'], 'not held');
+  eq('no compaction', G.given([msg('f1', 'user', rule('r.one')), msg('f2', 'user', 'next')], none).rules['r.one'], 'held');
+  eq('unknown kept entry', G.given([msg('g1', 'user', rule('r.x')), {type: 'compaction', id: 'c', firstKeptEntryId: 'zz'}, msg('g2', 'user', 'n')], none).rules['r.x'], 'not held');
+  eq('a print again after the compaction is held', G.given([...s1, msg('e8', 'toolResult', rule('r.old'))], none).rules['r.old'], 'held');
+  // A tool result the shell tool cut: it starts inside a rule, so that rule's heading is missing; only the whole one counts.
+  const cut = 'tement of the first rule, its heading lost.\n\n' + rule('r.whole');
+  eq('a cut tool result', G.given([msg('h1', 'toolResult', cut)], none).rules, {'r.whole': 'held'});
+  // A tool result that holds the static block (as `cat AGENTS.md` would show it): its items are not reported.
+  const {renderStatic} = await import(pathToFileURL(join(K, 'bin/lib/render.mjs')).href), {load} = await import(pathToFileURL(join(K, 'bin/lib/framework.mjs')).href);
+  const staticText = renderStatic(load(K)), ids = G.staticIds();
+  expect(p, ids.size === 17, `the static items are not seventeen: ${ids.size}`);
+  eq('the static block', G.given([msg('i1', 'toolResult', staticText + rule('r.card'))]).rules, {'r.card': 'held'});
+  eq('no record', G.givenFromFile(join(TMP, 'none.jsonl')).note, 'no readable session record: every rule is not held');
+  const file = join(TMP, 'g4.jsonl');
+  writeFileSync(file, s2.map(e => JSON.stringify(e)).join('\n') + '\n');
+  const r = node('bin/given.mjs', [file, '--json']);
+  eq('given.mjs on a file', JSON.parse(r.out || '{}').rules, {'r.kept': 'held', 'r.late': 'held', 'r.old': 'not held'});
+  return p;
+});
+
 // Group 5: the entry point (design D4).
 const NOT_YET = new Set(['agents-block']);   // scripts later tasks of this change add; emptied when they exist
 await group(5, 'the entry point: every command of the table answers, and the three refusals', async () => {
