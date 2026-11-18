@@ -5,6 +5,146 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Weight review and the re-cut sequence (2026-11-18)
+
+- **Source:** the owner's launch of Roadmap Develop on 2026-11-18: "I want
+  the agent to review the final approved draft framework against the
+  existing roadmap and determine the shortest possible path to cutover,
+  while ensuring each change remains manageable. I continue to be
+  concerned with the overall heaviness of the framework and how to
+  implement helpers, facts and other strategies to mitigate. Would like
+  advice on whether the framework earns its weight with comparative
+  examples." It also carried Change Review round 1 Finding 2 of
+  `adopt-remaining-drafts`: the before-cutover conditions of conversion
+  handoff item 44 had no owning roadmap.
+- **Owner confirmation:** "Agree. And then Send to opus 5.5 high for
+  review" (2026-11-18), to the strategy as presented and its five
+  decisions:
+  1. the thirteen-change sequence;
+  2. the Pi adapter, the live orchestration proof and a working `branch`
+     move to after cutover;
+  3. a card budget is a cutover condition, with the number set by W1;
+  4. the front end stays read-only and does not ship to projects;
+  5. publication after a stable review, and release of
+     `change/adopt-remaining-drafts` (`6cd37c1d`) and
+     `roadmap/action-framework-conversion` (`54b89361`).
+     `change/report-only-ci` is kept: its local and remote tips differ.
+- **Simpler alternative shown and not chosen:** keep the sequence and
+  fold item 44 into existing items. It is two changes fewer, but every
+  live run from C3 to C6 would use cards of 73 to 191 KB, and the cost
+  test would come only at C7. A cutover of the planning half first was
+  rejected because it needs a selector.
+- **Base:** `origin/main` at `2c8bd6a5`. Local `main` at `f012f622` had
+  diverged from it (one unpublished commit, `f012f6228`, and 105 commits
+  behind); it was reported to the owner and left as it was.
+- **Changes in `roadmap.md`:**
+  - Source direction: the owner's decisions of 2026-11-18.
+  - Principles: new principle "Weight is measured and bounded"; "Build
+    only from adopted text" names W1 beside P.
+  - Cutover line: the Paseo adapter with a static harness-name check in
+    place of two adapters; the card budget and the complete catalogue;
+    the live claims LC1, LC2 and LC4; the read-only front end; cost
+    judged against W1's baseline. The Pi adapter, a working `branch`, the
+    live orchestration proof and AD124 are listed after cutover.
+  - Sequence: a stated order and a table that assigns each part of item
+    44 to an item.
+  - B3: the "Result used" note names S and the Pi adapter's new place.
+  - P: gains the two label text fixes of item 44 (e).
+  - New items W1 (weight design, catalogue, budget) and W2 (renderer,
+    parser, checker).
+  - C2: gains the ledger query, the chain reader, the ledger and
+    follow-up facts and the `osgk follow-up` helper; now listed after P,
+    W1 and W2, and still able to run alongside them.
+  - C3: one command skeleton; the session label and admission; same-context
+    routes only; proves LC1 and LC2; depends on W2.
+  - New item S (session interface, Paseo adapter, planner session and
+    launches), before C4; proves LC4.
+  - C4, C5: launches go through the session interface; they depend on S.
+  - New item E: B2 and B5 as one change, each with its own question, pass
+    and fail; AD278 revisited after B5.
+  - C6: gains follow-ups at the close and cleanup at integration.
+  - R becomes R2: the routing adapter, related ideas and a planner
+    session from a follow-up.
+  - C9: the two decisions are recorded; what remains is the libraries,
+    item 44 (a) and tests.
+  - C7: dependencies and the cost boundary follow the new items.
+  B3 gains a note; no Done item's outcome changes.
+- **New support file:** [weight-assessment.md](weight-assessment.md), the
+  measurements, the comparison with v1, the mitigations and the
+  alternatives.
+- **Not edited:** the conversion roadmap and its workspace, and the
+  owner-configured models roadmap. That roadmap needs its own update to
+  receive the Pi adapter, `branch` and the orchestration proof.
+- **Improvement scan:** the ten active packets were compared.
+  `optimize-harness-context-compaction` concerns compaction in the
+  harness, which is related to card weight but is not used here;
+  `persist-isolated-review-results`, `kit-work-return-across-worktrees`
+  and `title-close-and-resume-job-workers` concern today's session helper
+  and are input to S when it is planned. None is used or changed.
+- **Review:**
+  - **Entry:** automatic, from the Authoring handoff of commit `5970e79d`
+    against `origin/main` at `2c8bd6a5`.
+  - **Coverage and rigor:** effectively new; Deep.
+  - **Stage 1:** isolated and read-only, on Opus 5.5 at high, at the
+    owner's request (work session `rd-af-weight-review-20261118`, Paseo
+    session `bb92e9e7`). Verdict: corrections needed, with 3 blocking and
+    11 nonblocking findings. The reviewer reproduced the measurements and
+    found every part of the former R, B2, B5, C9 and C2 to C7 carried or
+    moved by the owner's decision. Its limits: it did not read all of
+    `framework.md` or the conversion roadmap, and ran no live session or
+    `check-server`.
+  - **Stage 2:** the presiding session checked each blocking finding and
+    N1, N3, N6 and N10 against the cited source. All fourteen are
+    accepted and fixed inside the approved sequence of thirteen items:
+    - **B1 (accepted):** C3 checked the label and ran admission before S
+      built `osgk session`, and P removes the label-file fallback. C3 now
+      builds the command's `label`, `read` and `find` operations with the
+      adapter parts they need; S builds the rest.
+    - **B2 (accepted):** "No Pi adapter" contradicted the adopted Paseo
+      adapter, which keeps the label and profile in the Pi session. After
+      cutover now means the Pi adapter as a harness of its own; the
+      Pi-session storage is built in C3 and S.
+    - **B3 (accepted):** W1 was to adopt the held words that today's
+      check refuses, so its proof could not pass. W1 now records their
+      final wording, and W2 changes the parser and checker and adopts
+      them. The Q10 words change which coverage decides fresh or same,
+      so the owner confirms them in W1.
+    - **N1:** the principle now says each rule's full text reaches a
+      session once, and W1 names the admission re-showing and the
+      `Applies: linked` reconciliation.
+    - **N2:** S carries the launch model and approval rule. Only the live
+      proof of a multi-session orchestrated sequence is after cutover,
+      as the owner's decision 2 said; the capability stays.
+    - **N3:** W1 states the rule for a `Ref` to a helper not yet built.
+    - **N4:** C2's W1-defined parts wait for W1; C2 builds the publishing
+      of `ideas`.
+    - **N5:** E says where a failure's fix goes.
+    - **N6:** AD125 is recorded as open; no acceptance record disposes
+      of it.
+    - **N7:** C9 proves the server stays out of the release payload and
+      removes the unreachable write code; C7 keeps it out.
+    - **N8:** W2's live runs are in a scratch clone; LC1, LC2 and LC4
+      have a bar of 3 of 3; P proves the fallback is gone; C3's first
+      idea needs no new research; S measures what it improves.
+    - **N9:** W1, C3 and S each have a split clause.
+    - **N10:** `weight-assessment.md` corrects the rules share (about 65%
+      to 90%), the standards total (369 KB), the card range, names the
+      eight cards and adds the uncounted v1 costs. The conclusion, two to
+      six times v1, stands.
+    - **N11:** the stale wording is fixed: "launcher of record", the Pi
+      extension, the front-end paths, the five decisions, the reason P
+      precedes W1, "then R" in `b1-design-inputs.md`, and the note about
+      B3.
+  - **Bounded recheck in the presiding session:** each fix matches its
+    finding and source; the order and the thirteen items are unchanged;
+    the item 44 table agrees with the items; the roadmap organization
+    test, the local link check and `git diff --check` pass. No new
+    defect was found. Stable.
+
+This record grants no implementation, planning or other lifecycle
+authority.
+
+
 ## Placement decision and item P (2026-11-17)
 
 - **Source:** the owner's choice of option 3 after an independent
