@@ -251,7 +251,7 @@ Planning
 Explore and define with the owner, in conversation, their concrete practical objective: the problem or opportunity, the owner-visible outcome and who it is for, the numbered definition of done and the measures of success. Approve it, write it as the intent entry, and send it to research or leave it at its intent for now. The same action takes in a defect, a documentation or usability finding, an enhancement or a capability idea, with whatever evidence arrived with it, and leaves it approved and recorded: no change created, no implementation authorized, no external effect.
 
 **Context:**
-by `idea-ledger` or `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+by `idea-ledger` or `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 
 **Profile:**
 planner
@@ -362,7 +362,7 @@ planner
    - Ref: rules `sessions.launches`, `sessions.waiting`; helpers `session`
    - Invokes: `research.execute`
    - Passes: `research`: the plan entry's packets for this unit
-   - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked
+   - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked; `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `review-research`
    - Blocked if: a unit returns nothing usable
 6. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap. A question that came back incomplete is a corrected line: another round is planned at `plan-questions` with what is still open and why the last round did not settle it, within the round limit; repeating a round the same way is not a new round. At the round limit, or when the cost passes the plan's threshold, the line stays open. A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
@@ -429,6 +429,7 @@ worker
     - `what-is-established`
   - Information:
     - drafts `research`: report entries with basis answered, one per question, each with its outcome: answered, stopped at the budget, or blocked (what was tried, what is needed)
+    - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; idea.research adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
@@ -512,7 +513,7 @@ Planning
 Develop, from the approved objective and the research, the solution that achieves it: recommend it, discuss it, fix the target name, have the meaning approved, then create the change folder on the change's own branch and write it whole as the change's OpenSpec proposal and design, which the `review-meaning` step checks against that approval. For a sequence, one item at a time, within the approved sequence. Nothing here starts implementation: a request that asks to build or fix authorizes planning only, and no project code is edited.
 
 **Context:**
-by `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+by `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 
 **Profile:**
 planner
@@ -692,7 +693,7 @@ executor
    - Ref: rules `sessions.launches`, `sessions.waiting`; facts `session.record`; helpers `session`
    - Invokes: `execute.worker`
    - Passes: `change`: the unit's tasks and the plan they come from (the tasks' text and proofs, the drafted documents they apply, the envelope entries and recovery terms their effects run under)
-   - Expects: `change-ledger`: evidence entries, one per task, each with its outcome: done, partly done, or blocked (what was tried, what is needed)
+   - Expects: `change-ledger`: evidence entries, one per task, each with its outcome: done, partly done, or blocked (what was tried, what is needed); `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `verify-units`
    - Blocked if: a unit returns nothing usable, or a worker session stopped without returning and the one fresh delegation after a temporary cause also failed
 6. review `verify-units` · Each unit returned, by this session or a worker, is verified against its task and the proof the task names before the task is ticked: behaviour, tests and documentation as the plan writes them, an evidence entry drafted. The delivered document is compared with its draft and each referring document with the treatment the plan chose for it (a correct link beside a duplicated procedure, or a thin reference that drops a condition the reader must know before acting, fails; a justified local summary or a required synchronized copy passes); the entry's claim, command or observation, result, path or commit and limitation are present; a live behaviour check is judged from state, tool calls and transcript, never from the agent's own claims; an experiment's claims are reported one by one. The result is the Verification section of that task's evidence entry, written in the same run and the same commit as the evidence: pass, or what failed and what was reworked. A self-check: local corrections are reworked in the loop and logged. A unit returned blocked or partly done keeps its entry and its cause goes to `plan-executable`. Then the task is ticked in the worktree, `plan.progress` is refreshed, and the completion line is posted as text before any tool call for the next task: `✓ <number> (N/M): <the result in a few words>`, in one line of under 100 characters, with the task's number from the tasks entry and the refreshed counts, and with `· blocked: <number> (<condition>)` when any task is blocked, and after long or complex work or when issues arose one plain explanation of what was completed, omitted for routine tasks; one line per task, never a range or a group summary, and a ticked task without its completion line is unfinished work. A task is ticked only after its implementation and required proof exist. The independent review of the delivery is review.delivery.
@@ -753,6 +754,7 @@ worker
     - `is-each-task-done`
   - Information:
     - drafts `change-ledger`: evidence entries, each with its outcome: done, partly done, or blocked
+    - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; change.execute adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
 A returning action has no Records: its drafts are committed by change.execute's tasks done route after `verify-units`. Drafted in pass 4b (distiller, 2026-11-09, change `draft-execute-workflow`) from G9 to G12. The card's one step is now two: the act step `do-task` changes the working tree and carries the start line, the judge step `is-each-task-done` drafts the entry and decides the return (schema §3; departure D5). The card's Purpose and the route's Information are the owner's wording, kept word for word; the Purpose's last two sentences and the step text are agent wording, marked draft.

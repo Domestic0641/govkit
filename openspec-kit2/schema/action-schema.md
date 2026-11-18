@@ -334,7 +334,7 @@ Fixed: `Context: fresh`. Contingent: a record entry field and a mapping that
 covers every value:
 
 ```
-Context: by `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+Context: by `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 ```
 
 A contingent `Profile:` takes the same form; no action uses one yet.
@@ -343,13 +343,14 @@ When the entry a contingency reads can be in either of two records, the
 contingency names both records, with the entry and property once:
 
 ```
-Context: by `idea-ledger` or `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+Context: by `idea-ledger` or `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 ```
 
-The command reads the entry whose open line is addressed to this action
-(§6b), in whichever record holds it: the review entry `review.dispose`
-routed from, in the idea ledger for a line raised against the idea or in the
-change ledger for a line raised against the change. Both records declare the
+The command reads the entry for the open line addressed to this action
+(§6b), in whichever record holds it: the review disposition entry that
+`review.dispose` wrote for that line, in the idea ledger for a line raised
+against the idea or in the change ledger for a line raised against the
+change. Both records declare the
 same entry and property, and the mapping covers the property's values once.
 `idea.intent` reads its coverage this way, because a correction routed to it
 may have been raised at either layer.

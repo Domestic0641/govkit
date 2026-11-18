@@ -8,7 +8,7 @@
 //   ## id · Title                   (an action)
 //   **Workflow:** Planning          (free-text fields, until the next field or heading; see FIELDS)
 //   **Purpose:** ...
-//   **Context:** same | fresh | fork | by `record` › entry.property → value: context | ...   (two records: by `a` or `b` › entry.property → ...; schema §6a)
+//   **Context:** same | fresh | fork | by `record` › entry.property → value: context | ...   (two records: by `a` or `b` › entry.property → ...; schema §6a; the entry name is the text between › and the first `.`, so it may hold a space: `review disposition`)
 //   **Profile:** planner | by `record` › entry.property → value: profile | ...
 //   **Procedure:**
 //   1. judge `label` · Sentence     (type: observe | judge | act | delegate; label: slug, unique in the action)
@@ -257,7 +257,7 @@ export const writersOf = (doc, infoId, entry) => doc.actions.flatMap(a => [
   ...(a.records ?? []).filter(r => r.id === infoId && r.entry === entry).map(() => ({action: a.id, route: '(record: every terminal route)'})),
   ...a.routes.filter(r => (r.info ?? []).some(x => x.id === infoId && (x.mode === 'writes' || x.mode === 'drafts') && String(x.detail ?? '').toLowerCase().includes(String(entry).toLowerCase() + ' entr'))).map(r => ({action: a.id, route: r.name}))]);
 // Contingent Context/Profile: "by `record` › entry.property → v: x | v: x"
-export const parseContingent = t => { const m = String(t ?? '').trim().match(/^by\s+`([^`]+)`(?:\s+or\s+`([^`]+)`)?\s*›\s*([^.\s]+)\.([^\s]+)\s*→\s*(.*)$/); if (!m) return null;
+export const parseContingent = t => { const m = String(t ?? '').trim().match(/^by\s+`([^`]+)`(?:\s+or\s+`([^`]+)`)?\s*›\s*([^.]+?)\s*\.([^\s]+)\s*→\s*(.*)$/); if (!m) return null;
   return {id: m[1], ids: [m[1], m[2]].filter(Boolean), entry: m[3], property: m[4], map: m[5].split('|').map(p => p.split(':').map(x => x.trim())).filter(p => p.length === 2)}; };
 
 // ---- checks (schema §9)
@@ -345,7 +345,7 @@ export function check(doc) {
       if (!rets[0].decided?.some(x => byLabel[x.label]?.type === 'judge')) out.push(`${a.id}: the return route is decided by no judge step: the worker returns only when it has judged the result complete`);
       const callers = doc.actions.filter(c => (c.steps ?? []).some(s => (s.type === 'delegate' && s.invokes === a.id) || (a.id === REVIEW_WORKER && s.type === 'review' && String(c.fields.Isolation ?? '').trim() === 'by review.isolation')) || c.routes.some(r => r.to === a.id));
       if (!callers.length) out.push(`${a.id}: returns, but no action delegates to it`);
-      for (const x of rets[0].info.filter(x => x.mode === 'drafts')) if (!callers.some(c => c.routes.some(r => r.info.some(y => y.id === x.id && y.mode === 'writes')) || (c.records ?? []).some(r => r.id === x.id))) out.push(`${a.id}: drafts \`${x.id}\`, but no caller commits it`); }
+      for (const x of rets[0].info.filter(x => x.mode === 'drafts')) if (!(doc.topics ?? []).some(t => t.id === x.id) && !callers.some(c => c.routes.some(r => r.info.some(y => y.id === x.id && y.mode === 'writes')) || (c.records ?? []).some(r => r.id === x.id))) out.push(`${a.id}: drafts \`${x.id}\`, but no caller commits it`); }
     { const iso = String(a.fields.Isolation ?? '').trim();
       if (iso && !ISOLATION.includes(iso)) out.push(`${a.id}: Isolation "${iso}" is not one of ${ISOLATION.join(', ')}`);
       if (iso === 'by review.isolation' && !(a.steps ?? []).some(s => s.type === 'review')) out.push(`${a.id}: has Isolation but no review step to isolate`); }
@@ -371,7 +371,21 @@ export function check(doc) {
   for (const a of doc.actions) for (const t of strings(a, ['Notes', 'notes'])) { const m = t.match(PROVENANCE); if (m) { out.push(`${a.id}: carries a provenance note ("${t.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"); move it to Notes or the working records`); break; } }
   for (const c of CATALOGUES) for (const x of doc[c.key]) for (const t of strings(x, ['Kit source'])) { const m = t.match(PROVENANCE); if (m) { out.push(`${x.id}: carries a provenance note ("${t.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"); move it to Kit source or the working records`); break; } }
   for (const c of doc.facts) if (c.fields['Observed by'] && !doc.commands.some(x => x.id === c.fields['Observed by']) && !parseEntries('`' + c.fields['Observed by'].replace(/^`|`$/g, '') + '`').length && !/›/.test(c.fields['Observed by'])) out.push(`fact ${c.id}: observed by \`${c.fields['Observed by']}\`, which is neither a helper nor an entry property`);
+  // A `linked` rule is delivered by one command (S §8b, design D5).
+  const linked = doc.rules.filter(r => String(r.fields.Applies).trim() === 'linked');
+  const delivers = deliveredBy(doc);
+  for (const r of linked) { const by = delivers.get(r.id) ?? [];
+    if (by.length !== 1) out.push(`${r.id}: Applies is linked, so exactly one command delivers it (a paragraph "**Delivers.**" naming it); ${by.length ? 'found ' + by.map(x => '`' + x + '`').join(', ') : 'found none'}`);
+    else if (!paragraphs(r.fields.Statement).some(p => /^\*\*What carries it\.\*\*/.test(p) && p.includes('`' + by[0] + '`'))) out.push(`${r.id}: its Statement has no "**What carries it.**" paragraph naming command \`${by[0]}\``); }
+  for (const [id, by] of delivers) if (!linked.some(r => r.id === id)) out.push(`${by.map(x => '`' + x + '`').join(', ')}: a "**Delivers.**" paragraph names \`${id}\`, which is not a linked rule`);
   return out;
 }
+// Paragraphs of a text are separated by a blank line.
+export const paragraphs = t => String(t ?? '').split(/\n[ \t]*\n/).map(p => p.trim()).filter(Boolean);
+// The derived view of D5: rule id -> the commands whose Definition has a "**Delivers.**" paragraph naming that rule's id in backticks.
+export const deliveredBy = doc => { const m = new Map();
+  for (const c of doc.commands) for (const p of paragraphs(c.fields.Definition)) if (p.startsWith('**Delivers.**'))
+    for (const [, id] of p.matchAll(/`([^`]+)`/g)) if (doc.rules.some(r => r.id === id)) m.set(id, [...new Set([...(m.get(id) ?? []), c.id])]);
+  return m; };
 export const load = root => parse(readFileSync(join(root, 'framework.md'), 'utf8'));
 export const exists = root => existsSync(join(root, 'framework.md'));

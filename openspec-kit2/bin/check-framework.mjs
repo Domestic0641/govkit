@@ -59,6 +59,8 @@ run('parser forms: two-record contingency', () => {
   const one = parseContingent('by `a` › e.p → x: fresh | y: same'), two = parseContingent('by `a` or `b` › e.p → x: fresh | y: same'), p = [];
   if (one?.id !== 'a' || JSON.stringify(one.ids) !== '["a"]') p.push('single form: ids wrong');
   if (two?.id !== 'a' || JSON.stringify(two.ids) !== '["a","b"]' || two.entry !== 'e' || two.property !== 'p' || two.map.length !== 2) p.push('two-record form: not read');
+  const sp = parseContingent('by `a` or `b` › review disposition.coverage → x: fresh | y: same');
+  if (sp?.entry !== 'review disposition' || sp.property !== 'coverage' || sp.map.length !== 2) p.push('an entry name with a space is not read');
   const ctx = doc.actions.find(a => a.id === 'idea.intent').fields.Context;
   if (JSON.stringify(parseContingent(ctx)?.ids) !== '["idea-ledger","change-ledger"]') p.push("idea.intent's Context does not read as the two-record form");
   return p; });
@@ -109,6 +111,27 @@ for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced:
   return check(d).some(m => expect.test(m)) ? [] : ['check() did not report the mutation']; });
 // A route command on a Kind: route command is not a problem.
 run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
+
+// A return route may draft a preamble topic's record (design D5): the follow-up list is stated once in the preamble.
+const returnOf = (d, id) => act(d, id).routes.find(r => r.kind === 'return');
+run('invariant 6 accepts a return route that drafts the preamble topic follow-ups', () => {
+  const d = clone(doc); returnOf(d, 'execute.worker').info.push({mode: 'drafts', id: 'follow-ups', detail: 'one for each thing noticed'});
+  return check(d).filter(m => /follow-ups/.test(m)); });
+run('invariant 6 still reports a drafted record that is no topic and that no caller commits', () => {
+  const d = clone(doc); returnOf(d, 'execute.worker').info.push({mode: 'drafts', id: 'no-such-record', detail: 'x'});
+  return check(d).some(m => /drafts `no-such-record`, but no caller commits it/.test(m)) ? [] : ['check() did not report the draft']; });
+
+// A `linked` rule has one delivering command, named by its Statement (design D5). F has no linked rule yet, so each example makes one in a copy.
+const linkedCopy = () => { const d = clone(doc), r = d.rules.find(r => r.id === 'owner.requests'), c = d.commands.find(c => c.id === 'rule');
+  r.fields.Applies = 'linked'; r.fields.Statement += '\n\n**What carries it.** The command `rule` prints it.';
+  c.fields.Definition += '\n\n**Delivers.** It prints `owner.requests` at the moment the rule applies.'; return {d, r, c}; };
+run('linked rules: a copy with all three parts right raises no problem', () => check(linkedCopy().d));
+run('linked rules: a linked rule that no command delivers is reported', () => { const {d, c} = linkedCopy(); c.fields.Definition = c.fields.Definition.replace(/\n\n\*\*Delivers\.\*\*.*$/s, '');
+  return check(d).some(m => /owner\.requests: Applies is linked.*found none/.test(m)) ? [] : ['not reported']; });
+run('linked rules: a linked rule whose "What carries it." paragraph does not name the command is reported', () => { const {d, r} = linkedCopy(); r.fields.Statement = r.fields.Statement.replace('The command `rule` prints it.', 'A command prints it.');
+  return check(d).some(m => /owner\.requests: its Statement has no "\*\*What carries it\.\*\*" paragraph naming command `rule`/.test(m)) ? [] : ['not reported']; });
+run('linked rules: a "Delivers." paragraph that names a rule that is not linked is reported', () => { const {d, r} = linkedCopy(); r.fields.Applies = 'pasted';
+  return check(d).some(m => /`rule`: a "\*\*Delivers\.\*\*" paragraph names `owner\.requests`, which is not a linked rule/.test(m)) ? [] : ['not reported']; });
 
 // ---- the card renderer (design D5, D6 item 5)
 const templatesDir = join(dirname(frameworkPath), 'templates');

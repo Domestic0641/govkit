@@ -40,25 +40,25 @@ ends in one commit that leaves the checkers clean.
 
 ## 2. The parser and checker accept W1's forms, and the held words are adopted
 
-- [ ] 2.1 Change `parseContingent` so that an entry name may hold a space
+- [x] 2.1 Change `parseContingent` so that an entry name may hold a space
   (design D5, first paragraph), and update the format comment at the top
   of `K/bin/lib/framework.mjs`. Add to `check-framework`'s "two-record
   contingency" line a case with the entry `review disposition`. Proof: the
   checkers are clean on the unedited F.
-- [ ] 2.2 Make the checker accept a `drafts` line for a record whose id is
+- [x] 2.2 Make the checker accept a `drafts` line for a record whose id is
   a preamble topic's id (design D5, second paragraph). Add two examples
   to `check-framework`: a return route that drafts `follow-ups` raises no
   problem; a return route that drafts a record that is no topic and that
   no caller commits is reported. Proof: both lines are `ok`, and the
   checkers are clean on the unedited F.
-- [ ] 2.3 Add the derived view and the check for a `linked` rule's
+- [x] 2.3 Add the derived view and the check for a `linked` rule's
   command (design D5, third paragraph), with three failing examples: a
   `linked` rule no command delivers; a `linked` rule whose "What carries
   it." paragraph does not name the delivering command; a `Delivers.`
   paragraph naming a rule that is not `linked`; and one passing example
   with all three parts right. Proof: the four lines are `ok`, and the
   checkers are clean.
-- [ ] 2.4 Adopt the held words: apply the drafts, section 1, to F (1.1 and
+- [x] 2.4 Adopt the held words: apply the drafts, section 1, to F (1.1 and
   1.2) and S (1.3), copying each line. Proof: Automated Evidence 5's
   checks give its expected result; the checkers are clean, with the round
   trip keeping every word. A problem the design did not predict returns

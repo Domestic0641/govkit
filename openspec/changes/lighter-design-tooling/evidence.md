@@ -20,3 +20,29 @@ Run from this worktree. K is `openspec-kit2/`.
 - Every "from" text of `design-text-drafts.md` sections 1, 2 and 4 is found exactly once (`grep -cF` / exact multi-line count): both Context lines, the two anchor lines for the follow-up drafts, the two `Expects` lines (steps `delegate-tasks`, `delegate-research`), S §6a's sentence, the seven S sentences of the §2 table (rows at S lines 458, 463, 465, 580, 582, 593, 598), CW's one, S §8b's "Once per session is conditional" paragraph, CW's provisional paragraph and row label. `grep -c '^\*\*Intent:\*\*' framework.md` prints 58.
 - Uses of the field in code (`grep -n Intent -r openspec-kit2/bin`): `lib/framework.mjs` lines 68, 71 (comment, field list); `lib/render.mjs` lines 15, 39; `framework-server.mjs` lines 518, 519, 557. These are the places design D8 names. C2 added none. The other matches (`hasIntent` in `check-records.mjs`, `lib/state.mjs`) belong to the idea's intent entry, not the rule field, and stay: task 3.1's "the word `Intent` appears nowhere under `K/bin/`" is read as the rule field, checked with the field's own patterns.
 - No return condition applies.
+
+## 2.1 Entry name may hold a space
+
+- `parseContingent` entry pattern is now `([^.]+?)\s*\.` (text between `›` and the first `.`, trimmed); format comment updated. The "two-record contingency" line gained the case `review disposition.coverage` (entry `review disposition`, property `coverage`).
+- Checkers on the unedited F: `check-framework` 41 `ok`, no other line; `check-server` `0 problems`.
+
+## 2.2 A return route may draft a preamble topic's record
+
+- Invariant 6's "no caller commits it" test in `lib/framework.mjs` now skips a draft whose id is a preamble topic's id (design D5, second paragraph). S §9 is not reworded.
+- Two examples added to `check-framework`, both `ok`: a return route (`execute.worker`) that drafts `follow-ups` raises no problem mentioning it; one that drafts `no-such-record` is reported as "drafts `no-such-record`, but no caller commits it".
+- Checkers on the unedited F: 43 `ok` lines, nothing else; `check-server` `0 problems`.
+
+## 2.3 The `linked` rule's command
+
+- `lib/framework.mjs` gains `paragraphs`, the derived view `deliveredBy(doc)` (rule id → commands whose Definition has a `**Delivers.**` paragraph naming that rule's id in backticks) and, in `check()`, the three checks of D5: exactly one delivering command per `linked` rule; its Statement has a `**What carries it.**` paragraph naming that command; a `Delivers.` paragraph names only `linked` rules. F has no `linked` rule, so the checks pass on it by finding none.
+- Four examples added to `check-framework` (each makes `owner.requests` `linked` in a copy and uses command `rule`), all `ok`: all three parts right (no problem); no command delivers it; "What carries it." does not name the command; a `Delivers.` paragraph names a rule that is not linked.
+- Checkers: 47 `ok` lines, nothing else; `check-server` `0 problems`.
+
+## 2.4 The held words are adopted (Automated Evidence 5)
+
+Applied `design-text-drafts.md` section 1 to F (1.1, 1.2) and S (1.3), copying each line.
+
+- `grep -cF` in F, new `idea.intent`/`idea-ledger or change-ledger` Context line: 1; new `change.propose` Context line: 1; the former `change.propose` Context line (`by \`change-ledger\` › review.coverage →`): 0; the former two-ledger Context line as a field value: 0. The string `by \`idea-ledger\` or \`change-ledger\` › review.coverage` still occurs once, in prose inside `idea.intent`'s Notes (line 322, "…the schema's form … by `idea-ledger` or `change-ledger` › review.coverage (schema §6a …"). That Notes passage is the stale text the design lists as accepted for the Roadmap Develop lane; it is not a Context field and is not edited here.
+- Follow-up draft lines: `change.execute adds them with \`osgk follow-up add\`, as unconfirmed` 1 (on `execute.worker`'s return, after the `change-ledger` drafts line); `idea.research adds them …` 1 (on `research.execute`'s return, after the `research` drafts line). The `; \`follow-ups\`: the follow-ups the worker drafted, if any` addition: 2, at F lines 365 (step `delegate-research`) and 696 (step `delegate-tasks`), each at the end of that step's `Expects:` line.
+- S: `git diff -U0` shows three hunks, all in §6a: the two example Context lines and the one sentence (reflowed over the same lines as the draft's "To" text). The fact `review.coverage` in F is untouched.
+- Checkers: 47 `ok` lines, nothing else (the round trip keeps every word); `check-server` `0 problems`. No problem the design did not predict.
