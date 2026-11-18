@@ -31,10 +31,10 @@ cannot be built until this layer exists.
     build the storage parts to P's planned option 3 now. The principle still
     holds where it matters: C2 completes only after W1 is adopted
     (decision 1), and W1 depends on P, so no C2 code reaches the default
-    branch before P is adopted. The Change Update after W1 compares the
-    storage parts with P's adopted text and reruns Automated Evidence 4 to 6
-    on a base that contains P (design D10, D11). That is the bounded update
-    the roadmap names.
+    branch before P is adopted. At planning, the comparison with P's
+    adopted text and the rerun of Automated Evidence 4 to 6 on a base that
+    contains P were placed in the Change Update after W1 (design D10,
+    D11), as the bounded update the roadmap names.
 
     P was archived during execution
     (`openspec/changes/archive/2026-11-18-adopt-placement-decision/`, on

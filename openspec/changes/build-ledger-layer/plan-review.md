@@ -605,3 +605,87 @@ Changed paths, all in `openspec/changes/build-ledger-layer/`:
 `93c4ef790` stands as a record of the old rules. Task 10.6 reruns
 everything on the merged base. Expected coverage of the return:
 `bounded`.
+
+## Round 4 (2026-11-18)
+
+### Preflight
+
+- **Entry:** the return from the same-session Change Update at
+  `47456cbcb`. The owner answered at round 3, so this round starts a new
+  count, at position 1.
+- **Placement:** branch `change/build-ledger-layer`, in the same worktree.
+  The tree was clean at `47456cbcb`.
+- **Plan readiness:** `isPlanningComplete: true`, and `openspec validate
+  --strict` is valid. Apply progress is 18 of 25: tasks 10.1 to 10.7 are
+  open. `openspec-preflight.mjs` reports `ready`.
+- **Practice archive:** `whitespace-failed`, on two lines of the 8.4
+  output block in `evidence.md`, at lines 449 and 453. These are the
+  executor's trailing spaces. Task 10.5 removes them and proves the change
+  folder clean, so they are a known delivery item, not a plan defect. With
+  them set aside, the rehearsal's spec synchronization passes.
+- **Coverage and rigor:** coverage `bounded`. Every changed surface is
+  listed in round 3's Change Update section. Rigor is Focused, and Stage 1
+  is context-integrated.
+
+### Stage 1 (context-integrated)
+
+I read the full diff `e26123d74..47456cbcb` and the passages it affects.
+
+**Defect found.** It was exposed by the update:
+
+- **R4-1.** The proposal's P bullet, and the first Risks row, still read
+  as if the update after W1 makes the P comparison. Group 10 now does.
+- **Correction:** made in this same bounded update. Both now state the
+  comparison's history and its current place (D10, D11).
+
+**Checked and coherent:**
+
+- **E1:** D5 step 8 and publish step 3 use one touched-paths rule.
+  Sections 6 and 7 each gain a changed-and-back case.
+- **E2, E3:** D6's four states, the both-branches rule, and the reading of
+  `sequence.item-status` (a withdrawn change's ledger is not read) follow
+  F. `--orphaned` includes withdrawn changes, as "Orphaned follow-ups"
+  says.
+- **E4:** `listDrafts` has three callers (D7, D9, `record.mjs drafts`).
+  Automated Evidence 10 matches D12 section 10's drafts part and the
+  roadmap's proof line. The host limit is stated in the proposal's
+  Boundaries and in D5.
+- **E5:** task 10.1 and the Effect envelope match the operations standard.
+  `git merge-tree` showed a clean merge, and `check-framework` gives 41 on
+  the merged tree.
+- **Ticked tasks:** none changed. 10.7 repeats 9.1's stop.
+- **Coverage:** every changed Automated Evidence line has a proving task:
+  - 4 is task 10.3;
+  - 5 is task 10.2;
+  - 6 is tasks 10.3 and 10.4;
+  - 10 is task 10.4.
+
+### Stage 2
+
+R4-1 is a wording correction within meaning, and it is applied. No
+further item needs a disposition. The plan is **stable** at the commit
+that records this round.
+
+### Acceptance preview
+
+| Label | Preview |
+|---|---|
+| Automated Evidence 1 to 3 | Delivered at `93c4ef790`, then rerun at 10.6 on the merged base. |
+| Automated Evidence 4 | Task 10.3, then section 5 at 10.6: a withdrawn change, both branches, and a folder with no branch. |
+| Automated Evidence 5 | Task 10.2, then sections 6 and 7 at 10.6: changed-and-back stops. |
+| Automated Evidence 6 | Tasks 10.3 and 10.4, then section 10 at 10.6: `--orphaned` with a withdrawn change. |
+| Automated Evidence 7 | Task 10.6: 41 `ok`, `0 problems`. |
+| Automated Evidence 8 | Task 10.6: valid. |
+| Automated Evidence 9 | After W1, planned by the Change Update of D10. |
+| Automated Evidence 10 | Task 10.4, then section 10 at 10.6: the drafts are found across worktrees, and are no longer reported once committed. |
+| Human Acceptance 1 | At acceptance, after the W1 parts: G1 to G3, G5 to G9 and G11 to G13 are routed by the owner. G4 and G10 are closed. |
+
+Execution stops again at task 10.7 unless W1 is adopted. That stop is
+planned.
+
+### Return
+
+The owner's round-3 "Approve" covers Change Execute for the corrected
+plan (`confirmed-meaning.md`). The worker role is Sonnet 5.5 medium, with
+Opus 5.5 low as the fallback. Change Execute is launched in a fresh
+session through the helper.

@@ -795,8 +795,9 @@ seconds and needs no network. It is not added to v1's `tests/`.
 
 ## Risks / Trade-offs
 
-- [P's adopted text differs from its plan] → D11: compare at 8.3, and in
-  the Change Update after W1 (D10); a difference is a bounded Change Update.
+- [P's adopted text differs from its plan] → it did (task 8.3). Group 10
+  is the bounded Change Update (D11). The update after W1 checks only P
+  text that changed after task 10.1 (D10).
 - [W1 redefines a built helper] → the Change Update after W1 compares the
   built parts with W1's adopted text and plans the differences (D10).
 - [W1 takes long] → the change stays open, as decision 1 accepted; built
