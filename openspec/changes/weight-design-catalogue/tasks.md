@@ -329,7 +329,7 @@ returns to the planner".
   the cards whose interim size is over their limit until their commands
   are built, with both figures. Proof: each corrected sentence is quoted
   in `evidence.md`.
-- [ ] 11.7 Rerun `evidence/project-cards.mjs` on K. If any figure
+- [x] 11.7 Rerun `evidence/project-cards.mjs` on K. If any figure
   changed, recompute the limits by D7's rule and update CW's tables and
   the Human Acceptance prompts. Rerun Automated Evidence 1 to 10 and
   record each result under its full label in a section "Round 2" of

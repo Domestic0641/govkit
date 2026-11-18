@@ -1047,43 +1047,43 @@ pastes every cited rule in full.
 
 | Limit | Today (C1 render) | Projected | × 1.1 | Limit (next whole kB) |
 |---|---|---|---|---|
-| `idea.intent` | 148,407 | 93,138 | 102,451.8 | 103,000 |
-| `idea.research` | 132,080 | 70,238 | 77,261.8 | 78,000 |
+| `idea.intent` | 148,847 | 93,138 | 102,451.8 | 103,000 |
+| `idea.research` | 132,335 | 70,259 | 77,284.9 | 78,000 |
 | `research.execute` | 85,229 | 37,481 | 41,229.1 | 42,000 |
-| `idea.propose-sequence` | 131,582 | 80,112 | 88,123.2 | 89,000 |
-| `change.propose` | 164,790 | 108,086 | 118,894.6 | 119,000 |
-| `change.write` | 151,367 | 102,698 | 112,967.8 | 113,000 |
-| `change.execute` | 178,645 | 111,231 | 122,354.1 | 123,000 |
-| `execute.worker` | 105,288 | 43,446 | 47,790.6 | 48,000 |
-| `change.complete` | 192,498 | 111,250 | 122,375.0 | 123,000 |
-| `review.planning` | 211,018 | 143,758 | 158,133.8 | 159,000 |
-| `review.delivery` | 173,322 | 106,107 | 116,717.7 | 117,000 |
+| `idea.propose-sequence` | 131,754 | 80,112 | 88,123.2 | 89,000 |
+| `change.propose` | 165,381 | 108,086 | 118,894.6 | 119,000 |
+| `change.write` | 151,701 | 102,153 | 112,368.3 | 113,000 |
+| `change.execute` | 179,097 | 110,498 | 121,547.8 | 122,000 |
+| `execute.worker` | 105,522 | 43,446 | 47,790.6 | 48,000 |
+| `change.complete` | 193,373 | 109,906 | 120,896.6 | 121,000 |
+| `review.planning` | 211,323 | 143,570 | 157,927.0 | 158,000 |
+| `review.delivery` | 173,753 | 105,353 | 115,888.3 | 116,000 |
 | `review.worker` | 73,824 | 24,065 | 26,471.5 | 27,000 |
-| `review.dispose` | 165,044 | 114,047 | 125,451.7 | 126,000 |
+| `review.dispose` | 165,155 | 113,441 | 124,785.1 | 125,000 |
 | Static rule text | — | 47,749 | 52,523.9 | 53,000 |
-| Reference small change, designed | 1,325,335 | 660,016 | 726,017.6 | 727,000 |
-| Reference small change, in full | 1,325,335 | 962,961 | 1,059,257.1 | 1,060,000 |
+| Reference small change, designed | 1,328,997 | 656,452 | 722,097.2 | 723,000 |
+| Reference small change, in full | 1,328,997 | 959,397 | 1,055,336.7 | 1,056,000 |
 
 Comparison:
 
-- The designed total for a small change, 660,016 bytes, is 47.1% below the
+- The designed total for a small change, 656,452 bytes, is 47.4% below the
   1,247,017 bytes today's render gave before W1. The target was a quarter
   below.
 - It is heavier than the whole v1 run that was measured: 374,911 bytes
-  over all four classes, against v2's 660,016 for the cards and static
+  over all four classes, against v2's 656,452 for the cards and static
   rule text alone.
 - The headroom is 10% on every limit.
 - Until their commands are built, a card shows each command's whole
   Definition, so these cards are over their limit (interim size, then
   limit):
   - `idea.research`: 84,587, limit 78,000;
-  - `change.execute`: 131,349, limit 123,000;
+  - `change.execute`: 131,349, limit 122,000;
   - `execute.worker`: 57,774, limit 48,000;
-  - `change.complete`: 145,625, limit 123,000;
-  - `review.planning`: 163,575, limit 159,000;
-  - `review.delivery`: 126,005, limit 117,000;
-  - the reference small change: 1,090,260, against 727,000 (designed) and
-    1,060,000 (in full).
+  - `change.complete`: 145,625, limit 121,000;
+  - `review.planning`: 163,575, limit 158,000;
+  - `review.delivery`: 126,005, limit 116,000;
+  - the reference small change: 1,090,260, against 723,000 (designed) and
+    1,056,000 (in full).
 
   Each falls within its limit once the commands it shows are built.
 
@@ -1204,7 +1204,7 @@ should the recommendation go to Roadmap Develop? Or name what differs.
   outcome 1, since both runs are measured in tokens and bytes from real
   records.
 - **v2 is heavier than the measured v1 run.** The designed small change
-  (660,016 bytes, cards and static text only) is above v1's whole run
+  (656,452 bytes, cards and static text only) is above v1's whole run
   (374,911 bytes). This does not break outcome 2, because the budget is a
   growth limit compared with v1, not a parity target; it is reported in CW,
   in Human Acceptance 1 and in the cutover recommendation.
@@ -1516,7 +1516,7 @@ Each corrected sentence, quoted as it now reads:
   comparison) already read "47.1% below the 1,247,017 bytes today's render
   gave before W1", which names it as v2's render. It needed no change. No
   other place in this file, CW or the recommendation calls 1,247,017 a v1
-  figure. `grep -n "v1 figure"` finds nothing now.
+  figure. `grep -n "v1 figure"` finds it only in this entry.
 - **Human Acceptance 3, the static text's parts:** "The static text is
   47,749 bytes: 22,757 for the 6 topics' Statements, 24,136 for the 11
   always-on rules' Statements and 856 for their headings." The three
@@ -1540,3 +1540,153 @@ Each corrected sentence, quoted as it now reads:
   built." The interim sizes are `project-cards.mjs`'s "interim" column on
   K at this task. The limits are those of round 1. Task 11.7 rechecks
   both against its rerun.
+
+### 11.7 The projection rerun, the limits and Round 2
+
+**Projection.** `project-cards.mjs` was rerun on K after tasks 11.1 to
+11.6. Several figures changed, so `evidence/projection-w1.txt` now holds
+the new output. The static rule text is unchanged at 47,749.
+
+| Figure | Round 1 | Round 2 | Cause |
+|---|---|---|---|
+| Rules in full, cards citing `sessions.launches` | | +21 each | 11.2's sentence in `sessions.launches` |
+| Full, `change.write` | 102,698 | 102,153 | 11.4 splits of the commands it shows |
+| Full, `change.execute` | 111,231 | 110,498 | 11.4 splits (`execution-stop`, `openspec-apply-instructions`, `ledger-query`) |
+| Full, `change.complete` | 111,250 | 109,906 | 11.4 splits (`integrate`, `integrate-paths`, `openspec-apply-instructions`) |
+| Full, `review.planning` | 143,758 | 143,570 | 11.4 splits |
+| Full, `review.delivery` | 106,107 | 105,353 | 11.4 splits |
+| Full, `review.dispose` | 114,047 | 113,441 | 11.4 split of `execution-stop` |
+| Full, `idea.research` | 70,238 | 70,259 | 11.2 (+21) |
+| Reference small change, today | 1,325,335 | 1,328,997 | 11.1's longer not-built sentences |
+| Designed | 660,016 | 656,452 | as above |
+| Full | 962,961 | 959,397 | as above |
+| Interim full | 1,086,598 | 1,090,260 | 11.1 |
+
+The causes are attributed from which commands each card shows. The script
+reports totals only, so the attribution per command was not measured.
+
+**Limits, by D7's rule** (projected × 1.1, rounded up to the next
+1,000). These changed:
+
+- `change.execute`: 123,000 → 122,000;
+- `change.complete`: 123,000 → 121,000;
+- `review.planning`: 159,000 → 158,000;
+- `review.delivery`: 117,000 → 116,000;
+- `review.dispose`: 126,000 → 125,000;
+- the reference small change, designed: 727,000 → 723,000;
+- the reference small change, in full: 1,060,000 → 1,056,000.
+
+The rest are unchanged.
+
+**Updated.**
+
+- **CW:** the projection table, the totals table, the budget table,
+  "47.4% below" and "Against v1" (656,452).
+- **Human Acceptance 1:** the table, the comparison (656,452, 47.4%) and
+  the interim list. The interim list now uses round 2's limits. The same
+  six cards and the small change are over.
+- **§10.3:** 656,452.
+- **`cutover-cost-recommendation.md`:** the designed, full and interim
+  totals, "47.4% below" and the reason under rule 2.
+- **Human Acceptance 3** carries no projection figure apart from the
+  static text, which is unchanged.
+
+§8 and §9 keep round 1's figures as the record of those tasks.
+
+**Proof that CW agrees.** A script reads the rerun output and finds in CW
+every projection row (13), every budget row (13) and the four totals, with
+each limit computed by D7's rule: 30 rows found, none missing. No
+projected figure is over its limit.
+
+## Round 2: Automated Evidence 1 to 10, after tasks 11.1 to 11.7
+
+The checks ran on the working tree that the 11.7 commit records.
+
+#### Automated Evidence 1: The design text checks clean
+
+- **Result: passed.** From K, `node bin/check-framework.mjs` prints 41
+  lines, all `ok`. `node bin/check-server.mjs` prints `0 problems`.
+
+#### Automated Evidence 2: The baseline is measured from real v1 runs
+
+- **Result: passed.** Task 11.5 reran `evidence/session-weight.mjs` on
+  both runs, with the windows of §2.2. The capture's output is unchanged.
+  In the small change, only the reviewer session's Launch changed (104 to
+  8,183), so Run 1 is now 374,911 bytes. §2.3 and CW's "The v1 baseline"
+  carry the corrected figures. The outputs hold counts, ids, times, model
+  ids and paths only.
+
+#### Automated Evidence 3: Every fact and helper has one disposition
+
+- **Result: passed.** A script reads `catalogue-map.md` and F:
+  - helpers: 18 rows, 18 distinct; define 8, merge 3, drop 7. Every row
+    has a reason. Each defined helper and each merge receiver is in F;
+  - facts: 39 rows, FN10 to FN48 each once; entry 36, not a fact 3.
+    Each entry is a fact in F with a Definition;
+  - RM names 18 helper ids (H…), all in the map.
+
+#### Automated Evidence 4: Every fact and helper a step names is in the catalogue
+
+- **Result: passed.** Invariant 9 passes (41 `ok`). The map's "Reading
+  steps and their references" has 44 rows. The script checks 41 named
+  steps, and each one's text in F names the entry. 0 are missing. Every
+  row with no reading step gives the reason.
+
+#### Automated Evidence 5: Every moved sentence is mapped, and none is lost
+
+- **Result: passed.** `project-cards.mjs openspec-kit2 --sentences`
+  reports 280 sentences at the base, 16 moved by a mapping row and 0
+  neither kept nor mapped. Section 11.2 records the reading of each row
+  for equivalence.
+
+#### Automated Evidence 6: The always-on rules and the other rules keep their text
+
+- **Result: passed.**
+  - `evidence/always-on-digest.mjs` prints
+    `11 f4b9edf93161bcac74b552e315d940196d66e6b76bd0f809fbfa2e03c1637c4e`
+    at base `816f08697` and in the working tree. Round 1's digest
+    (`cedc801e…`) came from another serialization and is not comparable.
+  - Comparing F's topics and rules field by field (66 at the base, 66 at
+    the tip):
+    - 45 unchanged: the 44 of round 1 and topic `open-items`, a D4 item
+      whose sentences all stayed;
+    - 18 changed only in `Applies`;
+    - the three other D4 items changed in Statement (`sessions.launches`)
+      or Statement and Kit source (`sessions.cleanup`, `follow-ups`).
+    - Nothing else changed.
+  - F's opening differs from the base only in line 10's D5 sentence.
+
+#### Automated Evidence 7: Every projected card is within its limit
+
+- **Result: passed.** The projection at the tip equals
+  `evidence/projection-w1.txt` (rewritten in 11.7). CW's tables hold the
+  same figures, and each projected figure is at or under its limit
+  (11.7). §8.1 and 11.7 compare the totals with today's render. CW and
+  the recommendation compare them with v1's 374,911.
+
+#### Automated Evidence 8: The held words are recorded and not adopted
+
+- **Result: passed.** `w2-input.md` still holds both Context lines and
+  the four follow-up lines. From K,
+  `grep -rn "review disposition.coverage →" framework.md` and
+  `grep -rn "drafts .follow-ups." framework.md` each find 0 lines.
+
+#### Automated Evidence 9: Only the planned files changed
+
+- **Result: passed.** `git diff --stat 816f08697` lists six K files:
+  - `README.md` 2;
+  - `docs/card-weight.md` 176;
+  - `docs/rule-mechanics.md` 62;
+  - `framework.md` 1,338;
+  - `runtime.md` 4;
+  - `schema/action-schema.md` 113.
+
+  It also lists 28 files in this change folder. That is 34 files, 6,314
+  insertions and 254 deletions, measured before the 11.7 commit. 0 files
+  under `K/bin/`, `roadmaps/`, `.openspec-kit/` or `.agents/` changed.
+
+#### Automated Evidence 10: The plan validates
+
+- **Result: passed.** `openspec validate weight-design-catalogue
+  --strict` prints "Change 'weight-design-catalogue' is valid", with
+  `skip_specs` set.

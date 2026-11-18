@@ -18,7 +18,7 @@ archive (`idea.intent` to `change.complete` in v2).
 | Workflow text | 218,620 | the cards |
 | Routing | 60,756 | not projected |
 | Launch | 11,473 | not projected |
-| **Total** | **374,911** | **660,016** (designed); 962,961 if every card is in full |
+| **Total** | **374,911** | **656,452** (designed); 959,397 if every card is in full |
 
 **What each side leaves out.**
 
@@ -31,7 +31,7 @@ archive (`idea.intent` to `change.complete` in v2).
   It leaves out the rest of the `AGENTS.md` files, routing, launch packets,
   and the text that commands print at use. All of these would add to it.
   It assumes every command is built; until then the cards are heavier
-  (1,086,598 bytes for the same run).
+  (1,090,260 bytes for the same run).
 - **Recorded or derived:** v1's figures are recorded from the session
   records, not derived. v2's figures are projected from today's renderer;
   none is recorded.
@@ -43,7 +43,7 @@ archive (`idea.intent` to `change.complete` in v2).
 
 **What the comparison shows.** On instruction bytes, the projected v2 run
 is heavier than the measured v1 run, even counting only part of v2. The
-design meets its own target against today's v2 render (47.1% below
+design meets its own target against today's v2 render (47.4% below
 1,247,017), but not against v1.
 
 ## How two runs' token counts are compared without a price
@@ -71,7 +71,7 @@ No class is weighted against another.
 **Reasons.**
 
 - On the projection, v2 would fail rule 1 on instruction bytes for a small
-  change (660,016 against 374,911). Rule 1 would then block cutover, or
+  change (656,452 against 374,911). Rule 1 would then block cutover, or
   push later items to cut words that carry the framework's guarantees.
 - v2's extra weight buys named benefits: each rule a step depends on is in
   front of the agent when it acts, instead of in a file it may not read.
