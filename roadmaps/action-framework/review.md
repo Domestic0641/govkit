@@ -5,6 +5,32 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Item P completion reconciliation (2026-11-18)
+
+- **Source:** Change Complete of `adopt-placement-decision`
+  ([archive](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/)),
+  merged as `origin/main@8e92a4ed2`, which marked P Done. Its proposal's
+  "Notes for the Roadmap Develop lane" carried three material points.
+- **Owner confirmation:** "Approve and release" (2026-11-18), to the three
+  edits below with review, publication, and the release of
+  `change/adopt-remaining-drafts` (`6cd37c1d`; deleted, verified).
+- **Simpler option shown and not chosen:** fix C3 only and keep the other
+  two as notes here. It would leave the draft question without an owning
+  item.
+- **Base:** `origin/main@8e92a4ed2`.
+- **Changes in `roadmap.md`:**
+  1. P's outcome names the branch `archive/change/<name>`, as delivered
+     (design D5), in place of "a Git reference kept outside the branch list".
+  2. C3 builds `osgk session-label` and `osgk session`'s `read` and `find`
+     operations; `session` has no `label` operation.
+  3. C2 owns how the next action finds uncommitted idea and follow-up
+     drafts under the ignored folders, with a matching proof line. The
+     adopted text left it to conversion A1d, which is Done.
+- **Overlap:** C2 is in planning as `build-ledger-layer` (Plan Review round
+  1, owner decision on RF3 pending). This roadmap edit does not touch that
+  change; its plan takes the point up through its own update route.
+- **Sequence, dependencies and objective:** unchanged.
+
 ## Weight review and the re-cut sequence (2026-11-18)
 
 - **Source:** the owner's launch of Roadmap Develop on 2026-11-18: "I want
