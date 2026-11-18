@@ -926,3 +926,34 @@ The findings are in `findings.md`, round 2.
 
 Human Acceptance 1 `passed` (owner, 2026-11-18, "ok approve"). The
 authoritative entry is `findings.md`, "Human Acceptance".
+
+## Completion (2026-11-18)
+
+- **Checkpoints:** A = `0920882b0651d89ae78f3de08be38f78ad2f28a2`; T =
+  `main` = `origin/main` = `2c949aa197755b79c05fa2b5c67ed7f45b0eb634`
+  (also the merge base). Policy: balanced.
+- **Origin-item Status edit:** roadmap `action-framework`, item C2. At T the
+  Status line read `- **Status:** Proposed.`; the branch file was
+  byte-identical to T's. Replaced with
+  `- **Status:** Done; [build-ledger-layer](../../openspec/changes/archive/2026-11-18-build-ledger-layer/).`
+- **Practice archive** (`--target-ref main --run-integration-check
+  --roadmap-file roadmaps/action-framework/roadmap.md`): `passed`;
+  `specCombination` passed with no comparisons (`skip_specs: true`, no
+  deltas); whitespace checks clean, no findings.
+- **pre-integration check:** `pass` on tree
+  `2b4ac7b1cb7a59ff9155423d9d6a90d83b8071c2` (T `2c949aa19`; declaration
+  digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`).
+  Two test-rules budget notices (EOF-retry and restoration tests) are
+  non-failing.
+- **Saved rehearsal JSON:** `/tmp/bll-save/rehearsal.json` (outside the
+  repository).
+- **Links:** the change has no relative links that leave its folder; no
+  incoming links to the active path (the one code reference,
+  `openspec-kit2/bin/check-records.mjs`, already reads the archive path).
+- **Human Acceptance:** passed; see `findings.md`. CR2-1 stays a
+  nonblocking finding.
+- **Archive:** `openspec-native archive build-ledger-layer --json --yes`
+  succeeded once: archived as `2026-11-18-build-ledger-layer`,
+  `specsUpdated: false`. `--compare-synced` against the saved rehearsal:
+  `passed`, no divergence. The active folder is gone. The Paseo workspace
+  and worktree are retained.

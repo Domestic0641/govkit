@@ -566,7 +566,7 @@ section 3).
 
 ### C2. Ledger layer
 
-- **Status:** Proposed.
+- **Status:** Done; [build-ledger-layer](../../openspec/changes/archive/2026-11-18-build-ledger-layer/).
 - **Outcome:** The record writer and reader:
   - front-matter headers;
   - entry numbering per ledger;
