@@ -321,7 +321,7 @@ returns to the planner".
   the reviewer session's load small. Proof: the reviewer session's Launch
   bytes are of the size its largest request implies; every baseline
   number in CW and the recommendation is in `evidence.md`.
-- [ ] 11.6 RF6. Correct: `evidence.md` 8.1 and its later repeat, where
+- [x] 11.6 RF6. Correct: `evidence.md` 8.1 and its later repeat, where
   1,247,017 is called a v1 figure (it is v2's render at the base); the
   Human Acceptance 3 prompt, which gives the static text's parts without
   the 856 bytes of headings; CW's "W1 of the conversion roadmap" (the

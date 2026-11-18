@@ -3,7 +3,7 @@
 This document gives the weight of the action cards: how it is measured, what
 v1 weighs, what the cards are projected to weigh once their commands are
 built, and the limit on each. The figures come from change
-`weight-design-catalogue` (W1 of the conversion roadmap). Its
+`weight-design-catalogue` (item W1 of roadmap `action-framework`). Its
 `evidence.md` shows how each one was found. Once the change is archived,
 its folder is under `openspec/changes/archive/`.
 

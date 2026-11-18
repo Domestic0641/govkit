@@ -793,7 +793,8 @@ column for the seven candidates.
 | Interim full (whole Definitions while commands are unbuilt) | 1,086,598 | 1,005,465 |
 
 - **Against the threshold:** the designed total 660,016 is 47.1% below
-  the v1 figure of 1,247,017. The threshold is 935,262, so it meets the
+  1,247,017, v2's render of the reference small change at the base, before
+  W1 (corrected in 11.6). The threshold is 935,262, so it meets the
   threshold. (The script's "50.2% below today" compares the designed
   total with today's render at W1, 1,325,335.)
 - **Why today's render grew by 78,318 bytes:** C1 renders each command a
@@ -1072,6 +1073,19 @@ Comparison:
   over all four classes, against v2's 660,016 for the cards and static
   rule text alone.
 - The headroom is 10% on every limit.
+- Until their commands are built, a card shows each command's whole
+  Definition, so these cards are over their limit (interim size, then
+  limit):
+  - `idea.research`: 84,587, limit 78,000;
+  - `change.execute`: 131,349, limit 123,000;
+  - `execute.worker`: 57,774, limit 48,000;
+  - `change.complete`: 145,625, limit 123,000;
+  - `review.planning`: 163,575, limit 159,000;
+  - `review.delivery`: 126,005, limit 117,000;
+  - the reference small change: 1,090,260, against 727,000 (designed) and
+    1,060,000 (in full).
+
+  Each falls within its limit once the commands it shows are built.
 
 **Question.** Do you confirm these limits and the 10% headroom, or name
 other numbers or another headroom?
@@ -1117,8 +1131,8 @@ session.
     time the session is given it, then in one line;
   - a command delivers a `linked` rule when it applies. No rule is
     `linked` after W1.
-- **The static text** is 47,749 bytes: 22,757 for the 6 topics and 24,136
-  for the 11 always-on rules (Statements). The lighter alternative is to
+- **The static text** is 47,749 bytes: 22,757 for the 6 topics' Statements,
+  24,136 for the 11 always-on rules' Statements and 856 for their headings. The lighter alternative is to
   keep only the 11 always-on rules static and give the topics on a
   session's first card. A session that runs no action would then load
   about 23 KB less. Every session that runs an action loads the same bytes
@@ -1490,3 +1504,39 @@ tokens at 2.4 to 4 bytes a token, which accounts for that growth. A
 more digits in CW's "The v1 baseline" section (with "Against v1") and in
 the recommendation, and looks for each in this file. CW: 70 numbers, none
 missing. Recommendation: 21 numbers, none missing.
+
+### 11.6 RF6: four inaccuracies
+
+Each corrected sentence, quoted as it now reads:
+
+- **§8.1, 1,247,017 called a v1 figure:** "the designed total 660,016 is
+  47.1% below 1,247,017, v2's render of the reference small change at the
+  base, before W1 (corrected in 11.6)."
+- **The later repeat** (round 1 line 1058, Human Acceptance 1's
+  comparison) already read "47.1% below the 1,247,017 bytes today's render
+  gave before W1", which names it as v2's render. It needed no change. No
+  other place in this file, CW or the recommendation calls 1,247,017 a v1
+  figure. `grep -n "v1 figure"` finds nothing now.
+- **Human Acceptance 3, the static text's parts:** "The static text is
+  47,749 bytes: 22,757 for the 6 topics' Statements, 24,136 for the 11
+  always-on rules' Statements and 856 for their headings." The three
+  parts add up to 47,749.
+- **CW line 6:** "The figures come from change `weight-design-catalogue`
+  (item W1 of roadmap `action-framework`)." `roadmaps/action-framework/`
+  names W1. The old wording said "the conversion roadmap".
+- **Human Acceptance 1, added:** "Until their commands are built, a card
+  shows each command's whole Definition, so these cards are over their
+  limit (interim size, then limit)". Then:
+  - `idea.research` 84,587 / 78,000;
+  - `change.execute` 131,349 / 123,000;
+  - `execute.worker` 57,774 / 48,000;
+  - `change.complete` 145,625 / 123,000;
+  - `review.planning` 163,575 / 159,000;
+  - `review.delivery` 126,005 / 117,000;
+  - the reference small change 1,090,260, against 727,000 (designed) and
+    1,060,000 (in full).
+
+  It ends "Each falls within its limit once the commands it shows are
+  built." The interim sizes are `project-cards.mjs`'s "interim" column on
+  K at this task. The limits are those of round 1. Task 11.7 rechecks
+  both against its rerun.
