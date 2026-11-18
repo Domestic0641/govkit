@@ -1,0 +1,52 @@
+# Change overlay for lighter-design-tooling. The owner accepted these models on
+# 2026-11-18 (confirmed-meaning.md, "Models the owner accepted"). They are the
+# pairs of build-ledger-layer. The kit's defaults, the project file and the
+# host file are not changed: this file sets the pairs for this change's
+# launches only. Every Claude model uses the claude-bridge provider. Change
+# Initiate ran on Fable 5.2 medium, as the owner launched it; the planner role
+# below covers any later Change Update (Opus 5.5 medium). Plan Review and
+# Change Review run at Opus 5.5 high, each in a fresh session, so each review
+# workflow and its isolated Stage 1 share a reviewer role at high. The worker
+# role runs Execute and Change Complete on Sonnet 5.5 medium; its first-line
+# tier, Opus 5.5 low, is the owner's fallback when Sonnet fails the same proof
+# twice or Change Review finds procedure problems rather than code bugs.
+# The live runs of the comparison are not launched through these roles: their
+# pairs are in live-comparison.md, "Models".
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-change-update
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - osgk-plan-review
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  change-reviewer:
+    workflows:
+      - osgk-change-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    workflows:
+      - osgk-change-execute
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
