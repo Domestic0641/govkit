@@ -1690,3 +1690,14 @@ The checks ran on the working tree that the 11.7 commit records.
 - **Result: passed.** `openspec validate weight-design-catalogue
   --strict` prints "Change 'weight-design-catalogue' is valid", with
   `skip_specs` set.
+
+## Checks before the round 2 correction checkpoint
+
+- `node bin/check-framework.mjs` (from K): 41 `ok`.
+- `node bin/check-server.mjs` (from K): `0 problems`.
+- `project-cards.mjs openspec-kit2 --sentences`: 280 / 16 / 0.
+- `project-cards.mjs openspec-kit2`: equals `evidence/projection-w1.txt`.
+- `openspec validate weight-design-catalogue --strict`: valid.
+- `openspec instructions apply`: 42 of 42 tasks complete.
+- The project's full pre-integration check was not run. Change Complete
+  runs it.
