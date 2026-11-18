@@ -144,6 +144,36 @@ episodes are in the [review history](review-history/README.md).
 This record grants no implementation, planning or other lifecycle
 authority.
 
+### Owner feedback after publication (2026-11-18)
+
+- **Entry:** human. After the update was published at `b29c6be1`, the
+  owner questioned moving the live orchestration proof to after cutover:
+  "Need to prove that all the session pass off and orchestration
+  infrastructure and processes work." Asked whether the Pi adapter and
+  `branch` stay after cutover, the owner answered: "I think we decided
+  to keep using paseo as the session management core w pi adaptor and
+  future compatibility w Claude."
+- **Stage 2:** accepted. Each pass-off was proven in its own item, but
+  no proof ran the whole chain in one run, and custom orchestration
+  stayed in force with no live run. The reason given for deferring it,
+  that v1 has no equivalent, does not show it works.
+- **Reading of the second answer, to be corrected by the owner if
+  wrong:** it restates the decision of 2026-11-16. Paseo is the session
+  core and runs Pi sessions, so the Pi side the Paseo adapter needs is
+  built before cutover (C3 and S). A Pi adapter that works without
+  Paseo, a working `branch` and a Claude Code adapter come after
+  cutover; the interface stays compatible with them.
+- **Changes in `roadmap.md`:** source direction records both statements;
+  the cutover line requires one unbroken run from `idea.intent` to
+  `change.complete` and one owner-prescribed orchestrated sequence; the
+  after-cutover list drops the orchestration proof and names the Claude
+  Code adapter; S's boundary matches; R2 gains flexible orchestration,
+  the two proofs and a split clause. The order and the thirteen items
+  are unchanged.
+- **Bounded recheck in the presiding session:** the changes match the
+  feedback; R2 depends on C3, S and C6, and C6 on C5, so every action
+  exists when the unbroken run is made; the organization test, the link
+  check and `git diff --check` pass. Stable.
 
 ## Placement decision and item P (2026-11-17)
 
