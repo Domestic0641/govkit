@@ -133,9 +133,24 @@ token counts are compared.
 **The runs.** One real small change and one real improvement capture, both
 run under v1 in this repository, with Pi session records on this host under
 `~/.pi/agent/sessions/`. A change's sessions are the records whose `cwd` is
-the change's worktree. The part of Change Initiate that ran before the
-workspace existed, and any roadmap work after completion, are in other
-sessions and are left out; the evidence says so.
+the change's worktree, and the session in another checkout of this
+repository that began its Change Initiate before the workspace existed.
+That session is found by the launch it made for the change. Only its part
+from the owner's request for the change to that launch is counted, by
+message time. Roadmap work after completion is left out.
+
+**The same span on both sides.** The comparison of D7 and D9 sets v1's run,
+from the owner's request to the archive, against v2's reference small
+change, from `idea.intent` to `change.complete`. If the first session
+cannot be found or cut, the comparable v2 total leaves out `idea.intent`
+and `change.propose`, and the evidence says so.
+
+**The Static class when the record lacks it.** A session record may not
+hold the system prompt. The Static class is then counted once per session
+as the bytes of the repository's `AGENTS.md` at the commit the session
+started from, plus the host's `AGENTS.md` as it is now, and marked
+"derived". v2's static figure is derived the same way: those files with
+the static rule text in place of v1's managed block.
 
 - **Selecting the small change.** List the changes archived in the 30 days
   before 2026-11-18 whose worktree session folder is on this host. Keep
@@ -213,25 +228,44 @@ hold:
    route to take, or what to ask the owner before the command runs; and
 3. the command's Definition can name the moment it delivers the rule.
 
-Two rules meet the test at planning and stay `linked`:
-`sessions.from-a-follow-up` and `sessions.another-repository`. No step
-cites either, and command `session` delivers them at `start`: the first
-with `--from-follow-up`, the second when the start names a checkout of
-another repository.
-
-Execution applies the test to five more candidates, after D4's moves:
+Execution applies the test to seven candidates, after D4's moves:
 `sessions.launches`, `sessions.cleanup`, `sessions.waiting`,
-`routing.close-with-a-trace` and `review.correction-routing`. A candidate
-that fails any part stays `pasted`. No other rule becomes `linked` in this
-change: one that seems to qualify is listed in `evidence.md` for the
-planner.
+`routing.close-with-a-trace`, `review.correction-routing`,
+`sessions.from-a-follow-up` and `sessions.another-repository`. None is
+decided at planning. A candidate that fails any part is `pasted`. No other
+rule becomes `linked` in this change: one that seems to qualify is listed
+in `evidence.md` for the planner.
+
+**The two rules no step cites.** `sessions.from-a-follow-up` and
+`sessions.another-repository` are `linked` at the base and on no card,
+because no step cites them; the `follow-ups` topic names them. Plan Review
+found that both probably fail the test: each governs what is decided and
+asked before any `session start`, and for the second this repository's
+command never runs. When one fails, it becomes `pasted` and stays on no
+card, as today. The `follow-ups` topic, which is static, still names it,
+and helper `rule` prints it. W1 adds no step citation for it.
+
+**What this lever is expected to save.** Little or nothing in this change.
+The two uncited rules are on no card today, and the other five are cited
+by judge steps, so most will fail part 2. The byte savings come from D2's
+static text, D3, D4 and D5. The `linked` meaning is still adopted, because
+the schema needs one meaning for the value, and a later rule that is
+wholly a command's moment then has a place. `evidence.md` and Human
+Acceptance 3 state how many rules ended `linked`.
+
+**A wider word than the confirmed meaning.** The confirmed meaning says a
+rule that applies to only one route is delivered "by that route's command
+when the route is taken". The test above says "one named catalogued
+command", which also admits a helper. A route's command is the first case
+of it. The owner sees this wording at Human Acceptance 3.
 
 **How a `linked` rule names its command.** The delivering command's
 Definition gains one sentence under the lead "**Delivers.**", naming the
 rule and the moment. The rule's Statement ends with its "**What carries
 it.**" paragraph naming the command; rules that have the paragraph already
-gain the clause there. CW lists every `linked` rule with its command and
-moment. W2 decides how the parser reads this.
+gain the clause there. F is the one place the pairing is stated. CW does
+not list the pairs: it says where F states them. W2 decides how the parser
+reads this.
 
 **Alternatives.**
 
@@ -294,8 +328,11 @@ invariant 9, are reworded to agree. Helper `rule` is added to F's Commands.
 **Scope.** Topics `follow-ups` (F:168) and `open-items` (F:141), and rules
 `sessions.launches` (F:1753) and `sessions.cleanup` (F:1924). Their
 commands are `follow-up` (F:3726), `session` (F:4052), `session-launch`
-(F:4244), `branch-cleanup` (F:3674) and `integrate` (F:3797), and for
-`open-items` the action command as S §6b describes it.
+(F:4244), `branch-cleanup` (F:3674) and `integrate` (F:3797). `open-items`
+describes what every action command does, and F catalogues no command for
+that. So a how sentence of `open-items` moves only when one of the
+catalogued commands the topic names, such as `follow-up`, carries it.
+Otherwise it stays in the topic. S §6b is not a destination.
 
 **The test, sentence by sentence.**
 
@@ -345,19 +382,34 @@ Today a card prints the whole Definition of every helper a step cites;
 
 - **The first paragraph** of a command's Definition says what the command
   is for, when a step calls it and the form of the call, in about 80 words
-  at most. The card shows the id, the title and this paragraph.
+  (600 bytes) at most. The card shows the id, the title and this paragraph.
 - **The rest** of the Definition is the command's contract: what it reads,
   checks, refuses and writes. The command says it when it is used: in its
-  usage text, with its output, and with each refusal's fix text, which F's
-  opening already requires.
+  usage text, with its output, and with each refusal's fix text.
 
-S §8's "Statement style" paragraph gains this rule. W1 gives a conforming
-first paragraph to every command it adds, and to every command that
-receives text under D4. For any other command that a step cites and whose
-first paragraph is over 800 bytes, W1 splits the paragraph at an existing
-sentence boundary when the part before the split meets the rule, without
-changing a word. One that cannot be split that way is listed in
-`evidence.md` and left as it is.
+**The command must say it.** F's opening requires only a refusal's code and
+fix text. So W1 adds one sentence there: a command prints, at use, the part
+of its Definition that a card does not show, and the text of each rule it
+delivers. Every item that builds a command builds this with it. D8 and the
+notes for the Roadmap Develop lane carry the obligation to W2, C2, C3 and
+S.
+
+**Until a command is built.** The card shows the whole Definition of a
+command that carries the not-built paragraph of D6, so no moved text is out
+of an agent's reach in the first live runs. The first-paragraph rule
+applies from the change that builds the command and removes that
+paragraph.
+
+S §8's "Statement style" paragraph gains these rules. W1 gives a
+conforming first paragraph to every command it adds, and to every command
+that receives text under D4. For any other command that a step cites and
+whose first paragraph is over 600 bytes, W1 splits the paragraph at an
+existing sentence boundary when the part before the split meets the rule.
+The words do not change. S §8 asks for a bold lead on every paragraph of a
+Definition that has more than one, so each paragraph the split makes gains
+a lead of two to five words. Each lead is listed in `evidence.md` as a
+form edit. A paragraph that cannot be split that way is listed and left as
+it is.
 
 A fact's place on the card is unchanged: its Definition, its Use, its
 observer's first paragraph and its slot.
@@ -426,20 +478,26 @@ roadmap offers, chosen because the check then enforces that every fact and
 helper a step names is in the catalogue (invariant 9), and because the
 items that build them do not have to edit steps.
 
-**An entry that is not built yet.** Every helper W1 defines, and the
-observer of every fact W1 adds when that observer is one of them, opens
-its Definition with one paragraph:
+**An entry that is not built yet.** The mark follows whether the command
+is built, not which change defined it. No v2 command is built at W1's
+base: the commands of today's kit are v1's. So every entry of F's Commands
+opens its Definition with one paragraph:
 
-> **Not built yet.** Read by hand until built: \<what to read, in one
-> sentence\>.
+> **Not built yet.** \<What to do or read by hand until it is built, in
+> one sentence.\>
 
-The card shows it, because it is the first paragraph; the paragraph D5
-asks for follows it and is shown with it. The item that builds the helper
-removes the paragraph in its own change. RM's sentence "No step's `Ref:`
-names a helper of this list until it is built" is replaced by this rule.
-The commands adopted before W1 carry no such paragraph: the runtime items
-build them before the first live run that uses them. S §8 states the
-rule.
+- For a helper W1 defines, the sentence says what to read by hand.
+- For a command adopted earlier, the sentence is "Until it is built, do by
+  hand what this Definition says.", unless today's kit has a command that
+  does the same work; then the sentence names that command (INV
+  `helpers.md`, "Today's kit").
+- An ad hoc note of the same kind, such as the "To build:" note in
+  `git-changes`, is replaced by this paragraph.
+
+The card shows the paragraph, and with it the whole Definition (D5). The
+item that builds a command removes the paragraph in its own change. RM's
+sentence "No step's `Ref:` names a helper of this list until it is built"
+is replaced by this rule. S §8 states the rule.
 
 **The map.** `catalogue-map.md` in this change folder lists each FN row
 and each H id with its disposition, its catalogue id, its reading steps,
@@ -457,13 +515,18 @@ models D2, D3 and D5 on today's renderer output. For each action it gives:
 
 - **the full card:** today's render, without the Statements of the
   seventeen static items and of the `linked` rules, with one line for each
-  `linked` rule, and with each helper's Definition cut to the paragraphs
-  D5 and D6 show;
+  `linked` rule, and with each helper's Definition cut to its first
+  paragraph, as D5 shows a built command;
 - **the repeat card:** the full card with one line in place of each
   `pasted` rule.
 
 It also gives the **static rule text** (the headings and Statements of the
 seventeen static items) and two totals for the reference small change.
+
+The projection and the budget describe the cards once the commands are
+built. Until then a card shows whole Definitions (D5) and is heavier. The
+script also prints that interim size for each card. It is reported in
+`evidence.md` and CW, and it has no limit.
 
 **The reference small change.** No research, no sequence, no isolated
 reviewer, one execution unit, no correction. Eight cards in three
@@ -499,8 +562,8 @@ numbers or names others (Human Acceptance 1).
 
 **Where it lives.** CW, a new K document with these sections: the measure
 (D1); the v1 baseline in summary; where each rule is delivered, in brief,
-pointing to S §8b; the `linked` rules with their commands; the reference
-small change; the projection; the budget table; and how the budget
+pointing to S §8b and to where F states each `linked` rule's command; the
+reference small change; the projection; the budget table; and how the budget
 changes (only by a governed change that the owner approves). CW states
 that the limits come from W1's projection on C1's renderer, and that W2's
 check compares its own render with them. `K/README.md`'s table of `docs/`
@@ -550,19 +613,27 @@ for W2, which adopts the words once its parser and checker accept them.
   `research.execute`, and the Expects line on `change.execute` ›
   `delegate-tasks` and on `idea.research` › `delegate-research`. The
   checker must treat such a line as it treats a blocker entry (H-R13).
-- **What W2 and C3 must build or prove for this design.** The parser's
-  reading of the `linked` rules' commands (D2); the first-paragraph
-  rendering (D5); the record of what a session was given and helper `rule`
-  (D3); the budget check against CW's table (D7); and the live proof that
-  an agent complies from a card whose rules were given earlier in the
-  session (D3).
+- **What later items must build or prove for this design.**
+  - W2: the parser's reading of the `linked` rules' commands (D2); the
+    first-paragraph rendering, and the whole Definition while a command
+    carries the not-built paragraph (D5); the budget check against CW's
+    table, measured as if every command were built (D7).
+  - W2 or C3: the record of what a session was given, and helper `rule`
+    (D3).
+  - C2, C3, S and every later item that builds a command: the command
+    prints, at use, the part of its Definition a card does not show, the
+    how-to text D4 moved into it, and each rule it delivers (D5); and the
+    item removes the command's not-built paragraph (D6).
+  - W2 and C3: the live proof that an agent complies from a card whose
+    rules were given earlier in the session (D3).
 
 ### D9. The recommendation on the cutover cost rule
 
 `cutover-cost-recommendation.md` in this change folder, one page:
 
 - the v1 baseline and the v2 projection side by side, in instruction
-  bytes, with what each leaves out; v2 has no token figures until a live
+  bytes, over the same span (D1), with what each leaves out, which figures
+  are derived and not recorded, and any difference in span that remains; v2 has no token figures until a live
   run;
 - how two runs' token counts are compared without a price: class by class
   and by the largest request, with the model and reasoning level stated;
@@ -579,11 +650,12 @@ Acceptance 3).
 | File | Change |
 |---|---|
 | S | New §8b "Rule delivery" (D2, D3). §2: the rows for Rules, Facts and Commands. §8: the Rules row's `Applies` meanings, the first-paragraph rule and the not-built rule (D5, D6). §9: invariant 9's wording if it names how a rule is shown |
+| F, opening | One sentence on what a command prints at use (D5) |
 | F, preamble | `follow-ups` and `open-items`: sentences moved out (D4). The `follow-ups` Kit source clause on the instruction file (D2) |
 | F, Rules | `sessions.launches` and `sessions.cleanup`: sentences moved out (D4). `Applies` lines changed (D2). A "What carries it" clause on each `linked` rule |
 | F, Actions | `Ref` lines gained (D6). Nothing else in an action changes |
 | F, Facts | New entries (D6) |
-| F, Commands | New helpers, with `rule` (D3, D6). Definitions that receive moved text (D4), gain a "Delivers" sentence (D2) or have a first paragraph split (D5) |
+| F, Commands | New helpers, with `rule` (D3, D6). Definitions that receive moved text (D4), gain a "Delivers" sentence (D2) or have a first paragraph split (D5). The not-built paragraph on every entry (D6) |
 | RM | The helper list after W1, and the sentence on unbuilt helpers (D6) |
 | CW | New (D7) |
 | `K/README.md` | The `docs/` row names card weight |

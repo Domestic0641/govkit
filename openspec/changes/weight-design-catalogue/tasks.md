@@ -26,9 +26,8 @@ returns to the planner".
   `Applies` values without editing F. Proof: run on the base with no
   option, its always-on and per-card figures agree with
   `planning-card-sizes.mjs`; the output is recorded.
-- [ ] 1.3 Run it on the base with the planned values of design D2 (the 18
-  `linked` rules that steps cite as `pasted`; the two session rules
-  `linked`). Proof: the designed total is recorded and is at least a
+- [ ] 1.3 Run it on the base with the planned values of design D2 (every
+  rule that is `linked` at the base as `pasted`). Proof: the designed total is recorded and is at least a
   quarter below 1,247,017 bytes. If it is not, stop and return to the
   planner (design D7, "If a figure surprises").
 
@@ -45,14 +44,18 @@ returns to the planner".
 - [ ] 2.2 Select the small change and the improvement capture by D1's two
   rules. Record in `evidence.md` the candidates considered (for the
   change, the three smallest that qualify), the pick and its reason, and
-  for the pick the session files with the workflow each ran. Proof: both
+  for the pick the session files with the workflow each ran, including
+  the session that began the change's Initiate before its workspace
+  existed and the message times that bound its counted part. Proof: both
   picks are recorded, or the exact shortfall is, with the most complete
   run taken instead. Only folders and records of this repository's
   sessions were opened.
 - [ ] 2.3 Measure both runs with the script and record the tables and the
-  run totals in `evidence.md`, with what the records could not show (for
-  example the system prompt's own bytes, or the part of Change Initiate
-  that ran before the workspace existed). Proof: Automated Evidence 2's
+  run totals in `evidence.md`, with what the records could not show.
+  Count the Static class by D1's rule when the record lacks the system
+  prompt, and mark it "derived". State the span each total covers, and
+  whether the comparable v2 total must leave out `idea.intent` and
+  `change.propose` (design D1, "The same span on both sides"). Proof: Automated Evidence 2's
   expected result, apart from CW's summary, which task 8.3 writes.
 
 ## 3. Rule delivery in the schema, and the `Applies` values (design D2, D3)
@@ -70,10 +73,11 @@ returns to the planner".
   names how a rule is shown. Proof: no sentence of S says a `linked` rule
   is "referenced by id and location" or that every helper Definition is
   shown whole; the checker is clean.
-- [ ] 3.3 In F, change `Applies` from `linked` to `pasted` on each rule
-  marked `linked` at the base that a step cites. Leave
-  `sessions.from-a-follow-up` and `sessions.another-repository` `linked`.
-  Leave `docs.agent-instructions` as it is. Record in `evidence.md` a
+- [ ] 3.3 In F, change `Applies` from `linked` to `pasted` on each of the
+  16 rules marked `linked` at the base that a step cites. Leave
+  `sessions.from-a-follow-up` and `sessions.another-repository` as they
+  are until task 4.6 tests them. Leave `docs.agent-instructions` as it
+  is. Record in `evidence.md` a
   table of every rule that is not always-on: its value at the base, its
   value now and one line of reason. Update the clause of the `follow-ups`
   topic's Kit source that says a paragraph "is not in the instruction
@@ -86,13 +90,10 @@ returns to the planner".
   not-built paragraph of design D6 and then says what it prints and its
   call form, Effects "None.", and a Kit source naming W1 and design D3.
   Proof: the checker is clean.
-- [ ] 3.5 Give the two `linked` rules their command: add the "Delivers."
-  sentence to command `session`'s Definition for each (at `start` with
-  `--from-follow-up`; at a `start` that names a checkout of another
-  repository), and name the command in each rule's "What carries it"
-  paragraph, adding the paragraph where the rule has none. Proof: each
-  rule names `session`, and `session` names each rule and its moment; the
-  checker is clean.
+- [ ] 3.5 Add to F's opening paragraph on commands the sentence of design
+  D5, "The command must say it": a command prints, at use, the part of its
+  Definition that a card does not show and the text of each rule it
+  delivers. Proof: the sentence is there once; the checker is clean.
 
 ## 4. How-to text moved into the commands (design D4)
 
@@ -109,10 +110,10 @@ returns to the planner".
   follows design D5. Proof: the sentence check lists nothing; the checker
   is clean; every paragraph lead that still has judgment under it is
   still there.
-- [ ] 4.3 `open-items` (F:141): the same, with the action command's
-  description in S §6b and the commands the topic names as destinations.
-  A how sentence that no catalogued command or S §6b can carry stays, and
-  is noted in the mapping as kept. Proof: as 4.2. The checker's render
+- [ ] 4.3 `open-items` (F:141): the same, with only the catalogued
+  commands the topic names as destinations. S §6b is not a destination,
+  and S §6b is not edited. A how sentence that no catalogued command
+  carries stays, and is noted in the mapping as kept. Proof: as 4.2. The checker's render
   check on the open-items Summary and Statement still passes.
 - [ ] 4.4 `sessions.launches` (F:1753) with commands `session` (F:4052)
   and `session-launch` (F:4244): the same. The table "Who approves which
@@ -123,12 +124,19 @@ returns to the planner".
   without asking, what needs the owner's answer and what is never removed
   are judgment and stay. Proof: as 4.2.
 - [ ] 4.6 Apply D2's three-part test to `sessions.launches`,
-  `sessions.cleanup`, `sessions.waiting`, `routing.close-with-a-trace` and
-  `review.correction-routing` as they now read. For one that passes, set
-  `Applies: linked` and give it its command as in task 3.5. Record each
-  result and its reason in the table of task 3.3. List any other rule that
-  seems to qualify, and do not change it. Proof: each of the five has a
-  recorded result against each part of the test; the checker is clean.
+  `sessions.cleanup`, `sessions.waiting`, `routing.close-with-a-trace`,
+  `review.correction-routing`, `sessions.from-a-follow-up` and
+  `sessions.another-repository` as they now read. For one that passes,
+  set `Applies: linked`, add the "Delivers." sentence naming the rule and
+  the moment to the delivering command's Definition, and name the command
+  in the rule's "What carries it" paragraph, adding the paragraph where
+  the rule has none. One that fails is `pasted`; for the two rules no step
+  cites, add no step citation (design D2, "The two rules no step cites").
+  Record each result and its reason in the table of task 3.3, with the
+  count of rules that ended `linked`. List any other rule that seems to
+  qualify, and do not change it. Proof: each of the seven has a recorded
+  result against each part of the test; every `linked` rule and its
+  command name each other; the checker is clean.
 
 ## 5. The helper candidates (design D6)
 
@@ -155,12 +163,18 @@ returns to the planner".
   its Definition, with the H id in its Kit source. Proof: each merge row
   of the map cites the sentence that carries it.
 - [ ] 5.4 Apply D5's rule to the other commands a step cites: for each
-  whose first paragraph is over 800 bytes, split it at an existing
+  whose first paragraph is over 600 bytes, split it at an existing
   sentence boundary where the first part says what the command is for,
-  when a step calls it and the call form, without changing a word. List
-  in `evidence.md` each one split and each one left, with its size.
-  Proof: `git diff` of those Definitions shows paragraph breaks only; the
-  checker is clean.
+  when a step calls it and the call form, without changing a word. Give
+  each paragraph the split makes a bold lead of two to five words, as S §8
+  asks. List in `evidence.md` each command split, with its leads, and each
+  one left, with its size. Proof: `git diff` of those Definitions shows
+  paragraph breaks and leads only; the checker is clean.
+- [ ] 5.5 Give every entry of F's Commands the not-built paragraph of
+  design D6 as the first paragraph of its Definition, with the sentence
+  D6 gives for its case, and replace any ad hoc note of the same kind
+  (such as "To build:" in `git-changes`). Proof: every command entry opens
+  with the paragraph; no ad hoc build note remains; the checker is clean.
 
 ## 6. The facts FN10 to FN48 (design D6)
 
@@ -216,10 +230,11 @@ returns to the planner".
   `evidence.md`.
 - [ ] 8.3 Write CW with the sections design D7 lists: the measure; the v1
   baseline in summary, from task 2.3; where each rule is delivered, in
-  brief, pointing to S §8b; the `linked` rules with their commands and
-  moments; the reference small change and its session table; the
-  projection; the budget table (card, size today, projected full size,
-  limit; then the static text and the two totals); how the budget
+  brief, pointing to S §8b and to where F states each `linked` rule's
+  command, with no list of the pairs; the reference small change and its
+  session table; the projection, with each card's interim size while
+  commands are unbuilt; the budget table (card, size today, projected
+  full size, limit; then the static text and the two totals); how the budget
   changes; and where the figures come from. Name the document in
   `K/README.md`'s `docs/` row. Proof: Automated Evidence 7's expected
   result; every number in CW is in `evidence.md`; the checker is clean.

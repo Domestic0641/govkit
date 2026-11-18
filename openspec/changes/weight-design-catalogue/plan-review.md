@@ -98,3 +98,123 @@ is the new `K/docs/card-weight.md`.
     another isolated review at the owner's request, Stage 1 in the
     presiding session, or an external reviewer with the handoff packet.
     The plan is not stable.
+
+### The Stage 1 result, admitted on the owner's decision
+
+- **What was found.** The owner said "Read the session log". The
+  reviewer's Pi session record
+  (`01a1eea4-11c7-7321-a090-32a388584f63`, last message at 12:37:36 UTC)
+  ends with a complete result inside the helper's result markers: 15,060
+  characters, eight findings and a Limitations section. The helper did
+  not collect it. The cause was not found.
+- **The owner's decision.** Owner, 2026-11-18: "Admit it". The helper's
+  refusal is waived for this result. It is recorded as waived, not as
+  passed: the helper's own validation of the result did not run.
+- **The result.** Copied whole, as captured output, to
+  `evidence/plan-review-round-1-stage-1.md`. It reviewed checkpoint
+  `1eb2a0242`. Requested and observed: `claude-bridge/claude-opus-5-5`,
+  high.
+- **Its limits, as it states them.** No shell: it ran no checker, no
+  validation and no `git` command. It did not see the
+  `build-ledger-layer` branch, opened no Pi session record, read the
+  inventory, S and the roadmap in part, and did not check the owner's
+  quotes against the source session. The presiding session ran the
+  checkers, the validation and the practice archive (Preflight above).
+
+### Stage 2
+
+No Feedback Item came with this review. Each finding was checked against
+the plan and K before its disposition. All eight are accepted. None
+changes the outcome, a boundary, an acceptance criterion or the effect
+envelope, so each is a correction within the confirmed meaning, routed to
+Change Update in this session with coverage `bounded`.
+
+| Finding | Checked | Disposition and correction |
+|---|---|---|
+| RF1. The two rules kept `linked` fail the plan's own test; the lever saves nothing; the wording is wider than the confirmed meaning | `sessions.from-a-follow-up` (F:1821) and `sessions.another-repository` (F:1983) both govern what is decided before `session start`; the `session` Definition names no other repository | **Accepted.** D2 decides neither rule at planning: execution tests all seven candidates (task 4.6). One that fails is `pasted` and stays on no card, as at the base. D2 states that the lever is expected to save little or nothing and why the meaning is still adopted, and records the wider wording. Human Acceptance 3 shows the count and the wording. Task 3.5's pre-decided delivery is removed |
+| RF2. No item is asked to make commands print the moved text | F's opening requires only a code and fix text | **Accepted.** D5 adds one sentence to F's opening (task 3.5), shows the whole Definition while a command is unbuilt, and D8 and the roadmap notes carry the obligation to W2, C2, C3 and S |
+| RF3. Splitting "without changing a word" breaks S §8's style; 80 words and 800 bytes disagree | S §8, "Statement style" | **Accepted.** A split adds bold leads, listed as form edits. The cap and the trigger are both 600 bytes (D5, task 5.4) |
+| RF4. `open-items` has no valid destination | F catalogues one action command, `change.write`; S §6b is outside F and D10 | **Accepted.** S §6b is not a destination. An `open-items` sentence moves only to a catalogued command the topic names; otherwise it stays (D4, task 4.3) |
+| RF5. The baseline and the projection cover different work; the Static class has no source | D1's run rule left out the pre-workspace Initiate session | **Accepted.** D1 includes that session's part for the change, defines the same span on both sides with a fallback, and defines a derived Static figure for both versions. D9 states what remains (tasks 2.2, 2.3) |
+| RF6. The roadmap notes omit two departures | Roadmap W1: "set from the baseline"; "one real idea" | **Accepted.** Both are added to the notes with the owner's authority for each |
+| RF7. The not-built mark follows who defined a helper | No v2 command is built at the base; `git-changes` has an ad hoc note | **Accepted.** One rule by build state: every command entry carries the paragraph until its building item removes it (D6, task 5.5) |
+| RF8. CW would hold a third copy of the `linked` pairs | D2 and D7 | **Accepted.** CW points to where F states the pairs and lists none (D2, D7, task 8.3) |
+
+**Minimum sufficiency after the corrections.** The outcome and its
+baselines are unchanged. Material differences: task 5.5 adds the
+not-built paragraph to every command entry (about 30 one-paragraph
+edits), kept because a mark that follows authorship would mislead the
+first live runs; the projection also prints an interim size. Work
+removed: the pre-decided delivery of two rules, the S §6b destination and
+CW's list of pairs.
+
+**Roadmap effect.** None by this change. The proposal's notes for the
+Roadmap Develop lane gain four entries.
+
+**Checkpoint action.** Entry: Stage 2 correction in the presiding
+session. The commits `1eb2a0242` (reviewed by Stage 1) and `0feaf1630`
+are preserved. The corrections and this record are one successor commit
+with the prefix `update:`.
+
+## Round 2 (2026-11-18)
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this session. Round 2 of
+  the current count.
+- **Coverage:** `bounded`. Every changed surface is known: design D1, D2,
+  D4, D5, D6, D7, D8, D9 and D10; the proposal's roadmap notes, Automated
+  Evidence 6 and Human Acceptance 3; tasks 1.3, 2.2, 2.3, 3.3, 3.5, 4.3,
+  4.6, 5.4, 8.3 and the new 5.5. The outcome, boundaries, envelope and
+  evidence labels are unchanged. Stage 1 is context-integrated; no
+  reviewer is dispatched. Rigor: Verification.
+- **Plan readiness:** `openspec status` reports `isPlanningComplete:
+  true`; `openspec validate --strict` is valid; 35 tasks, none complete.
+  One Documentation Plan, one Effect envelope, one Evidence and
+  Acceptance Plan; labels Automated Evidence 1 to 10 and Human Acceptance
+  1 to 3 in order. `skip_specs: true` still holds: the corrections add no
+  behaviour and no delta. Result: `ready`.
+
+- **Practice archive:** run on the committed corrections; it returned
+  `passed` against `origin/main` (`816f08697`), with no paths, no detail
+  and no whitespace findings. This line was then added to the same
+  commit by amendment, before anyone relied on it.
+
+### Stage 1 (context-integrated)
+
+Each correction was read in the plan against its finding:
+
+- RF1: D2 names seven candidates and decides none; tasks 1.3, 3.3 and 4.6
+  agree; no text still says two rules "meet the test".
+- RF2: D5 "The command must say it" and "Until a command is built"; task
+  3.5; D8's list by item; the proposal's note.
+- RF3: D5 and task 5.4 both say 600 bytes and add leads.
+- RF4: D4 and task 4.3 exclude S §6b; D10's S row is unchanged, so
+  Automated Evidence 5's "destination text is in F" holds.
+- RF5: D1's three paragraphs; tasks 2.2 and 2.3; D9's first bullet. The
+  envelope already covers records of this repository's sessions.
+- RF6: the two notes are in the proposal.
+- RF7: D6 and task 5.5; D5 ties the whole-Definition showing to the same
+  paragraph; D7 prints the interim size.
+- RF8: D2, D7 and task 8.3.
+
+One defect was introduced and corrected in the same batch: task 3.3 still
+left the two uncited rules `linked` by decision; it now leaves them for
+task 4.6. No new finding remains.
+
+### Stage 2 and acceptance preview
+
+- **Result:** stable. No item is open.
+- **Automated Evidence 1 to 10:** each has a check an executor can run in
+  this worktree and an expected result. Automated Evidence 2 depends on
+  what the session records hold, and D1 says what is done when they fall
+  short. Automated Evidence 7 depends on the projection reaching D7's
+  threshold; missing it returns to the planner.
+- **Human Acceptance 1 to 3:** the owner confirms the budget, the Q10
+  wording, and the delivery design with the catalogue decisions. None is
+  inferred here.
+- **Limits:** no live run proves agents comply with the lighter cards;
+  that proof is W2's and C3's. The Stage 1 result was admitted by the
+  owner's waiver of the helper's refusal.
+- **Execution authority:** the owner's confirmation of the meaning covers
+  Change Execute once the plan is stable (`confirmed-meaning.md`).

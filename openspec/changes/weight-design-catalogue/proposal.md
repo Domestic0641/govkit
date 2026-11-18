@@ -178,6 +178,19 @@ requirement changes, so `.openspec.yaml` sets `skip_specs: true` (design,
   - The static instruction text grows to the seventeen universal items,
     47 KB at the base and less after design D4. C3 decides how it reaches
     `AGENTS.md`.
+  - Every item that builds a command (C2, C3, S and later) must make the
+    command print, at use, the part of its Definition that a card does not
+    show, the how-to text moved into it, and each rule it delivers; and it
+    removes the command's "Not built yet" paragraph (design D5, D6). The
+    roadmap's items do not say this yet.
+  - Roadmap W1 says the budget is "set from the baseline". By the owner's
+    adjustment of 2026-11-18 it is a growth limit set from the projection,
+    and the baseline is the comparison (`confirmed-meaning.md`, item 2).
+  - Roadmap W1 asks for "one real idea already run under v1". v1 has no
+    ideas, so the run measured is an improvement capture, as the owner
+    confirmed (`confirmed-meaning.md`, item 1).
+  - The route-command lever is expected to deliver little or nothing in
+    this change (design D2). The result is reported at acceptance.
   - The recommendation on the cutover cost rule (item 8 above).
 
 ## Impact
@@ -259,7 +272,8 @@ apparatus kept in `evidence/`. They are not promoted into the kit's tests.
 - **Expected result:** the two digests are equal. Outside the four rules
   of design D4, a rule or topic changes only in its `Applies` line, by
   one sentence that names its delivering command, or in a Kit source
-  clause that records this change (design D2).
+  clause that records this change (design D2). F's opening gains the one
+  sentence of design D5.
 
 #### Automated Evidence 7: Every projected card is within its limit
 
@@ -318,7 +332,8 @@ apparatus kept in `evidence/`. They are not promoted into the kit's tests.
 - **Check:** at acceptance, the owner reads a short summary: where each
   class of rule is delivered, the size of the static text and the lighter
   alternative for it (design D2), the table of rules whose `Applies` value
-  changed, the helpers defined, merged and dropped with the reason for
+  changed with the count that ended `linked` and the wider wording of
+  that test (design D2), the helpers defined, merged and dropped with the reason for
   each drop, how an unbuilt entry is marked, and the recommendation on
   the cutover cost rule.
 - **Expected result:** the owner accepts the design and the drops, and
