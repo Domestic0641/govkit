@@ -23,7 +23,7 @@ episodes are in the [review history](review-history/README.md).
   1. A new Source direction entry and the edited cutover line and C7
      boundaries state the new cost rule. Cost must be no worse than v1's,
      or carry a stated premium that the owner accepts for a named
-     benefit. It is judged class by class in tokens, by W1's method.
+     benefit. It is judged class by class, by W1's method.
      Correctness and authority handling stay "no worse".
   2. A new paragraph under the item 44 table: every item that builds a
      command makes the command print what the card leaves out, and
@@ -32,7 +32,7 @@ episodes are in the [review history](review-history/README.md).
      an improvement capture, the budget is a growth limit compared with
      the baseline, and the designed limit for a small change is
      provisional until W2.
-  4. W2 renders once-per-session rule delivery, builds helper `rule`, and
+  4. W2 renders cards in the once-per-session form, builds helper `rule`, and
      runs the live comparison of the three delivery options. It takes the
      rest of its input from W1's `w2-input.md`. Its boundary now names
      the `Intent` to `Summary` rename as a second design-text exception.
@@ -43,6 +43,19 @@ episodes are in the [review history](review-history/README.md).
   on W1. This edit changes no file of that change. Its plan picks up the
   command-printing paragraph through its own update route.
 - **Sequence, dependencies and objective:** unchanged.
+- **Review (2026-11-18):** automatic entry from Authoring at `a516c4a3d`.
+  Coverage was bounded and the rigor Focused, in the authoring context.
+  Every figure, quote and assignment was checked against the archived
+  change (`cutover-cost-recommendation.md`, `w2-input.md`, `design.md`
+  D3 and D12, `openspec-kit2/docs/card-weight.md`), and every link
+  resolves. There were two findings, both corrected:
+  - RW1: W2's renderer cannot itself know what a session was given. The
+    text now says W2 renders the once-per-session form and that the
+    record is C3's.
+  - RW2: W1's method compares more than tokens (requests, the largest
+    request, compactions). "Class by class in tokens" became "class by
+    class".
+  The recheck found no new defect. **Result:** stable.
 
 ## Item P completion reconciliation (2026-11-18)
 

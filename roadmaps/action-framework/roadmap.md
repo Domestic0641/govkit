@@ -536,9 +536,10 @@ section 3).
     into `framework.md` or is read where it is.
   - Once the parser and checker accept them, the held words W1 recorded
     are adopted into `framework.md` in this change.
-  - The renderer prints a rule in full once in each session and its
-    summary line after that (W1, design D3). W2 also builds helper `rule`,
-    which prints a named rule in full.
+  - The renderer can render a card in W1's once-per-session form (design
+    D3): a rule the session was already given in full appears as its
+    summary line. W2 also builds helper `rule`, which prints a named rule
+    in full. The record of what a session was given is C3's.
   - One live comparison of the three ways to deliver a rule: once per
     session, in full on every card, and by reference. It also settles how
     the runtime tells that a session no longer holds a rule. The owner
@@ -992,9 +993,8 @@ section 3).
     must be no worse, or carry a stated premium that the owner accepts
     for a named benefit. Automatic handoffs must need no more owner steps
     than v1's.
-  - Cost is judged against W1's baseline, class by class in tokens, by
-    the method in W1's recommendation, and every card is within W1's
-    budget.
+  - Cost is judged against W1's baseline, class by class, by the method
+    in W1's recommendation, and every card is within W1's budget.
   - The evidence comes from B1, B2 and B5, the live runs of C3 to C6, S
     and R2, and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.
