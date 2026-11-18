@@ -1185,7 +1185,7 @@ draft
 always
 
 **Intent:**
-Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep questions and inspection READ-ONLY. Stay within what the current mode allows, and never infer DIRECT from urgency or small size.
+Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
 
 **Statement:**
 **Protected meaning.** Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behaviour, architecture, policies and workflow rules that define or govern them. A substantive change to it is project-changing work even when made only in documentation.
@@ -1719,7 +1719,7 @@ draft
 pasted
 
 **Intent:**
-Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may and brings the rest to the owner unchanged, and records the answer in the owner's words.
+Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may, brings the rest to the owner in its own words without changing the issue or the facts, and records the answer in the owner's words.
 
 **Statement:**
 **A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what it returns:
@@ -1894,7 +1894,7 @@ draft
 pasted
 
 **Intent:**
-Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, or ask you to design a sequence. Whatever is agreed, drop no record, approval or review, show the owner the sequence, and stop when a named model is unavailable rather than substitute one.
+Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, and their words are the approval; when they ask you to design a sequence, propose it for their approval. Drop no record, approval or review, and stop when a named model is unavailable rather than substitute one.
 
 **Statement:**
 **A default pattern.** The routes, the profiles and the models of the actions are a default pattern, not a fixed one. The model the plan names, the model tiers, the executor levels and the default of `sessions.context` are parts of it. The default applies wherever the owner and an agreed orchestration say nothing.
@@ -2733,7 +2733,7 @@ draft
 pasted
 
 **Intent:**
-Isolate a review only where the recorded rigor and coverage call for it: once at the first plan review and once at the first delivery review when rigor is above Verification, or when the owner asks. Do not ask the owner to arrange isolation, and do not repeat an isolated review for a correction.
+Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and whenever the owner asks for a review. Review every other correction in context, and never ask the owner to decide isolation.
 
 **Statement:**
 **Where isolation applies.** When a gate review action's review steps are isolated, they run in `review.worker`. Only `review.planning` and `review.delivery` carry isolation; the self-check review steps of the producing actions are never isolated.
@@ -2758,7 +2758,7 @@ draft
 pasted
 
 **Intent:**
-In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. Bring it to the owner whenever meaning could change; never treat feedback as direction or restart a whole review by default.
+In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. A correction that changes the objective or meaning, or is material or unbounded, goes to the proposing action, which asks the owner.
 
 **Statement:**
 **One disposer, one method.** `review.dispose` decides each open finding and each piece of owner feedback: accept, narrow or reject it, with the reason, keeping authority distinct from assessment. A finding whose remedy stays within the raising action's own records is local and is corrected there, never routed. Owner feedback, comments and review requests enter with their source preserved and are never collapsed into direction; agent findings originate in the review that generated them.

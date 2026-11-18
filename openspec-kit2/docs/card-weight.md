@@ -104,19 +104,19 @@ The projection models schema §8b and the first-paragraph rule of schema
 
 | Card | Today | Full | Repeat | Interim |
 |---|---|---|---|---|
-| `idea.intent` | 148,389 | 92,680 | 34,545 | 100,641 |
-| `idea.research` | 131,877 | 69,801 | 21,341 | 84,129 |
-| `research.execute` | 84,771 | 37,023 | 10,035 | 37,023 |
-| `idea.propose-sequence` | 131,296 | 79,654 | 23,446 | 83,548 |
-| `change.propose` | 164,923 | 107,628 | 36,620 | 117,175 |
-| `change.write` | 151,243 | 101,695 | 31,873 | 103,495 |
-| `change.execute` | 178,639 | 110,040 | 38,129 | 130,891 |
-| `execute.worker` | 105,064 | 42,988 | 11,829 | 57,316 |
-| `change.complete` | 192,915 | 109,448 | 51,211 | 145,167 |
-| `review.planning` | 210,865 | 143,112 | 33,332 | 163,117 |
-| `review.delivery` | 173,295 | 104,895 | 29,035 | 125,547 |
-| `review.worker` | 73,366 | 23,607 | 9,276 | 25,618 |
-| `review.dispose` | 164,697 | 112,983 | 31,043 | 116,949 |
+| `idea.intent` | 148,452 | 92,743 | 34,628 | 100,704 |
+| `idea.research` | 131,940 | 69,864 | 21,491 | 84,192 |
+| `research.execute` | 84,834 | 37,086 | 10,142 | 37,086 |
+| `idea.propose-sequence` | 131,359 | 79,717 | 23,529 | 83,611 |
+| `change.propose` | 164,986 | 107,691 | 36,726 | 117,238 |
+| `change.write` | 151,306 | 101,758 | 31,956 | 103,558 |
+| `change.execute` | 178,702 | 110,103 | 38,279 | 130,954 |
+| `execute.worker` | 105,127 | 43,051 | 11,936 | 57,379 |
+| `change.complete` | 192,978 | 109,511 | 51,274 | 145,230 |
+| `review.planning` | 210,928 | 143,175 | 33,415 | 163,180 |
+| `review.delivery` | 173,358 | 104,958 | 29,118 | 125,610 |
+| `review.worker` | 73,429 | 23,670 | 9,383 | 25,681 |
+| `review.dispose` | 164,760 | 113,046 | 31,178 | 117,012 |
 
 The static rule text is 47,749 bytes.
 
@@ -124,10 +124,10 @@ For the reference small change:
 
 | Total | Bytes |
 |---|---|
-| As rendered today | 1,325,333 |
-| Designed | 649,573 |
-| Full | 955,733 |
-| Interim full | 1,086,596 |
+| As rendered today | 1,325,837 |
+| Designed | 650,157 |
+| Full | 956,237 |
+| Interim full | 1,087,100 |
 
 **Against today's render.** Before W1 the renderer gave the reference small
 change 1,247,017 bytes. The designed total is 47.9% below that. The design
@@ -135,7 +135,7 @@ had to reach at least a quarter below it (935,262 bytes).
 
 **Against v1.** The two figures do not cover the same text. v1's run loaded
 374,911 bytes of instructions, counting all four classes. v2's designed
-total of 649,573 bytes counts only the cards and the static rule text, and
+total of 650,157 bytes counts only the cards and the static rule text, and
 is larger.
 
 ## The budget
@@ -147,22 +147,22 @@ the largest without anyone seeing it.
 
 | Limit | Today | Projected | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,389 | 92,680 | 102,000 |
-| `idea.research` | 131,877 | 69,801 | 77,000 |
-| `research.execute` | 84,771 | 37,023 | 41,000 |
-| `idea.propose-sequence` | 131,296 | 79,654 | 88,000 |
-| `change.propose` | 164,923 | 107,628 | 119,000 |
-| `change.write` | 151,243 | 101,695 | 112,000 |
-| `change.execute` | 178,639 | 110,040 | 122,000 |
-| `execute.worker` | 105,064 | 42,988 | 48,000 |
-| `change.complete` | 192,915 | 109,448 | 121,000 |
-| `review.planning` | 210,865 | 143,112 | 158,000 |
-| `review.delivery` | 173,295 | 104,895 | 116,000 |
-| `review.worker` | 73,366 | 23,607 | 26,000 |
-| `review.dispose` | 164,697 | 112,983 | 125,000 |
+| `idea.intent` | 148,452 | 92,743 | 103,000 |
+| `idea.research` | 131,940 | 69,864 | 77,000 |
+| `research.execute` | 84,834 | 37,086 | 41,000 |
+| `idea.propose-sequence` | 131,359 | 79,717 | 88,000 |
+| `change.propose` | 164,986 | 107,691 | 119,000 |
+| `change.write` | 151,306 | 101,758 | 112,000 |
+| `change.execute` | 178,702 | 110,103 | 122,000 |
+| `execute.worker` | 105,127 | 43,051 | 48,000 |
+| `change.complete` | 192,978 | 109,511 | 121,000 |
+| `review.planning` | 210,928 | 143,175 | 158,000 |
+| `review.delivery` | 173,358 | 104,958 | 116,000 |
+| `review.worker` | 73,429 | 23,670 | 27,000 |
+| `review.dispose` | 164,760 | 113,046 | 125,000 |
 | Static rule text | — | 47,749 | 53,000 |
-| Reference small change, designed (provisional) | 1,325,333 | 649,573 | 715,000 |
-| Reference small change, in full | 1,325,333 | 955,733 | 1,052,000 |
+| Reference small change, designed (provisional) | 1,325,837 | 650,157 | 716,000 |
+| Reference small change, in full | 1,325,837 | 956,237 | 1,052,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the
 total. "Today" is the renderer's figure now, for comparison only.

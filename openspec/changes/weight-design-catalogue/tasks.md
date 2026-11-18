@@ -389,7 +389,7 @@ returns to the planner".
 
 ## 13. Five corrected summaries (`findings.md`, round 1 of the second count)
 
-- [ ] 13.1 In F, replace the `Intent` text of `routing.working-mode`,
+- [x] 13.1 In F, replace the `Intent` text of `routing.working-mode`,
   `sessions.owner-questions`, `sessions.orchestration`,
   `review.isolation` and `review.correction-routing` by its corrected
   draft in `rule-summaries.md`, as written. Read each of the five against
@@ -398,7 +398,7 @@ returns to the planner".
   still differs. Proof: `evidence/check-summaries.mjs` reports 58 of 58
   equal and none over 350 bytes; the always-on digest is unchanged; the
   checker is clean.
-- [ ] 13.2 Rerun `evidence/project-cards.mjs`. If a figure changed,
+- [x] 13.2 Rerun `evidence/project-cards.mjs`. If a figure changed,
   replace `evidence/projection-w1.txt`, recompute any limit by D7's rule,
   and carry the change into CW, `cutover-cost-recommendation.md` and the
   Human Acceptance 1 prompt. Replace the five summaries in the Human
