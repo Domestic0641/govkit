@@ -671,3 +671,148 @@ closed gaps). Commands, identifiers, gap ids and quoted passages were kept as
 written; the owner's round-3 decision is cited as recorded in
 `plan-review.md`. No meaning, scope or authority changed beyond what tasks
 10.3 to 10.5 state, and no ambiguity was left open for the parent workflow.
+
+## 11.1 W1 brought into the branch
+
+- `git fetch origin`; `origin/main` is `2c949aa197755b79c05fa2b5c67ed7f45b0eb634`.
+- `git merge --no-edit origin/main` (no rebase): merge commit `23ab09b0b`, clean.
+  Parents: `98cd6f61b4a31e1693858b7f84b2de78448bd8e4` (first) and
+  `2c949aa197755b79c05fa2b5c67ed7f45b0eb634` (second).
+- The second parent contains
+  `openspec/changes/archive/2026-11-18-weight-design-catalogue` (`git ls-tree`
+  lists it).
+- From K: `node bin/check-records.mjs` sections 1 to 11 `ok`, `0 problems`;
+  `node bin/check-framework.mjs` 41 `ok`, no other line; `node bin/check-server.mjs`
+  `0 problems`.
+
+## 11.2 Contract printing (`K/bin/lib/contract.mjs`)
+
+- `contractText(id)` reads F's Definition with `load()` at run time, skips a leading
+  "**Not built yet.**" paragraph and the card (first paragraph), and returns the rest;
+  `contractBlock(id)` adds the line `Contract (framework.md, command <id>):`.
+- `record.mjs write`, every verb of `follow-up.mjs` and `sequence-status.mjs` print it in
+  usage (help, `--help`, exit 2), after readable output (one blank line) and after a refusal's
+  first stderr line; nothing more with `--json`. Other `record.mjs` commands print nothing more.
+- Check section 12 (contract part): `ok`. It compares the printed text with F's Definition after
+  the first paragraph (read independently of `contract.mjs`), shows the same result on a copy of
+  F with and without the "Not built yet" paragraph, and asserts `record-header` and
+  `sequence-status` print no contract line. Sections 1 to 11 still `ok`; `check-framework` 41 `ok`.
+
+## 11.3 F edit (b): the six commands are marked built
+
+- Removed the "**Not built yet.**" paragraph from the Definitions of `record-header` (the helper
+  under Commands), `sequence-status`, `follow-up`, `ledger-query`, `chain-reader` and `idea-state`;
+  appended D10's Kit source sentence to each, with `record.mjs`, `sequence-status.mjs`,
+  `follow-up.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs`.
+- `git diff 23ab09b0b -- openspec-kit2/framework.md` (the merge commit of 11.1) shows only those
+  paragraph removals and Kit source lines (six of each); the 11.4 lines are added next.
+- Section 12 (F part) `ok`; `node bin/check-framework.mjs` 41 `ok`, no other line. The check also
+  asserts `checkpoint-publish` keeps its mark (C6's).
+
+## 11.4 F edit (c): the draft reader in `follow-up`
+
+- Replaced the two "left open for roadmap item A1d" sentences in `follow-up`'s Definition with D10's
+  two sentences, and appended D10's paragraph to its Kit source right after "…under the repository
+  policy." (before the 11.3 build sentence). `routing.focus` is untouched (gap G18).
+- `grep -c "left open for roadmap item A1d" openspec-kit2/framework.md` gives `1`: the
+  "**Governed commits.**" sentence of `routing.focus`.
+- Section 12 `ok` (asserts each sentence once, the Kit source text, and the one remaining mention);
+  `check-framework` 41 `ok`. `git diff 23ab09b0b -- openspec-kit2/framework.md`: 8 insertions, 20
+  deletions, all in the lines of 11.3 and 11.4.
+
+## 11.5 The ledger query (`K/bin/lib/ledger.mjs`, `K/bin/ledger-query.mjs`)
+
+- Built as D10 says: target resolution (`change <name>`, `idea <slug>`, a bare name that is one and not
+  both), both ledgers (active branch local else published, `archive/change/<name>` for a withdrawn
+  change, the archive folder at the default ref, the idea ledger at the `ideas` tip), `--at`
+  (the target's own ledger only), the order rule (date, entry number, then the ledger file changed in the
+  later commit; G14), the seven queries and the refusals. The usage text, the readable output and each
+  refusal print the contract; `--json` prints nothing more.
+- Automated Evidence 9: `node bin/check-records.mjs` section 13 prints `ok`. It covers every
+  query, the `--of` forms (entry, line, entries range, artifact entry, commit by prefix in both
+  directions), the tie in both directions, `--at`, each refusal, the command's contract printing, and
+  that status, index and `HEAD` do not change.
+- Output of `rounds` and of `--kind review --of <baseline>` from the section's scratch repository
+  (`node bin/check-records.mjs --section=13 --show`; the baseline is the `base` of review entry 2;
+  at that point entry 6 of the change ledger and entry 2 of the idea ledger share a date, and the
+  change ledger file changed in the later commit, so the change ledger's round is the latest):
+
+```text
+$ node bin/ledger-query.mjs rounds --target c1 --repo <scratch>
+rounds · change c1
+  read change-ledger openspec/changes/c1/ledger.md at 04530ac18 (local; 9 entries)
+  read idea-ledger ideas/bar/ledger.md at c560ef1e7 (local; 2 entries)
+round 2 (stopped at the limit)
+  change-ledger openspec/changes/c1/ledger.md @ 04530ac18 · entry 6 · review disposition · review.dispose / resume · 2026-01-04: one line
+
+$ node bin/ledger-query.mjs --kind review --of 0123456789abcdef0123456789abcdef01234567 --target c1 --repo <scratch>
+kind · change c1
+  read change-ledger openspec/changes/c1/ledger.md at 04530ac18 (local; 9 entries)
+  read idea-ledger ideas/bar/ledger.md at c560ef1e7 (local; 2 entries)
+change-ledger openspec/changes/c1/ledger.md @ 04530ac18 · entry 2 · review · review.planning / a route · 2026-01-01: one line
+```
+
+## 11.6 The chain reader (`K/bin/lib/chain.mjs`, `K/bin/chain-reader.mjs`)
+
+- Built as D10 says: one call returns the target's idea records (latest intent whole, research plans and
+  reports, idea ledger) at the `ideas` tip, and a change's specs, tasks with ids and ticks, drafts, ledger
+  entries, proposal and design at the approval commit with `changedSince`, and the delivered work
+  (files changed outside the change folder since the merge base; not computed for an archived change).
+  Each record carries its path and the commit it was read at. Nothing is checked out.
+- G17 interim rule: the approval commit is the latest commit that adds a `change.propose` change-ledger
+  entry, searched across the move to the archive path; with none, the approval is `unknown` and
+  `changedSince` is `undetermined`, naming G17.
+- Automated Evidence 11: `node bin/check-records.mjs` section 14 prints `ok`. It covers `--at` before,
+  at and after the approval, a second `change.propose` entry, an unknown approval, an archived change, an
+  idea target, refusals, contract printing (readable, `--json`, refusal, exit 2) and that status, index
+  and `HEAD` do not change.
+- check-framework 0 problems besides its ok lines; check-server 0 problems.
+
+## 11.7 Idea state (`K/bin/idea-state.mjs`)
+
+- Built on `state.mjs`'s `loadIdea` as D10 says: `node bin/idea-state.mjs <idea> [--repo] [--default]
+  [--remote] [--json]` prints D6's state, `undetermined` with its gap id, the changes that name the idea
+  with their states, the `became` dispositions with their targets, the `ideas` commit read, and the
+  entries the state rests on (intent and sequence versions, disposition entries). Usage, readable
+  output and refusals print the contract; `--json` prints nothing more. D6's rules and section 11 are unchanged.
+- Automated Evidence 11: `node bin/check-records.mjs` section 15 prints `ok`: closed, realized (not
+  closing), not started, started with a naming change and a `became` target, `undetermined` G5 and G11,
+  an unknown idea, agreement with `loadIdea`, the `--json` forms, exit 2, and no change to status,
+  index or `HEAD`.
+
+## 11.8 `follow-up list --json` and the facts `follow-up` observes
+
+- `follow-up list --json` now prints the object `{followUps, unreadable, limit}`, where `limit` is
+  `DRAFTS_LIMIT`, as `record.mjs drafts --json` does (round 6, Y5; round 5, X2). The text form is unchanged.
+- Automated Evidence: `node bin/check-records.mjs --section=10` prints `ok`. Each assertion below is in
+  section 10 and runs on the second clone (only `origin/ideas`), through the command's `--json`.
+
+| Fact | F Definition's words | Call that observes it | Assertion (section 10) |
+| --- | --- | --- | --- |
+| `follow-ups.open` | "The open follow-ups that are for the action's target … each with its id, its one-line summary, where it came from and its analysis note … A follow-up that is `unconfirmed`, `done` or `dropped` is not in it." | `follow-up list --for <target>` | "follow-ups.open: `list --for` gives the open ones …" and "… an unconfirmed follow-up for the same target is not in it" |
+| FN33 `follow-ups.status` | "A follow-up's status: `unconfirmed`, `open`, `done` or `dropped` … returned by `osgk follow-up list`." | the `status` of every `list` result | "FN33: every list result carries a status of the four" |
+| FN34 `follow-ups.raised` | "The follow-ups a target raised, with their status (`osgk follow-up list --origin <target>`)" | `follow-up list --origin <target>` | "FN34: `list --origin` gives what a target raised, each with its status" |
+| FN35 `follow-ups.orphaned` | "a closed idea, an archived change, or a name that matches no idea, no active change and no archived change" | `follow-up list --orphaned` (a withdrawn change matches neither an active nor an archived change, so it counts) | "FN35: `list --orphaned` counts a withdrawn change, an archived change, a closed idea and a name that matches nothing" |
+| FN36 `follow-ups.new-ideas` | "the open follow-ups whose primary target is a new idea (`osgk follow-up list --new-idea`)" | `follow-up list --new-idea` | "FN36: `list --new-idea` gives the open follow-ups whose primary target is a new idea" |
+| FN37 `follow-ups.uncommitted` | "The follow-up files written in a checkout and not yet committed onto the `ideas` branch" | the drafts in `list` (`uncommitted`, `checkout`) and `record.mjs drafts` | "FN37 …" here, and the existing "main sees the worktree draft before the commit …" and the `record.mjs drafts` assertions |
+
+## 11.9 Records and documents
+
+- `openspec-kit2/README.md`: rows for `bin/ledger-query.mjs`, `bin/chain-reader.mjs` and `bin/idea-state.mjs`
+  in "What is here"; their calls in the "Records" block; one sentence saying each command prints its
+  contract from F at use (nothing more with `--json`). Reread against D10's commands, options and the
+  Documentation Plan's round-6 row: they agree.
+- `design-gaps.md` carries G13 closed and G14 to G18 already (unchanged). G14 is named in
+  `bin/lib/ledger.mjs` and G17 in `bin/lib/chain.mjs`; section 11's fixed list of gaps that a code path
+  must name now has those two added and no others (G15, G16, G18 have no code path; round 7, Z3).
+- `node bin/check-records.mjs --section=11` prints `ok`.
+
+## 11.10 Full rerun on the final tree (base contains P and W1)
+
+- `node bin/check-records.mjs`: sections 1 to 15 `ok`, `0 problems` (section 8 still reads `001383614`).
+- `node bin/check-framework.mjs`: 41 `ok`, no failure.
+- `node bin/check-server.mjs`: `0 problems`.
+- D4 search (`grep -rn "kind (answered\|kind: answered\|kind: supplied\|kind answered\|kind supplied"` over
+  `openspec-kit2` and `.openspec-kit`): one hit, `bin/check-records.mjs:130`, the refusal case.
+- `openspec validate build-ledger-layer --strict`: `Change 'build-ledger-layer' is valid`.
+- `git diff --cached --check $(git merge-base HEAD origin/main)` over the staged paths: exit 0, no whitespace error.

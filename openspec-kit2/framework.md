@@ -4343,8 +4343,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, read each record with `git show <commit>:<path>` at the commit the step names, and note the commit each one was read at.
-
 **What it is for.** `osgk chain-reader <target> [--at <commit>]` reads a target's records at a named commit in one call, with the commit each was read at. A step calls it where it reads the chain: `change.write` at `read-approved-meaning`, `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, and `review.planning` at `read-plan` and `solution-follows`.
 
 **What it reads and returns.** The intent with its done items, measures and open questions; the research plan and reports; the proposal and design at their approval commit, and whether either has changed since; the specs, the tasks with their ticks and the drafted documents; and the ledger entries. After an execution stop it also reads the state the transition commit recorded: the delivered work, the ticks and the evidence entries. Each record comes with its path and the commit it was read at. It never checks a branch out.
@@ -4353,7 +4351,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H17 (`docs/rule-mechanics.md`, "Future helper candidates"; "Chain reader", added by the mechanics inventory). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M37, M43, M47, M60, M76, M80.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H17 (`docs/rule-mechanics.md`, "Future helper candidates"; "Chain reader", added by the mechanics inventory). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M37, M43, M47, M60, M76, M80. Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/chain-reader.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## change.write · Change write
 
@@ -4447,8 +4445,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
-
 **What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
 
 **`add`.** `osgk follow-up add` writes a new file. It takes the primary target, exactly one (`idea <slug>`, `change <name>` or `new idea: <working name>`), a short slug, the one-line summary, the analysis note under its nine headings and, when the owner raised or confirmed the item, the owner's words. The follow-up is `open` when the owner's words are given and `unconfirmed` when they are not.
@@ -4463,7 +4459,7 @@ draft
 - `--unconfirmed`: the unconfirmed follow-ups;
 - `--orphaned`: the open follow-ups whose destination will never be worked on. That is a closed idea, an archived change, or a name that matches no idea, no active change (`active-changes`) and no archived change. A change withdrawn after it was created counts as active until `branch-cleanup`, on the owner's release, has moved its tip to `archive/change/<name>` and removed `change/<name>`, so its open follow-ups are listed only after that. A proposed idea is never orphaned.
 
-`list` also gives the follow-up files written in this checkout and not yet committed onto the `ideas` branch, marked as drafts (fact `follow-ups.uncommitted`). How it finds them is left open for roadmap item A1d.
+`list` also gives the follow-up files written in this checkout and not yet committed onto the `ideas` branch, marked as drafts (fact `follow-ups.uncommitted`). It finds them by reading, without writing, the `follow-ups/` folder of the primary checkout and of every registered worktree of the repository on this host, and names the checkout each draft is in; a draft on another host, or in a clone that is not a worktree of the repository, is not seen, and `list` says so.
 
 **`point`.** `osgk follow-up point <id> <destination>` takes the owner's words, because it needs the owner's yes. It sets `for` to the destination and makes the follow-up `open`. When the follow-up was `unconfirmed`, it also writes the owner's words in `authority`. Run with the destination the follow-up already names, it confirms an unconfirmed follow-up. Run with another destination, it points the follow-up there and adds one line to `note`.
 
@@ -4471,13 +4467,13 @@ draft
 
 **`drop`.** `osgk follow-up drop <id>` takes the owner's words. It sets `status` to `dropped` and writes the words in `note`.
 
-**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records, even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. How it does so is left open for roadmap item A1d.
+**Committing.** The helper writes the file and commits nothing. The route's command of the action that ran the helper commits the file onto the `ideas` branch in the same route as the action's records, even though the action's Records do not name it. A draft is written in the checkout of the target it belongs to: the primary checkout for an idea's records and follow-ups, and the change's worktree for a change's follow-ups. It commits without a checkout, by the method of schema §7 ("Where a commit lands"): it rebuilds on a moved `ideas` tip only when the new commits touch none of its paths, and otherwise stops with nothing lost. When an action ends without a route's commit, the files it wrote or changed stay uncommitted. They are under an ignored path, so `git status` and fact `git.changes` do not show them: the next action reads the draft paths themselves and reports them as a finding. It reads them as `list` does: the `ideas/` and `follow-ups/` folders of the primary checkout and of every registered worktree on this host, without writing, with the same limit.
 
 **Effects:**
 `add`, `point`, `done` and `drop` each write one file of the follow-up list and commit nothing. `list` is read-only.
 
 **Kit source:**
-Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, items 1, 2, 6 and 7; the owner's "smallest possible solution … strongly supported [by] a helper", Part C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). It takes the place of the fact `follow-ups-for` and its helper (CR-R2). The primary target in `add` and the proposed ideas in `list` are design D12's. Three things were left to roadmap item A1d, which names the implementation (mapping, held item H-A1d-1). The first, how the helper writes the `ideas` branch without checking it out, is settled by item P (owner, 2026-11-17, placement decision, option 3; change `adopt-placement-decision`, design D4): schema §7, "Where a commit lands". The other two stay A1d's: how the next action finds uncommitted drafts under the ignored paths, idea drafts as well as follow-up files (`git status` does not show them; change `adopt-placement-decision`, design D3, Change Review round 1, RF1), and publication of that branch under the repository policy.
+Owner, 2026-11-16, after Change Review round 3 of change `design-routing-follow-ups-and-focus` (its design D10, items 1, 2, 6 and 7; the owner's "smallest possible solution … strongly supported [by] a helper", Part C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). It takes the place of the fact `follow-ups-for` and its helper (CR-R2). The primary target in `add` and the proposed ideas in `list` are design D12's. Three things were left to roadmap item A1d, which names the implementation (mapping, held item H-A1d-1). The first, how the helper writes the `ideas` branch without checking it out, is settled by item P (owner, 2026-11-17, placement decision, option 3; change `adopt-placement-decision`, design D4): schema §7, "Where a commit lands". The other two stay A1d's: how the next action finds uncommitted drafts under the ignored paths, idea drafts as well as follow-up files (`git status` does not show them; change `adopt-placement-decision`, design D3, Change Review round 1, RF1), and publication of that branch under the repository policy. The first of those two, how the next action finds the uncommitted drafts, is settled by change `build-ledger-layer` (roadmap item C2, which the roadmap's reconciliation of P gave it; owner, 2026-11-18, Plan Review round 3, B, and round 6, Q6-1): every registered worktree on this host is read. Publication under the repository policy is not settled there (command `checkpoint-publish`). Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/follow-up.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## git-changes · Git changes
 
@@ -4526,8 +4522,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, derive the idea's state by hand from its committed records, as information `idea-ledger` says.
-
 **What it is for.** `osgk idea-state <idea>` derives an idea's state from its committed records and returns it. An idea's state is never written. A step or a command calls it where it needs to know how far an idea has come, for example to choose the entry action (`routing.entry-action`).
 
 **What it reads and returns.** The idea's records on the `ideas` branch, read without a checkout: its intent, research and sequence, the approvals in the entry headers and the dispositions, and the origin entries of the changes that name it. It returns the state those records give, by the rules of information `idea-ledger`: for example, an idea with an intent and no change naming it is not started on, however far its planning got.
@@ -4536,7 +4530,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H6 (`docs/rule-mechanics.md`, "Future helper candidates"; "Target state"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Renamed with H4 and H7, and still needed: an idea's derived state (M100, FN39)". The rows of `homes.md` that use it: M100, FN39.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H6 (`docs/rule-mechanics.md`, "Future helper candidates"; "Target state"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Renamed with H4 and H7, and still needed: an idea's derived state (M100, FN39)". The rows of `homes.md` that use it: M100, FN39. Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/idea-state.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## integrate · Integrate
 
@@ -4629,8 +4623,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, read the entries in the change's ledger and the idea ledger by hand, at the commit the step names, archived ledgers included.
-
 **What it is for.** `osgk ledger-query <query> [--target <name>]` finds entries in a target's ledgers and answers the counts the review steps need. A step calls it where it reads earlier entries: `change.execute` at `are-the-tasks-done`, `change.complete` at `owner-acceptance`, `review.dispose` at `read-open-items` and `correction-reach`, `review.planning` at `read-plan` and `review.delivery` at `read-delivery`.
 
 **At every action's start.** Every action command also runs it at the action's start for the open lines of the target's ledgers addressed to the action, which it pastes as the open items (fact `ledger.open-items`; preamble `open-items`).
@@ -4650,7 +4642,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H9 (`docs/rule-mechanics.md`, "Future helper candidates"; "Ledger query"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed". The rows of `homes.md` that use it: M46, M92, M94, M230, M231, M232, FN25, FN27, FN38, FN44, FN47.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H9 (`docs/rule-mechanics.md`, "Future helper candidates"; "Ledger query"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed". The rows of `homes.md` that use it: M46, M92, M94, M230, M231, M232, FN25, FN27, FN38, FN44, FN47. Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/ledger-query.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## link-inventory · Link inventory
 
@@ -4840,15 +4832,13 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
-
 Run by every action command and route command that writes an entry, before the agent writes the body. Writes the record header, the block of `key: value` lines the `record-header` preamble topic describes, from structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block. Numbers ledger entries chronologically within their ledger. The agent never composes the header by hand.
 
 **Effects:**
 Writes the header block of one entry in the working tree; commits nothing (the route commits the entry).
 
 **Kit source:**
-`conversion/frame/catalogue-additions.md` `command:record-header`; the `record-header` preamble topic and its Kit source (frame G57, planning G81); schema §8a "the helper". Declared by A2 (clean-planning-mapping, 2026-11), audit PA29.
+`conversion/frame/catalogue-additions.md` `command:record-header`; the `record-header` preamble topic and its Kit source (frame G57, planning G81); schema §8a "the helper". Declared by A2 (clean-planning-mapping, 2026-11), audit PA29. Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/record.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## review-baseline · Review baseline
 
@@ -4922,15 +4912,13 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
-
 Called from a step. One command that shows each sequence's items with their latest derived status and the change behind each one, for `sequence.item-status`: it reads the sequence entry on the `ideas` branch and the origin and completion entries of the active changes, read from their branches through `active-changes`, and of the archived changes, read from the default branch's archive, and needs no agent judgment. The owner's condition for deriving item status instead of writing it.
 
 **Effects:**
 Read-only; none.
 
 **Kit source:**
-`conversion/planning/catalogue-additions.md` `command:sequence-status`; `conversion/planning/distillation.md` G88 (R1201). Item P (owner, 2026-11-17, placement decision, condition 1; change `adopt-placement-decision`, design D2): the active changes are read from their branches through helper `active-changes`. It also carries RM's candidate H7, "Strategy reader": a v2 sequence is an entry on the `ideas` branch, read here, and no step reads a roadmap file at the remote default (decision J32: renamed; change `weight-design-catalogue`, design D6; `catalogue-map.md`).
+`conversion/planning/catalogue-additions.md` `command:sequence-status`; `conversion/planning/distillation.md` G88 (R1201). Item P (owner, 2026-11-17, placement decision, condition 1; change `adopt-placement-decision`, design D2): the active changes are read from their branches through helper `active-changes`. It also carries RM's candidate H7, "Strategy reader": a v2 sequence is an entry on the `ideas` branch, read here, and no step reads a roadmap file at the remote default (decision J32: renamed; change `weight-design-catalogue`, design D6; `catalogue-map.md`). Built by change `build-ledger-layer` (roadmap `action-framework`, item C2) as `openspec-kit2/bin/sequence-status.mjs`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).
 
 ## session · Session interface
 

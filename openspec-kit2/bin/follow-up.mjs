@@ -2,6 +2,8 @@
 // Usage: node bin/follow-up.mjs add … | list …   (see `node bin/follow-up.mjs help`)
 // Exit codes: 0 success; 1 refused or failed (one line on stderr names the cause); 2 unknown command or option.
 import {readFileSync} from 'node:fs';
+import {contractBlock, withContract} from './lib/contract.mjs';
+import {DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
 
 const USAGE = `usage:
@@ -58,13 +60,20 @@ export const commands = {
     const chosen = ['for', 'origin', 'new-idea', 'unconfirmed', 'orphaned'].filter(k => f[k]);
     if (chosen.length > 1) throw bad(`one filter at a time: ${chosen.map(k => '--' + k).join(', ')}`);
     const list = listFollowUps({repo: f.repo ?? process.cwd(), filters: {for: f.for, origin: f.origin, newIdea: f['new-idea'], unconfirmed: f.unconfirmed, orphaned: f.orphaned}, opts: opts(f)});
-    return f.json ? JSON.stringify(list, null, 2) : renderList(list);
+    return f.json ? JSON.stringify({followUps: list, unreadable: list.unreadable, limit: DRAFTS_LIMIT}, null, 2) : renderList(list);
   },
 };
 const [cmd, ...args] = process.argv.slice(2);
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (!cmd || cmd === 'help' || cmd === '--help') { console.log(USAGE); process.exit(cmd ? 0 : 2); }
-  if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${USAGE}`); process.exit(2); }
-  try { console.log(commands[cmd](args)); }
-  catch (e) { console.error(e.code === 2 ? `${e.message}\n${USAGE}` : e.message.split('\n')[0]); process.exit(e.code === 2 ? 2 : 1); }
+  const json = args.includes('--json'), usage = withContract(USAGE, 'follow-up');   // the contract is printed at use; with --json nothing more
+  if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
+  if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${usage}`); process.exit(2); }
+  try {
+    const out = commands[cmd](args);
+    console.log(json ? out : withContract(out, 'follow-up'));
+  } catch (e) {
+    const first = e.message.split('\n')[0], contract = json ? '' : contractBlock('follow-up');
+    console.error(e.code === 2 ? `${e.message}\n${usage}` : first + (contract ? `\n${contract}` : ''));
+    process.exit(e.code === 2 ? 2 : 1);
+  }
 }

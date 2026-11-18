@@ -95,7 +95,7 @@ export function validateEntry(e, cat, {template = false} = {}) {
 export function validateRecord(rec, cat, opts) { return rec.entries.flatMap(e => validateEntry(e, cat, opts)); }
 
 // ---- sequence items and review lines
-const sectionLines = (b, name) => { const ls = b.split('\n'), i = ls.findIndex(l => l === `## ${name}`); if (i < 0) return []; const out = []; for (let k = i + 1; k < ls.length && !/^## /.test(ls[k]); k++) out.push(ls[k]); return out; };
+export const sectionLines = (b, name) => { const ls = b.split('\n'), i = ls.findIndex(l => l === `## ${name}`); if (i < 0) return []; const out = []; for (let k = i + 1; k < ls.length && !/^## /.test(ls[k]); k++) out.push(ls[k]); return out; };
 export function itemKeys(cat) {   // the field names the sequence template gives an item
   const t = readFileSync(join(cat.root, 'templates/idea/sequence.md'), 'utf8');
   return sectionLines(t, 'Items').map(l => l.match(/^([a-z][a-z-]*): /)?.[1]).filter(Boolean);

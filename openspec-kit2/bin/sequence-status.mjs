@@ -2,6 +2,7 @@
 // checkout and writes nothing. Nothing is recalled: the status is derived at the commits it prints.
 // Usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]
 // Exit codes: 0 success; 1 a Git step failed (one line on stderr); 2 unknown option or missing value.
+import {contractBlock, withContract} from './lib/contract.mjs';
 import {sequenceStatus} from './lib/state.mjs';
 import {DRAFTS_LIMIT} from './lib/git-store.mjs';
 
@@ -35,6 +36,12 @@ function main(argv) {
   return f.json ? JSON.stringify(r, null, 2) : render(r);
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
-  try { console.log(main(process.argv.slice(2))); }
-  catch (e) { console.error(e.code === 2 ? `${e.message}\n${USAGE}` : e.message.split('\n')[0]); process.exit(e.code === 2 ? 2 : 1); }
+  const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(USAGE, 'sequence-status');   // the contract is printed at use; with --json nothing more
+  if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
+  try { const out = main(argv); console.log(json ? out : withContract(out, 'sequence-status')); }
+  catch (e) {
+    const contract = json ? '' : contractBlock('sequence-status');
+    console.error(e.code === 2 ? `${e.message}\n${usage}` : e.message.split('\n')[0] + (contract ? `\n${contract}` : ''));
+    process.exit(e.code === 2 ? 2 : 1);
+  }
 }

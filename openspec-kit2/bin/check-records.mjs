@@ -13,7 +13,12 @@ import {addFollowUp, listFollowUps, pointFollowUp, doneFollowUp, dropFollowUp, H
 import {buildView, renderView, parseOf} from './lib/view.mjs';
 import {sequenceStatus} from './lib/state.mjs';
 import {render} from './sequence-status.mjs';
-import {loadChange, loadChanges, changeNames, itemStatus, changeState, ideaState, ledgerFacts, latestSequence, itemMatches} from './lib/state.mjs';
+import {loadIdea, loadChange, loadChanges, changeNames, itemStatus, changeState, ideaState, ledgerFacts, latestSequence, itemMatches} from './lib/state.mjs';
+import {ideaStateOf} from './idea-state.mjs';
+import {chainRead} from './lib/chain.mjs';
+import {ledgerQuery, resolveTarget, renderResult} from './lib/ledger.mjs';
+import {load as loadFramework} from './lib/framework.mjs';
+import {contractText, contractHeading, contractBlock} from './lib/contract.mjs';
 import {catalogue, parseRecord, serializeRecord, validateRecord, get, numberOf, body, appendEntry, buildEntry, K} from './lib/records.mjs';
 
 // The check must not depend on the user's Git configuration, and must have an identity.
@@ -356,7 +361,7 @@ section(7, 'publish retry: a rejected push is fetched, rebuilt and pushed withou
 });
 
 // 8. sequence status replay
-let replayOutput = '', draftsOutput = '';
+let replayOutput = '', draftsOutput = '', ledgerOutput = '';
 section(8, 'sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)', () => {
   const problems = [], BASE = '001383614', root = join(K, '..');
   const clone = scratchClone(root, 's8');   // origin is repointed at a bare repository in tmp at once, before any other command
@@ -558,7 +563,19 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   eq('second clone: --for idea live', L(clone, {for: 'idea live'}), [id.six]);
   // the command prints the same ids
   const cli = execFileSync('node', [join(K, 'bin/follow-up.mjs'), 'list', '--repo', clone, '--default', 'main', '--orphaned', '--json'], {encoding: 'utf8'});
-  eq('the command: --orphaned --json', JSON.parse(cli).map(x => x.id).sort(), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
+  const fu = (...a) => JSON.parse(execFileSync('node', [join(K, 'bin/follow-up.mjs'), 'list', ...a, '--repo', clone, '--default', 'main', '--json'], {encoding: 'utf8'}));
+  const cliObj = JSON.parse(cli);
+  eq('the command: --json is the object {followUps, unreadable, limit}', [Object.keys(cliObj), Array.isArray(cliObj.followUps), Array.isArray(cliObj.unreadable), cliObj.limit], [['followUps', 'unreadable', 'limit'], true, true, DRAFTS_LIMIT]);
+  eq('the command: --orphaned --json', cliObj.followUps.map(x => x.id).sort(), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
+  // the facts D10's follow-up row names, each through the call that observes it (the facts table in evidence.md names these assertions)
+  const fOpen = fu('--for', 'idea live').followUps;
+  eq('follow-ups.open: `list --for` gives the open ones for the target, each with id, summary, origin and note', [fOpen.map(x => x.id), fOpen.every(x => x.status === 'open' && x.summary && x.note !== undefined && 'origin' in x)], [[id.six], true]);
+  eq('follow-ups.open: an unconfirmed follow-up for the same target is not in it', fu('--for', 'idea live').followUps.some(x => x.id === id.seven), false);
+  eq('FN33: every list result carries a status of the four', [...new Set(fu().followUps.map(x => x.status))].sort().every(x => ['unconfirmed', 'open', 'done', 'dropped'].includes(x)), true);
+  eq('FN34: `list --origin` gives what a target raised, each with its status', [fu('--origin', 'idea live').followUps.map(x => [x.id, x.status]), fu('--origin', 'change x').followUps.map(x => [x.id, x.status])], [[[id.six, 'open']], [[id.one, 'open']]]);
+  eq('FN35: `list --orphaned` counts a withdrawn change, an archived change, a closed idea and a name that matches nothing', fu('--orphaned').followUps.map(x => x.for).sort(), ['change gone', 'change old-done', 'idea ghost', 'idea shut']);
+  eq('FN36: `list --new-idea` gives the open follow-ups whose primary target is a new idea', fu('--new-idea').followUps.map(x => x.for), ['new idea: other']);
+  eq('FN37: the drafts of `list` are the committed-or-not rows, and the object carries the host limit', [fu().followUps.filter(x => x.uncommitted).length, fu().limit], [0, DRAFTS_LIMIT]);
   // ---- drafts across worktrees (round 3, B; Automated Evidence 10): listDrafts, `record.mjs drafts`, `follow-up list`, `sequence-status`
   const wt2 = join(tmp, 's10-wt2'), wt3 = join(tmp, 's10-wt3'), w = (r, p, text) => { mkdirSync(join(r, dirname(p)), {recursive: true}); writeFileSync(join(r, p), text); };
   const node = (script, ...a) => execFileSync('node', [join(K, 'bin', script), ...a], {encoding: 'utf8'});
@@ -657,8 +674,416 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   if (seq?.version !== 2 || seq.items.length < 1) problems.push(`latest sequence of idea-run.md: ${JSON.stringify(seq && {version: seq.version, items: seq.items.length})}, expected version 2 with items`);
   const used = new Set(readdirSync(join(K, 'bin/lib')).flatMap(f => [...readFileSync(join(K, 'bin/lib', f), 'utf8').matchAll(/\bG(\d+)\b/g)].map(m => `G${m[1]}`)));
   for (const u of used) if (!listed.includes(u)) problems.push(`bin/lib names ${u}, which design-gaps.md does not list`);
-  for (const g of ['G1', 'G2', 'G3', 'G5', 'G6', 'G7', 'G8', 'G9', 'G11', 'G12']) if (!used.has(g)) problems.push(`no code path in bin/lib names ${g}`);
+  for (const g of ['G1', 'G2', 'G3', 'G5', 'G6', 'G7', 'G8', 'G9', 'G11', 'G12', 'G14', 'G17']) if (!used.has(g)) problems.push(`no code path in bin/lib names ${g}`);
   for (const g of ['G5', 'G6', 'G11']) if (!gapsSeen.has(g)) problems.push(`no fixture returns undetermined with gap ${g}`);
+  return problems;
+});
+
+// 12. the contract each command prints, and the edits to F (round 6, Q6-1 option 1; design D10; Automated Evidence 8)
+const COMMANDS_12 = ['record-header', 'sequence-status', 'follow-up', 'ledger-query', 'chain-reader', 'idea-state'];
+const SCRIPT_12 = {'record-header': 'record.mjs', 'sequence-status': 'sequence-status.mjs', 'follow-up': 'follow-up.mjs', 'ledger-query': 'ledger-query.mjs', 'chain-reader': 'chain-reader.mjs', 'idea-state': 'idea-state.mjs'};
+// Runs a K script and returns its streams and exit code; never throws.
+function run12(script, args, cwd = K) {
+  try { return {code: 0, out: execFileSync('node', [join(K, 'bin', script), ...args], {encoding: 'utf8', cwd, stdio: ['ignore', 'pipe', 'pipe']}), err: ''}; }
+  catch (e) { return {code: e.status, out: e.stdout?.toString() ?? '', err: e.stderr?.toString() ?? ''}; }
+}
+// F's Definition of a command after its first paragraph (the card), read here from the parsed F and not through lib/contract.mjs.
+function fContract(id) {
+  const paras = (loadFramework(K).commands.find(c => c.id === id)?.fields.Definition ?? '').trim().split(/\n[ \t]*\n/);
+  if (/^\*\*Not built yet\.\*\*/.test(paras[0])) paras.shift();
+  return paras.slice(1).join('\n\n').trim();
+}
+section(12, 'contract printing and F edits: each command prints its Definition after the first paragraph at use; the six commands are marked built', () => {
+  const problems = [], eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`${name}: ${JSON.stringify(got).slice(0, 200)}, expected ${JSON.stringify(want).slice(0, 200)}`); };
+  const heading = id => contractHeading(id);
+  // ---- a scratch repository for the commands that read one
+  const repo = scratchRepo('s12'); commitFile(repo, 'README.md', 'x\n');
+  // ---- the contract text is F's own words, read at run time
+  for (const id of COMMANDS_12) eq(`contractText(${id}) is F's Definition after the first paragraph`, contractText(id), fContract(id));
+  eq('record-header has no contract paragraph at W1', contractText('record-header'), '');
+  eq('sequence-status has no contract paragraph at W1', contractText('sequence-status'), '');
+  if (!contractText('follow-up').startsWith('**`add`.**')) problems.push('follow-up: the contract does not start at the paragraph after the card');
+  // the same result before and after the "Not built yet" paragraph is removed (a copy of F with the paragraph added or removed)
+  {
+    const f = readFileSync(join(K, 'framework.md'), 'utf8'), head = f.indexOf('## follow-up · Follow-up'), at = f.indexOf('**Definition:**\n', head) + '**Definition:**\n'.length;
+    const mark = '**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.\n\n';
+    const bare = f.slice(at).startsWith(mark) ? f.slice(0, at) + f.slice(at + mark.length) : f.slice(0, at) + f.slice(at), marked = bare.slice(0, at) + mark + bare.slice(at);
+    for (const [name, text] of [['without', bare], ['with', marked]]) {
+      const dir = join(tmp, `s12-f-${name}`); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'framework.md'), text);
+      eq(`contractText(follow-up) on a copy of F ${name} the "Not built yet" paragraph`, contractText('follow-up', dir), fContract('follow-up'));
+    }
+  }
+  // ---- where each command prints it: usage (help, --help, and with the usage line on exit 2), after the output, after a refusal's first line; nothing more with --json
+  const printsAt = (id, name, text) => {   // the contract block follows the text, or is absent for a command without one
+    const block = contractBlock(id);
+    if (block ? !text.includes(`${block}`) : text.includes('Contract (')) problems.push(`${id}: ${name} ${block ? 'lacks the contract' : 'prints a contract line'}`);
+    return block;
+  };
+  for (const id of ['record-header', 'sequence-status', 'follow-up']) {
+    const sc = SCRIPT_12[id], pre = id === 'record-header' ? ['write'] : id === 'follow-up' ? ['list'] : [], repoArgs = ['--repo', repo, '--default', 'main'];
+    const block = contractBlock(id);
+    for (const h of ['help', '--help']) { const r = run12(sc, [h]); if (r.code !== 0) problems.push(`${id} ${h}: exit ${r.code}`); printsAt(id, `${h} usage`, r.out); }
+    if (id !== 'record-header') {   // exit 2: unknown option; the usage line and the contract follow the cause
+      const r = run12(sc, [...pre, '--nope', ...repoArgs]); if (r.code !== 2) problems.push(`${id} --nope: exit ${r.code}, expected 2`);
+      if (!r.err.includes('usage:')) problems.push(`${id} exit 2: no usage line`);
+      printsAt(id, 'exit 2 usage', r.err);
+    }
+    // readable output: the output's own lines first, one blank line, then the contract
+    if (id !== 'record-header') {
+      const plain = run12(sc, [...pre, ...repoArgs, '--json']), r = run12(sc, [...pre, ...repoArgs]);
+      if (r.code !== 0) problems.push(`${id}: readable run exit ${r.code} (${r.err.split('\n')[0]})`);
+      if (block) { const i = r.out.indexOf(`\n\n${heading(id)}\n`); if (i < 0 || r.out.slice(i + 2).trimEnd() !== block) problems.push(`${id}: the readable output does not end with one blank line and the contract`); }
+      else if (r.out.includes('Contract (')) problems.push(`${id}: the readable output prints a contract line`);
+      if (plain.code !== 0 || plain.out.includes('Contract (')) problems.push(`${id} --json: exit ${plain.code} or a contract line`);
+      else { try { JSON.parse(plain.out); } catch { problems.push(`${id} --json is not JSON`); } }
+    }
+  }
+  // a refusal: the first stderr line names the cause, the contract follows it; with --json nothing more
+  {
+    const r = run12('follow-up.mjs', ['done', 'no-such-id', '--by', 'idea x', '--ref', 'entry 1', '--repo', repo, '--default', 'main']);
+    const lines = r.err.split('\n');
+    if (r.code !== 1) problems.push(`follow-up refusal: exit ${r.code}, expected 1`);
+    if (!lines[0] || lines[0].startsWith('Contract (')) problems.push('follow-up refusal: the first stderr line is not the cause');
+    if (lines[1] !== heading('follow-up') || r.err.split('\n').slice(1).join('\n').trimEnd() !== contractBlock('follow-up')) problems.push('follow-up refusal: the contract does not follow the first line');
+    const j = run12('follow-up.mjs', ['done', 'no-such-id', '--by', 'idea x', '--ref', 'entry 1', '--repo', repo, '--default', 'main', '--json']);
+    if (j.code !== 1 || j.err.trimEnd().includes('\n') || j.err.includes('Contract (')) problems.push('follow-up refusal --json: not one line');
+    const w = run12('record.mjs', ['write']);
+    if (w.code !== 1 || w.err.includes('Contract (') || w.err.trimEnd().includes('\n')) problems.push(`record.mjs write refusal: ${JSON.stringify(w.err)}`);
+    const o = run12('record.mjs', ['read', join(K, 'templates/examples/idea-run.md')]);   // not an F command: nothing more
+    if (o.code !== 0 || o.out.includes('Contract (')) problems.push('record.mjs read prints a contract line or fails');
+    const s = run12('sequence-status.mjs', ['--repo', join(tmp, 'no-such-repo')]);
+    if (s.code !== 1 || s.err.includes('Contract (')) problems.push(`sequence-status refusal: exit ${s.code}`);
+  }
+  // ---- the edits to F (design D10, b): the six commands are not marked "Not built yet" and each Kit source names its script
+  {
+    const F = loadFramework(K), cmd = id => F.commands.find(c => c.id === id);
+    for (const id of COMMANDS_12) {
+      const c = cmd(id), kit = c?.fields['Kit source'] ?? '';
+      if (!c) { problems.push(`F has no command ${id}`); continue; }
+      if (/\*\*Not built yet\.\*\*/.test(c.fields.Definition)) problems.push(`${id}: the "Not built yet" paragraph is still in the Definition`);
+      const want = `Built by change \`build-ledger-layer\` (roadmap \`action-framework\`, item C2) as \`openspec-kit2/bin/${SCRIPT_12[id]}\`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).`;
+      if (!kit.trimEnd().endsWith(want)) problems.push(`${id}: the Kit source does not end with the sentence for ${SCRIPT_12[id]}`);
+      if (kit.split('Built by change `build-ledger-layer`').length !== 2) problems.push(`${id}: the Kit source has the build sentence ${kit.split('Built by change `build-ledger-layer`').length - 1} times`);
+    }
+    // the mark stays on a command this change does not build
+    if (!/\*\*Not built yet\.\*\*/.test(cmd('checkpoint-publish')?.fields.Definition ?? '')) problems.push('checkpoint-publish lost its "Not built yet" paragraph, which is C6\'s');
+  }
+  // ---- the edits to F (design D10, c): the draft reader in `follow-up` is settled; the same pointer in `routing.focus` stays (gap G18)
+  {
+    const F = readFileSync(join(K, 'framework.md'), 'utf8'), fu = loadFramework(K).commands.find(c => c.id === 'follow-up'), def = fu.fields.Definition, kit = fu.fields['Kit source'];
+    const count = (t, x) => t.split(x).length - 1;
+    const one = 'It finds them by reading, without writing, the `follow-ups/` folder of the primary checkout and of every registered worktree of the repository on this host, and names the checkout each draft is in; a draft on another host, or in a clone that is not a worktree of the repository, is not seen, and `list` says so.';
+    const two = 'It reads them as `list` does: the `ideas/` and `follow-ups/` folders of the primary checkout and of every registered worktree on this host, without writing, with the same limit.';
+    const three = 'The first of those two, how the next action finds the uncommitted drafts, is settled by change `build-ledger-layer` (roadmap item C2, which the roadmap\'s reconciliation of P gave it; owner, 2026-11-18, Plan Review round 3, B, and round 6, Q6-1): every registered worktree on this host is read. Publication under the repository policy is not settled there (command `checkpoint-publish`).';
+    if (count(def, one) !== 1 || count(def, two) !== 1) problems.push('follow-up: the two replacement sentences are not each in the Definition once');
+    if (count(kit, 'under the repository policy. ' + three) !== 1) problems.push('follow-up: the Kit source does not carry the appended text right after "…under the repository policy."');
+    if (def.includes('A1d') && /left open for roadmap item A1d/.test(def)) problems.push('follow-up: a "left open for roadmap item A1d" sentence is still in the Definition');
+    if (count(F, 'left open for roadmap item A1d') !== 1 || !/\*\*Governed commits\.\*\*[^\n]*left open for roadmap item A1d/.test(F)) problems.push('F: the one remaining "left open for roadmap item A1d" is not the routing.focus sentence (gap G18)');
+  }
+  return problems;
+});
+
+// 13. the ledger query (design D10; Automated Evidence 9)
+section(13, 'ledger query: target resolution, both ledgers, --at, the order rule (G14), the seven queries and the refusals', () => {
+  const problems = [], eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`${name}: ${JSON.stringify(got)?.slice(0, 240)}, expected ${JSON.stringify(want).slice(0, 240)}`); };
+  const repo = scratchRepo('s13'); commitFile(repo, 'README.md', 'scratch\n');
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['remote', 'set-head', 'origin', 'main']);
+  const atTime = (iso, fn) => { const old = process.env.GIT_COMMITTER_DATE; process.env.GIT_COMMITTER_DATE = iso; try { return fn(); } finally { if (old === undefined) delete process.env.GIT_COMMITTER_DATE; else process.env.GIT_COMMITTER_DATE = old; } };
+  const w = (r, path, text) => { mkdirSync(join(r, dirname(path)), {recursive: true}); writeFileSync(join(r, path), text); };
+  // one entry appended to a ledger text; a prop given as null is left out; `sections`: the text of named sections of the new entry
+  const add = (text, record, kind, target, {date = '2026-01-02', action = 'a.action', route = 'a route', base = 'abc1234', props = {}, sections = {}} = {}) => {
+    const def = cat.def(record, kind), all = {...sampleProps(def), ...props};
+    for (const k of Object.keys(all)) if (all[k] === null) delete all[k];
+    let t = appendEntry(cat, text, {...sampleSpec(def), target, fields: {...SAMPLE, date, action, route, base}, props: all}).text;
+    for (const [name, content] of Object.entries(sections)) { const i = t.lastIndexOf(`\n## ${name}\n`), j = t.indexOf('\n## ', i + 5); t = t.slice(0, i) + `\n## ${name}\n\n${content}\n` + (j < 0 ? '' : t.slice(j)); }
+    return t;
+  };
+  const cl = (text, kind, o) => add(text, 'change-ledger', kind, {change: o.change}, o), il = (text, kind, o) => add(text, 'idea-ledger', kind, {idea: o.idea}, o);
+  const dline = (n, disp, cr) => `### finding ${n}\nof: review 2 line ${n}\n- **Source**: a step\n- **Assessment**: x\n- **Disposition**: ${disp}\n- **Class and reach**: ${cr}`;
+  const rlines = n => Array.from({length: n}, (_, i) => `### step ${i + 1} · checked\nof: entry ${i + 1}\n- **Result**: pass`).join('\n\n');
+  const baseSha = '0123456789abcdef0123456789abcdef01234567';
+  const q = (query, o = {}) => ledgerQuery(repo, query, o);
+  const refused = (name, fn, re) => { try { fn(); problems.push(`${name}: not refused`); } catch (e) { if (!re.test(e.message)) problems.push(`${name}: refused with "${e.message}", expected ${re}`); } };
+  const nums = r => r.entries.map(e => `${e.ledger === 'change-ledger' ? 'c' : 'i'}${e.number}`);
+  // ---- change c1: an active local branch; its origin names idea bar. Commit A holds entries 1 to 3, commit B entries 4 to 8.
+  const P1 = 'openspec/changes/c1/ledger.md', c = {change: 'c1'};
+  let t1 = cl(null, 'origin', {...c, date: '2026-01-01', props: {idea: 'bar', item: '1'}});
+  t1 = cl(t1, 'review', {...c, date: '2026-01-01', action: 'review.planning', base: baseSha, props: {'execution-approved': 'held', of: 'change › tasks v1'}, sections: {Lines: rlines(2)}});
+  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-02', action: 'review.dispose', route: 'correct plan', props: {of: 'review 2 lines 1, 2, 3', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'plan'},
+    sections: {Lines: [dline(1, 'accepted — narrow it', 'substance; plan; change.update — add X'), dline(2, 'rejected — not needed', 'fidelity; plan; change.update — nothing'), dline(3, 'narrowed (part of it)', 'substance; delivery; change.execute — do Y')].join('\n\n')}});
+  git(repo, ['switch', '-q', '-c', 'change/c1']);
+  const A = atTime('2026-01-10T09:00:00Z', () => commitFile(repo, P1, t1, 'c1 ledger, entries 1 to 3'));
+  const bl = {task: '2.1', step: 's', of: 'none', safety: 'no', stop: 'none'};
+  t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
+  t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
+  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'blocker 5', round: '2 of the current count; stopped at the limit: yes', coverage: 'effectively new', reach: 'none'}});
+  t1 = cl(t1, 'review', {...c, date: '2026-01-05', action: 'review.delivery', props: {'execution-approved': null, of: 'entry 6'}, sections: {Lines: rlines(3)}});
+  t1 = cl(t1, 'acceptance', {...c, date: '2026-01-06', action: 'change.complete', props: {of: 'entry 7', approved: 'yes', realized: 'not asked'}, sections: {Accepted: '1. Done item one: accepted on evidence 3.'}});
+  const B = atTime('2026-01-10T10:00:00Z', () => commitFile(repo, P1, t1, 'c1 ledger, entries 4 to 8'));
+  git(repo, ['switch', '-q', 'main']);
+  // ---- idea ledgers on the ideas branch: bar (named by c1's origin), solo, empty; two more for the name rules
+  let bar = il(null, 'review', {idea: 'bar', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(1)}});
+  bar = il(bar, 'review disposition', {idea: 'bar', date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '7 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  let solo = il(null, 'review', {idea: 'solo', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(4)}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '2 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  const empty = il(null, 'disposition', {idea: 'empty', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
+  const dupIdea = il(null, 'disposition', {idea: 'dup', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
+  for (const [n, t] of [['bar', bar], ['solo', solo], ['empty', empty], ['dup', dupIdea]]) w(repo, `ideas/${n}/ledger.md`, t);
+  const ideasTip = atTime('2026-01-10T11:00:00Z', () => commitFiles({repo, branch: 'ideas', paths: ['bar', 'solo', 'empty', 'dup'].map(n => `ideas/${n}/ledger.md`), message: 'idea ledgers\n'}).commit);
+  // ---- c2 archived on the default branch; c3 withdrawn (archive branch only); dup is both a change and an idea
+  const cl2 = (k, o, t = null) => cl(t, k, {change: 'c2', ...o});
+  let t2 = cl2('origin', {date: '2026-01-01', props: {idea: 'solo', item: '2'}}); t2 = cl2('review', {date: '2026-01-02', props: {of: 'change › tasks v1'}, sections: {Lines: rlines(2)}}, t2);
+  t2 = cl2('acceptance', {date: '2026-01-03', action: 'change.complete', props: {of: 'entry 2', approved: 'yes', realized: 'no'}, sections: {Accepted: '1. Item: accepted.'}}, t2);
+  const archTip = commitFile(repo, 'openspec/changes/archive/2026-01-05-c2/ledger.md', t2, 'archive c2'); git(repo, ['push', '-q', 'origin', 'main']);
+  git(repo, ['switch', '-q', '-c', 'archive/change/c3']); const c3tip = commitFile(repo, 'openspec/changes/c3/ledger.md', cl(null, 'origin', {change: 'c3', date: '2026-01-01', props: {idea: 'none', item: 'none'}}), 'c3 withdrawn'); git(repo, ['switch', '-q', 'main']);
+  git(repo, ['switch', '-q', '-c', 'change/dup']); commitFile(repo, 'openspec/changes/dup/ledger.md', cl(null, 'origin', {change: 'dup', date: '2026-01-01', props: {idea: 'none', item: 'none'}}), 'dup'); git(repo, ['switch', '-q', 'main']);
+  git(repo, ['fetch', '-q', 'origin']);
+  const snap = () => [g(repo, 'status', '--porcelain=v2', '--branch'), g(repo, 'ls-files', '-s'), g(repo, 'rev-parse', 'HEAD'), g(repo, 'symbolic-ref', 'HEAD')].join('\n');
+  let before = snap();
+  // ---- targets
+  eq('target: change c1', resolveTarget(repo, 'change c1'), {kind: 'change', name: 'c1'});
+  eq('target: a bare change', resolveTarget(repo, 'c1'), {kind: 'change', name: 'c1'});
+  eq('target: a bare idea', resolveTarget(repo, 'bar'), {kind: 'idea', name: 'bar'});
+  eq('target: idea solo', resolveTarget(repo, 'idea solo'), {kind: 'idea', name: 'solo'});
+  refused('target: a bare name that is both', () => resolveTarget(repo, 'dup'), /both a change and an idea/);
+  refused('target: a bare name that is neither', () => resolveTarget(repo, 'nosuch'), /neither a change nor an idea/);
+  refused('target: idea c1', () => resolveTarget(repo, 'idea c1'), /cannot be resolved/);
+  refused('target: change bar', () => resolveTarget(repo, 'change bar'), /cannot be resolved/);
+  eq('target: change dup is a change', resolveTarget(repo, 'change dup'), {kind: 'change', name: 'dup'});
+  // ---- both ledgers, with the path and the commit each was read at
+  const r0 = q('rounds', {target: 'c1'});
+  eq('c1 reads its own ledger from the branch tip and the idea ledger at the ideas tip', r0.ledgers.map(l => [l.ledger, l.path, l.commit, l.source]), [['change-ledger', P1, B, 'local'], ['idea-ledger', 'ideas/bar/ledger.md', ideasTip, 'local']]);
+  eq('an idea target reads its own ledger only', q('rounds', {target: 'idea solo'}).ledgers.map(l => l.path), ['ideas/solo/ledger.md']);
+  const k2 = q('kind', {target: 'c2', kind: 'origin'});
+  eq('an archived change is read from its archive folder at the default ref, and its idea ledger', [k2.ledgers.map(l => [l.ledger, l.path, l.commit]), nums(k2)], [[['change-ledger', 'openspec/changes/archive/2026-01-05-c2/ledger.md', archTip], ['idea-ledger', 'ideas/solo/ledger.md', ideasTip]], ['c1']]);
+  const k3 = q('kind', {target: 'c3', kind: 'origin'});
+  eq('a withdrawn change is read from archive/change/<name>', [k3.ledgers.map(l => [l.path, l.commit]), nums(k3)], [[['openspec/changes/c3/ledger.md', c3tip]], ['c1']]);
+  eq('every entry names its ledger path and commit', q('kind', {target: 'c1', kind: 'blocker'}).entries.map(e => [e.path, e.commit]), [[P1, B], [P1, B]]);
+  // ---- --at replaces the target's own ledger only
+  eq('--at: the change ledger is read at commit A (entries 1 to 3)', [q('rounds', {target: 'c1', at: A}).ledgers[0].commit, nums(q('kind', {target: 'c1', kind: 'review disposition', at: A}))], [A, ['c3', 'i2']]);
+  eq('--at: the idea ledger stays at the ideas tip', q('rounds', {target: 'c1', at: A}).ledgers[1].commit, ideasTip);
+  eq('--at: blockers do not exist at A', nums(q('kind', {target: 'c1', kind: 'blocker', at: A})), []);
+  eq('--at: an idea target reads its ledger at the commit', q('rounds', {target: 'solo', at: ideasTip}).ledgers[0].commit, ideasTip);
+  refused('--at: not a commit', () => q('rounds', {target: 'c1', at: 'nosuchref'}), /does not resolve/);
+  // ---- the order rule: date, then the entry number in one ledger (solo), then the ledger changed in the later commit (G14)
+  eq('order: one ledger, same date, the higher number', q('rounds', {target: 'solo'}).round, 2);
+  const tie = q('rounds', {target: 'c1'});
+  eq('order: same date in two ledgers, the idea ledger changed in the later commit (11:00 after 10:00)', [tie.round, tie.entry.ledger, tie.stoppedAtLimit], [7, 'idea-ledger', false]);
+  const t1b = cl(t1, 'evidence', {...c, date: '2026-01-03', props: {}});
+  git(repo, ['switch', '-q', 'change/c1']); atTime('2026-01-10T12:00:00Z', () => commitFile(repo, P1, t1b, 'c1 ledger, an evidence entry')); git(repo, ['switch', '-q', 'main']);
+  before = snap();
+  const tie2 = q('rounds', {target: 'c1'});
+  eq('order: the change ledger changed in the later commit (12:00)', [tie2.round, tie2.entry.ledger, tie2.stoppedAtLimit, tie2.recorded], [2, 'change-ledger', true, '2 of the current count; stopped at the limit: yes']);
+  eq('rounds: none recorded is round 0 and no entry', [q('rounds', {target: 'empty'}).round, q('rounds', {target: 'empty'}).entry], [0, null]);
+  // ---- --kind and --of
+  eq('kind review: both ledgers, in date order', nums(q('kind', {target: 'c1', kind: 'review'})), ['c2', 'i1', 'c7']);
+  eq('kind origin', nums(q('kind', {target: 'c1', kind: 'origin'})), ['c1']);
+  eq('kind review --of the baseline (full hash)', nums(q('kind', {target: 'c1', kind: 'review', of: baseSha})), ['c2']);
+  eq('kind review --of a shorter prefix of the base', nums(q('kind', {target: 'c1', kind: 'review', of: baseSha.slice(0, 9)})), ['c2']);
+  eq('kind blocker --of a commit that the short base is a prefix of', nums(q('kind', {target: 'c1', kind: 'blocker', of: 'abc1234ffffffff'})), ['c4', 'c5']);
+  eq('kind review --of a commit no entry names: an answer, not a refusal', nums(q('kind', {target: 'c1', kind: 'review', of: 'fedcba9876'})), []);
+  eq('kind --of review N line M, among the lines a disposition lists', nums(q('kind', {target: 'c1', kind: 'review disposition', of: 'review 2 line 2'})), ['c3']);
+  eq('kind --of entry N', nums(q('kind', {target: 'c1', kind: 'acceptance', of: 'entry 7'})), ['c8']);
+  eq('kind --of entries a to b overlaps', nums(q('kind', {target: 'c1', kind: 'acceptance', of: 'entries 6 to 8'})), ['c8']);
+  eq('kind --of an artifact entry', nums(q('kind', {target: 'c1', kind: 'review', of: 'change › tasks v1'})), ['c2']);
+  eq('kind --of entry N where only a blocker reference names N: no match, no refusal', nums(q('kind', {target: 'c1', kind: 'review disposition', of: 'entry 5'})), []);  refused('kind: a kind neither ledger declares', () => q('kind', {target: 'c1', kind: 'nonsense'}), /neither ledger/);
+  refused('kind: --of names no entry', () => q('kind', {target: 'c1', kind: 'review', of: 'entry 99'}), /no entry 99/);
+  refused('kind: --of is neither a reference nor a commit', () => q('kind', {target: 'c1', kind: 'review', of: 'some words'}), /neither an entry reference nor a commit/);
+  refused('kind: no --kind', () => q('kind', {target: 'c1'}), /needs --kind/);
+  refused('an unknown query', () => q('frobnicate', {target: 'c1'}), /unknown query/);
+  // ---- next-finding
+  eq('next-finding: the latest review entry has 3 lines', [q('next-finding', {target: 'c1'}).next, q('next-finding', {target: 'c1'}).entry.number], [4, 7]);
+  eq('next-finding --entry 2 (2 lines)', q('next-finding', {target: 'c1', entry: '2'}).next, 3);
+  eq('next-finding: an idea with a review entry of 4 lines', q('next-finding', {target: 'solo'}).next, 5);
+  eq('next-finding: no review entry', [q('next-finding', {target: 'empty'}).next, q('next-finding', {target: 'empty'}).entry], [1, null]);
+  refused('next-finding --entry: not a review entry', () => q('next-finding', {target: 'c1', entry: '3'}), /no review entry 3/);
+  // ---- coverage
+  eq('coverage of a review disposition entry', q('coverage', {target: 'c1', positional: '3'}).coverage, 'bounded');
+  refused('coverage: a review entry', () => q('coverage', {target: 'c1', positional: '2'}), /not a review disposition/);
+  refused('coverage: no such entry', () => q('coverage', {target: 'c1', positional: '99'}), /no entry 99/);
+  refused('coverage: no number', () => q('coverage', {target: 'c1'}), /needs an entry number/);
+  // ---- acceptance and execution-approval (change targets)
+  const acc = q('acceptance', {target: 'c1'});
+  eq('acceptance: the latest entry, whole, with its results', [acc.entry.number, acc.entry.header.approved, acc.entry.body.includes('## Accepted'), acc.results], [8, 'yes', true, '1. Done item one: accepted on evidence 3.']);
+  eq('acceptance: none recorded', q('acceptance', {target: 'c3'}).entry, null);
+  refused('acceptance on an idea', () => q('acceptance', {target: 'idea solo'}), /for a change/);
+  eq('execution-approval: the latest review entry that has the property (entry 7 has none)', [q('execution-approval', {target: 'c1'}).entry.number, q('execution-approval', {target: 'c1'}).value], [2, 'held']);
+  eq('execution-approval: none', q('execution-approval', {target: 'c3'}).entry, null);
+  refused('execution-approval on an idea', () => q('execution-approval', {target: 'idea solo'}), /for a change/);
+  // ---- open-items (interim form, G14)
+  const oi = (action, o = {}) => q('open-items', {target: 'c1', action, ...o});
+  eq('open-items change.update: the accepted line only (the rejected one and the other action are not)', oi('change.update').routed.map(x => [x.disposition.number, x.line]), [[3, 'finding 1']]);
+  eq('open-items change.update: each routed line carries its disposition, of and class and reach', oi('change.update').routed.map(x => [x.of, x.classAndReach]), [['review 2 line 1', 'substance; plan; change.update — add X']]);
+  eq('open-items change.execute at A: the narrowed line counts, there is no entry of the action yet', oi('change.execute', {at: A}).routed.map(x => [x.disposition.number, x.line]), [[3, 'finding 3']]);
+  eq('open-items change.execute: only dispositions later than its latest entry (entry 5) count', [oi('change.execute').since.number, oi('change.execute').routed.length], [5, 0]);
+  eq('open-items change.execute: the blocker a later disposition names is closed, the other is open', oi('change.execute').blockers.map(b => b.number), [4]);
+  eq('open-items: another action has none', [oi('review.planning').routed.length, oi('review.planning').blockers.length], [0, 0]);
+  refused('open-items: no action', () => q('open-items', {target: 'c1'}), /needs --action/);
+  // ---- the commands: usage and output print the contract; nothing more with --json; a refusal keeps one line first
+  const cli = (...a) => run12('ledger-query.mjs', [...a, '--repo', repo]), block = contractBlock('ledger-query');
+  for (const h of ['help', '--help']) { const r = run12('ledger-query.mjs', [h]); if (r.code !== 0 || !r.out.includes(block) || !r.out.startsWith('usage:')) problems.push(`ledger-query ${h}: exit ${r.code} or no usage and contract`); }
+  const ok = cli('rounds', '--target', 'c1');
+  if (ok.code !== 0 || !ok.out.trimEnd().endsWith(`\n\n${block}`.trimEnd()) || ok.out.indexOf(`\n\n${contractHeading('ledger-query')}\n`) < 0) problems.push(`ledger-query readable output: exit ${ok.code}; does not end with a blank line and the contract`);
+  const js = cli('rounds', '--target', 'c1', '--json');
+  if (js.code !== 0 || js.out.includes('Contract (') || JSON.parse(js.out).round !== 2) problems.push('ledger-query --json: exit, a contract line, or the wrong round');
+  const rf = cli('rounds', '--target', 'nosuch'), rl = rf.err.split('\n');
+  if (rf.code !== 1 || !/neither a change nor an idea/.test(rl[0]) || rl[1] !== contractHeading('ledger-query') || rf.err.split('\n').slice(1).join('\n').trimEnd() !== block) problems.push(`ledger-query refusal: exit ${rf.code}, first line "${rl[0]}"`);
+  const rj = cli('rounds', '--target', 'nosuch', '--json');
+  if (rj.code !== 1 || rj.err.includes('Contract (') || rj.err.trimEnd().includes('\n')) problems.push('ledger-query refusal --json: not one line');
+  const r2 = cli('rounds', '--target', 'c1', '--nope');
+  if (r2.code !== 2 || !r2.err.includes('usage:') || !r2.err.includes(block)) problems.push(`ledger-query exit 2: code ${r2.code}, usage or contract missing`);
+  if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
+  // the two outputs that evidence.md records (task 11.5)
+  const text = (query, o) => { const r = q(query, o); return renderResult(r).split(tmp).join('<tmp>'); };
+  ledgerOutput = `$ node bin/ledger-query.mjs rounds --target c1 --repo <scratch>\n${text('rounds', {target: 'c1'})}\n\n$ node bin/ledger-query.mjs --kind review --of ${baseSha} --target c1 --repo <scratch>\n${text('kind', {target: 'c1', kind: 'review', of: baseSha})}`;
+  return problems;
+});
+
+// 14. the chain reader (design D10; Automated Evidence 11)
+section(14, 'chain reader: idea records, change records, the approval commit, proposal and design with changedSince, delivered work, and the contract', () => {
+  const problems = [], eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`${name}: ${JSON.stringify(got)?.slice(0, 240)}, expected ${JSON.stringify(want).slice(0, 240)}`); };
+  const repo = scratchRepo('s14'); commitFile(repo, 'README.md', 'scratch\n');
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['remote', 'set-head', 'origin', 'main']);
+  const w = (r, path, text) => { mkdirSync(join(r, dirname(path)), {recursive: true}); writeFileSync(join(r, path), text); };
+  const add = (text, record, kind, target, {date = '2026-01-02', action = 'a.action', route = 'a route', props = {}} = {}) => {
+    const def = cat.def(record, kind);
+    return appendEntry(cat, text, {...sampleSpec(def), target, fields: {...SAMPLE, date, action, route}, props: {...sampleProps(def), ...props}}).text;
+  };
+  const clAdd = (text, kind, change, o = {}) => add(text, 'change-ledger', kind, {change}, o);
+  const refused = (name, fn, re) => { try { fn(); problems.push(`${name}: not refused`); } catch (e) { if (!re.test(e.message)) problems.push(`${name}: refused with "${e.message}", expected ${re}`); } };
+  const rd = (t, o = {}) => chainRead(repo, t, o);
+  // ---- idea bar on the ideas branch: intent versions 1 and 2, a research plan and report, an idea ledger
+  let idea = add(null, 'idea', 'intent', {idea: 'bar'}); idea = add(idea, 'idea', 'intent', {idea: 'bar'}, {date: '2026-01-03'});
+  let research = add(null, 'research', 'plan', {idea: 'bar'}); research = add(research, 'research', 'report', {idea: 'bar'});
+  const iled = add(add(null, 'idea-ledger', 'review', {idea: 'bar'}, {props: {of: 'idea › intent v1'}}), 'idea-ledger', 'disposition', {idea: 'bar'}, {props: {outcome: 'became', target: 'change c1 @ abc'}});
+  for (const [f, t] of [['idea.md', idea], ['research.md', research], ['ledger.md', iled]]) w(repo, `ideas/bar/${f}`, t);
+  const ideasTip = commitFiles({repo, branch: 'ideas', paths: ['idea.md', 'research.md', 'ledger.md'].map(f => `ideas/bar/${f}`), message: 'idea bar\n'}).commit;
+  // ---- change c1: C1 the files, C2 the change.propose entry (the approval commit), C3 a later design, C4 delivered work and ticks, C5 a second change.propose entry
+  const F1 = 'openspec/changes/c1', put = (path, text, msg) => commitFile(repo, path, text, msg);
+  git(repo, ['switch', '-q', '-c', 'change/c1']);
+  let led = clAdd(null, 'origin', 'c1', {props: {idea: 'bar', item: '1'}});
+  w(repo, `${F1}/proposal.md`, 'proposal v1\n'); w(repo, `${F1}/design.md`, 'design v1\n'); w(repo, `${F1}/specs/foo/spec.md`, 'spec foo\n'); w(repo, `${F1}/drafts/note.md`, 'a draft\n');
+  w(repo, `${F1}/tasks.md`, '# Tasks\n\n- [x] 1.1 First\n- [ ] 1.2 Second\n  - [x] 1.2.1 Nested\n  - [ ] 1.2.2 Other\n');
+  git(repo, ['add', '--', F1]); const C1 = put(`${F1}/ledger.md`, led, 'c1: files');
+  led = clAdd(led, 'blocker', 'c1', {action: 'change.execute', props: {task: '1.1', step: 's', of: 'none', safety: 'no', stop: 'none'}}); led = clAdd(led, 'review', 'c1', {action: 'review.planning', props: {of: 'change › tasks v1'}});
+  led = clAdd(led, 'evidence', 'c1', {action: 'change.propose'});   // the entry of the approval
+  const C2 = put(`${F1}/ledger.md`, led, 'c1: change.propose entry');
+  const C3 = put(`${F1}/design.md`, 'design v2\n', 'c1: design v2');
+  w(repo, 'src/code.txt', 'code\n'); git(repo, ['add', 'src/code.txt']); w(repo, `${F1}/tasks.md`, '# Tasks\n\n- [x] 1.1 First\n- [x] 1.2 Second\n  - [x] 1.2.1 Nested\n  - [x] 1.2.2 Other\n'); git(repo, ['add', '--', F1]);
+  git(repo, ['commit', '-q', '-m', 'c1: delivery']); const C4 = g(repo, 'rev-parse', 'HEAD');
+  git(repo, ['switch', '-q', 'main']);
+  // c4: no change.propose entry anywhere
+  git(repo, ['switch', '-q', '-c', 'change/c4']); w(repo, 'openspec/changes/c4/proposal.md', 'p4\n'); w(repo, 'openspec/changes/c4/design.md', 'd4\n'); git(repo, ['add', '--', 'openspec/changes/c4']);
+  const C4a = put('openspec/changes/c4/ledger.md', clAdd(null, 'origin', 'c4', {props: {idea: 'none', item: 'none'}}), 'c4'); git(repo, ['switch', '-q', 'main']);
+  // c2: merged into main as a change folder, then its design changed, then archived by a move
+  const F2 = 'openspec/changes/c2', AF2 = 'openspec/changes/archive/2026-01-05-c2';
+  w(repo, `${F2}/proposal.md`, 'proposal c2\n'); w(repo, `${F2}/design.md`, 'design c2 v1\n'); git(repo, ['add', '--', F2]);
+  const M1 = put(`${F2}/ledger.md`, clAdd(clAdd(null, 'origin', 'c2', {props: {idea: 'none', item: 'none'}}), 'evidence', 'c2', {action: 'change.propose'}), 'c2 merged');
+  const M2 = put(`${F2}/design.md`, 'design c2 v2\n', 'c2 design v2');
+  mkdirSync(join(repo, 'openspec/changes/archive'), {recursive: true}); git(repo, ['mv', F2, AF2]); git(repo, ['commit', '-q', '-m', 'archive c2']); const M3 = g(repo, 'rev-parse', 'HEAD');
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['fetch', '-q', 'origin']);
+  const snap = () => [g(repo, 'status', '--porcelain=v2', '--branch'), g(repo, 'ls-files', '-s'), g(repo, 'rev-parse', 'HEAD'), g(repo, 'symbolic-ref', 'HEAD')].join('\n'), before = snap();
+  // ---- an active change
+  const r = rd('change c1');
+  eq('the commit read is the change tip, from the local branch', [r.commit, r.site.source, r.site.folder], [C4, 'local', F1]);
+  eq('idea records: the latest intent version, whole, with the commit read', [r.idea.idea, r.idea.commit, r.idea.intent.number, r.idea.intent.path, r.idea.intent.commit, r.idea.intent.body.includes('## Objective')], ['bar', ideasTip, 2, 'ideas/bar/idea.md', ideasTip, true]);
+  eq('idea records: every research plan and report, and the idea ledger entries', [r.idea.research.map(e => [e.kind, e.path]), r.idea.ledger.map(e => e.kind)], [[['plan', 'ideas/bar/research.md'], ['report', 'ideas/bar/research.md']], ['review', 'disposition']]);
+  eq('change records: every file under specs, every draft, each with path and commit', [r.change.specs.map(s => [s.path, s.commit]), r.change.drafts.map(s => [s.path, s.commit])], [[[`${F1}/specs/foo/spec.md`, C4]], [[`${F1}/drafts/note.md`, C4]]]);
+  eq('tasks: every id with its tick, nested ones too', r.change.tasks.tasks.map(t => [t.id, t.done]), [['1.1', true], ['1.2', true], ['1.2.1', true], ['1.2.2', true]]);
+  eq('the change ledger entries', [r.change.ledger.path, r.change.ledger.commit, r.change.ledger.entries.map(e => e.kind)], [`${F1}/ledger.md`, C4, ['origin', 'blocker', 'review', 'evidence']]);
+  eq('the approval commit is the one that added the change.propose entry', r.change.approval, C2);
+  eq('proposal at the approval commit, unchanged since', [r.change.proposal.approval, r.change.proposal.changedSince, r.change.proposal.record.text, r.change.proposal.record.commit], [C2, false, 'proposal v1\n', C2]);
+  eq('design at the approval commit, changed since', [r.change.design.changedSince, r.change.design.record.text, r.change.design.record.commit, r.change.design.current.commit], [true, 'design v1\n', C2, C4]);
+  eq('delivered work: files outside the change folder since the merge base', r.change.delivered, ['src/code.txt']);
+  // ---- --at
+  const r2 = rd('change c1', {at: C2});
+  eq('--at C2: the change records at that commit, the idea records at the ideas tip', [r2.commit, r2.idea.commit, r2.change.tasks.tasks.map(t => t.done), r2.change.design.changedSince, r2.change.proposal.changedSince, r2.change.delivered], [C2, ideasTip, [true, false, true, false], false, false, []]);
+  const r3 = rd('change c1', {at: C3});
+  eq('--at C3: the design has changed since the approval', [r3.change.approval, r3.change.design.changedSince, r3.change.proposal.changedSince], [C2, true, false]);
+  const r1 = rd('change c1', {at: C1});
+  eq('--at C1: no change.propose entry yet, so the approval is unknown (G17)', [r1.change.approval, r1.change.proposal.approval, r1.change.proposal.gap, r1.change.proposal.changedSince, r1.change.design.changedSince, r1.change.design.record.text], [null, 'unknown', 'G17', 'undetermined', 'undetermined', 'design v1\n']);
+  // a later second change.propose entry: the latest commit that adds one is the approval commit
+  git(repo, ['switch', '-q', 'change/c1']); const C5 = put(`${F1}/ledger.md`, clAdd(clAdd(null, 'origin', 'c1', {props: {idea: 'bar', item: '1'}}) && g(repo, 'show', `${C4}:${F1}/ledger.md`).replace(/\n*$/, '\n'), 'evidence', 'c1', {action: 'change.propose', date: '2026-01-09'}), 'c1: a second change.propose entry'); git(repo, ['switch', '-q', 'main']);
+  const r5 = rd('change c1');
+  eq('the latest commit that adds a change.propose entry is the approval commit', [r5.change.approval, r5.change.design.changedSince, r5.change.design.record.text], [C5, false, 'design v2\n']);
+  // ---- no change.propose entry at all
+  const r4 = rd('change c4');
+  eq('unknown approval: the files are read at the commit read, changedSince is undetermined, G17 is named', [r4.change.approval, r4.change.proposal.gap, r4.change.proposal.changedSince, r4.change.proposal.record.commit, r4.change.design.record.text, r4.commit], [null, 'G17', 'undetermined', C4a, 'd4\n', C4a]);
+  // ---- an archived change: the approval is found across the move to the archive path; delivered work is not computed
+  const ra = rd('change c2');
+  eq('archived: the approval commit is found in the history of both paths', [ra.site.source, ra.site.folder, ra.change.approval, ra.commit], ['archive', AF2, M1, M3]);
+  eq('archived: proposal and design at the approval commit; the design changed since', [ra.change.proposal.changedSince, ra.change.proposal.record.text, ra.change.design.changedSince, ra.change.design.record.text, ra.change.design.record.path], [false, 'proposal c2\n', true, 'design c2 v1\n', `${F2}/design.md`]);
+  eq('archived: delivered work is not computed, and the result says so', [ra.change.delivered, ra.change.deliveredNote], [null, 'not computed for an archived change']);
+  // ---- an idea target
+  const ri = rd('idea bar');
+  eq('an idea target: the idea records only', [ri.change, ri.idea.intent.number, ri.idea.ledger.length], [null, 2, 2]);
+  refused('an unknown target', () => rd('nosuch'), /neither a change nor an idea/);
+  refused('--at that is not a commit', () => rd('change c1', {at: 'nosuchref'}), /does not resolve/);
+  // ---- the command prints its contract
+  const cli = (...a) => run12('chain-reader.mjs', [...a, '--repo', repo]), block = contractBlock('chain-reader');
+  for (const h of ['help', '--help']) { const o = run12('chain-reader.mjs', [h]); if (o.code !== 0 || !o.out.includes(block) || !o.out.startsWith('usage:')) problems.push(`chain-reader ${h}: exit ${o.code} or no usage and contract`); }
+  const ok = cli('change c1');
+  if (ok.code !== 0 || !ok.out.trimEnd().endsWith(`\n\n${block}`) || !ok.out.includes(`approval commit: ${C5.slice(0, 9)}`)) problems.push(`chain-reader readable output: exit ${ok.code}; not the output followed by one blank line and the contract`);
+  const js = cli('change c1', '--json');
+  if (js.code !== 0 || js.out.includes('Contract (') || JSON.parse(js.out).change.approval !== C5) problems.push('chain-reader --json: exit, a contract line, or the wrong approval');
+  const rf = cli('nosuch'), rl = rf.err.split('\n');
+  if (rf.code !== 1 || !/neither a change nor an idea/.test(rl[0]) || rf.err.split('\n').slice(1).join('\n').trimEnd() !== block) problems.push(`chain-reader refusal: exit ${rf.code}, first line "${rl[0]}"`);
+  const rj = cli('nosuch', '--json');
+  if (rj.code !== 1 || rj.err.includes('Contract (') || rj.err.trimEnd().includes('\n')) problems.push('chain-reader refusal --json: not one line');
+  const r2x = cli('change c1', '--nope');
+  if (r2x.code !== 2 || !r2x.err.includes('usage:') || !r2x.err.includes(block)) problems.push(`chain-reader exit 2: code ${r2x.code}`);
+  if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
+  return problems;
+});
+
+// 15. idea state (design D10; Automated Evidence 11)
+section(15, 'idea state: each row of D6 through the command, undetermined with its gap, the entries the state rests on, and the contract', () => {
+  const problems = [], eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`${name}: ${JSON.stringify(got)?.slice(0, 240)}, expected ${JSON.stringify(want).slice(0, 240)}`); };
+  const repo = scratchRepo('s15'); commitFile(repo, 'README.md', 'scratch\n');
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['remote', 'set-head', 'origin', 'main']);
+  const w = (path, text) => { mkdirSync(join(repo, dirname(path)), {recursive: true}); writeFileSync(join(repo, path), text); };
+  const add = (text, record, kind, target, props = {}) => { const def = cat.def(record, kind); return appendEntry(cat, text, {...sampleSpec(def), target, props: {...sampleProps(def), ...props}}).text; };
+  const dispo = (slug, list) => list.reduce((t, [outcome, target]) => add(t, 'idea-ledger', 'disposition', {idea: slug}, {outcome, target}), null);
+  const files = [], put = (slug, f, text) => { w(`ideas/${slug}/${f}`, text); files.push(`ideas/${slug}/${f}`); };
+  const intent = slug => add(add(null, 'idea', 'intent', {idea: slug}), 'idea', 'intent', {idea: slug});
+  put('closed', 'idea.md', intent('closed')); put('closed', 'ledger.md', dispo('closed', [['withdrawn', 'none']]));
+  put('real', 'idea.md', intent('real')); put('real', 'ledger.md', dispo('real', [['realized', 'change c @ abc']]));
+  put('fresh', 'idea.md', intent('fresh'));
+  put('going', 'idea.md', add(intent('going'), 'idea', 'sequence', {idea: 'going'})); put('going', 'ledger.md', dispo('going', [['became', 'change c1 @ abc']]));
+  put('nointent', 'ledger.md', add(null, 'idea-ledger', 'review', {idea: 'nointent'}, {of: 'idea › intent v1'}));
+  put('mixed', 'idea.md', intent('mixed')); put('mixed', 'ledger.md', dispo('mixed', [['withdrawn', 'none'], ['realized', 'change c @ abc']]));
+  const tip = commitFiles({repo, branch: 'ideas', paths: files, message: 'ideas\n'}).commit;
+  git(repo, ['switch', '-q', '-c', 'change/c1']); commitFile(repo, 'openspec/changes/c1/ledger.md', add(null, 'change-ledger', 'origin', {change: 'c1'}, {idea: 'going', item: '1'}), 'c1'); git(repo, ['switch', '-q', 'main']);
+  git(repo, ['fetch', '-q', 'origin']);
+  const snap = () => [g(repo, 'status', '--porcelain=v2', '--branch'), g(repo, 'ls-files', '-s'), g(repo, 'rev-parse', 'HEAD'), g(repo, 'symbolic-ref', 'HEAD')].join('\n'), before = snap();
+  const st = s => ideaStateOf(repo, s);
+  const pick = (r, ...ks) => ks.map(k => r[k]);
+  eq('closed', pick(st('closed'), 'state', 'outcome', 'closing'), ['closed', 'withdrawn', true]);
+  eq('realized is not closing', pick(st('real'), 'state', 'closing'), ['realized', false]);
+  eq('not started', pick(st('fresh'), 'state', 'changes'), ['not started', []]);
+  eq('started, with the change that names it and the became disposition', [st('going').state, st('going').changes.map(c => [c.name, c.state]), st('going').became.map(b => [b.entry, b.target])], ['started', [['c1', 'active']], [[1, 'change c1 @ abc']]]);
+  eq('no intent entry: undetermined, G5', pick(st('nointent'), 'state', 'gap'), ['undetermined', 'G5']);
+  eq('different outcomes: undetermined, G11', pick(st('mixed'), 'state', 'gap'), ['undetermined', 'G11']);
+  eq('a name that matches no idea is unknown', st('nosuch').state, 'unknown');
+  eq('the commit read', [st('closed').read.tip, st('closed').read.source], [tip, 'local']);
+  eq('rests on: intent versions, sequence versions, disposition entries', [st('going').restsOn], [{intentVersions: [1, 2], sequenceVersions: [3], dispositions: [{entry: 1, outcome: 'became', target: 'change c1 @ abc'}]}]);
+  eq('rests on for an idea with two dispositions', st('mixed').restsOn.dispositions.map(d => [d.entry, d.outcome]), [[1, 'withdrawn'], [2, 'realized']]);
+  // the same states as section 11's derivation: loadIdea and the command agree
+  for (const s of ['closed', 'real', 'fresh', 'going', 'nointent', 'mixed']) { const a = loadIdea(repo, s), b = st(s); if (a.state !== b.state || a.gap !== b.gap) problems.push(`${s}: loadIdea and idea-state disagree`); }
+  const cli = (...a) => run12('idea-state.mjs', [...a, '--repo', repo]), block = contractBlock('idea-state');
+  for (const h of ['help', '--help']) { const o = run12('idea-state.mjs', [h]); if (o.code !== 0 || !o.out.includes(block) || !o.out.startsWith('usage:')) problems.push(`idea-state ${h}: exit ${o.code} or no usage and contract`); }
+  const ok = cli('mixed');
+  if (ok.code !== 0 || !ok.out.includes('undetermined (G11') || !ok.out.trimEnd().endsWith(`\n\n${block}`)) problems.push(`idea-state text: exit ${ok.code}; no G11 or no contract at the end`);
+  const js = cli('going', '--json');
+  if (js.code !== 0 || js.out.includes('Contract (') || JSON.parse(js.out).state !== 'started') problems.push('idea-state --json: exit, a contract line, or the wrong state');
+  const g5 = JSON.parse(cli('nointent', '--json').out);
+  if (g5.state !== 'undetermined' || g5.gap !== 'G5') problems.push('idea-state --json: G5 not reported');
+  const bad = run12('idea-state.mjs', ['--repo', repo]);
+  if (bad.code !== 2 || !bad.err.includes('usage:') || !bad.err.includes(block)) problems.push(`idea-state without an idea: exit ${bad.code}`);
+  const bad2 = cli('going', '--nope');
+  if (bad2.code !== 2) problems.push(`idea-state unknown option: exit ${bad2.code}`);
+  if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
   return problems;
 });
 
@@ -676,5 +1101,6 @@ for (const s of sections.sort((a, b) => a.n - b.n)) {
 if (keep) console.log(`kept ${tmp}`); else rmSync(tmp, {recursive: true, force: true});
 if (process.argv.includes('--show') && replayOutput) console.log(replayOutput);
 if (process.argv.includes('--show') && draftsOutput) console.log(draftsOutput);
+if (process.argv.includes('--show') && ledgerOutput) console.log(ledgerOutput);
 console.log(`${failed} problems`);
 process.exit(failed ? 1 : 0);

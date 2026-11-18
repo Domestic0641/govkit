@@ -231,7 +231,7 @@ the parts W1 defines, the contract each command prints, and the F edits
 the owner approved at Q6-1 (option 1). Ticked tasks above are not
 reopened. Run every check from K.
 
-- [ ] 11.1 Bring W1 into the branch. Run `git fetch origin`, then `git
+- [x] 11.1 Bring W1 into the branch. Run `git fetch origin`, then `git
   merge --no-edit origin/main` in this worktree. Do not rebase. Then run
   `node bin/check-records.mjs`, `node bin/check-framework.mjs` and `node
   bin/check-server.mjs`.
@@ -241,7 +241,7 @@ reopened. Run every check from K.
     the three outputs. The second parent contains
     `openspec/changes/archive/2026-11-18-weight-design-catalogue`.
     `check-framework` gives 41 `ok`.
-- [ ] 11.2 Add `K/bin/lib/contract.mjs` with `contractText(id)`, and make
+- [x] 11.2 Add `K/bin/lib/contract.mjs` with `contractText(id)`, and make
   the six commands print their contract as D10 ("Printing the contract
   at use") says:
   - `record.mjs write` prints `record-header`'s contract;
@@ -253,7 +253,7 @@ reopened. Run every check from K.
     equals F's Definition after the first paragraph. `record-header` and
     `sequence-status` print no contract line. Every earlier section still
     prints `ok`.
-- [ ] 11.3 F edit (b): remove the "**Not built yet.**" paragraph from the
+- [x] 11.3 F edit (b): remove the "**Not built yet.**" paragraph from the
   Definitions of the six commands of D10, and append D10's Kit source
   sentence to each, with its script. `record-header` is the helper under
   Commands, not the preamble topic.
@@ -261,35 +261,35 @@ reopened. Run every check from K.
     41 `ok`.
   - `git diff` of F against the merge commit of task 11.1 shows only
     these lines and those of task 11.4.
-- [ ] 11.4 F edit (c): in `follow-up`, replace the two sentences and
+- [x] 11.4 F edit (c): in `follow-up`, replace the two sentences and
   append the Kit source sentence, word for word as D10 gives them. Do not
   edit `routing.focus` (gap G18).
   - Proof: `grep -c "left open for roadmap item A1d"` on F gives 1, the
     `routing.focus` sentence. Section 12 prints `ok`.
-- [ ] 11.5 Build the ledger query (`K/bin/lib/ledger.mjs`,
+- [x] 11.5 Build the ledger query (`K/bin/lib/ledger.mjs`,
   `K/bin/ledger-query.mjs`) as D10 says: target resolution, both ledgers,
   `--at`, the order rule, the seven queries, and the refusals. Its usage
   and output print its contract. Add check section 13.
   - Proof: section 13 prints `ok`. This is Automated Evidence 9.
   - `evidence.md` records the output of `rounds` and of `--kind review
     --of <baseline>` from the section's scratch repository.
-- [ ] 11.6 Build the chain reader (`K/bin/lib/chain.mjs`,
+- [x] 11.6 Build the chain reader (`K/bin/lib/chain.mjs`,
   `K/bin/chain-reader.mjs`) as D10 says: the idea records, the change
   records, the approval commit, the proposal and design read at that
   commit with `changedSince`, the delivered work, and its contract. Add check section 14.
   - Proof: section 14 prints `ok` (Automated Evidence 11).
-- [ ] 11.7 Build `K/bin/idea-state.mjs` on `loadIdea`, as D10 says, with
+- [x] 11.7 Build `K/bin/idea-state.mjs` on `loadIdea`, as D10 says, with
   its contract. Add check section 15.
   - Proof: section 15 prints `ok` (Automated Evidence 11). D6's rules and
     section 11 are unchanged.
-- [ ] 11.8 Make `follow-up list --json` print the object `{followUps,
+- [x] 11.8 Make `follow-up list --json` print the object `{followUps,
   unreadable, limit}`. Add to section 10 the JSON assertion and one
   assertion for each fact of D10's `follow-up` row. Write the facts table
   in `evidence.md`: for `follow-ups.open` and FN33 to FN37, the F
   Definition's words, the call that observes it, and the assertion.
   - Proof: section 10 prints `ok`, and each table row names its
     assertion.
-- [ ] 11.9 Records and documents:
+- [x] 11.9 Records and documents:
   - In `K/README.md`, apply D10's round-6 row of the Documentation Plan.
   - `design-gaps.md` already carries G13 closed and G14 to G18 from this
     update. Name G14 in `ledger.mjs` and G17 in `chain.mjs`, and add
@@ -297,7 +297,7 @@ reopened. Run every check from K.
     code path must name. G15, G16 and G18 have no code path (round 7,
     Z3).
   - Proof: section 11 prints `ok`, and the README is reread against D10.
-- [ ] 11.10 Run the full set on the final tree: `node
+- [x] 11.10 Run the full set on the final tree: `node
   bin/check-records.mjs`, `node bin/check-framework.mjs`, `node
   bin/check-server.mjs`, the D4 search, then `openspec validate
   build-ledger-layer --strict`. Then run the whitespace check of the

@@ -25,6 +25,9 @@ read-only.
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
 | `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
 | `bin/follow-up.mjs` | Adds, lists, points, finishes and drops follow-ups (see "Records"). |
+| `bin/ledger-query.mjs` | Answers questions about a target's change and idea ledgers: rounds, kinds, next finding, coverage, acceptance, execution approval, open items (see "Records"). |
+| `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
+| `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
 | `bin/check-framework.mjs` | Checks `framework.md`: the round trip, the invariants, the failing examples and the rendered cards. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
@@ -81,6 +84,9 @@ node bin/record.mjs write --file /tmp/demo-ledger.md --record change-ledger --ki
   --idea none --item none                                       # appends entry 1, 2, 3… in the template's key order
 node bin/sequence-status.mjs --repo ..                          # sequence items: not started, underway, delivered, dropped
 node bin/follow-up.mjs list --repo ..                           # committed follow-ups and drafts
+node bin/ledger-query.mjs rounds --target "change <name>" --repo ..   # review round, read from both ledgers
+node bin/chain-reader.mjs "change <name>" --repo ..           # the chain's records at the change's tip, or at --at <commit>
+node bin/idea-state.mjs <idea> --repo ..                        # not started, started, realized, closed or undetermined
 node bin/record.mjs drafts --repo ..                            # uncommitted drafts in every worktree of this repository
 node bin/check-records.mjs                                      # every check; exit 1 on any problem
 ```
@@ -93,7 +99,7 @@ bin/follow-up.mjs help`). `record.mjs drafts` lists the files under `ideas/` and
 under `follow-ups/` that differ from, or are missing at, the `ideas` tip, in the
 primary checkout and in every worktree registered with the repository; it sees
 only this host's worktrees, so a draft on another host or in a clone that is
-not a worktree is not found, and the output says so. State is always derived
+not a worktree is not found, and the output says so. `record.mjs`, `follow-up.mjs`, `sequence-status.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs` print their contract, the part of their Definition in `framework.md` after the first paragraph, in their usage text, with their output and with each refusal; `--json` prints nothing more. State is always derived
 from the records and never written. Cases the design text does not settle are listed in
 `design-gaps.md` of the change `build-ledger-layer`, and the tools report them
 as `undetermined` with the gap id.
