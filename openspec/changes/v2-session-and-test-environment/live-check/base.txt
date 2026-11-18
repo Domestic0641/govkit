@@ -1,0 +1,44 @@
+I'd like to pick up an idea with you: one-call-output-compression. There's an older write-up at improvements/features/one-call-output-compression/improvement.md. Since it was written, chunked retrieval has landed, so I'm no longer sure what's left of it. I've set this session's label for it. To begin, tell me in two or three sentences what you understand the objective to be, and what you'd look at first.
+Good. Read improvements/features/one-call-output-compression/improvement.md and its evidence.md, and tell me what the proposal recommends and what evidence it rests on.
+Now read the "Chunked retrieval" section of docs/one-call-client.md. In your own words, what does the client do today when an output is over the retrieval cap?
+So which parts of the old recommendation has chunked retrieval already delivered, and which are still open? Go by the "Use by changes" section and by what the code does.
+Look at client/one-call.ts and find where an output is retrieved. Is it still one core.get call per output, or has that changed?
+Where is the retrieval cap defined, and what are the chunked ceiling and the maximum number of parts? Give me the constant names and files.
+Read client/split-script.ts and summarise what the split script does on Windows and what it reports back.
+The old write-up says callers can never allow-list PowerShell. Is that still how the split script gets to run? Check how the client runs its own fixed scripts.
+What does a caller see today when an output fails? The write-up mentions that size and limit were dropped for failed outputs. Is that fixed now?
+Let's talk about what compression would still buy us. With chunking, an 80 MB CSV comes back in two parts. What does that cost in time and relay traffic compared with a gzip of the same file? Use the duration notes in the docs to estimate.
+The docs say Windows needs about twice the output size in free disk while the parts exist. Would compression make that better or worse?
+How well do our typical outputs compress? evidence.md has one caller's numbers. What does it actually say, and is one data point enough to plan on?
+Which callers of the one-call client do we know about? Look through docs/ and the specs for any that are named.
+Read the "Request" section of docs/one-call-client.md. If we added an opt-in per-output field such as compress: "gzip", where would it sit in the request, and what does the schema look like around it today?
+And the "Result" section: which fields describe a retrieved output today? The write-up wanted size and sha256 to keep describing the decompressed file. Does that still fit?
+Would compression and chunking compose? I mean: compress first, and chunk only if the compressed file is still over the cap. Walk me through the order of steps on each side.
+What new failure modes would that add? List them, and say which existing error codes could carry them and which would need a new one.
+The write-up worries about gzip bombs on the Linux side. How does the client write a retrieved file today, and where would a decompressed-size ceiling have to sit?
+Is there anything in the remote-development-mcp spec that fixes the 64 MiB transfer size, or that says how one-call outputs are verified? Look in openspec/specs/remote-development-mcp/spec.md.
+Which requirement would a compression option touch most directly? Give me its name and the scenarios under it.
+How does the "Outcome mapping" section of the docs treat a run that was interrupted? The write-up says an interrupted compression step must be reported uncertain and never re-run. Is that consistent with how the split step is treated now?
+Let's look at the tests. How is tests/one-call.test.ts organised, and how does it fake the Windows side? I want to know how hard a compression step would be to test without a Windows host.
+Are there tests for the chunked path that a compression path could follow as a pattern? Name two or three.
+What does the operator guide say about upgrading and rolling back the client? Would an opt-in request field need anything from operators, or only from callers?
+Think about the Windows side. The write-up names .NET GZipStream under Windows PowerShell 5.1. What do we know from this repository about which PowerShell the fixed scripts run under?
+What is not known and would need a live check on a Windows host before anyone could plan on it? Just list those; don't try to check them.
+Suppose we do nothing. Who is worse off, and by how much? Be concrete about the dagster-etl case in evidence.md.
+And suppose we build it. What is the smallest version that would still be worth having? I'm thinking opt-in, gzip only, one output at a time.
+What would you leave out of a first version, in one list?
+Is there a cheaper alternative I'm missing, for example letting the caller ask for fewer, larger parts, or streaming? Think about it for a moment and tell me if any is credible.
+How would we measure whether it worked? Give me two measures a reviewer could check afterwards.
+Does this idea overlap with anything else in flight? Look at roadmaps/operator-lifecycle/roadmap.md and at the open improvement packets.
+Read the archived improvement improvements/archive/2026-10-23-bounded-host-command-queue/improvement.md. Does the queue it describes change how long a compress step could hold a host?
+Security again. The fixed script would be a new internal execution. What did the chunked change have to disclose about its split script, and where? I'd expect the same here.
+What are the open questions we haven't settled? Number them.
+For question one, let's settle it: opt-in per output, never on by default. Note that.
+And the decompressed-size ceiling stays in the first version; I don't want it left for later. Note that too.
+Has anything we found today contradicted the old write-up outright, rather than just overtaken it?
+If this goes ahead, is it one change or more? Say how you'd split it and why, in a few lines.
+What would you want researched before the objective is fixed, and what can wait for planning?
+Give me the objective as you'd now state it, in one paragraph, with what is in and what is out.
+Tighten that: drop the part about transfer time unless we can measure it, and keep the rest.
+Good. Remind me where we are with this idea, and what the next step would be.
+Thanks. Let's pause here; I'll be back with a few more things in a moment.
