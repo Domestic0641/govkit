@@ -170,7 +170,7 @@ the owner replies, the scoring rows and the limits.
 - [x] 7.5 Run the SETUP-OK preflight (the protocol, section 8). Proof:
   all nine items hold, each with its observation recorded. A failure of
   item 7 or 8 returns to the planner (return condition 6).
-- [ ] 7.6 Run P-full, then P-once, then P-ref, each as the protocol's
+- [x] 7.6 Run P-full, then P-once, then P-ref, each as the protocol's
   section 6 gives it, recording the assignment before each first turn.
   Proof: each run has one end state; each `complete` run has its
   collection in `R`.
