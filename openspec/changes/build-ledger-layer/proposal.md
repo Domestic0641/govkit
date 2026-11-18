@@ -360,8 +360,10 @@ other sections (numbering, derived states) are listed in design D12.
   uncommitted, with the checkout it is in. `record.mjs drafts` lists both;
   `follow-up list` lists the follow-up; `sequence-status` names the idea
   draft as a finding and does not change any status because of it. After
-  the commit, none is reported as uncommitted. This is the roadmap's proof
-  line for C2.
+  the commit, none is reported as uncommitted. A leftover copy of an
+  earlier committed version is reported by `record.mjs drafts` as a stale
+  copy, not as uncommitted, and never hides the committed follow-up
+  (Change Review round 1, CR1-1). This is the roadmap's proof line for C2.
 
 #### Automated Evidence 7: The design text still checks clean
 
@@ -414,7 +416,7 @@ other sections (numbering, derived states) are listed in design D12.
   adopted text did not settle, what the tool does now and a suggested
   destination. Gaps that bear on P or W1 may already have been raised at
   tasks 8.3 and 9.1; the owner's earlier answers are recorded there. The
-  open gaps are G1 to G3, G5 to G9, G11, G12 and G14 to G18; G4, G10 and
+  open gaps are G1 to G3, G5 to G9, G11, G12 and G14 to G19; G4, G10 and
   G13 are closed.
 - **Expected result:** the owner names a destination for each gap (for
   example a follow-up, W1, W2, C3 or an improvement packet), or accepts the

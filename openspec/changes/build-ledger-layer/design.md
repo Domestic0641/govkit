@@ -275,9 +275,14 @@ not read (D6).
    from disk, and runs no Git command that writes.
 3. It compares each file with the same path at the `ideas` tip that
    "Which `ideas` tip is read" chooses. The result is `same`, `changed` or
-   `new`. Only `changed` and `new` are uncommitted.
+   `new`. A `changed` file whose content equals a version of that path
+   committed earlier on that tip's history is `stale` instead: a leftover
+   copy, already committed, so not a draft in F's sense ("not yet
+   committed"). Only `changed` and `new` are uncommitted (Change Review
+   round 1, CR1-1).
 4. It returns `{kind: idea | follow-up, path, checkout, branch, committed}`
-   for each draft, plus the checkouts it could not read. A file that
+   for each draft, the stale copies as `{kind, path, checkout, branch}`,
+   plus the checkouts it could not read. A file that
    disappears while it is read is reported as not readable, not as an
    error.
 
@@ -286,7 +291,12 @@ or in a clone that is not a worktree of this repository, is not, and every
 caller's output says so in one line. F's `follow-ups` rule says that the
 next action reads the draft paths and reports what is uncommitted as a
 finding. These callers do that: `record.mjs drafts`, `follow-up list` (D9)
-and `sequence-status` (D7).
+and `sequence-status` (D7). Only `record.mjs drafts` reports the stale
+copies, in their own group (`stale copy: <path> in <checkout>`, and
+`stale` in its JSON), so they can be deleted. The other callers ignore
+them. A draft that restores an earlier committed version exactly is
+reported as stale, not as uncommitted. It is still shown by
+`record.mjs drafts`.
 
 **Which `ideas` tip is read.** The local `ideas` branch, unless it does not
 exist or is an ancestor of the published `<remote>/ideas`; then the
@@ -545,12 +555,15 @@ that checkout's working tree. Committed follow-ups are the files under
   empty. The body must have the nine headings of the template, in order;
   the helper refuses a note without them. It prints the id.
 - **`list`** returns committed follow-ups and drafts together, the drafts
-  from every checkout `listDrafts` reads (D5). A draft that differs from
-  the committed file, or has none, is marked `uncommitted`, with the
-  checkout it is in. When two checkouts hold different drafts of the same
-  id, both are listed, each with its checkout. `point`, `done` and `drop`
-  act on the current checkout's draft only.
-  Filters (F, `follow-up`):
+  from every checkout `listDrafts` reads (D5). The committed row of each
+  id is always listed. Each draft is listed beside it, marked
+  `uncommitted`, with the checkout it is in. A draft never replaces the
+  committed row (F: `list` "also gives" the drafts; CR1-1). When two
+  checkouts hold different drafts of the same id, both are listed, each
+  with its checkout. `point`, `done` and `drop` act on the current
+  checkout's draft only.
+  Filters (F, `follow-up`) judge each row, committed or draft, by that
+  row's own header lines:
   - `--for <target>`: `status: open` and `for` equal to the target;
   - `--origin <target>`: the header's `idea` or `change` equals the target,
     any status;
@@ -571,7 +584,9 @@ that checkout's working tree. Committed follow-ups are the files under
   `dropped: "<words>"` to `note`.
 
 `point`, `done` and `drop` first copy the committed file into the drafts
-when no draft exists, then change only the header lines named above. The
+when no draft exists, then change only the header lines named above. A
+stale copy (D5) counts as no draft: it is replaced by the committed file
+first, so an edit is never built on an old copy (CR1-1). The
 body and the other header lines are not touched. They commit nothing (F,
 `follow-up`, Effects); the check commits through D5, as a route command
 will.
@@ -926,6 +941,7 @@ added at Plan Review:
 | G16 | S §8 limits a command's first paragraph to about 600 bytes; `record-header`'s is 623 bytes. Removing its mark (D10) makes a card show only that paragraph. | Unchanged; the edit removes only the mark. Suggested destination: W2's card budget check, or the next F edit. |
 | G17 | F `chain-reader` reads the proposal and design "at their approval commit", and no record names that commit. | The latest commit adding a change-ledger entry by `change.propose`; `unknown` when there is none. Suggested destination: C3 (`change.propose`'s route). |
 | G18 | F `routing.focus`, "Governed commits", still says the next action reads the draft paths "by a method left open for roadmap item A1d". | Not edited: outside the edit the owner approved at Q6-1. Suggested destination: the next F edit, to point it at command `follow-up`. |
+| G19 | F `follow-up` still says `list` gives the follow-up files "written in this checkout", and the sentence after it, approved at Q6-1, says every registered worktree is read. | Not edited: outside the approved wording. The code follows the approved sentence. Suggested destination: the next F edit (Change Review round 1, CR1-5.5). |
 
 The executor adds any further gap found while building. G11 and G12 were
 added at execution and are in `design-gaps.md`.
@@ -1039,6 +1055,18 @@ Sections:
     After both are committed with `commitFiles`, none is reported as
     uncommitted. A worktree whose folder was deleted is reported as not
     readable.
+    **Stale copies (Change Review round 1, CR1-1).** Commit a follow-up
+    from the `change/x` worktree and leave its file there. Then change
+    the follow-up with `done` from the primary checkout and commit it.
+    - `record.mjs drafts` lists the `change/x` file as a stale copy, not
+      as a draft;
+    - `follow-up list` shows the committed row once, with the new
+      status, and `--for` and `--orphaned` read the committed state;
+    - `sequence-status` reports no finding for it;
+    - `point` run in `change/x` replaces the stale copy with the
+      committed file before it edits.
+    With a draft present, `follow-up list` shows the committed row and
+    the draft row, each judged by its own header lines.
     **Facts and JSON (round 6).** `follow-up list --json` is the object
     `{followUps, unreadable, limit}`, and `limit` equals `DRAFTS_LIMIT`.
     Each fact of D10's `follow-up` row is asserted through the call D10
@@ -1156,7 +1184,7 @@ changes. `.openspec.yaml` sets `skip_specs: true`.
 |---|---|---|---|
 | `K/README.md` | Add rows to the "What is here" table for `bin/record.mjs`, `bin/sequence-status.mjs`, `bin/follow-up.mjs` and `bin/check-records.mjs`, and one short section "Records" with the three commands and the check, in the style of "Render a card". Round 3 adds `record.mjs drafts` and one sentence on what drafts are found and the host limit. | Kit maintainers; C3's builders | Tasks 8.1 and 10.5; read at Change Review. |
 | F, research item and the two phrases of D4, and the research templates and examples | The `basis` rename only (D4). | Design readers | Task 2.1; D4's search finds nothing. |
-| `design-gaps.md` (this folder) | New support record (D11). Round 3 marks G4 and G10 closed and adds G13. Round 6 marks G13 closed and adds G14 to G18. | The owner, at acceptance | Tasks 8.2, 10.5 and 11.9. |
+| `design-gaps.md` (this folder) | New support record (D11). Round 3 marks G4 and G10 closed and adds G13. Round 6 marks G13 closed and adds G14 to G18. Change Review round 1 adds G19. | The owner, at acceptance | Tasks 8.2, 10.5 and 11.9. |
 | `K/README.md`, round 6 | Add rows for `bin/ledger-query.mjs`, `bin/chain-reader.mjs` and `bin/idea-state.mjs`, add them to the "Records" section, and add one sentence saying that each command prints its contract from F at use. | Kit maintainers; C3's builders | Task 11.9; read at Change Review. |
 | F, the six commands of D10 | Remove the "Not built yet" paragraph and append a Kit source sentence; in `follow-up`, replace the two A1d sentences and append the Kit source sentence (D10, b and c; owner, Q6-1). | Design readers; the cards W2 renders | Tasks 11.3 and 11.4; section 12; `check-framework` 41 `ok`. |
 

@@ -309,10 +309,52 @@ reopened. Run every check from K.
     contains P and W1. Section 8 still reads `001383614`.
   - Checkpoint, and return to the planner for Change Review.
 
+## 12. Change Review round 1 corrections
+
+- [ ] 12.1 Stale copies (design D5 and D9, CR1-1). In `listDrafts`,
+  classify a `changed` file whose content equals an earlier committed
+  version of that path on the tip's history as `stale`, and return the
+  stale copies separately. `record.mjs drafts` prints them as
+  `stale copy: <path> in <checkout>` and gives `stale` in its JSON;
+  `follow-up list` and `sequence-status` ignore them. In
+  `listFollowUps`, always list the committed row, list each draft beside
+  it, and filter each row by its own header lines. In `point`, `done` and
+  `drop`, replace a stale copy with the committed file before editing.
+  - Proof: section 10's new "Stale copies" case (design D12 §10) passes.
+    Remove the hand deletion of the leftover copies before the commit,
+    and update the assertions that relied on a draft replacing the
+    committed row.
+- [ ] 12.2 Run the planned Automated Evidence 10 case (CR1-2): the idea
+  draft in the primary checkout, the follow-up draft in the `change/x`
+  worktree, and `record.mjs drafts`, `follow-up list` and
+  `sequence-status` run from a worktree on `change/y`, before and after
+  the commit.
+  - Proof: section 10 prints `ok`. `evidence.md` records the run and
+    notes that 10.4 had run every command from the primary checkout.
+- [ ] 12.3 Use `pathToFileURL(resolve(process.argv[1])).href` for the
+  "run as a script" test in `follow-up.mjs`, `sequence-status.mjs`,
+  `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs` (CR1-3).
+  - Proof: a check case runs one of them through a symlink and through a
+    path that contains a space, and each prints its output.
+- [ ] 12.4 `state.mjs` `loadChange` reads no ledger for an `unknown`
+  change, as D6 says (CR1-4).
+  - Proof: a section 11 fixture with a merged `change/<name>` branch and
+    no archive folder; the change's origin entry does not make the item
+    `underway` or the idea `started`.
+- [ ] 12.5 `K/README.md` (CR1-5.1 to .3). Say that each command prints
+  the rest of its Definition when there is one, and that for `record.mjs`
+  only `write` is an F command. Split the "Records" paragraph by subject
+  and wrap it like the rest of the README. Run the same-context rewrite
+  over the new text and record it in `evidence.md`.
+  - Proof: the README reread against D10; the reconciliation is recorded.
+- [ ] 12.6 Run the full set as in 11.10, and the whitespace check.
+  - Proof: as 11.10. Checkpoint, and return to the planner for Change
+    Review round 2.
+
 ## Workflow follow-up
 
-- After group 11's delivery: Change Review (Opus 5.5 high, fresh
-  session), then acceptance, where the owner routes the gaps in
+- After group 12's delivery: Change Review round 2 (bounded, in the
+  planner session), then acceptance, where the owner routes the gaps in
   `design-gaps.md` (Human Acceptance 1).
 - Commit `001383614` is published: `origin/main` contained it at Plan
   Review round 3.

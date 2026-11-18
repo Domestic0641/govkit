@@ -1106,3 +1106,73 @@ from `model-roles.yaml`).
   (task 11.10) and by sections 12 to 15.
 - Human Acceptance 1: the owner routes G1 to G3, G5 to G9, G11, G12 and
   G14 to G18. G4, G10 and G13 are closed.
+
+## Round 9 (2026-11-18): Change Review round 1 finding CR1-1
+
+### Preflight
+
+- **Entry:** Change Review round 1 Stage 2 (`findings.md`), at
+  `8875cc7a4`, routed CR1-1 here as a possible plan change. Same session.
+- **Round count:** round 1 of a new count. A section for an originating
+  Change Review round starts one.
+- **Coverage:** `bounded`. **Rigor:** Focused.
+
+### Stage 2
+
+- **CR1-1, within meaning.** F defines a draft as a follow-up file "not
+  yet committed onto the `ideas` branch", and says `list` "also gives"
+  the drafts. D5 compares a file with the tip only. So a leftover copy of
+  an earlier committed version counts as a draft, and D9 lets a draft
+  replace the committed row. Bringing D5 and D9 back to F's words changes
+  no outcome, boundary, acceptance or effect. The owner's round 3 B (read
+  every registered worktree) is kept.
+  - **D5:** a file that differs from the tip, but whose content equals a
+    version of that path committed earlier on `ideas`, is `stale`. It is
+    not a draft. `record.mjs drafts` lists stale copies separately, so
+    they can be deleted. The other callers ignore them.
+  - **D9:** the committed row of each id is always listed. Each draft is
+    listed beside it, marked `uncommitted` with its checkout. Every filter
+    judges each row by that row's own header lines. A stale copy in the
+    current checkout counts as no draft for `point`, `done` and `drop`,
+    which replace it with the committed file first. Otherwise an edit
+    built on an old copy could overwrite a newer commit.
+- **CR1-2 to CR1-5.** Change Review accepted these as implementation
+  corrections. They are carried as tasks in group 12, so one Execute run
+  delivers them.
+- **CR1-5.5** becomes gap G19.
+- Route: Change Update, in this session.
+
+### Change Update (same session, bounded)
+
+- **Run base:** `8875cc7a4`.
+- **Applied:**
+  - `design.md`: D5 steps 3 and 4, and its callers' paragraph (the
+    `stale` copies); D9 `list`, its filters and the verbs; D12 §10's new
+    "Stale copies" case; G19 in D11's table; the Documentation Plan row.
+  - `design-gaps.md`: G19.
+  - `proposal.md`: Automated Evidence 10's expected result, and Human
+    Acceptance 1's gap list (G14 to G19).
+  - `tasks.md`: group 12 (12.1 to 12.6, unticked) and the Workflow
+    follow-up.
+- **Claims affected:** Automated Evidence 10 (stale copies and the planned
+  `change/y` run). Section 11 gains a fixture (CR1-4). No boundary,
+  effect or acceptance changes. The new files and commands stay within
+  the existing paths of the effect envelope.
+
+## Round 10 (2026-11-18): verification of the round 9 update
+
+- **Coverage:** `bounded`, round 2 of the count. **Rigor:** Verification.
+- **Stage 1 (context-integrated):**
+  - D5, D9 and §10 agree on what a stale copy is, and on who reports it.
+  - The rule "the committed row is always listed" matches F's "also
+    gives".
+  - The verbs' replacement of a stale copy closes the overwrite risk
+    without a new guard.
+  - Group 12 has a task and a proof for each of CR1-1 to CR1-5.3.
+  - G19 appears in D11, `design-gaps.md` and Human Acceptance 1.
+  - `openspec validate --strict` is valid.
+  - Limitation: the history search for a stale copy costs one `git log`
+    per changed file. That is acceptable at the sizes of the drafts
+    folders.
+- **Stage 2:** stable. Next is Change Execute for group 12 (Sonnet 5.5
+  medium), then Change Review round 2 in this session.

@@ -226,3 +226,17 @@ Short names: K is `openspec-kit2/`, F is `K/framework.md`.
 - **Interim behaviour:** none needed in the code.
 - **Suggested destination:** the next edit of F, to point the sentence at
   command `follow-up` alone.
+
+## G19. F `follow-up` still says "written in this checkout"
+
+- **Passage:** F, command `follow-up`, Definition: `list` "also gives the
+  follow-up files written in this checkout and not yet committed onto the
+  `ideas` branch".
+- **Case:** the next sentence, approved by the owner at Q6-1, says the
+  drafts are found in the primary checkout and every registered worktree.
+  The two disagree. Changing the first sentence is outside the approved
+  wording (Change Review round 1, CR1-5.5).
+- **Interim behaviour:** none needed. The code follows the approved
+  sentence.
+- **Suggested destination:** the next edit of F, to drop "in this
+  checkout".
