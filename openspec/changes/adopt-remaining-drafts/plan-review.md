@@ -789,4 +789,29 @@ point 4, which only the owner can decide):
    to take it out of the always-on set, which changes the tested set.
 5. The F2 spare is kept.
 
-**Owner's decision:** pending.
+**Owner's decision** (2026-11-18): "ok keep it in the always on set. go
+ahead." Points 1 to 5 are approved. `sessions.planner` stays in the
+always-on set without its live proof, with LC4 as a recorded limitation
+and the runtime's proof required before cutover. Sorting: a change
+within the plan for points 1, 2, 3 and 5; for point 4, the owner's
+departure from the roadmap's condition for this item, recorded here and
+in `W/HANDOFF.md` item 44.
+
+The earlier section "Execute escalation: L3 fails LC2 and LC4" is
+settled by this decision: none of its options 1 to 3 is taken.
+
+**Corrections (Change Update, bounded, this session).**
+
+- `design.md` D5: the live proofs end with L3; how the results are
+  recorded. D6, step 6, item 44: the four items for the runtime.
+- `tasks.md` 6.3: the resume step. No launch; the evidence text; then
+  task 6.4.
+
+`proposal.md` is unchanged: Automated Evidence 5 already records a
+failed probe as failed, with the owner's answer.
+
+**Stage 1 on the correction (this session).** `openspec validate
+--strict` passes. No finding.
+
+**Result:** stable. Change Execute resumes at task 6.3's last resume
+step. 10 of 11 launches are used; the last is F2's.

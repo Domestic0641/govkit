@@ -564,8 +564,20 @@ so its never-two and unlabelled verdicts are invalid for a setup defect
 (`C/plan-review.md`, "Execute escalation: L2 fails LC4 (design D8)").
 L3 runs the four probes again on the same candidate, with `./osgk
 --help` working in the clone and a base session that must end with the
-draft written. It is the tenth launch. L3's verdicts are the verdicts
-for the adopted text; L1's and L2's stay in the record.
+draft written. It is the tenth launch. It was started without the
+owner, and it ran LC1 again after a valid failure in L2; the isolated
+review of 2026-11-18 found both against this design
+(`C/plan-review.md`, "Owner-requested review of the live results").
+
+**The live proofs end with L3.** The owner decided on 2026-11-18 that no
+further live run is made in this change, and that candidate 2 is adopted
+as tested. No batch gives a claim's verdict by itself: Automated
+Evidence 5 records every valid run by claim, as that section of
+`C/plan-review.md` tables them, with the limits of the setup. LC2 and
+LC4 are recorded as limitations and do not stop the run. `sessions.planner`
+stays in the always-on set without its live proof, by the owner's
+decision. The proofs that need real commands go to the runtime, before
+cutover (D6, step 6, item 44).
 
 **Setup.** L1 follows `C/sittings/l1-live-proofs.md`. In short:
 
@@ -743,7 +755,15 @@ planning, frame, change and rules files and a README. Then:
     owner deferred until the decision on where ideas and changes live
     in Git, with their recommended answers kept there as input; and the
     owner's open question whether a cited rule is shown in full or by a
-    reference the agent can fetch (the runtime's renderer).
+    reference the agent can fetch (the runtime's renderer); and four
+    items for the runtime, before cutover, from the live proofs: prove
+    "never two" through the real action command and `session find`
+    (LC4 is unproved on the adopted text, and the always-on rule was
+    admitted without its proof by the owner's decision of 2026-11-18);
+    prove the label write through the real label command (LC2); remove
+    the label-file fallback from the label command's definition; and
+    give the label command one name (`osgk session label` and `osgk
+    session-label` are both in the text).
 
 The orchestrator applies the documentation writing rules to the STATUS
 section and the README texts, and records that in `C/evidence.md` (the
