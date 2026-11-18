@@ -194,7 +194,7 @@ reads for Human Acceptance 1.
 
 `C/findings.md`, round 2, "Owner's acceptance"; owner, 2026-11-18, "Approve and complete". Records only: nothing under `K` changes.
 
-- [ ] 11.1 Record the uncatalogued facts and helpers, and the flowchart gap.
+- [x] 11.1 Record the uncatalogued facts and helpers, and the flowchart gap.
   - `W/HANDOFF.md` item 44 (a): after the sentence that ends "can no longer be reached.", add: "The flowchart draws routes only, so the three workers (`research.execute`, `execute.worker`, `review.worker`) show no arrow: it does not draw a step's `Invokes` or the reviewer dispatch."
   - `W/HANDOFF.md` item 44: after (h)'s last sentence, add: "(i) Facts and helpers with no catalogue entry. The mechanics inventory (`conversion/mechanics/facts-needed.md`, `helpers.md`, `homes.md`, decisions J26 to J28 and J32) found 48 facts the steps need; `framework.md` defines 9, and the other 39 (FN10 to FN48) have a name and a decided source but no id or definition. The 18 helpers of `openspec-kit2/docs/rule-mechanics.md`, \"Future helper candidates\", are not catalogue entries either. Owner, 2026-11-18: the runtime gives them catalogue definitions from the inventory's decisions as its first step. Takes it: the runtime, C1."
   - `N/for-owner.md`: to the line that starts "- Facts that the mechanics inventory found in the text and that have no catalogue id yet", append: " These are the ones this change's sweep met. The inventory's full count is 39 (FN10 to FN48 of `conversion/mechanics/facts-needed.md`); `W/HANDOFF.md` item 44 (i) carries them to the runtime."

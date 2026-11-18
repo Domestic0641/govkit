@@ -430,7 +430,7 @@ L1 ran the four probes on 2026-11-17, three runs each, on Claude Opus 5.5 at `lo
   - the sentence on the stand-in file `.osgk-session-label`, which is removed from the label command's definition once the command exists (part 1, choice 12);
   - whether the action command shows a pasted rule that only a preamble topic cites (Q1).
 - For the owner or a later design: `work.delegation` has no Intent (part 1, choice 6).
-- Facts that the mechanics inventory found in the text and that have no catalogue id yet: "Current branch", "Session state", "Where a write lands", "Whether a checkout is another repository", the `launch-approval` setting, and four that `change.complete` reads. S2's handoff note lists them.
+- Facts that the mechanics inventory found in the text and that have no catalogue id yet: "Current branch", "Session state", "Where a write lands", "Whether a checkout is another repository", the `launch-approval` setting, and four that `change.complete` reads. S2's handoff note lists them. These are the ones this change's sweep met. The inventory's full count is 39 (FN10 to FN48 of `conversion/mechanics/facts-needed.md`); `W/HANDOFF.md` item 44 (i) carries them to the runtime.
 
 ## 5. The owner's answers
 

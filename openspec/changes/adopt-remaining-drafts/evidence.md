@@ -1520,3 +1520,32 @@ Finding 2 is not a plan defect and goes to the owner).
   the 442 operations, and the always-on sha256 is unchanged.
 - The project's full declared pre-integration check was not run; Change
   Complete runs it.
+
+## Record correction after the owner's acceptance read
+
+Execute session 9 ran task group 11 at the disposition in `C/findings.md`,
+round 2, "Owner's acceptance", and `C/plan-review.md`, "Change Review
+round 2". Records only; nothing under `K` changed.
+
+### 11.1 The uncatalogued facts and helpers, and the flowchart gap
+
+- `W/HANDOFF.md` item 44 (a): the flowchart sentence added after "can no
+  longer be reached.", verbatim from the task.
+- `W/HANDOFF.md` item 44: (i) added after (h), verbatim from the task
+  (39 facts FN10 to FN48 without a catalogue id; the 18 helper
+  candidates; the runtime defines them first).
+- `N/for-owner.md`: the uncatalogued-facts line in part 4 gains the two
+  sentences giving the full count of 39 and pointing to item 44 (i).
+- Counts reused from Change Review round 2 (48 `FN` rows, 9 with a
+  `fact:` id; 18 helper rows); not recounted here beyond `FN48` being the
+  last id in `facts-needed.md`.
+- The wording is the reviewed task text applied verbatim; no further
+  rewrite was made.
+- Checkpoint whitespace check: `git diff --check $(git merge-base HEAD
+  main)` prints nothing (exit 0).
+- `openspec validate adopt-remaining-drafts --strict`: valid.
+- `verify`: `ok`, 442 operations applied, 52 files compared.
+- **Targeted tests (step 11):** the three checks above. No ledger,
+  action or always-on text changed, so no other check is affected. The
+  project's full declared pre-integration check was not run; Change
+  Complete runs it.
