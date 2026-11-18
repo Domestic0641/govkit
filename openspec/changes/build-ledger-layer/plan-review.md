@@ -425,3 +425,124 @@ Change Execute once Plan Review finds the plan stable. The worker role in
 `model-roles.yaml` is Sonnet 5.5 medium, with Opus 5.5 low as the
 first-line fallback. Change Execute is launched in a fresh session through
 the session-handoff helper.
+
+## Round 3 (2026-11-18): Change Execute escalation at 93c4ef790
+
+### Preflight
+
+- **Entry:** the helper's automatic return from Change Execute at
+  `93c4ef790` (`evidence.md` sections 8.3 and 9.1). This is an Execute
+  escalation, not a plan return.
+- **Placement:** branch `change/build-ledger-layer` in the same worktree.
+  `HEAD` is `93c4ef790` and the tree is clean. Governance continued the
+  frame unchanged.
+- **New facts on `origin/main`:**
+  - P is archived (`6d9d48646`, merged at `8e92a4ed2`).
+  - The roadmap reconciled P's completion in `42d0bb2cb`, reviewed in
+    `1b0d3ccc9`. The reconciliation gives C2 the question of "how the next
+    action finds drafts not yet committed", with the proof line "An
+    uncommitted idea draft and an uncommitted follow-up draft are each
+    found by the next action that reads them". Its review notes that C2's
+    plan "takes the point up through its own update route".
+  - The base `001383614` is published.
+  - `git merge-tree` of `HEAD` with `origin/main` is clean.
+- **Delivery:** all 18 tasks are ticked, and the check set is recorded at
+  8.4. Two defects found while building were fixed within the plan (the
+  follow-up id cut short, and `--idea` on change origin entries). Change
+  Review checks them; they are not items for this round.
+
+### Items and Stage 2 dispositions
+
+Each item cites the executor's claim and the text it was checked against.
+
+**E1. P's rebuild rule (D11 points 2 and 3).** Checked against `origin/main`:
+schema §7 "Where a commit lands" (lines 414-428) and
+infrastructure-requirements (lines 200-201). Both say the commit is rebuilt
+only when the new commits "touch none of the route's paths"; otherwise it
+stops and names them. `commitFiles` and `publishBranch` decide by blob
+instead. Confirmed.
+
+- **Disposition:** a plan correction within protected meaning.
+- **Authority:** owner decision 2, "a bounded update follows if P's adopted
+  text differs", and D11.
+- **Route:** Change Update, bounded.
+- **The correction:**
+  - D5 steps 2 to 4 and publish step 3 use the touched-paths test: any
+    commit between `old` and the new tip whose diff names a route path
+    means stop.
+  - The no-merge-base case conflicts on any route path that a commit
+    reachable from the fetched tip ever touched.
+  - New tasks change the code and re-prove sections 6 and 7, including a
+    path changed and changed back, which must now stop.
+- **Cycle:** a new blocker, cycle 1 of 2.
+
+**E2. Active changes (D11 point 4).** Checked against F `active-changes`
+(`origin/main` line 3649): "until completion its folder exists only on that
+branch". `changeState` also counts a folder at the default ref.
+
+- **Disposition and route:** as E1, within meaning, Change Update.
+- **The correction:** remove the default-ref folder rule from D6 and
+  `changeState`. `changeNames` keeps archived folders and drops active
+  folders at the default ref.
+- **Cycle:** a new blocker, cycle 1 of 2.
+
+**E3. G4, the withdrawn change.** P's adopted text now defines the
+mechanism. A withdrawn change's tip is on `archive/change/<name>`, it stops
+being active then (`active-changes`, `branch-cleanup`), and from then on its
+open follow-ups are orphaned ("Orphaned follow-ups", line 1460). C2 could
+derive a `withdrawn` state and stop returning `unknown` with G4.
+
+- **Why the owner decides:** the plan routes every gap to the owner at
+  acceptance, and this adds a derived state to D6. It is a protected-meaning
+  correction.
+- **Recommendation:** build it now. The rule is adopted text, the cost is
+  small, and building it closes G4.
+
+**E4. Draft visibility (G10 and the roadmap reconciliation).** The
+owner-approved roadmap now gives this to C2 and adds a proof line. The plan
+records it as gap G10 and reads drafts only from the current checkout.
+
+- **Why the owner decides:** taking it in adds a requirement, an Automated
+  Evidence line and design. It is a protected-meaning correction, so it goes
+  through the protected-planning extension.
+- **Recommendation:** read the `ideas/` and `follow-ups/` drafts from every
+  registered worktree of the repository (`git worktree list --porcelain`).
+  Report each draft with its checkout and whether it is uncommitted.
+  `follow-up list` and a new `record.mjs drafts` both show them. The stated
+  limit is that other hosts and unregistered clones are not seen.
+- **Simpler alternative:** read only the primary checkout and the current
+  one. It misses a follow-up for change X drafted in change Y's worktree.
+
+**E5. The base.** The comparison with P and the rerun need a base that
+contains P.
+
+- **Disposition:** within meaning, under the operations standard ("merge
+  default history; do not rebase").
+- **Correction:** the Change Update adds a first task: merge `origin/main`
+  into the branch, which `merge-tree` shows is clean, then rerun the full
+  check set. Section 8 keeps reading the fixed commit `001383614`.
+
+**E6. W1.** It is not adopted: the roadmap says `Proposed`, and
+`change/weight-design-catalogue` has no commits of its own. This is the
+planned stop at task 9.1, not a defect. The Change Update for the W1 parts
+stays after W1's adoption (D10), and the new tasks end with the same 9.1
+stop.
+
+**E7. Gaps the executor names for the owner.**
+
+- **Bearing on P:** G4 is E3 and G10 is E4. G7 and G8 stay in
+  `design-gaps.md` for routing at acceptance:
+  - G7: P says "closed idea" without saying whether a realized idea counts.
+  - G8: a draft records no base, so committing it can overwrite another
+    session's commit of the same follow-up. P's rule "a rebuild never
+    overwrites" does not reach this case, because no rebuild happens.
+- **Bearing on W1:** G2 and G9, also G1, G3, G5, G6 and G11. They wait for
+  W1.
+- **G12** is new. It is listed and its code is tagged.
+
+### Result
+
+Not stable. E1, E2 and E5 go to a bounded Change Update in this session.
+E3 and E4 need an owner decision first, because they change protected
+meaning. One question goes to the owner, and the Change Update waits for
+the answer. Expected coverage: `bounded`.
