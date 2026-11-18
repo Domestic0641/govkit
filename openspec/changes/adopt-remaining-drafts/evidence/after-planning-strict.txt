@@ -1,10 +1,10 @@
-1595 rows
+1597 rows
 drafts: framework.md restricted to the 5 actions adopted in history/adopted-drafts/planning.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
   action:change.complete: 2
   action:change.execute: 1
   action:change.propose: 35
   action:change.write: 23
-  action:idea.intent: 60
+  action:idea.intent: 62
   action:idea.propose-sequence: 30
   action:idea.research: 14
   action:research.execute: 4
@@ -23,7 +23,7 @@ drafts: framework.md restricted to the 5 actions adopted in history/adopted-draf
   rule: 447
   superseded: 252
   tool: 41
-38 warnings:
+40 warnings:
  - R4a: preamble topic `batching` is not a topic of framework.md
  - R84a: preamble topic `batching` is not a topic of framework.md
  - R1145: preamble topic `batching` is not a topic of framework.md
@@ -62,6 +62,6 @@ drafts: framework.md restricted to the 5 actions adopted in history/adopted-draf
  - R1255: goes to rule:sessions.cleanup but no distillation group lists it
  - R1256: goes to command:integrate but no distillation group lists it
  - R1257: goes to rule:sessions.cleanup but no distillation group lists it
-2 problems:
- - drafts: idea.intent route "left for now" has no ledger row
- - drafts: idea.intent route "withdraw" has no ledger row
+ - R1258: goes to action:idea.intent but no distillation group lists it
+ - R1259: goes to action:idea.intent but no distillation group lists it
+0 problems

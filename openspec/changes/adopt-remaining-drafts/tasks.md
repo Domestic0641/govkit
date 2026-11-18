@@ -135,7 +135,7 @@ the application of the answers, and never tick these tasks.
 
 ## 8. The drafts retired and the records brought up to date
 
-- [ ] 8.1 Retire the drafts (design D6, step 5), and commit `A4b retirement`.
+- [x] 8.1 Retire the drafts (design D6, step 5), and commit `A4b retirement`.
   - `git mv` every file under `W/drafts/` to the same relative path under `W/history/adopted-drafts/`. Expected: `W/drafts/` no longer exists, and `git status` shows renames only.
   - Edit `W/history/adopted-drafts/README.md` and `W/README.md` as design D6, step 5, states.
   - From W, run the twelve mapping-checker runs again, saved as `C/evidence/after-<ledger>[-strict].txt`. Expected: 0 problems, and each difference from the `final-*` outputs named and explained by the checks that do not run once the drafts have moved. From K, `node bin/check-server.mjs` ends with `0 problems`.

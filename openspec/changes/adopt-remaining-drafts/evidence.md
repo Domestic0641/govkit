@@ -1207,3 +1207,30 @@ not launched; the eleventh launch is unused.
 - **Recommendation:** A. It is the smallest repair that keeps Automated
   Evidence 9 as approved, and it follows the ledger's own pattern for
   the neighbouring routes.
+
+### 8.1 Resumed: two planning ledger rows added (ticked)
+
+- **Source:** `C/plan-review.md`, "Execute escalation: the planning
+  mapping check after adoption (task 8.1)", which chose option A and
+  gave the rows in task 8.1.
+- **Done:** R1258 (`action:idea.intent/route:left-for-now`) and R1259
+  (`action:idea.intent/route:withdraw`) appended, exactly as task 8.1
+  gives them, as the last two lines of
+  `W/conversion/planning/ledger.md`, after R1257.
+- **Planning checkers rerun** (`C/evidence/after-planning.txt`,
+  `C/evidence/after-planning-strict.txt`): **0 problems, plain and
+  strict.** Compared with `final-planning*.txt`, the only differences
+  are 1597 rows (was 1595), `action:idea.intent: 62` (was 60) and 40
+  warnings (was 38). The two new warnings are "R1258/R1259: goes to
+  action:idea.intent but no distillation group lists it". Their reason:
+  the rows were added at the A4b adoption, after the distillation
+  groups were written, and the planning ledger's other A4b-added rows
+  (for example R1254 to R1257) carry the same warning. Line 2 (the
+  source) is unchanged, because planning's checker has read
+  `history/adopted-drafts/planning.md` since A4a.
+- **The other checkers:** the earlier results stand (change and frame
+  identical to `final-*`; complete, execute and review differ only in
+  line 2, as expected after the move). From K, `node
+  bin/check-server.mjs` still ends with `0 problems`.
+- Task 8.1's check now passes: all twelve mapping-checker runs report 0
+  problems.
