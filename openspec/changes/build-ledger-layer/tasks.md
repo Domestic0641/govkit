@@ -9,7 +9,7 @@ so the check grows with the work.
 
 ## 1. A known start state
 
-- [ ] 1.1 Record the start state in `evidence.md`: branch, `HEAD`, a clean
+- [x] 1.1 Record the start state in `evidence.md`: branch, `HEAD`, a clean
   K, from K `node bin/check-framework.mjs` (41 `ok`, no failure) and
   `node bin/check-server.mjs` (`0 problems`), and the status of P and W1
   (each: branch tip, and whether its change is archived on the default
@@ -18,7 +18,7 @@ so the check grows with the work.
 
 ## 2. The research report's property is `basis` (design D4)
 
-- [ ] 2.1 Make exactly the nine edits in D4's table, including the two
+- [x] 2.1 Make exactly the nine edits in D4's table, including the two
   phrases of F in `idea.intent` › `record-evidence` and `research.execute`'s
   return. Proof: from K,
   `grep -rn "kind (answered\|kind: answered\|kind: supplied\|kind answered\|kind supplied" .`
@@ -29,7 +29,7 @@ so the check grows with the work.
 
 ## 3. Records are written and read mechanically (design D1 to D3)
 
-- [ ] 3.1 Build the reader and the lossless writer-back in
+- [x] 3.1 Build the reader and the lossless writer-back in
   `K/bin/lib/records.mjs`: the two file shapes, the entry grammar, header
   validation against the catalogue, sequence items and review lines, all as
   D2 says. Create `K/bin/check-records.mjs` with its output format and
@@ -38,11 +38,11 @@ so the check grows with the work.
   sections and `0 problems`. An example that does not round-trip is
   recorded in `evidence.md` and `design-gaps.md` and stops the task for the
   planner (design, Risks).
-- [ ] 3.2 Build the writer in `records.mjs` (D3): numbering, versions, new
+- [x] 3.2 Build the writer in `records.mjs` (D3): numbering, versions, new
   file titles, appending, pre-filled `## ` headings, refusals. Add check
   sections 1 (templates round-trip, all 17 entries) and 4 (numbering and
   versions). Proof: the check prints `ok` for sections 1 to 4.
-- [ ] 3.3 Build `K/bin/record.mjs` with `write` and `read` (D1, D3). Proof:
+- [x] 3.3 Build `K/bin/record.mjs` with `write` and `read` (D1, D3). Proof:
   in a temporary folder, `record.mjs write` appends a change-ledger
   evidence entry twice (entries 1 and 2), `record.mjs read --json` returns
   both headers; a run with a missing `--summary` exits 1 and names it. The
@@ -50,19 +50,19 @@ so the check grows with the work.
 
 ## 4. Records are stored in Git without a checkout (design D5)
 
-- [ ] 4.1 Build the readers in `K/bin/lib/git-store.mjs`: `readAt`,
+- [x] 4.1 Build the readers in `K/bin/lib/git-store.mjs`: `readAt`,
   `listAt`, the default-ref rule and `changeBranches`, with the reading of
   a change's records local, published or both, and of archived changes.
   Add check section 5 (change branch read). Proof: the section prints `ok`,
   including the unchanged status, index and `HEAD`.
-- [ ] 4.2 Build `commitFiles` (D5, steps 0 to 8, including the choice of
+- [x] 4.2 Build `commitFiles` (D5, steps 0 to 8, including the choice of
   `old` from the published tip and the refusal of a checked-out branch) and
   the `record.mjs commit` command (`--branch`, `--message-file`, paths). Add
   check section 6 (guarded commit) and the scratch-clone function of D12.
   Proof: section 6 prints `ok` for the retry case, the conflict case, the
   clone with only `origin/ideas` (parent is that tip, no new root) and the
   checked-out branch refusal.
-- [ ] 4.3 Build `publishBranch` (D5, publish steps 1 to 4: `--porcelain`
+- [x] 4.3 Build `publishBranch` (D5, publish steps 1 to 4: `--porcelain`
   with `LC_ALL=C`, retry only on a `[rejected]` fetch-first or
   non-fast-forward line, and the rebuild with no merge base) and the
   `record.mjs publish --remote <name>` command. Add check section 7 and the
@@ -75,14 +75,14 @@ so the check grows with the work.
 
 ## 5. Statuses are derived from the records (design D6 and D7)
 
-- [ ] 5.1 Build `K/bin/lib/state.mjs`: item status, change state and idea
+- [x] 5.1 Build `K/bin/lib/state.mjs`: item status, change state and idea
   state, each rule as D6's tables say, with `undetermined` and the gap id
   for each gap case. Create `design-gaps.md` with G1 to G10 of D11, each with
   the passage, the case, the interim behaviour and a suggested destination.
   Add check section 11 (derived states). Proof: section 11 prints `ok`;
   each D6 row has a fixture; each `undetermined` result names a gap listed
   in `design-gaps.md`.
-- [ ] 5.2 Build `K/bin/sequence-status.mjs` (D7). Add check section 8 (the
+- [x] 5.2 Build `K/bin/sequence-status.mjs` (D7). Add check section 8 (the
   replay of roadmap action-framework at `001383614`, with the clone set up
   as D12 section 8 says: `origin` repointed at once, `main` checked out, the
   two change branches never checked out; and the synthetic dropped item).
@@ -93,7 +93,7 @@ so the check grows with the work.
 
 ## 6. Entries are shown with what refers to them (design D8)
 
-- [ ] 6.1 Build `K/bin/lib/view.mjs` (the `of:` grammar and the groups) and
+- [x] 6.1 Build `K/bin/lib/view.mjs` (the `of:` grammar and the groups) and
   `record.mjs view`. Confirm each row of D8's table against the examples
   first, and record any correction. Add check section 9. Proof: section 9
   prints `ok` for every row; `record.mjs view` on `change-ledger-run.md`
@@ -101,34 +101,34 @@ so the check grows with the work.
 
 ## 7. Follow-ups are written, committed and listed (design D9)
 
-- [ ] 7.1 Build `add` and `list` with its five filters in
+- [x] 7.1 Build `add` and `list` with its five filters in
   `K/bin/lib/follow-ups.mjs`, and `K/bin/follow-up.mjs`. Proof: in a
   temporary repository, `add` writes a draft whose header passes the reader
   and whose body has the nine headings; a second `add` with the same slug
   on the same day gets `-2`; a note without the nine headings is refused;
   `list` shows the draft as `uncommitted`.
-- [ ] 7.2 Build `point`, `done` and `drop` (D9), including the copy of a
+- [x] 7.2 Build `point`, `done` and `drop` (D9), including the copy of a
   committed file into the drafts and the `note` clauses of gap G1. Add
   check section 10 (follow-ups across branches and clones, every filter,
   every verb). Proof: section 10 prints `ok`.
 
 ## 8. The delivery is documented and reconciled
 
-- [ ] 8.1 Update `K/README.md` as the Documentation Plan says. Proof: the
+- [x] 8.1 Update `K/README.md` as the Documentation Plan says. Proof: the
   four scripts are in the table, the "Records" section names the three
   commands and the check, and every command in it runs as shown.
-- [ ] 8.2 Complete `design-gaps.md` with any gap found during groups 3 to 7.
+- [x] 8.2 Complete `design-gaps.md` with any gap found during groups 3 to 7.
   Proof: every `undetermined` code path and every interim choice in the new
   modules names a gap in the file (a `grep -n "G[0-9]"` over `K/bin/lib`
   matches the file's ids).
-- [ ] 8.3 Check P's status (D11). If P is archived, compare its adopted
+- [x] 8.3 Check P's status (D11). If P is archived, compare its adopted
   text with D11's points and record each point as matching or different;
   any difference stops the work for a bounded Change Update. If P is not
   archived, record that; the comparison then belongs to the Change Update
   after W1 (D10, D11). In either case, list the gaps in `design-gaps.md`
   that bear on P (at least G4) in the record, for the planner to raise
   with the owner. Proof: the record in `evidence.md`.
-- [ ] 8.4 Run the full set: from K, `node bin/check-records.mjs`,
+- [x] 8.4 Run the full set: from K, `node bin/check-records.mjs`,
   `node bin/check-framework.mjs`, `node bin/check-server.mjs`; and
   `openspec validate build-ledger-layer --strict`. Proof: `0 problems`; 41
   `ok` and no failure; `0 problems`; valid. Outputs recorded in
@@ -136,7 +136,7 @@ so the check grows with the work.
 
 ## 9. The parts W1 defines (design D10)
 
-- [ ] 9.1 Check W1's status. If W1's change is not archived on the default
+- [x] 9.1 Check W1's status. If W1's change is not archived on the default
   branch, record a blocker in `evidence.md`: the unmet condition (W1 not
   adopted), what was delivered (groups 1 to 8, with the commit), and the
   next step: a Change Update after W1's adoption that plans H9, H17 and

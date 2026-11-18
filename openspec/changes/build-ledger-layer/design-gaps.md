@@ -1,0 +1,137 @@
+# Design gaps found while building the ledger layer
+
+Change `build-ledger-layer` (roadmap item C2). Each entry is a case the adopted
+design text (`openspec-kit2/framework.md`, F) does not settle. The tool does
+not invent an answer: it takes the interim behaviour below, and the code that
+does so carries the gap id in a comment. The owner routes the gaps at
+acceptance (Human Acceptance 1). A suggested destination is a suggestion only.
+
+Short names: K is `openspec-kit2/`, F is `K/framework.md`.
+
+## G1. `note` gains "one line", but the header allows one `note` line
+
+- **Passage:** F, Information `follow-ups`: "`note` ... gains one line each
+  time the follow-up is pointed at another target."
+- **Case:** a follow-up pointed at another target twice, or pointed and then
+  done. A second `note:` line would be a duplicate key, which the reader refuses.
+- **Interim behaviour:** each addition is a clause appended to the single
+  `note` line, separated by ` · ` (`point`, `done`, `drop` in
+  `follow-ups.mjs`).
+- **Suggested destination:** F, `follow-ups` (say the note is one line of
+  clauses), or the follow-up template.
+
+## G2. The form of the origin entry's `item` value
+
+- **Passage:** `templates/change-ledger/origin.md`: "item: <the sequence
+  item, or none for a single change>"; F, `sequence.item-status`: "a change's
+  origin entry names it".
+- **Case:** what the `item` value looks like: the item's number, its heading
+  text, or its name.
+- **Interim behaviour:** `state.mjs` accepts the item number (`3`) or the
+  heading text (`3. Short name`) and nothing else.
+- **Suggested destination:** the origin template and F, `sequence.item-status`
+  (a W1 definition); bears on W1.
+
+## G3. A follow-up's `route` is "the route that committed it", but `add` runs first
+
+- **Passage:** `templates/follow-ups/follow-up.md`: "route: <the route that
+  committed it>"; F, `follow-up` (`add` writes the file before any route runs).
+- **Case:** what `add` writes in `route`.
+- **Interim behaviour:** `add` requires `--route` from the caller and writes it
+  as given.
+- **Suggested destination:** C3 (route commands), which can set the route when
+  it commits.
+
+## G4. A withdrawn change cannot be derived
+
+- **Passage:** F, command `session`: "a change counts from the commit that
+  creates it until it is archived or withdrawn". How a withdrawn change is kept
+  is decided by P (`adopt-placement-decision`, D5).
+- **Case:** a change that was withdrawn: no branch, no folder and no archive
+  folder at the default ref.
+- **Interim behaviour:** change state is `unknown`, with gap `G4` in the
+  result. A follow-up pointed at such a name counts as orphaned.
+- **Suggested destination:** P's adopted text; bears on P (task 8.3).
+
+## G5. The state of an idea with no intent entry
+
+- **Passage:** F, "What closing is" and `schema/action-schema.md` §7: "an idea
+  with an intent and no change naming it is not started on".
+- **Case:** an idea whose artifact has no intent entry, and no closing
+  disposition.
+- **Interim behaviour:** `undetermined`, gap `G5`.
+- **Suggested destination:** F, Information `idea-ledger` (state rules).
+
+## G6. An item named by several changes whose states disagree
+
+- **Passage:** F, `sequence.item-status`: "underway (a change's origin entry
+  names it and the change has no completion entry), delivered (that change
+  has a completion entry)".
+- **Case:** two changes name the same item, one with a completion entry and
+  one without.
+- **Interim behaviour:** the item is `undetermined`, gap `G6`, and both
+  changes are listed. When they agree the shared status is used.
+- **Suggested destination:** F, `sequence.item-status`.
+
+## G7. Whether a `realized` idea counts as closed
+
+- **Passage:** F, "What closing is" lists absorbed, withdrawn and superseded
+  as closing; the disposition `outcome` also has `realized`.
+- **Case:** `follow-up list --orphaned` for a follow-up whose destination is a
+  realized idea.
+- **Interim behaviour:** a realized idea is not closed, so the follow-up is not
+  orphaned.
+- **Suggested destination:** F, `follow-up` (the `--orphaned` filter).
+
+## G8. A concurrent update to a follow-up between draft and commit is not detected
+
+- **Passage:** F, `follow-up`, Effects: the verbs change the draft file and
+  commit nothing; a route commits it later.
+- **Case:** another session changes the committed follow-up after a draft was
+  made from it. The draft records no base commit.
+- **Interim behaviour:** the old-tip guard covers moves during the commit call
+  only. A same-path change by another session is a conflict at commit time;
+  nothing earlier detects it.
+- **Suggested destination:** C3 (route commits), or a base line in the draft.
+
+## G9. `add` takes its header from "the session's label", which does not exist yet
+
+- **Passage:** F, `follow-up`, "What `add` fills in": "It writes the record
+  header from the session's label".
+- **Case:** `session-label` is C3's work; nothing supplies the label today.
+- **Interim behaviour:** `add` takes the header fields from the caller
+  (`--action`, `--route`, `--session`, `--source`, `--purpose`, `--base`,
+  `--idea` or `--change`).
+- **Suggested destination:** C3; bears on W1 (task 9.1).
+
+## G10. Uncommitted follow-ups are visible in the current checkout only
+
+- **Passage:** F, `follow-up`, Kit source: how uncommitted follow-up files
+  become visible to the next action is left to A1d, which is done and built
+  none of it; `K/docs/rule-mechanics.md` lists it as still to build.
+- **Case:** a draft written in another worktree or checkout.
+- **Interim behaviour:** `list` reads the current checkout's `follow-ups/`
+  folder and the committed list only.
+- **Suggested destination:** the owner (C3 or later; a candidate is
+  `git worktree list`).
+
+## G11. An idea ledger with dispositions of different outcomes
+
+- **Passage:** F, Information `idea-ledger`: "dispositions (withdrawn, became,
+  absorbed, superseded, realized)". Nothing says which one counts when a ledger
+  holds more than one.
+- **Case:** for example a `withdrawn` and a later `realized` disposition. A
+  `became` entry alone is not a conflict: it records the change an idea became.
+- **Interim behaviour:** `undetermined`, gap `G11`, when the non-`became`
+  dispositions have different outcomes; a repeated outcome is read as that outcome.
+- **Suggested destination:** F, Information `idea-ledger`.
+
+## G12. What `point`, `done` and `drop` do to a follow-up that is already finished
+
+- **Passage:** F, `follow-up`, and D9 of this change: the verbs set `status`
+  to `open`, `done` or `dropped`; nothing says which starting states are allowed.
+- **Case:** `point` on a done or dropped follow-up; `done` or `drop` on a
+  follow-up that is already done or dropped; `done` on an unconfirmed one.
+- **Interim behaviour:** all three refuse a done or dropped follow-up with a
+  line naming its status; `done` and `drop` accept an unconfirmed or open one.
+- **Suggested destination:** F, `follow-up` (the verbs' allowed states).

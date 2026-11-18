@@ -285,7 +285,7 @@ planner
    - Produces: `idea-ledger` › review
 7. act `record-evidence` · When evidence arrived with the idea (a bug report, logs, a transcript, something the owner observed), draft a supplied report entry for it in the research artifact, never in the conversation alone: what was observed, where and when, its provenance, what it shows and what it does not, observed kept apart from inferred, sanitized. Evidence is not meaning: it needs no approval and is committed with the intent by the pursue now route or the left for now route. Skip when nothing was supplied.
    - Ref: rules `evidence.validate-relative-to-claim`
-   - Mutates: the research artifact: a report entry of kind supplied
+   - Mutates: the research artifact: a report entry with basis supplied
    - Produces: `research` › report
 
 **Records:**
@@ -428,7 +428,7 @@ worker
   - Decided by:
     - `what-is-established`
   - Information:
-    - drafts `research`: report entries of kind answered, one per question, each with its outcome: answered, stopped at the budget, or blocked (what was tried, what is needed)
+    - drafts `research`: report entries with basis answered, one per question, each with its outcome: answered, stopped at the budget, or blocked (what was tried, what is needed)
 
 **Notes:**
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
@@ -3287,10 +3287,10 @@ Every entry starts with the record header (preamble `record-header`): a block of
 - **report**
   - Write: append
   - Template: `templates/research/report.md`
-  - Properties: kind (answered | supplied), outcome (answered | stopped at the budget | blocked; answered reports only)
+  - Properties: basis (answered | supplied), outcome (answered | stopped at the budget | blocked; answered reports only)
 
 **Kit source:**
-`conversion/planning/distillation.md` G73 (R131d, R180a, R409, R417a, R467a, R664, R666, R1096, R1103; departure D4: the artifact exists although the kit's evidence contract requires none, R1096). `conversion/frame/distillation.md` G54 (R1941a): "findings", "the planning implications" and the sentence that nothing is recreated in the change's records, merged from the frame's addendum, now retired (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `history/adopted-drafts/planning.mapping.md`). Support material: `framework.md`'s item (remediation R1+R5, audit PA6, owner decision G of 2026-10-27), carried so the draft is whole. Confirmed by the owner, 2026-11-02 (A3: audit-rerun PA32).
+`conversion/planning/distillation.md` G73 (R131d, R180a, R409, R417a, R467a, R664, R666, R1096, R1103; departure D4: the artifact exists although the kit's evidence contract requires none, R1096). `conversion/frame/distillation.md` G54 (R1941a): "findings", "the planning implications" and the sentence that nothing is recreated in the change's records, merged from the frame's addendum, now retired (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `history/adopted-drafts/planning.mapping.md`). Support material: `framework.md`'s item (remediation R1+R5, audit PA6, owner decision G of 2026-10-27), carried so the draft is whole. Confirmed by the owner, 2026-11-02 (A3: audit-rerun PA32). The report's property `basis (answered | supplied)` was renamed from `kind` by change `build-ledger-layer` (owner, 2026-11-18, decision 3), because the record header already has `kind`.
 
 ## idea-ledger · Idea ledger
 

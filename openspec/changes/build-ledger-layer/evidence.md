@@ -1,0 +1,506 @@
+# Evidence: build-ledger-layer
+
+Short names as in `design.md`: K is `openspec-kit2/`, F is `K/framework.md`.
+Executor: Sonnet 5.5 medium, 2026-11-18.
+
+## 1.1 Start state
+
+- Branch `change/build-ledger-layer`, `HEAD` `4562c1f43` (plan stable at
+  `e3476c6b8`). `git status --short` is empty; K is clean.
+- From K, `node bin/check-framework.mjs`: 41 `ok` lines, 0 `FAIL`.
+- From K, `node bin/check-server.mjs`: `0 problems`.
+- **P** (`adopt-placement-decision`): branch tip `6d9d48646` ("complete:
+  adopt-placement-decision: archive the change and mark roadmap item P
+  Done"). It is archived at
+  `openspec/changes/archive/2026-11-18-adopt-placement-decision/` and is an
+  ancestor of `origin/main` (`44d57eba8`), where roadmap item P reads
+  `Done`. It is not in the local `main` base `001383614` (local `main` is
+  ahead 1, behind 11 of `origin/main`). So P is archived on the published
+  default branch, but not in this change's base.
+- **W1** (weight design): no change branch and no change folder, active or
+  archived, on `origin/main` or locally. Roadmap item W1 reads `Proposed`
+  at `origin/main` and in the base. Not archived.
+
+## 2.1 The `basis` rename (D4)
+
+- Nine edits made across the six files D4 names: `framework.md` (property
+  in the research item's Entries, the Kit source sentence, and the two RF3
+  phrases at the base's lines 288 and 431), `templates/research/report.md`
+  (comment, property line, and the "when kind is supplied" note on the
+  `outcome` line, which names the same property), `templates/examples/research/report.md`,
+  `templates/examples/research-run.md` (two lines), `bin/check-framework.mjs`,
+  `bin/lib/framework.mjs`.
+- From K, `grep -rn "kind (answered\|kind: answered\|kind: supplied\|kind answered\|kind supplied" .`
+  prints nothing. No other property reference to `kind` found.
+- `node bin/check-framework.mjs`: 41 `ok`, 0 `FAIL`.
+  `node bin/check-server.mjs`: `0 problems`.
+- `git diff --stat` shows only the six K files plus `tasks.md` (the tick).
+
+## 3.1 Reader and lossless writer-back
+
+- Built `K/bin/lib/records.mjs` (reader, serializer, validation, sequence
+  items, review lines, and the writer of task 3.2) and
+  `K/bin/check-records.mjs` (temporary folder, `--keep`, `--section=N`).
+- From K, `node bin/check-records.mjs`: `ok` for section 2 (17 example
+  files, 37 entries: parse, validate, header keys in the writer's order,
+  rewrite gives the same bytes) and section 3 (refusals: `kind` twice,
+  undeclared property, old report `kind`, undeclared `basis` value,
+  duplicate item field, unknown record, unknown kind, missing fixed key).
+  `0 problems`.
+- Design detail the examples required: a piece between two `---`
+  separators with no header (the italic notes in `idea-run.md` and
+  `idea-ledger-run.md`) is kept as a note piece, not an entry, so the file
+  still writes back byte for byte. No example needed editing. D2 does not
+  list this case; it follows from "writing the parsed file again gives
+  the same bytes". Not a gap in adopted text.
+
+## 3.2 The writer
+
+- `records.mjs` now holds `buildEntry`, `appendEntry` (pure) and
+  `writeEntry` (writes the working-tree file only): numbering, versions,
+  new-file titles, appending, pre-filled `## ` headings, refusals (line
+  break, missing field, undeclared property, undeclared value, no target,
+  unknown entry).
+- From K, `node bin/check-records.mjs`: `ok` for sections 1 to 4, `0
+  problems`. Section 1 writes, reads back and rewrites all 17 entries
+  (fields, headings and template header keys equal the writer's order);
+  section 4: ledger entries 1, 2, 3; `idea-run.md` gets version 4; a
+  follow-up file is the entry alone.
+
+## 3.3 `record.mjs` write and read
+
+Built `K/bin/record.mjs` (`write`, `read`, `--json`; exit 0, 1 for a
+refused record, 2 for an unknown command or option). Run from K in a
+fresh temporary folder (`W` stands for `node bin/record.mjs write --file
+$T/ledger.md --record change-ledger --kind evidence --change demo --action
+change.execute --route "task done" --session s1 --source … --purpose …
+--authority "none needed" --base abc1234 --summary … --date 2026-01-02
+--task N --outcome pass`):
+
+- `W` with `--task 1`: `…/ledger.md: wrote entry 1 (change-ledger › evidence)`, exit 0.
+- `W` with `--task 2`: `wrote entry 2`, exit 0.
+- `node bin/record.mjs read $T/ledger.md --json`: two rows, numbers 1 and 2,
+  `kind` evidence, summaries `evidence 1` and `evidence 2`, `task` 1 and 2.
+- The same write without `--summary`: stderr `"summary" is missing`, exit 1.
+- `node bin/record.mjs frob`: stderr `unknown command "frob"` and usage, exit 2.
+
+## 4.1 Git readers
+
+- Built `K/bin/lib/git-store.mjs`: `git` (argument array, `GIT_TERMINAL_PROMPT=0`),
+  `readAt`, `listAt`, `childrenAt`, `blobAt`, `defaultRef` (the caller's ref,
+  else `refs/remotes/<remote>/HEAD`, else "default branch unknown"),
+  `branchTip` (the "which tip is read" rule), `changeBranches`,
+  `archivedChange`, `readChangeFile` (local, published, both when they
+  differ, default-ref folder, archive).
+- Check section 5 (a scratch repository with a bare remote, both inside the
+  temporary folder; a dirty index and untracked file left in place): `ok`.
+  Branches found `x,y,z`; `archive/change/w` not listed; `x` read from both
+  its local and its published tip (they differ); `y` read from
+  `origin/change/y` with no local branch; `z` merged; archived `q` found
+  and read from the default ref; no default ref is refused; `git status
+  --porcelain=v2 --branch`, `ls-files -s`, `HEAD` and the symbolic HEAD are
+  identical before and after the reads.
+- The check sets `GIT_CONFIG_GLOBAL=/dev/null`, `GIT_CONFIG_NOSYSTEM=1` and a
+  fixed identity for its own process, so it does not depend on the user's
+  Git configuration.
+
+## 4.2 Guarded commit
+
+- Built `commitFiles` in `git-store.mjs` (D5 steps 0 to 8: refuses a branch
+  checked out in any worktree; `old` from `branchTip`; blobs with
+  `hash-object -w --no-filters`; temporary index file outside the
+  repository; `commit-tree -F -` with the message unchanged;
+  `beforeUpdate` hook; `update-ref` with the expected old value; on
+  refusal a conflict check, then retry up to `tries`; a same-blob write by
+  the other session is not treated as a conflict) and `record.mjs commit`.
+  The check's scratch-clone function and push guard are in
+  `check-records.mjs`.
+- Check section 6: `ok`. Retry case (2 attempts, parent is the commit that
+  moved the tip, message unchanged, three files on `ideas`); conflict case
+  (`ConflictError` naming the path, draft unchanged, branch as the other
+  session left it); clone with only `origin/ideas` (no local `ideas`; the
+  result's parent is the `origin/ideas` tip, one root commit only);
+  checked-out refusal for both a linked worktree and the main worktree (the
+  message names the worktree, no ref moved); a missing path is refused.
+- By hand in a temporary repository: `record.mjs commit` committed (exit 0),
+  repeated it reported "nothing to commit" (exit 0), and on the checked-out
+  `main` was refused (exit 1).
+- Finding while writing the check: a branch named `ideas` and a folder
+  `ideas/` make bare `ideas` ambiguous to `git log`; the check uses
+  `refs/heads/ideas`. The library always uses full refs.
+
+## 4.3 Publish with retry and the push guard
+
+- Built `publishBranch` in `git-store.mjs` (D5 publish steps 1 to 4:
+  `git push --porcelain` with `LC_ALL=C`, never `--force`; retry only on a
+  `!` line with `[rejected] (fetch first)` or `(non-fast-forward)`; fetch
+  into `refs/remotes/<remote>/<branch>`; rebuild each missing local commit
+  on the fetched tip from its own changed paths with its message, author
+  and author date; a conflict stops when the remote's blob differs from
+  the merge base's and from the commit's; no merge base is the same rule
+  with an absent base; the local branch moves with the old-tip guard; local
+  merge commits are refused) and `record.mjs publish --remote <name>`. A
+  `beforePush` hook runs before every `git push`.
+- Check section 7: `ok`. Retry (B fast-forwards in 1 attempt; A's push is
+  rejected, so 2 attempts and 1 rebuilt commit; the remote tip's parent is
+  B's tip, so nothing was rewritten; message, author name and email, and the
+  author date `1700000000 +0100` are kept; local `ideas` equals the new
+  remote tip); same-path conflict (`ConflictError` naming the path, remote
+  and local commits unchanged); fresh clone C with only `origin/ideas`
+  (1 attempt, a fast-forward); two histories with no common commit (disjoint
+  paths: 2 attempts, 1 rebuilt, the remote keeps one root; same path:
+  conflict); a `pre-receive` hook refusal (1 attempt, no retry).
+- Push guard: with `origin` set to a bare repository in a sibling folder
+  outside the check's temporary folder, `publish` was refused by
+  `pushGuard` before Git ran ("push refused: remote "origin" is …, not a
+  path inside the temporary folder") and the outside repository had no
+  refs; a URL remote (`https://example.invalid/x.git`) was refused the same
+  way.
+- Clones: every clone in the check is made by `scratchClone`, which sets
+  `origin` at once to a bare repository inside the temporary folder (a new
+  one, or the shared one named in `origin`) and fails if it is not inside.
+  The executor made no clone of its own while debugging; all scratch
+  repositories came from `scratchRepo` or `scratchClone`.
+- Sensitivity checked by hand: with the retry regex broken, section 7 fails
+  ("not retried: [rejected] (fetch first)"); with the conflict test
+  disabled, it fails four assertions. Both edits were reverted.
+
+## 5.1 Derived states and design gaps
+
+- Built `K/bin/lib/state.mjs`: `itemStatus`, `changeState`, `ideaState`,
+  `ledgerFacts`, `latestSequence`, and the loaders (`loadChanges`,
+  `loadIdea`, `sequenceStatus`, `resolveTarget`) that read through
+  `git-store.mjs`. Nothing writes a state.
+- Created `design-gaps.md` with G1 to G10 as planned, plus G11 (an idea
+  ledger with dispositions of different outcomes), found while writing the
+  idea-state fixtures. Each entry has the passage, case, interim behaviour
+  and suggested destination.
+- Check section 11: `ok`. Fixtures cover each state row (not started,
+  underway, delivered, dropped, two changes agreeing and disagreeing; archived,
+  active by branch, active by folder, unknown; closed by each outcome,
+  realized, not started, started, became, no intent, mixed outcomes). The
+  check reads `design-gaps.md` and fails if an `undetermined`/gap result names
+  an id not listed there, or if G4, G5, G6 or G11 has no fixture.
+
+## 5.2 Sequence status and the replay
+
+- Built `K/bin/sequence-status.mjs` (`--repo`, `--idea`, `--default`,
+  `--remote`, `--json`; read-only; exit 0, 1, 2). It prints, per sequence,
+  the idea, version and `ideas` commit read, then one line per item with
+  its status and the change behind it with the commit its ledger was read at.
+- Check section 8: `ok`. The clone is made by `scratchClone` (`origin`
+  repointed at a bare repository in the temporary folder at once), `main`
+  switched to `001383614`, every other local branch and every
+  remote-tracking ref deleted. The sequence is written on `ideas` through
+  `commitFiles`; the archived ledgers are committed on `main`; the two change
+  branches are created at `main`, never checked out, and written with
+  `commitFiles`; `adopt-placement-decision` is pushed (after `pushGuard`),
+  fetched, and deleted locally so it exists only as `origin/...`. Result:
+  4 delivered (B1, B1b, B3, C1), 2 underway (P, C2), 11 not started, and the
+  synthetic item dropped. The check also asserts refs and the working tree
+  are unchanged by the command, and that `--idea` and `--json` work.
+- Printed output of the replay (`node bin/check-records.mjs --section=8 --show`):
+
+```
+action-framework · sequence version 2 · ideas read at 5e0ee66fd (local)
+  1. B1. Hand-rendered card run — delivered — runtime-hand-rendered-card-run (archived, completed; ledger read at 06c13ed69 archive)
+  2. B1b. Card efficiency (phase 2) — delivered — runtime-card-efficiency (archived, completed; ledger read at 06c13ed69 archive)
+  3. B3. Git and Pi spike — delivered — runtime-git-pi-spike (archived, completed; ledger read at 06c13ed69 archive)
+  4. C1. Renderer, parser and invariant checker — delivered — runtime-renderer-parser-checker (archived, completed; ledger read at 06c13ed69 archive)
+  5. P. Where ideas and changes live in Git — underway — adopt-placement-decision (active; ledger read at a99eab517 published)
+  6. W1. Weight design: catalogue, rule delivery and the budget — not started
+  7. W2. Renderer, parser and checker for the lighter design — not started
+  8. C2. Ledger layer — underway — build-ledger-layer (active; ledger read at c051fb16f local)
+  9. C3. Planning action commands and route commits — not started
+  10. S. The session interface and the Paseo adapter — not started
+  11. C4. `change.write` and `review.planning` with the acceptance preview — not started
+  12. E. Two experiments on a written plan: re-entry (B2) and the cheap executor (B5) — not started
+  13. C5. Execute and delivery, including re-entry and `execution-stop` — not started
+  14. C6. `change.complete`, `review.dispose` routing and cleanup — not started
+  15. R2. The routing adapter and related ideas — not started
+  16. C9. The front end stays read-only — not started
+  17. C7. Governed cutover — not started
+synthetic · sequence version 2 · ideas read at 5e0ee66fd (local)
+  1. S1. Kept — not started
+  2. S2. Dropped — dropped
+```
+
+## 6.1 The grouped view
+
+- Built `K/bin/lib/view.mjs` (`parseOf`: the `of:` grammar of D8; `buildView`;
+  `renderView`) and `record.mjs view <file>… [--json]` (validates each file
+  first; exit 0, 1, 2).
+- Confirmed each row of D8's table against the examples before writing the
+  check: all eight rows hold as written; no correction was needed. Two
+  details D8's prose did not spell out and the examples needed: an entry is
+  cited by its own `of:` property and by its review lines' `of:` lines (the
+  view says which: "the entry" and/or "line <label>"); `change › tasks v1
+  task 3` and `against …` are kept as trailing text.
+- Check section 9: `ok` (the eight rows; the grammar cases including
+  names carried across a list, plural names, ranges with `to` and `–`, a
+  note holding a comma, `review <n> line <m>`, and unresolved text; a
+  `## Supersedes` section naming an earlier report; references resolved
+  across two files and external ones listed by text).
+- `node bin/record.mjs view templates/examples/change-ledger-run.md`
+  (exit 0):
+
+```
+templates/examples/change-ledger-run.md · change-ledger · 10 entries
+  1 · origin · change.propose / meaning written: single change from idea export-footnotes; no sequence item
+  2 · review · change.write / plan written: corrected once (task 3's proof); pass after the correction
+    cited by: 3 (review, the entry and line plan-faithful)
+    cites: change › specs v1 (external); change › tasks v1 (external); change › drafts v1 (external); change › proposal v1 (external); change › design v1 (exter
+  3 · review · review.planning / plan passed: pass; execution starts under the approval of the meaning
+    cites: idea › intent v3 (external); research › plan 2 (external); research › report 3 (external); idea-ledger entry 2 (external); idea-ledger entry 5 (external)
+  4 · evidence · change.execute / tasks done: passed at d8e4f21
+    cited by: 8 (review, the entry and line review-delivery, outcome-evidenced); 9 (acceptance, the entry)
+  5 · evidence · change.execute / tasks done: failed once (fixture line endings), corrected, passed at d8e4f21
+    cited by: 8 (review, the entry and line review-delivery, outcome-evidenced); 9 (acceptance, the entry)
+  6 · evidence · change.execute / tasks done: done at d8e4f21; the strict documentation build passes
+    cited by: 8 (review, the entry and line review-delivery, documents-match-plan, outcome-evidenced); 9 (acceptance, the entry)
+  7 · evidence · change.execute / tasks done: the tests that cover the delivery pass on the staged delivery
+    cited by: 8 (review, the entry and line review-delivery)
+  8 · review · review.delivery / delivery passed: pass; evidence per done item recorded
+    cited by: 9 (acceptance, the entry)
+    cites: change › tasks v1 (external); change › specs v1 (external); change › design v1 (external); change › drafts v1 (external); entry 4; entry 5; entry 6; en
+    unresolved: the delivery at d8e4f21; the delivered `docs/export.md` and the changelog at d8e4f21
+  9 · acceptance · change.complete / archived: accepted, done item 2 on the owner's observation; completion approved
+    cites: entry 8; entry 4; entry 5; entry 6
+  10 · completion · change.complete / archived: archived, specs synchronized, pre-integration check: none declared; success measure 2 pending
+  evidence by task:
+    1: entries 4
+    2: entries 5
+    3: entries 6
+    none: entries 7
+  external references (not in the files given):
+    change › specs v1 — cited by 2 (review, the entry and line review-plan-fidelity); 3 (review, the entry and line plan-faithful); 8 (review, the entry and line revi
+    change › tasks v1 — cited by 2 (review, the entry and line review-plan-fidelity); 3 (review, the entry and line done-items-reached, plan-faithful, envelope-and-se
+    change › drafts v1 — cited by 2 (review, the entry and line review-plan-fidelity); 3 (review, the entry and line plan-faithful); 8 (review, the entry and line doc
+    change › proposal v1 — cited by 2 (review, the entry and line meaning-still-holds); 3 (review, the entry and line solution-follows)
+    change › design v1 — cited by 2 (review, the entry and line meaning-still-holds); 3 (review, the entry and line solution-follows, done-items-reached, plan-faithfu
+    idea › intent v3 — cited by 2 (review, the entry and line review-plan-fidelity); 3 (review, the entry and line objective-sound, research-settled, solution-follows
+    research › plan 2 — cited by 3 (review, the entry and line research-settled)
+    research › report 3 — cited by 3 (review, the entry and line research-settled, solution-follows)
+    idea-ledger entry 2 — cited by 3 (review, the entry and line research-settled)
+    idea-ledger entry 5 — cited by 3 (review, the entry and line solution-follows, envelope-and-sequence)
+```
+
+## 7.1 Follow-ups: add and list
+
+- Built `K/bin/lib/follow-ups.mjs` (`addFollowUp`, `listFollowUps`,
+  `checkNote`, the five filters) and `K/bin/follow-up.mjs` (`add`, `list`;
+  exit 0, 1, 2). `buildEntry` now accepts an empty `note` for a follow-up
+  (its note starts empty). Drafts are `follow-ups/<id>.md` in the checkout;
+  committed follow-ups are read from the `ideas` tip. Nothing is committed.
+- In a temporary repository (removed afterwards), by hand:
+  - `add --for 'idea x' --slug the-slug …` printed `2026-11-18-the-slug` and
+    wrote a draft whose header has the fixed keys, `for: idea x`,
+    `status: unconfirmed`, `authority: none yet`, an empty `note:`, and
+    exactly nine `## ` headings (counted: 9). `record.mjs read` (reader and
+    catalogue validation) accepted it.
+  - The same `add` again on the same day printed
+    `2026-11-18-the-slug-2`; with `--owner` and `--change c1` it was
+    `open`, with `authority: yes do it` and `change: c1` in the header.
+  - `add` with a note holding only `## Primary target` was refused, exit 1,
+    with a line naming the nine headings and what the note had; no file was
+    written.
+  - `list` showed both drafts as `[uncommitted]`, with id, status, `for`,
+    origin, summary and the owner's words.
+- The filters (`--for`, `--origin`, `--new-idea`, `--unconfirmed`,
+  `--orphaned`) are built; check section 10 (task 7.2) exercises each.
+
+## 7.2 Follow-ups: point, done, drop
+
+- Added `pointFollowUp`, `doneFollowUp`, `dropFollowUp` to `follow-ups.mjs`
+  and the three verbs to `follow-up.mjs`. Each copies the committed file into
+  the drafts when no draft exists, changes only the header lines D9 names
+  through `setHeader` (the writer's lossless serializer keeps everything
+  else), and validates the result. `note` takes one ` · ` clause per
+  addition (gap G1). A done or dropped follow-up, a missing id, an empty
+  owner's words and a bad target are refused.
+- Check section 10: `ok` (and `node bin/check-records.mjs` ends `0 problems`
+  with sections 1 to 11 `ok`). It uses a scratch repository with `main`, a
+  bare remote in the temporary folder and a worktree on `change/x`:
+  - `add` in the worktree (no owner words: `unconfirmed`); the main checkout
+    sees nothing before the commit (G10); commit with `commitFiles` on
+    `ideas`; `list --unconfirmed` from the main checkout shows exactly the
+    two unconfirmed ids.
+  - Each filter returns exactly the expected ids: `--for` (two targets),
+    `--origin` (change and idea), `--new-idea`, `--unconfirmed`, and
+    `--orphaned` = the follow-up for a closed idea (withdrawn), the one for a
+    name that matches no idea, and the one for an archived change, while
+    follow-ups for an active change, a live idea and a new idea are not
+    orphaned.
+  - `point` (copy from committed; changed lines `authority`, `for`, `status`,
+    `note`; the same target again adds no clause; a second target appends one
+    clause to the one `note` line), `done` and `drop` (changed lines `status`,
+    `note`); the body is byte-identical in each; the six refusals above.
+  - After the verbs the filters reflect the drafts; the drafts are committed,
+    `ideas` is published through `pushGuard`, and a second clone with only
+    `origin/ideas` lists all eight with none uncommitted and returns the same
+    ids for `--unconfirmed`, `--new-idea`, `--orphaned` and `--for`. The
+    command's `--orphaned --json` output matches.
+- Defect found by section 10 and fixed: committed ids were cut one character
+  too early (`slice(10)` left a leading `/`); now `slice(11)`.
+
+## 8.1 K/README.md
+
+- Added four rows to the "What is here" table (`bin/record.mjs`,
+  `bin/sequence-status.mjs`, `bin/follow-up.mjs`, `bin/check-records.mjs`)
+  and a "Records" section (before "Where the rest went") that names the
+  three commands and the check, in the style of "Render a card".
+- Every command in the section was run from `openspec-kit2/` as printed:
+  `record.mjs read` and `view` on the examples (exit 0); `record.mjs write`
+  to `/tmp/demo-ledger.md` ("wrote entry 1") then `read` of that file
+  (removed afterwards); `sequence-status.mjs --repo ..` ("no ideas branch
+  found … no sequences.", exit 0); `follow-up.mjs list --repo ..` ("no
+  follow-ups.", exit 0); `check-records.mjs` (`0 problems`).
+- Defect found by running the README's `write` command and fixed in
+  `record.mjs`: `--idea` was always taken as the target, so the change
+  origin entry (target `change`, property `idea`) could not be written from
+  the command line. The target is now the entry's own target key; the other
+  flag is a property.
+
+## 8.2 design-gaps.md complete
+
+- Added G12 (what `point`, `done` and `drop` do to a follow-up that is
+  already done or dropped), found while building 7.2. `design-gaps.md` now
+  lists G1 to G12.
+- Added the gap id to the code of every interim choice: G3 and G9 (`add` in
+  `follow-ups.mjs`), G8 and G10 (`listFollowUps`), G12 (the verbs), G1 (the
+  note clauses), G2, G4, G5, G6, G7, G11 (`state.mjs`). `grep -on "G[0-9]\+"
+  bin/lib/*.mjs` gives ids G1 to G12, each at least once, and none outside
+  the file's list. Section 11 now fails if a `bin/lib` file names a gap the
+  file does not list or if a gap has no code path; it prints `ok`.
+- The `unknown` results in `loadIdea` (no ideas branch, no records) are not a
+  gap: D9 counts a name that matches no idea as orphaned. A comment says so.
+
+## 8.3 P's status and the comparison with D11
+
+- **P's status:** archived. After `git fetch origin`, `origin/main` holds
+  `openspec/changes/archive/2026-11-18-adopt-placement-decision/`, and the
+  roadmap's P entry reads `Done`. This branch's base (`001383614`) does not
+  contain it. Adopted text read on `origin/main`: `framework.md` (the
+  follow-up helper, `active-changes`, "Orphaned follow-ups"),
+  `schema/action-schema.md` §7 "Where a commit lands", and
+  `docs/infrastructure-requirements.md` §3 (drafts, "How an idea moves
+  through git").
+- **Comparison with D11's five points:**
+  1. Drafts in working-tree `ideas/` and `follow-ups/`: **matching.** The
+     default branch's `.gitignore` lists `/ideas/` and `/follow-ups/`; a draft
+     is written in the checkout of its target. Built: drafts in the current
+     checkout's `follow-ups/`.
+  2. Commits to `ideas` by B3's method with the old-tip guard and a rebuild
+     on a moved tip: **different.** The method matches (`hash-object`,
+     temporary index, `commit-tree`, `update-ref` with the old tip). The
+     rebuild rule differs: P rebuilds only when the new commits "touch none of
+     the route's paths" and otherwise stops naming the paths. `commitFiles`
+     decides by blob: a path another session changed to the same content, or
+     to something else and back, is treated as not touched; P's text would
+     stop on both. The stop-and-name behaviour for a real clash matches.
+  3. Publish retried after a fetch and a rebuild, never forced: **different
+     only through point 2.** The never-forced push, the fetch on rejection and
+     the stop after a few tries match; the same-path test in `publishBranch`
+     is the blob test of point 2.
+  4. Active changes read from `change/*` branches, local and published,
+     without a checkout: **different in one rule.** The branch part matches
+     `active-changes` (local and remote-tracking `change/<name>`, not
+     contained in the default). `state.mjs` also counts a change active when
+     `openspec/changes/<name>/` exists at the default ref, the placement
+     before P. P's text says a change's folder "exists only on that branch"
+     until completion, so that fallback is not in the adopted text.
+  5. `archive/` branches excluded: **matching.** Only `refs/heads/change/` and
+     `refs/remotes/<remote>/change/` are read.
+- **Result:** points 2 (with 3) and 4 differ, so D11 makes this a blocker
+  for a bounded Change Update by the planner. Nothing was changed to fit P.
+  Candidate corrections for the planner to plan: make `commitFiles` and
+  `publishBranch` stop when any new commit touched a route path; remove the
+  default-ref folder rule from `changeState`; and, from P's
+  `archive/change/<name>` branch, let `changeState` report a withdrawn change
+  (closing G4).
+- **Gaps that bear on P, for the planner to raise with the owner:**
+  - **G4** (a withdrawn change cannot be derived): P now answers it with
+    `archive/change/<name>` and the orphaned rule, so G4's interim `unknown`
+    can be replaced.
+  - **G10** (drafts visible in the current checkout only): P leaves how the
+    next action reads uncommitted drafts to roadmap item A1d (command
+    `follow-up`).
+  - **G8** (a concurrent change to a follow-up between draft and commit):
+    P's rule that a rebuild never overwrites another session's write is the
+    adopted answer; it bears on point 2.
+  - **G7** (a realized idea is not closed): P's "Orphaned follow-ups" text
+    says "closed idea" without defining realized.
+
+## 8.4 Full check set
+
+Run from `openspec-kit2/` on the uncommitted tree (checkpoint follows):
+
+- `node bin/check-records.mjs`: exit 0, sections 1 to 11 `ok`, `0 problems`.
+- `node bin/check-framework.mjs`: exit 0, 41 `ok`, 0 FAIL.
+- `node bin/check-server.mjs`: exit 0, `0 problems`.
+- `openspec validate build-ledger-layer --strict`: "Change 'build-ledger-layer'
+  is valid".
+
+check-records output:
+
+```
+ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged
+ok   2. examples round-trip: every example entry parses, validates and writes back unchanged
+ok   3. refusals: a duplicate key, an undeclared property, the old report kind and a duplicate item field are 
+ok   4. numbering and versions: ledger entries get 1, 2, 3; the next idea artifact entry is version 4; refusal
+ok   5. change branch read: ledgers on unmerged local and published-only branches are read without a checkout
+ok   6. guarded commit: a moved tip is retried, a same-path write is a conflict, a clone with only origin/idea
+ok   7. publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, hook refusals 
+ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underw
+ok   9. grouped view: every row of D8's table holds for the examples; the of: grammar; unresolved and external
+ok   10. follow-ups: add in a worktree, commit with commitFiles, list from main and a second clone, every filt
+ok   11. derived states: every row of D6 has a fixture, and every undetermined result names a gap listed in de
+0 problems
+```
+
+## 9.1 W1 status: planned blocker recorded
+
+- **Unmet condition: W1 is not adopted.** On `origin/main` (fetched at this
+  task) W1's roadmap entry reads `Proposed`; no W1 change is under
+  `openspec/changes/` or its `archive/`. A branch `change/weight-design-catalogue`
+  exists locally, at the merge commit `816f08697` with no change of its own, so
+  W1's change is started but not planned, built or archived.
+- **Delivered (groups 1 to 8):** all tasks 1.1 to 8.4 are ticked. The code is
+  `openspec-kit2/bin/{record,sequence-status,follow-up,check-records}.mjs` and
+  `bin/lib/{records,git-store,state,view,follow-ups}.mjs`; the `basis` rename
+  is in F, the templates, the examples and the checker; `design-gaps.md`
+  lists G1 to G12; the README has the "Records" section. The full check set
+  is recorded under 8.4. The commit is this change's first `execute:` commit,
+  at the branch tip when this record was made; the return packet names its
+  hash.
+- **Next step (the planner's):** a Change Update after W1's adoption that
+  (1) plans H9, H17 and the ledger and follow-up facts from W1's text; (2)
+  compares the built parts with W1's and P's adopted text and plans any
+  difference: P's differences are already recorded under 8.3 (the
+  touch-none-of-its-paths rule in `commitFiles` and `publishBranch`, and the
+  default-ref folder rule in `changeState`; G4 can now be answered from
+  `archive/change/<name>`); and (3) reruns the full check set on a base that
+  contains P and W1 (D10). The base `001383614` does not contain P.
+  `check-records.mjs` section 8 reads that base, so the rerun on a new base
+  must keep that section's source commit or replace it on purpose.
+- **Gaps that bear on W1, for the planner to raise with the owner:**
+  - **G2** (the form of the origin entry's `item` value): W1's definition of
+    `sequence.item-status` should fix it.
+  - **G9** (`add` takes its header from the caller because session labels do
+    not exist yet): W1's facts for the follow-up list and C3's
+    `session-label` decide it.
+  - Also touching W1's facts: G6 (an item named by changes that disagree), G5
+    and G11 (idea states), G1 (the one-line `note`), G3 (the `route` of an
+    `add`).
+- This task did not build any W1 part.
+
+## Writing-target reconciliation
+
+Same-context rewrite pass over the new or revised durable writing: the
+`K/README.md` "Records" section and table rows, and `design-gaps.md`
+(G1 to G12). Each was reread for its reader (kit maintainers and C3's
+builders; the owner at acceptance). Commands, identifiers, gap ids, quoted
+passages and header fields were kept as written. Wording was unchanged
+beyond what is in the entries above; no meaning, scope or authority changed,
+and no ambiguity was left open for the parent workflow. Source code comments
+and `evidence.md` entries are working records, not rewritten targets.

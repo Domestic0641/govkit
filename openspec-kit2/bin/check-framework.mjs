@@ -65,10 +65,10 @@ run('parser forms: two-record contingency', () => {
 
 run('parser forms: property values', () => {
   const e = doc.information.find(i => i.id === 'research')?.entries.find(x => x.name === 'report'), v = e?.propValues ?? [], p = [];
-  const kind = v.find(x => x.name === 'kind'), outcome = v.find(x => x.name === 'outcome');
-  if (JSON.stringify(kind?.values) !== '["answered","supplied"]') p.push('kind: values not read');
+  const basis = v.find(x => x.name === 'basis'), outcome = v.find(x => x.name === 'outcome');
+  if (JSON.stringify(basis?.values) !== '["answered","supplied"]') p.push('basis: values not read');
   if (JSON.stringify(outcome?.values) !== '["answered","stopped at the budget","blocked"]' || outcome?.note !== 'answered reports only') p.push('outcome: values or note not read');
-  if (JSON.stringify(e?.properties) !== '["kind","outcome"]') p.push('properties is no longer the list of names');
+  if (JSON.stringify(e?.properties) !== '["basis","outcome"]') p.push('properties is no longer the list of names');
   return p; });
 
 run('parser forms: preamble topics', () => {

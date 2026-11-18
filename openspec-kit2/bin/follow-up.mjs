@@ -1,0 +1,70 @@
+// Writes and lists the files of the project's follow-up list (design D9). Run it from the checkout where the action runs.
+// Usage: node bin/follow-up.mjs add … | list …   (see `node bin/follow-up.mjs help`)
+// Exit codes: 0 success; 1 refused or failed (one line on stderr names the cause); 2 unknown command or option.
+import {readFileSync} from 'node:fs';
+import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
+
+const USAGE = `usage:
+  node bin/follow-up.mjs add --for "<idea slug|change name|new idea: working name>" --slug <slug> --summary "<one line>" --note-file <file> [--owner "<words>"] [--idea <slug> | --change <name>] --action … --route … --session … --source … --purpose … --base … [--date yyyy-mm-dd] [--repo <path>] [--json]
+  node bin/follow-up.mjs list [--for <target> | --origin <target> | --new-idea | --unconfirmed | --orphaned] [--repo <path>] [--default <ref>] [--remote <name>] [--json]
+  node bin/follow-up.mjs point <id> "<destination>" --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
+  node bin/follow-up.mjs done <id> --by "<target>" --ref "<entry or commit>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
+  node bin/follow-up.mjs drop <id> --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
+  (a target is "idea <slug>", "change <name>" or "new idea: <working name>")`;
+const BOOL = new Set(['json', 'new-idea', 'unconfirmed', 'orphaned']);
+const bad = m => Object.assign(new Error(m), {code: 2});
+function parse(argv, known, positional = 0) {
+  const flags = {}, rest = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) { if (rest.length >= positional) throw bad(`unexpected argument "${a}"`); rest.push(a); continue; }
+    const name = a.slice(2);
+    if (!known.includes(name)) throw bad(`unknown option ${a}`);
+    if (BOOL.has(name)) { flags[name] = true; continue; }
+    if (argv[i + 1] === undefined) throw bad(`option ${a} needs a value`);
+    flags[name] = argv[++i];
+  }
+  if (rest.length < positional) throw bad(`missing argument${positional - rest.length > 1 ? 's' : ''}`);
+  Object.defineProperty(flags, '_', {value: rest, enumerable: false});
+  return flags;
+}
+const opts = f => ({...(f.default ? {defaultRef: f.default} : {}), ...(f.remote ? {remote: f.remote} : {})});
+const show = (f, r, verb) => f.json ? JSON.stringify(r) : `${r.id}: ${verb}; status ${r.status}, for ${r.for}${r.copied ? ' (copied into the drafts)' : ''}`;
+export const commands = {
+  point(argv) {
+    const f = parse(argv, ['owner', 'repo', 'default', 'remote', 'json'], 2);
+    if (!f.owner) throw bad('point needs --owner');
+    return show(f, pointFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], destination: f._[1], owner: f.owner, opts: opts(f)}), 'pointed');
+  },
+  done(argv) {
+    const f = parse(argv, ['by', 'ref', 'repo', 'default', 'remote', 'json'], 1);
+    if (!f.by || !f.ref) throw bad('done needs --by and --ref');
+    return show(f, doneFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], by: f.by, ref: f.ref, opts: opts(f)}), 'done');
+  },
+  drop(argv) {
+    const f = parse(argv, ['owner', 'repo', 'default', 'remote', 'json'], 1);
+    if (!f.owner) throw bad('drop needs --owner');
+    return show(f, dropFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], owner: f.owner, opts: opts(f)}), 'dropped');
+  },
+  add(argv) {
+    const f = parse(argv, ['for', 'slug', 'summary', 'note-file', 'owner', 'idea', 'change', 'action', 'route', 'session', 'source', 'purpose', 'base', 'date', 'repo', 'default', 'remote', 'json']);
+    for (const k of ['for', 'slug', 'summary', 'note-file', 'action', 'route', 'session', 'source', 'purpose', 'base']) if (!f[k]) throw bad(`add needs --${k}`);
+    const r = addFollowUp({repo: f.repo ?? process.cwd(), for: f.for, slug: f.slug, summary: f.summary, noteText: readFileSync(f['note-file'], 'utf8'), owner: f.owner,
+      header: {idea: f.idea, change: f.change, action: f.action, route: f.route, session: f.session, source: f.source, purpose: f.purpose, base: f.base, date: f.date}, opts: opts(f)});
+    return f.json ? JSON.stringify(r) : r.id;
+  },
+  list(argv) {
+    const f = parse(argv, ['for', 'origin', 'new-idea', 'unconfirmed', 'orphaned', 'repo', 'default', 'remote', 'json']);
+    const chosen = ['for', 'origin', 'new-idea', 'unconfirmed', 'orphaned'].filter(k => f[k]);
+    if (chosen.length > 1) throw bad(`one filter at a time: ${chosen.map(k => '--' + k).join(', ')}`);
+    const list = listFollowUps({repo: f.repo ?? process.cwd(), filters: {for: f.for, origin: f.origin, newIdea: f['new-idea'], unconfirmed: f.unconfirmed, orphaned: f.orphaned}, opts: opts(f)});
+    return f.json ? JSON.stringify(list, null, 2) : renderList(list);
+  },
+};
+const [cmd, ...args] = process.argv.slice(2);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  if (!cmd || cmd === 'help' || cmd === '--help') { console.log(USAGE); process.exit(cmd ? 0 : 2); }
+  if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${USAGE}`); process.exit(2); }
+  try { console.log(commands[cmd](args)); }
+  catch (e) { console.error(e.code === 2 ? `${e.message}\n${USAGE}` : e.message.split('\n')[0]); process.exit(e.code === 2 ? 2 : 1); }
+}

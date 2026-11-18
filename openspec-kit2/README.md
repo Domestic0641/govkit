@@ -22,6 +22,10 @@ read-only.
 | `bin/framework-server.mjs` | The read-only front end (see below). |
 | `bin/check-server.mjs` | A smoke test for the front end. |
 | `bin/render.mjs` | Prints one action as the card an agent works from, or its parse as JSON (see below). |
+| `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
+| `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
+| `bin/follow-up.mjs` | Adds, lists, points, finishes and drops follow-ups (see "Records"). |
+| `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
 | `bin/check-framework.mjs` | Checks `framework.md`: the round trip, the invariants, the failing examples and the rendered cards. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
@@ -60,6 +64,38 @@ node bin/check-framework.mjs               # every check; exit 1 on any FAIL
 The card has a slot for the run block and one for each fact's value; the
 command that runs the action fills them. `render.mjs` reads `framework.md` and
 `templates/` only and never writes.
+
+## Records
+
+The ledger layer writes and reads the records the templates describe (idea and
+change ledgers, the idea artifact, research, follow-ups). It uses Node
+built-ins and Git only, writes only what a command names, and reads Git
+objects without a checkout. Run these from `openspec-kit2/`:
+
+```
+node bin/record.mjs read templates/examples/idea-run.md        # entries of a record file, checked against the templates
+node bin/record.mjs view templates/examples/change-ledger-run.md   # each entry with what refers to it, evidence by task
+node bin/record.mjs write --file /tmp/demo-ledger.md --record change-ledger --kind origin --change demo \
+  --action change.propose --route "meaning written" --session s1 --source "the idea" \
+  --purpose "start the change" --authority "none needed" --base abc1234 --summary "one line" \
+  --idea none --item none                                       # appends entry 1, 2, 3… in the template's key order
+node bin/sequence-status.mjs --repo ..                          # sequence items: not started, underway, delivered, dropped
+node bin/follow-up.mjs list --repo ..                           # committed follow-ups and drafts
+node bin/check-records.mjs                                      # every check; exit 1 on any problem
+```
+
+`record.mjs` also commits files to a branch without checking it out
+(`commit`) and publishes the `ideas` branch with a retry that never forces
+(`publish`); `node bin/record.mjs help` shows every form. `follow-up.mjs`
+has five verbs: `add`, `list`, `point`, `done` and `drop` (`node
+bin/follow-up.mjs help`). State is always derived from the records and
+never written. Cases the design text does not settle are listed in
+`design-gaps.md` of the change `build-ledger-layer`, and the tools report them
+as `undetermined` with the gap id.
+
+`check-records.mjs` works in a temporary folder and never pushes outside it.
+Its replay of the roadmap `action-framework` at commit `001383614` reads
+this repository's history.
 
 ## Where the rest went
 

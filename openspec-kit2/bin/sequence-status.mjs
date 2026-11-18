@@ -1,0 +1,37 @@
+// Prints the derived status of each sequence item and the change behind it (design D7). Read-only: it reads Git objects without a
+// checkout and writes nothing. Nothing is recalled: the status is derived at the commits it prints.
+// Usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]
+// Exit codes: 0 success; 1 a Git step failed (one line on stderr); 2 unknown option or missing value.
+import {sequenceStatus} from './lib/state.mjs';
+
+const USAGE = 'usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]';
+export function render(r) {
+  if (!r.ideas) return 'no ideas branch found (local or published): no sequences.';
+  const short = c => (c ?? '').slice(0, 9), lines = [];
+  for (const s of r.sequences) {
+    lines.push(`${s.idea} · sequence version ${s.version} · ideas read at ${short(r.ideas.tip)} (${r.ideas.source})${r.ideas.diverged ? ' · local and published ideas have diverged; the other tip was not read' : ''}`);
+    for (const i of s.items) {
+      const behind = i.changes.map(c => `${c.name} (${c.state}${c.completed ? ', completed' : ''}; ledger read at ${c.reads.map(x => `${short(x.tip)} ${x.source}`).join(', ') || 'nothing'})`).join('; ');
+      lines.push(`  ${i.number}. ${i.name} — ${i.status}${i.gap ? ` (${i.gap}: ${i.note})` : ''}${behind ? ` — ${behind}` : ''}`);
+    }
+  }
+  return lines.length ? lines.join('\n') : 'no sequences found.';
+}
+function main(argv) {
+  const f = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--json') { f.json = true; continue; }
+    const name = a.startsWith('--') ? a.slice(2) : null;
+    if (!['repo', 'idea', 'default', 'remote'].includes(name)) throw Object.assign(new Error(`unknown argument "${a}"`), {code: 2});
+    if (argv[i + 1] === undefined) throw Object.assign(new Error(`option ${a} needs a value`), {code: 2});
+    f[name] = argv[++i];
+  }
+  if (!f.repo) throw Object.assign(new Error('--repo is required'), {code: 2});
+  const r = sequenceStatus(f.repo, {idea: f.idea, ...(f.default ? {defaultRef: f.default} : {}), ...(f.remote ? {remote: f.remote} : {})});
+  return f.json ? JSON.stringify(r, null, 2) : render(r);
+}
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try { console.log(main(process.argv.slice(2))); }
+  catch (e) { console.error(e.code === 2 ? `${e.message}\n${USAGE}` : e.message.split('\n')[0]); process.exit(e.code === 2 ? 2 : 1); }
+}
