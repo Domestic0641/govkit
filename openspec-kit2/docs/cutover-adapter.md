@@ -1,6 +1,8 @@
-# Adapter
+# Cutover adapter
 
-What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions. Each item names the draft text that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in today's kit (v1).
+This document belongs to the design text `../framework.md`: the rules, commands and helpers it names are items of that file.
+
+What replaces each part of today's Governance routing at cutover. Cutover is a straight replacement: none of today's routing runs beside the actions. Each item names the rule, command or helper of `framework.md` that carries it. Until cutover, today's working modes, frame confirmation and footer stay as they are in today's kit (v1).
 
 ## A1 · Target kinds
 
@@ -25,7 +27,7 @@ Not entered on owner direction (`routing.entry-action`, "Not owner entries"): `c
 
 ## A3 · Owner feedback
 
-Owner feedback on drafted or approved work is written as an open review line and sent to `review.dispose` (`routing.feedback`). The adopted text of `framework.md` calls this `feedback.routing`. Feedback about a target other than the one being worked on is noted as a follow-up for that target (preamble `follow-ups`, "Feedback about another target"). Its writes are the record template's and the route's.
+Owner feedback on drafted or approved work is written as an open review line and sent to `review.dispose` (`routing.feedback`). `framework.md` also names this destination `feedback.routing`. Feedback about a target other than the one being worked on is noted as a follow-up for that target (preamble `follow-ups`, "Feedback about another target"). Its writes are the record template's and the route's.
 
 ## A4 · Route elsewhere
 

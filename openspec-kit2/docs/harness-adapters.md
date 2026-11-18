@@ -1,14 +1,16 @@
 # Harness adapters
 
-An adapter is the part of `osgk session` that speaks to one harness. The operations above are the same for every harness; only the adapter differs. Which adapter an installation uses is a setting of that installation, and no rule or command text depends on the choice. There are three tables. Pi was the first adapter designed. Claude Code is not built. Paseo is the adapter that the owner's installation uses (owner, 2026-11-16).
+This document belongs to the design text `../framework.md`: the operations are those of its command `session`, and the rules it names are items of that file.
+
+An adapter is the part of `osgk session` that speaks to one harness. The operations of command `session` are the same for every harness; only the adapter differs. Which adapter an installation uses is a setting of that installation, and no rule or command text depends on the choice. There are three tables. Pi was the first adapter designed. Claude Code is not built. Paseo is the adapter that the owner's installation uses (owner, 2026-11-16).
 
 No adapter's titles, names or labels are ever read as the record. What a session did is read from the commits and the target's records. What a session is, its label, its profile and the session that started it, is stored with the session. A harness's own titles and labels only show these.
 
-Each table also says what the harness's own list of sessions can show of the layout that `sessions.launches`, "Where a session runs", asks of the owner's display. Nothing below is built, and nothing was run for this design.
+Each table also says what the harness's own list of sessions can show of the layout that `sessions.launches`, "Where a session runs", asks of the owner's display. Nothing below is built, and nothing was run when these tables were written.
 
 ## Pi
 
-Pi 1.5.2. The files named are in Pi's installed documentation, `~/.local/share/node-runtime/lib/node_modules/@earendil-works/pi-coding-agent/docs/`. "Proven by B3" means the runtime's B3 spike showed it (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`; Pi 1.2.0, with no model called). Everything else is "documented, not proven here": the runtime proves it live when it builds the adapter, and a gap found then comes back to this design as a correction. The adapter reads and writes through command `session`.
+Pi 1.5.2. The files named are in Pi's installed documentation, `~/.local/share/node-runtime/lib/node_modules/@earendil-works/pi-coding-agent/docs/`. "Proven by B3" means the runtime's B3 spike showed it (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`; Pi 1.2.0, with no model called). Everything else is "documented, not proven here": the runtime proves it live when it builds the adapter, and a gap found then comes back to this document as a correction. The adapter reads and writes through command `session`.
 
 | Operation | What it needs | What Pi provides | Where Pi documents it | Status |
 |---|---|---|---|---|
@@ -45,7 +47,7 @@ Pi 1.5.2. The files named are in Pi's installed documentation, `~/.local/share/n
 
 ## Claude Code
 
-Claude Code 2.1.321. Not built: no Claude Code adapter is part of this design or of the runtime's work. The table says what such an adapter would need for each operation, from `claude --help`. "Gap" marks something `claude --help` does not show.
+Claude Code 2.1.321. Not built: no Claude Code adapter is part of the design text or of the runtime's work. The table says what such an adapter would need for each operation, from `claude --help`. "Gap" marks something `claude --help` does not show.
 
 | Operation | What it needs | What a Claude Code adapter would use | Status |
 |---|---|---|---|
@@ -97,7 +99,7 @@ Nothing was run against a session for these tables, and no workspace was made. T
 | `start`, `branch` | Look for an open session with the same target, action and profile | Git, as for every adapter; and `paseo ls --json --label key=value`, which lists agents by label and so finds a session that has committed nothing | The listing by label: proven by today's kit, for a change's planner and executor. Labels for the action and for every profile: new |
 | `branch` | Start a session from a copy of an idle session's conversation, also on another model | **Gap.** Paseo's help text shows no command that copies an agent's conversation into a new agent. One way that could work: the provider copies its own session, as its table says, and `paseo import <id> --provider <provider> --cwd <path>` takes the copy in as an agent | Gap. `paseo import` is documented, and its help shows no option for a workspace or a model. Until the runtime proves a way, `branch` returns `cannot-branch`, and the caller starts a fresh session |
 | `send` | Deliver a message to an idle session that the caller started, and refuse one that is in a turn | `paseo inspect <id> --json` gives the status. `paseo send <id> --prompt-file <file>` delivers, and `--no-wait` returns at once | Proven by today's kit, which sends a packet only to a session whose status is `idle` |
-| `return` | Find the target's planner session, and deliver a packet to it | `paseo ls --json --label` lists the candidates, and `paseo inspect` reads each one. The packet goes once, with `paseo send --no-wait`, to the one that is idle. Paseo holds every session's process, so a session that the owner has open is reached in the same way | Proven by today's kit, which also requires the planner to sit in the caller's worktree. Under this design the planner session works in the primary checkout, so that one check changes |
+| `return` | Find the target's planner session, and deliver a packet to it | `paseo ls --json --label` lists the candidates, and `paseo inspect` reads each one. The packet goes once, with `paseo send --no-wait`, to the one that is idle. Paseo holds every session's process, so a session that the owner has open is reached in the same way | Proven by today's kit, which also requires the planner to sit in the caller's worktree. Under the action framework the planner session works in the primary checkout, so that one check changes |
 | `wait` | Know when a turn has ended | `paseo wait <id> --timeout <seconds> --json`, which returns the status | Proven by today's kit |
 | `wait` | See that a session has stalled | The size of `paseo logs <id>`, read at each call and compared | Proven by today's kit, for a review |
 | `wait`, `read` | Read the last reply | `paseo logs <id> --filter text` | Proven by today's kit, for a review's result |

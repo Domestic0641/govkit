@@ -59,5 +59,10 @@ these files keep the earlier wording there:
 - every operation that applies the owner's answers (OP-A1 to OP-A28, in
   `ops/40-answers.md`).
 
+The two adapter documents under `openspec-kit2/docs/`,
+`cutover-adapter.md` and `harness-adapters.md`, were reworded after
+adoption by OP-C1 to OP-C8 (`conversion/adoption/ops/60-corrections.md`),
+and the retired drafts keep the sections as drafted.
+
 `framework.md` is the design text. A later correction changes
 `framework.md`, not these files.

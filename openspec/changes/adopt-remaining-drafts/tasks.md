@@ -174,7 +174,7 @@ reads for Human Acceptance 1.
 
 `C/findings.md`, round 1, and `C/plan-review.md`, "Change Review round 1".
 
-- [ ] 10.1 Correct the two adapter documents (Review Finding 3; design D8, "Later corrections").
+- [x] 10.1 Correct the two adapter documents (Review Finding 3; design D8, "Later corrections").
   - Copy `C/corrections/60-corrections.md` to `N/ops/60-corrections.md`, byte for byte (`cmp` prints nothing).
   - Run the script's `check ops`. Expected: `ok`, 442 operations. Run `apply kit`. Expected: `ok`, and `git status` shows changes only to `K/docs/cutover-adapter.md` and `K/docs/harness-adapters.md`.
   - Run the script's `verify`, saved as `C/evidence/verify-2.txt`. Expected: `ok`. Run `always-on` on `K/framework.md`. Expected: sha256 `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`, unchanged, so no live run is needed. From K, `node bin/check-framework.mjs` (41 `ok`) and `node bin/check-server.mjs` (0 problems).

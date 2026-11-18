@@ -1462,3 +1462,29 @@ cover them were run above and pass:
 
 The project's full declared pre-integration check was not run; Change
 Complete runs it.
+
+## Corrections after Change Review round 1
+
+Execute session 8 ran task group 10 at the dispositions in
+`C/plan-review.md`, "Change Review round 1" (Review Findings 1 and 3;
+Finding 2 is not a plan defect and goes to the owner).
+
+### 10.1 The adapter documents corrected (Review Finding 3)
+
+- `C/corrections/60-corrections.md` copied to `N/ops/60-corrections.md`;
+  `cmp` prints nothing.
+- `check ops`: `ok`, 442 operations. `apply kit`: `ok`; `git status`
+  shows changes only to `K/docs/cutover-adapter.md` and
+  `K/docs/harness-adapters.md` (plus the new operations file).
+- `verify`: `ok`, 442 operations applied, 52 files compared
+  ([`evidence/verify-2.txt`](evidence/verify-2.txt)).
+- `always-on` on `K/framework.md`: sha256
+  `9d4aada13704be2aedd8a7069ea7d51b9e76cb4951fdfe16f888826008383cf8`,
+  unchanged, so no live run is needed.
+- From K: `check-framework.mjs` 41 `ok` lines; `check-server.mjs`
+  `0 problems`.
+- `W/history/adopted-drafts/README.md`, "Adopted by A4b": one sentence
+  added on OP-C1 to OP-C8.
+- The new wording is the eight reviewed operations applied verbatim; no
+  further rewrite was made, since any change would depart from the
+  reviewed operations. Commit `A4b corrections`.
