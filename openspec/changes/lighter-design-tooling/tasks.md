@@ -167,7 +167,7 @@ the owner replies, the scoring rows and the limits.
   the struck rows with their reasons (the protocol, section 9, "Before
   any scored run"). Proof: every row kept names text that is on its card
   or in `R/static.md`, with the line recorded.
-- [ ] 7.5 Run the SETUP-OK preflight (the protocol, section 8). Proof:
+- [x] 7.5 Run the SETUP-OK preflight (the protocol, section 8). Proof:
   all nine items hold, each with its observation recorded. A failure of
   item 7 or 8 returns to the planner (return condition 6).
 - [ ] 7.6 Run P-full, then P-once, then P-ref, each as the protocol's
