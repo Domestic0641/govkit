@@ -159,7 +159,7 @@ Windows host.
   rehearsal sends 44 base messages and the DIRECT message in order,
   writes every file of section 7, and stops at the watchdog when the stub
   hangs.
-- [ ] 6.2 Run the hidden-path check of the protocol, section 3, then
+- [x] 6.2 Run the hidden-path check of the protocol, section 3, then
   SETUP-OK (section 5). Fix and repeat until it passes, within return
   condition 6. Then freeze: record the tip, T's built commit and the
   three sha256 values. If a fix changed a path of the manifest, rebuild T

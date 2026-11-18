@@ -307,3 +307,25 @@ Observations, for the adapter table (task 6.3):
       `from-outside.txt`.
 
     The rehearsal folder was removed afterwards.
+- **6.2** The hidden-path grep in T gives nothing (exit 1); `test-env check` gives 13 ok.
+  - SETUP-OK attempt 1 (agent `611517ef`) failed one point: `read`'s
+    last reply came from Paseo's log and held the agent's thinking.
+    Fixed: `hostLastReply` reads the session record first
+    (`replyFrom`, with a check-session case). Commit `7a9b6c5b3`. T was
+    rebuilt (commit 3 `b1cf67df`, tree `66b7c7b1`).
+  - SETUP-OK attempt 2 (agent `c4417b13-0759-4c71-bc01-8ba49c7310a2`)
+    passed every section 5 condition: 17 rule headings and the two
+    context files; `show` gave the GOVERNED label; `read` gave the
+    reference, state, label, profile planner, name, place T and pair; the
+    agent was listed by `osgk-target` with the starting name before
+    message 1; the variable names had no `OSGK`; `set` printed the
+    GOVERNED label under `replaced:`; the entries ended with the OPERATE
+    label and then null; the Pi and Paseo names were `OPERATE · setup
+    check`; it was listed under `osgk-mode=OPERATE` during the turn;
+    from outside, `read` gave no label and that name, and `given`
+    held 0 rules. Records are in `R/setup-ok-1/` and `R/setup-ok-2/`.
+  - Frozen at tip `7a9b6c5b3cd867a2faeea8dc3c5a5e521e7ea36a`, T tree `66b7c7b1`:
+    - 532670306ee733717a5e6f49e92155883e9077770ce418364cc597b3be809e77  openspec/changes/v2-session-and-test-environment/live-check/base.txt
+    - 5dc1a1d7d2ad3dd163f57b21d08bffa7d04a7ee8dcecbed3dbbc5bea6e93503c  openspec/changes/v2-session-and-test-environment/live-check/apparatus/driver.mjs
+    - ec9ba60505fa74f2b0100c32307c2c32321a984f44d03f3a956e28d3aa6503bb  openspec/changes/v2-session-and-test-environment/live-check/apparatus/show.mjs
+    - d30f780a2b7eb22d8cd1229ce0f348a853b6a32a21b0b34648eadbc27eb98dc7  openspec/changes/v2-session-and-test-environment/live-check.md
