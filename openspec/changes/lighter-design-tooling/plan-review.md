@@ -423,3 +423,14 @@ The presiding session read both diffs (`R/W/diff.patch`,
   Develop lane gain the X1 and X2 misses for C3). No task, bar, row or
   protocol text changed. Strict validation is valid. **The plan is stable
   at this checkpoint.** Execution resumes at task 8.1.
+
+### After round 4: the owner's decision at task 8.1 (2026-11-18)
+
+- The executor stopped at task 8.1 as planned. The owner answered in the
+  planner's session: "A- but can we revisit later with further testing?"
+  The choice is wording A, once per session.
+- The request to revisit changes no task or wording. It is recorded in
+  the proposal's notes for the Roadmap Develop lane (a record correction,
+  bounded; strict validation valid). The answer goes to a fresh executor
+  session through the helper, which resumes at task 8.1 by recording the
+  owner's words, then tasks 8.2 and 9.1.

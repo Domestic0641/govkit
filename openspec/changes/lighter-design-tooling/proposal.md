@@ -210,6 +210,14 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
   - F's Notes for `idea.intent` still describe the earlier Context field
     ("names `idea-ledger` only because the parser reads one record"). They
     are history text outside this change's three edits.
+  - The owner chose once-per-session delivery at task 8.1 and asked that
+    it stay open to review after further testing ("A- but can we revisit
+    later with further testing?", 2026-11-18). The live comparison was one
+    run of each option, and its evidence on rules lost at a compaction
+    rests on four rows. The renderer keeps both forms, so a later change
+    can switch to rules in full by replacing the two paragraphs of S §8b
+    and CW. C3's first live run, or a later item, is where repeated runs
+    would fit.
   - The worker card `execute.worker` was not followed on two points in
     both live worker runs, from the old card and from the new one: no
     start line was posted for the second task, and both tasks' edits were
