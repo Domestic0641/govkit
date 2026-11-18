@@ -147,7 +147,7 @@ the owner replies, the scoring rows and the limits.
   protocol, section 11; design D10). Proof:
   `node evidence/held-rules.mjs --selftest` passes, and the three known
   answers are in the script beside their inputs.
-- [ ] 7.2 Write `evidence/live/drive.mjs` and
+- [x] 7.2 Write `evidence/live/drive.mjs` and
   `evidence/live/build-card.mjs` (the protocol, sections 3.2, 3.3 and 4).
   Proof: `build-card.mjs` builds card 1 of each of the three forms and the
   worker card from this worktree's K with placeholder run-block values;

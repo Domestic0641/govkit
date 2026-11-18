@@ -164,3 +164,20 @@ Edited as the Documentation Plan gives: the `bin/render.mjs` row reworded, a `bi
 Written (protocol section 11; design D10). It reads session files and writes nothing; it prints rule ids and message numbers only. A print is a heading ``## Rule `<id>` · `` with text after it, in a user message or a tool result. A rule is held if the latest message that printed it is at or after the file position of the latest compaction's `firstKeptEntryId`, or no compaction has happened; a kept entry the file does not hold counts as nothing held.
 
 `node evidence/held-rules.mjs --selftest` → `ok   held-rules selftest: known answers hold`. The known answers are in the script beside their inputs: (1) a rule printed before the kept entry is **not held**, one at the kept entry is **held**; (2) a rule printed after the compaction is **held** and the old one stays not held; (3) no compaction: **held**; (4) a kept entry missing from the file: **not held**; and the print detector accepts a heading with text, refuses a heading with none and refuses a one-line summary. It also ran without error on a real Pi session file that holds a compaction (no rule prints in it, so it reports none).
+
+## 7.2 The driver and the card builder
+
+Written under `evidence/live/`: `drive.mjs` (`prompt` and `compact`; one Pi process per turn from `R/repo` under `timeout 1200`, the clean-environment command of protocol 3.2, the real `pi` found by `command -v pi` before the environment is cleared, the session flag `--session-id` on the first turn and `--session <file>` after, every output record copied to `R/<run>/tNN.jsonl`, the end at `agent_settled` or the `compact` response; it prints turn, state, exit code and the message's byte length, no text; `node --check` clean), `build-card.mjs`, and `blocks/` (the fixed text of protocol 4.3, 7 and 8 for card 1, card 2, card 3, the worker and the preflight, each with its lead-in; the `<…>` values are filled by `--set`). `drive.mjs` has not yet run a turn; its first run is the preflight (task 7.5).
+
+`build-card.mjs <action> <once|full|ref|worker> <block> --out <file> [--given ids | --given-from card files] [--clone dir] [--change name] [--set k=v]…` renders with `renderCard`'s default mode (a command that is not built shows its whole Definition), fills the slots of protocol 4.4 (open items; `project.inventory`; `project.context` with the publication-policy line; `plan.progress` or "not available: <first line>"; any other fact "Read it at the step that needs it."), writes `./osgk rule` where the card says `osgk rule`, and for `ref` replaces the heading and paragraph of "Rules given in full earlier in this session" with "## Rules by reference" and protocol 4.2's text. It refuses a card with an unfilled slot comment or an unfilled placeholder in the run block (not the literal `<the name you fix>` that card 2 tells the agent). `--given-from` takes the rule ids from the `## Rule` headings of earlier card files, which is how P-once's `--given` is built from what cards 1 and 2 printed.
+
+Built from this worktree's K at the tip, placeholder values, in a scratch run root `/tmp/r72` (removed), with the worktree as the clone:
+
+| Card | Bytes | Rules printed in full | Slot comments left | "given in full earlier" paragraph | "Rules by reference" |
+|---|---|---|---|---|---|
+| card 1 `idea.intent`, once (no earlier rules) | 98,344 | 14 | 0 | 0 | 0 |
+| card 1 `idea.intent`, full | 98,344 (the same bytes as once, sha256 `4d4e649e…`) | 14 | 0 | 0 | 0 |
+| card 1 `idea.intent`, ref | 40,213 | 0 (14 by summary) | 0 | 0 | 1 paragraph, naming `./osgk rule <id>` |
+| worker `execute.worker` | 59,528 | 9 | 0 | 0 | 0 |
+
+The `ref` card holds the reference paragraph and no "given in full earlier" paragraph. Every `osgk rule` in the four cards is `./osgk rule` (a `grep -P '(?<!\./)osgk rule'` finds none). The sizes are in the card's default mode, so they differ from the `--as-built` figures of task 5.1 (whole Definitions of commands that are not built are shown) and from the budget.
