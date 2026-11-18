@@ -88,7 +88,26 @@ adopts that design.
   `main`, no conflicts between agents, and less overhead and complexity.
   The options, evidence, conditions and revisit points are in
   [placement-decision.md](placement-decision.md). Item P adopts the
-  decision into the design text before C3 and R build on it.
+  decision into the design text before C3 and S build on it.
+- **Owner, 2026-11-18: weight, and the shortest path to cutover.** After
+  conversion A4b adopted the remaining drafts, the owner asked for a review
+  of the adopted framework against this roadmap, and agreed to its five
+  recommendations. The measurements and comparisons are in
+  [weight-assessment.md](weight-assessment.md).
+  - **The sequence is re-cut** into thirteen changes: P, W1, W2, C2, C3,
+    S, C4, E, C5, C6, R2, C9 and C7. The former item R is divided among
+    S, C2, C6 and R2. B2 and B5 run as one change, E.
+  - **After cutover:** the Pi adapter, a working `branch` operation and
+    the live proof of an orchestrated sequence. v1 launches only through
+    Paseo, so cutover keeps parity. This changes the entries of
+    2026-10-28 and 2026-11-16 above, which asked for them before cutover.
+  - **A card size budget is a cutover condition.** W1 sets the number
+    from a measured v1 baseline.
+  - **The front end stays read-only** and does not ship to projects.
+  - **Conversion handoff item 44** is owned here: each of its parts is
+    assigned to an item below. The owner also said on 2026-11-18 that the
+    runtime gives the uncatalogued facts and helpers their catalogue
+    definitions as its first step.
 
 ## Principles
 
@@ -97,7 +116,12 @@ adopts that design.
   builds from drafts still in progress. A later design change reaches built
   work as a bounded update. A design change the owner decides after
   adoption is adopted into `framework.md` by its own item before the items
-  that build it, as P does for the placement decision.
+  that build it, as P does for the placement decision and W1 for the
+  weight design.
+- **Weight is measured and bounded.** A rule reaches a session once.
+  Where a command does the work, the command says how at the moment of
+  use, and the rule keeps only the judgment. Each card stays within a
+  budget that a check enforces, so weight cannot grow unseen.
 - **The v2 test environment.** Before cutover, every live run of v2 happens
   in a dedicated test checkout where v2 is installed and v1 is not. The
   checkout uses real ideas, plans and changes, replayed there. The kit's own
@@ -144,18 +168,23 @@ adopts that design.
 - all thirteen actions running from action commands, with route commits;
 - automatic route handoffs, in the same context or a fresh one, at least as
   good as the current kit's, through one harness-neutral session interface
-  with adapters for Pi and for Paseo;
+  with the Paseo adapter, and a static check that no rule or command text
+  names a harness;
+- every card within W1's size budget, and every fact and helper a step
+  names defined in the catalogue;
 - focus without a hook: the static scope rule, the session label and
   admission at each action start;
 - the ledger layer and `sequence-status`;
 - the routing adapter; follow-ups; the related-ideas rules *primary idea
   first* and *close with a trace*; one planner session per target and a
-  new planner session from a follow-up; the `branch` operation, or its
-  written fallback where an adapter cannot branch; flexible orchestration;
-  and cleanup at every integration;
-- the front end as the governed way to configure the kit;
+  new planner session from a follow-up; the written fallback for
+  `branch`; and cleanup at every integration;
+- the live claims A4b recorded as limitations (LC1, LC2 and LC4) proven;
+- the front end read-only, with `framework.md` edited only through a
+  governed change;
 - B1, B2, B3 and B5 passed;
-- a v1-versus-v2 comparison that meets the promotion rule;
+- a v1-versus-v2 comparison that meets the promotion rule, with cost
+  judged against W1's measured baseline;
 - a migration rule for work in flight.
 
 **After cutover, under the
@@ -166,14 +195,39 @@ once it is revised:**
 - the draft's B4 (whether isolated review is worth its cost);
 - B6 (the Paseo panel spike); whether it returns, now that Paseo stays as
   one adapter, is that roadmap's decision;
-- C8 (the session graph, control panel and inbox).
+- C8 (the session graph, control panel and inbox);
+- the Pi adapter, a working `branch` operation, and the live proof of an
+  owner-prescribed or agent-designed orchestrated sequence (owner,
+  2026-11-18). The adopted rules for them stay in the design;
+- moving an active change under a new sequence (register entry AD124).
 
 Until that revision, those items stay recorded in the `osgk-design` draft and
 here.
 
-## Current sequence (2026-10-28)
+## Current sequence (2026-11-18)
 
-Item letters follow the draft. R is new, and P was added on 2026-11-17.
+Item letters follow the draft where an item comes from it. P was added on
+2026-11-17. On 2026-11-18 the sequence was re-cut: W1, W2, S, E and R2
+are new letters, E carries the draft's B2 and B5, and S and R2 carry
+most of the former item R.
+
+The order of the remaining items is P, W1, W2, C2, C3, S, C4, E, C5, C6,
+R2, C9, C7. C2 can run alongside P, W1 and W2. C9 can run at any point
+after W2.
+
+Where each part of conversion handoff item 44 goes:
+
+| Part | Subject | Item |
+|---|---|---|
+| (a) | front-end leftovers | C9 |
+| (b) | adapter text outside `framework.md` | W2 |
+| (c) | held Context words (Q10) | W1 for the text, W2 for the parser |
+| (d) | workers' drafted follow-ups (Q11) | W1 for the text, W2 for the checker |
+| (e) | live claims and the label command | P for the two text fixes; C3 for LC1 and LC2; S for LC4 |
+| (f) | held register entries | E for AD278; after cutover for AD124; AD125 was offered to the owner at A4b's acceptance and needs no item |
+| (g) | Q2 to Q9 | P |
+| (h) | rule in full or by reference (Q1) | W1 |
+| (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
 
 ### B1. Hand-rendered card run
 
@@ -237,10 +291,11 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
 
 - **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Result used:** B3 passed, so the fallback below to "today's Paseo
-  launcher" no longer applies. R builds the Pi adapter on Pi's own session
-  creation. The Paseo adapter is built from today's helper (R). R stores no
-  session index: sessions are found from the commit trailers this spike
-  proved.
+  launcher" no longer applies. S builds the Paseo adapter from today's
+  helper. The Pi adapter, on Pi's own session creation, comes after
+  cutover (owner, 2026-11-18). No session index is stored: sessions are
+  found from the commit trailers this spike proved. Where the lines below
+  name R, they mean the former item R, now S and R2.
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
   without a checkout, with commit trailers naming the Pi session and entry?
   Can the entry then be found from either side? And can Pi itself create a
@@ -300,46 +355,6 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
     rule and the adopted edits above.
   - The front end runs on the moved tooling (`check-server` passes).
 
-### C2. Ledger layer
-
-- **Status:** Proposed.
-- **Outcome:** The record writer and reader:
-  - front-matter headers;
-  - entry numbering per ledger;
-  - artifact versions;
-  - derived state, including idea state and item status;
-  - the `sequence-status` helper (open item 34);
-  - the grouped view, which shows an entry with its reviews, dispositions
-    and supersessions (`of:`, `task`; open items 7 and 8).
-  Storage follows B3's result and P's placement: the reader also reads
-  records on `change/*` branches, local and published, without a checkout;
-  the writer keeps idea and follow-up drafts off the default branch and
-  commits to `ideas` with the old-tip guard, retrying when the tip moved or
-  a push was rejected. If C2 is built before P is adopted, these reach C2 as
-  a bounded update.
-- **Why here:** Action commands write and read records through it.
-- **Dependencies:** B3; conversion A4a for the adopted templates; P for
-  where records are stored, or a bounded update if C2 comes first. It can run
-  alongside C1. The `of:` shape is set in conversion A1a. If C2 is built
-  before A4b adopts that shape, the shape reaches C2 as a bounded update; C2
-  does not build from the draft.
-- **Input from B1:** the record writer writes the header and the agent
-  writes only the body; a duplicate `kind` key is a hazard. Also settle the
-  derived status of ideas, sequences and changes, and whether a helper
-  pre-fills an entry with its template's headings.
-- **Input from C1:** decide whether the record writer pre-fills an entry's
-  front-matter header and its template's headings, so the agent writes only
-  the bodies. C1's review recommends yes.
-- **Boundaries:** Records only; no action commands.
-- **Primary real-use proof:**
-  - Every template's entries can be written and read back mechanically.
-  - `sequence-status` reports derived statuses for a real sequence.
-  - The grouped view works on the example runs.
-  - The reader finds a record on an unmerged change branch without a
-    checkout, and a guarded commit to `ideas` succeeds on retry after the
-    tip moved. If C2 is built before P, this proof belongs to the bounded
-    update.
-
 ### P. Where ideas and changes live in Git
 
 - **Status:** Proposed.
@@ -371,7 +386,11 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
     are decided again with the owner under option 3. Most are expected to
     fall away. The recommended answers in A4b's owner file are input. The
     answers are recorded in the adopted text and in P's own change record.
-- **Why here:** Items build only from adopted text. C2, C3 and R would
+  - Two text fixes from conversion handoff item 44 (e): the label command
+    has one name (the text has both `osgk session label` and
+    `osgk session-label`), and the label-file fallback leaves the label
+    command's definition.
+- **Why here:** Items build only from adopted text. C2, C3 and S would
   otherwise build planning on the default branch.
 - **Dependencies:** Conversion A4b, which edits the same text. It can run
   alongside C2.
@@ -386,36 +405,167 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
     problems.
   - No adopted passage still has a change planned on the default branch.
   - The owner confirms the answers to Q2 to Q9.
+  - The label command has one name throughout the adopted text.
+
+### W1. Weight design: catalogue, rule delivery and the budget
+
+- **Status:** Proposed.
+- **Outcome:** The adopted design text is lighter to deliver, and its
+  catalogue is complete. The evidence and the mitigations are in
+  [weight-assessment.md](weight-assessment.md).
+  - **A measured v1 baseline.** On at least one real small change and one
+    real idea already run under v1, the item records what v1 loaded and
+    what the run cost, as far as the session records allow. The same
+    measure is defined for v2.
+  - **The card budget.** A size limit for each rendered card and for the
+    cards of one small change from start to finish, set from the
+    baseline. The owner confirms the numbers.
+  - **Catalogue entries** for the 39 facts FN10 to FN48, grouped by
+    source (Git, the ledgers, sessions, follow-ups, project settings), and
+    for the helpers still needed. The mechanics inventory's decisions (J26
+    to J28 and J32) are the input (item 44 (i)). Each of the 18 helper
+    candidates is defined, merged into another command, or dropped with a
+    reason.
+  - **Rule delivery** (the owner's Q1, item 44 (h)). The design says
+    which rules load once from the static instruction file, which stay on
+    a card, and which a route command delivers when its route is taken.
+  - **Mechanics out of rules.** Where a command does the work, the rule
+    keeps the judgment and the command's definition carries the how. The
+    first candidates are `follow-ups`, `sessions.launches`,
+    `sessions.cleanup` and `open-items`. No judgment is removed.
+  - **The held words** of item 44 (c) and (d) are written into the text in
+    the form W2's parser and checker will read: the two missing coverage
+    values for the Context of `idea.intent` and `change.propose`, and the
+    workers' drafted follow-ups.
+- **Why here:** The cost test is part of the cutover bar. Running it only
+  at C7 would find a failure after everything is built. The owner asked on
+  2026-11-18 for the catalogue as the runtime's first step.
+- **Dependencies:** P, which edits the same text. Conversion A4b. It can
+  run alongside C2.
+- **Boundaries:**
+  - Design text and measurement only; nothing is built.
+  - No rule's judgment changes. A sentence leaves a rule only when a
+    command definition or the static file carries it.
+  - The always-on set that A4b adopted keeps its content; where it is
+    delivered may change.
+  - Hypotheses B1b already tested are not rerun. Its results are input:
+    thin references that the agent fetches save nothing.
+- **Primary real-use proof:**
+  - `framework.md`'s check is at zero and `check-server` reports 0
+    problems.
+  - Every fact and helper a step names has a catalogue entry.
+  - The baseline and the budget are recorded, and the owner confirms the
+    budget.
+  - A mapping shows where each sentence moved out of a rule now lives.
+
+### W2. Renderer, parser and checker for the lighter design
+
+- **Status:** Proposed.
+- **Outcome:** The kit tooling from C1 renders and checks what W1 adopted.
+  - The renderer produces the card under W1's delivery design, and the
+    text for the static instruction file.
+  - `check-framework` fails when a card, or the cards of one small change,
+    exceed the budget.
+  - The parser reads the adapter sections now kept outside `framework.md`
+    in `docs/cutover-adapter.md` and `docs/harness-adapters.md` (item 44
+    (b)), the entry name in a Context line (item 44 (c)), and a worker's
+    drafted follow-ups, which the checker treats as it treats a blocker
+    entry (item 44 (d)).
+- **Why here:** C3's first live run should use cards within the budget.
+- **Dependencies:** W1; C1.
+- **Boundaries:** Tooling only; no action commands. The front end keeps
+  working.
+- **Primary real-use proof:**
+  - Every card renders within the budget, and a card deliberately over it
+    fails the check.
+  - `framework.md` round-trips without loss, including the newly parsed
+    sections.
+  - One planning action and one worker action each run live from the new
+    card and comply no worse than B1b's accepted card did.
+
+### C2. Ledger layer
+
+- **Status:** Proposed.
+- **Outcome:** The record writer and reader:
+  - front-matter headers;
+  - entry numbering per ledger;
+  - artifact versions;
+  - derived state, including idea state and item status;
+  - the `sequence-status` helper (open item 34);
+  - the grouped view, which shows an entry with its reviews, dispositions
+    and supersessions (`of:`, `task`; open items 7 and 8);
+  - the ledger query (helper H9) and the chain reader (helper H17), as W1
+    defines them, and the facts whose source is a ledger;
+  - the `osgk follow-up` helper, which writes follow-ups to the project
+    list on the `ideas` branch and lists them, with the facts whose source
+    is the follow-up list.
+  Storage follows B3's result and P's placement: the reader also reads
+  records on `change/*` branches, local and published, without a checkout;
+  the writer keeps idea and follow-up drafts off the default branch and
+  commits to `ideas` with the old-tip guard, retrying when the tip moved or
+  a push was rejected. If C2 is built before P or W1 is adopted, what they
+  change reaches C2 as a bounded update.
+- **Why here:** Action commands write and read records through it.
+  Follow-ups are records written by the same guarded commit, and every
+  card names the follow-up helper.
+- **Dependencies:** B3; conversion A4a and A4b for the adopted templates
+  and the `of:` shape; P for where records are stored and W1 for the
+  catalogue entries, or a bounded update if C2 comes first.
+- **Input from B1:** the record writer writes the header and the agent
+  writes only the body; a duplicate `kind` key is a hazard. Also settle the
+  derived status of ideas, sequences and changes, and whether a helper
+  pre-fills an entry with its template's headings.
+- **Input from C1:** decide whether the record writer pre-fills an entry's
+  front-matter header and its template's headings, so the agent writes only
+  the bodies. C1's review recommends yes.
+- **Boundaries:** Records only; no action commands. How `change.complete`
+  settles follow-ups is C6's; a planner session from a follow-up is R2's.
+- **Primary real-use proof:**
+  - Every template's entries can be written and read back mechanically.
+  - `sequence-status` reports derived statuses for a real sequence.
+  - The grouped view works on the example runs.
+  - The reader finds a record on an unmerged change branch without a
+    checkout, and a guarded commit to `ideas` succeeds on retry after the
+    tip moved. If C2 is built before P, this proof belongs to the bounded
+    update.
+  - A follow-up is written from a checkout on another branch and listed.
+  - The ledger query answers the questions the adopted steps now read by
+    hand: the review rounds so far, and whether a review entry exists for
+    a baseline.
 
 ### C3. Planning action commands and route commits
 
 - **Status:** Proposed.
-- **Outcome:** There is one command per planning action. Each command:
-  - runs admission;
+- **Outcome:** There is one command skeleton, and one command per planning
+  action built on it. Each command:
+  - checks the session label and runs admission; the label command writes
+    the label, and a session with no label writes nothing;
   - reads the records;
   - pastes the rendered card with its open-items block (header line, lines,
     diffs against the base commit, downstream list);
   - fills the fact slots in the pasted card, as it does the open-items
-    block;
+    block, from the facts whose source is Git or project settings;
   - makes one commit per route transition, carrying that route's writes and
     trailers;
-  - hands off to the next action as the route says: it continues in the same
-    context, or launches a fresh session through `session-launch` with the
-    plan-named model under `launch-approval`;
+  - continues in the same context where the route says so;
   - at `change.propose`, creates the change's branch and worktree and
     commits the change folder there, as P adopts.
-  R later moves these launches behind the session interface without
-  changing the routes. This item also sets up the v2 test environment.
-- **Why here:** It is the first end-to-end use of C1 and C2.
-- **Dependencies:** C1, C2, P; conversion A4a.
+  Routes that start another session are built in S, on the session
+  interface, so no launch is built twice. This item also sets up the v2
+  test environment.
+- **Why here:** It is the first end-to-end use of C1, W2 and C2.
+- **Dependencies:** C1, C2, P, W2; conversion A4a.
 - **Input from B1:** decide what an action command pastes, and how content
-  divides between the card and `AGENTS.md`. B1b's H3 result: moving rules
-  to `AGENTS.md` saves no context, because they load in the system prompt
-  instead. Its remaining case is that `AGENTS.md` text survives compaction,
-  which no run has tested.
-- **Boundaries:** Planning actions only. Today's Governance routing reaches
-  them through R, which comes later. Until then the owner starts them
-  directly in the test environment.
+  divides between the card and `AGENTS.md`, within W1's delivery design.
+  B1b's H3 result: moving rules to `AGENTS.md` saves nothing for one card,
+  because they load in the system prompt instead. Its case here is the
+  planner session, which sees several cards, and that `AGENTS.md` text
+  survives compaction.
+- **Boundaries:** Planning actions only, and same-context routes only.
+  `idea.research`'s delegation to `research.execute` is proven in S.
+  Today's Governance routing reaches the actions through R2, which comes
+  later. Until then the owner starts them directly in the test
+  environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
   `idea.intent` to `change.propose` with no manual handoff step. Each
   transition makes one commit and writes correct records. When the idea
@@ -428,6 +578,58 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   also tests whether an agent understands step types, review steps,
   properties and routes without the step legend that H5 removed (C1's
   review). If it does not, the legend or an equivalent is restored.
+  Two live claims that A4b recorded as limitations are proven here (item
+  44 (e)): the label write through the real label command, showing the
+  label it replaced (LC2), and the say-back before a DIRECT change in the
+  adopted rule set (LC1).
+
+### S. The session interface and the Paseo adapter
+
+- **Status:** Proposed.
+- **Outcome:** Conversion A6b's session design, as A4b adopted it.
+  - **The session interface.** One `osgk session` command with the
+    operations start, send, return, wait, read, find, label and close.
+    `branch` is defined with its written fallback, a fresh session; a
+    working `branch` comes after cutover.
+  - **The Paseo adapter**, built from today's helper, with one Paseo
+    workspace for each idea and each change. It carries today's recovery
+    rules into the adapter and says what it improves, since the owner
+    finds today's orchestration through Paseo clunky and error-prone. It
+    proves or closes one gap: a session placed in its target's workspace
+    while it works in a change's worktree (with the written fallback).
+    Before it archives a target's workspace, it proves that this leaves
+    the primary checkout untouched.
+  - **The planner session and launches.** One planner session per target,
+    in the primary checkout. Every route does one of three things:
+    continue here; hand the work to another session, which returns to its
+    caller; or return to the target's planner session. Work goes back to
+    the session that already holds it by default (resume); a reset is a
+    fresh session. A worker's question for the owner comes back through
+    the planner.
+  - No session index is stored: a target's sessions are found from its
+    commits and their trailers. The facts whose source is a session are
+    built here.
+- **Why here:** C4 needs a fresh-context isolated review, and C5 needs
+  workers. Building the interface before them means each launch is built
+  once. The earlier plan built launches on `session-launch` and moved them
+  later, because A6b's design was not yet adopted. It is now.
+- **Dependencies:** C3, B3, P; conversion A4b. It can run alongside the
+  later part of C3.
+- **Boundaries:**
+  - No Pi adapter, no working `branch` and no live orchestrated sequence:
+    these come after cutover (owner, 2026-11-18). No Claude Code adapter.
+  - No session graph, panel, inbox or escalation ladder.
+  - No rule or command text names a harness. A static check enforces it.
+- **Primary real-use proof:** In the test environment:
+  - `idea.research` hands a real research plan to `research.execute` in
+    another session, which returns to its caller with no manual step;
+  - the target's sessions are found from its commits;
+  - a second planner session is never started for a target that has one,
+    proven through the real action command and `session find` (LC4, item
+    44 (e));
+  - every adapter line not yet proven is proven live, or returned to the
+    design as a gap;
+  - the static check finds no harness name in any rule or command text.
 
 ### C4. `change.write` and `review.planning` with the acceptance preview
 
@@ -441,10 +643,10 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
     execution follows the owner's approval of the meaning, unless the owner
     said "plan only" (A6b's departure D6, adopted by conversion A4b).
   - A check that the archive rehearsal ignores `drafts/` (open item 33).
-  - Automatic handoffs on every route, as in C3, including a fresh-context
-    isolated review.
+  - Automatic handoffs on every route through the session interface,
+    including a fresh-context isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
-- **Dependencies:** C3; conversion A4b.
+- **Dependencies:** C3, S; conversion A4b.
 - **Boundaries:** Planning review only; no execution.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
@@ -454,14 +656,17 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   nothing. A second plan approved as "plan only" ends at held until the
   owner starts it. Starting execution itself is proven in C5.
 
-### B2. Whole-action re-entry, three entry cases
+### E. Two experiments on a written plan: re-entry (B2) and the cheap executor (B5)
 
 - **Status:** Proposed.
-- **Question:** Does one action behave correctly in three entry cases?
+- **Outcome:** One change runs the draft's experiments B2 and B5. Both
+  are experiments on C4's output in the test environment, and neither
+  builds anything. Each keeps its own question, pass and fail.
+- **B2 question:** Does one action behave correctly in three entry cases?
   1. A first run.
   2. A routed correction.
   3. A change in the records it depends on.
-- **Pass:** For each case, on at least one planning action and on
+- **B2 pass:** For each case, on at least one planning action and on
   `change.write`, the agent:
   - runs the whole procedure;
   - does not re-ask an unchanged approval;
@@ -469,40 +674,37 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   - leaves untouched records byte-identical.
   The item adds the third example run, then one spec scenario per case (open
   item 35).
-- **Fail:** The agent restarts work it should only confirm, or applies a
+- **B2 fail:** The agent restarts work it should only confirm, or applies a
   stale correction. The action command's re-entry handling is fixed before
   C6.
-- **Why here:** Re-entry is how every correction works, so it must hold
-  before review routing (C6) depends on it.
-- **Dependencies:** C3 for the planning cases; C4 for `change.write`. The
-  example run can come earlier.
-- **Compaction (from B1b):** compaction mid-action is a form of re-entry.
-  In B1b's combined run, the host's Pi setting (`reserveTokens` 810,000)
-  compacted the session; the summary dropped the card's templates and the
-  idea summaries, while `AGENTS.md` text survived and `card-ref/` text could
-  be fetched again. Each case records whether compaction occurred.
-- **Boundaries:** Experiment and scenarios only.
-- **Primary real-use proof:** The three cases run live in the test
-  environment.
-
-### B5. Cheap executor on a `change.write` plan
-
-- **Status:** Proposed.
-- **Question:** Can a cheap model execute a plan written by `change.write`,
-  task by task, without making decisions the plan did not make?
-- **Pass:** On a real change:
+- **B2 and compaction (from B1b):** compaction mid-action is a form of
+  re-entry. In B1b's combined run, the host's Pi setting (`reserveTokens`
+  810,000) compacted the session; the summary dropped the card's templates
+  and the idea summaries, while `AGENTS.md` text survived and `card-ref/`
+  text could be fetched again. Each case records whether compaction
+  occurred.
+- **B5 question:** Can a cheap model execute a plan written by
+  `change.write`, task by task, without making decisions the plan did not
+  make?
+- **B5 pass:** On a real change:
   - the executor completes the tasks with their proofs;
   - the owner finds no unapproved decision in the delivery;
   - wherever the executor had to choose, the choice was incidental and is
     recorded.
   This also tests the `change.write` weak point (open item 29).
-- **Fail:** The executor stalls or makes choices that are not incidental.
-  `change.write`'s task-writing duties are then tightened before C5.
-- **Why here:** It decides how strict `change.write` must be before
-  execution is built.
-- **Dependencies:** C4.
-- **Boundaries:** Experiment only. Model choice follows the kit's model roles.
-- **Primary real-use proof:** The run itself, on a real change.
+- **B5 fail:** The executor stalls or makes choices that are not
+  incidental. `change.write`'s task-writing duties are then tightened
+  before C5.
+- **After B5:** the executor-level rule held as register entry AD278 is
+  revisited with the owner (item 44 (f)).
+- **Why here:** Re-entry is how every correction works, so it must hold
+  before review routing (C6) depends on it. B5 decides how strict
+  `change.write` must be before execution is built (C5).
+- **Dependencies:** C3 and C4. B2's example run can come earlier.
+- **Boundaries:** Experiments and scenarios only. Model choice follows the
+  kit's model roles. If one experiment fails, the other's result stands.
+- **Primary real-use proof:** The three entry cases and the executor run,
+  live in the test environment on a real change.
 
 ### C5. Execute and delivery, including re-entry and `execution-stop`
 
@@ -513,143 +715,113 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   - The supervisor ticks tasks.
   - On re-entry, work that already has drafted evidence is verified, not
     redone.
-  - `review.delivery`.
+  - `review.delivery`, with the review preflight facts (helper H12) as W1
+    defines them.
   - The `execution-stop` route command, which stops a live execution and
     closes its worker sessions.
-  - Automatic handoffs on every route, as in C3, including the return of a
-    planning problem to the change's planner.
+  - Automatic handoffs on every route through the session interface,
+    including the return of a planning problem to the change's planner.
 - **Why here:** It needs an approved plan (C4) and B5's verdict on plan
   strictness.
-- **Dependencies:** C4, B5; conversion A4b.
+- **Dependencies:** C4, S, E for B5's verdict; conversion A4b.
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
   - executes;
   - survives an interrupted session and a plan correction mid-run;
   - passes a delivery review that produces evidence for each done item.
 
-### C6. `change.complete` and `review.dispose` routing
+### C6. `change.complete`, `review.dispose` routing and cleanup
 
 - **Status:** Proposed.
 - **Outcome:**
   - `change.complete`: the acceptance stop, then mechanical archive,
     integration and cleanup.
+  - Follow-ups at the close: `change.complete` settles the open ones at
+    its acceptance stop and offers the next steps when it closes.
+  - Cleanup at every integration: the route removes the integrated
+    branch, its worktree and the leftovers the owner released, and lists
+    the rest. The completion helpers W1 keeps (such as the link inventory
+    H19 and the checkpoint publish H14) are built here.
   - `review.dispose`, which sets each finding's class, reach and coverage.
     It takes one route to the earliest reach, and stops for the owner at the
     round limit. Downstream actions pick up their own lines.
-  - Automatic handoffs on every route, as in C3, including each correction
-    route to the earliest reach.
+  - Automatic handoffs on every route through the session interface,
+    including each correction route to the earliest reach.
 - **Why here:** It closes the change lifecycle and the correction loop.
-- **Dependencies:** C5, B2; conversion A4b.
+  Cleanup is built with the integration it follows, so its proof needs no
+  later item.
+- **Dependencies:** C5, E for B2's verdict; conversion A4b.
 - **Boundaries:** None beyond the adopted design.
 - **Primary real-use proof:** In the test environment:
   - a real change completes end to end;
   - a correction that reaches the objective routes back up and down again
-    correctly (B2's case, on live actions).
+    correctly (B2's case, on live actions);
+  - the cleanup after the real integration removes the released leftovers
+    and lists the rest;
+  - the open follow-ups are settled at the acceptance stop.
 
-### R. Routing, follow-ups and sessions
+### R2. The routing adapter and related ideas
 
 - **Status:** Proposed.
-- **Outcome:** Conversion items A6a and A6b's designs, as A4b adopts them
-  into `framework.md`, built in five parts.
-  - **The routing adapter and focus without a hook.** The routing rules and
-    adapter items A1 to A6 replace today's Governance routing: the target
-    kinds idea and change, the entry-action table, owner feedback written
-    as an open line for `review.dispose`, the "route elsewhere" and
-    "withdraw" escapes, and the session label in place of the confirmed
-    frame. Focus comes from the static scope rule, the session label
-    written by an `osgk` command, and admission at each action start. A
-    session with no label is READ-ONLY. There is no per-message hook, and
-    the current per-turn integrity binding is retired for v2.
-  - **Follow-ups and related ideas.** The `osgk follow-up` helper writes
-    follow-ups to the project list on the `ideas` branch, each with one
-    primary target and an analysis note. `change.complete` settles the open
-    ones at its acceptance stop and offers the next steps when it closes. Related ideas follow the two rules *primary idea
-    first* and *close with a trace*: a source idea is closed only when its
-    trace accounts for all of its content.
-  - **The session interface.** One `osgk session` command with nine
-    operations: start, branch, send, return, wait, read, find, label and
-    close. The **Paseo adapter** is built first, because the owner's
-    installation uses it: from today's helper, with one Paseo workspace for
-    each idea and each change. It carries today's recovery rules into the
-    adapter and says what it improves, since the owner finds today's
-    orchestration through Paseo clunky and error-prone. It proves or closes
-    its two gaps: `branch` (until then a reset is a fresh session), and a
-    session placed in its target's workspace while it works in a change's
-    worktree (with the written fallback). Before it archives a target's
-    workspace, it proves that this leaves the primary checkout untouched. The **Pi adapter** uses Pi's own session
-    creation (B3). No Claude Code adapter is built. No session index is
-    stored: a target's sessions are found from its commits and their
-    trailers.
-  - **The planner session and launches.** One planner session per target,
-    in the primary checkout. Every route does one of three things: continue
-    here; hand the work to another session, which returns to its caller;
-    or return to the target's planner session. Work goes back to the
-    session that already holds it by default (resume); a reset is a fresh
-    session, or a branch when the conversation itself is needed. A worker's question for the owner comes
-    back through the planner. A follow-up taken "now" starts a new planner
-    session for its target in one step. C3 to C6's launches move behind the
-    interface unchanged.
-  - **Flexible orchestration and cleanup.** An owner-prescribed or
-    agent-designed sequence of agents, sessions and models runs in place of
-    the default pattern, under the rules A4b adopts. Every route that
-    integrates a branch ends with cleanup of the integrated branch, its
-    worktree and the leftovers the owner released, and lists the rest.
-- **Why here:** It needs the planning commands (C3) and adopted ledgers. The
-  cutover needs it.
-- **Dependencies:** C3, B3, P; conversion A4b (which adopts A6a and A6b). It
-  can run alongside C4 to C6.
+- **Outcome:** Conversion A6a's design, as A4b adopted it. This is what
+  remains of the former item R after S, C2 and C6 took the session
+  interface, the follow-up helper and cleanup.
+  - **The routing adapter.** The routing rules and adapter items A1 to A6
+    replace today's Governance routing: the target kinds idea and change,
+    the entry-action table, owner feedback written as an open line for
+    `review.dispose`, the "route elsewhere" and "withdraw" escapes, and
+    the session label in place of the confirmed frame. Focus comes from
+    the static scope rule, the session label and admission at each action
+    start, which C3 built. There is no per-message hook, and the current
+    per-turn integrity binding is retired for v2.
+  - **Related ideas.** The two rules *primary idea first* and *close with
+    a trace*: a source idea is closed only when its trace accounts for all
+    of its content.
+  - **A planner session from a follow-up.** A follow-up taken "now"
+    starts a new planner session for its target in one step.
+- **Why here:** It needs every action it routes to. The cutover needs it.
+- **Dependencies:** C3, S, C6; conversion A4b.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
   sequence status instead, so this view is optional.
 - **Boundaries:**
-  - No session graph, panel, inbox or escalation ladder.
   - No engine or state machine: the agent analyses, and the workflow records
     and checks.
-  - If Change Initiate finds the five parts too large for one change, R
-    splits through a roadmap update into consecutive items.
-  - The parts that touch `change.execute` and `change.complete` (execution
-    launches, follow-ups at the close, cleanup at integration) are proven
-    once C5 and C6 exist; C6 builds the integration, and R the cleanup
-    rules around it.
-  - Moving an active change under a new sequence (A6a's held item H-X2) is
-    an open question left for after cutover; R does not design it.
+  - Moving an active change under a new sequence (A6a's held item H-X2,
+    register entry AD124) is an open question left for after cutover; R2
+    does not design it.
 - **Primary real-use proof:** In the test environment:
   - late in a long session, an owner message that switches target is
     routed with no hook, and a session with no label writes nothing;
-  - a real change's routes launch through the session interface with no
-    manual step, and the change's sessions are found from its commits;
+  - each owner intent in the entry table reaches its action;
   - a follow-up taken "now" starts a new planner session for its target;
   - two real overlapping ideas are handled under *primary idea first*, and
-    the trace accounts for every part of the closed idea;
-  - a real orchestrated sequence runs through the interface;
-  - the cleanup after a real integration removes the released leftovers
-    and lists the rest;
-  - every adapter line not yet proven is proven live, or returned to the
-    design as a gap;
-  - the kit runs through the Pi adapter alone, and no rule or command text
-    names a harness.
+    the trace accounts for every part of the closed idea.
 
-### C9. The front end as OSGK's configuration surface
+### C9. The front end stays read-only
 
 - **Status:** Proposed.
 - **Outcome:** `bin/framework-server.mjs` is the kit's supported way to
-  configure, review and edit OSGK. The item settles:
-  - **Where saves land.** Either saves go to a working branch or worktree
-    that a governed change then reviews, or the tool is read-only on `main`
-    and edits only inside a change's worktree.
-  - **Whether the tool ships** in the release payload for projects.
+  read and review the framework. The owner decided on 2026-11-18:
+  - **It is read-only.** It already refuses every write. `framework.md`
+    is edited only inside a governed change.
+  - **It does not ship** in the release payload for projects.
+  The item then does what remains:
   - **Browser libraries.** Mermaid and marked are vendored or pinned instead
     of loaded from a CDN.
+  - **Item 44 (a).** The page's branches that ran only in the drafts mode
+    are removed, and the flowchart draws the three workers through a
+    step's `Invokes` and the reviewer dispatch.
   - **Sign-in** stays at the gateway.
-  - **Tests** beyond `check-server`.
+  - **Tests** beyond `check-server`, for what the item changes.
 - **Why here:** It must come before C7 makes `framework.md` normative, so
   that no edit bypasses the change process.
-- **Dependencies:** C1. It can run alongside C3 to C6 and R.
+- **Dependencies:** C1, W2. It can run alongside C3 to C6.
 - **Boundaries:** Any host or gateway change follows `~/Dev/vps-infra`'s
-  `AGENTS.md` and is approved in the change's plan.
-- **Primary real-use proof:** An edit made in the tool reaches the kit only
-  through a governed change. The tool's place, kit-only or shipped, is
-  decided and built.
+  `AGENTS.md` and is approved in the change's plan. An editing front end
+  would be a new idea after cutover.
+- **Primary real-use proof:** Every write request is refused. The page
+  loads with no outside request. The flowchart shows the three workers.
 
 ### C7. Governed cutover
 
@@ -666,13 +838,16 @@ Item letters follow the draft. R is new, and P was added on 2026-11-17.
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, R, C9, B2 and B5; the whole conversion roadmap.
+- **Dependencies:** C1 to C6, W1, W2, S, E, R2 and C9; the whole
+  conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
     worse than v1 on correctness, authority handling and cost. Automatic
     handoffs must need no more owner steps than v1's.
-  - The evidence comes from B1, B2 and B5, the live runs of C3 to C6 and R,
-    and a direct v1-versus-v2 comparison.
+  - Cost is judged against W1's baseline, and every card is within W1's
+    budget.
+  - The evidence comes from B1, B2 and B5, the live runs of C3 to C6, S
+    and R2, and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.
 - **Primary real-use proof:** After cutover:
   - the kit's next real governed work runs on v2;
