@@ -1,7 +1,8 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
-// examples, and the card renderer. Writes nothing. Needs Node only.
+// examples, and the card renderer. Writes nothing in the repository (one failing example uses a temporary directory). Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync, existsSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
@@ -283,7 +284,7 @@ run('budget: a missing card-weight.md, a missing limit row and a missing table a
   return p; });
 
 // ---- the two adapter documents (design D6)
-const adapterText = Object.fromEntries(ADAPTER_DOCS.map(n => [n, readFileSync(join(dirname(frameworkPath), 'docs', n), 'utf8')]));
+const adapterFile = n => join(dirname(frameworkPath), 'docs', n), adapterText = Object.fromEntries(ADAPTER_DOCS.map(n => [n, existsSync(adapterFile(n)) ? readFileSync(adapterFile(n), 'utf8') : '']));
 run('adapters: both documents serialize back to their own text and every reference resolves in framework.md', () => adapterProblems(doc, frameworkPath).problems);
 run('adapters: the references found in each document (recorded, not a limit)', () => { const c = adapterProblems(doc, frameworkPath).counts; console.log(`     references: ${ADAPTER_DOCS.map(n => `${n} ${c[n]}`).join(', ')}`); return ADAPTER_DOCS.some(n => !(c[n] > 0)) ? ['a document yields no reference'] : []; });
 run('adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing', () => {
@@ -294,4 +295,10 @@ run('adapters: a dotted id, a rule name and a command name that framework.md lac
   if (mk('Use the RPC command `clone` here.').length) p.push('"the RPC command `clone`" raised a problem');
   return p; });
 
+run('adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-framework-')), keep = ADAPTER_DOCS[1], gone = ADAPTER_DOCS[0];
+  try { mkdirSync(join(dir, 'docs')); writeFileSync(join(dir, 'docs', keep), adapterText[keep]);
+    const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
+    return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
+  finally { rmSync(dir, {recursive: true, force: true}); } });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

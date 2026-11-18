@@ -578,3 +578,17 @@ observed. Earlier entries are unchanged.
   `evidence.md`.
 - The CR6 crash was reproduced on a scratch copy outside the repository,
   which was then removed.
+
+## CR6 correction (Change Review round 1, implementation only)
+
+The fix: `openspec-kit2/bin/check-framework.mjs` no longer reads the two adapter documents with a bare `readFileSync` at module top level. A missing document now reads as empty text there, and `adapterProblems` reports it through its "not beside the framework file" branch (design D6). One failing example was added. It writes one adapter document into a temporary `docs/`, leaves the other out, and requires `docs/cutover-adapter.md is not beside the framework file`. The header comment now says the file writes nothing in the repository. No other check line, rule or document changed.
+
+Run in this worktree on the CR6 commit:
+
+- **1 Checkers:** `node bin/check-framework.mjs` printed 64 `ok` lines (63 before, plus the new example), the one note line and no `FAIL`, and exited 0. `node bin/check-server.mjs` printed `0 problems`. Met.
+- **3 Round trips:** the F round-trip lines and `adapters: both documents serialize back to their own text…` are `ok`. Met.
+- **4 Parser forms and refusals:** every earlier line is `ok`, and so is the new `adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file`. Met.
+- **8 Rule text unchanged:** `node evidence/text-digest.mjs ../../../openspec-kit2` printed `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`, the same value as before. Met.
+- **9 Only planned files:** `git diff --name-only 2165809c3` lists 31 paths. The one new path since 9.1 is this change's `findings.md`. All 31 are under `openspec-kit2/` or this change's folder, and 0 are under `.openspec-kit/`, `.agents/`, `tests/`, `scripts/`, `roadmaps/` or `improvements/`. Met.
+- **11 The plan validates:** `openspec validate lighter-design-tooling --strict` printed "Change 'lighter-design-tooling' is valid". Met.
+- **Scratch copy:** K was copied to a temporary directory under `/tmp`, outside the repository, and `docs/harness-adapters.md` was removed from the copy. `check-framework.mjs` then exited 1 with no stack trace. It printed `docs/harness-adapters.md is not beside the framework file` under the adapters line, and two further `FAIL` lines followed from the same missing document: the reference count was `undefined`, and the mutation example inherited the missing-document problem. The copy was then removed. Met.
