@@ -679,3 +679,15 @@ worktree:
 - Roadmap reconciliation: the Done edit alone is not material. Nothing in
   the delivery changes a priority, sequence, dependency, boundary or
   objective, and not every item is Done. No Roadmap Develop follow-up.
+
+## Completion: integration gate and route (2026-11-18)
+
+- **Pre-integration check:** reused from practice tree
+  `94d42fe408f64efef3fdcb296e203bb993b8fd57` (X). Integrated tree I =
+  `6b390f481f6367bc81f9087840bafcea44cc5864` (C's tree; T `a6bf20da6` is an
+  ancestor of C). Declaration digest `8064a6c3...d41d`; reason
+  `only-evidence-differs`. This is a reuse, not a pass.
+- **Route:** local-only, as the owner approved ("approve yes") the
+  recommended route with no push. Local no-fast-forward merge M into
+  `main`, first parent T, second parent C. No remote publication and no
+  remote verification. `origin/main` stays at `2c949aa19`.
