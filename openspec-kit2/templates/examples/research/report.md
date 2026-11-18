@@ -1,6 +1,6 @@
 # 1 · report · idea.intent / pursue now
 
-<!-- Example (templates sitting, 2026-10-26): the supplied report recorded with the intent of the idea export-footnotes. A supplied report carries no outcome line; the answered report of 2026-11-04 for question 1 would carry `kind: answered` and `outcome: answered`. -->
+<!-- Example (templates sitting, 2026-10-26): the supplied report recorded with the intent of the idea export-footnotes. A supplied report carries no outcome line; the answered report of 2026-11-04 for question 1 would carry `basis: answered` and `outcome: answered`. -->
 
 entry: 1
 kind: report
@@ -15,7 +15,7 @@ purpose: preserve the evidence that arrived with the idea, saying what it shows 
 authority: none needed (evidence is not meaning)
 base: 7c2e4a1
 summary: the HTML export drops footnotes; the cause is open
-kind: supplied
+basis: supplied
 
 ## Answers
 The owner observed, on 2026-11-02 after the weekly publish, that the reading note of 30 October 2026 (`notes/2026-10-30-reading.md`) lost both of its footnotes in the HTML export. The note contains two references, `[^1]` and `[^2]`, and two definitions at the end of the file. The exported page, produced by `publish.sh` running `notebook export --format html --out site/notes/`, shows the reference markers as literal text and contains no footnote section. The owner supplied the note and the exported HTML; both are kept beside this report as `evidence/2026-11-03-reading-note.md` and `evidence/2026-11-03-reading-note.html`.
