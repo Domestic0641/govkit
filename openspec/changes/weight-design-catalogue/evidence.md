@@ -1398,8 +1398,13 @@ route commands, so it was left as it is and listed for W2.
 
 **Leads.** With the not-built mark not counted (D5), every Definition of
 more than one paragraph now has a lead on each paragraph, except
-`session` and `session-label`, which task 5.4 covered. Their unled
-paragraphs are continuations of a list or of a code block.
+`session` (11 paragraphs) and `session-label` (one). Task 5.4 covered
+both, and their first paragraphs are within 600 bytes. Each unled
+paragraph continues the list or paragraph before it under that one's
+lead, for example `session`'s "If the check of the place fails, …" after
+the numbered list of "What `start` does.". They are text from before W1
+and were left as they are. This is a limit of this task: S §8's lead rule
+is not yet met in those 12 paragraphs.
 
 **S.**
 
