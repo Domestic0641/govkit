@@ -402,14 +402,20 @@ paragraph.
 
 S §8's "Statement style" paragraph gains these rules. W1 gives a
 conforming first paragraph to every command it adds, and to every command
-that receives text under D4. For any other command that a step cites and
+that receives text under D4. The rule covers every command a card shows:
+a helper a step cites, the observer of a fact a step cites, and a route's
+command (Change Review round 1, RF4). For any other such command
 whose first paragraph is over 600 bytes, W1 splits the paragraph at an
 existing sentence boundary when the part before the split meets the rule.
 The words do not change. S §8 asks for a bold lead on every paragraph of a
 Definition that has more than one, so each paragraph the split makes gains
 a lead of two to five words. Each lead is listed in `evidence.md` as a
 form edit. A paragraph that cannot be split that way is listed and left as
-it is.
+it is, and `w2-input.md` lists every such exception. The not-built
+paragraph of D6 is a mark, not a paragraph of the Definition: it needs no
+lead of its own beyond "Not built yet", it does not count toward the 600
+bytes, and a Definition with one paragraph besides it needs no lead. S §8
+says so.
 
 A fact's place on the card is unchanged: its Definition, its Use, its
 observer's first paragraph and its slot.
@@ -486,11 +492,25 @@ opens its Definition with one paragraph:
 > **Not built yet.** \<What to do or read by hand until it is built, in
 > one sentence.\>
 
-- For a helper W1 defines, the sentence says what to read by hand.
-- For a command adopted earlier, the sentence is "Until it is built, do by
-  hand what this Definition says.", unless today's kit has a command that
-  does the same work; then the sentence names that command (INV
-  `helpers.md`, "Today's kit").
+The sentence never tells the agent to do what the Definition or a rule
+reserves for the command. It is one of three, chosen for each entry in
+this order:
+
+1. **Today's kit does the same work.** The sentence names that command or
+   CLI call. This is checked for every entry against INV `helpers.md`,
+   "Today's kit", and against what the entry wraps: `session-handoff.mjs`
+   for `session`, `session-launch` and `reviewer-dispatch`; the `openspec`
+   CLI for the `openspec-*` entries; `git status` for `git-changes`.
+2. **The command only reads, and nothing forbids the reading.** The
+   sentence says what to read by hand. Every helper W1 defines is this
+   case.
+3. **The work is the command's alone.** The Definition, or a rule, says
+   the agent never does it by hand, as for `record-header`, `admission`
+   and `session-label`. The sentence is "Until it is built, an action
+   that needs it cannot go on: stop and report it."
+
+(Change Review round 1, RF1: the earlier default, "do by hand what this
+Definition says", contradicted such Definitions.)
 - An ad hoc note of the same kind, such as the "To build:" note in
   `git-changes`, is replaced by this paragraph.
 

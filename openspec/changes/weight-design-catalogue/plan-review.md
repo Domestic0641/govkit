@@ -218,3 +218,36 @@ task 4.6. No new finding remains.
   owner's waiver of the helper's refusal.
 - **Execution authority:** the owner's confirmation of the meaning covers
   Change Execute once the plan is stable (`confirmed-meaning.md`).
+
+## Round 3 (2026-11-18): from Change Review round 1
+
+This round starts a new count. It takes the plan parts of Change Review
+round 1 (`findings.md`, RF1 and RF4).
+
+### Stage 2
+
+| Item | Assessment | Disposition |
+|---|---|---|
+| RF1. The plan's default not-built sentence tells the agent to do by hand what a Definition reserves for the command | True for `record-header`, `admission`, `session` and others. Design D6 wrote the sentence | **Accepted.** D6 now gives three cases in order: today's command; what to read by hand; stop and report. Within the confirmed meaning: the meaning says only that an unbuilt entry is marked |
+| RF4. D5 named only commands a step cites, while a card also shows fact observers and route commands; the not-built paragraph's place in the lead rule was unsaid | True: `integrate-paths` reaches a card as an observer | **Accepted.** D5 covers every command a card shows, the exceptions go to `w2-input.md`, and the not-built paragraph is a mark outside the lead and size rules |
+
+Both corrections preserve the outcome, boundaries, acceptance criteria
+and envelope. Expected coverage: `bounded`. They go to Change Update in
+this session. Tasks 11.1 to 11.7 carry these and the implementation
+corrections of `findings.md` to a new Change Execute session.
+
+### Change Update return and bounded review
+
+- **Changed:** design D5 (scope, exceptions, the mark) and D6 (the three
+  cases); `tasks.md`, new group 11. Nothing else in the plan changed.
+- **Readiness:** `openspec validate --strict` is valid; 42 tasks, 35
+  complete. One Documentation Plan, one Effect envelope, one Evidence and
+  Acceptance Plan, labels unchanged. `skip_specs: true` holds.
+- **Stage 1 (context-integrated, Verification):** D6's three cases cover
+  every entry the reviewer named and conflict with no other decision.
+  D5's wider scope agrees with S §2 as delivered. Each task of group 11
+  names its target, its correction and its proof, and each finding has a
+  task. Automated Evidence 5's label and check are unchanged; task 11.2
+  adds the reading that proves equivalence.
+- **Result:** stable. Execution authority: the owner's confirmation of
+  the meaning (`confirmed-meaning.md`); the corrections stay inside it.

@@ -276,3 +276,62 @@ returns to the planner".
   in a rule, any first paragraph left long, and anything listed for the
   planner. Proof: each such result has one sentence, or the section says
   there is none.
+
+## 11. Corrections from Change Review round 1 (`findings.md`, RF1 to RF6)
+
+- [ ] 11.1 RF1. Rewrite the not-built sentence of every command entry
+  that says "Until it is built, do by hand what this Definition says", by
+  design D6's three cases in their order. Check every other entry against
+  case 1 as well. List each entry with its case and sentence in
+  `evidence.md`. Proof: `grep` finds the old sentence nowhere in K; no
+  entry's sentence tells the agent to do what its Definition or a rule
+  reserves for the command; the checker is clean.
+- [ ] 11.2 RF2. In `sessions.launches`, "Record the approval once", say
+  again that the agent passes the owner's words "as they were said". In
+  `branch-cleanup` Effects, restore "a route that publishes nothing, as
+  `change.complete`'s local-only route". Correct the clause of the
+  `sessions.cleanup` Kit source that says the rule keeps the local-only
+  route's rule. Update the two rows of `mechanics-mapping.md`. Read each
+  "already there" row against its destination sentence and record in
+  `evidence.md`, for each, that the destination says everything the base
+  sentence said, or what was restored. State under Automated Evidence 5
+  that the script proves presence and this reading proves equivalence.
+  Proof: `grep "as they were said"` finds the rule; the sentence check
+  lists nothing; the always-on digest is unchanged; the checker is clean.
+- [ ] 11.3 RF3. In RM and CW, replace each path into
+  `openspec/changes/weight-design-catalogue/` by the change's name and
+  the file ("change `weight-design-catalogue`, `catalogue-map.md`"), as
+  K's Kit sources cite a change, and say once that an archived change is
+  under `openspec/changes/archive/`. Replace "the map above" in RM by the
+  same citation. Proof: `grep -rn "openspec/changes/weight-design-catalogue" openspec-kit2`
+  finds nothing; the checker is clean.
+- [ ] 11.4 RF4. Apply design D5's rule to every command a card shows that
+  task 5.4 did not cover: the observers of facts a step cites, and the
+  routes' commands. Split where D5 allows, with leads. State in S §8 what
+  D5 says of the not-built paragraph, and correct the cross-reference in
+  S §8b from "Statement style" to the paragraph that holds the rule. List
+  in `w2-input.md` every command a card shows whose first paragraph stays
+  over 600 bytes. Proof: the list in `evidence.md` names every such
+  command with its size and outcome; the checker is clean.
+- [ ] 11.5 RF5. In `evidence/session-weight.mjs`, count as Launch the
+  whole packet of a launched session: the marker message and the message
+  that follows it. Rerun both baseline runs. Carry every changed figure
+  into `evidence.md`, CW's baseline summary and
+  `cutover-cost-recommendation.md`, and reword the sentence that calls
+  the reviewer session's load small. Proof: the reviewer session's Launch
+  bytes are of the size its largest request implies; every baseline
+  number in CW and the recommendation is in `evidence.md`.
+- [ ] 11.6 RF6. Correct: `evidence.md` 8.1 and its later repeat, where
+  1,247,017 is called a v1 figure (it is v2's render at the base); the
+  Human Acceptance 3 prompt, which gives the static text's parts without
+  the 856 bytes of headings; CW's "W1 of the conversion roadmap" (the
+  roadmap is `action-framework`). Add to the Human Acceptance 1 prompt
+  the cards whose interim size is over their limit until their commands
+  are built, with both figures. Proof: each corrected sentence is quoted
+  in `evidence.md`.
+- [ ] 11.7 Rerun `evidence/project-cards.mjs` on K. If any figure
+  changed, recompute the limits by D7's rule and update CW's tables and
+  the Human Acceptance prompts. Rerun Automated Evidence 1 to 10 and
+  record each result under its full label in a section "Round 2" of
+  `evidence.md`. Proof: each label has one round 2 result; CW agrees with
+  the projection.
