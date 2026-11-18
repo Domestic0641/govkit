@@ -140,7 +140,7 @@ returns to the planner".
 
 ## 5. The helper candidates (design D6)
 
-- [ ] 5.1 Start `catalogue-map.md` with the 18 candidates of RM, "Future
+- [x] 5.1 Start `catalogue-map.md` with the 18 candidates of RM, "Future
   helper candidates". For each, record its J32 state (INV `helpers.md`,
   `decisions.md` J32), the rows of INV `homes.md` that use it, and its
   disposition by the table in design D6: defined with its catalogue id,
@@ -149,7 +149,7 @@ returns to the planner".
   return. Proof: 18 rows, one disposition each; `ledger-query` and
   `chain-reader` are the ids for H9 and H17; a case the table does not
   settle went to the planner.
-- [ ] 5.2 Add each defined helper to F's Commands in its alphabetical
+- [x] 5.2 Add each defined helper to F's Commands in its alphabetical
   place: Kind `helper`; Status `draft`; a Definition that opens with the
   not-built paragraph, then a first paragraph that follows D5, then what
   it reads and returns, including each query a reading step needs (design
@@ -158,11 +158,11 @@ returns to the planner".
   `helpers.md` and the adopted sentences that describe the reading by
   hand. Proof: every helper the map defines is in F with the five fields;
   the checker is clean.
-- [ ] 5.3 For each merged candidate, make sure the receiving command's or
+- [x] 5.3 For each merged candidate, make sure the receiving command's or
   fact's text covers what the candidate did; add the missing sentence to
   its Definition, with the H id in its Kit source. Proof: each merge row
   of the map cites the sentence that carries it.
-- [ ] 5.4 Apply D5's rule to the other commands a step cites: for each
+- [x] 5.4 Apply D5's rule to the other commands a step cites: for each
   whose first paragraph is over 600 bytes, split it at an existing
   sentence boundary where the first part says what the command is for,
   when a step calls it and the call form, without changing a word. Give
@@ -170,7 +170,7 @@ returns to the planner".
   asks. List in `evidence.md` each command split, with its leads, and each
   one left, with its size. Proof: `git diff` of those Definitions shows
   paragraph breaks and leads only; the checker is clean.
-- [ ] 5.5 Give every entry of F's Commands the not-built paragraph of
+- [x] 5.5 Give every entry of F's Commands the not-built paragraph of
   design D6 as the first paragraph of its Definition, with the sentence
   D6 gives for its case, and replace any ad hoc note of the same kind
   (such as "To build:" in `git-changes`). Proof: every command entry opens

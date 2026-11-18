@@ -493,3 +493,147 @@ column for the seven candidates.
 - **Proof:** no rule in F is `linked`
   (`grep -A1 '^\*\*Applies:\*\*' | grep -c linked` gives 0). Checker:
   41 `ok`, `0 problems`.
+
+## 5. The helper candidates (design D6)
+
+### 5.1 `catalogue-map.md`, the helper rows
+
+- **Rows:** 18, one disposition each. Each row gives its J32 state (INV
+  `decisions.md` J32; INV `helpers.md`) and the `homes.md` rows that name
+  it. The rows were counted with a script over `homes.md`.
+- **Define, 8:**
+  - H9 as `ledger-query` and H17 as `chain-reader`, the ids D6 names.
+  - H3 `active-change-paths`, H12 `review-baseline`, H14
+    `checkpoint-publish`, H19 `link-inventory` and H6 `idea-state`. H6 is
+    the helper that observes FN39.
+  - H11 `experiment-runs`. J32 lists H11 with no row, but a rule sentence
+    of the adopted text needs it kept and read by hand: `evidence.experiments`,
+    "One state per generation." So D6's own exception ("unless a step or
+    rule sentence … needs it read by hand; then define") decides it.
+- **Merge, 3:** H2 into `plan-readiness`; H4 into fact `idea.summary`
+  and helper `active-changes`; H7 into `sequence-status`. Nothing in v2
+  reads a roadmap file at the remote default; the sequence is read
+  through `sequence-status` (F, `idea.propose-sequence`).
+- **Drop, 7:** H16, H1, H5, H8, H10, H13 and H15. Each has its reason and
+  the condition for a return.
+  - H16 has no object in v2: there is no roadmap file, and item status is
+    derived (F, `idea.propose-sequence`).
+  - H13 and H15 are conditional.
+- **Planner:** none. The D6 table settled every case; H11 was settled by
+  the table's own exception.
+
+### 5.2 The defined helpers in F
+
+- **Added:** eight entries to F Commands, each in its alphabetical place:
+  `active-change-paths`, `chain-reader`, `checkpoint-publish`,
+  `experiment-runs`, `idea-state`, `ledger-query`, `link-inventory` and
+  `review-baseline`. Each has these fields:
+  - Kind `helper` and Status `draft`.
+  - A Definition that opens with "**Not built yet.**" and what to read
+    or do by hand, followed by a first paragraph by D5: purpose, the
+    calling steps and the call form.
+  - What the helper reads and returns. `ledger-query` lists D6's six
+    queries: by kind and `of`, rounds, next finding, coverage, the earlier
+    acceptance and the execution approval.
+  - Effects.
+  - A Kit source naming the H id, its J32 state and its `homes.md` rows.
+- **Wording sources:** RM's table, INV `helpers.md` and the adopted step
+  sentences. These are `ready-to-archive`'s link paragraphs,
+  `read-delivery`'s baseline, `review-solution`'s overlap sentence and
+  `evidence.experiments`' "One state per generation.".
+- **First paragraphs:** in bytes, `active-change-paths` 297,
+  `chain-reader` 383, `checkpoint-publish` 375, `experiment-runs` 367,
+  `idea-state` 288, `ledger-query` 415, `link-inventory` 354 and
+  `review-baseline` 210. All are within 600.
+- **Related edit:** information `idea-ledger` named "the helper that
+  reads a target's state, H6 in `docs/rule-mechanics.md`"; it now names
+  helper `idea-state`.
+- **Checker:** 41 `ok`, `0 problems`.
+
+### 5.3 The merged candidates
+
+- **H2 → `plan-readiness`:** its text covers the required artifacts, the
+  proof per task and delta applicability. H2's effect-envelope part is the
+  design's: `change.propose` › `review-meaning` checks it before the
+  design is written, and `plan-readiness` checks that the design is
+  unchanged since its approval commit. No sentence was added.
+- **H4 → fact `idea.summary` (ideas) and helper `active-changes`
+  (changes):** both texts already cover it. The roadmap-item part has no
+  v2 object.
+- **H7 → `sequence-status`:** it reads the sequence entry on the `ideas`
+  branch.
+- **Kit sources:** the four receiving entries now name the H id, J32 and
+  D6.
+- **Proof:** each merge row of `catalogue-map.md` quotes the sentence
+  that carries it. Checker: 41 `ok`, `0 problems`.
+
+### 5.4 First paragraphs of the cited commands
+
+- **Commands cited:** the commands a step cites (`Ref: helpers`):
+  `active-changes`, `admission`, `follow-up`, `integration-check`,
+  `openspec-archive`, `openspec-archive-rehearsal`, `openspec-show`,
+  `reviewer-dispatch`, `sequence-status`, `session`,
+  `target-creation-check` and `worktree`.
+- **Split, 8.** Each is split at an existing sentence boundary. The size
+  is the first paragraph after the split, including its lead.
+
+| Command | Leads | First paragraph |
+|---|---|---|
+| `admission` | What it is for. / What it checks. | 525 B |
+| `worktree` | When it runs. / What it checks and does. | 554 B |
+| `integration-check` | What it is for. / Its result and calls. | 561 B |
+| `openspec-archive-rehearsal` | What it is for. / What a run checks. | 606 B |
+| `reviewer-dispatch` | What it is for. / The packet and checks. | 792 B |
+| `target-creation-check` | What it is for. / What it returns. | 866 B |
+| `active-changes` | What it is for. / Which changes count. | 397 B |
+| `openspec-archive` | What it is for. / Options and result. | 546 B |
+
+- **Left, 4.** Their first paragraphs are already within 600 bytes:
+  `follow-up` 386 (after task 4.2's call form), `session` 436,
+  `sequence-status` 487 and `openspec-show` 370.
+- **Over 600 after the split, 3:**
+  - `reviewer-dispatch` (792) and `target-creation-check` (866): no
+    sentence boundary within 600 bytes comes after the sentence that says
+    what the command does. Their Definitions open with when they run,
+    then the purpose sentence ("Starts exactly one fresh … reviewer
+    session …"; "Before the first effect that creates a new target, one
+    bounded read-only observation …"). A split within 600 bytes would
+    leave a first paragraph without the purpose, and the task forbids
+    rewording. Each is split after its purpose sentence. Meeting D5's
+    600 bytes needs a wording change, which is for the planner or the
+    item that builds the command.
+  - `openspec-archive-rehearsal` (606): 586 bytes plus its 20-byte lead.
+- **Proof:** a script removes each added lead and paragraph break. The
+  eight Definitions then equal those before the task, byte for byte, and
+  the rest of F is identical. Checker: 41 `ok`, `0 problems`.
+
+### 5.5 The not-built paragraph
+
+- **Coverage:** every one of F's 37 Commands entries now opens its
+  Definition with "**Not built yet.** …". The parser counts 37 of 37.
+- **The nine W1 entries** (task 3.4's `rule` and task 5.2's eight) already
+  had it, with what to read by hand.
+- **Today's kit does the same work, 11 entries.** The sentence names
+  today's command:
+  - `./osgk branch-cleanup`, `integrate`, `integrate-paths`,
+    `integration-check` and `target-creation-check`;
+  - `.openspec-kit/bin/openspec-archive-rehearsal.mjs`,
+    `openspec-preflight.mjs` and `github-repository-policy.mjs`;
+  - `session-handoff.mjs start` (`session-launch`), and `start --kind
+    plan|change` with `review-poll` (`reviewer-dispatch`);
+  - repository-root `./osgk` (`kit-update`).
+  These are read from `.openspec-kit/bin/` and `bin/osgk.mjs`'s
+  subcommands, against INV `helpers.md`, "Today's kit".
+- **D6's default sentence, 17 entries:** "Until it is built, do by hand
+  what this Definition says." This covers the commands built only in
+  part or only as a library: `openspec-archive` (in part, through
+  `openspec-native.mjs archive`), and `model-roles` and `worktree` (no
+  entry point).
+- **Ad hoc notes replaced:** two.
+  - `git-changes`: "To build: the kit observes this fact only inside its
+    action runtime, with no helper a step can call." It was removed.
+  - `openspec-apply-instructions`: "To build: the kit's apply skill
+    called the CLI directly and no kit helper wraps it; the CLI's own
+    behaviour is OpenSpec's." It became "The CLI's own behaviour is
+    OpenSpec's.", which keeps the fact.
+- **Proof:** `grep -c "To build"` gives 0. Checker: 41 `ok`, `0 problems`.
