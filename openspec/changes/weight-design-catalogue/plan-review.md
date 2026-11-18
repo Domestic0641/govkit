@@ -327,3 +327,11 @@ RF11 of `findings.md`.
   complete; labels and `skip_specs` unchanged.
 - **Result:** stable. Execution authority: the owner's direction of
   2026-11-18 for the amendment; the corrections stay inside it.
+
+**A failed write, corrected.** The commit `df3339837` recorded this
+round, but the script that wrote the five drafts and group 13 had
+stopped on its own length check (two drafts were over 350 bytes), so
+neither `rule-summaries.md` nor `tasks.md` had changed, and the executor
+was launched on that commit. The two drafts were shortened to fit and both
+files are written in the successor commit. The readiness figures above
+(50 tasks, 48 complete) hold from that successor.

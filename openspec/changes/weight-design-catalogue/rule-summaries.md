@@ -14,13 +14,18 @@ against the Statement. A draft that says something the Statement does
 not is not reworded by the executor: it is listed and returns to the
 planner.
 
+Five drafts were corrected after the executor's reading (Change Review,
+`findings.md`, "Round 1 of the second count"): `routing.working-mode`,
+`sessions.owner-questions`, `sessions.orchestration`, `review.isolation`
+and `review.correction-routing`.
+
 ## `routing.owner-messages`
 
 Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
 
 ## `routing.working-mode`
 
-Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep questions and inspection READ-ONLY. Stay within what the current mode allows, and never infer DIRECT from urgency or small size.
+Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
 
 ## `routing.target`
 
@@ -72,7 +77,7 @@ Carry work on in the session that already holds its context. Start a fresh or br
 
 ## `sessions.owner-questions`
 
-Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may and brings the rest to the owner unchanged, and records the answer in the owner's words.
+Only the target's planner session asks the owner. A worker finishes what it safely can, then returns its exact question with its result; the planner settles what it may, brings the rest to the owner in its own words without changing the issue or the facts, and records the answer in the owner's words.
 
 ## `sessions.launches`
 
@@ -88,7 +93,7 @@ Wait for a short session in your own turn with `osgk session wait`; for a long o
 
 ## `sessions.orchestration`
 
-Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, or ask you to design a sequence. Whatever is agreed, drop no record, approval or review, show the owner the sequence, and stop when a named model is unavailable rather than substitute one.
+Treat the routes, profiles and models as a default pattern: the owner may prescribe who does the work, and their words are the approval; when they ask you to design a sequence, propose it for their approval. Drop no record, approval or review, and stop when a named model is unavailable rather than substitute one.
 
 ## `sessions.cleanup`
 
@@ -192,11 +197,11 @@ Set a review's scope, coverage and rigor from the change's stakes, and record th
 
 ## `review.isolation`
 
-Isolate a review only where the recorded rigor and coverage call for it: once at the first plan review and once at the first delivery review when rigor is above Verification, or when the owner asks. Do not ask the owner to arrange isolation, and do not repeat an isolated review for a correction.
+Isolate a review only at the first plan review and the first delivery review when rigor is above Verification, again for a plan correction classed effectively new that the owner approved, and whenever the owner asks for a review. Review every other correction in context, and never ask the owner to decide isolation.
 
 ## `review.correction-routing`
 
-In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. Bring it to the owner whenever meaning could change; never treat feedback as direction or restart a whole review by default.
+In `review.dispose`, verify each open finding and each piece of owner feedback against the whole change, accept, narrow or reject it with the reason, and route it once to the earliest action it reaches. A correction that changes the objective or meaning, or is material or unbounded, goes to the proposing action, which asks the owner.
 
 ## `recovery.bounded`
 

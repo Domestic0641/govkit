@@ -386,3 +386,24 @@ returns to the planner".
   its full label in a section "Round 3" of `evidence.md`. For Automated
   Evidence 9, the planned files now include `rule-summaries.md`, which
   the planner added. Proof: each label has one round 3 result.
+
+## 13. Five corrected summaries (`findings.md`, round 1 of the second count)
+
+- [ ] 13.1 In F, replace the `Intent` text of `routing.working-mode`,
+  `sessions.owner-questions`, `sessions.orchestration`,
+  `review.isolation` and `review.correction-routing` by its corrected
+  draft in `rule-summaries.md`, as written. Read each of the five against
+  its rule's whole Statement and record "agrees" or the difference in
+  `evidence.md`; do not reword one, and return to the planner if one
+  still differs. Proof: `evidence/check-summaries.mjs` reports 58 of 58
+  equal and none over 350 bytes; the always-on digest is unchanged; the
+  checker is clean.
+- [ ] 13.2 Rerun `evidence/project-cards.mjs`. If a figure changed,
+  replace `evidence/projection-w1.txt`, recompute any limit by D7's rule,
+  and carry the change into CW, `cutover-cost-recommendation.md` and the
+  Human Acceptance 1 prompt. Replace the five summaries in the Human
+  Acceptance 3 prompt. Rerun Automated Evidence 1, 6, 7, 9 and 10 and
+  record them under their full labels in a section "Round 4" of
+  `evidence.md`; the other labels' round 3 results stand, since nothing
+  they cover changes. Proof: the five labels each have a round 4 result;
+  CW agrees with the projection.
