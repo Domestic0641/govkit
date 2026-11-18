@@ -211,3 +211,103 @@ No owner feedback was supplied for this round, so there are no Feedback Items. T
   - The full pre-integration check was not run by Execute either; Change Complete owns it.
   - Human Acceptance 1 is pending, and this review infers nothing about it.
   - I did not check whether the runtime roadmap picks up HANDOFF items by some convention other than citing them (relevant to Finding 2).
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic. The helper returned Change Execute's delivery
+  of the round 1 corrections to this planner session, at `4052f627`.
+- **Placement:** branch `change/adopt-remaining-drafts`; base
+  `03d40b79`; delivered tip `4052f627`; worktree clean.
+- **Baseline:** `36a23fb5`, the tip round 1 ended on. Three commits:
+  `97762b25` (`A4b corrections`), `88c197c6` (`A4b records corrected`)
+  and the `execute:` checkpoint.
+- **Round count:** round 2 of the count that round 1 started.
+- **Coverage:** `bounded`: nine paths, the two findings' corrections.
+  Stage 1 in this session; no reviewer is dispatched.
+- **Diagnostics:** `openspec validate --strict` passes. The CLI reports
+  28 of 28 tasks complete, state `all_done`.
+
+### Stage 1 (this session)
+
+Read: the whole diff from `36a23fb5` to `4052f627`.
+
+- **Finding 3 (the adapter documents).** `N/ops/60-corrections.md` is
+  byte for byte `C/corrections/60-corrections.md`. The two documents
+  under `K/docs/` change only where OP-C1 to OP-C8 say. The history
+  README has the one sentence. Corrected.
+- **Finding 1 (LC1).** The two verdict sentences of `C/evidence.md`, the
+  STATUS table row and its before-cutover sentence, and HANDOFF item 44
+  (e) now record LC1 as a limitation, with L2's 2 of 3 as the valid run.
+  Corrected.
+- **Disclosed by Execute, beyond the task's words:** in item 44 (e),
+  "Four items" became "Five items", and the opening list names LC1.
+  Both follow from the correction and add no obligation. Accepted.
+- **Nonblocking, not corrected:** part 5 of `N/for-owner.md` still says
+  "The second live sitting proves this one." It is F1's record of its
+  time, written before L2. `C/evidence.md`, STATUS and HANDOFF carry
+  what happened afterwards.
+
+No new finding.
+
+### Local checks (Stage 2)
+
+Run by the planner at `4052f627`:
+
+| Check | Result |
+|---|---|
+| The script's `verify` | `ok`; 442 operations, 52 files compared |
+| The script's `always-on` on `K/framework.md` | sha256 `9d4aada1…83cf8`, unchanged |
+| `check-framework.mjs` | 41 `ok` lines |
+| `check-server.mjs` | 0 problems |
+| `git diff --check` against the merge base | no finding |
+| `openspec validate --strict` | valid |
+| Practice archive (target `main`) | `passed`; no paths |
+
+Reused from round 1, because no ledger, action or always-on text
+changed: the twelve mapping-checker runs, and the live proofs.
+
+### Automated Evidence
+
+| Label | Result | Source and limit |
+|---|---|---|
+| 1. Every unit is in the register | pass | `check register`, `C/evidence.md` |
+| 2. The sweep covers every kit change | pass, with a limit | `check sweep`; the planning run before adoption read the base text, and the run after adoption with rows R1258 and R1259 is the proof |
+| 3. Every entry is carried by an exact operation | pass | `check ops`, 442 operations |
+| 4. The candidate text checks clean | pass | the candidate checks, and `verify` on the adopted text |
+| 5. The always-on set is proved live | partly met | LC3 passes (unlabelled on L3 alone). LC1, LC2 and LC4 are recorded limitations under the owner's answers OA12 and of 2026-11-18. The adopted set's sha256 equals the tested one. L3 was started without the owner |
+| 6. The audit ran on the final pre-stop text | pass | `N/audit.md`: 0 material, 4 minor, all dispositioned |
+| 7. Nothing was adopted before the owner's answers | pass | the first commit that touches K is `bf5d8f92`, after `A4b decisions` |
+| 8. The kit text equals what the operations produce | pass | `verify`, rerun here |
+| 9. The checks and the front end pass | pass | rerun here, and the twelve checker runs of round 1 |
+| 10. Scope held, and the records are up to date | pass | paths under K, W and C only; STATUS, HANDOFF item 44 and the READMEs read |
+| 11. Each sitting is recorded | pass | the sitting table of `C/evidence.md` and STATUS |
+
+**What the partial result means for the confirmed outcome.** The
+outcome was the remaining drafts adopted as one design text, with the
+drafts and the `/drafts` page retired; that is delivered. The roadmap
+also asked for live proofs of three behaviours in the adopted rule set.
+One is proved. Three claims are not, and the owner decided to adopt
+with them recorded and handed to the runtime before cutover. The text
+governs nothing until cutover.
+
+**Not verified by this review:** each of the 442 operations against its
+source. The audit sampled them before the stop, with the limits it
+names.
+
+### Stage 2
+
+No item needs a correction. Finding 2 of round 1 stays with the owner:
+a Roadmap Develop run on `action-framework` is recommended, and does
+not block this delivery.
+
+**Result of round 2:** stable and acceptance ready at `4052f627`.
+Change Review ran in two rounds; this entry is its record.
+
+### Human Acceptance
+
+- **Human Acceptance 1: The owner accepts the adopted text.** Pending.
+  Requested: the owner reads the adopted review, execute and complete
+  actions and the routing and sessions rules in `K/framework.md`, with
+  `N/for-owner.md`, and accepts or names items to restore or change.
