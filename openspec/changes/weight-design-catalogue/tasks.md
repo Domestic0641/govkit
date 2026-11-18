@@ -249,7 +249,7 @@ returns to the planner".
   the checker change of H-R13; and the list of what W2 and C3 must build
   or prove for this design, with anything the parser or checker refused
   during this work. Proof: Automated Evidence 8's expected result.
-- [ ] 9.2 Write `cutover-cost-recommendation.md` as design D9 lists it,
+- [x] 9.2 Write `cutover-cost-recommendation.md` as design D9 lists it,
   from the baseline of task 2.3 and the projection of task 8.1. Proof:
   every number in it is in `evidence.md`; it states what the comparison
   leaves out, gives one recommendation with reasons, and changes no

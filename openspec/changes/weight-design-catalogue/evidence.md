@@ -906,3 +906,20 @@ column for the seven candidates.
 - **Automated Evidence 8:** from K, `grep -rn "review disposition.coverage
   →" framework.md` and `grep -rn "drafts .follow-ups." framework.md` each
   find nothing (exit 1). No held line is adopted.
+
+### 9.2 `cutover-cost-recommendation.md`
+
+- **Contents (D9):** v1 measured against v2 projected over the same span,
+  class by class; what each side leaves out; which figures are recorded
+  and which projected; the span difference; that v2 has no token figures
+  yet; how token counts are compared without a price; the two candidate
+  rules; one recommendation with reasons; and what evidence would change
+  it.
+- **Recommendation:** rule 2 ("correctness and authority handling no
+  worse, and cost no worse or a stated premium the owner accepts for a
+  named benefit"). The main reason: the designed v2 small change (660,016
+  bytes, cards and static rule text only) is heavier than v1's whole
+  measured run (366,832 bytes), so rule 1 would block cutover.
+- **Proof:** a script finds all 34 numbers of the file in this file, and
+  none missing. `git status` shows only the new file in the change folder.
+  No roadmap file changed.
