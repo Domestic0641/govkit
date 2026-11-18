@@ -1138,3 +1138,72 @@ before the L2 escalation stand as recorded in "6.3 The final candidate
   - `node bin/check-server.mjs`: `/drafts: 404 (retired)`,
     `/api/drafts: 404 (retired)`, last line `0 problems`
     ([`evidence/adoption-check-server.txt`](evidence/adoption-check-server.txt)).
+
+### 7.1 F2 not needed
+
+Task 6.2 passed (F1's note: "Undecided" says "Nothing"). Task 6.3 closed
+under the owner's decision of 2026-11-18, which settles LC2 and LC4 as
+recorded limitations; nothing is left undecided. Task 6.4 passed. F2 is
+not launched; the eleventh launch is unused.
+
+### 8.1 The drafts retired: the mapping check fails for planning (not ticked)
+
+- **Done:** every file under `W/drafts/` (29 files, with `templates/`)
+  moved by `git mv` to the same path under `W/history/adopted-drafts/`;
+  `W/drafts/` no longer exists, and `git status` shows renames only for
+  them. `W/history/adopted-drafts/README.md` has the section "Adopted by
+  A4b" and an opening sentence that covers both adoptions. Besides the
+  passages that S3's note lists (OP-W4, OP-W9, OP-W12, OP-W20, OP-W32,
+  OP-W33, OP-W34 to OP-W49), the section names F1's OP-A1 to OP-A28,
+  because they also act on `K/framework.md` (all 28 target it).
+  `W/README.md` was edited as design D6, step 5, states.
+- **Mapping checkers after the move** (`C/evidence/after-*.txt`):
+  - change, frame: 0 problems, plain and strict, with output identical
+    to `final-*`.
+  - complete, execute, review: 0 problems, plain and strict. Only line 2
+    differs: the source becomes "framework.md restricted to the <n>
+    actions adopted in history/adopted-drafts/<workflow>.md (their
+    catalogue and preamble items are resolved, not traced)". That is the
+    expected difference once the drafts move.
+  - **planning: 2 problems, plain and strict:** `drafts: idea.intent
+    route "left for now" has no ledger row` and `drafts: idea.intent
+    route "withdraw" has no ledger row`.
+- **Cause, established:** the adoption caused it, not the move.
+  Planning's checker has used `history/adopted-drafts/planning.md` with
+  `K/framework.md` since A4a, so it saw the new routes only once
+  `apply kit` wrote K. A snapshot of `c5cc6060` (before adoption) gives
+  0 problems; a snapshot of `bf5d8f92` (after adoption, before the move)
+  gives the same 2 problems. The routes come from routing's held item
+  H-R1 (register AD77; OP-P112 adds **left for now**, and OP-P113 adds
+  **withdraw**) on `idea.intent`, an action A4a had already adopted. The
+  planning ledger has rows for `route:pursue-now` (R1174) and
+  `route:route-elsewhere` (R1205), but none for the two new routes.
+  Task 6.3's traceability run could not see this: `check-mapping.mjs`
+  has no `--framework` option and reads `framework.md` from the kit, so
+  the `final-planning` run read the base text.
+- **Unmet condition:** task 8.1 expects 0 problems from every checker
+  after the move, and Automated Evidence 9 states the same. No task,
+  operation file or sitting adds ledger rows after S1, and F2
+  (`N/ops/50-fixes.md`) writes operations, not ledger rows. No approved
+  source settles this.
+- **Corrections tried:** none. This is not a defect in a method or a
+  fixture that Execute may fix within the plan.
+- **Work kept:** the move and the two README edits are committed as a
+  checkpoint; task 8.1 is not ticked. Tasks 8.2 to 9.4 follow 8.1:
+  the STATUS section records checker counts, and `verify` and AE9 need
+  the result. No independent work is safe.
+- **Options:**
+  - **A. Add the two planning ledger rows** in the shape of R1174 and
+    R1205: `action:idea.intent/route:left-for-now` and
+    `action:idea.intent/route:withdraw`, each citing its decision source
+    (routing H-R1, AD77; the owner's of 2026-11-15 for left for now, as
+    the `idea.intent` Notes record). This needs a bounded Change Update
+    that names the edit (path `W/conversion/planning/ledger.md`, which
+    the design's envelope already lists among the ledgers) in task 8.1,
+    and a rerun of the planning checkers. It uses no launch.
+  - **B. Record the two missing rows as a limitation of Automated
+    Evidence 9**, and leave them to the runtime's mapping work. This
+    weakens a required proof, so it needs the owner.
+- **Recommendation:** A. It is the smallest repair that keeps Automated
+  Evidence 9 as approved, and it follows the ledger's own pattern for
+  the neighbouring routes.

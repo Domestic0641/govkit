@@ -1,0 +1,58 @@
+574 rows
+drafts: framework.md restricted to the 1 actions adopted in history/adopted-drafts/complete.md (their catalogue and preamble items are resolved, not traced); the strict, tracing and cross-ledger checks run
+  action:change.complete: 124
+  action:change.write: 1
+  action:review.delivery: 2
+  action:review.dispose: 14
+  command: 150
+  information: 9
+  left-to: 23
+  out-of-scope: 110
+  preamble: 32
+  routing-layer: 7
+  rule: 57
+  superseded: 32
+  tool: 13
+41 warnings:
+ - R328b: goes to action:change.complete but no distillation group lists it
+ - R328d: goes to rule:recovery.mechanical-resolution but no distillation group lists it
+ - R328e: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R328f: goes to preamble:blocked-route but no distillation group lists it
+ - R328g: goes to preamble:blocked-route but no distillation group lists it
+ - R328h: goes to action:change.complete but no distillation group lists it
+ - R328i: goes to preamble:blocked-route but no distillation group lists it
+ - R328j: goes to rule:owner.authority but no distillation group lists it
+ - R328k: goes to rule:recovery.mechanical-resolution but no distillation group lists it
+ - R328l: goes to action:change.complete but no distillation group lists it
+ - R328m: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R328n: goes to command:openspec-archive-rehearsal but no distillation group lists it
+ - R328o: goes to action:change.complete but no distillation group lists it
+ - R329a: goes to action:change.complete but no distillation group lists it
+ - R329c: goes to command:integrate but no distillation group lists it
+ - R329d: goes to action:change.complete but no distillation group lists it
+ - R329e: goes to command:integrate but no distillation group lists it
+ - R329f: goes to action:change.complete but no distillation group lists it
+ - R329g: goes to command:integrate but no distillation group lists it
+ - R329h: goes to action:change.complete but no distillation group lists it
+ - R329i: goes to action:change.complete but no distillation group lists it
+ - R329j: goes to command:integration-check but no distillation group lists it
+ - R329k: goes to action:change.complete but no distillation group lists it
+ - R329l: goes to action:change.complete but no distillation group lists it
+ - R329m: goes to rule:owner.authority but no distillation group lists it
+ - R329n: goes to action:change.complete but no distillation group lists it
+ - R330a: goes to command:integration-check but no distillation group lists it
+ - R330b: goes to action:change.complete but no distillation group lists it
+ - R331a: goes to command:integration-check but no distillation group lists it
+ - R331b: goes to action:change.complete but no distillation group lists it
+ - R332: goes to command:integration-check but no distillation group lists it
+ - R333: goes to command:integration-check but no distillation group lists it
+ - R334: goes to action:change.complete but no distillation group lists it
+ - change R467: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - change R468a: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - change R469: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - change R470: goes to action:change.complete/route:blocked, an action complete drafts, and complete's distillation does not cite it
+ - execute R465: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - execute R466a: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - execute R467: goes to action:change.complete/route:archived, an action complete drafts, and complete's distillation does not cite it
+ - execute R468: goes to action:change.complete/route:blocked, an action complete drafts, and complete's distillation does not cite it
+0 problems

@@ -126,7 +126,7 @@ the application of the answers, and never tick these tasks.
 
 ## 7. Leftovers fixed (F2, only as design D8 allows)
 
-- [ ] 7.1 If tasks 6.2 to 6.4 passed and nothing is undecided, record "F2 not needed". Otherwise:
+- [x] 7.1 If tasks 6.2 to 6.4 passed and nothing is undecided, record "F2 not needed". Otherwise:
   - record the failures and the undecided items in `C/evidence.md`, and escalate to the planner under Change Execute's own rule (design D8);
   - in the Execute session that Plan Review starts, confirm that the new escalation section of `C/plan-review.md` holds a decision for each undecided item, append those decisions word for word to `N/decisions.md` under "The owner's stop, second part", and commit `A4b decisions, second part`;
   - if a launch is left in the budget of eleven, launch F2 (`C/sittings/f2-fix.md`), wait and check per design D2, then archive and record. Expected: one commit `F2 fixes`, with `N/ops/50-fixes.md` and a handoff note; the script's `check ops` prints `ok`; nothing under "Undecided";
