@@ -765,3 +765,90 @@ column for the seven candidates.
     forms.
 - **Proof:** after the correction the search gives 108 hits, the same
   list without `runtime.md:34`. Checker: 41 `ok`, `0 problems`.
+
+## 8. The projection, the budget and the card-weight document
+
+### 8.1 The projection after W1
+
+- **Command:** `node openspec/changes/weight-design-catalogue/evidence/project-cards.mjs openspec-kit2`,
+  with no overrides, because every `Applies` value is now in F. The full
+  output is in
+  [`evidence/projection-w1.txt`](evidence/projection-w1.txt), next to
+  task 1.3's
+  [`evidence/projection-base-planned.txt`](evidence/projection-base-planned.txt).
+- **F at W1:** 11 always-on rules, 46 pasted, 0 linked; 45 facts; 37
+  commands. The static rule text is 47,749 bytes (48,312 at task 1.3).
+- **Reference small change:**
+
+| Measure | At W1 | Task 1.3 |
+|---|---|---|
+| As C1 renders it today | 1,325,335 | 1,247,017 |
+| Designed (each pasted rule in full once per session) | **660,016** | 655,712 |
+| Full (every card in full) | 962,961 | 958,657 |
+| Interim full (whole Definitions while commands are unbuilt) | 1,086,598 | 1,005,465 |
+
+- **Against the threshold:** the designed total 660,016 is 47.1% below
+  the v1 figure of 1,247,017. The threshold is 935,262, so it meets the
+  threshold. (The script's "50.2% below today" compares the designed
+  total with today's render at W1, 1,325,335.)
+- **Why today's render grew by 78,318 bytes:** C1 renders each command a
+  card cites with its whole Definition. W1 added the not-built paragraphs,
+  the new helpers and facts, and the `Ref`s that cite them. The designed
+  total rose by only 4,304 bytes, because a card shows a helper by its
+  first paragraph (D5) and D4 moved mechanics out of the rules.
+- **Per card:**
+
+| Card | Today at W1 | Today, task 1.3 | Full at W1 | Full, task 1.3 | Repeat at W1 | Interim at W1 |
+|---|---|---|---|---|---|---|
+| `idea.intent` | 148,407 | 143,369 | 93,138 | 91,929 | 35,698 | 100,659 |
+| `idea.research` | 132,080 | 132,792 | 70,238 | 70,464 | 22,428 | 84,332 |
+| `research.execute` | 85,229 | 85,792 | 37,481 | 37,481 | 10,815 | 37,481 |
+| `idea.propose-sequence` | 131,582 | 131,508 | 80,112 | 80,068 | 24,561 | 83,834 |
+| `change.propose` | 164,790 | 163,178 | 108,086 | 111,738 | 37,935 | 117,042 |
+| `change.write` | 151,367 | 150,650 | 102,698 | 102,339 | 33,521 | 103,619 |
+| `change.execute` | 178,645 | 175,562 | 111,231 | 110,105 | 40,053 | 130,897 |
+| `execute.worker` | 105,288 | 105,774 | 43,446 | 43,446 | 12,737 | 57,540 |
+| `change.complete` | 192,498 | 160,739 | 111,250 | 109,299 | 53,684 | 144,750 |
+| `review.planning` | 211,018 | 192,832 | 143,758 | 141,392 | 35,115 | 163,270 |
+| `review.delivery` | 173,322 | 154,913 | 106,107 | 103,473 | 30,917 | 125,574 |
+| `review.worker` | 73,824 | 74,180 | 24,065 | 25,869 | 9,945 | 26,076 |
+| `review.dispose` | 165,044 | 159,350 | 114,047 | 111,039 | 32,794 | 117,296 |
+
+- **Proof:** the designed total is at least a quarter below 1,247,017
+  (660,016 ≤ 935,262). The task does not stop.
+
+### 8.2 The budget
+
+- **Rule (D7):** each limit is the projected figure × 1.1, rounded up to
+  the next whole kilobyte. A kilobyte here is 1,000 bytes. D7 does not say
+  1,000 or 1,024; with 1,024 no limit would be lower. The owner confirms
+  the numbers or names others (Human Acceptance 1).
+- **Projected figures:** from task 8.1, `evidence/projection-w1.txt`. A
+  card's figure is its full size. The static rule text is 47,749 bytes.
+  The two totals are those of the reference small change. "Today" is the
+  C1 render at W1 and is given for comparison only.
+
+| Limit | Today (C1 render) | Projected | × 1.1 | Limit (next whole kB) |
+|---|---|---|---|---|
+| `idea.intent` | 148,407 | 93,138 | 102,451.8 | 103,000 |
+| `idea.research` | 132,080 | 70,238 | 77,261.8 | 78,000 |
+| `research.execute` | 85,229 | 37,481 | 41,229.1 | 42,000 |
+| `idea.propose-sequence` | 131,582 | 80,112 | 88,123.2 | 89,000 |
+| `change.propose` | 164,790 | 108,086 | 118,894.6 | 119,000 |
+| `change.write` | 151,367 | 102,698 | 112,967.8 | 113,000 |
+| `change.execute` | 178,645 | 111,231 | 122,354.1 | 123,000 |
+| `execute.worker` | 105,288 | 43,446 | 47,790.6 | 48,000 |
+| `change.complete` | 192,498 | 111,250 | 122,375.0 | 123,000 |
+| `review.planning` | 211,018 | 143,758 | 158,133.8 | 159,000 |
+| `review.delivery` | 173,322 | 106,107 | 116,717.7 | 117,000 |
+| `review.worker` | 73,824 | 24,065 | 26,471.5 | 27,000 |
+| `review.dispose` | 165,044 | 114,047 | 125,451.7 | 126,000 |
+| Static rule text | — | 47,749 | 52,523.9 | 53,000 |
+| Reference small change, designed | 1,325,335 | 660,016 | 726,017.6 | 727,000 |
+| Reference small change, in full | 1,325,335 | 962,961 | 1,059,257.1 | 1,060,000 |
+
+- **Arithmetic:** for example, `idea.intent`: 93,138 × 1.1 = 102,451.8,
+  rounded up to the next 1,000 = 103,000. `change.complete`: 111,250 × 1.1
+  = 122,375.0, giving 123,000. A script computed every row with
+  `ceil(p × 11 / 10 / 1000) × 1000`.
+- **Interim sizes have no limit (D7).** They are in task 8.1's table.

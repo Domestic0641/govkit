@@ -220,11 +220,11 @@ returns to the planner".
 
 ## 8. The projection, the budget and the card-weight document (design D7)
 
-- [ ] 8.1 Run `evidence/project-cards.mjs` on K as it now stands and
+- [x] 8.1 Run `evidence/project-cards.mjs` on K as it now stands and
   record its full output in `evidence.md`, beside today's render of each
   card and the figures of task 1.3. Proof: the designed total is at least
   a quarter below 1,247,017 bytes; if not, stop and return to the planner.
-- [ ] 8.2 Compute the budget by D7's rule (each projected figure plus 10%,
+- [x] 8.2 Compute the budget by D7's rule (each projected figure plus 10%,
   rounded up to the next whole kilobyte) for the 13 cards, the static rule
   text and the two totals. Proof: the arithmetic is shown in
   `evidence.md`.
