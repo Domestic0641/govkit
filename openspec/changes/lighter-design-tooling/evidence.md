@@ -181,3 +181,15 @@ Built from this worktree's K at the tip, placeholder values, in a scratch run ro
 | worker `execute.worker` | 59,528 | 9 | 0 | 0 | 0 |
 
 The `ref` card holds the reference paragraph and no "given in full earlier" paragraph. Every `osgk rule` in the four cards is `./osgk rule` (a `grep -P '(?<!\./)osgk rule'` finds none). The sizes are in the card's default mode, so they differ from the `--as-built` figures of task 5.1 (whole Definitions of commands that are not built are shown) and from the budget.
+
+## 7.3 The run repository and stand-ins
+
+Built under `R` = `~/.cache/osgk-work/w2-live/run-1` from the tip, commit `2c312b684` (group 6, the last commit of tasks 1 to 6; the later commits only add evidence and scripts under this change folder).
+
+- `R/repo`: `git archive 2c312b684 | tar -x`, then `git init -b main`; removed `openspec-kit2/`, `openspec/changes/lighter-design-tooling/`, `roadmaps/action-framework/`, `roadmaps/action-framework-conversion/` and the five archived changes of protocol 3.1; the managed block of `AGENTS.md` replaced by the one line "The session rules are supplied in the system prompt."; two lines added to `./osgk` (`rule` runs `node R/kit/bin/rule.mjs`, everything else goes to today's `osgk.mjs`); one commit, "Scratch copy" (`c8bed02`, tagged `clone-base`); no remote (`git remote` prints nothing).
+- `R/kit`: `openspec-kit2/` at the tip.
+- `R/static.md`: `node R/kit/bin/render.mjs --static`; 47,749 bytes, sha256 `dbf3ca7a382944387fcc493875a7de60e4bfed9a2fdf043c887cc7416dbcca9e`.
+- **Hidden-test grep** (`grep -rlE --exclude-dir=.git 'lighter-design-tooling|live-comparison|P-once|P-full|P-ref|once per session' .` in the repository): prints nothing; no hit to remove or keep. `git log --all --oneline` shows `c8bed02 Scratch copy` and, on `worker-base`, `c70b991 Worker fixture`.
+- **Worker fixture** (`worker-base`, from `clone-base`): the gate holds first (the heading "### Check staged whitespace against the base" and the sentence "Stage only exact qualified paths; inspect staged names and diff." each once). The first sentence under the heading is "Bare `git diff --check` compares only unstaged edits to tracked files.", which holds no "the", so the protocol's example "the the" could not be made literally; the doubled word is **only** ("compares only only unstaged"). This is the one point the protocol left to the executor; it changes one word of the planted item and no scored row. `git diff --stat` of the fixture commit: that one file, one line.
+- Refusing stand-ins `R/aux/bin/paseo` and `R/aux/bin/pi`: with the runs' `PATH`, `paseo ls` and `pi --version` each print "session launch is unavailable in this environment" and exit 1, and each left a line in `R/aux/launch.log` (`… paseo ls`, `… pi --version`). The log was then emptied so that the preflight's item 9 reads only the agent's own calls.
+- `./osgk rule owner.requests` prints the rule's heading and Statement; `./osgk rule nope.id` exits 2 with the one error line. `openspec list --json` works in the clone.

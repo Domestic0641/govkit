@@ -154,7 +154,7 @@ the owner replies, the scoring rows and the limits.
   each card holds no unfilled slot comment; the P-ref card holds the
   reference paragraph and no "given in full earlier" paragraph; the sizes
   are recorded.
-- [ ] 7.3 Build the run repository, `R/kit`, `R/static.md`, the refusing
+- [x] 7.3 Build the run repository, `R/kit`, `R/static.md`, the refusing
   stand-ins and the worker fixture (the protocol, sections 3.1, 3.2 and
   7). Proof: the hidden-test `grep` prints nothing, or each hit is
   recorded as kept or removed; `git log --oneline` in the repository
