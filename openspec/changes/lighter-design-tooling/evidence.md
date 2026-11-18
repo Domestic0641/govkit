@@ -84,3 +84,50 @@ Checkers: 55 `ok` lines, nothing else; `check-server` `0 problems`.
 - With no id it prints `usage: node bin/rule.mjs <id>… [--framework <path>]   (osgk rule <id>…)` and the Definition's two paragraphs ("What it is for", "What it prints"); the "Not built yet" paragraph is not printed (`grep -c 'Not built yet'` → 0); exit 2 (the design gives no code for this case; 2 follows `follow-up`'s usage case).
 - `git status` after the runs shows only the files this task edits plus the new `bin/rule.mjs`: the tool wrote nothing. `git diff` of `framework.md` since group 3: empty, so F's entry for `rule` (with its "Not built yet" paragraph) is unchanged.
 - One `check-framework` line covers the three cases (`ok`). Checkers: 57 `ok` lines, nothing else; `check-server` `0 problems`.
+
+## 5.1 The budget check (Automated Evidence 2)
+
+`K/bin/lib/budget.mjs` (limits and the reference small change read from `docs/card-weight.md`; every card rendered `asBuilt`; static text; designed and full totals; `budgetProblems`, `sizesTable`), `node bin/render.mjs --sizes`, and three lines in `check-framework`: the figures are within the limits (`ok`); the failing example (`planning.minimum-sufficiency` +120,000 bytes in a copy: the check names `idea.intent`, the designed total and the full total as over their limits) `ok`; a missing `card-weight.md`, a missing limit row, a limit row naming no action, a missing "Static rule text" row and a missing reference table are each reported (`ok`). Checkers: 60 `ok` lines; `check-server` `0 problems`.
+
+`node bin/render.mjs --sizes` (bytes of UTF-8, as built) with W1's projected figure (CW) and the start-state projection of task 1.2 beside each card:
+
+| item | as built now | limit | W1 projected (CW) | start state (1.2) | now − CW | now − start |
+|---|---|---|---|---|---|---|
+| idea.intent | 92,816 | 103,000 | 92,743 | 92,748 | +73 | +68 |
+| idea.research | 69,989 | 77,000 | 69,864 | 69,864 | +125 | +125 |
+| research.execute | 37,473 | 41,000 | 37,086 | 37,089 | +387 | +384 |
+| idea.propose-sequence | 79,785 | 88,000 | 79,717 | 79,717 | +68 | +68 |
+| change.propose | 107,759 | 119,000 | 107,691 | 107,691 | +68 | +68 |
+| change.write | 101,826 | 112,000 | 101,758 | 101,758 | +68 | +68 |
+| change.execute | 110,228 | 122,000 | 110,103 | 110,103 | +125 | +125 |
+| execute.worker | 43,436 | 48,000 | 43,051 | 43,051 | +385 | +385 |
+| change.complete | 109,981 | 121,000 | 109,511 | 109,511 | +470 | +470 |
+| review.planning | 143,243 | 158,000 | 143,175 | 143,175 | +68 | +68 |
+| review.delivery | 105,026 | 116,000 | 104,958 | 104,958 | +68 | +68 |
+| review.worker | 23,738 | 27,000 | 23,670 | 23,670 | +68 | +68 |
+| review.dispose | 113,683 | 125,000 | 113,046 | 113,046 | +637 | +637 |
+| static rule text | 47,749 | 53,000 | 47,749 | 47,749 | 0 | 0 |
+| reference small change, designed | 651,657 | 716,000 | 650,277 | 650,282 | +1,380 | +1,375 |
+| reference small change, in full | 957,562 | 1,052,000 | 956,237 | 956,242 | +1,325 | +1,320 |
+
+The differences, each accounted for:
+
+- **+68 on every card:** the card's two new sentences (the always-on lead-in, +54, and the open-items pointer, +14).
+- **change.complete +402, review.dispose +569 beyond that:** the route command shown under `## Command` (`integrate`, `execution-stop`), as the design measured (402 and 569).
+- **+57 on idea.research and change.execute; +316 on research.execute and execute.worker:** the held words of task 2.4 (the `Expects` addition, 57 bytes, on the delegating step; the `drafts follow-ups` line, 316 bytes, on the worker's return route).
+- **idea.intent +5 against CW, research.execute +3:** C2's edits to F, already present in the start state (task 1.2).
+- **Totals:** the full total's +1,325 against CW is the sum of the eight cards' differences (815 for the planner session, 125 executor, 385 worker). The designed total's extra +55 is the longer pointer sentence on the lines for rules given earlier (`osgk rule <id>` where the projection had `rule`).
+- Every figure is at or under its limit; the smallest margin is `review.worker`'s (3,262 bytes); the two cards that gain a route command keep 11,019 (`change.complete`) and 11,317 (`review.dispose`) bytes. No card, the static text or either total is over (return condition 3 does not apply).
+- One decision, recorded: a fact's observing command is shown once for each fact that names it, as C1 and the projection do (design D1.4, "unchanged in place"); the first build of this renderer printed it once, which made `idea.intent` 746 bytes smaller than the projection and was corrected to match the plan.
+
+## 5.2 The check fails on real text
+
+In a scratch copy of K under `/tmp` (outside the repository), a 20,000-byte paragraph (`x` repeated) was inserted at the start of the Statement of `build.coding`, a rule `execute.worker` cites (it is also cited by `change.execute`). `node bin/check-framework.mjs --framework <copy>/framework.md` exited **1** and reported, after 59 `ok` lines:
+
+```
+FAIL budget: every card, the static rule text and the reference small change are within the limits of card-weight.md (2)
+       change.execute: the card is 130230 bytes, over its limit of 122000
+       execute.worker: the card is 63438 bytes, over its limit of 48000
+```
+
+(The two totals stay under their limits: the rule is cited on one card of the planner-free sessions, so they rise by less than their margins.) The scratch copy was removed; the repository's K is unchanged by the run (`git status` shows only this change's edits).

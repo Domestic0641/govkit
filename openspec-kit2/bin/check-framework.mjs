@@ -1,12 +1,13 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
 // examples, and the card renderer. Writes nothing. Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
+import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -255,6 +256,29 @@ run('render: --json parses and carries the same action as parse()', () => {
   const j = JSON.parse(execFileSync(process.execPath, [join(root, 'bin', 'render.mjs'), 'idea.intent', '--json', '--framework', frameworkPath], {encoding: 'utf8'})), p = [];
   if (j.action?.id !== 'idea.intent') p.push('action.id is not idea.intent');
   try { deepStrictEqual(j, JSON.parse(JSON.stringify(actionData(doc, 'idea.intent')))); } catch { p.push('the JSON differs from parse()'); }
+  return p; });
+
+// ---- the card budget (design D4): the limits are CW's, found beside the framework file
+const cwPath = join(dirname(frameworkPath), 'docs', 'card-weight.md'), cwText = existsSync(cwPath) ? readFileSync(cwPath, 'utf8') : null;
+run('budget: every card, the static rule text and the reference small change are within the limits of card-weight.md', () => budgetProblems(doc, templatesDir, cwText));
+run('budget: a rule made 120,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
+  // The rule is planning.minimum-sufficiency, or if the reference planner session no longer cites it on two cards, the pasted rule most of its cards cite.
+  const planner = readBudget(cwText).sessions[0]?.cards ?? [], cites = id => planner.filter(c => rulesOf(doc.actions.find(a => a.id === c) ?? {steps: []}).includes(id)).length;
+  const pasted = doc.rules.filter(r => String(r.fields.Applies).trim() === 'pasted').map(r => r.id);
+  const id = cites('planning.minimum-sufficiency') >= 2 ? 'planning.minimum-sufficiency' : pasted.sort((x, y) => cites(y) - cites(x))[0];
+  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(120000);
+  const out = budgetProblems(d, templatesDir, cwText), p = [];
+  if (!out.some(m => /^idea\.intent: the card is \d+ bytes, over its limit/.test(m))) p.push('idea.intent is not named as over its limit');
+  if (!out.some(m => /^the reference small change, designed, is \d+ bytes, over/.test(m))) p.push('the designed total is not named as over its limit');
+  if (!out.some(m => /^the reference small change, in full, is \d+ bytes, over/.test(m))) p.push('the full total is not named as over its limit');
+  return p; });
+run('budget: a missing card-weight.md, a missing limit row and a missing table are each reported (never passes by finding nothing)', () => {
+  const p = [], has = (out, re) => out.some(m => re.test(m));
+  if (!has(budgetProblems(doc, templatesDir, null), /not beside the framework file/)) p.push('a missing card-weight.md is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^\| `idea\.intent` .*$/gm, '')), /^idea\.intent: no limit row/)) p.push('an action with no limit row is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^(\| `idea\.intent` )/gm, '| `no.such.action` | 1 |\n$1')), /^no\.such\.action: a limit row names no action/)) p.push('a limit row naming no action is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace(/^\| Static rule text .*$/m, '')), /no usable row "Static rule text"/)) p.push('a missing "Static rule text" row is not reported');
+  if (!has(budgetProblems(doc, templatesDir, cwText.replace('## The reference small change', '## Another')), /no "## The reference small change" table/)) p.push('a missing reference table is not reported');
   return p; });
 
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

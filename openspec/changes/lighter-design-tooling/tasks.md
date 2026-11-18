@@ -106,13 +106,13 @@ ends in one commit that leaves the checkers clean.
 
 ## 5. The budget check
 
-- [ ] 5.1 Add `K/bin/lib/budget.mjs`, the budget lines of
+- [x] 5.1 Add `K/bin/lib/budget.mjs`, the budget lines of
   `check-framework` with their failing example, and
   `node bin/render.mjs --sizes` (design D4). Proof: Automated Evidence 2's
   expected result. Record the `--sizes` table in `evidence.md` with W1's
   projected figure beside each line and the difference explained. A
   figure over its limit returns to the planner (return condition 3).
-- [ ] 5.2 Show the check fails on real text: in a scratch copy of K
+- [x] 5.2 Show the check fails on real text: in a scratch copy of K
   outside the repository, add a 20,000-byte paragraph to the Statement of
   one rule that `execute.worker` cites, and run
   `node bin/check-framework.mjs --framework <copy>/framework.md`. Proof:

@@ -79,7 +79,7 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   for (const f of facts) {
     out.push(`## \`${f.id}\` · ${f.title}`, '', `**Definition:** ${f.fields.Definition}`, '', `**Use:** ${f.fields.Use}`, '');
     const cmd = doc.commands.find(c => c.id === String(f.fields['Observed by']).trim());
-    if (cmd && !shown.has(cmd.id)) { out.push(`**Helper \`${cmd.id}\`:** ${commandText(cmd, asBuilt)}`, ''); shown.add(cmd.id); }
+    if (cmd) { out.push(`**Helper \`${cmd.id}\`:** ${commandText(cmd, asBuilt)}`, ''); shown.add(cmd.id); }
     out.push(`<!-- slot: fact ${f.id} -->`, '');
   }
   for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) { shown.add(id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
