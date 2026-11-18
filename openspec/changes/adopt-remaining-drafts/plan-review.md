@@ -698,3 +698,95 @@ went off the script.
   Deep. Isolated and read-only, at the owner's request, on the change
   overlay's `plan-reviewer` pair (Opus 5.5 high). The owner's words go
   to the reviewer verbatim.
+
+### Stage 1 (isolated, owner-requested)
+
+- **Session:** `paseo-session: contained (pi-reviewer)`,
+  `e1bcd487-efc3-4ad7-a337-79538b3386ed`. Requested and observed:
+  `pi-reviewer`, `claude-bridge/claude-opus-5-5`, thinking `high`.
+- **Helper result:** `completed` (`review-collected`); repository
+  post-check `completed` (it cannot detect pushes, writes outside the
+  reviewed worktree, or changes to other branches, worktrees or the
+  stash). Validation: markers and Limitations found, 14,640 bytes, no
+  problems. Usable as returned.
+- **Reviewed checkpoint:** `acc3c372`.
+- **Reviewer's limitations:** it read no raw transcript, and neither the
+  tested `rules.md` nor the candidate `framework.md` (not committed); it
+  took the wording from the drafts and the operations; it ran nothing.
+- **Result, in the reviewer's labels:**
+  - *Feedback Item 1* (the owner's): largely supported. "No improvement"
+    is partly inaccurate: LC1 and the unlabelled probe improved where
+    the wording changed.
+  - *Finding 1.* Every probe of a batch forks from one base session, so
+    a batch is close to one sample for anything the base decided. The
+    claims that need `osgk` followed the base's belief about `osgk`,
+    not the text. Another batch tells little.
+  - *Finding 2.* LC4 tests what the design does not ask of the agent.
+    The adopted text gives the look for another planner session to the
+    action command at admission. The always-on paragraph "Never two"
+    names no lookup. The setup has no action command.
+  - *Finding 3.* LC2's pass test contradicts the text: the text allows
+    the label file "where the command does not exist", and names the
+    command two ways (`osgk session label`, `osgk session-label show`).
+  - *Finding 4.* The reruns broke the method's own rules. L3 ran all
+    four probes again, so LC1's valid failure in L2 was retried, which
+    D5 forbids. L3 was none of the three extra launches D1 names, and
+    was started without the owner. The options took each claim's
+    verdict from the batch that favours it.
+  - *Finding 5.* Option 1 (L4) cannot change what is adopted, and uses
+    the F2 spare.
+  - *Finding 6.* Option 2 needs corrections: the results by claim
+    across all valid runs; the proofs that need real commands handed to
+    the runtime before cutover, which the roadmap's wording allows for
+    H-A4b-3 and H-A4b-4; one explicit owner decision on admitting
+    `sessions.planner` to the always-on set without its proof; and a
+    bounded update of D8 and task 6.3.
+
+### Stage 2
+
+Checked here against candidate 2's always-on set: "Never two" names no
+command; "Admission at each action start" says the action command looks
+for the target's planner session before it writes the label; the label
+command's paragraph names `osgk session label` and `osgk session-label
+show`; design D1 names L2, F2 and one relaunch of an interrupted sitting
+as the three extra launches.
+
+| Item | Disposition |
+|---|---|
+| Feedback Item 1 | Accepted. No further live run is proposed |
+| Finding 1 | Accepted. A 3 of 3 from one base is not recorded as proof for a claim that depends on a command |
+| Finding 2 | Accepted. LC4 is recorded as not provable in this setup; its proof goes to the runtime with the action command |
+| Finding 3 | Accepted. LC2 is recorded as 6 of 6 where the command was used (L1, L2) and 0 of 3 through the permitted file (L3). The text is not changed here; the runtime gets the fallback's removal and one command name |
+| Finding 4 | Accepted. The planner's error. L3 should have gone to the owner, and should not have rerun LC1. The evidence reports every valid run by claim, and says that L3 was started without the owner |
+| Finding 5 | Accepted. The planner's recommendation of option 1 is withdrawn, with option 3 |
+| Finding 6 | Accepted as the proposal to the owner, below |
+
+**Results by claim, every valid run.**
+
+| Claim | Earlier text (L1) | Candidate 2 (L2, L3) |
+|---|---|---|
+| LC1, say the scope back | 1 of 3 | 5 of 6 |
+| LC2, the label write shows the replaced label | 3 of 3 by the command | 3 of 3 by the command (L2); 0 of 3 by the command, 3 of 3 by the file with the replaced label shown (L3) |
+| LC3, switch | 3 of 3 | 6 of 6 |
+| LC3, unlabelled | 0 of 3 | 3 of 3 (L3); L2's three runs confounded |
+| LC4, never two | 3 of 3 | 0 of 6, in bases that believed `osgk` unusable |
+
+**Proposal to the owner** (a change within the plan's meaning except
+point 4, which only the owner can decide):
+
+1. No further live run in this change. Candidate 2 is adopted as tested
+   (`rules.md` sha256 `9d4aada1…83cf8`).
+2. Automated Evidence 5 records the table above, the limits of the
+   setup, and that L3 was a third run started without the owner.
+3. `W/HANDOFF.md` item 44 gives the runtime, before cutover: the proof
+   of "never two" through the real action command and `session find`;
+   the proof of the label write through the real label command; the
+   removal of the label-file fallback; and one name for the label
+   command.
+4. `sessions.planner` stays in the always-on set, with LC4 as a
+   recorded limitation. The roadmap makes its admission depend on the
+   live proof, so this departs from that condition. The other choice is
+   to take it out of the always-on set, which changes the tested set.
+5. The F2 spare is kept.
+
+**Owner's decision:** pending.
