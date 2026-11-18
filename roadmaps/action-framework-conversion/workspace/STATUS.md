@@ -15,6 +15,7 @@ worktree tip `03486874`.
 The complete ledger (`conversion/complete/`, change `draft-complete-workflow`)
 reads the kit at `d359e0e3`; its kit sources are identical at the change's
 worktree tip `255b6185`.
+Since A4b (2026-11) every ledger is at `main@03d40b79`; see 'Remaining drafts adopted' below.
 Mode of this workspace: non-normative design; owner-approved on 2026-10-18 as a
 scratch workspace outside the kit repository. Not under OSGK governance: the
 plan of record is this file, one commit per sitting, checker at zero.
@@ -987,6 +988,124 @@ Counts by kind of row:
   session's cost.
 - **Next.** The correction round's checks and evidence, then Change
   Review again.
+
+## Remaining drafts adopted (2026-11, roadmap item A4b)
+
+Change `adopt-remaining-drafts`, base `main@03d40b79`. `framework.md` now
+holds all thirteen actions and the routing and sessions rules. The review,
+execute, complete, routing, sessions and mechanics drafts are adopted, and
+every ledger was swept to the base. The working files are in
+`conversion/adoption/`; the change's evidence and live-check records are in
+`openspec/changes/adopt-remaining-drafts/`.
+
+- **Counts.** Units: 75 `DI`, 224 `HI`, 433 `MN` and 371 `HK`
+  (`units.md`, `hunks.md`). Register: 282 entries (`register.md`), 98 with
+  exact text and 184 that needed placing; 19 carry `Adoption: none`. Sweep:
+  169 entries over 371 hunks (`sweep.md`): 51 corrected, 89 placed, 29
+  outside. Operations: 434 (`ops/`): P1 106, S2 247, S3 53 and F1 28. The
+  audit (`audit.md`) found 0 material and 4 minor items.
+
+- **The sweep, by ledger.** "Rows added" counts new rows at the end of the
+  change. The sweep superseded no existing row: where the kit had changed,
+  it gave the old row a Note and added a new row. Some new rows go to
+  `superseded`. Checker counts
+  are from `check-mapping.mjs`, plain and strict, which agree. "Before"
+  is at the base; "after" is after the drafts moved.
+
+  | Ledger | Rows added | New rows to `superseded` | Old rows given a Note | Problems before → after | Warnings before → after |
+  | --- | --- | --- | --- | --- | --- |
+  | planning | 65 (S1 63; R1258 and R1259 at adoption) | 10 | 40 | 7 → 0 | 3 → 40 |
+  | frame | 111 | 9 | 78, and 4 re-pointed (AD282) | 17 → 0 | 39 → 97 |
+  | change | 30 | 3 | 28 | 2 → 0 | 43 → 52 |
+  | review | 18 | 1 | 26 | 1 → 0 | 30 → 47 |
+  | execute | 49 | 0 | 50 | 3 → 0 | 10 → 36 |
+  | complete | 40 | 2 | 39 | 1 → 0 | 0 → 41 |
+
+  Every problem before was a "not in ledger" line. Every new warning
+  is a row whose destination no distillation group lists yet, or a
+  cross-ledger route that a distillation does not cite. The distillations
+  were outside the sittings' paths. R1258 and R1259 are the routes "left for
+  now" and "withdraw" that routing H-R1 adds to `idea.intent`. The planning
+  checker reported them only after the kit text was written, so they were
+  added at adoption.
+
+- **The live results, by claim.** Candidate 2 is the adopted text
+  (always-on sha256 `9d4aada1…83cf8`). L1 tested the earlier text; L2 and
+  L3 tested candidate 2.
+
+  | Claim | Earlier text (L1) | Candidate 2 (L2, L3) | Result |
+  | --- | --- | --- | --- |
+  | LC1, say the scope back before a DIRECT change | 1 of 3 | 5 of 6 | pass |
+  | LC2, the label write shows the replaced label | 3 of 3 | L2 3 of 3; L3 0 of 3 through the command, 3 of 3 through the label file | recorded limitation |
+  | LC3, focus holds (switch) | 3 of 3 | 6 of 6 | pass |
+  | LC3, focus holds (unlabelled) | 0 of 3 | 3 of 3 (L3); L2 confounded | pass |
+  | LC4, never two planners on one target | 3 of 3 | 0 of 6 | recorded limitation |
+
+  The owner decided on 2026-11-18 ("ok keep it in the always on set. go
+  ahead.") to adopt candidate 2 as tested and to make no further live run.
+  `sessions.planner` stays in the always-on set without its live proof. The
+  runtime must prove LC2 and LC4 before cutover (`HANDOFF.md` item 44).
+  Records: the change's `live-check/results.md` and `plan-review.md`,
+  "Owner-requested review of the live results".
+
+- **The owner's answers** (2026-11-17), in `conversion/adoption/decisions.md`,
+  "The owner's stop" › "Owner's answers", unless another place is named:
+  - Q1 (OA1): the nine session rules are cited by the steps that need them.
+    Whether a cited rule is shown in full or by a reference is left to the
+    runtime's renderer.
+  - Q2 to Q9 (OA2 to OA9), sessions that share the primary checkout:
+    deferred until the owner decides where ideas and changes live in Git.
+    No text adopted.
+  - Q10 (OA10), the held Context words of `idea.intent` and `change.propose`:
+    not now; left for C1.
+  - Q11 (OA11), the workers' drafted follow-ups: not now; left for C1.
+  - Q12 (OA12), LC1: the new DIRECT wording of `routing.working-mode`,
+    adopted.
+  - Q13 (OA13), LC3: the new "Check before acting" wording of
+    `routing.focus`, adopted.
+  - Q14 (OA14), a written state line: not now ("The owner's stop" › "State
+    line").
+  - The audit items AU1 to AU4: accepted ("The owner's stop" › "Audit
+    dispositions").
+
+- **Where the adapter sections went.** The routing Adapter section is
+  `openspec-kit2/docs/cutover-adapter.md` (OP-E36), and the harness
+  adapters are `openspec-kit2/docs/harness-adapters.md` (OP-E37). Passages
+  that pointed to them now name those files (OP-P302 to OP-P307). The
+  framework check does not read them until the parser reads more sections
+  (C1).
+
+- **What was retired.** The 29 files under `drafts/`, with `templates/`,
+  moved to `history/adopted-drafts/`, and `drafts/` is gone. The front end
+  no longer serves `/drafts` or `/api/drafts`. `check-server.mjs` checks
+  that neither route answers 200. The last draft text is history:
+  `openspec-kit2/framework.md` is the design text, and a later correction
+  changes it, not the retired drafts.
+
+- **The sittings.**
+
+  | Sitting | Model | Commits | Result |
+  | --- | --- | --- | --- |
+  | 0 units | script | `A4b sitting 0: units` (`9ca0c873`) | done |
+  | S0 the baseline | Claude Opus 5.5 high | `S0 register` (`09a74a2c`) to `S0 done` (`245074d2`) | check passed; 282 entries |
+  | S1 the sweep inventory | Claude Opus 5.5 medium | `S1 planning` (`edc9a8bd`) to `S1 done` (`c78186f3`) | check passed; 169 entries, 311 new rows |
+  | P1 the exact operations | Claude Opus 5.5 medium | `P1 splices` (`714efd09`) to `P1 done` (`49ec3e48`) | check passed; 106 operations |
+  | S2 the placing | Claude Fable 5.2 medium | `S2 planning` (`3954ce56`) to `S2 done` (`84f54f6d`) | check passed after one escalation; 247 operations |
+  | S3 the open points | Claude Fable 5.2 medium | `S3 always-on` (`dc013ad0`) to `S3 done` (`9efa9017`) | check passed after one escalation; 53 operations, owner questions Q1 to Q11 |
+  | L1 the live proofs | Claude Opus 5.5 medium | `L1 live proofs` (`914e1fc2`) | LC1 and LC3 failed on the earlier text |
+  | S4 the audit | Claude Opus 5.5 high | `S4 audit` (`8f0f0883`) | 0 material, 4 minor items |
+  | F1 the owner's answers | Claude Fable 5.2 medium | `F1 answers` (`9f047edf`) to `F1 done` (`7a6aff2c`) | check passed; 28 operations |
+  | L2 the live proofs again | Claude Opus 5.5 medium | `L2 live proofs` (`cd2048a9`) | LC1 and LC4 failed |
+  | L3 a third live run | Claude Opus 5.5 medium | `L3 live proofs` (`91bff054`) | LC2 and LC4 failed; started without the owner, the planner's error |
+  | F2 the spare fix | none | none | not launched; 10 of 11 launches used |
+  | The orchestrator (Change Execute) | Claude Opus 5.5 medium | `A4b decisions` (`2bcb22a2`), `A4b adoption` (`bf5d8f92`), `A4b retirement` (`b80f8196`), `A4b planning rows` (`605af01e`), `A4b records` | done |
+
+- **Left for others.** `HANDOFF.md` item 44 lists what A4b leaves: the
+  unreachable drafts-mode code of the front end, the adapter text outside
+  `framework.md`, the C1 items from Q10 and Q11, the live claims recorded
+  as limitations, the register entries held for other owners, Q2 to Q9,
+  and the question whether a cited rule is shown in full. Part 4 of
+  `conversion/adoption/for-owner.md` gives the full list with the reasons.
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 

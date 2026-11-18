@@ -147,7 +147,7 @@ the application of the answers, and never tick these tasks.
     ```
 
     Then, from W, run `node bin/check-mapping.mjs planning` and `node bin/check-mapping.mjs planning --strict`, saved over `C/evidence/after-planning.txt` and `C/evidence/after-planning-strict.txt`. Expected: 0 problems in both; the two rows add warnings ("no distillation group lists it"), which are recorded with their reason. Commit `A4b retirement` (the two rows with it, or as `A4b planning rows` if the retirement is already committed), tick this task, and go on to task 8.2. In the STATUS section of task 8.2, name the two rows with the sweep's result for the planning ledger.
-- [ ] 8.2 Bring the records up to date (design D6, step 6), and commit `A4b records`.
+- [x] 8.2 Bring the records up to date (design D6, step 6), and commit `A4b records`.
   - Add the section "Remaining drafts adopted (2026-11, roadmap item A4b)" to `W/STATUS.md`, with the content design D6 lists, and the one sentence at the top of the file. Verify the heading occurs once, after the A1d section.
   - Add the comment line to the header block of each of the six `sources.txt`. Verify that each mapping checker's problem count is unchanged.
   - Edit `W/HANDOFF.md` as design D6 lists. Verify that every line `grep -n "A4b" W/HANDOFF.md` printed before the edit is handled, that item 44 follows item 43, and that §c says 44 items.

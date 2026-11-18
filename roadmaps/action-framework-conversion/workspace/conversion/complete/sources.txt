@@ -17,6 +17,7 @@
 # Order: the skill, the three specs, the operations sections (design D3), then the register-named
 # requirement heading.
 # Format: <kit path> (whole file) | <kit path>#<exact heading> (one section with its subsections).
+# Moved to 03d40b79 by change adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).
 #
 # The complete skill: whole file. Its frame, authority and workspace sections were read by the frame ledger
 # through the standards they cite; the skeleton's carry pointers show any earlier reading.

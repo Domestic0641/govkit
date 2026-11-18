@@ -1234,3 +1234,84 @@ not launched; the eleventh launch is unused.
   bin/check-server.mjs` still ends with `0 problems`.
 - Task 8.1's check now passes: all twelve mapping-checker runs report 0
   problems.
+
+## Execute session 7 (resumed after the planning mapping escalation)
+
+- **Entry:** the planner's handoff launch at `81aed1bf`, after
+  `C/plan-review.md`, "Execute escalation: the planning mapping check after
+  adoption (task 8.1)", returned the plan stable (option A, rows R1258 and
+  R1259). The older executor session `d9733e4a` was closed through
+  `close-source` (`closed`).
+- **Placement:** branch `change/adopt-remaining-drafts`, tip `81aed1bf`,
+  worktree clean. Task 8.1 was finished as recorded above (commit
+  `605af01e`, `A4b planning rows`, because the retirement was already
+  committed as `b80f8196`).
+
+### 8.2 The records brought up to date
+
+- **`W/STATUS.md`:** the section "Remaining drafts adopted (2026-11,
+  roadmap item A4b)" is added, with the content design D6, step 6, lists:
+  the base; the counts of units, register entries, sweep entries and
+  operations; the sweep's result for each ledger; the live results by
+  claim; the owner's answers by question, each with its locator in
+  `N/decisions.md`; where the adapter sections went; what was retired; the
+  sitting table; and what is left for others. The sweep's result for the
+  planning ledger names R1258 and R1259 (65 rows added: 63 by S1 and these
+  two at adoption).
+  - How the ledger figures were taken: rows added and rows going to
+    `superseded` were counted by comparing each ledger at `03d40b79` with
+    the ledger at HEAD. No row at the base has its destination changed to
+    `superseded`. The problem and warning counts come from
+    `C/evidence/base-*.txt` and `C/evidence/after-*.txt`.
+  - The heading occurs once (line 992), after the A1d section (line 928)
+    and before "Checkpoint move 791b4317 → fdc4dc43" (line 1109).
+  - The sentence "Since A4b (2026-11) every ledger is at `main@03d40b79`;
+    see 'Remaining drafts adopted' below." follows the opening paragraphs
+    on the kit checkpoint (line 18).
+- **The six `sources.txt` files:** the line `# Moved to 03d40b79 by change
+  adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).` is
+  added at the end of each header block. That is after the `# Format:` line
+  for planning, and before the first bare `#` separator for the other five
+  files. The problem count of each mapping checker is unchanged: 0, plain
+  and strict, for all six. The plain output of each is byte-identical to
+  `C/evidence/after-<ledger>.txt`.
+- **`W/HANDOFF.md`:** before the edit, `grep -n "A4b"` printed lines 13,
+  56, 57, 60, 66, 92, 93, 95 and 106. Each is handled:
+  - §a (line 13): the text is replaced as D6 states.
+  - Items 7, 8, 11, 14, 29, 30 and 32 (held for A4b, or "Adoption is
+    A4b's"): each gains "*Adopted 2026-11 (A4b, change
+    `adopt-remaining-drafts`).*".
+  - Item 43 (line 106): gains "*(d) done 2026-11 (A4b): OP-P308 … OP-P309
+    …*" and the same "Adopted" note for the held items of (a) and (b).
+  - §b: the "Not drafted" list is replaced by one sentence saying that A4b
+    adopted the review, execute and complete workflows and the routing
+    layer, and naming the two adapter files.
+  - New item 44, "Left by A4b", directly after item 43. It covers: (a) the
+    unreachable drafts-mode code (C1, C9); (b) the adapter text outside
+    `framework.md` (C1); (c) and (d) the two C1 items from Q10 and Q11, with
+    the held words as the sheet gives them; (e) LC2 and LC4 as recorded
+    limitations, and the four runtime items from the live proofs; (f) the
+    register entries held for another owner (AD278, AD124 and AD125); (g)
+    Q2 to Q9, deferred; and (h) the question whether a cited rule is shown
+    in full or by reference.
+  - §c now says 44 items.
+- **Whitespace:** `git diff --check $(git merge-base HEAD main)` prints
+  nothing, so no normalization is needed.
+- **Rewrite reconciliation** (design D4, "The plain-language pass", and the
+  Documentation Plan):
+
+  | Durable writing target | Who ran the plain-language pass | Where its coverage is |
+  | --- | --- | --- |
+  | New texts of S2's operations (`N/ops/20-placing.md`) | S2 | `N/progress.md`, "S2, 2026-11-17" › "Rewrite coverage" |
+  | New texts of S3's operations, and S2's new texts reread (`N/ops/30-open-points.md`) | S3 | `N/progress.md`, "S3, 2026-11-17" › "Rewrite coverage" |
+  | New texts of F1's operations (`N/ops/40-answers.md`) | F1 | `N/progress.md`, "F1, 2026-11-17" › "Rewrite coverage" |
+  | P1's operations (`N/ops/10-exact.md`) | none: exact words from the records | The register's `Text: exact` lines |
+  | `N/for-owner.md`, parts 1 to 4 | S2 wrote them; S3 ran the pass over the whole sheet | "S2" and "S3" › "Rewrite coverage" rows for `for-owner.md` |
+  | `N/for-owner.md`, part 5 | F1 | "F1" › "Rewrite coverage", row "Part 5 of the owner sheet" |
+  | The STATUS section | This session (Execute session 7) | This entry. Short sentences, one table per kind of fact, and pointers to N instead of restating it. Two sentences were simplified after a reread (the sweep's superseded rows, and the new warnings) |
+  | `K/README.md` | Execute session 6 | "6.4 The text adopted" above |
+  | `W/README.md` and `W/history/adopted-drafts/README.md` | Execute session 6, at the retirement (`b80f8196`); reread by this session and kept as written | "8.1 The drafts retired" above, and this row |
+  | The `W/HANDOFF.md` edits | This session | This entry. Item 44 uses the list form (a) to (h) of item 43, with one owner per point |
+
+  No agent-read text was written in this task; the records are for human
+  readers.

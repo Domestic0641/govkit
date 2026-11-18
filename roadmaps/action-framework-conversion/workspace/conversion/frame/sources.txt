@@ -5,6 +5,7 @@
 # (pass 0, 2026-10-25). Order: what every session reads first, then the catalogues' sources, then
 # the standards, the upstream OpenSpec skills (M12), and the two governed specs last (largest).
 # Format: <kit path> (whole file) | <kit path>#<exact heading> | <path>.yaml (ids or role keys) | <dir>/ (one row per file)
+# Moved to 03d40b79 by change adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).
 #
 # The agents block every project renders (AGENTS.md in the kit is this template plus project text;
 # only the template is the source).
