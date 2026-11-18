@@ -205,7 +205,7 @@ with:
 | `bin/given.mjs` | Says which rules a session still holds in full, from the session's own record. |
 | `bin/agents-block.mjs` | Writes the static rule block into a project's `AGENTS.md`, and checks it against the renderer. |
 | `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
-| `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project: imports it, removes v1 and installs v2. |
+| `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
 | `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
 | `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session and does nothing else. |
 | `install-manifest.txt` | The paths an install copies. |
@@ -225,13 +225,10 @@ style:
    the overview is not built.
 4. *Rules a session holds.* One paragraph on `given.mjs` and the rule it
    applies, with a pointer to schema §8b.
-5. *The test environment.* That every live run of v2 before cutover
-   happens in a test checkout that simulates a hosted project; the exact
-   command that built `~/Dev/paseo-remote-exec-v2`, with the source
-   commit; how to reset it between runs (`git reset --hard <built
-   commit>` and `git clean -fdx`); its Paseo project and workspace by
-   title; that it has no remote and no installed dependencies; and that
-   the installed layout is provisional.
+5. *The test environment.* Two sentences: every live run of v2 before
+   cutover happens in a test checkout that simulates a hosted project,
+   and `docs/test-environment.md` says how one is built, checked and
+   reset. Nothing of that document is repeated here.
 6. *The check.* `node bin/check-session.mjs`, and that it exits 1 on any
    problem.
 
@@ -239,3 +236,46 @@ Also change the README's opening sentence under "Edit this design only
 through a governed change" only if it no longer holds, and add
 `node bin/check-session.mjs` to the list of checks wherever the README
 lists the other two.
+
+## 8. `K/docs/test-environment.md` (new)
+
+The owner asked for a formal, repeatable process that later changes
+refine. This document is that process. It is written for the builder of
+a later item, who has not read this change. It has seven parts, in this
+order. The executor writes the sentences in K's plain style and fills
+in each value from what this change actually ran; a part may not be
+dropped, and a step that was not run as written is not put in.
+
+1. **What a test environment is, and when one is needed.** Three or four
+   sentences from the roadmap's principle: a checkout that simulates a
+   hosted project, built from a snapshot of a real one, with v1 removed
+   and v2 installed as a project receives it, holding none of the kit's
+   own design or history. Every live run of v2 before cutover uses one.
+2. **Choose the project.** The conditions a source project must meet:
+   small; real ideas and changes of its own; no private or donor data,
+   because its content goes to the model provider; no tracked
+   `.pi/mcp.json`; v1 installed, so that the removal step is real. Then
+   the project and commit in use now.
+3. **Build.** The numbered steps, each with its exact command: build the
+   checkout; make the Paseo project and workspace; run `check`. With
+   what the build writes, and that the folder must be one Pi already
+   trusts, so that nothing is written to the host's Pi configuration.
+4. **Before every batch of live runs.** The ladder, in order: K's
+   checkers; `test-env.mjs check`; a rehearsal of the driver with no
+   model; one short SETUP-OK session; only then the counted runs. With
+   what a SETUP-OK session asks and observes, in general terms, and a
+   pointer to this change's protocol as a worked example.
+5. **Between runs, and afterwards.** `reset`, then `check`; archiving the
+   test agents; what is kept and what may be removed.
+6. **Known faults.** A table: the fault, how it showed, the change that
+   met it, and the check that now catches it or the reason none can. It
+   starts with the faults of the earlier live runs that this design
+   answers (the command not found as `osgk`; a base session that
+   believed the kit was broken; a clone that carried the kit's own
+   design; variables of the calling session reaching the test session)
+   and every fault this change met. A later change adds a row for each
+   environment fault it meets, and a check where one is possible.
+7. **Changing the process.** One paragraph: the builder, `check` and this
+   document change together, through a governed change, and the layout
+   an install writes is provisional until the item that builds
+   `kit-update`.

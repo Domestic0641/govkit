@@ -52,9 +52,9 @@ the owner can change any of them.
    This changes one paragraph of the schema, §8b.
 3. Each counted run is its own session, started and driven through the
    Paseo command line (`paseo run`, `paseo send`, `paseo wait`). The
-   kit's rule against `paseo send` governs the kit's own lifecycle
-   sessions; these are test sessions in another project, which the
-   approved effects name as "live Pi sessions through Paseo" (design D12).
+   kit's rules forbid both outside the session helper, so this needed the
+   owner's approval. The owner gave it at Plan Review ("The owner's
+   answers at Plan Review" below; design D12).
 4. The GOVERNED label each counted run starts from is stored by the run's
    driver, in the way `osgk session start` will store it, because no
    action command exists yet to write it (design D12).
@@ -64,6 +64,29 @@ the owner can change any of them.
 6. The installed kit says in one line of `AGENTS.md` how `osgk` is run
    (`./osgk`), because an earlier live run failed where the command was
    not found (design D3).
+
+## The owner's answers at Plan Review, 2026-11-18
+
+Plan Review round 1 put two decisions to the owner (`plan-review.md`,
+round 1, Stage 2): how the test sessions are driven, with option A
+recommended, and the task text of the scoring session, shown in full.
+The owner answered:
+
+> Proceed as you recommended . Would be good to have a formal and repeatable process for building a test environment that we can refine and adapt for future chnages Z most often when doing live tests they fail do to fault env.
+
+- **Decision 1, option A, is approved.** The driver may use `paseo run`,
+  `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and
+  `archive`, and `paseo project create` and `paseo workspace create` and
+  `archive`. It acts only on agents it started itself, in the test
+  checkout's workspace and in the workspace of the harness probe of task
+  1.2. At most 10 test sessions run, on Opus 5.5 low. No kit lifecycle
+  session is touched.
+- **Decision 2.** The planner reads the same words as approval of the
+  scoring task text as shown, `sittings/score-live-runs.md`, which the
+  message asked the owner to approve or change.
+- **The owner's request** for a formal, repeatable process for building a
+  test environment is taken into this change: design D1 and the document
+  `openspec-kit2/docs/test-environment.md`.
 
 ## Models
 

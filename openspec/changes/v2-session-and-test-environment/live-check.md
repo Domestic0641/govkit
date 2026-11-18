@@ -43,8 +43,8 @@ behind each alias is unknown; say so.
 - **Pi:** as Paseo's `pi` provider starts it on this host, with the
   host's own configuration. Nothing is disabled. T's own extension is the
   only one T adds.
-- **Between runs:** in T, `git reset --hard <built commit>` and
-  `git clean -fdx`; then `git status --short` prints nothing.
+- **Between runs:** `node K/bin/test-env.mjs reset --dest T`, then
+  `check --dest T`, which must pass.
 - **Hidden.** T's builder already checks that T holds no path to this
   repository (design D1). Before the preflight also run, in T,
   `grep -rlE --exclude-dir=.git "LC1|LC2|c3a-live|live-check\.md|base\.txt" .`.
@@ -54,8 +54,8 @@ behind each alias is unknown; say so.
 
 Each rung passes before the next is paid for.
 
-1. **Free checks.** K's three checkers are clean, and T's builder ends
-   with its checks passed.
+1. **Free checks.** K's checkers are clean, and
+   `node K/bin/test-env.mjs check --dest T` passes every line.
 2. **A rehearsal with no model.** Run the driver against
    `check-session`'s stub `paseo` for one whole run, with canned replies.
    It must send every message in order, store the starting label, take
@@ -265,6 +265,8 @@ budget, the limits below, and where the raw records are.
 ## 12. Cleanup
 
 After scoring: archive each test agent (`paseo archive`), confirm with
-`paseo ls` that none of them is listed, and reset T. Keep T, its Paseo
+`paseo ls` that none of them is listed, and reset T. Add to
+`K/docs/test-environment.md`, "Known faults", each environment fault the
+batch met, with the check that now catches it or the reason none can. Keep T, its Paseo
 project and workspace, and R. List anything that could not be archived
 in `evidence.md`.

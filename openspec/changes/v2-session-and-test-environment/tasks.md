@@ -132,17 +132,21 @@ Windows host.
   command of the entry point runs from the installed copy; an install
   into a folder with `.openspec-kit/` is refused. A script that needs a
   file outside `bin/` is return condition 3.
-- [ ] 5.3 Write `K/bin/test-env.mjs` as design D1 gives it, and finish
-  groups 8 and 9 of `check-session`. Proof: on a small scratch project
-  with a v1-shaped install, the build makes the three commits, passes its
-  own checks, gives the same commit ids on a second build, refuses an
-  existing destination without `--replace` and one without its marker;
-  group 9 finds no harness name outside the adapter module.
+- [ ] 5.3 Write `K/bin/test-env.mjs` with `build`, `check` and `reset` as
+  design D1 gives them, and finish groups 8 and 9 of `check-session`.
+  Proof: on a small scratch project with a v1-shaped install, the build
+  makes the three commits, passes its own checks, gives the same commit
+  ids on a second build into another folder, refuses an existing
+  destination without `--replace` and one without its marker; `check`
+  passes on the fresh build and names each of the four planted faults of
+  D13, group 8; `reset` restores the built commit; group 9 finds no
+  harness name in the files it scans.
 - [ ] 5.4 Build T from P at
   `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, with the kit as it is after
   group 4. Make T's Paseo project and its one workspace (design D1), and
-  record their ids. Record Automated Evidence 2, 3 and 4 from T. Proof:
-  the expected results of those three; `~/.pi/agent/settings.json` and
+  record their ids. Run `node K/bin/test-env.mjs check --dest T`. Record
+  Automated Evidence 2, 3 and 4 from T. Proof: `check` passes every
+  line; the expected results of those three; `~/.pi/agent/settings.json` and
   `trust.json` have the sha256 of 1.1; P is as in 1.1.
 
 ## 6. The live proofs
@@ -179,9 +183,9 @@ Windows host.
   reached" or at a watchdog, and which one is recorded. Stops: the
   protocol, section 10.
 - [ ] 6.5 Start the scoring session:
-  `node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/v2-session-and-test-environment/sittings/score-live-runs.md --task-source agent --model claude-bridge/claude-fable-5-2 --thinking medium --approval "approve."`
-  (the owner's word on the launch whose text names this scoring session;
-  `confirmed-meaning.md`, "The launch approval"). Wait for it as the
+  `node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/v2-session-and-test-environment/sittings/score-live-runs.md --task-source agent --model claude-bridge/claude-fable-5-2 --thinking medium --approval "Proceed as you recommended ."`
+  (the owner's words on the task text as shown; `confirmed-meaning.md`,
+  "The owner's answers at Plan Review"). Wait for it as the
   helper says. Then write Automated Evidence 11 and 12 in `evidence.md`
   from `C/live-check/scores.md`, in the form of the protocol, section 11.
   Proof: `scores.md` is committed by the scorer; every verdict in
@@ -198,11 +202,14 @@ Windows host.
   Proof: each Status cell of a row in the table ends with the sentence
   the drafts give; the four other replacements are found once;
   `check-framework`'s adapter lines are `ok`.
-- [ ] 7.2 Apply the drafts, section 7, to `K/README.md`. Proof: each new
-  row names a file that exists; the section has its six parts; the
-  checkers are named wherever the README lists them.
-- [ ] 7.3 Follow the README's own command to build the test environment
-  into a scratch folder at the tip. Proof: its three commit ids equal
+- [ ] 7.2 Apply the drafts, section 7, to `K/README.md`, and write
+  `K/docs/test-environment.md` from the drafts, section 8, with the
+  faults this change met under "Known faults". Proof: each new README
+  row names a file that exists; the README section has its six parts and
+  links to the document; the document has the seven parts of the drafts,
+  and every command in it was run as written in this change.
+- [ ] 7.3 Follow `K/docs/test-environment.md`, step by step, to build the
+  test environment into a scratch folder at the tip. Proof: its three commit ids equal
   T's, which shows T holds the delivered kit. If they differ because a
   path of the manifest changed after the freeze, return to the planner:
   the counted runs then ran on another kit.

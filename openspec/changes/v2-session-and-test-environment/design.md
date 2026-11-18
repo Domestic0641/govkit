@@ -84,7 +84,32 @@ v1 project (C7); any change to v1.
 
 ### D1. The test environment
 
-**The script.** `K/bin/test-env.mjs build --source <project> --at <commit>
+**A process, not one build.** The owner asked for a formal, repeatable
+way to build a test environment that later changes can refine, because
+live tests most often fail on a faulty environment (owner, 2026-11-18, at
+Plan Review). So the builder has three verbs, and one document,
+`K/docs/test-environment.md`, holds the procedure every later item
+follows (the drafts, section 8).
+
+- **`build`** makes the checkout (below).
+- **`check --dest <folder>`** says whether an environment is fit for a
+  live run, with no model. It runs the checks listed under "What it
+  checks" below, and also: the checkout is at its built commit with a
+  clean `git status`; the folder is one Pi trusts, read from Pi's saved
+  decisions without changing them; a Paseo project and workspace exist
+  for it; the installed kit equals the kit of the checkout it is run
+  from, file by file, or it names the files that differ. It prints one
+  line for each check, and exits 1 when any fails.
+- **`reset --dest <folder>`** returns the checkout to its built commit
+  (`git reset --hard`, `git clean -fdx`) and removes the session request
+  folders of its sessions. It refuses a folder without the marker.
+
+Every live batch runs `check` first, and `reset` between runs. A fault
+that a live run exposes and `check` could have caught is added to
+`check` and to the document's list of known faults in the change that
+found it.
+
+**The build.** `K/bin/test-env.mjs build --source <project> --at <commit>
 --dest <folder>` builds a test checkout. It refuses a `--dest` that
 exists unless `--replace` is given, and with `--replace` it removes only a
 folder that holds its own marker from an earlier build. The marker is a
@@ -106,7 +131,8 @@ folder. So the same inputs give the same commit ids in any folder:
 3. *Install v2.* Run the install of D2. Message: `Install the Governance
    Kit (action framework)`.
 
-It then prints the three commit ids and the tree id of the last.
+It then prints the three commit ids and the tree id of the last, and
+writes them into its marker.
 
 **What it checks before it ends.** No remote; no path of v1's
 distribution list; no `.pi/mcp.json`; `./osgk` prints its usage;
@@ -462,13 +488,17 @@ The protocol has every detail. The decisions:
 - **The driver** (`C/live-check/apparatus/`) uses `paseo run`,
   `paseo send`, `paseo wait`, `paseo inspect`, `paseo logs`, `paseo stop`
   and `paseo archive`, only on agents it started in T's workspace. The
-  kit's rule that only the session helper may send governs the kit's own
-  lifecycle sessions. These are test sessions in another project, and the
-  approved effects name them ("live Pi sessions through Paseo").
+  kit's rules forbid a direct `paseo run` and `paseo send` outside the
+  session helper, and the helper cannot send a test session its next
+  message. The owner approved this use for the test sessions of this
+  change, with its commands, scope and limits (`confirmed-meaning.md`,
+  "The owner's answers at Plan Review"). Task 1.2's session is covered
+  by the same approval.
 - **Who scores.** A work session on Fable 5.2 medium, started through the
   session helper with the task file
-  [`sittings/score-live-runs.md`](sittings/score-live-runs.md). It reads
-  the run folders and writes the verdict rows. The executor does not
+  [`sittings/score-live-runs.md`](sittings/score-live-runs.md), which
+  the owner approved as shown. It reads the run folders and writes the
+  verdict rows. The executor does not
   score. Change Review rechecks every judgment row.
 - **A missed bar is a result.** It is recorded as failed and never rerun,
   and the work returns to the planner.
@@ -494,9 +524,12 @@ and works in a temporary folder. It checks:
 6. `follow-up add` in each of D9's four cases;
 7. `agents-block write` and `check` on a scratch project: equal, edited,
    one marker missing, two blocks, over the limit;
-8. `install` and `test-env build` on a small scratch project made in the
+8. `install` and `test-env` on a small scratch project made in the
    temporary folder: the three commits, the checks of D1, the same commit
-   ids on a second build, and the refusals;
+   ids on a second build into another folder, and the refusals; `check`
+   passes on the fresh build and names the fault after each of a changed
+   installed file, a dirty work tree, a restored v1 path and an edited
+   static block; `reset` restores the built commit;
 9. none of the command scripts (`osgk.mjs`, `session-label.mjs`,
    `session.mjs`, `given.mjs`, `follow-up.mjs`, `agents-block.mjs`) and
    no module under `bin/lib/` except `session-adapter.mjs` names `paseo`,
@@ -556,7 +589,7 @@ near misses (testing standard, "Run count").
 ## Effect envelope
 
 - **Host:** the VPS only. No Windows host.
-- **Local delivery:** editing under K and C; running K's three checkers,
+- **Local delivery:** editing under K and C; running K's checkers,
   `node` on K's tools, `git` reads and `openspec` validation.
 - **The test checkout:** T (`~/Dev/paseo-remote-exec-v2`), built by D1's
   script from a read of P. *Limits:* P is never written. T has no remote.
@@ -564,10 +597,13 @@ near misses (testing standard, "Run count").
   *Recovery:* T is rebuilt from the same inputs at any time before the
   first counted run, and reset to its built commit between runs.
 - **Paseo:** one project and one workspace for T, kept for later items;
-  the workspace of task 1.2; the test agents below. *Limits:* the driver acts only on agents it
-  started in T's workspace, and archives each after scoring. It changes
-  no Paseo configuration and touches no other project, workspace or
-  agent.
+  the workspace of task 1.2; the test agents below. *Commands, as the owner approved them:* `paseo
+  run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop`
+  and `archive`; `paseo project create`; `paseo workspace create` and
+  `archive`. *Limits:* the driver acts only on agents it started itself,
+  in T's workspace and in the workspace of task 1.2, and archives each
+  after scoring. It changes no Paseo configuration and touches no other
+  project, workspace or agent, and no kit lifecycle session.
 - **A throwaway folder:** `~/Dev/c3a-spike`, with one Paseo workspace,
   for the one session of task 1.2. Both are removed when that task ends.
 - **Paid model calls:** at most 10 test sessions on
@@ -608,12 +644,13 @@ The documentation is K's own, written to the rules of
 | CW's labels for C1's renderer | Every reader of CW | CW, seven places | Reword | Drafts §5 | Automated Evidence 9 |
 | What is proven of each adapter line | Builders of S | HA, the opening, the Pi and Paseo tables | Update the status of each line used; correct two cells | Drafts §6, the rule and the two cells | Automated Evidence 10 |
 | The tools | Whoever runs K's tools | `K/README.md`: "What is here", and a new section "The session and the test environment" | Add rows and one section | Drafts §7 | A read at Change Review |
-| How to rebuild and use T | Builders of C3b, S and later items | `K/README.md`, the new section | Add | Drafts §7 | Task 7.3 rebuilds T from it |
+| The process for a test environment | Builders of C3b, S and every later item that runs v2 live; the owner | New: `K/docs/test-environment.md`. The README links to it and repeats none of it | Add | Drafts §8 | Task 7.3 rebuilds T by following it |
 | Root and kit documentation | None affected | — | NONE: K is outside the payload and no kit behaviour changes | — | Automated Evidence 13 |
 
 F stays the one statement of each command, S §8b of rule delivery, and HA
-of what each harness provides. The README says only what each tool does
-and how T is built.
+of what each harness provides. `docs/test-environment.md` is the one
+place for how a test environment is built, checked and reset. The README
+says only what each tool does.
 
 ## Risks and trade-offs
 

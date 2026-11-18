@@ -46,6 +46,12 @@ relies on "documented, not proven".
   its published-base step as waived, not passed
   (`roadmaps/action-framework/review.md`). No other roadmap applies.
   Planning writes no roadmap file.
+- **Owner decisions at Plan Review, 2026-11-18.** The owner approved
+  driving the test sessions with the Paseo command line, within stated
+  commands, scope and limits, and the scoring session's task text
+  ("Proceed as you recommended ."), and asked for a formal, repeatable
+  process for building a test environment (`confirmed-meaning.md`, "The
+  owner's answers at Plan Review").
 - **Owner confirmation, 2026-11-18.** The planner of C3 presented the
   split, the design decisions and the effects. The owner answered "1. ok",
   asked that the test environment simulate a hosted project, and wrote
@@ -113,6 +119,9 @@ relies on "documented, not proven".
     choice (S); `osgk.cmd`, the installed layout and the upgrade path
     (the item that builds `kit-update`); installing P's dependencies in
     T; any new file under `tests/`.
+  - *Added at Plan Review, on the owner's request:* `check` and `reset`
+    for the test environment and one document for the process. They add
+    no session and no effect outside T.
   - *Kept, with the reason:* the request folder and the extension,
     because an `osgk` command cannot call Pi and the owner chose storage
     in the Pi session; `agents-block check`, because the owner asked for
@@ -124,9 +133,13 @@ relies on "documented, not proven".
 
 The design gives each decision its reasons and alternatives.
 
-1. **A test environment** (design D1). `K/bin/test-env.mjs` builds a test
-   checkout from a snapshot of a hosted project in three commits: import
-   without history, remove v1, install v2. This change builds T from P at
+1. **A test environment, and a process for it** (design D1; the owner's
+   request at Plan Review). `K/bin/test-env.mjs` builds a test checkout
+   from a snapshot of a hosted project in three commits: import without
+   history, remove v1, install v2. Its `check` says with no model whether
+   an environment is fit for a live run, and its `reset` restores it
+   between runs. `K/docs/test-environment.md` holds the procedure and a
+   list of known faults, for later changes to follow and extend. This change builds T from P at
    commit `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, with its own Paseo
    project and workspace. T has no remote and none of this repository's
    design or history.
@@ -227,6 +240,7 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
   `bin/lib/session-adapter.mjs`, `bin/lib/given.mjs`,
   `pi/session-store.js` and `install-manifest.txt`. The executor may
   split a module under `bin/lib/`.
+- **Document added in K:** `docs/test-environment.md`.
 - **Files changed in K:** `bin/follow-up.mjs` and `bin/lib/follow-ups.mjs`
   (the header from the label); the usage text of the scripts the entry
   point runs; `bin/check-records.mjs` where its cases of `follow-up add`
@@ -309,8 +323,10 @@ built on the harness behaviour it proves.
   `.openspec-kit2/` with exactly the manifest's paths, and
   `.pi/extensions/osgk-session.js`; no file outside `.openspec-kit2/`
   and `AGENTS.md` names this repository's design; the second build has
-  the same three commit ids. P's `git status` and `HEAD` are as before
-  the build.
+  the same three commit ids. `node K/bin/test-env.mjs check --dest T`
+  passes every line, and in the checker it names the fault after each of
+  four planted faults (design D13, group 8). P's `git status` and `HEAD`
+  are as before the build.
 
 #### Automated Evidence 3: One entry point runs every built command
 
