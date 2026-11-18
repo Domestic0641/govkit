@@ -134,7 +134,7 @@ ends in one commit that leaves the checkers clean.
   it: the three rows, and the renderer's usage lines. Proof: each option
   of design D1, D2 and D4 is named once in the usage lines; the checkers
   are clean.
-- [ ] 6.3 Close the build: record Automated Evidence 1 to 9 and 11 in
+- [x] 6.3 Close the build: record Automated Evidence 1 to 9 and 11 in
   `evidence.md` at this commit, which is "the tip" of the protocol.
   Proof: each has its expected result.
 
