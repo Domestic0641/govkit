@@ -30,6 +30,16 @@ episodes are in the [review history](review-history/README.md).
   1, owner decision on RF3 pending). This roadmap edit does not touch that
   change; its plan takes the point up through its own update route.
 - **Sequence, dependencies and objective:** unchanged.
+- **Review (2026-11-18):** entry automatic from Authoring at `42d0bb2c`;
+  coverage bounded to the three edits; rigor Verification;
+  context-integrated. Checked against the adopted text at the base:
+  `framework.md` names `archive/change/<name>` (7 hits); `osgk session`
+  has eight operations with no `label`, and `osgk session-label` is its
+  own command; `follow-up`'s Kit source still leaves the draft question
+  to A1d. `build-ledger-layer`'s proposal covers follow-up drafts in
+  `list` but does not name idea drafts, so the C2 line adds scope there.
+  The archive link resolves, and no other roadmap passage keeps the old P
+  gloss or a `session` `label` operation. No finding. **Stable.**
 
 ## Weight review and the re-cut sequence (2026-11-18)
 
