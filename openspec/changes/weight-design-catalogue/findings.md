@@ -207,3 +207,27 @@ an agent something their rules do not say. The other 53 agree.
 **Route.** Plan Review Stage 2 in this session, Change Update of the five
 drafts, then a new Change Execute session for tasks 13.1 and 13.2, whose
 delivery returns here for round 2. Human Acceptance is not opened.
+
+## Round 2 of the second count (2026-11-18)
+
+- **Preflight:** automatic return from Change Execute; tip
+  `96069f1accefd54ee8283b896882014fc4ac9e29`, clean; baseline
+  `095419197`. Coverage `bounded`; Stage 1 in this session. Checks run
+  here: 50 of 50 tasks; `openspec validate --strict` valid;
+  `check-framework.mjs` 41 `ok`; `check-server.mjs` `0 problems`;
+  `check-summaries.mjs` and the always-on digest as the executor
+  reported. Nothing under `openspec-kit2/bin/` changed.
+- **RF7, RF8, RF9, RF11:** corrected; each draft agrees with its
+  Statement.
+- **RF10, `review.isolation`:** still differs, narrowly. The draft says
+  "whenever the owner asks for a review"; the Statement says an
+  owner-requested review is isolated "unless the owner asks for an
+  in-context review". **Accepted.** The draft is the plan's: Plan Review
+  Stage 2 (`plan-review.md`, round 6). The presiding session read the
+  rule's five paragraphs whole for the new draft.
+- **Figures:** designed small change 650,157 bytes; limits recomputed by
+  D7's rule; CW and the prompts carry them.
+- **Route:** Change Update of the one draft, then Change Execute for task
+  14.1; its delivery returns here for round 3. This is the one defect
+  batch the limit allows; a further difference stops for the owner.
+  Human Acceptance is not opened.

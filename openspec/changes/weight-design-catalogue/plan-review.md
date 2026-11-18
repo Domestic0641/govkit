@@ -335,3 +335,23 @@ neither `rule-summaries.md` nor `tasks.md` had changed, and the executor
 was launched on that commit. The two drafts were shortened to fit and both
 files are written in the successor commit. The readiness figures above
 (50 tasks, 48 complete) hold from that successor.
+
+## Round 6 (2026-11-18): one draft corrected
+
+Round 3 of the count that the owner's amendment started. It takes RF10 as
+`findings.md` records it in round 2 of its second count.
+
+- **Stage 2:** accepted. The draft for `review.isolation` left out that
+  the owner may ask for an in-context review.
+- **Change Update:** `rule-summaries.md` (that draft) and `tasks.md` (new
+  task 14.1). Nothing else changed.
+- **Bounded review (context-integrated):** the draft was read against the
+  rule's five paragraphs: where isolation applies, by rigor, effectively
+  new, when the owner asks, decided from facts. It adds and contradicts
+  nothing. It is under 350 bytes.
+- **Readiness:** `openspec validate --strict` is valid; 51 tasks, 50
+  complete; labels and `skip_specs` unchanged.
+- **Result:** stable. Execution authority: the owner's direction of
+  2026-11-18 for the amendment.
+- **The round limit:** a fourth round in this count needs the owner's
+  decision to continue.

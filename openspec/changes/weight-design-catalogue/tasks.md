@@ -407,3 +407,19 @@ returns to the planner".
   `evidence.md`; the other labels' round 3 results stand, since nothing
   they cover changes. Proof: the five labels each have a round 4 result;
   CW agrees with the projection.
+
+## 14. One corrected summary (`findings.md`, round 2 of the second count)
+
+- [ ] 14.1 In F, replace the `Intent` text of `review.isolation` by its
+  corrected draft in `rule-summaries.md`, as written. Read it against the
+  rule's whole Statement and record "agrees" or the difference in
+  `evidence.md`; do not reword it. Rerun `evidence/project-cards.mjs`; if
+  a figure changed, replace `evidence/projection-w1.txt`, recompute any
+  limit by D7's rule and carry the change into CW,
+  `cutover-cost-recommendation.md` and the Human Acceptance 1 prompt.
+  Replace the summary in the Human Acceptance 3 prompt. Rerun Automated
+  Evidence 1, 6, 7, 9 and 10 and record them under their full labels in a
+  section "Round 5" of `evidence.md`. Proof:
+  `evidence/check-summaries.mjs` reports 58 of 58 equal and none over 350
+  bytes; the always-on digest is unchanged; the checker is clean; CW
+  agrees with the projection.
