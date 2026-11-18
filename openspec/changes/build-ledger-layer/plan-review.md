@@ -756,3 +756,163 @@ starts.
 Stable. The plan holds until W1 is adopted. No correction, no Change
 Update, and no execution launch now. This is a recorded dependency that
 has not been met, so the stable plan returns to the owner.
+
+## Round 6 (2026-11-18): W1 adopted; the post-W1 update (D10)
+
+### Preflight
+
+- **Entry:** the owner's message "W1 is merged. Continue". It meets the
+  recorded dependency of decision 1 and D10. Governance continued the frame
+  unchanged.
+- **Placement:** branch `change/build-ledger-layer` in the same worktree.
+  `HEAD` is `ae3400146` and the tree is clean.
+- **W1 is adopted.** `origin/main` is `baea776cf`. It holds W1's archive
+  (`openspec/changes/archive/2026-11-18-weight-design-catalogue`, archived
+  at `35c11653a`, integrated at `baea776cf`), and the roadmap marks W1 Done.
+- **Merge preview.** `git merge-tree --write-tree HEAD origin/main` is
+  clean (tree `92bc7ad3a`). On that tree, `node bin/check-framework.mjs`
+  gives 41 `ok`, and the D4 grep finds only `check-records.mjs`'s own
+  refusal case.
+- **What W1 changed that bears on C2** (compared with `816f08697`):
+  - F Commands gains `ledger-query`, `chain-reader`, `idea-state` and
+    `checkpoint-publish`. F Facts gains FN10 to FN48 (W1
+    `catalogue-map.md`).
+  - Every command in F opens with a "**Not built yet.**" paragraph.
+  - S §8 adds "A command's first paragraph" and "A command not built yet",
+    and S §8b adds rule delivery.
+  - F's opening line 10 adds: "A command prints, at use, the part of its
+    Definition that a card does not show and the text of each rule it
+    delivers".
+  - The roadmap adds, after the open-items table: "Every item that builds
+    a command (C2, C3, S and later) has the command print, when it is
+    used, the part of its Definition that a card does not show, the how-to
+    text W1 moved into it, and each rule it delivers. The same item removes
+    the command's '**Not built yet.**' paragraph."
+
+### Items and Stage 2 dispositions
+
+**Y1. Plan the parts W1 defines (D10, first bullet).** This is within
+meaning (decision 1). Route: Change Update.
+
+- **Helpers to build** (these are the facts C2 builds; each is "built by
+  the item that first uses it", roadmap item 44 (i)):
+  - `ledger-query`, observing `review.coverage` (FN25),
+    `review.round-count` (FN27), `ledger.open-items` (FN38),
+    `change.acceptance-results` (FN44) and `review.execution-approval`
+    (FN47);
+  - `chain-reader`;
+  - `idea-state`, observing `ledger.idea-state` (FN39). This is the
+    command form of C2's derived idea state (roadmap C2, "derived state,
+    including idea state").
+- **Facts the built `follow-up` already observes:** FN33 to FN37 and
+  `follow-ups.open`. The update proves each one against its F entry.
+- **Not C2's:**
+  - `ledger.target-admission` (FN15), `ledger.latest-action` (FN16),
+    `change.archived-acceptance` (FN17) and `git.archive-location`
+    (FN48), which `admission` (C3) observes;
+  - `review.baseline` and `git.delivery-difference`, which
+    `review-baseline` observes;
+  - `checkpoint-publish`, which C6 builds. C2's `publishBranch` is its
+    `ideas` part, so F's not-built paragraph for it stays;
+  - `active-changes`, which remains a non-goal. Its F text changed only
+    in form.
+- **Ledger-query details from F, for the update to design:**
+  - the queries `--kind [--of]`, `rounds`, `next-finding`, `coverage`,
+    `acceptance` and `execution-approval`;
+  - reading at a named commit or at the tip without a checkout, and
+    reading the archived ledger of an archived change;
+  - refusing an unknown kind or a query that names no entry.
+- **A gap in the queries.** F's Definition has every action command run
+  `ledger-query` for the open items, but its query list names no form for
+  that. The update records this as gap G14 and takes the interim form
+  `open-items --action <action>`. That form returns the lines
+  `review.dispose` routed to the action and the blockers that stopped it,
+  kept apart by source. The derived diff lines stay with the action
+  command (C3).
+- **`rounds`** returns the `round` recorded on the latest review or
+  review disposition entry across both ledgers, with that entry. Deciding
+  whether owner direction resets the count is the writer's job, not the
+  query's.
+
+**Y2. Compare the built parts with W1's text (D10, second bullet).**
+
+- **`record-header`, `sequence-status`, `follow-up`:** W1 added the
+  not-built paragraph. It also moved text into `follow-up` "Committing.";
+  W1 `mechanics-mapping.md` marks that text "already there" or
+  "verbatim". No behaviour differs.
+- **Derived state:** `idea-ledger` now names helper `idea-state`. Its
+  meaning is unchanged.
+- **`active-changes` and `branch-cleanup`:** form only. `changeState`
+  agrees with F.
+- **Still open:** `follow-up` keeps the two sentences "How it finds them /
+  How it does so is left open for roadmap item A1d" (G13), and
+  `w2-input.md` section 3 lists the same point.
+- **Disposition:** no code correction. The obligations are new; see Y4.
+
+**Y3. P's text after `816f08697` (D10, third bullet).** Schema §7 is
+unchanged; S's diff touches §2, §8 and §8b only. The P passages W1 edited
+in F (`follow-up` "Committing.", the `follow-ups` preamble, `active-changes`
+and `branch-cleanup`) changed in form, not in meaning for C2. No
+correction.
+
+**Y4. New obligations from the adopted text.**
+
+- **What they require.** The roadmap sentence and S §8 require two
+  things for each command C2 builds: `record-header` (`record.mjs
+  write`), `sequence-status`, `follow-up`, `ledger-query`, `chain-reader`
+  and `idea-state`.
+  - (a) The command prints, at use, the part of its Definition that a
+    card does not show: in its usage text, with its output and with each
+    refusal's fix text. No rule is `linked` at W1, so it delivers no
+    rule.
+  - (b) The command's "**Not built yet.**" paragraph is removed from F.
+- **Why this needs the owner.** It contradicts C2's recorded non-goal
+  ("any edit to adopted text other than the `basis` rename") and widens
+  the effect envelope to those six F entries. That is protected meaning.
+- **Owner question:** Q6-1, below.
+
+**Y5. X2 (the JSON form of `follow-up list`).** This is within meaning.
+`follow-up list --json` becomes an object, `{followUps, unreadable,
+limit}`, matching `record.mjs drafts --json`. Every caller then states the
+host limit (D5). Route: Change Update.
+
+**Y6. The check set (D10, fourth bullet).** Delivery merges `origin/main`
+(merge only, never rebase), then reruns the full set. It also:
+
+- adds sections for `ledger-query`, `chain-reader`, `idea-state` and the
+  printing of each command's Definition at use;
+- keeps section 8's source commit at `001383614` on purpose. It replays
+  a fixed real sequence; W1 changed no record it reads.
+
+**Y7. Gaps.**
+
+- W1's proposal says C2's G2 and G9 "are raised with the owner in that
+  change". W1 settled none of G1, G3, G5, G6 or G11.
+- All of these stay for Human Acceptance 1, with G7, G8 and G12.
+- G13 closes if Q6-1 is answered with option 1.
+- New:
+  - **G14:** the open-items query form (Y1);
+  - **G15:** the `osgk <name>` entry. The K scripts are the built
+    commands, and `osgk` wiring stays a non-goal. F's text calls them
+    `osgk …`. The suggested destination is C3's command skeleton.
+
+### Owner question Q6-1
+
+**C2 edits F for the commands it builds.**
+
+- **Option 1 (recommended):**
+  - (a) and (b) of Y4, for the six commands;
+  - (c) in `follow-up`, replace the two "left open for roadmap item A1d"
+    sentences with the draft method C2 built (`listDrafts`, D5). This
+    closes G13.
+- **Option 2:** (a) and (b) only. G13 stays for acceptance.
+- **Option 3:** C2's commands print their contract at use (a), but F is
+  not edited. The paragraph removal waits for a later item. This departs
+  from the roadmap sentence.
+
+### Result
+
+Pending the owner's answer to Q6-1. Y1, Y2, Y3, Y5, Y6 and Y7 are within
+meaning. The Change Update runs once Q6-1 is answered, then Plan Review
+round 7. Round 7 has an isolated Stage 1 (Opus 5.5 high, fresh session),
+because the update adds substantial new scope.
