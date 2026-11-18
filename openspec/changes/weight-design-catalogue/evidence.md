@@ -852,3 +852,34 @@ column for the seven candidates.
   = 122,375.0, giving 123,000. A script computed every row with
   `ceil(p × 11 / 10 / 1000) × 1000`.
 - **Interim sizes have no limit (D7).** They are in task 8.1's table.
+
+### 8.3 The card-weight document
+
+- **CW** (`openspec-kit2/docs/card-weight.md`) has D7's sections, in
+  order:
+  - the measure;
+  - the v1 baseline in summary (task 2.3);
+  - where each rule is delivered, in brief, pointing to S §8b. No rule is
+    `linked`, so there are no "**Delivers.**" pairs to point to, and CW
+    says so;
+  - the reference small change with its session table;
+  - the projection, with each card's interim size;
+  - the budget table (card, size today, projected full size, limit; then
+    the static text and the two totals);
+  - how the budget changes;
+  - where the figures come from.
+- **`K/README.md`:** the `docs/` row now names "card weight".
+- **Against v1:** CW states that the v1 run loaded 366,832 bytes across
+  all four classes, and that v2's designed total of 660,016 bytes counts
+  only the cards and the static rule text, and is larger. **For the owner
+  and W2:** the design meets its threshold against today's render, but
+  the designed v2 cards for a small change are heavier than the whole
+  measured v1 instruction load.
+- **Proof:**
+  - **Automated Evidence 7:** the projection run at the tip equals
+    `evidence/projection-w1.txt` (`diff` is empty). A script compares
+    CW's budget table with that output: 16 of 16 rows have the same
+    projected figure and are at or under their limit.
+  - **Numbers:** a script finds all 124 numbers of CW in this file, and
+    none missing.
+  - Checker: 41 `ok`, `0 problems`.

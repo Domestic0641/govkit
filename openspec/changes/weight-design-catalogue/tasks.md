@@ -228,7 +228,7 @@ returns to the planner".
   rounded up to the next whole kilobyte) for the 13 cards, the static rule
   text and the two totals. Proof: the arithmetic is shown in
   `evidence.md`.
-- [ ] 8.3 Write CW with the sections design D7 lists: the measure; the v1
+- [x] 8.3 Write CW with the sections design D7 lists: the measure; the v1
   baseline in summary, from task 2.3; where each rule is delivered, in
   brief, pointing to S §8b and to where F states each `linked` rule's
   command, with no list of the pairs; the reference small change and its
