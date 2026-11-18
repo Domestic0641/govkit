@@ -107,12 +107,12 @@ Windows host.
 
 ## 4. The design text says what is built
 
-- [ ] 4.1 Before any edit, for each "from" text of the drafts, sections
+- [x] 4.1 Before any edit, for each "from" text of the drafts, sections
   1, 2, 4 and 5, run a `grep -c` in its file, and record the output of
   `W2/evidence/text-digest.mjs`. Proof: each text is found once (the
   paragraph of section 1 for `session-label` once under its own heading).
   Any other count returns to the planner.
-- [ ] 4.2 Apply the drafts, sections 1, 2, 4 and 5, to F, S and CW, word
+- [x] 4.2 Apply the drafts, sections 1, 2, 4 and 5, to F, S and CW, word
   for word. Update the cases of `check-records` and `check-framework`
   that name the three Definitions only where they fail. Proof (Automated
   Evidence 9): each "to" text is found once and each "from" text is gone;

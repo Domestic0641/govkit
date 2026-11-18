@@ -142,3 +142,31 @@ Observations, for the adapter table (task 6.3):
   Compared with W2's `held-rules.mjs` for the file's last user message
   (message 5, 22 ids printed before the third card): 0 differences. None
   of W2's printed ids is a static item. The counted-run part is task 6.4.
+
+## Group 4: the design text says what is built
+
+- **4.1** Before any edit. The texts were counted with whitespace
+  collapsed, because the files wrap lines, using
+  `C/evidence/from-texts.py` run from K. Each "from" text of sections 1,
+  2, 4 and 5 was found once in F, S (`schema/action-schema.md`) or CW,
+  with two expected exceptions. The `session-label` "Not built yet"
+  paragraph is found 4 times in F and once under
+  `## session-label · Session label`, as the draft expects. "It takes a
+  reference." is found twice in `## session`: once in the `read`
+  paragraph, which the draft names, and once in `close`. Text digest
+  (`W2/evidence/text-digest.mjs`):
+  `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`.
+- **4.2 (Automated Evidence 9)** Drafts 1, 2, 4 and 5 were applied word
+  for word. In S, the replaced paragraphs were re-wrapped to the file's
+  width. In F, the Kit source additions are new paragraphs at the end of
+  each section. Every "from" text is gone. The two remaining hits are
+  expected: the kept first sentence of `read`, and "It takes a
+  reference." in `close`. Each of the 15 "to" texts is found once.
+  `git diff` of F, S and CW holds only these edits (F +8/-6, S +12/-9,
+  CW +7/-7). Running the grep for "today", "renders them now" and "shows
+  it now" on CW finds no hits. No checker case needed a change:
+  `check-framework` gives only `ok`, `check-records`, `check-server` and
+  `check-session` give `0 problems`. `render.mjs --sizes` gives every
+  figure `ok` (static rule text 47,749 of 53,000; review.planning
+  143,243 of 158,000). The digest is unchanged:
+  `1034e590…c0b6`.

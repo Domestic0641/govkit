@@ -4893,8 +4893,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, read the rule's or topic's Statement in this file.
-
 **What it is for.** `osgk rule <id>…` prints the Statement of each rule or preamble topic named, in full. The agent calls it when it no longer has a rule's full text that a step cites, for example after the conversation was compacted, before that step; a card lists the rules the session was given in full earlier with this call (schema §8b).
 
 **What it prints.** For each id, the rule's or topic's title, id and Statement, as the catalogue holds them. It refuses an id that names no rule or topic. It writes nothing, and records nothing about what the session was given.
@@ -4904,6 +4902,8 @@ None.
 
 **Kit source:**
 Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D3: each rule's full text reaches a session once, and a rule can be printed again on demand (schema §8b).
+
+Built by change `lighter-design-tooling` (item W2) as `openspec-kit2/bin/rule.mjs`, and reached as `osgk rule` through the entry point of change `v2-session-and-test-environment` (item C3a), which removed the "Not built yet" paragraph.
 
 ## sequence-status · Sequence status
 
@@ -4931,7 +4931,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs`, which does this work for `start` (its `start`), `return` (its `return`) and `close` (its `close-source`); an operation it does not provide cannot be done any other way, so an action that needs one stops and reports it.
+**Not built yet.** `read`, and `find` with a target, are built. Until the rest is built, run today's `.openspec-kit/bin/session-handoff.mjs`, which does this work for `start` (its `start`), `return` (its `return`) and `close` (its `close-source`); an operation that neither provides cannot be done any other way, so an action that needs one stops and reports it.
 
 **What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has eight operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find` and `close`. A session's label is read and written by command `session-label`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 
@@ -5033,7 +5033,7 @@ With `--wait`, it waits for the result in the same call. It sends once. It chang
 
 It sends the session nothing. A call that was interrupted is run again, and continues the same wait.
 
-**`read`.** `osgk session read` reads one session without changing it. It takes a reference. It returns the state, the label, the profile, the name, the place, the session that started it, the pair and, when the turn has ended, the last reply. It also returns where the session's own record is, so that the caller can see what the session actually did.
+**`read`.** `osgk session read` reads one session without changing it. With no reference it reads the calling session. It takes a reference, or none. It returns the state, the label, the profile, the name, the place, the session that started it, the pair and, when the turn has ended, the last reply. It also returns where the session's own record is, so that the caller can see what the session actually did.
 
 **`find`.** `osgk session find` lists a target's sessions. It takes a target. It reads the session trailers of the target's commits, and asks the adapter for each session's state and label as they are now. It returns each session with its profile, the actions and commits it made, its state and its label. It names the target's planner session: the open session whose label names the target and whose profile is `planner`. When there is none, or more than one, it says so. A session that has committed nothing yet is listed only when the adapter can list sessions by their stored label. When it cannot, only the session that started it knows it. `find` reads the session trailer of every commit on the target's branch and the `ideas` branch for the target, and returns each session once with its last commit.
 
@@ -5065,6 +5065,8 @@ It does not close a `running` session, with two exceptions: a route's command th
 **Kit source:**
 Owner, 2026-11-15 and 2026-11-16 (roadmap item A6b, "A harness-neutral session interface": start a session with its profile, model and label; send a return; wait for or read a result; find a target's sessions; read or write the label; and close; "No stored session index"; "Nothing in the design depends on Paseo"); the change's confirmed meaning (outcome part 6, and decision 1 for `label`: the label is stored with the session and shown as its name in the harness's own session list). `label` settles A6a's held items H-A6b-2 and H-A6b-7, and returns the label it replaces as H-A4b-4 asks (`history/adopted-drafts/routing.mapping.md`). Baseline it replaces at cutover: `.openspec-kit/bin/session-handoff.mjs` and `.openspec-kit/lib/session-handoff/` (`start`, `close-source`, `mark-planner`, `return`, `review-poll`, with the Paseo CLI behind them); `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Bounded launch recovery`, `#Host memory admission`, `#Return to the planner`, `#Work sessions`; `openspec/specs/governed-work/spec.md` (the helper validates the whole call before any effect; it derives only values it can prove; only `close-source` and `return` address sessions the helper did not start; session titles are helper-built). The lookup from commits and the stored parent link rest on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`); the session trailer is held item H-S2 of the mapping. The improvement packets `improvements/features/title-close-and-resume-job-workers/` (K1: the profile in the name; K2: `--replaces`) and `improvements/bugs/kit-work-return-across-worktrees/` (`self`; a return found from commits, across worktrees) are inputs. `branch` and `send` were added by F1 for the session context (owner, 2026-11-16, at the early read; design D5, "Owner corrections at the early read", C2, item 10), the overlap check of `start` carries the owner's wish for a safeguard against overlapping sessions (A8), and the third condition of `close` carries the owner's answer that another session is closed only with explicit approval (A10). Two additions by F2: the recovery of an unset `origin/HEAD` (drift row SD8, its third sentence; `openspec/specs/governed-work/spec.md`, scenario "origin/HEAD is unset"; audit item SA-7), and the close of a session whose wait ended badly or was given up (drift row SD7, its last sentence; audit item SA-8). Three additions by F3 for the owner's answers after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit"). "`find` with no target: the overview" is the third point of the owner's condition ("ideally i just see a list of the ideas/changes underway, with its current satus, and the agent's attus/latest state"; "organized by REPO - > TARGET -> Planner session + drillthrough to other sessions"): it is composed from what `find` and `read` already return, so there is still no stored session index. The paragraph on `<target>` in `label` is the first point of that condition. The call's values are derived for the target and not from the caller's directory, because a change's planner session works from the primary checkout (N2). The owner also settled which adapter the owner's installation uses, and with it what the roadmap's sentence quoted above now means: no rule and no command text depends on a harness (mapping, departure D7). How each operation maps to each adapter, and what a Claude Code adapter would need: `docs/harness-adapters.md`. The operation `label`, with the session's name it wrote, moved to command `session-label` (item P, taking conversion item 44 (e); change `adopt-placement-decision`, design D7), so the label command has one name.
 
+`read`, and `find` with a target, were built by change `v2-session-and-test-environment` (roadmap `action-framework`, item C3a) as `openspec-kit2/bin/session.mjs`; the other operations and the overview are roadmap item S's.
+
 ## session-label · Session label
 
 **Kind:**
@@ -5074,8 +5076,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
-
 **What it is.** `osgk session-label` shows the session's label; `set` writes it and `clear` removes it. The label is a block of `key: value` lines: `mode`, then by mode `target` and `action` (GOVERNED), `scope` (DIRECT) or `operation` (OPERATE). A session with no label is READ-ONLY, so READ-ONLY is never written.
 
 ```
@@ -5117,6 +5117,8 @@ Writes or removes the session's label, and sets the session's name in the harnes
 
 **Kit source:**
 Owner, 2026-11-15 (confirmed meaning, outcome 6: "one session label written by an `osgk` command"). It takes the place of `./osgk governance.confirm-frame` and the frame's fields at cutover (`.openspec-kit/templates/agents-block.md#GOVERNED frame`, `#Submission`); the frame's provenance field is not carried (mapping, departure D3). "The session's name" and the storage with the session come from the operation `label` of command `session`, which moved here, and the fallback to a label file in the checkout is removed: item P, taking conversion item 44 (e) (change `adopt-placement-decision`, design D7).
+
+Built by change `v2-session-and-test-environment` (roadmap `action-framework`, item C3a) as `openspec-kit2/bin/session-label.mjs`, which removed the "Not built yet" paragraph. How the label is stored in each harness's session: `docs/harness-adapters.md`.
 
 ## session-launch · Session launch
 

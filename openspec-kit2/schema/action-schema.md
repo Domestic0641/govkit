@@ -566,9 +566,8 @@ required properties supplies them.
 ## 8b. Rule delivery (W1, 2026-11-18)
 
 Each rule's full text reaches a session once. A rule is delivered in one
-of three places, by its `Applies` value. W2 builds the rendering this
-section describes; until then C1's renderer prints every cited rule in
-full on every card. Provenance: the owner's direction of 2026-11-16 to
+of three places, by its `Applies` value. W2 built the rendering this
+section describes. Provenance: the owner's direction of 2026-11-16 to
 "keep always-on only what is essential, and show the rest when needed"
 (`sessions.planner`, Kit source); the roadmap's principle that weight is
 measured and bounded; and B1b
@@ -599,11 +598,15 @@ not been given it in full. Otherwise it prints one line: title, id and
 Summary. These lines sit together under one heading that says the session
 was given them in full earlier and how to print one again.
 
-**How the command knows.** The runtime records each invocation by session
-reference, with the ids that invocation printed in full. With no session
-reference or no record, the command prints everything in full: it errs on
-the heavy side, never the light side. A session started `fresh` has no
-record, so its first card is complete.
+**How the command knows.** The command reads the harness's own record of
+the session, found by the session's reference. A rule was given in full
+when a message of that record holds the rule's card heading and its text.
+The kit keeps no second record of what it printed: a harness may cut a
+command's output, and a list of what was printed would then count a rule
+the session never received. With no session reference or no readable
+record, the command prints everything in full: it errs on the heavy side,
+never the light side. A session started `fresh` has no such message, so
+its first card is complete.
 
 **Printing a rule again.** Helper `rule` prints the Statement of each rule
 or topic named, and writes nothing. The action command also takes an
@@ -612,7 +615,7 @@ heading for rules given earlier: if you no longer have a rule's full
 text, for example after the conversation was compacted, print it before
 the step that cites it.
 
-**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. C3 builds the detection with its record of what a session was given.
+**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. Change `v2-session-and-test-environment` (item C3a) built the detection as `bin/lib/given.mjs`.
 
 **When a rule is `linked`.** A rule is `linked` only when all three hold:
 

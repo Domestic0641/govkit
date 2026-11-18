@@ -91,9 +91,9 @@ correction: eight cards in three sessions.
 ## The projection
 
 The projection models schema §8b and the first-paragraph rule of schema
-§8 on the cards as `bin/lib/render.mjs` renders them now. In bytes:
+§8 on the cards as C1's renderer showed them, before change `lighter-design-tooling` (item W2) built the design. In bytes:
 
-- **Today:** the card as the renderer shows it now.
+- **C1:** the card as C1's renderer showed it.
 - **Full:** without the static items, with each helper cut to its first
   paragraph.
 - **Repeat:** the full card with one line for each `pasted` rule.
@@ -102,7 +102,7 @@ The projection models schema §8b and the first-paragraph rule of schema
   whole Definition (schema §8, "A command not built yet"). It has no
   limit.
 
-| Card | Today | Full | Repeat | Interim |
+| Card | C1 | Full | Repeat | Interim |
 |---|---|---|---|---|
 | `idea.intent` | 148,452 | 92,743 | 34,658 | 100,704 |
 | `idea.research` | 131,940 | 69,864 | 21,521 | 84,192 |
@@ -124,12 +124,12 @@ For the reference small change:
 
 | Total | Bytes |
 |---|---|
-| As rendered today | 1,325,837 |
+| As C1's renderer showed it | 1,325,837 |
 | Designed | 650,277 |
 | Full | 956,237 |
 | Interim full | 1,087,100 |
 
-**Against today's render.** Before W1 the renderer gave the reference small
+**Against the render before W1.** Before W1 the renderer gave the reference small
 change 1,247,017 bytes. The designed total is 47.9% below that. The design
 had to reach at least a quarter below it (935,262 bytes).
 
@@ -145,7 +145,7 @@ kilobyte (1,000 bytes). It is a growth limit, not a claim of parity with
 v1. Each card has its own limit, so a small card cannot grow to the size of
 the largest without anyone seeing it.
 
-| Limit | Today | Projected | Limit |
+| Limit | C1 | Projected | Limit |
 |---|---|---|---|
 | `idea.intent` | 148,452 | 92,743 | 103,000 |
 | `idea.research` | 131,940 | 69,864 | 77,000 |
@@ -165,7 +165,7 @@ the largest without anyone seeing it.
 | Reference small change, in full | 1,325,837 | 956,237 | 1,052,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the
-total. "Today" is the renderer's figure now, for comparison only.
+total. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
 
 **The designed limit is confirmed (owner, 2026-11-18).** The limit for the
 reference small change, designed, assumes that a `pasted` rule is printed
