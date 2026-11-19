@@ -38,8 +38,10 @@ bypasses the change process.
 - `check-server.mjs` gains checks: non-GET refused (PUT, POST, DELETE on
   `/api/...` and on `/`), no outside URL in any served page, the three
   workers have an incoming arrow in the flowchart source, and
-  `.openspec-kit/distribution.txt` leaves the server and `openspec-kit2/`
-  out.
+  `.openspec-kit/distribution.txt` leaves `openspec-kit2/` out and
+  `openspec-kit2/install-manifest.txt` leaves the server and `vendor/` out.
+- `.gitattributes` marks `openspec-kit2/vendor/**` as `-text` so the
+  vendored bytes stay identical to upstream.
 - `openspec-kit2/README.md` describes the read-only server and the vendored
   libraries.
 
@@ -52,6 +54,8 @@ bypasses the change process.
 - Restarting the served copy at `framework.donorinsight.org` is outside the
   change; the final report gives the command.
 - No live agent checks: the change alters no agent instructions.
+- `framework.md` line 24 ("Edit in the browser") becomes stale; it is
+  recorded as a follow-up for the next change that edits `framework.md`.
 - Local delivery only (no push or publication by this change).
 
 ## Specification impact
