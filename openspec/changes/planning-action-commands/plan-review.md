@@ -1320,3 +1320,58 @@ together", the refusal's last line) and return condition 11;
 The three files agree; strict validation is valid; the apply state is
 `ready`. No bar, budget, envelope or verdict row changes. **Stable.**
 Change Execute resumes at task 7.9b.
+
+## Round 12 (2026-11-19): Execute escalation, run C-2
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement verified: branch
+  `change/planning-action-commands`, clean, at `3a87d121b`.
+- **The escalation:** `evidence.md`, "Task 7.13" and "Escalation to Plan
+  Review: return condition 7".
+- **New or recurring:** new as a result. It is the risk round 10's
+  finding RF4 named, and the owner's answer there gave it its reading.
+- **Done so far:** tasks 7.6 to 7.14. ROUTE-OK passed (session 12).
+  A-3 and A-4 ran to `meaning written` with every mechanical row
+  passing; they are not scored yet. Fifteen of 16 test sessions are
+  used. The repeat was not needed.
+
+### Stage 2
+
+**What C-2 showed.** The compaction made every one of card 1's 14 rules
+not held, with one `/compact`. After the approval the agent ran card 1's
+three parts again by itself, before its route. All 14 rules were held
+again, and card 2 rightly printed them in one line. By the reading the
+owner approved at round 10, that is `condition not kept`: not a valid
+run, and not a failure of the claim.
+
+**What this leaves.** Claim C has no valid live run. What the records do
+show: `given` saw the loss exactly (14 of 14); in the first batch, c-1's
+card 3 printed in full the five rules the session had lost and in one
+line the four it held (`live-check/scores.md`, "Claim C"); and twice, in
+c-1 and C-2, an agent that lost its card to a compaction read it again
+unasked.
+
+**Why this is the owner's.** Claim C's bar is an acceptance criterion.
+One session is left, and it is approved only as a repeat after a named
+setup defect, which this is not.
+
+**Options.**
+
+1. **Record claim C as not shown in a valid live run, with what was
+   shown, and go on (recommended).** Score A-3 and A-4, close out, and
+   report claim C at acceptance with its evidence and its limit. No more
+   sessions are spent. The finding that agents read a card again after a
+   compaction goes into the follow-up idea for the roadmap (task 8.5).
+2. **Use the sixteenth session for a C-3.** It needs the owner to allow
+   that use, and a way to keep the agent from reading the card again,
+   which would mean telling it not to: an owner message no real owner
+   would send. The same result is likely otherwise.
+3. **Take the fallback of the protocol's section 8** as claim C's proof:
+   the detection shown on a recorded session with a compaction. It was
+   written for the case that no compaction can be forced, which is not
+   this case, so it would be the owner's reading.
+
+**Disposition:** owner decision asked for. Task 7.15 waits, so that one
+scoring session covers whatever is run.
