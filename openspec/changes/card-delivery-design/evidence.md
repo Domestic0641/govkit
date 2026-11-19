@@ -304,3 +304,14 @@ live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
 ### 6.3 Arm 4 is not dropped
 
 Neither the probe (6.1) nor the mechanism (6.2) failed, so arm 4 stays and tasks 6.4 to 6.8 are done as written.
+
+### 6.4 Mode `harness` built (design D6)
+
+- `render.mjs`: `HARNESS_SENTENCE` (D6's sentence), `RULES_HEADING`, `rulesMessage` (the heading "osgk rules", then each rule in the `## Rule` form); mode `harness` is the `by-name` card with D6's sentence, and `options.cited` collects the ids it lists.
+- `delivery.mjs`: `writeRulesRequest` leaves `rules-<n>.json` (`{ids, text}`, n the card's number, earlier requests replaced) after the card is written; `citedIds` reads the ids off the card; the route check (`rulesCheck`) refuses `card-not-read` while a request is left, or while a cited rule's whole text is in neither a tool result nor an `osgk.rules` message of the record, and names `./osgk rule <ids>` as the fallback; a printed rule counts.
+- `action.mjs`: under `harness`, a start writes the request. `given.mjs`: `custom_message` entries of type `osgk.rules` count as given.
+- `pi/session-store.js`: on every `tool_result`, one `pi.sendMessage({customType: RULES_TYPE, content: r.text, display: false}, {deliverAs: 'steer'})` for each `rules-<n>.json`, then the request is deleted; one that cannot be sent is renamed `.failed` and the result gains a line. The header states the one exception. `check-session.mjs` now allows exactly that call (at most one `sendMessage(`, of that form) and still fails on any registration or other send. README describes the mode.
+
+### 6.5 Tests (AE 5)
+
+Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions, D6's sentence once and no rule heading or Statement on the card, the card being the `by-name` card with that sentence, the listed ids being the cited ones, the message under 94,000 bytes, the request file, the route refused while the request is left (naming the fallback), the extension's single send and deletion, the route refused until the message is in the record and passing after it, `given` counting its rules as held, and the fallback (`./osgk rule <ids>` printed) passing the route; also an unsendable request renamed and reported. Mutations: leaving the request undeleted, skipping the route check, and `given` ignoring the message each make group 16 fail. The checkers print 0 problems. The extension's behaviour in Pi is shown by the setup session in 6.7.

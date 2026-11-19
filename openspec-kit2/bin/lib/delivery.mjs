@@ -3,10 +3,14 @@
 // part n of the same card file. A part is at most 40,000 bytes and 1,500 lines, cut at a line end, before a heading where one
 // is near, and never inside a rule. Names no harness.
 import {readFileSync, readdirSync, writeFileSync, renameSync, unlinkSync, mkdirSync, chmodSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, dirname} from 'node:path';
 import {requestDir} from './session-adapter.mjs';
+import {fileURLToPath} from 'node:url';
+import {load} from './framework.mjs';
+import {HARNESS_SENTENCE, rulesMessage} from './render.mjs';
 // (mode `steps`, W3 design D5: a card file that holds the outline and every step output, found further down)
 
+const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const CARD_NAME = /^card-(\d+)\.md$/;
 export const MAX_BYTES = 40000, MAX_LINES = 1500;
 const bytes = s => Buffer.byteLength(s, 'utf8');
@@ -77,6 +81,38 @@ export function renderPart(bodies, n, action) {
   return head + text + foot;
 }
 
+// ---- W3 design D6: mode `harness` ---------------------------------------------------------------------------------------------
+// The rules a card cites travel as a request file `rules-<n>.json` ({ids, text}) that the kit's Pi extension turns into one `osgk.rules`
+// message. A card is a harness card when it holds D6's sentence; the ids it lists under "Rules this card cites" are the ones loaded.
+export const RULES_REQUEST = /^rules-(\d+)\.json$/;
+export const isHarnessCard = text => text.includes(HARNESS_SENTENCE);
+// The ids a harness card lists under its sentence, in order.
+export function citedIds(text) {
+  const at = text.indexOf(HARNESS_SENTENCE); if (at < 0) return [];
+  const out = []; for (const l of text.slice(at + HARNESS_SENTENCE.length).split('\n').slice(1)) { const m = l.match(/^- \*\*.*\*\* \(`([^`]+)`\): /); if (m) out.push(m[1]); else if (l.trim() !== '' ) break; }
+  return out;
+}
+// Leaves the request for card `cardName` (replacing earlier ones); no request when the card cites no rule the session lacks.
+export function writeRulesRequest(reference, cardName, doc, ids, env = process.env) {
+  const dir = requestDir(reference, env);
+  for (const f of readdirSync(dir)) if (RULES_REQUEST.test(f)) { try { unlinkSync(join(dir, f)); } catch {} }
+  if (!ids.length) return null;
+  const name = `rules-${cardName.match(CARD_NAME)[1]}.json`, tmp = join(dir, `.${name}.tmp`);
+  writeFileSync(tmp, JSON.stringify({ids, text: rulesMessage(doc, ids)}), {mode: 0o600}); renameSync(tmp, join(dir, name));
+  return name;
+}
+// The route check's part for a harness card: a request still present, or a cited rule whose full text the record does not hold, refuses.
+function rulesCheck({action, dir, text, entries, doc}) {
+  const ids = citedIds(text); if (!ids.length) return null;
+  const fallback = list => `Print them with: ./osgk rule ${list.join(' ')}\nThen run the route again. A rule printed that way counts as held.`;
+  let left = []; try { left = readdirSync(dir).filter(f => RULES_REQUEST.test(f)); } catch {}
+  if (left.length) return `card-not-read (retry-safe): this card's rules have not reached the session: the request ${left[0]} is still waiting for the extension (it sends it after the next tool call). Rules: ${ids.join(', ')}.\n${fallback(ids)}`;
+  const texts = entries.flatMap(e => e?.type === 'message' && e.message?.role === 'toolResult' ? [textOf(e.message.content)] : e?.type === 'custom_message' && e.customType === 'osgk.rules' ? [textOf(e.content)] : []);
+  const missing = ids.filter(id => { const r = doc.rules.find(x => x.id === id); const w = `## Rule \`${id}\` · ${r.title}\n\n${r.fields.Statement}`; return !texts.some(t => t.includes(w)); });
+  if (!missing.length) return null;
+  return `card-not-read (retry-safe): this card's rules are not whole in the session: ${missing.join(', ')}.\n${fallback(missing)}`;
+}
+
 // Delivers a card. `make(line)` renders the card with the run block's delivery line. Returns {name, output, bytes, parts, text}.
 export function deliver({reference, action, make, env = process.env}) {
   let m = 1, text = make('delivery: 1 parts'), bodies = splitBodies(text);
@@ -126,6 +162,7 @@ export function cardCheck({reference, action, slug, entries, place, env = proces
   if (!name) return {ok: false, message: `card-not-read (retry-safe): this route needs the whole card in the session, and the session has no card for ${action}. Run: ./osgk ${action} ${slug}\nThat starts the action again and makes the card. Run it and each part plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.`};
   const cardText = readFileSync(join(dir, name), 'utf8');
   if (isStepsCard(cardText)) return stepsCheck({action, slug, text: cardText, entries});
+  const harness = isHarnessCard(cardText) ? rulesCheck({action, dir, text: cardText, entries, doc: load(KIT)}) : null;
   const bodies = splitBodies(cardText), m = bodies.length;
   const results = toolResults(entries), missing = [];
   for (let n = 1; n <= m; n++) {
@@ -133,8 +170,8 @@ export function cardCheck({reference, action, slug, entries, place, env = proces
     const best = seenLines(results, lines), k = lines.length;
     if (best !== k) missing.push(`part ${n}: ${best < 0 ? 'not in the session' : `${best} of ${k} lines`}. Run: ./osgk ${action} --part ${n}`);
   }
-  if (!missing.length) return {ok: true};
-  return {ok: false, message: [`card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.'].join('\n')};
+  if (!missing.length) return harness ? {ok: false, message: harness} : {ok: true};
+  return {ok: false, message: [...(harness ? [harness, ''] : []), `card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.'].join('\n')};
 }
 
 // ---- W3 design D5: mode `steps` ------------------------------------------------------------------------------------------------

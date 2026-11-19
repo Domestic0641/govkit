@@ -181,7 +181,9 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
   expect(p, !existsSync(join(dir, 'ready')), 'session_shutdown does not remove ready');
   expect(p, !calls.some(c => c[0] === 'other'), `the extension called something else: ${calls.filter(c => c[0] === 'other').map(c => c[1])}`);
   const src = readFileSync(join(K, 'pi/session-store.js'), 'utf8');
-  expect(p, !/registerTool|registerCommand|sendMessage\(/.test(src), 'the extension registers or sends something');
+  // W3 design D6: exactly one send, of custom type osgk.rules and nothing else; no registration
+  const sends = src.match(/sendMessage\(/g) ?? [];
+  expect(p, !/registerTool|registerCommand/.test(src) && sends.length <= 1 && (!sends.length || /pi\.sendMessage\(\{customType: RULES_TYPE, content: r\.text, display: false\}, \{deliverAs: 'steer'\}\)/.test(src)), 'the extension registers something, or sends other than the one osgk.rules message');
   const calls2 = [], h2 = {};
   sessionStore({on: (e, h) => { h2[e] = h; }, appendEntry: () => calls2.push(1), setSessionName: () => {}}, {TMPDIR: env.TMPDIR});
   await h2.session_start({}, ctx);

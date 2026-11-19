@@ -40,6 +40,12 @@ export const renderStatic = doc => staticItems(doc).map(x => `## Rule \`${x.id}\
 // W3 design D4: the sentence that stands in for the rule text under mode `by-name`.
 export const BY_NAME_SENTENCE = 'The full text of these rules is not on this card. Before a step that cites a rule, print it with `./osgk rule <id>` (several ids may be given at once), unless this session already has its full text.';
 
+// W3 design D6: the sentence that stands in for the rule text under mode `harness`; the rules arrive as a message from the kit's Pi extension.
+export const HARNESS_SENTENCE = 'The full text of the rules this card cites that this session does not already hold has been added to the session as a separate message from the kit, headed "osgk rules". It is part of this card, not a message from the owner.';
+export const RULES_HEADING = 'osgk rules';
+// The text of that message: its heading, then each rule in the `## Rule` heading form.
+export const rulesMessage = (doc, ids) => RULES_HEADING + '\n\n' + ids.map(id => { const r = doc.rules.find(x => x.id === id); return `## Rule \`${id}\` · ${r.title}\n\n${r.fields.Statement}\n`; }).join('\n');
+
 // A record entry's template section: its lines, and the body as the agent sees it (null for a template named, not a file). null when the entry has none.
 function templateSection(doc, a, r, templatesDir) {
   const e = doc.information.find(i => i.id === r.id)?.entries?.find(x => x.name === r.entry), t = String(e?.template ?? '').trim();
@@ -101,14 +107,14 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) { shown.add(id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
 
   const staticIds = new Set(staticItems(doc).map(x => x.id)), ids = [...new Set([...rulesOf(a), ...namedRules(doc, shownText.join('\n'))])].filter(id => !staticIds.has(id));
-  const delivered = deliveredBy(doc), linkedLines = [], givenLines = [], byName = options.mode === 'by-name', citedLines = [];
+  const delivered = deliveredBy(doc), linkedLines = [], givenLines = [], byName = options.mode === 'by-name' || options.mode === 'harness', citedLines = [];
   out.push(byName ? '# Rules this card cites' : '# Rules in full', '');
   for (const id of ids) { const r = doc.rules.find(x => x.id === id); if (!r) continue;
     if (appliesOf(r) === 'linked') linkedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary} Delivered by command \`${(delivered.get(id) ?? ['?'])[0]}\`.`);
     else if (given.has(id)) givenLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
-    else if (byName) citedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
+    else if (byName) { citedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`); options.cited?.push(id); }
     else out.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }
-  if (byName) out.push(BY_NAME_SENTENCE, '', ...citedLines, '');
+  if (byName) out.push(options.mode === 'harness' ? HARNESS_SENTENCE : BY_NAME_SENTENCE, '', ...citedLines, '');
   if (linkedLines.length) out.push('## Rules delivered by a command', '', ...linkedLines, '');
   if (givenLines.length) out.push('## Rules given in full earlier in this session', '', 'This session was given these rules in full earlier. If you no longer have a rule\'s full text, for example after the conversation was compacted, print it with `osgk rule <id>` before the step that cites it.', '', ...givenLines, '');
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';

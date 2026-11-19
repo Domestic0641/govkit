@@ -4,12 +4,15 @@
 // name, then the request is deleted. A request that cannot be applied is renamed `<n>.failed`, and the tool result gains one
 // line saying so. It writes `ready` on `session_start` and removes it on `session_shutdown`. It checks no label, reads no
 // rule, decides nothing and registers no tool or command.
+// One exception, for the comparison's mode `harness` (W3 design D6, removed with that mode if it is not chosen): on every `tool_result`
+// it sends one message, `pi.sendMessage` with custom type `osgk.rules`, delivered as a steer, for each request file `rules-<n>.json`
+// that an action command wrote, with the text that file holds and nothing else, then deletes the request. It sends no other message.
 // Design D7 and D8 (the second way of task 1.2): on `session_start` it stores a state holding only the reference when the
 // session has none; on `before_agent_start` it writes `busy` and remembers whether the prompt is a packet; on
 // `agent_settled` it removes `busy` first, and, when a delivery waits or the turn was started by a packet, writes
 // `settling` and starts `session.mjs settled` in a process of its own. That process waits until the harness reports the
 // session idle, then delivers the packet or the notice through the adapter. It calls only appendEntry, setSessionName,
-// exec and on.
+// exec, on and that one sendMessage.
 import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync, chmodSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -18,6 +21,8 @@ import {requestDir, ENTRY_TYPE} from '../bin/lib/session-adapter.mjs';
 export const VERSION = 'osgk-session-store/2';
 export const PACKET_START = '[osgk session ';
 const SESSION_SCRIPT = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'session.mjs');
+export const RULES_TYPE = 'osgk.rules';
+export const RULES_FAILED = 'session-store-failed (stop): the rules of the card were not sent; print them with ./osgk rule <ids>';
 export const FAILED = 'session-store-failed (stop): the session\'s label was not stored';
 
 export default function sessionStore(pi, env = process.env, {node = process.execPath, script = SESSION_SCRIPT} = {}) {
@@ -79,9 +84,32 @@ export default function sessionStore(pi, env = process.env, {node = process.exec
     const cmd = [node, script, 'settled', ref, file || '-', started ? 'packet' : 'other', e?.aborted ? 'aborted' : 'ended'].map(q).join(' ');
     try { await pi.exec('sh', ['-c', `nohup ${cmd} >/dev/null 2>&1 &`]); } catch { try { unlinkSync(join(d, 'settling')); } catch {} }
   });
+  // D6: the rules a card cites, as one message each request; a request that cannot be sent is renamed `.failed`.
+  const sendRules = ctx => {
+    const d = folder(ctx);
+    let names = [];
+    try { names = readdirSync(d).filter(f => /^rules-\d+\.json$/.test(f)).sort(); } catch { return 0; }
+    let failed = 0;
+    for (const f of names) {
+      const p = join(d, f);
+      try {
+        const r = JSON.parse(readFileSync(p, 'utf8'));
+        if (!r || typeof r.text !== 'string' || !r.text) throw new Error('no text');
+        pi.sendMessage({customType: RULES_TYPE, content: r.text, display: false}, {deliverAs: 'steer'});
+        unlinkSync(p);
+      } catch {
+        failed++;
+        try { renameSync(p, p.replace(/\.json$/, '.failed')); } catch {}
+      }
+    }
+    return failed;
+  };
   pi.on('tool_result', async (e, ctx) => {
-    if (!apply(ctx)) return;
-    return {content: [...(e.content ?? []), {type: 'text', text: FAILED}]};
+    const lines = [];
+    if (apply(ctx)) lines.push(FAILED);
+    if (sendRules(ctx)) lines.push(RULES_FAILED);
+    if (!lines.length) return;
+    return {content: [...(e.content ?? []), ...lines.map(text => ({type: 'text', text}))]};
   });
   pi.on('session_shutdown', async (_e, ctx) => { try { const r = join(folder(ctx), 'ready'); if (existsSync(r)) unlinkSync(r); } catch {} });
 }

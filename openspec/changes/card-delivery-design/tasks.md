@@ -156,14 +156,14 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   (design D7). Record it (AE 7).
 - [x] 6.3 If 6.1 or 6.2 fails: record that arm 4 is dropped, with the
   reason, mark 6.4 to 6.8 as not done for that reason, and go to group 7.
-- [ ] 6.4 Build mode `harness` as design D6 gives it: the card sentence;
+- [x] 6.4 Build mode `harness` as design D6 gives it: the card sentence;
   the request file `rules-<n>.json`; in `K/pi/session-store.js` the
   `tool_result` handler that sends one `osgk.rules` message and deletes
   the request, and its header stating that one exception; `given`
   reading those messages; and the route check with its `./osgk rule`
   fallback (D6, step 5). In `K/bin/check-session.mjs`, allow exactly the
   `osgk.rules` send and still fail on any other send or registration.
-- [ ] 6.5 Tests (AE 5) with a stand-in `pi` object, including the route
+- [x] 6.5 Tests (AE 5) with a stand-in `pi` object, including the route
   refused while a request is left, and passing after the fallback. The
   extension's own behaviour in Pi is shown by the setup session in 6.7.
 - [ ] 6.6 Run `same-outputs.mjs` for `parts` and `by-name`, and check that

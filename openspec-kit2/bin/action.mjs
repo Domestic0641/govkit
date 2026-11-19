@@ -15,7 +15,7 @@ import {renderCard, renderSteps} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
-import {deliver, deliverSteps, stepsText, partOf, stepOf, cardCheck} from './lib/delivery.mjs';
+import {deliver, deliverSteps, writeRulesRequest, stepsText, partOf, stepOf, cardCheck} from './lib/delivery.mjs';
 import {deliveryMode} from './lib/delivery-mode.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
@@ -76,8 +76,9 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
     const r = renderSteps(doc, action, join(KIT, 'templates'), {given: heldIds, full});
     d = deliverSteps({reference: me.reference, action, steps: r.steps.length, env, make: line => stepsText(fill(r.outline).replace('<!-- slot: run block -->', () => runBlockOf(line)), r.steps.map(fill))});
   } else {
-    const card = fill(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full, mode}));
+    const cited = [], card = fill(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full, mode, cited}));
     d = deliver({reference: me.reference, action, make: line => card.replace('<!-- slot: run block -->', () => runBlockOf(line)), env});
+    if (mode === 'harness') writeRulesRequest(me.reference, d.name, doc, cited, env);   // W3 design D6: the extension sends them as one message
   }
   const pre = [`label replaced: ${label ? labelText(label).replace(/\n/g, ' · ') : 'no label'}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts};

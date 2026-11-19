@@ -255,7 +255,7 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
 - **A comparison mode** (change `card-delivery-design`, W3; removed with the
   choice of one design). The file `osgk-delivery-mode` in the repository's git
   common directory holds one word that selects how a card is delivered:
-  `parts` (as above; also with no file), `by-name` or `steps`. Under `by-name`
+  `parts` (as above; also with no file), `by-name`, `steps` or `harness`. Under `by-name`
   the card prints no rule text: "Rules this card cites" gives one line for each
   rule and the agent prints a rule with `osgk rule <id>…` before the step that
   cites it. Under `steps` a start prints an outline (the run block, the
@@ -264,7 +264,15 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   templates, facts, helpers and rules (a rule in full at the first step that
   cites it); `--step <n>` is refused `step-not-read` until step n−1 is whole in
   the session's record, and a route is refused until the outline and every step
-  fetched are whole, a step not yet fetched not blocking it. Any other word is
+  fetched are whole, a step not yet fetched not blocking it. Under `harness` the
+  card is the `by-name` card with a sentence saying that the full text of the
+  rules it cites has been added to the session as a separate message headed
+  "osgk rules": the start leaves a request file `rules-<n>.json`, and the Pi
+  extension (`pi/session-store.js`, which then sends exactly this one kind of
+  message, custom type `osgk.rules`) sends it after that call; `given` counts
+  the rules in it as held, and a route is refused `card-not-read` while the
+  request is left or a cited rule is not whole in the record, naming
+  `osgk rule <ids>` as the fallback. Any other word is
   refused, naming the file. In every mode the standing
   line in `AGENTS.md` and the refusal of a cut `osgk rule` call hold.
 

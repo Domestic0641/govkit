@@ -326,8 +326,11 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   let refused = false; try { D.partOf('agent-p', 2, 'idea.intent', env); } catch { refused = true; }
   expect(p, refused, 'a part past the last is not refused');
   const {execFileSync} = await import('node:child_process');
-  const diff = execFileSync('git', ['diff', '--stat', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
-  expect(p, diff === '', "pi/session-store.js differs from main's");
+  // W3 design D6 changes the extension for arm 4 only: the lines main has that are gone are the header's last words and the old tool_result handler
+  const diff = execFileSync('git', ['diff', '-U0', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
+  const gone = diff.split('\n').filter(l => l.startsWith('-') && !l.startsWith('---')).map(l => l.slice(1).trim()).filter(Boolean);
+  const mayGo = [/^\/\/ exec and on\.$/, /^pi\.on\('tool_result'/, /^if \(!apply\(ctx\)\) return;$/, /^return \{content: \[\.\.\.\(e\.content \?\? \[\]\), \{type: 'text', text: FAILED\}\]\};$/, /^\}\);$/, /^\/\/ session is idle, then delivers the packet or the notice through the adapter\. It calls only appendEntry, setSessionName,$/];
+  expect(p, gone.every(l => mayGo.some(r => r.test(l))), `pi/session-store.js differs from main's beyond D6: ${gone.filter(l => !mayGo.some(r => r.test(l))).join(' | ')}`);
   p.push(...outputCases(), ...routeCardCases(big));
   return p;
 });
@@ -1084,6 +1087,62 @@ await group(15, 'W3: mode steps: the outline and each step, sizes, a rule in ful
     const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk idea.intent --step 1`;
     expect(p, c.stderr.split('\n').includes(line) && (!piped || c.stdout.trim() === line) && /status=[1-9]/.test(c.stderr), `--step 1 ${tail}: not refused output-cut: ${c.stdout.slice(0, 80)} | ${c.stderr.slice(0, 100)}`);
   }
+  return p;
+});
+
+// Group 16 (W3, arm 4): mode `harness` (design D6): the card, the request file, the extension's one send, `given` reading the message,
+// the route check while a request is left and after the message or the `osgk rule` fallback.
+await group(16, 'W3: mode harness: the card sentence, rules-<n>.json, the one osgk.rules send, given reads it, the route check and its fallback', async () => {
+  const p = [], FW = await imp('bin/lib/framework.mjs'), doc = FW.load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
+  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g16-tmp')};
+  const {default: sessionStore} = await import(pathToFileURL(join(K, 'pi/session-store.js')).href);
+  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
+    const cited = [], hc = R.renderCard(doc, action, tpl, {mode: 'harness', cited}), bn = R.renderCard(doc, action, tpl, {mode: 'by-name'});
+    expect(p, hc.split(R.HARNESS_SENTENCE).length === 2 && !hc.includes(R.BY_NAME_SENTENCE) && !/^## Rule `/m.test(hc), `${action}: the harness card lacks D6's sentence once, or prints a rule`);
+    expect(p, hc === bn.replace(R.BY_NAME_SENTENCE, R.HARNESS_SENTENCE), `${action}: the harness card is not the by-name card with D6's sentence`);
+    expect(p, cited.length > 0 && D.citedIds(hc).join() === cited.join(), `${action}: the ids the card lists (${D.citedIds(hc)}) are not the ones it cites (${cited})`);
+    expect(p, cited.every(id => { const r = doc.rules.find(x => x.id === id); return !hc.includes(r.fields.Statement); }), `${action}: a Statement is on the card`);
+    const msg = R.rulesMessage(doc, cited); let total = Buffer.byteLength(msg); expect(p, msg.startsWith('osgk rules\n\n## Rule `') && total < 94000, `${action}: the message is ${total} bytes`);
+    expect(p, GV.printedIn(msg).join() === cited.join(), `${action}: printedIn does not find the rules in the message`);
+    // a start: the card, then the request
+    const ref = `g16-${action}`, file = fixtureSession(join(TMP, `g16-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []});
+    const d = D.deliver({reference: ref, action, make: line => hc.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
+    const dir = A.requestDir(ref, env), name = D.writeRulesRequest(ref, d.name, doc, cited, env);
+    expect(p, name === `rules-${d.name.match(/\d+/)[0]}.json` && JSON.parse(readFileSync(join(dir, name), 'utf8')).text === msg, `${action}: the request is ${name}`);
+    // the route is refused while the request is left, and names the fallback
+    toolResult(file, D.partOf(ref, 1, action, env));
+    let cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
+    expect(p, !cc.ok && cc.message.startsWith('card-not-read') && cc.message.includes(`./osgk rule ${cited.join(' ')}`) && cc.message.includes(name), `${action}: a route with the request left: ${cc.message?.slice(0, 140)}`);
+    // the extension sends the one message, with that text, and deletes the request
+    const sent = [], hs = {};
+    sessionStore({on: (e, h) => { hs[e] = h; }, appendEntry() {}, setSessionName() {}, sendMessage: (m, o) => sent.push([m, o])}, {TMPDIR: env.TMPDIR, PASEO_AGENT_ID: ref});
+    const r0 = await hs.tool_result({content: [{type: 'text', text: 'out'}]}, {sessionManager: {getSessionId: () => ref, getEntries: () => []}});
+    expect(p, sent.length === 1 && sent[0][0].customType === 'osgk.rules' && sent[0][0].content === msg && sent[0][1].deliverAs === 'steer' && !existsSync(join(dir, name)) && r0 === undefined, `${action}: the extension's send: ${sent.length} sent, request ${existsSync(join(dir, name)) ? 'left' : 'deleted'}`);
+    // without the message in the record the route still refuses; with it, it passes, and given counts the rules as held
+    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
+    expect(p, !cc.ok && cc.message.includes(`./osgk rule ${cited.join(' ')}`), `${action}: a route before the message is in the record: ${cc.message?.slice(0, 120)}`);
+    appendFileSync(file, JSON.stringify({type: 'custom_message', customType: 'osgk.rules', content: sent[0][0].content, display: false, id: 'cm1', parentId: 'tr2'}) + '\n');
+    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env}); expect(p, cc.ok, `${action}: a route after the message: ${cc.message}`);
+    const g = GV.givenFromFile(file); expect(p, cited.every(id => g.rules[id] === 'held'), `${action}: given does not count the message's rules as held: ${JSON.stringify(g.rules)}`);
+    expect(p, R.renderCard(doc, action, tpl, {mode: 'harness', given: cited}).includes('## Rules given in full earlier in this session'), `${action}: a held rule is listed again as cited`);
+    // the fallback: a request left and `./osgk rule <ids>` printed whole is enough
+    const ref2 = `${ref}-fb`, file2 = fixtureSession(join(TMP, `g16-s2-${action}`), {cwd: TMP, reference: ref2, id: ref2, states: []});
+    const d2 = D.deliver({reference: ref2, action, make: line => hc.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
+    D.writeRulesRequest(ref2, d2.name, doc, cited, env); toolResult(file2, D.partOf(ref2, 1, action, env));
+    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env}); expect(p, !cc.ok, `${action}: the fallback case starts refused`);
+    const out = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'rule', ...cited], {encoding: 'utf8', env: cleanEnv()}); toolResult(file2, out.stdout);
+    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env});
+    expect(p, cc.ok || /rules have not reached/.test(cc.message) && !/not whole/.test(cc.message), `${action}: after the fallback: ${cc.message?.slice(0, 160)}`);
+    // the request is still left, so the check names it; once the extension has sent it (or it is gone), the printed rules are enough
+    rmSync(join(A.requestDir(ref2, env), `rules-${d2.name.match(/\d+/)[0]}.json`), {force: true});
+    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env}); expect(p, cc.ok, `${action}: the fallback does not pass the route: ${cc.message?.slice(0, 160)}`);
+  }
+  // the extension: a request it cannot send is renamed, the result gains one line; other requests are untouched; nothing else is sent
+  const d = join(TMP, 'g16-ext'), envx = {TMPDIR: d, PASEO_AGENT_ID: 'agent-g16'}, dirx = A.requestDir('agent-g16', envx), sent = [], hs = {};
+  mkdirSync(dirx, {recursive: true}); writeFileSync(join(dirx, 'rules-1.json'), '{not json'); writeFileSync(join(dirx, 'rules-2.json'), JSON.stringify({ids: ['x'], text: 'osgk rules\n\nbody'}));
+  sessionStore({on: (e, h) => { hs[e] = h; }, appendEntry() {}, setSessionName() {}, sendMessage: (m, o) => sent.push([m, o])}, envx);
+  const r = await hs.tool_result({content: [{type: 'text', text: 'out'}]}, {sessionManager: {getSessionId: () => 'x', getEntries: () => []}});
+  expect(p, sent.length === 1 && existsSync(join(dirx, 'rules-1.failed')) && !existsSync(join(dirx, 'rules-2.json')) && r.content.length === 2 && /rules of the card were not sent/.test(r.content[1].text), 'a request that cannot be sent is not renamed and reported');
   return p;
 });
 
