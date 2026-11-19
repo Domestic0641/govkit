@@ -325,3 +325,23 @@ question:
   the limit for arms 5 and 6 is stated. The stop after arm 4 (task 6.9)
   is before 7.0. No defect.
 - **Stage 2:** the plan is **stable**.
+
+## The owner's stop after arm 4 (design D9a, task 6.9)
+
+- **Entry:** the owner reported that the executor had stopped. At
+  `3c02d80e9` tasks 5.1 to 6.8 are done and committed and the tree is
+  clean; task 6.9's commit and helper return were not made, so the stop
+  is in effect without the executor's return message. Placement verified:
+  `change/card-delivery-design`. Not an escalation; not counted in the
+  round count.
+- **Shown to the owner (unscored, `evidence.md` 5.5 to 6.8):** arm 3 `s-1`
+  and `s-2`, arm 4's probe (passed) and the Claude Code mechanism (a
+  `PostToolUse` hook's `additionalContext`, capped at 10,000 characters a
+  string, so a card's rules need at least 8 hooks), `setup-steps` and
+  `setup-harness` accepted, `h-1` and `h-2`; every mechanical row passes
+  in all four runs; 13 test sessions used.
+- **Found by the planner:** a probe start with T's workspace ran in T
+  (archived, counted); the probe's second start created Paseo workspace
+  `wks_6deb6ed84c9631c5` for its scratch directory, left in place, since
+  removing it is not among the approved commands. The executor's evidence
+  still says "the cap of 22"; the cap is 24 since round 6.
