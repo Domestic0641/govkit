@@ -588,7 +588,7 @@ Design D15; `evidence.md`, "Completion: judged stop on the practice
 archive". Start no test session. Do not rebase, and do not amend a
 commit made before this group.
 
-- [ ] 10.1 Merge `main` into `change/planning-action-commands` and
+- [x] 10.1 Merge `main` into `change/planning-action-commands` and
   resolve the eight conflicting paths by the rule of design D15: Sa's
   side as it is on `main`, this change's side fitted around it, both
   kept where both added. Rename this change's `bin/lib/admission.mjs` to
@@ -604,14 +604,14 @@ commit made before this group.
   openspec-kit2/config` is empty; for each of the eight paths, one line
   in `evidence.md` saying what was kept from each side. A conflict that
   cannot be resolved by the rule returns to the planner.
-- [ ] 10.2 Apply the drafts, section 1, as amended, to F's `admission`
+- [x] 10.2 Apply the drafts, section 1, as amended, to F's `admission`
   Kit source sentence (the file's new name), and change group 4 of
   `check-actions` so that it checks that `pi/session-store.js` is byte
   for byte `main`'s. Proof (Automated Evidence 9): the sentence is found
   once; `git diff main -- openspec-kit2/framework.md` holds only this
   change's edits; the sizes are within their limits; the digest of every
   rule's Statement, Summary and `Applies` equals the digest on `main`.
-- [ ] 10.3 Run every checker of K on the merged tree: this change's five
+- [x] 10.3 Run every checker of K on the merged tree: this change's five
   and `main`'s `node bin/check-interface.mjs`, with output to a file and
   to a pipe. Correct this change's side until all are clean; a fix that
   would change Sa's behaviour or its checker returns to the planner.
@@ -619,7 +619,7 @@ commit made before this group.
   of the four commands with a stand-in session, then `reset` and `check`.
   Proof (Automated Evidence 1, 3, 8): the outputs; `./osgk help` lists
   both changes' commands.
-- [ ] 10.4 Record in `evidence.md`: Automated Evidence 1, 17 and 18 at
+- [x] 10.4 Record in `evidence.md`: Automated Evidence 1, 17 and 18 at
   the merged tip (17 against `main`: changes only under K and C); the
   practice archive run again (`openspec-archive-rehearsal.mjs --change
   planning-action-commands --target-ref main --json`), which must not

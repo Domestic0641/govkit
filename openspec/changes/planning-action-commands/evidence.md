@@ -1431,6 +1431,11 @@ which were taken at `241361cbf` with group 8's edits uncommitted.
 - **For the roadmap, not done here:** a line in the standing
   instructions that `./osgk` commands are run plainly, tested with and
   without the refusal at the call (the owner's question of 2026-11-19).
+- **Note added by task 10.4 (design D15):** the live runs were made on
+  the code before `main` was taken in. No session was run after the
+  merge; the pass without a model and both changes' checkers are the
+  proof on Sa's session code. The result above is unchanged, and the
+  owner was not asked again.
 
 ## Completion: judged stop on the practice archive (merge-conflict with main)
 
@@ -1455,3 +1460,121 @@ which were taken at `241361cbf` with group 8's edits uncommitted.
   3. Route to Change Execute, then Update and Review as required.
 - **Recommendation:** choice 3. Choices 1 and 2 each discard one change's work in all eight paths, and each still needs the owner's exact grant.
 - **Not applied:** no resolution, archive, sync, link or integration. Nothing was applied without the owner's exact grant.
+
+## Task 10.1: `main` taken in (design D15)
+
+Merge commit `690caaea6` (parents `8b7a58f60`, this change's tip, and
+`8fc94f736`, local `main`). Nothing rebased or amended. Eight paths
+conflicted; each was resolved by D15's rule:
+
+- `openspec-kit2/bin/lib/admission.mjs` (add/add): `main`'s file kept
+  as it is (the host memory check of `osgk session start`). This
+  change's file moved, unchanged, to `bin/lib/action-admission.mjs`;
+  `bin/action.mjs`, `bin/lib/action-start.mjs` and `bin/check-actions.mjs`
+  (its import and its group 12 file list) name the new file.
+- `openspec-kit2/bin/session.mjs`: `main`'s file kept whole. This
+  change's side only made `main()` run when the file is a script, so
+  that admission's planner lookup can import it; `main`'s file already
+  does that (`resolvePath(process.argv[1]) === fileURLToPath(...)`), so
+  nothing of this change's side is needed.
+- `openspec-kit2/bin/check-session.mjs`: both kept. One conflict, the
+  count of `test-env check`'s `ok` lines: `main` added one check (13 to
+  14), this change three (13 to 16); the merged figure is 17.
+- `openspec-kit2/bin/test-env.mjs`: both kept. `reset` first removes
+  the worktrees, branches and `.osgk-worktrees/` a run made (this
+  change), then resets to the fixture's commit when one is recorded,
+  else to the built commit (`main`).
+- `openspec-kit2/docs/harness-adapters.md`: `main`'s rows kept word for
+  word; this change's row "An action command" added after
+  `session-label`; this change's C3b evidence appended to the end of
+  `main`'s `start`, `branch` and L5 rows.
+- `openspec-kit2/docs/test-environment.md`: `reset`'s sentence holds
+  both (this change's worktree and branch removal, then `main`'s
+  fixture commit); "Known faults" holds `main`'s seven rows, then this
+  change's three. The check count reads 17.
+- `openspec-kit2/install-manifest.txt`: both kept (this change's seven
+  command scripts, then `main`'s `config/` and `bin/model-roles.mjs`).
+  `bin/lib/` is listed as a folder, so `action-admission.mjs` needs no
+  line.
+- `openspec-kit2/README.md`: the `osgk help` block is the merged
+  `osgk help` output: this change's Actions section and command rows,
+  `main`'s `session` row, and `model-roles` from `main`'s entry point.
+
+Files that merged without a conflict and were read: `framework.md`
+(Sa's edits and this change's are in different rules); `bin/osgk.mjs`
+(both tables merged; `help` lists both); `lib/label.mjs` (Sa changed the
+session name to `<profile> · <action> · <target>`, so `check-actions`
+group 3 now expects `planner · idea.intent · idea new-one`, fitted
+around Sa); `lib/session-adapter.mjs` and `pi/session-store.js`
+(`main`'s; this change calls nothing whose form changed).
+
+`git diff main -- openspec-kit2/bin/lib/admission.mjs openspec-kit2/pi
+openspec-kit2/bin/lib/session-ops.mjs openspec-kit2/bin/lib/model-roles.mjs
+openspec-kit2/config` is empty, as are `bin/session.mjs`, `lib/label.mjs`
+and `lib/session-adapter.mjs` against `main`.
+
+## Task 10.2: F's `admission` Kit source and `check-actions` group 4 (Automated Evidence 9)
+
+Commit `059b3805f`. F's sentence "Built by change
+`planning-action-commands` ... as
+`openspec-kit2/bin/lib/action-admission.mjs`, which removed the "Not
+built yet" paragraph." is found once. `git diff main --
+openspec-kit2/framework.md`: the seven "Not built yet" paragraphs
+removed, the Kit source sentences and paragraphs of drafts sections 1
+to 7 and task 9.4; nothing of Sa's. `render.mjs --sizes`: every figure
+`ok`. `text-digest.mjs` (W2's) on the merged K and on `main`'s K:
+`6f332afc1807e5c93b3a2b1908629536cac6a6f98c070b2deee25c62e789568b`
+both. Group 4 of `check-actions` now checks that `pi/session-store.js`
+has no diff against `main`; it passes.
+
+## Task 10.3: the checkers and T on the merged tree (Automated Evidence 1, 3, 8)
+
+- **Checkers,** output to a file and to a pipe, each run: `check-actions`
+  (twelve groups `ok`), `check-records`, `check-server`, `check-session`
+  and `main`'s `check-interface` exit 0 and `0 problems`; `check-framework`
+  exit 0, only `ok` lines. Two corrections to this change's side, both
+  in `check-actions`: the session name in group 3 (Sa's new name), and
+  group 4 (task 10.2). No fix touched Sa's behaviour or its checker.
+- **T** (`~/Dev/paseo-remote-exec-v2`): `test-env build --replace` from
+  P at 46aa3f71 with the merged kit: commits f13a9fa, 3cb2452, 7995fa8,
+  tree d922d9b. `check`: 17 `ok`, exit 0.
+- **The pass without a model:** the driver against `stub-paseo.mjs` on
+  T (`start`, the four `say` turns of `rehearsal-turns.mjs`, `end`;
+  records in a temporary folder). `verify`: every row `ok`, exit 0.
+  T got `ideas` with four transition commits and
+  `change/one-call-output-compression` with the approval commit. No
+  real Paseo agent was started.
+- **After:** `test-env reset --dest T` to 7995fa8; `check` 17 `ok`,
+  exit 0; one branch, `main`, clean.
+- **`./osgk help` in T** lists both changes' commands: the four actions
+  and `active-changes` … `worktree` beside `session` (start … find) and
+  `model-roles`.
+
+## Task 10.4: the record at the merged tip (Automated Evidence 1, 17 and 18)
+
+Taken at `059b3805fae26b6b33e24fed94a315f80323e461`, clean worktree,
+with the calling session's `PI_`, `PASEO_`, `OSGK_` variables and
+`BASH_ENV` removed, output to a file.
+
+- **Automated Evidence 1:** `check-framework` exit 0, 64 `ok` lines, no
+  failure; `check-actions` exit 0, twelve groups `ok`; `check-records`,
+  `check-server`, `check-session` and `check-interface` exit 0,
+  `0 problems`.
+- **Automated Evidence 17:** `git diff --name-only main`: 56 files, 31
+  under `openspec-kit2/` and 25 under
+  `openspec/changes/planning-action-commands/`; nothing else. P: `git
+  status --short` empty, HEAD 46aa3f71. `~/.pi/agent/settings.json`
+  `18f1d825…` and `trust.json` `78c14257…`, as at task 1.1.
+- **Automated Evidence 18:** `openspec validate planning-action-commands
+  --strict`: valid.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change
+  planning-action-commands --target-ref main --json`: `status: passed`,
+  no paths, against `main` at `8fc94f736`. No `merge-conflict`.
+- **Limit:** the live runs (SETUP-OK, ROUTE-OK and the counted runs)
+  were made on the code before the merge; none was run after it. Noted
+  in the Human Acceptance record; the result is unchanged.
+- **Observed, not acted on:** `origin/main` is two commits ahead of
+  local `main` (`dc40df98a`). The merge took in local `main`, as the
+  task names; Change Complete integrates against whatever `main` it
+  qualifies.
+
