@@ -197,7 +197,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
   Paseo project and workspace for V and record their ids in `evidence.md`.
   Build N the same way, with the kit removed as design D11 lists and
   nothing of v1 left on disk; record its built commit and ids.
-- [ ] 6a.2 Adapt the apparatus: the driver's arms `v` and `k` (V or N, its workspace,
+- [x] 6a.2 Adapt the apparatus: the driver's arms `v` and `k` (V or N, its workspace,
   its reset and check, no mode file, the request of D11, the end rules
   and fixed reply lines of §6a); `counts.mjs`'s v1 reading (bytes of kit instructions read; costs
   to the end and to the meaning's approval). Known answers in
