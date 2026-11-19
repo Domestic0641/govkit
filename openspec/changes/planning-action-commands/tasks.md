@@ -205,7 +205,7 @@ return to the planner.
 
 ## 5. The design text says what is built
 
-- [ ] 5.1 Before any edit, count each "from" text of the drafts,
+- [x] 5.1 Before any edit, count each "from" text of the drafts,
   sections 1, 6 and 8, under the heading its section names (S with its
   line ends turned into spaces), find the one place each added text
   goes, and record the output of `W2/evidence/text-digest.mjs`. Proof:

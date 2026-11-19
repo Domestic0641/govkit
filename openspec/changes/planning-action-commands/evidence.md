@@ -501,3 +501,25 @@ proposal allows for cases of the changed parts.
 Result: all twelve groups of `check-actions` `ok`, `0 problems`;
 `check-framework` only `ok` lines, `check-records` and `check-server`
 `0 problems`, `check-session` exit 0.
+
+## Task 5.1: the "from" texts counted before any edit
+
+Under `# Commands` of F, each of the seven "Not built yet" paragraphs of
+drafts section 1 is found once under its own heading
+(`active-change-paths`, `active-changes`, `admission`, `openspec-show`,
+`project-context`, `target-creation-check`, `worktree`). The
+`admission` paragraph is found three times in F, once under each of
+`admission`, `change.write` and `execution-stop`. The anchors of
+sections 2 to 5 (`What \`add\` fills in`, `**Committing.**` under
+`follow-up`; `**Definition` under `record-header`; "The queries" under
+`ledger-query`; `**What it reads and returns.**` under `chain-reader`)
+are each found once. In S, section 6's "from" sentence of §7 is found
+once, and the §1 anchor and §7's `**How the command knows.**` anchor
+once each. S indents its wrapped list lines, so the search turned each
+run of white space, not only the line ends, into one space; with line
+ends alone the sentence counts 0 because of the two indent spaces. HA's
+`session-label` row ("Write the label and the name from inside the
+session") is found once.
+
+Digest before any edit (`W2/evidence/text-digest.mjs openspec-kit2`):
+`1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`.
