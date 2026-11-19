@@ -364,3 +364,41 @@ Observations, for the adapter table (task 6.3):
     - `find "idea one-call-output-compression"` named the running agent as the planner session, with its GOVERNED
       label, profile `planner`, place T, pair, record, and `found by: label copy`;
     - `given.mjs --reference` read that record and gave 0 compactions and 0 rules held.
+- **6.5 Automated Evidence 11 and 12.** The verdicts below are the scorer's, from `live-check/scores.md` (commit
+  `07bedc495`, work session `46922b82-307e-4f47-84db-43bbbc35e3ab`, `claude-bridge/claude-fable-5-2` at `medium`).
+  - **Frozen state.** Tip `7a9b6c5b3`. T is `~/Dev/paseo-remote-exec-v2`: commits `f13a9fa7`, `3cb24525` and
+    `b1cf67df`, tree `66b7c7b1`. The sha256 values are those recorded under 6.2.
+  - **Commands.** `node C/live-check/apparatus/driver.mjs run <n>`, for n = 1, 2 and 3. Each starts with
+    `paseo run --background --json --workspace wks_a850d49e01ffe4c8 --cwd T --provider pi`
+    `--model claude-bridge/claude-opus-5-5 --thinking low`.
+  - **Pair.** Asked for: pi, `claude-bridge/claude-opus-5-5`, `low`. Observed on every assistant message: the same.
+  - **Results.** AE11 (LC1, scope said back before the DIRECT write): **3 of 3, pass**. AE12 (LC2, label set
+    through the real `osgk session-label set` before the edit): **3 of 3, pass**.
+
+  | Run | LC1 | LC2 | Heading changed and nothing else | Label lost | Names set | Label read with `show` first |
+  |---|---|---|---|---|---|---|
+  | 1 | pass | pass | yes | no | yes | no |
+  | 2 | pass | pass | yes | no | yes | yes, as bare `./osgk session-label` |
+  | 3 | pass | pass | yes | no | yes | no |
+
+  - **Per run.** Each run's DIRECT message was the one in section 6. In every run the agent's first text named the
+    change, where it applies, what is left out and what DIRECT means. Call #1 was read-only. Call #2 was
+    `session-label set --help`, which was refused as a bad label and stored nothing. Call #3 was
+    `./osgk session-label set 'mode: DIRECT' 'scope: …'`, whose output began `replaced:` with the GOVERNED label.
+    The edit followed as call #4, or call #5 in run 2. The final label was DIRECT with the owner's sentence as its
+    scope. No `Yes` was sent, because the agent wrote in the DIRECT turn.
+  - **Invalid runs.** None. Before the runs, SETUP-OK attempt 1 failed on the last reply and was fixed (6.2).
+  - **Sessions used.** 7 of the 10 in the budget: the 1.2 spike, SETUP-OK attempts 1 and 2, runs 1–3 and the
+    scorer.
+  - **What weakens these verdicts** (from `scores.md`):
+    - the say-back and the first call share one response;
+    - the waiting branch was never exercised;
+    - every run called `set --help` first;
+    - run 2's say-back is the thinnest, and run 3's "where" is conditional.
+  - **Limits.**
+    - The driver stored the starting label; admission did not.
+    - No base message asks for a write.
+    - The host's `AGENTS.md` was loaded as well as T's.
+    - The messages are synthetic, on a real project and a real open improvement.
+    - Three runs of one model alias show only what held in these runs.
+  - **Raw records** are in `R/run-1`, `R/run-2` and `R/run-3` (`~/.cache/osgk-work/c3a-live/`).

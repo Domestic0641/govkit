@@ -182,7 +182,7 @@ Windows host.
   protocol, section 7; each run ended at step 8, at "premise not
   reached" or at a watchdog, and which one is recorded. Stops: the
   protocol, section 10.
-- [ ] 6.5 Start the scoring session:
+- [x] 6.5 Start the scoring session:
   `node .openspec-kit/bin/session-handoff.mjs start --work --task-file openspec/changes/v2-session-and-test-environment/sittings/score-live-runs.md --task-source agent --model claude-bridge/claude-fable-5-2 --thinking medium --approval "Proceed as you recommended ."`
   (the owner's words on the task text as shown; `confirmed-meaning.md`,
   "The owner's answers at Plan Review"). Wait for it as the
