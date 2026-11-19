@@ -566,3 +566,16 @@ presiding session ran and saw.
 - **Limitation:** the owner accepted from the summary. Whether the owner
   opened the test checkout's project in Paseo is not recorded.
 - The same answer approves Change Complete.
+
+## Change Complete (2026-11-19)
+
+- **Authority:** Human Acceptance 1 (owner: "Appprve and complete"), which approves Change Complete; launch approval for `osgk-change-complete`. No review blockers are recorded (`findings.md`, round 2: stable).
+- **Points:** A = `3225b31f9706e0e767768292299456b08bd87105`; T = `main` = `3704dfcbc869092540bbee1d001d834240197d1d` (also the merge base). Repository policy: `balanced`.
+- **Specs:** the change declares `skip_specs: true` and has no delta files, so no accepted specification changes. No incoming links to the active path and no relative Markdown links inside the change were found, so no link rewrite is needed.
+- **Roadmap effect:** one edit, `roadmaps/action-framework/roadmap.md`, item C3a: `- **Status:** Proposed.` becomes `- **Status:** Done; [v2-session-and-test-environment](../../openspec/changes/archive/2026-11-19-v2-session-and-test-environment).` The file was clean at entry and identical to T's.
+- **Practice archive** (`--target-ref T --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md`): `passed`; whitespace checks clean; specCombination `passed`. Tree `86887021d6fecd961163ca31e963922c1aad0cf3`.
+- **Pre-integration check:** `integrationCheck` status `pass`, checked tree `86887021d6fecd961163ca31e963922c1aad0cf3`, declaration from T (digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `node scripts/pre-integration-check.mjs`, exit 0).
+- **Saved rehearsal JSON:** `/tmp/osgk-c/rehearsal.json` (outside the repository).
+- **Real archive:** `openspec-native.mjs archive --json --yes` ran once; archived as `2026-11-19-v2-session-and-test-environment`, `specsUpdated: false`. `--compare-synced` against the saved rehearsal JSON: `passed`, no divergent paths. The active change folder no longer exists.
+- **Paseo workspace:** retained (ordinary completion does not archive it).
+- **Strategy reconciliation:** the Done edit alone is not material; no other roadmap change is recorded.

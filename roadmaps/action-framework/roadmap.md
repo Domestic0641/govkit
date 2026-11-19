@@ -638,7 +638,7 @@ section 3).
 
 ### C3a. The v2 session: test environment, static rules, label and session reading
 
-- **Status:** Proposed.
+- **Status:** Done; [v2-session-and-test-environment](../../openspec/changes/archive/2026-11-19-v2-session-and-test-environment).
 - **Outcome:** Everything a v2 session needs before any action command
   runs.
   - **The v2 test environment,** as the principle above describes it: a
