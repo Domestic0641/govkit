@@ -217,3 +217,43 @@ Windows host.
   every label of the proposal has its result in `evidence.md`. Proof:
   the expected result of each; `git diff --stat` against the base shows
   only K and C.
+
+## 8. Corrections from Change Review round 1
+
+No live session is started in this group, and nothing under the run
+folder is changed. The counted runs stand.
+
+- [ ] 8.1 (CR1) In `K/bin/session-label.mjs`, treat `help` or `--help`
+  as the first argument after `show`, `set` or `clear` as a help
+  request: print the usage and the contract, exit 0, read and store
+  nothing. Add known-answer cases to `check-session`: `set --help` and
+  `clear --help` exit 0, print the usage, and leave the stored state and
+  the request folder as they were. Remove the doubled import in
+  `K/bin/follow-up.mjs`. Proof: `check-session` passes with the new
+  cases, and fails on the file as it was at `552febdac`.
+- [ ] 8.2 (CR2) In `K/docs/test-environment.md`, part 4: add that
+  starting and driving test sessions with the Paseo command line, and
+  making a Paseo project or workspace for them, is outside what the kit
+  allows a session to do on its own, so each change that runs live
+  sessions needs the owner's approval for it, recorded in that change's
+  confirmed meaning with the commands, the scope and the session budget;
+  give this change's approval as the example. Say that the worked
+  example is under `openspec/changes/archive/` once the change is
+  archived, by its change name and not by a fixed path. In part 6, add a
+  row for CR1's fault. Proof: the seven parts are still there; the
+  sentence names the owner's approval; no fixed path to the change
+  folder remains.
+- [ ] 8.3 (CR3) Apply the drafts, section 6, "Corrected at Change
+  Review", to HA. Proof: no Status cell holds both "not proven" and
+  "Proven by C3a" for the same part; the four named cells have the
+  second form; `check-framework`'s adapter lines are `ok`.
+- [ ] 8.4 Rebuild T with `build --replace`, so that the installed kit is
+  the corrected one, and run `test-env.mjs check`. Run the four
+  checkers and strict validation. Record under "Review corrections" in
+  `evidence.md`: the results; T's new commit ids; and
+  `git diff 552febdac..HEAD --stat` for the installed paths, which shows
+  how the kit of the counted runs differs from the delivered one. Proof:
+  every check passes; the difference in installed paths is
+  `bin/session-label.mjs` and `bin/follow-up.mjs` (and
+  `docs/harness-adapters.md` or `docs/test-environment.md` only if the
+  manifest installs them).

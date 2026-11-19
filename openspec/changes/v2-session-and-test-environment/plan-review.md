@@ -294,3 +294,40 @@ Change Execute once Plan Review returns the plan stable
 answered the two open decisions without withholding it. Change Execute
 starts in a fresh session through the session helper, on the `worker`
 role of `model-roles.yaml` (Opus 5.5, low).
+
+## Round 3 (2026-11-19)
+
+### Preflight
+
+- **Entry:** Change Review round 1 (`findings.md`) sent three accepted
+  findings here as possible plan changes, in the same planner session.
+  Round 3 of the count that the owner's answers started.
+- **Placement:** the tree was clean at `cefe472d0`, which holds the
+  review record. The delivery under review is `552febdac`.
+- **Coverage:** `bounded`. **Rigor:** Verification, in this session.
+
+### Stage 2
+
+| Item | Disposition | Class and route |
+|---|---|---|
+| CR1 | A new task, 8.1. The command's contract in F does not change: a help request is not a label. | Task decomposition; Change Update |
+| CR2 | A new task, 8.2, inside the seven parts of the drafts, section 8. It restates the kit's standing rule and adds none. | Task decomposition; Change Update |
+| CR3 | A plan defect: the drafts, section 6, said "nothing else in the cell changes". The rule is corrected, and task 8.3 applies it. | Design-text draft; Change Update |
+
+**Corrections applied (Change Update, coverage `bounded`):**
+`design-text-drafts.md` (section 6, "Corrected at Change Review") and
+`tasks.md` (group 8, four tasks). The outcome, the boundaries, the
+acceptance criteria, the effect envelope and the session budget are
+unchanged. No live session is added. Task 8.4 rebuilds T, which the
+envelope already allows, and records how the kit of the counted runs
+differs from the corrected one.
+
+**Check of the correction.** Strict validation is valid; `openspec
+instructions apply` reports 28 tasks, 24 complete. Each new task names
+its proof. Automated Evidence 1, 2, 9 and 10 are the labels the
+corrections touch; task 8.4 repeats 1 and 2, and 8.3 restates 9 and 10
+for HA.
+
+**Result: the plan is stable** at the commit that holds this record.
+Change Execute resumes in a fresh session for group 8 under the same
+execution authority, and its delivery returns to Change Review round 2.

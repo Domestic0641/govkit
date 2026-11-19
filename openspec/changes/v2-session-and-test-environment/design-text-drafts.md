@@ -161,6 +161,33 @@ else in the cell changes:
 A line that fails and cannot be corrected inside the adapter module is
 return condition 5, not an edit.
 
+**Corrected at Change Review (findings CR3).** The rule above gave cells
+that contradict themselves and markers wider than what was run. Three
+points replace "nothing else in the cell changes", and task 8.3 applies
+them to every cell that carries a C3a sentence:
+
+- *An earlier status that C3a supersedes is removed.* Where the cell
+  said "Documented, not proven here." or "documented" for the part C3a
+  proved, that wording is deleted and the C3a sentence stands in its
+  place. A status for another part of the cell, or by another change
+  (B3, today's kit), stays.
+- *A part that was not exercised is named.* The form is `Proven by C3a
+  for <the part exercised>; <the part not exercised> was not exercised
+  (change `v2-session-and-test-environment`, `evidence.md`, <section>).`
+- *The cells known to need the second form:*
+  - Pi `start`, "Store the label, the profile and the starting session":
+    the label and the profile were stored and read back; every C3a
+    session stored no starting session.
+  - Pi `read` and Paseo `read`, where they name the starting session:
+    the same.
+  - Paseo `start`, "Deliver the packet as the first message": `paseo
+    send <id> --prompt-file <file>` was run waiting for the reply;
+    `--no-wait` was not used.
+
+  The executor checks each of the other cells against the adapter table
+  (`evidence.md`, 6.3) and the driver, and narrows any other marker that
+  covers a part not run.
+
 **The opening, fourth paragraph.** Replace its last sentence:
 
 > Nothing below is built, and nothing was run when these tables were written.
