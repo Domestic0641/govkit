@@ -923,3 +923,25 @@ no merge was made.
   planner.
 - **14.** `openspec validate session-interface-paseo-adapter --strict`:
   valid.
+
+## Escalation to the planner after group 10 (2026-11-19)
+
+- **State:** tasks 9.6, 9.7, 10.2 and 10.3 are done; 10.1 is open. The
+  second run of V-1 and V-2 used 2 of the 4 sessions allowed. Every
+  checker is clean, and strict validation is valid.
+- **Point 1: Automated Evidence 13 is not shown for V-2.** In the second
+  run, PA started the worker, so V-1 now passes (B: 0 owner steps and 1
+  failed launch; T2: 0 and 0). The worker then asked for a working mode
+  and did not return, so V-2 is still invalid (setup). Section 8 allows
+  no third run. Options: (a) the owner accepts Evidence 13 on four of
+  the five launches; (b) the owner allows another run of V-2, with a
+  worker task that names the working mode. Recommendation: (a). Both
+  failures came from the plan's messages, not from either helper, and
+  every launch that was measured meets the bar.
+- **Point 2: T is not as task 1.1 recorded it** (10.1). It was rebuilt
+  today at 13:20 at `c7a11753` and later reset several times. This
+  change's apparatus does not touch T, and the likely cause is C3b's own
+  work. Options: (a) confirm the cause with C3b's sessions and then
+  record that this part of Evidence 12 was affected by another change;
+  (b) treat it as a containment question. Recommendation: (a).
+  Everything else in Evidence 12 holds.
