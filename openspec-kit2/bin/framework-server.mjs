@@ -515,8 +515,8 @@ document.addEventListener('click', ev => { const b = ev.target.closest?.('[data-
   c.querySelectorAll(':scope > .cmpbar [data-cmp]').forEach(x => x.classList.toggle('on', x === b)); if (c.closest('#card')) document.body.classList.toggle('wide', b.dataset.cmp === 'both'); });
 const TERSE = ['Status', 'Applies', 'Use', 'Kind', 'Category', 'Model', 'Observed by'];
 const itemBody = (key, r) => Cat(key).fields.map(f => { const v = String(r.fields[f] ?? '').trim();
-    if (!v && f !== 'Kit source' && !(f === 'Intent' && key === 'rules')) return '';
-    return '<div class="fld"><div class="fname">' + f + '</div>' + (f === 'Intent' ? (v ? '<div class="intent">' + md(v) + '</div>' : '<p class="hint">No Intent yet.</p>') : f === 'Kit source' ? (v ? marked.parse(v, {breaks: true}) + '<div>' + kitLinks(v) + '</div>' : '<p class="hint">None given.</p>')
+    if (!v && f !== 'Kit source' && !(f === 'Summary' && key === 'rules')) return '';
+    return '<div class="fld"><div class="fname">' + f + '</div>' + (f === 'Summary' && key === 'rules' ? (v ? '<div class="intent">' + md(v) + '</div>' : '<p class="hint">No Summary yet.</p>') : f === 'Kit source' ? (v ? marked.parse(v, {breaks: true}) + '<div>' + kitLinks(v) + '</div>' : '<p class="hint">None given.</p>')
       : TERSE.includes(f) ? '<p><code>' + esc(v) + '</code></p>' : md(v)) + '</div>'; }).join('') +
   (key === 'information' ? '<div class="fld"><div class="fname">Entries</div><table class="grid ent"><tr><th>Entry</th><th>Write</th><th>Template</th><th>Properties</th></tr>' + (r.entries ?? []).map(e => '<tr><td><b>' + esc(e.name) + '</b></td><td>' + esc(e.write) + '</td><td>' +
     (e.template ? (e.template.startsWith('templates/') ? '<a href="#templates" onclick="showTemplate(\'' + esc(e.template) + '\');return false"><code>' + esc(e.template) + '</code></a>' : '<code>' + esc(e.template) + '</code>') : '') + '</td><td>' + esc((e.properties ?? []).join(', ')) + '</td></tr>').join('') + '</table></div>' : '');
@@ -554,7 +554,7 @@ async function pickRO(id) {
   c.querySelector('#back').onclick = () => document.body.classList.remove('cardopen');
   await draw();
 }
-const itemRO = (key, r) => { const f = FW ? null : fwItem(key, r.id), used = usedBy(key, r.id), k = key + ':' + r.src + ':' + r.id, brief = String((key === 'rules' ? r.fields.Intent || r.fields.Statement : r.fields.Definition) ?? '').replace(/\*\*/g, '').split(/(?<=[.;])\s/)[0];
+const itemRO = (key, r) => { const f = FW ? null : fwItem(key, r.id), used = usedBy(key, r.id), k = key + ':' + r.src + ':' + r.id, brief = String((key === 'rules' ? r.fields.Summary || r.fields.Statement : r.fields.Definition) ?? '').replace(/\*\*/g, '').split(/(?<=[.;])\s/)[0];
   return '<details class="item"' + (openItems.has(k) ? ' open' : '') + ' data-key="' + esc(k) + '"><summary><b class="iid">' + esc(r.id) + '</b> <span class="ititle">' + esc(r.title) + '</span>' + (key === 'information' ? catTag(r) : '') + statusTag(r) + srcTag(r) +
     (FW ? '' : f ? '<span class="tag">also in framework.md</span>' : '<span class="tag draft">new</span>') + '<div class="brief">' + marked.parseInline(brief) + '</div></summary><div class="rulecard">' + cmp(itemBody(key, r), f ? withDoc(data.fw, () => itemBody(key, f)) : null) +
     '<div class="fld"><div class="fname">Used by (' + (FW ? 'actions' : 'drafted actions') + ')</div>' + (used.length ? '<ul class="used">' + used.map(u => '<li><a href="#" onclick="pick(\'' + u.a.id + '\');return false">' + esc(u.a.id) + '</a> <span class="tag">' + esc(u.field) + '</span>' + (u.detail ? ': ' + esc(u.detail) : '') + '</li>').join('') + '</ul>' : '<p class="hint">No ' + (FW ? '' : 'drafted ') + 'action cites it.</p>') + '</div></div></details>'; };

@@ -1,0 +1,154 @@
+# The test environment
+
+## 1. What a test environment is, and when one is needed
+
+A test environment is a checkout that simulates a project hosted on the
+kit. It is built from a snapshot of a real project. v1 is removed from it,
+and v2 is installed in it as a project would receive it. It holds none of
+the kit's own design or history. Every live run of v2 before cutover uses
+one, so that a session sees only what a hosted project would give it.
+
+## 2. Choose the project
+
+A source project must meet these conditions:
+
+- it is small;
+- it has real ideas and changes of its own;
+- it holds no private or donor data, because its content goes to the
+  model provider;
+- it has no tracked `.pi/mcp.json`;
+- it has v1 installed, so that the removal step is real.
+
+The project in use now is `~/Dev/paseo-remote-exec`, at commit
+`46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. Its test environment is
+`~/Dev/paseo-remote-exec-v2`.
+
+## 3. Build
+
+Run these from `openspec-kit2/`. `<T>` is the destination folder.
+
+1. Build the checkout:
+
+   ```
+   node bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest <T>
+   ```
+
+   The build writes a new repository with no remote, holding three
+   commits:
+   - the project imported at that commit;
+   - v1 removed (`.openspec-kit/`, `.agents/skills/osgk-*/`, `osgk.cmd`,
+     the v1 Pi extension and `.pi/mcp.json`), along with every folder that
+     this leaves empty;
+   - v2 installed by `bin/install.mjs`: `.openspec-kit2/`, the `osgk`
+     wrapper, `.pi/extensions/osgk-session.js` and the static rule block
+     in `AGENTS.md`.
+
+   It also writes its marker, `.git/osgk-test-env.json`. `--replace`
+   builds again over a folder that this command built. The same source,
+   commit and kit give the same three commit ids.
+
+   `<T>` must be a folder that Pi already trusts, such as one under
+   `~/Dev`. Then nothing is written to the host's Pi configuration. Its
+   name should not say "test", so that a session there is not told it is
+   one.
+2. Make the Paseo project and its one workspace, once:
+
+   ```
+   paseo project create <T>
+   paseo workspace create --isolation local --path <T> --project <project id> --title paseo-remote-exec-v2
+   ```
+
+   Later runs reuse both. The ids in use now are project
+   `prj_3e30999d6a681b98` and workspace `wks_a850d49e01ffe4c8`.
+3. Check it:
+
+   ```
+   node bin/test-env.mjs check --dest <T>
+   ```
+
+   It prints one line for each of its 13 checks and exits 1 if any fails.
+   It checks:
+   - the marker, and that the checkout is at its built commit with a
+     clean work tree and no remote;
+   - that no path of v1 and no `.pi/mcp.json` is on disk;
+   - that `./osgk` prints its usage and `./osgk agents-block check`
+     passes;
+   - that no file names the kit's design or this repository;
+   - that the installed kit equals the kit it is run from;
+   - that Pi trusts the folder, read from its saved decisions;
+   - that a Paseo project and workspace exist for it.
+
+## 4. Before every batch of live runs
+
+Climb this ladder in order, and do not start a step until the one before
+it passes:
+
+1. K's checkers: `node bin/check-framework.mjs`,
+   `node bin/check-records.mjs`, `node bin/check-server.mjs` and
+   `node bin/check-session.mjs`.
+2. `node bin/test-env.mjs check --dest <T>`.
+3. A rehearsal of the driver with no model, against a stand-in for
+   `paseo` and a scratch test environment. It must write every record the
+   protocol names, and stop at its watchdog when the stand-in hangs.
+4. One short SETUP-OK session in `<T>`, started as a counted run starts.
+   It asks the session what tools and instruction files it was given, has
+   it read its own label and session, and has it set, show and clear a
+   label. From outside, the driver observes the stored state, Paseo's
+   names and labels, and what `session read` and `given.mjs` report. A
+   failure is fixed, and SETUP-OK is run again.
+5. Only then, the counted runs.
+
+Starting and driving test sessions with the Paseo command line, and
+making a Paseo project or workspace for them, is outside what the kit
+allows a session to do on its own. Each change that runs live sessions
+therefore needs the owner's approval for it, recorded in that change's
+confirmed meaning with the commands, the scope and the session budget.
+For example, the owner's approval for `v2-session-and-test-environment`
+(its confirmed meaning, "Decision 1, option A") allowed `paseo run`,
+`send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and
+`archive`, and `paseo project create`, `workspace create` and `archive`,
+only on agents the driver started itself in the test checkout's
+workspace and the harness probe's, for at most 10 test sessions on Opus
+5.5 low. The approval of one change does not carry over to the next.
+
+That change is a worked example: its `live-check.md` is the protocol,
+and its `live-check/apparatus/driver.mjs` is the driver. Once it is
+archived, find its folder under `openspec/changes/archive/` by the
+change name.
+
+## 5. Between runs, and afterwards
+
+Before each run, reset the checkout and check it again:
+
+```
+node bin/test-env.mjs reset --dest <T>
+node bin/test-env.mjs check --dest <T>
+```
+
+`reset` returns `<T>` to its built commit (`git reset --hard`, then
+`git clean -fdx`), and removes the request folders of its sessions. After the runs, archive
+each test agent with `paseo archive <id>`, and confirm with `paseo ls`
+that none of them is listed. Keep `<T>`, its Paseo project and workspace,
+and the run records. A later build with `--replace` can remake `<T>`.
+
+## 6. Known faults
+
+| Fault | How it showed | Met by | What catches it now |
+|---|---|---|---|
+| The command was not found as `osgk` | A base session called bare `osgk`, got `command not found`, and used a file instead of the command from then on | `adopt-remaining-drafts` (A4b) | The install puts an `osgk` wrapper at the root, and `check` runs `./osgk` |
+| A base session believed the kit was broken | In the scratch clone `./osgk` failed with `installed-state-missing-at-base`, and every probe started from that belief | `adopt-remaining-drafts` (A4b) | The build installs the kit as a project receives it, and `check` runs `./osgk` and compares the installed kit with this kit |
+| A clone carried the kit's own design | The runs used a clone of this repository, so a test agent could read how it is meant to behave | `adopt-remaining-drafts` (A4b) | The build imports one commit of a hosted project, and `check` looks for any file that names the kit's design or this repository |
+| Variables of the calling session reached the test session | The calling session's `PASEO_` and `PI_` variables would decide which session a command reads as its own | Named by this design; not met in a run | The builder, `check`, `reset` and the driver drop the calling session's `PI_`, `PASEO_` and `OSGK_` variables from every command they run |
+| The build left empty v1 folders | Removing v1's files left `.agents/skills/osgk-*/` folders, which Git does not track, so the check passed | `v2-session-and-test-environment` | The build removes each folder it empties, and `check` reads every path on disk |
+| A Paseo label value cannot hold spaces or commas | Writing a label copy with a target name failed | `v2-session-and-test-environment` | The adapter hyphenates label values (`labelValue`), and `check-session` tests it |
+| Paseo's text log holds the agent's thinking | `session read` gave a last reply mixed with thinking (SETUP-OK attempt 1) | `v2-session-and-test-environment` | `read` takes the last reply from the session record, and `check-session` tests it |
+| A help request after a verb was taken as an argument | `session-label set --help` was refused as a bad label, and `clear --help` cleared the label | `v2-session-and-test-environment` (Change Review, CR1) | `session-label` reads `help` or `--help` after `show`, `set` or `clear` as a help request, and `check-session` tests that it stores nothing |
+
+A later change adds a row for each environment fault it meets, and a
+check where one is possible.
+
+## 7. Changing the process
+
+The builder (`bin/test-env.mjs`), its `check` and this document change
+together, through a governed change. The layout an install writes is
+provisional until the item that builds `kit-update`.

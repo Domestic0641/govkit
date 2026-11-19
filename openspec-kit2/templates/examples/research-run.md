@@ -19,7 +19,7 @@ purpose: preserve the evidence that arrived with the idea, saying what it shows 
 authority: none needed (evidence is not meaning)
 base: 7c2e4a1
 summary: the HTML export drops footnotes; the cause is open
-kind: supplied
+basis: supplied
 
 ## Answers
 The owner observed, on 2026-11-02 after the weekly publish, that the reading note of 30 October 2026 (`notes/2026-10-30-reading.md`) lost both of its footnotes in the HTML export. The note contains two references, `[^1]` and `[^2]`, and two definitions at the end of the file. The exported page, produced by `publish.sh` running `notebook export --format html --out site/notes/`, shows the reference markers as literal text and contains no footnote section. The owner supplied the note and the exported HTML; both are kept beside this report as `evidence/2026-11-03-reading-note.md` and `evidence/2026-11-03-reading-note.html`.
@@ -74,7 +74,7 @@ purpose: answer which library renders the export and whether it supports footnot
 authority: none needed (evidence is not meaning; the question was approved with the objective)
 base: 7c2e4a1
 summary: Python-Markdown 3.7; built-in footnotes extension; a configuration change
-kind: answered
+basis: answered
 outcome: answered
 
 ## Answers

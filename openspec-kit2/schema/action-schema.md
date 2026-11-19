@@ -334,7 +334,7 @@ Fixed: `Context: fresh`. Contingent: a record entry field and a mapping that
 covers every value:
 
 ```
-Context: by `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+Context: by `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 ```
 
 A contingent `Profile:` takes the same form; no action uses one yet.
@@ -343,13 +343,14 @@ When the entry a contingency reads can be in either of two records, the
 contingency names both records, with the entry and property once:
 
 ```
-Context: by `idea-ledger` or `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+Context: by `idea-ledger` or `change-ledger` › review disposition.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
 ```
 
-The command reads the entry whose open line is addressed to this action
-(§6b), in whichever record holds it: the review entry `review.dispose`
-routed from, in the idea ledger for a line raised against the idea or in the
-change ledger for a line raised against the change. Both records declare the
+The command reads the entry for the open line addressed to this action
+(§6b), in whichever record holds it: the review disposition entry that
+`review.dispose` wrote for that line, in the idea ledger for a line raised
+against the idea or in the change ledger for a line raised against the
+change. Both records declare the
 same entry and property, and the mapping covers the property's values once.
 `idea.intent` reads its coverage this way, because a correction routed to it
 may have been raised at either layer.
@@ -455,14 +456,14 @@ Four. Steps reference items by id; the derived sections collect them.
 
 | Catalogue | Item fields | Notes |
 |---|---|---|
-| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Intent, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
+| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Summary, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
 | Information | Category (artifact \| record \| payload), Status, Definition, Location, Write rules, Entries | What actions *write*. Entries carry Write (append \| update \| rewrite \| tick), Template, and Properties (§8a). `tick`: an entry with two writers (tasks, research questions): its writing action rewrites the body, unticked items only, and the executing action adds the completion marks; a ticked item is never edited or removed (undoing its work is a new item). |
 | Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
 | Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
 
-**Intent (owner, 2026-11-18; replaces the form of 2026-10-26).** Every rule carries an Intent before its Statement: a summary of the rule written for the agent. It is one or two sentences addressed to the agent in the imperative, saying what the rule requires in general and the main thing it forbids. It is drawn only from the Statement: it adds no duty, no condition and no exception, and where it is shorter than the Statement, the Statement governs. It is at most 350 bytes of UTF-8 text. A card shows it wherever it shows a rule in one line (§8b). Example, `owner.requests`: *Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.*
+**Summary (owner, 2026-11-18; the field was named Intent until change `lighter-design-tooling`).** Every rule carries a Summary before its Statement: a summary of the rule written for the agent. It is one or two sentences addressed to the agent in the imperative, saying what the rule requires in general and the main thing it forbids. It is drawn only from the Statement: it adds no duty, no condition and no exception, and where it is shorter than the Statement, the Statement governs. It is at most 350 bytes of UTF-8 text. A card shows it wherever it shows a rule in one line (§8b). Example, `owner.requests`: *Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.*
 
-**Statement style (owner, 2026-10-26).** A Statement is written to be read, not only to be complete. It is split into paragraphs of one idea each, at most about 80 words or four sentences; a longer run of conditions becomes two paragraphs or a list. Every paragraph opens with a bold lead phrase of two to five words naming the idea it introduces, followed by a full stop, so the rule can be scanned by its leads. The Intent gives the purpose; the leads give the map; the sentences give the conditions. The same style applies to the Definition of a command or profile when it exceeds one paragraph. Example, the first two paragraphs of `owner.requests`:
+**Statement style (owner, 2026-10-26).** A Statement is written to be read, not only to be complete. It is split into paragraphs of one idea each, at most about 80 words or four sentences; a longer run of conditions becomes two paragraphs or a list. Every paragraph opens with a bold lead phrase of two to five words naming the idea it introduces, followed by a full stop, so the rule can be scanned by its leads. The Summary gives the purpose; the leads give the map; the sentences give the conditions. The same style applies to the Definition of a command or profile when it exceeds one paragraph. Example, the first two paragraphs of `owner.requests`:
 
 > **One request per moment.** Group every owner question or decision that can be asked at the same point into a single request. Ask separately only when an earlier answer could change or reframe a later question, or when the owner asks to go step by step. This governs discovery questions in conversation as well as stops.
 >
@@ -565,9 +566,8 @@ required properties supplies them.
 ## 8b. Rule delivery (W1, 2026-11-18)
 
 Each rule's full text reaches a session once. A rule is delivered in one
-of three places, by its `Applies` value. W2 builds the rendering this
-section describes; until then C1's renderer prints every cited rule in
-full on every card. Provenance: the owner's direction of 2026-11-16 to
+of three places, by its `Applies` value. W2 built the rendering this
+section describes. Provenance: the owner's direction of 2026-11-16 to
 "keep always-on only what is essential, and show the rest when needed"
 (`sessions.planner`, Kit source); the roadmap's principle that weight is
 measured and bounded; and B1b
@@ -577,9 +577,9 @@ that text in the instruction file survives compaction (H3).
 
 | What | Delivered | What the card shows |
 |---|---|---|
-| The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | The always-on list at each action start: one line for each, with its title, id and Intent or Summary. |
+| The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | The always-on list at each action start: one line for each, with its title, id and Summary. |
 | A rule with `Applies: pasted` | With the card of each action that has a step citing it. | The Statement in full the first time the session is given it; one line on later cards. |
-| A rule with `Applies: linked` | By a command, in that command's output, at the moment the rule applies. | One line: title, id, Intent and the command that delivers it. |
+| A rule with `Applies: linked` | By a command, in that command's output, at the moment the rule applies. | One line: title, id, Summary and the command that delivers it. |
 
 **The static text.** The static instruction file holds the eleven rules
 with `Applies: always` and six preamble topics: `blocked-route`,
@@ -590,19 +590,23 @@ rules in view at each action start. `open-items` keeps its slot and
 Summary under "How to work this action". `how-to-work` stays its own
 section, and `how-to-read-a-step` stays off the card.
 
-**Every card shows the summary.** Every card that cites a rule shows that rule's Intent, whatever else it shows: in the always-on list, as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule.
+**Every card shows the summary.** Every card that cites a rule shows that rule's Summary, whatever else it shows: in the always-on list, as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule.
 
 **Full text once per session.** When an action command renders a card
 for a session, it prints a `pasted` rule in full only if that session has
 not been given it in full. Otherwise it prints one line: title, id and
-Intent. These lines sit together under one heading that says the session
+Summary. These lines sit together under one heading that says the session
 was given them in full earlier and how to print one again.
 
-**How the command knows.** The runtime records each invocation by session
-reference, with the ids that invocation printed in full. With no session
-reference or no record, the command prints everything in full: it errs on
-the heavy side, never the light side. A session started `fresh` has no
-record, so its first card is complete.
+**How the command knows.** The command reads the harness's own record of
+the session, found by the session's reference. A rule was given in full
+when a message of that record holds the rule's card heading and its text.
+The kit keeps no second record of what it printed: a harness may cut a
+command's output, and a list of what was printed would then count a rule
+the session never received. With no session reference or no readable
+record, the command prints everything in full: it errs on the heavy side,
+never the light side. A session started `fresh` has no such message, so
+its first card is complete.
 
 **Printing a rule again.** Helper `rule` prints the Statement of each rule
 or topic named, and writes nothing. The action command also takes an
@@ -611,7 +615,7 @@ heading for rules given earlier: if you no longer have a rule's full
 text, for example after the conversation was compacted, print it before
 the step that cites it.
 
-**Once per session is conditional (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. A runtime that cannot tell treats the rule as not given and prints it in full. Until W2's live comparison supports it, once-per-session printing is the recommended design, not a proven one, and printing every cited rule in full on every card is the fallback that needs no proof.
+**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. Change `v2-session-and-test-environment` (item C3a) built the detection as `bin/lib/given.mjs`.
 
 **When a rule is `linked`.** A rule is `linked` only when all three hold:
 

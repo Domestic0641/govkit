@@ -5,6 +5,68 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C3 split and the hosted-project test environment (2026-11-18)
+
+- **Source:** Change Initiate for item C3 (target
+  `planning-action-commands`), which found the item too large for one
+  change. The item's own boundary sends that case here.
+- **Owner confirmation:** "AGREE to split" (2026-11-18), with the
+  question "should it simulate a hosted project?" about the test
+  environment; then "approve." on the previewed update. The preview
+  recommended the local route, and the answer named no branch for
+  release, so `change/weight-design-catalogue` is kept.
+- **Why split:** the two parts have different risks and proofs. C3a
+  depends on harness behaviour the adapter table marks "documented, not
+  proven"; for example, Pi documents `PI_SESSION_ID` for shell commands,
+  and the planning session did not have it. C3b's risk is agent
+  behaviour on the cards and Git correctness. LC1 and LC2 need only the
+  label command and the static rules. C3b can then be planned on proven
+  facts, and S can start after C3a.
+- **Simpler option shown and not chosen:** keep C3 as one change. It
+  would be about twice the size of C2, which took six Plan Review rounds.
+- **Why a hosted project:** a snapshot of this repository carries the
+  framework's design, the roadmaps and the changes that planned v2. A
+  test agent could read how it is expected to behave. Earlier runs
+  deleted folders and searched for leaks.
+- **Base:** local `main@0e0e4262d`, which is 74 commits ahead of
+  `origin/main@2c949aa19`. C2 and W2 were integrated locally with no
+  push.
+- **Waived, not passed:** the published default base and the
+  publication of this update. The owner chose the local route. The
+  update is merged into local `main` and not pushed.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry records the split and the hosted
+     project.
+  2. The principle "The v2 test environment" says the checkout is built
+     from a snapshot of a real hosted project, with v2 installed as a
+     project receives it and none of the kit's own history.
+  3. Item C3 becomes C3a (the v2 session) and C3b (planning action
+     commands and route commits). C3's outcome, boundaries and proofs are
+     divided between them and none is dropped. C3a gains C2's gaps G9 and
+     G15 and W2's CR5. C3b gains G3, G8, G14 and G17 and the owner's
+     once-per-session revisit.
+  4. The order, the item 44 (e) row and each later item's dependencies
+     name C3a or C3b.
+- **Not changed:** the objective, the cutover line, and every other
+  item's outcome. The entry of 2026-11-18 that re-cut the sequence into
+  thirteen changes stays as history.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Nothing of C3 is lost.** Each clause of the former C3 outcome,
+       boundaries and proof is in C3a or C3b. No finding.
+    2. **Dependencies.** C3a needs no action command; C3b depends on
+       C3a; S depends on C3a only; C4, E and R2 name C3b. No finding.
+    3. **The test environment principle.** "Real ideas, plans and
+       changes, replayed there" still holds, for the hosted project. R2's
+       unbroken run happens in the same environment. No finding.
+  - **Stage 2:** Stable.
+- **Validation:** `git diff --check` and a local link check.
+
+This record grants no implementation, planning or other lifecycle authority.
+
 ## Item W1 completion reconciliation (2026-11-18)
 
 - **Source:** Change Complete of `weight-design-catalogue`

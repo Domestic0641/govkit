@@ -131,6 +131,14 @@ adopts that design.
   reasons and the token comparison method are in
   [W1's recommendation](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/cutover-cost-recommendation.md).
 
+- **Owner, 2026-11-18, at C3's planning.** Change Initiate found C3 too
+  large for one change, and the owner agreed to split it ("AGREE to
+  split") into two consecutive items, C3a and C3b. The owner also asked
+  that the test environment simulate a hosted project, so that the kit's
+  own design and planning history cannot influence a run. The sequence
+  is now fourteen changes. The reasons are in the
+  [review record](review.md).
+
 ## Principles
 
 - **Build only from adopted text.** An item builds only from what
@@ -146,9 +154,13 @@ adopts that design.
   use, and the rule keeps only the judgment. Each card stays within a
   budget that a check enforces, so weight cannot grow unseen.
 - **The v2 test environment.** Before cutover, every live run of v2 happens
-  in a dedicated test checkout where v2 is installed and v1 is not. The
-  checkout uses real ideas, plans and changes, replayed there. The kit's own
-  governed work stays on v1 until C7.
+  in a dedicated test checkout that simulates a hosted project. It is built
+  from a snapshot of a real hosted project, not of this repository. v1 is
+  removed, and v2 is installed as a project would receive it: the runtime,
+  the adopted framework text, the templates and the static rule text. The
+  checkout holds none of the kit's own design documents, roadmaps, conversion
+  workspace or change history. It uses that project's real ideas, plans and
+  changes, replayed there. The kit's own governed work stays on v1 until C7.
 - **Reuse today's helpers.** Existing kit commands are reused or extended,
   not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
   `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
@@ -229,7 +241,7 @@ once it is revised:**
 - the Pi adapter as a harness of its own (start, send and wait through
   Pi directly, without Paseo), a working `branch` operation, and a
   Claude Code adapter (owner, 2026-11-18). What the Paseo adapter stores
-  in the Pi session is built before cutover, in C3 and S;
+  in the Pi session is built before cutover, in C3a and S;
 - moving an active change under a new sequence (register entry AD124).
 
 Until that revision, those items stay recorded in the `osgk-design` draft and
@@ -242,9 +254,9 @@ Item letters follow the draft where an item comes from it. P was added on
 are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R.
 
-The order of the remaining items is P, W1, W2, C2, C3, S, C4, E, C5, C6,
-R2, C9, C7. C2 can start alongside P, W1 and W2, except for the parts
-that W1 defines. C9 can run at any point after W2. P comes before W1,
+The order of the remaining items is P, W1, W2, C2, C3a, C3b, S, C4, E, C5,
+C6, R2, C9, C7. C3 was split into C3a and C3b on 2026-11-18. C2 can
+start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
 although the owner asked for the catalogue as the runtime's first step,
 because P edits the same text and decides where the Git facts are read.
 
@@ -256,13 +268,13 @@ Where each part of conversion handoff item 44 goes:
 | (b) | adapter text outside `framework.md` | W2 |
 | (c) | held Context words (Q10) | W1 records the final wording; W2 changes the parser and adopts the words |
 | (d) | workers' drafted follow-ups (Q11) | W1 records the final wording; W2 changes the checker and adopts the words |
-| (e) | live claims and the label command | P for the two text fixes; C3 for the label command, LC1 and LC2; S for LC4 |
+| (e) | live claims and the label command | P for the two text fixes; C3a for the label command, LC1 and LC2; S for LC4 |
 | (f) | held register entries | E for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
 
-Every item that builds a command (C2, C3, S and later) has the command
+Every item that builds a command (C2, C3a, C3b, S and later) has the command
 print, when it is used, the part of its Definition that a card does not
 show, the how-to text W1 moved into it, and each rule it delivers. The
 same item removes the command's "**Not built yet.**" paragraph (W1,
@@ -317,7 +329,7 @@ section 3).
   failure keeps B1's layout for that part.
 - **Why here:** It settles the card layout before C1 builds the renderer.
 - **Dependencies:** B1. It can run alongside B3.
-- **Gates:** C1's card layout. The H3 result also feeds C3's split between
+- **Gates:** C1's card layout. The H3 result also feeds C3a's split between
   the card and `AGENTS.md`.
 - **Boundaries:**
   - Experiment only: reruns on cards in a scratch clone, as in B1. Nothing
@@ -379,7 +391,7 @@ section 3).
     outcome and stops once, at approval), H6 (templates without comments)
     and H5 (no step legend).
   - H1 is proven only for a clear request. A vague request must still get
-    as many conversational stops as clarifying the objective needs; C3's
+    as many conversational stops as clarifying the objective needs; C3b's
     proof tests this before H1 is relied on.
   - H2, H3 and H4 are layout choices, not size savings: their text came
     back in full. If a thin layout is used, templates go where they survive
@@ -431,7 +443,7 @@ section 3).
     has one name (the text has both `osgk session label` and
     `osgk session-label`), and the label-file fallback leaves the label
     command's definition.
-- **Why here:** Items build only from adopted text. C2, C3 and S would
+- **Why here:** Items build only from adopted text. C2, C3b and S would
   otherwise build planning on the default branch.
 - **Dependencies:** Conversion A4b, which edits the same text. It can run
   alongside C2.
@@ -522,7 +534,7 @@ section 3).
 
 ### W2. Renderer, parser and checker for the lighter design
 
-- **Status:** Proposed.
+- **Status:** Done; [lighter-design-tooling](../../openspec/changes/archive/2026-11-18-lighter-design-tooling/).
 - **Outcome:** The kit tooling from C1 renders and checks what W1 adopted.
   - The renderer produces the card under W1's delivery design, and the
     text for the static instruction file.
@@ -539,7 +551,7 @@ section 3).
   - The renderer can render a card in W1's once-per-session form (design
     D3): a rule the session was already given in full appears as its
     summary line. W2 also builds helper `rule`, which prints a named rule
-    in full. The record of what a session was given is C3's.
+    in full. The record of what a session was given is C3a's.
   - One live comparison of the three ways to deliver a rule: once per
     session, in full on every card, and by reference. It also settles how
     the runtime tells that a session no longer holds a rule. The owner
@@ -549,7 +561,7 @@ section 3).
     [W1's input for W2](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
     including the held words and the rename of the rule field `Intent` to
     `Summary`.
-- **Why here:** C3's first live run should use cards within the budget.
+- **Why here:** C3b's first live run should use cards within the budget.
 - **Dependencies:** W1; C1.
 - **Boundaries:** Tooling only, with two exceptions in the design text:
   adopting the held words above, and renaming the field `Intent` to
@@ -566,7 +578,7 @@ section 3).
 
 ### C2. Ledger layer
 
-- **Status:** Proposed.
+- **Status:** Done; [build-ledger-layer](../../openspec/changes/archive/2026-11-18-build-ledger-layer/).
 - **Outcome:** The record writer and reader:
   - front-matter headers;
   - entry numbering per ledger;
@@ -624,7 +636,55 @@ section 3).
     hand: the review rounds so far, and whether a review entry exists for
     a baseline.
 
-### C3. Planning action commands and route commits
+### C3a. The v2 session: test environment, static rules, label and session reading
+
+- **Status:** Done; [v2-session-and-test-environment](../../openspec/changes/archive/2026-11-19-v2-session-and-test-environment).
+- **Outcome:** Everything a v2 session needs before any action command
+  runs.
+  - **The v2 test environment,** as the principle above describes it: a
+    repeatable script builds the test checkout from a snapshot of a real
+    hosted project, removes v1 and installs v2. The change's plan names
+    the project.
+  - **One `osgk` entry point for v2,** which also runs the commands C2
+    built as scripts (C2's gap G15).
+  - **The static rule text in `AGENTS.md`.** C3a decides how the static
+    rule text reaches `AGENTS.md`: the seventeen universal items,
+    projected at 47,749 bytes.
+  - **The `osgk session-label` command,** the `osgk session` command's
+    `read` and `find` operations, and the Paseo adapter parts they need:
+    storing the label and the profile with the session (in the Pi
+    session, as B3 proved), setting the session's name, and reading the
+    caller's own reference for commit trailers. P removes the label-file
+    fallback. `follow-up add` takes its header from the label (C2's gap
+    G9).
+  - **The record of which rules each session was given in full,** with
+    the detection of a compaction that removed one (W1, design D3;
+    schema §8b). C3b's action commands read it.
+- **Why here:** Admission, the label and the route commits of C3b depend
+  on these, and S builds the rest of the session interface on them. Its
+  risks are the harness's, and its proofs need no action command.
+- **Dependencies:** C1, C2, P, W2; conversion A4a.
+- **Input from B1:** decide how content divides between the card and
+  `AGENTS.md`, within W1's delivery design. B1b's H3 result: moving rules
+  to `AGENTS.md` saves nothing for one card, because they load in the
+  system prompt instead. Its case here is the planner session, which
+  sees several cards, and that `AGENTS.md` text survives compaction.
+- **Boundaries:** No action command, no admission and no route commit.
+  The remaining operations of `osgk session` are S's. No Claude Code
+  adapter. It also corrects the card-weight document's description of
+  C1's renderer as "today" (W2's review, CR5).
+- **Primary real-use proof:** In the test environment, two live claims
+  that A4b recorded as limitations are proven (item 44 (e)): the label
+  write through the real label command, showing the label it replaced
+  (LC2), and the say-back before a DIRECT change in the adopted rule set
+  (LC1). Each passes at 3 of 3 valid runs, the bar A4b used, with failed
+  and invalid runs kept; LC1 was 2 of 3 on the adopted text. A session
+  other than the executor scores the runs. Every adapter line the item
+  uses that is not yet proven is proven live, or returned to the design
+  as a gap. The record of rules given is shown to detect a compaction on
+  a real session record.
+
+### C3b. Planning action commands and route commits
 
 - **Status:** Proposed.
 - **Outcome:** There is one command skeleton, and one command per planning
@@ -637,33 +697,20 @@ section 3).
     diffs against the base commit, downstream list);
   - fills the fact slots in the pasted card, as it does the open-items
     block, from the facts whose source is Git or project settings;
+  - prints a rule in full only once for a session, from C3a's record of
+    what the session was given (W1, design D3);
   - makes one commit per route transition, carrying that route's writes and
     trailers;
   - continues in the same context where the route says so;
   - at `change.propose`, creates the change's branch and worktree and
     commits the change folder there, as P adopts.
-  C3 also builds the `osgk session-label` command, the `osgk session`
-  command's `read` and `find` operations, and the Paseo adapter parts
-  they need: storing the
-  label and the profile with the session (in the Pi session, as B3
-  proved), setting the session's name, and reading the caller's own
-  reference for commit trailers. Admission and the label depend on them,
-  and P removes the label-file fallback.
   Routes that start another session are built in S, on the same
-  interface, so no launch is built twice. C3 also builds the record of
-  which rules each session was given in full, which the action command
-  reads to print a rule in full only once (W1, design D3). C3 decides how
-  the static rule text reaches `AGENTS.md`: the seventeen universal
-  items, projected at 47,749 bytes. This item also sets up the v2
-  test environment.
-- **Why here:** It is the first end-to-end use of C1, W2 and C2.
-- **Dependencies:** C1, C2, P, W2; conversion A4a.
-- **Input from B1:** decide what an action command pastes, and how content
-  divides between the card and `AGENTS.md`, within W1's delivery design.
-  B1b's H3 result: moving rules to `AGENTS.md` saves nothing for one card,
-  because they load in the system prompt instead. Its case here is the
-  planner session, which sees several cards, and that `AGENTS.md` text
-  survives compaction.
+  interface, so no launch is built twice. C3b also settles the gaps C2
+  routed to the route commands (G3, G8, G14 and G17).
+- **Why here:** It is the first end-to-end use of C1, W2, C2 and C3a.
+- **Dependencies:** C3a.
+- **Input from B1:** decide what an action command pastes, within W1's
+  delivery design.
 - **Boundaries:** Planning actions only, and same-context routes only.
   `idea.research`'s delegation to `research.execute` is proven in S.
   If Change Initiate finds the item too large for one change, it splits
@@ -684,19 +731,15 @@ section 3).
   also tests whether an agent understands step types, review steps,
   properties and routes without the step legend that H5 removed (C1's
   review). If it does not, the legend or an equivalent is restored.
-  Two live claims that A4b recorded as limitations are proven here (item
-  44 (e)): the label write through the real label command, showing the
-  label it replaced (LC2), and the say-back before a DIRECT change in the
-  adopted rule set (LC1). Each passes at 3 of 3 valid runs, the bar A4b
-  used, with failed and invalid runs kept; LC1 was 2 of 3 on the adopted
-  text.
+  The runs also revisit printing a rule once per session, with further
+  testing on the real detection, as the owner asked at W2's acceptance.
 
 ### S. The session interface and the Paseo adapter
 
 - **Status:** Proposed.
 - **Outcome:** Conversion A6b's session design, as A4b adopted it.
   - **The session interface.** The remaining operations of the
-    `osgk session` command that C3 began: start, send, return, wait and
+    `osgk session` command that C3a began: start, send, return, wait and
     close. `branch` is defined with its written fallback, a fresh session; a
     working `branch` comes after cutover.
   - **The Paseo adapter**, built from today's helper, with one Paseo
@@ -724,14 +767,14 @@ section 3).
   workers. Building the interface before them means each launch is built
   once. The earlier plan built launches on `session-launch` and moved them
   later, because A6b's design was not yet adopted. It is now.
-- **Dependencies:** C3, B3, P; conversion A4b. It can run alongside the
-  later part of C3.
+- **Dependencies:** C3a, B3, P; conversion A4b. It can run alongside
+  C3b.
 - **Boundaries:**
   - After cutover (owner, 2026-11-18): the Pi adapter as a harness of
     its own (start, send and wait through Pi directly, without Paseo)
     and a working `branch`. The storage the Paseo adapter keeps in the
     Pi session (label, profile, starting session, the caller's
-    reference) is built in C3 and here. No Claude Code adapter is built;
+    reference) is built in C3a and here. No Claude Code adapter is built;
     the interface stays compatible with one, and the adopted table of
     what it would need (`openspec-kit2/docs/harness-adapters.md`) is
     kept current. The live proof of an orchestrated sequence is R2's.
@@ -768,7 +811,7 @@ section 3).
   - Automatic handoffs on every route through the session interface,
     including a fresh-context isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
-- **Dependencies:** C3, S; conversion A4b.
+- **Dependencies:** C3b, S; conversion A4b.
 - **Boundaries:** Planning review only; no execution.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
@@ -822,10 +865,10 @@ section 3).
 - **Why here:** Re-entry is how every correction works, so it must hold
   before review routing (C6) depends on it. B5 decides how strict
   `change.write` must be before execution is built (C5).
-- **Dependencies:** C3 and C4. B2's example run can come earlier.
+- **Dependencies:** C3b and C4. B2's example run can come earlier.
 - **Boundaries:** Experiments and scenarios only. Model choice follows the
   kit's model roles. If one experiment fails, the other's result stands.
-  A failure's fix is a bounded update of C3 or C4, or of `change.write`'s
+  A failure's fix is a bounded update of C3b or C4, or of `change.write`'s
   adopted text, made before C5 or C6 starts. A larger fix goes through a
   roadmap update.
 - **Primary real-use proof:** The three entry cases and the executor run,
@@ -898,7 +941,7 @@ section 3).
     `review.dispose`, the "route elsewhere" and "withdraw" escapes, and
     the session label in place of the confirmed frame. Focus comes from
     the static scope rule, the session label and admission at each action
-    start, which C3 built. There is no per-message hook, and the current
+    start, which C3a and C3b built. There is no per-message hook, and the current
     per-turn integrity binding is retired for v2.
   - **Related ideas.** The two rules *primary idea first* and *close with
     a trace*: a source idea is closed only when its trace accounts for all
@@ -912,7 +955,7 @@ section 3).
 - **Why here:** It needs every action it routes to, and it is the last
   build item, so the whole chain of pass-offs exists. The cutover needs
   it.
-- **Dependencies:** C3, S, C6; conversion A4b.
+- **Dependencies:** C3b, S, C6; conversion A4b.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
   sequence status instead, so this view is optional.
@@ -959,7 +1002,7 @@ section 3).
   - **Tests** beyond `check-server`, for what the item changes.
 - **Why here:** It must come before C7 makes `framework.md` normative, so
   that no edit bypasses the change process.
-- **Dependencies:** C1, W2. It can run alongside C3 to C6.
+- **Dependencies:** C1, W2. It can run alongside C3a to C6.
 - **Boundaries:** Any host or gateway change follows `~/Dev/vps-infra`'s
   `AGENTS.md` and is approved in the change's plan. An editing front end
   would be a new idea after cutover.
@@ -995,7 +1038,7 @@ section 3).
     than v1's.
   - Cost is judged against W1's baseline, class by class, by the method
     in W1's recommendation, and every card is within W1's budget.
-  - The evidence comes from B1, B2 and B5, the live runs of C3 to C6, S
+  - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, S
     and R2, and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.
 - **Primary real-use proof:** After cutover:

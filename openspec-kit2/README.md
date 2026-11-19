@@ -21,8 +21,26 @@ read-only.
 | `templates/` | The record templates the framework names, with examples. |
 | `bin/framework-server.mjs` | The read-only front end (see below). |
 | `bin/check-server.mjs` | A smoke test for the front end. |
-| `bin/render.mjs` | Prints one action as the card an agent works from, or its parse as JSON (see below). |
-| `bin/check-framework.mjs` | Checks `framework.md`: the round trip, the invariants, the failing examples and the rendered cards. |
+| `bin/render.mjs` | Prints one action as the card an agent works from, in full or with the rules a session was already given in one line; the static rule text; the card sizes beside their limits; or an action's parse as JSON (see below). |
+| `bin/rule.mjs` | Prints a named rule or preamble topic in full (helper `rule`). |
+| `bin/osgk.mjs` | The one entry point: `osgk <command>` runs a built command of `framework.md` (see "The session and the test environment"). |
+| `bin/session-label.mjs` | Shows, writes and clears the calling session's label (command `session-label`). |
+| `bin/session.mjs` | Reads one session, and finds a target's sessions (command `session`, operations `read` and `find`). |
+| `bin/given.mjs` | Says which rules a session still holds in full, from the session's own record. |
+| `bin/agents-block.mjs` | Writes the static rule block into a project's `AGENTS.md`, and checks it against the renderer. |
+| `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
+| `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
+| `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
+| `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session and does nothing else. |
+| `install-manifest.txt` | The paths an install copies. |
+| `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
+| `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
+| `bin/follow-up.mjs` | Adds, lists, points, finishes and drops follow-ups (see "Records"). |
+| `bin/ledger-query.mjs` | Answers questions about a target's change and idea ledgers: rounds, kinds, next finding, coverage, acceptance, execution approval, open items (see "Records"). |
+| `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
+| `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
+| `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
+| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards and the card budget. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -54,12 +72,124 @@ Run these from `openspec-kit2/`:
 ```
 node bin/render.mjs idea.intent            # the card, as Markdown
 node bin/render.mjs idea.intent --json     # the same action as parsed data
+node bin/render.mjs idea.intent --given a,b  # each pasted rule in the ids a, b, given in full earlier, as one line
+node bin/render.mjs idea.intent --full     # ignore --given: the whole card in full
+node bin/render.mjs idea.intent --as-built # show every command as if built (the budget check uses this)
+node bin/render.mjs --static               # the static rule text
+node bin/render.mjs --sizes                # every card, the static text and the totals beside their limits
+node bin/rule.mjs owner.requests           # one rule or topic, in full
 node bin/check-framework.mjs               # every check; exit 1 on any FAIL
 ```
 
 The card has a slot for the run block and one for each fact's value; the
 command that runs the action fills them. `render.mjs` reads `framework.md` and
 `templates/` only and never writes.
+
+## Records
+
+The ledger layer writes and reads the records the templates describe (idea and
+change ledgers, the idea artifact, research, follow-ups). It uses Node
+built-ins and Git only, writes only what a command names, and reads Git
+objects without a checkout. Run these from `openspec-kit2/`:
+
+```
+node bin/record.mjs read templates/examples/idea-run.md        # entries of a record file, checked against the templates
+node bin/record.mjs view templates/examples/change-ledger-run.md   # each entry with what refers to it, evidence by task
+node bin/record.mjs write --file /tmp/demo-ledger.md --record change-ledger --kind origin --change demo \
+  --action change.propose --route "meaning written" --session s1 --source "the idea" \
+  --purpose "start the change" --authority "none needed" --base abc1234 --summary "one line" \
+  --idea none --item none                                       # appends entry 1, 2, 3… in the template's key order
+node bin/sequence-status.mjs --repo ..                          # sequence items: not started, underway, delivered, dropped
+node bin/follow-up.mjs list --repo ..                           # committed follow-ups and drafts
+node bin/ledger-query.mjs rounds --target "change <name>" --repo ..   # review round, read from both ledgers
+node bin/chain-reader.mjs "change <name>" --repo ..           # the chain's records at the change's tip, or at --at <commit>
+node bin/idea-state.mjs <idea> --repo ..                        # not started, started, realized, closed or undetermined
+node bin/record.mjs drafts --repo ..                            # uncommitted drafts in every worktree of this repository
+node bin/check-records.mjs                                      # every check; exit 1 on any problem
+```
+
+`record.mjs` also commits files to a branch without checking it out
+(`commit`) and publishes the `ideas` branch with a retry that never forces
+(`publish`); `node bin/record.mjs help` shows every form.
+
+`follow-up.mjs` has five verbs: `add`, `list`, `point`, `done` and `drop`
+(`node bin/follow-up.mjs help`).
+
+`record.mjs drafts` lists the files under `ideas/` and the `*.md` files
+directly under `follow-ups/` that differ from, or are missing at, the `ideas`
+tip, in the primary checkout and in every worktree registered with the
+repository. A file that equals an earlier committed version of its path is not
+a draft: `drafts` lists it as a stale copy so that it can be deleted, and
+`follow-up list` and `sequence-status` ignore it. Only this host's worktrees
+are seen, so a draft on another host or in a clone that is not a worktree is
+not found, and the output says so.
+
+Each command whose Definition in `framework.md` has more than its first
+paragraph prints the rest of it at use: in its usage text, with its output and
+with each refusal. `--json` prints nothing more. This holds for
+`follow-up.mjs`, `ledger-query.mjs`, `chain-reader.mjs` and `idea-state.mjs`.
+`sequence-status.mjs` has no more to print yet. Of `record.mjs`, only `write`
+is an F command (`record-header`), so only it prints a contract.
+
+State is always derived from the records and never written. Cases the design
+text does not settle are listed in `design-gaps.md` of the change
+`build-ledger-layer`, and the tools report them as `undetermined` with the gap
+id.
+
+`check-records.mjs` works in a temporary folder and never pushes outside it.
+Its replay of the roadmap `action-framework` at commit `001383614` reads
+this repository's history.
+
+## The session and the test environment
+
+`osgk` is the one entry point to the built commands. An install puts an `osgk`
+wrapper at the project's root, and `osgk help` prints:
+
+```
+usage: osgk <command> <arguments>
+
+  session-label    show, set or clear the session's label
+  session          read a session, or find a target's sessions (read [<reference>], find <target>)
+  rule             print rules or preamble topics in full
+  follow-up        add, list, point, finish or drop follow-up items
+  record-header    write a record entry with its header
+  sequence-status  the state of the sequence of changes
+  ledger-query     answer a query from a target's ledger
+  chain-reader     read a target's chain of records
+  idea-state       the state of an idea
+  agents-block     write or check the static rule block of AGENTS.md (install)
+```
+
+The label of the calling session:
+
+```
+osgk session-label show                                  # the label, or "no label"
+osgk session-label set "mode: GOVERNED" "target: idea <name>" "action: <action>"   # replaces the label, and prints the one it replaced
+osgk session-label clear                                 # removes the label
+```
+
+The label is stored in the Pi session, through the kit's extension
+`pi/session-store.js`, with a copy as Paseo labels. Nothing is written to the
+repository.
+
+`osgk session read [<reference>]` reads one session: its state, label,
+profile, name, place, the session that started it, its pair, its record and,
+when its turn has ended, its last reply. `osgk session find <target>` lists a
+target's sessions and names its planner session. The overview, `find` with no
+target, is not built.
+
+`node bin/given.mjs [--reference <id>]` reads a session's own record and says
+which rules the session still holds in full: a rule printed in full in the
+session after its last compaction is held, and one printed only before it is
+not. Schema §8b gives the rule.
+
+Every live run of v2 before cutover happens in a test checkout that simulates
+a hosted project. `docs/test-environment.md` says how one is built, checked and
+reset.
+
+```
+node bin/check-session.mjs                                      # every check; exit 1 on any problem
+```
 
 ## Where the rest went
 
