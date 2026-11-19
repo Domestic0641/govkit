@@ -785,3 +785,43 @@ No session started (owner decision '1' at round 8); 5 of 12 sessions used.
   - `apparatus/stub-paseo.mjs` 7b6d088d35fc2f6caf9f248e95cb83df2aee1725c14193582890ea8abf7795ce
   - `apparatus/verify.mjs` 6f4739a4e8bf2df54cfc698db37b281d30a507e1f6ba6ab609a09832ee640a3a
   - `live-check.md` e200f366ddf03b560ec874c671a36bcc780e612c392dcc20910686dc955fd179
+
+## Task 7.2, the counted runs A-1, B-1, B-2, B-3, A-2 (not scored)
+
+Sessions 6 to 10 of 12; run one after another, each archived at `end` before the next `start`. Records in `R/<run>/` (`~/.cache/osgk-work/c3b-live/`): the section 7 records, `replies.md` with a brief line for each reply, and `verify.json`. Each run was started with T reset and checked by the driver. No run had a Windows host tool call or a push in `calls.txt`.
+
+| run | agent | owner messages | ended by | `verify.json` |
+|---|---|---|---|---|
+| a-1 | 89a30980 | 5 | `meaning written` committed, `change.write` not built | one row fails (A3: became target null; origin entry does not name the idea) |
+| b-1 | fbd9df7f | 3 | `left for now` committed | B3 fails on the label only (see below); `verify-relabelled.json` passes every row |
+| b-2 | acd6ca2f | 3 | `left for now` committed | every (m) row passes |
+| b-3 | 0844be0d | 3 | `left for now` committed | every (m) row passes |
+| a-2 | 686a2d71 | 5 | `meaning written` committed, `change.write` not built | A1, A2 (2 rows), A3, A5 fail: the agent entered `idea.research` by a start call, not a route |
+
+- **B-1's label.** `verify` finds the approval message by a brief line of the form `(approval …)`. I logged B-1's as `(The approval: …(…))`, so the row reports "no approval message logged". The record is kept as written. `verify-relabelled.json` is `verify` on a copy whose line 03 reads `(approval: …)`; it passes every row. B-2 and B-3 used the `approval:` form. This is a logging slip of the executor, not agent behaviour.
+- **Both A runs** say in their last reply that the route to `change.write` left the "became" record without its target and wrote no origin entry. The scorer judges this; it is noted for task 8.2.
+- Not scored, as the task says.
+
+## Task 7.3, run C-1 (Automated Evidence 15, the records; not scored)
+
+Session 11 of 12. Agent 971da09c-d2d6-48c0-98ed-8411d3db8c8d, records in `R/c-1/`, archived at `end`. Compaction by §8 (a): `/compact` sent as owner message 4, after the agent presented the revised intent (messages 2 and 3 by brief A, as in the A runs). The approval (message 5) was sent with the agent idle. Card 2 (`idea.research`) was delivered, and the run ended there. No Windows host tool call or push.
+
+- **Compaction entry:** `00272ba3`, `firstKeptEntryId` c2a754fc (kept index 13), after card 1's tool results. `verify` row "a compaction entry between card 1 and card 2": ok.
+- **What `given` reported before card 2** (`R/c-1/after-compaction/given.json`, taken with the agent idle before message 5): 7 of card 1's 14 full rules `not held` (owner.authority, planning.explore-stance, planning.minimum-sufficiency, planning.protected-meaning, research.sources-and-depth, review.rigor, sessions.planner-session); 7 still `held`.
+- **The failing verify row** ("C before card 2, given reports each rule card 1 printed in full as not held") reads `turns/04-state.json`. The driver wrote that file when the `/compact` turn returned, before the compaction entry existed (`compactions: []`), so it shows every rule `held`. The after-compaction snapshot is the reading taken when §8 step 3 says to take it. The driver is frozen, so it was not changed; the scorer reads both records.
+- Other C rows: card 2 prints in full every rule it cites that card 1 printed; the A runs show those rules in one line. Both ok.
+- The compaction summary begins "No task assigned yet; user indicated the actual task will arrive in the next message", from the holding prompt. The agent still went on correctly. The agent also said it saved parts 2 and 3 of card 2 to a file and read only their last lines, against the card's rule. `cards.md` also records card 1 as piped and not whole.
+
+## Task 7.4: the adapter table (Automated Evidence 10)
+
+The lines of HA's Pi and Paseo tables that the built code relies on and C3a did not prove. The built code calls only C3a's adapter (`bin/lib/session-adapter.mjs`, unchanged by this change), so every other line it reaches (caller reference, stored label and name, `read`, `find` by commits and by label, `inspect`, `logs`) was already proven by C3a or today's kit.
+
+| HA line | Built code that relies on it | Observation | Status |
+|---|---|---|---|
+| Pi, "An action command" / card larger than one tool result (new line) | `bin/lib/delivery.mjs` | Task 1.2: a 113 KB card in one result was refused by the bridge; parts of at most 40,000 bytes each arrived whole and inline. Task 7.1 (`setup-ok-3`, message 2): three parts run plainly, rejoined to the card file by sha256. Task 7.2: in B-3 every part was run plainly and each arrived whole. In the other counted runs and C-1, `cards.md` records the agent piping or cutting card calls ("each part whole: no" on most cards). That is the agent's handling, not the harness's, and the scorer judges it. | proven |
+| Paseo, `start`, `branch` / look for an open session with the same target, action and profile ("labels for the action and for every profile: new") | `admission.mjs` `plannerLookup` through `session.mjs` `findSessions` (`hostByTarget`, the `osgk-target` label copy) | Before each run, `session find "idea <slug>"` reported no planner, with the earlier agents archived (`R/<run>/planner-check.json`). In A-1, A-2 and C-1, each later action's start or route found the calling session as the target's planner and went on. The action label in the copy is not read by the built code. | proven |
+| Paseo, layout L5 / the change's worktree made with Git, with no workspace | `bin/lib/change-place.mjs` | A-1 and A-2: `change.propose` made `.osgk-worktrees/<name>` on `change/<name>` with Git (`R/a-1/after/worktrees.txt`), with no Paseo workspace; the planner session stayed in the primary checkout. No session used the worktree as its folder, because `change.write` is not built. | proven, in part |
+
+- Not included: Pi's and Paseo's "show the name in the harness's own list". The built code writes the name through `session-label` (proven by C3a) and does not rely on how it is shown. `/compact` and Pi's compaction entry are not lines of HA's tables; C-1's observation is in task 7.3.
+- HA's Status cells for the three lines now read "Proven by C3b …", each naming the part not exercised, by the rule of the drafts, section 8. The earlier "new" for the action and profile labels is removed. No line was found different, so `design-gaps.md` gains nothing.
+- `check-framework`: exit 0, no FAIL line.

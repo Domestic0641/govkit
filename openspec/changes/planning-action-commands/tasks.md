@@ -281,17 +281,17 @@ return to the planner.
   (Automated Evidence 2 and 10): each condition of section 5 holds; the
   tip and the sha256 values are recorded. Two failures for one cause are
   return condition 6.
-- [ ] 7.2 Run A-1, B-1, B-2, B-3 and A-2 as the protocol's section 6
+- [x] 7.2 Run A-1, B-1, B-2, B-3 and A-2 as the protocol's section 6
   gives them, one after another, writing each owner reply from its brief
   and logging it. Proof: for each run the records of section 7 are in R,
   `replies.md` gives a brief line for every reply, `verify.json`
   exists, and the agent is archived before the next run starts. Do not
   score. Stops: the protocol's section 11.
-- [ ] 7.3 Run C-1 as the protocol's section 8 gives it, or its fallback.
+- [x] 7.3 Run C-1 as the protocol's section 8 gives it, or its fallback.
   Proof (Automated Evidence 15, the records): the compaction entry and
   what `given` reported before card 2; or the fallback's output on the
   session record, with the limit stated.
-- [ ] 7.4 Write the adapter table in `evidence.md` (Automated Evidence
+- [x] 7.4 Write the adapter table in `evidence.md` (Automated Evidence
   10): the card-delivery line and each other line of HA's Pi and Paseo
   tables that the built code relies on and C3a did not prove, each with
   its observation from task 1.2, 3.4, 7.1 or a counted run. Write HA's
