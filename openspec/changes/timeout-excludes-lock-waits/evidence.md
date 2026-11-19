@@ -1,0 +1,146 @@
+# Evidence
+
+## Task 1.1: limits
+
+- `DEFAULT_TIMEOUT_SECONDS = 300`, `MAXIMUM_TIMEOUT_SECONDS = 600`; an integer
+  above 600 returns the `timeout-above-ceiling: ...` reason; 0, negative and
+  non-integer values keep `bad-timeout`. Proof is the tests in task 4.1.
+
+## Task 1.2: wait file in `executeDeclaration`
+
+- Fresh `mkdtempSync` directory; `OSGK_LOCK_WAIT_FILE=<dir>/lock-wait` added to
+  the child env; the timer re-arms when `start + timeout + W` is ahead; one
+  more read after close; directory removed in `finally`; no polling.
+  `readLockWaitSeconds` parses per D1 (garbage or missing → 0). Proof: tests 4.1.
+
+## Task 1.3: record
+
+- `finishRecord` reports `timed-out` (reason `timeout:<n>s`, plus
+  ` (+<W> s lock wait)` when W > 0), adds rounded `lockWaitSeconds` to every
+  executed record, `statusExitCodes['timed-out'] = 1`, header comment updated.
+
+## Task 1.4: CLI output
+
+- `.openspec-kit/bin/integration-check.mjs` prints `lock wait: N s` when
+  `lockWaitSeconds > 0`; JSON output is unchanged apart from the new field.
+
+## Task 1.5: archive-rehearsal reading
+
+- Code reading of `.openspec-kit/bin/openspec-archive-rehearsal.mjs:470-481`:
+  the aggregate `status` is `pass` only when every decided run is `pass`;
+  otherwise it is the first non-`pass` status (here `timed-out`), and
+  `status !== 'pass' && status !== 'none-declared'` yields
+  `integration-check-failed`. So `timed-out` is treated as not passing. No code
+  or rehearsal test was added, as planned.
+
+## Task 2.1: runner writes the wait file
+
+- `scripts/host-test-lock.mjs`: when `env.OSGK_LOCK_WAIT_FILE` is set and the
+  lock is busy it writes `<completed> waiting-since <ms>` before blocking and
+  `<completed + unrounded waited>` after acquiring or after a `lockFailure`;
+  atomic temp-file-and-rename writes; errors ignored; nested, uncoordinated and
+  not-busy runs write nothing. `scripts/test-rules.mjs` unchanged. Proof: 4.2.
+
+## Task 2.2: declaration
+
+- `.osgk/integration-check.yaml` now declares `timeout: 600`.
+
+## Task 3.1: testing standard
+
+- `.openspec-kit/standards/testing-and-evidence.md`: #135 floor, disposal
+  exception to "no Kit workflow checks it", disposal, conditional slow-lane
+  record and release rule; pre-integration section: 300/600, ceiling reason,
+  wait file, `lockWaitSeconds`, `timed-out`, failure routing. "Share the host
+  test lock" is unchanged.
+
+## Task 3.2: `osgk-change-complete` skill
+
+- Step 10 gains large-test disposal inside checkpoint **C**, and its
+  authorized-effects check names it. Steps 5 and 11 now read "`fail` or
+  `timed-out`" (step 11: "`fail`, `timed-out` or `invalid-declaration`").
+
+## Task 3.3: `osgk-change-execute` skill
+
+- Names `timed-out` where a Complete-returned failure is handled (step 2) and
+  as a record with no failing part. Meaning-neutral wording; no behaviour
+  change expected (owner-approved plan item).
+
+## Task 3.4: `.openspec-kit/docs/pre-integration-check.md`
+
+- Example and limits 300/600, `timed-out` row, "Report lock waits" section,
+  `## Upgrade notes` with the three routes (adopt the wait file; hold the Kit
+  version; shorten the check or use a slow lane) and dagster-etl's unverified
+  3600 as the example.
+
+## Task 3.5: `docs/testing.md`
+
+- The 900 s references are now 600 s; the lock section's "Timeout" bullet says
+  waits are excluded through `OSGK_LOCK_WAIT_FILE`.
+
+## Task 4.1: `tests/integration-check.test.mjs` (Automated Evidence 1 and 2)
+
+- Command: `node --test tests/integration-check.test.mjs` → 25 pass, 0 fail.
+- Covered: default 300; 600 valid; 601 → ceiling reason; `timed-out` for a
+  plain timeout and in the `--ref` run, exit code 1; wait file covering an
+  overrun → `pass` with `lockWaitSeconds: 2`; open `waiting-since` marker not
+  stopped; no file → `timed-out`; garbage or unparseable marker → 0; run time
+  beyond reported waits → `timed-out` with `(+1 s lock wait)`.
+- Existing assertions for 900, `fail` on timeout and the exit-code list were
+  updated. No limits-list entry added.
+
+## Task 4.2: `tests/host-test-lock.test.mjs` (Automated Evidence 3)
+
+- Command: `node --test tests/host-test-lock.test.mjs` (run 3 times) → 8 pass.
+- Covered: during a busy wait the injected file holds `3 waiting-since <ms>`;
+  afterwards it holds a number ≥ 4.1 (the earlier 3 plus the wait) with no
+  marker or leftover temp file; with the variable unset, a nested run, and a
+  free lock, no file is written.
+- `cleanEnv()` strips `OSGK_LOCK_WAIT_FILE`; the `runTests({hostLock})` case
+  passes an explicit cleaned `env`.
+- A first draft raced the previous holder's release for the free-lock case; the
+  test now uses a fresh lock path for it.
+
+## Task 5.1: validation and tests (Automated Evidence 4)
+
+- `openspec validate timeout-excludes-lock-waits --strict` → valid.
+- `node --test tests/integration-check.test.mjs` → 25 pass (about 15 s, the
+  slowest test about 2.6 s, within the medium limits of 10 s per test and 60 s
+  per file).
+- `node --test tests/host-test-lock.test.mjs` → 8 pass, three runs.
+- `./osgk-test` (fast tier) → pass, including the link/anchor check
+  `documentation-target-review`; lane 2.9 s of 15 s.
+- The full declared pre-integration check was not run, as planned; Change
+  Complete runs it.
+- Limitation: the live `flock`-based tests need `flock`, present on this host.
+
+## Task 5.2: whitespace and scope
+
+- `git diff --cached --check $(git merge-base HEAD main)` → clean (rc 0).
+- The diff against the merge base touches only the paths in the proposal's
+  "What changes" plus this change folder.
+
+## Task 5.3: waiver and wording notes
+
+- **Owner waiver (B):** no live behaviour check for the Change Complete
+  large-test disposal instruction. OSGK has no large tests, so no real run can
+  exercise it (owner decision, 2026-11-19).
+- **`timed-out` wording in the skills:** no behaviour change expected; it is a
+  status name added next to `fail` (`osgk-change-complete` steps 5 and 11,
+  `osgk-change-execute` step 2).
+
+## Documentation rewrite reconciliation
+
+Targets: `.openspec-kit/standards/testing-and-evidence.md`,
+`.openspec-kit/docs/pre-integration-check.md`, `docs/testing.md`, and the two
+skill edits. Each new passage was written in the producing conversation and
+compared with a plainer alternative; the plainer short forms were already used.
+Substantially retained: identifiers (`OSGK_LOCK_WAIT_FILE`, `timed-out`,
+`timeout-above-ceiling`, `waiting-since`), numbers and exact routing words,
+because they are machine-consumed or protected meaning. Reflowed paragraphs
+keep their meaning. No target is unresolved.
+
+## Remaining for later workflows
+
+- Human Acceptance 1 (upgrade notes are actionable) is pending.
+- Independent review is pending; the full declared pre-integration check runs at
+  Change Complete.

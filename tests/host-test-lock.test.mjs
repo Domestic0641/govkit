@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {mkdtempSync, rmSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
@@ -12,10 +12,12 @@ import {runTests, tierOptions} from '../scripts/test-rules.mjs';
 const modulePath = fileURLToPath(new URL('../scripts/host-test-lock.mjs', import.meta.url));
 
 // The runner sets OSGK_HOST_TEST_LOCK for every test process; remove it so
-// the lock logic is really exercised.
+// the lock logic is really exercised. The real integration check also sets
+// OSGK_LOCK_WAIT_FILE; remove it so simulated waits never reach its file.
 function cleanEnv() {
   const env = {...process.env};
   delete env.OSGK_HOST_TEST_LOCK;
+  delete env.OSGK_LOCK_WAIT_FILE;
   return env;
 }
 
@@ -50,6 +52,49 @@ test('a busy lock prints the holder line, waits for release and reports the wait
   assert.ok(waiter.waitedSeconds >= 1);
   assert.match(lines.join(''), /waited \d+ s for the host test lock/);
   waiter.release();
+}));
+
+test('a busy wait is reported through OSGK_LOCK_WAIT_FILE and added to earlier waits', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const waitFile = `${lockPath}.wait`;
+  writeFileSync(waitFile, '3');
+  const holder = await acquireHostTestLock({lockPath, env: cleanEnv(), cwd: '/holder/checkout', write() {}});
+  const pending = acquireHostTestLock({lockPath, env: {...cleanEnv(), OSGK_LOCK_WAIT_FILE: waitFile}, write() {}});
+  let content = '';
+  for (let waited = 0; !content.includes('waiting-since') && waited < 10000; waited += 50) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    content = readFileSync(waitFile, 'utf8');
+  }
+  assert.match(content, /^3 waiting-since \d+$/);
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  holder.release();
+  const waiter = await pending;
+  assert.equal(waiter.status, 'held');
+  const total = readFileSync(waitFile, 'utf8');
+  assert.match(total, /^\d+(\.\d+)?$/);
+  assert.ok(Number(total) >= 4.1, `the wait is added to the earlier 3 s: ${total}`);
+  assert.equal(existsSync(`${waitFile}.${process.pid}.tmp`), false);
+  waiter.release();
+}));
+
+test('without OSGK_LOCK_WAIT_FILE, or with a nested or free lock, no wait file is written', {skip: flockSkip}, withLockPath(async (lockPath) => {
+  const waitFile = `${lockPath}.wait`;
+  // Unset variable: a busy wait writes nothing anywhere.
+  const holder = await acquireHostTestLock({lockPath, env: cleanEnv(), cwd: '/holder/checkout', write() {}});
+  const pending = acquireHostTestLock({lockPath, env: cleanEnv(), write() {}});
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  holder.release();
+  (await pending).release();
+  assert.equal(existsSync(waitFile), false);
+  // Nested run: the marker skips the lock and the file.
+  const nested = await acquireHostTestLock({lockPath, env: {OSGK_HOST_TEST_LOCK: 'held', OSGK_LOCK_WAIT_FILE: waitFile}, write() {}});
+  assert.equal(nested.status, 'nested');
+  assert.equal(existsSync(waitFile), false);
+  // Free lock: no wait, so nothing is written.
+  // A fresh lock path avoids racing the previous holder's release.
+  const free = await acquireHostTestLock({lockPath: `${lockPath}.free`, env: {...cleanEnv(), OSGK_LOCK_WAIT_FILE: waitFile}, write() {}});
+  assert.equal(free.status, 'held');
+  assert.equal(existsSync(waitFile), false);
+  free.release();
 }));
 
 test('the marker skips the lock', withLockPath(async (lockPath) => {
@@ -111,7 +156,7 @@ test('the fast tier never waits on a held lock; heavy runs do', {skip: flockSkip
     assert.equal(holder.status, 'held');
     // Positive control: a run that takes the lock does wait behind the holder.
     let settled = false;
-    heavy = runTests({files: [], hostLock: {lockPath}, resolveBase}).then((code) => { settled = true; return code; });
+    heavy = runTests({files: [], hostLock: {lockPath, env: cleanEnv()}, resolveBase}).then((code) => { settled = true; return code; });
     for (let waited = 0; !/waiting for the host test lock/.test(stderr) && waited < 10000; waited += 50) {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }

@@ -10,7 +10,9 @@
 //   change; the reported tree id is the index tree (`git write-tree`).
 // - With `--ref`, the command runs in a temporary detached worktree outside the
 //   repository, and the worktree is removed in a `finally`.
-// - Only exit 0 within the timeout is `pass`. Everything else is not.
+// - Only exit 0 within the timeout is `pass`. Everything else is not. Host-lock
+//   waits that the command reports through `OSGK_LOCK_WAIT_FILE` extend the
+//   timeout; running past it is `timed-out`.
 
 import {createHash, randomUUID} from 'node:crypto';
 import {spawn, spawnSync} from 'node:child_process';
@@ -22,12 +24,13 @@ import {parseReadableYaml} from './agent-action-runtime/yaml.mjs';
 import {splitLines} from './line-endings.mjs';
 
 export const DECLARATION_PATH = '.osgk/integration-check.yaml';
-export const DEFAULT_TIMEOUT_SECONDS = 900;
-export const MAXIMUM_TIMEOUT_SECONDS = 3600;
+export const DEFAULT_TIMEOUT_SECONDS = 300;
+export const MAXIMUM_TIMEOUT_SECONDS = 600;
 export const OUTPUT_TAIL_LINES = 40;
 export const OUTPUT_TAIL_CHARACTERS = 4000;
+const CEILING_REASON = `timeout-above-ceiling: ${MAXIMUM_TIMEOUT_SECONDS} s maximum; lower timeout and report host-lock waits through OSGK_LOCK_WAIT_FILE (see .openspec-kit/docs/pre-integration-check.md#upgrade-notes)`;
 const DECLARATION_KEYS = ['version', 'command', 'timeout', 'reuse-practice-pass'];
-const statusExitCodes = Object.freeze({pass: 0, reused: 0, 'none-declared': 0, fail: 1, 'invalid-declaration': 1});
+const statusExitCodes = Object.freeze({pass: 0, reused: 0, 'none-declared': 0, fail: 1, 'timed-out': 1, 'invalid-declaration': 1});
 
 export function exitCodeForStatus(status) {
   return statusExitCodes[status] ?? 1;
@@ -97,9 +100,10 @@ export function parseDeclaration(text) {
   if (!Array.isArray(root.command) || root.command.length === 0) return {ok: false, reason: 'empty-command'};
   if (!root.command.every((item) => typeof item === 'string')) return {ok: false, reason: 'non-string-command'};
   const timeoutSeconds = root.timeout === undefined ? DEFAULT_TIMEOUT_SECONDS : root.timeout;
-  if (typeof timeoutSeconds !== 'number' || !Number.isInteger(timeoutSeconds) || timeoutSeconds < 1 || timeoutSeconds > MAXIMUM_TIMEOUT_SECONDS) {
+  if (typeof timeoutSeconds !== 'number' || !Number.isInteger(timeoutSeconds) || timeoutSeconds < 1) {
     return {ok: false, reason: 'bad-timeout'};
   }
+  if (timeoutSeconds > MAXIMUM_TIMEOUT_SECONDS) return {ok: false, reason: CEILING_REASON};
   if (root['reuse-practice-pass'] !== undefined && typeof root['reuse-practice-pass'] !== 'boolean') return {ok: false, reason: 'bad-reuse-practice-pass'};
   const reusePracticePass = root['reuse-practice-pass'] === undefined ? true : root['reuse-practice-pass'];
   return {ok: true, declaration: {version: 1, command: [...root.command], timeoutSeconds, reusePracticePass}};
@@ -126,6 +130,7 @@ function recordResult(fields) {
     durationMs: fields.durationMs ?? null,
     outputTail: fields.outputTail ?? '',
     reason: fields.reason ?? null,
+    ...(fields.lockWaitSeconds === undefined ? {} : {lockWaitSeconds: fields.lockWaitSeconds}),
     ...(fields.ref ? {ref: fields.ref} : {}),
     ...(fields.declarationFrom ? {declarationFrom: fields.declarationFrom} : {}),
     ...(fields.reusedFrom ? {reusedFrom: fields.reusedFrom} : {}),
@@ -168,43 +173,73 @@ function killTree(pid, child) {
   try { process.kill(-pid, 'SIGKILL'); } catch { try { child.kill('SIGKILL'); } catch { /* already gone */ } }
 }
 
+// The wait file holds the command's completed host-lock wait seconds, then
+// optionally `waiting-since <epoch-ms>` while a wait is in progress. Anything
+// unreadable or malformed counts as no wait.
+export function readLockWaitSeconds(file, now = Date.now()) {
+  let text;
+  try { text = readFileSync(file, 'utf8'); } catch { return 0; }
+  const match = /^\s*(\d+(?:\.\d+)?)(?:\s+waiting-since\s+(\d+))?\s*$/u.exec(text);
+  if (!match) return 0;
+  const completed = Number(match[1]);
+  const since = match[2] === undefined ? null : Number(match[2]);
+  return completed + (since === null ? 0 : Math.max(0, (now - since) / 1000));
+}
+
 async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
   const started = Date.now();
-  return new Promise((resolve) => {
-    const child = spawn(command[0], command.slice(1), {
-      cwd,
-      env,
-      detached: process.platform !== 'win32',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    const chunks = [];
-    const append = (chunk) => {
-      chunks.push(chunk);
-      if (chunks.length > 200) chunks.splice(0, chunks.length - 200);
-    };
-    let settled = false;
-    let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      killTree(child.pid, child);
-    }, timeoutSeconds * 1000);
-    const finish = (fields) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve({
-        ...fields,
-        timedOut,
-        output: Buffer.concat(chunks).toString('utf8'),
-        durationMs: Date.now() - started,
+  const waitDirectory = mkdtempSync(join(tmpdir(), 'osgk-lock-wait-'));
+  const waitFile = join(waitDirectory, 'lock-wait');
+  try {
+    return await new Promise((resolve) => {
+      const child = spawn(command[0], command.slice(1), {
+        cwd,
+        env: {...env, OSGK_LOCK_WAIT_FILE: waitFile},
+        detached: process.platform !== 'win32',
+        stdio: ['ignore', 'pipe', 'pipe'],
       });
-    };
-    child.stdout?.on('data', append);
-    child.stderr?.on('data', append);
-    child.on('error', (error) => finish({startError: error}));
-    // `close` waits for the pipes, so timed-out output is still captured.
-    child.on('close', (code, signal) => finish({exitCode: code, signal}));
-  });
+      const chunks = [];
+      const append = (chunk) => {
+        chunks.push(chunk);
+        if (chunks.length > 200) chunks.splice(0, chunks.length - 200);
+      };
+      let settled = false;
+      let timedOut = false;
+      let timer;
+      // When the timer fires, extend the deadline by the waits reported so far.
+      const arm = (delayMs) => {
+        timer = setTimeout(() => {
+          const remaining = started + timeoutSeconds * 1000 + readLockWaitSeconds(waitFile) * 1000 - Date.now();
+          if (remaining > 0) {
+            arm(remaining);
+            return;
+          }
+          timedOut = true;
+          killTree(child.pid, child);
+        }, delayMs);
+      };
+      arm(timeoutSeconds * 1000);
+      const finish = (fields) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve({
+          ...fields,
+          timedOut,
+          lockWaitSeconds: readLockWaitSeconds(waitFile),
+          output: Buffer.concat(chunks).toString('utf8'),
+          durationMs: Date.now() - started,
+        });
+      };
+      child.stdout?.on('data', append);
+      child.stderr?.on('data', append);
+      child.on('error', (error) => finish({startError: error}));
+      // `close` waits for the pipes, so timed-out output is still captured.
+      child.on('close', (code, signal) => finish({exitCode: code, signal}));
+    });
+  } finally {
+    rmSync(waitDirectory, {recursive: true, force: true});
+  }
 }
 
 async function prepareWorktree(root, options = {}) {
@@ -393,24 +428,23 @@ export async function runCheck({root, ref, declarationFrom, tree, practice, env 
 
 function finishRecord({fields, treeId, bytes, declaration, outcome}) {
   const outputTail = cleanOutputTail(outcome.output ?? '');
+  const lockWaitSeconds = Math.round(outcome.lockWaitSeconds ?? 0);
+  const base = {...fields, treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
+    durationMs: outcome.durationMs, outputTail, lockWaitSeconds};
   if (outcome.startError) {
-    return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
-      durationMs: outcome.durationMs, outputTail, reason: `start-failure:${outcome.startError.code ?? outcome.startError.message}`});
+    return recordResult({...base, status: 'fail', reason: `start-failure:${outcome.startError.code ?? outcome.startError.message}`});
   }
   if (outcome.timedOut) {
-    return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
-      durationMs: outcome.durationMs, outputTail, reason: `timeout:${declaration.timeoutSeconds}s`});
+    const waited = lockWaitSeconds > 0 ? ` (+${lockWaitSeconds} s lock wait)` : '';
+    return recordResult({...base, status: 'timed-out', reason: `timeout:${declaration.timeoutSeconds}s${waited}`});
   }
   if (outcome.signal && outcome.exitCode === null) {
-    return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
-      durationMs: outcome.durationMs, outputTail, reason: `terminated:${outcome.signal}`});
+    return recordResult({...base, status: 'fail', reason: `terminated:${outcome.signal}`});
   }
   if (outcome.exitCode === 0) {
-    return recordResult({...fields, status: 'pass', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
-      exitCode: 0, durationMs: outcome.durationMs, outputTail});
+    return recordResult({...base, status: 'pass', exitCode: 0});
   }
-  return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
-    exitCode: outcome.exitCode, durationMs: outcome.durationMs, outputTail,
+  return recordResult({...base, status: 'fail', exitCode: outcome.exitCode,
     reason: outcome.exitCode === null ? 'terminated' : `exit-code:${outcome.exitCode}`});
 }
 

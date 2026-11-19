@@ -296,7 +296,7 @@ with these exact values:
    Leave the change active and record its evidence before stopping. A setup
    failure requires its exact prerequisite; never bypass the rehearsal.
    On `integration-check-failed`, restore and record as above, then route by the
-   run records. A `fail`, or an `invalid-declaration` held by the change branch,
+   run records. A `fail` or `timed-out`, or an `invalid-declaration` held by the change branch,
    is a delivery defect: return the change to Change Execute, whose correction
    then follows the stale-review rule and returns here, where this step restarts
    from the beginning. An `invalid-declaration` held only by **T**, with no
@@ -401,8 +401,17 @@ with these exact values:
 9. Record every actual archive, specification, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
 10. Create completion checkpoint **C** as the authorized descendant of accepted
-   checkpoint **A** through the checkpoint procedure. Verify **A** remains
-   unchanged and **A..C** contains only the authorized completion effects.
+   checkpoint **A** through the checkpoint procedure. Within **C**, perform
+   large-test disposal: using the project's size declaration, list the large
+   test files the change added (present in **A**, absent from the merge base
+   with the default branch), delete each whose path the plan does not name as
+   the route's one allowed large test, and record each deleted path in
+   `evidence.md` with **A** as the commit that held it. A project that declares
+   no sizes or has no such file deletes and records nothing. Large tests are
+   never in the change lane, so the practice archive and pre-integration check
+   do not depend on whether the deletion has happened yet. Verify **A** remains
+   unchanged and **A..C** contains only the authorized completion effects,
+   including large-test disposal.
    Follow first-parent history from **C** to **A**. A mechanical merge of **T**
    is an authorized effect only with its class/verification record. For each,
    verify `git diff <T> <merge>` touches only change-owned and classed paths;
@@ -462,7 +471,7 @@ with these exact values:
     check. Record **X** (step 5's checked tree), **I**, **T** and every run's
     record. Every result must be `pass`, `reused` or waived. When neither declares
     a check, record `pre-integration check: none declared` once and continue.
-    A `fail` or `invalid-declaration` stops before any integration effect:
+    A `fail`, `timed-out` or `invalid-declaration` stops before any integration effect:
     record the full result, commit
     `complete: recovery checkpoint after pre-integration check failure for <name>`,
     record a stop of kind `pre-integration-check` in the archived `evidence.md`,

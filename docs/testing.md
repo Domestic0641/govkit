@@ -199,9 +199,10 @@ Each OSGK heavy run is one test group in that rule's sense: one `runTests`
 call (which itself starts a `node --test` process per size). Its limits are
 these: the 240 s lane timeout fails the run after it ends but does not stop
 it; each `node --test` process is stopped by its per-file timeout; and the
-pre-integration check is also stopped by its 900 s check timeout. The lock is
-taken after the static check and size refusal, before the lane timer starts,
-so waiting does not count toward lane time.
+pre-integration check is also stopped by its 600 s check timeout, which excludes
+time spent waiting for the lock. The lock is taken after the static check and
+size refusal, before the lane timer starts, so waiting does not count toward
+lane time.
 
 - **Holder note:** the holder writes `/tmp/host-test.lock.note` (checkout,
   branch, start time). A run that finds the lock busy prints
@@ -221,8 +222,11 @@ so waiting does not count toward lane time.
 - **Holder line limits:** for a run started with `--ref` (such as the
   pre-integration check), the note shows the temporary worktree path and `HEAD`
   rather than the original checkout and branch.
-- **Timeout:** the wait still counts against the 900 s integration-check
-  timeout, which is unchanged.
+- **Timeout:** the wait does not count against the 600 s integration-check
+  timeout. The runner reports its waits through the file named in
+  `OSGK_LOCK_WAIT_FILE`, which the check helper reads when its timer fires (a
+  wait still in progress is recorded as `waiting-since`). Tests of the lock
+  remove this variable from their environment.
 
 This is a stopgap until roadmap Item 5b. It adds no queue order, position,
 estimate or status command.

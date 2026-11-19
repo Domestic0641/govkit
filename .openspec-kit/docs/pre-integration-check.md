@@ -15,41 +15,66 @@ Add `.osgk/integration-check.yaml` to the project and commit it:
 ```yaml
 version: 1
 command: [node, scripts/pre-integration-check.mjs]
-timeout: 900
+timeout: 300
 reuse-practice-pass: true
 ```
 
 - `version` must be `1`.
 - `command` is a non-empty list of argv strings, run directly with no shell.
   A project that needs several steps points `command` at its own script.
-- `timeout` is optional: positive whole seconds, default `900`, maximum `3600`.
+- `timeout` is optional: positive whole seconds, default `300`, maximum `600`.
+  Time the command spends waiting for the host test lock does not count; see
+  [Report lock waits](#report-lock-waits).
 - `reuse-practice-pass` is optional: `true` (the default) or `false`. Set it to
   `false` when the check reads change evidence, `HEAD`, history, refs, time or
   the environment, or anything else that can differ between the practice run
   and the final run. See [When the Kit runs it](#when-the-kit-runs-it).
 
-Any other key, a missing or wrong `version`, an empty or non-string `command`,
-an out-of-range `timeout`, or a `reuse-practice-pass` that is not a boolean makes the declaration invalid, and the helper
-reports `invalid-declaration` with the reason.
+Any other key, a missing or wrong `version`, an empty or non-string `command`, a
+`timeout` that is not a positive whole number, or a `reuse-practice-pass` that
+is not a boolean makes the declaration invalid, and the helper reports
+`invalid-declaration` with the reason. A `timeout` above `600` is
+`invalid-declaration` with the reason `timeout-above-ceiling`; see [Upgrade
+notes](#upgrade-notes).
 
 ## What the result means
 
 `./osgk integration-check run` prints one record: `status`, the checked tree
 id, a digest of the declaration, the command, the exit code, the duration, a
-short sanitized output tail and a reason.
+short sanitized output tail, the seconds waited for the host lock
+(`lockWaitSeconds`) and a reason.
 
 | Status | Meaning |
 | --- | --- |
 | `pass` | The command exited `0` within its timeout. |
 | `reused` | A matching earlier pass stood for this tree; nothing ran. The record names `reusedFrom` and the reason. |
-| `fail` | Non-zero exit, timeout, start failure or a dirty checkout. |
+| `fail` | Non-zero exit, start failure or a dirty checkout. |
+| `timed-out` | The command ran past its timeout, after adding the lock-wait seconds it reported. Handled like `fail`. |
 | `none-declared` | No declaration exists; nothing ran. Not a failure. |
 | `invalid-declaration` | The file is malformed; nothing ran. |
 
 The helper exits `0` for `pass`, `reused` and `none-declared`, and non-zero
-otherwise. Only `pass` is a pass: a `reused` result is recorded as `reused from
-<practice tree id>`, never as a pass on the new tree. When `--practice` is given
-and the check runs, the record also carries `reuse: {applied: false, reason}`.
+otherwise, including `timed-out`. Only `pass` is a pass: a `reused` result is
+recorded as `reused from <practice tree id>`, never as a pass on the new tree.
+When `--practice` is given and the check runs, the record also carries `reuse:
+{applied: false, reason}`.
+
+## Report lock waits
+
+A project whose check waits for a shared host test lock can keep that time out
+of the timeout. The Kit puts the path of a fresh temporary file in the
+environment variable `OSGK_LOCK_WAIT_FILE`. The command writes into it the
+total seconds it has waited for the lock: a number for completed waits,
+followed by `waiting-since <epoch-ms>` while a wait is in progress (for
+example `12.4 waiting-since 1763520000000`). Write it atomically (write a
+sibling file, then rename).
+
+When the timer fires, the Kit reads the file. If the timeout plus the reported
+seconds is still ahead, it waits again; otherwise it stops the command and
+reports `timed-out`. It never polls. A missing, unreadable or malformed file
+counts as no wait, so a command that never writes it is timed by wall clock.
+The extension has no cap. The record's `lockWaitSeconds` and the CLI line
+`lock wait: N s` show the seconds reported.
 
 ## When the Kit runs it
 
@@ -88,8 +113,8 @@ result is recorded in `evidence.md`.
 
 - **Before the real archive** the change stays active. Complete restores any
   prepared roadmap file, records the result, and routes the defect: a failing
-  command, or an invalid declaration held by the change branch, returns to
-  Change Execute; an invalid declaration held only by `T` is a
+  or timed-out command, or an invalid declaration held by the change branch,
+  returns to Change Execute; an invalid declaration held only by `T` is a
   project-configuration stop for the owner.
 - **After the real archive** the change is already archived on its own
   unintegrated branch, so the recovery below applies.
@@ -111,6 +136,23 @@ checks that correction; Complete resumes at the
 pre-integration step with the correction as the tree it integrates. A fix that
 would change accepted requirements needs a new change, and the change is never
 unarchived.
+
+## Upgrade notes
+
+The maximum `timeout` is now `600` (it was `3600`) and the default is `300`
+(it was `900`). A declaration above `600` is `invalid-declaration` with the
+reason `timeout-above-ceiling` until the project migrates. Choose one route:
+
+- **Adopt the wait file and lower the timeout.** Make the check's runner write
+  its host-lock waits to `OSGK_LOCK_WAIT_FILE` (see
+  [Report lock waits](#report-lock-waits)), then declare a `timeout` of at most
+  `600`.
+- **Hold the Kit version** until the project is ready to migrate.
+- **Shorten the check.** If the run exceeds 600 s even without lock waits,
+  shorten it or move large tests to a slow lane.
+
+For example, dagster-etl declares `timeout: 3600`. Whether its run without lock
+waits fits in 600 s is unverified, so it may need the third route.
 
 ## No declaration
 
