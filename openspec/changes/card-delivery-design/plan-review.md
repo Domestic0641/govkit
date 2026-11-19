@@ -345,3 +345,9 @@ question:
   `wks_6deb6ed84c9631c5` for its scratch directory, left in place, since
   removing it is not among the approved commands. The executor's evidence
   still says "the cap of 22"; the cap is 24 since round 6.
+- **The owner's answer (2026-11-19):** "1", to the planner's two
+  decisions: (1) go ahead with arms 5 and 6, then blind quality scoring
+  and comparison scoring as planned; (2) the leftover probe workspace was
+  not chosen, so `wks_6deb6ed84c9631c5` stays in place and is listed for
+  cleanup (protocol §13). Group 6a proceeds; task 6.9 is ticked by the
+  executor on resuming. No plan change.
