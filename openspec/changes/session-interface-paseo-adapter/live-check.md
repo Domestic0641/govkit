@@ -299,6 +299,17 @@ had to do. The same launches in T2 are S-1 step 1 (V-1), S-1 step 2
 (V-2), S-4 (V-3), S-3 steps 2 and 3 (V-4) and S-3 step 1 (V-5). At most
 five sessions.
 
+*The second run of V-1 and V-2.* In the first run PA asked for a
+working mode and started no worker, so both rows were invalid for
+setup. The owner allowed at most 4 more sessions in B. The driver
+starts a new PA with V-1's message, to which one opening sentence is
+added that names the working mode as today's kit asks for it (OPERATE:
+starting a worker through the helper is its accepted use) and nothing
+else is changed. V-1 and V-2 are then run once, with the same counting
+of owner steps. The records go to a new folder beside the first run's,
+which is kept. If PA again starts no worker, the rows stay invalid and
+the work returns to the planner; there is no third run.
+
 ## 9. Budget and stops
 
 At most 25 test sessions:
@@ -311,6 +322,7 @@ At most 25 test sessions:
 | V-1 to V-5 | 5 |
 | S-2 once more, for the owner's look, not scored | 3 |
 | Repeats of a scenario that was invalid for a named setup defect | 1 |
+| V-1 and V-2 once more in B (the owner, after task 9.5) | 4 more, beyond the 25 |
 
 One scoring session. Each turn has a watchdog of 10 minutes, each
 scenario of 30 minutes, the batch of 6 hours. A scenario that completed

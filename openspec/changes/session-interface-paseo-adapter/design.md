@@ -781,7 +781,10 @@ both stay as they are.
     change's worktree, as a work session of this change.
 - **Paid model calls:** at most 25 test sessions on
   `claude-bridge/claude-sonnet-5-5` at `low` (the protocol, section 9,
-  gives the count for each use), and one scoring session. *Limits:* 10
+  gives the count for each use), and one scoring session. After the
+  escalation of task 9.5 the owner allowed at most 4 more test sessions
+  in B on the same pair, to run V-1 and V-2 once more, and a second
+  sitting of the scoring session for those two rows. *Limits:* 10
   minutes for each turn, 30 minutes for each scenario, 6 hours for the
   batch. *Retries:* a scenario that completed and failed is never run
   again; a scenario that was invalid for a named setup defect is run

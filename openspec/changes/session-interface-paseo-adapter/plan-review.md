@@ -353,3 +353,13 @@ Execute session resumes at task 8.2.
 **Result:** not stable until the owner answers point 2. Point 1's
 correction is recorded and waits for the same executor launch, because
 the plan and the executor share one worktree.
+
+### The owner's answer on point 2 (2026-11-19)
+
+"Approve", to the recommended choice: at most 4 more test sessions in B
+on Sonnet 5.5 `low`, and the two rows scored. Recorded in
+`confirmed-meaning.md` (last section), the design's "Effect envelope",
+the protocol's sections 8 and 9, and new task 9.7. Coverage `bounded`;
+strict validation is valid.
+
+**Result: stable.** A fresh Change Execute session resumes at task 9.6.

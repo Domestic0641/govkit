@@ -142,7 +142,9 @@ Develop lane"):
   owner, at Plan Review).
 - Live test sessions: at most 25 short sessions on
   `claude-bridge/claude-sonnet-5-5` at `low` (message 5, "Live-run
-  effects").
+  effects"), and at most 4 more in the baseline checkout on the same
+  pair (the owner, after the escalation of task 9.5; see the last
+  section).
 - The scoring session: `claude-bridge/claude-fable-5-2` at `medium` (the
   owner, at Plan Review).
 
@@ -316,3 +318,19 @@ read it as "Approve" (message 6).
 2026-11-19 03:19 UTC.
 
 > Appprhe . And use fable 5.2 for planning , opus high for plan review and opus low for execution
+
+## The owner's answer after the escalation of task 9.5, 2026-11-19
+
+The planner reported that two of the five baseline launches, V-1 and
+V-2, were not measured, because the first message named no working
+mode, and that one session of the budget was left. It asked the owner
+to choose: (1) allow at most 4 more test sessions in the baseline
+checkout on Sonnet 5.5 low, with a first message that names the working
+mode, and have the scoring session score those two rows (recommended);
+or (2) accept the comparison on three launches.
+
+The owner:
+
+> Approve
+
+The planner reads this as approval of the recommended choice, 1.
