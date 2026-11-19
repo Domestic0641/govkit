@@ -143,7 +143,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   commit; make the `steps` baseline outputs into
   `C/live-check/baseline-outputs/steps/` and commit them; record the
   freeze for this tip.
-- [ ] 5.5 The setup session for `steps` (protocol §5a). A failure returns
+- [x] 5.5 The setup session for `steps` (protocol §5a). A failure returns
   to the planner (protocol §11).
 - [ ] 5.6 Counted runs `s-1`, `s-2`, then counts and records as 4.3.
 
