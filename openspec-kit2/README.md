@@ -237,6 +237,7 @@ Each is run inside an agent session with a label, in three forms:
 ```
 osgk <action> [<idea slug>]                     start the action, or enter it again
 osgk <action> --part <n>                        print part n of the card
+osgk <action> --step <n> [--part <k>]           print step n (comparison mode steps)
 osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]
 ```
 
@@ -254,10 +255,17 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
 - **A comparison mode** (change `card-delivery-design`, W3; removed with the
   choice of one design). The file `osgk-delivery-mode` in the repository's git
   common directory holds one word that selects how a card is delivered:
-  `parts` (as above; also with no file) or `by-name`. Under `by-name` the card
-  prints no rule text: "Rules this card cites" gives one line for each rule
-  and the agent prints a rule with `osgk rule <id>…` before the step that cites
-  it. Any other word is refused, naming the file. In every mode the standing
+  `parts` (as above; also with no file), `by-name` or `steps`. Under `by-name`
+  the card prints no rule text: "Rules this card cites" gives one line for each
+  rule and the agent prints a rule with `osgk rule <id>…` before the step that
+  cites it. Under `steps` a start prints an outline (the run block, the
+  purpose, the procedure as one line for each step, the routes) and the agent
+  fetches each step with `--step <n>`, which prints that step with its
+  templates, facts, helpers and rules (a rule in full at the first step that
+  cites it); `--step <n>` is refused `step-not-read` until step n−1 is whole in
+  the session's record, and a route is refused until the outline and every step
+  fetched are whole, a step not yet fetched not blocking it. Any other word is
+  refused, naming the file. In every mode the standing
   line in `AGENTS.md` and the refusal of a cut `osgk rule` call hold.
 
 Routes to an action that is not built yet (`change.write`,

@@ -122,7 +122,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 5. Arm 3: an outline, then one step at a time
 
-- [ ] 5.1 Build mode `steps` as design D5 gives it: the outline; `--step
+- [x] 5.1 Build mode `steps` as design D5 gives it: the outline; `--step
   <n>` with its contents, its closing line and its parts when over the
   limit; the start renders and writes every step output at once;
   `step-not-read`; the route check over the outline and every step
@@ -130,14 +130,14 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   step 0 (design D3). Add `--step` to `K/bin/action.mjs`'s usage line and
   to `K/README.md` where `--part` is described, marked as a comparison
   mode.
-- [ ] 5.2 Tests (AE 2 and AE 3) for the four actions under `steps`: the
+- [x] 5.2 Tests (AE 2 and AE 3) for the four actions under `steps`: the
   outline and each step hold what D5 lists; each output is at most
   40,000 bytes; a rule cited by two steps is printed in full only at the
   first; `--step 3` before step 2 is whole in the record is refused, and
   is accepted after; a route is refused while a printed step is not
   whole, and passes with steps not yet fetched (an early route); a cut
   `--step` is refused.
-- [ ] 5.3 Run `same-outputs.mjs` for `parts` and `by-name` (protocol §4
+- [x] 5.3 Run `same-outputs.mjs` for `parts` and `by-name` (protocol §4
   check 6); name any difference in `evidence.md`.
 - [ ] 5.4 Known answers 4 and 5 for `steps`. The checkers are clean;
   commit; make the `steps` baseline outputs into

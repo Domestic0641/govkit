@@ -980,6 +980,113 @@ await group(14, 'W3: mode by-name: no rule text on a card, a line for each cited
   return p;
 });
 
+// Group 15 (W3, arm 3): mode `steps` (design D5) for the four actions: the outline and each step hold what D5 lists, every output is
+// within 40,000 bytes, a rule is in full only at the first step that cites it, `--step` waits for the step before it (`step-not-read`),
+// a route waits for the outline and every step fetched (and not for a step not fetched), and a cut `--step` is refused.
+await group(15, 'W3: mode steps: the outline and each step, sizes, a rule in full once, step order, the route check, a cut --step refused', async () => {
+  const p = [], FW = await imp('bin/lib/framework.mjs'), doc = FW.load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
+  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g15-tmp')};
+  const heads = text => [...text.matchAll(/^## Rule `([^`]+)` · /gm)].map(m => m[1]);
+  const printedUnits = (action, list) => list.flatMap(u => Array.from({length: u.bodies.length}, (_, i) => D.renderUnitPart(u, u.bodies, i + 1, action)));
+  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
+    const a = doc.actions.find(x => x.id === action), N = a.steps.length, built = R.renderCard(doc, action, tpl, {});
+    const {outline, steps} = R.renderSteps(doc, action, tpl), staticIds = new Set(R.staticItems(doc).map(x => x.id));
+    // -- the outline
+    expect(p, steps.length === N, `${action}: ${steps.length} steps, not ${N}`);
+    expect(p, outline.startsWith('<!-- slot: run block -->\n') && outline.includes(`# Action: ${a.id} · ${a.title}\n`) && outline.includes('## Purpose\n') && outline.includes('# How to work this action\n') && outline.includes('<!-- slot: open items -->') && outline.includes('# Always-on rules\n'), `${action}: the outline lacks the run block, Purpose, How to work, the open items slot or the always-on list`);
+    a.steps.forEach((s, i) => expect(p, outline.includes(`\n${i + 1}. ${s.type} \`${s.label}\` · `), `${action}: the outline has no line for step ${i + 1}`));
+    expect(p, !/^ {3}- (Ref|Produces|Stop|Ask|Options):/m.test(outline) && !/^## Rule `/m.test(outline) && !/^## Template: /m.test(outline) && !outline.includes('# Facts\n'), `${action}: the outline holds a step's fields, a rule, a template or a fact`);
+    expect(p, outline.includes('# Routes\n') && a.routes.every(r => outline.includes(`- **${r.name}** → ${r.to}\n`)), `${action}: the outline lacks the routes`);
+    for (const r of a.routes) if (r.command) expect(p, outline.includes(`## Command \`${r.command}\` · `), `${action}: the outline lacks the command ${r.command}`);
+    expect(p, outline.endsWith(`\nFetch step 1 now: ./osgk ${action} --step 1\n`), `${action}: the outline does not end with the fetch line`);
+    // -- each step: its text, templates, facts, helpers, closing line
+    a.steps.forEach((s, i) => {
+      const t = steps[i], where = `${action} step ${i + 1}`;
+      expect(p, t.startsWith(`# Step ${i + 1} of ${N} · ${s.label}\n`) && FW.stepLines(s, i).every(l => t.includes(l + '\n')), `${where}: the step's own lines are not on it`);
+      for (const r of s.produces ?? []) expect(p, t.includes(`## Template: \`${r.id}\` › ${r.entry}\n`), `${where}: no template for ${r.id} › ${r.entry}`);
+      for (const f of s.ref.facts) expect(p, t.includes(`## \`${f}\` · `) && t.includes(`<!-- slot: fact ${f} -->`), `${where}: fact ${f} is not on it with its slot`);
+      for (const h of s.ref.helpers) expect(p, t.includes(`\`${h}\``), `${where}: helper ${h} is not on it`);
+      expect(p, t.endsWith(i < N - 1 ? `\nNext: ./osgk ${action} --step ${i + 2}\n` : '\nThis was the last step; the routes are in the outline.\n'), `${where}: the closing line is wrong`);
+      expect(p, !t.includes('osgk-unit'), `${where}: a marker line is in the step`);
+    });
+    // -- a rule is in full at one step only, and every rule the built card prints in full is in full at a step
+    const inFull = steps.flatMap(heads), asBuilt = heads(built).filter(id => !staticIds.has(id));
+    expect(p, new Set(inFull).size === inFull.length, `${action}: a rule is in full at two steps: ${inFull.filter((x, i) => inFull.indexOf(x) !== i)}`);
+    for (const id of asBuilt) expect(p, inFull.includes(id), `${action}: ${id} is in full on the card and at no step`);
+    const cites = (s, i, id) => s.ref.rules.includes(id) || R.namedRules(doc, FW.stepLines(s, i).join('\n')).includes(id);   // by Ref or by its id in the step's text
+    for (const id of a.steps.flatMap(s => s.ref.rules).filter(id => !staticIds.has(id))) {   // each cited rule is in full at the first step that cites it, and not at a later one
+      const first = a.steps.findIndex((s, i) => cites(s, i, id));
+      expect(p, steps.findIndex(t => heads(t).includes(id)) === first, `${action}: ${id} is not in full at step ${first + 1}, the first step that cites it`);
+    }
+    const twice = [...new Set(a.steps.flatMap(s => s.ref.rules))].filter(id => !staticIds.has(id)).find(id => a.steps.filter((s, i) => cites(s, i, id)).length > 1);
+    if (twice) { const second = a.steps.findIndex((s, i) => cites(s, i, twice) && i > a.steps.findIndex((x, j) => cites(x, j, twice))); expect(p, steps[second].includes(`(\`${twice}\`): `) && !heads(steps[second]).includes(twice), `${action}: ${twice}, cited again at step ${second + 1}, is not one line there`); }
+    // -- a held rule is a line at its first step, not in full
+    const held = asBuilt[0], hs = R.renderSteps(doc, action, tpl, {given: [held]});
+    expect(p, !hs.steps.some(t => heads(t).includes(held)) && hs.steps.some(t => t.includes('## Rules given in full earlier in this session') && t.includes(`(\`${held}\`): `)), `${action}: a held rule ${held} is still in full or has no line`);
+    // -- sizes: the outline is one part; no printed output is over 40,000 bytes or 1,500 lines; the parts rejoin to the step
+    const ref = `g15-${action}`, file = fixtureSession(join(TMP, `g15-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []});
+    const d = D.deliverSteps({reference: ref, action, steps: N, env, make: line => D.stepsText(outline.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), steps)});
+    expect(p, d.parts === N && d.text.includes(`\ndelivery: outline and ${N} steps\n`) && d.output.startsWith(`outline of ${action}, `) && d.output.endsWith(`start the action again plainly: ./osgk ${action} <idea slug>\n`), `${action}: the start does not print the outline, or the run block's delivery line is wrong`);
+    const units = D.unitsOf(d.text);
+    expect(p, units.steps.length === N && units.steps.every((t, i) => t === steps[i]) && units.outline.startsWith('<!-- run block -->'), `${action}: the card file does not hold the outline and the steps as made`);
+    const dir = A.requestDir(ref, env), list = [{name: 'the outline', step: 0, of: N, bodies: D.splitBodies(units.outline)}, ...units.steps.map((t, i) => ({name: `step ${i + 1}`, step: i + 1, of: N, bodies: D.splitBodies(t)}))];
+    expect(p, list[0].bodies.length === 1, `${action}: the outline is more than one part`);
+    for (const t of printedUnits(action, list)) expect(p, Buffer.byteLength(t) <= D.MAX_BYTES && t.split('\n').length - 1 <= D.MAX_LINES, `${action}: an output is over 40,000 bytes or 1,500 lines`);
+    list.slice(1).forEach(u => expect(p, u.bodies.join('') === units.steps[u.step - 1], `${action}: the parts of step ${u.step} do not rejoin to it`));
+    // -- step order: step n waits for step n-1 whole (every part of it)
+    const stepOut = (n, k = 1, entries = null) => D.stepOf({reference: ref, action, n, k, entries, place: 'x', env});
+    const rec = () => GV.recordEntries(file);
+    expect(p, stepOut(1).output === D.renderUnitPart(list[1], list[1].bodies, 1, action), `${action}: --step 1 does not print step 1 as the card file has it`);
+    if (N > 2) {
+      let r = stepOut(3, 1, rec()); expect(p, r.refused?.startsWith('step-not-read (retry-safe): step 3 waits for step 2') && r.refused.includes(`./osgk ${action} --step 2`), `${action}: --step 3 before step 2 is not refused step-not-read: ${r.refused?.slice(0, 100)}`);
+      const all2 = printedUnits(action, [list[2]]);
+      const cut = all2[0].split('\n'); toolResult(file, cut.slice(0, Math.floor(cut.length / 2)).join('\n'));   // step 2 cut
+      r = stepOut(3, 1, rec()); expect(p, !!r.refused && /of \d+ lines/.test(r.refused), `${action}: --step 3 after a cut step 2 is not refused with the lines seen: ${r.refused?.slice(0, 100)}`);
+      for (const t of all2) toolResult(file, t);
+      r = stepOut(3, 1, rec()); expect(p, !r.refused && r.output === D.renderUnitPart(list[3], list[3].bodies, 1, action), `${action}: --step 3 is refused after step 2 is whole: ${r.refused}`);
+      r = D.stepOf({reference: ref, action, n: 3, entries: null, place: 'x', env}); expect(p, r.refused?.startsWith('no-session-record (stop)'), `${action}: --step 3 with no record: ${r.refused?.slice(0, 80)}`);
+    }
+    expect(p, (() => { try { stepOut(N + 1); } catch (e) { return e.message.startsWith(`no step ${N + 1}`); } })(), `${action}: a step past the last is not refused`);
+    expect(p, (() => { try { D.partOf(ref, 1, action, env); } catch (e) { return e.message.includes('steps'); } })(), `${action}: --part on a steps card is not refused`);
+    // -- the route check: the outline whole; a printed step whole; a step not fetched does not block it
+    const rfile = fixtureSession(join(TMP, `g15-r-${action}`), {cwd: TMP, reference: ref, id: ref, states: []}), chk = () => D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(rfile), env});
+    let cc = chk(); expect(p, !cc.ok && cc.message.startsWith('card-not-read (retry-safe)') && cc.message.includes('the outline: not in the session') && cc.message.includes(`./osgk ${action} one`), `${action}: a route with nothing read: ${cc.message?.slice(0, 120)}`);
+    const ocut = d.output.split('\n'); toolResult(rfile, ocut.slice(0, 20).join('\n'));
+    cc = chk(); expect(p, !cc.ok && /the outline: 20 of \d+ lines/.test(cc.message), `${action}: a cut outline: ${cc.message?.slice(0, 120)}`);
+    toolResult(rfile, d.output); cc = chk(); expect(p, cc.ok, `${action}: a route with the outline whole and no step fetched is refused (an early route): ${cc.message}`);
+    const s1 = printedUnits(action, [list[1]]);
+    toolResult(rfile, s1[0].split('\n').slice(0, 30).join('\n'));
+    cc = chk(); expect(p, !cc.ok && cc.message.includes('step 1') && cc.message.includes(`./osgk ${action} --step 1`) && !cc.message.includes('step 2'), `${action}: a route with step 1 cut: ${cc.message?.slice(0, 160)}`);
+    for (const t of s1) toolResult(rfile, t); cc = chk(); expect(p, cc.ok, `${action}: a route after step 1 is whole is refused: ${cc.message}`);
+    // a compaction does not undo a whole output; a route call's own result holds it too
+    expect(p, D.cardCheck({reference: ref, action, slug: 'one', entries: null, place: 'x', env}).message?.startsWith('no-session-record (stop)'), `${action}: no record is not refused no-session-record`);
+  }
+  // -- a real start in mode steps, and the commands through `action.mjs`
+  const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|BASH_ENV$|ENV$|BASH_FUNC_)/.test(k)));
+  const repo = scratchRepo(join(TMP, 'g15-repo')), ref = 'sess-15', file = fixtureSession(join(TMP, 'g15-sessions'), {cwd: repo, reference: ref, id: ref, states: []});
+  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n'); writeFileSync(join(repo, '.git', 'osgk-delivery-mode'), 'steps\n');
+  const cenv = {...base, PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'g15-tmp2')}, cdir = A.requestDir(ref, cenv);
+  mkdirSync(cdir, {recursive: true}); writeFileSync(join(cdir, 'ready'), 'osgk-session-store/1\n');
+  const act = join(K, 'bin/action.mjs'), run = args => spawnSync(process.execPath, [act, ...args], {encoding: 'utf8', cwd: repo, env: cenv});
+  let r = run(['idea.intent', 'one']);
+  expect(p, r.status === 0 && /^outline of idea\.intent, \d+ lines: /m.test(r.stdout) && r.stdout.includes('delivery: outline and 7 steps') && r.stdout.includes('Fetch step 1 now: ./osgk idea.intent --step 1') && !r.stdout.includes('# Rules in full') && !r.stdout.includes('osgk-unit') && !r.stdout.includes('<!-- slot'), `a start in steps mode: ${r.status} ${r.stderr.slice(0, 100)} ${r.stdout.slice(0, 100)}`);
+  toolResult(file, r.stdout);
+  r = run(['idea.intent', '--step', '3']); expect(p, r.status === 1 && r.stderr.startsWith('step-not-read (retry-safe): step 3 waits for step 2'), `--step 3 first through the command: ${r.status} ${r.stderr.slice(0, 120)}`);
+  r = run(['idea.intent', '--step', '1']); expect(p, r.status === 0 && r.stdout.startsWith('step 1 of 7, ') && r.stdout.includes('# Step 1 of 7 · read-context') && r.stdout.includes('# Facts') && !r.stdout.includes('<!-- slot: fact project.inventory -->'), `--step 1 through the command: ${r.status} ${r.stderr.slice(0, 120)}`);
+  toolResult(file, r.stdout); const s2 = run(['idea.intent', '--step', '2']); expect(p, s2.status === 0 && s2.stdout.startsWith('step 2 of 7, '), `--step 2 after step 1 whole: ${s2.status} ${s2.stderr.slice(0, 120)}`);
+  r = run(['idea.intent', '--step', '9']); expect(p, r.status === 1 && r.stderr.startsWith('no-step (stop): no step 9'), `--step 9: ${r.status} ${r.stderr.slice(0, 100)}`);
+  r = run(['idea.intent', '--step', 'x']); expect(p, r.status === 2, `--step x: ${r.status}`);
+  r = run(['idea.intent', '--part', '1']); expect(p, r.status === 1 && r.stderr.includes('delivered in steps'), `--part on a steps card: ${r.status} ${r.stderr.slice(0, 100)}`);
+  // a cut --step prints only the refusal and exits non-zero; the same for a start, which stays as the other modes' (group 4)
+  const q = a => `'${a.replace(/'/g, `'\\''`)}'`, OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
+  for (const [tail, where, piped] of [['| head -3', '"head"', true], ['> /dev/null', 'the null device', false]]) {
+    const c = spawnSync('bash', ['-c', `${q(process.execPath)} ${q(act)} idea.intent --step 1 ${tail}; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env: cenv});
+    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk idea.intent --step 1`;
+    expect(p, c.stderr.split('\n').includes(line) && (!piped || c.stdout.trim() === line) && /status=[1-9]/.test(c.stderr), `--step 1 ${tail}: not refused output-cut: ${c.stdout.slice(0, 80)} | ${c.stderr.slice(0, 100)}`);
+  }
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
