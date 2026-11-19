@@ -170,7 +170,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   the `steps` outputs are unchanged since 5.4 (make its baseline at 5.4
   in the same way). Known answers 4 and 5 for `harness`. The checkers are
   clean; commit; record the freeze for this tip.
-- [ ] 6.7 The setup session for `harness` (protocol §5a). Install the kit
+- [x] 6.7 The setup session for `harness` (protocol §5a). Install the kit
   into T so that T's Pi sessions load the extension, as
   `K/docs/test-environment.md` gives it. A failure returns to the planner
   (protocol §11).
