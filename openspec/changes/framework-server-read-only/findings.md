@@ -32,3 +32,7 @@ workers drawn, server excluded from both release paths.
 **Human Acceptance (owner):** restart the served copy
 (`systemctl --user restart osgk-framework.service`, per evidence 4.3) and
 read the page at `framework.donorinsight.org`.
+
+## Owner acceptance
+
+Owner, 2026-11-19, in reply to the acceptance request after round 1: "approve." Change Complete authorized.
