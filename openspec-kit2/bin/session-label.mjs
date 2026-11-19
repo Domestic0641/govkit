@@ -12,7 +12,8 @@ const USAGE = `usage: ${NAME} [show] | set <label lines, as arguments or on stan
 const refuse = (line, code = 1) => { const c = contractBlock('session-label'); console.error(line + (c ? `\n${c}` : '')); process.exit(code); };
 
 const [verb = 'show', ...args] = process.argv.slice(2);
-if (verb === 'help' || verb === '--help') { console.log(withContract(USAGE, 'session-label')); process.exit(0); }
+const isHelp = a => a === 'help' || a === '--help';
+if (isHelp(verb) || (['show', 'set', 'clear'].includes(verb) && isHelp(args[0]))) { console.log(withContract(USAGE, 'session-label')); process.exit(0); }
 if (!['show', 'set', 'clear'].includes(verb)) refuse(`unknown verb "${verb}"\n${USAGE}`, 2);
 
 const me = caller();

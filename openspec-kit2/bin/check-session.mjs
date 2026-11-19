@@ -116,6 +116,12 @@ async function labelCommandProblems(env) {
   expect(p, r.status === 0 && first(r.out) === 'replaced:\nmode: GOVERNED\ntarget: idea export-formats\naction: idea.research', `clear prints: ${first(r.out)}`);
   const cleared = A.pendingRequests('ses-1', env).at(-1);
   expect(p, cleared.state.label === null && !cleared.name && cleared.state.name === 'idea export-formats · idea.research', 'clear changes the name or stores a label');
+  const pendingBefore = JSON.stringify(A.pendingRequests('ses-1', env)), fileBefore = readFileSync(file, 'utf8');
+  for (const v of ['set', 'clear']) {
+    r = run([v, '--help']);
+    expect(p, r.status === 0 && r.out.startsWith('usage: ') && /Contract \(framework\.md, command session-label\):/.test(r.out), `${v} --help does not print the usage: ${r.status} ${first(r.out)}`);
+  }
+  expect(p, JSON.stringify(A.pendingRequests('ses-1', env)) === pendingBefore && readFileSync(file, 'utf8') === fileBefore, 'set --help or clear --help changes the stored state or the request folder');
   for (const [lines, code] of [[['scope: x'], 'the first line must be mode'], [['mode: READ-ONLY'], 'mode must be'], [['mode: DIRECT'], 'needs exactly'], [['mode: GOVERNED', 'target: export', 'action: a'], 'target must be'], [['mode: DIRECT', 'scope x'], 'not a "key: value" line: scope x']]) {
     r = run(['set', ...lines]);
     expect(p, r.status === 1 && r.err.startsWith('bad-label (retry-safe): ') && r.err.split('\n')[0].includes(code), `bad label ${JSON.stringify(lines)}: ${r.err.split('\n')[0]}`);

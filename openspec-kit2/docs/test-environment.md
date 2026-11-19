@@ -98,9 +98,23 @@ it passes:
    failure is fixed, and SETUP-OK is run again.
 5. Only then, the counted runs.
 
-The change `v2-session-and-test-environment` is a worked example: its
-`live-check.md` is the protocol, and its `live-check/apparatus/driver.mjs`
-is the driver.
+Starting and driving test sessions with the Paseo command line, and
+making a Paseo project or workspace for them, is outside what the kit
+allows a session to do on its own. Each change that runs live sessions
+therefore needs the owner's approval for it, recorded in that change's
+confirmed meaning with the commands, the scope and the session budget.
+For example, the owner's approval for `v2-session-and-test-environment`
+(its confirmed meaning, "Decision 1, option A") allowed `paseo run`,
+`send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and
+`archive`, and `paseo project create`, `workspace create` and `archive`,
+only on agents the driver started itself in the test checkout's
+workspace and the harness probe's, for at most 10 test sessions on Opus
+5.5 low. The approval of one change does not carry over to the next.
+
+That change is a worked example: its `live-check.md` is the protocol,
+and its `live-check/apparatus/driver.mjs` is the driver. Once it is
+archived, find its folder under `openspec/changes/archive/` by the
+change name.
 
 ## 5. Between runs, and afterwards
 
@@ -128,6 +142,7 @@ and the run records. A later build with `--replace` can remake `<T>`.
 | The build left empty v1 folders | Removing v1's files left `.agents/skills/osgk-*/` folders, which Git does not track, so the check passed | `v2-session-and-test-environment` | The build removes each folder it empties, and `check` reads every path on disk |
 | A Paseo label value cannot hold spaces or commas | Writing a label copy with a target name failed | `v2-session-and-test-environment` | The adapter hyphenates label values (`labelValue`), and `check-session` tests it |
 | Paseo's text log holds the agent's thinking | `session read` gave a last reply mixed with thinking (SETUP-OK attempt 1) | `v2-session-and-test-environment` | `read` takes the last reply from the session record, and `check-session` tests it |
+| A help request after a verb was taken as an argument | `session-label set --help` was refused as a bad label, and `clear --help` cleared the label | `v2-session-and-test-environment` (Change Review, CR1) | `session-label` reads `help` or `--help` after `show`, `set` or `clear` as a help request, and `check-session` tests that it stores nothing |
 
 A later change adds a row for each environment fault it meets, and a
 check where one is possible.

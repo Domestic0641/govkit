@@ -509,3 +509,47 @@ presiding session ran and saw.
 - **Not checked:** what `session-label clear` does to the Paseo label
   copy; how much the host's own instruction file overlaps the static
   block; writes outside the worktree other than T and the run folder.
+
+## Review corrections (Change Review round 1, tasks 8.1 to 8.4)
+
+- **8.1 (CR1).** `session-label.mjs` treats `help` or `--help` after
+  `show`, `set` or `clear` as a help request: it prints the usage and
+  the contract, exits 0 and reads or stores nothing. `follow-up.mjs`
+  imports `git-store.mjs` once. `check-session` group 1 gained three
+  cases: `set --help` and `clear --help` exit 0 and print the usage, and
+  the session file and pending requests are unchanged. Result: 0
+  problems. With `session-label.mjs` from `552febdac` put back, the
+  check reports 3 problems (`set --help` exits 1; `clear --help` clears
+  the label; the stored state changes). The current file was then restored.
+- **8.2 (CR2).** `K/docs/test-environment.md`, part 4, now says that
+  direct Paseo control of test sessions needs the owner's approval in
+  each change's confirmed meaning (commands, scope, session budget), and
+  quotes this change's Decision 1 as the example. It names the worked
+  example by change name and says to find it under
+  `openspec/changes/archive/` once archived. Part 6 has a row for CR1's
+  fault. Proof: seven `## N.` parts; "owner's approval" present; no
+  `openspec/changes/v2-...` path remains (grep finds none). Same-context
+  rewrite applied to the two new passages; meaning unchanged from CR2.
+- **8.3 (CR3).** HA's C3a cells rewritten under the drafts' corrected
+  rule. Superseded "Documented, not proven here." / "documented" wording
+  removed from Pi `start` (caller reference), Pi last reply, Pi `read`,
+  Pi `session-label` and Paseo `session-label` (`--name`). The second
+  form ("Proven by C3a for ...; ... was not exercised") is in the four
+  named cells: Pi `start` store, Pi `read`, Paseo `read`, and Paseo
+  "Deliver the packet" (`--no-wait` not exercised). Checked against 6.3
+  and the driver, three more were narrowed: Pi last reply (SDK and RPC
+  routes not exercised), Paseo `start` create (`--cwd` only as the
+  workspace's own folder), Paseo `start` store (parent not exercised).
+  Proof: `grep "C3a" | grep "not proven"` finds nothing;
+  `check-framework`'s adapter lines are all `ok`.
+- **8.4 Rebuild and checks.** `test-env.mjs build --replace` from
+  `paseo-remote-exec@46aa3f71` into T: commits `f13a9fa7` and `3cb24525`
+  (unchanged), `1f59d5eb` (was `b1cf67df`), tree `d1d03297` (was
+  `66b7c7b1`). `test-env.mjs check --dest T`: all `ok`, exit 0,
+  "the installed kit equals this kit". `check-framework`: no `FAIL`;
+  `check-records`, `check-server`, `check-session`: 0 problems each.
+  `openspec validate --strict`: valid. `git diff 552febdac..HEAD --stat`
+  over the manifest's installed paths: `bin/follow-up.mjs` (3 lines) and
+  `bin/session-label.mjs` (3 lines) only; the manifest installs no
+  `docs/` file. So the counted runs ran on a kit that differs from the
+  delivered one only in CR1's help handling and the merged import.

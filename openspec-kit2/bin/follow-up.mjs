@@ -5,9 +5,8 @@ import {pathToFileURL} from 'node:url';
 import {readFileSync, realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
-import {DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {caller, currentState} from './lib/session-adapter.mjs';
-import {git} from './lib/git-store.mjs';
+import {DRAFTS_LIMIT, git} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
 
 const USAGE = `usage:

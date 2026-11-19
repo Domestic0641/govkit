@@ -223,7 +223,7 @@ Windows host.
 No live session is started in this group, and nothing under the run
 folder is changed. The counted runs stand.
 
-- [ ] 8.1 (CR1) In `K/bin/session-label.mjs`, treat `help` or `--help`
+- [x] 8.1 (CR1) In `K/bin/session-label.mjs`, treat `help` or `--help`
   as the first argument after `show`, `set` or `clear` as a help
   request: print the usage and the contract, exit 0, read and store
   nothing. Add known-answer cases to `check-session`: `set --help` and
@@ -231,7 +231,7 @@ folder is changed. The counted runs stand.
   the request folder as they were. Remove the doubled import in
   `K/bin/follow-up.mjs`. Proof: `check-session` passes with the new
   cases, and fails on the file as it was at `552febdac`.
-- [ ] 8.2 (CR2) In `K/docs/test-environment.md`, part 4: add that
+- [x] 8.2 (CR2) In `K/docs/test-environment.md`, part 4: add that
   starting and driving test sessions with the Paseo command line, and
   making a Paseo project or workspace for them, is outside what the kit
   allows a session to do on its own, so each change that runs live
@@ -243,11 +243,11 @@ folder is changed. The counted runs stand.
   row for CR1's fault. Proof: the seven parts are still there; the
   sentence names the owner's approval; no fixed path to the change
   folder remains.
-- [ ] 8.3 (CR3) Apply the drafts, section 6, "Corrected at Change
+- [x] 8.3 (CR3) Apply the drafts, section 6, "Corrected at Change
   Review", to HA. Proof: no Status cell holds both "not proven" and
   "Proven by C3a" for the same part; the four named cells have the
   second form; `check-framework`'s adapter lines are `ok`.
-- [ ] 8.4 Rebuild T with `build --replace`, so that the installed kit is
+- [x] 8.4 Rebuild T with `build --replace`, so that the installed kit is
   the corrected one, and run `test-env.mjs check`. Run the four
   checkers and strict validation. Record under "Review corrections" in
   `evidence.md`: the results; T's new commit ids; and
