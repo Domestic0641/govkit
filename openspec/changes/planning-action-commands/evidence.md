@@ -523,3 +523,37 @@ session") is found once.
 
 Digest before any edit (`W2/evidence/text-digest.mjs openspec-kit2`):
 `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`.
+
+## Task 5.2: drafts sections 1 to 7 applied to F and S (Automated Evidence 9)
+
+Applied word for word by a script that reads each quoted text from
+`design-text-drafts.md` and places it under the heading its section
+names. F: the seven "Not built yet" paragraphs removed with their blank
+line, and the seven Kit source sentences added; the `admission`
+paragraph is still found under `change.write` and `execution-stop` (2
+in F). `follow-up`, `record-header`, `ledger-query` and `chain-reader`
+gain their paragraphs, list item and Kit source sentences. S gains "One
+call for a transition" in §1, the new first sentence of §7's third item
+and "How a card reaches the session whole" in §8b; the new S paragraphs
+are wrapped at 76 columns as S is. A recount after the edit (white
+space runs as one space): each "from" text is gone from under its
+heading, and each new text is found once. `git diff` of F and S holds
+nothing else.
+
+No card shows a "Not built yet" paragraph for one of the seven helpers
+(`render.mjs --full` of the four built actions, `change.write` and
+`change.execute`; the remaining such paragraphs name `session`,
+`openspec-apply-instructions` and `git-changes`). `render.mjs --sizes`:
+every figure `ok`. The digest is unchanged:
+`1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`.
+
+Checker cases changed because they failed on the new text, all in
+`check-records` section 12: `record-header` now has a contract paragraph
+(its "In a session" paragraph), so `record.mjs write` with no options
+prints the cause and then the contract; the C2 Kit source sentences of
+`record-header`, `follow-up`, `ledger-query` and `chain-reader` are no
+longer the last sentence, so the case checks that the Kit source holds
+them.
+
+Result: `check-framework` only `ok` lines; `check-records`,
+`check-server` and `check-actions` `0 problems`; `check-session` exit 0.

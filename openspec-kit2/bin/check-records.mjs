@@ -740,7 +740,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
   const repo = scratchRepo('s12'); commitFile(repo, 'README.md', 'x\n');
   // ---- the contract text is F's own words, read at run time
   for (const id of COMMANDS_12) eq(`contractText(${id}) is F's Definition after the first paragraph`, contractText(id), fContract(id));
-  eq('record-header has no contract paragraph at W1', contractText('record-header'), '');
+  eq('record-header\'s contract is its "In a session" paragraph (C3b)', contractText('record-header').startsWith('**In a session.**'), true);
   eq('sequence-status has no contract paragraph at W1', contractText('sequence-status'), '');
   if (!contractText('follow-up').startsWith('**`add`.**')) problems.push('follow-up: the contract does not start at the paragraph after the card');
   // the same result before and after the "Not built yet" paragraph is removed (a copy of F with the paragraph added or removed)
@@ -788,7 +788,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
     const j = run12('follow-up.mjs', ['done', 'no-such-id', '--by', 'idea x', '--ref', 'entry 1', '--repo', repo, '--default', 'main', '--json']);
     if (j.code !== 1 || j.err.trimEnd().includes('\n') || j.err.includes('Contract (')) problems.push('follow-up refusal --json: not one line');
     const w = run12('record.mjs', ['write']);
-    if (w.code !== 1 || w.err.includes('Contract (') || w.err.trimEnd().includes('\n')) problems.push(`record.mjs write refusal: ${JSON.stringify(w.err)}`);
+    if (w.code !== 1 || w.err.split('\n')[0].startsWith('Contract (') || w.err.split('\n').slice(1).join('\n').trimEnd() !== contractBlock('record-header')) problems.push(`record.mjs write refusal: ${JSON.stringify(w.err)}`);
     const o = run12('record.mjs', ['read', join(K, 'templates/examples/idea-run.md')]);   // not an F command: nothing more
     if (o.code !== 0 || o.out.includes('Contract (')) problems.push('record.mjs read prints a contract line or fails');
     const s = run12('sequence-status.mjs', ['--repo', join(tmp, 'no-such-repo')]);
@@ -802,7 +802,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
       if (!c) { problems.push(`F has no command ${id}`); continue; }
       if (/\*\*Not built yet\.\*\*/.test(c.fields.Definition)) problems.push(`${id}: the "Not built yet" paragraph is still in the Definition`);
       const want = `Built by change \`build-ledger-layer\` (roadmap \`action-framework\`, item C2) as \`openspec-kit2/bin/${SCRIPT_12[id]}\`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).`;
-      if (!kit.trimEnd().endsWith(want)) problems.push(`${id}: the Kit source does not end with the sentence for ${SCRIPT_12[id]}`);
+      if (!kit.includes(want)) problems.push(`${id}: the Kit source does not hold the sentence for ${SCRIPT_12[id]}`);
       if (kit.split('Built by change `build-ledger-layer`').length !== 2) problems.push(`${id}: the Kit source has the build sentence ${kit.split('Built by change `build-ledger-layer`').length - 1} times`);
     }
     // the mark stays on a command this change does not build

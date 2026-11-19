@@ -213,7 +213,7 @@ return to the planner.
   paragraph is found three times in F, once under each of `admission`,
   `change.write` and `execution-stop`. Any other count returns to the
   planner.
-- [ ] 5.2 Apply the drafts, sections 1 to 7, to F and S, word for word.
+- [x] 5.2 Apply the drafts, sections 1 to 7, to F and S, word for word.
   Update the cases of the checkers that name the changed Definitions
   only where they fail. Proof (Automated Evidence 9): each "from" text is
   gone from under its heading and each new text is found once; `git diff` of F and S holds
