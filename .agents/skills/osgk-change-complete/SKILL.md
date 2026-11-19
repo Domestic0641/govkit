@@ -202,7 +202,23 @@ with these exact values:
    explicitly as unfinished recovery state.
    Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Prepare the origin item's completion status before the practice archive:
+5. Dispose of unplanned large tests, then prepare the origin item's completion
+   status, both before the practice archive.
+
+   Large-test disposal: using the project's size declaration, list the large
+   test files the change added (present in **A**, absent from the merge base
+   with the default branch). Delete each whose path the plan does not name in
+   its `Allowed large test: <path>` proposal line. Also remove the deleted
+   file's own entries in the size declaration and limits list; change no other
+   reference. Commit the deletions as one `complete: dispose of unplanned large
+   tests` commit on top of **A**, and record each deleted path in
+   `evidence.md` with **A** as the commit that held it. A project that
+   declares no sizes or has no such file deletes, commits and records nothing.
+   If something else still refers to a deleted file, the pre-archive check
+   fails while the change is still active, and that failure routes to Change
+   Execute like any `fail`.
+
+   Origin item's completion status:
    - For a standalone change or no recorded exact roadmap item, record a no-op.
    - For a recorded origin, read `roadmaps/<collection>/roadmap.md` at freshly
      qualified **T** with `git show <T>:<path>`. Use the recorded item heading.
@@ -401,17 +417,9 @@ with these exact values:
 9. Record every actual archive, specification, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
 10. Create completion checkpoint **C** as the authorized descendant of accepted
-   checkpoint **A** through the checkpoint procedure. Within **C**, perform
-   large-test disposal: using the project's size declaration, list the large
-   test files the change added (present in **A**, absent from the merge base
-   with the default branch), delete each whose path the plan does not name as
-   the route's one allowed large test, and record each deleted path in
-   `evidence.md` with **A** as the commit that held it. A project that declares
-   no sizes or has no such file deletes and records nothing. Large tests are
-   never in the change lane, so the practice archive and pre-integration check
-   do not depend on whether the deletion has happened yet. Verify **A** remains
+   checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects,
-   including large-test disposal.
+   including the step 5 `complete: dispose of unplanned large tests` commit.
    Follow first-parent history from **C** to **A**. A mechanical merge of **T**
    is an authorized effect only with its class/verification record. For each,
    verify `git diff <T> <merge>` touches only change-owned and classed paths;

@@ -129,9 +129,12 @@ and chooses every number (the Kit source repository's are an example only).
   project supports.
 - **Failure reporting.** The project's declared test command names each
   failure in its last output lines and prints the path of its full log.
-- **Large-test disposal.** Change Complete deletes each large test the change
-  added, unless the plan named it as the route's one allowed large test. The
-  evidence records the commit that held each deleted test.
+- **Large-test disposal.** Before the practice archive, Change Complete deletes
+  each large test the change added, unless the plan named it as the route's one
+  allowed large test. It also removes the deleted file's size and limits
+  entries. A plan names its allowed large test with the proposal line
+  `Allowed large test: <path>` (exact path). The evidence records the commit
+  that held each deleted test.
 - **Slow-lane result record.** Required only of a project that has large
   tests. It records the commit, pass or fail, duration, machine and known
   failures. The Kit does not say where the slow lane runs.

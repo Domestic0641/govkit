@@ -146,6 +146,25 @@ test('AE-1 an open waiting-since marker keeps the command running', async () => 
   assert.ok(record.lockWaitSeconds >= 2, `the open wait is recorded: ${record.lockWaitSeconds}`);
 });
 
+test('AE-1 an open marker with little budget left is not re-read in a tight loop', async () => {
+  const dir = repository();
+  try {
+    put(dir, '.osgk/integration-check.yaml', declaration([process.execPath, '-e', 'setTimeout(() => {}, 2500)'], 1));
+    commit(dir, 'little budget');
+    let reads = 0;
+    let first;
+    // An open wait that leaves about 50 ms of budget at every check.
+    const readWait = () => {
+      reads += 1;
+      first ??= Date.now();
+      return 0.05 + (Date.now() - first) / 1000;
+    };
+    const record = await runCheck({ root: dir, readWait });
+    assert.equal(record.status, 'pass');
+    assert.ok(reads <= 6, `bounded reads: ${reads}`);
+  } finally { cleanup(dir); }
+});
+
 test('AE-1 with no wait file the same overrun is timed-out', async () => {
   const record = await checkWithWaiting([process.execPath, '-e', 'setTimeout(() => {}, 30000)'], 1);
   assert.equal(record.status, 'timed-out');

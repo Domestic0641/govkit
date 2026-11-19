@@ -186,7 +186,7 @@ export function readLockWaitSeconds(file, now = Date.now()) {
   return completed + (since === null ? 0 : Math.max(0, (now - since) / 1000));
 }
 
-async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
+async function executeDeclaration({command, cwd, env, timeoutSeconds, readWait = readLockWaitSeconds}) {
   const started = Date.now();
   const waitDirectory = mkdtempSync(join(tmpdir(), 'osgk-lock-wait-'));
   const waitFile = join(waitDirectory, 'lock-wait');
@@ -207,11 +207,13 @@ async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
       let timedOut = false;
       let timer;
       // When the timer fires, extend the deadline by the waits reported so far.
+      // The delay stays within one second and the `setTimeout` maximum, so the
+      // file is read at most once a second and the delay never overflows.
       const arm = (delayMs) => {
         timer = setTimeout(() => {
-          const remaining = started + timeoutSeconds * 1000 + readLockWaitSeconds(waitFile) * 1000 - Date.now();
+          const remaining = started + timeoutSeconds * 1000 + readWait(waitFile) * 1000 - Date.now();
           if (remaining > 0) {
-            arm(remaining);
+            arm(Math.min(Math.max(remaining, 1000), 2_147_483_647));
             return;
           }
           timedOut = true;
@@ -226,7 +228,7 @@ async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
         resolve({
           ...fields,
           timedOut,
-          lockWaitSeconds: readLockWaitSeconds(waitFile),
+          lockWaitSeconds: readWait(waitFile),
           output: Buffer.concat(chunks).toString('utf8'),
           durationMs: Date.now() - started,
         });
@@ -369,7 +371,7 @@ export function decideReuse({root, ref, practice, options = {}}) {
  * requires `ref`, not `tree`) lets a matching practice pass stand for the
  * checked tree: see `decideReuse`.
  */
-export async function runCheck({root, ref, declarationFrom, tree, practice, env = process.env, storeEnv} = {}) {
+export async function runCheck({root, ref, declarationFrom, tree, practice, env = process.env, storeEnv, readWait} = {}) {
   if (tree !== undefined && ref === undefined) throw new Error('tree-requires-ref');
   if (practice !== undefined && (ref === undefined || tree !== undefined)) throw new Error('practice-requires-ref');
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
@@ -405,7 +407,7 @@ export async function runCheck({root, ref, declarationFrom, tree, practice, env 
       // and working files hold `tree`, so `git write-tree` reproduces it and a
       // `--local` clone of the worktree materializes the real `HEAD`.
       if (tree !== undefined) gitOrThrow(worktree.directory, ['read-tree', '--reset', '-u', treeId], store.options);
-      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds});
+      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds, readWait});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }
 
@@ -419,7 +421,7 @@ export async function runCheck({root, ref, declarationFrom, tree, practice, env 
     if (!parsed.ok) {
       return recordResult({...fields, status: 'invalid-declaration', treeId, declarationDigest: digestDeclaration(bytes), reason: parsed.reason});
     }
-    const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: root, env, timeoutSeconds: parsed.declaration.timeoutSeconds});
+    const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: root, env, timeoutSeconds: parsed.declaration.timeoutSeconds, readWait});
     return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
   } finally {
     await worktree?.remove();

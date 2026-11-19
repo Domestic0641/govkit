@@ -62,19 +62,21 @@ When `--practice` is given and the check runs, the record also carries `reuse:
 ## Report lock waits
 
 A project whose check waits for a shared host test lock can keep that time out
-of the timeout. The Kit puts the path of a fresh temporary file in the
-environment variable `OSGK_LOCK_WAIT_FILE`. The command writes into it the
-total seconds it has waited for the lock: a number for completed waits,
-followed by `waiting-since <epoch-ms>` while a wait is in progress (for
-example `12.4 waiting-since 1763520000000`). Write it atomically (write a
-sibling file, then rename).
+of the timeout. The Kit supplies the path of a file in a fresh temporary
+directory in the environment variable `OSGK_LOCK_WAIT_FILE`; the command
+creates the file. The command writes into it the total seconds it has waited
+for the lock: a number for completed waits, followed by
+`waiting-since <epoch-ms>` while a wait is in progress (for example
+`12.4 waiting-since 1763520000000`). Write it atomically (write a sibling
+file, then rename).
 
 When the timer fires, the Kit reads the file. If the timeout plus the reported
 seconds is still ahead, it waits again; otherwise it stops the command and
-reports `timed-out`. It never polls. A missing, unreadable or malformed file
-counts as no wait, so a command that never writes it is timed by wall clock.
-The extension has no cap. The record's `lockWaitSeconds` and the CLI line
-`lock wait: N s` show the seconds reported.
+reports `timed-out`. It reads the file only when the timer fires, never more
+than once a second. A missing, unreadable or malformed file counts as no wait,
+so a command that never writes it is timed by wall clock. The extension has no
+cap. The record's `lockWaitSeconds` and the CLI line `lock wait: N s` show the
+seconds reported.
 
 ## When the Kit runs it
 

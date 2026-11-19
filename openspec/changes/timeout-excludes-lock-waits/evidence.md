@@ -128,6 +128,37 @@
   status name added next to `fail` (`osgk-change-complete` steps 5 and 11,
   `osgk-change-execute` step 2).
 
+## Change Review round 1 corrections (tasks 6.1-6.5)
+
+- **6.1 (RF1/RF2, D5):** `osgk-change-complete` step 5 now holds large-test
+  disposal before the practice archive: one `complete: dispose of unplanned
+  large tests` commit on top of **A**, removing each deleted file's size and
+  limits entries and recording each path with **A**. Step 10 lost the disposal
+  paragraph and the "do not depend" claim; it names the step 5 commit among the
+  authorized effects. Live check stays waived (owner waiver B, task 5.3).
+- **6.2:** the testing standard's disposal bullet says before the practice
+  archive, removes size and limits entries, and names
+  `Allowed large test: <path>` (exact path).
+- **6.3 (RF3):** `executeDeclaration` re-arms with the delay clamped to
+  1000..2_147_483_647 ms; `readWait` is injectable through `runCheck`. New test
+  "an open marker with little budget left is not re-read in a tight loop":
+  bounded reads (<= 6). Mutation check: with the clamp removed the test fails
+  (35 reads); restored, it passes.
+- **6.4 (RF4):** `docs/testing.md` `integration-check` row mentions `timed-out`,
+  the wait-file extension and `lockWaitSeconds`;
+  `.openspec-kit/docs/pre-integration-check.md` says the Kit supplies a path in
+  a fresh temporary directory and the command creates the file, and that the
+  file is read at most once a second.
+- **6.5:** `openspec validate timeout-excludes-lock-waits --strict` -> valid;
+  `node --test tests/integration-check.test.mjs` -> 26 pass;
+  `node --test tests/host-test-lock.test.mjs` -> 8 pass; `./osgk-test` (fast
+  tier) -> pass; `git diff --cached --check $(git merge-base HEAD main)` -> clean;
+  diff paths remain those in the proposal's "What changes" plus this change
+  folder. The full declared pre-integration check was not run, as planned.
+- Rewrite reconciliation: the reflowed passages in the Complete skill, the
+  testing standard and `pre-integration-check.md` keep identifiers, paths and
+  routing words; no target is unresolved.
+
 ## Documentation rewrite reconciliation
 
 Targets: `.openspec-kit/standards/testing-and-evidence.md`,
