@@ -138,6 +138,18 @@ adopts that design.
   own design and planning history cannot influence a run. The sequence
   is now fourteen changes. The reasons are in the
   [review record](review.md).
+- **Owner, 2026-11-19, at S's planning.** Change Initiate found S too
+  large for one change, and the owner agreed to split it ("Agree to
+  split") into two consecutive items, Sa and Sb. Two of S's proofs
+  need C3b's action commands, which were not yet built; the rest need
+  none. The owner also said that today's helper is clunky in use:
+  sessions fail to start or to pass work on, messages do not reach
+  other sessions consistently, and workers stop until the owner prompts
+  the planner. The owner asked that the plan gather the evidence of
+  those failures first, so that the new interface addresses each
+  failure mode. Sa therefore begins with a failure survey, and its proof
+  is measured against the survey's catalogue. The sequence is now
+  fifteen changes. The reasons are in the [review record](review.md).
 
 ## Principles
 
@@ -241,21 +253,23 @@ once it is revised:**
 - the Pi adapter as a harness of its own (start, send and wait through
   Pi directly, without Paseo), a working `branch` operation, and a
   Claude Code adapter (owner, 2026-11-18). What the Paseo adapter stores
-  in the Pi session is built before cutover, in C3a and S;
+  in the Pi session is built before cutover, in C3a and Sa;
 - moving an active change under a new sequence (register entry AD124).
 
 Until that revision, those items stay recorded in the `osgk-design` draft and
 here.
 
-## Current sequence (2026-11-18)
+## Current sequence (2026-11-19)
 
 Item letters follow the draft where an item comes from it. P was added on
 2026-11-17. On 2026-11-18 the sequence was re-cut: W1, W2, S, E and R2
 are new letters, E carries the draft's B2 and B5, and S and R2 carry
-most of the former item R.
+most of the former item R. On 2026-11-19 S was split into Sa and Sb;
+where an earlier entry or a design text names S, it means both.
 
-The order of the remaining items is P, W1, W2, C2, C3a, C3b, S, C4, E, C5,
-C6, R2, C9, C7. C3 was split into C3a and C3b on 2026-11-18. C2 can
+The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, Sb, C4, E, C5,
+C6, R2, C9, C7. C3 was split into C3a and C3b on 2026-11-18, and S into
+Sa and Sb on 2026-11-19. Sa can run alongside C3b; Sb follows both. C2 can
 start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
 although the owner asked for the catalogue as the runtime's first step,
 because P edits the same text and decides where the Git facts are read.
@@ -268,13 +282,13 @@ Where each part of conversion handoff item 44 goes:
 | (b) | adapter text outside `framework.md` | W2 |
 | (c) | held Context words (Q10) | W1 records the final wording; W2 changes the parser and adopts the words |
 | (d) | workers' drafted follow-ups (Q11) | W1 records the final wording; W2 changes the checker and adopts the words |
-| (e) | live claims and the label command | P for the two text fixes; C3a for the label command, LC1 and LC2; S for LC4 |
+| (e) | live claims and the label command | P for the two text fixes; C3a for the label command, LC1 and LC2; Sb for LC4 |
 | (f) | held register entries | E for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
 
-Every item that builds a command (C2, C3a, C3b, S and later) has the command
+Every item that builds a command (C2, C3a, C3b, Sa, Sb and later) has the command
 print, when it is used, the part of its Definition that a card does not
 show, the how-to text W1 moved into it, and each rule it delivers. The
 same item removes the command's "**Not built yet.**" paragraph (W1,
@@ -343,11 +357,11 @@ section 3).
 
 - **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Result used:** B3 passed, so the fallback below to "today's Paseo
-  launcher" no longer applies. S builds the Paseo adapter from today's
+  launcher" no longer applies. Sa builds the Paseo adapter from today's
   helper, with the Pi-session storage this spike proved. The Pi adapter
   as a harness of its own comes after cutover (owner, 2026-11-18). No session index is stored: sessions are
   found from the commit trailers this spike proved. Where the lines below
-  name R, they mean the former item R, now S and R2.
+  name R, they mean the former item R, now Sa, Sb and R2.
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
   without a checkout, with commit trailers naming the Pi session and entry?
   Can the entry then be found from either side? And can Pi itself create a
@@ -443,7 +457,7 @@ section 3).
     has one name (the text has both `osgk session label` and
     `osgk session-label`), and the label-file fallback leaves the label
     command's definition.
-- **Why here:** Items build only from adopted text. C2, C3b and S would
+- **Why here:** Items build only from adopted text. C2, C3b, Sa and Sb would
   otherwise build planning on the default branch.
 - **Dependencies:** Conversion A4b, which edits the same text. It can run
   alongside C2.
@@ -661,7 +675,7 @@ section 3).
     the detection of a compaction that removed one (W1, design D3;
     schema §8b). C3b's action commands read it.
 - **Why here:** Admission, the label and the route commits of C3b depend
-  on these, and S builds the rest of the session interface on them. Its
+  on these, and Sa builds the rest of the session interface on them. Its
   risks are the harness's, and its proofs need no action command.
 - **Dependencies:** C1, C2, P, W2; conversion A4a.
 - **Input from B1:** decide how content divides between the card and
@@ -670,7 +684,7 @@ section 3).
   system prompt instead. Its case here is the planner session, which
   sees several cards, and that `AGENTS.md` text survives compaction.
 - **Boundaries:** No action command, no admission and no route commit.
-  The remaining operations of `osgk session` are S's. No Claude Code
+  The remaining operations of `osgk session` are Sa's. No Claude Code
   adapter. It also corrects the card-weight document's description of
   C1's renderer as "today" (W2's review, CR5).
 - **Primary real-use proof:** In the test environment, two live claims
@@ -704,7 +718,7 @@ section 3).
   - continues in the same context where the route says so;
   - at `change.propose`, creates the change's branch and worktree and
     commits the change folder there, as P adopts.
-  Routes that start another session are built in S, on the same
+  Routes that start another session are built in Sb, on the same
   interface, so no launch is built twice. C3b also settles the gaps C2
   routed to the route commands (G3, G8, G14 and G17).
 - **Why here:** It is the first end-to-end use of C1, W2, C2 and C3a.
@@ -712,7 +726,7 @@ section 3).
 - **Input from B1:** decide what an action command pastes, within W1's
   delivery design.
 - **Boundaries:** Planning actions only, and same-context routes only.
-  `idea.research`'s delegation to `research.execute` is proven in S.
+  `idea.research`'s delegation to `research.execute` is proven in Sb.
   If Change Initiate finds the item too large for one change, it splits
   through a roadmap update into consecutive items.
   Today's Governance routing reaches the actions through R2, which comes
@@ -734,14 +748,33 @@ section 3).
   The runs also revisit printing a rule once per session, with further
   testing on the real detection, as the owner asked at W2's acceptance.
 
-### S. The session interface and the Paseo adapter
+### Sa. The session interface and the Paseo adapter
 
 - **Status:** Proposed.
-- **Outcome:** Conversion A6b's session design, as A4b adopted it.
+- **Outcome:** The first part of conversion A6b's session design, as A4b
+  adopted it: the interface and its adapter, with no route or action
+  command.
+  - **A failure survey of today's helper, before the plan is written.**
+    Change Initiate reads the session records on the kit's host, the
+    archived changes that fixed the helper, and the open improvement
+    packets about it. The change keeps a failure catalogue. For each
+    failure mode it gives how often it happened, what the owner had to do
+    by hand, and whether the adopted design prevents it, reports it with
+    a recovery, or leaves it open. The owner named three: a session that
+    cannot be started or passed work, a message that does not reach
+    another session, and a worker that stops until the owner prompts the
+    planner. A mode the design leaves open goes to the owner as a named
+    gap before the plan is frozen.
   - **The session interface.** The remaining operations of the
     `osgk session` command that C3a began: start, send, return, wait and
-    close. `branch` is defined with its written fallback, a fresh session; a
-    working `branch` comes after cutover.
+    close, and `find` with no target (the overview). `branch` is defined
+    with its written fallback, a fresh session; a working `branch` comes
+    after cutover. `start` composes the packet and makes its checks. A
+    launch takes the model and reasoning pair, and needs the approval,
+    that `sessions.launches` sets out under "The model" and the project's
+    `launch-approval` setting, including a pair named by the plan or by
+    an approved orchestration. A return to a target with no open planner
+    session starts a fresh one.
   - **The Paseo adapter**, built from today's helper, with one Paseo
     workspace for each idea and each change. It carries today's recovery
     rules into the adapter and says what it improves, since the owner
@@ -750,23 +783,14 @@ section 3).
     while it works in a change's worktree (with the written fallback).
     Before it archives a target's workspace, it proves that this leaves
     the primary checkout untouched.
-  - **The planner session and launches.** One planner session per target,
-    in the primary checkout. Every route does one of three things:
-    continue here; hand the work to another session, which returns to its
-    caller; or return to the target's planner session. Work goes back to
-    the session that already holds it by default (resume); a reset is a
-    fresh session. A worker's question for the owner comes back through
-    the planner. A launch takes the model and reasoning pair, and needs
-    the approval, that `sessions.launches` sets out under "The model" and
-    the project's `launch-approval` setting, including a pair named by
-    the plan or by an approved orchestration.
   - No session index is stored: a target's sessions are found from its
-    commits and their trailers. The facts whose source is a session are
-    built here.
+    commits and their trailers.
+  - C3a's two design gaps: where the installation's adapter setting is
+    kept (G1), and a session that has stored no state (G2).
 - **Why here:** C4 needs a fresh-context isolated review, and C5 needs
   workers. Building the interface before them means each launch is built
-  once. The earlier plan built launches on `session-launch` and moved them
-  later, because A6b's design was not yet adopted. It is now.
+  once. Its risks are the harness's, and its proofs need no action
+  command, so it does not wait for C3b.
 - **Dependencies:** C3a, B3, P; conversion A4b. It can run alongside
   C3b.
 - **Boundaries:**
@@ -777,24 +801,65 @@ section 3).
     reference) is built in C3a and here. No Claude Code adapter is built;
     the interface stays compatible with one, and the adopted table of
     what it would need (`openspec-kit2/docs/harness-adapters.md`) is
-    kept current. The live proof of an orchestrated sequence is R2's.
+    kept current.
+  - No route command and no action command is built or changed; those
+    are Sb's.
+  - The survey reads the kit's host only. Another host's sessions are
+    read only if the owner asks for that.
   - If Change Initiate finds the item too large for one change, it splits
     through a roadmap update into consecutive items.
   - No session graph, panel, inbox or escalation ladder.
   - No rule or command text names a harness. A static check enforces it.
 - **Primary real-use proof:** In the test environment:
-  - `idea.research` hands a real research plan to `research.execute` in
-    another session, which returns to its caller with no manual step;
+  - a real session starts another through `osgk session start`, waits
+    for it, sends it a follow-up, and receives its return with no manual
+    step, then closes it;
   - the target's sessions are found from its commits;
-  - a second planner session is never started for a target that has one,
-    proven through the real action command and `session find` at 3 of 3
-    valid runs (LC4, item 44 (e));
+  - each failure mode in the catalogue is shown handled, by a live run
+    or by a check, or is returned to the design as a named gap for the
+    owner's decision;
   - against today's helper on the same launches, the adapter needs no
     more owner steps and has no more failed launches, and the record
     says what it improved;
   - every adapter line not yet proven is proven live, or returned to the
     design as a gap;
   - the static check finds no harness name in any rule or command text.
+
+### Sb. Routes that start sessions
+
+- **Status:** Proposed.
+- **Outcome:** The second part of conversion A6b's session design, as
+  A4b adopted it: the planner session and the launches that routes make,
+  on Sa's interface and C3b's route commands.
+  - **The planner session and launches.** One planner session per target,
+    in the primary checkout. Every route does one of three things:
+    continue here; hand the work to another session, which returns to its
+    caller; or return to the target's planner session (`session-launch`).
+    Work goes back to the session that already holds it by default
+    (resume); a reset is a fresh session. A worker's question for the
+    owner comes back through the planner.
+  - **The delegation.** The `research.execute` command, and
+    `idea.research`'s hand-off to it.
+  - **The facts whose source is a session** are built here, where the
+    cards read them. One that an operation of Sa's needs is built in Sa.
+  - Any failure mode of Sa's catalogue that only a route can show is
+    proven here.
+- **Why here:** It needs the interface (Sa) and the route commands
+  (C3b). C4's automatic handoffs and its isolated review are built on
+  it.
+- **Dependencies:** Sa, C3b; conversion A4b.
+- **Boundaries:**
+  - Planning routes only. The live proof of an orchestrated sequence is
+    R2's.
+  - Sa's boundaries hold here too.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
+- **Primary real-use proof:** In the test environment:
+  - `idea.research` hands a real research plan to `research.execute` in
+    another session, which returns to its caller with no manual step;
+  - a second planner session is never started for a target that has one,
+    proven through the real action command and `session find` at 3 of 3
+    valid runs (LC4, item 44 (e)).
 
 ### C4. `change.write` and `review.planning` with the acceptance preview
 
@@ -811,7 +876,7 @@ section 3).
   - Automatic handoffs on every route through the session interface,
     including a fresh-context isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
-- **Dependencies:** C3b, S; conversion A4b.
+- **Dependencies:** C3b, Sb; conversion A4b.
 - **Boundaries:** Planning review only; no execution.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
@@ -891,7 +956,7 @@ section 3).
     including the return of a planning problem to the change's planner.
 - **Why here:** It needs an approved plan (C4) and B5's verdict on plan
   strictness.
-- **Dependencies:** C4, S, E for B5's verdict; conversion A4b.
+- **Dependencies:** C4, Sb, E for B5's verdict; conversion A4b.
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
   - executes;
@@ -933,7 +998,7 @@ section 3).
 - **Status:** Proposed.
 - **Outcome:** Conversion A6a's design, as A4b adopted it, and the live
   proof that every pass-off works together. This is what remains of the
-  former item R after S, C2 and C6 took the session interface, the
+  former item R after Sa, Sb, C2 and C6 took the session interface, the
   follow-up helper and cleanup.
   - **The routing adapter.** The routing rules and adapter items A1 to A6
     replace today's Governance routing: the target kinds idea and change,
@@ -951,11 +1016,11 @@ section 3).
   - **Flexible orchestration.** An owner-prescribed or agent-designed
     sequence of agents, sessions and models runs in place of the default
     pattern, under the adopted rule `sessions.orchestration`. Anything
-    the run shows missing in S's interface is fixed here.
+    the run shows missing in Sa's interface is fixed here.
 - **Why here:** It needs every action it routes to, and it is the last
   build item, so the whole chain of pass-offs exists. The cutover needs
   it.
-- **Dependencies:** C3b, S, C6; conversion A4b.
+- **Dependencies:** C3b, Sb, C6; conversion A4b.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
   sequence status instead, so this view is optional.
@@ -1028,7 +1093,7 @@ section 3).
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, S, E, R2 and C9; the whole
+- **Dependencies:** C1 to C6, W1, W2, Sa, Sb, E, R2 and C9; the whole
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
@@ -1038,8 +1103,8 @@ section 3).
     than v1's.
   - Cost is judged against W1's baseline, class by class, by the method
     in W1's recommendation, and every card is within W1's budget.
-  - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, S
-    and R2, and a direct v1-versus-v2 comparison.
+  - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
+    Sb and R2, and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.
 - **Primary real-use proof:** After cutover:
   - the kit's next real governed work runs on v2;
