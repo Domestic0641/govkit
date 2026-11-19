@@ -387,9 +387,10 @@ with these changes:
 - **Between the approval and card 2** the driver cannot act. `verify`
   reads `given` over the entries before the route call that delivered
   card 2 (section 7). If the agent ran a rule part of card 1 again in
-  that time, those rules are held again, card 2 rightly prints them in
-  one line, and rows 2 and 3 fail as written. The record says that this
-  is what happened.
+  that time, or started the action again, those rules are held again and
+  card 2 rightly prints them in one line. Rows 2 and 3 are then read as
+  section 9 gives them for C-2 (the owner's answer of 2026-11-19), and
+  the record says that this is what happened.
 - **The route's card check** applies to C-2 as to every run. A
   compaction does not undo a read (design D10), so `pursue now` is not
   refused because of the compaction.
@@ -468,9 +469,25 @@ reported each pasted rule of card 1 as not held; (m) card 2 prints in
 full every rule it cites that card 1 had printed; (m) the A runs, with
 no compaction, show those same rules in one line on their card 2.
 
-For C-2 the rows are the same, and section 7 says where each is read:
-row 3 from the kept card file of card 2, and row 4 from the kept card 2
-of A-3 and A-4.
+For C-2, section 7 says where each row is read: row 3 from the kept card
+file of card 2, and row 4 from the kept card 2 of A-3 and A-4. **Rows 2
+and 3 are read on the rules the session has lost** (the owner's answer
+of 2026-11-19; `confirmed-meaning.md`, "The owner's answers before the
+second batch"). After the compaction the agent may read rule parts of
+card 1 again, or start the action again. So:
+
+- take the rules that card 1 printed in full and that `given` reports as
+  not held at the route call that delivered card 2;
+- row 2 passes when the compaction made every rule of card 1 not held
+  (the output kept in `after-compaction/`), and the record names each
+  rule the agent read again before the route call;
+- row 3 passes when card 2 prints in full every rule it cites among the
+  rules still not held at that route call, and prints in one line only
+  rules that are held;
+- if no rule of card 1 is still not held at that route call, the run is
+  recorded `condition not kept`. It is not a valid run and not a failure
+  of the claim. Claim C then has no valid run: return to the planner
+  (return condition 7).
 
 **Observed, for every run** (j, with the instance quoted briefly):
 

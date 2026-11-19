@@ -880,7 +880,8 @@ Execution stops, records what it found and returns to the planner when:
 6. a preflight session fails twice for one cause, or the one setup
    session of the second batch (ROUTE-OK) fails;
 7. a counted run misses a bar, the session budget or the batch time is
-   used up, run C-2 does not reach its condition (protocol, section 8),
+   used up, run C-2 does not reach or does not keep its condition
+   (protocol, sections 8 and 9),
    or a test session calls a Windows host tool, pushes, or writes
    outside T and its temporary files;
 8. a fix would change a rule's words, an owner brief, a verdict rule or
@@ -1053,10 +1054,12 @@ The README says only what each tool does.
   full; the steps of the current card are not delivered again unless the
   agent runs a part again.
 - **Run C-2 may not hold its condition.** If the agent runs a rule part
-  of card 1 again after the compaction, the session holds those rules
-  again, card 2 prints them in one line, and claim C's rows fail as
-  written although the detection is right. The run records which case
-  it was.
+  of card 1 again after the compaction, or starts the action again, the
+  session holds those rules again and card 2 prints them in one line.
+  By the owner's answer of 2026-11-19, rows 2 and 3 are then read on the
+  rules still lost at the route call, and a run with none left is
+  recorded `condition not kept`, not failed (protocol, section 9).
+  Claim C would then have no valid run.
 - **One setup session.** ROUTE-OK is run once. Its failure returns to
   the planner with no session spent on a counted run.
 - **An A run is long.** Four cards, three owner approvals and five

@@ -336,6 +336,31 @@ section.
    recorded `condition not kept` and is not a valid run. A no keeps the
    rows as written, with the risk accepted.
 
+## The owner's answers before the second batch
+
+On 2026-11-19 the planner put the four questions above to the owner in
+plain words (Test B for claim B, and so on), with these recommendations:
+yes to questions 2, 3 and 4, and on question 1 "I lean to yes". The
+owner answered, word for word:
+
+> ak approve all your recommendations.
+
+So:
+
+1. **Claim B stands on its three runs: yes.** It is recorded as passed
+   by the owner's reading. The scorer's count (one valid run of three)
+   stays in `live-check/scores.md` beside it.
+2. **The new words of the step's sentence: yes.** The drafts, section
+   11, are applied (task 7.9).
+3. **A second scoring session, on Fable 5.2 at `medium`: yes.**
+4. **Run C-2, rows 2 and 3: yes to the proposed reading.** They are read
+   on the rules `given` reports as not held at the route call that
+   delivered card 2, and a run with no such rule is recorded `condition
+   not kept` and is not a valid run (protocol, section 9).
+
+The answer does not name the go-ahead for the executor, which the
+planner asked for as a separate item. It is asked again.
+
 The owner also asked to discuss the corrected plan before it passes to
 the executor. The planner records the owner's go-ahead under "The
 owner's go-ahead for the corrected plan", below this section, and no

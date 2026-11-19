@@ -534,15 +534,19 @@ three commands are built.
   not reached:** every row holds in all three runs, and the scorer
   counted b-1 and b-2 as invalid, because the agent's own `head -300`
   cut 17 lines of part 1. The scorer left the reading to review. The
-  result recorded here is the owner's answer (task 7.6): passed on the
-  three runs by the owner's reading, or not passed.
+  result recorded here is the owner's answer (task 7.6). The owner
+  answered on 2026-11-19: claim B stands, passed on the three runs by
+  the owner's reading that a cut the agent made itself, of lines that
+  decided nothing, does not make a run invalid.
 
 #### Automated Evidence 15: After a compaction, the next card prints the lost rules in full (claim C)
 
 - **Check:** run C-2, by section 9 of the protocol; or, when no
   compaction can be forced, the fallback of section 8 on a real session
   record. Run C-1 is recorded as scored and is not counted.
-- **Expected result:** the claim's four rows pass in the one run; or the
+- **Expected result:** the claim's four rows pass in the one run, with
+  rows 2 and 3 read on the rules the session has lost at the route call
+  (protocol, section 9; the owner's answer of 2026-11-19); or the
   fallback shows the command printing in full each rule `given` reports
   as not held, and the limit is reported.
 

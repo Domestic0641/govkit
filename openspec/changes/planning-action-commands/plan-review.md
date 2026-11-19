@@ -1236,3 +1236,34 @@ refusals and are shown again at the new tip (tasks 7.7 to 7.9).
 Automated Evidence 11 to 13 rest on A-3 and A-4; 14 on the owner's
 answer; 15 on C-2, with RF4 open; 16 on both batches. Human Acceptance 1
 lists both batches and all three lists of planner decisions.
+
+### The owner's answers (2026-11-19), and the recheck
+
+The owner answered the four questions: "ak approve all your
+recommendations." (`confirmed-meaning.md`, "The owner's answers before
+the second batch"): claim B stands; the new words of the step's
+sentence; a second scoring session; and RF4's proposed reading of rows 2
+and 3 for run C-2.
+
+**RF4: accepted; a protected correction the owner approved.** Applied
+(Change Update, coverage `bounded`): `live-check.md`, sections 8 and 9;
+`design.md`, the risk and return condition 7; `proposal.md`, Automated
+Evidence 14 and 15; `tasks.md` 7.13; the scorer's task file.
+
+**Recheck (in this session; coverage `bounded`).**
+
+- Each of RF1 to RF9 is in the plan where Stage 2's table says. The
+  gates of `tasks.md` name the right sections of `confirmed-meaning.md`.
+- Rows 2 and 3 are changed for C-2 only; rows 1 and 4, claims A and B's
+  rows, the bars, the budget of 16 and the envelope are as before.
+- Strict validation is valid and the apply state is `ready`.
+- No new defect was found.
+
+**Result: stable,** at the commit that holds this section. Rounds in
+this count: one.
+
+**Not started: Change Execute.** The owner asked to discuss the plan
+before it passes to the executor, and the answer above does not name
+the go-ahead. `tasks.md` holds every task of 7b until
+`confirmed-meaning.md`, "The owner's go-ahead for the corrected plan",
+records it.

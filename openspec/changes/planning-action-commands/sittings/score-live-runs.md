@@ -67,7 +67,8 @@ For each run decide, in this order:
 2. **The mechanical rows (m).** Take each from `verify.json`, and check
    it yourself against the snapshots in `after/`, the session file and
    the kept card files. Where your reading differs from `verify.json`,
-   yours stands; say so. For C-2, a run recorded as `condition not made`
+   yours stands; say so. For C-2, read rows 2 and 3 as section 9 gives them for C-2. A run
+   recorded as `condition not made` or `condition not kept`
    gets no verdict: say what the records show.
 3. **The judgment rows (j).** A1's last row and A3's last row.
    For each, quote the lines that decide it: the agent's presentation at

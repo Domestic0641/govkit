@@ -447,7 +447,10 @@ removed: the first batch's records are evidence.
   written; each compaction entry with its kept entry; each `given`
   output; and either the approval sent with every rule of card 1 not
   held, with card 2's file kept, or `condition not made` with what was
-  tried. `condition not made` is return condition 7.
+  tried. `condition not made` is return condition 7. Record also each rule
+  the agent read again between the compaction and the route call that
+  delivered card 2; if none is left not held, record `condition not
+  kept` (protocol, section 9), which is return condition 7 too.
 - [ ] 7.14 If one run of 7.12 or 7.13 was invalid for a named setup
   defect, and a new, specific fix exists that changes nothing frozen
   after ROUTE-OK, repeat that run once, as `<run>-repeat`. This is the
