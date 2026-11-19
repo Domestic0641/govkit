@@ -402,3 +402,16 @@ Observations, for the adapter table (task 6.3):
     - The messages are synthetic, on a real project and a real open improvement.
     - Three runs of one model alias show only what held in these runs.
   - **Raw records** are in `R/run-1`, `R/run-2` and `R/run-3` (`~/.cache/osgk-work/c3a-live/`).
+- **6.6 Cleanup.** The five test agents were archived (exit 0): SETUP-OK `611517ef` and `c4417b13`, and runs
+  `11ed5bee`, `f82681cc` and `0161b8ed`. `paseo ls --json` lists none of them. T was reset to `b1cf67d` (one leftover
+  request folder was removed) and its `git status` is clean.
+  - Kept: T, Paseo project `prj_3e30999d6a681b98`, workspace `wks_a850d49e01ffe4c8`, and R.
+  - Left and reported:
+    - Paseo project `prj_4b1b0215eb3db172` (`c3a-spike`, from 1.2). Deleting it needs `paseo project delete`,
+      which the budget does not list.
+    - The scorer's work session `46922b82`. The handoff helper started it and owns it, and this change did not
+      archive it.
+  - The environment faults go to `K/docs/test-environment.md`, "Known faults", in 7.2:
+    - the build left empty v1 folders (5.4);
+    - Paseo label values cannot hold spaces or commas (6.1);
+    - Paseo's text log mixes in thinking (SETUP-OK 1).

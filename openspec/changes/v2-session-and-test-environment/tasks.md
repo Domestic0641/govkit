@@ -192,7 +192,7 @@ Windows host.
   `evidence.md` is the scorer's; a result below 3 of 3, or
   `undetermined`, is recorded as it is and returns to the planner (return
   condition 7).
-- [ ] 6.6 Clean up as the protocol, section 12, says. Proof: `paseo ls`
+- [x] 6.6 Clean up as the protocol, section 12, says. Proof: `paseo ls`
   lists none of the test agents; T is at its built commit with a clean
   `git status`; anything left is listed in `evidence.md`.
 
