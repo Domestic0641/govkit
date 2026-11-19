@@ -48,3 +48,10 @@ owner.
   - The full declared check runs at Change Complete.
   - **HA-1 (the upgrade notes are actionable) is pending with the owner.**
 - **Result:** delivery verified; acceptance awaits HA-1.
+
+## Acceptance
+
+- **Human Acceptance 1:** accepted by the owner on 2026-11-19 ("Appprve and
+  complete"), after reading the upgrade notes.
+- **Change Review:** accepted at `f5d1108d` (record commit follows).
+- **Owner direction:** complete the change.
