@@ -162,3 +162,27 @@ export function store({reference, adapter}, state, {name, env = process.env} = {
 }
 // Stores the first or a later state of another session, by its reference (S's `start`; the live check's starting label).
 export const storeFor = (reference, state, opts = {}) => store({reference, adapter: (opts.env ?? process.env).OSGK_ADAPTER ?? 'paseo'}, state, opts);
+
+// The adapter's name as the caller's environment shows it (design D2: used when no settings layer sets one).
+export const detectedAdapter = (env = process.env) => caller(env).adapter;
+// The adapters that are built (design D2). Under any other, the operations of item Sa refuse with adapter-not-built.
+export const BUILT_ADAPTERS = ['paseo'];
+// The values the `session-adapter` setting may take.
+export const ADAPTERS = ['paseo', 'pi'];
+
+// The live inventory (v1's validatePair): is the pair's model listed, with that thinking option, by the provider the
+// sessions run under? Exact ids only; never an alias or a substitute. {ok, reason?, detail?}.
+export const PROVIDER = 'pi';
+export function inventoryHas({model, thinking}, env = process.env) {
+  const ls = paseo(['provider', 'ls', '--json'], env), providers = json(ls);
+  if (!Array.isArray(providers)) return {ok: false, reason: 'inventory-unreadable', detail: ls.err.split('\n')[0] || 'no provider list'};
+  if (!providers.some(p => p.provider === PROVIDER && p.status === 'available')) return {ok: false, reason: 'provider-unavailable'};
+  const ms = paseo(['provider', 'models', PROVIDER, '--json'], env), models = json(ms);
+  if (!Array.isArray(models)) return {ok: false, reason: 'inventory-unreadable', detail: ms.err.split('\n')[0] || 'no model list'};
+  const found = models.find(m => m.id === model);
+  if (!found) return {ok: false, reason: 'model-unavailable'};
+  if (!Array.isArray(found.thinkingOptionIds) || !found.thinkingOptionIds.includes(thinking)) {
+    return {ok: false, reason: 'thinking-unsupported', detail: `options: ${(found.thinkingOptionIds ?? []).join(', ') || 'none'}`};
+  }
+  return {ok: true};
+}

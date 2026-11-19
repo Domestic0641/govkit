@@ -116,3 +116,58 @@ No session. Records in `R/probe3/`.
 `.pi/extensions/probe1.js` are removed; `test-env.mjs reset` ran.
 `test-env.mjs check --dest T2`: 13 ok. `design-gaps.md` started with
 P1 to P7.
+
+## 2.1 Settings and the role library
+
+Added `K/config/model-roles.yaml` (D3's four roles, their `workflows`
+lists and pairs; no `launch-approval`, so with no other layer it is
+`always-ask`), `K/config/session-admission.yaml` (v1's thresholds) and
+`K/bin/lib/model-roles.mjs` (the four layers, the tiers, a role
+reference, `roleFor`, the two settings with their layer). A role
+reference names the other role's pair, its default tier, as D3's
+"extraordinary the planner's" says. Proof: task 2.4's group 5.
+
+## 2.2 The `model-roles` command and the adapter choice
+
+`K/bin/model-roles.mjs` (D3's call and output) and `model-roles` in
+`K/bin/osgk.mjs`. `K/bin/lib/session-adapter.mjs` gains `inventoryHas`
+(v1's `validatePair`), `detectedAdapter`, `ADAPTERS` and
+`BUILT_ADAPTERS`; the setting's values live there so that the role
+library names no harness. `session read` prints `adapter: <name>
+(set (<layer>) | detected)`. `config/` and `bin/model-roles.mjs` were
+added to `install-manifest.txt` now (part of task 5.2), because
+`check-session`'s group 8 runs every command from an installed copy.
+Real run: `node bin/model-roles.mjs --profile worker` printed the
+worker's pair from the host layer, `in the live inventory: yes`,
+`launch-approval: ask-on-escalation (host)`, `session-adapter: paseo
+(detected)`, exit 0. `check-session`: `0 problems`.
+
+## 2.3 The launch decision
+
+`launchDecision(setting, call)` in `K/bin/lib/session-ops.mjs`, one
+branch for each row of D3's table and the owner-named pair rule. "A pair
+stronger than the one named" is judged by `stronger()`: only for the
+same model, by a higher thinking level; a different model is not
+ranked (limitation). Proof: group 5 of `check-interface` (task 2.4).
+
+## 2.4 `check-interface`, groups 1 (model-roles) and 5
+
+`K/bin/check-interface.mjs` started, with a stub `paseo` that logs each
+call and fails or hangs on request (it answers `provider` for now; the
+other calls are added with the groups that need them). Group 1 covers
+`model-roles`' usage, help, refusals and exit codes. `model-roles` has
+no contract paragraph in F, so the check compares against
+`withContract`, not a fixed heading. Group 5 covers the kit defaults,
+each override layer, a role reference, a cycle, a missing role, a
+malformed or unreadable layer (giving `always-ask`), a bad setting,
+the adapter setting (set vs detected), v1's host shape and change
+overlay (a higher `workflows` list and `change-reviewer` are ignored),
+the inventory, every row of D3's table and the owner-named pair.
+
+Result: `ok 1`, `ok 5`, `0 problems`. Automated Evidence 3's real calls,
+from the worktree: `--profile worker` gave `claude-bridge/claude-sonnet-5-5
+medium`, from the host layer, in the live inventory, exit 0.
+`--model claude-bridge/no-such-model --thinking low` gave `in the live
+inventory: no (model-unavailable)` with no substitution, exit 1.
+The other checkers are clean: framework ok plus the references line;
+records, server and session each `0 problems`.

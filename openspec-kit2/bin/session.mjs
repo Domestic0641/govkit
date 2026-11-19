@@ -7,6 +7,17 @@ import {withContract, contractBlock} from './lib/contract.mjs';
 import {git, branchTip} from './lib/git-store.mjs';
 import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
 import {labelText} from './lib/label.mjs';
+import {loadRoles, adapterSetting} from './lib/model-roles.mjs';
+import {detectedAdapter} from './lib/session-adapter.mjs';
+import {dirname as dirOf, join as joinPath} from 'node:path';
+import {fileURLToPath as toPath} from 'node:url';
+
+const KIT_ROOT = joinPath(dirOf(toPath(import.meta.url)), '..');
+// The adapter in use (design D2): the settings layers' `session-adapter`, or detected from the caller's environment.
+export function adapterNow(repo = process.cwd(), env = process.env) {
+  const top = git(repo, ['rev-parse', '--show-toplevel'], {soft: true})?.trim() ?? null;
+  return adapterSetting(loadRoles({kit: KIT_ROOT, repo: top, env}), detectedAdapter(env));
+}
 
 const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'node bin/session.mjs';
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find "<idea <slug> | change <name>>" [--repo <path>] [--json]`;
@@ -81,8 +92,8 @@ function main() {
   if (op === 'read') {
     const me = caller(), ref = rest[0] ?? me.reference;
     if (!ref) refuse('no-session (stop): no reference was given and the caller\'s own cannot be read; pass the session\'s reference');
-    const s = readSession(ref, me);
-    console.log(json ? JSON.stringify(s, null, 2) : withContract(showSession(s), 'session'));
+    const s = {...readSession(ref, me), adapter: adapterNow()};
+    console.log(json ? JSON.stringify(s, null, 2) : withContract(`${showSession(s)}\nadapter: ${s.adapter.adapter ?? 'none'} (${s.adapter.how})`, 'session'));
     return;
   }
   if (op === 'find') {

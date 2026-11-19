@@ -69,7 +69,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 2. The settings, `model-roles` and the launch decision
 
-- [ ] 2.1 Add `K/config/model-roles.yaml` with the roles and pairs of
+- [x] 2.1 Add `K/config/model-roles.yaml` with the roles and pairs of
   design D3, and `K/config/session-admission.yaml` with v1's three
   thresholds. Write `K/bin/lib/model-roles.mjs` from
   `.openspec-kit/lib/session-handoff/profiles.mjs`: the four layers, the
@@ -77,16 +77,16 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   (design D3), the `launch-approval` setting and the `session-adapter`
   setting (design D2), each with the layer it came from. It names no harness; the inventory is asked through the adapter.
   Proof: task 2.4's group.
-- [ ] 2.2 Write `K/bin/model-roles.mjs` with the call and the output of
+- [x] 2.2 Write `K/bin/model-roles.mjs` with the call and the output of
   design D3, and add `model-roles` to `K/bin/osgk.mjs`. Add to
   `K/bin/lib/session-adapter.mjs` the inventory read (v1's
   `validatePair`) and the adapter choice of design D2, and make
   `session read` print the adapter and whether it was set or detected.
   Proof: task 2.4's group; `check-session` is still clean.
-- [ ] 2.3 Write the launch decision of design D3's table as one pure
+- [x] 2.3 Write the launch decision of design D3's table as one pure
   function in `K/bin/lib/session-ops.mjs`. Proof: task 2.4's group has
   one case for each row.
-- [ ] 2.4 Start `K/bin/check-interface.mjs` with the stub `paseo` and
+- [x] 2.4 Start `K/bin/check-interface.mjs` with the stub `paseo` and
   the stand-ins of design D12, and its groups 1 (for `model-roles`) and
   5. Proof: both groups pass; Automated Evidence 3's two real calls give
   the expected results.
