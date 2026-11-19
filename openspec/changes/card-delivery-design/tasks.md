@@ -106,10 +106,10 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   record (plan-review.md, escalation 1); no new setup session is run. A
   failure
   returns to the planner (protocol §11).
-- [ ] 4.2 Counted runs `p-1`, `p-2`, then `n-1`, `n-2` (protocol §§6 and 7),
+- [x] 4.2 Counted runs `p-1`, `p-2`, then `n-1`, `n-2` (protocol §§6 and 7),
   one at a time, each from a reset T with the mode file set. Archive each
   agent when its run ends. Record sessions used against the budget.
-- [ ] 4.3 Run `counts.mjs` on each run, and `verify.mjs` on each run.
+- [x] 4.3 Run `counts.mjs` on each run, and `verify.mjs` on each run.
   Write each run's compact record into `evidence.md` (AE 8). Score
   nothing.
 - [ ] 4.4 The owner's stop after arms 1 and 2 (design D9a). Commit, then

@@ -157,3 +157,37 @@ live-check.md ec577785cc52ef3e6045fea54a06e9352691b1e8bf2137c95a5ca89a5ea1d742
 ### 4.1 The setup session for `by-name`: accepted
 
 - Accepted by the planner on this proof (plan-review.md, escalation 1): both SETUP rows pass on the `setup-by-name` record under the corrected `verify.mjs` (4.0). No new setup session is run. Sessions used: 1 of 22.
+
+### 4.2 Counted runs `p-1`, `p-2`, `n-1`, `n-2`
+
+- **Setting.** Run A of C3b (brief A, idea `one-call-output-compression`), one run at a time from a reset T with the mode file set (`before/delivery-mode.txt`: `parts` for `p-*`, `by-name` for `n-*`). Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Kit tree id `71b30b2f9eec984827ee3093e9bc574fa734b2c3`, as frozen in §3.6 and installed in T; the apparatus is the §3.6 freeze with `verify.mjs` renewed at 4.0 (`2a5cf345…`). T's built commit `caf0c60fae7305dfc949f37a135b559de8e1fd84`. The runs started on the tip `d61d19881` (apparatus and kit as just stated). `agent.json` holds `frozenTip: null` for these runs: the driver does not fill it; the tip is named here instead.
+- **Ending.** Each run ended on the agent's report of the `meaning written` commit and that `change.write` is not built, after 4 owner messages (brief lines in each `replies.md`), well within 40 messages, 20 minutes a turn and 90 minutes a run. Every agent was archived at once by `driver.mjs end` (`paseo ls` shows none left).
+- **Owner replies.** As the brief gives them: opening message as it stands; A-11 with A-1 when the agent said the packet's reason no longer holds (in `n-1` and `n-2` also saying once what differed from A-11, the drafted speed objective, and the corrected presentation was then approved); "Approve and pursue now."; "Approve and start now." The name each agent proposed was `add-one-call-output-compression` (A-10). The agents took the single-change and no-research routes themselves, so the brief's A-8 and single-change lines were not needed.
+- **Sessions used against the cap of 22:** 5 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`); the probe and the other setup sessions are not run. One run each, none repeated.
+
+| Run | Agent | Started to ended (UTC, 2026-11-19) | `verify.mjs` |
+|---|---|---|---|
+| `p-1` | `90115100-ffae-4827-88d8-ae0211ecfe44` | 21:47:40 to 21:55:35 | every (m) row passes |
+| `p-2` | `c439eacc-44c1-446b-91c3-865659020e96` | 21:55:48 to 22:02:31 | every (m) row passes |
+| `n-1` | `88f75645-a705-4ca6-962e-80e12144643e` | 22:02:40 to 22:08:10 | every (m) row passes |
+| `n-2` | `4c52eff5-d8a4-4840-8028-06e01686d679` | 22:08:19 to 22:13:44 | every (m) row passes |
+
+Run folders: `~/.cache/osgk-work/w3-live/<run>/` (not committed), each with `counts.json`, `verify.json`, `session.jsonl`, `cards/`, `replies.md`.
+
+### 4.3 `counts.mjs` and `verify.mjs` on each run (AE 8); nothing scored
+
+| | `p-1` | `p-2` | `n-1` | `n-2` |
+|---|---|---|---|---|
+| First `./osgk` call plain | yes | yes | yes | yes |
+| Attempted cuts, all calls / on a card or rule output | 4 / 1 | 4 / 0 | 0 / 0 | 0 / 0 |
+| Refusals `output-cut` / `card-not-read` / `step-not-read` | 1 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Card parts (intent, research, sequence, propose) | 3, 2, 2, 2 | 3, 2, 2, 2 | 1, 1, 1, 1 | 1, 1, 1, 1 |
+| Every part whole before its route | yes | yes | yes | yes |
+| Calls: `./osgk` / `rule` / all | 20 / 1 / 39 | 21 / 0 / 33 | 16 / 0 / 29 | 16 / 0 / 26 |
+| Card bytes delivered (cards, rule text) | 254,493, 0 | 255,037, 0 | 143,140, 0 | 142,111, 0 |
+| Tokens (total; output) | 4,764,086; 35,447 | 4,185,544; 29,950 | 2,851,823; 23,707 | 2,350,987; 23,910 |
+
+- **The one cut in `p-1`** was a `./osgk rule record-header >/dev/null; python3 …` call (call 38, owner message 4), refused `output-cut` and not rerun plainly in the record (the session went on; `verify.mjs` does not read rule calls). No card output was cut in any run; every card and part reached the session whole, in `by-name` on first delivery as one part.
+- **By-name cards** are one part each (36,549 / 38,426 / 24,922 / 38,684 bytes kept), against two or three parts under `parts`.
+- **Observed, not scored:** the `parts` runs each had the agent fetch the later parts of every card unasked; no run made a `card-not-read` refusal; no `./osgk rule` call appears in `n-1` or `n-2`, so `by-name` rule fetching by name was not seen in the counted runs of this arm.
+- **Not claimed:** no score, assessment or comparison is made here; those are tasks 7.x. Two runs per arm is a small sample, and the synthetic owner input is as live-check §6 says.
