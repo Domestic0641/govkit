@@ -504,8 +504,14 @@ the driver with no model, one SETUP-OK session, and the scenarios
   today's helper; which layout holds (L4 or the fallback) and which way
   the gap fixes are carried; the decisions the planner made after the
   confirmation; the three named gaps; and the open design gaps. The
-  owner opens T2's project in Paseo and sees the fixture's change listed
-  once, with its planner session and, under it, the executor and its
-  worker, each named for its target, action and profile. The summary
-  gives the same list as `osgk session find` prints it.
+  owner opens T2's project in Paseo and sees the fixture's change with
+  its two entries of the fallback layout: the planner session in the
+  entry titled with the change, and the executor in the entry of its
+  worktree. Neither is shown under the other, and the worker, which the
+  executor closed, is among the archived sessions. Each session's name
+  gives its profile, then its action, then its target. The summary
+  gives the same list as `osgk session find` prints it, which also says
+  who started whom. (Reworded at Change Review with the owner's yes;
+  the first wording asked for one entry with the sessions nested, which
+  the fallback layout cannot show.)
 - **Expected result:** the owner accepts, or names what differs.

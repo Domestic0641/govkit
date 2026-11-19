@@ -853,3 +853,28 @@ Reverting the change's commits restores K. T2, its remote, its worktree
 folder, B and their Paseo projects are outside the repository: the
 folders are deleted, and the agents and workspaces this change made are
 archived (the protocol, section 10).
+
+### D14. The order of a session's name (the owner's feedback at Change Review)
+
+Change `v2-session-and-test-environment` built the name as `<target> ·
+<action> · <profile>`. At acceptance the owner saw that Paseo cuts the
+name short in its tabs, so every session of a change reads "change
+compress-…" and the two parts that tell them apart are lost. The
+target is already the title of the entry the session sits in.
+
+- **Decision:** the name is `<profile> · <action> · <target>`.
+- **Why the target stays:** `paseo ls` and a harness with no entries
+  show a name alone.
+- **What Paseo can show besides:** only an agent's name and its labels.
+  Its commands give no second line or hover text to set, so the action
+  stays in the name.
+- **What changes:** `sessionName` in `K/bin/lib/label.mjs`, the cases
+  of `check-session` and `check-interface` that hold a name, F's
+  `session-label` text (the drafts, section 11), and the examples of a
+  name in HA and the README. Nothing reads a name back, apart from the
+  `closed · ` prefix that `close` adds first, which stays.
+- **Proof:** static. The live runs showed that the adapter writes the
+  name it is given; their records keep the old order, and `scores.md`
+  is not changed. The two sessions kept in T2 are renamed with `paseo
+  agent update --name`, with no message to either, so that the owner
+  sees the new order.

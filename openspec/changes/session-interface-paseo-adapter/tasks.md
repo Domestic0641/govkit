@@ -331,3 +331,34 @@ Execute". Start no live session; `scores.md` and F do not change.
   `check-session` is clean.
 - [x] 11.6 Run the five checkers and strict validation at the tip and
   record them. Then deliver to Change Review.
+
+## 12. Corrections after Change Review round 2 and the owner's answers
+
+Start no live session and send no message to a session. `scores.md`
+does not change.
+
+- [ ] 12.1 Correction C6 (`findings.md`, round 2): in HA, L3's Status
+  says the rename of a workspace that the owner opened is not built,
+  and L7's Status says the check for open agents was checked without a
+  live session. Add the rename to `design-gaps.md` (suggested
+  destination: Sb).
+- [ ] 12.2 F's `return`, as the drafts' section 10 gives it. Proof: the
+  word-for-word check of Automated Evidence 11 for the two lines;
+  `render.mjs --sizes` and the checkers stay clean. Bring design gap
+  P8 up to date: F now names `--action`; what stays open for Sb is who
+  supplies it.
+- [ ] 12.3 The name's order, design D14: `sessionName`, the checkers'
+  cases, F's `session-label` as the drafts' section 11 gives it, and
+  every example of a name in HA and `K/README.md`. Proof: `check-session`
+  and `check-interface` pass with a case for the new order; the
+  word-for-word check for section 11.
+- [ ] 12.4 Rename the two sessions kept in T2 to the new order with
+  `paseo agent update <id> --name`, and record `paseo ls` for T2's
+  project. Send them nothing.
+- [ ] 12.5 Add to `design-gaps.md` the owner's wish of 2026-11-19: when
+  no planner session of a target is open but a closed one exists,
+  `return` should bring that session's context back, by reopening or
+  forking it, in place of a fresh one. Interim: `started-fresh`.
+  Suggested destination: Sb, which builds `--from-follow-up`.
+- [ ] 12.6 Run the five checkers and strict validation at the tip and
+  record them. Then deliver to Change Review.

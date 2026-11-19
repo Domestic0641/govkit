@@ -216,3 +216,26 @@ The section "The session and the test environment" gains one paragraph
 of at most ten lines: the operations, where the settings are, and that
 the failure catalogue of the change says what the interface was built
 against. It links to F and HA and repeats neither.
+
+## 10. F, `session`: `return`, the action of a fresh planner (after Change Review round 1, RF6)
+
+The owner approved this clause on 2026-11-19. In F's `return`, the
+`started-fresh` and `left-in-records` lines become:
+
+> - `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role. The caller names the action that the fresh session enters, with `--action`.
+> - `left-in-records`, with the reason: the packet cannot be delivered into an open session, more than one session claims the target, no planner session is open and the call names no action for a fresh one, or the harness cannot hold a packet for the end of a turn. Nothing was sent, and the result waits in the records.
+
+## 11. F, `session-label`: the order of a session's name (the owner's feedback at Change Review)
+
+In "The session's name", the first line of the block becomes:
+
+> ```
+> <profile> · <action> · <target>
+> ```
+
+and the paragraph that follows the block becomes:
+
+> `<target>` is the target as the label has it, with its kind: `idea <slug>` or `change <name>`. The name starts with the profile and the action, because a harness's list cuts a long name short, and the sessions of one target differ only in these two. The target comes last, so that a name still says by itself what the session is for, as `planner · idea.research · idea export-formats` and `planner · review.planning · change add-export` do. The name is written again at every label write: it is set when an idea's first action starts, it changes with each action, and it follows the session when its idea becomes a change.
+
+A session with no profile has `<action> · <target>`. Nothing else of
+the command's text changes.

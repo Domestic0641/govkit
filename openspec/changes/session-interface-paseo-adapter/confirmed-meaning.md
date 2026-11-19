@@ -348,3 +348,25 @@ The owner:
 > approve.
 
 The planner reads this as approval of the recommended choice, 1.
+
+## The owner's answers at Change Review, 2026-11-19
+
+The planner asked two things after round 1: (1) whether Human
+Acceptance 1 may describe the fallback layout (two entries, no
+nesting, the worker closed) in place of one entry with nested
+sessions; (2) whether F's `return` may gain one clause that says the
+caller names the action a fresh planner session enters.
+
+The owner looked at the test project in Paseo and answered point by
+point. On the planner's entry and the executor's entry: "yes". On the
+closed worker and on no nesting: "correct". Then:
+
+> the issue however is that by putting the name of the change in the session name and not just workspace, it is impossible to see the action/profile which is more imporant (otherise all hte sessions will be the same). probably better to show the profile and then find a way to show the current action by clicking on it or hovering over it or as a second metadata value (no idea what is possible).
+
+> decision 2- that is apprvoed... but ideally we could fork or resume the preivous session contxt is it is not supposed to have fresh context.
+
+The planner reads this as: yes to 1 and 2; a session's name is to show
+the profile and the action first (design D14 gives the order, since
+Paseo offers only the name and labels); and the wish to resume or fork
+the previous planner is recorded as a design gap for Sb, not built
+here.

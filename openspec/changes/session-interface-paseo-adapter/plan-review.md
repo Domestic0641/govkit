@@ -443,3 +443,23 @@ Evidence 13 and new task 9.8. No further session runs in B. Coverage
 
 **Result:** the five implementation corrections are stable to execute.
 RF3 and RF6 wait for the owner.
+
+### The owner's answers on RF3 and RF6, and one Feedback Item (2026-11-19)
+
+- **RF3:** yes. Human Acceptance 1 is reworded in the proposal.
+- **RF6:** approved. The clause is in the drafts, section 10, and task
+  12.2.
+- **Feedback Item, the name's order.** The owner saw that Paseo cuts a
+  session's name short, so the change's name hides the action and the
+  profile. Accepted: design D14, the drafts' section 11, tasks 12.3 and
+  12.4. The format is from change `v2-session-and-test-environment`;
+  it is corrected here because it is what Human Acceptance 1 shows and
+  the correction is one function and its text.
+- **The owner's wish to resume or fork the previous planner** in place
+  of a fresh one: a new behaviour of `return` that needs its own design
+  and live proof. Recorded as a design gap for Sb (task 12.5), not
+  built here.
+- Coverage `bounded`; strict validation is valid.
+
+**Result: stable.** A fresh Change Execute session does tasks 12.1 to
+12.6 and delivers to Change Review round 3.
