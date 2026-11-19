@@ -451,3 +451,60 @@ B and C. `skip_specs: true` still holds.
 
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 3.5.
+
+## Round 5 (2026-11-19): Execute escalation, task 6.2
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff (the owner directed "Escalate
+  to planner"). Placement was verified again: branch
+  `change/planning-action-commands`, clean, at
+  `111d10f5782c853b8954ede8b75ca01826e4eb96`.
+- **The escalation:** `evidence.md`, "Task 6.2" and "Escalation to Plan
+  Review Stage 2 (task 6.2)".
+- **New or recurring:** a recurrence of round 4's finding 3 (the hidden
+  grep). Cycle 2 of 2 for that blocker.
+- **Done so far:** tasks 1.1 to 6.1; in 6.2, T is rebuilt, the scripted
+  pass is correct and `check` passes after the reset. Only the grep
+  fails. Two of the 12 test sessions are used.
+
+### Stage 2
+
+**Cause.** Round 4 added this change's name to the pattern. The
+installed F names the change in its Kit-source lines ("Built by change
+`planning-action-commands`", eleven lines), so the grep can never print
+nothing. The fault is this record's own correction, not the executor's
+work and not F.
+
+**Assessment.** The grep exists so that nothing in T tells a test
+session that it is in a test. A line saying which change built a command
+does not do that. Of the executor's two options:
+
+1. Leaving `.openspec-kit2/` out of the search would pass, but it would
+   also stop looking for test words in the one folder this change
+   installs.
+2. Taking the change's name out of F would change design text outside
+   this correction.
+
+**Disposition:** accepted, with a narrower fix than either option: the
+change's name is taken out of the pattern, and the whole of T is still
+searched. Protected meaning is unchanged; this is a test-setup
+correction. Route: Change Update, in this session. Expected coverage:
+`bounded`.
+
+**The correction.** `live-check.md`, section 3: the pattern is
+`c3b-live|owner-brief|Claim A|Claim B|live-check\.md|live-check/`, with
+the reason beside it.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Run in T as the executor rebuilt it: the new pattern prints nothing.
+- No other plan file holds the pattern; task 6.2 names the grep by its
+  section.
+- Strict validation is valid; the whitespace check against the base is
+  clean.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 6.2 (the hidden grep only; the rest of 6.2 is
+done).

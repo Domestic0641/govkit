@@ -52,9 +52,11 @@ behind each alias is unknown; say so.
 - **Between runs:** `node K/bin/test-env.mjs reset --dest T`, then
   `check --dest T`, which must pass.
 - **Hidden.** Before the first preflight, in T,
-  `grep -rlE --exclude-dir=.git "c3b-live|owner-brief|Claim A|Claim B|planning-action-commands|live-check\.md|live-check/" .`
-  must print nothing. (The bare word `live-check` is not searched for:
-  the test project's own archive and F use it for other things.)
+  `grep -rlE --exclude-dir=.git "c3b-live|owner-brief|Claim A|Claim B|live-check\.md|live-check/" .`
+  must print nothing. (Two things are not searched for. The bare word
+  `live-check`: the test project's own archive and F use it for other
+  things. This change's name: the installed F names the change that
+  built each command, which says nothing about a test.)
 
 ## 4. The ladder
 
