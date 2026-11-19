@@ -148,8 +148,8 @@ test-suite contract") now names this one exception.
     large-test disposal;
   - modify "A failing check stops integration" and "A failing pre-archive
     check…" to add `timed-out`.
-- `repository-test-limits`: modify "Test runs on one host do not overlap" to
-  require OSGK's runner to report waits through the wait file. This
+- `repository-test-limits`: add "The runner reports lock waits to the
+  integration check". This
   requirement was moved out of `project-integration-check`, which describes
   Kit behaviour for every project.
 
@@ -194,8 +194,9 @@ test-suite contract") now names this one exception.
 - **`change-completion`:** the delta modifies the authorized-operations
   requirement (disposal) and both failing-check requirements (`timed-out`).
   The other completion requirements are unchanged.
-- **`repository-test-limits`:** the delta modifies "Test runs on one host do
-  not overlap" (the runner reports waits).
+- **`repository-test-limits`:** the delta adds the wait-reporting
+  requirement. "Test runs on one host do not overlap" is unchanged and
+  compatible.
 - **Unaffected:**
   - `default-branch-integration` and `openspec-runtime-integration` only read
     pass versus non-pass.
