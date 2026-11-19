@@ -7,7 +7,7 @@ import {ideasRead, ideaSlugs, sequenceStatus} from './state.mjs';
 import {ledgerQuery} from './ledger.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
 import {projectContext, renderContext, qualifiedDefault} from './project.mjs';
-import {ACTIONS} from './admission.mjs';
+import {ACTIONS} from './action-admission.mjs';
 
 export const RECORD_FILES = ['idea.md', 'research.md', 'ledger.md'];
 const short = c => (c ?? 'none').slice(0, 9);

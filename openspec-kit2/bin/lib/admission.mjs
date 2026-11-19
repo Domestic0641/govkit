@@ -1,111 +1,35 @@
-// Admission, the label check and the planner-session lookup (C3b design D3). A library: F says admission is never
-// agent-facing, so it has no `osgk` entry. It reads; it writes nothing. A refusal is {ok: false, code, kind, message}, where
-// `kind` is `stop` or `owner-action`, and says the exact state and what would admit it. Names no harness.
-import {realpathSync} from 'node:fs';
-import {resolve} from 'node:path';
-import {git, readAt} from './git-store.mjs';
-import {parseRecord, get, numberOf} from './records.mjs';
-import {ideasRead} from './state.mjs';
+// Host memory admission for `osgk session start` (framework.md, command session, "What `start` checks first"; design D1),
+// carried from v1's lib/session-handoff/admission.mjs with its thresholds. Measures memory only; sets no limit on the
+// number of sessions. Linux only; the readings are injectable. An unreadable reading refuses.
+import {readFileSync} from 'node:fs';
+import {join, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parseReadableYaml} from './yaml.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
-export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
-
-// ---- the label check (D3, first table)
-// label: the session's label or null. Returns {ok: true, rewrite} or a refusal. A refusal writes nothing.
-export function labelCheck(label, {action, target, route = false}) {
-  if (!label) return route ? refuse('no-label', 'stop', `this session has no label, so it is not in ${action}. Start the action first: ./osgk ${action} <idea slug>. Nothing was written.`) : {ok: true, rewrite: false};
-  if (label.mode === 'GOVERNED' && label.target === target) {
-    if (!route) return {ok: true, rewrite: label.action !== action};
-    if (label.action === action) return {ok: true, rewrite: false};
-    return refuse('label-elsewhere', 'owner-action', `this session is in ${label.action} for ${target}, not in ${action}. Start ${action} first. Nothing was written.`, {label});
+export const CONFIG = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'config', 'session-admission.yaml');
+const SETTINGS = [
+  {key: 'session-cost-mib', env: 'OSGK_SESSION_COST_MIB', name: 'sessionCostMib'},
+  {key: 'reserve-mib', env: 'OSGK_SESSION_RESERVE_MIB', name: 'reserveMib'},
+  {key: 'pressure-limit-percent', env: 'OSGK_SESSION_PRESSURE_LIMIT', name: 'pressureLimitPercent'},
+];
+// {status: 'admitted'|'skipped'|'refused', reason?, detail?, measured?, thresholds?}
+export function checkAdmission({platform = process.platform, env = process.env, config = CONFIG, read = p => readFileSync(p, 'utf8')} = {}) {
+  if (platform !== 'linux') return {status: 'skipped', reason: 'admission-linux-only'};
+  let file;
+  try { file = parseReadableYaml(read(config)); } catch (e) { return {status: 'refused', reason: 'config-invalid', detail: `${config}: ${e.code ?? e.message}`}; }
+  const thresholds = {};
+  for (const {key, env: v, name} of SETTINGS) {
+    const value = env[v] === undefined ? file?.[key] : (/^\d+$/.test(env[v]) ? Number(env[v]) : NaN);
+    if (!Number.isSafeInteger(value) || value < 0) return {status: 'refused', reason: 'config-invalid', detail: env[v] === undefined ? key : v};
+    thresholds[name] = value;
   }
-  const shown = label.mode === 'GOVERNED' ? `GOVERNED, target ${label.target}, action ${label.action}` : label.mode === 'DIRECT' ? `DIRECT, scope ${label.scope}` : `OPERATE, operation ${label.operation}`;
-  return refuse('label-elsewhere', 'owner-action', `this session is labelled ${shown}. A command does not switch a session to another target. After the owner's yes, clear the label (./osgk session-label clear) and run the command again. Nothing was written.`, {label});
-}
-
-// ---- where the command runs
-const real = p => { try { return realpathSync(p); } catch { return resolve(p); } };
-export function worktreeList(repo) {
-  return git(repo, ['worktree', 'list', '--porcelain']).split('\n\n').map(b => b.trim()).filter(Boolean).map(block => {
-    const lines = block.split('\n'), field = k => lines.find(l => l.startsWith(`${k} `))?.slice(k.length + 1) ?? null;
-    const branch = field('branch');
-    return {path: real(field('worktree')), bare: lines.includes('bare'), branch: branch ? branch.replace(/^refs\/heads\//, '') : null};
-  });
-}
-// The checkout the command runs in, the primary checkout, and which of them it is.
-export function placement(cwd) {
-  const top = git(cwd, ['rev-parse', '--show-toplevel'], {soft: true})?.trim();
-  if (!top) return {top: null, primary: null, where: 'none'};
-  const list = worktreeList(top), primary = list[0]?.path ?? real(top), here = real(top);
-  const wt = list.find(w => w.path === here);
-  return {top: here, primary, where: here === primary ? 'primary' : 'worktree', branch: wt?.branch ?? null};
-}
-
-// ---- the action's Context (F's Context field; a contingency reads the latest review disposition's coverage)
-// fieldText: the action's Context field. ledgers: {'idea-ledger': text|null, 'change-ledger': text|null}. A missing entry reads `same` (schema §6a).
-export function resolveContext(fieldText, ledgers = {}) {
-  const t = String(fieldText ?? '').trim();
-  if (['same', 'fresh', 'fork'].includes(t)) return t;
-  const m = t.match(/^by\s+(.+?)\s*›\s*review disposition\.coverage\s*→\s*(.+)$/);
-  if (!m) return 'same';
-  const map = Object.fromEntries(m[2].split('|').map(p => p.split(':').map(s => s.trim())).filter(p => p.length === 2));
-  let latest = null;
-  for (const id of [...m[1].matchAll(/`([^`]+)`/g)].map(x => x[1])) {
-    const text = ledgers[id]; if (!text) continue;
-    for (const e of parseRecord(text).entries) if (get(e, 'kind') === 'review disposition' && (!latest || Number(numberOf(e)) > latest.n)) latest = {n: Number(numberOf(e)), coverage: get(e, 'coverage')};
-  }
-  return latest && map[latest.coverage] ? map[latest.coverage] : 'same';
-}
-
-// ---- admission from the records (D3, second table)
-const entries = text => text ? parseRecord(text).entries : [];
-const kinds = text => entries(text).map(e => get(e, 'kind'));
-// The records admission reads at one `ideas` tip.
-function readIdea(repo, slug) {
-  const ideas = ideasRead(repo);
-  if (!ideas) return {tip: null, idea: null, ledger: null};
-  return {tip: ideas.tip, idea: readAt(repo, ideas.ref, `ideas/${slug}/idea.md`), ledger: readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`)};
-}
-// What the records require for each action. Returns null when admitted, else a refusal.
-export function recordsRequire(action, slug, {idea, ledger}) {
-  if (!SLUG.test(slug ?? '')) return refuse('invalid-slug', 'stop', `"${slug ?? ''}" is not an idea slug: lowercase words joined by hyphens.`);
-  const iKinds = kinds(idea), lKinds = kinds(ledger), intent = iKinds.includes('intent');
-  if (action === 'idea.intent') {
-    if (lKinds.includes('disposition')) return refuse('idea-closed', 'stop', `idea ${slug} has a disposition entry in its ledger, so it is closed. A new idea needs a new slug.`);
-    return null;
-  }
-  if (!intent) return refuse('no-intent', 'stop', `idea ${slug} has no committed intent entry at the ideas tip. ${action} is admitted once idea.intent has committed one (./osgk idea.intent ${slug}).`);
-  if (action === 'change.propose' && !lKinds.includes('sequencing decision') && !iKinds.includes('sequence'))
-    return refuse('no-sequencing', 'stop', `idea ${slug} has neither a sequencing decision entry in its ledger nor a sequence entry. change.propose is admitted once idea.propose-sequence has committed one (./osgk idea.propose-sequence ${slug}).`);
-  return null;
-}
-
-// Admits a start or a route. opts: {cwd, action, slug, change, route, routes, context, worked, read}. `worked`: this session
-// has worked the target before. `read(repo, slug)` may be given by a check. Returns {ok: true, tip, place, context} or a refusal.
-export function admit({cwd = process.cwd(), action, slug, change = null, route = null, routes = null, contextField = 'same', worked = false, read = readIdea}) {
-  if (!ACTIONS.includes(action)) return refuse('not-built', 'stop', `${action} is not one of the actions built: ${ACTIONS.join(', ')}.`);
-  if (route !== null && routes && !routes.includes(route)) return refuse('no-such-route', 'stop', `${action} has no route "${route}". Its routes: ${routes.map(r => `"${r}"`).join(', ')}.`);
-  const place = placement(cwd);
-  if (!place.top) return refuse('not-a-checkout', 'stop', `${cwd} is not in a Git checkout. Run the command from the project's primary checkout.`);
-  if (place.where !== 'primary') {
-    const ok = action === 'change.propose' && change && place.branch === `change/${change}`;
-    if (!ok) return refuse('wrong-checkout', 'stop', `this command runs in ${place.top} (branch ${place.branch ?? 'detached'}), which is not the primary checkout ${place.primary}.${action === 'change.propose' ? ` change.propose may also run from the worktree of change/${change ?? '<name>'}.` : ''} Run it from ${place.primary}.`);
-  }
-  const before = read(place.primary, slug);
-  const r = recordsRequire(action, slug, before);
-  if (r) return r;
-  const context = resolveContext(contextField, {'idea-ledger': before.ledger});
-  if (context !== 'same' && worked) return refuse('needs-fresh-session', 'stop', `${action} for idea ${slug} needs a ${context} session (its Context reads ${context}), and this session has already worked the target. Starting one is the session layer's.`);
-  const after = read(place.primary, slug);
-  if (after.tip !== before.tip) return refuse('changed', 'stop', `the ideas tip moved from ${before.tip ?? 'none'} to ${after.tip ?? 'none'} while admission read it. Run the command again.`);
-  return {ok: true, tip: before.tip, place, context, records: before};
-}
-
-// ---- the planner-session lookup (D3): after admission, before the label is written
-// find(target): C3a's `find` result {planner, sessions}. me: the calling session's reference.
-export function plannerLookup(target, me, find) {
-  const f = find(target);
-  if (!f.planner || f.planner === me) return {ok: true, planner: f.planner ?? null, self: f.planner === me};
-  return refuse('planner-session-open', 'owner-action', `${target} has an open planner session, ${f.planner}. Continue the work there, or close it after the owner's yes and run the command again.`, {planner: f.planner});
+  const measured = {};
+  try { const kb = /^MemAvailable:\s+(\d+) kB$/m.exec(read('/proc/meminfo')); measured.memAvailableMib = kb ? Math.floor(Number(kb[1]) / 1024) : 'unreadable'; }
+  catch { measured.memAvailableMib = 'unreadable'; }
+  try { const avg = /^some .*\bavg10=(\d+(?:\.\d+)?)/m.exec(read('/proc/pressure/memory')); measured.pressure = avg ? Number(avg[1]) : 'unreadable'; }
+  catch (e) { measured.pressure = e.code === 'ENOENT' ? 'unavailable' : 'unreadable'; }
+  const failed = [], {memAvailableMib: m, pressure: pr} = measured;
+  if (m === 'unreadable' || m - thresholds.sessionCostMib < thresholds.reserveMib) failed.push('memory');
+  if (pr === 'unreadable' || (pr !== 'unavailable' && pr > thresholds.pressureLimitPercent)) failed.push('pressure');
+  return failed.length ? {status: 'refused', reason: 'host-memory', failed, measured, thresholds} : {status: 'admitted', measured, thresholds};
 }

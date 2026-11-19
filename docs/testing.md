@@ -199,9 +199,10 @@ Each OSGK heavy run is one test group in that rule's sense: one `runTests`
 call (which itself starts a `node --test` process per size). Its limits are
 these: the 240 s lane timeout fails the run after it ends but does not stop
 it; each `node --test` process is stopped by its per-file timeout; and the
-pre-integration check is also stopped by its 900 s check timeout. The lock is
-taken after the static check and size refusal, before the lane timer starts,
-so waiting does not count toward lane time.
+pre-integration check is also stopped by its 600 s check timeout, which excludes
+time spent waiting for the lock. The lock is taken after the static check and
+size refusal, before the lane timer starts, so waiting does not count toward
+lane time.
 
 - **Holder note:** the holder writes `/tmp/host-test.lock.note` (checkout,
   branch, start time). A run that finds the lock busy prints
@@ -221,8 +222,11 @@ so waiting does not count toward lane time.
 - **Holder line limits:** for a run started with `--ref` (such as the
   pre-integration check), the note shows the temporary worktree path and `HEAD`
   rather than the original checkout and branch.
-- **Timeout:** the wait still counts against the 900 s integration-check
-  timeout, which is unchanged.
+- **Timeout:** the wait does not count against the 600 s integration-check
+  timeout. The runner reports its waits through the file named in
+  `OSGK_LOCK_WAIT_FILE`, which the check helper reads when its timer fires (a
+  wait still in progress is recorded as `waiting-since`). Tests of the lock
+  remove this variable from their environment.
 
 This is a stopgap until roadmap Item 5b. It adds no queue order, position,
 estimate or status command.
@@ -323,7 +327,7 @@ smaller production boundary proves the same risk.
 | `pi-extension` | Four files (`pi-extension`, `-delivery`, `-recovery`, `-restoration`) share this group, split when the runner's timeout still stopped a whole file at 2 s or 20 s; they need not be merged back. Protect Bash-only registration, progress guidance, bundled entry/source identity, minimum stable version, consumer integrity, portable read-only preflight and bounded legacy inventory. Governance delivery is also exercised by the native action-runtime files; the two Governance-delivery tests in `pi-extension-delivery` (source edits within a turn, refusal orders) and the action-runtime tests on reset and candidate-source binding share machinery but prove different claims, so both stay. | Native dependency aliases and bounded temporary consumer-state roots, with the Pi SDK loader, harness and recovery fixture in `tests/support/pi-extension-fixture.mjs`; no live model or network installer. | Run for Pi extension, source guard, compatibility or release changes. Fixtures do not prove ordinary discovery, project trust, live host loading or model compliance; reconsider when Pi exposes a smaller stable conformance boundary. |
 | `osgk-updater` | Protect acquisition, manifest safety, verified-default installation/upgrade, topic exclusion, one pre-write approval, shared integration/creator release, user-content preservation, collision refusal, incoming runtime preflight and isolated recovery. | Temporary targets, bundles, archives and bounded Git projects (built with `git init` and a remote, no clone, and a shell `git` stand-in from the Git template support file) for committed-base/incoming-entry overlap, ignored destinations, unsafe parents and owner settings. Callback fixtures do not prove actual incoming-package initialization. Ignored-entry checks inspect the prepared commit and integrated state, not only temporary files. Repository shape is required; setup and diagnosis are material. | Run for installer, updater, predecessor, platform, or release changes. Consolidate when supported predecessor and platform paths shrink. |
 | `osgk-release-bundle` | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, Pi release binding, and GNU/BSD tar argument selection. | One disposable committed candidate snapshot (a fresh repository sharing the source's objects read-only; no clone and no source write); a separate bare-remote fixture built by `git init --bare` and `push`; and temporary bundles; same-source entry/source/shared-helper digests, missing resources and independent-pin removal. Two native builds check identical gzip bytes and archive uid/gid/UTC epoch timestamps. Flavor-selection cases cover GNU, BSD and unknown implementations; native execution qualifies only the installed tar, not both flavors. Packaging and identity diagnosis are material; no immutable publication claim. | Run for payload, packaging, predecessor, publication, Pi binding, or release changes. Reconsider if packaging gains a smaller accepted boundary. |
-| `integration-check` | Protect the declared pre-integration check: declaration validation, pass/fail/start-failure and timeout results, capped clean output, dirty-checkout refusal, `--ref` detached-worktree runs, tree matching, practice-pass reuse and each reason it falls back, and that a local clone of the checked tree works (the permanent `clone` exemption). | Temporary Git repositories with detached worktrees, a throwaway merge-tree commit and one local clone. | Run for `integration-check`, declaration or evidence-tree-matching changes. It proves local Git behaviour, not a hosted runner or platform differences. Reconsider the clone case if the check stops depending on a clone of the tree. |
+| `integration-check` | Protect the declared pre-integration check: declaration validation, pass/fail/start-failure and `timed-out` results (the timeout extended by the lock-wait file, with `lockWaitSeconds` recorded), capped clean output, dirty-checkout refusal, `--ref` detached-worktree runs, tree matching, practice-pass reuse and each reason it falls back, and that a local clone of the checked tree works (the permanent `clone` exemption). | Temporary Git repositories with detached worktrees, a throwaway merge-tree commit and one local clone. | Run for `integration-check`, declaration or evidence-tree-matching changes. It proves local Git behaviour, not a hosted runner or platform differences. Reconsider the clone case if the check stops depending on a clone of the tree. |
 
 The Governance runtime tests prove finite action routing, source assembly,
 four-mode result contracts and bounded native entry/context behavior. They

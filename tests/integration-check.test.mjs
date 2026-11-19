@@ -44,14 +44,20 @@ function cleanup(dir) {
 
 test('AE-1 a valid declaration is accepted with default and explicit timeouts', () => {
   const parsed = parseDeclaration('version: 1\ncommand: [node, scripts/check.mjs]\n');
-  assert.deepEqual(parsed, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 900, reusePracticePass: true } });
+  assert.deepEqual(parsed, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 300, reusePracticePass: true } });
   const explicit = parseDeclaration('version: 1\ncommand:\n  - node\n  - scripts/check.mjs\ntimeout: 42\n');
   assert.deepEqual(explicit, { ok: true, declaration: { version: 1, command: ['node', 'scripts/check.mjs'], timeoutSeconds: 42, reusePracticePass: true } });
   const quoted = parseDeclaration('version: 1\ncommand: ["node --version"]\n');
-  assert.deepEqual(quoted, { ok: true, declaration: { version: 1, command: ['node --version'], timeoutSeconds: 900, reusePracticePass: true } });
+  assert.deepEqual(quoted, { ok: true, declaration: { version: 1, command: ['node --version'], timeoutSeconds: 300, reusePracticePass: true } });
   const optOut = parseDeclaration('version: 1\ncommand: [node]\nreuse-practice-pass: false\n');
   assert.equal(optOut.ok, true);
   assert.equal(optOut.declaration.reusePracticePass, false);
+});
+
+test('AE-2 a timeout of 600 is valid', () => {
+  const parsed = parseDeclaration('version: 1\ncommand: [node]\ntimeout: 600\n');
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.declaration.timeoutSeconds, 600);
 });
 
 test('AE-1 malformed declarations are refused with a reason', () => {
@@ -63,7 +69,7 @@ test('AE-1 malformed declarations are refused with a reason', () => {
     ['version: 1\n', /empty-command/u],
     ['version: 1\ncommand:\n  - node\n  - 3\n', /non-string-command/u],
     ['version: 1\ncommand: [node]\ntimeout: 0\n', /bad-timeout/u],
-    ['version: 1\ncommand: [node]\ntimeout: 3601\n', /bad-timeout/u],
+    ['version: 1\ncommand: [node]\ntimeout: 601\n', /timeout-above-ceiling: 600 s maximum.*OSGK_LOCK_WAIT_FILE.*#upgrade-notes/u],
     ['version: 1\ncommand: [node]\ntimeout: 1.5\n', /bad-timeout/u],
     ['version: 1\ncommand: [node]\ntimeout: soon\n', /bad-timeout/u],
     ['version: 1\ncommand: [node]\nreuse-practice-pass: maybe\n', /bad-reuse-practice-pass/u],
@@ -99,7 +105,7 @@ test('AE-2 exit 0 is pass, exit 3 is fail with its code and tail', async () => {
   } finally { cleanup(dir); }
 });
 
-test('AE-2 a timeout kills the command and reports fail', async () => {
+test('AE-2 a timeout kills the command and reports timed-out', async () => {
   const dir = repository();
   try {
     put(dir, '.osgk/integration-check.yaml', declaration([process.execPath, '-e', 'setTimeout(() => {}, 30000)'], 1));
@@ -107,9 +113,78 @@ test('AE-2 a timeout kills the command and reports fail', async () => {
     const started = Date.now();
     const record = await runCheck({ root: dir });
     assert.ok(Date.now() - started < 20000, 'the timeout killed the command group');
-    assert.equal(record.status, 'fail');
+    assert.equal(record.status, 'timed-out');
     assert.equal(record.reason, 'timeout:1s');
+    assert.equal(record.lockWaitSeconds, 0);
+    assert.equal(exitCodeForStatus(record.status), 1);
   } finally { cleanup(dir); }
+});
+
+// A command that writes `content` (a JS expression) to the wait file, then
+// runs for `ms` milliseconds.
+const waitingCommand = (content, ms) => [process.execPath, '-e',
+  `require('fs').writeFileSync(process.env.OSGK_LOCK_WAIT_FILE, ${content}); setTimeout(() => {}, ${ms})`];
+
+async function checkWithWaiting(command, timeout) {
+  const dir = repository();
+  try {
+    put(dir, '.osgk/integration-check.yaml', declaration(command, timeout));
+    commit(dir, 'waiting');
+    return await runCheck({ root: dir });
+  } finally { cleanup(dir); }
+}
+
+test('AE-1 an overrun covered by the reported lock wait passes and is recorded', async () => {
+  const record = await checkWithWaiting(waitingCommand('"2"', 1500), 1);
+  assert.equal(record.status, 'pass');
+  assert.equal(record.lockWaitSeconds, 2);
+});
+
+test('AE-1 an open waiting-since marker keeps the command running', async () => {
+  const record = await checkWithWaiting(waitingCommand('`0 waiting-since ${Date.now()}`', 2500), 1);
+  assert.equal(record.status, 'pass');
+  assert.ok(record.lockWaitSeconds >= 2, `the open wait is recorded: ${record.lockWaitSeconds}`);
+});
+
+test('AE-1 an open marker with little budget left is not re-read in a tight loop', async () => {
+  const dir = repository();
+  try {
+    put(dir, '.osgk/integration-check.yaml', declaration([process.execPath, '-e', 'setTimeout(() => {}, 2500)'], 1));
+    commit(dir, 'little budget');
+    let reads = 0;
+    let first;
+    // An open wait that leaves about 50 ms of budget at every check.
+    const readWait = () => {
+      reads += 1;
+      first ??= Date.now();
+      return 0.05 + (Date.now() - first) / 1000;
+    };
+    const record = await runCheck({ root: dir, readWait });
+    assert.equal(record.status, 'pass');
+    assert.ok(reads <= 6, `bounded reads: ${reads}`);
+  } finally { cleanup(dir); }
+});
+
+test('AE-1 with no wait file the same overrun is timed-out', async () => {
+  const record = await checkWithWaiting([process.execPath, '-e', 'setTimeout(() => {}, 30000)'], 1);
+  assert.equal(record.status, 'timed-out');
+  assert.equal(record.lockWaitSeconds, 0);
+});
+
+test('AE-1 a garbage wait file counts as zero seconds', async () => {
+  const record = await checkWithWaiting(waitingCommand('"lots of waiting"', 30000), 1);
+  assert.equal(record.status, 'timed-out');
+  assert.equal(record.lockWaitSeconds, 0);
+  const marker = await checkWithWaiting(waitingCommand('"5 waiting-since soon"', 30000), 1);
+  assert.equal(marker.status, 'timed-out');
+  assert.equal(marker.lockWaitSeconds, 0);
+});
+
+test('AE-1 run time beyond the reported waits is timed-out', async () => {
+  const record = await checkWithWaiting(waitingCommand('"1"', 30000), 1);
+  assert.equal(record.status, 'timed-out');
+  assert.equal(record.reason, 'timeout:1s (+1 s lock wait)');
+  assert.equal(record.lockWaitSeconds, 1);
 });
 
 test('AE-2 an unstartable command is a start failure, not a pass', async () => {
@@ -133,8 +208,8 @@ test('AE-2 the output tail is capped and control characters are removed', () => 
   assert.equal(cleanOutputTail('a\u0001b\u0007c'), 'abc');
   assert.equal(cleanOutputTail('one\rtwo'), 'onetwo');
   assert.deepEqual(
-    ['pass', 'none-declared', 'fail', 'invalid-declaration'].map(exitCodeForStatus),
-    [0, 0, 1, 1],
+    ['pass', 'none-declared', 'fail', 'timed-out', 'invalid-declaration'].map(exitCodeForStatus),
+    [0, 0, 1, 1, 1],
   );
 });
 
@@ -196,7 +271,7 @@ test('AE-3 --ref runs in a detached worktree outside the repository and removes 
     assert.equal((await runCheck({ root: dir, ref: failing })).status, 'fail');
     put(dir, '.osgk/integration-check.yaml', declaration([process.execPath, '-e', 'setTimeout(() => {}, 30000)'], 1));
     const timingOut = commit(dir, 'ref-timeout');
-    assert.equal((await runCheck({ root: dir, ref: timingOut })).status, 'fail');
+    assert.equal((await runCheck({ root: dir, ref: timingOut })).status, 'timed-out');
     assert.equal(git(dir, 'worktree', 'list').split('\n').length, 1);
     const final = readdirSync(tmpdir()).filter((name) => name.startsWith('osgk-integration-check-') && !before.has(name));
     assert.equal(final.length, 0, 'cleanup runs after pass, fail and timeout');

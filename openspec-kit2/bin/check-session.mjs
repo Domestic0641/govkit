@@ -115,7 +115,7 @@ async function labelCommandProblems(env) {
   r = run(['clear']);
   expect(p, r.status === 0 && first(r.out) === 'replaced:\nmode: GOVERNED\ntarget: idea export-formats\naction: idea.research', `clear prints: ${first(r.out)}`);
   const cleared = A.pendingRequests('ses-1', env).at(-1);
-  expect(p, cleared.state.label === null && !cleared.name && cleared.state.name === 'idea export-formats · idea.research', 'clear changes the name or stores a label');
+  expect(p, cleared.state.label === null && !cleared.name && cleared.state.name === 'idea.research · idea export-formats', 'clear changes the name or stores a label');
   const pendingBefore = JSON.stringify(A.pendingRequests('ses-1', env)), fileBefore = readFileSync(file, 'utf8');
   for (const v of ['set', 'clear']) {
     r = run([v, '--help']);
@@ -133,14 +133,14 @@ async function labelCommandProblems(env) {
   const stub = stubPaseo(join(TMP, 'g1-label-paseo'));
   r = run(['set', 'mode: GOVERNED', 'target: change add-export', 'action: review.planning'], {PASEO_AGENT_ID: 'ses-1', OSGK_PASEO_CLI: stub.bin});
   const ag = stub.agents()['ses-1'];
-  expect(p, r.status === 0 && ag?.name === 'change add-export · review.planning' && ag.labels['osgk-action'] === 'review.planning', 'the Paseo copy of the name and labels is not written');
+  expect(p, r.status === 0 && ag?.name === 'review.planning · change add-export' && ag.labels['osgk-action'] === 'review.planning', 'the Paseo copy of the name and labels is not written');
   const bad = stubPaseo(join(TMP, 'g1-label-paseo-bad'), {__fail: 'agent'});
   r = run(['set', 'mode: OPERATE', 'operation: release'], {PASEO_AGENT_ID: 'ses-1', OSGK_PASEO_CLI: bad.bin});
   expect(p, r.status === 0 && /not written/.test(r.out), 'a failed Paseo copy fails the write or is not reported');
   r = run(['frob']);
   expect(p, r.status === 2, 'an unknown verb does not exit 2');
   const {sessionName} = await import(pathToFileURL(join(K, 'bin/lib/label.mjs')).href);
-  expect(p, sessionName({mode: 'GOVERNED', target: 'idea a', action: 'idea.intent'}, 'planner') === 'idea a · idea.intent · planner' && sessionName({mode: 'OPERATE', operation: 'o'}) === 'OPERATE · o', 'the name is not built as F says');
+  expect(p, sessionName({mode: 'GOVERNED', target: 'idea a', action: 'idea.intent'}, 'planner') === 'planner · idea.intent · idea a' && sessionName({mode: 'GOVERNED', target: 'change b', action: 'change.execute'}) === 'change.execute · change b' && sessionName({mode: 'OPERATE', operation: 'o'}) === 'OPERATE · o', 'the name is not built as F says');
   return p;
 }
 
@@ -157,7 +157,7 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
     calls.push(['other', String(k)]); return () => {};
   }});
   sessionStore(pi, env);
-  const ctx = {sessionManager: {getSessionId: () => 'pi-id'}};
+  const ctx = {sessionManager: {getSessionId: () => 'pi-id', getEntries: () => [{type: 'custom', customType: 'osgk.session', data: {}}]}};   // a session with a state: D8 stores none
   expect(p, ['session_start', 'before_agent_start', 'tool_result', 'session_shutdown'].every(e => handlers[e]), 'an event handler is missing');
   await handlers.session_start({}, ctx);
   const dir = A.requestDir('agent-x', env);
@@ -181,7 +181,7 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
   expect(p, !existsSync(join(dir, 'ready')), 'session_shutdown does not remove ready');
   expect(p, !calls.some(c => c[0] === 'other'), `the extension called something else: ${calls.filter(c => c[0] === 'other').map(c => c[1])}`);
   const src = readFileSync(join(K, 'pi/session-store.js'), 'utf8');
-  expect(p, !/registerTool|registerCommand|sendMessage|exec\(/.test(src), 'the extension registers or sends something');
+  expect(p, !/registerTool|registerCommand|sendMessage\(/.test(src), 'the extension registers or sends something');
   const calls2 = [], h2 = {};
   sessionStore({on: (e, h) => { h2[e] = h; }, appendEntry: () => calls2.push(1), setSessionName: () => {}}, {TMPDIR: env.TMPDIR});
   await h2.session_start({}, ctx);
@@ -212,7 +212,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   fixtureSession(join(sessDir, '--work-proj--'), {cwd: place, reference: 'plan-d', id: 's-d', states: gov('change two')});
   fixtureSession(join(sessDir, '--elsewhere--'), {cwd: '/elsewhere', reference: 'plan-a', id: 's-x', states: gov('idea wrong')});
   const agents = {
-    'plan-a': {id: 'plan-a', name: 'idea one · idea.intent · planner', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea-one'}},
+    'plan-a': {id: 'plan-a', name: 'planner · idea.intent · idea one', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea-one'}},
     'work-b': {id: 'work-b', name: 'w', status: 'running', cwd: place},
     'plan-c': {id: 'plan-c', name: 'c', status: 'idle', cwd: place, labels: {'osgk-target': 'change-two'}},
     'plan-d': {id: 'plan-d', name: 'd', status: 'running', cwd: place, labels: {'osgk-target': 'change-two'}},
@@ -231,7 +231,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   const run = args => { const r = node('bin/session.mjs', [...args, '--json', '--repo', repo], {env}); try { return {...r, json: JSON.parse(r.out)}; } catch { return r; } };
   let r = run(['read', 'plan-a']);
   const a = r.json;
-  expect(p, a?.state === 'idle' && a.label?.target === 'idea one' && a.profile === 'planner' && a.name === 'idea one · idea.intent · planner' && a.place === place && a.startedBy === 'boss' && a.pair === 'pi/m low' && a.lastReply === 'last words' && a.record.includes('s-a'),
+  expect(p, a?.state === 'idle' && a.label?.target === 'idea one' && a.profile === 'planner' && a.name === 'planner · idea.intent · idea one' && a.place === place && a.startedBy === 'boss' && a.pair === 'pi/m low' && a.lastReply === 'last words' && a.record.includes('s-a'),
     `read gives the wrong session: ${r.out || r.err}`);
   r = run(['read', 'work-b']);
   expect(p, r.json?.state === 'running' && r.json.lastReply === null, 'a running session gives a last reply');
@@ -256,12 +256,6 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
-  for (const op of ['start', 'branch', 'send', 'return', 'wait', 'close']) {
-    r = node('bin/session.mjs', [op], {env});
-    expect(p, r.status === 1 && r.err.startsWith(`not-built (stop): osgk session ${op} is not built yet.`), `${op} is not refused as not built`);
-  }
-  r = node('bin/session.mjs', ['find'], {env});
-  expect(p, r.status === 1 && /^not-built \(stop\): osgk session find with no target/.test(r.err), 'find with no target is not refused as not built');
   return p;
 });
 
@@ -324,7 +318,6 @@ await group(5, 'the entry point: every command of the table answers, and the thr
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
   expect(p, r.status === 2 && r.err.startsWith('unknown-command (retry-safe)') && r.err.includes('usage: osgk'), `an unknown name: ${r.status} ${r.err.split('\n')[0]}`);
-  if (!NOT_YET.has('session')) { r = osgk(['session', 'start']); expect(p, r.status === 1 && /^not-built \(stop\)/.test(r.err), `osgk session start is not refused as not built: ${r.err.split('\n')[0]}`); }
   r = node('bin/rule.mjs', []);
   expect(p, r.out.startsWith('usage: node bin/rule.mjs'), 'run directly, rule no longer names itself');
   return p;
@@ -472,7 +465,7 @@ process.exit(2);
   r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--replace');
   expect(p, r.status === 0, `--replace of a built folder fails: ${r.err}`);
   r = te('check', '--dest', dests[0]);
-  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 16, `check fails on the fresh build: ${r.out}`);
+  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 17, `check fails on the fresh build: ${r.out}`);
   r = te('check', '--dest', dests[1]);
   expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
   const planted = [

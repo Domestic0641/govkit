@@ -91,18 +91,22 @@ harnesses, and temporary or canary repositories. Count their whole burden
 time, and match each explanation to the behaviour's importance and burden.
 [Choose evidence by risk](#choose-evidence-by-risk) already decides when a
 test earns its cost, when to retire one and when a broad rerun is needed.
-For a materially expensive group of related tests, record its claim and
+Each test proves a named claim that no other test already proves, at the
+cheapest level that proves it faithfully; a costlier level needs a stated
+reason. For a materially expensive group of related tests, record its claim and
 recurring risk, distinct value, cheapest faithful level, total burden,
 trigger, and when to narrow, merge, run less often or retire it. Investigation
 apparatus is disposable unless that record supports keeping it; keep only the
 smallest focused check a durable contract needs. Beyond the contract below,
-require no registry, score, quota, per-test form or change to every group.
+require no registry, score, quota, per-test form or change to every group;
+the contract's review-threshold reason is the only per-test record.
 
 ### Declare a test-suite contract
 
 A project with an automated test suite declares these limits in its testing
 guidance. This is guidance: the project's own runner or check enforces it, and
-no Kit workflow checks it. It fixes which limits exist; the project measures
+no Kit workflow checks it, with two exceptions (both below): Change Complete's
+large-test disposal, and the reviews' use of the review threshold. It fixes which limits exist; the project measures
 and chooses every number (the Kit source repository's are an example only).
 
 - **Sizes.** Each test is *small* (in-process: no subprocess or network),
@@ -112,9 +116,10 @@ and chooses every number (the Kit source repository's are an example only).
   Large tests run only in a separately triggered *slow lane*.
 - **Budget and timeout.** Each size has a per-test budget and each lane a
   wall-clock budget, measured on a named reference machine. Each timeout is
-  about twice its budget. Only a timeout fails a run; time over budget is
-  reported. Check what the runner's timeout bounds: it may cover more than
-  one test (Node's `--test-timeout` also bounds each file).
+  about twice its budget, or a stated per-size floor if that is higher. Only a
+  timeout fails a run; time over budget is reported. Check what the runner's
+  timeout bounds: it may cover more than one test (Node's `--test-timeout` also
+  bounds each file).
 - **Limits list.** One checked-in list names each existing test or file
   allowed over a default, with its measured limit or exemption and reason.
   New tests meet the defaults.
@@ -123,10 +128,31 @@ and chooses every number (the Kit source repository's are an example only).
   explicit owner-approved planning decision that records the reason and the
   measurement. Until then, make no such edit and do not skip or weaken the
   project's limit check.
+- **Review threshold.** The project chooses a per-test time, below its size
+  budgets, above which a test needs a recorded reason, and states what a
+  reason must contain. One reason may cover a file or shared fixture when it
+  is the same for all its tests. The project's
+  check names each new or changed test over the threshold that has no reason,
+  from recorded measurements. The threshold triggers review; it never fails a
+  run on elapsed time. Plan Review, Change Execute and Change Review apply the
+  project's declared per-test criteria to every test a change adds or changes.
 - **Lowest runtime.** Run the change lane on the lowest runtime version the
   project supports.
 - **Failure reporting.** The project's declared test command names each
   failure in its last output lines and prints the path of its full log.
+- **Large-test disposal.** Before the practice archive, Change Complete deletes
+  each large test the change added, unless the plan named it as the route's one
+  allowed large test. It also removes the deleted file's size and limits
+  entries. A plan names its allowed large test with the proposal line
+  `Allowed large test: <path>` (exact path). The evidence records the commit
+  that held each deleted test.
+- **Slow-lane result record.** Required only of a project that has large
+  tests. It records the commit, pass or fail, duration, machine and known
+  failures. The Kit does not say where the slow lane runs.
+- **Release rule.** Required only of a project that has both large tests and a
+  release process: the slow lane runs before each release and its result
+  record is kept. Size limits, the lane timeout and large-test disposal apply
+  to every project.
 
 ### Share the host test lock
 
@@ -168,30 +194,45 @@ its step and links here. Adoption guidance is in
 - `version` must be `1`;
 - `command` is a non-empty list of argv strings, run directly with no shell;
   a project that needs several steps points it at its own script;
-- `timeout` is optional positive whole seconds, default `900`, maximum `3600`.
+- `timeout` is optional positive whole seconds, default `300`, maximum `600`.
+  The timeout excludes the time the command spends waiting for the host test
+  lock, as reported through the wait file below.
 
 Any other key, a missing or wrong version, an empty or non-string command, an
 out-of-range timeout or unparseable YAML is `invalid-declaration`, not
-"nothing declared". The declaration is read from the tree being checked: the
-index without `--ref`, the named commit with it.
+"nothing declared". A timeout above `600` is `invalid-declaration` with the
+reason `timeout-above-ceiling`, which names the migration step in [the upgrade
+notes](../docs/pre-integration-check.md#upgrade-notes). The declaration is read
+from the tree being checked: the index without `--ref`, the named commit with
+it.
 
 **Run.** `./osgk integration-check run [--ref <commit>]
 [--declaration-from <commit>] [--json]` prints one record: status, checked tree
 id, declaration digest, command, exit code, duration, sanitized output tail
-(last 40 lines, at most 4000 characters, control characters removed) and a
-reason when not `pass`.
+(last 40 lines, at most 4000 characters, control characters removed), the
+seconds waited for the host lock (`lockWaitSeconds`) and a reason when not
+`pass`.
 
 - Without `--ref` it runs in the current checkout, which must have no unstaged
   change or untracked non-ignored file, and reports the index tree.
 - With `--ref` it runs in a temporary detached worktree of that commit outside
   the repository, removes the worktree after pass, fail or timeout, and reports
   that commit's tree.
+- The helper puts the path of a fresh temporary file in `OSGK_LOCK_WAIT_FILE`
+  in the command's environment. The command writes the total seconds it has
+  spent waiting for the host test lock: completed waits as a number, plus
+  `waiting-since <epoch-ms>` while a wait is in progress. When the timer fires
+  the helper reads the file and, if the timeout plus those seconds is still
+  ahead, sets the timer again; it never polls. A missing, unreadable or
+  malformed file counts as no wait, so plain wall-clock time applies. The
+  extension has no cap.
 - `--declaration-from` reads the declaration from another commit and runs it in
   the `--ref` tree.
 
-Only exit `0` within the timeout is `pass`. A non-zero exit, timeout, start
-failure or dirty checkout is `fail`; a dirty checkout runs nothing. The helper
-exits `0` for `pass` and `none-declared` and non-zero otherwise.
+Only exit `0` within the timeout is `pass`. Running past the timeout is
+`timed-out`. A non-zero exit, start failure or dirty checkout is `fail`; a dirty
+checkout runs nothing. The helper exits `0` for `pass` and `none-declared` and
+non-zero otherwise.
 
 **Gate position.** Change Complete gates the archive on this check, so a
 delivery defect is found while the change is still active and Change Execute can
@@ -222,19 +263,19 @@ the whole declared command, it reruns only the failing tests the output names,
 or takes the targeted-tests path when it names none. Change Review does not run it or check a
 run record.
 
-**Failure routing.** A `fail` or `invalid-declaration` result makes no archive,
-link, specification, roadmap or integration effect, and its full result is
-recorded.
+**Failure routing.** A `fail`, `timed-out` or `invalid-declaration` result makes
+no archive, link, specification, roadmap or integration effect, and its full
+result is recorded.
 
 - Before the real archive the change stays active. Complete restores any prepared
   roadmap file to its preparation-entry bytes, verifies the restoration, records
   the full result in the active `evidence.md`, and stops.
-- Routing: a failing command or an invalid declaration held by the change branch
-  is a delivery defect returned to Change Execute. An invalid declaration held
-  only by `T`, with no change-side edit, is a project-configuration stop for the
-  owner. After Execute corrects the defect, review of the new delivery follows the
-  stale-review rule, and Complete reruns the practice archive and the gate from
-  the start.
+- Routing: a failing or timed-out command or an invalid declaration held by the
+  change branch is a delivery defect returned to Change Execute. An invalid
+  declaration held only by `T`, with no change-side edit, is a
+  project-configuration stop for the owner. After Execute corrects the defect,
+  review of the new delivery follows the stale-review rule, and Complete reruns
+  the practice archive and the gate from the start.
 - After the real archive the recovery rule below applies.
 
 **Rerun.** Complete saves the practice archive's JSON outside the repository

@@ -15,13 +15,13 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
-import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/admission.mjs';
+import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
 import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {approvalCommit} from './lib/chain.mjs';
-import {resolveContext} from './lib/admission.mjs';
+import {resolveContext} from './lib/action-admission.mjs';
 import {readAt} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 

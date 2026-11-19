@@ -202,7 +202,23 @@ with these exact values:
    explicitly as unfinished recovery state.
    Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Prepare the origin item's completion status before the practice archive:
+5. Dispose of unplanned large tests, then prepare the origin item's completion
+   status, both before the practice archive.
+
+   Large-test disposal: using the project's size declaration, list the large
+   test files the change added (present in **A**, absent from the merge base
+   with the default branch). Delete each whose path the plan does not name in
+   its `Allowed large test: <path>` proposal line. Also remove the deleted
+   file's own entries in the size declaration and limits list; change no other
+   reference. Commit the deletions as one `complete: dispose of unplanned large
+   tests` commit on top of **A**, and record each deleted path in
+   `evidence.md` with **A** as the commit that held it. A project that
+   declares no sizes or has no such file deletes, commits and records nothing.
+   If something else still refers to a deleted file, the pre-archive check
+   fails while the change is still active, and that failure routes to Change
+   Execute like any `fail`.
+
+   Origin item's completion status:
    - For a standalone change or no recorded exact roadmap item, record a no-op.
    - For a recorded origin, read `roadmaps/<collection>/roadmap.md` at freshly
      qualified **T** with `git show <T>:<path>`. Use the recorded item heading.
@@ -296,7 +312,7 @@ with these exact values:
    Leave the change active and record its evidence before stopping. A setup
    failure requires its exact prerequisite; never bypass the rehearsal.
    On `integration-check-failed`, restore and record as above, then route by the
-   run records. A `fail`, or an `invalid-declaration` held by the change branch,
+   run records. A `fail` or `timed-out`, or an `invalid-declaration` held by the change branch,
    is a delivery defect: return the change to Change Execute, whose correction
    then follows the stale-review rule and returns here, where this step restarts
    from the beginning. An `invalid-declaration` held only by **T**, with no
@@ -402,7 +418,8 @@ with these exact values:
    result and limitation in `evidence.md` at its current active or archived path.
 10. Create completion checkpoint **C** as the authorized descendant of accepted
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
-   unchanged and **A..C** contains only the authorized completion effects.
+   unchanged and **A..C** contains only the authorized completion effects,
+   including the step 5 `complete: dispose of unplanned large tests` commit.
    Follow first-parent history from **C** to **A**. A mechanical merge of **T**
    is an authorized effect only with its class/verification record. For each,
    verify `git diff <T> <merge>` touches only change-owned and classed paths;
@@ -462,7 +479,7 @@ with these exact values:
     check. Record **X** (step 5's checked tree), **I**, **T** and every run's
     record. Every result must be `pass`, `reused` or waived. When neither declares
     a check, record `pre-integration check: none declared` once and continue.
-    A `fail` or `invalid-declaration` stops before any integration effect:
+    A `fail`, `timed-out` or `invalid-declaration` stops before any integration effect:
     record the full result, commit
     `complete: recovery checkpoint after pre-integration check failure for <name>`,
     record a stop of kind `pre-integration-check` in the archived `evidence.md`,

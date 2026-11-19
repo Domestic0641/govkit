@@ -5,6 +5,96 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## S split and the failure survey (2026-11-19)
+
+- **Source:** Change Initiate for item S (proposed target
+  `session-interface-paseo-adapter`), which found the item too large for
+  one change. The item's own boundary sends that case here.
+- **Owner confirmation:** "Agree to split" (2026-11-19). On the
+  previewed update the owner then described the trouble with today's
+  helper and asked for evidence of its failures: "sometimes the agent
+  cannot seem to start or pass off a session", "Not able to send
+  messages consistently across sessions", "often worker agents just stop
+  and I have to prompt the planner", and "gather evidence of all the
+  failed session transitions … to anticipate and address failure mode
+  proactively" (spelling corrected). The preview was revised with the
+  failure survey, and the owner answered "Approve". That answer covered
+  the update, its publication to `origin/main` with removal of the
+  roadmap branch, and the release of five merged branches.
+- **Why split:** the two parts have different dependencies and risks.
+  Two of S's proofs run "through the real action command": the
+  `idea.research` to `research.execute` hand-off, and LC4. C3b builds
+  those commands and was in execution, with 1 of 27 tasks done. A plan
+  for the routes written now would rest on code that did not exist. The
+  interface and the Paseo adapter need no action command, as C3a's part
+  did not, and their risk is harness behaviour that
+  `openspec-kit2/docs/harness-adapters.md` marks "documented" or "gap".
+  The routes' risk is agent behaviour on cards.
+- **Simpler option shown and not chosen:** keep S as one change. Its
+  planning could start, but the action-command half would need planning
+  again once C3b lands, and execution could not finish before then.
+- **Why the survey:** S's proof compared the adapter with today's
+  helper ("no more owner steps and has no more failed launches"). That
+  bar is too low if today's helper is the problem. The survey gives a
+  list of the real failures, and Sa's proof is measured against it. A
+  first rough count on the kit's host found 3,390 Pi session files, of
+  which 1,943 mention a helper call; 300 mention `planner-busy`, 311
+  `planner-not-found` and 93 `review-timeout`. These count files that
+  hold the word, not confirmed failures; the survey reads the command
+  results. One case may survive into the adopted design: `wait` reports
+  a stalled session only while its caller is waiting, so a worker that
+  stops while the planner is not in a wait wakes nobody. This was not
+  checked against the full rule text; the survey settles it.
+- **Base:** `main@3128b651d`, equal to `origin/main` (read with
+  `git ls-remote`).
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry records the split, the owner's account
+     of today's helper and the survey.
+  2. Item S becomes Sa (the session interface and the Paseo adapter)
+     and Sb (routes that start sessions). S's outcome, boundaries and
+     proofs are divided between them and none is dropped. Sa gains the
+     failure survey, its catalogue, one proof line for it, and C3a's
+     gaps G1 and G2. The launch's pair and approval, and the fresh
+     planner session that `return` starts, are Sa's, because `start`
+     and `return` make them. `session-launch`, the `research.execute`
+     command and the delegation are Sb's.
+  3. The facts whose source is a session go to Sb, where the cards read
+     them; one that an operation of Sa's needs is built in Sa. S said
+     only that they "are built here", so this placement is the
+     planner's judgment, shown to the owner in the preview.
+  4. The order, the item 44 (e) row and each later item's dependencies
+     name Sa or Sb: C4, C5 and R2 depend on Sb, and C7 on both.
+- **Not changed:** the objective, the cutover line, and every other
+  item's outcome. Earlier Source direction entries that name S stay as
+  history, and the sequence section says that S now means both items.
+  The design text under `openspec-kit2/` still says "roadmap item S";
+  it changes only through a governed change.
+- **Improvement packets:** scanned all ten active packets. Three bear
+  on the session interface: `bugs/kit-work-return-across-worktrees`
+  (the self-return), `features/title-close-and-resume-job-workers` and
+  `bugs/persist-isolated-review-results`. The design text already
+  names the first two as inputs to command `session`. None is adopted
+  or changed by this update; Sa's Change Initiate dispositions them.
+  The other seven are unrelated.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Nothing of S is lost.** Each clause of the former S outcome,
+       boundaries and proof is in Sa or Sb. No finding.
+    2. **Dependencies.** Sa needs C3a, B3 and P, all done, and no action
+       command. Sb needs Sa and C3b. C4, C5 and R2 named S and now name
+       Sb, which itself needs Sa, so no item can start early. No
+       finding.
+    3. **The survey's place.** It is planning input for Sa, read-only,
+       and its catalogue lives in the change. It adds no item. No
+       finding.
+    4. **Item sufficiency.** Sa is usable alone: a session can start,
+       reach, wait for and close another through `osgk session`. Sb is
+       not usable without C3b, which its dependencies say. No finding.
+  - **Stage 2:** no correction. The update is stable.
+
 ## C3 split and the hosted-project test environment (2026-11-18)
 
 - **Source:** Change Initiate for item C3 (target

@@ -232,11 +232,11 @@ Paseo entry behavior only through that shared procedure.
 
    - **Ordinary defect** in implementation, test, fixture or debugging method that the plan and grant cover: fix it, rerun the affected check, continue.
    - **Active change returned by Change Complete** because the pre-archive
-     check failed: that recorded failure is a delivery defect inside the
+     check failed (`fail` or `timed-out`): that recorded failure is a delivery defect inside the
      approved plan, not a new scope. Read it from the active `evidence.md`,
      correct it, rerun the failing part that record names (its failing tests
      or step), plus targeted tests for what the correction changed, record the
-     new result and checkpoint. When the record names no failing part (timeout,
+     new result and checkpoint. When the record names no failing part (`timed-out`,
      start failure, or a tail that identifies nothing), run targeted tests for
      the correction and record that limitation. When the failing step the record
      names is the whole declared command, rerun only the failing tests its output
@@ -374,6 +374,9 @@ Paseo entry behavior only through that shared procedure.
    repository-level behavior. Retain exact-text tests only for stable
    machine-consumed interfaces; ordinary prose presence is not evidence of
    writing, procedure, judgment, or a governed event.
+   Apply the project's declared per-test criteria to every test you add or
+   change. For a test over the project's review threshold, record the
+   reason the project requires.
    When the shared rule requires project testing guidance, create or reuse
    a discoverable project-owned guide. Use it with the executable inventory
    and update it when delivery changes a group's purpose, risk,

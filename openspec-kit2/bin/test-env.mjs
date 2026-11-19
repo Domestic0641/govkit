@@ -2,7 +2,9 @@
 // snapshot of a real one with v1 removed and v2 installed as a project receives it.
 //   build --source <project> --at <commit> --dest <folder> [--replace]   three commits; never writes to the source
 //   check --dest <folder>                                                 is it fit for a live run (no model); exit 1 on any failure
-//   reset --dest <folder>                                                 back to its built commit; removes its sessions' request folders
+//   reset --dest <folder>                                                 back to its fixture's commit when one is recorded, else its
+//                                                                         built commit; removes its sessions' request folders
+//   record-fixture --dest <folder>                                        records HEAD and the remote `origin` as the fixture (D10)
 // The marker is .git/osgk-test-env.json in the built repository, so no session sees it in the work tree.
 // Environment read by check: PI_CODING_AGENT_DIR (Pi's trust.json; default ~/.pi/agent), OSGK_PASEO_CLI (default paseo).
 import {readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync, realpathSync} from 'node:fs';
@@ -13,6 +15,7 @@ import {homedir} from 'node:os';
 import {install, manifest, DIR, WRAPPER, EXTENSION, IGNORED} from './install.mjs';
 import {check as blockCheck} from './agents-block.mjs';
 import {paseo, sessionsRoot, readEntries, requestDir, ENTRY_TYPE} from './lib/session-adapter.mjs';
+import {loadRoles} from './lib/model-roles.mjs';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MARKER = 'osgk-test-env.json';
@@ -90,8 +93,12 @@ export function build({source, at, dest, replace = false, kit = K}) {
 // The checks the build itself runs before it ends (D1, "What it checks before it ends").
 function buildChecks(dest, marker) {
   const out = [], add = (name, ok, detail = '') => out.push({name, ok, detail});
-  const remotes = git(dest, ['remote']).trim();
-  add('no remote', !remotes, remotes);
+  const remotes = git(dest, ['remote']).trim(), fx = marker.fixture?.remote;
+  if (!fx) add('no remote', !remotes, remotes);
+  else {
+    const url = remotes === fx.name ? git(dest, ['remote', 'get-url', fx.name]).trim() : null;
+    add('only the fixture\'s remote', url === fx.url, `remotes: ${remotes.split('\n').join(', ') || 'none'}${url ? ` (${url})` : ''}; the fixture recorded ${fx.name} ${fx.url}`);
+  }
   // v1's wrapper is named `osgk` too: v2's install writes its own there, so `osgk` alone is not a path of v1.
   // Every path on disk, folders included (Git does not track an empty folder), outside .git.
   const onDisk = walkAll(dest);
@@ -125,7 +132,8 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   add('the folder has the test-environment marker', !!marker?.commits, marker ? '' : `${markerPath(dest)} is missing`);
   if (!marker?.commits) return out;
   const head = spawnSync('git', ['-C', dest, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).stdout.trim();
-  add('the checkout is at its built commit', head === marker.commits.at(-1), `HEAD ${head.slice(0, 12)}, built ${marker.commits.at(-1).slice(0, 12)}`);
+  const want = marker.fixture?.commit ?? marker.commits.at(-1);
+  add(marker.fixture ? 'the checkout is at its fixture commit' : 'the checkout is at its built commit', head === want, `HEAD ${head.slice(0, 12)}, ${marker.fixture ? 'fixture' : 'built'} ${want.slice(0, 12)}`);
   const dirty = git(dest, ['status', '--porcelain', '--untracked-files=all']).trim();
   add('the work tree is clean', !dirty, dirty.split('\n').slice(0, 5).join('; '));
   out.push(...buildChecks(dest, marker));
@@ -140,6 +148,9 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   if (read('osgk') !== WRAPPER) differ.push('osgk');
   if (read('.pi/extensions/osgk-session.js') !== EXTENSION) differ.push('.pi/extensions/osgk-session.js');
   add('the installed kit equals this kit', !differ.length, differ.slice(0, 8).join(', '));
+  const roles = loadRoles({kit: join(dest, DIR), repo: dest, env});
+  const set = roles.settings ?? {};
+  add('the settings file reads', roles.usable, roles.usable ? `launch-approval ${set['launch-approval']?.value} (${set['launch-approval']?.layer ?? 'default'}), session-adapter ${set['session-adapter']?.value ?? 'detected'}` : roles.reason);
   const trust = piTrusts(dest, env);
   add('Pi trusts the folder (read from its saved decisions)', trust.ok, trust.detail);
   const list = args => { const r = paseo([...args, '--json'], env); try { return r.ok ? JSON.parse(r.out) : null; } catch { return null; } };
@@ -186,19 +197,31 @@ export function reset(dest, {env = process.env} = {}) {
   if (spawnSync('git', ['-C', dest, 'symbolic-ref', '--short', '-q', 'HEAD'], {encoding: 'utf8'}).stdout.trim() !== keep) git(dest, ['checkout', '-q', '-f', keep]);
   for (const b of git(dest, ['for-each-ref', '--format=%(refname:short)', 'refs/heads']).split('\n').filter(b => b && b !== keep)) git(dest, ['branch', '-D', '-q', b]);
   rmSync(join(dest, '.osgk-worktrees'), {recursive: true, force: true});
-  git(dest, ['reset', '-q', '--hard', marker.commits.at(-1)]);
+  const at = marker.fixture?.commit ?? marker.commits.at(-1);
+  git(dest, ['reset', '-q', '--hard', at]);
   git(dest, ['clean', '-q', '-fdx']);
   const removed = [];
   for (const ref of sessionReferences(dest, env)) { const d = requestDir(ref, env); if (existsSync(d)) { rmSync(d, {recursive: true, force: true}); removed.push(ref); } }
-  return {dest, at: marker.commits.at(-1), requestFoldersRemoved: removed};
+  return {dest, at, requestFoldersRemoved: removed};
+}
+// Records the fixture (design D10): the checkout's HEAD, and its remote `origin` when it has one.
+export function recordFixture(dest) {
+  dest = resolve(dest);
+  const marker = readMarker(dest);
+  if (!marker?.commits) throw fail(`test-env (owner-action): ${dest} has no test-environment marker; no fixture is recorded`);
+  const commit = git(dest, ['rev-parse', 'HEAD']).trim(), remotes = git(dest, ['remote']).trim().split('\n').filter(Boolean);
+  if (remotes.some(r => r !== 'origin')) throw fail(`test-env (stop): ${dest} has a remote other than origin: ${remotes.join(', ')}`);
+  const fixture = {commit, remote: remotes.length ? {name: 'origin', url: git(dest, ['remote', 'get-url', 'origin']).trim()} : null};
+  writeFileSync(markerPath(dest), JSON.stringify({...marker, fixture}, null, 2) + '\n');
+  return {dest, ...fixture};
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-  const USAGE = 'usage: node bin/test-env.mjs build --source <project> --at <commit> --dest <folder> [--replace]\n       node bin/test-env.mjs check --dest <folder>\n       node bin/test-env.mjs reset --dest <folder>';
+  const USAGE = 'usage: node bin/test-env.mjs build --source <project> --at <commit> --dest <folder> [--replace]\n       node bin/test-env.mjs check --dest <folder>\n       node bin/test-env.mjs reset --dest <folder>\n       node bin/test-env.mjs record-fixture --dest <folder>';
   const verb = argv[0], json = argv.includes('--json');
   if (verb === 'help' || verb === '--help') { console.log(USAGE); process.exit(0); }
-  const need = {build: ['--source', '--at', '--dest'], check: ['--dest'], reset: ['--dest']}[verb];
+  const need = {build: ['--source', '--at', '--dest'], check: ['--dest'], reset: ['--dest'], 'record-fixture': ['--dest']}[verb];
   if (!need || need.some(k => !opt(k))) { console.error(USAGE); process.exit(2); }
   try {
     if (verb === 'build') {
@@ -208,6 +231,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const r = check(opt('--dest'));
       console.log(json ? JSON.stringify(r, null, 2) : r.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.detail && !c.ok ? `: ${c.detail}` : c.detail ? ` (${c.detail})` : ''}`).join('\n'));
       process.exit(r.every(c => c.ok) ? 0 : 1);
+    } else if (verb === 'record-fixture') {
+      const r = recordFixture(opt('--dest'));
+      console.log(json ? JSON.stringify(r, null, 2) : `fixture recorded for ${r.dest}: commit ${r.commit}; remote ${r.remote ? `${r.remote.name} ${r.remote.url}` : 'none'}`);
     } else {
       const r = reset(opt('--dest'));
       console.log(json ? JSON.stringify(r, null, 2) : `reset ${r.dest} to ${r.at}; request folders removed: ${r.requestFoldersRemoved.length}`);

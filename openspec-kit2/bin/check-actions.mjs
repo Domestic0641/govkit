@@ -26,7 +26,7 @@ const imp = f => import(pathToFileURL(join(K, f)).href);
 const A = await imp('bin/lib/session-adapter.mjs');
 const D = await imp('bin/lib/delivery.mjs');
 
-const AD = await imp('bin/lib/admission.mjs');
+const AD = await imp('bin/lib/action-admission.mjs');
 const {findSessions} = await imp('bin/session.mjs');
 
 // ---- the stand-in session (C3a's forms): a fixture session file, a request folder and a stub `paseo`
@@ -277,7 +277,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   expect(p, r.delivery?.text.includes('first run: no open items'), 'a first run\'s open items slot is not filled');
   // the label is written through the adapter's request, and replaces the earlier one
   const req = A.pendingRequests('s-new', env).at(-1);
-  expect(p, req?.state?.label?.target === 'idea new-one' && req.state.label.action === 'idea.intent' && req.name === 'idea new-one · idea.intent · planner', `the label is not written: ${JSON.stringify(req)}`);
+  expect(p, req?.state?.label?.target === 'idea new-one' && req.state.label.action === 'idea.intent' && req.name === 'planner · idea.intent · idea new-one', `the label is not written: ${JSON.stringify(req)}`);
   // refusals
   r = run('idea.intent', 'one', {adapter: null, reference: null, file: null});
   expect(p, /^no-session \(stop\)/.test(r.error ?? ''), `outside a session: ${r.error}`);
@@ -885,7 +885,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 await group(12, 'no harness name in the new scripts and modules', async () => {
   const p = [];
   const scan = ['action.mjs', 'active-changes.mjs', 'project-context.mjs', 'active-change-paths.mjs', 'openspec-show.mjs', 'target-creation-check.mjs', 'worktree.mjs', 'record.mjs'].map(f => `bin/${f}`)
-    .concat(['admission.mjs', 'action-start.mjs', 'delivery.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
+    .concat(['action-admission.mjs', 'action-start.mjs', 'delivery.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
   for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_|\bpi\//i.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
   return p;
 });
