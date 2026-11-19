@@ -91,19 +91,22 @@ harnesses, and temporary or canary repositories. Count their whole burden
 time, and match each explanation to the behaviour's importance and burden.
 [Choose evidence by risk](#choose-evidence-by-risk) already decides when a
 test earns its cost, when to retire one and when a broad rerun is needed.
-For a materially expensive group of related tests, record its claim and
+Each test proves a named claim that no other test already proves, at the
+cheapest level that proves it faithfully; a costlier level needs a stated
+reason. For a materially expensive group of related tests, record its claim and
 recurring risk, distinct value, cheapest faithful level, total burden,
 trigger, and when to narrow, merge, run less often or retire it. Investigation
 apparatus is disposable unless that record supports keeping it; keep only the
 smallest focused check a durable contract needs. Beyond the contract below,
-require no registry, score, quota, per-test form or change to every group.
+require no registry, score, quota, per-test form or change to every group;
+the contract's review-threshold reason is the only per-test record.
 
 ### Declare a test-suite contract
 
 A project with an automated test suite declares these limits in its testing
 guidance. This is guidance: the project's own runner or check enforces it, and
-no Kit workflow checks it, with one exception: Change Complete's large-test
-disposal (below). It fixes which limits exist; the project measures
+no Kit workflow checks it, with two exceptions (both below): Change Complete's
+large-test disposal, and the reviews' use of the review threshold. It fixes which limits exist; the project measures
 and chooses every number (the Kit source repository's are an example only).
 
 - **Sizes.** Each test is *small* (in-process: no subprocess or network),
@@ -125,6 +128,14 @@ and chooses every number (the Kit source repository's are an example only).
   explicit owner-approved planning decision that records the reason and the
   measurement. Until then, make no such edit and do not skip or weaken the
   project's limit check.
+- **Review threshold.** The project chooses a per-test time, below its size
+  budgets, above which a test needs a recorded reason, and states what a
+  reason must contain. One reason may cover a file or shared fixture when it
+  is the same for all its tests. The project's
+  check names each new or changed test over the threshold that has no reason,
+  from recorded measurements. The threshold triggers review; it never fails a
+  run on elapsed time. Plan Review, Change Execute and Change Review apply the
+  project's declared per-test criteria to every test a change adds or changes.
 - **Lowest runtime.** Run the change lane on the lowest runtime version the
   project supports.
 - **Failure reporting.** The project's declared test command names each

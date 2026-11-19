@@ -325,6 +325,10 @@ with these exact values:
    invalidated assumption, following the canonical [reset and reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
    Verify that delivered tests and supporting apparatus apply the canonical
    proportional tests-and-verification rule, including total lifecycle burden.
+   Apply the project's declared per-test criteria to every test the change
+   added or changed. Read the project's check result for tests over its
+   review threshold, and judge each recorded reason against what the
+   project requires a reason to contain.
    Verify that repository-shaped fixtures protect a named repository-level
    behavior and remain bounded. Treat exact-text checks only as evidence of a
    stable machine-consumed interface; do not infer writing quality, procedural

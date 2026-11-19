@@ -374,6 +374,9 @@ Paseo entry behavior only through that shared procedure.
    repository-level behavior. Retain exact-text tests only for stable
    machine-consumed interfaces; ordinary prose presence is not evidence of
    writing, procedure, judgment, or a governed event.
+   Apply the project's declared per-test criteria to every test you add or
+   change. For a test over the project's review threshold, record the
+   reason the project requires.
    When the shared rule requires project testing guidance, create or reuse
    a discoverable project-owned guide. Use it with the executable inventory
    and update it when delivery changes a group's purpose, risk,

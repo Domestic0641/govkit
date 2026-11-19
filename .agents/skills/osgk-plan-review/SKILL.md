@@ -179,6 +179,9 @@ governed event; exact-text tests are appropriate only for stable
 machine-consumed interfaces. Reject a broad rerun without a named affected
 shared risk or invalidated assumption, and require applicable evidence reuse
 instead.
+Apply the project's declared per-test criteria to every test the plan adds
+or changes, and require the project's recorded reason for each one expected
+over the project's review threshold.
 Verify that the shared rule's proportional guidance threshold was applied.
 When guidance exists or is required, verify that the plan uses or creates it
 with the executable inventory. Challenge unnecessary new groups or cases and
