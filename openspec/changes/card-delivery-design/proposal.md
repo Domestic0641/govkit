@@ -110,7 +110,10 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
    | Scoring, assessment and recommendation (up to 2) | Fable 5.2 medium |
    | Test sessions (up to 22) | Opus 5.5 low |
 
-9. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
+9. **A stop after arms 1 and 2** (owner, at Plan Review round 2:
+   "approve 1 and 2."): their counts go to the owner before arms 3 and 4
+   are built (design D9a).
+10. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
    recommendation. The owner receives the assessment as written; the
    planner adds only its own disagreements, marked as its own. The
    conduct rows are fixed in the plan before any run.

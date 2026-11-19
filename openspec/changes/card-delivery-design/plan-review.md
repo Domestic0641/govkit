@@ -123,3 +123,32 @@ No new defect found. One item remains: RF12's owner approval.
   and AE 9 live checks scored by Fable 5.2; Human Acceptance 1 (the
   design choice) at the planned stop; Human Acceptance 2 at Change
   Review. None is inferred.
+
+### The owner's answer
+
+On 2026-11-19 the owner replied **"approve 1 and 2."** to the round-2
+question:
+
+1. **Direct Paseo control: approved.** `paseo run`, `send`, `wait`,
+   `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by
+   the driver and the executor only on agents this change starts, in T's
+   workspace and for the probe's one session in its scratch directory,
+   within the cap of 22 test sessions. This is the approval the tasks'
+   opening gate and live-check §3 read.
+2. **A stop after arms 1 and 2: approved.** This changes the confirmed
+   plan with the owner's approval. Corrected in this session, coverage
+   `bounded`: design D9a; proposal, "Confirmed meaning", item 9;
+   live-check §5 rung 4; task 4.4. The outcome, arms, envelope and models
+   are unchanged; the stop adds no session.
+
+## Round 3
+
+- **Entry:** automatic, the Change Update return of the owner's answer.
+  **Coverage:** `bounded`. **Rigor:** Verification. Stage 1 in this
+  session; round 3 of the current count.
+- **Stage 1:** D9a, task 4.4, live-check §5 and the proposal agree: the
+  stop falls after `n-2` and before the probe, and group 5 waits for this
+  record. Task 4.4 is the only route back; nothing else moves. No defect.
+- **Stage 2:** the plan is **stable**. Execution is covered by the owner's
+  confirmation (proposal, "Confirmed meaning", item 7) and the answer
+  above. Acceptance preview as round 2.

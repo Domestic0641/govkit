@@ -153,6 +153,9 @@ Each rung passes before the next is paid for.
    4 are added, check 6 of section 4 shows that `parts` and `by-name`
    outputs are unchanged. If they differ, the difference is named in
    `evidence.md`, and the runs already made stay on their own tip.
+   **The owner's stop:** after `n-2`, the executor returns to the
+   planner (design D9a). Nothing of arms 3 and 4, the probe included,
+   starts before `plan-review.md` records the owner's go-ahead.
 
 ## 5a. The setup session for each new mode
 

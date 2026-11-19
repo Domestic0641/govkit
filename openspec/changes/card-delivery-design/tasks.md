@@ -96,6 +96,13 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 - [ ] 4.3 Run `counts.mjs` on each run, and `verify.mjs` on each run.
   Write each run's compact record into `evidence.md` (AE 8). Score
   nothing.
+- [ ] 4.4 The owner's stop after arms 1 and 2 (design D9a). Commit, then
+  stop and return to the planner with
+  `node .openspec-kit/bin/session-handoff.mjs return`, naming the four
+  runs' records in `evidence.md` and their `counts.json` and
+  `verify.json`. Start group 5 only after `C/plan-review.md` records the
+  owner's go-ahead; if the owner narrows the comparison, the planner's
+  Change Update replaces groups 5 and 6 first.
 
 ## 5. Arm 3: an outline, then one step at a time
 

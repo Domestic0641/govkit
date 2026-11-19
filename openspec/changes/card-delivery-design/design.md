@@ -325,6 +325,20 @@ The planner then runs a **Change Update** that:
 The update goes through Plan Review before execution resumes. The design
 text is not built before the owner has confirmed it.
 
+### D9a. The owner's stop after arms 1 and 2
+
+The owner asked for a stop after arms 1 and 2 (`plan-review.md`, round
+2). After the four counted runs of arms 1 and 2, the executor returns to
+the planner (task 4.4) before anything of arms 3 or 4 is built, the
+probe included. The planner brings the owner those runs' counts (rows
+DL1 to DL6 from `counts.json`) and claim-A rows (from `verify.json`),
+next to the baseline's, unscored: the conduct rows and validity are
+judged only by the scoring session after the last arm. The owner then
+either confirms continuing with arms 3 and 4 as planned, recorded in
+`plan-review.md`, or narrows the comparison through a Change Update and
+Plan Review. The scoring session, the recommendation and the choice of
+D9 follow whatever arms are run.
+
 ### D10. The final proof runs on the built design
 
 Two run-A sessions on the built design without the switch, at C3b's
