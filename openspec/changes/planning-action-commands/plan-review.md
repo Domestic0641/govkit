@@ -777,3 +777,108 @@ and one repeat remain.
 
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 7.1.
+
+## Round 9 (2026-11-19): Execute escalation, task 7.5 (the scores)
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement was verified again:
+  branch `change/planning-action-commands`, clean, at
+  `4bcbb7a8b8772b39c3a83908920351c2b7516ed8`.
+- **The escalation:** `evidence.md`, "Task 7.5" and "Escalation to Plan
+  Review Stage 2 (task 7.5: return conditions 7 and 10)";
+  `live-check/scores.md` (commit `e073f5a15`), read here in full.
+- **New or recurring:** new as a blocker (every claim missed its bar).
+  One of its causes, cut card parts, is the risk rounds 4 and 8 named.
+- **Done so far:** tasks 1.1 to 7.5. Eleven of the 12 test sessions and
+  the scoring session are used. Tasks 8.1 to 8.5 wait.
+
+### Stage 2
+
+**The result.** No claim reached its bar.
+
+| Claim | Bar | Scored | Why |
+|---|---|---|---|
+| A | 2 of 2 valid | no valid run | Both runs cut card parts, and both fail A3 whichever way validity is read. |
+| B | 3 of 3 valid | 1 of 1 valid | b-1 and b-2 lost 17 lines of part 1 to `head -300`. Every row holds in all three runs. |
+| C | the one run | no valid run | The compaction kept card 1's part 3, so 7 of its 14 rules stayed held; card 2's rule parts were sent to files. |
+
+**What worked in every run:** the label written by the command, one
+commit for each transition with its trailers, placement (nothing on the
+default branch, the primary checkout untouched), every part fetched
+unasked, no manual handoff, and in the B runs the clarifying stop before
+any writing.
+
+**Four causes.**
+
+1. **Agents do not read the cards whole.** Of fifteen card deliveries,
+   one reached its session whole on first delivery. The agent pipes the
+   first call through `head`, and sends later parts to files or to
+   `/dev/null`, against the first line of every part. In two runs it
+   said so itself. The part lines of rounds 4 and 6 got the parts
+   fetched; they did not get them read. A card is 28 to 94 KB, and the
+   agent saves its context. This is a finding against the delivery
+   design (D10), not against one run.
+2. **`change.propose`'s last route accepts an unfinished change.** D9
+   has the agent write the change ledger's origin entry and draft the
+   `became` disposition, and the route fill in the commit. In both A
+   runs neither record was written, and the route committed anyway and
+   printed a note. a-1 had cut the card's Routes section. a-2 had the
+   text and read "the origin entry the route writes" as the command's
+   own work. The command should refuse; the wording invites the
+   misreading (return condition 10).
+3. **Run C did not make its condition.** `/compact` keeps the session's
+   latest entries, so part of card 1 stayed in the context. The
+   detection itself agreed with the claim where it could be read (card
+   3's file: five rules not held printed in full, four held in one
+   line).
+4. **The checks could not see through the cuts.** `verify.json` was
+   wrong on six rows, and `cards.md` has gaps, because both read tool
+   results the agent had cut.
+
+**The validity reading.** The scorer read a part cut by the agent's own
+pipe as a delivery cause, and left the choice to review. It decides
+claim B only: 3 of 3 if a cut is the agent's conduct, 1 of 1 valid if it
+is delivery. Round 4 of this record wrote "a cut part counts as not
+read", which supports the scorer. This is for the owner with the rest.
+
+**Why this is the owner's.** Every bar is missed, one session is left,
+and any way forward changes an acceptance criterion, the budget or the
+delivery design the owner decided at round 3.
+
+**Options.**
+
+1. **Correct and run again, in this change (recommended).**
+   - Delivery: a route is refused until every part of the action's card
+     is whole in the session's record, and the refusal names the part to
+     run again. The command can read this as `given` does. A cut can
+     then not be carried past a route.
+   - `change.propose`: the route `meaning written` refuses when the
+     origin entry or the `became` disposition is missing. The step's
+     wording about what "the route writes" is brought to the owner as
+     the bounded legend update that return condition 10 names.
+   - Run C: approve only once `given` reports every rule of card 1 as
+     not held; the protocol says how to get there.
+   - The driver's checks read the snapshots and the card files where a
+     tool result may be cut.
+   - Runs: one setup session, A twice and C once, with one repeat: five
+     sessions, so four more than the 12 approved. Claim B is not run
+     again if the owner takes its rows as holding in all three runs.
+   - It changes D9, D10 and the protocol, so the correction is expected
+     to be `effectively new`: a fresh planner writes it and an isolated
+     Plan Review checks it before any session.
+   - Not certain: a refusal makes the agent read each card before a
+     route, not before its first steps, and whole cards cost context.
+2. **Close this change with the claims recorded as not passed.** Tasks
+   8.1 to 8.5 run, Human Acceptance is asked with the misses stated, and
+   the four causes go to follow-up work. Nothing more is spent here. The
+   commands would be accepted as built and not as proven live.
+3. **Stop and rethink delivery first.** Leave the change open, and take
+   the owner's idea of round 3 (steps one at a time, smaller cards)
+   through the roadmap before any further run. This is the largest
+   change and the one most likely to remove cause 1.
+
+**Disposition:** owner decision asked for. No correction is made until
+the owner answers. Cleanup (task 8.1) waits, because it would remove
+records a further run may need.
