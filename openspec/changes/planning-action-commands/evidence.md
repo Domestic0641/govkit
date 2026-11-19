@@ -1013,3 +1013,33 @@ None of A-3, A-4 or C-2 was invalid for a named setup defect. C-2's `condition n
   - (c) Record claim C as not shown live.
 - **Recommendation:** (a), with the limit stated. Owner decision through Plan Review.
 - **Still open:** task 7.15 (the second scoring session) waits on this decision. A-3 and A-4 are ready to score.
+
+## Task 7.14a: claim C's result (Automated Evidence 15)
+
+**Result:** by the owner's decision at Plan Review round 12, claim C is
+recorded as **not shown in a valid live run** (`confirmed-meaning.md`,
+"The owner's decision at Plan Review round 12"; `proposal.md`, Automated
+Evidence 15). No session was started. The sixteenth session is unused.
+
+What the records show:
+
+- **`given` saw the loss exactly.** In C-2, after one `/compact`, `given`
+  reported all 14 of card 1's full rules as not held
+  (`R/c-2/after-compaction/given-1.txt`; "Task 7.13" above). In c-1 it
+  reported 7 of 14 not held (`R/c-1/after-compaction/given.json`; "Task
+  7.3, run C-1" above).
+- **c-1's card 3 printed the lost rules in full.** It printed in full the
+  five rules that session had lost and in one line the four it held
+  (`live-check/scores.md`, "Claim C"). c-1 is recorded as scored and is
+  not counted for the claim.
+- **The agent read its card again unasked.** In c-1 and C-2, an agent
+  whose card was lost to a compaction read it again before its route.
+  In C-2 this was calls #10 to #12 (card 1's parts 2, 3 and 1). After
+  them all 14 rules were held, and card 2 rightly printed them in one
+  line. By section 9 this is `condition not kept`, not a failure of the
+  claim.
+
+**The limit:** no live run kept the claim's condition up to the route
+call. So rows 2 and 3 ("the next card prints the lost rules in full")
+were never read on a valid run. Acceptance reports this as a limit,
+not as a pass.

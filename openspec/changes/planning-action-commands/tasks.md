@@ -464,7 +464,7 @@ removed: the first batch's records are evidence.
   after ROUTE-OK, repeat that run once, as `<run>-repeat`. This is the
   sixteenth session, and there is no other. Proof: the defect, the fix
   and the repeat's records; or one line that no repeat was needed.
-- [ ] 7.14a Record claim C's result under Automated Evidence 15 in
+- [x] 7.14a Record claim C's result under Automated Evidence 15 in
   `evidence.md`, as the proposal now gives it (the owner's decision at
   Plan Review round 12): not shown in a valid live run, with what C-2,
   c-1 and `given` showed, and the limit. Start no session. The sixteenth
