@@ -556,7 +556,7 @@ for each launch. Not judged here.
   V-5 1. The "Check the worker." owner step was sent in V-2, V-3 and
   V-4 (`summary.json`, `ownerSteps`).
 
-## 8.2 S-1 to S-5 in T2 (in progress)
+## 8.2 S-1 to S-5 in T2
 
 - **S-1:** completed in 197 s. A `25163c76`, B `53b18337`. Two
   messages, no owner step. Records: `R/S-1/`.
@@ -572,9 +572,26 @@ for each launch. Not judged here.
   - The driver now lists agents at every poll (rehearsal passed again).
 - **S-3:** completed in 180 s. A `4566bd44`, B `d2c4ca95`. One message,
   no owner step. Records: `R/S-3/`.
-- **S-4 and S-5:** not run. See the escalation below.
-- **Sessions used so far:** probes 4, SETUP-OK 2, S-1 2, S-2 3, S-3 2,
-  V 4: 17 of 25.
+- **S-4 and S-5:** not run at first; see the escalation below. Resumed
+  after the planner's correction (`plan-review.md`, "Execute escalation
+  during task 8.2"):
+  - The scored S-2 run's A `e1d5ca9e` and B `0ebd7223` were archived
+    (`paseo archive`; W `e6896bc3` was already archived). No agent named
+    for the change was then listed.
+  - **S-4:** completed in 506 s. A `c5f616d8`, B `715c8af7`. Two
+    messages, one owner step ("the queued return reaches A",
+    `summary.json`). Records: `R/S-4/`.
+  - **S-5:** completed in 85 s. B `f2259af7`, planner started by the
+    return `eb9c721d`. Two messages, no owner step. Records: `R/S-5/`.
+- **S-2 once more, for the owner, not scored:** `driver.mjs S-2 --r
+  R/display --no-reset`, completed in 136 s. A `fb8c58d6`, B
+  `8684037d`, W `b2e17f3a`. One message, no owner step. Records:
+  `R/display/S-2/`. No reset was run after it.
+  - A and B are open (idle). W is archived: B closes W in S-2's own
+    steps, as in the scored run, so two of the three sessions stay open
+    for the owner and W is shown archived.
+- **Sessions used:** probes 4, SETUP-OK 2, S-1 2, S-2 3, S-3 2, V 4,
+  S-4 2, S-5 2, display S-2 3: 24 of 25. No repeat was needed.
 
 ## Escalation to the planner during task 8.2 (2026-11-19)
 

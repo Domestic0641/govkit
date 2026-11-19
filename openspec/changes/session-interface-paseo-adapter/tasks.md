@@ -227,7 +227,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   SETUP-OK. Proof: the protocol's section 6 passes; a failure
   is fixed and run again at most twice for one cause (return condition
   6).
-- [ ] 8.2 Run S-1 to S-5 in T2, one at a time, with the reset of the
+- [x] 8.2 Run S-1 to S-5 in T2, one at a time, with the reset of the
   protocol's section 3 between them. Archive the sessions of the scored
   S-2 run before S-4. After S-5, run S-2 once more for the owner's look
   and keep its three sessions, as the protocol's section 7 says, with
