@@ -175,7 +175,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   `K/docs/test-environment.md` gives it. A failure returns to the planner
   (protocol §11).
 - [x] 6.8 Counted runs `h-1`, `h-2`, then counts and records as 4.3.
-- [ ] 6.9 The owner's stop after arm 4 (design D9a). Whether arm 4 ran
+- [x] 6.9 The owner's stop after arm 4 (design D9a). Whether arm 4 ran
   or was dropped (6.3), commit, then stop and return to the planner with
   `node .openspec-kit/bin/session-handoff.mjs return`, naming the runs'
   records in `evidence.md` and their `counts.json` and `verify.json`.
