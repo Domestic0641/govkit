@@ -549,6 +549,15 @@ three commands are built.
   (protocol, section 9; the owner's answer of 2026-11-19); or the
   fallback shows the command printing in full each rule `given` reports
   as not held, and the limit is reported.
+- **Result, by the owner's decision at Plan Review round 12:** claim C
+  is recorded as not shown in a valid live run. C-2 made its condition
+  (all 14 rules of card 1 not held after the compaction) and did not
+  keep it: the agent read card 1 again before its route. No further run
+  is made. The evidence reports what was shown: `given` saw the loss
+  exactly; c-1's card 3 printed in full the five rules that session had
+  lost; and in c-1 and C-2 the agent read its card again unasked after
+  the compaction. This is reported at acceptance as a limit, not as a
+  pass.
 
 #### Automated Evidence 16: What the runs show about the step legend and once-per-session is recorded
 

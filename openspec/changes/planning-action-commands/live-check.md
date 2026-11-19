@@ -33,6 +33,11 @@ session, no session starts and the work returns to the planner.
 | **B** | From a vague request, `idea.intent` stops to clarify as often as the objective needs, and writes nothing before the approval | 3 of 3 valid runs. Not run again: the result is as the owner answers on the three runs of the first batch |
 | **C** | After a compaction that follows the first card, the next card prints in full each rule the session no longer holds | Run C-2, valid, or the fallback of section 8 |
 
+**Claim C after C-2** (the owner's decision at Plan Review round 12):
+C-2 was `condition not kept`, and no further run is made. Claim C is
+recorded as not shown in a valid live run, with what the records show.
+The scorer gives C-2 no verdict and says what its records show.
+
 The runs of the first batch stay recorded as they were scored. None
 counts towards the bar of claim A or claim C (the owner's decision at
 Plan Review round 9).

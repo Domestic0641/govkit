@@ -366,6 +366,20 @@ the executor. The planner records the owner's go-ahead under "The
 owner's go-ahead for the corrected plan", below this section, and no
 task of the second batch's group (7b) starts before it is there.
 
+## The owner's decision at Plan Review round 12
+
+Run C-2 made its condition and did not keep it: after the approval the
+agent read card 1 again by itself, so no rule was lost at its route
+(`plan-review.md`, round 12). The planner showed three options: (1)
+record claim C as not shown in a valid live run, with what was shown,
+score the A runs and go on; (2) use the sixteenth session for another C
+run; (3) take the protocol's fallback as claim C's proof. The planner
+recommended the first. The owner answered, word for word: "1".
+
+So claim C is recorded as not shown in a valid live run and is reported
+so at acceptance. No further test session is run; the sixteenth stays
+unused.
+
 ## The owner's go-ahead for the corrected plan
 
 After the four answers the planner asked for the go-ahead as a separate

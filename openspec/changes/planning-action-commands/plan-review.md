@@ -1375,3 +1375,18 @@ setup defect, which this is not.
 
 **Disposition:** owner decision asked for. Task 7.15 waits, so that one
 scoring session covers whatever is run.
+
+### The owner's decision (2026-11-19), and the recheck
+
+The owner answered "1" (`confirmed-meaning.md`, "The owner's decision at
+Plan Review round 12").
+
+**Disposition:** accepted; a protected correction the owner approved
+(claim C's acceptance result). Applied in this session (Change Update,
+coverage `bounded`): `proposal.md`, Automated Evidence 15;
+`live-check.md`, section 1; `tasks.md`, new task 7.14a and task 8.5.
+
+**Recheck (in this session; coverage `bounded`).** The four files agree.
+Claims A and B, the budget and the envelope are unchanged. Strict
+validation is valid and the apply state is `ready`. **Stable.** Change
+Execute resumes at task 7.14a, then the second scoring session (7.15).
