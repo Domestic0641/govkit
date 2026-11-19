@@ -631,3 +631,15 @@ because they do not depend on the conflict.
 **Recommendation:** option 1. It changes only what the owner is shown
 at Human Acceptance 1. Every scored observation and the budget margin
 are kept.
+
+## 9.1 The scoring session
+
+- Started with `session-handoff.mjs start --work --task-file
+  C/sittings/score-live-runs.md --model claude-bridge/claude-fable-5-2
+  --thinking medium`: `launched`, session `2c79a018`, workspace
+  `wks_ed920cbcab84a3a2`.
+- It wrote `C/live-check/scores.md` with the three tables; `git status`
+  shows no other file changed.
+- Its count: 43 **pass**, 3 **fail** (P1-3c, P2-1, S5-1), 7 **invalid
+  (setup)** (P2-3, P2-4, SO-4, S2-5, S4-2, V-1, V-2). Catalogue rows not
+  shown: F4, F6, F11, F13, F15.

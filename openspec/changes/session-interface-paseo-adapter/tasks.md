@@ -239,7 +239,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 9. The results
 
-- [ ] 9.1 Start the scoring session through today's helper
+- [x] 9.1 Start the scoring session through today's helper
   (`session-handoff.mjs start --work`) with the task file
   `C/sittings/score-live-runs.md` and the scoring pair of the protocol's
   section 2, and wait for
