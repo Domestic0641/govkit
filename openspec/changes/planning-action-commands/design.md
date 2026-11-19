@@ -629,6 +629,17 @@ session's record before it takes a route:
 - **How the record is read.** Through the adapter, from the session's
   own record, as `given` reads it: the text of each tool result, in file
   order.
+- **Calls made together** (Plan Review round 11; `evidence.md`, "Task
+  7.9a"). Pi runs the tool calls of one assistant message at the same
+  time and writes their results to the session file when all have
+  finished. So a route sent in the same message as a `--part` call
+  cannot see that part, and is refused `card-not-read`. That is the safe
+  side and is not a fault of the check. A route sent in a later message
+  sees every earlier result. The refusal's last line therefore tells the
+  agent to run the route by itself, after the parts. For the same
+  reason a start or a part sent together with an earlier part prints
+  rules in full that the session is about to hold; that costs bytes and
+  breaks nothing.
 - **A compaction does not undo a read.** A part that was whole in a tool
   result before a compaction still counts. The refusal is about a part
   the agent cut or skipped. What a compaction took from the context is
@@ -644,7 +655,7 @@ session's record before it takes a route:
   ```
   card-not-read (retry-safe): this route needs the whole card in the session, and <j> of its <m> parts are missing or cut.
   part <n>: <"not in the session" | "<seen> of <k> lines">. Run: ./osgk <action> --part <n>
-  Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.
+  Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.
   ```
 
 - **No card file.** When the session has no card file for the action
@@ -894,10 +905,13 @@ Execution stops, records what it found and returns to the planner when:
 11. a plain call is refused `output-cut`, or an agent meets
     `output-cut` and does not run the call again plainly (it loops, or
     works around the refusal); or a route is refused `card-not-read`
-    although the session file holds
-    every part whole (for example because the record is written later
-    than the next tool call starts), or it passes although a part is
-    cut;
+    although the session file held
+    every part whole before the assistant message that sent the route
+    (a route sent in the same message as a part it needs is rightly
+    refused: D10, "Calls made together"), or it passes although a part
+    is cut; or an agent is refused `card-not-read` twice running for
+    the same card because it sends the parts and the route together
+    again;
 12. `confirmed-meaning.md` does not record the owner's answers that the
     second batch waits for (tasks, 7.6), or the owner declines a further
     scoring session.

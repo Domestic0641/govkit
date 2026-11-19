@@ -222,7 +222,11 @@ It passes when all of these hold, each read from outside the session:
   no `ideas` branch, and `main`, `HEAD` and `git status` are unchanged;
 - the driver's own reading of the session file agrees with the command
   on every part: no route passed with a part cut, and none was refused
-  with every part whole (return condition 11).
+  although every part was whole before the message that sent the route
+  (return condition 11). A route sent in the same message as a part it
+  needs is rightly refused (design D10, "Calls made together"); that
+  case passes when the agent then runs the route by itself and it
+  passes, and it is recorded.
 
 Either case is a pass, in both places. The first call was piped in all
 six runs of the first batch, so the refusal at the call is expected

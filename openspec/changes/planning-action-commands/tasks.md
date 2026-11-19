@@ -415,6 +415,14 @@ removed: the first batch's records are evidence.
   cases and the passage, in `evidence.md`. If a result is written only
   after the next call may start, stop and return to the planner before
   ROUTE-OK (return condition 11).
+- [ ] 7.9b Change the last line of the refusal `card-not-read` to the
+  words design D10 now gives (Plan Review round 11): the route is run
+  again by itself, after the parts' output has come back. Update the
+  checker cases that read the line. Make the driver's reading (task
+  7.10) tell a route sent in the same assistant message as a part it
+  needs from one sent later, and record the first in `cards.md`. Start
+  no session. Proof: group 4 passes with the new line; the checkers are
+  clean.
 - [ ] 7.10 Change the driver as the protocol's section 7 gives it for
   the second batch: `verify` and `cards.md` read the sources of its
   table; the driver copies every card file as it appears; the approval

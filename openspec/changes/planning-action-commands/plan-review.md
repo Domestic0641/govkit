@@ -1274,3 +1274,49 @@ The owner answered "ok proceed." (`confirmed-meaning.md`, "The owner's
 go-ahead for the corrected plan"). The plan is stable and Change Execute
 is started in a fresh session through the session helper, to resume at
 task 7.6.
+
+## Round 11 (2026-11-19): Execute escalation, task 7.9a
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement verified: branch
+  `change/planning-action-commands`, clean, at `cfdeb87a9`.
+- **The escalation:** `evidence.md`, "Task 7.9a": return condition 11,
+  met by its letter. Tasks 7.6 to 7.9a are done; no session was run (11
+  of 16 used).
+- **New or recurring:** new. It is the doubt round 9 listed as not
+  certain and round 10's finding RF5 had checked without a model.
+
+### Stage 2
+
+**The finding.** Pi runs the tool calls of one assistant message at the
+same time and writes their results to the session file when all have
+finished (read in Pi's source by the executor). A call in a later
+message sees every earlier result. In the first batch every card call
+and route was alone in its message.
+
+**Assessment.** The check errs to the safe side: a route sent together
+with a part it needs is refused, and never passes wrongly. Two things
+need correcting, both inside protected meaning (the refusal's words are
+the planner's, and the rest is test method):
+
+1. **A loop is possible.** The refusal said "run each command, then run
+   the route again". An agent that sends the parts and the route in one
+   message again is refused again. The last line now says to run the
+   route by itself after the parts' output has come back.
+2. **Return condition 11 and ROUTE-OK's condition were written too
+   wide.** They now except a route sent in the same message as a part,
+   and add a second refusal running for that cause as a return.
+
+**Disposition:** accepted; a plan correction that preserves protected
+meaning, made in this session without asking the owner (coverage
+`bounded`; cycle 1 of 2 for this blocker). `design.md` D10 ("Calls made
+together", the refusal's last line) and return condition 11;
+`live-check.md`, section 5a; `tasks.md`, new task 7.9b.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+The three files agree; strict validation is valid; the apply state is
+`ready`. No bar, budget, envelope or verdict row changes. **Stable.**
+Change Execute resumes at task 7.9b.
