@@ -5,7 +5,7 @@ For each run, the helper SHALL pass the command an `OSGK_LOCK_WAIT_FILE` path ou
 
 #### Scenario: Wait covers the overrun
 - **WHEN** a command runs 3 seconds under a 2-second timeout and its wait file reads `2`
-- **THEN** the helper does not stop it, and the result is `pass` when it exits 0
+- **THEN** the helper does not stop it, the result is `pass` when it exits 0, and the record's `lockWaitSeconds` is 2 (0 when no wait was reported)
 
 #### Scenario: No wait file
 - **WHEN** a command runs past its timeout and writes no wait file
@@ -44,7 +44,7 @@ A project MAY declare its pre-integration check in the tracked file `.osgk/integ
 - **THEN** the declaration is valid and the helper never reuses a practice pass for it
 
 ### Requirement: An invalid declaration fails loudly
-Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a missing or wrong `version`, an empty `command` or a non-string element, an out-of-range `timeout`, a non-boolean `reuse-practice-pass`, or unparseable YAML SHALL make the declaration invalid, and the helper SHALL report `invalid-declaration` with the reason. For an integer `timeout` above 600, the reason SHALL name the 600-second maximum and the migration step: lower the timeout and report host-lock waits through `OSGK_LOCK_WAIT_FILE`.
+Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a missing or wrong `version`, an empty `command` or a non-string element, an out-of-range `timeout`, a non-boolean `reuse-practice-pass`, or unparseable YAML SHALL make the declaration invalid, and the helper SHALL report `invalid-declaration` with the reason.
 
 #### Scenario: Unknown key
 - **WHEN** the file holds `version: 1`, a valid `command` and an extra key
@@ -56,14 +56,14 @@ Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a 
 
 #### Scenario: Timeout above the ceiling
 - **WHEN** `timeout` is 3600
-- **THEN** the helper reports `invalid-declaration` with a reason that names the 600-second maximum and `OSGK_LOCK_WAIT_FILE`
+- **THEN** the helper reports `invalid-declaration` with a reason that names the 600-second maximum and the migration step: lower the timeout and report host-lock waits through `OSGK_LOCK_WAIT_FILE`
 
 #### Scenario: Non-boolean opt-out
 - **WHEN** `reuse-practice-pass` is not `true` or `false`
 - **THEN** the declaration is invalid
 
 ### Requirement: The helper runs the declared command without a shell
-`./osgk integration-check run` SHALL run the declared `command` directly, without a shell, in the checked tree's root, with the invoking user's environment plus `OSGK_LOCK_WAIT_FILE`. Only exit code 0 within the timeout, extended by reported host-lock waits, SHALL be `pass`. A non-zero exit code, a timeout, a failure to start and an invalid declaration SHALL NOT be `pass`. A timeout SHALL be reported as `timed-out`, not `fail`. On timeout the helper SHALL stop the command and its child processes.
+`./osgk integration-check run` SHALL run the declared `command` directly, without a shell, in the checked tree's root, with the invoking user's environment plus `OSGK_LOCK_WAIT_FILE`. Only exit code 0 within the timeout SHALL be `pass`. A non-zero exit code, a timeout (reported as `timed-out`), a failure to start and an invalid declaration SHALL NOT be `pass`. On timeout the helper SHALL stop the command and its child processes.
 
 #### Scenario: Command exits zero
 - **WHEN** the declared command exits 0 within its timeout
@@ -82,7 +82,7 @@ Any key other than `version`, `command`, `timeout` and `reuse-practice-pass`, a 
 - **THEN** the result is `fail` with a start-failure reason
 
 ### Requirement: The helper reports one result record
-The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `timed-out`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, the exit code when one exists, the duration, `lockWaitSeconds` (the whole seconds of reported host-lock wait, 0 when none) for every run that executed the command, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
+The helper SHALL print one record stating `status` (`pass`, `reused`, `fail`, `timed-out`, `none-declared` or `invalid-declaration`), the checked tree id, the declaration's SHA-256 digest, the exit code when one exists, the duration, `lockWaitSeconds` when the command ran, a reason when not `pass`, and the last at most 40 lines or 4000 characters of combined output with control characters other than newline removed. It SHALL exit 0 for `pass`, `reused` and `none-declared`, and non-zero otherwise.
 
 #### Scenario: Passing record
 - **WHEN** the command passes
