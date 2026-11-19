@@ -82,8 +82,8 @@ export function renderPart(bodies, n, action) {
 }
 
 // ---- W3 design D6: mode `harness` ---------------------------------------------------------------------------------------------
-// The rules a card cites travel as a request file `rules-<n>.json` ({ids, text}) that the kit's Pi extension turns into one `osgk.rules`
-// message. A card is a harness card when it holds D6's sentence; the ids it lists under "Rules this card cites" are the ones loaded.
+// The rules a card cites travel as a request file `rules-<n>.json` ({ids, text}) that the kit's session extension turns into one `osgk.rules`
+// message. A card in this mode when it holds D6's sentence; the ids it lists under "Rules this card cites" are the ones loaded.
 export const RULES_REQUEST = /^rules-(\d+)\.json$/;
 export const isHarnessCard = text => text.includes(HARNESS_SENTENCE);
 // The ids a harness card lists under its sentence, in order.

@@ -40,7 +40,7 @@ export const renderStatic = doc => staticItems(doc).map(x => `## Rule \`${x.id}\
 // W3 design D4: the sentence that stands in for the rule text under mode `by-name`.
 export const BY_NAME_SENTENCE = 'The full text of these rules is not on this card. Before a step that cites a rule, print it with `./osgk rule <id>` (several ids may be given at once), unless this session already has its full text.';
 
-// W3 design D6: the sentence that stands in for the rule text under mode `harness`; the rules arrive as a message from the kit's Pi extension.
+// W3 design D6: the sentence that stands in for the rule text under mode `harness`; the rules arrive as a message from the kit's session extension.
 export const HARNESS_SENTENCE = 'The full text of the rules this card cites that this session does not already hold has been added to the session as a separate message from the kit, headed "osgk rules". It is part of this card, not a message from the owner.';
 export const RULES_HEADING = 'osgk rules';
 // The text of that message: its heading, then each rule in the `## Rule` heading form.
