@@ -213,7 +213,7 @@ Windows host.
   T's, which shows T holds the delivered kit. If they differ because a
   path of the manifest changed after the freeze, return to the planner:
   the counted runs then ran on another kit.
-- [ ] 7.4 Record Automated Evidence 1, 7, 13 and 14, and check that
+- [x] 7.4 Record Automated Evidence 1, 7, 13 and 14, and check that
   every label of the proposal has its result in `evidence.md`. Proof:
   the expected result of each; `git diff --stat` against the base shows
   only K and C.

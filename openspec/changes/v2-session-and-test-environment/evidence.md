@@ -430,3 +430,29 @@ Observations, for the adapter table (task 6.3):
   6.1, 6.2 and 6.6.
 - **7.3** `docs/test-environment.md` step 1 was followed at the tip into a scratch folder. It gave commits
   `f13a9fa7`, `3cb24525` and `b1cf67df` and tree `66b7c7b1`, equal to T's. The scratch folder was removed.
+- **7.4 Automated Evidence 1** at the tip, from K with the session variables unset:
+  - `check-framework` prints 64 lines, all `ok`;
+  - `check-records` and `check-server` print `0 problems`;
+  - `check-session` exits 0 with `0 problems`. It lists its nine groups, with group 8 in two parts (install and
+    test-env).
+- **Automated Evidence 7** is group 6 of `check-session`, which is `ok`: GOVERNED label, DIRECT label, no label,
+  and outside a session (2.5). `check-records` is unchanged in its other cases and gives `0 problems`. No template
+  refusal arose, so `design-gaps.md` has no D9 entry.
+- **Automated Evidence 13.** `git diff --stat 3704dfcbc..HEAD` shows 46 files, all under `openspec-kit2/` or this
+  change folder. Nothing is outside them, the root `AGENTS.md` included. P is clean at
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`.
+- **Automated Evidence 14.** `openspec validate v2-session-and-test-environment --strict` reports the change as
+  valid.
+- **Where each label is recorded:**
+  - AE1: 7.4;
+  - AE2, AE3 and AE4: 5.4;
+  - AE5: 6.2 (SETUP-OK 2) and 6.3;
+  - AE6: 2.4 and 6.4;
+  - AE7: 2.5 and 7.4;
+  - AE8: 3.1 and 6.4;
+  - AE9: 4.2;
+  - AE10: 6.3;
+  - AE11 and AE12: 6.5;
+  - AE13 and AE14: 7.4.
+  
+  Human Acceptance 1 waits for the owner.
