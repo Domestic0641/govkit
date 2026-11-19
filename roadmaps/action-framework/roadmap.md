@@ -750,7 +750,7 @@ section 3).
 
 ### Sa. The session interface and the Paseo adapter
 
-- **Status:** Proposed.
+- **Status:** Done; [session-interface-paseo-adapter](../../openspec/changes/archive/2026-11-19-session-interface-paseo-adapter).
 - **Outcome:** The first part of conversion A6b's session design, as A4b
   adopted it: the interface and its adapter, with no route or action
   command.

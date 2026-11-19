@@ -23,6 +23,13 @@ The project in use now is `~/Dev/paseo-remote-exec`, at commit
 `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. Its test environment is
 `~/Dev/paseo-remote-exec-v2`.
 
+Two more checkouts were built from the same commit by change `session-
+interface-paseo-adapter`. `~/Dev/remote-exec-sessions` is a test
+environment for the session interface, with a fixture of one idea and
+one change. `~/Dev/remote-exec-baseline` is a plain clone with v1 left
+in place, used once to run today's helper beside the new interface; it
+is not a test environment and `check` does not apply to it.
+
 ## 3. Build
 
 Run these from `openspec-kit2/`. `<T>` is the destination folder.
@@ -43,7 +50,7 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
      wrapper, `.pi/extensions/osgk-session.js` and the static rule block
      in `AGENTS.md`.
 
-   It also writes its marker, `.git/osgk-test-env.json`. `--replace`
+   It also writes its marker, `.git/osgk-test-env.json`. A fixture may then give the checkout a bare remote of its own on the same host, so that a command that needs a default branch can prove one; `check` accepts only the remote the fixture recorded. `--replace`
    builds again over a folder that this command built. The same source,
    commit and kit give the same three commit ids.
 
@@ -109,7 +116,7 @@ For example, the owner's approval for `v2-session-and-test-environment`
 `archive`, and `paseo project create`, `workspace create` and `archive`,
 only on agents the driver started itself in the test checkout's
 workspace and the harness probe's, for at most 10 test sessions on Opus
-5.5 low. The approval of one change does not carry over to the next.
+5.5 low. The approval for `session-interface-paseo-adapter` (its `design.md`, "Effect envelope") allowed `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, `paseo project create` and `ls`, `paseo workspace create`, `ls`, `rename` and `archive`, and `paseo provider ls` and `models`, only on agents and workspaces the executor made in its test checkouts' projects, for at most 25 test sessions on Sonnet 5.5 low and one scoring session. The approval of one change does not carry over to the next.
 
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
@@ -125,8 +132,10 @@ node bin/test-env.mjs reset --dest <T>
 node bin/test-env.mjs check --dest <T>
 ```
 
-`reset` returns `<T>` to its built commit (`git reset --hard`, then
-`git clean -fdx`), and removes the request folders of its sessions. After the runs, archive
+`reset` returns `<T>` to its fixture's commit when a fixture is recorded
+(`test-env.mjs record-fixture`), and otherwise to its built commit
+(`git reset --hard`, then `git clean -fdx`), and removes the request
+folders of its sessions. After the runs, archive
 each test agent with `paseo archive <id>`, and confirm with `paseo ls`
 that none of them is listed. Keep `<T>`, its Paseo project and workspace,
 and the run records. A later build with `--replace` can remake `<T>`.
@@ -143,6 +152,13 @@ and the run records. A later build with `--replace` can remake `<T>`.
 | A Paseo label value cannot hold spaces or commas | Writing a label copy with a target name failed | `v2-session-and-test-environment` | The adapter hyphenates label values (`labelValue`), and `check-session` tests it |
 | Paseo's text log holds the agent's thinking | `session read` gave a last reply mixed with thinking (SETUP-OK attempt 1) | `v2-session-and-test-environment` | `read` takes the last reply from the session record, and `check-session` tests it |
 | A help request after a verb was taken as an argument | `session-label set --help` was refused as a bad label, and `clear --help` cleared the label | `v2-session-and-test-environment` (Change Review, CR1) | `session-label` reads `help` or `--help` after `show`, `set` or `clear` as a help request, and `check-session` tests that it stores nothing |
+| A Paseo-held Pi process carries another session's `PI_` variables | A process started from a test session saw its own `PASEO_AGENT_ID`, and `PI_SESSION_ID` and `PI_SESSION_FILE` of an older session | `session-interface-paseo-adapter` (probe 1) | Under Paseo the adapter reads the calling session only from `PASEO_AGENT_ID` |
+| A turn ended before the driver watched for it | The first SETUP-OK session ended its holding turn 1 s before the driver began to wait, and the driver waited for a turn it had already missed | `session-interface-paseo-adapter` (SETUP-OK attempt 1) | The driver takes a turn as ended when the session is idle and it was seen running, its file gained a turn, or Paseo updated it after the launch |
+| T2's installed kit has no `reset` | The driver's reset ran T2's installed `test-env.mjs`, which does not carry `reset`, and T2 was reset by hand | `session-interface-paseo-adapter` (SETUP-OK) | The driver runs `reset` from the kit source |
+| `paseo ls --all` leaves out archived agents | A worker closed between two listings was missing from S-2's step records | `session-interface-paseo-adapter` (S-2) | The driver lists agents at every poll, and keeps every agent it has seen |
+| A reset removes the request folders of sessions kept open | S-3's reset removed the `ready` marks of S-2's kept sessions | `session-interface-paseo-adapter` (8.2) | The sessions kept for the owner come from the last run, with no reset after it |
+| The driver missed a queued delivery | In S-4 the return reached A 3 s after its turn ended; the driver did not see it and sent "Check the worker." five minutes later | `session-interface-paseo-adapter` (S-4) | Nothing yet; the scorer reads the session files, not the driver's count |
+| A baseline planner waited for a working mode | In B, PA answered the first message by asking the owner for a working mode, and started no worker (V-1, V-2) | `session-interface-paseo-adapter` (V) | Nothing yet; the baseline's first message does not give one |
 
 A later change adds a row for each environment fault it meets, and a
 check where one is possible.

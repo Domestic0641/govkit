@@ -25,13 +25,16 @@ read-only.
 | `bin/rule.mjs` | Prints a named rule or preamble topic in full (helper `rule`). |
 | `bin/osgk.mjs` | The one entry point: `osgk <command>` runs a built command of `framework.md` (see "The session and the test environment"). |
 | `bin/session-label.mjs` | Shows, writes and clears the calling session's label (command `session-label`). |
-| `bin/session.mjs` | Reads one session, and finds a target's sessions (command `session`, operations `read` and `find`). |
+| `bin/session.mjs` | Starts, reaches, reads, finds and closes sessions (command `session`). |
 | `bin/given.mjs` | Says which rules a session still holds in full, from the session's own record. |
 | `bin/agents-block.mjs` | Writes the static rule block into a project's `AGENTS.md`, and checks it against the renderer. |
 | `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
 | `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
 | `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
-| `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session and does nothing else. |
+| `bin/model-roles.mjs` | Resolves the model and reasoning pair of a profile, the launch setting and the adapter setting (helper `model-roles`). |
+| `bin/check-interface.mjs` | Checks the session interface without a model or a Paseo daemon. |
+| `config/` | The kit's default model roles and the thresholds of the host memory check. |
+| `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session, delivers a packet left for the session when its turn ends, and reports a turn that ended without a return. |
 | `install-manifest.txt` | The paths an install copies. |
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
 | `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
@@ -149,7 +152,7 @@ wrapper at the project's root, and `osgk help` prints:
 usage: osgk <command> <arguments>
 
   session-label    show, set or clear the session's label
-  session          read a session, or find a target's sessions (read [<reference>], find <target>)
+  session          start, send, return, wait, close, branch, read and find sessions; find with no target gives the overview
   rule             print rules or preamble topics in full
   follow-up        add, list, point, finish or drop follow-up items
   record-header    write a record entry with its header
@@ -175,8 +178,18 @@ repository.
 `osgk session read [<reference>]` reads one session: its state, label,
 profile, name, place, the session that started it, its pair, its record and,
 when its turn has ended, its last reply. `osgk session find <target>` lists a
-target's sessions and names its planner session. The overview, `find` with no
-target, is not built.
+target's sessions and names its planner session. `find` with no target gives the
+overview.
+
+`osgk session` also starts sessions (`start`, `branch`), reaches them
+(`send`, `return`, `wait`) and closes them (`close`); `framework.md`, command
+`session`, is the contract, and `docs/harness-adapters.md` says how the Paseo
+adapter meets it. The model pair of each profile, the launch setting and the
+adapter setting come from the layered settings that `bin/model-roles.mjs`
+reads: the kit's `config/`, the host's `~/.config/osgk/`, the project's
+`.osgk/` and a change's own. The failure catalogue of change
+`session-interface-paseo-adapter` lists the failures of today's helper that
+the interface was built against.
 
 `node bin/given.mjs [--reference <id>]` reads a session's own record and says
 which rules the session still holds in full: a rule printed in full in the

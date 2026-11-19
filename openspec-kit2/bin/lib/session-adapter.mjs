@@ -3,7 +3,7 @@
 // and makes the Paseo calls. The commands that use it (`session-label`, `session`, `follow-up`, `given`) name no harness.
 // Under Paseo the reference is `PASEO_AGENT_ID`; with no Paseo it is Pi's session id. `paseo` is found on PATH, or at
 // OSGK_PASEO_CLI. Node built-ins only.
-import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync, unlinkSync, statSync} from 'node:fs';
 import {homedir, tmpdir, userInfo} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -106,10 +106,12 @@ export function findSessionFile(reference, place, env = process.env) {
 
 // Paseo. Each call returns {ok, out, err}.
 export function paseo(args, env = process.env) {
-  const r = spawnSync(env.OSGK_PASEO_CLI || 'paseo', args, {encoding: 'utf8', env, timeout: 60000});
-  return {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim()};
+  const timeout = Number(env.OSGK_PASEO_TIMEOUT_MS) || 60000;
+  const r = spawnSync(env.OSGK_PASEO_CLI || 'paseo', args, {encoding: 'utf8', env, timeout, killSignal: 'SIGKILL'});
+  const unknown = r.error?.code === 'ETIMEDOUT' || r.signal !== null && r.signal !== undefined;
+  return {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim(), unknown};
 }
-const labelPairs = state => {
+export const labelPairs = state => {
   const l = state?.label ?? {};
   return [['osgk-mode', l.mode], ['osgk-target', l.target], ['osgk-action', l.action], ['osgk-profile', state?.profile]]
     .map(([k, v]) => `${k}=${labelValue(v)}`);
@@ -162,3 +164,200 @@ export function store({reference, adapter}, state, {name, env = process.env} = {
 }
 // Stores the first or a later state of another session, by its reference (S's `start`; the live check's starting label).
 export const storeFor = (reference, state, opts = {}) => store({reference, adapter: (opts.env ?? process.env).OSGK_ADAPTER ?? 'paseo'}, state, opts);
+
+// The adapter's name as the caller's environment shows it (design D2: used when no settings layer sets one).
+export const detectedAdapter = (env = process.env) => caller(env).adapter;
+// The adapters that are built (design D2). Under any other, the operations of item Sa refuse with adapter-not-built.
+export const BUILT_ADAPTERS = ['paseo'];
+// The values the `session-adapter` setting may take.
+export const ADAPTERS = ['paseo', 'pi'];
+
+// The live inventory (v1's validatePair): is the pair's model listed, with that thinking option, by the provider the
+// sessions run under? Exact ids only; never an alias or a substitute. {ok, reason?, detail?}.
+export const PROVIDER = 'pi';
+export function inventoryHas({model, thinking}, env = process.env) {
+  const ls = paseo(['provider', 'ls', '--json'], env), providers = json(ls);
+  if (!Array.isArray(providers)) return {ok: false, reason: 'inventory-unreadable', detail: ls.err.split('\n')[0] || 'no provider list'};
+  if (!providers.some(p => p.provider === PROVIDER && p.status === 'available')) return {ok: false, reason: 'provider-unavailable'};
+  const ms = paseo(['provider', 'models', PROVIDER, '--json'], env), models = json(ms);
+  if (!Array.isArray(models)) return {ok: false, reason: 'inventory-unreadable', detail: ms.err.split('\n')[0] || 'no model list'};
+  const found = models.find(m => m.id === model);
+  if (!found) return {ok: false, reason: 'model-unavailable'};
+  if (!Array.isArray(found.thinkingOptionIds) || !found.thinkingOptionIds.includes(thinking)) {
+    return {ok: false, reason: 'thinking-unsupported', detail: `options: ${(found.thinkingOptionIds ?? []).join(', ') || 'none'}`};
+  }
+  return {ok: true};
+}
+
+// ---- start under Paseo (design D4, D6; carried from v1's launch.mjs and paseo.mjs) ----
+import {realpathSync, mkdtempSync, rmSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+const real = p => { try { return realpathSync(p); } catch { return p; } };
+export const HOLD = 'OSGK session launch. Take no action and reply only ready; your task arrives in the next message.';
+export const newMarker = () => randomBytes(4).toString('hex');
+
+// The project of a checkout, found by its path and made once when missing. {ok, id, name} or {ok: false, detail}.
+export function projectFor(primary, env = process.env, {make = true} = {}) {
+  const find = () => (json(paseo(['project', 'ls', '--json'], env)) ?? []).find(p => real(p.path) === real(primary));
+  let p = find();
+  if (!p && make) { const r = paseo(['project', 'create', primary, '--json'], env); if (!r.ok) return {ok: false, detail: r.err.split('\n')[0] || 'project create failed'}; p = find(); }
+  return p ? {ok: true, id: p.projectId, name: p.name} : {ok: false, detail: `no project for ${primary}`};
+}
+// A target's workspace, found by its title among the project's workspaces on that folder; made when there is none.
+// {ok, id, made} or {ok: false, code, detail}.
+export function workspaceFor({project, folder, title}, env = process.env, {make = true} = {}) {
+  const list = json(paseo(['workspace', 'ls', '--json'], env));
+  if (!Array.isArray(list)) return {ok: false, code: 'workspace-unreadable', detail: 'the workspace list cannot be read'};
+  const m = list.filter(w => w.project === project.name && real(w.cwd) === real(folder) && w.name === title);
+  if (m.length > 1) return {ok: false, code: 'workspace-ambiguous', detail: `${m.length} workspaces are titled "${title}": ${m.map(w => w.workspaceId).join(', ')}`};
+  if (m.length === 1) return {ok: true, id: m[0].workspaceId, made: false};
+  if (!make) return {ok: false, code: 'workspace-missing', detail: `no workspace is titled "${title}"`};
+  const r = paseo(['workspace', 'create', '--isolation', 'local', '--path', folder, '--project', project.id, '--title', title, '--json'], env), w = r.ok ? json(r) : null;
+  return w?.workspaceId ? {ok: true, id: w.workspaceId, made: true} : {ok: false, code: 'workspace-create-failed', detail: r.err.split('\n')[0] || 'workspace create failed'};
+}
+// Sessions whose title carries the marker, in the folder. null when the list cannot be read.
+function byMarker(marker, folder, env) {
+  const list = json(paseo(['ls', '--all', '--json'], env));
+  if (!Array.isArray(list)) return null;
+  return list.filter(x => typeof x.name === 'string' && x.name.includes(`[${marker}]`) && (!x.cwd || real(x.cwd.replace(/^~(?=\/)/, homedir())) === real(folder)));
+}
+// Launches on the holding prompt, at most twice. {status: 'launched', reference, adopted?} | {status: 'failed', detail} |
+// {status: 'uncertain', marker, reference?, detail}.
+export function launch({workspace, place, title, pair, labels = [], marker = newMarker()}, env = process.env) {
+  const args = ['run', '--background', '--json', ...(workspace ? ['--workspace', workspace] : []), '--cwd', place,
+    '--title', `${title} [${marker}]`, '--provider', PROVIDER, '--model', pair.model, '--thinking', pair.thinking,
+    ...labels.flatMap(l => ['--label', l]), HOLD];
+  let last = '';
+  for (let n = 1; n <= 2; n++) {
+    const r = paseo(args, env), started = r.ok ? json(r) : null;
+    if (started?.agentId) return {status: 'launched', reference: started.agentId, attempts: n, marker};
+    last = r.unknown ? 'the launcher did not answer in time and was stopped' : (r.err.split('\n')[0] || 'no agent id in the reply');
+    const found = byMarker(marker, place, env);
+    if (found === null) return {status: 'uncertain', marker, detail: `${last}; the session list cannot be read`, attempts: n};
+    if (found.length === 1) return {status: 'launched', reference: found[0].id, adopted: true, attempts: n, marker};
+    if (found.length > 1) return {status: 'uncertain', marker, detail: `${found.length} sessions carry the marker: ${found.map(x => x.id).join(', ')}`, attempts: n};
+  }
+  return {status: 'uncertain', marker, detail: `two attempts failed (${last}) and no session carries the marker`, attempts: 2};
+}
+// The check after the launch: the session exists in the intended place, with the provider and the pair. {ok, detail}.
+export function verify(reference, {place, pair}, env = process.env) {
+  const r = paseo(['inspect', reference, '--json'], env), d = r.ok ? json(r) : null;
+  if (!d) return {ok: false, detail: 'the session cannot be inspected'};
+  const bad = [];
+  if (real(d.Cwd ?? '') !== real(place)) bad.push(`folder ${d.Cwd} is not ${place}`);
+  if (d.Provider !== PROVIDER) bad.push(`provider ${d.Provider}`);
+  if (d.Model !== pair.model || d.Thinking !== pair.thinking) bad.push(`pair ${d.Model} ${d.Thinking} is not ${pair.model} ${pair.thinking}`);
+  if (d.Archived) bad.push('archived');
+  return {ok: !bad.length, detail: bad.join('; ')};
+}
+// Makes the session independent of the one that started it (P2: archiving a parent archives its children).
+export function detach(reference, env = process.env) {
+  const r = paseo(['agent', 'detach', reference], env);
+  return r.ok ? null : `the session was not detached: ${r.err.split('\n')[0] || 'paseo failed'}`;
+}
+// Delivers one packet through a private temporary file that never outlives the call.
+export function deliver(reference, packet, env = process.env) {
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-packet-'));
+  try {
+    const file = join(dir, 'packet.txt'); writeFileSync(file, packet, {mode: 0o600});
+    const r = paseo(['send', reference, '--prompt-file', file, '--no-wait'], env);
+    return r.ok ? {ok: true} : {ok: false, unknown: r.unknown, detail: r.err.split('\n')[0] || 'send failed'};
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+// Stops a session and archives it; its files are kept. {ok, detail}.
+export function stopAndArchive(reference, env = process.env) {
+  const s = paseo(['stop', reference], env), a = paseo(['archive', reference], env);
+  return a.ok ? {ok: true} : {ok: false, detail: (a.err || s.err).split('\n')[0] || 'archive failed'};
+}
+
+// ---- The files of design D7 in a session's request folder ----
+// busy: the session is in a turn (the extension writes it on before_agent_start and removes it first on agent_settled).
+// deliver-<n>.json: one packet queued for the end of the session's turn ({packet, from, kind}).
+// returned / closing: the session made a return, or is being closed, during this turn.
+// waiting-<caller>: the caller is waiting for this session now. wait-<caller>.json: the record size, kept between waits.
+const inDir = (reference, name, env) => join(requestDir(reference, env), name);
+export const isBusy = (reference, env = process.env) => existsSync(inDir(reference, 'busy', env));
+export function mark(reference, name, value = '', env = process.env) {
+  ensureDir(requestDir(reference, env));
+  writeFileSync(inDir(reference, name, env), typeof value === 'string' ? value : JSON.stringify(value), {mode: 0o600});
+}
+export const unmark = (reference, name, env = process.env) => { try { unlinkSync(inDir(reference, name, env)); return true; } catch { return false; } };
+export const marked = (reference, name, env = process.env) => existsSync(inDir(reference, name, env));
+export function readMark(reference, name, env = process.env) { try { return JSON.parse(readFileSync(inDir(reference, name, env), 'utf8')); } catch { return null; } }
+// Writes one delivery file, whole, then renamed into place. Returns its path.
+export function queueDelivery(reference, delivery, env = process.env) {
+  const dir = requestDir(reference, env); ensureDir(dir);
+  const n = `${Date.now()}`.padStart(15, '0') + String(process.pid % 100000).padStart(5, '0') + String(seq++).padStart(4, '0');
+  const tmp = join(dir, `.deliver-${n}.tmp`), path = join(dir, `deliver-${n}.json`);
+  writeFileSync(tmp, JSON.stringify(delivery), {mode: 0o600}); renameSync(tmp, path);
+  return path;
+}
+export function deliveries(reference, env = process.env) {
+  const dir = requestDir(reference, env);
+  try { return readdirSync(dir).filter(f => /^deliver-\d+\.json$/.test(f)).sort().map(f => join(dir, f)); } catch { return []; }
+}
+// Takes a delivery file by renaming it: whoever renames it first delivers it. null when another took it.
+export function take(path) {
+  const taken = path.replace(/\.json$/, `.taken-${process.pid}-${seq++}`);
+  try { renameSync(path, taken); return taken; } catch { return null; }
+}
+export const putBack = (taken, path) => { try { renameSync(taken, path); return true; } catch { return false; } };
+export function readTaken(taken) { try { return JSON.parse(readFileSync(taken, 'utf8')); } catch { return null; } }
+export const dropTaken = taken => { try { unlinkSync(taken); } catch {} };
+// The size of a session's record, for `wait`'s stall check: Pi's session file when it is known, else Paseo's log.
+export function recordSize(reference, file, env = process.env) {
+  if (file) { try { return statSync(file).size; } catch {} }
+  const r = paseo(['logs', reference], env);
+  return r.ok ? Buffer.byteLength(r.out) : null;
+}
+// Whether the record's last reply ended in an error (Pi's stopReason on the last assistant message).
+export function endedInError(file) {
+  if (!file || !existsSync(file)) return false;
+  const last = currentBranch(readEntries(file)).filter(e => e.type === 'message' && e.message?.role === 'assistant').pop();
+  return last?.message?.stopReason === 'error' || last?.message?.stopReason === 'aborted';
+}
+export const stop = (reference, env = process.env) => paseo(['stop', reference], env).ok;
+export const rename = (reference, name, env = process.env) => paseo(['agent', 'update', reference, '--name', name], env).ok;
+export const sleepMs = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+// The repository a folder belongs to (its common Git directory), to keep a return in one repository.
+export function commonDir(dir) {
+  const r = spawnSync('git', ['-C', dir, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'});
+  return r.status === 0 ? realOr(r.stdout.trim()) : null;
+}
+const realOr = p => { try { return realpathSync(p); } catch { return p; } };
+// The open agents in the given workspaces, labelled or not, from Paseo's agent files
+// (`<paseo home>/agents/<folder>/<id>.json`, `workspaceId`, `archivedAt`): `paseo ls` gives no workspace (L7, design D6).
+// {ok: true, ids} or {ok: false, detail} when the files cannot be read.
+export function openAgentsIn(workspaceIds, env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
+  const ids = [];
+  try {
+    for (const folder of readdirSync(root, {withFileTypes: true})) {
+      if (!folder.isDirectory()) continue;
+      for (const f of readdirSync(join(root, folder.name)).filter(n => n.endsWith('.json'))) {
+        const a = JSON.parse(readFileSync(join(root, folder.name, f), 'utf8'));
+        if (workspaceIds.includes(a.workspaceId) && !a.archivedAt) ids.push(a.id);
+      }
+    }
+  } catch (e) { return {ok: false, detail: `Paseo's agent files cannot be read (${e.code || e.message})`}; }
+  return {ok: true, ids};
+}
+// A target's workspaces (its own and its worktree's), for the archive at close (L7, task 1.4). Only when no open session
+// carries the target's label, and only a workspace with no open agent in it, labelled or not; one is kept, with the
+// reason, when that cannot be told. {archived: [ids], left?: reason}.
+export function archiveTargetWorkspaces(target, primary, env = process.env) {
+  const open = (json(paseo(['ls', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).filter(x => x.status !== 'closed');
+  if (open.length) return {archived: [], left: `${open.length} open session${open.length > 1 ? 's' : ''} still carr${open.length > 1 ? 'y' : 'ies'} the target`};
+  const project = projectFor(primary, env, {make: false});
+  if (!project.ok) return {archived: [], left: project.detail};
+  const list = json(paseo(['workspace', 'ls', '--json'], env)) ?? [];
+  const mine = list.filter(w => w.project === project.name && (w.name === target || w.name === `${target} · worktree`));
+  const archived = [], left = [];
+  for (const w of mine) {
+    const here = openAgentsIn([w.workspaceId], env);
+    if (!here.ok) { left.push(`${w.workspaceId}: ${here.detail}`); continue; }
+    if (here.ids.length) { left.push(`${w.workspaceId}: open agent${here.ids.length > 1 ? 's' : ''} ${here.ids.join(', ')} still in it`); continue; }
+    if (paseo(['workspace', 'archive', w.workspaceId], env).ok) archived.push(w.workspaceId);
+  }
+  return left.length ? {archived, left: left.join('; ')} : {archived};
+}
