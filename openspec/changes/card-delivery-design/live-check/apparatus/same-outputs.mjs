@@ -13,8 +13,8 @@ const opt = n => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1]
 const kit = resolve(opt('kit') ?? ''), mode = opt('mode') ?? 'parts', dir = opt(cmd === 'make' ? 'out' : 'against');
 if (!['make', 'check'].includes(cmd) || !opt('kit') || !dir) { console.error('usage: same-outputs.mjs make --kit <K> --mode <mode> --out <dir> | check --kit <K> --mode <mode> --against <dir>'); process.exit(2); }
 const imp = f => import(pathToFileURL(join(kit, f)).href);
-const {load} = await imp('bin/lib/framework.mjs'), {renderCard} = await imp('bin/lib/render.mjs');
-const {deliver, partOf, cardCheck} = await imp('bin/lib/delivery.mjs');
+const {load} = await imp('bin/lib/framework.mjs'), {renderCard, renderSteps} = await imp('bin/lib/render.mjs');
+const {deliver, partOf, cardCheck, deliverSteps, stepsText, stepOf, unitList, renderUnitPart} = await imp('bin/lib/delivery.mjs');
 const {runBlock, decidedOptions, fillSlots} = await imp('bin/lib/action-start.mjs');
 const {routesOf} = await imp('bin/action.mjs');
 
@@ -25,12 +25,21 @@ try {
   for (const action of ACTIONS) {
     const a = doc.actions.find(x => x.id === action), ref = `fixed-${action}`, slug = 'fixed-idea';
     const facts = Object.fromEntries(doc.facts.map(f => [f.id, `FIXED SLOT ${f.id}`]));
-    const card = fillSlots(renderCard(doc, action, join(kit, 'templates'), {given: [], full: false, mode}), {openItemsText: 'FIXED SLOT open items', facts});
-    const routes = routesOf(a), dec = decidedOptions(routes);
-    const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: {mode: 'GOVERNED', target: `idea ${slug}`, action}, replaced: 'no label', reference: ref, date: '2000-01-01', base: 'fixedbase', primary: '/fixed/primary', routes, decidedOptions: dec, deliveryLine: line}));
-    const d = deliver({reference: ref, action, make, env});
-    out[`${action}/start.txt`] = d.output;
-    for (let n = 1; n <= d.parts; n++) out[`${action}/part-${n}.txt`] = partOf(ref, n, action, env);
+    const routes = routesOf(a), dec = decidedOptions(routes), fill = t => fillSlots(t, {openItemsText: 'FIXED SLOT open items', facts});
+    const rb = line => runBlock({action, slug, label: {mode: 'GOVERNED', target: `idea ${slug}`, action}, replaced: 'no label', reference: ref, date: '2000-01-01', base: 'fixedbase', primary: '/fixed/primary', routes, decidedOptions: dec, deliveryLine: line});
+    if (mode === 'steps') {
+      const r = renderSteps(doc, action, join(kit, 'templates'), {given: [], full: false});
+      const d = deliverSteps({reference: ref, action, steps: r.steps.length, env, make: line => stepsText(fill(r.outline).replace('<!-- slot: run block -->', () => rb(line)), r.steps.map(fill))});
+      out[`${action}/start.txt`] = d.output;
+      const list = unitList(d.text);
+      for (const u of list.slice(1)) for (let k = 1; k <= u.bodies.length; k++) out[`${action}/step-${u.step}${u.bodies.length > 1 ? `-part-${k}` : ''}.txt`] = renderUnitPart(u, u.bodies, k, action);
+      if (list.length > 2) { const x = stepOf({reference: ref, action, n: 2, entries: [], env}); out[`${action}/step-2-refused.txt`] = x.refused ?? 'accepted'; }
+    } else {
+      const card = fill(renderCard(doc, action, join(kit, 'templates'), {given: [], full: false, mode}));
+      const d = deliver({reference: ref, action, make: line => card.replace('<!-- slot: run block -->', () => rb(line)), env});
+      out[`${action}/start.txt`] = d.output;
+      for (let n = 1; n <= d.parts; n++) out[`${action}/part-${n}.txt`] = partOf(ref, n, action, env);
+    }
     const cc = cardCheck({reference: ref, action, slug, entries: [], env});
     out[`${action}/route.txt`] = cc.ok ? 'ok' : cc.message;
   }

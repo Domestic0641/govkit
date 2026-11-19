@@ -18,6 +18,12 @@ const q = s => `'${String(s).replace(/'/g, `'\\''`)}'`;
 const rec = (file, record, kind, summary, extra = '') => `./osgk record-header --file ${file} --record ${record} --kind ${q(kind)} --summary ${q(summary)} --source ${q('the owner, in this session')} --purpose ${q('rehearsal')} --authority ${q('Owner: "approve"')}${extra}`;
 function* parts(first, action) {
   let out = yield {cmd: first};
+  if (/^outline of /m.test(out ?? '')) {   // mode steps: --step 3 before step 2 is refused (step-not-read), then the steps in order
+    let k = 1; const step = n => `./osgk ${action} --step ${n}`;
+    if (/^Next: .*--step 2\b/m.test(out ?? '') || /Fetch step 1 now/.test(out ?? '')) { out = yield {cmd: step(1)}; yield {cmd: step(3)}; }
+    while (new RegExp(`^Next: \\./osgk ${action.replace('.', '\\.')} --step ${k + 1}\\b`, 'm').test(out ?? '')) { k++; out = yield {cmd: step(k)}; }
+    return;
+  }
   for (let n = 2; ; n++) {
     const m = out?.match(/^part \d+ of (\d+),/m);
     if (!m || n > Number(m[1]) || /card complete$/m.test(out)) return;
@@ -25,7 +31,7 @@ function* parts(first, action) {
   }
 }
 // The part commands a card-not-read refusal names.
-const named = out => [...String(out ?? '').matchAll(/Run: (\.\/osgk \S+ --part \d+)/g)].map(m => m[1]);
+const named = out => [...String(out ?? '').matchAll(/Run: (\.\/osgk \S+ --(?:part|step) \d+)/g)].map(m => m[1]);
 export default function* turn(n) {
   const D = `ideas/${SLUG}`;
   if (n === 0) { yield {text: 'ready'}; return; }

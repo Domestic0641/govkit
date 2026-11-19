@@ -1,0 +1,95 @@
+outline of idea.propose-sequence, 95 lines: its steps are fetched one at a time, as its last line says. Run card commands plainly (no pipe, no head or tail, no redirect to a file).
+<!-- run block -->
+run: idea.propose-sequence · target idea fixed-idea
+label: mode: GOVERNED · target: idea fixed-idea · action: idea.propose-sequence (replaced: no label)
+header values (record-header and follow-up add write them): session fixed-idea.propose-sequence · date 2000-01-01 · base fixedbase
+drafts, in the primary checkout /fixed/primary: ideas/fixed-idea/idea.md, ideas/fixed-idea/research.md, ideas/fixed-idea/ledger.md
+routes:
+- sequence written (next → change.propose): ./osgk idea.propose-sequence --route "sequence written"
+- single change (next → change.propose): ./osgk idea.propose-sequence --route "single change"
+- blocked (blocked → review.dispose): ./osgk idea.propose-sequence --route "blocked"
+- findings (re-route → review.dispose): ./osgk idea.propose-sequence --route "findings"
+delivery: outline and 5 steps
+print a rule again: ./osgk rule <id>
+
+# Action: idea.propose-sequence · Propose the sequence
+
+## Purpose
+
+Decide, from the approved objective and the research, whether the work is one change or a sequence of changes. For a single change, record that decision and why as a sequencing decision in the idea ledger and go to change.propose, where the owner sees it. For a sequence, develop with the owner the evidence-led sequence that reaches one tangible multi-change objective, have it approved, and write it as the sequence entry, which the `review-sequence` step checks against that approval. Nothing here starts implementation.
+
+# How to work this action
+
+1. Read the always-on rules first.
+2. Follow the procedure step by step. At each step, check the rules and facts it references.
+3. Write each entry under its template, with the header the `record-header` topic describes.
+4. Finish by taking the route the procedure selects.
+
+## Open items
+
+FIXED SLOT open items
+
+The open lines routed to this action, pasted with it and applied as its own findings.
+
+(full rule: `open-items`, in the session's instruction file)
+
+# Always-on rules
+
+Each of these is given in full in the session's instruction file, which was loaded when the session started.
+
+- **Default blocked route** (`blocked-route`): Every action's one default route to review.dispose, taken when a concrete blocker stops progress.
+- **Context rules** (`context-rules`): Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.
+- **Record header** (`record-header`): The key: value header the record-header helper writes at the top of every entry.
+- **Default findings route** (`findings-route`): Every action's one default route to review.dispose, taken when its review entry has an open line.
+- **Follow-ups** (`follow-ups`): Anything noticed that belongs to another target is noted as a follow-up: one small file in the project's follow-up list, written through `osgk follow-up`, confirmed by the owner, and shown to its destination at the start of that target's next action.
+- **Owner messages** (`routing.owner-messages`): Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
+- **Working mode** (`routing.working-mode`): Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
+- **Target** (`routing.target`): Work on the target the owner means, and say which it is. Take it from the owner's direction, never from the branch, and look for an existing target before you create one.
+- **Entry action** (`routing.entry-action`): On the owner's direction, enter the action furthest along the target's workflow that its records admit now, and say which it is before you start. Do not start work from repository state or your own choice, and do not restart an action because its name was recorded at entry.
+- **Owner feedback** (`routing.feedback`): Record the owner's feedback on drafted or approved work in their own words, as an open line for `review.dispose` to decide. Do not apply feedback as an instruction: it grants no authority to correct anything.
+- **Primary idea first** (`routing.primary-idea-first`): When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
+- **Focus** (`routing.focus`): Know what this session is working on from its label, check every owner message against it, and write only what the label covers. Write nothing in an unlabelled session, switch target or mode only on the owner's yes, and never treat the label as permission.
+- **Progress updates** (`routing.progress`): During longer tool work, give the owner short updates on meaningful progress and what comes next. Do not narrate routine tool calls, and do not end your turn on an update.
+- **One planner session per target** (`sessions.planner`): Each target has one planner session, where the owner works on it. If another open session is already the target's planner, do not start the work here: tell the owner that session's name, and take over only on their explicit word.
+- **Privacy of records** (`records.privacy`): In every record and report, keep what locates a cause (stage, status, a safe error class) and leave out credentials, personal data, private paths, proprietary content and raw transcripts. When that limits a claim, say so; do not invent a substitute.
+- **Minimize owner interaction** (`owner.requests`): Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.
+
+# Procedure
+
+This card is an outline. Each step is fetched when you reach it, with its templates, facts, helpers and rules.
+
+1. judge `single-change-or-sequence` · Single change or sequence?
+2. judge `what-sequence` · Develop the sequence with the owner, from the approved objective and the research: the minimum viable sequence of bounded candidate changes that reaches one owner-visible functional outcome for its audience.
+3. judge `approve-sequence` · Approve the sequence?
+4. act `write-sequence` · Write the sequence entry exactly as approved, with the first item marked as the owner chose.
+5. review `review-sequence` · the written entry says what the owner approved, no more and no less; every item has a result, scope, real-use scenario and dependencies and at least one key research finding; the order follows real dependencies; the simplest credible sequence was considered; the first item is marked; the entry is readable to the owner, and material that another record owns is linked, not copied.
+
+# Routes
+
+- **sequence written** → change.propose
+  - Kind: next
+  - Decided by:
+    - `single-change-or-sequence` → sequence
+    - `approve-sequence` → approve and start now
+    - `write-sequence`
+  - Information:
+    - passes `idea`: intent; sequence, with the first item the owner chose
+    - passes `research`: report
+- **single change** → change.propose
+  - Kind: next
+  - Decided by:
+    - `single-change-or-sequence` → single change
+  - Information:
+    - writes `idea-ledger`: sequencing decision entry (single change, and why; on a correction that left the sequence with one item, which sequence it replaces and the commit that last carried it; no approval needed)
+    - writes `idea`: on a correction that left the sequence with one item, the artifact rewritten without the sequence it carried (write: update); it carries none for a single change, and the commits keep the earlier one
+    - passes `idea`: intent
+    - passes `research`: report
+- **blocked** → review.dispose
+  - Kind: blocked
+  - See: `blocked-route`
+- **findings** → review.dispose
+  - Kind: re-route
+  - See: `findings-route`
+
+Fetch step 1 now: ./osgk idea.propose-sequence --step 1
+end of outline, 95 lines; if you saw fewer, start the action again plainly: ./osgk idea.propose-sequence <idea slug>

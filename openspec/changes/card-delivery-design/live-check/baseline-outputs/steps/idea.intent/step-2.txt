@@ -1,0 +1,147 @@
+step 2 of 7, 147 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 2 of 7 · develop-objective
+
+2. judge `develop-objective` · Develop the objective with the owner in ordinary conversation, at a depth proportional to the idea's uncertainty and consequence: the actual problem or opportunity; the owner-visible outcome and the audience it serves; boundaries and non-goals; constraints and assumptions; the consequential choices still unresolved, as the open questions research should settle; and the numbered definition of done and the measures of success, each one observable claim that says who observes it. For an idea the owner leaves at its intent for now, settle the objective, the evidence and its limits, the likely value, the boundaries and the open points; alternatives and a recommendation wait for change.propose. Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. Once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
+   - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`
+   - Produces: `idea` › intent
+
+## Template: `idea` › intent
+
+````markdown
+version: <number, each rewrite of this entry>
+kind: intent
+record: idea
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the idea as it stands now, in one paragraph: what it is for, which capabilities or specs the objective concerns, what it touches, what state it is in; rewritten with every version; read by other actions and the routing layer, as the fact idea.summary, to find related targets and overlapping work>
+
+## Objective
+The outcome the owner wants, in their terms, and who it is for. One or two sentences.
+
+## Boundaries
+What is deliberately out, non-goals, and the constraints and assumptions the objective rests on.
+
+## Definition of done
+Numbered. Each item one observable claim about what will be true when the change is complete, and who observes it: the owner, or a check that a task will name. Only the owner adds to or changes this list, through this entry.
+
+1. Done 1: <claim> — observed by: owner | check
+
+## Measures of success
+Numbered. How we will know the objective was achieved. Say for each whether it can be confirmed at completion or only in real use afterwards; the latter are recorded pending at completion and confirmed or reopened later.
+
+1. Success 1: <measure> — confirmed: at completion | in real use
+
+## Open questions
+Numbered. What research should settle before a solution is proposed. The owner approves these with the objective and may mark any as deferred; idea.research decides, with any supplied evidence in front of it, whether to answer them now, not at all, or later.
+
+1. Question 1: <question> — now | deferred (reopen when: <condition>)
+
+## Evidence at hand
+"none", or a pointer to the supplied research report entry recorded with this intent.
+````
+
+# Rules in full
+
+## Rule `planning.explore-stance` · Explore stance
+
+**When the stance applies.** Use it for a new or materially ambiguous objective, sequence or solution, and whenever conversational investigation would materially improve the meaning. A narrow, directly supported correction need not use it. The stance changes nothing and authorizes nothing; the action's approval step does.
+
+**Thinking partner, not interviewer.** Ask the questions that emerge, saying briefly why each matters and which decision it unlocks, grouped as `owner.requests` says. Follow no script, no fixed question format, no required sequence and no mandatory output. Think deeply, follow the conversation and a valuable tangent, and do not rush. Open several directions and let the owner follow what resonates.
+
+**Follow dependencies.** Settle the next blocking decision before its dependent details, revisit downstream assumptions when an earlier answer changes, and skip branches that do not matter to this goal.
+
+**Ground it in the project.** Inspect the artifacts, source, tests, docs and configuration before asking a factual question, and never ask the owner to repeat what can be verified. Reference existing specs and changes naturally. When evidence is missing, conflicting or inaccessible, state the limitation and ask only for the clarification needed to proceed.
+
+**Understand before writing.** Do not proceed to write without understanding what the owner wants. Ask about any ambiguity that would materially change scope, externally observable behaviour, compatibility or the definition of done, and when the context is unclear; make a reasonable assumption for a minor detail, record it in the entry, and continue. Do not fake understanding; dig deeper.
+
+**Challenge and reframe.** Challenge assumptions, the owner's and your own; reframe the problem; find analogies; identify what could go wrong and the gaps in understanding. Use plain ASCII diagrams wherever they clarify.
+
+**Keep the record in the conversation.** Until an approval writes it, separate confirmed decisions from proposed defaults and open questions.
+
+**Stop when the owner has clarity.** Let them pause, pivot or defer (the records stay where they are and the owner returns when they choose); do not exhaust every branch or force a proposal. Do not invent intent, priorities or external constraints: ask when only the owner can answer.
+
+**In a review.** At Deep or Adversarial rigor a review applies the stance read-only to probe premises, counterexamples, alternatives, trade-offs, hidden coupling and reversibility. It creates no artifact, implements nothing, captures no idea, receives no authoring conversation or private reasoning, disposes nothing and mutates no plan.
+
+## Rule `planning.minimum-sufficiency` · Minimum sufficiency
+
+**Smallest complete result.** Choose the smallest complete result: apply it from objective to outcome, then from outcome to plan, and show what was removed and why. This applies to design as well as scope.
+
+**Smallest design.** Prefer the smallest design that meets current requirements and observed constraints, with direct implementation. Add an abstraction, feature, configuration, compatibility path, infrastructure or extension point only for a current requirement, demonstrated reuse or a stable boundary (security, external-system volatility, operational isolation) that makes it clearer or safer. Do not distort production architecture to ease testing.
+
+**Least disruption.** Prefer the path that is least disruptive to the existing repository and design: work within its structure and patterns, and keep any refactor or re-engineering proportional to its benefit to the objective.
+
+**Refactoring is weighed, not excluded.** Smallest does not mean only ever adding: where a refactor or redesign would bring a demonstrable improvement in maintainability, efficiency, performance, reliability or scalability, explore it and weigh that benefit against its cost and disruption. Include it when it serves this objective; otherwise propose it as its own idea.
+
+**Four moves at each decision.** At each planning decision choose the simplest complete result in four moves:
+- OBJECTIVE: the underlying need, the governing sequence item or standalone objective, the current boundary, and the first useful complete outcome, with how to show it works and what counts as done; settle these from what is already known and ask only questions that would change the result.
+- BASELINE: the smallest credible complete outcome that advances the objective, and the smallest credible complete plan that delivers it safely and truthfully. An incomplete partial control is not a lower bound, and neither is an obviously oversized service, database, framework, registry or platform.
+- CHALLENGE: compare the candidate with both baselines across every material difference in behaviour, architecture, state, specifications, documentation, infrastructure, compatibility, recovery, migration, environment coverage, operating burden and proof, preserving correctness, security, permission, safe delivery, cleanup and truthful evidence.
+- RECONCILE: classify each material addition as necessary now, owned elsewhere, optional and deferred, or a separate consequential outcome that needs its own owner decision; remove or route unsupported work; for retained complexity name the current requirement, safeguard, delivery need, compatibility, migration, recovery, documentation or proof obligation that makes the smaller route incomplete.
+
+**Proportionately, where each decision is made.** A narrow correction needs a brief comparison of its few material differences; a consequential plan needs enough detail to make its lower bound credible. Apply the moves to the objective and its outcome at `idea.intent` and `change.propose`; to the sequence at `idea.propose-sequence`, keeping only the smallest sequence of independently valuable, dependency-closed, safely deliverable outcomes that reaches the next usable state; to the plan at `change.write`; and at `change.execute` to each material implementation addition.
+
+**At implementation.** Choose the smallest implementation that completely satisfies the approved requirements, tasks, safeguards, documentation and proof, recording why plan-required complexity is necessary and sending a plan-changing result to review.
+
+**Before each approval.** Show the credible baseline or baselines, the material differences, the work removed or routed, and the concrete reason for each retained complexity. Omit categories with no material result, but a bare claim that the comparison ran or that the result is minimal does not count.
+
+**Repeat when the result grows.** Repeat the affected comparison whenever feedback, evidence or correction materially expands the outcome, plan, proof, risk, compatibility, infrastructure, state, recovery, environment coverage, operating burden, sequence allocation or lasting maintenance. Require no fixed number of alternatives and no checklist artifact.
+
+**Not minimum files or words.** Minimum sufficiency is not minimum files, tasks, tests, components or words: a smaller candidate that weakens required behaviour, safety, delivery, documentation or truthful proof is not sufficient. Keep all work needed for complete and safe delivery, documentation and truthful proof, and exclude optional generality, infrastructure, compatibility, migration breadth and future extensibility that no current requirement or evidence-backed near-term consumer needs.
+
+**Restoration needs no request.** When accepted requirements already define the intended behaviour, treat a violating implementation as restoration and remove unsupported specification or documentation effects without waiting for the owner to ask for simplicity.
+
+**Work that changes structure.** For work that can change system structure, ownership, interfaces, dependencies or data flow: inspect the existing system before proposing a new pattern; state important assumptions and identify credible interpretations before choosing; think through required behaviour, constraints, failure modes and the simplest credible approach before changing the design; make boundaries, ownership, dependencies, side effects and data flow visible; and compare credible options and explain the trade-offs that affect the decision (`research.credible-choices`).
+
+**In review.** Identify complexity that can be removed without losing required behaviour. A review inspects the producer's comparison and its evidence rather than repeating the producer's step: a bare conclusion that the result is already minimal, alternatives that are all obviously incomparable, a comparison without consequences, or later-item or optional work absorbed without it is a finding; so is objective drift. Complexity needed for correctness, security, permissions, recovery, compatibility, migration, documentation or truthful proof is kept while its concrete reason holds, and nothing is removed merely to reduce a count. When `review.dispose` accepts a correction that materially changes protected meaning, the affected comparison (objective to outcome, or outcome to plan) is made again before the correction is routed; an immaterial wording repair or a restoration of already-reviewed meaning triggers no comparison, and a bare assertion that the corrected plan is still minimal satisfies none.
+
+## Rule `planning.protected-meaning` · Protected meaning
+
+**What protected meaning is.** Protected meaning is the planning intent the owner has agreed: the shared understanding of what the agent should do and why. It starts as an idea's objective and grows, through the idea's meaning and the change or roadmap plan, into a concrete governed change. At every point it is developed in conversation with the owner and recorded in durable artifacts. It defines and constrains what agents do, and changes only through the owner's governed approval.
+
+**Where it is recovered from.** Protected meaning is the settled consequential intent and constraints preserved by current approval, recovered from the artifacts and the recorded owner decisions, never from conversation memory. An unaccepted finding or recommendation stays advisory, and delivery evidence never silently redefines intent.
+
+**What an approved plan protects.** Every settled consequential element of an approved plan is protected: outcome, audience, requirements, behaviour, architecture, ownership, interfaces, state and data flow, tools, packages, mechanisms, dependencies, sequence, security, permissions, privacy, migration, failure, recovery, rollback, operations, documentation ownership, evidence, acceptance, constraints, non-goals, assumptions, rationale and rejected alternatives. A correction is material when it changes a settled decision and can materially affect one of those consequences; a low-level choice deliberately left open stays the step's discretion while credible alternatives are materially equivalent.
+
+**Confirm before writing.** Before writing anything that establishes or materially corrects protected meaning, first develop the result in ordinary conversation, then explain it so the owner can understand and confidently confirm or correct it, and stop for that confirmation. An earlier exact direction that already confirms the complete meaning and sequence stands in for it; feedback or a general direction such as "address these comments" approves no interpreted result. Read-only work, and writes that only record research, evidence or progress, need no confirmation: they can inform the protected meaning, but never change it.
+
+**What the explanation conveys.** The practical recommendation, intended result and why; the direct evidence, assumptions, unresolved points, credible alternatives and limitations that matter; the meaning that changes and the meaning, boundaries and non-goals that stay; the governing objective; the owner, boundaries and effects of the write, the affected artifacts and the material dependency, risk, documentation, evidence, acceptance and sequence consequences; material uncertainty and its consequence; and the exact decision, planning effects, mutation surfaces, which later effects the write does not authorize, and the proposed route. No fixed headings, order, template correspondence, structure or length.
+
+**Supporting detail is not the explanation.** An inventory of affected surfaces is supporting detail; it is not enough while the owner still has to translate the recommendation or discover what changes and what stays. Never reproduce complete file content to obtain approval.
+
+**What is not consent.** Silence, answers to design or clarifying questions, interest, and acceptance of a batch of recommendations are not consent to write. Keep the write confirmation separate from discovery questions; the owner decides, so offer and move on.
+
+**Write only what was confirmed.** After confirmation write only the disclosed result. A materially different result, file set or effect, or a correction after approval that could change the recommendation, the evidence's meaning, the outcome, boundaries or effects, needs a new approval before it is applied.
+
+**Readable to the owner.** Substantial protected entries must let the owner understand the practical outcome, boundaries, authority, risks, acceptance basis, decision requested, meaning and correction route without knowing the governance machinery: the practical problem and result before machinery, specialist terms defined before use, a concrete example where abstraction would hide a decision, and what the owner must assess separated from implementation detail. Proportionately, with no universal template, vocabulary or readability score.
+
+**Wording corrections.** Meaning-preserving wording and organization corrections to documentation follow the owning action's authority; a possible change to protected meaning, behaviour, permission, architecture, safety or another governed boundary uses the confirmation or correction route.
+
+## Rule `research.sources-and-depth` · Research sources and depth
+
+**Start from the decision.** Start from the decision question, and scale research scope, depth and sources to the complexity, importance and scope of the objective; zero research is valid. Apply this rule, with the other research and evidence rules, whenever facts, ambiguity, risks or competing approaches can change an objective, architecture, sequence, scope, change boundary or proof of success, and whenever a claim, alternative or recommendation is developed or assessed, in any action, not only in planning.
+
+**The smallest course.** Choose the smallest research course that can resolve the decision: project inspection or evidence, external research, comparing alternatives, consequential questions to the owner, or no further research. A direct question already resolved by authoritative project evidence needs none. Match depth to the opportunity: a narrow, well-supported defect gets a concise diagnosis and likely fix; a consequential, ambiguous or option-rich one gets further investigation, brainstorming, comparison of credible approaches, and architecture or phasing.
+
+**Before gathering new evidence.** Identify the claim or decision it can change, the cheapest faithful method, its conditions and limitations, and the point past which more evidence is unlikely to change action. Increase depth only for consequence, uncertainty, weak evidence, credible alternatives, difficult reversal or material proof limits.
+
+**Sources, by fit.** Choose the sources and types of evidence most likely to prove or disprove the leading approaches quickly: the project's own repository and hosts, external research and best practice, public repositories and libraries, research papers, and direct experiments and observation.
+
+**Inspect the real project first.** Before relying on analogy, inspect source, configuration, tests, documentation, history, accepted specs, active plans, planning records, approved decisions, rejected paths and observed behaviour, and map the relevant architecture, integration points and hidden complexity.
+
+**Operational evidence and access.** Consult operational and governed-work evidence (logs, telemetry, incidents, support records, decisions, review findings, correction traces, evidence records) when it can support or contradict the problem, failure mode, hypothesis, solution, safeguard, recommendation or proof strategy. Learn which sources are available and authorized from the project's own instructions; never assume access or require an inventory, and use only the evidence clearly relevant.
+
+**External research.** Use proportional independent external research when current tools, APIs, standards, security, integrations, unfamiliar domains, disputed practice or external consensus can materially change the decision; never browse to make routine work look researched. Prefer current primary evidence; when consensus matters, compare independent authoritative sources rather than one summary or popularity. Select source classes by the question: official documentation, standards, source and changelogs for normative or upstream behaviour; independent empirical work for effects within its conditions; user and practitioner evidence for lived needs, failure modes, edge cases and emerging approaches.
+
+**Budget and stop.** Set a budget for each question (for example 30 minutes, 10 sources, one experiment). Use the smallest relevant evidence set, look for counterevidence, and state uncertainty and limitations. Stop when the question is answered to the confidence the decision needs, or the budget is spent, or more searching is unlikely to change the decision, whichever comes first. Return what was found, with confidence and what remains open.
+
+**Inputs, not authority.** Research and evidence are inputs, never authority, and grant no permission for any access, collection, retention, disclosure or effect (`owner.authority`).
+
+Next: ./osgk idea.intent --step 3
+end of step 2, 147 lines; if you saw fewer, run ./osgk idea.intent --step 2 again plainly.

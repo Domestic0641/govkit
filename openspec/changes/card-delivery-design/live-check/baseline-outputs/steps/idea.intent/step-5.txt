@@ -1,0 +1,57 @@
+step 5 of 7, 57 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 5 of 7 · write-intent
+
+5. act `write-intent` · Write the intent entry exactly as approved; its Open questions name what research should settle and which the owner deferred. Then compare the written entry with what the owner approved: content, boundaries and effects. A material difference stops everything that would follow; repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision, then compare again. Report what was written and any residual difference. No review covers the intent, so this step carries the fidelity check the reviews carry for the sequence, proposal and design. Then point at this idea each proposed idea that the owner said it takes (`osgk follow-up point <id> idea <slug>`).
+   - Ref: helpers `follow-up`
+   - Produces: `idea` › intent
+   - Mutates: the idea artifact's intent entry
+   - Blocked if: the written entry and the approval cannot be reconciled by a correction inside the approved shape or a new owner decision
+
+## Template: `idea` › intent
+
+````markdown
+version: <number, each rewrite of this entry>
+kind: intent
+record: idea
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the idea as it stands now, in one paragraph: what it is for, which capabilities or specs the objective concerns, what it touches, what state it is in; rewritten with every version; read by other actions and the routing layer, as the fact idea.summary, to find related targets and overlapping work>
+
+## Objective
+The outcome the owner wants, in their terms, and who it is for. One or two sentences.
+
+## Boundaries
+What is deliberately out, non-goals, and the constraints and assumptions the objective rests on.
+
+## Definition of done
+Numbered. Each item one observable claim about what will be true when the change is complete, and who observes it: the owner, or a check that a task will name. Only the owner adds to or changes this list, through this entry.
+
+1. Done 1: <claim> — observed by: owner | check
+
+## Measures of success
+Numbered. How we will know the objective was achieved. Say for each whether it can be confirmed at completion or only in real use afterwards; the latter are recorded pending at completion and confirmed or reopened later.
+
+1. Success 1: <measure> — confirmed: at completion | in real use
+
+## Open questions
+Numbered. What research should settle before a solution is proposed. The owner approves these with the objective and may mark any as deferred; idea.research decides, with any supplied evidence in front of it, whether to answer them now, not at all, or later.
+
+1. Question 1: <question> — now | deferred (reopen when: <condition>)
+
+## Evidence at hand
+"none", or a pointer to the supplied research report entry recorded with this intent.
+````
+
+## Helper `follow-up` · Follow-up
+
+**What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
+
+Next: ./osgk idea.intent --step 6
+end of step 5, 57 lines; if you saw fewer, run ./osgk idea.intent --step 5 again plainly.

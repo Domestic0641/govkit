@@ -171,7 +171,7 @@ export function renderUnitPart(unit, bodies, n, action) {
   return head + text + (n < m ? `${again} The step is not complete. Run the next part now: ${cmd(n + 1)}\n` : `${again}\n`);
 }
 // The units of a card file with their bodies: [{name, step (0 the outline), of, bodies}]. Throws when the outline is over the limit.
-function unitList(text) {
+export function unitList(text) {
   const u = unitsOf(text), N = u.steps.length;
   const list = [{name: 'the outline', step: 0, of: N, bodies: splitBodies(u.outline)}, ...u.steps.map((t, i) => ({name: `step ${i + 1}`, step: i + 1, of: N, bodies: splitBodies(t)}))];
   if (list[0].bodies.length > 1) throw new Error(`the outline of ${N} steps is over ${MAX_BYTES} bytes`);

@@ -1,0 +1,4 @@
+step-not-read (retry-safe): step 2 waits for step 1 to be whole in the session, and 2 of its parts are missing or cut.
+step 1 part 1: not in the session. Run: ./osgk change.propose --step 1 --part 1
+step 1 part 2: not in the session. Run: ./osgk change.propose --step 1 --part 2
+Run each command plainly (no pipe, no head or tail, no redirect to a file). When its output has come back, run ./osgk change.propose --step 2 by itself, not together with it: a step run at the same time is not counted. Nothing was written.

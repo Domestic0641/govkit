@@ -1,0 +1,105 @@
+step 5 of 5, 105 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 5 of 5 · review-sequence
+
+5. review `review-sequence` · the written entry says what the owner approved, no more and no less; every item has a result, scope, real-use scenario and dependencies and at least one key research finding; the order follows real dependencies; the simplest credible sequence was considered; the first item is marked; the entry is readable to the owner, and material that another record owns is linked, not copied.
+   - Ref: rules `review.rigor`, `planning.explore-stance`, `planning.protected-meaning`, `docs.one-owner`
+   - Produces: `idea-ledger` › review
+   - Of: `write-sequence`, `what-sequence`
+   - Against: `idea` › sequence; `idea` › intent; `research` › report
+
+## Template: `idea-ledger` › review
+
+````markdown
+entry: <number, chronological in this ledger>
+kind: review
+record: idea-ledger
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+subject: intent | research | sequence | proposal and design
+coverage: new | bounded | effectively new | unbounded
+rigor: Verification | Focused | Deep | Adversarial
+result: pass | corrected | open
+of: <what this entry reviewed: entry numbers of this ledger, or an artifact entry and its version, for example `idea › intent v2`, `research › report 3`, `entry 2`>
+
+## Coverage and rigor
+The reviewed commit and the baseline. Why this coverage and rigor (rule review.rigor), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability. The round number within the current count: round 1 opens a count, each later round in the count follows one correction, and owner direction starts a new count at 1.
+
+## Isolation
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the selection source (an owner-named pair, or the role and tier through model-roles); the selected pair after validation; the requested pair sent to the harness; the actual pair the harness independently reported or observed, or "unknown" when no independent source exposes it (neither the selection nor matching selected and requested values establish it); any override, frozen-condition conflict, unsupported choice or request mismatch; the validation report reviewer-dispatch returned; for a flagged result, the decision (usable, with the format problems as limitations; or unusable, with the reason); the containment limits disclosed with the result.
+
+## Lines
+One per reviewed step and per incoming item, in step order (for idea.research, one per question of the plan); each a readable section, never a table. Incoming items keep their source (owner feedback, or the review that raised the finding) apart from this review's own findings. Each line:
+- `of:` the entry numbers, or the artifact entry and version, this line checked (one `key: value` line, first under the line's heading).
+- **Step and product**: the step label and what was checked, at which commit.
+- **Reference**: what it was checked against (the approval, the objective's done items, the research, the rule).
+- **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
+- An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
+- **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
+
+## Limitations
+What was not checked and why.
+````
+
+# Rules in full
+
+## Rule `review.rigor` · Rigor
+
+**Calibrate to the change.** Calibrate a review's scope, coverage and rigor to the change: scope, risk, uncertainty, reversibility and invalidated claims. A narrow, directly supported result receives concise verification; a consequential, uncertain, option-rich or potentially disproportionate result receives a fuller challenge of its material surface. The assessment compares expected value and risk reduction with introduced risk, implementation effort, routine operational overhead, maintenance burden, reversibility and the simplest credible complete alternative.
+
+**Record rigor and coverage first.** Every review records its rigor (Verification: concise verification of a narrow, directly supported result; Focused: a focused challenge of the result's material surface; Deep: a deep challenge of a consequential, uncertain or option-rich result; Adversarial: an adversarial review of the premise itself) and the coverage it reviews (`new`, `bounded`, `effectively new`, `unbounded`), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability, as the first line of the review entry, and inspects the complete necessary scope at that rigor. File count, capability count, document length, task count, first-result identity or context independence never substitute for that assessment, and the review consumes the recorded classification rather than reclassifying.
+
+**What coverage means.** The review baseline is the last independently reviewed commit and the claims that review covered. New: the target has no baseline. Bounded: every changed surface and direct effect is known, protected meaning is stable, and earlier review and proof are rechecked only where their evidence or assumptions changed. Effectively new: replacement-level reframing, extensive interacting changes or cumulative effects make the target equivalent to a first review. Unbounded: scope, authority, effects or evidence dependencies cannot be established reliably, a blocked cause. A review in context is still complete and proportionate: bounded names what is rechecked, never a smaller scope or rigor. A helper's refusal, limitation or usage text never changes coverage, and `revision` is not a coverage value. Where documentation is material, two sources exist, the documentation decision and the actual surfaces; review them separately, neither proving the other.
+
+**Bounded or effectively new.** A correction is bounded unless it replaces the result or its framing; size, the number of edited requirements and owner-approved meaning changes do not make it effectively new. The agent may only propose effectively new, with its reason, and it takes effect after the owner's yes, which also approves the isolated review that follows. Recheck a returned correction at bounded scope.
+
+**An owner-requested review.** It still gets its complete scope, limitations and proportional rigor; it is not narrowed automatically. Preserve input the owner supplied for the disposition, and record any external source and its limitations truthfully.
+
+**What every review does.** Inspect the scoped product and its primary evidence; verify that the claimed result actually occurred; challenge assumptions, alternatives, risks and affected claims; inspect completeness, correctness, omissions, inaccuracies, unintended effects, unfinished work, unnecessary complexity, redundancy, clarity, maintainability, compliance with project and kit instructions, standards and documentation, fidelity to the owner's intent without over-literal or over-broad substitution, and governance integrity (authority, scope, evidence, checkpoint, dependency, route and acceptance gaps). Return only material findings and limitations, each with its claim, evidence, confidence or limitation, smallest remedy and affected surface.
+
+**How to judge.** Judge completeness on objective items, correctness by reasonable inference from the code and files without demanding certainty, coherence by glaring inconsistencies without nitpicking style. Style preference alone, and necessary terminology that is understandable in context, are not findings.
+
+**What is repeated and reopened.** Review every changed surface and repeat earlier proof only when the change alters evidence or assumptions that proof relied on. A recorded disposition reopens no reviewed claim, and an earlier conclusion is reopened only for a concrete reason and to the affected extent.
+
+**The actual result, not the producer.** Review assesses the actual result; it reruns no producer evaluation, claims no hidden producer process and infers no acceptance. Judgment stays where a tool cannot settle the fact: notes, warnings, migration or retirement meaning, authority, recovery and unresolved applicability. When the plan or review scope requires it, review tests representative routing behaviour of a changed procedure.
+
+## Rule `docs.one-owner` · One owner
+
+**Plan documentation as a family.** Decide which documents the work affects, the audience and task each serves, and where each piece of content lives. Plan only the affected documents, not the whole set.
+
+**One maintained source.** Each reusable piece of content (a fact, definition, procedure, rule, decision or example) has one maintained source. Other documents refer to it with a thin reference: a link, plus only the context the reader needs there, always keeping any condition they must know before acting. A summary or copy is allowed when it helps the reader act, names its source and is updated with it. When new content does not fit a document's outline or audience, restructure the document or place the content elsewhere instead of appending it.
+
+**Planning drafts, execution applies.** Planning decides the structure and drafts the wording that settles a policy, a promise to users, a multi-step procedure or a major restructuring. Execution checks that wording against actual behaviour and applies it.
+
+**One question before writing.** Ask what documentation is required, why, for whom and where it belongs, and answer it proportionately: a small local correction may need only the current document; a change to reusable knowledge a canonical owner, consumer changes, navigation and proof.
+
+**What to document.** Document knowledge readers will need after the current interaction to use, maintain, verify, govern or safely change the project: behaviour and interfaces, setup and operation, architecture and rationale, permissions and safety boundaries, failure and recovery, lifecycle decisions, evidence needed to interpret claims. Do not preserve transient narration, repeated reasoning, information owned elsewhere or detail with no continuing reader need. A code change needs no prose by default, nor does a documentation-only change need a governed product change.
+
+**Name the reader.** Name who must use the information and what they must understand, decide or do, distinguishing maintainers, operators, users, decision owners and agents when their tasks differ; a shared canonical explanation still needs enough local orientation and pre-action information at each entry point.
+
+**Classify the target.** Before choosing a path: project documentation belongs to the project, kit documentation to the kit's source, never to an installed copy. The project's documentation map gives default locations; `docs/` is not a catch-all for specifications, plans, task ledgers, evidence or strategy, nor is an OpenSpec change a permanent substitute for a guide that outlives it.
+
+**One treatment per consumer.** When reusable knowledge changes materially, choose one treatment for each directly affected consumer: canonical reference only; local action and consequence; a necessary pre-action safety, permission, prerequisite, scope, timing, recovery or stop condition; audience-specific orientation or summary; a deliberately synchronized or self-contained copy with an observable reason and maintenance mechanism; removal of copied content; or none, with a reason. Group consumers only when their treatment is identical, and inventory no unrelated documents. Consumers state when they invoke the owner and the local action, consequence, timing, evidence location or stop they uniquely own.
+
+**Records link, never copy.** An idea's records link material owned elsewhere (another idea, a change, an accepted spec, a project document) instead of copying or moving it; folder membership follows ownership, not relevance.
+
+**Reasoning is recorded, not copied.** Reasoning the sequence or research rests on is recorded as developed reasoning, never as an empty placeholder or a copy of a controlling source, and an existing source stands in for it only when it records that reasoning and is linked as canonical. Keep reusable safeguards with one canonical owner and give each consumer only the local context it needs to act safely; present another rule's list without owning it or creating a second rule.
+
+**In review.** Ask whether deleting copied shared content and keeping the canonical reference plus justified local material would lose any necessary action, constraint, navigation or understanding; if not, the repetition is a defect.
+
+## Rules printed in full at an earlier step
+
+If you no longer have a rule's full text, print it with `osgk rule <id>`.
+
+- **Explore stance** (`planning.explore-stance`): For a new or ambiguous objective, sequence or solution, work it out with the owner as a thinking partner grounded in the real project. Follow no script, invent no intent, and do not press for approval before the owner has clarity.
+- **Protected meaning** (`planning.protected-meaning`): Before any write that establishes or changes the agreed intent, explain it to the owner and get their confirmation; write only what was confirmed. Never take meaning from silence, interest or general feedback, and never let a finding, evidence or a correction quietly redefine it.
+
+This was the last step; the routes are in the outline.
+end of step 5, 105 lines; if you saw fewer, run ./osgk idea.propose-sequence --step 5 again plainly.
