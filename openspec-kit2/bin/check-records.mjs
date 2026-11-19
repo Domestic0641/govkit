@@ -521,7 +521,7 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   eq('--orphaned: closed idea, no such idea, archived change, withdrawn change', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   // verbs change only the header lines D9 names
   const headerOf = t => t.split('\n## ')[0].split('\n'), bodyOf = t => t.slice(t.indexOf('\n## '));
-  const lines = (path) => readFileSync(path, 'utf8');
+  const lines = (path) => readFileSync(path, 'utf8').replace(/^<!-- osgk-draft: [^\n]*\n/, '');   // C3b D8a: the draft line of a copied file is checked in check-actions group 6
   const changed = (before, after) => { const a = headerOf(before), b = headerOf(after); if (a.length !== b.length) return ['length']; return a.flatMap((l, i) => l === b[i] ? [] : [l.split(':')[0]]); };
   const before1 = git(repo, ['show', `refs/heads/ideas:follow-ups/${id.one}.md`]);
   const r1 = pointFollowUp({repo, id: id.one, destination: 'idea live', owner: 'point it at live', date: '2026-11-19', opts: O}), p1 = lines(r1.path);

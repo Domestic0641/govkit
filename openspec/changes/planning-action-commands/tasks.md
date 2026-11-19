@@ -95,7 +95,7 @@ return to the planner.
 
 ## 3. A route commits, and `idea.intent` runs live through its first route
 
-- [ ] 3.1 Make `record-header` take its header from the label in a
+- [x] 3.1 Make `record-header` take its header from the label in a
   session, and write `route: pending` when no route is given, as design
   D7 gives it; make `follow-up add` write `route: pending`; and make
   `point`, `done` and `drop` write the draft line of design D8a when

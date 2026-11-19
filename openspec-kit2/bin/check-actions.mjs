@@ -4,7 +4,7 @@
 // stub (OSGK_PASEO_CLI), Pi's API a stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-actions.mjs [<group number>…]   Exit 1 on any problem.
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -334,6 +334,68 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   writeFileSync(join(repo, 'AGENTS.md'), '# A\n\n## Repository publication policy\n\nPolicy: balanced\n');
   r = P.projectContext(repo, {env});
   expect(p, r.context.context === 'context: |\n  Tech: Node.' && r.context.rules === 'rules:\n  tasks:\n    - small' && r.context.policy === 'Policy: balanced', `project-context does not return the context, the rules and the policy line: ${JSON.stringify(r.context)}`);
+  return p;
+});
+
+// ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
+const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+
+// Group 6: the follow-up draft line (D8a), written by point, done and drop when they copy a committed file.
+await group(6, 'the follow-up draft line: written by point, done and drop when they copy a committed file', async () => {
+  const p = [], fu = (id, status = 'open') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: idea one\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
+  const repo = scratchRepo(join(TMP, 'g6-repo'), [{files: {'follow-ups/2026-11-10-a.md': fu('2026-11-10-a'), 'follow-ups/2026-11-10-b.md': fu('2026-11-10-b'), 'follow-ups/2026-11-10-c.md': fu('2026-11-10-c')}}]);
+  const tip = G(repo, ['rev-parse', 'ideas']).trim(), env = {PI_SESSION_ID: 'sess-6', TMPDIR: join(TMP, 'g6-tmp')};
+  for (const [verb, args, id] of [['point', ['2026-11-10-a', 'idea two', '--owner', 'move it'], '2026-11-10-a'], ['done', ['2026-11-10-b', '--by', 'idea one', '--ref', 'entry 3'], '2026-11-10-b'], ['drop', ['2026-11-10-c', '--owner', 'not needed'], '2026-11-10-c']]) {
+    const r = nodeRun('bin/follow-up.mjs', [verb, ...args, '--repo', repo], {env, cwd: repo});
+    const text = existsSync(join(repo, 'follow-ups', `${id}.md`)) ? readFileSync(join(repo, 'follow-ups', `${id}.md`), 'utf8') : '';
+    expect(p, r.status === 0 && text.startsWith(`<!-- osgk-draft: of ${tip} by sess-6 -->\nentry: ${id}\n`), `${verb}: the draft does not begin with the draft line: ${r.err.split('\n')[0]} ${text.split('\n')[0]}`);
+  }
+  // a second change to a draft already made keeps its line and adds none
+  const r = nodeRun('bin/follow-up.mjs', ['point', '2026-11-10-a', 'idea three', '--owner', 'again', '--repo', repo], {env, cwd: repo});
+  const text = readFileSync(join(repo, 'follow-ups/2026-11-10-a.md'), 'utf8');
+  expect(p, r.status === 0 && (text.match(/osgk-draft/g) ?? []).length === 1, 'a draft changed again gets a second draft line');
+  return p;
+});
+
+// Group 10: record-header and follow-up add under a label (D7).
+await group(10, 'record-header under a label: the header from the label, an option the label supplies refused, route pending; outside a session as before', async () => {
+  const p = [], repo = scratchRepo(join(TMP, 'g10-repo')), tip = G(repo, ['rev-parse', 'ideas']).trim();
+  const env = labelled(join(TMP, 'g10-sessions'), 'sess-10', {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
+  const file = join(repo, 'ideas/one/idea.md'); mkdirSync(dirname(file), {recursive: true});
+  const base = ['--file', file, '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json'];
+  let r = nodeRun('bin/record.mjs', ['write', ...base], {env, cwd: repo});
+  const t = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const today = new Date().toISOString().slice(0, 10);
+  expect(p, r.status === 0 && t.includes('idea: one\n') && t.includes('action: idea.intent\n') && t.includes('route: pending\n') && t.includes('session: sess-10\n') && t.includes(`base: ${tip}\n`) && t.includes(`date: ${today}\n`), `the header does not come from the label: ${r.err.split('\n')[0]}\n${t.split('\n').slice(0, 12).join(' | ')}`);
+  for (const opt of [['--idea', 'two'], ['--action', 'x'], ['--session', 'y'], ['--base', 'abc'], ['--date', '2026-01-01'], ['--change', 'c']]) {
+    const before = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    r = nodeRun('bin/record.mjs', ['write', ...base, ...opt], {env, cwd: repo});
+    expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --/.test(r.err) && readFileSync(file, 'utf8') === before, `${opt[0]} under a label is not refused, or the file changed: ${r.status} ${r.err.split('\n')[0]}`);
+  }
+  // change.propose: --change for the change ledger, only inside that change's worktree
+  const envP = labelled(join(TMP, 'g10-sessions-p'), 'sess-10p', {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
+  const ledger = join(repo, 'openspec/changes/c/ledger.md'); mkdirSync(dirname(ledger), {recursive: true});
+  const origin = ['--file', ledger, '--record', 'change-ledger', '--kind', 'origin', '--change', 'c', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'origin', '--item', 'none', '--json'];
+  r = nodeRun('bin/record.mjs', ['write', ...origin], {env: envP, cwd: repo});
+  expect(p, r.status === 1 && /^wrong-checkout \(stop\)/.test(r.err) && !existsSync(ledger), `--change outside the change's worktree is not refused: ${r.status} ${r.err.split('\n')[0]}`);
+  const wt = join(TMP, 'g10-wt-c'); G(repo, ['worktree', 'add', '-q', '-b', 'change/c', wt]);
+  const ledgerW = join(wt, 'openspec/changes/c/ledger.md'); mkdirSync(dirname(ledgerW), {recursive: true});
+  r = nodeRun('bin/record.mjs', ['write', ...origin.map(x => x === ledger ? ledgerW : x)], {env: envP, cwd: wt});
+  const o = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8') : '';
+  expect(p, r.status === 0 && o.includes('change: c\n') && o.includes('idea: one\n') && o.includes('action: change.propose\n') && o.includes('session: sess-10p\n') && o.includes('route: pending\n'), `the origin entry under change.propose: ${r.err.split('\n')[0]} ${o.split('\n').slice(0, 8).join(' | ')}`);
+  r = nodeRun('bin/record.mjs', ['write', ...base.map(x => x === file ? join(repo, 'ideas/one/x.md') : x), '--change', 'c'], {env: envP, cwd: wt});
+  expect(p, r.status === 1 && /header-from-label/.test(r.err), '--change for a record other than the change ledger is not refused');
+  // outside a session, as before
+  const out = join(TMP, 'g10-out.md');
+  r = nodeRun('bin/record.mjs', ['write', ...base.map(x => x === file ? out : x), '--idea', 'one', '--action', 'idea.intent', '--session', 's', '--base', 'abc1234'], {cwd: repo});
+  expect(p, r.status === 0 && readFileSync(out, 'utf8').includes('route: pending\n') && readFileSync(out, 'utf8').includes('session: s\n'), `outside a session the options do not work as before: ${r.err.split('\n')[0]}`);
+  // follow-up add writes route: pending
+  writeFileSync(join(TMP, 'g10-note.md'), ['Primary target', 'Why it matters', "Owner's intent", 'What happened', 'Evidence', 'Related targets', 'Likely cause', 'Possible fix', 'Not checked'].map(h => `## ${h}\nx\n`).join('\n'));
+  r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo], {env, cwd: repo});
+  const fid = r.out.split('\n')[0].trim(), ft = existsSync(join(repo, 'follow-ups', `${fid}.md`)) ? readFileSync(join(repo, 'follow-ups', `${fid}.md`), 'utf8') : '';
+  expect(p, r.status === 0 && ft.includes('route: pending\n'), `follow-up add does not write route: pending: ${r.err.split('\n')[0]}`);
   return p;
 });
 

@@ -176,3 +176,21 @@ session was started; sessions used: 1 of 12.
   now names `change.write`. `install-manifest.txt` lists the three new
   scripts, so that group 8 of `check-session` installs them. All five
   checkers are clean.
+
+## Task 3.1: the header from the label, route pending, the draft line
+
+- `bin/record.mjs` `headerFromLabel`: under a GOVERNED label the target,
+  action, session, base (the `ideas` tip, else HEAD) and date come from
+  the label, the reference, Git and the clock; an option the label
+  supplies is refused `header-from-label (retry-safe)` with the file
+  unchanged. Under `change.propose`, `--change <name>` is accepted for a
+  change-ledger entry only inside that change's worktree, and is otherwise
+  refused `wrong-checkout (stop)`. `route` is `pending` when not given.
+  Outside a session the options work as before.
+- `follow-up add` writes `route: pending`. `point`, `done` and `drop`
+  write the D8a draft line `<!-- osgk-draft: of <ideas tip> by <session> -->`
+  when they copy a committed file, and only once.
+- `check-actions` groups 6 and 10: `ok`. `check-records` group 10 now
+  ignores the draft line when comparing header lines; that is the only
+  case changed. `check-records`, `check-session`, `check-server`,
+  `check-framework` and `check-actions` are clean.
