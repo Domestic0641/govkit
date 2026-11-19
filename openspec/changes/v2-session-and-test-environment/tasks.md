@@ -198,7 +198,7 @@ Windows host.
 
 ## 7. The records say what was proven
 
-- [ ] 7.1 Apply the drafts, section 6, to HA from the adapter table.
+- [x] 7.1 Apply the drafts, section 6, to HA from the adapter table.
   Proof: each Status cell of a row in the table ends with the sentence
   the drafts give; the four other replacements are found once;
   `check-framework`'s adapter lines are `ok`.
