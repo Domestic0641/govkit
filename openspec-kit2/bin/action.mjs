@@ -2,21 +2,23 @@
 // actions in the calling session; `osgk <action> --part <n>` prints one part of the card last made for this session. Everything
 // specific to an action comes from framework.md. Names no harness: the session adapter does that.
 // Usage: node bin/action.mjs <action> [<idea slug>] [--full] | <action> --part <n>
+// Step 0 of each call: output piped to another program or sent to a file is refused output-cut (D10).
 // Exit codes: 0 done; 1 refused (one line: code (recovery class): what and how to fix); 2 bad usage.
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {realpathSync} from 'node:fs';
+import {realpathSync, writeSync} from 'node:fs';
+import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
-import {givenFromFile} from './lib/given.mjs';
-import {deliver, partOf} from './lib/delivery.mjs';
+import {givenFromFile, recordEntries} from './lib/given.mjs';
+import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
-import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {resolveContext} from './lib/admission.mjs';
@@ -83,6 +85,9 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
   if (label.action !== action || !/^idea [a-z0-9-]+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): this session is in ${label.action} for ${label.target}, not in ${action}. Nothing was written.`);
   const slug = label.target.slice(5), r = routes.find(x => x.name === routeName);
   if (!r) throw new Refusal(`no-such-route (stop): ${action} has no route "${routeName}". Its routes: ${routes.map(x => `"${x.name}"`).join(', ')}. Nothing was committed.`);
+  // 1a. the card (D10, "A route waits for the whole card")
+  const cc = cardCheck({reference: me.reference, action, slug, entries: recordEntries(me.file), place: me.file ?? undefined, env});
+  if (!cc.ok) throw new Refusal(cc.message);
   const mw = action === 'change.propose' && r.name === 'meaning written';
   if (mw && !/^[a-z0-9][a-z0-9.-]*$/.test(change ?? '')) throw new Refusal(`needs-change (retry-safe): the route "meaning written" needs --change <name>, the change the owner approved. Nothing was committed.`);
   if (!mw && change !== null) throw new Refusal(`bad-option (retry-safe): --change belongs to change.propose's route "meaning written" only. Nothing was committed.`);
@@ -100,6 +105,8 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
     try { pc = prepareChange({wt: wt.path, name: change, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     approval = approvalCommit(repo, change, `refs/heads/change/${change}`);
     if (!pc.files.length && !approval) throw new Refusal(`no-change-folder (stop): openspec/changes/${change}/ in ${wt.path} has nothing to commit and change/${change} has no approval commit. Write the change folder first. Nothing was committed.`);
+    const crm = changeRecordsMissing({repo, wt: wt.path, name: change, slug, files: prep.files, approval, ideasRef: ideasRead(repo)?.ref ?? null});
+    if (crm) throw new Refusal(crm);
   }
   // 6. admission again
   const ad = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
@@ -116,7 +123,7 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
       out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
     } else out.push(`approval commit found: ${approval} on change/${change}; no second one is made.`);
     const filled = fillBecame(prep.files, change, approval);
-    out.push(filled ? `the became disposition's target now reads: change ${change} @ ${approval}` : `no became disposition drafted as "target: change ${change}" was found to fill.`);
+    if (filled) out.push(`the became disposition's target now reads: change ${change} @ ${approval}`);
   }
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
@@ -175,6 +182,17 @@ export function main(argv, env = process.env) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
-  try { const r = main(process.argv.slice(2)); process.stdout.write(r.out.replace(/\n?$/, '\n')); if (r.exit) process.exit(r.exit); }
+  // Step 0 of a start, a --part call and a route (D2, D8): where the output goes (D10).
+  const argv = process.argv.slice(2);
+  if (ACTIONS.includes(argv[0]) && argv.length > 1) {
+    const t = outputTarget();
+    if (!t.ok) {
+      const line = outputCutLine(t.where, argv) + '\n';
+      try { writeSync(1, line); } catch {}
+      if (!samePlace(1, 2)) try { writeSync(2, line); } catch {}
+      process.exit(1);
+    }
+  }
+  try { const r = main(argv); process.stdout.write(r.out.replace(/\n?$/, '\n')); if (r.exit) process.exit(r.exit); }
   catch (e) { if (e instanceof Refusal) { console.error(e.message); process.exit(e.exit); } console.error(`failed (stop): ${e.message.split('\n')[0]}`); process.exit(1); }
 }

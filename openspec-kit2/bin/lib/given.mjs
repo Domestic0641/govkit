@@ -47,3 +47,8 @@ export function givenFromFile(file, skip) {
   return {file, ...given(entries, skip)};
 }
 export const isHeld = (result, id) => result.rules[id] === 'held';
+// The record's entries in file order, or null when there is no readable record (for a route's card check, D10).
+export function recordEntries(file) {
+  if (!file || !existsSync(file)) return null;
+  try { return readFileSync(file, 'utf8').split('\n').filter(l => l.trim()).flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }); } catch { return null; }
+}

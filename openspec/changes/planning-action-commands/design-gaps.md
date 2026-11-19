@@ -132,3 +132,28 @@ session interface's later item.
   entry as what carried the follow-up out, which F allows in place of a
   commit.
 - **Suggested destination:** C4.
+
+## G12. A route needs a readable session record under every harness
+
+- **Passage:** design D10, "A route waits for the whole card"; S §8b.
+- **Case:** a route now checks that every part of the card is whole in
+  the session's record, so a route needs that record. Before this, a
+  harness whose record the kit could not read still worked, with every
+  rule printed in full.
+- **Interim behaviour:** with no readable record a route is refused
+  `no-session-record (stop)`, with the place it looked. Only Pi's
+  record is read today.
+- **Suggested destination:** each harness adapter, which must read its
+  harness's session record before v2 runs there (S).
+
+## G13. What a plain call's output is under another harness is not known
+
+- **Passage:** design D10, "A card is not printed into a pipe".
+- **Case:** the check at the call passes a terminal, a socket, or a pipe
+  read by the starting process or its ancestors. In Pi's shell tool a
+  plain call's output is a socket. Under another harness it may be
+  something else, such as a pipe read by a helper process that is not
+  an ancestor, which would be refused.
+- **Interim behaviour:** the check as built; where the reader of a pipe
+  cannot be found (no `/proc`), the command prints as before.
+- **Suggested destination:** the adapter of each other harness (S).

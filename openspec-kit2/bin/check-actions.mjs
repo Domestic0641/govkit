@@ -3,7 +3,7 @@
 // under a label, the test environment and the harness-name scan. Needs no model, no Paseo daemon and no network: Paseo is a
 // stub (OSGK_PASEO_CLI), Pi's API a stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-actions.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync, appendFileSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -25,6 +25,7 @@ const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
 const imp = f => import(pathToFileURL(join(K, f)).href);
 const A = await imp('bin/lib/session-adapter.mjs');
 const D = await imp('bin/lib/delivery.mjs');
+const OCK = await imp('bin/lib/output-check.mjs');
 
 const AD = await imp('bin/lib/admission.mjs');
 const {findSessions} = await imp('bin/session.mjs');
@@ -56,6 +57,23 @@ process.exit(2);
   chmodSync(bin, 0o755);
   return {bin};
 }
+// ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
+const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+// The card's parts put in a fixture session's record as tool results, as a session that read them whole holds them (D10, a
+// route's card check). With no card file for the session, a small card for the action is made first.
+function toolResult(file, text) {
+  const lines = readFileSync(file, 'utf8').trimEnd().split('\n'), last = JSON.parse(lines.at(-1)), id = `tr${lines.length}`;
+  appendFileSync(file, JSON.stringify({type: 'message', id, parentId: last.id ?? null, message: {role: 'toolResult', content: [{type: 'text', text}]}}) + '\n');
+}
+function readCard(me, env, action) {
+  const dir = A.requestDir(me.reference, env);
+  if (!D.newestCard(dir)) D.deliver({reference: me.reference, action, make: line => `<!-- run block -->\nrun: ${action}\n${line}\n# Action: ${action}\n`, env});
+  const m = D.splitBodies(readFileSync(join(dir, D.newestCard(dir)), 'utf8')).length;
+  for (let n = 1; n <= m; n++) toolResult(me.file, D.partOf(me.reference, n, action, env));
+}
+
 // A scratch repository: `main` with one commit, and `ideas` with the given files committed (one commit per step).
 const G = (repo, args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'}});
 function scratchRepo(dir, steps = []) {
@@ -304,8 +322,114 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   const {execFileSync} = await import('node:child_process');
   const diff = execFileSync('git', ['diff', '--stat', '13a1a5a31', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
   expect(p, diff === '', 'pi/session-store.js differs from the base');
+  p.push(...outputCases(), ...routeCardCases(big));
   return p;
 });
+
+// Group 4, the route's card check (D10, "A route waits for the whole card"): passes with every part whole, also after a
+// compaction and with part 1 in a route call's result; refused card-not-read for an absent or cut part and with no card
+// file, no-session-record with no record; each refusal changes nothing, and the route passes once the part is whole.
+function routeCardCases(big) {
+  const p = [], repo = scratchRepo(join(TMP, 'g4r-repo')), ref = 'sess-4r';
+  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
+  const env = labelled(join(TMP, 'g4r-sessions'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
+  const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+  const me = A.caller(env), base = readFileSync(me.file, 'utf8');
+  nodeRun('bin/record.mjs', ['write', '--file', join(repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json'], {env, cwd: repo});
+  const card = D.deliver({reference: ref, action: 'idea.intent', make: line => line + '\n' + big, env});
+  const parts = Array.from({length: card.parts}, (_, i) => D.partOf(ref, i + 1, 'idea.intent', env));
+  const k = t => t.split('\n').length - 1;
+  const record = (...texts) => { writeFileSync(me.file, base); for (const t of texts) toolResult(me.file, t); };
+  const go = (who = me) => { try { return AC.route({action: 'idea.intent', routeName: 'left for now', cwd: repo, env, me: who, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
+  const state = () => JSON.stringify([G(repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(repo, 'ideas/one/idea.md'), 'utf8'), A.currentState(me, env).state?.label ?? null, readdirSync(dir).sort()]);
+  const cut = (t, f) => f(t.split('\n').slice(0, -1)).join('\n') + '\n';
+  const HEAD = `card-not-read (retry-safe): this route needs the whole card in the session, and 1 of its ${card.parts} parts are missing or cut.`;
+  const TAIL = 'Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.';
+  const K2 = k(parts[1]);
+  expect(p, card.parts >= 3, `the card for the route's check has ${card.parts} parts`);
+  const refusals = [
+    ['a part absent', [parts[0], ...parts.slice(2)], 'not in the session'],
+    ['a part cut at its end (head)', [parts[0], cut(parts[1], l => l.slice(0, 10)), ...parts.slice(2)], `10 of ${K2} lines`],
+    ['a part cut at its start (tail)', [parts[0], cut(parts[1], l => l.slice(-10)), ...parts.slice(2)], `10 of ${K2} lines`],
+    ['a part cut in the middle', [parts[0], cut(parts[1], l => [...l.slice(0, 20), ...l.slice(25)]), ...parts.slice(2)], `${K2 - 5} of ${K2} lines`],
+  ];
+  for (const [what, texts, seen] of refusals) {
+    record(...texts); const before = state(), r = go();
+    expect(p, r.error === [HEAD, `part 2: ${seen}. Run: ./osgk idea.intent --part 2`, TAIL].join('\n') && state() === before, `${what}: ${r.error ?? r.output}`);
+  }
+  // no card file; no readable record
+  const ref2 = 'sess-4r-nocard', env2 = labelled(join(TMP, 'g4r-sessions-2'), ref2, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
+  const me2 = A.caller(env2); let before = state();
+  let r = (() => { try { return AC.route({action: 'idea.intent', routeName: 'left for now', cwd: repo, env: env2, me: me2, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^card-not-read \(retry-safe\): this route needs the whole card in the session, and the session has no card for idea\.intent\. Run: \.\/osgk idea\.intent one\n/.test(r.error ?? '') && state() === before, `no card file: ${r.error ?? r.output}`);
+  // no readable record: the label is still found (a request the store has not yet applied)
+  record(...parts); writeFileSync(join(dir, '1.json'), JSON.stringify({state: {label: {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, profile: 'planner'}}));
+  before = state(); r = go({...me, file: join(TMP, 'g4r-nowhere.jsonl')});
+  expect(p, /^no-session-record \(stop\): .*g4r-nowhere\.jsonl.*Nothing was committed\.$/.test(r.error ?? '') && state() === before, `no record: ${r.error ?? r.output}`);
+  rmSync(join(dir, '1.json'));
+  // the route passes once the absent part is whole in the record
+  record(parts[0], ...parts.slice(2)); r = go(); expect(p, /^card-not-read/.test(r.error ?? ''), 'the part absent again is not refused');
+  toolResult(me.file, parts[1]); r = go();
+  expect(p, !r.error && r.commit, `the route does not pass once the part is whole: ${r.error ?? r.output}`);
+  // a compaction after the parts does not undo the read; part 1 in a route call's result counts
+  record(...parts);
+  { const last = JSON.parse(readFileSync(me.file, 'utf8').trimEnd().split('\n').at(-1)).id;
+    appendFileSync(me.file, JSON.stringify({type: 'compaction', id: 'cmp', parentId: last, firstKeptEntryId: last, summary: 's'}) + '\n'); }
+  r = go(); expect(p, !r.error, `a compaction after the parts: ${r.error}`);
+  record(`committed abc on ideas: idea.intent → idea.research\nfiles: ideas/one/idea.md\nlabel replaced: x\n${parts[0]}`, ...parts.slice(1));
+  r = go(); expect(p, !r.error, `part 1 in a route call's result: ${r.error}`);
+  return p;
+}
+
+// Group 4, where the output goes (D10, "A card is not printed into a pipe"): a start, a --part call and a route pass when the
+// checker captures them, and are refused output-cut when piped or redirected, changing nothing.
+function outputCases() {
+  const p = [], OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
+  const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|BASH_ENV$|ENV$|BASH_FUNC_)/.test(k)));
+  const repo = scratchRepo(join(TMP, 'g4o-repo')), ref = 'sess-4o', tmp = join(TMP, 'g4o-tmp');
+  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
+  const file = fixtureSession(join(TMP, 'g4o-sessions'), {cwd: repo, reference: ref, id: ref, states: []});
+  const env = {...base, PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: tmp}, dir = A.requestDir(ref, env);
+  mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+  const act = join(K, 'bin/action.mjs'), osgk = join(K, 'bin/osgk.mjs');
+  const q = a => `'${a.replace(/'/g, `'\\''`)}'`;
+  const sh = (cmd, args, tail = '') => spawnSync('bash', ['-c', `${q(process.execPath)} ${q(cmd)} ${args.map(q).join(' ')} ${tail}`], {encoding: 'utf8', cwd: repo, env});
+  const state = () => JSON.stringify([G(repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(repo, ['status', '--porcelain', '--untracked-files=all']),
+    existsSync(dir) ? readdirSync(dir).sort().map(f => [f, readFileSync(join(dir, f), 'utf8')]) : null, A.currentState(A.caller(env), env).state?.label ?? null]);
+  const calls = [['a start', ['idea.intent', 'one']], ['a --part call', ['idea.intent', '--part', '1']], ['a route', ['idea.intent', '--route', 'withdraw']]];
+  // captured by the checker (a pipe read by the starting process): each goes on past step 0
+  const first = spawnSync(process.execPath, [act, 'idea.intent', 'one'], {encoding: 'utf8', cwd: repo, env});
+  expect(p, first.status === 0 && /^part 1 of \d+/m.test(first.stdout), `captured: a start does not go on: ${first.status} ${first.stderr.split('\n')[0]}`);
+  for (const [what, args] of calls.slice(1)) {
+    const r = spawnSync(process.execPath, [act, ...args], {encoding: 'utf8', cwd: repo, env});
+    expect(p, !`${r.stdout}${r.stderr}`.includes('output-cut'), `captured: ${what} is refused output-cut`);
+  }
+  const part = spawnSync(process.execPath, [act, 'idea.intent', '--part', '1'], {encoding: 'utf8', cwd: repo, env});
+  expect(p, part.status === 0 && part.stdout.startsWith('part 1 of '), `captured: a --part call does not print the part: ${part.stderr}`);
+  // $(…) is read by the starting shell and passes
+  const sub = spawnSync('bash', ['-c', `x=$(${q(process.execPath)} ${q(act)} idea.intent --part 1); printf '%s' "$x"`], {encoding: 'utf8', cwd: repo, env});
+  expect(p, sub.stdout.startsWith('part 1 of '), `output taken with $(…) is refused: ${sub.stdout.slice(0, 120)}`);
+  // through osgk, as an agent calls it
+  const viaOsgk = sh(osgk, ['idea.intent', '--part', '1'], '| head -2');
+  expect(p, viaOsgk.status === 0 && viaOsgk.stdout.startsWith(`${OC}"head". `) && viaOsgk.stdout.trimEnd().endsWith('./osgk idea.intent --part 1'), `osgk … | head is not refused: ${viaOsgk.stdout.slice(0, 160)}`);
+  // refused: head, sed … | head, tee, a file, the null device; on stdout and stderr, non-zero, nothing changed
+  const out = join(TMP, 'g4o-out.txt');
+  const ways = [['| head -3', '"head"', true], ['| sed -n 1,5p | head -3', '"sed"', true], [`| tee ${q(join(TMP, 'g4o-tee.txt'))}`, '"tee"', true], [`> ${q(out)}`, 'a file', false], ['> /dev/null', 'the null device', false]];
+  for (const [what, args] of calls) for (const [tail, where, piped] of ways) {
+    const before = state();
+    const r = sh(act, args, `${tail}; echo "status=\${PIPESTATUS[0]}" >&2`);
+    const seenOut = piped ? r.stdout : (where === 'a file' ? readFileSync(out, 'utf8') : '');
+    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    expect(p, (where === 'the null device' || seenOut.split('\n').includes(line)) && r.stderr.split('\n').includes(line), `${what} ${tail}: the refusal is not on stdout and stderr: ${seenOut.slice(0, 100)} | ${r.stderr.slice(0, 100)}`);
+    expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
+    expect(p, state() === before, `${what} ${tail}: something changed`);
+  }
+  // the reader not findable: the command goes on as before
+  const OK = OCK.outputTarget({fd: 1, proc: join(TMP, 'no-proc')});
+  const pr = spawnSync('bash', ['-c', `${q(process.execPath)} -e ${q(`import(${JSON.stringify(pathToFileURL(join(K, 'bin/lib/output-check.mjs')).href)}).then(m=>console.error(JSON.stringify(m.outputTarget({proc: ${JSON.stringify(join(TMP, 'no-proc'))}}))))`)} | cat`], {encoding: 'utf8'});
+  expect(p, OK.ok && /"ok":true/.test(pr.stderr) && /reader not found/.test(pr.stderr), `with the reader not findable the command does not go on: ${pr.stderr}`);
+  return p;
+}
 
 // Group 8: the helpers (D5, D6) on a scratch repository. OpenSpec's CLI is a stub (OSGK_OPENSPEC_CLI).
 const P = await imp('bin/lib/project.mjs'), CP = await imp('bin/lib/change-place.mjs');
@@ -423,11 +547,6 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   return p;
 });
 
-// ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
-const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
-const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
-const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
-
 // Group 5: a route (D8): one call, one commit, for each route kind; the fill, the trailers, Osgk-Writes; refusals change nothing.
 await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no commit, a moved tip, a clash, refusals', async () => {
   const p = [];
@@ -436,7 +555,8 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
     const repo = scratchRepo(join(TMP, `g5-repo-${n}`), steps), ref = `sess-5-${n}`;
     const env = labelled(join(TMP, `g5-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action}, repo);
     const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
-    return {repo, env, me: A.caller(env)};
+    const me = A.caller(env); readCard(me, env, action);
+    return {repo, env, me};
   };
   const intent = (s, extra = []) => nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json', ...extra], {env: s.env, cwd: s.repo});
   const route = (s, name, o = {}) => { try { return AC.route({action: o.action ?? 'idea.intent', routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), ...o}); } catch (e) { return {error: e.message}; } };
@@ -515,7 +635,8 @@ await group(6, 'the follow-up draft line: written by point, done and drop when t
   expect(p, r.status === 0 && (text.match(/osgk-draft/g) ?? []).length === 1, 'a draft changed again gets a second draft line');
   // the route's follow-up check (D8a): a later commit touching the file refuses follow-up-moved; otherwise the line is removed
   const envL = labelled(join(TMP, 'g6-sessions'), 'sess-6', {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
-  const me = A.caller(envL), go = () => { try { return AC.route({action: 'idea.intent', routeName: 'left for now', cwd: repo, env: envL, me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
+  const me = A.caller(envL); readCard(me, envL, 'idea.intent');
+  const go = () => { try { return AC.route({action: 'idea.intent', routeName: 'left for now', cwd: repo, env: envL, me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
   commitOn(repo, 'ideas', {'follow-ups/2026-11-10-b.md': fu('2026-11-10-b', 'done')}, 'moved');
   const before = readFileSync(join(repo, 'follow-ups/2026-11-10-a.md'), 'utf8');
   let g = go();
@@ -541,7 +662,8 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
     commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(f('idea.md'), 'utf8'), 'ideas/one/ledger.md': readFileSync(f('ledger.md'), 'utf8')}, 'records');
     const env = labelled(join(TMP, `g7-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
     const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
-    return {repo, env, me: A.caller(env)};
+    const me = A.caller(env); readCard(me, env, 'change.propose');
+    return {repo, env, me};
   };
   const route = (s, o = {}) => { try { return AC.route({action: 'change.propose', routeName: 'meaning written', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), change: 'alpha', decided: {'single-change-or-sequence': 'single change'}, ...o}); } catch (e) { return {error: e.message}; } };
   const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
@@ -581,6 +703,30 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   G(s.repo, ['update-ref', 'refs/heads/ideas', ideas0]);
   r = route({...s, repo: w.wt});
   expect(p, !r.error && G(s.repo, ['rev-parse', 'change/alpha']).trim() === ap2 && G(s.repo, ['rev-list', '--count', 'change/alpha']).trim() === n1 && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${ap2}`), `the second run from the worktree: ${r.error ?? r.output}`);
+  // change-records-missing (D9): the origin entry missing, the became disposition missing, a disposition with no target line;
+  // nothing committed on either branch, the drafts unchanged; the route passes once the record is written
+  const CRM = /^change-records-missing \(retry-safe\): the route "meaning written" needs the records that write-meaning writes, and one is missing\. Nothing was committed on either branch\.\n- /;
+  const drafts = (s, wt) => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8'), existsSync(join(wt, 'openspec/changes/alpha/ledger.md')) ? readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8') : null, G(wt, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
+  const origin = (s, wt) => rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
+  const disposition = (s, target = ['--target', 'change alpha']) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo});
+  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n'); return w.path; };
+  // the origin entry missing
+  s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
+  r = route(s);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
+  origin(s, wt); r = route(s);
+  expect(p, !r.error && r.approval && r.commit, `the route once the origin entry is written: ${r.error ?? r.output}`);
+  // the became disposition missing
+  s = setup('crm-became'); wt = folder(s); origin(s, wt); b4 = drafts(s, wt);
+  r = route(s);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes(`- the idea's became disposition, with outcome: became and the line "target: change alpha": in ideas/one/ledger.md in the primary checkout ${s.repo}.`) && r.error.includes('./osgk record-header --file ideas/one/ledger.md --record idea-ledger --kind disposition --outcome became --target "change alpha"') && drafts(s, wt) === b4, `the became disposition missing: ${r.error ?? r.output}`);
+  // a disposition with no target: change <name> line
+  const nt = disposition(s, []); b4 = drafts(s, wt);
+  expect(p, nt.status === 0 && /outcome: became/.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')) && !/^target: /m.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')), `the disposition with no target line was not written: ${nt.err.split('\n')[0]}`);
+  r = route(s);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes("the idea's became disposition") && drafts(s, wt) === b4, `a disposition with no target line: ${r.error ?? r.output}`);
+  disposition(s); r = route(s);
+  expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `the route once the disposition is written: ${r.error ?? r.output}`);
   // refusals: no --change; no worktree; another change's files in the worktree; an origin entry for another change; another checkout
   s = setup('refuse');
   r = route(s, {change: null});
@@ -685,7 +831,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   const snap = () => [G(dest, ['rev-parse', 'main']), G(dest, ['symbolic-ref', 'HEAD']), G(dest, ['ls-files', '-s']), G(dest, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
   const before = snap(), main0 = G(dest, ['rev-parse', 'main']).trim();
   const rec = (args, cwd = dest) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env, cwd});
-  const go = (action, routeName, o = {}) => { try { return AC.route({action, routeName, cwd: dest, env, me, find, ...o}); } catch (e) { return {error: e.message}; } };
+  const go = (action, routeName, o = {}) => { readCard(me, env, action); try { return AC.route({action, routeName, cwd: dest, env, me, find, ...o}); } catch (e) { return {error: e.message}; } };
   const labelNow = () => A.currentState(me, env).state?.label?.action;
   const f = x => join(dest, 'ideas/one', x), steps = [];
   try { AC.start({action: 'idea.intent', slug: 'one', cwd: dest, env, me, find}); } catch (e) { p.push(`the start of idea.intent: ${e.message}`); return p; }

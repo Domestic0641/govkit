@@ -89,3 +89,37 @@ export function partOf(reference, n, action, env = process.env) {
   if (!name) throw new Error('no card has been made for this session; start the action first');
   return renderPart(splitBodies(readFileSync(join(dir, name), 'utf8')), n, action);
 }
+
+// A route waits for the whole card (design D10; D8, step 1a). The session's current card is the card file last made for it,
+// cut into its parts as --part cuts them. A part is whole when one tool result of the session's record holds it from its first
+// line to its last; a compaction does not undo that. Returns {ok: true} or {ok: false, message}. `entries` is the record's
+// entries in file order, or null when no record could be read (`place` says where it looked).
+const textOf = c => Array.isArray(c) ? c.map(b => b?.type === 'text' ? b.text : '').join('') : String(c ?? '');
+export function cardCheck({reference, action, slug, entries, place, env = process.env}) {
+  if (!entries) return {ok: false, message: `no-session-record (stop): this route needs the session's record to see that its card reached the session whole, and no readable record was found (${place ?? 'no session file was named'}). Running the parts again cannot help. Nothing was committed.`};
+  const dir = requestDir(reference, env), name = newestCard(dir);
+  if (!name) return {ok: false, message: `card-not-read (retry-safe): this route needs the whole card in the session, and the session has no card for ${action}. Run: ./osgk ${action} ${slug}\nThat starts the action again and makes the card. Run it and each part plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.`};
+  const bodies = splitBodies(readFileSync(join(dir, name), 'utf8')), m = bodies.length;
+  const results = entries.filter(e => e?.type === 'message' && e.message?.role === 'toolResult').map(e => textOf(e.message.content).split('\n'));
+  const missing = [];
+  for (let n = 1; n <= m; n++) {
+    const lines = renderPart(bodies, n, action).split('\n').slice(0, -1), k = lines.length;
+    let best = -1;
+    for (const r of results) {
+      const s = r.indexOf(lines[0]), e = r.lastIndexOf(lines[k - 1]);
+      if (s < 0 && e < 0) continue;
+      // the lines that match from the part's first line on, and back from its last line
+      // whole: one run of the part's k lines, first to last
+      let whole = false;
+      for (let at = s; at >= 0 && !whole; at = r.indexOf(lines[0], at + 1)) whole = lines.every((l, i) => r[at + i] === l);
+      if (whole) { best = k; break; }
+      let head = 0; if (s >= 0) while (head < k - 1 && (e < 0 || s + head < e) && r[s + head] === lines[head]) head++;
+      const floor = s >= 0 && s <= e ? s + head : 0;
+      let tail = 0; if (e >= 0) while (tail < k - 1 - head && e - tail >= floor && r[e - tail] === lines[k - 1 - tail]) tail++;
+      best = Math.max(best, head + tail);
+    }
+    if (best !== k) missing.push(`part ${n}: ${best < 0 ? 'not in the session' : `${best} of ${k} lines`}. Run: ./osgk ${action} --part ${n}`);
+  }
+  if (!missing.length) return {ok: true};
+  return {ok: false, message: [`card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.'].join('\n')};
+}

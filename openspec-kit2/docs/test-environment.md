@@ -118,8 +118,9 @@ workspace and the harness probe's, for at most 10 test sessions on Opus
 The approval for `planning-action-commands` (its confirmed meaning, "The
 owner's answers at Plan Review") allowed the same nine agent commands, only
 on agents the executor started for that change, by hand or through its
-driver, in the test checkout's workspace, for at most 12 test sessions on
-Opus 5.5 low and one scoring session on Fable 5.2 medium. Each test agent is
+driver, in the test checkout's workspace, for at most 16 test sessions on
+Opus 5.5 low (12 at first, and 4 more after the first batch of runs missed
+its bars) and two scoring sessions on Fable 5.2 medium. Each test agent is
 archived as soon as its records are copied, because a session that is not
 archived still counts as its target's planner session. That change's
 `live-check.md` and its driver are a second worked example: runs with owner

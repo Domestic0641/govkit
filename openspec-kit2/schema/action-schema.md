@@ -629,7 +629,15 @@ is complete. The card's run block gives the number of parts. Change
 whole card through the adapter, which put the card in place of the command's
 result. The harness's record then held the card, but the model's bridge
 refused a result of that size, so the model did not receive it and the
-record of rules held was wrong. The owner dropped that way on 2026-11-19.
+record of rules held was wrong. The owner dropped that way on 2026-11-19. An
+action command whose output is going to another program or to a file prints
+nothing of the card: it refuses, and says how to run it plainly. A route is
+taken only when every part of the action's card is whole in the session's
+record: the command reads the record as it does for the rules held, refuses
+the route when a part is missing or cut, and names the part and the command
+that prints it. A compaction does not undo a read. The owner decided this on
+2026-11-19, after a first batch of runs in which agents fetched every part
+and cut most of them with a pipe of their own.
 
 **Printing a rule again.** Helper `rule` prints the Statement of each rule
 or topic named, and writes nothing. The action command also takes an

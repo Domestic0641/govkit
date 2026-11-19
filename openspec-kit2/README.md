@@ -235,6 +235,7 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   ([schema §7](schema/action-schema.md)), sets the label to the next action,
   and starts it when it is built. `change.propose`'s `meaning written` makes
   one commit on `change/<name>` and one on `ideas`.
+- A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
 
 Routes to an action that is not built yet (`change.write`,
 `governance.routing`, `review.dispose`) are committed, and the command then

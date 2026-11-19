@@ -131,3 +131,23 @@ export function fillBecame(files, name, commit) {
   }
   return n;
 }
+// change.propose's route `meaning written` refuses an unfinished change (design D9): before any write, the change ledger's
+// origin entry naming the idea (read from the approval commit once it exists, else from the worktree) and the idea's `became`
+// disposition drafted as `target: change <name>` (or, after commit 2, committed on ideas with the approval commit filled in).
+// Returns null, or the refusal's message.
+const entriesOf = text => { try { return parseRecord(text ?? '').entries; } catch { return []; } };
+export function changeRecordsMissing({repo, wt, name, slug, files, approval, ideasRef}) {
+  const ledger = `openspec/changes/${name}/ledger.md`;
+  const originText = approval ? git(wt, ['cat-file', 'blob', `${approval}:${ledger}`], {soft: true}) : (() => { try { return readFileSync(join(wt, ledger), 'utf8'); } catch { return null; } })();
+  const hasOrigin = entriesOf(originText).some(e => get(e, 'kind') === 'origin' && get(e, 'idea') === slug);
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const drafted = new RegExp(`^target: change ${esc}$`, 'm'), filled = new RegExp(`^target: change ${esc} @ ${approval ?? '\\S+'}$`, 'm');
+  const became = (text, re) => entriesOf(text).some(e => get(e, 'kind') === 'disposition' && get(e, 'outcome') === 'became' && re.test(serializeEntry(e)));
+  const hasBecame = files.some(f => /\/ledger\.md$/.test(f.path) && became(f.after ?? f.text, drafted))
+    || (approval && ideasRef && became(readAt(repo, ideasRef, `ideas/${slug}/ledger.md`), filled));
+  const missing = [];
+  if (!hasOrigin) missing.push(`- the change ledger's origin entry, naming idea ${slug}: in ${ledger} in the change's worktree ${wt}. Write it there with ./osgk record-header --file ${ledger} --record change-ledger --kind origin --change ${name} --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>" --item <item or none>`);
+  if (!hasBecame) missing.push(`- the idea's became disposition, with outcome: became and the line "target: change ${name}": in ideas/${slug}/ledger.md in the primary checkout ${repo}. Write it there with ./osgk record-header --file ideas/${slug}/ledger.md --record idea-ledger --kind disposition --outcome became --target "change ${name}" --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>"`);
+  if (!missing.length) return null;
+  return [`change-records-missing (retry-safe): the route "meaning written" needs the records that write-meaning writes, and ${missing.length === 2 ? 'both are' : 'one is'} missing. Nothing was committed on either branch.`, ...missing, 'Then run the route again.'].join('\n');
+}

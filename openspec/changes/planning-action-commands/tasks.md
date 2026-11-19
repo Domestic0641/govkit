@@ -329,7 +329,7 @@ The owner's decision at Plan Review round 9 (`plan-review.md`, round 9;
 task 7.9 needs one of its answers. Nothing under R is changed or
 removed: the first batch's records are evidence.
 
-- [ ] 7.6 Read `C/confirmed-meaning.md`, "The owner's answers before the
+- [x] 7.6 Read `C/confirmed-meaning.md`, "The owner's answers before the
   second batch". It must record three answers: whether claim B stands on
   its three runs; yes or no to the new words of the drafts, section 11;
   and yes or no to a further scoring session. Record the three answers
@@ -344,7 +344,7 @@ removed: the first batch's records are evidence.
   declined, the same. Start no session of the second batch (tasks 7.11
   to 7.14) before this task is done. Proof: the three answers quoted
   from `confirmed-meaning.md`.
-- [ ] 7.7 Build the check at the call as design D10 gives it ("A card
+- [x] 7.7 Build the check at the call as design D10 gives it ("A card
   is not printed into a pipe"), as step 0 of a start, a `--part` call
   and a route (D2, D8): go on when standard output is a terminal, a
   socket, or a pipe read only by the starting process or its ancestors;
@@ -360,7 +360,7 @@ removed: the first batch's records are evidence.
   Proof (Automated Evidence 2): the cases pass; every other group still
   passes with no change to how the checker captures a command; the
   rehearsal's turns run as before.
-- [ ] 7.7a Build the route's card check as design D10 gives it ("A route
+- [x] 7.7a Build the route's card check as design D10 gives it ("A route
   waits for the whole card") and D8 places it (step 1a): the current
   card's parts cut as `--part` cuts them; a part whole when one tool
   result of the session's record holds it from its first line to its
@@ -375,7 +375,7 @@ removed: the first batch's records are evidence.
   passes with each case of D13; every refusal leaves the drafts, the
   label and every ref unchanged; the twelve groups pass and the
   checkers are clean.
-- [ ] 7.8 Make `change.propose`'s route `meaning written` refuse an
+- [x] 7.8 Make `change.propose`'s route `meaning written` refuse an
   unfinished change, as design D9 gives it: before any write,
   `change-records-missing (retry-safe)` when the change ledger's origin
   entry is missing in the worktree, or when no `became` disposition
@@ -388,7 +388,7 @@ removed: the first batch's records are evidence.
   Evidence 7): group 7 passes with the three refusals and the route
   passing after each record is written; the whole pass of group 9 still
   makes four transitions and five commits.
-- [ ] 7.9 Edit the design text as the drafts give it.
+- [x] 7.9 Edit the design text as the drafts give it.
   - Apply the drafts, section 12, to S §8b and to `K/README.md`, and the
     new numbers of section 9 to TE, part 4.
   - **Only when task 7.6 found the owner's yes to the wording:** apply
@@ -403,7 +403,7 @@ removed: the first batch's records are evidence.
     limit (over it is return condition 9); the digest of every rule's
     Statement, Summary and `Applies` equals task 5.1's; the checkers are
     clean.
-- [ ] 7.9a Check without a model when a tool result reaches the session
+- [x] 7.9a Check without a model when a tool result reaches the session
   file. In the first batch's session files in R (read only), find each
   place where one assistant message made two or more tool calls, or
   where two calls followed in one turn, and where the second was an
