@@ -104,3 +104,23 @@ No model; no paid session.
 - For each of the 15 rows (I1 to I6, R1, R2, Q1, P1 to P6), the rule the row names is in the framework (`planning.protected-meaning`, `planning.minimum-sufficiency`, `research.sources-and-depth`, `owner.clear-communication`, `review.rigor`, `owner.authority`, `planning.change-boundaries`) and the lead the row quotes is in its Statement. In the rendered cards of the rehearsal (`p-1`, `n-1`) the rule appears (in full under `parts`, as a line under `by-name`, or held from an earlier card) for each row's card, with one exception noted below.
 - **Struck list: none.** No row is struck, added or reworded.
 - **Noted for the scorer, not a strike:** `idea.research` does not cite `owner.authority` itself (its steps cite it only in the research worker's action). Row R2's rule reaches that card by being given at `idea.intent`: in `parts` it is printed there in full and then listed as given; under `by-name` it is read by name at card 1. The lead is in the rule's text, so the row stands as written. The same holds in C3b's a-3, where "What an approval reaches" is printed once, in card 1.
+
+### 3.6 Checkers, by-name baseline and the freeze (protocol §5)
+
+- **Checkers (AE 1):** `check-framework`, `check-records`, `check-server`, `check-session` clean; `check-actions` 14 groups, 0 problems; `render.mjs --sizes` all ok (static rule text 47,749 of 53,000); `same-outputs.mjs check --mode parts`: same, 21 files.
+- **By-name baseline:** `same-outputs.mjs make --mode by-name` wrote 12 files to `live-check/baseline-outputs/by-name/` (four actions; start parts and the route refusal); `check` on the unchanged tree: same, 12 files; on a copy with one character of `idea.intent/part-1.txt` changed: 1 of 12 differ, exit 1.
+- **Freeze for arms 1 and 2:** the kit's tree id (`git rev-parse HEAD:openspec-kit2`) is `71b30b2f9eec984827ee3093e9bc574fa734b2c3`, which is also the tree installed in T at task 3.3 (the kit has not changed since). Sha256 of brief A and of each apparatus file and of `live-check.md` at this tip:
+
+```
+brief A d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf
+counts.mjs f17cd26edb57fe81c4d6dd719dfc57f9cfbaddc900ff3b92cdc4e3470769ce37
+driver.mjs 3e03bb3a6463cf719c6e16f2003b8a291d3b3188e6ff4bcb4ea0d15349f26d2d
+read-session.mjs 3eef88566abda5ee7817eeee2e5e07798e01d4a805064f7cabbf30ef5370cdc7
+rehearsal-turns.mjs 6a94d5c7194f6d10539f766c917effb3ce556dc709b36f4ba134a839e763b8d0
+same-outputs.mjs f2b393fca76ec939593eddaf8f499d45a2629bdb3c15d4d13f78a3767232830a
+show.mjs 74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a
+stub-paseo.mjs 7edb022a81c373d92c92e44f5eee4c2ca330c71095935686a44bc5a6fad71fd5
+verify.mjs 4859faa06872985112ed4b19fd936b24cc9b01211063607c5b82aa74e895935d
+live-check.md 8754c30b68703490e6aedd713fc714ccf53e1e01ac0dc8edab77b3535c44b088
+```
+- After a counted run starts on this tip, nothing that changes the cards, the commands or the apparatus changes without a new tip, and a run on a new tip is recorded as such.

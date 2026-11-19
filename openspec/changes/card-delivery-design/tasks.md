@@ -81,7 +81,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   outputs as built: the rule and the lead it names are in the rule's
   text. Strike a row whose lead is missing, with the reason, and record
   the struck list in `evidence.md`. Do not add or reword rows.
-- [ ] 3.6 The checkers are clean; commit. Make the `by-name` baseline
+- [x] 3.6 The checkers are clean; commit. Make the `by-name` baseline
   outputs (`same-outputs.mjs` "make" form, into
   `C/live-check/baseline-outputs/by-name/`) and commit them. Record the
   freeze of protocol §5 for this tip.
