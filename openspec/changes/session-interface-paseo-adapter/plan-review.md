@@ -243,3 +243,27 @@ approval of the meaning (message 6) covers Change Execute of the
 reviewed plan inside the effects now recorded, and the owner recorded no
 "plan only". Change Execute starts in a fresh session on Opus 5.5 `low`.
 Nothing is accepted by this review.
+
+## Execute escalation after group 6 (2026-11-19)
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, at `ead535f9c`. The owner told the executor "Escalate to
+  Planner" when it paused at the group 6 checkpoint. The escalation is
+  in `evidence.md`, "Escalation to the planner after group 6". It names
+  no blocker: it asks the planner to confirm two edits and to say how
+  execution continues. It is the first escalation of this change.
+- **State found:** groups 1 to 6 are committed. The ledger has 37 tasks,
+  23 done and 14 open (the escalation says 40; the ledger is right). The
+  five checkers are clean at the tip and strict validation is valid. No
+  live scenario has run. The probes of group 1 decided: the second way
+  of design D7 is built; L4 fails, so the fallback layout is built and
+  the adapter detaches; `close` archives a target's workspace.
+
+| Point | Disposition |
+|---|---|
+| 1. The drafts' §8 gave no exact words for TE section 4, and the executor wrote the sentence from "Effect envelope" | Confirmed. The drafts asked for one sentence "in the same form" as the earlier example and left the words to the executor. The sentence lists the commands, the scope and the budget of the envelope and adds nothing. No correction |
+| 2. The README's `osgk help` line for `session` and its sentence "the overview is not built" were corrected beyond the drafts' §9 | Confirmed as in scope. Both sentences had become false, the Documentation Plan gives the README's section to this change, and the proof for it is a read at Change Review. No correction |
+| 3. How groups 7 to 10 continue | A fresh Change Execute session on the same pair, Opus 5.5 `low`, resumes at task 7.1. The plan is unchanged, so no Change Update and no further review round is needed |
+
+**Result:** the plan stays stable as reviewed in round 3. Protected
+meaning and the effect envelope are unchanged.
