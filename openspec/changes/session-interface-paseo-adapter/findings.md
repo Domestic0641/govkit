@@ -135,3 +135,56 @@ executor session makes them all.
 
 **Result of round 2:** C1 to C5 are verified. Not ready for acceptance:
 C6 is open, and RF3 and RF6 wait for the owner in Plan Review Stage 2.
+
+## Round 3 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, the executor's delivery of tasks 12.1 to 12.6
+  at `15d7bee71`, on the plan record `3bf10a181`. Same branch, worktree
+  and base. The owner's answers at Change Review came between rounds 2
+  and 3 (`plan-review.md`, "The owner's answers on RF3 and RF6, and one
+  Feedback Item"), so this is round 1 of a new count.
+- **Coverage and rigor:** `bounded`: the changed surfaces and their
+  proof. Stage 1 in this session. Eight paths changed, all under
+  `openspec-kit2/` or the change folder. `scores.md` and the run
+  records did not change, and no live session was started.
+
+### Stage 1 and Stage 2
+
+Checked here at `15d7bee71`: the five checkers (`0 problems` each),
+`render.mjs --sizes` (no row that is not `ok`), strict validation
+(valid), 46 of 46 tasks done, the whole diff against the base (only
+`openspec-kit2/` and the change folder), and a trial merge with the
+default branch at `ace1d384f` (no conflict).
+
+| Item | Result |
+|---|---|
+| C6 (round 2) | Corrected. L3's Status says the rename is not built, with design gap P10. L7's Status separates what the live runs showed from the check of open agents, which was checked without a live session |
+| RF6, F's `return` | Corrected. The two lines are the drafts' section 10, word for word. Design gap P8 says what stays open for Sb |
+| The owner's Feedback Item, the name's order | Corrected. `sessionName` gives `<profile> · <action> · <target>`; F's `session-label` is the drafts' section 11; both checkers hold a case for the order. The two sessions kept in T2 carry the new names in `paseo ls`, and `osgk session find` prints them. Proven without a live session: the live records keep the old order |
+| RF3, Human Acceptance 1 | The reworded criterion matches what T2's project shows: two entries, the planner in one and the executor in the other, the worker closed, no nesting |
+| The owner's wish to resume or fork a closed planner | Recorded as design gap P11 for Sb. Not built |
+
+No new finding.
+
+**Result of round 3: stable, ready for Human Acceptance.** Every
+finding of rounds 1 and 2 is corrected or, for RF3 and RF6, decided by
+the owner and delivered. Change Review ran at delivery `15d7bee71` and
+finds it conforms to the reviewed plan, with these limits, which the
+acceptance summary carries:
+
+- Automated Evidence 13 holds on four of five launches; V-2 was not
+  measured in the baseline (accepted by the owner).
+- LC-S1 passed, but the receiver trimmed `read`'s output and saw none
+  of the stopped session's fields (design gap P9).
+- Three scored rows fail: two Paseo limits met by the fallbacks, and
+  S5-1, which the `--action` clause now states.
+- The refusal on low memory, a stalled session, the check for open
+  agents before a workspace is archived, and the name's new order were
+  checked without a live session.
+- The observation that archiving a parent archives its children was
+  not recorded.
+- Named gaps N1 to N3 and design gaps P1 to P11 are open.
+
+**Human Acceptance 1:** pending the owner.
