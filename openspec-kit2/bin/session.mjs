@@ -24,16 +24,22 @@ export const START_USAGE = `${NAME} start --profile <profile> ( --target "<chang
     [--model <provider/id> --thinking <level> --pair-source <plan|orchestration|owner>] [--tier <tier>] [--escalation-approval "<owner's words>"]
     [--approval "<owner's words>" | --covered-by "<owner act>"] [--place <path>] [--task-file <file> --task-by <owner|agent>]
     [--replaces <reference>] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
-const USAGE = `usage: ${NAME} read [<reference>] [--json] | find "<idea <slug> | change <name>>" [--repo <path>] [--json]\n   or: ${START_USAGE}`;
-const NOT_BUILT = ['branch', 'send', 'return', 'wait', 'close'];
+const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> | change <name>>"] [--repo <path>] [--json]
+   or: ${START_USAGE}
+   or: ${NAME} send <reference> ( --text-file <file> --by <owner|agent> | --target "<target>" --action <action id> ) [--wait] [--json]
+   or: ${NAME} return [--target "<target>" [--commit <sha>] [--action <action id> [--approval "<owner's words>" | --covered-by "<owner act>"]]] [--text-file <file> --by <owner|agent>] [--json]
+   or: ${NAME} wait <reference>... [--ceiling <minutes>] [--json]
+   or: ${NAME} close [<reference>] [--owner-words "<owner's words>"] [--after-wait] [--json]
+   or: ${NAME} branch <reference> <start's options without --profile> [--json]`;
+const NOT_BUILT = [];
 const NO_RECORD = 'not found: the session has stored no state';
 
 // One session, as `read` returns it. `me` is the caller, whose session file is known.
 export function readSession(reference, me = caller()) {
-  const self = me.reference === reference;
+  const self = me.reference === reference && !!me.file;
   const h = hostSession(reference);
   const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place));
-  const state = self ? currentState(me).state : storedState(file);
+  const state = self ? currentState(me).state : currentState({reference, file}).state;
   return {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,
     name: h.state === 'missing' ? null : hostName(reference), place: h.place ?? null,
@@ -91,7 +97,7 @@ function main() {
   const refuse = (line, code = 1) => { const c = json ? '' : contractBlock('session'); console.error(line + (c ? `\n${c}` : '')); process.exit(code); };
   const unknown = argv.find((a, i) => a.startsWith('--') && !['--json', '--repo', '--help'].includes(a));
   if (!op || op === 'help' || argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(op || argv.includes('--help') ? 0 : 2); }
-  if (op === 'start') return startMain(argv.slice(argv.indexOf('start') + 1));
+  if (OPS[op]) return OPS[op](argv.slice(argv.indexOf(op) + 1));
   if (unknown) refuse(`unknown option ${unknown}\n${USAGE}`, 2);
   if (NOT_BUILT.includes(op)) refuse(`not-built (stop): osgk session ${op} is not built yet.`);
   if (op === 'read') {
@@ -102,7 +108,7 @@ function main() {
     return;
   }
   if (op === 'find') {
-    if (!rest.length) refuse('not-built (stop): osgk session find with no target (the overview) is not built yet.');
+    if (!rest.length) { let v; try { v = overview(repo); } catch (e) { refuse(`records-unreadable (stop): the overview cannot read the records: ${e.message}`); } console.log(json ? JSON.stringify(v, null, 2) : withContract(showOverview(v), 'session')); return; }
     const target = rest.join(' ').trim();
     if (!/^(idea|change) [^\s/]+$/.test(target)) refuse(`bad-target (retry-safe): "${target}" is not "idea <slug>" or "change <name>"`);
     const f = findSessions(target, repo);
@@ -113,6 +119,41 @@ function main() {
     return;
   }
   refuse(`unknown operation "${op}"\n${USAGE}`, 2);
+}
+
+// ---- find with no target: the overview (design D5). Reads through state.mjs; stores nothing.
+import {loadChanges, ideasRead, ideaSlugs, loadIdea} from './lib/state.mjs';
+import {readLedgers} from './lib/ledger.mjs';
+import {routeLeadsTo} from './lib/session-ops.mjs';
+function statusOf(repo, kind, name) {
+  let ledgers = [];
+  try { ledgers = readLedgers(repo, {kind, name}).ledgers.filter(l => l.ledger === (kind === 'change' ? 'change-ledger' : 'idea-ledger')); } catch { return 'no route recorded'; }
+  const routed = ledgers.flatMap(l => l.entries).filter(e => e.header.route && e.header.action).sort((a, b) => String(a.header.date).localeCompare(String(b.header.date)) || a.number - b.number);
+  const last = routed.at(-1);
+  if (!last) return 'no route recorded';
+  return routeLeadsTo(last.header.action, last.header.route) ?? `${last.header.action} / ${last.header.route} (the route leads to no action in the catalogue)`;
+}
+export function overview(repo) {
+  const top = git(repo, ['rev-parse', '--show-toplevel'], {soft: true})?.trim() ?? repo;
+  const changes = loadChanges(top), ideas = ideasRead(top), entries = [];
+  const active = changes.filter(c => c.state === 'active');
+  if (ideas) for (const slug of ideaSlugs(top, ideas)) {
+    const i = loadIdea(top, slug, {}, changes, ideas);
+    if (!['not started', 'started'].includes(i.state)) continue;
+    if (i.changes?.length === 1 && active.some(c => c.name === i.changes[0].name)) continue;   // carried on as its one change: listed as the change
+    entries.push({kind: 'idea', name: slug});
+  }
+  for (const c of active) entries.push({kind: 'change', name: c.name});
+  return {repository: top, entries: entries.map(e => {
+    const f = findSessions(`${e.kind} ${e.name}`, top);
+    const pl = f.planner ? f.sessions.find(s => s.reference === f.planner) : null;
+    return {...e, status: statusOf(top, e.kind, e.name), planner: pl ? {reference: pl.reference, name: pl.name, state: pl.state, lastReply: pl.lastReply} : null, plannerNote: f.plannerNote};
+  })};
+}
+export function showOverview(v) {
+  return [`repository: ${v.repository}`, ...(v.entries.length ? [] : ['nothing is underway']), ...v.entries.map(e => [``, `${e.kind} ${e.name}`, `  status: ${e.status}`,
+    e.planner ? `  planner session: ${e.planner.name ?? e.planner.reference} (${e.planner.state}), open with: ${e.planner.reference}` : `  planner session: ${e.plannerNote}`,
+    ...(e.planner?.lastReply ? ['  last reply:', ...e.planner.lastReply.split('\n').map(l => `    ${l}`)] : [])].join('\n'))].join('\n');
 }
 
 // ---- start (design D4) ----
@@ -241,18 +282,9 @@ export function startEffects({options: o, plan}, env = process.env) {
   const sent = AD.deliver(ref, packet, env);
   if (!sent.ok) return {result: 'uncertain', reference: ref, marker: l.marker, detail: `the session started, but the packet's delivery ${sent.unknown ? 'has an unknown outcome' : `failed: ${sent.detail}`}`, packet};
   const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings};
-  if (o.replaces) out.replaced = closeReplaced(o.replaces, me, env);
+  if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;
 }
-// --replaces: the replaced session is closed under close's conditions (filled in by task 4.4).
-function closeReplaced(reference, me, env) {
-  const h = AD.hostSession(reference, env);
-  if (h.state === 'closed') return 'already-closed';
-  if (h.state !== 'idle') return `left: it is ${h.state}`;
-  const c = AD.stopAndArchive(reference, env);
-  return c.ok ? 'closed' : `left: ${c.detail}`;
-}
-
 export function showStart(r, items) {
   const lines = [r.result];
   if (r.result === 'started') lines.push(`reference: ${r.reference}`, `name: ${r.name}`, `place: ${r.place}`, `pair: ${r.pair}`,
@@ -271,9 +303,273 @@ function startMain(argv) {
   const json = argv.includes('--json');
   if (argv.includes('--help')) { console.log(withContract(`usage: ${START_USAGE}`, 'session')); process.exit(0); }
   const c = startChecks(argv);
-  if (!c.problems.length && c.options.wait) c.problems.push({code: 'not-built', fix: '--wait is not built yet; start without it, then run osgk session wait'});
   const r = c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c);
-  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items));
+  if (r.result === 'started' && c.options.wait) r.wait = doWait([r.reference], {ceiling: c.options.ceiling ? Number(c.options.ceiling) : null});
+  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items) + (r.wait ? '\n' + Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`).join('\n') : ''));
   process.exit(r.result === 'started' ? 0 : 1);
 }
-main();
+// ---- return, send, wait, close, branch (design D5, D7) ----
+const SLICE_MS = 30000, CALL_MS = 10 * 60000, STALL_MS = 5 * 60000, IDLE_WAIT_MS = 30000;
+const clock = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
+// Options of the form --name value, and the positional words. Unknown options are problems.
+function opts(argv, valued, flags = ['--json']) {
+  const o = {}, pos = [], bad = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (flags.includes(a)) o[a.slice(2)] = true;
+    else if (valued.includes(a)) { if (argv[i + 1] === undefined || argv[i + 1].startsWith('--')) bad.push(`missing-option (retry-safe): ${a} needs a value`); else o[a.slice(2)] = argv[++i]; }
+    else if (a.startsWith('--')) bad.push(`unknown-option (retry-safe): ${a} is not an option${nearest(a, [...valued, ...flags])}`);
+    else pos.push(a);
+  }
+  return {o, pos, bad};
+}
+const nearest = (a, known) => { const n = known.filter(k => distanceOf(a, k) <= 2); return n.length === 1 ? `; did you mean ${n[0]}?` : ''; };
+import {distance as distanceOf} from './lib/session-ops.mjs';
+const sameRepo = (a, b) => !!a && !!b && AD.commonDir(a) === AD.commonDir(b);
+// Waits up to `ms` for the harness to report the session idle. true when it did.
+function waitIdle(reference, ms, env, c = clock) {
+  const end = c.now() + ms;
+  for (;;) {
+    if (AD.hostSession(reference, env).state === 'idle') return true;
+    if (c.now() >= end) return false;
+    c.sleep(Math.min(500, Math.max(1, end - c.now())));
+  }
+}
+// D7's four steps for a destination in a turn. {result: 'delivered'|'queued', note?}
+export function deliverOrQueue(reference, delivery, env = process.env, c = clock) {
+  const path = AD.queueDelivery(reference, delivery, env);
+  if (AD.isBusy(reference, env)) return {result: 'queued'};
+  const taken = AD.take(path);
+  if (!taken) return {result: 'queued'};
+  if (!waitIdle(reference, Number(env.OSGK_IDLE_WAIT_MS) || IDLE_WAIT_MS, env, c)) { AD.putBack(taken, path); return {result: 'queued', note: 'the harness did not report the session idle in time; the packet is delivered when it next settles'}; }
+  const sent = AD.deliver(reference, delivery.packet, env);
+  if (!sent.ok) { AD.putBack(taken, path); return {result: 'queued', note: `the delivery failed (${sent.detail}); the packet is delivered when the session next settles`}; }
+  AD.dropTaken(taken);
+  return {result: 'delivered'};
+}
+
+export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
+  const {o, bad} = opts(argv, ['--target', '--commit', '--text-file', '--by', '--approval', '--covered-by', '--action']);
+  if (o.target !== undefined && !/^(idea|change) [a-z0-9]+(-[a-z0-9]+)*$/.test(o.target)) bad.push(`bad-target (retry-safe): "${o.target}" is not "idea <slug>" or "change <name>"`);
+  if (o['text-file'] !== undefined && !['owner', 'agent'].includes(o.by)) bad.push('missing-option (retry-safe): --text-file needs --by owner or --by agent');
+  const me = caller(env);
+  if (!me.reference) bad.push('no-caller-reference (stop): the caller\'s own reference cannot be read');
+  if (bad.length) return {result: 'refused', problems: bad};
+  let text = null;
+  if (o['text-file']) { try { text = readFileSync(resolvePath(cwd, o['text-file']), 'utf8'); } catch { return {result: 'refused', problems: [`missing-option (retry-safe): --text-file ${o['text-file']} cannot be read`]}; } }
+  const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
+  const [kind, name] = (o.target ?? '').split(' ');
+  const commit = o.commit ?? (o.target ? branchTip(repo, kind === 'change' ? `change/${name}` : 'ideas').tip : gitRun(repo, ['rev-parse', 'HEAD'])?.trim());
+  const packet = composePacket('return', {from: me.reference, target: o.target, action: o.action, repo, branch: o.target ? (kind === 'change' ? `change/${name}` : 'ideas') : null,
+    commitOfResult: commit, task: text, taskBy: o.by, note: o.target ? null : 'this is a return to the session that started the sender'});
+  const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
+  let dest;
+  if (o.target) {
+    const f = findSessions(o.target, repo, me);
+    const open = f.sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.label?.target === o.target && s.profile === 'planner');
+    if (open.length > 1) return done({result: 'left-in-records', reason: `more than one session claims ${o.target}: ${open.map(s => s.reference).join(', ')}`});
+    if (!open.length) {
+      if (me.reference && f.sessions.some(s => s.reference === me.reference && s.profile === 'planner')) return done({result: 'self'});
+      const action = o.action ?? null;
+      if (!action) return done({result: 'left-in-records', reason: `no planner session of ${o.target} is open, and no --action names the action a fresh one would enter`});
+      const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
+      const chk = startChecks(args, {env, cwd});
+      if (chk.problems.length) return done({result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)});
+      chk.plan.packet = packet;
+      const r = startEffects(chk, env);
+      return done(r.result === 'started' ? {result: 'started-fresh', reference: r.reference, name: r.name} : {result: 'left-in-records', reason: `the fresh start was ${r.result}: ${r.detail ?? r.problems?.map(p => p.code).join(', ')}`});
+    }
+    dest = open[0].reference;
+  } else {
+    dest = readSession(me.reference, me).startedBy ?? null;
+    if (!dest) return done({result: 'left-in-records', reason: 'the caller\'s stored state names no session that started it'});
+  }
+  if (dest === me.reference) return done({result: 'self'});
+  const h = AD.hostSession(dest, env);
+  if (h.state === 'closed' || h.state === 'missing') return done({result: 'left-in-records', reason: `the destination ${dest} is ${h.state}`});
+  if (!sameRepo(h.place, repo)) return done({result: 'left-in-records', reason: `the destination ${dest} works in another repository (${h.place})`});
+  if (h.state === 'idle' && !AD.isBusy(dest, env)) {
+    const sent = AD.deliver(dest, packet, env);
+    return done(sent.ok ? {result: 'delivered', reference: dest} : {result: 'left-in-records', reason: `the harness refused the delivery: ${sent.detail}`});
+  }
+  const q = deliverOrQueue(dest, {packet, from: me.reference, kind: 'return'}, env, c);
+  return done({...q, reference: dest});
+}
+
+export function doSend(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
+  const {o, pos, bad} = opts(argv, ['--text-file', '--by', '--target', '--action'], ['--json', '--wait']);
+  const ref = pos[0];
+  if (!ref) bad.push('missing-option (retry-safe): send needs the session\'s reference');
+  if (!!o['text-file'] === !!o.target) bad.push('missing-option (retry-safe): pass --text-file <file> --by <owner|agent>, or --target with --action');
+  if (o['text-file'] && !['owner', 'agent'].includes(o.by)) bad.push('missing-option (retry-safe): --text-file needs --by owner or --by agent');
+  if (o.target && (!/^(idea|change) [a-z0-9]+(-[a-z0-9]+)*$/.test(o.target) || !actionIds().includes(o.action ?? ''))) bad.push('bad-target (retry-safe): a route\'s packet needs a valid --target and --action');
+  const me = caller(env);
+  if (!me.reference) bad.push('no-caller-reference (stop): the caller\'s own reference cannot be read');
+  if (bad.length) return {result: 'refused', problems: bad};
+  let text = null;
+  if (o['text-file']) { try { text = readFileSync(resolvePath(cwd, o['text-file']), 'utf8'); } catch { return {result: 'refused', problems: [`missing-option (retry-safe): --text-file ${o['text-file']} cannot be read`]}; } }
+  const s = readSession(ref, me);
+  if (s.state !== 'missing' && s.startedBy !== me.reference) return {result: 'refused', problems: [`not-started-by-caller (stop): ${ref} was not started by this session (started by ${s.startedBy ?? 'unknown'})`]};
+  if (s.state === 'missing' || s.state === 'closed') return {result: 'not-delivered', reason: `the session is ${s.state}`};
+  if (s.state === 'running' || AD.isBusy(ref, env)) return {result: 'not-delivered', reason: 'the session is in a turn'};
+  const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
+  const [kind, name] = (o.target ?? '').split(' ');
+  const packet = composePacket('send', {from: me.reference, target: o.target, action: o.action, repo,
+    branch: o.target ? (kind === 'change' ? `change/${name}` : branchTip(repo, 'ideas').ref ? 'ideas' : null) : null,
+    commit: o.target && kind === 'change' ? branchTip(repo, `change/${name}`).tip : null, task: text, taskBy: o.by});
+  const sent = AD.deliver(ref, packet, env);
+  if (!sent.ok) return {result: 'not-delivered', reason: `the harness cannot deliver into it: ${sent.detail}`};
+  const r = {result: 'delivered', reference: ref};
+  if (o.wait) r.wait = doWait([ref], {env, c, me});
+  return r;
+}
+
+// wait: per reference, finished | running | stalled | failed. Time is passed in (`c`).
+export function doWait(refs, {env = process.env, c = clock, me = caller(env), ceiling = null, callMs = CALL_MS, sliceMs = SLICE_MS} = {}) {
+  const who = me.reference ?? 'owner', start = c.now(), out = {};
+  for (const r of refs) AD.mark(r, `waiting-${who}`, '', env);
+  try {
+    let left = [...refs];
+    for (;;) {
+      for (const ref of [...left]) {
+        const res = waitOnce(ref, {env, c, who, ceiling});
+        if (res) { out[ref] = res; left = left.filter(x => x !== ref); }
+      }
+      if (!left.length) break;
+      if (c.now() - start >= callMs) { for (const ref of left) out[ref] = {result: 'running'}; break; }
+      c.sleep(Math.min(sliceMs, 2000, Math.max(1, callMs - (c.now() - start))));
+    }
+  } finally { for (const r of refs) AD.unmark(r, `waiting-${who}`, env); }
+  for (const [ref, r] of Object.entries(out)) if (r.result === 'finished' || r.result === 'failed') {
+    for (const p of AD.deliveries(who, env)) { const d = (() => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } })(); if (d?.kind === 'notice' && d.from === ref) { try { unlinkSync(p); } catch {} } }
+  }
+  return out;
+}
+import {unlinkSync} from 'node:fs';
+function waitOnce(ref, {env, c, who, ceiling}) {
+  const h = AD.hostSession(ref, env);
+  if (h.state === 'missing') return {result: 'failed', reason: 'the session is missing'};
+  const file = findSessionFile(ref, h.place, env);
+  const settling = AD.deliveries(ref, env).length > 0 || AD.marked(ref, 'settling', env);
+  if ((h.state === 'idle' || h.state === 'closed') && !AD.isBusy(ref, env) && !settling) {
+    AD.unmark(ref, `wait-${who}.json`, env);
+    if (AD.endedInError(file)) return {result: 'failed', reason: 'the session ended in an error', lastReply: hostLastReply(ref, file, env)};
+    return {result: 'finished', lastReply: hostLastReply(ref, file, env)};
+  }
+  const now = c.now(), size = AD.recordSize(ref, file, env);
+  const rec = AD.readMark(ref, `wait-${who}.json`, env) ?? {since: now, size, grewAt: now};
+  if (size !== rec.size) { rec.size = size; rec.grewAt = now; }
+  AD.mark(ref, `wait-${who}.json`, rec, env);
+  const stored = currentState({reference: ref, file}, env).state;
+  const ceil = (ceiling ?? stored?.ceiling ?? null);
+  if (ceil && now - rec.since >= ceil * 60000) { AD.stop(ref, env); AD.unmark(ref, `wait-${who}.json`, env); return {result: 'failed', reason: `still running at its ceiling of ${ceil} minutes; it was stopped`}; }
+  if (now - rec.grewAt >= STALL_MS) return {result: 'stalled', reason: `the record has not grown for ${Math.round((now - rec.grewAt) / 60000)} minutes`};
+  return null;
+}
+
+// close: F's four conditions; renames, stops, archives; the target's workspace when nothing is left open in it.
+export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
+  const {o, pos, bad} = opts(argv, ['--owner-words'], ['--json', '--after-wait']);
+  const me = caller(env);
+  if (bad.length) return {result: 'refused', problems: bad};
+  const ref = pos[0] ?? null;
+  if (!ref) {
+    if (!me.reference) return {result: 'refused', problems: ['no-caller-reference (stop): the caller\'s own reference cannot be read']};
+    AD.mark(me.reference, 'closing', '', env);
+    const s = readSession(me.reference, me);
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'close-self', me.reference, s.name ?? ''], {detached: true, stdio: 'ignore', env});
+    child.unref();
+    return {result: 'closed', reference: me.reference, note: 'the calling session is closed once this turn ends'};
+  }
+  const s = readSession(ref, me);
+  if (s.state === 'missing') return {result: 'left', reference: ref, reason: 'the session is missing'};
+  if (s.state === 'closed') return {result: 'already-closed', reference: ref};
+  const words = o['owner-words'] ?? '';
+  const named = !!words && (words.includes(ref) || (s.name && words.includes(s.name)));
+  const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
+  const myTarget = me.reference ? readSession(me.reference, me).label?.target ?? null : null;
+  const ofMine = myTarget && s.label?.target === myTarget && ['worker', 'executor'].includes(s.profile)
+    && findSessions(myTarget, repo, me).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
+  const mineStarted = s.startedBy && s.startedBy === me.reference;
+  const why = mineStarted && (s.state === 'idle' || o['after-wait']) ? 'the caller started it' : ofMine && s.state === 'idle' ? 'a finished session of the caller\'s target'
+    : named ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
+  if (s.state === 'running' && !(mineStarted && o['after-wait'])) return {result: 'refused', problems: [`running (stop): ${ref} is in a turn; close it when its turn ends, or pass --after-wait for a session you started whose wait ended badly`]};
+  if (!why) return {result: 'refused', problems: [`not-closable (owner-action): none of close's conditions holds for ${ref} (${s.profile ?? 'no profile'}, started by ${s.startedBy ?? 'unknown'}); the owner's words naming it (--owner-words) are needed`]};
+  AD.mark(ref, 'closing', '', env);
+  const r = closeOne(ref, s, env);
+  return {...r, reason: why};
+}
+function closeOne(ref, s, env) {
+  if (s.name && !s.name.startsWith('closed · ')) AD.rename(ref, `closed · ${s.name}`.slice(0, 120), env);
+  const a = AD.stopAndArchive(ref, env);
+  if (!a.ok) return {result: 'left', reference: ref, reason: a.detail};
+  const out = {result: 'closed', reference: ref};
+  if (s.profile === 'planner' && s.label?.target) {
+    const d = deriveRepo(gitRun, s.place ?? process.cwd());
+    const w = AD.archiveTargetWorkspaces(s.label.target, d.primary ?? s.place, env);
+    out.workspace = w.archived.length ? `archived ${w.archived.join(', ')}` : `kept: ${w.left ?? 'none found'}`;
+  }
+  return out;
+}
+// The detached process of a close with no reference: waits for the caller's turn to end, then closes it.
+function closeSelf(ref, name, env = process.env) {
+  const end = Date.now() + 6 * 3600000;
+  while (Date.now() < end) { if (AD.hostSession(ref, env).state === 'idle' && !AD.isBusy(ref, env)) break; AD.sleepMs(2000); }
+  closeOne(ref, {name, ...readSession(ref, {reference: null})}, env);
+}
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+// branch: start's checks, then the adapter is asked to copy the session. The Paseo adapter cannot.
+export function doBranch(argv, {env = process.env, cwd = process.cwd()} = {}) {
+  const ref = argv[0] && !argv[0].startsWith('--') ? argv[0] : null;
+  if (!ref) return {result: 'refused', problems: ['missing-option (retry-safe): branch needs the reference of the session to copy']};
+  const rest = argv.slice(1);
+  if (rest.includes('--profile')) return {result: 'refused', problems: ['bad-profile (retry-safe): branch takes the profile of the session it copies; remove --profile']};
+  const me = caller(env), s = readSession(ref, me);
+  if (s.state === 'missing') return {result: 'refused', problems: [`missing (stop): ${ref} is missing`]};
+  if (ref !== me.reference && (s.startedBy !== me.reference || s.state !== 'idle')) return {result: 'refused', problems: [`not-copyable (stop): ${ref} is not the caller, nor an idle session the caller started`]};
+  const chk = startChecks(['--profile', s.profile ?? 'worker', ...rest], {env, cwd});
+  if (chk.problems.length) return {result: 'refused', problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`), packet: chk.plan.packet};
+  return {result: 'cannot-branch', reason: 'the harness cannot copy a session\'s conversation; start a fresh session (sessions.context, "When neither can be done")', packet: chk.plan.packet};
+}
+
+const showOp = (r) => {
+  const lines = [r.result];
+  for (const [k, v] of Object.entries(r)) {
+    if (['result', 'packet', 'problems', 'wait'].includes(k) || v === undefined || v === null) continue;
+    lines.push(`${k === 'lastReply' ? 'last reply' : k}: ${v}`);
+  }
+  for (const p of r.problems ?? []) lines.push(p);
+  if (r.wait) for (const [ref, w] of Object.entries(r.wait)) lines.push(`wait ${ref}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`);
+  if (r.packet && !['delivered', 'started-fresh', 'self'].includes(r.result)) lines.push('', 'packet:', r.packet);
+  return lines.join('\n');
+};
+const runOp = (fn, ok) => argv => {
+  const json = argv.includes('--json');
+  if (argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(0); }
+  const r = fn(argv.filter(a => a !== '--json'));
+  console.log(json ? JSON.stringify(r, null, 2) : showOp(r));
+  process.exit(ok.includes(r.result) ? 0 : 1);
+};
+function waitMain(argv) {
+  const {o, pos, bad} = opts(argv, ['--ceiling']);
+  if (argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(0); }
+  if (!pos.length) bad.push('missing-option (retry-safe): wait needs one or more references');
+  if (o.ceiling !== undefined && !/^[1-9]\d*$/.test(o.ceiling)) bad.push('missing-option (retry-safe): --ceiling is a whole number of minutes');
+  if (bad.length) { console.log(o.json ? JSON.stringify({result: 'refused', problems: bad}) : ['refused', ...bad].join('\n')); process.exit(1); }
+  const out = doWait(pos, {ceiling: o.ceiling ? Number(o.ceiling) : null});
+  if (o.json) console.log(JSON.stringify(out, null, 2));
+  else console.log(Object.entries(out).map(([ref, w]) => [`${ref}: ${w.result}`, ...(w.reason ? [`  reason: ${w.reason}`] : []), ...(w.lastReply ? ['  last reply:', ...w.lastReply.split('\n').map(l => `    ${l}`)] : [])].join('\n')).join('\n'));
+  process.exit(Object.values(out).every(w => w.result === 'finished') ? 0 : 1);
+}
+const OPS = {
+  start: startMain,
+  return: runOp(argv => doReturn(argv), ['delivered', 'queued', 'started-fresh', 'self']),
+  send: runOp(argv => doSend(argv), ['delivered']),
+  wait: waitMain,
+  close: runOp(argv => doClose(argv), ['closed', 'already-closed']),
+  branch: runOp(argv => doBranch(argv), []),
+  'close-self': argv => closeSelf(argv[0], argv[1]),
+};
+if (process.argv[1] && resolvePath(process.argv[1]) === fileURLToPath(import.meta.url)) main();

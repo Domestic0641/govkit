@@ -123,7 +123,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 4. The other operations
 
-- [ ] 4.1 Write `return` as design D5's table gives it, with the
+- [x] 4.1 Write `return` as design D5's table gives it, with the
   planner found through `findSessions`, the same-repository check, the
   fresh planner session through `start`, and the marker that a return
   was made. For a `running` destination follow the four steps of design
@@ -132,20 +132,20 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   `left-in-records` instead and say so in `design-gaps.md`. Proof: group
   4 of `check-interface` has one case for each row, across two
   worktrees, to the starter, and to another repository.
-- [ ] 4.2 Write `send` as design D5 gives it. Proof: group 7 covers
+- [x] 4.2 Write `send` as design D5 gives it. Proof: group 7 covers
   `delivered`, each reason of `not-delivered`, and `refused` for a
   session the caller did not start.
-- [ ] 4.3 Write `wait` as design D5 gives it, with time passed in for
+- [x] 4.3 Write `wait` as design D5 gives it, with time passed in for
   the checker, the waiting mark of design D7 written when a call begins
   and removed when it ends, and a queued notice removed on `finished` or
   `failed`. Proof: group 7 covers the four results, two references in one call, a wait
   continued over two calls that reports `stalled` from the first call's
   record size, an error ending, and a ceiling that stops the session.
-- [ ] 4.4 Write `close` as design D5 gives it, from v1's `closeSource`,
+- [x] 4.4 Write `close` as design D5 gives it, from v1's `closeSource`,
   with the workspace archive only if task 1.4 allowed it. Proof: group 7
   covers each of F's four conditions, a `running` session refused,
   `--after-wait`, the caller itself, and the four results.
-- [ ] 4.5 Write `branch` and the overview as design D5 gives them, and
+- [x] 4.5 Write `branch` and the overview as design D5 gives them, and
   update `K/bin/osgk.mjs`'s line for `session` and the usage. Change
   `check-session` only where it asserts that an operation is not built.
   Proof: group 7 covers `cannot-branch` after `start`'s refusals; group

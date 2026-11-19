@@ -183,3 +183,9 @@ export function composePacket(kind, f) {
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }
+
+// The action a route leads to: the route named `route` of action `action` in F's catalogue. null when either is unknown.
+export function routeLeadsTo(action, route) {
+  const a = doc().actions.find(x => x.id === action);
+  return a?.routes.find(r => r.name === route)?.to ?? null;
+}

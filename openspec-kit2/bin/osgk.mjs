@@ -12,7 +12,7 @@ const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // command → [script, arguments put first, what it does]
 export const COMMANDS = {
   'session-label': ['session-label.mjs', [], 'show, set or clear the session\'s label'],
-  'session': ['session.mjs', [], 'read a session, or find a target\'s sessions (read [<reference>], find <target>)'],
+  'session': ['session.mjs', [], 'start, send, return, wait, close, branch, read and find sessions; find with no target gives the overview'],
   'model-roles': ['model-roles.mjs', [], 'the model pair for a profile, with the launch and adapter settings'],
   'rule': ['rule.mjs', [], 'print rules or preamble topics in full'],
   'follow-up': ['follow-up.mjs', [], 'add, list, point, finish or drop follow-up items'],

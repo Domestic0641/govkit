@@ -43,7 +43,8 @@ if(a[0]==='provider'&&a[1]==='ls')out(d.providers);
 if(a[0]==='provider'&&a[1]==='models')out(d.models);
 if(a[0]==='project'&&a[1]==='ls')out(d.projects);
 if(a[0]==='project'&&a[1]==='create'){const p={projectId:'prj_'+(d.projects.length+1),name:require('path').basename(a[2]),kind:'git',path:a[2]};d.projects.push(p);save();out(p)}
-if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces);
+if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived));
+if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
 const ag=Object.values(d.agents);
 if(a[0]==='run'){d.runs++;const mode=Array.isArray(d.run)?(d.run[d.runs-1]||'ok'):(d.run||'ok');
@@ -122,6 +123,16 @@ await group(1, 'usage and help: model-roles and session', async () => {
   expect(p, j?.pair?.thinking === 'medium' && j.settings.launchApproval.value === 'always-ask', '--json does not give the pair and the setting');
   r = node('bin/session.mjs', ['start', '--help'], {env});
   expect(p, r.status === 0 && r.out.startsWith('usage: ') && r.out.includes('--covered-by'), `session start --help: ${r.status}`);
+  for (const op of ['send', 'return', 'wait', 'close', 'branch', 'read', 'find']) {
+    r = node('bin/session.mjs', [op, '--help'], {env});
+    expect(p, r.status === 0 && r.out.startsWith('usage: ') && r.out.includes(` ${op} `), `session ${op} --help: ${r.status} ${first(r)}`);
+  }
+  for (const op of ['send', 'return', 'close', 'wait']) {
+    r = node('bin/session.mjs', [op, '--frob'], {env: {...env, PASEO_AGENT_ID: 'me'}});
+    expect(p, r.status === 1 && /unknown-option \(retry-safe\): --frob/.test(r.out), `session ${op} --frob: ${r.status} ${first(r)}`);
+  }
+  r = node('bin/osgk.mjs', ['session', 'wait', '--help'], {env});
+  expect(p, r.status === 0 && r.out.startsWith('usage: osgk session '), `osgk session wait --help: ${first(r)}`);
   r = node('bin/session.mjs', ['frob'], {env});
   expect(p, r.status === 2 && /unknown operation/.test(r.err), `an unknown operation: ${r.status}`);
   r = node('bin/session.mjs', [], {env});
@@ -215,12 +226,12 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   r = start([...ok, '--unit', 'u2']);
   expect(p, r.status === 0 && stub.data().workspaces.length === 1, `a second unit, in the workspace found: ${r.status} ${first(r)}`);
   // --replaces closes the replaced session once the new one has started.
-  r = start([...ok, '--replaces', 'agent-1']);
+  r = start([...ok, '--unit', 'u3', '--replaces', 'agent-1']);
   expect(p, r.status === 0 && /replaced session: closed/.test(r.out) && stub.data().agents['agent-1'].archived, `--replaces: ${r.out}`);
   // A failed place check: the session is stopped and closed, nothing is delivered.
   stub.set({cwdOverride: primary});
   const n0 = stub.calls().length;
-  r = start([...ok, '--unit', 'u3']);
+  r = start([...ok, '--unit', 'u4']);
   const after = stub.calls().slice(n0).map(c => c[0]), newest = Object.keys(stub.data().agents).at(-1);
   expect(p, r.status === 1 && has(r, 'place-mismatch') && stub.data().agents[newest].archived && !after.includes('send') && after.slice(after.lastIndexOf('inspect')).filter(c => !['inspect'].includes(c)).join(',') === 'stop,archive',
     `a failed place check: ${first(r)} ${after.join(',')}`);
@@ -261,6 +272,230 @@ await group(3, 'start: a hung, killed or noisy launch, uncertain with the marker
   expect(p, x.r.status === 0 && x.runs === 2, `a launch that failed before a reference is tried once more: ${first(x.r)} runs ${x.runs}`);
   x = run('error');
   expect(p, x.r.status === 1 && x.runs === 2 && x.r.out.startsWith('uncertain'), `two attempts at most: runs ${x.runs}`);
+  return p;
+});
+
+// A world for return, send, wait and close: a scratch repository, a stub, a sessions folder and sessions in both.
+function world(name) {
+  const dir = join(TMP, name), repo = scratchRepo(dir), tmp = join(dir, 'tmp'), sess = join(dir, 'sessions'), home = join(dir, 'home');
+  for (const d of [tmp, sess, home]) mkdirSync(d, {recursive: true});
+  const stub = stubPaseo(join(dir, 'paseo'));
+  const env = {HOME: home, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: stub.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '5000', OSGK_IDLE_WAIT_MS: '300', PATH: process.env.PATH};
+  // agent(id, {cwd, status, state, reply, error}): a session in the stub and, with a state, its record.
+  const agent = (id, {cwd = repo.primary, status = 'idle', state = null, reply = null, error = false, profile} = {}) => {
+    const d = stub.data(), st = state ?? {};
+    d.agents[id] = {id, name: st.label ? `${st.label.target} · ${st.label.action} · ${st.profile}` : id, cwd, status, provider: 'pi', model: 'm', thinking: 'low',
+      labels: st.label ? {'osgk-target': st.label.target.replace(/ /g, '-'), 'osgk-profile': st.profile} : {}};
+    stub.set({agents: d.agents});
+    if (state) {
+      const fdir = join(sess, cwd.replace(/[/]/g, '-')); mkdirSync(fdir, {recursive: true});
+      const lines = [{type: 'session', version: 3, id, timestamp: '2026-11-18T00:00:00.000Z', cwd},
+        {type: 'custom', customType: 'osgk.session', id: 'e1', parentId: null, data: {schema: 'osgk-session/v1', reference: id, ...state}},
+        {type: 'message', id: 'e2', parentId: 'e1', message: {role: 'user', content: 'go'}},
+        ...(reply ? [{type: 'message', id: 'e3', parentId: 'e2', message: {role: 'assistant', content: [{type: 'text', text: reply}], ...(error ? {stopReason: 'error'} : {})}}] : [])];
+      writeFileSync(join(fdir, `x_${id}.jsonl`), lines.map(l => JSON.stringify(l)).join('\n') + '\n');
+    }
+  };
+  const op = (who, args, cwd = repo.wt, extra = {}) => node('bin/session.mjs', args, {env: {...env, PASEO_AGENT_ID: who, ...extra}, cwd});
+  return {dir, repo, tmp, sess, stub, env, agent, op};
+}
+const planner = t => ({label: {mode: 'GOVERNED', target: t, action: 'review.delivery'}, profile: 'planner', startedBy: null});
+const execState = (t, by) => ({label: {mode: 'GOVERNED', target: t, action: 'change.execute'}, profile: 'executor', startedBy: by});
+
+// Group 4: return (design D5's table, D7's four steps).
+await group(4, 'return: each row of the table, across worktrees, to the starter, to another repository, the four steps', async () => {
+  const p = [], A = await imp('bin/lib/session-adapter.mjs'), S = await imp('bin/session.mjs');
+  let w = world('g4a');
+  w.agent('plan-1', {state: planner('change add-x')}); w.agent('exec-1', {cwd: w.repo.wt, status: 'running', state: execState('change add-x', 'plan-1')});
+  let r = w.op('exec-1', ['return', '--target', 'change add-x']);
+  const tip = g(w.repo.primary, 'rev-parse', 'change/add-x').stdout.trim();
+  expect(p, r.status === 0 && r.out.startsWith('delivered') && w.stub.data().agents['plan-1'].sent?.[0].startsWith('[osgk session return] from exec-1') && w.stub.data().agents['plan-1'].sent[0].includes(`result: commit ${tip}`), `delivered across worktrees: ${first(r)}`);
+  expect(p, A.marked('exec-1', 'returned', {TMPDIR: w.tmp}), 'the return marker is not written');
+  // running with busy: queued, the file waits.
+  w.stub.set({agents: {...w.stub.data().agents, 'plan-1': {...w.stub.data().agents['plan-1'], status: 'running', sent: []}}});
+  A.mark('plan-1', 'busy', '', {TMPDIR: w.tmp});
+  r = w.op('exec-1', ['return', '--target', 'change add-x']);
+  expect(p, r.status === 0 && r.out.startsWith('queued') && A.deliveries('plan-1', {TMPDIR: w.tmp}).length === 1 && !w.stub.data().agents['plan-1'].sent.length, `queued: ${first(r)}`);
+  // running, busy gone, the harness never reports idle: put back, queued with the note.
+  A.unmark('plan-1', 'busy', {TMPDIR: w.tmp});
+  for (const f of A.deliveries('plan-1', {TMPDIR: w.tmp})) rmSync(f);
+  r = w.op('exec-1', ['return', '--target', 'change add-x']);
+  expect(p, r.out.startsWith('queued') && /did not report the session idle/.test(r.out) && A.deliveries('plan-1', {TMPDIR: w.tmp}).length === 1, `not idle in time: ${r.out.split('\n').slice(0, 3).join(' | ')}`);
+  for (const f of A.deliveries('plan-1', {TMPDIR: w.tmp})) rmSync(f);
+  // running, busy gone, idle within the wait (time passed in): delivered.
+  let t = 0, polls = 0;
+  const c = {now: () => t, sleep: ms => { t += ms; if (++polls === 3) w.stub.set({agents: {...w.stub.data().agents, 'plan-1': {...w.stub.data().agents['plan-1'], status: 'idle'}}}); }};
+  const q = S.deliverOrQueue('plan-1', {packet: 'P', from: 'exec-1', kind: 'return'}, {...w.env, OSGK_IDLE_WAIT_MS: '30000'}, c);
+  expect(p, q.result === 'delivered' && w.stub.data().agents['plan-1'].sent.at(-1) === 'P' && !A.deliveries('plan-1', {TMPDIR: w.tmp}).length, `idle in time: ${JSON.stringify(q)}`);
+  // The extension took the file first: the rename fails, queued, nothing sent by return.
+  const path = A.queueDelivery('plan-1', {packet: 'Q'}, {TMPDIR: w.tmp}); const taken = A.take(path);
+  expect(p, taken && A.take(path) === null, 'a delivery file can be taken twice');
+  // self: the caller is the planner.
+  r = w.op('plan-1', ['return', '--target', 'change add-x'], w.repo.primary);
+  expect(p, r.out.startsWith('self'), `self: ${r.out.split('\n').slice(0,3).join(' | ')}`);
+  // two planners claim the target.
+  w.agent('plan-2', {state: planner('change add-x')});
+  r = w.op('exec-1', ['return', '--target', 'change add-x']);
+  expect(p, r.status === 1 && r.out.startsWith('left-in-records') && /more than one session claims/.test(r.out) && /packet:/.test(r.out), `two planners: ${first(r)}`);
+  // to the starter, with no target; and the starter closed.
+  w = world('g4b');
+  w.agent('starter-1', {state: {label: null, profile: 'worker', startedBy: null}}); w.agent('work-1', {state: {label: null, profile: 'worker', startedBy: 'starter-1'}});
+  writeFileSync(join(w.dir, 'r.txt'), 'done: 3 files\n');
+  r = w.op('work-1', ['return', '--text-file', join(w.dir, 'r.txt'), '--by', 'agent']);
+  expect(p, r.out.startsWith('delivered') && w.stub.data().agents['starter-1'].sent?.[0].includes('task (written by the agent):\ndone: 3 files'), `to the starter: ${r.out.split('\n').slice(0,3).join(' | ')}`);
+  w.stub.set({agents: {...w.stub.data().agents, 'starter-1': {...w.stub.data().agents['starter-1'], archived: true}}});
+  r = w.op('work-1', ['return']);
+  expect(p, r.out.startsWith('left-in-records') && /is closed/.test(r.out), `starter closed: ${first(r)}`);
+  w.agent('lone-1', {state: {label: null, profile: 'worker', startedBy: null}});
+  expect(p, w.op('lone-1', ['return']).out.startsWith('left-in-records'), 'no starter recorded');
+  // another repository; the harness refuses the delivery.
+  w = world('g4c'); const other = scratchRepo(join(w.dir, 'other'));
+  w.agent('plan-o', {cwd: other.primary, state: planner('change add-x')}); w.agent('exec-o', {cwd: w.repo.wt, state: execState('change add-x', 'plan-o')});
+  r = w.op('exec-o', ['return', '--target', 'change add-x']);
+  expect(p, r.out.startsWith('left-in-records') && /another repository/.test(r.out), `another repository: ${first(r)} ${r.out.split('\n')[1]}`);
+  w = world('g4d');
+  w.agent('plan-1', {state: planner('change add-x')}); w.agent('exec-1', {cwd: w.repo.wt, state: execState('change add-x', 'plan-1')});
+  w.stub.set({fail: 'send'});
+  r = w.op('exec-1', ['return', '--target', 'change add-x']);
+  expect(p, r.out.startsWith('left-in-records') && /refused the delivery/.test(r.out), `the harness refuses: ${first(r)}`);
+  w.stub.set({fail: null});
+  // no planner open: started-fresh by start's checks; refused by the launch decision: left-in-records with the packet.
+  w.stub.set({agents: {...w.stub.data().agents, 'plan-1': {...w.stub.data().agents['plan-1'], archived: true}}});
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery']);
+  expect(p, r.out.startsWith('left-in-records') && /launch-not-approved/.test(r.out) && /packet:/.test(r.out), `fresh start not approved: ${first(r)}`);
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery', '--approval', 'yes, a new planner']);
+  const fresh = Object.values(w.stub.data().agents).find(a => a.prompt && a.cwd === w.repo.primary);
+  expect(p, r.status === 0 && r.out.startsWith('started-fresh') && fresh?.sent?.[0].startsWith('[osgk session return] from exec-1'), `started-fresh: ${r.out.split('\n').slice(0, 2).join(' | ')}`);
+  return p;
+});
+
+// Group 7: send, wait, close and branch.
+await group(7, 'send, wait (each result, two calls, the ceiling), close (each condition and result), branch', async () => {
+  const p = [], A = await imp('bin/lib/session-adapter.mjs'), S = await imp('bin/session.mjs');
+  const w = world('g7'), E = {TMPDIR: w.tmp};
+  w.agent('me-1', {state: planner('change add-x')});
+  w.agent('k-1', {cwd: w.repo.wt, state: execState('change add-x', 'me-1'), reply: 'all done'});
+  writeFileSync(join(w.dir, 'm.txt'), 'Also fix the typo.\n');
+  // send
+  let r = w.op('me-1', ['send', 'k-1', '--text-file', join(w.dir, 'm.txt'), '--by', 'owner'], w.repo.primary);
+  expect(p, r.status === 0 && r.out.startsWith('delivered') && w.stub.data().agents['k-1'].sent?.[0].includes("task (written by the owner):\nAlso fix the typo."), `send delivered: ${first(r)}`);
+  r = w.op('me-1', ['send', 'k-1', '--target', 'change add-x', '--action', 'change.execute'], w.repo.primary);
+  expect(p, r.out.startsWith('not-delivered') && /in a turn/.test(r.out), `send to a running session: ${first(r)}`);
+  w.stub.set({agents: {...w.stub.data().agents, 'k-1': {...w.stub.data().agents['k-1'], status: 'idle'}}});
+  r = w.op('me-1', ['send', 'k-1', '--target', 'change add-x', '--action', 'change.execute'], w.repo.primary);
+  expect(p, r.out.startsWith('delivered') && w.stub.data().agents['k-1'].sent[1].includes('enter the action: ./osgk rule change.execute'), `a route's packet: ${first(r)}`);
+  r = w.op('other-9', ['send', 'k-1', '--text-file', join(w.dir, 'm.txt'), '--by', 'agent'], w.repo.primary);
+  expect(p, r.status === 1 && r.out.startsWith('refused') && /not-started-by-caller/.test(r.out), `send by another: ${first(r)}`);
+  w.stub.set({agents: {...w.stub.data().agents, 'k-1': {...w.stub.data().agents['k-1'], status: 'idle'}}, fail: 'send'});
+  r = w.op('me-1', ['send', 'k-1', '--text-file', join(w.dir, 'm.txt'), '--by', 'agent'], w.repo.primary);
+  expect(p, r.out.startsWith('not-delivered') && /cannot deliver/.test(r.out), `send the harness refuses: ${first(r)}`);
+  w.stub.set({fail: null});
+  w.agent('k-gone', {state: execState('change add-x', 'me-1')}); w.stub.set({agents: {...w.stub.data().agents, 'k-gone': {...w.stub.data().agents['k-gone'], archived: true}}});
+  expect(p, w.op('me-1', ['send', 'k-gone', '--text-file', join(w.dir, 'm.txt'), '--by', 'agent'], w.repo.primary).out.startsWith('not-delivered'), 'send to a closed session');
+  // wait, with time passed in.
+  const env = {...w.env};
+  let t = 0, hook = () => {};
+  const c = {now: () => t, sleep: ms => { t += ms; hook(); }};
+  const set = (id, x) => w.stub.set({agents: {...w.stub.data().agents, [id]: {...w.stub.data().agents[id], ...x}}});
+  set('k-1', {status: 'running'});
+  let sawMark = false;
+  hook = () => { sawMark ||= A.marked('k-1', 'waiting-me-1', E); if (t >= 60000) set('k-1', {status: 'idle'}); };
+  A.queueDelivery('me-1', {packet: 'N', from: 'k-1', kind: 'notice'}, E);
+  let out = S.doWait(['k-1'], {env, c, me: {reference: 'me-1'}});
+  expect(p, out['k-1']?.result === 'finished' && out['k-1'].lastReply === 'all done' && sawMark && !A.marked('k-1', 'waiting-me-1', E), `finished: ${JSON.stringify(out)}`);
+  expect(p, !A.deliveries('me-1', E).length, 'the queued notice is not removed by a finished wait');
+  // running at the end of a call; continued over a second call, stalled from the first call's record size.
+  t = 0; set('k-1', {status: 'running'}); hook = () => {};
+  out = S.doWait(['k-1'], {env, c, me: {reference: 'me-1'}, callMs: 4 * 60000});
+  expect(p, out['k-1']?.result === 'running', `running: ${JSON.stringify(out)}`);
+  out = S.doWait(['k-1'], {env, c, me: {reference: 'me-1'}, callMs: 4 * 60000});
+  expect(p, out['k-1']?.result === 'stalled' && t >= 5 * 60000 && t < 8 * 60000, `stalled over two calls at ${t}: ${JSON.stringify(out)}`);
+  // two references in one call; a missing session; an error ending.
+  w.agent('k-err', {state: execState('change add-x', 'me-1'), reply: 'boom', error: true});
+  t = 0; out = S.doWait(['k-err', 'k-none'], {env, c, me: {reference: 'me-1'}});
+  expect(p, out['k-err']?.result === 'failed' && /error/.test(out['k-err'].reason) && out['k-none']?.result === 'failed' && /missing/.test(out['k-none'].reason), `two references: ${JSON.stringify(out)}`);
+  // the ceiling stops the session.
+  A.unmark('k-1', 'wait-me-1.json', E); t = 0; set('k-1', {status: 'running'});
+  let grow = 0; hook = () => { const f = join(w.sess, w.repo.wt.replace(/[/]/g, '-'), 'x_k-1.jsonl'); writeFileSync(f, readFileSync(f, 'utf8') + ' '.repeat(++grow)); };
+  out = S.doWait(['k-1'], {env, c, me: {reference: 'me-1'}, ceiling: 3});
+  expect(p, out['k-1']?.result === 'failed' && /ceiling/.test(out['k-1'].reason) && w.stub.calls().some(x => x[0] === 'stop' && x[1] === 'k-1'), `ceiling: ${JSON.stringify(out)}`);
+  hook = () => {};
+  // close: each condition and each result.
+  set('k-1', {status: 'idle', name: 'change add-x · change.execute · executor'});
+  r = w.op('me-1', ['close', 'k-1'], w.repo.primary);
+  expect(p, r.status === 0 && r.out.startsWith('closed') && /the caller started it/.test(r.out) && w.stub.data().agents['k-1'].name === 'closed · change add-x · change.execute · executor' && w.stub.data().agents['k-1'].archived, `close, condition 1: ${first(r)}`);
+  expect(p, w.op('me-1', ['close', 'k-1'], w.repo.primary).out.startsWith('already-closed'), 'already-closed');
+  expect(p, w.op('me-1', ['close', 'k-zzz'], w.repo.primary).out.startsWith('left'), 'left for a missing session');
+  // condition 2: a finished executor of the caller's target, named by the target's commits.
+  w.agent('k-2', {cwd: w.repo.wt, state: execState('change add-x', 'someone-else')});
+  g(w.repo.wt, 'commit', '-q', '--allow-empty', '-m', 'route', '-m', 'Osgk-Target: change/add-x\nOsgk-Session: executor k-2\nOsgk-From: change.execute');
+  r = w.op('me-1', ['close', 'k-2'], w.repo.primary);
+  expect(p, r.out.startsWith('closed') && /caller's target/.test(r.out), `close, condition 2: ${r.out.split('\n').join(' | ')}`);
+  // a running session is refused; --after-wait closes one the caller started.
+  w.agent('k-3', {state: execState('change add-x', 'me-1'), status: 'running'});
+  r = w.op('me-1', ['close', 'k-3'], w.repo.primary);
+  expect(p, r.status === 1 && r.out.startsWith('refused') && /in a turn/.test(r.out), `a running session: ${first(r)}`);
+  r = w.op('me-1', ['close', 'k-3', '--after-wait'], w.repo.primary);
+  expect(p, r.out.startsWith('closed') && w.stub.calls().some(x => x[0] === 'stop' && x[1] === 'k-3'), `--after-wait: ${first(r)}`);
+  // conditions 3 and 4: the owner's words; none holds: refused.
+  w.agent('plan-x', {state: planner('change add-x')}); w.agent('stray', {state: {label: null, profile: 'worker', startedBy: 'nobody'}});
+  expect(p, w.op('me-1', ['close', 'plan-x'], w.repo.primary).out.startsWith('refused'), 'a planner without the owner\'s words');
+  expect(p, w.op('me-1', ['close', 'stray'], w.repo.primary).out.startsWith('refused'), 'no condition holds');
+  r = w.op('me-1', ['close', 'stray', '--owner-words', 'yes close stray'], w.repo.primary);
+  expect(p, r.out.startsWith('closed') && /owner's words name it/.test(r.out), `condition 4: ${first(r)}`);
+  w.stub.set({workspaces: [{workspaceId: 'wks_t', project: 'primary', name: 'change add-x', cwd: w.repo.primary}], projects: [{projectId: 'prj_1', name: 'primary', path: w.repo.primary}]});
+  r = w.op('me-1', ['close', 'plan-x', '--owner-words', 'close plan-x, the old planner'], w.repo.primary);
+  expect(p, r.out.startsWith('closed') && /planner session the owner's words name/.test(r.out) && /workspace: kept: /.test(r.out), `condition 3, workspace kept while me-1 is open: ${r.out.split('\n').join(' | ')}`);
+  // the caller itself: closed once its turn ends, by a process that outlives the call; then the workspace is archived.
+  set('k-err', {archived: true});
+  r = w.op('me-1', ['close'], w.repo.primary);
+  let closedSelf = false;
+  for (let i = 0; i < 40 && !closedSelf; i++) { spawnSync('sleep', ['0.25']); closedSelf = !!w.stub.data().agents['me-1'].archived; }
+  expect(p, r.out.startsWith('closed') && /once this turn ends/.test(r.out) && closedSelf && A.marked('me-1', 'closing', E), `the caller itself: ${first(r)} ${closedSelf}`);
+  let archivedWs = false;
+  for (let i = 0; i < 20 && !archivedWs; i++) { spawnSync('sleep', ['0.25']); archivedWs = !!w.stub.data().workspaces[0].archived; }
+  expect(p, archivedWs, 'the target\'s workspace is not archived when its planner closes with nothing left open');
+  // branch: start's refusals first; then cannot-branch with the packet.
+  w.agent('b-1', {cwd: w.repo.wt, state: execState('change add-x', 'boss')});
+  r = w.op('boss', ['branch', 'b-1', '--target', 'change add-x', '--action', 'change.execute']);
+  expect(p, r.out.startsWith('refused') && /launch-not-approved/.test(r.out), `branch refused by start's checks: ${first(r)}`);
+  r = w.op('boss', ['branch', 'b-1', '--target', 'change add-x', '--action', 'change.execute', '--approval', 'y', '--unit', 'b']);
+  expect(p, r.status === 1 && r.out.startsWith('cannot-branch') && /\[osgk session start\]/.test(r.out), `cannot-branch: ${r.out.split('\n').slice(0, 2).join(' | ')}`);
+  return p;
+});
+
+// Group 8: the overview, from a scratch repository with two ideas and two changes (and one merged change, not listed).
+await group(8, 'the overview: two ideas and two changes, the status from the ledger, the planner session, nothing stored', async () => {
+  const p = [], R = await imp('bin/lib/records.mjs'), F = await imp('bin/lib/framework.mjs'), cat = R.catalogue();
+  const w = world('g8'), repo = w.repo.primary;
+  const doc = F.load(K), act = doc.actions.find(a => a.routes.some(r => r.to && doc.actions.some(b => b.id === r.to))), route = act.routes.find(r => doc.actions.some(b => b.id === r.to));
+  const spec = (record, kind, target, extra = {}) => ({record, kind, target, fields: {action: act.id, route: route.name, date: '2026-11-01', session: 's', source: 'x', purpose: 'y', authority: 'none needed', base: 'abc1234', summary: 'one line'},
+    props: Object.fromEntries(cat.def(record, kind).props.map(q => [q.name, q.values[0] ?? 'v'])), ...extra});
+  const put = (branch, path, text) => { g(repo, 'checkout', '-q', branch); mkdirSync(join(repo, dirname(path)), {recursive: true}); writeFileSync(join(repo, path), text); g(repo, 'add', '.'); g(repo, 'commit', '-qm', `add ${path}`); g(repo, 'checkout', '-q', 'main'); };
+  g(repo, 'worktree', 'remove', '--force', w.repo.wt);
+  let r = w.op('anyone', ['find'], repo);
+  expect(p, r.status === 1 && /^records-unreadable \(stop\): .*default branch unknown/.test(r.err), `no default branch: ${first(r)}`);
+  g(repo, 'remote', 'set-head', 'origin', 'main');
+  let led = R.appendEntry(cat, null, {...spec('change-ledger', 'origin', {change: 'add-x'}), props: {...spec('change-ledger', 'origin', {}).props, idea: 'none'}}).text;
+  put('change/add-x', 'openspec/changes/add-x/ledger.md', led);
+  g(repo, 'branch', 'change/add-y'); put('change/add-y', 'openspec/changes/add-y/proposal.md', 'p\n');
+  g(repo, 'branch', 'change/old'); put('change/old', 'old.txt', 'o\n'); g(repo, 'merge', '-q', '--no-edit', 'change/old'); g(repo, 'push', '-q', 'origin', 'main');
+  g(repo, 'checkout', '-q', '--orphan', 'ideas'); g(repo, 'rm', '-rqf', '.'); g(repo, 'commit', '-q', '--allow-empty', '-m', 'ideas'); g(repo, 'checkout', '-q', 'main');
+  for (const slug of ['one-a', 'two-b']) put('ideas', `ideas/${slug}/idea.md`, R.appendEntry(cat, null, {...spec('idea', 'intent', {idea: slug}), props: {}}).text);
+  w.agent('plan-x', {state: planner('change add-x'), reply: 'waiting for review'});
+  const before = spawnSync('find', [w.tmp, w.sess, '-type', 'f'], {encoding: 'utf8'}).stdout;
+  r = w.op('anyone', ['find', '--json'], repo);
+  let v = null; try { v = JSON.parse(r.out); } catch {}
+  const names = v?.entries.map(e => `${e.kind} ${e.name}`).sort().join(', ');
+  expect(p, r.status === 0 && names === 'change add-x, change add-y, idea one-a, idea two-b', `the entries: ${names ?? first(r)}`);
+  const x = v?.entries.find(e => e.name === 'add-x'), y = v?.entries.find(e => e.name === 'add-y');
+  expect(p, x?.status === route.to && y?.status === 'no route recorded', `the status: ${x?.status} / ${y?.status}`);
+  expect(p, x?.planner?.reference === 'plan-x' && x.planner.lastReply === 'waiting for review' && x.planner.state === 'idle' && y?.planner === null && y.plannerNote === 'no planner session is open', `the planner session: ${JSON.stringify(x?.planner)}`);
+  expect(p, v?.repository === repo, `the repository: ${v?.repository}`);
+  r = w.op('anyone', ['find'], repo);
+  expect(p, r.status === 0 && /^repository: /.test(r.out) && /open with: plan-x/.test(r.out) && /Contract \(framework\.md, command session\)/.test(r.out), `the text: ${first(r)}`);
+  expect(p, spawnSync('find', [w.tmp, w.sess, '-type', 'f'], {encoding: 'utf8'}).stdout === before, 'the overview stored something');
   return p;
 });
 

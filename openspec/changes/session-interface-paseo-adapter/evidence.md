@@ -252,3 +252,42 @@ Group 3 covers each launch outcome:
 - records, server, session and interface: each `0 problems`.
 
 `check-records` alone takes about 94 s.
+
+## Group 4: the other operations (tasks 4.1 to 4.5)
+
+**What was built** (`K/bin/session.mjs`, `K/bin/lib/session-adapter.mjs`, `K/bin/lib/session-ops.mjs`):
+- `return`: design D5's table and D7's four steps for a `running`
+  destination (`deliverOrQueue`), with the thirty-second wait kept (task
+  1.2 measured a lag under one second), the same-repository check
+  (common Git directory), a fresh planner session through `start`'s
+  checks and effects, and the `returned` marker.
+- `send`, `wait` (time passed in; `waiting-<caller>` mark; record size
+  kept in `wait-<caller>.json` between calls; queued notice removed on
+  `finished` or `failed`; the ceiling stops the session), `close` (F's
+  four conditions, `--after-wait`, the caller itself by a detached
+  process, the target's workspaces archived when a planner closes and no
+  open session carries the target), `branch` (`cannot-branch` after
+  `start`'s checks), and `find` with no target (the overview, through
+  `state.mjs` and the ledgers; status from the last route's destination).
+- `start --wait` waits in the same call; `--replaces` now closes through
+  `close` (the `--approval` words count as the owner's words).
+- The usage lists every operation; `osgk.mjs`'s `session` line names them.
+- `check-session`: only the not-built assertions for these operations
+  were removed.
+
+**Proof:** `check-interface` group 1 (help and an unknown option for each
+operation), group 4 (delivered across worktrees, queued with `busy`,
+queued when not idle in time, delivered when idle within the wait, a
+file taken once, `self`, two planners, to the starter, starter closed,
+no starter, another repository, the harness refusing, a fresh start
+refused and `started-fresh`), group 7 (send: delivered, each
+not-delivered reason, refused; wait: finished with the mark and the
+notice removed, running, stalled over two calls, two references, a
+missing session, an error ending, the ceiling; close: each condition,
+a running session refused, `--after-wait`, the caller itself, the four
+results, the workspace kept then archived; branch), group 8 (two ideas,
+two changes, a merged change left out, the status, the planner session,
+nothing stored, and a repository with no default branch refused).
+
+**Checkers:** framework: only the references line is not ok; records,
+server, session and interface: each `0 problems`.

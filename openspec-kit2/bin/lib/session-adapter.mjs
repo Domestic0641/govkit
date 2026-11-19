@@ -3,7 +3,7 @@
 // and makes the Paseo calls. The commands that use it (`session-label`, `session`, `follow-up`, `given`) name no harness.
 // Under Paseo the reference is `PASEO_AGENT_ID`; with no Paseo it is Pi's session id. `paseo` is found on PATH, or at
 // OSGK_PASEO_CLI. Node built-ins only.
-import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync, unlinkSync, statSync} from 'node:fs';
 import {homedir, tmpdir, userInfo} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -268,4 +268,73 @@ export function deliver(reference, packet, env = process.env) {
 export function stopAndArchive(reference, env = process.env) {
   const s = paseo(['stop', reference], env), a = paseo(['archive', reference], env);
   return a.ok ? {ok: true} : {ok: false, detail: (a.err || s.err).split('\n')[0] || 'archive failed'};
+}
+
+// ---- The files of design D7 in a session's request folder ----
+// busy: the session is in a turn (the extension writes it on before_agent_start and removes it first on agent_settled).
+// deliver-<n>.json: one packet queued for the end of the session's turn ({packet, from, kind}).
+// returned / closing: the session made a return, or is being closed, during this turn.
+// waiting-<caller>: the caller is waiting for this session now. wait-<caller>.json: the record size, kept between waits.
+const inDir = (reference, name, env) => join(requestDir(reference, env), name);
+export const isBusy = (reference, env = process.env) => existsSync(inDir(reference, 'busy', env));
+export function mark(reference, name, value = '', env = process.env) {
+  ensureDir(requestDir(reference, env));
+  writeFileSync(inDir(reference, name, env), typeof value === 'string' ? value : JSON.stringify(value), {mode: 0o600});
+}
+export const unmark = (reference, name, env = process.env) => { try { unlinkSync(inDir(reference, name, env)); return true; } catch { return false; } };
+export const marked = (reference, name, env = process.env) => existsSync(inDir(reference, name, env));
+export function readMark(reference, name, env = process.env) { try { return JSON.parse(readFileSync(inDir(reference, name, env), 'utf8')); } catch { return null; } }
+// Writes one delivery file, whole, then renamed into place. Returns its path.
+export function queueDelivery(reference, delivery, env = process.env) {
+  const dir = requestDir(reference, env); ensureDir(dir);
+  const n = `${Date.now()}`.padStart(15, '0') + String(process.pid % 100000).padStart(5, '0') + String(seq++).padStart(4, '0');
+  const tmp = join(dir, `.deliver-${n}.tmp`), path = join(dir, `deliver-${n}.json`);
+  writeFileSync(tmp, JSON.stringify(delivery), {mode: 0o600}); renameSync(tmp, path);
+  return path;
+}
+export function deliveries(reference, env = process.env) {
+  const dir = requestDir(reference, env);
+  try { return readdirSync(dir).filter(f => /^deliver-\d+\.json$/.test(f)).sort().map(f => join(dir, f)); } catch { return []; }
+}
+// Takes a delivery file by renaming it: whoever renames it first delivers it. null when another took it.
+export function take(path) {
+  const taken = path.replace(/\.json$/, `.taken-${process.pid}-${seq++}`);
+  try { renameSync(path, taken); return taken; } catch { return null; }
+}
+export const putBack = (taken, path) => { try { renameSync(taken, path); return true; } catch { return false; } };
+export function readTaken(taken) { try { return JSON.parse(readFileSync(taken, 'utf8')); } catch { return null; } }
+export const dropTaken = taken => { try { unlinkSync(taken); } catch {} };
+// The size of a session's record, for `wait`'s stall check: Pi's session file when it is known, else Paseo's log.
+export function recordSize(reference, file, env = process.env) {
+  if (file) { try { return statSync(file).size; } catch {} }
+  const r = paseo(['logs', reference], env);
+  return r.ok ? Buffer.byteLength(r.out) : null;
+}
+// Whether the record's last reply ended in an error (Pi's stopReason on the last assistant message).
+export function endedInError(file) {
+  if (!file || !existsSync(file)) return false;
+  const last = currentBranch(readEntries(file)).filter(e => e.type === 'message' && e.message?.role === 'assistant').pop();
+  return last?.message?.stopReason === 'error' || last?.message?.stopReason === 'aborted';
+}
+export const stop = (reference, env = process.env) => paseo(['stop', reference], env).ok;
+export const rename = (reference, name, env = process.env) => paseo(['agent', 'update', reference, '--name', name], env).ok;
+export const sleepMs = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+// The repository a folder belongs to (its common Git directory), to keep a return in one repository.
+export function commonDir(dir) {
+  const r = spawnSync('git', ['-C', dir, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'});
+  return r.status === 0 ? realOr(r.stdout.trim()) : null;
+}
+const realOr = p => { try { return realpathSync(p); } catch { return p; } };
+// A target's workspaces (its own and its worktree's), for the archive at close (L7, task 1.4). Only when no open session
+// carries the target's label. {archived: [ids], left?: reason}.
+export function archiveTargetWorkspaces(target, primary, env = process.env) {
+  const open = (json(paseo(['ls', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).filter(x => x.status !== 'closed');
+  if (open.length) return {archived: [], left: `${open.length} open session${open.length > 1 ? 's' : ''} still carr${open.length > 1 ? 'y' : 'ies'} the target`};
+  const project = projectFor(primary, env, {make: false});
+  if (!project.ok) return {archived: [], left: project.detail};
+  const list = json(paseo(['workspace', 'ls', '--json'], env)) ?? [];
+  const mine = list.filter(w => w.project === project.name && (w.name === target || w.name === `${target} · worktree`));
+  const archived = [];
+  for (const w of mine) if (paseo(['workspace', 'archive', w.workspaceId], env).ok) archived.push(w.workspaceId);
+  return {archived};
 }
