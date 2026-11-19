@@ -18,3 +18,33 @@
 
 The limitations are noted. Human Acceptance 1 is still pending with the
 owner.
+
+## Change Review round 2
+
+- **Delivery:** `f5d1108d` (tasks 6.1-6.5).
+- **Baseline:** `824ce3fb`.
+- **Provenance:** automatic.
+- **Coverage and rigor:** `bounded`, Focused. Stage 1 ran context-integrated.
+- **Stage 1 check of each round 1 finding:**
+  - **RF1:** disposal now sits in step 5, before the practice archive, as one
+    commit on **A**. Step 10 names that commit, and the "do not depend"
+    claim is removed.
+  - **RF2:** size and limits entries are removed, and plans name an allowed
+    test with `Allowed large test: <path>`, in both the skill and the
+    standard.
+  - **RF3:** the re-arm delay is clamped to between 1000 and 2147483647 ms,
+    with a test that the executor mutation-checked.
+  - **RF4:** both doc sentences are corrected.
+- **Independent rerun:**
+  - `node --test tests/integration-check.test.mjs tests/host-test-lock.test.mjs`:
+    34 pass, 0 fail.
+  - Strict validation: valid.
+  - `git diff --check` against the merge base: clean.
+- **New findings:** none.
+- **Acceptance preview:**
+  - AE-1 to AE-4 are satisfied (evidence.md, plus this rerun).
+  - Live checks: the disposal check is waived by the owner (B); the
+    `timed-out` wording needs none, because it is meaning-neutral.
+  - The full declared check runs at Change Complete.
+  - **HA-1 (the upgrade notes are actionable) is pending with the owner.**
+- **Result:** delivery verified; acceptance awaits HA-1.
