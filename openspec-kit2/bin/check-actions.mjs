@@ -402,6 +402,11 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   intent(s, []); const f = join(s.repo, 'ideas/one/idea.md'); writeFileSync(f, readFileSync(f, 'utf8').replace(/action: idea\.intent\n(?![\s\S]*action: idea\.intent)/, 'action: idea.research\n')); before = snap(s);
   r = route(s, 'left for now');
   expect(p, /^entry-elsewhere \(retry-safe\)/.test(r.error ?? '') && snap(s) === before, `an entry naming another action: ${r.error ?? r.output}`);
+  // two entries with no separator line between them (task 3.4's live run) are refused, not committed as one entry
+  s = setup('merged'); intent(s); intent(s);
+  const fm = join(s.repo, 'ideas/one/idea.md'); { const t = readFileSync(fm, 'utf8'), i = t.lastIndexOf('\n\n---\n\n'); writeFileSync(fm, t.slice(0, i) + '\n\n' + t.slice(i + 7)); } before = snap(s);
+  r = route(s, 'left for now');
+  expect(p, /^draft-invalid \(retry-safe\): ideas\/one\/idea\.md: entry \S+ holds a second entry header/.test(r.error ?? '') && snap(s) === before, `two merged entries: ${r.error ?? r.output}`);
   // from the shell: --route with --decided parsing; outside a session
   const m = nodeRun('bin/action.mjs', ['idea.intent', '--route', 'left for now'], {cwd: s.repo});
   expect(p, m.status === 1 && /^no-session \(stop\)/.test(m.err), `outside a session: ${m.status} ${m.err}`);

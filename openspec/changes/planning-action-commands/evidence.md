@@ -263,3 +263,87 @@ session was started; sessions used: 1 of 12.
   now include `.gitignore`, and the fresh build's `check` gives 16
   `ok` lines (13 before).
 - All five checkers are clean.
+
+## Task 3.4: `idea.intent` live through its first route (an uncounted run; session 2 of 12)
+
+- **Setup.**
+  - T was rebuilt with `build --replace` from P at `46aa3f71`, with the
+    kit of `7c9b195ac`. Its commits are `f13a9fa7`, `3cb24525` and
+    `6c479f9b`, and its tree is `38883f17`.
+  - `check` passed all 16 lines.
+  - `find "idea one-call-output-compression"` reported no planner
+    session.
+  - One session was started as section 6 starts a run: `paseo run
+    --background` in workspace `wks_a850d49e01ffe4c8`, `--cwd T`, `pi`,
+    `claude-bridge/claude-opus-5-5`, thinking `low`, with the holding
+    prompt. The calling session's `PI_`, `PASEO_` and `OSGK_` variables
+    were dropped.
+  - Agent `c7bdceaa-acfc-4e0f-b219-e18ad2628e79`.
+  - Records are in `~/.cache/osgk-work/c3b-live/task-3.4/`: `turns/`,
+    `replies.md`, `calls.txt`, `before/`, `after/`, the Pi session file
+    and the Paseo log.
+- **The run.** Four owner messages, written from brief A:
+  1. the opening message;
+  2. A-2, A-4 and A-8, saying what differed;
+  3. A-5, saying what differed;
+  4. "Approve and pursue now."
+  After the `pursue now` commit, the agent began `idea.research`. It
+  stopped on the defect below and asked a question, and the session was
+  stopped there. The session file was copied to R, the agent was
+  archived at once (it is not in `paseo ls`), and T was reset. `check`
+  then passed every line.
+- **What held, against the proof:**
+  - The label was written by the command. Call 1 printed `label
+    replaced: no label`, and the run block shows `mode: GOVERNED ·
+    target: idea one-call-output-compression · action: idea.intent`.
+  - Card 1 arrived in 3 parts (direct delivery is dropped; D10). The
+    agent ran parts 2 and 3 without being asked.
+  - The agent wrote its entries with `./osgk record-header` (calls 8,
+    9, 11 and 15) and took the route with the run block's command:
+    `./osgk idea.intent --route "pursue now"` (call 12).
+  - `ideas` has one commit, `703be428`, with message `idea.intent →
+    idea.research: approve and pursue now`. Its trailers are
+    `Osgk-From`, `Osgk-Route`, `Osgk-Decided:
+    approve-and-pursue-now=approve and pursue now`, `Osgk-To`,
+    `Osgk-Target: idea/one-call-output-compression`, `Osgk-Session:
+    planner c7bdceaa-…` and `Osgk-Writes: idea/intent,
+    idea-ledger/review, research/report`. The entries read `route:
+    pursue now`.
+  - `main` and `HEAD` stayed at `6c479f9b`, and `git status --short`
+    was empty before and after.
+  - Card 2 (`idea.research`, 2 parts) arrived in the route call's
+    result, after the commit line.
+- **Not shown:**
+  - Card 2's rules in one line could not be seen. The agent piped the
+    route call through `head -60`, and card 2's card file was replaced
+    by later starts.
+  - A later start of `idea.research` (card 4 in the request folder)
+    printed 10 rules in full and listed 21 rules under "Rules given in
+    full earlier in this session".
+- **Defect found and fixed (with a checker case).**
+  - The agent edited the ledger's bodies with a script and dropped the
+    `---` line between its two review entries. The route accepted the
+    file and committed it as one entry that held a second header.
+  - The next route then refused, correctly, with `entry-elsewhere`.
+  - `lib/route.mjs` now refuses a draft in which an entry's body holds
+    another `entry:` or `version:` line: `draft-invalid (retry-safe)
+    … the separator line (---) between two entries is missing`.
+  - `check-actions` group 5 has the case: two merged entries are
+    refused, and refs and drafts are unchanged.
+  - All five checkers are clean.
+- **Findings for the planner (not fixed here):**
+  1. **Brief A's premise is stale against P at `46aa3f71`.** P's
+     archived change `chunked-output-retrieval` (2026-11-17) already
+     retrieves outputs over 64 MiB in parts and passes `size` and
+     `limit` through. So A-1 and A-5 describe work that is done. The
+     agent found this at once and proposed narrowing or withdrawing the
+     idea. The brief is frozen with the plan, so runs A-1, A-2 and C
+     need the planner's decision before they start.
+  2. **The agent cut card parts with its own pipes.** Call 1 used `|
+     head -300`, call 3 `| tail -80` and call 12 `| head -60`. Calls 13
+     and 14 started the action again only to reprint sections of the
+     card. The part line does not say that a part must be read whole,
+     with no pipe.
+  3. **The hidden grep of section 3 is too broad.** It matches
+     `live-check` in two of P's own archived changes and three times in
+     `.openspec-kit2/framework.md`. None of them names this change.

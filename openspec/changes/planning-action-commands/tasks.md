@@ -130,7 +130,7 @@ return to the planner.
   group 8 of `check-session` where the third commit's content changed.
   Proof (Automated Evidence 8, the checker's part): group 11 passes;
   `check-session` is clean.
-- [ ] 3.4 Run `idea.intent` live through its first route, before the
+- [x] 3.4 Run `idea.intent` live through its first route, before the
   other commands are built. Rebuild T (`build --replace`), check it, and
   start one session as the protocol's section 6 starts a run, with brief
   A's opening message. Answer by brief A until the `pursue now` commit,

@@ -47,6 +47,9 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
   for (const d of mine) {
     const body = d.draftOf ? d.text.replace(DRAFT_LINE, '') : d.text;
     let rec; try { rec = parseRecord(body); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${d.path}: ${e.message}. Nothing was committed.`); }
+    // task 3.4's live run: an entry whose body holds another entry's header (a missing `---` line) parses as one entry and validates
+    const merged = rec.entries.find(e => /^(entry|version): \S+$/m.test(e.rest.join('\n')));
+    if (merged) throw refuse('draft-invalid', 'retry-safe', `${d.path}: entry ${numberOf(merged)} holds a second entry header; the separator line (---) between two entries is missing. Nothing was committed.`);
     const errs = validateRecord(rec, cat);
     if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${d.path}: ${errs[0]}. Nothing was committed.`);
     const before = ref ? readAt(repo, ref, d.path) : null;
