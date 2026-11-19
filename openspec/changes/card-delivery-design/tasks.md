@@ -24,28 +24,28 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 1. The mode setting, the standing line and the `osgk rule` refusal
 
-- [ ] 1.0 Before changing any K file, make the `parts` baseline outputs of
+- [x] 1.0 Before changing any K file, make the `parts` baseline outputs of
   protocol §4 check 6: write `C/live-check/apparatus/same-outputs.mjs`
   and run it in its "make" form on the base commit's K, writing
   `C/live-check/baseline-outputs/parts/`.
-- [ ] 1.1 Add `K/bin/lib/delivery-mode.mjs`: read `osgk-delivery-mode` in
+- [x] 1.1 Add `K/bin/lib/delivery-mode.mjs`: read `osgk-delivery-mode` in
   the git common directory of the repository the command runs in (`git
   rev-parse --git-common-dir`); one word: `parts`, `by-name`, `steps`,
   `harness`; absent means `parts`; any other value is an error naming the
   file (design D1).
-- [ ] 1.2 Add the standing line of design D2, word for word, after
+- [x] 1.2 Add the standing line of design D2, word for word, after
   `RUN_LINE` in `K/bin/agents-block.mjs`, so that `block()` and
   `agents-block check` use it. Rebuild the static text and confirm
   `node K/bin/render.mjs --sizes` still shows `static rule text` within
   its limit.
-- [ ] 1.3 Give `K/bin/rule.mjs` the step 0 of `K/bin/action.mjs`: when its
+- [x] 1.3 Give `K/bin/rule.mjs` the step 0 of `K/bin/action.mjs`: when its
   output is cut (`outputTarget`), print only the `output-cut` refusal with
   the plain command (`outputCutLine`) and exit non-zero (design D3).
-- [ ] 1.4 Tests in `K/bin/check-actions.mjs`: AE 3 for `osgk rule`; AE 4;
+- [x] 1.4 Tests in `K/bin/check-actions.mjs`: AE 3 for `osgk rule`; AE 4;
   the mode setting (absent, each value, a bad value). Run
   `same-outputs.mjs` for `parts` with no setting file and with `parts`
   written; it must pass (AE 2, last clause).
-- [ ] 1.5 The checkers are clean; commit.
+- [x] 1.5 The checkers are clean; commit.
 
 ## 2. Arm 2: rules by name
 

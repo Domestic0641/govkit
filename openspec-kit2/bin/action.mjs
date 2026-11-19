@@ -15,6 +15,7 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
+import {deliveryMode} from './lib/delivery-mode.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
@@ -43,6 +44,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
+  let mode; try { mode = deliveryMode(cwd); } catch (e) { throw new Refusal(e.message); }   // W3 design D1: the comparison's delivery mode
   const {state} = currentState(me, env), label = state?.label ?? null;
   // 2. the label check
   const lc = labelCheck(label, {action, target});
@@ -66,7 +68,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
   const facts = factSlots(repo, {action, slug, env, defaultRef: def.ref});
   // 7. the card
-  const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
+  const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full, mode}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
   const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}));
   const d = deliver({reference: me.reference, action, make, env});
