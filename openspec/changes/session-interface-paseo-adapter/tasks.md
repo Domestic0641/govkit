@@ -287,7 +287,11 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 - [ ] 10.1 Record the end state for Automated Evidence 12: the diff
   against the base, P's and T's status and HEAD, and the four sha256.
-  Proof: they are as the evidence expects.
+  Proof: they are as the evidence expects. For T, the proof is that its
+  commit and tree are the ones change `planning-action-commands`
+  records for its own rebuild (`plan-review.md`, "Execute escalation
+  after group 10", point 2), and that this change's driver names only
+  T2 and B.
 - [x] 10.2 If C3b has reached the default branch, merge it into this
   branch: keep both changes' commands in `K/bin/osgk.mjs`, both sets of
   paths in `K/install-manifest.txt` and `K/bin/install.mjs`, both

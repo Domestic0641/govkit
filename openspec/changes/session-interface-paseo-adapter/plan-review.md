@@ -363,3 +363,44 @@ the protocol's sections 8 and 9, and new task 9.7. Coverage `bounded`;
 strict validation is valid.
 
 **Result: stable.** A fresh Change Execute session resumes at task 9.6.
+
+## Execute escalation after group 10 (2026-11-19)
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, at `0765a3fff`. The escalation is in `evidence.md`,
+  "Escalation to the planner after group 10". Tasks 9.6, 9.7, 10.2 and
+  10.3 are done; 10.1 is open. The second run of V-1 and V-2 used 2 of
+  the 4 sessions the owner allowed.
+
+### Point 2: T is not as task 1.1 recorded it
+
+- **Checked here, read-only.** T is clean at `c7a11753`, and its marker
+  `.git/osgk-test-env.json` names that commit and tree `afe68eb`. The
+  evidence of change `planning-action-commands` ("Rung 1 and T before
+  SETUP-OK attempt 2") records its own `test-env build --replace` into
+  T with those same commits and that tree, and its runs reset T between
+  scenarios. T is that change's checkout. This change's driver and
+  resets name only T2 and B.
+- **Disposition.** The cause is confirmed as the other change's own
+  work. Evidence 12's sentence "T is as this change found it" was
+  written to show that this change did not touch T. It is recorded as
+  shown in that sense: T changed, by another change, and the record
+  names where that is written. Task 10.1 is reworded to that proof. No
+  owner decision is needed; Change Review reads the same records.
+
+### Point 1: Automated Evidence 13 is not shown for V-2
+
+- **Checked here.** In the second run today's planner started the
+  worker, so V-1 passes. The worker then asked for a working mode and
+  made no return, so V-2 is invalid for setup a second time. Section 8
+  allows no third run. Four of the five launches are measured and each
+  meets the bar.
+- **Disposition.** This needs the owner: either accept Evidence 13 on
+  four launches, or allow one more run of V-2 (2 sessions, inside the 4
+  already allowed, but the owner's approval said "once more").
+- **Recommendation.** Accept on four launches. Both invalid runs came
+  from the plan's messages, and a third message written to make the
+  baseline's worker return would bring the comparison closer to tuning
+  the baseline than to measuring it.
+
+**Result:** not stable until the owner answers point 1.
