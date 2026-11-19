@@ -367,3 +367,13 @@ Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions
 
 - Arm 4 ran (6.1 to 6.8). `plan-review.md` ("The owner's stop after arm 4") records the owner's go-ahead of 2026-11-19 ("1"): arms 5 and 6, then blind quality scoring and comparison scoring. The leftover probe workspace `wks_6deb6ed84c9631c5` stays and is listed for cleanup (protocol §13).
 - **Cap correction:** the session cap is 24 since plan-review round 6; earlier entries that say "of 22" (5.5, 5.6, 6.8) meant the cap then in the executor's copy. Sessions used so far: 13 of 24.
+
+### 6a.1 V (arm 5) and N (arm 6) built
+
+- **V** `~/Dev/paseo-remote-exec-v1`: cloned from `~/Dev/paseo-remote-exec` at `46aa3f71`, origin removed. v1 upgraded with the kit's updater `osgk-updater.mjs upgrade --prepare --publish --candidate` (the updater's local-bundle route, since V has no remote and the published releases stop at `v2.5.5`, 129 commits before `f9c466b70`). The bundle was made by `scripts/osgk-release-bundle.mjs v2.5.6 v2.5.5 <v2.5.5 commit>` from the canonical checkout at `a622dc550`, whose kit payload is identical to `f9c466b70`'s (`git diff f9c466b70 HEAD` over the payload paths is empty); output `~/.cache/osgk-work/w3-live/v1-build/osgk-release.tar.gz`, bundle sha256 `e904f498…6551`, manifest sha256 `e6102f90…e2b778`. The updater prepared the upgrade on a branch and worktree (`140c49f`); fast-forwarded into V's `main`, then the retained worktree and branch were removed. The tag `v2.5.6` is local to this bundle (it names no published release).
+  - **Built commit `140c49f15a67f0d054e27d639a7cafe031920a3a`.** All 152 payload files at `f9c466b70` (excluding `install-state.json`) have the same sha256 in V (0 differ). Tree clean; only `main`; no remote; hidden grep prints nothing.
+  - Paseo project `prj_f4757e09788d5ecf`, workspace `wks_30ce94189e00477c`.
+- **N** `~/Dev/paseo-remote-exec-nokit`: cloned at `46aa3f71`, origin removed; removed `.openspec-kit/`, `.agents/skills/osgk-*/`, `osgk`, `osgk.cmd`, `.pi/extensions/osgk.ts` (the `.pi` folder is gone; no `.pi/mcp.json`), and the kit block of `AGENTS.md` (the publication-policy lines after it stay). No kit path on disk; `grep -rli osgk|openspec-kit` outside `openspec/changes/archive` finds nothing. Tree clean; only `main`; hidden grep prints nothing.
+  - **Built commit `b815d78c992654fab87999b22483d7b025496403`.**
+  - Paseo project `prj_fe67519c8018ed46`, workspace `wks_bde551d2d72d3fd3`.
+- No session started. Sessions used: 13 of 24.

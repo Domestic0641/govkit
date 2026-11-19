@@ -189,7 +189,7 @@ owner's choice: a failure, drop or stop here is recorded and returned
 to the planner, and never blocks group 7's arms 1 to 4.
 
 
-- [ ] 6a.1 Build V (design D11): clone `~/Dev/paseo-remote-exec` at
+- [x] 6a.1 Build V (design D11): clone `~/Dev/paseo-remote-exec` at
   `46aa3f71` into `~/Dev/paseo-remote-exec-v1`, remove its origin remote,
   upgrade its v1 to `main` `f9c466b70` through the kit's documented
   install or upgrade from `~/Dev/openspec-governance-kit`, commit in V
