@@ -193,3 +193,19 @@ integration-check phases did not run. The change declares `skip_specs: true` wit
 spec is touched, and `main` equals the merge base. The pre-integration check is run on the completion tip
 instead (step 11) and recorded below. The saved failed rehearsal JSON (`/tmp/osgk-c/rehearsal.json`, with
 `syncedSpecs`) is used for the post-archive comparison.
+
+## Completion results
+
+- Archive: `node .openspec-kit/bin/openspec-native.mjs archive framework-server-read-only --json --yes`
+  succeeded once: archived as `openspec/changes/archive/2026-11-19-framework-server-read-only`,
+  `specsUpdated: false` (`skip_specs: true`, zero deltas). No warnings. The active path no longer exists.
+- Post-archive comparison (`--compare-synced /tmp/osgk-c/rehearsal.json`): `passed`; no spec bytes changed.
+- Links: the archived change has no relative Markdown link or image destination; nothing rewritten.
+- Roadmap: `roadmaps/action-framework/roadmap.md` item C9 Status changed from `Proposed.` to
+  `Done; [framework-server-read-only](../../openspec/changes/archive/2026-11-19-framework-server-read-only/).`
+  No other roadmap text changed. No other roadmap item became Done, so no material Roadmap Develop input beyond
+  that edit.
+- Large-test disposal: none added, none declared; no-op.
+- Follow-up carried to the owner: `openspec-kit2/framework.md` line 24 still says "Edit in the browser"
+  (for W3 or C7), and the served copy needs `systemctl --user restart osgk-framework.service`.
+- Whitespace: pre-archive gate waived by the owner (see above); the raw findings remain.

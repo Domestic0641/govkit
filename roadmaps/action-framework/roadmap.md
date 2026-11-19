@@ -1183,7 +1183,7 @@ section 3).
 
 ### C9. The front end stays read-only
 
-- **Status:** Proposed.
+- **Status:** Done; [framework-server-read-only](../../openspec/changes/archive/2026-11-19-framework-server-read-only/).
 - **Outcome:** `openspec-kit2/bin/framework-server.mjs` is the kit's supported way to
   read and review the framework. The owner decided on 2026-11-18:
   - **It is read-only.** It already refuses every write. `framework.md`
