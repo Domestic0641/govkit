@@ -579,3 +579,4 @@ presiding session ran and saw.
 - **Real archive:** `openspec-native.mjs archive --json --yes` ran once; archived as `2026-11-19-v2-session-and-test-environment`, `specsUpdated: false`. `--compare-synced` against the saved rehearsal JSON: `passed`, no divergent paths. The active change folder no longer exists.
 - **Paseo workspace:** retained (ordinary completion does not archive it).
 - **Strategy reconciliation:** the Done edit alone is not material; no other roadmap change is recorded.
+- **Pre-integration check before integration:** `reused from 86887021d6fecd961163ca31e963922c1aad0cf3` (not a fresh pass). Reason `only-evidence-differs`; integrated tree I = `eb3990dfa72e6bf883e40587d7f18fd383578e20` on T = `3704dfcbc869092540bbee1d001d834240197d1d`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`. T is an ancestor of C and was unmoved.
