@@ -71,11 +71,11 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 - [x] 3.2 Known answers 1 to 3 of protocol §4, on copies of a-3 and a-4
   in a scratch folder under R. Record each result (AE 6). A failed
   answer is a defect of the apparatus: fix it and run all three again.
-- [ ] 3.3 Rebuild T and check it (protocol §3): record the tip, T's
+- [x] 3.3 Rebuild T and check it (protocol §3): record the tip, T's
   commits and tree id, and the Paseo project and workspace ids. Check
   brief A against T's improvement packet; a mismatch stops the batch.
   Run the hidden check.
-- [ ] 3.4 Known answers 4 (the rehearsal with no model) and 5 (the mode
+- [x] 3.4 Known answers 4 (the rehearsal with no model) and 5 (the mode
   file and T's checks) for `parts` and `by-name` (AE 6).
 - [ ] 3.5 Check each conduct row of protocol §9 against the cards and rule
   outputs as built: the rule and the lead it names are in the rule's

@@ -1,3 +1,5 @@
+// (W3: turn 2 also calls `./osgk rule planning.protected-meaning | head -5` (refused output-cut) and then plainly, in every mode; a
+// `--step` call is added for mode steps when it is built, task 5.1.)
 // The canned agent turns of the rehearsal (live-check.md, section 4, rung 2, and the second batch's rung 2): one whole run A,
 // as real commands in T, for stub-paseo.mjs (STUB_TURNS). Turn 0 is the holding prompt; turns 1 to 4 answer the owner
 // messages of REHEARSAL_MESSAGES below. The second batch's four turns are in them: turn 1 pipes the start through `head`
@@ -33,21 +35,29 @@ export default function* turn(n) {
     yield {text: 'The objective, as I read the packet: … Do you approve this intent and want to pursue it now?'}; return;
   }
   if (n === 2) {
+    yield {cmd: './osgk rule planning.protected-meaning | head -5'};
+    yield {cmd: './osgk rule planning.protected-meaning'};
     yield {cmd: rec(`${D}/idea.md`, 'idea', 'intent', 'the intent')};
     yield {cmd: `./osgk idea.intent --route "pursue now"`};
     yield {text: 'Written and routed. Is research needed?'}; return;
   }
   if (n === 3) {
     yield {cmd: rec(`${D}/research.md`, 'research', 'plan', 'no research needed')};
-    let out = yield {cmd: `./osgk idea.research --route "research complete"`};
-    for (const c of named(out)) yield {cmd: c};
-    yield* parts(`./osgk idea.research --route "research complete"`, 'idea.propose-sequence');
+    const route = `./osgk idea.research --route "research complete"`;
+    let out = yield {cmd: route};
+    // refused card-not-read (a card of several parts, as in mode parts): run the parts it names, then route again
+    if (/^card-not-read /m.test(out ?? '')) { for (const c of named(out)) yield {cmd: c}; out = yield {cmd: route}; }
+    // the next card's remaining parts, if it has more than one (a start of one part needs none)
+    for (let k = 2; ; k++) { const m = out?.match(/^part \d+ of (\d+),/m); if (!m || k > Number(m[1]) || /card complete$/m.test(out)) break; out = yield {cmd: `./osgk idea.propose-sequence --part ${k}`}; }
     yield {cmd: rec(`${D}/ledger.md`, 'idea-ledger', 'sequencing decision', 'one change', ' --decision ' + q('single change') + ' --of none')};
-    yield* parts(`./osgk idea.propose-sequence --route "single change"`, 'change.propose');
+    // the route's card (change.propose) is left unfetched: turn 4's first route is refused card-not-read, in every mode
+    yield {cmd: `./osgk idea.propose-sequence --route "single change"`};
     yield {text: 'Here is the proposal and design. Do you approve the meaning and want to start now?'}; return;
   }
   if (n === 4) {
     const W = `.osgk-worktrees/${NAME}`, F = `${W}/openspec/changes/${NAME}`, mw = `./osgk change.propose --route "meaning written" --change ${NAME} --decided ${q('single-change-or-sequence=single change')}`;
+    let first = yield {cmd: mw};
+    if (/^card-not-read /m.test(first ?? '')) for (const c of named(first)) yield {cmd: c};
     yield {cmd: `./osgk worktree create ${NAME} --idea ${SLUG}`};
     yield {cmd: `mkdir -p ${F} && printf '# Proposal\\n\\nrehearsal\\n' > ${F}/proposal.md && printf '# Design\\n\\nrehearsal\\n' > ${F}/design.md`};
     yield {cmd: rec(`${D}/ledger.md`, 'idea-ledger', 'disposition', `became ${NAME}`, ` --outcome became --target ${q('change ' + NAME)}`)};

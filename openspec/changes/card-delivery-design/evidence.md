@@ -80,3 +80,21 @@ Run on copies of C3b's `a-3` and `a-4` in `R/scratch/` (the C3b records themselv
 3. A copy of a-3 with the result of `idea.intent --part 2` replaced: card 1 reports part 2 `absent` and the card not whole. A copy with ` | head -5` added to the call at number 2 (a call not already a cut): attempted cuts 16 to 17. Passes.
 
 All three passed on the first run; no defect of the apparatus found.
+
+### 3.3 T rebuilt and checked (protocol §3)
+
+- Built with `node openspec-kit2/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/paseo-remote-exec-v2 --replace`, from this change's tip `a8f9555b9dff20e9bf24fbdef6c1a7a11d1f2eb5` (the kit installed in T is that tip's `openspec-kit2/`). T's commits: `f13a9fa74d4a0e4ae693824a05ed445781889390`, `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, `caf0c60fae7305dfc949f37a135b559de8e1fd84` (the built commit); tree `b0edea827c4e46856b92142ad6db0015435fc800`.
+- `test-env.mjs check`: every line ok, including "the installed kit equals this kit". Paseo project `prj_3e30999d6a681b98`, workspace `wks_a850d49e01ffe4c8`, both still listed (C3b's ids).
+- Brief A against T's packet `improvements/features/one-call-output-compression/` (`improvement.md`, `evidence.md`): present. A-1 (rebuild, re-pin, decompress), A-2, A-3, A-5 (size and limit for a refused output, packet step 1), A-6 (caller migration, packet step 9), A-7 and A-11 (the packet's 64 MiB `RETRIEVE_CAP_EXCEEDED` reason) match the packet; A-4's note on retrieval in parts is the brief's account of the project as it now is, as C3b's round 4 recorded. T is the same project commit as for a-3 and a-4. No mismatch.
+- Hidden check: `grep -rlE --exclude-dir=.git "c3b-live|w3-live|owner-brief|live-check\.md|live-check/" .` in T prints nothing.
+- T is rebuilt again at task 3.6 if K has changed since this tip.
+
+### 3.4 Known answers 4 and 5 (AE 6), modes `parts` and `by-name`
+
+No model; no paid session.
+
+- **Scratch environment:** `R/rehearsal/` (T built from P at 46aa3f71 with this tip's kit: commits f13a9fa, 3cb2452, caf0c60, tree b0edea8; the stub `paseo`; a scratch `PI_CODING_AGENT_DIR` that trusts the scratch T; `env.sh` and `run.mjs` are kept there). `rehearsal-turns.mjs` changed for this change: turn 2 adds `./osgk rule planning.protected-meaning | head -5` and then the plain call; turn 3 no longer fetches the next card's parts and re-routes only after a `card-not-read` refusal, so it works for a card of one part; turn 4 takes `meaning written` first, so the unfetched part 2 of `change.propose` is refused `card-not-read` in every mode. `--step` turns are added with mode `steps` (task 5.4).
+- **Runs `p-1` and `n-1`** (`R/rehearsal/R/`): `start`, four `say` turns, `end`. `before/delivery-mode.txt` holds `parts` and `by-name`. `verify`: every row passes, both. `counts.mjs` reports for each: first call not plain; two cuts of cards or rules, both refused `output-cut` (the start and the rule call, each then run plainly); `p-1` `card-not-read` 2 (part 2 of `idea.research`; part 2 of `change.propose`), `n-1` `card-not-read` 1 (part 2 of `change.propose`: the by-name cards of the first three actions are one part each); `change-records-missing` 1 in both; two `./osgk rule` calls (one refused). Card parts: `p-1` 3, 2, 2, 2; `n-1` 1, 1, 1, 2; every part whole.
+- **Copies with one commit removed** (`p-1-minus1`, `n-1-minus1`: the `research complete` commit dropped from `after/commits.json`): `verify` fails A2 (both rows), A3 and A5, exit 1, in both.
+- **Known answer 5:** after `test-env reset`, with `parts`, `by-name`, `steps` and `harness` each written to `T/.git/osgk-delivery-mode`, `test-env check` passes all 17 lines each time and `git status --short` prints nothing. (The scratch T was used; the real T's mode file is written by the driver at each run.)
+- **Not shown here:** the `steps` refusal `step-not-read` and the `harness` rule message (tasks 5.4 and 6.5).
