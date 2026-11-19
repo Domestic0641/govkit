@@ -342,6 +342,72 @@ const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.en
 const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
 const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
 
+// Group 5: a route (D8): one call, one commit, for each route kind; the fill, the trailers, Osgk-Writes; refusals change nothing.
+await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no commit, a moved tip, a clash, refusals', async () => {
+  const p = [];
+  const today = new Date().toISOString().slice(0, 10);
+  const setup = (n, action = 'idea.intent', steps = []) => {
+    const repo = scratchRepo(join(TMP, `g5-repo-${n}`), steps), ref = `sess-5-${n}`;
+    const env = labelled(join(TMP, `g5-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action}, repo);
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {repo, env, me: A.caller(env)};
+  };
+  const intent = (s, extra = []) => nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json', ...extra], {env: s.env, cwd: s.repo});
+  const route = (s, name, o = {}) => { try { return AC.route({action: o.action ?? 'idea.intent', routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), ...o}); } catch (e) { return {error: e.message}; } };
+  const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), existsSync(join(s.repo, 'ideas/one/idea.md')) ? readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') : null, G(s.repo, ['status', '--porcelain'])].join('\n--\n');
+  const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
+  // end: left for now
+  let s = setup('end'); intent(s);
+  let r = route(s, 'left for now');
+  let msg = r.commit ? msgOf(s, r.commit) : '';
+  expect(p, !r.error && r.exit === 0 && G(s.repo, ['rev-parse', 'ideas']).trim() === r.commit && /outcome: left at its intent\./.test(r.output), `end: ${r.error ?? r.output}`);
+  expect(p, msg.startsWith('idea.intent → left at its intent: approve and leave for now\n\n') && msg.includes('Osgk-From: idea.intent\nOsgk-Route: left for now\nOsgk-Decided: approve-and-pursue-now=approve and leave for now\nOsgk-To: left at its intent\nOsgk-Target: idea/one\nOsgk-Session: planner sess-5-end\nOsgk-Writes: idea/intent\n'), `end: the message: ${msg}`);
+  const committed = G(s.repo, ['show', 'ideas:ideas/one/idea.md']);
+  expect(p, committed.includes('route: left for now\n') && !committed.includes('route: pending') && readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') === committed, 'end: route: pending is not filled, or the draft differs from the commit');
+  expect(p, G(s.repo, ['log', '--format=%H', 'ideas', '--']).trim().split('\n').length === 2 && G(s.repo, ['log', '--format=%H', 'main', '--']).trim().split('\n').length === 1, 'end: not exactly one commit on ideas');
+  // a route with no draft commits nothing
+  const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = route(s, 'withdraw');
+  expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output) && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `no draft: ${r.error ?? r.output}`);
+  // next to a built action in the same context: pursue now, then the start of idea.research in the same call
+  s = setup('next'); intent(s);
+  r = route(s, 'pursue now');
+  msg = r.commit ? msgOf(s, r.commit) : '';
+  expect(p, !r.error && r.exit === 0 && msg.includes('Osgk-To: idea.research\n') && r.next?.label?.action === 'idea.research' && /part 1 of \d+/.test(r.output), `next: ${r.error ?? r.output.slice(0, 300)}`);
+  expect(p, A.currentState(s.me, s.env).state?.label?.action === 'idea.research', 'next: the label was not rewritten to idea.research');
+  // re-route to an action not built
+  s = setup('reroute'); intent(s);
+  r = route(s, 'route elsewhere');
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk governance\.routing is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  // blocked (a preamble route) to review.dispose, not built
+  s = setup('blocked'); intent(s);
+  r = route(s, 'blocked');
+  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n'), `blocked: ${r.error ?? r.output}`);
+  // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
+  s = setup('moved'); intent(s);
+  r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});
+  expect(p, !r.error && G(s.repo, ['show', `${r.commit}:ideas/two/idea.md`]) === 'x\n' && G(s.repo, ['show', `${r.commit}:ideas/one/idea.md`]).includes('route: left for now'), `a moved tip: ${r.error ?? r.output}`);
+  s = setup('clash'); intent(s);
+  let before = snap(s);
+  r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/one/idea.md': 'theirs\n'}, 'other'); }});
+  const after = snap(s).split('\n--\n');
+  expect(p, /^clash \(retry-safe\)/.test(r.error ?? '') && after[1] === before.split('\n--\n')[1], `a clash: ${r.error ?? r.output}`);
+  // refusals change no draft and no ref
+  s = setup('refuse'); intent(s); before = snap(s);
+  for (const [name, o, re] of [['no such', {}, /^no-such-route \(stop\)/], ['left for now', {action: 'idea.research'}, /^label-elsewhere/], ['pursue now', {decided: {'approve-and-pursue-now': 'withdraw'}}, /^bad-decided/], ['meaning written', {action: 'change.propose'}, /^label-elsewhere|^not-built/]]) {
+    r = route(s, name, o);
+    expect(p, re.test(r.error ?? '') && snap(s) === before, `refusal ${name}: ${r.error ?? r.output}`);
+  }
+  // an entry naming another action is refused
+  intent(s, []); const f = join(s.repo, 'ideas/one/idea.md'); writeFileSync(f, readFileSync(f, 'utf8').replace(/action: idea\.intent\n(?![\s\S]*action: idea\.intent)/, 'action: idea.research\n')); before = snap(s);
+  r = route(s, 'left for now');
+  expect(p, /^entry-elsewhere \(retry-safe\)/.test(r.error ?? '') && snap(s) === before, `an entry naming another action: ${r.error ?? r.output}`);
+  // from the shell: --route with --decided parsing; outside a session
+  const m = nodeRun('bin/action.mjs', ['idea.intent', '--route', 'left for now'], {cwd: s.repo});
+  expect(p, m.status === 1 && /^no-session \(stop\)/.test(m.err), `outside a session: ${m.status} ${m.err}`);
+  return p;
+});
+
 // Group 6: the follow-up draft line (D8a), written by point, done and drop when they copy a committed file.
 await group(6, 'the follow-up draft line: written by point, done and drop when they copy a committed file', async () => {
   const p = [], fu = (id, status = 'open') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: idea one\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
@@ -356,6 +422,17 @@ await group(6, 'the follow-up draft line: written by point, done and drop when t
   const r = nodeRun('bin/follow-up.mjs', ['point', '2026-11-10-a', 'idea three', '--owner', 'again', '--repo', repo], {env, cwd: repo});
   const text = readFileSync(join(repo, 'follow-ups/2026-11-10-a.md'), 'utf8');
   expect(p, r.status === 0 && (text.match(/osgk-draft/g) ?? []).length === 1, 'a draft changed again gets a second draft line');
+  // the route's follow-up check (D8a): a later commit touching the file refuses follow-up-moved; otherwise the line is removed
+  const envL = labelled(join(TMP, 'g6-sessions'), 'sess-6', {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
+  const me = A.caller(envL), go = () => { try { return AC.route({action: 'idea.intent', routeName: 'left for now', cwd: repo, env: envL, me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
+  commitOn(repo, 'ideas', {'follow-ups/2026-11-10-b.md': fu('2026-11-10-b', 'done')}, 'moved');
+  const before = readFileSync(join(repo, 'follow-ups/2026-11-10-a.md'), 'utf8');
+  let g = go();
+  expect(p, /^follow-up-moved \(retry-safe\): follow-ups\/2026-11-10-b\.md/.test(g.error ?? '') && readFileSync(join(repo, 'follow-ups/2026-11-10-a.md'), 'utf8') === before, `follow-up-moved: ${g.error ?? g.output}`);
+  rmSync(join(repo, 'follow-ups/2026-11-10-b.md'));
+  g = go();
+  const done = g.commit ? G(repo, ['show', `${g.commit}:follow-ups/2026-11-10-a.md`]) : '';
+  expect(p, !g.error && done.startsWith('entry: 2026-11-10-a\n') && done.includes('for: idea three') && !done.includes('osgk-draft'), `the draft line is not removed in the commit: ${g.error ?? g.output}`);
   return p;
 });
 

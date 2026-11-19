@@ -194,3 +194,47 @@ session was started; sessions used: 1 of 12.
   ignores the draft line when comparing header lines; that is the only
   case changed. `check-records`, `check-session`, `check-server`,
   `check-framework` and `check-actions` are clean.
+
+## Task 3.2: a route (Automated Evidence 6)
+
+- `openspec-kit2/bin/lib/route.mjs` (`decide`, `prepare`, `message`,
+  `commit`) and `route()` in `bin/action.mjs`, following D8 steps 1–8:
+  - the route is matched by its exact name, including `blocked` and
+    `findings`;
+  - `Osgk-Decided` comes from `Decided by`, and `--decided` is required
+    and checked where a step lists several answers;
+  - the route takes the drafts under `ideas/<slug>/` in the primary
+    checkout, plus this session's follow-up drafts (new, by `session`;
+    changed, by the D8a line). Other drafts are listed and left alone;
+  - every draft must validate, and every new entry must name the
+    label's action and target;
+  - the D8a follow-up check;
+  - the fill of `route: pending` and the removal of the draft line,
+    done in memory;
+  - admission runs again;
+  - one commit through `commitFiles`, which is unchanged, with the
+    message and trailers of schema §7 and an `Osgk-Writes` computed from
+    the entries added or rewritten. The drafts are restored if the
+    commit fails;
+  - no commit when there is no draft;
+  - what comes next: `end` gives the outcome; an action that is not
+    built gives `not-built (stop)` with the route committed; a target
+    whose Context needs another session gives `needs-session (stop)`; a
+    built same-context target starts in the same call.
+  `meaning written` is refused `not-built` until task 4.2. Nothing is
+  pushed.
+- `check-actions` group 5: `ok`. It covers:
+  - one commit each for `end` (left for now), `next` to a built action
+    (pursue now, then idea.research's card and label in the same call),
+    `re-route` to an action that is not built, and `blocked`;
+  - the exact message and trailers, `Osgk-Writes: idea/intent`, and the
+    fill;
+  - a route with no draft (no commit);
+  - a moved tip, rebuilt onto the new tip;
+  - a clash, refused `clash (retry-safe)` with the draft unchanged;
+  - the refusals no-such-route, label-elsewhere, bad-decided and
+    entry-elsewhere, each with refs and drafts unchanged;
+  - `no-session` from the shell.
+- `check-actions` group 6 adds `follow-up-moved (retry-safe)` with the
+  draft unchanged, and a commit whose follow-up file has no draft line.
+- All five checkers are clean.

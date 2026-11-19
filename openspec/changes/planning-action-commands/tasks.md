@@ -105,7 +105,7 @@ return to the planner.
   the draft line on each of the three verbs; `check-records` and
   `check-session` are clean, with their cases changed only where the new
   header rule makes them fail.
-- [ ] 3.2 Add the route to `K/bin/action.mjs` as design D8 gives it:
+- [x] 3.2 Add the route to `K/bin/action.mjs` as design D8 gives it:
   the route by its exact name; `Osgk-Decided` from the route's `Decided
   by`, with `--decided` where one step has more than one listed answer;
   the drafts of step 3; the checks; the fill of `route: pending`; the
