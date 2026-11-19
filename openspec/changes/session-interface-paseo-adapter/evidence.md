@@ -643,3 +643,73 @@ are kept.
 - Its count: 43 **pass**, 3 **fail** (P1-3c, P2-1, S5-1), 7 **invalid
   (setup)** (P2-3, P2-4, SO-4, S2-5, S4-2, V-1, V-2). Catalogue rows not
   shown: F4, F6, F11, F13, F15.
+
+## 9.2 The adapter table
+
+One row for each line of HA's Pi and Paseo tables, and each layout
+line, that the built code relies on. "Scores" means the row of
+`C/live-check/scores.md`; P1 to P7 are the entries of `design-gaps.md`.
+A line the code does not use is not listed, and is left as it is
+(drafts, section 7):
+- Pi: the chosen id at the start (`--session-id`), tools by profile,
+  `branch`, `send` and `return` through `pi`, `wait` through the SDK,
+  `close` of a Pi process, the selector, and the compatibility check.
+  Under Paseo, Paseo holds the process.
+- Paseo: tools by profile and `branch`. `branch` returns
+  `cannot-branch`, as HA says.
+
+**Pi table**
+
+| Line | Result | Observation |
+|---|---|---|
+| `start`: store the label, the profile and the starting session | proven | S-2: W's stored state has `"startedBy": "0ebd7223-…"`, `"unit": "notes"`; B's names A (scores S2-2) |
+| `start`: read the caller's own reference | corrected | Under Paseo, `PI_SESSION_ID` and `PI_SESSION_FILE` can name an older session; the adapter reads `PASEO_AGENT_ID` (P4). Under Pi alone the line holds as written (C3a) |
+| `return`, the notice | proven | `agent_settled` fired once per turn, idle, and a message sent from it started a turn (probe 1, scores P1-2, P1-3a). S-3: one notice with B's last reply started A's turn, and no second notice (S3-3, S3-4). S-4: a queued `return` started A's next turn 3 s after its turn ended (S4-4, S4-5) |
+| `wait`, `read`: read the last reply | proven | S-1: `last reply:` equals B's last message of the turn (scores S1-2) |
+| `read`: label, profile, starting session, name and place | proven | SETUP-OK: `read` gives the label, profile planner and the pair (SO-2, 8.1); S-2 for the starting session (S2-2) |
+| `find`: the sessions that made a target's commits | proven | S-1: `find` lists B with `found by: commits` and its last commit (S1-6) |
+| `session-label`: write the label and the name from inside the session | proven | Every T2 session's name is `<target> · <action> · <profile>` (S2-1, S1-8); its label is read back by `read` (SO-2) |
+
+**Paseo table**
+
+| Line | Result | Observation |
+|---|---|---|
+| `start`: create a session in a process that outlives the caller | corrected | A named workspace overrides `--cwd`: the session takes the workspace's folder (P1; probe 2, scores P2-1). The adapter makes a workspace on the worktree's folder instead (L5) |
+| `start`: a reference for the session | proven | S-1: `started` / `reference: 53b18337-…` (S1-1) |
+| `start`: set the model and reasoning pair | proven | Every T2 session: `claude-bridge/claude-sonnet-5-5 low` (`paseo inspect`; S1-1, S5-2) |
+| `start`: store the label, the profile and the starting session | corrected | The copy as labels: the adapter keeps `osgk-mode`, `osgk-target`, `osgk-action` and `osgk-profile`, and the parent is detached after the start, as today's kit does, because archiving a parent archives its children (P2). S-2: no parent for B or W (S2-3) |
+| `start`: read the caller's own reference | proven | `PASEO_AGENT_ID` names the calling agent (probe 1, P1-4; P4) |
+| `start`: check that the session exists in the intended place | proven | S-1: `place:` the worktree, from `paseo inspect` (S1-1) |
+| `start`: deliver the packet as the first message | proven | S-1: B's first message is its packet, with the owner's approval and task as separate fields (catalogue F16) |
+| `start`: refuse when the host has too little memory | proven | The adapter's own; no run met the limit. IF-2 checks the refusal |
+| `start`, `branch`: look for an open session with the same target, action and profile | proven | S-2: a second worker start was `refused` / `overlap (stop): session e6896bc3-…` (S2-4) |
+| `send`: deliver to an idle session, refuse one in a turn | corrected | S-1: `delivered` (S1-3). A message to an archived agent reopens it, so `send` refuses a closed session first (P7) |
+| `return`: find the target's planner session and deliver | corrected | The planner is found across worktrees with no marking step: S-1 `delivered` from the worktree to the primary checkout (S1-4). The worktree check of today's kit is dropped, as HA says. S-5: with no planner open, `return` without `--action` gave `left-in-records` (S5-1); see the escalation below |
+| `return`, the notice | proven | Paseo showed the delivered turn as `running` (P1-3b). The provider's session delivers it (the Pi table) |
+| `wait`: know when a turn has ended | corrected | `paseo wait` can return between a turn and the turn a delivery starts (P3; scores P1-3c). The adapter polls `paseo inspect` instead |
+| `wait`: see that a session has stalled | proven | IF-7 (stalled over two calls). No live session stalled |
+| `wait`, `read`: read the last reply | proven | Read from the provider's session (S1-2); the log was not needed |
+| `read`: state, name, place, pair and starting session | corrected | `paseo ls` and `inspect` give no workspace; the adapter reads it from Paseo's agent file and finds workspaces by project name (P6). The rest: SO-2, S1-1 |
+| `read`: say where the session's own record is | proven | Every packet names the calling session's file (S-1, B's packet) |
+| `find`: the sessions that made a target's commits | proven | S-1: B found by its commits; `paseo inspect` resolved it after archive (S1-6, S1-8) |
+| `find`: sessions that have committed nothing, by stored label | proven | SETUP-OK: `find` named A, found by its label copy (8.1); S-1: A named as planner by `label copy` (F8) |
+| `find` (the overview) | proven | SETUP-OK: the overview lists the idea and the change with A as the change's planner (SO-3) |
+| `session-label`: write the label and the name | proven | Names and labels of every T2 session (S2-1); `closed · ` added by `close` (S1-8) |
+| `session-label`: show the name in Paseo's list | proven | `paseo ls`: `change compress-command-output · change.write · planner` (S2-1; display run's A `fb8c58d6`) |
+| `close`: stop a session | proven | S-1: `closed`, then `already-closed` (S1-7) |
+| `close`: mark closed and keep its files | proven | S-1: `"name": "closed · …"`, `"Archived": true` (S1-8) |
+
+**The layout**
+
+| Line | Result | Observation |
+|---|---|---|
+| L1: each target listed once | proven | One workspace per target: the change `wks_a813a5c940e96c46`, the idea its own (SETUP-OK, S-2; probe 3, P3-1) |
+| L2: find a target's workspace | proven | By title among the project's workspaces (probe 3, P3-2; every T2 start reused the same workspace) |
+| L3: the planner session for the target's whole life | proven | A in `wks_a813a5c940e96c46`, the primary checkout (S2-3); S-5's fresh planner went there too (S5-2) |
+| L4: other sessions under the session that started them | gap | P1 and P2: a named workspace overrides the folder, and archiving a parent archives its children. The fallback is in use: B and W in `wks_d2dd9d4789ee2827` on the worktree, no parent (S2-3) |
+| L5: the change's worktree | corrected | Under the fallback the worktree has its own workspace, titled `<target> · worktree` (P1, S2-3) |
+| L6: cleanup and what Paseo holds | corrected | Archiving a workspace on a worktree folder left the worktree, its branch and files as they were (P5; probe 3, P3-3) |
+| L7: a finished target leaves the list | proven | `paseo workspace archive` left the primary checkout unchanged and the other workspaces listed (P5; P3-3, P3-4) |
+
+`design-gaps.md`: L4 is entry P1 (with P2). No new gap was found by the
+runs. S5-1 is not an adapter line; it is in the escalation below.

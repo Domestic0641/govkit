@@ -245,7 +245,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   section 2, and wait for
   its return. Proof: `C/live-check/scores.md` holds the three tables; no
   other file changed.
-- [ ] 9.2 Write the adapter table in `evidence.md`: one row for each
+- [x] 9.2 Write the adapter table in `evidence.md`: one row for each
   line of HA's Pi and Paseo tables and of the layout that the built code
   relies on, with `proven`, `corrected` or `gap` and the observation.
   Add a `design-gaps.md` entry for each gap. Proof: no row is left
