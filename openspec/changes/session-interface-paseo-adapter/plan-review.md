@@ -267,3 +267,43 @@ Nothing is accepted by this review.
 
 **Result:** the plan stays stable as reviewed in round 3. Protected
 meaning and the effect envelope are unchanged.
+
+## Execute escalation during task 8.2 (2026-11-19)
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, at `e6c859fb0`. The escalation is in `evidence.md`,
+  "Escalation to the planner during task 8.2". It is a new blocker, the
+  first with a correction: the escalation after group 6 named none.
+- **The blocker, checked here.** The protocol kept S-2's three sessions
+  open for the owner and ran S-2 before S-4 and S-5. S-2's planner is an
+  open planner session of the fixture's change. S-4 starts another, so
+  `find` would name none and the return would be `left-in-records`; S-5
+  needs no planner open. Both runs would be invalid. The cause is the
+  plan's own ordering, which rounds 1 to 3 did not catch. The executor
+  tried no correction, and ran S-3 and V-1 to V-5, which do not depend
+  on it. 17 of the 25 test sessions are used.
+- **Disposition.** Accepted. The correction is to the order of the runs
+  and to which sessions are kept, inside the envelope, so it needs no
+  owner decision:
+  - the sessions of the scored S-2 run are archived before S-4;
+  - S-4 and S-5 run (4 sessions, 21 in all);
+  - S-2's messages are then run once more, last, unscored, and that
+    run's three sessions are kept for the owner (24 in all).
+- **Why not the executor's option 1.** It would show the owner archived
+  sessions in place of open ones. Human Acceptance 1 says the owner
+  opens the project and sees the change listed with its sessions, so
+  that would change an acceptance criterion, which is the owner's. The
+  second run keeps the criterion as it was approved.
+- **What it costs.** The allowance for repeating an invalid scenario
+  falls from four sessions to one. If S-4 or S-5 needs a repeat and
+  fewer than three sessions are then left, the work returns to the
+  planner before the display run, and the choice goes to the owner.
+- **Where it is recorded.** `live-check.md`, sections 7 (S-2), 9 and 10;
+  tasks 8.2 and 9.5; design D13, "For the owner". The executor's finding
+  that a reset removes the request folders of kept sessions is met by
+  running the display run last, with no reset after it.
+- **Coverage:** `bounded`. Strict validation is valid after the edits.
+
+**Result:** the plan is stable with this correction. Outcome,
+acceptance and the effect envelope are unchanged. A fresh Change
+Execute session resumes at task 8.2.

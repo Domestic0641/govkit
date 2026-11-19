@@ -228,9 +228,11 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   is fixed and run again at most twice for one cause (return condition
   6).
 - [ ] 8.2 Run S-1 to S-5 in T2, one at a time, with the reset of the
-  protocol's section 3 between them, keeping the three sessions of S-2.
-  Proof: R holds the records of the protocol's section 11 for each. Do
-  not judge the runs.
+  protocol's section 3 between them. Archive the sessions of the scored
+  S-2 run before S-4. After S-5, run S-2 once more for the owner's look
+  and keep its three sessions, as the protocol's section 7 says, with
+  no reset after it. Proof: R holds the records of the protocol's
+  section 11 for each. Do not judge the runs.
 - [x] 8.3 Run V-1 to V-5 in B. Proof: R holds the same records, the
   count of messages the driver sent for each launch, and the pair of
   every session, which is Sonnet 5.5 `low`.
@@ -258,7 +260,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   is without an observation (return condition 7 otherwise).
 - [ ] 9.5 Archive the test agents as the protocol's section 10 says.
   Proof: `paseo ls` lists, of this change's agents, only the three of
-  S-2.
+  S-2's last run.
 
 ## 10. Completion
 

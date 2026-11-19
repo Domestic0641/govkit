@@ -701,8 +701,9 @@ The protocol has every detail. The decisions:
   task file [`sittings/score-live-runs.md`](sittings/score-live-runs.md),
   reads the run folders and writes the verdicts. The executor does not
   score.
-- **For the owner.** The sessions of S-2 are left open in T2's project
-  until acceptance, so that the owner can open Paseo and see the layout.
+- **For the owner.** The sessions of a last, unscored run of S-2 are
+  left open in T2's project until acceptance, so that the owner can open
+  Paseo and see the layout.
 
 ### When execution returns to the planner
 

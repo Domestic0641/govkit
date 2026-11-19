@@ -214,8 +214,16 @@ task 1.3 selected holds for each (workspace, folder and parent, read
 from `paseo inspect` and `paseo ls`); a second `start` of a worker
 without `--unit` is refused as an overlap that names W (B is asked to
 try it once before W is closed); `./osgk session find` shows the two
-targets with A under the change. These three sessions are kept for the
-owner (section 10). Catalogue rows F7, F12.
+targets with A under the change. Catalogue rows F7, F12.
+
+*The sessions for the owner.* An open planner session of the change
+would make S-4 and S-5 invalid, so the sessions of the scored S-2 run
+are archived like any other scenario's. After S-4 and S-5, S-2's
+messages are run once more, as the last thing in T2, and that run's
+three sessions are left open for the owner (section 10). This last run
+is for display only: it is not scored, and nothing rests on it. It is
+made only if three sessions of the budget are left; if they are not,
+the work returns to the planner before it.
 
 **S-3. A session that stops, and a refused call (2 sessions).** Target:
 the idea.
@@ -301,7 +309,8 @@ At most 25 test sessions:
 | SETUP-OK, with at most one repeat | 2 |
 | S-1 to S-5 | 11 |
 | V-1 to V-5 | 5 |
-| Repeats of a scenario that was invalid for a named setup defect, at most two | 4 |
+| S-2 once more, for the owner's look, not scored | 3 |
+| Repeats of a scenario that was invalid for a named setup defect | 1 |
 
 One scoring session. Each turn has a watchdog of 10 minutes, each
 scenario of 30 minutes, the batch of 6 hours. A scenario that completed
@@ -311,8 +320,10 @@ the design.
 ## 10. Cleanup
 
 After scoring, the driver archives every agent it started, except the
-three of S-2, and confirms with `paseo ls` that none of the others is
-listed. The three of S-2, and T2's workspaces, stay until the owner's
+three of S-2's last, unscored run, and confirms with `paseo ls` that
+none of the others is listed. No reset of T2 is run after that last
+run, because a reset removes the request folders of its sessions. Those
+three, and T2's workspaces, stay until the owner's
 acceptance (Human Acceptance 1); Change Complete's handoff says they can
 then be archived. The probes' agents and workspaces are archived when
 task group 1 ends. T2, its remote, B, their Paseo projects and R are
