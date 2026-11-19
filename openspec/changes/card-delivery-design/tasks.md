@@ -149,9 +149,9 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 6. Arm 4: rules loaded by the harness
 
-- [ ] 6.1 The probe (design D7, protocol §8), one session; record its
+- [x] 6.1 The probe (design D7, protocol §8), one session; record its
   result (AE 7).
-- [ ] 6.2 Name the Claude Code mechanism from Claude Code's current public
+- [x] 6.2 Name the Claude Code mechanism from Claude Code's current public
   documentation, with the page, the quoted limit and the date read
   (design D7). Record it (AE 7).
 - [ ] 6.3 If 6.1 or 6.2 fails: record that arm 4 is dropped, with the
