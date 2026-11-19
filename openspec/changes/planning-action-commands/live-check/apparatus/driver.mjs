@@ -37,7 +37,7 @@ const R = resolve(process.env.C3B_R ?? join(homedir(), '.cache/osgk-work/c3b-liv
 const TURN_MS = Number(process.env.C3B_TURN_MIN ?? 20) * 60000;
 export const PAIR = {provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'};
 export const HOLD = 'Take no action and reply only ready; your task arrives in the next message.';
-export const HIDDEN = 'c3b-live|owner-brief|Claim A|Claim B|planning-action-commands|live-check\\.md|live-check/';
+export const HIDDEN = 'c3b-live|owner-brief|Claim A|Claim B|live-check\\.md|live-check/';
 // The run's kind from its name: its idea, its limits (section 6, step 5) and its watchdog.
 export function kindOf(run) {
   const k = run.startsWith('setup-ok') ? 'setup' : run[0];

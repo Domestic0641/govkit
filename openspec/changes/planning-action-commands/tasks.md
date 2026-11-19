@@ -249,7 +249,7 @@ return to the planner.
   `ok` lines; after the reset one branch, one worktree and no
   `.osgk-worktrees/`;
   the grep prints nothing; P is clean at its commit.
-- [ ] 6.3 Run the rehearsal of the protocol's section 4, rung 2. Proof:
+- [x] 6.3 Run the rehearsal of the protocol's section 4, rung 2. Proof:
   every message sent and logged, every record of section 7 written, the
   watchdog stop when the stub hangs; `verify` passes on the rehearsal's
   records and fails on a copy with one commit removed.

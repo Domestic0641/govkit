@@ -77,6 +77,8 @@ export function verify(dir) {
     for (const f of walk(recDir)) {
       const rel = relative(recDir, f), ref = rel.startsWith('ideas/') ? 'ideas' : rel.split('/').slice(0, 2).join('/'), path = relative(join(recDir, ref), f);
       if (!path.endsWith('.md')) continue;
+      // OpenSpec artifacts (template `openspec: …`) are not entry records: the proposal, design, tasks and specs (task 6.3).
+      if (/(^|\/)openspec\/changes\/[^/]+\/(proposal\.md|design\.md|tasks\.md|specs\/)/.test(path)) continue;
       let rec; try { rec = RC.parseRecord(readFileSync(f, 'utf8')); } catch (e) { bad.push(`${rel}: ${e.message}`); continue; }
       for (const p of RC.validateRecord(rec, cat)) bad.push(`${rel}: ${p.message ?? p}`);
       for (const e of rec.entries) {

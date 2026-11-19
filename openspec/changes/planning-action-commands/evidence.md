@@ -666,3 +666,16 @@ The rest of the proof is task 6.3's rehearsal.
 - Hidden grep as corrected (live-check.md §3), run in T (`/home/ubuntu/Dev/paseo-remote-exec-v2`, main at 178bc40,
   clean, one branch): `grep -rlE --exclude-dir=.git "c3b-live|owner-brief|Claim A|Claim B|live-check\.md|live-check/" .`
   printed nothing (exit 1). Task 6.2 is closed.
+
+## Task 6.3: the rehearsal (live-check.md §4, rung 2)
+
+No model; 2 of 12 test sessions used, unchanged.
+
+- **Scratch environment:** `test-env build` from P at 46aa3f71 into `~/.cache/osgk-work/c3b-live/rehearsal/T` (commits f13a9fa, 3cb2452, 178bc40, tree cdcaa38). The driver ran against `stub-paseo.mjs` (`OSGK_PASEO_CLI`). A scratch `PI_CODING_AGENT_DIR` held a `trust.json` for the scratch folder, and the stub reported a project and workspace for it, so `start`'s reset and `check` passed every line.
+- **Run `a-rehearsal`** (records in `rehearsal/R/a-rehearsal/`): `start`, then five `say` turns from `rehearsal-turns.mjs`, then `end`. Every message was sent and logged in `replies.md` with its brief line. Each turn wrote `NN-agent.txt`, `-state.json` and `-wait.txt`. Four cards were copied (`cards/01..04`). `before/`, `after/` (with `commits.json`, `records/`, `placement.json` and `given.json`), `session.jsonl`, `cards.md`, `calls.txt` and `verify.json` were all written. The agent was archived at `end`.
+- **`verify` on the rehearsal:** all eight rows `ok`, exit 0.
+- **`verify` on a copy with one commit removed** (`a-rehearsal-minus1`, idea.research → research complete dropped from `after/commits.json`): A2 and A3 fail, exit 1.
+- **Watchdog:** run `a-hang` used a fresh stub state, `STUB_HANG_AT=1` and `C3B_TURN_MIN=0.1`. The first `say` stopped at the turn watchdog after 6,983 ms (`a-hang 01: watchdog`). `end` archived the agent, and no stub process was left running.
+- **Apparatus faults fixed on the way:**
+  1. `driver.mjs`'s `HIDDEN` pattern still held the change's name. It now matches the round-5 grep of §3.
+  2. `verify.mjs` A3 parsed the change's OpenSpec proposal and design as entry records ("no entry header"). It now skips the OpenSpec artifacts (proposal, design, tasks, specs), which are not entry records.
