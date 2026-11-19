@@ -557,3 +557,30 @@ them.
 
 Result: `check-framework` only `ok` lines; `check-records`,
 `check-server` and `check-actions` `0 problems`; `check-session` exit 0.
+
+## Task 5.3: drafts sections 8 to 10 applied to HA, TE and the README
+
+- **HA:** the row "An action command" added directly below the
+  `session-label` row "Write the label and the name from inside the
+  session", word for word, with its Status cell still the placeholder
+  *(the status, by the rule below)*; task 7.4 fills it.
+- **TE:** part 3 step 1 names `.gitignore` gaining `/ideas/` and
+  `/follow-ups/`; step 3 says 16 checks and lists the two new ones; part
+  5's `reset` sentence replaced word for word; part 6 "Known faults" is
+  left for task 8.1. Part 4's paragraph is the draft corrected to what
+  the owner approved (confirmed meaning, "The owner's answers at Plan
+  Review", point 1, and "Models"): "only on agents the executor started
+  for that change, by hand or through its driver, in the test checkout's
+  workspace", and "one scoring session on Fable 5.2 medium".
+- **README:** eight rows in "What is here" (`bin/action.mjs`, the six
+  helper scripts, `bin/check-actions.mjs`); the `osgk help` listing
+  equals the command's output (compared byte for byte); the checker block
+  gains `node bin/check-actions.mjs`; a new section "Actions" of 25
+  lines between its heading and the next, with the three forms, what a
+  start and a route do, delivery in parts, and the routes that stop at
+  an action not built (`change.write`, `governance.routing`,
+  `review.dispose`: committed, then `not-built (stop)`). It links to F
+  and S and repeats no rule.
+
+Result: `check-framework` only `ok` lines (it reads HA);
+`check-session` and `check-actions` `0 problems`.

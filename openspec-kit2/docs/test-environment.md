@@ -41,7 +41,8 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
      this leaves empty;
    - v2 installed by `bin/install.mjs`: `.openspec-kit2/`, the `osgk`
      wrapper, `.pi/extensions/osgk-session.js` and the static rule block
-     in `AGENTS.md`.
+     in `AGENTS.md`, and `.gitignore` gaining the lines `/ideas/` and
+     `/follow-ups/`.
 
    It also writes its marker, `.git/osgk-test-env.json`. `--replace`
    builds again over a folder that this command built. The same source,
@@ -66,7 +67,7 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
    node bin/test-env.mjs check --dest <T>
    ```
 
-   It prints one line for each of its 13 checks and exits 1 if any fails.
+   It prints one line for each of its 16 checks and exits 1 if any fails.
    It checks:
    - the marker, and that the checkout is at its built commit with a
      clean work tree and no remote;
@@ -76,7 +77,10 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
    - that no file names the kit's design or this repository;
    - that the installed kit equals the kit it is run from;
    - that Pi trusts the folder, read from its saved decisions;
-   - that a Paseo project and workspace exist for it.
+   - that a Paseo project and workspace exist for it;
+   - that the checkout has no branch besides its built one and no extra
+     worktree;
+   - that `.gitignore` holds the lines `/ideas/` and `/follow-ups/`.
 
 ## 4. Before every batch of live runs
 
@@ -111,6 +115,16 @@ only on agents the driver started itself in the test checkout's
 workspace and the harness probe's, for at most 10 test sessions on Opus
 5.5 low. The approval of one change does not carry over to the next.
 
+The approval for `planning-action-commands` (its confirmed meaning, "The
+owner's answers at Plan Review") allowed the same nine agent commands, only
+on agents the executor started for that change, by hand or through its
+driver, in the test checkout's workspace, for at most 12 test sessions on
+Opus 5.5 low and one scoring session on Fable 5.2 medium. Each test agent is
+archived as soon as its records are copied, because a session that is not
+archived still counts as its target's planner session. That change's
+`live-check.md` and its driver are a second worked example: runs with owner
+replies written from a frozen owner brief.
+
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
 archived, find its folder under `openspec/changes/archive/` by the
@@ -125,8 +139,10 @@ node bin/test-env.mjs reset --dest <T>
 node bin/test-env.mjs check --dest <T>
 ```
 
-`reset` returns `<T>` to its built commit (`git reset --hard`, then
-`git clean -fdx`), and removes the request folders of its sessions. After the runs, archive
+`reset` removes every worktree a run made and every branch besides the built
+one (among them `ideas` and each `change/<name>`), removes `.osgk-worktrees/`,
+returns `<T>` to its built commit (`git reset --hard`, then `git clean -fdx`),
+and removes the request folders of its sessions. After the runs, archive
 each test agent with `paseo archive <id>`, and confirm with `paseo ls`
 that none of them is listed. Keep `<T>`, its Paseo project and workspace,
 and the run records. A later build with `--replace` can remake `<T>`.

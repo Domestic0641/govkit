@@ -221,7 +221,7 @@ return to the planner.
   seven helpers; the checkers are clean; `node bin/render.mjs --sizes`
   shows every figure at or under its limit; the digest equals 5.1's. A
   figure over its limit is return condition 9.
-- [ ] 5.3 Apply the drafts, sections 8 to 10, to HA, TE and
+- [x] 5.3 Apply the drafts, sections 8 to 10, to HA, TE and
   `K/README.md`, leaving HA's new Status cell and TE's "Known faults"
   rows for task 7.4 and 8.1. Proof: `check-framework` is clean (it reads
   HA); the README's `osgk help` listing equals the command's output; the
