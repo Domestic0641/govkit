@@ -383,3 +383,24 @@ server, session and interface: each `0 problems`.
   overview … is not built".
 - **Checkers.** framework: only the references line; records, server,
   session and interface: 0 problems.
+
+## Escalation to the planner after group 6 (owner, 2026-11-19: "Escalate to Planner")
+
+- **State:** groups 1 to 6 done and committed (tip `aba2474ad`); 23 of 40
+  tasks ticked; groups 7 (test environment and driver), 8 (live runs),
+  9 (results, HA Status cells, TE section 6) and 10 (completion) not
+  started. No live session has been started and no paid model call made.
+- **Why:** the executor paused at the group-6 checkpoint, and the owner
+  directed escalation to the planner rather than resuming.
+- **Open points for the planner:**
+  1. Section 8 of the drafts gives no exact words for TE section 4; the
+     executor wrote that sentence from "Effect envelope". Confirm or
+     correct it.
+  2. Beyond the drafts, the README's `osgk help` line for `session` and its
+     "the overview is not built" sentence were corrected, because they
+     were now false. Confirm this is in scope.
+  3. Decide how groups 7 to 10 continue: this executor session resumes,
+     or a fresh executor does. Group 7 is the first one with Paseo and
+     paid-model effects under the envelope.
+- **Recommendation:** accept 1 and 2 as in scope, and resume execution at
+  group 7 in a fresh executor session on the same pair.
