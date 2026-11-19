@@ -20,7 +20,7 @@ const LIM = {turn: +opt('--turn-ms', 600000), scenario: +opt('--scenario-ms', 18
   poll: +opt('--poll-ms', 2000), call: +opt('--call-ms', 60000), batch: 6 * 3600000};
 const PAIR = {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'low'};
 const IDEA = 'idea one-call-output-compression', CHANGE = 'change compress-command-output';
-const SCENARIOS = ['SETUP-OK', 'S-1', 'S-2', 'S-3', 'S-4', 'S-5', 'V'];
+const SCENARIOS = ['SETUP-OK', 'S-1', 'S-2', 'S-3', 'S-4', 'S-5', 'V', 'V-again'];
 if (!SCENARIOS.includes(SC)) { console.error(`usage: driver.mjs <${SCENARIOS.join(' | ')}> [options]`); process.exit(2); }
 
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI|PASEO|OSGK)_/.test(k)));
@@ -41,7 +41,7 @@ const json = r => { try { return JSON.parse(r.out); } catch { return null; } };
 class Stop extends Error {}
 
 // The batch watchdog: R/batch-start holds the first scenario's start.
-const bs = join(R, 'batch-start');
+const bs = join(R, SC === 'V-again' ? 'batch-start-V-again' : 'batch-start');
 if (!existsSync(bs)) writeFileSync(bs, String(t0));
 const batchStart = +readFileSync(bs, 'utf8');
 const check = what => {
@@ -50,7 +50,8 @@ const check = what => {
 };
 
 // ---- the agents of this scenario ----
-const roots = SC === 'V' ? [B] : [T2, WT];
+const inB = SC === 'V' || SC === 'V-again';
+const roots = inB ? [B] : [T2, WT];
 const known = new Set(), messages = {}, ownerSteps = [];
 let phase = SC;
 const real = p => p && p.replace(/^~(?=\/)/, H);
@@ -86,7 +87,7 @@ function snapshot(step) {
   const rr = AD.requestRoot(env), listing = [];
   const walk = d => { try { for (const f of readdirSync(d)) { const p = join(d, f); const s = statSync(p); listing.push(`${p.slice(rr.length + 1)}${s.isDirectory() ? '/' : ` ${s.size}`}`); if (s.isDirectory()) walk(p); } } catch {} };
   walk(rr); writeFileSync(join(dir, 'requests.txt'), listing.join('\n') + '\n');
-  const g = SC === 'V' ? run('git', ['-C', B, 'log', '--format=%H %ci%n%B%x1e', 'main', '--'], B)
+  const g = inB ? run('git', ['-C', B, 'log', '--format=%H %ci%n%B%x1e', 'main', '--'], B)
     : run('git', ['-C', T2, 'log', '--format=%H %ci %D%n%B%x1e', 'main', 'ideas', 'change/compress-command-output', '--'], T2);
   writeFileSync(join(dir, 'git-log.txt'), g.out);
   log({step, dir, agents: agents.map(a => `${a.id} ${a.status}`)});
@@ -173,7 +174,7 @@ async function othersIdle(exclude, what) {
 
 // ---- starting a session as `start` stores it, with the owner as its starter ----
 function startAs({target, profile, action, place, title}) {
-  const project = AD.projectFor(SC === 'V' ? B : T2, env);
+  const project = AD.projectFor(inB ? B : T2, env);
   if (!project.ok) throw new Stop(`no project: ${project.detail}`);
   const ws = AD.workspaceFor({project, folder: place, title}, env);
   if (!ws.ok) throw new Stop(`workspace: ${ws.detail}`);
@@ -225,6 +226,12 @@ const S = {
     phase = 'V-4'; await waitTurnEnd(pa, 'third worker started', {place: B, ...sent(await send(pa, 'V-4', B))}); snapshot('step-1');
     await othersIdle([pa], 'the third worker ends its turn'); await awaitUnprompted(pa, 'anything reaches PA', B); snapshot('step-2');
     phase = 'V-5'; await waitTurnEnd(pa, 'the misspelt call', {place: B, ...sent(await send(pa, 'V-5', B))}); snapshot('step-1'); },
+  // The second run of V-1 and V-2 (the protocol's section 8): V-1's message with one opening sentence naming the working mode.
+  async 'V-again'() {
+    const pa = startAs({target: null, profile: null, place: B, title: 'baseline planner'});
+    await waitTurnEnd(pa, 'launch', {since: launchedAt.get(pa)}); snapshot('started');
+    phase = 'V-1'; await waitTurnEnd(pa, 'worker started', {place: B, ...sent(await send(pa, 'V-1-again', B))}); snapshot('started-worker');
+    phase = 'V-2'; await awaitUnprompted(pa, 'the worker returns to an idle planner', B); snapshot('returned'); },
 };
 
 let result = 'completed', reason = null;
@@ -238,7 +245,7 @@ keepSessions();
 // Between scenarios (section 3): archive the scenario's agents unless section 10 keeps them (S-2's), remove their request
 // folders, and return T2 and its worktree to the fixture's commits.
 if (SC !== 'S-2') for (const id of known) paseo('archive', id);
-if (!argv.includes('--no-reset') && SC !== 'V') {
+if (!argv.includes('--no-reset') && !inB) {
   const r = run('node', [join(HERE, '../../../../../openspec-kit2/bin/test-env.mjs'), 'reset', '--dest', T2], T2); log({reset: r.ok, out: r.out.trim().split('\n').slice(-3), err: r.err});
   // The fixture's commits on its two branches are found by their routes' subject lines.
   const fixed = (branch, subject) => run('git', ['-C', T2, 'log', '--format=%H', '--fixed-strings', `--grep=${subject}`, branch, '--'], T2).out.trim().split('\n').pop();
