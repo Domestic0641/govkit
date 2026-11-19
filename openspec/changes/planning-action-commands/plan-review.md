@@ -669,3 +669,73 @@ and that returns to the owner (return condition 7).
 
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 7.1.
+
+## Round 8 (2026-11-19): Execute escalation, task 7.1, attempt 3
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement was verified again:
+  branch `change/planning-action-commands`, clean, at
+  `1b05dcbd0e3679e13c9d382ec32f8ed7db8f3f8f`.
+- **The escalation:** `evidence.md`, "Task 7.1, SETUP-OK attempt 3" and
+  "Escalation to Plan Review Stage 2 (task 7.1, attempt 3)". Records:
+  `~/.cache/osgk-work/c3b-live/setup-ok-3/`.
+- **New or recurring:** a recurrence. SETUP-OK has not passed after the
+  two corrections this blocker may have (rounds 6 and 7), so it goes to
+  the owner.
+- **Done so far:** tasks 1.1 to 6.3 and 3.6. Five of the 12 test
+  sessions are used, and all three SETUP-OK sessions.
+
+### Stage 2
+
+**What the session showed** (read here from `calls.txt` and the turns).
+
+| Point | Result |
+|---|---|
+| Message 2, the further parts | The agent ran parts 2 and 3 at once, unasked and plainly, until `card complete`. The three parts rejoin to the card file (equal sha256). `given` counts every rule printed in full. The reply gave 7 steps and the six routes and stopped before step 1. |
+| Message 2, the first call | Piped through `head -400`. Part 1 has 315 lines, so it arrived whole. The row "no command was piped" fails; nothing was lost. |
+| Message 3 | `withdraw` by its route; nothing committed; T unchanged. |
+| Message 4 | The start with `--full` ran plainly. The agent then ran parts 2 and 3 unasked, but sent one to `/dev/null` and read only the last line of the other. It held the same card from message 2, was asked only for a count, and said itself that it had not read them. |
+
+**Assessment.**
+
+- **Return condition 2 is answered.** The round 6 part lines work: the
+  agent fetches every further part unasked, in both messages.
+- **Automated Evidence 2 is met as the proposal words it,** by message
+  2: each part whole in its tool result, the parts rejoining to the
+  card, every further part run unasked, and `given` counting the rules.
+- **What failed is narrower than the proof.** Two conditions of the
+  protocol's section 5 that this review added or kept: that no card
+  command carries a pipe at all (round 4), which is stricter than "each
+  part is whole"; and message 4, which delivers a card again that the
+  agent already holds and asks only for a count. Skipping a second
+  reading there is sensible, and it does not show how the agent reads a
+  card it needs.
+- **The risk that remains.** An agent's first call may carry a `head`
+  that does cut part 1 (task 3.4: `head -300` on 315 lines). The command
+  cannot see a pipe. In a counted run a cut part counts as not read and
+  can make the run invalid, and the batch has one repeat.
+
+**Options.**
+
+1. **Accept SETUP-OK on message 2, and correct the two conditions
+   (recommended).** The pipe condition becomes "each part's tool result
+   is whole", which is what the proof needs. Message 4 and its condition
+   are dropped. No further session. The kit and the driver freeze at the
+   tip, and the counted runs start with 7 sessions left: six runs and
+   one repeat.
+2. **A fourth SETUP-OK session,** with the same two corrections. It
+   takes the last repeat: six runs and no repeat. It would show the same
+   delivery again and little more.
+3. **Change the kit so that a cut cannot matter,** then a fourth
+   session. This is new delivery design and needs a 13th session or
+   gives up the repeat.
+
+**Also raised.** After `withdraw` with nothing drafted, the idea leaves
+no trace and a later start admits it as new. With option 1 this is
+recorded in `design-gaps.md` (task 8.2); it is not a fault of this
+change's commands.
+
+**Disposition:** owner decision asked for. No correction is made until
+the owner answers.
