@@ -580,3 +580,9 @@ presiding session ran and saw.
 - **Paseo workspace:** retained (ordinary completion does not archive it).
 - **Strategy reconciliation:** the Done edit alone is not material; no other roadmap change is recorded.
 - **Pre-integration check before integration:** `reused from 86887021d6fecd961163ca31e963922c1aad0cf3` (not a fresh pass). Reason `only-evidence-differs`; integrated tree I = `eb3990dfa72e6bf883e40587d7f18fd383578e20` on T = `3704dfcbc869092540bbee1d001d834240197d1d`, declaration digest `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`. T is an ancestor of C and was unmoved.
+
+### Stop: integration (judged stop, 2026-11-19)
+
+- `./osgk integrate` with `--expected-default 3704dfcbc869092540bbee1d001d834240197d1d` (local `main`, T) returned `stopped`: "default differs from caller-qualified expected tip". It observed the published default `origin/main` = `2c949aa197755b79c05fa2b5c67ed7f45b0eb634`. `git rev-list --left-right --count main...origin/main` gives `76 0`: local `main` is 76 commits ahead of `origin/main` and has no commit that `origin/main` lacks. The proposal records this (the owner chose to merge roadmap work locally without pushing).
+- Nothing was merged, pushed or cleaned. Publication: not attempted. Completion checkpoint C = the tip of `change/v2-session-and-test-environment`, which descends from A = `3225b31f9706e0e767768292299456b08bd87105`.
+- Judgment: integrating under policy `balanced` would publish all 76 unpushed local `main` commits, a wider effect than this change. Protected meaning is not affected. Needs the owner's decision (see the report).
