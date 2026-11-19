@@ -272,7 +272,7 @@ const m = AC.main(['idea.intent', '--part', '1'], {TMPDIR: env.TMPDIR, PI_SESSIO
 // Group 4: delivery (design D10): parts within limits, rejoined byte for byte, no rule split; the extension as at the base.
 await group(4, 'delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as at the base', async () => {
   const p = [], env = {TMPDIR: join(TMP, 'g4-tmp')};
-  const PL = (n, m) => `part ${n} of ${m}: this card is not complete until a part ends "card complete"\n`;
+  const PL = (n, m) => new RegExp(`^part ${n} of ${m}, \\d+ lines: this card is not complete until a part ends "card complete"\\. Run card commands with no pipe \\(no head or tail\\)\\. Read a part again with --part, not by starting the action again\\.\n`);
   const rule = i => `## Rule \`r-${i}\` · A rule\n\n${'Rule text that must stay whole. '.repeat(300)}\n\nMore of rule ${i}.\n\n`;
   const big = '# Action: y\n\n' + Array.from({length: 40}, (_, i) => `## Section ${i}\n\n${'prose line\n'.repeat(120)}\n${rule(i)}`).join('');
   const pr = D.deliver({reference: 'agent-p', action: 'change.propose', make: line => line + '\n' + big, env});
@@ -283,8 +283,10 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   const all = Array.from({length: pr.parts}, (_, i) => D.partOf('agent-p', i + 1, 'change.propose', env));
   expect(p, all[0] === pr.output, 'part 1 printed at the start differs from --part 1');
   expect(p, all.every(t => Buffer.byteLength(t) <= D.MAX_BYTES && t.split('\n').length - 1 <= D.MAX_LINES), 'a part is over 40,000 bytes or 1,500 lines');
-  expect(p, all.every((t, i) => t.startsWith(PL(i + 1, pr.parts))), 'a part does not begin with its part line');
-  expect(p, all.slice(0, -1).every((t, i) => t.endsWith(`next part: ./osgk change.propose --part ${i + 2}\n`)) && all.at(-1).endsWith('card complete\n'), 'a part does not end with the next command or "card complete"');
+  expect(p, all.every((t, i) => PL(i + 1, pr.parts).test(t)), 'a part does not begin with its part line');
+  expect(p, all.slice(0, -1).every((t, i) => t.endsWith(`; if you saw fewer, run ./osgk change.propose --part ${i + 1} again with no pipe. next part: ./osgk change.propose --part ${i + 2}\n`)) && all.at(-1).endsWith('card complete\n'), 'a part does not end with the next command or "card complete"');
+  const counted = t => { const ls = t.split('\n').slice(0, -1), k = ls.length; return ls[0].includes(`, ${k} lines: `) && ls.at(-1).startsWith(`end of part `) && ls.at(-1).includes(`, ${k} lines; `); };
+  expect(p, all.every(counted), 'the count in a part\'s first or last line is not its number of lines');
   const bodies = all.map(t => t.slice(t.indexOf('\n') + 1, t.lastIndexOf('\n', t.length - 2) + 1));
   expect(p, bodies.join('') === pr.text, 'the parts do not rejoin to the card byte for byte');
   const ruleSplit = bodies.some(b => { const i = b.lastIndexOf('## Rule `'); return i >= 0 && !/More of rule \d+\./.test(b.slice(i)); })
@@ -292,7 +294,7 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   expect(p, !ruleSplit, 'a rule is split across parts');
   expect(p, bodies.slice(1).every(b => /^#/.test(b)), 'a part does not begin at a heading where one is near');
   const small = D.deliver({reference: 'agent-p', action: 'idea.intent', make: line => line + '\n# Action: z\n', env});
-  expect(p, small.parts === 1 && small.output === PL(1, 1) + small.text + 'card complete\n', 'a small card is not one part ending "card complete"');
+  expect(p, small.parts === 1 && PL(1, 1).test(small.output) && small.output.endsWith('\n' + small.text + 'end of part 1, ' + (small.text.split('\n').length + 1) + ' lines; if you saw fewer, run ./osgk idea.intent --part 1 again with no pipe. card complete\n') && counted(small.output), 'a small card is not one part ending "card complete"');
   expect(p, readdirSync(dir).filter(f => D.CARD_NAME.test(f)).length === 1, 'the next card does not replace the earlier card file');
   let refused = false; try { D.partOf('agent-p', 2, 'idea.intent', env); } catch { refused = true; }
   expect(p, refused, 'a part past the last is not refused');

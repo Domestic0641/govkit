@@ -146,7 +146,7 @@ return to the planner.
   the agent at once, and `reset` and `check` T (Automated Evidence 8). A defect found here is fixed in this group, with a
   checker case. This session is one of the twelve.
 
-- [ ] 3.5 Change the first and last line of a part as design D10 gives
+- [x] 3.5 Change the first and last line of a part as design D10 gives
   them (Plan Review round 4): the line count, the no-pipe instruction
   and the command that prints the part again, in
   `K/bin/lib/delivery.mjs`. Keep a part at or under 40,000 bytes and

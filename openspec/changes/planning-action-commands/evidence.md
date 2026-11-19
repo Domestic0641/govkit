@@ -347,3 +347,22 @@ session was started; sessions used: 1 of 12.
   3. **The hidden grep of section 3 is too broad.** It matches
      `live-check` in two of P's own archived changes and three times in
      `.openspec-kit2/framework.md`. None of them names this change.
+
+## Task 3.5: the first and last line of a part (design D10, Plan Review round 4)
+
+`K/bin/lib/delivery.mjs` `renderPart` now begins each part with
+`part <n> of <m>, <k> lines: …` (with the no-pipe instruction and how to
+read a part again) and ends it with `end of part <n>, <k> lines; if you
+saw fewer, run ./osgk <action> --part <n> again with no pipe.` followed
+by the next-part command or `card complete`. `<k>` counts the whole part
+with both lines. The room left for the two lines in `splitBodies` is now
+600 bytes (was 200), so a part stays at or under 40,000 bytes and 1,500
+lines. No session was started.
+
+Group 4 of `check-actions` now checks both lines' text, that the count in
+each part's first and last line equals the part's lines (large card and
+one-part card), the 40,000-byte and 1,500-line limits, and that the
+parts with the two lines taken off rejoin to the card byte for byte. No
+other checker reads the two lines (grep of `K/bin`). Result: group 4
+`ok`, `check-actions` `0 problems`; `check-framework` only `ok` lines,
+`check-records` and `check-server` `0 problems`, `check-session` exit 0.
