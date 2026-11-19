@@ -298,7 +298,7 @@ return to the planner.
   Status cells by the rule of the drafts, section 8, and add any gap to
   `design-gaps.md`. Proof: no row is left "documented";
   `check-framework` is clean.
-- [ ] 7.5 Start the scoring session through the session helper
+- [x] 7.5 Start the scoring session through the session helper
   (`node .openspec-kit/bin/session-handoff.mjs start --work --task-file
   openspec/changes/planning-action-commands/sittings/score-live-runs.md`
   with the pair `claude-bridge/claude-fable-5-2`, `medium`, and the

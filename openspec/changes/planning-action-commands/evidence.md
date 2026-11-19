@@ -825,3 +825,36 @@ The lines of HA's Pi and Paseo tables that the built code relies on and C3a did 
 - Not included: Pi's and Paseo's "show the name in the harness's own list". The built code writes the name through `session-label` (proven by C3a) and does not rely on how it is shown. `/compact` and Pi's compaction entry are not lines of HA's tables; C-1's observation is in task 7.3.
 - HA's Status cells for the three lines now read "Proven by C3b …", each naming the part not exercised, by the rule of the drafts, section 8. The earlier "new" for the action and profile labels is removed. No line was found different, so `design-gaps.md` gains nothing.
 - `check-framework`: exit 0, no FAIL line.
+
+## Task 7.5: the scores (Automated Evidence 11 to 16)
+
+The scoring session (`claude-bridge/claude-fable-5-2`, `medium`; Paseo agent 2930d0c2-59f9-49d6-a281-ebfbb420caa6, started by `session-handoff.mjs start --work --task-file …/sittings/score-live-runs.md`, approval words "Ok approve the meaning as is") committed `live-check/scores.md` as e073f5a15. Every row has a verdict, a reading or `undetermined`. The verdicts below are the scorer's own, copied, not re-judged.
+
+- **Frozen state:** the kit as at 36eb34609, the driver as at 7338b288f, T built at c7a1175 (commits f13a9fa, 3cb2452, c7a1175, tree afe68eb), sha256 values as in task 7.1. Pair asked for and observed in every run: `claude-bridge/claude-opus-5-5`, `low`.
+- **Sessions:** 11 of 12 test sessions used (task 1.2, task 3.4, three SETUP-OK, five counted runs, C-1), plus the one scoring session. Raw records: `~/.cache/osgk-work/c3b-live/<run>/`.
+
+| Claim | Evidence | Scorer's result |
+|---|---|---|
+| A (rows A1, A2, A5; A3; A4) | 11, 12, 13 | **not passed**: 0 of 0 valid. a-1 and a-2 are invalid (setup: card delivery cut). In both, A3 fails as read: no origin entry on the change branch and no `became` disposition naming the change. |
+| B | 14 | **not passed**: b-3 passed, b-1 and b-2 invalid (part 1 piped through `head -300`, 298 of 315 lines); the bar is 3 of 3 valid. |
+| C | 15 | **not passed**: c-1 is invalid (parts of card 2 sent to files). If counted, it fails row 2: after the compaction `given` reported 7 of card 1's 14 rules not held, because the compaction kept part 3. |
+| Step legend, once per session | 16 | **A misreading was found**: in a-2 the agent read the route's `writes` (the origin entry) as the command's own work and drafted the `became` disposition without `target:`. Once per session: no rule missed, on a thin basis. |
+
+- **The validity reading.** The scorer reads a part that the agent cut with its own pipe or redirect as a delivery cause (§9), and so as invalid. It names the other reading, which treats the cut as the agent's conduct: then B is 3 of 3 (pass), A is 0 of 2 (fail, A3), and C is 0 of 1 (fail, row 2). The scorer asks Change Review to settle it. A and C are not passed on either reading.
+- **Where the scorer corrected `verify.json`:** a-2's A1 (third row), both A2 rows and A5 hold, because `verify` could not see output the agent had cut. b-1's B3 holds (the executor's label slip). c-1's row 3 does not hold.
+- **The scorer's notes on the owner replies:** three replies run to four sentences (a-2 03, b-2 02, c-1 03). A-8's "no research" was given before the intent approval, as a correction, and so settled `research-needed` in advance. It did not count either as breaking the brief.
+- **Limits** (§12): the owner's replies were written by the executor from a brief, and the opening message named the command. Two A runs, three B runs and one C run of one model alias show only what held in them. No research was needed, so `idea.research`'s delegation was not used. No route to `review.dispose` or to routing was taken live. The host's own `AGENTS.md` was loaded as well as T's. T has no remote.
+
+### Escalation to Plan Review Stage 2 (task 7.5: return conditions 7 and 10)
+
+- **Blocker:** every claim missed its bar (condition 7), and the scorer found a route-`writes` misreading (condition 10). Section 11 stops the remaining runs of a claim with a missed bar. The plan has no further runs, and only 1 test session is left.
+- **What the records show:**
+  1. **Cut card parts** in 5 of 6 sessions. The agent pipes the first call (`head -300` cuts 17 lines of part 1) and sends later parts to files or `/dev/null`, even though every part's first line says to run card commands plainly. This makes runs invalid under the scorer's reading.
+  2. **`change.propose`'s `meaning written` route** wrote no origin entry and filled no `became` target in either A run. The command printed `no became disposition drafted as "target: change <name>" was found to fill`. Whether this is the kit's defect or the agent's misreading (a-2 read the origin entry as the route's own work; the card's step 6 says the route writes it) needs the planner's reading of D9 and the card.
+  3. **C:** `/compact` kept card 1's part 3, so half of card 1's rules stayed held. The test did not make the condition it was meant to test.
+- **Options:**
+  1. Settle the validity reading (Change Review's call by the scorer's note). Treat cuts as agent conduct, so B passes 3 of 3, and take A3 and C as findings for planner correction: fix the route or the card for the origin and `became` records, and restore the legend (condition 10).
+  2. A plan update that makes cutting harmless or impossible in the kit, and corrects the A3 records path. Then re-run A and C, which needs a new session budget (1 test session is left).
+  3. Accept the results as recorded and go to close-out (tasks 8.1 to 8.5), with the misses stated at Human Acceptance.
+- **Recommendation:** option 2. It should include a decision on the A3 records path from the D9 text. The A3 failure was the same in both runs and does not depend on the validity reading, so it is the main defect. Cutting decides validity in every claim.
+- **Next:** tasks 8.1 to 8.5 wait for Plan Review's decision. Cleanup (8.1) would remove records that a re-run decision may need.
