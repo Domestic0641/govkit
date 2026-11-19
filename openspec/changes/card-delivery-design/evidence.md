@@ -98,3 +98,9 @@ No model; no paid session.
 - **Copies with one commit removed** (`p-1-minus1`, `n-1-minus1`: the `research complete` commit dropped from `after/commits.json`): `verify` fails A2 (both rows), A3 and A5, exit 1, in both.
 - **Known answer 5:** after `test-env reset`, with `parts`, `by-name`, `steps` and `harness` each written to `T/.git/osgk-delivery-mode`, `test-env check` passes all 17 lines each time and `git status --short` prints nothing. (The scratch T was used; the real T's mode file is written by the driver at each run.)
 - **Not shown here:** the `steps` refusal `step-not-read` and the `harness` rule message (tasks 5.4 and 6.5).
+
+### 3.5 Conduct rows against the rules as built
+
+- For each of the 15 rows (I1 to I6, R1, R2, Q1, P1 to P6), the rule the row names is in the framework (`planning.protected-meaning`, `planning.minimum-sufficiency`, `research.sources-and-depth`, `owner.clear-communication`, `review.rigor`, `owner.authority`, `planning.change-boundaries`) and the lead the row quotes is in its Statement. In the rendered cards of the rehearsal (`p-1`, `n-1`) the rule appears (in full under `parts`, as a line under `by-name`, or held from an earlier card) for each row's card, with one exception noted below.
+- **Struck list: none.** No row is struck, added or reworded.
+- **Noted for the scorer, not a strike:** `idea.research` does not cite `owner.authority` itself (its steps cite it only in the research worker's action). Row R2's rule reaches that card by being given at `idea.intent`: in `parts` it is printed there in full and then listed as given; under `by-name` it is read by name at card 1. The lead is in the rule's text, so the row stands as written. The same holds in C3b's a-3, where "What an approval reaches" is printed once, in card 1.

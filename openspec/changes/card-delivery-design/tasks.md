@@ -77,7 +77,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   Run the hidden check.
 - [x] 3.4 Known answers 4 (the rehearsal with no model) and 5 (the mode
   file and T's checks) for `parts` and `by-name` (AE 6).
-- [ ] 3.5 Check each conduct row of protocol §9 against the cards and rule
+- [x] 3.5 Check each conduct row of protocol §9 against the cards and rule
   outputs as built: the rule and the lead it names are in the rule's
   text. Strike a row whose lead is missing, with the reason, and record
   the struck list in `evidence.md`. Do not add or reword rows.
