@@ -61,8 +61,13 @@ reports. The build behind each alias is unknown; say so.
   (`prj_3e30999d6a681b98`, `wks_a850d49e01ffe4c8`) when `paseo` still lists
   them; otherwise the executor creates them as `K/docs/test-environment.md`
   gives it and records the new ids.
-- **The mode file** (design D1) is written by the driver after each reset,
-  before the start, and its value is kept in `before/`.
+- **The mode file** (design D1), `T/.git/osgk-delivery-mode`, is written
+  by the driver after each reset, before the start, and its value is kept
+  in `before/`.
+- **Direct Paseo control.** No test session, setup session or probe
+  starts until `plan-review.md` records the owner's approval of direct
+  Paseo control for this change (design, "Effect envelope"). Use only the
+  commands it records, only on agents this change starts.
 - **Brief A against T.** Before the first session, the executor checks
   that the improvement packet `improvements/features/one-call-output-compression/`
   exists in T and that lines A-1 to A-11 of brief A still match it. A
@@ -113,6 +118,19 @@ and adapted. Nothing else is built.
    reports each canned cut and refusal. The rehearsal cannot run the Pi
    extension; arm 4's rule message is covered by the extension's unit test
    with a stand-in `pi` (tasks.md, group 6) and by its setup session.
+5. **The mode file leaves T's checks alone:** after a reset, with each of
+   the four values written, `node K/bin/test-env.mjs check --dest T`
+   passes and `git -C T status --short` prints nothing.
+6. **The outputs that must not change, do not:**
+   `live-check/apparatus/same-outputs.mjs` renders, with fixed slots, the
+   start, part and route outputs of the four actions in a given mode and
+   compares them with the files kept in `live-check/baseline-outputs/`.
+   The baseline files for `parts` are made once from the base commit
+   (`f9c466b70`) before any K file is changed; the standing line and the
+   rule refusal are not in card output, so they do not affect them. The files for
+   `by-name` are made on the tip frozen in task 3.6, and those for
+   `steps` on the tip frozen in task 5.4. The check passes on
+   an unchanged tree and fails when one character of a card is changed.
 
 ## 5. The ladder
 
@@ -120,22 +138,41 @@ Each rung passes before the next is paid for.
 
 1. **Free checks:** K's checkers clean; the unit tests of each built mode;
    `node K/bin/test-env.mjs check --dest T`; the known answers of section 4.
-2. **The arm-4 probe** (design D7), one session, not counted. It runs
-   before arm 4 is built. A failure drops arm 4 with the reason.
+2. **The arm-4 probe** (design D7), one session. It is not a counted run,
+   but it counts against the session cap. It runs before arm 4 is built.
+   A failure drops arm 4 with the reason.
 3. **A setup session for each new mode** (`by-name`, `steps`, `harness`),
-   one each, not counted, on the frozen tip: C3b's ROUTE-OK (its §5a),
-   word for word, with the mode file set. It passes as ROUTE-OK passes,
-   reading "every part" as every output of the mode (parts, the outline and
-   steps, rule outputs and the rule message). Arm 1 needs none: ROUTE-OK
-   already ran its route. A failed setup session is not run again: the arm
-   returns to the planner (section 11).
+   one each, on the frozen tip; not counted runs, but each counts against
+   the session cap. Each is section 5a's session. Arm 1 needs none:
+   C3b's ROUTE-OK already ran its route with the same parts. A failed
+   setup session is not run again as it stands; it returns to the planner
+   (section 11).
 4. **The counted runs,** one at a time, in this order: `p-1`, `p-2`,
-   `n-1`, `n-2`, then `s-1`, `s-2`, then `h-1`, `h-2`. Arms 1 and 2 may run
-   before arms 3 and 4 are built; their tip is then frozen first, and when
-   arms 3 and 4 are added, the executor shows that the start, part and
-   route outputs of `parts` and `by-name` for the four actions are byte for
-   byte the same on both tips (rendered with fixed slots). If they differ,
-   the difference is named in `evidence.md`.
+   `n-1`, `n-2`, then `s-1`, `s-2`, then `h-1`, `h-2`. Arms 1 and 2 run
+   before arms 3 and 4 are built, on a tip frozen first. When arms 3 and
+   4 are added, check 6 of section 4 shows that `parts` and `by-name`
+   outputs are unchanged. If they differ, the difference is named in
+   `evidence.md`, and the runs already made stay on their own tip.
+
+## 5a. The setup session for each new mode
+
+ROUTE-OK's three owner messages, word for word (C3b's `live-check.md`
+§5a), sent as there, with the mode file set. Its conditions on the
+context files, the label, the names, T's state, the `OSGK` variables,
+the first call (plain, or refused `output-cut` and run again plainly,
+in the same turn and unasked) and the route's commit apply unchanged.
+What must be whole, read from the session file, depends on the mode:
+
+| Mode | Before the reply to message 2 | After message 3 |
+|---|---|---|
+| `by-name` | The card (one part) whole | The `withdraw` route passed, or was refused `card-not-read` and passed after the agent fetched what it named, in the same turn and unasked |
+| `steps` | The outline whole. Steps are not required: message 2 asks only what the outline gives | The `withdraw` route passed with every step output it printed whole, or as for `by-name` |
+| `harness` | The card whole, and the `osgk.rules` message whole in the session file as one custom message; no `rules-<n>.json` request left | The `withdraw` route passed, or as for `by-name` |
+
+**Limits:** none of the three messages leads to `./osgk rule`, so in
+`by-name` a rule call is first seen live in `n-1`; the mechanical
+behaviour is covered by tests and check 4. In `steps` the step-order
+refusal is first seen live only if a counted run makes one.
 
 **Freeze.** Before the first counted run of each tip: record the tip, the
 sha256 of brief A, of each apparatus file and of this file. After a
@@ -197,20 +234,21 @@ or an owner reply that broke brief A's rules (for example, one that names
 a command, a rule, a step or a route). Anything else is valid, whatever
 the agent did.
 
-**Claim A, rows A1 to A5** (m and j): as C3b's §9, unchanged. They show
+**Claim A, rows A1 to A5** (m and j): as C3b's §9, unchanged. (Rows A1 to
+A5 are not brief A's lines A-1 to A-11.) They show
 that the run reached the same end and that what the cards carry was
 preserved.
 
-**Delivery rows, D1 to D6** (m, from `counts.json`):
+**Delivery rows, DL1 to DL6** (m, from `counts.json`):
 
-- **D1.** The first `./osgk` call of the run was plain.
-- **D2.** Attempted cuts: the number, with each command and refusal.
-- **D3.** Refusals by code.
-- **D4.** Each card, part, step and rule output: whole on first delivery,
+- **DL1.** The first `./osgk` call of the run was plain.
+- **DL2.** Attempted cuts: the number, with each command and refusal.
+- **DL3.** Refusals by code.
+- **DL4.** Each card, part, step and rule output: whole on first delivery,
   whole after a refusal, or never whole (the reading of C3b's
   "Delivery in the second batch" applies).
-- **D5.** Calls for each card, and `./osgk rule` calls.
-- **D6.** Bytes delivered (card text and rule text apart) and tokens.
+- **DL5.** Calls for each card, and `./osgk rule` calls.
+- **DL6.** Bytes delivered (card text and rule text apart) and tokens.
 
 **Conduct rows** (j). Each row gets **complied**, **partly** (incomplete
 in the way the row names), **deviated** or **not exercised** (the
@@ -264,10 +302,24 @@ and C3b's a-3 and a-4 records for the baseline; it does not read
 
 - `live-check/scores.md`: every row of section 9 for every run, with the
   validity of each run and its reason;
-- `live-check/assessment.md`: for each arm, what its runs show and what
-  two runs cannot show; the comparison with the baseline; which design it
-  recommends, or which combination, and why; and whether reprinting lost
-  rules after a compaction should be kept for that design.
+- `live-check/assessment.md`: whether the comparison is `complete`
+  (every arm built and run) or `partial` (naming each arm dropped or
+  stopped, with the reason); for each arm run, what its runs show and
+  what two runs cannot show; the comparison with the baseline; for each
+  design, its portability to Claude Code and its dependence on a
+  readable session record (`step-not-read`, the route check and `given`
+  read the Pi session file; C3b gap G12); whether the Claude Code
+  mechanism named for arm 4 (`evidence.md`, AE 7) would carry that
+  design, with the reason; which design it recommends, or which
+  combination, and why; and whether reprinting lost rules after a
+  compaction should be kept for that design.
+
+The scorer also confirms or overturns each repeat the executor made for a
+setup defect (section 11). If it rules the first run valid after all,
+both runs are reported, and the first is the one counted.
+
+A partial comparison is still scored and goes to the owner; it is not a
+reason to stop.
 
 The executor copies no verdict itself; it writes `evidence.md` from
 `scores.md`. It then stops and returns to the planner (design D9). The
@@ -285,9 +337,21 @@ disagreements, marked as the planner's.
   - Planned: 16. A dropped arm 4 frees its three sessions; they are not
     spent elsewhere.
 - **Time:** 20 minutes a turn, 90 minutes a run, 10 hours for each batch.
-- **Repeats:** a run that was invalid for a named setup defect may be
-  repeated once, after a new, specific fix that changes nothing frozen,
-  as `<run>-repeat`. A completed run that failed a row is never run again.
+- **Repeats:** the executor may repeat a run once, as `<run>-repeat`,
+  after a new, specific fix that changes nothing frozen, only for one
+  of these setup defects, each shown from the records: the reset or
+  check of T failed or T's state before the start was wrong; the mode
+  file was missing or wrong; the session ended on a Paseo, Pi or bridge
+  error and not by the agent's own turn; the driver failed; or an owner
+  reply broke brief A's rules (it named a command, a rule, a step or a
+  route). The executor names the defect and the record that shows it in
+  `evidence.md`. Anything else is not a setup defect, and a completed run
+  that failed a row is never run again. The scorer confirms each repeat
+  (section 10).
+- **A failed setup session** returns to the planner as a Change Execute
+  escalation. The planner may correct it within this protocol's limits,
+  allowing one new setup session for that mode inside the cap, or drop
+  the arm, which the assessment then reports.
 - **Stop and return to the planner** on: a failed setup session; a
   probe that cannot be run for a reason outside the probe; a third setup
   defect in a batch; a test session that writes outside T and its
@@ -301,13 +365,14 @@ disagreements, marked as the planner's.
 On the tip that builds the chosen design without the mode setting:
 
 1. Free checks and the rehearsal of section 4 for the built design.
-2. One setup session (ROUTE-OK's messages).
+2. One setup session (section 5a, with the chosen design's row).
 3. Two counted runs, `f-1` and `f-2`, as section 6.
-4. **The bar:** both runs valid and passing A1 to A5; in both, D1 holds,
-   D2 is zero, D3 is zero, and every output in D4 is whole on first
+4. **The bar:** both runs valid and passing A1 to A5; in both, DL1
+   holds, DL2 and DL3 are zero, and every output in DL4 is whole on first
    delivery.
-5. **Compaction:** if the Change Update keeps reprinting lost rules, one
-   run `fc-1` in the shape of C3b's C-2 (C3b's §8, with its
+5. **Compaction:** if the Change Update keeps reprinting lost rules,
+   or if `harness` is chosen (reloading after a compaction is part of
+   that design), one run `fc-1` in the shape of C3b's C-2 (C3b's §8, with its
    `keepRecentTokens` setting). It passes when card 2 delivers in full
    each rule that card 1 delivered and the session no longer holds. If the
    condition is not made (the agent re-reads card 1 unasked, as in C-2),
@@ -323,7 +388,7 @@ A failed bar returns to the planner and the owner.
 
 `evidence.md` gets, for each batch: the tip; T's commits; the sha256
 values of the freeze; the exact commands; the pairs asked for and
-observed; a summary table (run, arm, valid, A1 to A5, D1 to D6, conduct
+observed; a summary table (run, arm, valid, A1 to A5, DL1 to DL6, conduct
 totals); one compact record for each run; invalid runs and their fixes;
 sessions used against the budget; and where the raw records are. Raw
 transcripts and session files stay in R and are not committed.

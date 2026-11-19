@@ -37,8 +37,13 @@ they build on is settled here first.
 ## Origin and roadmap trace
 
 - **Roadmap:** `roadmaps/action-framework/roadmap.md`, item **W3, "Card
-  delivery after C3b's runs"**. The item is copied here as it stands;
-  this change does not edit the roadmap.
+  delivery after C3b's runs"**. Summarised below; the roadmap's own text
+  governs. This change does not edit the roadmap.
+  - **Arms named by the item:** a standing instruction ("tested with the
+    refusal and without it"); rules by name; an outline, then one step at
+    a time; rules loaded once by the harness and reloaded only when
+    needed. This plan does not run the standing instruction without the
+    refusal ("Confirmed meaning", item 3).
   - **Outcome:** one design for delivering a card and its rules is chosen
     from live-run results and built into the four planning commands.
     Afterwards a card reaches the agent whole without relying on the
@@ -80,6 +85,11 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 2. **Structure:** one change. The owner's choice is a planned stop, and a
    Change Update carries the design text and the remaining build tasks.
 3. **Refusal:** on in every arm. There is no arm without the refusal.
+   The owner's "approve" answered the decision as presented: "Refusal:
+   on in every arm, dropping the 'without it' arm (recommended), or keep
+   that arm for two more sessions." This waives the roadmap's "tested
+   with the refusal and without it" for this change; Change Complete
+   reconciles the roadmap item with the result.
 4. **Arms:** four, each with the standing line in the static rule block
    of `AGENTS.md`. Arm 4 is probed before it is built.
 5. **Baseline:** C3b's runs a-3 and a-4, reused with their limits
@@ -124,12 +134,14 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 **For the comparison:**
 
 - The four planning commands get a delivery mode read from one setting
-  file. The modes are `parts` (as built), `by-name`, `steps` and
-  `harness` (design D1, D4 to D6). The file is absent in the repository,
-  so the default stays as built.
-- One standing line is added to the static rule block that
-  `agents-block.mjs` writes (D2).
-- `osgk rule` refuses a cut call, as the action calls do (D3).
+  file in the git directory of the repository they run in. The modes
+  are `parts` (as built), `by-name`, `steps` and `harness` (design D1,
+  D4 to D6). With no setting file, cards are delivered in parts as
+  built.
+- In every mode, including with no setting file, one standing line is
+  added to the static rule block that `agents-block.mjs` writes (D2),
+  and `osgk rule` refuses a cut call as the action calls do (D3). The
+  Change Update keeps or removes each.
 - The arm-4 probe and the Claude Code mechanism come before arm 4 is
   built (D7).
 - C3b's live-check apparatus is adapted, and one counting script is
@@ -173,16 +185,22 @@ payload (design, "Specification impact").
 ## Impact
 
 - **Code (K):** `bin/lib/delivery.mjs`, `bin/lib/render.mjs`,
-  `bin/action.mjs`, `bin/lib/action-start.mjs`, `bin/rule.mjs`,
-  `bin/lib/given.mjs`, `bin/agents-block.mjs`, `pi/session-store.js` (arm
-  4 only), a new `bin/lib/delivery-mode.mjs`, and `bin/check-actions.mjs`
-  for tests. Other files only where a task names them.
+  `bin/action.mjs` (including its usage line), `bin/lib/action-start.mjs`,
+  `bin/rule.mjs`, `bin/lib/given.mjs`, `bin/agents-block.mjs`, a new
+  `bin/lib/delivery-mode.mjs`, and `bin/check-actions.mjs` for tests;
+  for arm 4 only, `pi/session-store.js` and `bin/check-session.mjs`.
+  Other files only where a task names them.
+- **K documentation:** `README.md` (the comparison modes, then the chosen
+  design); `docs/test-environment.md` ("Known faults", at cleanup).
 - **Design text (K), after the choice:** `schema/action-schema.md` §8b,
   `docs/card-weight.md`, `framework.md` (Definitions of the four actions
   and `rule`) and `docs/harness-adapters.md`.
-- **Change folder:** `live-check.md`, `live-check/apparatus/`,
-  `live-check/scores.md`, `live-check/assessment.md`,
-  `live-check/scores-final.md`, `evidence.md`.
+- **Change folder:** `plan-review.md`, `live-check.md`,
+  `live-check/apparatus/` (including `same-outputs.mjs`),
+  `live-check/baseline-outputs/`, `sittings/score-comparison.md` and the
+  final proof's sitting file, `live-check/scores.md`,
+  `live-check/assessment.md`, `live-check/scores-final.md`,
+  `evidence.md`.
 - **Outside the repository:** T and its Paseo project; R. C3b's run
   records are read only.
 - **Dependent items:** Sb, C4, C5 and C6 build on the chosen design.
@@ -213,8 +231,8 @@ comparison with a driver and scoring. Applying
   requires the comparison before the design text is drafted. One run per
   arm would not separate an arm from chance at all; two is the least the
   owner confirmed.
-- *What the proof owns.* An adapted driver and one counting script in
-  this folder; brief A unchanged; R; at most 22 test sessions and 2
+- *What the proof owns.* An adapted driver, one counting script and one
+  output-comparison script in this folder; brief A unchanged; R; at most 22 test sessions and 2
   scoring sessions.
 - *What it invalidates.* Nothing. C3b's results stand.
 - *When it stops or is reframed.* `live-check.md`, section 11.
@@ -277,7 +295,9 @@ is recorded; a failure drops arm 4 with the reason.
 
 #### Automated Evidence 8: The comparison runs are made, counted and scored
 
-For each arm built: its setup session passed; `p-1` and `p-2`, `n-1` and
+A live check, not a mechanical one: delivery rows DL1 to DL6 are
+counted by script, and validity and conduct rows are judged by the
+Fable 5.2 scorer. For each arm built: its setup session passed; `p-1` and `p-2`, `n-1` and
 `n-2`, `s-1` and `s-2`, `h-1` and `h-2` run under `live-check.md`
 sections 5 to 7; `counts.json` for each run and for a-3 and a-4;
 `live-check/scores.md` and `live-check/assessment.md` written by the
@@ -287,9 +307,10 @@ owner's choice.
 
 #### Automated Evidence 9: The final proof holds
 
-`live-check.md`, section 11a: `f-1` and `f-2` valid and passing claim A's
-rows A1 to A5, with D1 true, D2 and D3 zero and every output whole on
-first delivery; `fc-1` as the Change Update decides; scored in
+A live check: `live-check.md`, section 11a. `f-1` and `f-2` valid and
+passing claim A's rows A1 to A5, with DL1 true, DL2 and DL3 zero and
+every output whole on first delivery; `fc-1` if reprinting is kept or
+`harness` is chosen; scored in
 `live-check/scores-final.md` by the second Fable 5.2 session. This is the
 roadmap's primary real-use proof.
 

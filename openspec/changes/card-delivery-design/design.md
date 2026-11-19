@@ -64,12 +64,19 @@ into `head` before any output was seen, and size did not predict cutting
 
 ### D1. Each design is a mode of the existing commands, chosen by one setting file
 
-The mode is read from `K/config/delivery-mode` (one word: `parts`,
-`by-name`, `steps` or `harness`). The file is absent in the repository;
-absent means `parts`. The driver writes it into `T/.openspec-kit2/config/`
-after each reset and records its value in `before/`. The setting names no
-test and no harness, so T's hidden check (`live-check.md` §3) stays as it
-is.
+The mode is read from the file `osgk-delivery-mode` in the git common
+directory of the repository the command runs in (`git rev-parse
+--git-common-dir`; for T, `T/.git/osgk-delivery-mode`). It holds one
+word: `parts`, `by-name`, `steps` or `harness`. Absent means `parts`; any
+other value is an error that names the file. The driver writes it after
+each reset and records its value in `before/`.
+
+- **Why there:** the file is not tracked, is not part of the installed
+  kit and is not seen by `git status`, so T's checks (`test-env.mjs
+  check`, row A4) are unaffected and `test-env.mjs` needs no change. A
+  file under the installed kit's `config/` would fail `check`, which
+  requires the installed kit to equal K. It names no test and no harness,
+  so T's hidden check (`live-check.md` §3) stays as it is.
 
 - **Why a file, not an environment variable:** the test sessions are
   started by Paseo, and their environment comes from the Paseo daemon, not
@@ -79,10 +86,14 @@ is.
   block and the route commit are shared and stay as built.
 - **Removed before completion.** After the owner's choice, the Change
   Update adds the task that removes the setting and the unused modes,
-  keeping only the chosen design (D9). The modes are built before their
-  design text exists. That is limited to this comparison, because the
-  roadmap item requires the comparison before the design text is
-  drafted.
+  keeping only the chosen design (D9).
+- **Built before their design text.** The modes, the standing line (D2)
+  and the `osgk rule` refusal (D3) are built before their design text
+  exists. That is limited to this comparison, because the roadmap item
+  requires the comparison before the design text is drafted. D2 and D3
+  apply in every mode, including with no setting file; the Change Update
+  either drafts their text (the static block and the `rule` Definition)
+  or has them removed. Nothing reaches `main` before completion.
 
 Alternative rejected: four branches or four kit builds. That multiplies
 installs and resets, and the comparison would no longer share one build.
@@ -172,9 +183,14 @@ Rules:
   the step command to run first. This is the arm's answer to G16: the
   agent cannot reach a later step without the earlier step having reached
   the session whole.
-- **Route check.** A route is refused `card-not-read` until the outline
-  and every step output are whole in the record (the parts of D10 are
-  replaced by the outline and the steps for this mode).
+- **Route check.** A route is refused `card-not-read` while the outline,
+  or any step output the command has printed in this session, is not
+  whole in the record. In this mode the outline and steps take the place
+  of the parts that C3b's design D10 checks. Steps not yet fetched do not
+  block a route, so a route decided early (`withdraw`, `blocked`, an
+  early route of `idea.research`) needs no further step. Whether the
+  agent fetched each step it acted on is conduct row S1
+  (`live-check.md` §9).
 - **Size.** The outline and each step output must be at most 40,000
   bytes. A step with its new rules is 15 to 35 KB
   (`C3b/follow-up-idea-smaller-cards.md`); a step that would exceed the
@@ -205,6 +221,22 @@ The delivery path on Pi:
 4. **Reloaded only when needed.** After a compaction, the next start
    finds the lost rules not held and loads them again in the same way. No
    rule is loaded while the session still holds it.
+5. **Route check.** A route is refused `card-not-read` while the card is
+   not whole in the record (as for parts) or while a `rules-<n>.json`
+   request of this card is still present or its `osgk.rules` message is
+   not whole in the record. The refusal names the fallback: print the
+   rules with `./osgk rule <ids>` (the ids listed), then run the route
+   again. A rule printed that way counts as held, and the route then
+   passes.
+
+**The extension's scope changes for this arm.** `pi/session-store.js`
+today stores only and "calls only appendEntry, setSessionName, exec and
+on"; `bin/check-session.mjs` (line 184) fails if its source contains
+`sendMessage(`. For arm 4, the extension may send exactly one kind of
+message, custom type `osgk.rules`, built only from a request file that
+the command wrote. Its header says so, and the check allows exactly that
+call and still fails on any other. If `harness` is not chosen, the
+Change Update's removal task restores the header and the check.
 
 **The probe comes first (D7).** If the probe fails, or no Claude Code
 mechanism can be named from its documentation, arm 4 is not built and not
@@ -235,6 +267,10 @@ report F5); the `context` hook (rewrites the cache on every request).
   messages for one card is acceptable if the documentation allows it.
   **It passes** when one mechanism is named with its limits. It is not run.
 - Either failing drops arm 4 (D6).
+- **Limit:** the probe does not test whether the message survives a
+  compaction (left to W3 by `roadmaps/action-framework/review.md`). That
+  is shown only by `fc-1` if `harness` is chosen (D9); until then it is
+  stated as not shown.
 
 ### D8. Counting the same way for every arm and the baseline
 
@@ -262,9 +298,14 @@ the follow-up file on smaller cards.
 ### D9. The owner's choice is a planned stop, and a Change Update carries the design text
 
 After the comparison is scored (live-check §10), the executor stops and
-returns to the planner. The planner brings the owner the Fable 5.2
-assessment as written, with only its own disagreements added and marked.
-The owner chooses a design (or a combination the runs support).
+returns to the planner. Before presenting it, the planner rechecks
+against the session records each judgment row that the recommendation
+relies on, and each validity ruling. The planner then brings the owner
+the Fable 5.2 assessment as written, with only its own disagreements
+added and marked as the planner's. Change Review later rechecks every
+judgment row. The owner chooses a design (or a combination the runs
+support). A Pi-only design is adopted only if the assessment confirms
+the Claude Code mechanism named under D7 (roadmap boundary).
 
 The planner then runs a **Change Update** that:
 
@@ -277,7 +318,9 @@ The planner then runs a **Change Update** that:
 - adds the remaining build tasks: remove the mode setting and the unused
   modes; keep the standing line or remove it as chosen; adapt the checkers
   and tests;
-- sets the final proof's runs inside the envelope (live-check §11).
+- sets the final proof's runs inside the envelope (live-check §11a);
+  if `harness` is chosen, the compaction run `fc-1` is required, since
+  reloading after a compaction is part of that design.
 
 The update goes through Plan Review before execution resumes. The design
 text is not built before the owner has confirmed it.
@@ -296,9 +339,10 @@ scoring session scores these runs.
 
 | Effect | Host / environment | Targets and purpose | Limits | Recovery | Stops |
 |---|---|---|---|---|---|
-| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 22 sessions in all (about 15 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
+| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 22 sessions in all (16 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
 | Paid model calls: scoring | This VPS; Pi work session, `claude-bridge/claude-fable-5-2` at `medium` | Score R, assess and recommend (after the comparison); score the final proof | At most 2 sessions; 2 hours each | None; a failed scoring session returns to the planner | A write outside the change folder |
-| Test environment state | This VPS | T's working tree, its `ideas` and `change/*` branches and worktrees, reset by `K/bin/test-env.mjs reset`; T's installed kit rebuilt from this change's tip; the mode file of D1 | T, its Paseo project and workspace only; no remote exists | Reset and check before each run | A reset check that fails twice |
+| Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
+| Test environment state | This VPS | T's working tree, its `ideas` and `change/*` branches and worktrees, reset by `K/bin/test-env.mjs reset`; T's installed kit rebuilt from this change's tip; the mode file of D1 in `T/.git/` | T, its Paseo project and workspace only; no remote exists | Reset and check before each run | A reset check that fails twice |
 | Run records | This VPS | `~/.cache/osgk-work/w3-live/` (R) | Not committed; C3b's records in `~/.cache/osgk-work/c3b-live/` are read only | — | — |
 | Agent lifecycle | This VPS; Paseo | Archive each test and scoring agent this change started, when its run ends | Only agents this change started | — | — |
 | Reading public documentation | Web | Claude Code's documentation for D7 | Read only | — | — |
@@ -322,7 +366,7 @@ follow `live-behaviour-checks` as it stands.
 
 | Surface | Claim | Proof |
 |---|---|---|
-| The standing line in `AGENTS.md`'s static block (D2) | Change: the first `./osgk` call of a session is plain | Arm 1 against a-3 and a-4 (live-check §9, D-rows); final proof |
+| The standing line in `AGENTS.md`'s static block (D2) | Change: the first `./osgk` call of a session is plain | Arm 1 against a-3 and a-4 (live-check §9, rows DL1 to DL6); final proof |
 | The `by-name` card (D4) | Change: cards fit one output; rules are fetched before the steps that cite them | Arm 2 runs |
 | The `steps` outline and steps (D5) | Change: the agent works the steps in order from whole outputs | Arm 3 runs |
 | The `harness` card and rule message (D6) | Change: rules arrive whole outside tool results and are treated as the card's | Probe; arm 4 runs |
@@ -352,10 +396,11 @@ follow `live-behaviour-checks` as it stands.
 
 ## Migration Plan
 
-Nothing is migrated during the comparison: the setting is absent in the
-repository, so K's default behaviour is unchanged until the Change Update
-builds the chosen design. Rollback before completion is dropping the
-change branch.
+Nothing is migrated during the comparison. With no setting file, the
+cards are delivered in parts as before; two things change in every mode:
+the standing line in the static block (D2) and the refusal of a cut
+`osgk rule` call (D3). The Change Update keeps or removes each (D1, D9).
+Rollback before completion is dropping the change branch.
 
 ## Open Questions
 

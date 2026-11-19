@@ -1,0 +1,125 @@
+# Plan Review: card-delivery-design
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session
+  (Paseo agent 892c5dd9), on 2026-11-19.
+- **Placement:** branch `change/card-delivery-design`, base `f9c466b70`
+  (= `main`), tip `e262c6a19`, worktree
+  `/home/ubuntu/.paseo/worktrees/2zzjpg1o/card-delivery-design`, clean.
+- **Readiness:** `openspec status`: proposal, design and tasks complete;
+  specs skipped (`skip_specs: true`); `openspec validate --strict` passes.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change
+  card-delivery-design --target-ref main`: `passed`, no paths, no
+  whitespace findings.
+- **Coverage:** `new`. **Rigor:** Deep (a scored live experiment with up
+  to 24 paid sessions, and new code in K).
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan
+  --coverage new --round 1`. Pair from the change overlay's
+  `plan-reviewer` role: `claude-bridge/claude-fable-5-2`, `medium`
+  (setting `ask-on-escalation`, no separate approval needed).
+  `paseo-session: contained (pi-reviewer)`, agent `b3b96f5b`, status
+  `completed`, reason `review-collected`, validation clean (18,499 bytes,
+  markers and Limitations found). The repository post-check passed; it
+  cannot detect pushes or writes outside the repository. The result is
+  usable.
+
+### Stage 1 result
+
+Twelve Review Findings (RF1 to RF12) and a Limitations section. The full
+text is in the reviewer's session file,
+`~/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-card-delivery-design--/2026-11-19T21-05-30-371Z_01a1f5a0-fb02-76a5-8b6f-a657f6ba1ac0.jsonl`.
+Each finding is summarised below with its disposition.
+
+### Stage 2 dispositions
+
+Independent checks made in this session: `test-env.mjs check()` and
+`install-manifest.txt` (RF1); `check-session.mjs` line 184 and the
+extension's header (RF2); C3b's `live-check.md` §5a (RF3);
+`harness-workspaces.md`, "Owner-approved session launch", and
+`K/docs/test-environment.md` part 4 (RF12); the source session's
+decision list (RF6).
+
+| Finding | Disposition | Correction (all `bounded`, within the confirmed meaning unless stated) |
+|---|---|---|
+| RF1 The mode file fails T's kit check | Accepted | The setting moves to `<git common dir>/osgk-delivery-mode` of the repository the command runs in: not tracked, not in the installed kit, not seen by `git status`. `test-env.mjs` is unchanged. A known answer checks that `check --dest T` passes with each mode written (design D1; live-check §4 check 5). |
+| RF2 Arm 4 contradicts `check-session.mjs` and the extension's stated scope | Accepted | D6 names the change: the extension may send one kind of message, `osgk.rules`, built from a request file; `check-session.mjs` allows exactly that call; the header says so. If arm 4 is not chosen, task 8.1 restores both. Impact and tasks 6.4 to 6.6 name the files. |
+| RF3 ROUTE-OK does not fit `steps` and does not reach `osgk rule` | Accepted | Live-check §5a gives each mode's setup session ROUTE-OK's three messages unchanged and its own pass conditions, stated before the freeze. For `by-name`, a rule call is first seen in the counted runs; the limit is stated. |
+| RF4 In `steps`, a route needs every step | Accepted | D5's route check now needs the outline and every step output printed in the session whole; steps not fetched do not block a route, so an early route stays cheap. Whether the agent fetched the steps it acted on is conduct row S1. |
+| RF5 "The default stays as built" is wrong; D2 and D3 are built ahead of design text | Accepted | The proposal and Migration Plan now say that D2 and D3 apply in every mode; D1's exception covers them; the Change Update drafts their text (the `rule` Definition, the static block) or removes them. Nothing reaches `main` before completion. |
+| RF6 The roadmap departure and the inexact "copy" | Accepted in part | The roadmap passage is labelled a summary. The owner's specific waiver is quoted: the owner replied "approve" to decision 3, "Refusal: on in every arm, dropping the 'without it' arm (recommended), or keep that arm for two more sessions", in session 01a1f586. A change-level owner waiver is enough for the plan; Change Complete reconciles the roadmap item's wording with the result. No roadmap write here. |
+| RF7 No stop between the cheap arms and the expensive ones | Declined | The owner confirmed four arms, automatic execution and the owner's choice after the comparison; arms 3 and 4 are the owner's ideas, and the roadmap requires all four to be compared. A stop after arms 1 and 2 is offered to the owner as an option in the round-1 question; without a yes, the plan stands. |
+| RF8 Who decides repeats, partial comparisons, and the unchecked judgment rows | Accepted | Live-check §11 lists the mechanical setup defects for which the executor may repeat a run, with the scorer confirming; a failed setup session returns to the planner as an Execute escalation; the comparison ends `complete` or `partial` (§10); and before presenting the assessment the planner rechecks each judgment row the recommendation relies on (design D9). |
+| RF9 Portability and arm 4's gates | Accepted | `assessment.md` must cover portability to Claude Code and each design's dependence on a readable session record (G12). Arm 4 is adopted only if the scorer confirms the named Claude Code mechanism. D6 gets a route check for the rule message and a fallback when it is not delivered. If `harness` is chosen, the compaction run `fc-1` is required. The probe does not test a compaction; the limit is stated. |
+| RF10 Impact and AE 11 miss files | Accepted | Impact names `sittings/score-comparison.md`, `live-check/baseline-outputs/`, `live-check/apparatus/same-outputs.mjs`, `K/docs/test-environment.md`, `K/bin/check-session.mjs`, `K/README.md` and `K/bin/action.mjs`'s usage. The byte-for-byte check moves to the apparatus; no fixture is added to K. |
+| RF11 Label collisions and wording | Accepted | Delivery rows renamed DL1 to DL6; "the parts of D10" names C3b's D10; the budget reads 16 planned; "not counted" now reads "not a counted run; counts against the cap"; AE 8 and AE 9 say they are live runs with judged rows. |
+| RF12 Direct `paseo run` and `paseo send` in the driver | Accepted; **owner decision required** | `harness-workspaces.md` forbids a direct `paseo run` or `paseo send`, and `K/docs/test-environment.md` part 4 says each change's approval of direct Paseo control is its own. The owner has not given it for this change. Tasks now start no test session until this record holds the owner's approval of direct Paseo control; the envelope lists the commands asked for. |
+
+**Minimum sufficiency.** No correction changes the outcome, arms, envelope
+or models. RF1, RF4 and RF10 make the plan smaller or cheaper: no change to
+`test-env.mjs`, early routes in arm 3, and no fixtures in K. RF7 is declined
+because its saving would remove arms the owner confirmed.
+
+**Correction route.** Change Update in this session, coverage `bounded`,
+then Plan Review round 2 (context-integrated). RF12 is asked of the owner
+at the end of this round; the plan is not stable until the answer is
+recorded here.
+
+### Change Update
+
+Applied in this session, coverage `bounded`, to `proposal.md`,
+`design.md` (D1, D5, D6, D7, D9, the effect envelope, the agent-behaviour
+surfaces, the Migration Plan), `live-check.md` (§§3, 4 checks 5 and 6,
+5, new 5a, 9, 10, 11, 11a) and `tasks.md` (the opening gate, 1.0, 1.1,
+1.4, 2.3, 3.4, 3.6, 4.1, 5.1 to 5.5, 6.4 to 6.7, 7.2, 8.1, 8.3, 8.5), as
+the dispositions above give them. `openspec validate --strict` passes.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return of round 1.
+- **Coverage:** `bounded` (the corrections answer round 1's findings and
+  do not replace the result or its framing). **Rigor:** Focused. Stage 1
+  in this session; no reviewer dispatched.
+- **Count:** round 2 of the current count.
+
+### Stage 1
+
+Each round-1 correction was checked against its finding and the
+artifacts it touches:
+
+- The mode file's place (`T/.git/osgk-delivery-mode`) is consistent in
+  design D1, the envelope, live-check §§3 and 4 and task 1.1; the known
+  answer 5 checks it before any session.
+- The `steps` route rule (D5) agrees with task 5.2's tests, §5a's row and
+  row S1.
+- Arm 4's route check and fallback (D6, step 5) agree with task 6.4, 6.5
+  and §5a; the extension's scope change is named in D6, Impact and tasks
+  6.4 and 8.1.
+- Repeats, the failed setup session and `complete`/`partial` (§§10 and
+  11) give one decider for each case; the planner's recheck is in D9.
+- Labels: no delivery row is called D1 to D6; the budget reads 16
+  planned in both places; AE 8 and AE 9 say they are live checks.
+- The direct Paseo control gate is in the envelope, live-check §3 and
+  the tasks' opening, and names this record as its source.
+
+No new defect found. One item remains: RF12's owner approval.
+
+### Stage 2
+
+- **Plan stability:** stable once this record holds the owner's answer
+  on direct Paseo control. Execution is covered by the owner's
+  confirmation (proposal, "Confirmed meaning", item 7).
+- **Owner question (asked 2026-11-19):** approve direct Paseo control for
+  this change's test sessions: `paseo run`, `send`, `wait`, `inspect`,
+  `logs`, `ls`, `agent update`, `stop` and `archive`, used only on agents
+  this change starts, in T's workspace and for the probe's one session in
+  its scratch directory, within the 22-session cap. Also offered (RF7,
+  optional): a stop after arms 1 and 2.
+- **Acceptance preview:** AE 1 to AE 7 and AE 10 to AE 12 mechanical; AE 8
+  and AE 9 live checks scored by Fable 5.2; Human Acceptance 1 (the
+  design choice) at the planned stop; Human Acceptance 2 at Change
+  Review. None is inferred.
