@@ -28,6 +28,15 @@ function applyRequests(ag) {
     rmSync(join(dir, f));
   }
 }
+// What the kit's Pi extension does for mode harness (design D6): a `rules-<n>.json` request becomes one `osgk.rules` message, after the tool result.
+function sendRules(ag) {
+  const dir = A.requestDir(ag.id);
+  if (!existsSync(dir)) return;
+  for (const f of readdirSync(dir).filter(f => /^rules-\d+\.json$/.test(f)).sort()) {
+    const r = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    add(ag, {type: 'custom_message', customType: 'osgk.rules', content: r.text, display: false}); rmSync(join(dir, f));
+  }
+}
 const turns = process.env.STUB_TURNS ? (await import(pathToFileURL(process.env.STUB_TURNS).href)).default : function* () { yield {text: 'ready'}; };
 function turn(ag, text) {
   add(ag, msg('user', [{type: 'text', text}]));
@@ -49,6 +58,7 @@ function turn(ag, text) {
     applyRequests(ag);
     last = (r.stdout ?? '') + (r.stderr ?? '') + (r.status ? `\n\nCommand exited with code ${r.status}` : '');
     add(ag, msg('toolResult', [{type: 'text', text: last}], {toolCallId: cid, toolName: 'bash', isError: !!r.status}));
+    sendRules(ag);
   }
   ag.log.push(`> ${text.split('\n')[0]}`, `< turn ${ag.turns}`);
 }

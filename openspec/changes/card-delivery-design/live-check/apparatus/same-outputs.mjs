@@ -14,9 +14,10 @@ const kit = resolve(opt('kit') ?? ''), mode = opt('mode') ?? 'parts', dir = opt(
 if (!['make', 'check'].includes(cmd) || !opt('kit') || !dir) { console.error('usage: same-outputs.mjs make --kit <K> --mode <mode> --out <dir> | check --kit <K> --mode <mode> --against <dir>'); process.exit(2); }
 const imp = f => import(pathToFileURL(join(kit, f)).href);
 const {load} = await imp('bin/lib/framework.mjs'), {renderCard, renderSteps} = await imp('bin/lib/render.mjs');
-const {deliver, partOf, cardCheck, deliverSteps, stepsText, stepOf, unitList, renderUnitPart} = await imp('bin/lib/delivery.mjs');
+const {deliver, partOf, cardCheck, writeRulesRequest, deliverSteps, stepsText, stepOf, unitList, renderUnitPart} = await imp('bin/lib/delivery.mjs');
 const {runBlock, decidedOptions, fillSlots} = await imp('bin/lib/action-start.mjs');
 const {routesOf} = await imp('bin/action.mjs');
+const {requestDir} = await imp('bin/lib/session-adapter.mjs');
 
 const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
 const doc = load(kit), tmp = mkdtempSync(join(tmpdir(), 'same-outputs-')), env = {...process.env, TMPDIR: tmp};
@@ -35,8 +36,12 @@ try {
       for (const u of list.slice(1)) for (let k = 1; k <= u.bodies.length; k++) out[`${action}/step-${u.step}${u.bodies.length > 1 ? `-part-${k}` : ''}.txt`] = renderUnitPart(u, u.bodies, k, action);
       if (list.length > 2) { const x = stepOf({reference: ref, action, n: 2, entries: [], env}); out[`${action}/step-2-refused.txt`] = x.refused ?? 'accepted'; }
     } else {
-      const card = fill(renderCard(doc, action, join(kit, 'templates'), {given: [], full: false, mode}));
+      const cited = [], card = fill(renderCard(doc, action, join(kit, 'templates'), {given: [], full: false, mode, cited}));
       const d = deliver({reference: ref, action, make: line => card.replace('<!-- slot: run block -->', () => rb(line)), env});
+      if (mode === 'harness') {   // the request the start leaves (mode harness): its ids and its text
+        const name = writeRulesRequest(ref, d.name, doc, cited, env), dirR = requestDir(ref, env);
+        out[`${action}/rules-request.txt`] = name ? `${name}\n` + readFileSync(join(dirR, name), 'utf8') : 'none';
+      }
       out[`${action}/start.txt`] = d.output;
       for (let n = 1; n <= d.parts; n++) out[`${action}/part-${n}.txt`] = partOf(ref, n, action, env);
     }
