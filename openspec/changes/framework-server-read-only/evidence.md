@@ -163,3 +163,21 @@ started 2026-10-28) predates the change and still loads libraries from the CDN.
   flowchart's purple worker arrows were confirmed by their edges and styles in the rendered SVG, not by eye.
 - The CSP keeps `'unsafe-inline'` for scripts and styles because the page is one inline document.
 - Base-versus-after differences in framework-mode read views are listed under 2.3.
+
+## Completion attempt 1: pre-archive whitespace gate failed (stop, nothing archived)
+
+Change Complete, `e1ed7f53c` (A), target T = `main` = `f9c466b70` (also the merge base; no drift). Origin item
+C9 (`roadmaps/action-framework/roadmap.md` line 1186, `- **Status:** Proposed.`) was prepared as Done with
+link `../../openspec/changes/archive/2026-11-19-framework-server-read-only/`. No large tests were added and
+the project declares no size list: large-test disposal is a no-op.
+
+Practice archive: `openspec-archive-rehearsal.mjs --change framework-server-read-only --target-ref f9c466b70
+--run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json` returned
+`status: whitespace-failed`. Raw result: `git diff --check` on the prospective merge reports 30 findings,
+all "trailing whitespace", all in `openspec-kit2/vendor/mermaid.min.js` (first at line 467); the same 30
+findings recorded under 4.3. `synchronized-specs` status 0. These are upstream bytes the plan (D3) says
+are kept unedited, but the file is not under `evidence/`, so it is not a preserved-evidence capture, and
+the policy treats other findings as blocking. The integration check did not run.
+
+Restoration: the prepared roadmap edit was restored to the entry bytes (`git checkout --`), `git status`
+clean. Nothing was archived, linked, synchronized or integrated. The change stays active.
