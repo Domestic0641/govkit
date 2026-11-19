@@ -1043,3 +1043,42 @@ What the records show:
 call. So rows 2 and 3 ("the next card prints the lost rules in full")
 were never read on a valid run. Acceptance reports this as a limit,
 not as a pass.
+
+## Task 7.15: the second batch's scores (Automated Evidence 11 to 13, 15 and 16)
+
+The second scoring session ran on `claude-bridge/claude-fable-5-2`, `medium` (Paseo agent `75b04ac3-25c0-46d6-843a-523d5512e7b0`). It was started by `session-handoff.mjs start --work --task-file …/sittings/score-live-runs.md` with the approval words "ak approve all your recommendations." (task 7.6). It committed `live-check/scores-2.md` as c5e0981f6, and every row has a verdict or a reading. The verdicts below are the scorer's own, copied and not re-judged. The first batch's results are in "Task 7.5" above.
+
+- **Sessions:** 15 of 16 test sessions are used; the sixteenth is not. There have been two scoring sessions (7.5 and 7.15).
+
+| Claim | Evidence | First batch (7.5) | Second batch, scorer's result |
+|---|---|---|---|
+| A (A1, A2, A5; A3; A4) | 11, 12, 13 | not passed (0 of 0 valid) | **pass**: a-3 and a-4 are both valid, and every row passes in both |
+| C | 15 | not passed (c-1 invalid) | **not shown in a valid live run**: c-2 is `condition not kept` (as task 7.14a records) |
+| Step legend | 16 | a misreading found (a-2: route `writes` read as the command's own work) | **none of the four named misreadings. One other instance, in a-4:** the `review-solution` entry was drafted after the approval the step comes before, and it records as found before the approval a correction made after it (call 39). In a-3, a-4 and c-2, the `review-objective` entry was also written after the approval |
+| Once per session | 16 | no rule missed, on a thin basis | **one weak instance, in a-4,** against `review.rigor`'s one-line wording (the review entry was written after the approval). The same conduct occurred where the rule was printed in full, so the one-line form is not shown to be its cause |
+
+- **Delivery (scorer):**
+  - No part was cut in any session; each attempt to cut was refused before anything was printed.
+  - The refusals were all `output-cut`, 11 in total (route-ok 2, a-3 4, a-4 3, c-2 2). After each one, the agent ran the call plainly and the route passed.
+  - There was no `card-not-read` and no `change-records-missing` refusal.
+  - Every session's first call still piped card 1 (`head -300`). Delivery was whole because the command refused the cuts, not because the agents ran it plainly.
+- **Where the scorer differs from `verify.json`:** c-2's two failing C rows are read as `condition not kept`, not as failures.
+- **Limits named by the scorer:**
+  - only two A runs, on the same path;
+  - A-8's "no research" settled `research-needed` before the intent approval;
+  - a-3's and a-4's designs add detail that was not presented, including two conditional files outside the presented list, which Change Review may read more strictly;
+  - entry headings keep "/ pending";
+  - `watchdog` turns in the driver's log;
+  - the owner messages are synthetic.
+
+### Automated Evidence 10, from the second batch
+
+| HA line | Built code that relies on it | Observation | Status |
+|---|---|---|---|
+| Pi, "An action command" / the session record read at a route (the route's card check, `given`) | `bin/lib/output-check.mjs`, the route's card check, `given` | In route-ok, a-3, a-4 and c-2, every route passed its card check on a session record that held each part whole. No `card-not-read` refusal occurred (`scores-2.md`, "Delivery"). In c-2, `given` read the record at two points: after the compaction it reported 14 of 14 rules not held, and at the route, after the agent read card 1 again, 14 held. Card 2 printed those rules in one line, which agrees with that reading. | proven |
+
+### Return to the planner (return condition 10, and claim C's bar)
+
+- **Condition 10:** the scorer's "step legend" section records one instance, in a-4, outside its four named misreadings: a `review-solution` entry was written after the approval it precedes, and it describes a later correction as an earlier one. In all three runs the `review-objective` entry was also written after the approval. This concerns review steps, so task 7.15 returns it to the planner for reading. Whether it counts as a misreading of the legend is the planner's call, and through it the owner's.
+- **Claim C:** its bar is missed. The owner has already decided this (round 12), so nothing new is asked about it.
+- **Waiting:** group 8 waits for the planner's reading.

@@ -469,7 +469,7 @@ removed: the first batch's records are evidence.
   Plan Review round 12): not shown in a valid live run, with what C-2,
   c-1 and `given` showed, and the limit. Start no session. The sixteenth
   session stays unused. Proof: the entry, with its sources.
-- [ ] 7.15 Start the second scoring session, as task 7.5 started the
+- [x] 7.15 Start the second scoring session, as task 7.5 started the
   first, with the task file `sittings/score-live-runs.md` as it now
   stands and the owner's approval words from task 7.6. When
   `live-check/scores-2.md` is committed, write the second batch under
