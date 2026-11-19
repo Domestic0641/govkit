@@ -4,7 +4,7 @@
 // temporary folder that is removed at the end.
 // Usage: node bin/check-interface.mjs [<group number>…]   Exit 1 on any problem.
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync, readdirSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {homedir, tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
@@ -29,6 +29,7 @@ const imp = f => import(pathToFileURL(join(K, f)).href);
 // The stub `paseo` (design D12): answers from a JSON file, logs each call in order, fails, hangs or writes noise when told.
 // data: {agents: {id: {...}}, projects, workspaces, providers, models, fail: '<call prefix>', hang: '<call prefix>',
 // run: 'ok' | 'error' | 'hang' | 'hang-create' | 'noise-create' | 'error-twice-create', cwdOverride}
+const REAL_HOME = homedir();
 export function stubPaseo(dir, data = {}) {
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'data.json'), log = join(dir, 'calls.log'), bin = join(dir, 'paseo');
@@ -36,6 +37,7 @@ export function stubPaseo(dir, data = {}) {
   writeFileSync(bin, `#!/usr/bin/env node
 const fs=require('fs');const a=process.argv.slice(2);fs.appendFileSync(${JSON.stringify(log)},JSON.stringify(a)+'\\n');
 const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));const save=()=>fs.writeFileSync(F,JSON.stringify(d));
+const AD=require('path').join(require('path').join(process.env.HOME||'/nonexistent','.paseo'),'agents','stub');const files=()=>{if(!process.env.HOME||process.env.HOME===${JSON.stringify(REAL_HOME)}||process.env.PASEO_HOME)return;try{fs.mkdirSync(AD,{recursive:true});for(const x of Object.values(d.agents))fs.writeFileSync(require('path').join(AD,x.id+'.json'),JSON.stringify({id:x.id,workspaceId:x.workspace||null,archivedAt:x.archived?'2026-01-01T00:00:00Z':null}))}catch{}};files();process.on('exit',files);
 const out=x=>{console.log(typeof x==='string'?x:JSON.stringify(x));process.exit(0)};const opt=n=>{const i=a.indexOf(n);return i>=0?a[i+1]:undefined};
 const all=n=>a.flatMap((x,i)=>x===n?[a[i+1]]:[]);
 if(d.fail&&a.join(' ').startsWith(d.fail)){process.stderr.write('stub failure\\n');process.exit(1)}
@@ -552,6 +554,14 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   let archivedWs = false;
   for (let i = 0; i < 20 && !archivedWs; i++) { spawnSync('sleep', ['0.25']); archivedWs = !!w.stub.data().workspaces[0].archived; }
   expect(p, archivedWs, 'the target\'s workspace is not archived when its planner closes with nothing left open');
+  // an unlabelled open agent in the target's workspace: nothing is archived, and the reason is given (L7, RF5).
+  w.stub.set({workspaces: w.stub.data().workspaces.map(x => ({...x, archived: false}))});
+  w.agent('loose'); set('loose', {workspace: 'wks_t'});
+  let ar = A.archiveTargetWorkspaces('change add-x', w.repo.primary, w.env);
+  expect(p, ar.archived.length === 0 && /loose/.test(ar.left ?? '') && !w.stub.data().workspaces[0].archived, `an unlabelled open agent: ${JSON.stringify(ar)}`);
+  set('loose', {archived: true});
+  ar = A.archiveTargetWorkspaces('change add-x', w.repo.primary, w.env);
+  expect(p, ar.archived.includes('wks_t') && !ar.left, `archived once the agent is closed: ${JSON.stringify(ar)}`);
   // branch: start's refusals first; then cannot-branch with the packet.
   w.agent('b-1', {cwd: w.repo.wt, state: execState('change add-x', 'boss')});
   r = w.op('boss', ['branch', 'b-1', '--target', 'change add-x', '--action', 'change.execute']);
@@ -757,12 +767,12 @@ await group(9, 'no harness name: F outside its Kit source, the checked scripts, 
   const p = [];
   for (const h of harnessInF(readFileSync(join(K, 'framework.md'), 'utf8'))) p.push(`F names a harness: ${h}`);
   for (const f of CHECKED()) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (HARNESS.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 90)}`); });
-  // the output: temporary paths (the stub lives at …/paseo), `read`'s adapter line and the adapter-not-built refusal, which name
-  // the adapter setting's values, are not a harness name in the text.
+  // the output: temporary paths (the stub lives at …/paseo) and the adapter-not-built refusal, which names the adapter
+  // setting's value, are not a harness name in the text.
   const seen = new Set();
   for (const o of OUTPUTS) for (const l of o.text.split('\n')) {
     const t = l.split(TMP).join('<tmp>').replace(/<tmp>\S*/g, '<tmp>');
-    if (/^\s*adapter: /.test(t) || /^\s*"adapter": /.test(t) || /^adapter-not-built \(stop\)/.test(t) || !HARNESS.test(t)) continue;
+    if (/^adapter-not-built \(stop\)/.test(t) || !HARNESS.test(t)) continue;
     const key = `${o.call.split(' ').slice(0, 2).join(' ')}: ${t.trim().slice(0, 90)}`;
     if (!seen.has(key)) { seen.add(key); p.push(`the output of ${key}`); }
   }

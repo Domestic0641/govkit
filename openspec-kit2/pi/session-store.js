@@ -7,8 +7,9 @@
 // Design D7 and D8 (the second way of task 1.2): on `session_start` it stores a state holding only the reference when the
 // session has none; on `before_agent_start` it writes `busy` and remembers whether the prompt is a packet; on
 // `agent_settled` it removes `busy` first, and, when a delivery waits or the turn was started by a packet, writes
-// `settling` and starts `session.mjs settled` in a process of its own, which delivers through the harness or sends the
-// notice. It calls only appendEntry, setSessionName, sendUserMessage, exec and on.
+// `settling` and starts `session.mjs settled` in a process of its own. That process waits until the harness reports the
+// session idle, then delivers the packet or the notice through the adapter. It calls only appendEntry, setSessionName,
+// exec and on.
 import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync, chmodSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';

@@ -117,3 +117,13 @@ tasks 1.2 to 1.4.
   starts nothing (IF-4).
 - **Suggested destination:** Sb, whose routes supply the action a
   fresh planner enters.
+
+## P9. `read` prints its fields before the command's whole text
+
+- **Passage:** F, `session`, `read`; live-check LC-S1 (scores S3-5).
+- **Case:** `session read` prints the session's fields and then the
+  command's whole contract text. A receiver that trims the output, as A
+  did in S-3 with `| tail -60`, keeps only the contract text and loses
+  the fields it ran `read` for.
+- **Interim behaviour:** none.
+- **Suggested destination:** Sb.

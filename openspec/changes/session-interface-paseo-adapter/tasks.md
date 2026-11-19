@@ -315,19 +315,19 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 The corrections are in `findings.md`, round 1, "Corrections for Change
 Execute". Start no live session; `scores.md` and F do not change.
 
-- [ ] 11.1 Correction C1 (RF1): the two rows of HA and the header
+- [x] 11.1 Correction C1 (RF1): the two rows of HA and the header
   comment of `K/pi/session-store.js` describe the delivery that is
   built. Proof: the rows and the comment name no `sendUserMessage`
   delivery; a new `evidence.md` entry corrects 9.2's row.
-- [ ] 11.2 Correction C2 (RF2): HA's Status cells. Proof: each cell the
+- [x] 11.2 Correction C2 (RF2): HA's Status cells. Proof: each cell the
   correction names reads as it says; Automated Evidence 11's check for
   HA is run again and recorded.
-- [ ] 11.3 Correction C3 (RF5): a workspace is archived only when no
+- [x] 11.3 Correction C3 (RF5): a workspace is archived only when no
   open agent is in it. Proof: the new case of `check-interface` passes.
-- [ ] 11.4 Correction C4 (RF4): the limit of LC-S1 in `evidence.md`,
+- [x] 11.4 Correction C4 (RF4): the limit of LC-S1 in `evidence.md`,
   and the new entry of `design-gaps.md`.
-- [ ] 11.5 Correction C5 (RF7): `session read` prints no adapter; group
+- [x] 11.5 Correction C5 (RF7): `session read` prints no adapter; group
   9 has no exemption; the README row. Proof: groups 1 and 9 pass, and
   `check-session` is clean.
-- [ ] 11.6 Run the five checkers and strict validation at the tip and
+- [x] 11.6 Run the five checkers and strict validation at the tip and
   record them. Then deliver to Change Review.

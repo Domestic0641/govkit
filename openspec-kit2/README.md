@@ -30,10 +30,10 @@ read-only.
 | `bin/agents-block.mjs` | Writes the static rule block into a project's `AGENTS.md`, and checks it against the renderer. |
 | `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
 | `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
+| `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
 | `bin/model-roles.mjs` | Resolves the model and reasoning pair of a profile, the launch setting and the adapter setting (helper `model-roles`). |
 | `bin/check-interface.mjs` | Checks the session interface without a model or a Paseo daemon. |
 | `config/` | The kit's default model roles and the thresholds of the host memory check. |
-| `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
 | `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session, delivers a packet left for the session when its turn ends, and reports a turn that ended without a return. |
 | `install-manifest.txt` | The paths an install copies. |
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |

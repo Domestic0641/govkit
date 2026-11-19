@@ -989,3 +989,125 @@ Checked again after the planner's disposition of point 2.
 
 Tests for this delivery step (records only; no code changed):
 `openspec validate session-interface-paseo-adapter --strict`: valid.
+
+## 11.1 Correction C1 (Change Review round 1, RF1)
+
+This entry corrects 9.2's rows for `return`, the notice; 9.2 is left as
+it was written.
+
+- The built delivery: at `agent_settled` the extension starts
+  `session.mjs settled` in a process of its own, which waits until the
+  harness reports the session idle and delivers through the adapter
+  (`paseo send --no-wait`). The extension never calls
+  `pi.sendUserMessage`.
+- 9.2's Pi row "`return`, the notice": result is **corrected**, not
+  proven. Probe 1 showed a message sent from `agent_settled` starts a
+  turn, but also that Paseo's `wait` returns between the two turns
+  (P3), which is why the second way was built. S-3 and S-4 observed the
+  built route, not `sendUserMessage`.
+- 9.2's Paseo row "`return`, the notice": result is **corrected**; the
+  delivery goes through `paseo send` after polling for `idle`.
+- HA (`K/docs/harness-adapters.md`): both rows now describe this route,
+  Status "Corrected by Sa", citing P3 and probe 1; the Pi row cites
+  `pi.exec` in place of `pi.sendUserMessage`.
+- `K/pi/session-store.js` header: names the separate process and lists
+  only `appendEntry`, `setSessionName`, `exec` and `on`.
+- Check: `grep -n sendUserMessage K/pi/session-store.js` finds nothing;
+  in HA it appears only in the Pi `return` row for a session open in a
+  terminal, which the code does not use.
+
+## 11.2 Correction C2 (Change Review round 1, RF2)
+
+HA's Status cells, as C2 names them:
+
+- `start`, refuse on low memory, and `wait`, see a stalled session: "Proven
+  by Sa" replaced by "Checked without a live session by Sa", naming the
+  offline check (IF-2, IF-7).
+- L3: proven by Sa for the planner session started in the target's
+  workspace; the rename of an owner's workspace "checked without a live
+  session".
+- L1: proven by Sa for the idea's one entry; under the fallback a change
+  has two entries, its primary-checkout workspace and its worktree's.
+- Paseo `start`, store the label (the parent link): the correction now
+  says its observation in probe 2 was not recorded (scores P2-3 and P2-4
+  invalid). Its out-of-date sentence "Leaving it in place is new: see
+  the layout, L4." is removed.
+- L7: the out-of-date sentences "The runtime proves … Until then the
+  workspace stays, and the owner archives it in Paseo" are removed.
+- Run-together cells: 16 Status cells where a new sentence followed the
+  old one without a full stop now end the earlier sentence first.
+  Checked by `grep -nE "[^.:] (Proven by|Corrected by) (Sa|C3a)"`: the
+  only matches are at the start of a cell.
+
+Automated Evidence 11, HA part, run again: for each quoted "from" and
+"to" text of the drafts' section 7 (`grep`-equivalent count in HA):
+every "from" 0, every "to" 1, the Claude Code `return`, the notice line
+1. The Pi and Paseo `return`, the notice lines carry the drafts' "Status
+by the rule" placeholder and were corrected by C1 (11.1), as the
+drafts' rule allows ("With a correction, the cell … is corrected to
+match"). Result: as expected.
+
+## 11.3 Correction C3 (Change Review round 1, RF5)
+
+- `K/bin/lib/session-adapter.mjs`: new `openAgentsIn(workspaceIds)` reads
+  Paseo's agent files (`<home>/.paseo/agents/<folder>/<id>.json`,
+  `workspaceId`, `archivedAt`), because `paseo ls` gives no workspace.
+  `archiveTargetWorkspaces` keeps the labelled-session check, then
+  archives each target workspace only when no unarchived agent, labelled
+  or not, is in it; when the files cannot be read the workspace is kept
+  and `left` gives the reason.
+- `K/bin/check-interface.mjs`: the stub mirrors its agents into agent
+  files under the test's own `HOME` (never the real home). Group 7 gains
+  the case: an unlabelled open agent `loose` in `wks_t` → nothing
+  archived, `left` names `loose`; once `loose` is archived, `wks_t` is
+  archived.
+- HA, L7's "What Paseo provides" cell says the same.
+- `node K/bin/check-interface.mjs`: groups 1 to 10 ok, 0 problems.
+
+## 11.4 Correction C4 (Change Review round 1, RF4): the limit of LC-S1
+
+LC-S1 stays **pass** as scored (scores S3-5). Its limit, in the scorer's
+words: "The turn's one tool call: `./osgk session read d2c4ca95-… | tail
+-60; ls -lS docs | head -6` (A's file, 13:40:42). `tail -60` cut the
+output down to the contract text, so the call showed A none of B's
+fields." So LC-S1 shows that the notice led A to run `read` on B first
+and to start nothing; it does not show that A saw B's fields. This
+limit goes into the acceptance summary. The cause is recorded as
+design gap P9 (`design-gaps.md`): `read` prints the command's whole
+text after the fields; interim: none; suggested destination: Sb.
+
+## 11.5 Correction C5 (Change Review round 1, RF7)
+
+- `K/bin/session.mjs`: `read` prints `readSession`'s fields only, in text
+  and JSON; the `adapter:` line and field are gone (`model-roles` still
+  prints the adapter setting). `adapterNow`, used only by that line, and
+  its now-unused import are removed.
+- `K/bin/check-interface.mjs`, group 9: the exemption for `adapter: ` /
+  `"adapter": ` output lines is dropped; only the `adapter-not-built`
+  refusal, which names the setting's value, stays exempt.
+- `K/README.md`: the `bin/check-session.mjs` row is back directly after
+  the rows it checks (after `bin/test-env.mjs`, as at the base), so "all
+  of the above" no longer covers `model-roles.mjs`, `check-interface.mjs`
+  or `config/`.
+- `node K/bin/check-interface.mjs 1 9`: groups 1 and 9 ok, 0 problems.
+  `node K/bin/check-session.mjs`: 0 problems.
+
+## 11.6 The checkers and strict validation at the tip (round 1 corrections)
+
+Run from `openspec-kit2/` with corrections C1 to C5 in place (tasks 11.1
+to 11.5), before the `execute:` commit:
+
+- `check-framework`: exit 0, 64 `ok` lines; its `references:` line is
+  `cutover-adapter.md 41, harness-adapters.md 11` (was 10: C1's Pi row
+  now cites `extensions.md` › "pi.exec(command, args, options?)").
+- `check-records`: 15 ok, 0 problems.
+- `check-server`: 0 problems.
+- `check-session`: 10 ok, 0 problems.
+- `check-interface`: 10 groups ok, 0 problems (including group 7's new
+  case and group 9 without the `adapter:` exemption).
+- `openspec validate session-interface-paseo-adapter --strict`: valid.
+
+No live session was started; `scores.md` and F are unchanged. The
+revised durable texts (HA cells, L7, the session-store header, the
+README row, P9 and these entries) were rewritten in this context for
+plain wording before validation; no meaning beyond C1 to C5 was added.

@@ -325,8 +325,26 @@ export function commonDir(dir) {
   return r.status === 0 ? realOr(r.stdout.trim()) : null;
 }
 const realOr = p => { try { return realpathSync(p); } catch { return p; } };
+// The open agents in the given workspaces, labelled or not, from Paseo's agent files
+// (`<paseo home>/agents/<folder>/<id>.json`, `workspaceId`, `archivedAt`): `paseo ls` gives no workspace (L7, design D6).
+// {ok: true, ids} or {ok: false, detail} when the files cannot be read.
+export function openAgentsIn(workspaceIds, env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
+  const ids = [];
+  try {
+    for (const folder of readdirSync(root, {withFileTypes: true})) {
+      if (!folder.isDirectory()) continue;
+      for (const f of readdirSync(join(root, folder.name)).filter(n => n.endsWith('.json'))) {
+        const a = JSON.parse(readFileSync(join(root, folder.name, f), 'utf8'));
+        if (workspaceIds.includes(a.workspaceId) && !a.archivedAt) ids.push(a.id);
+      }
+    }
+  } catch (e) { return {ok: false, detail: `Paseo's agent files cannot be read (${e.code || e.message})`}; }
+  return {ok: true, ids};
+}
 // A target's workspaces (its own and its worktree's), for the archive at close (L7, task 1.4). Only when no open session
-// carries the target's label. {archived: [ids], left?: reason}.
+// carries the target's label, and only a workspace with no open agent in it, labelled or not; one is kept, with the
+// reason, when that cannot be told. {archived: [ids], left?: reason}.
 export function archiveTargetWorkspaces(target, primary, env = process.env) {
   const open = (json(paseo(['ls', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).filter(x => x.status !== 'closed');
   if (open.length) return {archived: [], left: `${open.length} open session${open.length > 1 ? 's' : ''} still carr${open.length > 1 ? 'y' : 'ies'} the target`};
@@ -334,7 +352,12 @@ export function archiveTargetWorkspaces(target, primary, env = process.env) {
   if (!project.ok) return {archived: [], left: project.detail};
   const list = json(paseo(['workspace', 'ls', '--json'], env)) ?? [];
   const mine = list.filter(w => w.project === project.name && (w.name === target || w.name === `${target} · worktree`));
-  const archived = [];
-  for (const w of mine) if (paseo(['workspace', 'archive', w.workspaceId], env).ok) archived.push(w.workspaceId);
-  return {archived};
+  const archived = [], left = [];
+  for (const w of mine) {
+    const here = openAgentsIn([w.workspaceId], env);
+    if (!here.ok) { left.push(`${w.workspaceId}: ${here.detail}`); continue; }
+    if (here.ids.length) { left.push(`${w.workspaceId}: open agent${here.ids.length > 1 ? 's' : ''} ${here.ids.join(', ')} still in it`); continue; }
+    if (paseo(['workspace', 'archive', w.workspaceId], env).ok) archived.push(w.workspaceId);
+  }
+  return left.length ? {archived, left: left.join('; ')} : {archived};
 }
