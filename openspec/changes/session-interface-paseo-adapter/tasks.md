@@ -183,18 +183,18 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 6. The design text
 
-- [ ] 6.1 Apply the drafts' sections 1 to 6 to F, word for word. If task
+- [x] 6.1 Apply the drafts' sections 1 to 6 to F, word for word. If task
   1.2 selected neither way, apply them as the drafts' second paragraph
   says. Proof: for each "from" and "to" text, `grep -c -F` gives 0 and
   1; `git diff` of F holds nothing else; `node bin/render.mjs --sizes`
   shows every card and both totals within their limits (return
   condition 9 otherwise); W2's digest script shows only the Statement of
   `sessions.waiting` changed.
-- [ ] 6.2 Apply the drafts' section 7 to HA: the three fixed sentences
+- [x] 6.2 Apply the drafts' section 7 to HA: the three fixed sentences
   and the new line of each table, with the Status left for task 9.3;
   and the L5 text only if task 1.3 selected the fallback. Proof: `grep -c -F` for each text; `check-framework` is clean (it
   reads HA's references).
-- [ ] 6.3 Apply the drafts' sections 8 and 9 to TE and `K/README.md`.
+- [x] 6.3 Apply the drafts' sections 8 and 9 to TE and `K/README.md`.
   Proof: the links resolve; the README's new paragraph is at most ten
   lines.
 

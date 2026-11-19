@@ -23,6 +23,13 @@ The project in use now is `~/Dev/paseo-remote-exec`, at commit
 `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. Its test environment is
 `~/Dev/paseo-remote-exec-v2`.
 
+Two more checkouts were built from the same commit by change `session-
+interface-paseo-adapter`. `~/Dev/remote-exec-sessions` is a test
+environment for the session interface, with a fixture of one idea and
+one change. `~/Dev/remote-exec-baseline` is a plain clone with v1 left
+in place, used once to run today's helper beside the new interface; it
+is not a test environment and `check` does not apply to it.
+
 ## 3. Build
 
 Run these from `openspec-kit2/`. `<T>` is the destination folder.
@@ -43,7 +50,7 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
      wrapper, `.pi/extensions/osgk-session.js` and the static rule block
      in `AGENTS.md`.
 
-   It also writes its marker, `.git/osgk-test-env.json`. `--replace`
+   It also writes its marker, `.git/osgk-test-env.json`. A fixture may then give the checkout a bare remote of its own on the same host, so that a command that needs a default branch can prove one; `check` accepts only the remote the fixture recorded. `--replace`
    builds again over a folder that this command built. The same source,
    commit and kit give the same three commit ids.
 
@@ -109,7 +116,7 @@ For example, the owner's approval for `v2-session-and-test-environment`
 `archive`, and `paseo project create`, `workspace create` and `archive`,
 only on agents the driver started itself in the test checkout's
 workspace and the harness probe's, for at most 10 test sessions on Opus
-5.5 low. The approval of one change does not carry over to the next.
+5.5 low. The approval for `session-interface-paseo-adapter` (its `design.md`, "Effect envelope") allowed `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, `paseo project create` and `ls`, `paseo workspace create`, `ls`, `rename` and `archive`, and `paseo provider ls` and `models`, only on agents and workspaces the executor made in its test checkouts' projects, for at most 25 test sessions on Sonnet 5.5 low and one scoring session. The approval of one change does not carry over to the next.
 
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
@@ -125,8 +132,10 @@ node bin/test-env.mjs reset --dest <T>
 node bin/test-env.mjs check --dest <T>
 ```
 
-`reset` returns `<T>` to its built commit (`git reset --hard`, then
-`git clean -fdx`), and removes the request folders of its sessions. After the runs, archive
+`reset` returns `<T>` to its fixture's commit when a fixture is recorded
+(`test-env.mjs record-fixture`), and otherwise to its built commit
+(`git reset --hard`, then `git clean -fdx`), and removes the request
+folders of its sessions. After the runs, archive
 each test agent with `paseo archive <id>`, and confirm with `paseo ls`
 that none of them is listed. Keep `<T>`, its Paseo project and workspace,
 and the run records. A later build with `--replace` can remake `<T>`.

@@ -354,3 +354,32 @@ found and the rule named.
 
 **Checkers:** framework: only the references line is not ok; records,
 server, session and interface: each `0 problems`.
+
+## Group 6: the design text (tasks 6.1 to 6.3; Automated Evidence 11)
+
+- **F (sections 1 to 6).** Applied by script from the drafts' quoted
+  blocks. `grep -c -F` per text: every "from" text 0, every "to" and
+  every new text 1. The one "from" counted 1 in section 5 is contained
+  in its own "to" text (a sentence was appended), as expected. The
+  removed `model-roles` "Not built yet" paragraph: 0.
+- **Sizes.** `node bin/render.mjs --sizes`: every card, the static text
+  and both totals `ok` (in full 959308 of 1052000).
+- **W2's digest.** Base `1034e590…c0b6`, tip `6f332afc…68b`; a per-item
+  comparison shows only `rule.statement sessions.waiting` changed, as
+  section 5 intends. Summaries and `Applies` are unchanged.
+- **HA (section 7).** The three fixed sentences, the L5 fallback cell and
+  three new `return`, the notice lines (Pi, Claude Code, Paseo) applied.
+  The Pi and Paseo new lines' Status reads "Pending: recorded by task
+  9.3"; every other Status cell is left for task 9.3.
+- **TE (section 8).** Section 2: the paragraph on `remote-exec-sessions`
+  and `remote-exec-baseline`. Section 3: the fixture-remote sentence.
+  Section 4: this change's approval in the example's form, from
+  `design.md`, "Effect envelope". Section 5: `reset` now returns to the
+  fixture's commit when one is recorded (task 5.3). Section 6: rows wait
+  for the runs (group 9).
+- **README (section 9).** The five rows, and a nine-line paragraph that
+  links F and HA. Two stale lines the drafts did not name were also
+  corrected for accuracy: the `osgk help` line for `session`, and "The
+  overview … is not built".
+- **Checkers.** framework: only the references line; records, server,
+  session and interface: 0 problems.
