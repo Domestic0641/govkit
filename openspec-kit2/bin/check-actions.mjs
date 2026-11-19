@@ -208,6 +208,41 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   return p;
 });
 
+// Group 8: the helpers (D5, D6) on a scratch repository. OpenSpec's CLI is a stub (OSGK_OPENSPEC_CLI).
+const P = await imp('bin/lib/project.mjs');
+await group(8, 'the helpers: active-changes and project-context on a scratch repository', async () => {
+  const p = [], repo = scratchRepo(join(TMP, 'g8-repo'));
+  G(repo, ['branch', 'change/merged']); commitOn(repo, 'change/merged', {'merged.txt': 'merged\n'}, 'merged');
+  G(repo, ['merge', '-q', '--no-edit', 'change/merged']);
+  G(repo, ['branch', 'change/open', 'main~1']);
+  commitOn(repo, 'change/open', {'openspec/changes/open/proposal.md': 'the open proposal\n', 'openspec/changes/open/tasks.md': '- [x] 1.1 a\n- [ ] 1.2 b\n'}, 'open');
+  G(repo, ['branch', 'archive/change/gone']);
+  const a = P.activeChanges(repo);
+  expect(p, a.changes.map(c => c.name).join() === 'open', `active-changes lists ${a.changes.map(c => c.name).join() || 'nothing'}, not only the unmerged change`);
+  const o = a.changes[0];
+  expect(p, o?.files['proposal.md'] === 'the open proposal\n' && o.files['design.md'] === null && o.tasks.done === 1 && o.tasks.total === 2 && o.where === 'local', 'the change\'s files are not read at its tip');
+  expect(p, a.default.how === 'primary checkout' && a.limits.some(l => /origin\/HEAD is not set/.test(l)) && a.limits.includes(P.NO_FETCH), 'with no remote the default is not the primary checkout\'s branch, said so, with the no-fetch line');
+  // project-context
+  const stubDir = join(TMP, 'g8-openspec'); mkdirSync(stubDir, {recursive: true});
+  const stub = join(stubDir, 'openspec');
+  writeFileSync(stub, `#!/usr/bin/env node
+const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'},{id:'beta'}]}));process.exit(0)}
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+`); chmodSync(stub, 0o755);
+  const env = {...process.env, OSGK_OPENSPEC_CLI: stub};
+  let r = P.projectContext(repo, {env});
+  expect(p, !r.ok && /no OpenSpec root/.test(r.limitation), 'with no OpenSpec root project-context does not stop with the limitation');
+  mkdirSync(join(repo, 'openspec'), {recursive: true});
+  r = P.projectContext(repo, {env});
+  expect(p, r.ok && r.inventory.specs.join() === 'alpha,beta' && r.inventory.changes.map(c => c.name).join() === 'open' && r.context.context === null && r.context.rules === null && r.context.policy === null, `project-context with no config: ${JSON.stringify(r).slice(0, 300)}`);
+  expect(p, /context: none/.test(P.renderContext(r)) && /publication policy: none/.test(P.renderContext(r)), 'no config does not read "none"');
+  writeFileSync(join(repo, 'openspec/config.yaml'), 'schema: spec-driven\n# a comment\ncontext: |\n  Tech: Node.\n  # inner comment\nrules:\n  tasks:\n    - small\n');
+  writeFileSync(join(repo, 'AGENTS.md'), '# A\n\n## Repository publication policy\n\nPolicy: balanced\n');
+  r = P.projectContext(repo, {env});
+  expect(p, r.context.context === 'context: |\n  Tech: Node.' && r.context.rules === 'rules:\n  tasks:\n    - small' && r.context.policy === 'Policy: balanced', `project-context does not return the context, the rules and the policy line: ${JSON.stringify(r.context)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

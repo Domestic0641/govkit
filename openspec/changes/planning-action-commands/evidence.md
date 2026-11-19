@@ -139,3 +139,17 @@ session was started; sessions used: 1 of 12.
 - `check-actions` groups 1 and 2: `ok` (one case per row of D3's two
   tables; each refusal leaves every ref, the primary checkout's status
   and the request folder unchanged). The other checkers are clean.
+
+## Task 2.2: `active-changes` and `project-context`
+
+- `openspec-kit2/bin/lib/project.mjs` (the default branch rule of D5,
+  `activeChanges`, `projectContext`), `bin/active-changes.mjs` and
+  `bin/project-context.mjs`, each printing the rest of its Definition at
+  use. OpenSpec's CLI is `openspec`, or `OSGK_OPENSPEC_CLI` for the
+  checks.
+- `check-actions` group 8 (these two helpers' part): `ok`. On a scratch
+  repository with an unmerged and a merged change branch,
+  `active-changes` lists only the unmerged one with its files read at the
+  tip; `project-context` returns the inventory, the context or "none" and
+  the policy line, and with no OpenSpec root stops with the limitation.
+- `C/design-gaps.md` started with G1 to G4.

@@ -66,7 +66,7 @@ return to the planner.
   `paseo`). Proof (Automated Evidence 4): both groups pass, with one case
   for each row of D3's two tables; each refusal leaves the stored state,
   the request folder, the drafts and every ref unchanged.
-- [ ] 2.2 Write `K/bin/active-changes.mjs` and `K/bin/project-context.mjs`
+- [x] 2.2 Write `K/bin/active-changes.mjs` and `K/bin/project-context.mjs`
   as design D5 and D6 give them, with the default branch rule of D5.
   Start `C/design-gaps.md` in the form of C2's
   (`C2/design-gaps.md`: passage, case, interim behaviour, suggested
