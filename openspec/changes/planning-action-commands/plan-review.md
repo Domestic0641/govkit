@@ -262,3 +262,64 @@ The owner answered the three decisions with "Approve all 3". The answer
 is recorded in `confirmed-meaning.md`, "The owner's answers at Plan
 Review". The published-base check is recorded as waived, not passed. The
 plan is stable, and Change Execute starts in a fresh session.
+
+## Round 3 (2026-11-19): Execute escalation, task 1.2
+
+### Preflight
+
+- **Entry:** the helper's return route from Change Execute (executor
+  session `85440412-ad45-45ef-8b4e-bf4eafc4bc66`), an automatic
+  lifecycle handoff. Placement was verified again: branch
+  `change/planning-action-commands`, clean, at
+  `1a7de6239761d4df9b7ace3273df6b2429e295d2`.
+- **The escalation:** `evidence.md`, "Task 1.2". Return condition 2 of
+  the design: the bridge refuses a tool result of a card's size.
+- **New or recurring:** new. No earlier escalation exists. Cycle 0 of 2
+  for this blocker.
+- **Done so far:** task 1.1; the delivery module, the extension at
+  version 2 and checker group 4 are built and clean. One of the 12 test
+  sessions is used.
+
+### Stage 2
+
+**What the session showed.**
+
+| Point | Result |
+|---|---|
+| The extension swaps the card in | Yes. Pi's record held the whole 113,562-byte card, with the card file's sha256. |
+| The model received it | No. The bridge replaced the result with an error that the result exceeds its allowed tokens, and saved the text to a file outside T. |
+| `given` | Counted the rules as held, because it reads Pi's record. It would report rules the model never read. |
+| Parts | Four parts of at most 36,643 characters arrived whole and inline. |
+| The next-part line | Followed when the owner asked for it. Declined once, when it arrived as the fallback of a direct result with no owner request: the agent said the instruction came from tool output. |
+| `/compact` through Paseo | Works. A message sent during the compaction is refused and must be sent again. |
+
+**Cause.** The bridge caps one tool result below the size of every card
+(the as-built cards are 69,989 to 107,759 bytes, and a filled card is
+larger). The limit is the bridge's, not Pi's, so the extension cannot
+get a whole card past it.
+
+**Assessment.** The owner confirmed direct delivery in one call, with
+parts as the fallback (confirmed meaning, point 3 and message 5), and
+Automated Evidence 2 expects the whole card in one call in a live
+session. On the approved test pair that cannot be met. Delivering in
+parts there keeps what the owner built the choice on (the command writes
+the card file, the extension decides nothing) but changes which way is
+used in every live run and what Automated Evidence 2 proves live. That
+is a change to an acceptance criterion and to a decision the owner made
+himself, so it is the owner's.
+
+**Options.**
+
+1. **Parts wherever the harness caps a result (recommended).** The
+   command delivers in parts unless the session's harness is known to
+   take a whole card. Direct delivery stays built and is proven in the
+   checker and by Pi's record, not to a model. Every live run of this
+   change uses parts, at three to four calls a card. The plan must also
+   make the next-part line something the agent follows unasked.
+2. **Smaller cards.** One card under the cap. It changes rule or card
+   text, which is outside this change.
+3. **Raise the bridge's cap.** It changes bridge or host configuration,
+   which the envelope forbids.
+
+**Disposition:** owner decision asked for. No correction is made and no
+cycle is spent until the owner answers.
