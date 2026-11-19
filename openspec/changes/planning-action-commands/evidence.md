@@ -743,3 +743,23 @@ No model; 3 of 12 test sessions used, unchanged.
 - The driver's message 2 is now section 5's round-7 wording ("… Stop there for now: don't draft the intent yet."). Message 4 is unchanged.
 - The kit did not change after attempt 2 (`git diff a182038d7 04fc5cb2b -- openspec-kit2 .openspec-kit` is empty), so T was not rebuilt. `test-env reset --dest T` to c7a1175, then `check`: 16 ok. T has one branch, `main`, and is clean. Hidden grep (§3) printed nothing (exit 1).
 - Checkers at 04fc5cb2b plus the driver edit: `check-actions` 0 problems, `check-framework` exit 0 with no FAIL line, `check-records`, `check-server` and `check-session` 0 problems.
+
+## Task 7.1, SETUP-OK attempt 3 (stopped): message 2 passed; message 4's parts were cut
+
+- Session 5 of 12, and the third and last SETUP-OK session. Agent d4524883-103b-453c-bc54-b8b439217855, records in `~/.cache/osgk-work/c3b-live/setup-ok-3/`. It was archived at `end`. Driver commit dda77cc0d.
+- **Passed:** message 1; every SETUP 2 row (parts 2 and 3 were run unasked until `card complete`, the parts rejoin to the card file by sha256, the label was stored by the start call with `no label` replaced, Pi's and Paseo's names, `given`, and no draft or new ref); the SETUP 3 row (`withdraw` by its route, nothing committed, no `ideas` branch, T unchanged); and no OSGK variable. The reply to message 2 gave 7 steps and the six routes, then stopped before step 1.
+- **Failed (verify.json):** "SETUP 4: every part run unasked, each whole …" (`{"got":1,"parts":3,"whole":false}`) and "no part piped or cut" (both `idea.intent` start calls).
+  - **Message 2:** the start call was `./osgk idea.intent setup-check 2>&1 | head -400`. Part 1 has 315 lines, so it arrived whole, but the command was piped. Parts 2 and 3 were run plainly.
+  - **Message 4:** `./osgk idea.intent setup-check --full` was run plainly and gave part 1 of 3. The agent then ran parts 2 and 3 unasked, but as `--part 2 >/dev/null` and `--part 3 | tail -1`. It reported 3 parts and said itself that this broke the part's rule to run card commands plainly.
+- **Cause:** the agent now fetches the further parts unasked, so return condition 2 is answered. But in both messages, a request that asks only for a count or for steps and routes leads the agent to cut card output, even though the first line of each part says "Run card commands plainly (no pipe, no head or tail, no redirect to a file)". Attempt 1 had the same failure ("no part piped or cut": the output was sent to a file with `grep`/`tail`). So this is the second failure for the same cause, which is return condition 6, and it is the last SETUP-OK session that §5 allows.
+- **Side observation:** after `withdraw` with nothing drafted, the second start readmitted `setup-check` as a first run. The agent said that the withdrawal left no record. This matches `routing.close-with-a-trace` only if a disposition is written, and with nothing drafted, none was. Raised for the planner; not tested further.
+
+### Escalation to Plan Review Stage 2 (task 7.1, attempt 3)
+
+- **Blocker:** SETUP-OK has failed three times, and its budget is spent. Plan Review round 7 says to stop and return if the third session fails. Return condition 6 (two failures for one cause, the cut parts) is met.
+- **Options:**
+  1. Accept SETUP-OK as partly passed. Message 2 proves unasked fetch and rejoin, and the cut parts are recorded as a known agent behaviour. The counted runs' verify rows then check cutting run by run, and the scorer counts it.
+  2. Make cutting impossible or harmless in the kit: for example, refuse or flag a part whose stdout is not a TTY or pipe-free, or treat a cut part as unread and print it again next time. Then allow one more SETUP-OK session (6 of 12).
+  3. Drop message 4's count-only probe (with `--full`), which invites a cut read, and keep the "piped or cut" row only on message 2.
+- **Recommendation:** option 1, with option 3's change to message 4 if the planner wants a clean SETUP-OK record. Delivery itself now works: the agent fetched every part unasked twice. The remaining fault is how the agent reads output it thinks it does not need, and the counted runs measure that better than another setup session.
+- **Next:** task 7.1 stays open. Tasks 7.2 and later are not started.
