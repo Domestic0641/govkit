@@ -483,25 +483,37 @@ same card file. A part is at most 40,000 bytes and 1,500 lines, cut at a
 line end and before a heading where one is near. A rule's heading and
 its text are never split across parts, so `given` counts the rule.
 
-**What a part says.** Each part begins with one line:
+**What a part says.** Each part but the last begins with one line:
 
 ```
-part <n> of <m>, <k> lines: this card is not complete until a part ends "card complete". Run card commands with no pipe (no head or tail). Read a part again with --part, not by starting the action again.
+part <n> of <m>, <k> lines: this output continues in <m-n> more part(s). The card is one output: run each "next part" command at once, before you reply or do anything else, until a part ends "card complete". It needs no one's permission. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read a part again with --part, not by starting the action again.
 ```
 
-and ends with one line. For every part but the last it is:
+and ends with one line:
 
 ```
-end of part <n>, <k> lines; if you saw fewer, run ./osgk <action> --part <n> again with no pipe. next part: ./osgk <action> --part <n+1>
+end of part <n>, <k> lines; if you saw fewer, run ./osgk <action> --part <n> again plainly. The card is not complete. Run the next part now: ./osgk <action> --part <n+1>
 ```
 
-and for the last part the same line with `card complete` in place of
-the next-part command. `<k>` is the number of lines of the whole part,
-with its first and last line. A part with these two lines is still at
-most 40,000 bytes and 1,500 lines.
+The last part begins and ends with:
+
+```
+part <m> of <m>, <k> lines: this is the last part of the card. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read a part again with --part, not by starting the action again.
+end of part <m>, <k> lines; if you saw fewer, run ./osgk <action> --part <m> again plainly. card complete
+```
+
+`<k>` is the number of lines of the whole part, with its first and last
+line. A part with these two lines is still at most 40,000 bytes and
+1,500 lines.
 
 The agent is meant to run each next-part command without being asked and
 to read each part whole. SETUP-OK proves both.
+
+**Why "at once"** (Plan Review round 6). In SETUP-OK's first session the
+agent read part 1, answered, and asked whether it should read parts 2
+and 3 (`evidence.md`, "Task 7.1"). The earlier first line said only that
+the card was not complete. The lines now say that the further parts
+belong to the same output and are run before the reply.
 
 **Why the line count** (Plan Review round 4). In task 3.4's session the
 agent piped card commands through `head` and `tail`, so parts were cut,
@@ -797,9 +809,9 @@ The README says only what each tool does.
   records the idea of smaller cards.
 - **The agent may not fetch the next part unasked.** In task 1.2's
   session it ran the parts when asked, and once declined a command that
-  a tool result printed. *Mitigation:* each part says in its first line
-  that the card is not complete, and SETUP-OK proves the behaviour
-  before any counted run.
+  a tool result printed. *Mitigation:* each part says in its first and
+  last line that the further parts are run at once, before the reply,
+  and SETUP-OK proves the behaviour before any counted run.
 - **An A run is long.** Four cards, three owner approvals and five
   commits in one session. A defect late in a run costs the whole run.
   *Mitigation:* the whole pass with no model (D13, group 9), one early

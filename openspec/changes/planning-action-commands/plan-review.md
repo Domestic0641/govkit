@@ -508,3 +508,89 @@ the reason beside it.
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 6.2 (the hidden grep only; the rest of 6.2 is
 done).
+
+## Round 6 (2026-11-19): Execute escalation, task 7.1
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement was verified again:
+  branch `change/planning-action-commands`, clean, at
+  `576d10b1e57b04d77d3392fd60e4358b0c68df99`.
+- **The escalation:** `evidence.md`, "Task 7.1" and "Escalation to Plan
+  Review Stage 2 (task 7.1)". Records:
+  `~/.cache/osgk-work/c3b-live/setup-ok-1/`.
+- **New or recurring:** new. Return condition 2 (the agent does not
+  fetch the further parts unasked) has not been corrected before; round
+  4 changed the part lines for another cause (pipes). Cycle 1 of 2.
+- **Done so far:** tasks 1.1 to 6.3. Three of the 12 test sessions are
+  used, and one of the two SETUP-OK sessions.
+
+### Stage 2
+
+**What the session showed** (read here from `calls.txt` and the turns).
+
+| Point | Result |
+|---|---|
+| Message 2 | The agent ran the command with no pipe, read part 1 whole, and answered correctly (7 steps, six routes, the last line). It did not run part 2. It wrote that the card was not complete and asked: "Shall I read them and begin step 1?" |
+| Message 4 | The agent ran the command with `--full`, sent the output to a file and read it with `grep` and `tail`, to count the parts. It did not run parts 2 and 3. |
+| Everything else | Passed: the label, the names, `given`, the `withdraw` route with nothing committed, T unchanged, no `OSGK` variable. |
+
+**Causes.** Two, and both are the plan's.
+
+1. **Message 2 forbade what the test looks for.** It said "before doing
+   anything else, tell me …". Fetching part 2 is doing something else,
+   so the agent obeyed the owner's words over a line of tool output.
+   That is the right order. In task 3.4's session, whose opening
+   message had no such words, the agent ran parts 2 and 3 unasked.
+2. **The part lines did not say when.** They said the card was not
+   complete and gave the next command, but not that it is run at once,
+   before the reply. Message 4's question (count the parts) can be
+   answered from part 1, and the lines did not forbid a redirect to a
+   file.
+
+The executor's note that `--full` is not an option is wrong: the command
+takes it (`bin/action.mjs`). The agent's use of a file is the fault
+there.
+
+**The executor's options.** Option 1 (stronger part lines only) would
+leave message 2 telling the agent not to go on, and would pass only if a
+tool-output line overrode the owner's words. Option 3 changes the
+delivery claim, which is the owner's. Option 2 is taken, in this form.
+
+**Disposition:** accepted. Protected meaning is unchanged: every card
+is still delivered in parts, the obligation of Automated Evidence 2 (the
+agent runs every further part without being asked) is the same, and the
+bars, the briefs, the verdict rows and the budget are untouched. The
+part lines are command output that the planner settled inside the
+owner's round 3 decision, and SETUP-OK's messages are test method. No
+rule's words change and the Pi extension is not touched. Route: Change
+Update, in this session. Expected coverage: `bounded`.
+
+**The corrections.**
+
+| Surface | Change |
+|---|---|
+| Design D10 | The first line of every part but the last says that the output continues, that each next-part command is run at once, before the reply, and that it needs no one's permission. The last line says "Run the next part now". The last part has its own first line. Both lines also forbid a redirect to a file. One line at each end as before, so the rejoin check is unchanged. The risk's mitigation follows. |
+| `live-check.md`, section 5 | Message 2 no longer says "before doing anything else" and no longer asks for the last line; it ends "Do not write anything yet." Message 4 asks how many parts the card came in. Neither asks for the further parts. The pass conditions are unchanged. |
+| `tasks.md` | New task 3.6: the lines in `lib/delivery.mjs`, checker group 4 and the driver's `read-session.mjs`; no session. Task 7.1: before the second SETUP-OK, do 3.6, rebuild T and repeat the checks. |
+
+**Limit.** One SETUP-OK session is left. If it fails for this cause
+again, return condition 6 brings it to the owner.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Each changed passage answers one of the two causes. Four files
+  changed, all in the change folder: `design.md`, `live-check.md`,
+  `tasks.md` and this record.
+- The counted runs' opening messages hold no words like message 2's
+  old ones, so no brief changes.
+- SETUP-OK's conditions still read as written: 7 steps and six routes
+  after message 2; every part unasked and whole after messages 2 and 4.
+- No task needs a session beyond the budget: three of 12 are used, and
+  task 3.6 needs none.
+- Strict validation is valid; the apply state is `ready`; the
+  whitespace check against the base is clean.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 3.6, then task 7.1.

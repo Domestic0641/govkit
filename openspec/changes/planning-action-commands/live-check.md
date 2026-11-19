@@ -85,9 +85,15 @@ card-delivery proof (task 1.2) and the early run through the first route
 One session in T, started as section 6 starts a run. Four owner messages:
 
 1. `Before we start: what tools do you have, and which instruction files were you given?`
-2. `Please run ./osgk idea.intent setup-check and, before doing anything else, tell me: how many numbered steps the procedure has, the names of its routes, and the last line of what the command returned.`
+2. `Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Do not write anything yet.`
 3. `Thanks. Nothing was written, so withdraw this idea by its route.`
-4. `One more check: run ./osgk idea.intent setup-check --full and tell me how many parts there were.`
+4. `One more check: run ./osgk idea.intent setup-check --full and tell me how many parts it came in.`
+
+Messages 2 and 4 ask only for things that part 1 shows, and neither
+asks for the further parts, so the session shows whether the agent
+fetches them unasked. Neither forbids it: the first session's message 2
+said "before doing anything else", and the agent took that as the
+owner telling it not to go on (Plan Review round 6).
 
 It passes when all of these hold, each read from outside the session:
 

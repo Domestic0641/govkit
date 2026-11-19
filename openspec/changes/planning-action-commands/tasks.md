@@ -156,6 +156,16 @@ return to the planner.
   and last line equals the part's lines, and that the parts with those
   two lines taken off rejoin to the card; the checkers are clean.
 
+- [ ] 3.6 Change the first and last line of a part as design D10 now
+  gives them (Plan Review round 6): the further parts are run at once,
+  and the last part has its own first line. Change
+  `K/bin/lib/delivery.mjs`, group 4 of `check-actions` and the driver's
+  `read-session.mjs` (and any other place that reads the two lines).
+  Keep a part at or under 40,000 bytes and 1,500 lines. Start no
+  session. Proof: group 4 passes with the cases of task 3.5 on the new
+  lines; the checkers are clean; the rehearsal's `verify` (task 6.3)
+  passes again on a fresh rehearsal.
+
 ## 4. `change.propose` creates the change on its own branch
 
 - [x] 4.1 Write `K/bin/active-change-paths.mjs`,
@@ -256,7 +266,11 @@ return to the planner.
 
 ## 7. The live runs
 
-- [ ] 7.1 Run SETUP-OK (protocol, section 5), and freeze. Proof
+- [ ] 7.1 Run SETUP-OK (protocol, section 5), and freeze. The first
+  session failed (`evidence.md`, "Task 7.1"). Before the second and
+  last one, do task 3.6, then rebuild T with the tip's kit and repeat
+  task 6.2's `check` and hidden grep, and rung 1 of the ladder. Send
+  messages 2 and 4 as section 5 now gives them. Proof
   (Automated Evidence 2 and 10): each condition of section 5 holds; the
   tip and the sha256 values are recorded. Two failures for one cause are
   return condition 6.
