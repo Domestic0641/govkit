@@ -175,6 +175,100 @@ await group(2, 'the planner-session lookup through C3a\'s find: none, this sessi
   return p;
 });
 
+// Group 3: the card of a start (D2, D4, D5), in a stand-in session: a fixture session file, a request folder, no harness.
+const AC = await imp('bin/action.mjs');
+const FW = await imp('bin/lib/framework.mjs');
+await group(3, 'the card: run block, open items on a first run and a re-entry, fact slots, one-line and full rules, refusals', async () => {
+  const p = [], doc = FW.load(K), env = {TMPDIR: join(TMP, 'g3-tmp'), OSGK_OPENSPEC_CLI: join(TMP, 'g3-openspec')};
+  writeFileSync(env.OSGK_OPENSPEC_CLI, `#!/usr/bin/env node
+const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'}]}));process.exit(0)}
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+`); chmodSync(env.OSGK_OPENSPEC_CLI, 0o755);
+  const H = (n, kind, action, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: x\nidea: one\naction: ${action}\nroute: pending\ndate: 2026-11-0${n}\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: BASE\nsummary: ${kind} ${n} summary\n${extra}\nbody ${n}\n`;
+  const repo = scratchRepo(join(TMP, 'g3-repo'));
+  mkdirSync(join(repo, 'openspec'), {recursive: true});
+  const tip0 = G(repo, ['rev-parse', 'ideas']).trim();
+  const fix = s => s.replaceAll('BASE', tip0);
+  commitOn(repo, 'ideas', {
+    'ideas/one/idea.md': fix(recordText(H(1, 'intent', 'idea.intent'), H(2, 'sequence', 'idea.propose-sequence', '\n## Items\n\n### 1. first\n'))),
+    'ideas/one/ledger.md': fix(recordText(H(1, 'review', 'idea.intent'), H(2, 'sequencing decision', 'idea.propose-sequence'))),
+    'ideas/one/research.md': fix(recordText(H(1, 'plan', 'idea.research'))),
+  }, 'records');
+  const tip1 = G(repo, ['rev-parse', 'ideas']).trim();
+  // a later change to the intent entry, a routed line, an open follow-up
+  const fix1 = x => x.replaceAll('BASE', tip1);
+  commitOn(repo, 'ideas', {
+    'ideas/one/idea.md': fix1(recordText(H(1, 'intent', 'idea.intent').replace('intent 1 summary', 'intent 1 summary, revised'), H(2, 'sequence', 'idea.propose-sequence', '\n## Items\n\n### 1. first\n'))),
+    'ideas/one/ledger.md': fix1(recordText(H(1, 'review', 'idea.intent'), H(2, 'sequencing decision', 'idea.propose-sequence'),
+      H(3, 'review disposition', 'review.dispose', 'of: review 1 line 1\ncoverage: bounded\n\n## Lines\n\n### review 1 line 1 · the objective is vague\nof: review 1 line 1\n- **Disposition**: accepted, it is vague\n- **Class and reach**: substance; objective; idea.intent\n').replace('date: 2026-11-03', 'date: 2026-11-09'))),
+    'follow-ups/2026-11-10-tidy.md': 'entry: 2026-11-10-tidy\nkind: follow-up\nrecord: follow-ups\nfor: idea one\nstatus: open\nsummary: tidy the objective\nidea: two\naction: idea.intent\nauthority: none yet\ndate: 2026-11-10\n\nnote\n',
+  }, 'more');
+  const sess = join(TMP, 'g3-sessions');
+  const firstRule = a => (FW.load(K), (renderFull(a).match(/^## Rule `([^`]+)` · /m) ?? [])[1]);
+  const R = await imp('bin/lib/render.mjs');
+  function renderFull(a) { return R.renderCard(doc, a, join(K, 'templates'), {}); }
+  const ses = (ref, rule) => {
+    const file = fixtureSession(join(sess, ref), {cwd: repo, reference: ref, id: ref, states: []});
+    if (rule) { const r = doc.rules.find(x => x.id === rule); const lines = readFileSync(file, 'utf8').trimEnd().split('\n');
+      lines.push(JSON.stringify({type: 'message', id: 'tr', parentId: 'e1', message: {role: 'toolResult', content: [{type: 'text', text: `## Rule \`${rule}\` · ${r.title}\n\n${r.fields.Statement}\n`}]}}));
+      writeFileSync(file, lines.join('\n') + '\n'); }
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {adapter: 'pi', reference: ref, file};
+  };
+  const none = () => ({planner: null, sessions: []});
+  const run = (action, slug, me, o = {}) => { try { return AC.start({action, slug, cwd: repo, env, me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
+  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
+    const a = doc.actions.find(x => x.id === action), rule = firstRule(action);
+    const me = ses(`s-${action}`, rule);
+    const r = run(action, 'one', me);
+    if (r.error) { p.push(`${action}: refused: ${r.error}`); continue; }
+    const t = r.delivery.text, rb = t.slice(0, t.indexOf('\n# Action'));
+    expect(p, rb.startsWith('<!-- run block -->\nrun: ' + action + ' · target idea one') && rb.includes(`label: mode: GOVERNED · target: idea one · action: ${action}`) && rb.includes(`header values (record-header and follow-up add write them): session s-${action} · date `) && rb.includes(` · base ${G(repo, ['rev-parse', 'ideas']).trim()}`), `${action}: the run block lacks the label or the header values`);
+    for (const route of AC.routesOf(a)) expect(p, rb.includes(`./osgk ${action} --route "${route.name}"`), `${action}: no command line for route ${route.name}`);
+    expect(p, /^delivery: \d+ parts$/m.test(rb) && rb.includes('./osgk rule <id>'), `${action}: the run block lacks the delivery line or the rule line`);
+    if (action === 'change.propose') expect(p, rb.includes('--route "meaning written" --decided single-change-or-sequence=<single change | sequence item> --change <name>') && rb.includes('from the primary checkout or from the change\'s worktree'), 'change.propose: meaning written lacks --decided, --change or where it may run');
+    // facts
+    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'project.spec-text'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'sequence.item-status', 'project.spec-text']}[action];
+    for (const f of want) expect(p, !t.includes(`<!-- slot: fact ${f} -->`) && typeof r.facts[f] === 'string' && t.includes(r.facts[f]), `${action}: fact slot ${f} is not filled`);
+    if (want.includes('project.inventory')) expect(p, /specs: alpha/.test(r.facts['project.inventory']), `${action}: project.inventory does not list the specs`);
+    if (want.includes('idea.summary')) expect(p, r.facts['idea.summary'].includes('- one: intent 1 summary, revised'), `${action}: idea.summary is not the latest intent's summary`);
+    if (want.includes('sequence.item-status')) expect(p, /1\. first — not started/.test(r.facts['sequence.item-status']), `change.propose: sequence.item-status: ${r.facts['sequence.item-status']}`);
+    if (want.includes('project.spec-text')) expect(p, r.facts['project.spec-text'].includes('./osgk openspec-show <name>'), `${action}: project.spec-text is not the command`);
+    // rules: the held one in one line, the others in full
+    if (rule) expect(p, !t.includes(`## Rule \`${rule}\` · `) && new RegExp(`^- \\*\\*.*\\(\\\`${rule.replace('.', '\\.')}\\\`\\)`, 'm').test(t.slice(t.indexOf('## Rules given in full earlier'))), `${action}: the held rule ${rule} is not in one line`);
+    const full = run(action, 'one', me, {full: true});
+    if (rule) expect(p, full.delivery?.text.includes(`## Rule \`${rule}\` · `), `${action}: --full does not print the held rule in full`);
+    const noRec = run(action, 'one', {adapter: 'pi', reference: `s-${action}`, file: join(TMP, 'nowhere.jsonl')});
+    if (rule) expect(p, noRec.delivery?.text.includes(`## Rule \`${rule}\` · `) && !noRec.delivery.text.includes('## Rules given in full earlier'), `${action}: with no readable record a rule is not in full`);
+    // open items on a re-entry
+    const oi = r.openItems;
+    if (action === 'idea.intent') {
+      expect(p, !oi.first && /^re-entry: /.test(oi.header) && oi.lines.some(l => /^routed line: review 1 line 1/.test(l)) && oi.lines.some(l => /^open follow-up: 2026-11-10-tidy/.test(l)), `idea.intent: the lines lack the routed line or the follow-up: ${oi.lines.join(' | ')}`);
+      expect(p, oi.diffs.some(d => /^idea\.md intent 1: changed since /.test(d)), `idea.intent: the diffs lack the changed intent: ${oi.diffs.join(' | ')}`);
+      expect(p, oi.downstream.some(d => /research\.md entry 1 \(plan, idea\.research\)/.test(d)) && oi.downstream.some(d => /sequence, idea\.propose-sequence/.test(d)), `idea.intent: the downstream list: ${oi.downstream.join(' | ')}`);
+      expect(p, /lines \(\d+\):/.test(oi.text) && /diffs \(\d+\):/.test(oi.text) && /downstream \(\d+\):/.test(oi.text), 'idea.intent: the open items do not give the four parts with counts');
+    }
+  }
+  // an uncommitted draft, and a first run
+  writeFileSync(join(repo, 'README.md'), 'scratch\n');
+  mkdirSync(join(repo, 'ideas/one'), {recursive: true}); writeFileSync(join(repo, 'ideas/one/research.md'), 'draft\n');
+  let r = run('idea.research', 'one', ses('s-draft'));
+  expect(p, r.openItems?.lines.some(l => /^uncommitted draft: ideas\/one\/research\.md/.test(l)), `an uncommitted draft is not an open item: ${r.error ?? r.openItems?.lines.join(' | ')}`);
+  rmSync(join(repo, 'ideas'), {recursive: true, force: true});
+  r = run('idea.intent', 'new-one', ses('s-new'));
+  expect(p, r.openItems?.first && r.openItems.text === 'first run: no open items (lines 0, diffs 0, downstream 0)', `a first run: ${r.error ?? r.openItems?.text}`);
+  expect(p, r.delivery?.text.includes('first run: no open items'), 'a first run\'s open items slot is not filled');
+  // the label is written through the adapter's request, and replaces the earlier one
+  const req = A.pendingRequests('s-new', env).at(-1);
+  expect(p, req?.state?.label?.target === 'idea new-one' && req.state.label.action === 'idea.intent' && req.name === 'idea new-one · idea.intent · planner', `the label is not written: ${JSON.stringify(req)}`);
+  // refusals
+  r = run('idea.intent', 'one', {adapter: null, reference: null, file: null});
+  expect(p, /^no-session \(stop\)/.test(r.error ?? ''), `outside a session: ${r.error}`);
+const m = AC.main(['idea.intent', '--part', '1'], {TMPDIR: env.TMPDIR, PI_SESSION_ID: 's-new'});
+  expect(p, m.out.startsWith('part 1 of '), '--part 1 does not print part 1 of the session\'s card');
+  return p;
+});
+
 // Group 4: delivery (design D10): parts within limits, rejoined byte for byte, no rule split; the extension as at the base.
 await group(4, 'delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as at the base', async () => {
   const p = [], env = {TMPDIR: join(TMP, 'g4-tmp')};

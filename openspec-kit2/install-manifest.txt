@@ -13,3 +13,6 @@ bin/ledger-query.mjs
 bin/chain-reader.mjs
 bin/idea-state.mjs
 bin/agents-block.mjs
+bin/action.mjs
+bin/active-changes.mjs
+bin/project-context.mjs

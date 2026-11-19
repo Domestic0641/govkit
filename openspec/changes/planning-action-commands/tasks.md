@@ -79,7 +79,7 @@ return to the planner.
   lists the unmerged one with its files read at the tip, and
   `project-context` returns the inventory, the context or "none", and
   the policy line; with no OpenSpec root it stops with the limitation.
-- [ ] 2.3 Write `K/bin/action.mjs` for a start, as design D1 and D2 give
+- [x] 2.3 Write `K/bin/action.mjs` for a start, as design D1 and D2 give
   it, with the run block and the open items of D4 and the fact slots of
   D5, the rules the session holds in one line (`lib/given.mjs`), `--full`
   and delivery through task 1.2's module. Add the four action ids,

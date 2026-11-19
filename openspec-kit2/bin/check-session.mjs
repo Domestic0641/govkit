@@ -318,8 +318,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['idea.intent']);
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk idea.intent is not built yet.', `an action id: ${r.status} ${r.err.trim()}`);
+  r = osgk(['change.write']);
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.write is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk admission is not built yet.', `an F command not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);

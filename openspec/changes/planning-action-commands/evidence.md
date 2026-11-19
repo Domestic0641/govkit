@@ -153,3 +153,26 @@ session was started; sessions used: 1 of 12.
   tip; `project-context` returns the inventory, the context or "none" and
   the policy line, and with no OpenSpec root stops with the limitation.
 - `C/design-gaps.md` started with G1 to G4.
+
+## Task 2.3: a start (Automated Evidence 5)
+
+- `openspec-kit2/bin/action.mjs` (the skeleton's start and `--part`;
+  a route is refused `not-built` until task 3.2) and
+  `openspec-kit2/bin/lib/action-start.mjs` (the run block, the open items
+  of D4, the fact slots of D5). The rules the session holds come from
+  `lib/given.mjs`; `--full` prints every rule in full; delivery is task
+  1.2's module. `osgk.mjs` runs the four action ids and has the entries
+  `active-changes` and `project-context`.
+- `check-actions` group 3: `ok`, for each of the four actions: the run
+  block's label, header values and one command line for each route
+  (with `--decided` and `--change` for `meaning written`); the open items
+  on a first run and on a re-entry with a routed line, an open
+  follow-up, an uncommitted draft and a changed entry, with the
+  downstream list; each fact slot of D5; a held rule in one line and in
+  full with `--full` or with no readable record; `--part 1`; the label
+  written through the adapter's request. Outside a session the command
+  refuses `no-session (stop)` (also from the shell, exit 1).
+- `check-session` group 5 named `idea.intent` as an action not built; it
+  now names `change.write`. `install-manifest.txt` lists the three new
+  scripts, so that group 8 of `check-session` installs them. All five
+  checkers are clean.

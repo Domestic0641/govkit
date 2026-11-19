@@ -20,13 +20,17 @@ export const COMMANDS = {
   'ledger-query': ['ledger-query.mjs', [], 'answer a query from a target\'s ledger'],
   'chain-reader': ['chain-reader.mjs', [], 'read a target\'s chain of records'],
   'idea-state': ['idea-state.mjs', [], 'the state of an idea'],
+  'active-changes': ['active-changes.mjs', [], 'list the active changes with their files at the tip'],
+  'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };
+export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
 export const usage = () => ['usage: osgk <command> <arguments>', '', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(16)} ${what}`)].join('\n');
 
 function main() {
   const [cmd, ...args] = process.argv.slice(2);
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage()); process.exit(0); }
+  if (ACTION_IDS.includes(cmd)) { const r = spawnSync(process.execPath, [join(KIT, 'bin', 'action.mjs'), cmd, ...args], {stdio: 'inherit', env: {...process.env, OSGK_COMMAND: cmd}}); process.exit(r.status ?? 1); }
   const known = COMMANDS[cmd];
   if (!known) {
     let doc; try { doc = load(KIT); } catch { doc = {commands: [], actions: []}; }
