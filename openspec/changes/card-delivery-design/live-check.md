@@ -162,6 +162,10 @@ Each rung passes before the next is paid for.
    **The owner's stop:** after `n-2`, the executor returns to the
    planner (design D9a). Nothing of arms 3 and 4, the probe included,
    starts before `plan-review.md` records the owner's go-ahead.
+   **The owner's second stop:** after `h-2`, or after arm 4 is dropped,
+   the executor returns to the planner again (design D9a, task 6.9).
+   Nothing of arms 5 and 6, or the scoring session, starts before
+   `plan-review.md` records the owner's go-ahead.
 
 ## 5a. The setup session for each new mode
 

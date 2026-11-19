@@ -113,7 +113,8 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 
 9. **A stop after arms 1 and 2** (owner, at Plan Review round 2:
    "approve 1 and 2."): their counts go to the owner before arms 3 and 4
-   are built (design D9a).
+   are built (design D9a). A second stop after arm 4 (owner: "can make
+   sure the agent stops after arm 4."), before arms 5 and 6 and scoring.
 10. **The current kit's runs** (owner, after arms 1 and 2: "could we
     also add a comparative run of the kurrent kit with the same
     prompts?", then "approve." to the planner's proposal): two runs of

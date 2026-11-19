@@ -414,6 +414,14 @@ protocol §6; the costs are counted to the owner's approval.
   arm 5, read the same way (validity judged; conduct rows on substance,
   most marked not applicable).
 
+**The owner's stop after arm 4.** The owner also asked for a stop after
+arm 4 (`plan-review.md`, "Change Update: the stop after arm 4"). After
+`h-2`, or after arm 4 is dropped, the executor returns to the planner
+(task 6.9) before anything of arms 5 and 6 or the scoring session
+starts. The planner brings the owner the unscored counts of arms 3 and 4
+as for arms 1 and 2, and records the owner's go-ahead or change in
+`plan-review.md`.
+
 ### D10. The final proof runs on the built design
 
 Two run-A sessions on the built design without the switch, at C3b's

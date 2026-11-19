@@ -280,3 +280,20 @@ question:
   paths on disk. Arms 1 to 4 and their freeze are unchanged. No defect.
 - **Stage 2:** the plan is **stable**. Execution continues under the
   owner's confirmation and these approvals.
+
+## Change Update: the stop after arm 4
+
+- **Owner direction (2026-11-19):** "can make sure teh agent stops after
+  arm 4." A planned stop, as the one after arms 1 and 2.
+- **Corrected (coverage `bounded`):** design D9a (the second stop);
+  live-check §5; proposal item 9; task 6.9 (new). Arms, envelope and
+  models unchanged; no session added.
+
+### Round 7
+
+- **Coverage:** `bounded`. **Rigor:** Verification. Stage 1 in this session.
+- **Stage 1:** task 6.9 sits after 6.8 and before group 6a; it applies
+  whether arm 4 ran or was dropped; D9a, §5 and the proposal agree. The
+  executor is in task 5.4, so it reaches 6.9 from this tasks file. No
+  defect.
+- **Stage 2:** the plan is **stable**.
