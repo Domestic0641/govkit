@@ -58,7 +58,7 @@ return to the planner.
     parts unasked is SETUP-OK's proof (task 7.1).
 ## 2. An action starts: admission, the label and the filled card
 
-- [ ] 2.1 Write `K/bin/lib/admission.mjs` as design D3 gives it: the
+- [x] 2.1 Write `K/bin/lib/admission.mjs` as design D3 gives it: the
   label check, what admission reads and requires for each of the four
   actions, the `changed` refusal, and the planner-session lookup through
   C3a's `find`. Add groups 1 and 2 to `check-actions`, with a stand-in

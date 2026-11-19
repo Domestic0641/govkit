@@ -125,3 +125,17 @@ session was started; sessions used: 1 of 12.
 - The rows above for the session's parts and for `/compact` go into the
   adapter table at task 7.4. That the agent fetches parts unasked is
   SETUP-OK's proof (task 7.1).
+
+## Task 2.1: admission (Automated Evidence 4)
+
+- `openspec-kit2/bin/lib/admission.mjs`: the label check, admission for the
+  four actions with the `changed` refusal, the Context contingency
+  (`needs-fresh-session`), placement (primary checkout, or the change's
+  worktree for `change.propose`), and the planner-session lookup through
+  C3a's `findSessions`.
+- `openspec-kit2/bin/session.mjs` now runs `main()` only as a script, so
+  that admission can import `findSessions`; `check-session` is unchanged
+  and prints `0 problems`.
+- `check-actions` groups 1 and 2: `ok` (one case per row of D3's two
+  tables; each refusal leaves every ref, the primary checkout's status
+  and the request folder unchanged). The other checkers are clean.

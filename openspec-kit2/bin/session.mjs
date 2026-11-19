@@ -7,6 +7,9 @@ import {withContract, contractBlock} from './lib/contract.mjs';
 import {git, branchTip} from './lib/git-store.mjs';
 import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
 import {labelText} from './lib/label.mjs';
+import {realpathSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'node bin/session.mjs';
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find "<idea <slug> | change <name>>" [--repo <path>] [--json]`;
@@ -98,4 +101,4 @@ function main() {
   }
   refuse(`unknown operation "${op}"\n${USAGE}`, 2);
 }
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) main();   // run as a script; imported by admission's planner-session lookup (C3b D3)

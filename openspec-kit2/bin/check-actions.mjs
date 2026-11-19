@@ -3,7 +3,8 @@
 // under a label, the test environment and the harness-name scan. Needs no model, no Paseo daemon and no network: Paseo is a
 // stub (OSGK_PASEO_CLI), Pi's API a stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-actions.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -24,6 +25,155 @@ const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
 const imp = f => import(pathToFileURL(join(K, f)).href);
 const A = await imp('bin/lib/session-adapter.mjs');
 const D = await imp('bin/lib/delivery.mjs');
+
+const AD = await imp('bin/lib/admission.mjs');
+const {findSessions} = await imp('bin/session.mjs');
+
+// ---- the stand-in session (C3a's forms): a fixture session file, a request folder and a stub `paseo`
+function fixtureSession(dir, {cwd, reference, states = [], id}) {
+  mkdirSync(dir, {recursive: true});
+  const lines = [{type: 'session', version: 3, id, timestamp: '2026-11-18T00:00:00.000Z', cwd}];
+  let parent = null, n = 0;
+  const add = e => { const i = `e${++n}`; lines.push({...e, id: i, parentId: parent}); parent = i; };
+  add({type: 'message', message: {role: 'user', content: 'hello'}});
+  for (const st of states) add({type: 'custom', customType: 'osgk.session', data: {schema: 'osgk-session/v1', reference, ...st}});
+  const file = join(dir, `2026-11-18T00-00-00-000Z_${id}.jsonl`);
+  writeFileSync(file, lines.map(l => JSON.stringify(l)).join('\n') + '\n');
+  return file;
+}
+function stubPaseo(dir, agents = {}) {
+  mkdirSync(dir, {recursive: true});
+  const data = join(dir, 'agents.json'), bin = join(dir, 'paseo');
+  writeFileSync(data, JSON.stringify(agents));
+  writeFileSync(bin, `#!/usr/bin/env node
+const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
+const ag=Object.values(d).filter(x=>x&&x.id);
+if(a[0]==='inspect'){const x=d[a[1]];if(!x){process.exit(1)}console.log(JSON.stringify({Id:x.id,Name:x.name,Provider:'pi',Model:'m',Thinking:'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd}));process.exit(0)}
+if(a[0]==='ls'){let l=ag;const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}console.log(JSON.stringify(l.map(x=>({id:x.id,name:x.name,status:x.status||'idle',cwd:x.cwd}))));process.exit(0)}
+if(a[0]==='logs'){process.exit(0)}
+process.exit(2);
+`);
+  chmodSync(bin, 0o755);
+  return {bin};
+}
+// A scratch repository: `main` with one commit, and `ideas` with the given files committed (one commit per step).
+const G = (repo, args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'}});
+function scratchRepo(dir, steps = []) {
+  mkdirSync(dir, {recursive: true});
+  G(dir, ['init', '-q', '-b', 'main']); writeFileSync(join(dir, 'README.md'), 'scratch\n'); G(dir, ['add', '.']); G(dir, ['commit', '-qm', 'base']);
+  G(dir, ['branch', 'ideas']);
+  for (const st of steps) commitOn(dir, st.branch ?? 'ideas', st.files ?? {}, st.message ?? 'records');
+  return dir;
+}
+// Commits files on a branch without touching the checkout (a temporary index).
+function commitOn(repo, branch, files, message) {
+  const idx = join(TMP, `idx-${Math.random().toString(36).slice(2)}`), env = {...process.env, GIT_INDEX_FILE: idx, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
+  const run = (args, input) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env, input});
+  const parent = run(['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]).trim();
+  run(['read-tree', parent]);
+  for (const [path, text] of Object.entries(files)) { const blob = run(['hash-object', '-w', '--stdin'], text).trim(); run(['update-index', '--add', '--cacheinfo', `100644,${blob},${path}`]); }
+  const tree = run(['write-tree']).trim(), c = run(['commit-tree', tree, '-p', parent, '-m', message]).trim();
+  run(['update-ref', `refs/heads/${branch}`, c, parent]); rmSync(idx, {force: true});
+  return c;
+}
+const entry = (n, kind, extra = '') => `entry: ${n}\nkind: ${kind}\n${extra}\nbody ${n}\n`;
+const recordText = (...es) => es.join('\n---\n\n');
+// What a refusal must leave unchanged: every ref, the primary checkout's status, and a request folder.
+const snapshot = (repo, dir) => JSON.stringify([G(repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(repo, ['status', '--porcelain']), existsSync(dir) ? readdirSync(dir).sort() : null]);
+
+// Group 1: the label check and admission (D3's two tables).
+await group(1, 'the label check and admission: each row of D3\'s two tables; a refusal leaves refs, status and the request folder unchanged', async () => {
+  const p = [], env = {TMPDIR: join(TMP, 'g1-tmp')}, reqDir = A.requestDir('agent-1', env);
+  mkdirSync(reqDir, {recursive: true}); writeFileSync(join(reqDir, 'ready'), 'osgk-session-store/1\n');
+  // The label table.
+  const gov = (target, action) => ({mode: 'GOVERNED', target, action});
+  const L = (label, o) => AD.labelCheck(label, {action: 'idea.research', target: 'idea one', ...o});
+  let r = L(null, {}); expect(p, r.ok && !r.rewrite, 'no label: a start does not go on');
+  r = L(null, {route: true}); expect(p, !r.ok && r.code === 'no-label' && r.kind === 'stop', 'no label: a route is not refused no-label (stop)');
+  r = L(gov('idea one', 'idea.intent'), {}); expect(p, r.ok && r.rewrite, 'this target: a start does not go on with action rewritten');
+  r = L(gov('idea one', 'idea.research'), {route: true}); expect(p, r.ok, 'this target, this action: a route does not go on');
+  r = L(gov('idea one', 'idea.intent'), {route: true}); expect(p, !r.ok && r.code === 'label-elsewhere', 'this target, another action: a route goes on');
+  for (const [what, label] of [['another target', gov('idea two', 'idea.intent')], ['DIRECT', {mode: 'DIRECT', scope: 'x'}], ['OPERATE', {mode: 'OPERATE', operation: 'y'}]])
+    for (const route of [false, true]) {
+      r = L(label, {route});
+      expect(p, !r.ok && r.code === 'label-elsewhere' && r.kind === 'owner-action' && /session-label clear/.test(r.message) && r.label === label, `${what}: a ${route ? 'route' : 'start'} is not refused label-elsewhere (owner-action) with the label`);
+    }
+  // The admission table, on a scratch repository.
+  const repo = scratchRepo(join(TMP, 'g1-repo'), [
+    {files: {'ideas/open/idea.md': recordText(entry(1, 'intent')), 'ideas/open/ledger.md': recordText(entry(1, 'review'))}},
+    {files: {'ideas/closed/idea.md': recordText(entry(1, 'intent')), 'ideas/closed/ledger.md': recordText(entry(1, 'review'), entry(2, 'disposition', 'outcome: withdrawn'))}},
+    {files: {'ideas/decided/idea.md': recordText(entry(1, 'intent')), 'ideas/decided/ledger.md': recordText(entry(1, 'sequencing decision'))}},
+    {files: {'ideas/seq/idea.md': recordText(entry(1, 'intent'), entry(2, 'sequence'))}},
+    {files: {'ideas/draftonly/research.md': recordText(entry(1, 'plan'))}},
+    {files: {'ideas/fresh/idea.md': recordText(entry(1, 'intent')), 'ideas/fresh/ledger.md': recordText(entry(1, 'review'), entry(2, 'review disposition', 'coverage: effectively new'))}},
+  ]);
+  G(repo, ['worktree', 'add', '-q', '-b', 'change/x', join(TMP, 'g1-wt-x')]);
+  G(repo, ['worktree', 'add', '-q', '-b', 'other', join(TMP, 'g1-wt-other')]);
+  const before = snapshot(repo, reqDir);
+  const ad = (action, slug, o = {}) => AD.admit({cwd: repo, action, slug, ...o});
+  const cases = [
+    ['idea.intent', 'Bad_Slug', {}, 'invalid-slug'], ['idea.intent', 'brand-new', {}, null], ['idea.intent', 'open', {}, null], ['idea.intent', 'closed', {}, 'idea-closed'],
+    ['idea.research', 'draftonly', {}, 'no-intent'], ['idea.research', 'brand-new', {}, 'no-intent'], ['idea.research', 'open', {}, null],
+    ['idea.propose-sequence', 'draftonly', {}, 'no-intent'], ['idea.propose-sequence', 'open', {}, null],
+    ['change.propose', 'draftonly', {}, 'no-intent'], ['change.propose', 'open', {}, 'no-sequencing'], ['change.propose', 'decided', {}, null], ['change.propose', 'seq', {}, null],
+    ['idea.research', 'open', {cwd: join(TMP, 'g1-wt-other')}, 'wrong-checkout'],
+    ['change.propose', 'seq', {cwd: join(TMP, 'g1-wt-other'), change: 'x'}, 'wrong-checkout'],
+    ['change.propose', 'seq', {cwd: join(TMP, 'g1-wt-x'), change: 'y'}, 'wrong-checkout'],
+    ['change.propose', 'seq', {cwd: join(TMP, 'g1-wt-x'), change: 'x'}, null],
+    ['idea.research', 'open', {cwd: join(TMP, 'g1-wt-x')}, 'wrong-checkout'],
+    ['idea.intent', 'open', {cwd: TMP}, 'not-a-checkout'],
+    ['idea.write', 'open', {}, 'not-built'],
+    ['idea.intent', 'fresh', {contextField: '`idea-ledger` › review disposition.coverage → effectively new: fresh | bounded: same', worked: true}, 'needs-fresh-session'],
+    ['idea.intent', 'fresh', {contextField: '`idea-ledger` › review disposition.coverage → effectively new: fresh | bounded: same', worked: false}, null],
+    ['idea.intent', 'open', {contextField: '`idea-ledger` › review disposition.coverage → effectively new: fresh | bounded: same', worked: true}, null],
+    ['idea.research', 'open', {route: 'no research', routes: ['no research', 'research complete']}, null],
+    ['idea.research', 'open', {route: 'pursue now', routes: ['no research', 'research complete']}, 'no-such-route'],
+  ];
+  for (const [action, slug, o, code] of cases) {
+    const got = ad(action, slug, {...o, contextField: o.contextField ? 'by ' + o.contextField : 'same'});
+    const what = `${action} ${slug} ${JSON.stringify(o).replace(TMP, '<tmp>')}`;
+    if (code === null) expect(p, got.ok, `${what}: refused ${got.message}`);
+    else expect(p, !got.ok && got.code === code && ['stop', 'owner-action'].includes(got.kind) && got.message.startsWith(`${code} (`), `${what}: expected ${code}, got ${got.ok ? 'admitted' : got.code}`);
+  }
+  // A tip that moves between the two reads is refused as changed.
+  let calls = 0;
+  const moving = (repoPath, slug) => ({tip: `tip-${calls++}`, idea: recordText(entry(1, 'intent')), ledger: null});
+  r = AD.admit({cwd: repo, action: 'idea.research', slug: 'open', read: moving});
+  expect(p, !r.ok && r.code === 'changed', `a moved ideas tip is not refused as changed: ${r.code}`);
+  expect(p, snapshot(repo, reqDir) === before, 'admission or a refusal changed a ref, the status or the request folder');
+  return p;
+});
+
+// Group 2: the planner-session lookup through C3a's find.
+await group(2, 'the planner-session lookup through C3a\'s find: none, this session, another open session', async () => {
+  const p = [], sessDir = join(TMP, 'g2-sessions'), place = join(TMP, 'g2-repo');
+  const st = target => [{label: {mode: 'GOVERNED', target, action: 'idea.intent'}, profile: 'planner'}];
+  const fileA = fixtureSession(join(sessDir, 'p'), {cwd: place, reference: 'plan-a', id: 's-a', states: st('idea one')});
+  fixtureSession(join(sessDir, 'p'), {cwd: place, reference: 'plan-c', id: 's-c', states: st('idea three')});
+  const stub = stubPaseo(join(TMP, 'g2-paseo'), {
+    'plan-a': {id: 'plan-a', status: 'idle', cwd: place, labels: {'osgk-target': 'idea-one'}},
+    'plan-c': {id: 'plan-c', status: 'idle', archived: true, cwd: place, labels: {'osgk-target': 'idea-three'}},
+  });
+  const repo = scratchRepo(place, [
+    {files: {'ideas/one/idea.md': 'x\n'}, message: 'records\n\nOsgk-Target: idea/one\nOsgk-From: idea.intent\nOsgk-Session: planner plan-a\n'},
+    {files: {'ideas/three/idea.md': 'x\n'}, message: 'records\n\nOsgk-Target: idea/three\nOsgk-From: idea.intent\nOsgk-Session: planner plan-c\n'},
+  ]);
+  const saved = {...process.env};
+  for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_|OSGK_)/.test(k)) delete process.env[k];
+  Object.assign(process.env, {OSGK_PASEO_CLI: stub.bin, PI_CODING_AGENT_SESSION_DIR: sessDir, TMPDIR: join(TMP, 'g2-tmp')});
+  try {
+    const find = me => target => findSessions(target, repo, {adapter: 'paseo', reference: me, file: me === 'plan-a' ? fileA : null});
+    let r = AD.plannerLookup('idea two', 'me-1', find('me-1'));
+    expect(p, r.ok && r.planner === null, `none: ${r.message ?? ''}`);
+    r = AD.plannerLookup('idea three', 'me-1', find('me-1'));
+    expect(p, r.ok && r.planner === null, `a closed planner session is taken as open: ${r.message ?? ''}`);
+    r = AD.plannerLookup('idea one', 'plan-a', find('plan-a'));
+    expect(p, r.ok && r.self, `this session as the planner session is refused: ${r.message ?? ''}`);
+    r = AD.plannerLookup('idea one', 'me-1', find('me-1'));
+    expect(p, !r.ok && r.code === 'planner-session-open' && r.kind === 'owner-action' && r.planner === 'plan-a' && r.message.includes('plan-a'), `another open planner session is not refused and named: ${JSON.stringify(r)}`);
+  } finally { for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]; Object.assign(process.env, saved); }
+  return p;
+});
 
 // Group 4: delivery (design D10): parts within limits, rejoined byte for byte, no rule split; the extension as at the base.
 await group(4, 'delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as at the base', async () => {
