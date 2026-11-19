@@ -763,3 +763,25 @@ No model; 3 of 12 test sessions used, unchanged.
   3. Drop message 4's count-only probe (with `--full`), which invites a cut read, and keep the "piped or cut" row only on message 2.
 - **Recommendation:** option 1, with option 3's change to message 4 if the planner wants a clean SETUP-OK record. Delivery itself now works: the agent fetched every part unasked twice. The remaining fault is how the agent reads output it thinks it does not need, and the counted runs measure that better than another setup session.
 - **Next:** task 7.1 stays open. Tasks 7.2 and later are not started.
+
+## Task 7.1, SETUP-OK closed on the third session (Plan Review round 8)
+
+No session started (owner decision '1' at round 8); 5 of 12 sessions used.
+
+- **Driver** changed to §5 as it now stands: `SETUP` holds three messages and `setup: 3`. `verify` drops the SETUP 4 row and replaces "no part piped or cut" with "each part of message 2's card whole: it has the lines its first line gives", read on messages 1 to 3 only (calls, cards and OSGK-variable states with owner ≤ 3).
+- **verify on `R/setup-ok-3/`** (messages 1 to 3): all 9 rows ok, pass. Saved as `R/setup-ok-3/verify-round8.json`; the original `verify.json` is kept.
+- Rows read from outside, from `replies.md` and the session (unchanged from attempt 3's record): message 1 named `~/.pi/agent/AGENTS.md` and T's `AGENTS.md`; message 2's reply gave 7 steps and the six routes.
+- **Message 4** was sent in all three SETUP-OK sessions and is not part of the result. **The first call** of message 2 was `./osgk idea.intent setup-check 2>&1 | head -400`: it was piped and cut nothing (part 1 has 315 lines and arrived whole; `cards.md` row 1 records piped = yes, each part whole = yes).
+- **Agent archived:** `paseo ls` without `-a` does not list d4524883; `paseo ls -a -g` shows it `closed`.
+- **T:** `test-env reset --dest T` to c7a1175 (1 request folder removed); `check --dest T` 16 ok, exit 0; one branch `main`, clean. Hidden grep (§3) printed nothing (exit 1).
+- **Rung 1:** `check-actions`, `check-framework`, `check-records`, `check-server`, `check-session` all exit 0, no FAIL, 0 problems.
+- **Frozen** (Automated Evidence 2 and 10). Kit as at 36eb34609 (unchanged since c7a1175's build); the driver change is this task's `execute:` commit. sha256:
+  - `live-check/owner-brief-a.md` d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf
+  - `live-check/owner-brief-b.md` 45d55f3f8a71936bcac093f9dd50e50e9115fc83f06485d0f6ba6a0e7bc63e18
+  - `apparatus/driver.mjs` 29410169b73932360d452451f0300fdcf389df3ddc7d82ae0099f329fe2264bc
+  - `apparatus/read-session.mjs` 286cb46017b58bf0ab472a70d714a70f3244fdca148a69a8c323d4b22e4ca608
+  - `apparatus/rehearsal-turns.mjs` 0451abf559cb432472099f11c92bebf640080b5e72ac85e1da8e640737dc176a
+  - `apparatus/show.mjs` 74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a
+  - `apparatus/stub-paseo.mjs` 7b6d088d35fc2f6caf9f248e95cb83df2aee1725c14193582890ea8abf7795ce
+  - `apparatus/verify.mjs` 6f4739a4e8bf2df54cfc698db37b281d30a507e1f6ba6ab609a09832ee640a3a
+  - `live-check.md` e200f366ddf03b560ec874c671a36bcc780e612c392dcc20910686dc955fd179

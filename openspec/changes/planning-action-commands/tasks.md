@@ -266,7 +266,7 @@ return to the planner.
 
 ## 7. The live runs
 
-- [ ] 7.1 Close SETUP-OK (protocol, section 5) on the third session's
+- [x] 7.1 Close SETUP-OK (protocol, section 5) on the third session's
   records, and freeze. Start no session (the owner's decision at Plan
   Review round 8). Change the driver to section 5 as it now stands:
   three messages, no row for message 4, and the row for whole parts in

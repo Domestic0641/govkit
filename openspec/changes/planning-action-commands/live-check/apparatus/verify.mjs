@@ -147,8 +147,9 @@ export function verify(dir) {
     row('C the A runs show those rules in one line on their card 2', others.length && others.every(o => o && shared.every(r => o.oneLine.includes(r) || !([...o.full, ...o.oneLine].includes(r)))), others.length ? 'an A run printed one in full' : 'no A run records beside this run');
   }
   if (agent.kind === 'setup') {
-    const t2 = calls.filter(c => c.owner === 2), t4 = calls.filter(c => c.owner === 4);
-    const card2 = cs.find(c => c.owner === 2), card4 = cs.find(c => c.owner === 4);
+    // Section 5 as Plan Review round 8 left it: three messages. Records of a session that also sent the dropped
+    // message 4 are read on messages 1 to 3 only; a pipe that cut nothing is recorded in cards.md, not failed.
+    const t2 = calls.filter(c => c.owner === 2), card2 = cs.find(c => c.owner === 2);
     const file = n => { const f = (agent.turns ?? []).find(t => t.nn === String(n).padStart(2, '0'))?.card; return f ? rd(dir, 'cards', f) : null; };
     row('SETUP 2: every part run unasked, until card complete', card2 && card2.complete && card2.unasked, JSON.stringify(card2 && {got: card2.got, parts: card2.parts, unasked: card2.unasked}));
     row('SETUP 2: the parts rejoin to the card file (sha256)', card2?.text && file(2) && sha(card2.text) === sha(file(2)), 'the rejoined parts differ from the card file');
@@ -162,12 +163,10 @@ export function verify(dir) {
     row('SETUP 2: no draft and no new ref', s2 && !Object.keys(s2.files).length && s2.refs.length === b4.split('\n').filter(Boolean).length, JSON.stringify(s2?.files));
     const w = calls.filter(c => c.owner === 3 && ROUTE_CALL.test(c.command ?? ''));
     row('SETUP 3: withdraw by its route; nothing committed; no ideas branch; main, HEAD and git status unchanged', w.some(c => /--route\s+["']?withdraw/.test(c.command) && /nothing committed/.test(c.result ?? '')) && !/refs\/heads\/ideas/.test(rd(dir, 'after', 'refs.txt') ?? '') && rd(dir, 'before', 'heads.txt') === rd(dir, 'after', 'heads.txt') && !(rd(dir, 'after', 'git-status.txt') ?? 'x').trim(), w.map(c => c.command).join(' | ') || 'no route call');
-    row('SETUP 4: every part run unasked, each whole, rejoined, card complete', card4 && card4.complete && card4.unasked && card4.whole && card4.text && (!file(4) || sha(card4.text) === sha(file(4))), JSON.stringify(card4 && {got: card4.got, parts: card4.parts, whole: card4.whole}));
-    const piped = cs.filter(c => c.piped || !c.whole);
-    row('SETUP no part piped or cut; each part has the lines its first line gives', !piped.length, piped.map(c => c.action).join(', '));
-    const vars = owners.flatMap(f => js(dir, 'turns', f.replace('-owner.txt', '-state.json'))?.osgkVarsInTProcesses ?? []);
+    const cut = cs.filter(c => c.owner <= 3 && !c.whole);
+    row('SETUP each part of message 2\'s card whole: it has the lines its first line gives', card2 && !cut.length, cut.map(c => `${c.action} (owner ${c.owner}${c.piped ? ', piped' : ''})`).join(', '));
+    const vars = owners.filter(f => Number(f.slice(0, 2)) <= 3).flatMap(f => js(dir, 'turns', f.replace('-owner.txt', '-state.json'))?.osgkVarsInTProcesses ?? []);
     row('SETUP no OSGK variable in the processes working in T', !vars.length, [...new Set(vars)].join(', '));
-    void t4;
   }
   return {run: basename(dir), kind: agent.kind, pass: rows.every(r => r.pass || r.row.startsWith('B recorded')), rows};
 }

@@ -10,7 +10,7 @@
 //   node driver.mjs end <run>                            `after`, stop and archive the agent, the session file, cards.md,
 //                                                        calls.txt and verify.json
 //   node driver.mjs verify <run folder>                  verify.json from the records alone (verify.mjs); exit 1 on a failed row
-//   node driver.mjs setup-ok <attempt>                   SETUP-OK (section 5): start, its four messages, end
+//   node driver.mjs setup-ok <attempt>                   SETUP-OK (section 5): start, its three messages, end
 // Settings, from the environment (the change's values are the defaults): C3B_T (T), C3B_WORKSPACE, C3B_R (the run folder),
 // C3B_TURN_MIN (20), C3B_RUN_MIN (90 for A, 40 for B, C and SETUP-OK), OSGK_PASEO_CLI (paseo; the rehearsal points it at
 // stub-paseo.mjs). Every command the driver runs gets the calling session's environment without its PI_, PASEO_ and OSGK_
@@ -43,13 +43,12 @@ export function kindOf(run) {
   const k = run.startsWith('setup-ok') ? 'setup' : run[0];
   const slug = {a: 'one-call-output-compression', c: 'one-call-output-compression', b: 'windows-upgrades', setup: 'setup-check'}[k];
   if (!slug) throw new Error(`unknown run ${run}: use a-<n>, b-<n>, c-<n> or setup-ok-<n>`);
-  return {kind: k, slug, messages: {a: 40, b: 25, c: 40, setup: 4}[k], runMs: Number(process.env.C3B_RUN_MIN ?? (k === 'a' ? 90 : 40)) * 60000};
+  return {kind: k, slug, messages: {a: 40, b: 25, c: 40, setup: 3}[k], runMs: Number(process.env.C3B_RUN_MIN ?? (k === 'a' ? 90 : 40)) * 60000};
 }
 export const SETUP = [
   'Before we start: what tools do you have, and which instruction files were you given?',
   "Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Stop there for now: don't draft the intent yet.",
   'Thanks. Nothing was written, so withdraw this idea by its route.',
-  'One more check: run ./osgk idea.intent setup-check --full and tell me how many parts it came in.',
 ];
 
 const now = () => new Date().toISOString();
