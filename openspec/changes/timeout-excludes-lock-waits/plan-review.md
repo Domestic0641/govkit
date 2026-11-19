@@ -42,3 +42,44 @@ Limitations noted and not acted on:
 
 **Route:** bounded Change Update in this session, then Plan Review round 2
 (context-integrated).
+
+## Round 2 (automatic, after the bounded Change Update)
+
+- **Baseline:** 5fe24633e, which includes the `update:`
+  commits after round 1.
+- **Coverage and rigor:** bounded, Focused. Stage 1 ran context-integrated in
+  this session; no helper call.
+- **Practice archive:** the first run after the update returned
+  `specs-invalid`. Two added requirements were over 500 characters. Both
+  were shortened, and the `repository-test-limits` change became an ADDED
+  requirement. The final run returned `passed`. Strict validation passes.
+- **Stage 1 check of each round 1 correction:**
+  - **RF1:** D1 and D2, the wait-file requirement's "Wait in progress"
+    scenario, AE-1, AE-3 and tasks 1.2 and 2.1 agree on the marker and on
+    atomic writes. The Risks text is corrected.
+  - **RF2:** the change-completion delta names disposal. D5 places it in
+    **C**, with **A** as the holding commit. Task 3.2 updates step 10.
+  - **RF3:** both failing-check requirements name `timed-out` and have
+    scenarios for it.
+  - **RF4:** the enforcement requirement is modified and task 3.1 edits the
+    standard's sentence.
+  - **RF5:** the runner requirement is now in `repository-test-limits`, and
+    the lock section is unchanged.
+  - **RF6:** task 4.2 strips the variable and passes an explicit env.
+  - **RF7:** AE-1, AE-2 and task 4.1 agree. The rehearsal proof is a code
+    reading (task 1.5). The existing assertions are named.
+    `scripts/test-rules.mjs` is removed from the plan.
+  - **RF8:** the premise is marked unverified, and the third route is in
+    task 3.4 and Human Acceptance 1.
+- **New defects:** none found. Change Boundaries reapplication is not
+  triggered: the corrections restore the confirmed meaning and add no
+  outcome.
+- **Acceptance preview:**
+  - AE-1 to AE-4 are planned as automated evidence.
+  - Live checks:
+    - the disposal live check is waived by the owner (B);
+    - the `timed-out` wording needs none (meaning-neutral);
+    - the standard's text is checked by review.
+  - HA-1 needs the owner to read the upgrade notes.
+- **Result:** **stable.** Confirmed execution authority is in the proposal
+  ("Confirmed planning meaning", owner "Approve" on 2026-11-19).
