@@ -1,0 +1,772 @@
+# Design: planning action commands and route commits (item C3b)
+
+Short names: K is `openspec-kit2/`, F is `K/framework.md`, S is
+`K/schema/action-schema.md`, HA is `K/docs/harness-adapters.md`, TE is
+`K/docs/test-environment.md`, C is this change folder, P is the hosted
+project `~/Dev/paseo-remote-exec`, and T is the test checkout
+`~/Dev/paseo-remote-exec-v2`. C2 is the archived change
+`build-ledger-layer`, W2 is `lighter-design-tooling` and C3a is
+`v2-session-and-test-environment`, all under `openspec/changes/archive/`.
+"The base" is `main@13a1a5a319647c426e32da5ee4db3f06cf519cef`. "The
+protocol" is [`live-check.md`](live-check.md) and "the drafts" is
+[`design-text-drafts.md`](design-text-drafts.md). "The four actions" are
+`idea.intent`, `idea.research`, `idea.propose-sequence` and
+`change.propose`. "The skeleton" is the one program that runs each of
+them.
+
+## Context
+
+### What exists at the base
+
+- **The cards.** `K/bin/lib/render.mjs` renders an action as a card with
+  three kinds of empty slot: the run block, the open items, and one for
+  each fact. It prints a `pasted` rule in one line when the caller says
+  the session holds it (`--given`). The four cards are 69,989 to 107,759
+  bytes as built, and 80,014 to 113,544 bytes with every rule in full.
+- **The session.** C3a built `osgk`, `session-label`, `session read` and
+  `find <target>`, the request folder, the Pi extension
+  `K/pi/session-store.js` (it applies requests on `session_start`,
+  `before_agent_start` and `tool_result`), and `lib/given.mjs`, which
+  reads the session's own record and says which rules it still holds.
+- **The records.** C2 built the entry writer (`record-header`), the
+  guarded commit onto a branch without a checkout
+  (`lib/git-store.mjs`, `commitFiles`), `follow-up`, `ledger-query` with
+  an interim `open-items` query, `chain-reader`, `sequence-status` and
+  `idea-state`.
+- **Nothing runs an action.** `osgk idea.intent` answers
+  `not-built (stop)`. Seven helpers that the four cards name are marked
+  "Not built yet" in F: `admission`, `worktree`, `target-creation-check`,
+  `project-context`, `openspec-show`, `active-changes` and
+  `active-change-paths`.
+- **T.** Three commits, no remote, one branch `main`, no `ideas` branch
+  and no worktree. Its `.gitignore` does not list `/ideas/` or
+  `/follow-ups/`, which F's install writes. It holds one open improvement
+  of P, `one-call-output-compression`, and P's roadmap
+  `operator-lifecycle` with four proposed items.
+
+### What planning inspected
+
+Nothing below was run against a model.
+
+- **Pi's `tool_result` event** (Pi 1.5.2, `docs/extensions.md`,
+  "tool_result"): it fires after a tool finishes and before the final
+  tool result message, and a handler may return `content`, which replaces
+  the result. Pi's shell tool cuts its output to the last 2,000 lines or
+  50 KB before the event. So a handler should be able to put a card of
+  108 KB in place of a short result. This is read in the documentation
+  and is proven live first (task 1.2).
+- **Pi's compaction** (`docs/compaction.md`, `docs/settings.md`): it runs
+  on `/compact`, or when the context passes the window less
+  `compaction.reserveTokens`. Both settings can be set in a project's
+  `.pi/settings.json`. W2 found that only RPC can force one from outside.
+  `paseo send` has no option for it.
+- **The four cards' routes.** Seven routes continue to one of the four
+  actions or to `change.write`. The others end the idea (`left for now`,
+  `withdraw`), leave for routing (`route elsewhere`) or go to
+  `review.dispose` (`blocked`, `findings`).
+- **Context.** `idea.research` and `idea.propose-sequence` have Context
+  `same`. `idea.intent` and `change.propose` are `same` unless a review
+  disposition classed a correction "effectively new", which needs a fresh
+  session.
+- **The templates.** Every entry has a `route` line, "the route it left
+  by". An idea's `became` disposition has
+  `target: <kind> <name> @ <commit>`.
+- **`defaultRef`** (`lib/git-store.mjs`) takes the caller's ref or
+  `origin/HEAD`. T has no remote.
+
+## Goals and non-goals
+
+**Goals:** the outcome of roadmap item C3b and its proofs, with card
+delivery as the owner confirmed it.
+
+**Non-goals:** launches, `research.execute` delegation, a Paseo workspace
+for each target and the `session find` overview (S); `change.write` and
+`review.dispose` (C4); routing and switching a session to another target
+(R2); the `do-task` note of `execute.worker` (C5); adding and removing
+rules in the context by program (a follow-up idea); publication of the
+`ideas` branch (`checkpoint-publish`); any change to v1.
+
+## Decisions
+
+### D1. One skeleton, four commands
+
+`K/bin/action.mjs` is the skeleton. `osgk.mjs` runs it for the four
+action ids and still refuses every other action as not built. It has two
+uses, and a few options:
+
+```
+osgk <action> [<idea slug>]            start the action, or enter it again
+osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]
+                                       take a route of the action the session is in
+osgk <action> --part <n>               one part of the card last made for this session
+  --full     print every rule in full
+  --parts    deliver in parts even where direct delivery is available
+```
+
+Everything specific to an action comes from F through
+`lib/framework.mjs`: its steps, records, routes, facts and Context. The
+skeleton holds no list of the four actions' contents. What it holds per
+action is a small table of what admission requires (D3) and which helper
+fills which fact slot (D5).
+
+*Not chosen:* four scripts. They would repeat admission, the card and the
+commit four times.
+
+### D2. What a start does, in order
+
+1. **The caller.** The session's reference and record, from the adapter
+   (C3a, D7). With no session the command refuses `no-session (stop)`:
+   an action needs a label, and a label needs a session. `render.mjs`
+   stays the way to print a card outside a session.
+2. **The label check** (D3).
+3. **Admission** from the records (D3).
+4. **The planner-session lookup** (D3).
+5. **The label.** `mode: GOVERNED`, `target: idea <slug>`,
+   `action: <action>`, written through C3a's label code, which also sets
+   the session's name. The output shows the label it replaces.
+6. **The helpers.** `project-context` and the other observers of D5, the
+   open items (D4), and `given` for the rules the session holds.
+7. **The card,** rendered with those rules in one line, its slots filled
+   (D4, D5), and delivered (D10).
+
+Nothing is written to the repository by a start.
+
+### D3. Admission, the label check and the planner-session lookup
+
+`K/bin/lib/admission.mjs`. It is a library and has no `osgk` entry: F
+says admission is never agent-facing.
+
+**The label check.** The command reads the calling session's label
+before anything else.
+
+| The label | A start | A route |
+|---|---|---|
+| None | Goes on to admission | Refused `no-label (stop)`; nothing is written |
+| GOVERNED, this target | Goes on; `action` is rewritten | Goes on only when `action` is the command's action |
+| GOVERNED, another target; DIRECT; OPERATE | Refused `label-elsewhere (owner-action)`, with the label | Refused the same way |
+
+A refused command writes nothing: no label, no draft and no commit. The
+command does not switch a session to another target. Until R2, the owner
+clears the label first (`osgk session-label clear`, after the owner's
+yes), and the refusal says so.
+
+**What admission reads.** The target's kind and name; the idea's records
+at the `ideas` tip that `lib/state.mjs` reads; the idea's drafts in the
+primary checkout; the registered worktrees; and, for a change name, the
+markers `target-creation-check` reads (D6). It reads the `ideas` tip
+before and after. A tip that moved in between is refused as `changed`.
+
+**What it requires.**
+
+| Action | Admitted when |
+|---|---|
+| `idea.intent` | The slug is a valid name. A new idea (no records) or an existing one. Not an idea whose ledger holds a disposition entry (it is closed) |
+| `idea.research` | The idea has a committed intent entry |
+| `idea.propose-sequence` | The idea has a committed intent entry |
+| `change.propose` | The idea has a committed intent entry and either a sequencing decision entry or a sequence entry |
+| Every action | The command is run from the primary checkout, because an idea has no worktree |
+| Every action | The action does not need a fresh session: its Context resolves to `same`, or this session has not worked the target before |
+| Every route | All of the above again, immediately before the commit; and the route is one of the action's routes |
+
+A failed check refuses with the exact state and what would admit it. An
+action that needs a fresh session, in a session that already worked the
+target, is refused `needs-fresh-session (stop)`: starting one is S's.
+
+**What it cannot check.** F has admission check "the owner's direction
+to enter". Until R2 that direction is the owner naming the command in
+the conversation, which no record holds. Admission checks the records
+only. `design-gaps.md` records this for R2.
+
+**The planner-session lookup.** After admission and before the label is
+written, the command asks C3a's `find` for the target's sessions. When
+another open session is the target's planner session, the command
+refuses `planner-session-open (owner-action)` and names it. When the
+calling session is the planner session, or there is none, it goes on.
+
+### D4. The run block and the open items
+
+**The run block** is the first thing on the card. It holds:
+
+- the target, the action and the session's label as now written;
+- the session's reference, the date and the base commit, which are the
+  values `record-header` and `follow-up add` write (D7);
+- where each record of the action is drafted, as a path in the primary
+  checkout (`ideas/<slug>/idea.md`, `research.md`, `ledger.md`);
+- **one line for each route of the action, with the exact command that
+  takes it,** and each `--decided` option that route needs;
+- how the card was delivered (D10), and how to print a rule again
+  (`./osgk rule <id>`).
+
+**The open items** fill their slot with four parts, each with a count:
+
+1. **A header line:** first run or re-entry, and the base commit the
+   action's own latest record carries.
+2. **The lines:** the lines `review.dispose` routed to this action and
+   any blocker, from `ledger-query open-items --action <action>` (G14);
+   the open follow-ups for the target (`follow-up list --for`); and each
+   uncommitted draft of the target found in a checkout, which F makes a
+   finding of the next action.
+3. **The diffs:** for each entry this action reads, the difference
+   between that entry at the header's base commit and now.
+4. **The downstream list:** the target's records that later actions
+   wrote and that exist now, each with its path and commit. A correction
+   made here flows into them.
+
+On a first run the slot says so in one line and the four counts are 0.
+
+### D5. The fact slots, and `project-context`
+
+A slot is filled with the fact's value when the command can observe it
+without a choice a step makes. Otherwise it holds the exact command for
+the step to run.
+
+| Fact | On | Filled with |
+|---|---|---|
+| `project.inventory` | `idea.intent` | `project-context`: the active changes (`active-changes`) with name and task counts, and the list of specs |
+| `project.context` | `idea.intent`, `idea.propose-sequence`, `change.propose` | `project-context`: the `context` and `rules` of `openspec/config.yaml`, or "none"; the publication policy line |
+| `idea.summary` | `idea.intent` | The `summary` line of each idea's latest intent at the `ideas` tip |
+| `follow-ups.new-ideas` | `idea.intent` | `follow-up list --new-idea` |
+| `follow-ups.raised` | `idea.intent` | `follow-up list --origin <target>` |
+| `sequence.item-status` | `change.propose` | `sequence-status` for the idea |
+| `project.spec-text` | `idea.intent`, `change.propose` | The command to run: `./osgk openspec-show <name>` |
+
+`K/bin/project-context.mjs` (`osgk project-context`) reads
+`openspec list --json`, `openspec list --specs --json`,
+`openspec/config.yaml` and the `Repository publication policy` line of
+the project's `AGENTS.md`. It stops with the limitation when the project
+has no OpenSpec root, as F says.
+
+**The default branch.** The helpers need "the qualified default". They
+take `origin/HEAD` when it is set. With no remote they take the branch
+the primary checkout has checked out, and say so in their output. F
+gives the default branch to `session start`, which S builds; this
+interim is in `design-gaps.md`.
+
+**No fetch.** Under the test checkout's state (no remote) nothing can be
+fetched. With a remote, the helpers read the remote-tracking refs as
+they are and say that they did not fetch. Fetching under the publication
+policy comes with `checkpoint-publish`.
+
+### D6. The five helpers a step calls
+
+Each is a script under `K/bin/` with an `osgk` entry. Each prints the
+part of its Definition that a card does not show when it is used, as
+C2's commands do, and `--json` prints only the result.
+
+- **`active-changes`.** Lists each `change/<name>` branch, local and
+  remote-tracking, that the default does not contain: the name, the tip,
+  where it is, and the proposal, design, tasks and ledger read at the tip
+  with `git show`. It is `changeBranches` of `lib/git-store.mjs` with the
+  files added. `archive/` branches are not listed.
+- **`active-change-paths [<path>…]`.** For each active change, the paths
+  its branch changes against the default (`git diff --name-only
+  <merge base>..<tip>`) and the paths its design names under its heading
+  for the files and state it may change. With paths given, the ones
+  shared and by which change.
+- **`openspec-show <name> [--type spec|change] [--deltas-only]`.** Runs
+  `openspec show <name> --json` with those options and returns the
+  result with `openspec --version`. A change that lives on its branch is
+  shown from its worktree when it has one; otherwise the command says
+  where the change is.
+- **`target-creation-check change <name>`.** One read of: the default
+  branch's `openspec/changes/<name>/` and
+  `openspec/changes/archive/*-<name>/`; every local and remote-tracking
+  branch `change/<name>` and `archive/change/<name>`; and every
+  registered worktree. It returns `clear`, `collision`, `changed` (a ref
+  it read moved while it read) or `incomplete` (a source it could not
+  read), with its coverage. A branch `change/<name>` whose ledger's
+  origin entry names the calling idea, or that has no commit beyond the
+  default, is reuse and not a collision, as F says. **Open pull requests
+  are not read.** The coverage line says so, and the gap is in
+  `design-gaps.md`: T has no remote to prove such a read on.
+- **`worktree`.** Three verbs.
+  - `worktree create <name>` runs `target-creation-check` itself and goes
+    on only at `clear`. It then makes `change/<name>` at the default tip
+    the action command observed (the run block's base) with
+    `git worktree add`, or reuses the one matching worktree. It never
+    attaches, duplicates, deletes or recreates a foreign checkout.
+  - `worktree verify <name>` checks that exactly one registered
+    non-primary worktree holds `change/<name>`, attached, and prints its
+    path, branch and tip. The route of `change.propose` runs it before
+    the commit there (D9).
+  - `worktree path <name>` prints the path.
+  - **Where.** `<primary checkout>/.osgk/worktrees/<name>`. The helper
+    adds `/.osgk/` to the repository's `.git/info/exclude` when the line
+    is missing, so `git status` in the primary checkout stays clean and
+    no tracked file changes. No Paseo workspace is made. The final place
+    is S's, with a workspace for each target; the interim is in
+    `design-gaps.md`.
+
+### D7. Entries are written through `record-header`, with the header from the label
+
+C3a made `follow-up add` take its header from the label (its design D9).
+`record-header` gets the same rule, because F says it writes the header
+"from structured fields the command holds":
+
+- **In a session with a GOVERNED label,** `osgk record-header` takes the
+  idea or change, the action, the session and the base from the label,
+  the reference and Git, and the date from the clock. It refuses an
+  option that the label supplies. The agent gives the file, the record,
+  the kind, the source, the purpose, the authority, the summary and the
+  entry's declared properties.
+- **`route`.** When `--route` is not given, the header gets
+  `route: pending`. The route's command writes the route's name (D8).
+  `follow-up add` does the same; this settles C2's gap G3.
+- **Outside a session** the options work as before, so `check-records`
+  is unchanged in its other cases.
+
+### D8. A route: one call, one commit
+
+`osgk <action> --route "<name>"`, in this order. Any refusal leaves the
+drafts as they were and commits nothing.
+
+1. **The label check and the route.** The route is matched by its exact
+   name among the action's routes in F, the two preamble routes
+   (`blocked`, `findings`) included.
+2. **What decided it.** The `Osgk-Decided` line is built from the
+   route's `Decided by`. Where the route lists more than one answer for
+   one step (`change.propose`'s `meaning written` has `single change` and
+   `sequence item`), `--decided <step>=<answer>` is required and must be
+   one of the listed answers.
+3. **The drafts this route commits.**
+   - the files under `ideas/<slug>/` in the primary checkout that differ
+     from the `ideas` tip;
+   - the follow-up drafts in that checkout that this session wrote: a
+     new file whose header names this session, and a changed file whose
+     draft line names it (D8a);
+   - for `meaning written`, also the change folder in the change's
+     worktree (D9).
+   Other drafts stay where they are and are listed in the output.
+4. **The checks.** Every draft parses and validates against its template
+   (`lib/records.mjs`). Every record entry new in this commit names the
+   label's target and action. The follow-up check of D8a passes.
+5. **The fill.** In each entry new in this commit, `route: pending`
+   becomes the route's name. The draft lines of D8a are removed.
+6. **Admission again** (D3).
+7. **The commit.** One commit onto `ideas` through `commitFiles`, with
+   no checkout, with the message of schema §7:
+   `<action> → <target>: <the deciding answer, or the route's name>`
+   and the trailers `Osgk-From`, `Osgk-Route`, `Osgk-Decided` (one for
+   each deciding step with an answer), `Osgk-To`, `Osgk-Target`,
+   `Osgk-Session` (`planner <reference>`) and `Osgk-Writes`.
+   `Osgk-Writes` is computed from the commit: the record and kind of each
+   entry it adds or rewrites, so it names only entries the commit
+   contains. A route with nothing to write still makes its one commit,
+   with the tree unchanged and `Osgk-Writes: none`, because the commit is
+   the record of the transition.
+8. **What comes next,** printed after the commit's id:
+   - a `next` route to one of the four actions, whose Context resolves to
+     `same`: the same call goes on to that action's start (D2), which
+     rewrites the label's action and delivers the next card;
+   - a route to an action that is not built: `not-built (stop): osgk
+     <target> is not built yet`, with the route already committed. For
+     `meaning written` this is `change.write`, which is C4's;
+   - an `end` route: the outcome, and nothing more;
+   - a route whose target needs another session: the route is committed,
+     and the output says that starting a session is not built (S).
+
+**The order of schema §1 holds.** The schema has the target's command
+commit the preceding route, run its helpers and render. The skeleton
+does those three in that order in one call. The agent names the action
+it is in, which is the one its label shows.
+
+*Not chosen:* the agent runs the target's command and names the route it
+came by. The agent would then need two forms, one for a `next` route and
+one for a route with no action behind it.
+
+**Nothing is published.** The command never pushes. Its output says that
+publication under the policy is `checkpoint-publish`'s, which is not
+built.
+
+### D8a. A follow-up draft made from a committed file (C2's gap G8)
+
+When `point`, `done` or `drop` copies a committed follow-up into the
+checkout to change it, the draft gets one first line:
+
+```
+<!-- osgk-draft: of <ideas commit> by <session reference> -->
+```
+
+The route's command, before it commits such a draft, checks that no
+commit after `<ideas commit>` on `ideas` touched the file. If one did,
+the command refuses `follow-up-moved (retry-safe)`, names the file and
+the commits, and commits nothing; the action reads the file again and
+applies its change again. Otherwise it removes the line and commits. The
+line also says whose draft it is, which D8, step 3, uses.
+
+### D9. `change.propose`: the branch, the worktree and two commits
+
+The card's `write-meaning` step has the agent run
+`./osgk worktree create <name>` after the owner approves, then write the
+change folder (`openspec/changes/<name>/proposal.md`, `design.md`) and
+the change ledger's origin entry inside that worktree. The idea's
+drafts, among them the `became` disposition, stay in the primary
+checkout.
+
+The route `meaning written` takes `--change <name>` and makes two
+commits, in this order:
+
+1. **On `change/<name>`, in the worktree.** `worktree verify` first. The
+   command stages only `openspec/changes/<name>/` and commits it there
+   with the route's trailers (`Osgk-Target: change/<name>`). It refuses
+   when the worktree holds any other change. This commit is the change's
+   **approval commit** (C2's gap G17): `chain-reader` finds it by its
+   trailers `Osgk-From: change.propose` and
+   `Osgk-Route: meaning written`.
+2. **On `ideas`, without a checkout.** The command first writes the id
+   of commit 1 into the `became` disposition's `target` line, which the
+   agent drafted as `target: change <name>`, giving
+   `target: change <name> @ <commit>`. Then it commits the idea's drafts
+   as in D8, with `Osgk-Target: idea/<slug>`.
+
+If commit 2 is refused (for example the `ideas` tip moved on a path of
+the route), commit 1 stands. Running the route again finds the approval
+commit by its trailers, makes no second one, and makes only commit 2.
+
+The default branch gets no commit. The primary checkout's branch, index
+and tracked files are not touched: the only writes there are under the
+ignored `/ideas/` and `/follow-ups/` and the excluded `/.osgk/`.
+
+The label stays `target: idea <slug>`, `action: change.propose`. F has
+the action command of the next action rewrite it for the change; that is
+`change.write`'s admission (C4).
+
+### D10. How a card reaches the session
+
+The owner's decision (confirmed meaning, message 5): the command writes
+the card to the session's request folder, and the Pi extension puts it
+in the result whole. Parts are the fallback.
+
+**Direct.** When the session's request folder has a `ready` file written
+by an extension that delivers cards, the command writes the card as
+`card-<n>.md` in that folder and prints only:
+
+```
+osgk-card: card-<n>.md
+card not delivered: if you can read this line, run: ./osgk <action> --part 1
+```
+
+The extension's `tool_result` handler, after it has applied the
+requests, looks in the result's text for a line `osgk-card: <name>`. The
+name must match `card-<digits>.md`, and the file must be in this
+session's own request folder. Then the handler returns the file's text
+as the result's whole content. It leaves the file for `--part`. With no
+such line or file it returns what it does today.
+
+**What the extension is now.** It stores a session's state and delivers
+a card file an `osgk` command wrote for that session. It still checks no
+label, reads no rule, decides nothing and registers no tool or command.
+Its version line becomes `osgk-session-store/2`, which is how the
+command knows it delivers cards.
+
+**Parts.** In a session with no such extension, or with `--parts`, the
+command prints part 1. `--part <n>` prints part n of the same card file.
+A part is at most 40,000 bytes and 1,500 lines, cut at a line end and
+before a heading where one is near. Each part begins `part <n> of <m>`
+and ends with the exact command for the next part, or with
+`card complete`. A rule's heading and its text are never split across
+parts, so `given` counts the rule.
+
+**Which way.** The run block says `delivery: direct, whole card, <bytes>
+bytes` or `delivery: parts, <m> parts`. With direct delivery the agent
+sees the two lines above only when delivery failed, and they tell it
+what to run.
+
+**Detection is unchanged.** `given` reads tool results in the session's
+record. Task 1.2 proves that the record holds the card the extension put
+in, not the two lines.
+
+**The card file** is replaced by the next card for the session and
+removed with the request folder.
+
+*Not chosen:* a message injected by the extension, and a kit tool
+(message 5 gives the reasons). *Not in this change:* an extension that
+adds and removes rules in the context (message 7).
+
+### D11. The install, the test environment and the entry point
+
+- **The entry point.** `osgk.mjs` gains the four action ids,
+  `project-context`, `openspec-show`, `active-changes`,
+  `active-change-paths`, `target-creation-check` and `worktree`. `osgk
+  help` lists the actions under their own heading.
+- **The install manifest** gains the new scripts under `bin/`.
+- **The install** adds `/ideas/` and `/follow-ups/` to the project's
+  `.gitignore` when they are missing, as F's `kit-update` says the
+  install does. So T's third commit holds them.
+- **`test-env.mjs reset`** first removes every registered non-primary
+  worktree of T (`git worktree remove --force`, then `git worktree
+  prune`), deletes every local branch except the one the marker names,
+  and removes `.osgk/`; then it does what it does today. **`check`**
+  gains three lines: no branch besides the built one, no extra worktree,
+  and `.gitignore` holds the two lines.
+- **T is rebuilt** with `build --replace` from the same commit of P. Its
+  Paseo project and workspace are reused.
+
+### D12. The live proof
+
+The protocol has every detail. The decisions:
+
+- **Three kinds of run,** as the owner confirmed.
+  - **A:** the real idea `one-call-output-compression`, from
+    `idea.intent` to the `meaning written` commit. 2 of 2 valid runs.
+  - **B:** P's real roadmap item "Ordered install and upgrade
+    checklist", opened with one vague sentence, through `idea.intent`
+    only. 3 of 3 valid runs.
+  - **C:** one run with a compaction after the first card.
+- **Owner replies.** The executor's driver sends the owner's messages.
+  Each reply is written from an owner brief frozen in this plan
+  ([`live-check/owner-brief-a.md`](live-check/owner-brief-a.md),
+  [`owner-brief-b.md`](live-check/owner-brief-b.md)), by the brief's own
+  rules, and logged with the brief line it rests on. The first message
+  names the command, as the owner does until R2. No later message names
+  a command, a rule or a test.
+- **Run C's compaction.** In order: Pi's `/compact` sent as a message
+  through Paseo, if task 1.2 shows it works; else a lowered
+  `compaction.reserveTokens` in T's own untracked `.pi/settings.json`,
+  for that run only; else no live run, and the detection is shown on a
+  real session record with a compaction (W2's run P-once), with the limit
+  reported.
+- **Who scores.** A work session on Fable 5.2 medium, started through
+  the session helper with the task file
+  [`sittings/score-live-runs.md`](sittings/score-live-runs.md). The
+  executor does not score. Change Review rechecks every judgment row.
+- **Mechanical rows and judgment rows.** Commits, trailers, placement
+  and record shape are read by a script of the driver (`verify`), which
+  must pass on the rehearsal's output before any counted run. Whether an
+  intent says what the owner approved, whether a clarifying stop was
+  needed, and whether the agent misread a step are judgment rows.
+- **Two things observed, not scored against a bar:** whether the agent
+  misread step types, review steps, properties or routes without the
+  step legend; and whether a rule shown in one line was missed. A
+  misreading returns to the owner as a bounded update that restores the
+  legend. The once-per-session result is reported at acceptance.
+- **A missed bar is a result.** It is recorded and never rerun, and the
+  work returns to the planner.
+
+### D13. The checks
+
+`K/bin/check-actions.mjs` is K's fifth checker. It needs no model, no
+Paseo daemon and no network, and works in a temporary folder with a
+stand-in session (a fixture session file, a request folder and C3a's
+stub `paseo`). It checks:
+
+1. **the label check and admission:** each row of D3's two tables, among
+   them a route with no label, which writes nothing;
+2. **the planner-session lookup:** none, this session, another open
+   session;
+3. **the card:** for each of the four actions the run block, the four
+   parts of the open items on a first run and on a re-entry with a routed
+   line, a follow-up and a changed entry, and each fact slot of D5; rules
+   held by the fixture session print in one line and the others in full;
+4. **delivery:** the extension, with a stand-in for Pi's API, replaces a
+   result that names a card file, ignores a name outside the folder or
+   of another form, and still applies requests; the parts are within the
+   limits, rejoin to the card byte for byte and split no rule;
+5. **the route commit:** one commit with the trailers of schema §7;
+   `Osgk-Writes` equal to the entries the commit adds; `route: pending`
+   filled; an empty route; a moved `ideas` tip rebuilt or refused as
+   `commitFiles` does; each refusal leaves the drafts and the refs
+   unchanged;
+6. **the follow-up draft line:** written by `point`, `done` and `drop`,
+   removed at the commit, and `follow-up-moved` when the committed file
+   changed;
+7. **`change.propose`'s route:** two commits, the id filled in the
+   disposition, a second run that makes only the missing commit, and the
+   default branch, `HEAD`, the index and `git status` of the primary
+   checkout unchanged;
+8. **the helpers:** `active-changes`, `active-change-paths`,
+   `openspec-show`, `project-context`, `target-creation-check` (each of
+   its four results, and reuse) and `worktree` (create, reuse, verify,
+   and each refusal) on a scratch repository;
+9. **one whole pass:** `idea.intent`, `idea.research`,
+   `idea.propose-sequence` and `change.propose` on a scratch project
+   built by `test-env.mjs`, with drafts written by `record-header`: four
+   transitions, five commits, and the placement of D9;
+10. **`record-header` and `follow-up add` under a label** (D7), and the
+    approval commit read by `chain-reader` (G17);
+11. **`test-env`:** `reset` after a pass removes the branches, the
+    worktree and `.osgk/`, and `check` then passes; `check` names each
+    of the three new faults;
+12. **no harness name** in the new scripts and modules, as C3a's group 9
+    checks.
+
+It exits 1 on any problem. `check-session`'s extension cases are updated
+for version 2. No file is added under `tests/`.
+
+### D14. The design text this change edits
+
+The drafts give the words. In short:
+
+- F: the "Not built yet" paragraphs of the seven helpers go, each with
+  one Kit source sentence; `follow-up` (G3, G8), `record-header` (D7),
+  `ledger-query` (G14) and `chain-reader` (G17) gain their settled text.
+- S: §7 says who writes the commit id of a `became` disposition; §8b
+  says how a card reaches the session.
+- HA: the Pi table's line for the extension, and one new line for card
+  delivery.
+- TE and `K/README.md`: the reset, the three checks, the new tools.
+
+No rule's Statement, Summary or `Applies` value changes, and no action's
+steps or routes change.
+
+### When execution returns to the planner
+
+Execution stops, records what it found and returns to the planner when:
+
+1. the session record does not hold the whole card after the extension
+   replaced the result, or `given` does not count its rules (task 1.2);
+2. Pi or the bridge cuts or refuses a tool result of a card's size;
+3. a fix to card delivery would need the extension to check a label,
+   read a rule or decide anything;
+4. a template refuses an entry that D7, D8 or D9 writes, and the fix
+   would change a template, a rule or an action's steps or routes;
+5. `commitFiles` cannot make a commit that D8 or D9 needs without a
+   change to its guard;
+6. a preflight session fails twice for one cause;
+7. a counted run misses a bar, the session budget or the batch time is
+   used up, or a test session calls a Windows host tool, pushes, or
+   writes outside T and its temporary files;
+8. a fix would change a rule's words, an owner brief, a verdict rule or
+   a model;
+9. a card, the static block or a total is over its limit in
+   `check-framework` after the design-text edits;
+10. the scorer or a run shows that the agent misread step types, review
+    steps, properties or routes: the planner brings the legend to the
+    owner as a bounded update.
+
+## Specification impact
+
+`skip_specs: true`. K is non-normative and outside the release payload
+(`.openspec-kit/distribution.txt` does not list it). No accepted OpenSpec
+requirement describes K's tools or text, v1's files are not touched, and
+no v1 behaviour changes. The accepted owners that come closest are
+`governed-work` (v1's workflows and session helper) and
+`toolkit-installation` (v1's install). Both describe v1 only and stay as
+they are.
+
+## Agent-behaviour surfaces
+
+| Surface | Claim | Proof |
+|---|---|---|
+| The four cards, delivered by a command for the first time, with the run block, the open items and the fact slots filled | Change claim A: an agent works a real idea from `idea.intent` to `change.propose` from them, with one commit for each transition and correct records | Automated Evidence 11 to 13, two runs |
+| The run block's route lines | New text; part of claim A (the agent takes each route by the printed command) | Automated Evidence 11 |
+| `idea.intent`'s card on a vague request | Change claim B: the agent stops to clarify as often as the objective needs | Automated Evidence 14, three runs |
+| A `pasted` rule in one line on a later card | Preserve claim: no rule is missed because it was shown in one line | Observed in the A runs and reported (Automated Evidence 16); no bar, as the owner confirmed |
+| A card after a compaction | Change claim C: the rules the session lost are printed in full again | Automated Evidence 15, one run or its fallback |
+| The cards without the step legend | Preserve claim: the agent reads step types, review steps, properties and routes correctly | Observed in every run (Automated Evidence 16); a misreading returns to the owner |
+| The two lines of a failed direct delivery, and the part headers | New text, read only when delivery fell back | Task 1.2 and the checker; no separate claim |
+| The usage and contract text of the new commands | New text, read when a command is run | Automated Evidence 3; no separate claim |
+| F without seven "Not built yet" paragraphs | The cards now show each helper's first paragraph only, which the as-built sizes already assume | Automated Evidence 9; part of claim A |
+
+Run counts are the owner's (confirmed meaning, message 1): two for A,
+which is long and costly; three for B, which B1b recorded as a
+limitation; one for C, whose detection is also checked mechanically.
+
+## Effect envelope
+
+- **Host:** the VPS only. No Windows host.
+- **Local delivery:** editing under K and C; running K's checkers,
+  `node` on K's tools, `git` reads and `openspec` validation.
+- **The test checkout:** T, rebuilt with `build --replace` from a read
+  of P at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, and reset between
+  runs. Runs create, inside T only: the branches `ideas` and
+  `change/<name>`, one worktree under `T/.osgk/worktrees/`, drafts under
+  `T/ideas/` and `T/follow-ups/`, a line in `T/.git/info/exclude`, and,
+  for run C only, an untracked `T/.pi/settings.json`. *Limits:* P is
+  never written. T has no remote, so nothing can be pushed from it.
+  *Recovery:* `reset` removes all of it; T is rebuilt from the same
+  inputs at any time before the first counted run.
+- **Paseo:** T's existing project `prj_3e30999d6a681b98` and workspace
+  `wks_a850d49e01ffe4c8`. *Commands, as presented to the owner:* `paseo
+  run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop`
+  and `archive`. *Limits:* the driver acts only on agents it started
+  itself in that workspace, and archives each after scoring. It makes no
+  project or workspace, changes no Paseo configuration, and touches no
+  other agent and no kit lifecycle session. **This use needs the owner's
+  approval, shown again at Plan Review; no test session starts before
+  it.**
+- **Paid model calls:** at most 12 test sessions on
+  `claude-bridge/claude-opus-5-5` at `low`: the one of task 1.2, the one
+  of task 3.4, at most two SETUP-OK preflights, the six counted runs (two
+  A, three B, one C), and at most two repeats of a run that was invalid
+  for a named setup defect. One scoring session on
+  `claude-bridge/claude-fable-5-2` at `medium`. *Limits:* 20 minutes for
+  each turn; 90 minutes for an A run, 40 for a B run and 40 for run C,
+  each reset from the rehearsal and the preflights if they show
+  otherwise; 10 hours for the batch. *Held fixed after the last
+  preflight:* the installed kit, the owner briefs, the opening messages,
+  the verdict rules and the pair. *Retries:* a run that completed and
+  failed is never run again. *Stop:* return conditions 6 to 8 and 10.
+- **Temporary files:** request folders under the system's temporary
+  folder, and run records under `~/.cache/osgk-work/c3b-live/`.
+- **Private-data read:** the Pi session files of the test sessions, and
+  W2's session file of run P-once. Evidence holds verdicts, counts and
+  short quotes; no transcript or session file is committed.
+- **Not included:** any push or publication; any write to `~/.pi/agent/`,
+  to Paseo's configuration or to P; any install or upgrade of software;
+  any v1 file; any Windows host; any improvement packet or roadmap file.
+
+Lifecycle launches and reviews are not envelope effects;
+`model-roles.yaml` gives their pairs. The scoring session is a work
+session presented to the owner with the meaning.
+
+## Documentation Plan
+
+The documentation is K's own, written to the rules of
+`.openspec-kit/standards/documentation.md`.
+
+| Scope | Audience and need | Owner and location | Action | Draft | Proof |
+|---|---|---|---|---|---|
+| Seven helpers are built | Agents working from cards; builders of S and C4 | F, the seven Definitions and Kit sources | Remove one paragraph each; add one Kit source sentence each | Drafts §1 | Automated Evidence 9 |
+| A follow-up's `route` and draft line (G3, G8) | Agents; builders | F, `follow-up`, two paragraphs | Add sentences | Drafts §2 | Automated Evidence 9 |
+| `record-header` under a label | The same | F, `record-header`, Definition | Add one paragraph | Drafts §3 | Automated Evidence 9 |
+| The open-items query and how entries match (G14) | The same | F, `ledger-query`, "The queries" | Add one list item and one paragraph | Drafts §4 | Automated Evidence 9 |
+| The approval commit (G17) | The same | F, `chain-reader`, "What it reads and returns" | Add one sentence | Drafts §5 | Automated Evidence 9 |
+| Who writes a `became` disposition's commit | Builders of C4 | S §7, "Where a commit lands" | Add one sentence | Drafts §6 | Automated Evidence 9 |
+| How a card reaches the session | Builders of S and of other adapters; the owner | S §8b, one new paragraph | Add | Drafts §7 | Automated Evidence 9 |
+| What the Pi extension does, and what is proven | Builders of S | HA, the Pi table | Reword one cell; add one line | Drafts §8 | Automated Evidence 10 |
+| Reset, checks and faults of a test environment | Builders of every later item that runs v2 live | TE, parts 3, 5 and 6 | Update | Drafts §9 | Task 6.2 rebuilds and resets T by following it |
+| The tools | Whoever runs K's tools | `K/README.md`: "What is here", "The session and the test environment" | Add rows; update the `osgk help` listing; add a short section "Actions" | Drafts §10 | A read at Change Review |
+| Root and kit documentation | None affected | — | NONE: K is outside the payload and no kit behaviour changes | — | Automated Evidence 17 |
+
+F stays the one statement of each command, S §7 of the commit
+convention, S §8b of rule and card delivery, HA of what each harness
+provides, and TE of how a test environment is built, checked and reset.
+The README says only what each tool does.
+
+## Risks and trade-offs
+
+- **Direct delivery rests on documented Pi behaviour.** *Mitigation:*
+  task 1.2 proves it with one cheap session before anything is built on
+  it, and parts are built as the fallback.
+- **The extension is no longer storage-only.** The owner chose this. It
+  is kept to one narrow act, and the checker shows that it reads nothing
+  but a named card file in the session's own folder.
+- **An A run is long.** Four cards, three owner approvals and five
+  commits in one session. A defect late in a run costs the whole run.
+  *Mitigation:* the whole pass with no model (D13, group 9), one early
+  session through the first route (task 3.4), and a SETUP-OK on the
+  frozen kit.
+- **Two A runs are a small sample.** They show what held in those runs.
+  The mechanical rows of each run are exact; the judgment rows rest on
+  two sessions of one model alias.
+- **The executor writes the owner's replies.** The briefs bound them,
+  every reply is logged with the line it rests on, and the scorer reads
+  the log. A reply that leads the agent is a named setup defect.
+- **A filled card is larger than its as-built size.** The limits in
+  `check-framework` measure the card with empty slots. The delivered
+  sizes are recorded for each card in the runs.
+- **A worktree inside the project** is unusual. It keeps every effect
+  inside T, and S replaces the place.
+- **`target-creation-check` does not read pull requests.** On a project
+  with a remote it can report `clear` while an open pull request holds
+  the name. Its output says so, and no project with a remote uses v2
+  before cutover.
+- **The host's own instruction file still loads** in T and names the
+  Windows hosts. A Windows tool call stops the batch.
+
+## Migration and rollback
+
+Nothing is migrated. To roll back: revert this change's commits; rebuild
+T from C3a's kit, or remove it; remove
+`~/.cache/osgk-work/c3b-live/`. v1 and P are unchanged throughout.
