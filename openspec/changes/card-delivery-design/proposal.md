@@ -113,7 +113,13 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 9. **A stop after arms 1 and 2** (owner, at Plan Review round 2:
    "approve 1 and 2."): their counts go to the owner before arms 3 and 4
    are built (design D9a).
-10. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
+10. **The current kit's runs** (owner, after arms 1 and 2: "could we
+    also add a comparative run of the kurrent kit with the same
+    prompts?", then "approve." to the planner's proposal): two runs of
+    v1 as on `main` today in a new clone V, with brief A, plus one setup
+    session, before scoring; scored in the same session (design D11).
+    V's clone and Paseo workspace are approved with it.
+11. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
    recommendation. The owner receives the assessment as written; the
    planner adds only its own disagreements, marked as its own. The
    conduct rows are fixed in the plan before any run.
@@ -302,7 +308,7 @@ A live check, not a mechanical one: delivery rows DL1 to DL6 are
 counted by script, and validity and conduct rows are judged by the
 Fable 5.2 scorer. For each arm built: its setup session passed; `p-1` and `p-2`, `n-1` and
 `n-2`, `s-1` and `s-2`, `h-1` and `h-2` run under `live-check.md`
-sections 5 to 7; `counts.json` for each run and for a-3 and a-4;
+sections 5 to 7; `setup-v1`, `v-1` and `v-2` under §6a (design D11); `counts.json` for each run and for a-3 and a-4;
 `live-check/scores.md` and `live-check/assessment.md` written by the
 Fable 5.2 scoring session; `evidence.md` summarises them with the limits
 of section 12. This evidence has no pass bar: it is the input to the

@@ -213,3 +213,38 @@ question:
   `n-1` or `n-2`. The planner recommended continuing as planned.
 - **The owner's go-ahead (2026-11-19):** "ok conitnue." Arms 3 and 4
   proceed as planned (groups 5 and 6, then group 7). No plan change.
+
+## Change Update: the current kit's runs
+
+- **Owner direction (2026-11-19), while Change Execute runs arm 3:** "could
+  we also add a comparative run of the kurrent kit with the same
+  prompts?" The planner proposed two runs of v1 as on `main` today in a
+  new clone of T's project commit, with brief A, plus one setup session,
+  before scoring and scored with the arms; a new clone and Paseo
+  workspace, covered by the direct Paseo control approval; and the
+  update inserted now, with a gate before scoring. The owner replied
+  **"approve."** This adds an arm to the confirmed meaning ("Confirmed
+  meaning", item 10) with the owner's approval; the session cap (22) and
+  scoring sessions (2) are unchanged; planned sessions rise from 16 to 19.
+- **Corrected (coverage `bounded`):** design D11, the effect envelope (V,
+  its workspace, 19 planned); live-check §§1, 6a (new), 10, 11; proposal
+  item 10 and AE 8; tasks group 6a (new) and a gate in 7.1. Tasks 1 to 6
+  and the arms' freeze are unchanged: V holds no K, so no counted run's
+  inputs change.
+- **Applied while the executor is in group 5:** the planner committed only
+  its own files and its own hunk of `tasks.md`; the executor's
+  uncommitted work was left as it was.
+
+### Round 5
+
+- **Coverage:** `bounded`. **Rigor:** Focused. Stage 1 in this session.
+- **Stage 1:** D11, the envelope, §6a, §§10 and 11, AE 8 and group 6a
+  agree on V, the run names, the end point, the fixed reply lines and the
+  count. Checked risks: v1 sessions may try to launch further sessions
+  (declined by a fixed line; one launched anyway is stopped and counted);
+  the end points differ (counted to both points, and the assessment
+  says so); A1 to A5 and DL1 to DL6 do not apply to v1 (stated; validity
+  judged). Brief A's rule that replies name no command, rule or route
+  holds for the fixed lines. No defect.
+- **Stage 2:** the plan is **stable**. Execution continues under the
+  owner's confirmation and this approval.

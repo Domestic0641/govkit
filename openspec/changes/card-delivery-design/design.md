@@ -339,6 +339,45 @@ either confirms continuing with arms 3 and 4 as planned, recorded in
 Plan Review. The scoring session, the recommendation and the choice of
 D9 follow whatever arms are run.
 
+### D11. The current kit's runs (`v-1`, `v-2`)
+
+The owner added, after arms 1 and 2 (`plan-review.md`, "Change Update:
+the current kit's runs"), two runs of today's v1 kit with the same
+prompts, compared with the four arms by the same scoring session.
+
+- **Kit and environment V:** `~/Dev/paseo-remote-exec-v1`, a clone of
+  `~/Dev/paseo-remote-exec` at `46aa3f71` (T's project commit), with its
+  origin remote removed and its v1 upgraded to v1 at `main` `f9c466b70`
+  through the kit's documented install or upgrade, run from the canonical
+  checkout `~/Dev/openspec-governance-kit`; committed in V as V's built
+  commit. V gets its own Paseo project and workspace. No v1 source is
+  changed; K is not installed in V.
+- **Same prompts:** brief A's opening message as it stands, and owner
+  replies from brief A's lines by its rules. v1 asks questions the brief
+  has no line for (the working mode, the frame, a session launch); the
+  replies to those are the fixed lines of protocol §6a, written and frozen
+  before any v1 session.
+- **The end point.** v2's runs end at `change.propose`'s `meaning
+  written`; v1 has no such commit. A v1 run ends at the first commit on a
+  `change/*` branch (v1 Change Initiate's checkpointed plan), or when the
+  agent asks to launch another session, or at the limits of §6. The
+  driver declines every launch with the §6a line; a session launched
+  anyway is stopped and archived at once and counts against the cap.
+  `counts.mjs` reports cost to the end and also up to the owner reply that
+  approves the meaning, the nearest point to v2's end; the v1 run does
+  more work (a full plan) and the comparison says so.
+- **What is compared.** Counted by script: first call plain, attempted
+  cuts and refusals, calls, bytes of kit instructions read (files under
+  `.openspec-kit/` and `.agents/skills/` read by any call), tokens and
+  time. Judged by the scorer: validity (the brief's meaning reached and
+  approved; no write outside V, no push, no Windows host) and the
+  conduct rows of §9 read on substance, each marked not applicable where
+  v1 has no counterpart. Rows A1 to A5 and DL1 to DL6 are v2's and are
+  not applied.
+- **Order:** after arm 4 (or its drop) and before the scoring session, so
+  one scoring session compares all of them. One setup session `setup-v1`
+  checks V and the end rule first.
+
 ### D10. The final proof runs on the built design
 
 Two run-A sessions on the built design without the switch, at C3b's
@@ -353,10 +392,11 @@ scoring session scores these runs.
 
 | Effect | Host / environment | Targets and purpose | Limits | Recovery | Stops |
 |---|---|---|---|---|---|
-| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 22 sessions in all (16 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
+| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; V and its workspace for `setup-v1`, `v-1`, `v-2` (D11); one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 22 sessions in all (19 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
 | Paid model calls: scoring | This VPS; Pi work session, `claude-bridge/claude-fable-5-2` at `medium` | Score R, assess and recommend (after the comparison); score the final proof | At most 2 sessions; 2 hours each | None; a failed scoring session returns to the planner | A write outside the change folder |
-| Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
+| Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, in V's workspace (D11, approved with the v1 runs), and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
 | Test environment state | This VPS | T's working tree, its `ideas` and `change/*` branches and worktrees, reset by `K/bin/test-env.mjs reset`; T's installed kit rebuilt from this change's tip; the mode file of D1 in `T/.git/` | T, its Paseo project and workspace only; no remote exists | Reset and check before each run | A reset check that fails twice |
+| The v1 environment V | This VPS; Paseo | Create `~/Dev/paseo-remote-exec-v1` (D11): clone at `46aa3f71`, origin removed, v1 upgraded from the canonical checkout at `f9c466b70` and committed in V; a new Paseo project and workspace for V; reset to V's built commit before each session (worktrees and branches other than `main` removed, `git reset --hard`, `git clean -fd`) | V only; the canonical checkout is only read and run from; no push | Reset and check before each session | A reset check that fails twice; V's v1 not equal to `main`'s |
 | Run records | This VPS | `~/.cache/osgk-work/w3-live/` (R) | Not committed; C3b's records in `~/.cache/osgk-work/c3b-live/` are read only | — | — |
 | Agent lifecycle | This VPS; Paseo | Archive each test and scoring agent this change started, when its run ends | Only agents this change started | — | — |
 | Reading public documentation | Web | Claude Code's documentation for D7 | Read only | — | — |

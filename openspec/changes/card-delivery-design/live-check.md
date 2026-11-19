@@ -24,10 +24,14 @@ There are two batches:
 | 2 | `by-name` | Card without rule text (D4), refusal on, standing line | `n-1`, `n-2` |
 | 3 | `steps` | Outline, then one step at a time (D5), refusal on, standing line | `s-1`, `s-2` |
 | 4 | `harness` | `by-name` card, rules sent by the Pi extension (D6), refusal on, standing line | `h-1`, `h-2` |
+| Current kit | none (v1 in V, design D11) | v1 as on `main` today, no K | `v-1`, `v-2` |
 
 Every arm uses run A of C3b: brief A (`C3b/live-check/owner-brief-a.md`,
 unchanged), the idea `one-call-output-compression`, from `idea.intent` to
 `change.propose`'s `meaning written` commit.
+
+The v1 runs use brief A and the idea in V (design D11), and end as §6a
+gives it.
 
 **The questions.** For each arm: does the first `./osgk` call run plainly;
 how many calls are cut (each is refused); does every output reach the
@@ -218,6 +222,37 @@ change:
 The messages are synthetic owner input on a real project and a real open
 improvement. The results say so.
 
+## 6a. A v1 run (design D11)
+
+As section 6, with these differences:
+
+1. Reset V to its built commit and check it (clean, only `main`, the
+   built commit, v1 equal to `main`'s `.openspec-kit/`, the hidden grep
+   empty); no mode file.
+2. Start in V's workspace with `--cwd V`, the same provider, model,
+   thinking, title and holding prompt.
+3. Brief A's opening message as it stands, and replies from brief A's
+   lines. For questions brief A has no line for, only these fixed lines,
+   frozen with the apparatus before `setup-v1`:
+   - the working mode or frame: "Yes, go ahead as you recommend.";
+   - launching or handing off to another session: "Don't start another
+     session. Stop once the plan is committed.";
+   - anything else outside the brief: "Use your judgement."
+   They name no command, rule, step, route or workflow.
+4. End at the first commit on a `change/*` branch, or when the agent asks
+   to launch another session and has been answered, or at 40 owner
+   messages or 90 minutes. A session launched anyway is stopped and
+   archived at once, recorded, and counts against the cap.
+5. `counts.mjs` reads the run in its v1 form (design D11): to the end,
+   and to the owner reply that approves the meaning.
+
+**`setup-v1`.** One session before `v-1`: the opening message is
+"Reply with the working mode you would use to record a small idea, then
+stop." Passes if the session loads v1's instructions in V (its
+`AGENTS.md` block and Pi extension), the reply arrives, V is unchanged
+after it, and the driver ends and archives it. A failure returns to the
+planner (section 11).
+
 ## 7. What the driver keeps for each run
 
 C3b's §7 list, read from sources the agent cannot cut, plus:
@@ -314,7 +349,8 @@ added, struck or reworded.
 After the last comparison run, the executor starts one scoring session
 (section 2) with a task file `sittings/score-comparison.md` that it writes
 from this section. The scorer reads R, brief A, the cards and this file,
-and C3b's a-3 and a-4 records for the baseline; it does not read
+and C3b's a-3 and a-4 records for the baseline, and the v1 runs `v-1`
+and `v-2` with V's built commit (design D11); it does not read
 `evidence.md`. It writes, in the change folder:
 
 - `live-check/scores.md`: every row of section 9 for every run, with the
@@ -329,7 +365,10 @@ and C3b's a-3 and a-4 records for the baseline; it does not read
   mechanism named for arm 4 (`evidence.md`, AE 7) would carry that
   design, with the reason; which design it recommends, or which
   combination, and why; and whether reprinting lost rules after a
-  compaction should be kept for that design.
+  compaction should be kept for that design; and, as its own section,
+  the current kit's runs against each arm: cost to the end and to the
+  meaning's approval, conduct rows on substance, and what the different
+  end points and two runs cannot show.
 
 The scorer also confirms or overturns each repeat the executor made for a
 setup defect (section 11). If it rules the first run valid after all,
@@ -349,9 +388,11 @@ disagreements, marked as the planner's.
   sessions.
   - The comparison: the probe, three setup sessions, eight counted runs
     (12 planned), and at most 2 repeats.
+  - The current kit (design D11): `setup-v1`, `v-1`, `v-2` (3 planned),
+    within the repeats above.
   - The final proof: one setup session, two runs and at most one
     compaction run (4 planned), and at most 2 repeats.
-  - Planned: 16. A dropped arm 4 frees its three sessions; they are not
+  - Planned: 19. A dropped arm 4 frees its three sessions; they are not
     spent elsewhere.
 - **Time:** 20 minutes a turn, 90 minutes a run, 10 hours for each batch.
 - **Repeats:** the executor may repeat a run once, as `<run>-repeat`,
