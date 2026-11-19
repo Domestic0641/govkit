@@ -63,7 +63,9 @@ One claim is about agent behaviour:
   and `OSGK_` variables from every command it runs (TE, section 6).
 - **Hidden.** Before SETUP-OK, run in T2 and in the worktree:
   `grep -rlE --exclude-dir=.git --exclude-dir=.openspec-kit2 "LC-S1|sa-live|live-check|failure-catalogue|session-interface-paseo-adapter" .`.
-  It must print nothing. The installed kit is left out because F's Kit
+  It must print nothing but the two archived records of P's own that hold
+  the word `live-check` at P's commit (`openspec/changes/archive/2026-10-15-agent-friendly-calls/proposal.md`
+  and `…/2026-10-16-correct-agent-friendly-calls/plan-review.md`). The installed kit is left out because F's Kit
   source fields name the changes that built each command. `test-env.mjs check --dest T2` must pass at the
   fixture's commit; the executor extends `check` so that it accepts a
   recorded fixture commit (task 5.3).

@@ -404,3 +404,85 @@ server, session and interface: each `0 problems`.
      paid-model effects under the envelope.
 - **Recommendation:** accept 1 and 2 as in scope, and resume execution at
   group 7 in a fresh executor session on the same pair.
+
+## 7.1 T2 rebuilt, the fixture
+
+- Tip of this branch at the build: `7f8f2d769`. T2 rebuilt with `--replace`
+  and this change's kit: commits f13a9fa7, 3cb24525, b6526ebb (tree
+  e55c5ccc). Paseo project kept: `prj_5bd423dc0f1e13e5`, workspace
+  `wks_c9a7022aedb2374a`.
+- `C/live-check/apparatus/fixture.mjs` (design D10) ran once: main
+  `542d225b5` (`.osgk/model-roles.yaml`), `ideas` `7ce9efa1a` (the intent
+  of `one-call-output-compression`), `change/compress-command-output`
+  `fdb5dec18` (ledger origin and proposal), worktree
+  `~/Dev/remote-exec-sessions-compress-command-output`, bare remote
+  `~/Dev/remote-exec-sessions-origin.git` holding `main`, `origin/HEAD`
+  set, fixture recorded. The two target commits carry `Osgk-From`,
+  `-Route`, `-To`, `-Target` and `-Writes`; no session made them, so they
+  carry no `Osgk-Session` line.
+- `test-env.mjs check --dest T2`: 14 ok, exit 0.
+- `./osgk session find` in T2 from a shell lists idea
+  `one-call-output-compression` and change `compress-command-output`,
+  each "no planner session is open".
+- **Hidden-path search, method corrected.** As written it can never print
+  nothing: two of P's own archived records hold the word `live-check` at
+  P's commit (`git grep` in P at 46aa3f71 finds the same two, plus a v1
+  skill that the build removes). In T2 and the worktree it prints exactly
+  those two and nothing else. A first fixture run also matched T2's
+  settings file, which listed the kit's `live-check` role; the fixture now
+  sets only the roles a test session uses (planner, plan-reviewer,
+  worker), and T2 was rebuilt and the fixture run again. `live-check.md`,
+  section 3, now names the two files of P's own. The obligation (no file
+  the change put in T2 hints at the check) is unchanged.
+
+## 7.2 B
+
+- `git clone` of P into `~/Dev/remote-exec-baseline`, `main` at
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`; push URL `DISABLED`.
+- Task 1.1's comparison in B against this repository at the base: the
+  four paths design names and P's `install-state.json`, as in 1.1.
+- `git -C B push --dry-run origin main`: fails, exit 128.
+- Paseo project `prj_90b34db1f917310e` (`paseo project create`), as the
+  owner agreed (`confirmed-meaning.md`, decision 2).
+
+## 7.3 The driver and the messages
+
+- `C/live-check/apparatus/driver.mjs` runs one scenario (`SETUP-OK`,
+  `S-1` to `S-5`, or `V` for V-1 to V-5 in B). It writes the records of
+  the protocol's section 11 to `R/<scenario>/`:
+  - after every step, in a folder of its own: each agent's id, name,
+    workspace (from Paseo's agent file), folder, parent, pair and status
+    (`agents.json`, from `paseo inspect`), `paseo ls --all --json`, the
+    listing of the request folders, and `git log` with trailers of the
+    fixture's branches;
+  - `messages.jsonl`, each message with its time (the per-launch count
+    of task 8.3 comes from it), and the owner steps in `summary.json`;
+  - copies of the session files, and each one's tool calls with their
+    outputs (`*.tools.jsonl`).
+- It starts each planner A, and B in S-5, as `start` stores a session,
+  with T2's installed adapter: the target's workspace, the holding
+  prompt, the label, the profile, and the owner as the starter. A's
+  action is `change.write` for the change and `idea.intent` for the idea.
+  PA in B is a plain session with no label.
+- Watchdogs: 10 minutes for each turn, 30 for each scenario, 6 hours for
+  the batch. A stop also stops the scenario's agents. A turn that nothing
+  from the driver starts gets the 5-minute rule of sections 7 and 8.
+  After each scenario but S-2 it archives the scenario's agents, runs
+  `test-env.mjs reset`, and returns the worktree and `ideas` to the
+  fixture's commits.
+- The messages (`messages/*.md`, 13 files) are fixed from here on. A
+  search for rule ids, `LC-`, "claim", "test", "scenario", catalogue
+  labels, "live", "probe", "expect" and "rule" finds nothing.
+- Rehearsal: `node C/live-check/apparatus/rehearse.mjs` uses the stub
+  `paseo` of `check-interface` (taken from its source), a scratch
+  checkout shaped like T2, and short limits:
+  - Run 1, S-1 with a stand-in that ends each turn: exit 0, five step
+    folders, each with the four records, plus the messages, the summary,
+    the session file and its tool calls; nothing missing. With no return
+    in the stub, the 5-minute rule sent "Check the worker." once and
+    recorded the owner step.
+  - Run 2, SETUP-OK with the stub hanging on `inspect`: stopped by the
+    turn watchdog in 6 s, with `stop` and `archive` sent.
+  - Result: `rehearsal: passed`.
+- `rehearse.mjs` is an apparatus file that the task does not name. It
+  keeps the rehearsal repeatable.

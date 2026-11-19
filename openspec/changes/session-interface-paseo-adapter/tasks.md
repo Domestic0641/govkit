@@ -200,19 +200,19 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 7. The checkouts, the fixture and the driver
 
-- [ ] 7.1 Build T2 again with `--replace` and this change's kit, keeping
+- [x] 7.1 Build T2 again with `--replace` and this change's kit, keeping
   its Paseo project. Write `C/live-check/apparatus/fixture.mjs` as
   design D10 gives it, with the bare remote, and run it on T2. Record
   the tip, T2's commit ids and the project id. Proof:
   `node K/bin/test-env.mjs check --dest T2` passes; the protocol's
   hidden-path search prints nothing; `./osgk session find` run in T2
   from a shell lists the two targets with no planner session.
-- [ ] 7.2 Make B as the protocol's section 3 gives it, with its Paseo
+- [x] 7.2 Make B as the protocol's section 3 gives it, with its Paseo
   project (the owner agreed to it at Plan Review: decision 2 of
   `confirmed-meaning.md`). Proof: task
   1.1's comparison, run in B, lists the same four paths;
   `git -C B push --dry-run` fails at the disabled URL.
-- [ ] 7.3 Write `C/live-check/apparatus/driver.mjs` and the messages
+- [x] 7.3 Write `C/live-check/apparatus/driver.mjs` and the messages
   under `C/live-check/apparatus/messages/` from the protocol's sections
   6 to 8 and 11. Rehearse the driver with no model against the stub
   `paseo` and a scratch checkout. Proof: the rehearsal writes every
