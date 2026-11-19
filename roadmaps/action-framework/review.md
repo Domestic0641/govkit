@@ -5,6 +5,73 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Closing finished sessions (2026-11-19)
+
+- **Source:** the owner, at the end of item Sa (change
+  `session-interface-paseo-adapter`).
+- **Owner confirmation:** the owner asked whether Sa archives sessions
+  that are no longer used, "cause i spend a lot of time manually doing
+  that", and then asked to "capture" the request. A separate improvement
+  packet was previewed, and the owner answered: "this hsould be noted in
+  the action framework roadmap. not a separate improvement." The roadmap
+  update was previewed with and without the list on request, and the
+  owner answered "approv." to the recommended form, with the list. That
+  answer covered the update, its publication to `origin/main` and the
+  removal of the roadmap branch. No other branch was released.
+- **What was found:** the adopted rule `sessions.cleanup` already has
+  most of it. At every integration the route closes the operation's own
+  finished worker sessions, lists the open sessions of closed targets
+  and the finished target's planner session with a recommendation, and
+  closes what the owner's answer names. C6 builds cleanup, but its text
+  named only branches, worktrees and leftovers, so nothing held C6 to
+  proving the sessions' part. Two things were missing: the list appears
+  only at an integration, and C7 did not say that the finished sessions
+  today's helper left open are shown to the owner. On the kit's host
+  that day, Paseo listed 43 open sessions, of which 38 were idle.
+- **Simpler option shown and not chosen:** name sessions in C6 and prove
+  them, without the list on request. The manual work would then
+  continue between integrations.
+- **Not included:** a background process that notices a session whose
+  process has died. That stays Sa's named gap N1.
+- **Base:** `origin/main@8fc94f736`, equal to local `main`.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry records the owner's direction.
+  2. C6's outcome names the sessions' part of cleanup as the adopted
+     rule has it, and adds the list on request. The addition to the
+     design text is drafted in C6's plan and brought to the owner.
+  3. C6's proof gains two lines: no session of the completed change
+     other than its planner is left open, and the list on request finds
+     and closes a session left open on purpose.
+  4. C7's migration rule says that the finished sessions today's helper
+     left open are listed once for the owner's release.
+- **Not changed:** the objective, the cutover line, the order, every
+  dependency and every other item.
+- **Improvement packets:** scanned the ten active packets.
+  `features/title-close-and-resume-job-workers` is related: it closes
+  one replaced worker when its replacement starts, which Sa built as
+  `start --replaces`. It does not cover sessions that have already
+  piled up. None is adopted or changed. No packet was written for this
+  request.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Verification, in the same context.
+  - **Stage 1:**
+    1. **Adopted text only.** The first new bullet of C6 restates
+       `sessions.cleanup`. The second goes beyond the adopted text and
+       says so, with the route by which the text is added. No finding.
+    2. **Placement.** Cleanup is C6's, and C6 already depends on C5 and,
+       through it, on Sb and Sa, whose `close` and `find` it uses. No
+       dependency changes. No finding.
+    3. **Item size.** One bullet and two proof lines on an item that
+       already runs a real completion in the test environment. No
+       finding.
+    4. **C7.** The added sentence narrows a choice the migration rule
+       already makes. No finding.
+  - **Stage 2:** no correction. The update is stable.
+- **Validation:** the roadmap organization test, a local link check and
+  `git diff --check`.
+
 ## S split and the failure survey (2026-11-19)
 
 - **Source:** Change Initiate for item S (proposed target

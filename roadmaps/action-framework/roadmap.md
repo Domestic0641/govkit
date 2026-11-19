@@ -150,6 +150,14 @@ adopts that design.
   failure mode. Sa therefore begins with a failure survey, and its proof
   is measured against the survey's catalogue. The sequence is now
   fifteen changes. The reasons are in the [review record](review.md).
+- **Owner, 2026-11-19, after Sa's acceptance.** The owner spends a lot
+  of time archiving sessions that are no longer used, by hand, and
+  asked that the roadmap carry this and not a separate improvement. The
+  adopted cleanup rule (`sessions.cleanup`) already closes a change's
+  finished sessions at an integration and lists the open sessions of
+  closed targets for the owner. C6 now names that part, proves it, and
+  adds the same list on request between integrations. The reasons are
+  in the [review record](review.md).
 
 ## Principles
 
@@ -975,6 +983,18 @@ section 3).
     branch, its worktree and the leftovers the owner released, and lists
     the rest. The completion helpers W1 keeps (such as the link inventory
     H19 and the checkpoint publish H14) are built here.
+  - Sessions in that cleanup, as `sessions.cleanup` has them: the route
+    closes the change's own finished sessions without asking. It lists
+    the open sessions of closed targets, and the finished target's
+    planner session, each with a recommendation, and closes the ones
+    the owner's answer names.
+  - The same list on request. The owner can ask for the list of
+    finished sessions at any time, outside an integration, and close
+    the ones one answer names. The adopted text shows the list only at
+    an integration, so the change's plan drafts the short addition to
+    the design text and brings it to the owner, as Sa did for its gap
+    fixes. It adds no background process: a session whose process has
+    died stays Sa's named gap.
   - `review.dispose`, which sets each finding's class, reach and coverage.
     It takes one route to the earliest reach, and stops for the owner at the
     round limit. Downstream actions pick up their own lines.
@@ -991,6 +1011,11 @@ section 3).
     correctly (B2's case, on live actions);
   - the cleanup after the real integration removes the released leftovers
     and lists the rest;
+  - after that completion, no session of the change other than its
+    planner session is open, and the owner took no step for it beyond
+    answering the list;
+  - the list on request finds a finished session that was left open on
+    purpose, and one answer closes it;
   - the open follow-ups are settled at the acceptance stop.
 
 ### R2. The routing adapter and related ideas
@@ -1091,7 +1116,9 @@ section 3).
   - each active roadmap becomes a sequence or is finished first;
   - each change in flight is finished under v1 first or converted;
   - each session running under today's helper at cutover is closed, or
-    continues behind the session interface's Paseo adapter.
+    continues behind the session interface's Paseo adapter. The finished
+    sessions that today's helper left open are listed once for the
+    owner's release.
 - **Why last:** It changes the default for every project.
 - **Dependencies:** C1 to C6, W1, W2, Sa, Sb, E, R2 and C9; the whole
   conversion roadmap.
