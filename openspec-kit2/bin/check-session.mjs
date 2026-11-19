@@ -402,7 +402,7 @@ await group(8, 'install: the four kinds of path, every command from the installe
   const written = r.status === 0 ? JSON.parse(r.out).written : [];
   const status = spawnSync('git', ['-C', dir, 'status', '--porcelain', '--untracked-files=all'], {encoding: 'utf8'}).stdout.split('\n').filter(Boolean).map(l => l.slice(3));
   const kinds = new Set(status.map(f => f.startsWith('.openspec-kit2/') ? 'kit' : f));
-  expect(p, [...kinds].sort().join() === ['.pi/extensions/osgk-session.js', 'AGENTS.md', 'kit', 'osgk'].sort().join(), `the install wrote other paths: ${[...kinds].join(', ')}`);
+  expect(p, [...kinds].sort().join() === ['.gitignore', '.pi/extensions/osgk-session.js', 'AGENTS.md', 'kit', 'osgk'].sort().join(), `the install wrote other paths: ${[...kinds].join(', ')}`);
   const listed = I.manifest(), copied = status.filter(f => f.startsWith('.openspec-kit2/')).map(f => f.slice(15));
   expect(p, copied.every(f => listed.some(m => m.endsWith('/') ? f.startsWith(m) : f === m)) && listed.every(m => copied.some(f => m.endsWith('/') ? f.startsWith(m) : f === m)), 'the kit copy is not the manifest');
   expect(p, !readFileSync(join(dir, 'osgk'), 'utf8').includes(dir) && !readFileSync(join(dir, 'osgk'), 'utf8').includes(K), 'the wrapper holds an absolute path');
@@ -472,7 +472,7 @@ process.exit(2);
   r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--replace');
   expect(p, r.status === 0, `--replace of a built folder fails: ${r.err}`);
   r = te('check', '--dest', dests[0]);
-  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 13, `check fails on the fresh build: ${r.out}`);
+  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 16, `check fails on the fresh build: ${r.out}`);
   r = te('check', '--dest', dests[1]);
   expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
   const planted = [

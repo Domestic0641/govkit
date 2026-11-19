@@ -122,7 +122,7 @@ return to the planner.
   draft committing nothing, a moved tip rebuilt and a clash refused,
   `follow-up-moved`, and no
   change to drafts or refs on any refusal.
-- [ ] 3.3 Change the install and the test environment as design D11
+- [x] 3.3 Change the install and the test environment as design D11
   gives them: the two `.gitignore` lines; `reset` removing worktrees,
   branches and `.osgk-worktrees/`; the three new lines of `check`; the
   new scripts

@@ -476,6 +476,26 @@ await group(10, 'record-header under a label: the header from the label, an opti
   return p;
 });
 
+// Group 11: the install's .gitignore lines, and test-env reset and check after a run that made branches and worktrees (D11).
+await group(11, 'the install and the test environment: .gitignore lines, reset removing worktrees, branches and .osgk-worktrees/, the three lines of check', async () => {
+  const p = [], TE = await imp('bin/test-env.mjs');
+  const src = scratchRepo(join(TMP, 'g11-src')), at = G(src, ['rev-parse', 'main']).trim(), dest = join(TMP, 'g11-dest');
+  const b = TE.build({source: src, at, dest});
+  const third = G(dest, ['show', `${b.commits[2]}:.gitignore`]);
+  expect(p, /^\/ideas\/$/m.test(third) && /^\/follow-ups\/$/m.test(third), `the third commit's .gitignore: ${third}`);
+  const env = {...process.env, OSGK_PASEO_CLI: join(TMP, 'no-paseo'), PI_CODING_AGENT_DIR: join(TMP, 'no-pi')};
+  const three = ['no branch besides the built one', 'no worktree besides the checkout', '.gitignore holds /ideas/ and /follow-ups/'];
+  const lines = () => Object.fromEntries(TE.check(dest, {env}).filter(c => three.includes(c.name)).map(c => [c.name, c.ok]));
+  expect(p, three.every(n => lines()[n] === true), `check on a fresh build: ${JSON.stringify(lines())}`);
+  G(dest, ['branch', 'ideas']); G(dest, ['worktree', 'add', '-q', '-b', 'change/x', join(dest, '.osgk-worktrees/x')]);
+  writeFileSync(join(dest, '.gitignore'), '/ideas/\n');
+  const bad = lines();
+  expect(p, three.every(n => bad[n] === false), `check after a run: ${JSON.stringify(bad)}`);
+  TE.reset(dest, {env});
+  expect(p, three.every(n => lines()[n] === true) && !existsSync(join(dest, '.osgk-worktrees')) && G(dest, ['for-each-ref', '--format=%(refname:short)', 'refs/heads']).trim() === 'main', `after reset: ${JSON.stringify(lines())}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

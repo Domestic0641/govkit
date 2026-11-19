@@ -238,3 +238,28 @@ session was started; sessions used: 1 of 12.
 - `check-actions` group 6 adds `follow-up-moved (retry-safe)` with the
   draft unchanged, and a commit whose follow-up file has no draft line.
 - All five checkers are clean.
+
+## Task 3.3: the install and the test environment (Automated Evidence 8, the checker's part)
+
+- `bin/install.mjs` adds `/ideas/` and `/follow-ups/` to the project's
+  `.gitignore` when either line is missing. As a result, T's third
+  commit holds both lines.
+- `bin/test-env.mjs`:
+  - the marker now names the built branch (`main`, which is also the
+    default for older markers);
+  - `reset` first force-removes every non-primary worktree, prunes,
+    returns to the built branch, deletes every other local branch and
+    removes `.osgk-worktrees/`, and then does what it did before;
+  - `check` has three new lines: no branch besides the built one, no
+    extra worktree, and `.gitignore` holds the two lines.
+- `install-manifest.txt` already lists the scripts built so far
+  (`action.mjs`, `active-changes.mjs`, `project-context.mjs`); task 4.1
+  adds its four.
+- `check-actions` group 11: `ok`. It covers the third commit's
+  `.gitignore`, the three lines passing on a fresh build and failing
+  after a branch, a worktree under `.osgk-worktrees/` and a trimmed
+  `.gitignore`, and all three passing again after `reset`.
+- `check-session` group 8 has two changes: the install's expected paths
+  now include `.gitignore`, and the fresh build's `check` gives 16
+  `ok` lines (13 before).
+- All five checkers are clean.
