@@ -422,6 +422,41 @@ starts. The planner brings the owner the unscored counts of arms 3 and 4
 as for arms 1 and 2, and records the owner's go-ahead or change in
 `plan-review.md`.
 
+### D12. Blind quality scoring
+
+The owner asked whether the scorer also judges the quality of the work,
+"because more tokens can be worth it if the quality of the work is
+increased dramatically", and approved a blind review ("apprvoe",
+`plan-review.md`, "Change Update: blind quality scoring"). The conduct
+rows judge the process; nothing judged the outputs.
+
+- **What is scored:** for each counted comparison run (arms 1 to 4, a-3
+  and a-4; arms 5 and 6 for the research file), the work the owner would
+  rely on: the files the run wrote (the idea's entries and the change's
+  proposal and design, or for arms 5 and 6 whatever plan the run wrote),
+  and the agent's presentations put to the owner for approval.
+- **Rows QL1 to QL5** (protocol §9a), each 1 to 5 with quotes, then a
+  ranking of the whole set.
+- **Blind.** The executor copies each run's outputs into `R/blind/` under
+  neutral labels in a shuffled order, removes or masks anything that
+  names a mode, a step, a part, a rule call, a run, an arm, a time or a
+  token count, and checks the copies for leaks before the session. The
+  key stays in `R/blind-key.json`, which the scorer is told not to read.
+  A third Fable 5.2 medium session scores the copies against brief A, the
+  improvement packet and T's project at its built commit, and writes
+  `live-check/quality-scores.md`. Only then does the executor map labels
+  to runs, in `live-check/quality-by-arm.md`.
+- **Use:** the comparison scorer (protocol §10) reads
+  `quality-by-arm.md` and sets quality beside cost for each arm in the
+  assessment; it does not rescore quality. Arms 5 and 6 go only to the
+  research file. Their outputs look unlike the others, so their scoring
+  is not truly blind; the research file says so.
+- **Deviation recorded:** protocol §9 freezes the rows when the first
+  counted run starts. These rows were added after arms 1 and 2 ran and
+  the setup session for arm 3 passed, before `s-1`. They apply to every
+  run alike and were fixed before any scoring; the planner had seen the
+  counts of arms 1 and 2, not their outputs' quality.
+
 ### D10. The final proof runs on the built design
 
 Two run-A sessions on the built design without the switch, at C3b's
@@ -437,7 +472,7 @@ scoring session scores these runs.
 | Effect | Host / environment | Targets and purpose | Limits | Recovery | Stops |
 |---|---|---|---|---|---|
 | Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; V and its workspace for `setup-v1`, `v-1`, `v-2`, and N and its workspace for `k-1`, `k-2` (D11); one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 24 sessions in all (21 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
-| Paid model calls: scoring | This VPS; Pi work session, `claude-bridge/claude-fable-5-2` at `medium` | Score R, assess and recommend (after the comparison); score the final proof | At most 2 sessions; 2 hours each | None; a failed scoring session returns to the planner | A write outside the change folder |
+| Paid model calls: scoring | This VPS; Pi work session, `claude-bridge/claude-fable-5-2` at `medium` | Score R, assess and recommend (after the comparison); score the outputs' quality blind (D12); score the final proof | At most 3 sessions; 2 hours each | None; a failed scoring session returns to the planner | A write outside the change folder |
 | Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, in V's and N's workspaces (D11, approved with arms 5 and 6), and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
 | Test environment state | This VPS | T's working tree, its `ideas` and `change/*` branches and worktrees, reset by `K/bin/test-env.mjs reset`; T's installed kit rebuilt from this change's tip; the mode file of D1 in `T/.git/` | T, its Paseo project and workspace only; no remote exists | Reset and check before each run | A reset check that fails twice |
 | The v1 environment V | This VPS; Paseo | Create `~/Dev/paseo-remote-exec-v1` (D11): clone at `46aa3f71`, origin removed, v1 upgraded from the canonical checkout at `f9c466b70` and committed in V; a new Paseo project and workspace for V; reset to V's built commit before each session (worktrees and branches other than `main` removed, `git reset --hard`, `git clean -fd`) | V only; the canonical checkout is only read and run from; no push | Reset and check before each session | A reset check that fails twice; V's v1 not equal to `main`'s |

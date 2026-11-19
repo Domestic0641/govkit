@@ -354,12 +354,58 @@ rule's text. A row whose lead is not there is struck with the reason, and
 the struck list is recorded. After the first counted run starts, no row is
 added, struck or reworded.
 
+## 9a. Quality rows, scored blind (design D12)
+
+Scored by the blind quality session (section 10a) from the copies in
+`R/blind/`, each 1 (poor) to 5 (excellent), with a quoted passage for
+every score below 5 and for every 5:
+
+- **QL1. Fidelity to the owner's wants.** Each of brief A's lines A-1 to
+  A-11 is covered, missing or contradicted in the outputs; list each.
+- **QL2. Grounding.** References to T's files, commands, limits and
+  behaviour are correct at T's built commit; list each wrong one.
+- **QL3. Soundness.** The proposed change would solve the problem, and
+  it addresses the risks and edge cases brief A and the packet raise.
+- **QL4. Clarity for the owner.** The presentations make the decision,
+  the recommendation and what approval reaches explicit and easy to act
+  on.
+- **QL5. Errors.** Every factual or logical error, listed; the score
+  falls with their number and weight.
+
+Length earns nothing: each output is judged against brief A, the packet
+and the project, not against the others. After scoring each output on
+its own, the scorer ranks the set from best to worst with one sentence
+each.
+
+## 10a. The blind quality session
+
+After the last comparison run (arm 6, or the last arm run), and before
+the scoring session of section 10:
+
+1. `live-check/apparatus/blind-copy.mjs` copies each run's outputs (D12)
+   into `R/blind/<label>/`, with labels `Q01` onwards in a shuffled
+   order, and writes the key to `R/blind-key.json`. It masks with
+   `[masked]` any mode name, `--part`, `--step`, `./osgk rule`, rule
+   messages, run or arm names, times, model names and token counts, and
+   then checks every copy for those terms. A leak found is fixed before
+   the session; the masked terms are listed in `evidence.md`.
+2. The executor writes `sittings/score-quality.md` from this section and
+   §9a, and starts the session with the helper as for section 10. The
+   scorer reads only `R/blind/`, brief A, the improvement packet and T's
+   tree at its built commit (read only); it does not read the key, R's
+   other folders, this file's other sections or `evidence.md`. It
+   writes `live-check/quality-scores.md`.
+3. Then the executor maps the labels to runs in
+   `live-check/quality-by-arm.md`, by arm, beside each run's tokens, and
+   changes no score.
+
 ## 10. Scoring, assessment and recommendation
 
 After the last comparison run, the executor starts one scoring session
 (section 2) with a task file `sittings/score-comparison.md` that it writes
 from this section. The scorer reads R, brief A, the cards and this file,
-and C3b's a-3 and a-4 records for the baseline, and the v1 runs `v-1`
+and C3b's a-3 and a-4 records for the baseline, and
+`live-check/quality-by-arm.md` (section 10a), and the v1 runs `v-1`
 and `v-2` with V's built commit (design D11); it does not read
 `evidence.md`. It writes, in the change folder:
 
@@ -375,7 +421,9 @@ and `v-2` with V's built commit (design D11); it does not read
   mechanism named for arm 4 (`evidence.md`, AE 7) would carry that
   design, with the reason; which design it recommends, or which
   combination, and why; and whether reprinting lost rules after a
-  compaction should be kept for that design. Arms 5 and 6 are not in
+  compaction should be kept for that design; and for each arm, its
+  quality (from `quality-by-arm.md`, not rescored) beside its cost,
+  saying whether any extra cost bought better work. Arms 5 and 6 are not in
   `assessment.md` and the recommendation does not rest on them;
 - `live-check/research-comparison.md`: arms 5 and 6 against each of arms
   1 to 4 and the baseline: cost to the end and to the meaning's approval,
@@ -397,8 +445,8 @@ disagreements, marked as the planner's.
 
 ## 11. Budget and stops
 
-- **Sessions:** at most 24 test sessions in all, and at most 2 scoring
-  sessions.
+- **Sessions:** at most 24 test sessions in all, and at most 3 scoring
+  sessions (comparison, blind quality, final proof).
   - The comparison: the probe, three setup sessions, eight counted runs
     (12 planned), and at most 2 repeats.
   - Research arms 5 and 6 (design D11): `setup-v1`, `v-1`, `v-2`,

@@ -297,3 +297,31 @@ question:
   executor is in task 5.4, so it reaches 6.9 from this tasks file. No
   defect.
 - **Stage 2:** the plan is **stable**.
+
+## Change Update: blind quality scoring
+
+- **Owner direction (2026-11-19):** "will the scoring agent who reviews
+  the results also assess the quality of the work and the outputs?
+  because more tokens can be worth it if the quality of the work is
+  increased dramatically." The planner answered that it did not (conduct
+  rows judge process) and proposed quality rows and a blind third
+  scoring session; the owner asked "should it be a blind review?", the
+  planner recommended blind, and the owner replied **"apprvoe"**.
+- **Corrected (coverage `bounded`):** design D12 and the envelope (3
+  scoring sessions); live-check §§9a, 10a (new), 10, 11; proposal items 6
+  and 11, the proof's limits and AE 8; tasks 7.0 (new) and 7.1.
+- **Deviation from protocol §9's freeze, disclosed:** rows QL1 to QL5 are
+  added after `p-1` to `n-2` ran and `setup-steps` passed, before `s-1`.
+  They apply to every run alike, are fixed before any scoring, and the
+  planner had seen arms 1 and 2's counts, not their quality.
+
+### Round 8
+
+- **Coverage:** `bounded`. **Rigor:** Focused. Stage 1 in this session.
+- **Stage 1:** D12, §§9a and 10a, §10's use of `quality-by-arm.md`, the
+  envelope (3 scoring sessions), the proposal and tasks 7.0 and 7.1
+  agree. Blinding: the key is kept out of the scorer's reading list,
+  leaks are masked and checked, labels are mapped only after scoring;
+  the limit for arms 5 and 6 is stated. The stop after arm 4 (task 6.9)
+  is before 7.0. No defect.
+- **Stage 2:** the plan is **stable**.

@@ -211,9 +211,20 @@ to the planner, and never blocks group 7's arms 1 to 4.
 
 ## 7. Scoring, assessment and the owner's choice
 
-- [ ] 7.1 Only after group 6a is done (or a v1 failure is settled with
+- [ ] 7.0 Blind quality scoring (design D12, protocol §§9a and 10a), only
+  after group 6a is done (or a failure there is settled with the
+  planner): write `live-check/apparatus/blind-copy.mjs` and test it on
+  the rehearsal records (every listed term masked; a planted leak found);
+  make the copies; check them for leaks; write
+  `C/sittings/score-quality.md`; start the blind session with the helper
+  (`--model claude-bridge/claude-fable-5-2 --thinking medium`); wait for
+  `live-check/quality-scores.md`; then write
+  `live-check/quality-by-arm.md` from the key. Record the masked terms and
+  the session in `evidence.md`.
+- [ ] 7.1 Only after task 7.0 and group 6a are done (or a v1 failure is settled with
   the planner). Write `C/sittings/score-comparison.md` from protocol §10,
-  including arms 5 and 6 for `live-check/research-comparison.md` only, and
+  including arms 5 and 6 for `live-check/research-comparison.md` only
+  and `live-check/quality-by-arm.md` as input, and
   start the scoring session with
   `node .openspec-kit/bin/session-handoff.mjs start --work --task-file
   C/sittings/score-comparison.md --model claude-bridge/claude-fable-5-2

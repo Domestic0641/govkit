@@ -96,7 +96,8 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
    stated.
 6. **Envelope:** at most 24 test sessions (22 until the no-kit arm was
    approved) on `claude-bridge/claude-opus-5-5`
-   at `low`, and at most 2 scoring sessions.
+   at `low`, and at most 3 scoring sessions (2 until blind quality
+   scoring was approved).
 7. **Execution** starts automatically after a stable Plan Review.
 8. **Model pairs** (in `model-roles.yaml` of this change; all through
    `claude-bridge`):
@@ -130,7 +131,10 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 11. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
    recommendation. The owner receives the assessment as written; the
    planner adds only its own disagreements, marked as its own. The
-   conduct rows are fixed in the plan before any run.
+   conduct rows are fixed in the plan before any run. The quality of
+   the outputs is scored blind by a third session (owner: "should it be
+   a blind review?", then "apprvoe"; design D12), and set beside cost
+   in the assessment.
 
 **Against the smallest complete plan** (as confirmed):
 
@@ -249,7 +253,7 @@ comparison with a driver and scoring. Applying
   arm would not separate an arm from chance at all; two is the least the
   owner confirmed.
 - *What the proof owns.* An adapted driver, one counting script and one
-  output-comparison script in this folder; brief A unchanged; R; at most 24 test sessions and 2
+  output-comparison script in this folder; brief A unchanged; R; at most 24 test sessions and 3
   scoring sessions.
 - *What it invalidates.* Nothing. C3b's results stand.
 - *When it stops or is reframed.* `live-check.md`, section 11.
@@ -319,7 +323,8 @@ Fable 5.2 scorer. For each arm built: its setup session passed; `p-1` and `p-2`,
 sections 5 to 7; `setup-v1`, `v-1`, `v-2`, `k-1` and `k-2` under §6a (design D11), with
 `live-check/research-comparison.md` for them; `counts.json` for each run and for a-3 and a-4;
 `live-check/scores.md` and `live-check/assessment.md` written by the
-Fable 5.2 scoring session; `evidence.md` summarises them with the limits
+Fable 5.2 scoring session, with `live-check/quality-scores.md` and
+`quality-by-arm.md` from the blind quality session (design D12); `evidence.md` summarises them with the limits
 of section 12. This evidence has no pass bar: it is the input to the
 owner's choice.
 
