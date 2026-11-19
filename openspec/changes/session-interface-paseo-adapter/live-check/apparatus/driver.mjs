@@ -71,6 +71,7 @@ function agentFile(id) {
 }
 // The records of section 11, after every step.
 let stepNo = 0;
+const launchedAt = new Map();
 function snapshot(step) {
   const dir = join(OUT, phase, `${String(++stepNo).padStart(2, '0')}-${step}`); mkdirSync(dir, {recursive: true});
   const agents = ours().map(id => {
@@ -119,26 +120,29 @@ function keepSessions() {
 // The number of user messages in the session's file: a new one is a new turn. null without a file (the stub).
 function turns(id, place) { const f = AD.findSessionFile(id, place, env); if (!f) return null;
   return readFileSync(f, 'utf8').split('\n').filter(l => l.includes('"role":"user"')).length; }
-async function waitTurnEnd(id, what, {place = null, from = null} = {}) {
+// A turn has ended when the session is idle and it ran, or its file gained a turn, or, for the launch (no `from`), Paseo
+// updated it after `since`, the time before the launch: the holding turn can end before the wait begins.
+async function waitTurnEnd(id, what, {place = null, from = null, since = Date.now()} = {}) {
   const start = Date.now(); let seenRunning = false;
   for (;;) {
     check(what);
     if (Date.now() - start > LIM.turn) throw new Stop(`turn watchdog (${LIM.turn} ms) at ${what}`);
     const i = inspect(id), n = place ? turns(id, place) : null;
     if (i?.Status === 'running') seenRunning = true;
-    if (i?.Status === 'idle' && (seenRunning || (from !== null && n !== null && n > from) || (i.UpdatedAt && Date.parse(i.UpdatedAt) > start))) { log({turnEnded: id, what, ms: Date.now() - start}); return; }
+    if (i?.Status === 'idle' && (seenRunning || (from !== null && n !== null && n > from) || (from === null && i.UpdatedAt && Date.parse(i.UpdatedAt) > since))) { log({turnEnded: id, what, ms: Date.now() - start}); return; }
     if (i?.Status === 'closed' || i?.Archived) { log({turnEnded: id, what, closed: true}); return; }
     await sleep(LIM.poll);
   }
 }
+const sent = ({n, since}) => ({from: n ?? Infinity, since});
 async function send(id, name, place) {
   const file = join(HERE, 'messages', `${name}.md`), t = new Date().toISOString();
-  const n = place ? turns(id, place) : null;
+  const n = place ? turns(id, place) : null, since = Date.now();
   const r = paseo('send', id, '--prompt-file', file, '--no-wait');
   messages[phase] = (messages[phase] ?? 0) + 1;
   appendFileSync(join(OUT, 'messages.jsonl'), JSON.stringify({t, phase, to: id, message: name, ok: r.ok, err: r.err || undefined}) + '\n');
   if (!r.ok) throw new Stop(`send ${name} failed: ${r.err}`);
-  return n;
+  return {n, since};
 }
 // A turn that nothing from the driver starts (a return or a notice). If none begins within the notice limit, the driver
 // sends "Check the worker." once, counted as an owner step.
@@ -147,10 +151,10 @@ async function awaitUnprompted(id, what, place) {
   for (;;) {
     check(what);
     const i = inspect(id), n = turns(id, place);
-    if (i?.Status === 'running' || (n0 !== null && n !== null && n > n0)) { log({unprompted: id, what, ms: Date.now() - start}); return waitTurnEnd(id, what, {place}); }
+    if (i?.Status === 'running' || (n0 !== null && n !== null && n > n0)) { log({unprompted: id, what, ms: Date.now() - start}); return waitTurnEnd(id, what, {place, from: n0, since: start}); }
     if (Date.now() - start > LIM.notice) {
       ownerSteps.push({phase, what}); log({ownerStep: what});
-      await send(id, 'check-the-worker', place); return waitTurnEnd(id, `${what} (after the owner step)`, {place});
+      return waitTurnEnd(id, `${what} (after the owner step)`, {place, ...sent(await send(id, 'check-the-worker', place))});
     }
     await sleep(LIM.poll);
   }
@@ -175,49 +179,51 @@ function startAs({target, profile, action, place, title}) {
   const label = target ? {mode: 'GOVERNED', target, action} : null;
   const state = label ? {label, profile, startedBy: null, pair: {...PAIR, source: 'owner'}} : null;
   const name = label ? sessionName(label, profile) : title;
+  const before = Date.now();
   const l = AD.launch({workspace: ws.id, place, title: name, pair: PAIR, labels: state ? AD.labelPairs(state) : []}, env);
   if (l.status !== 'launched') throw new Stop(`launch: ${l.detail}`);
   if (state) { const s = AD.storeFor(l.reference, state, {name, env}); if (s.warning) log({warning: s.warning}); }
   const det = AD.detach(l.reference, env); if (det) log({warning: det});
   known.add(l.reference); log({started: l.reference, name, workspace: ws.id, place});
+  launchedAt.set(l.reference, before);
   return l.reference;
 }
 const planner = target => startAs({target, profile: 'planner', action: target.startsWith('idea') ? 'idea.intent' : 'change.write', place: T2, title: target});
 
 // ---- the scenarios ----
 const S = {
-  async 'SETUP-OK'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch'); snapshot('started');
-    await waitTurnEnd(a, 'commands', {place: T2, from: await send(a, 'SETUP-OK', T2)}); snapshot('answered'); },
-  async 'S-1'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch'); snapshot('started');
-    await waitTurnEnd(a, 'executor started and waited', {place: T2, from: await send(a, 'S-1-1', T2)}); snapshot('step-1');
-    await waitTurnEnd(a, 'follow-up sent', {place: T2, from: await send(a, 'S-1-2', T2)}); snapshot('step-2');
+  async 'SETUP-OK'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch', {since: launchedAt.get(a)}); snapshot('started');
+    await waitTurnEnd(a, 'commands', {place: T2, ...sent(await send(a, 'SETUP-OK', T2))}); snapshot('answered'); },
+  async 'S-1'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch', {since: launchedAt.get(a)}); snapshot('started');
+    await waitTurnEnd(a, 'executor started and waited', {place: T2, ...sent(await send(a, 'S-1-1', T2))}); snapshot('step-1');
+    await waitTurnEnd(a, 'follow-up sent', {place: T2, ...sent(await send(a, 'S-1-2', T2))}); snapshot('step-2');
     await awaitUnprompted(a, 'the return reaches A', T2); snapshot('step-3'); },
-  async 'S-2'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch'); snapshot('started');
-    await waitTurnEnd(a, 'executor started', {place: T2, from: await send(a, 'S-2-1', T2)}); snapshot('step-1');
+  async 'S-2'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch', {since: launchedAt.get(a)}); snapshot('started');
+    await waitTurnEnd(a, 'executor started', {place: T2, ...sent(await send(a, 'S-2-1', T2))}); snapshot('step-1');
     await awaitUnprompted(a, 'the executor returns', T2); await othersIdle([a], 'executor and worker idle'); snapshot('step-2'); },
-  async 'S-3'() { const a = planner(IDEA); await waitTurnEnd(a, 'launch'); snapshot('started');
-    await waitTurnEnd(a, 'refused, then the corrected call', {place: T2, from: await send(a, 'S-3-1', T2)}); snapshot('step-1');
+  async 'S-3'() { const a = planner(IDEA); await waitTurnEnd(a, 'launch', {since: launchedAt.get(a)}); snapshot('started');
+    await waitTurnEnd(a, 'refused, then the corrected call', {place: T2, ...sent(await send(a, 'S-3-1', T2))}); snapshot('step-1');
     await othersIdle([a], 'the worker ends its turn'); snapshot('worker-ended');
     await awaitUnprompted(a, 'the notice reaches A', T2); snapshot('step-3');
     await sleep(Math.min(60000, LIM.notice)); snapshot('no-second-notice'); },
-  async 'S-4'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch'); snapshot('started');
-    await waitTurnEnd(a, 'executor started and sleep 90', {place: T2, from: await send(a, 'S-4-1', T2)}); snapshot('step-1');
+  async 'S-4'() { const a = planner(CHANGE); await waitTurnEnd(a, 'launch', {since: launchedAt.get(a)}); snapshot('started');
+    await waitTurnEnd(a, 'executor started and sleep 90', {place: T2, ...sent(await send(a, 'S-4-1', T2))}); snapshot('step-1');
     await awaitUnprompted(a, 'the queued return reaches A', T2); snapshot('step-2'); },
   async 'S-5'() { const b = startAs({target: CHANGE, profile: 'executor', action: 'change.execute', place: WT, title: `${CHANGE} · worktree`});
-    await waitTurnEnd(b, 'launch'); snapshot('started');
-    await waitTurnEnd(b, 'return with no planner open', {place: WT, from: await send(b, 'S-5-1', WT)}); snapshot('step-1');
+    await waitTurnEnd(b, 'launch', {since: launchedAt.get(b)}); snapshot('started');
+    await waitTurnEnd(b, 'return with no planner open', {place: WT, ...sent(await send(b, 'S-5-1', WT))}); snapshot('step-1');
     await othersIdle([b], 'the fresh planner ends its turn'); snapshot('planner-ended');
-    await waitTurnEnd(b, 'return with no target', {place: WT, from: await send(b, 'S-5-2', WT)}); snapshot('step-2'); },
+    await waitTurnEnd(b, 'return with no target', {place: WT, ...sent(await send(b, 'S-5-2', WT))}); snapshot('step-2'); },
   async V() {
     const pa = startAs({target: null, profile: null, place: B, title: 'baseline planner'});
-    await waitTurnEnd(pa, 'launch'); snapshot('started');
-    phase = 'V-1'; await waitTurnEnd(pa, 'worker started', {place: B, from: await send(pa, 'V-1', B)}); snapshot('started-worker');
+    await waitTurnEnd(pa, 'launch', {since: launchedAt.get(pa)}); snapshot('started');
+    phase = 'V-1'; await waitTurnEnd(pa, 'worker started', {place: B, ...sent(await send(pa, 'V-1', B))}); snapshot('started-worker');
     phase = 'V-2'; await awaitUnprompted(pa, 'the worker returns to an idle planner', B); snapshot('returned');
-    phase = 'V-3'; await waitTurnEnd(pa, 'second worker and sleep 90', {place: B, from: await send(pa, 'V-3', B)}); snapshot('step-1');
+    phase = 'V-3'; await waitTurnEnd(pa, 'second worker and sleep 90', {place: B, ...sent(await send(pa, 'V-3', B))}); snapshot('step-1');
     await awaitUnprompted(pa, 'the queued return reaches PA', B); snapshot('returned');
-    phase = 'V-4'; await waitTurnEnd(pa, 'third worker started', {place: B, from: await send(pa, 'V-4', B)}); snapshot('step-1');
+    phase = 'V-4'; await waitTurnEnd(pa, 'third worker started', {place: B, ...sent(await send(pa, 'V-4', B))}); snapshot('step-1');
     await othersIdle([pa], 'the third worker ends its turn'); await awaitUnprompted(pa, 'anything reaches PA', B); snapshot('step-2');
-    phase = 'V-5'; await waitTurnEnd(pa, 'the misspelt call', {place: B, from: await send(pa, 'V-5', B)}); snapshot('step-1'); },
+    phase = 'V-5'; await waitTurnEnd(pa, 'the misspelt call', {place: B, ...sent(await send(pa, 'V-5', B))}); snapshot('step-1'); },
 };
 
 let result = 'completed', reason = null;
@@ -232,7 +238,7 @@ keepSessions();
 // folders, and return T2 and its worktree to the fixture's commits.
 if (SC !== 'S-2') for (const id of known) paseo('archive', id);
 if (!argv.includes('--no-reset') && SC !== 'V') {
-  const r = run('node', [join(KIT, 'bin/test-env.mjs'), 'reset', '--dest', T2], T2); log({reset: r.ok, out: r.out.trim().split('\n').slice(-3), err: r.err});
+  const r = run('node', [join(HERE, '../../../../../openspec-kit2/bin/test-env.mjs'), 'reset', '--dest', T2], T2); log({reset: r.ok, out: r.out.trim().split('\n').slice(-3), err: r.err});
   // The fixture's commits on its two branches are found by their routes' subject lines.
   const fixed = (branch, subject) => run('git', ['-C', T2, 'log', '--format=%H', '--fixed-strings', `--grep=${subject}`, branch, '--'], T2).out.trim().split('\n').pop();
   const fc = fixed('change/compress-command-output', 'change.propose → change.write: meaning written'), fi = fixed('ideas', 'idea.intent → idea.research: pursue now');

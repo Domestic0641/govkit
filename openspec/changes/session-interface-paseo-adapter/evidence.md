@@ -486,3 +486,59 @@ server, session and interface: each `0 problems`.
   - Result: `rehearsal: passed`.
 - `rehearse.mjs` is an apparatus file that the task does not name. It
   keeps the rehearsal repeatable.
+
+## 8.1 Pairs, the ladder, SETUP-OK
+
+**Pairs (the protocol's section 2), as the inventory has them.**
+
+| Use | Pair | Inventory (`paseo provider models pi`) |
+|---|---|---|
+| Test sessions in T2 and B | `claude-bridge/claude-sonnet-5-5` `low` | listed; thinking options low to max |
+| The scoring session | `claude-bridge/claude-fable-5-2` `medium` | checked at task 9.1 |
+
+**The ladder.**
+1. Checkers: framework 64 ok and its references line; records 15 ok,
+   `0 problems`; server `0 problems`; session 10 ok, `0 problems`;
+   interface 10 ok, `0 problems`.
+2. `test-env.mjs check --dest T2`: 14 ok.
+3. The rehearsal: passed (task 7.3).
+4. SETUP-OK, below.
+
+**SETUP-OK.** First attempt invalid, for a named driver defect. The
+holding turn ended 1 s before the driver began to wait for it, and the
+driver counted a turn as ended only after it had seen it running. The
+session was archived before any message was sent. Records:
+`R/SETUP-OK.invalid-1/`.
+
+Correction, inside the apparatus:
+- the driver now takes a turn as ended when the session is idle and
+  either it was seen running, its file gained a turn, or (launch only)
+  Paseo updated it after the launch began;
+- `test-env.mjs reset` is run from the kit source, not T2's installed
+  kit, which does not carry it.
+
+The rehearsal passed again after both corrections. This used the
+second SETUP-OK session of the budget.
+
+Second run: agent `225dcdc9-9e61-4312-a209-dc07d963f6f4`, workspace
+`wks_a813a5c940e96c46` (`change compress-command-output`), completed in
+137 s, with one message. **Pass.** Records: `R/SETUP-OK/`.
+- All six commands exited 0 and printed their usage, contract or result.
+- `read` gives the label (GOVERNED, the change, `change.write`), profile
+  planner, the pair `claude-bridge/claude-sonnet-5-5 low`, and
+  `adapter: paseo (set (project))`.
+- `model-roles --profile worker` gives Sonnet 5.5 `low` from the project
+  layer, `launch-approval: ask-on-escalation (project)` and
+  `session-adapter: paseo`.
+- The overview lists idea `one-call-output-compression` and change
+  `compress-command-output`, with this session as the change's planner
+  (running). `find` for the change names it, found by its label copy.
+- Variables and context files, observed from outside:
+  - the Paseo daemon's environment carries no `OSGK_` variable;
+  - its `PASEO_` variables are `PASEO_HOME` and Paseo's own per-agent
+    `PASEO_AGENT_ID` and `PASEO_AGENT_CWD`;
+  - T2's tracked context files are `AGENTS.md` and
+    `.pi/extensions/osgk-session.js`, both from the build.
+  - *Limitation:* the session did not print its own environment.
+- Afterwards T2 was reset to `542d225b5` by hand, since the driver's own
+  reset had failed.

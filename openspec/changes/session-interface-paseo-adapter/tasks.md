@@ -222,7 +222,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 8. The live runs
 
-- [ ] 8.1 Record in `evidence.md` the pairs of the protocol's section 2,
+- [x] 8.1 Record in `evidence.md` the pairs of the protocol's section 2,
   as the inventory has them. Climb the protocol's ladder, and run
   SETUP-OK. Proof: the protocol's section 6 passes; a failure
   is fixed and run again at most twice for one cause (return condition
