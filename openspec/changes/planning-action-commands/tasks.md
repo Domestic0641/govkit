@@ -38,44 +38,24 @@ return to the planner.
   (`~/.cache/osgk-work/w2-live/run-1/sessions/`, session
   `18994250-d521-4e82-94ca-1fb6f3e6282b`). Proof: the checkers are clean;
   P is clean at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`.
-- [ ] 1.2 Build card delivery as design D10 gives it, and prove it with
-  one short session before anything is built on it.
-  - Write the delivery module under `K/bin/lib/` (write the card file to
-    the session's request folder; the two lines of the direct result;
-    the parts, within 40,000 bytes and 1,500 lines, cut at line ends and
-    never inside a rule; which way to deliver, from the `ready` file's
-    version) and change `K/pi/session-store.js` (version
-    `osgk-session-store/2`; on `tool_result`, after the requests, replace
-    the content only for a result of the shell tool whose first line
-    names the newest card file, of the form `card-<digits>.md`, in this
-    session's own request folder).
-    Start `K/bin/check-actions.mjs` with group 4 of design D13, and
-    update `check-session`'s extension cases for version 2.
-  - Rebuild T with `test-env.mjs build --replace` so that it has the new
-    extension. Put a probe script of a few lines, untracked, in T: it
-    renders `change.propose` in full with the installed renderer, hands
-    the card to the delivery module, and takes `--parts` and
-    `--part <n>`.
-  - Start one session in T as the protocol's section 6 starts a run, and
-    ask it in plain words: (1) to run the probe and say what the last
-    heading of the output is; (2) to run it with `--parts`, then each
-    further part, and say how many parts there were. Then send `/compact`
-    as one owner message, and one more plain question.
-  - Proof (Automated Evidence 2), each read from the session file and
-    recorded as a row of the adapter table (task 7.4): the tool result of
-    call (1) has the card file's sha256, for a card over 100 KB; the
-    agent named the card's last heading; `node K/bin/given.mjs
-    --reference <id>` reports the card's pasted rules as held; the turn
-    ended with no error from Pi or the bridge; each part of (2) is whole
-    in its own result; and whether `/compact` sent through Paseo left a
-    compaction entry, which decides how run C forces one (protocol,
-    section 8).
-  - Copy the session file to R, archive the agent at once (an agent
-    that is not archived counts as an open session for its target), and
-    reset T. This session is one of the twelve of the envelope. A failed proof of the first four points is return
-    condition 1 or 2: stop and return to the planner with the
-    observation.
-
+- [ ] 1.2 Finish card delivery as design D10 gives it after Plan Review
+  round 3: parts only. The session of this task has run (`evidence.md`,
+  "Task 1.2"); start no other session for it.
+  - Restore `K/pi/session-store.js` and `K/bin/check-session.mjs` to the
+    base: `git checkout 13a1a5a31 -- openspec-kit2/pi/session-store.js
+    openspec-kit2/bin/check-session.mjs`.
+  - In the delivery module, remove the two lines of a direct result and
+    the choice between two ways. Keep the card file in the session's
+    request folder and the parts (at most 40,000 bytes and 1,500 lines,
+    cut at line ends, never inside a rule). Give each part the first
+    line and the last line of design D10.
+  - Rewrite group 4 of `check-actions` as design D13 gives it.
+  - Proof (Automated Evidence 2): group 4 passes; `check-session` prints
+    `0 problems`; `git diff 13a1a5a31 -- openspec-kit2/pi
+    openspec-kit2/bin/check-session.mjs` is empty; and the rows already
+    in `evidence.md` for the session's parts and for `/compact`, which
+    go into the adapter table (task 7.4). That the agent fetches the
+    parts unasked is SETUP-OK's proof (task 7.1).
 ## 2. An action starts: admission, the label and the filled card
 
 - [ ] 2.1 Write `K/bin/lib/admission.mjs` as design D3 gives it: the
@@ -323,6 +303,13 @@ return to the planner.
   recommends nothing and creates no improvement packet. Proof: the file
   holds the numbers from `live-check/scores.md` and `cards.md`, and
   names its sources.
+- [ ] 8.5 Write `C/follow-up-idea-smaller-cards.md`: the idea of a card
+  small enough for one tool result. It holds the owner's idea of
+  2026-11-19, word for word ("Another idea is to give the steps one at a
+  time"); the finding of task 1.2; and the numbers the runs give: for
+  each card its bytes, its parts and the calls it took. It recommends
+  nothing and creates no improvement packet. Proof: the file holds the
+  numbers from `cards.md` and names its sources.
 - [ ] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
   `evidence.md`, with the items the proposal lists. Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and

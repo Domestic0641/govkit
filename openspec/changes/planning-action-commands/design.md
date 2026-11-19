@@ -53,7 +53,8 @@ Nothing below was run against a model.
   tool result message, and a handler may return `content`, which replaces
   the result. Pi's shell tool cuts its output to the last 2,000 lines or
   50 KB before the event. So a handler should be able to put a card of
-  108 KB in place of a short result. This is read in the documentation
+  108 KB in place of a short result. (Task 1.2 later showed that it can,
+  and that the bridge then refuses the result; see D10.) This is read in the documentation
   and is proven live first (task 1.2).
 - **Pi's compaction** (`docs/compaction.md`, `docs/settings.md`): it runs
   on `/compact`, or when the context passes the window less
@@ -77,7 +78,7 @@ Nothing below was run against a model.
 ## Goals and non-goals
 
 **Goals:** the outcome of roadmap item C3b and its proofs, with card
-delivery as the owner confirmed it.
+delivery as the owner decided it at Plan Review round 3 (D10).
 
 **Non-goals:** launches, `research.execute` delegation, a Paseo workspace
 for each target and the `session find` overview (S); `change.write` and
@@ -100,7 +101,6 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
                                        take a route of the action the session is in
 osgk <action> --part <n>               one part of the card last made for this session
   --full     print every rule in full
-  --parts    deliver in parts even where direct delivery is available
 ```
 
 Everything specific to an action comes from F through
@@ -196,7 +196,7 @@ calling session is the planner session, or there is none, it goes on.
   takes it,** and each `--decided` option that route needs. For
   `meaning written` the line says that it may be run from the primary
   checkout or from the change's worktree;
-- how the card was delivered (D10), and how to print a rule again
+- the number of parts the card comes in (D10), and how to print a rule again
   (`./osgk rule <id>`).
 
 **The open items** fill their slot with four parts, each with a count:
@@ -461,57 +461,49 @@ the action command of the next action rewrite it for the change; that is
 
 ### D10. How a card reaches the session
 
-The owner's decision (confirmed meaning, message 5): the command writes
-the card to the session's request folder, and the Pi extension puts it
-in the result whole. Parts are the fallback.
+**The owner's decision at Plan Review round 3** (2026-11-19, "Drop
+direct"): a card is delivered in parts, as plain output of the command.
+The Pi extension takes no part in it and goes back to what C3a built
+(version `osgk-session-store/1`, storage only).
 
-**Direct.** When the session's request folder has a `ready` file written
-by an extension that delivers cards, the command writes the card as
-`card-<n>.md` in that folder and prints only:
+**Why.** The owner first confirmed direct delivery: the extension put
+the whole card in place of the command's result. Task 1.2 showed that
+the bridge refuses one tool result of a card's size, although Pi's
+record holds it. So the model did not receive the card, and `given`
+counted rules the model never read. Parts of at most 40,000 bytes
+arrived whole (`evidence.md`, "Task 1.2").
 
-```
-osgk-card: card-<n>.md
-card not delivered: if you can read this line, run: ./osgk <action> --part 1
-```
-
-The extension's `tool_result` handler, after it has applied the
-requests, replaces a result only when all of these hold: the result is
-the shell tool's; its first line is `osgk-card: <name>`; the name
-matches `card-<digits>.md`; and the file is the newest card file in this
-session's own request folder. Then the handler returns the file's text
-as the result's whole content. It leaves the file for `--part`. In every
-other case it returns what it does today, so a later tool result that
-merely shows such a line (a file read, a search) is left alone.
-
-**What the extension is now.** It stores a session's state and delivers
-a card file an `osgk` command wrote for that session. It still checks no
-label, reads no rule, decides nothing and registers no tool or command.
-Its version line becomes `osgk-session-store/2`, which is how the
-command knows it delivers cards.
-
-**Parts.** In a session with no such extension, or with `--parts`, the
-command prints part 1. `--part <n>` prints part n of the same card file.
-A part is at most 40,000 bytes and 1,500 lines, cut at a line end and
-before a heading where one is near. Each part begins `part <n> of <m>`
-and ends with the exact command for the next part, or with
-`card complete`. A rule's heading and its text are never split across
-parts, so `given` counts the rule.
-
-**Which way.** The run block says `delivery: direct, whole card, <bytes>
-bytes` or `delivery: parts, <m> parts`. With direct delivery the agent
-sees the two lines above only when delivery failed, and they tell it
-what to run.
-
-**Detection is unchanged.** `given` reads tool results in the session's
-record. Task 1.2 proves that the record holds the card the extension put
-in, not the two lines.
-
-**The card file** is replaced by the next card for the session and
+**The card file.** At a start the command writes the card as
+`card-<n>.md` in the session's request folder, so that every part comes
+from the same text. The next card for the session replaces it, and it is
 removed with the request folder.
 
-*Not chosen:* a message injected by the extension, and a kit tool
-(message 5 gives the reasons). *Not in this change:* an extension that
-adds and removes rules in the context (message 7).
+**Parts.** The command prints part 1. `--part <n>` prints part n of the
+same card file. A part is at most 40,000 bytes and 1,500 lines, cut at a
+line end and before a heading where one is near. A rule's heading and
+its text are never split across parts, so `given` counts the rule.
+
+**What a part says.** Each part begins with:
+
+```
+part <n> of <m>: this card is not complete until a part ends "card complete"
+```
+
+Each part but the last ends with the exact command for the next part,
+and the last ends `card complete`. The agent is meant to run each
+next-part command without being asked. SETUP-OK proves that it does.
+
+**The run block** says `delivery: <m> parts`.
+
+**Detection is unchanged.** `given` reads tool results in the session's
+record, and with parts the record holds what the model received.
+
+*Not chosen:* delivery through the extension (it fails on the test
+pair), a message injected by the extension, and a kit tool (message 5
+gives the reasons for the last two). *Not in this change:* an extension
+that adds and removes rules in the context (message 7), and cards small
+enough for one tool result, among them the owner's idea of giving the
+steps one at a time (task 8.5 records it).
 
 ### D11. The install, the test environment and the entry point
 
@@ -593,12 +585,11 @@ stub `paseo`). It checks:
    parts of the open items on a first run and on a re-entry with a routed
    line, a follow-up and a changed entry, and each fact slot of D5; rules
    held by the fixture session print in one line and the others in full;
-4. **delivery:** the extension, with a stand-in for Pi's API, replaces a
-   shell result whose first line names the newest card file, and still
-   applies requests; it leaves alone a result of another tool, a card
-   line that is not the first line, a name outside the folder or of
-   another form, and an earlier card file; the parts are within the
-   limits, rejoin to the card byte for byte and split no rule;
+4. **delivery:** the parts are within the limits, rejoin to the card
+   file byte for byte once their first and last lines are taken off, and
+   split no rule; each begins with its part line and ends with the next
+   command or `card complete`; `pi/session-store.js` is byte for byte
+   the file at the base;
 5. **the route commit:** one commit with the trailers of schema §7;
    `Osgk-Writes` equal to the entries the commit adds; `route: pending`
    filled; a route with no draft, which commits nothing; a moved `ideas`
@@ -632,8 +623,8 @@ stub `paseo`). It checks:
 12. **no harness name** in the new scripts and modules, as C3a's group 9
     checks.
 
-It exits 1 on any problem. `check-session`'s extension cases are updated
-for version 2. No file is added under `tests/`.
+It exits 1 on any problem. `check-session` is as at the base. No file is
+added under `tests/`.
 
 ### D14. The design text this change edits
 
@@ -645,8 +636,8 @@ The drafts give the words. In short:
 - S: §1 says how one call does the lifecycle's first three steps; §7
   says who writes the commit id of a `became` disposition; §8b says how
   a card reaches the session.
-- HA: the Pi table's line for the extension, and one new line for card
-  delivery.
+- HA: one new line for card delivery. The line for the extension is
+  not changed.
 - TE and `K/README.md`: the reset, the three checks, the new tools.
 
 No rule's Statement, Summary or `Applies` value changes, and no action's
@@ -656,11 +647,12 @@ steps or routes change.
 
 Execution stops, records what it found and returns to the planner when:
 
-1. the session record does not hold the whole card after the extension
-   replaced the result, or `given` does not count its rules (task 1.2);
-2. Pi or the bridge cuts or refuses a tool result of a card's size;
-3. a fix to card delivery would need the extension to check a label,
-   read a rule or decide anything;
+1. the parts in the session record do not rejoin to the card, or
+   `given` does not count its rules;
+2. Pi or the bridge cuts or refuses a part, or the agent does not fetch
+   the further parts unasked in SETUP-OK;
+3. a fix to card delivery would need a change to the Pi extension or to
+   a rule's words;
 4. a template refuses an entry that D7, D8 or D9 writes, and the fix
    would change a template, a rule or an action's steps or routes;
 5. `commitFiles` cannot make a commit that D8 or D9 needs without a
@@ -697,7 +689,7 @@ they are.
 | A `pasted` rule in one line on a later card | Preserve claim: no rule is missed because it was shown in one line | Observed in the A runs and reported (Automated Evidence 16); no bar, as the owner confirmed |
 | A card after a compaction | Change claim C: the rules the session lost are printed in full again | Automated Evidence 15, one run or its fallback |
 | The cards without the step legend | Preserve claim: the agent reads step types, review steps, properties and routes correctly | Observed in every run (Automated Evidence 16); a misreading returns to the owner |
-| The two lines of a failed direct delivery, and the part headers | New text, read only when delivery fell back | Task 1.2 and the checker; no separate claim |
+| The first and last line of each part | New text, read with every card. The agent must run the next-part command unasked | SETUP-OK (Automated Evidence 2) and every counted run |
 | The usage and contract text of the new commands | New text, read when a command is run | Automated Evidence 3; no separate claim |
 | F without seven "Not built yet" paragraphs | The cards now show each helper's first paragraph only, which the as-built sizes already assume | Automated Evidence 9; part of claim A |
 
@@ -770,7 +762,7 @@ The documentation is K's own, written to the rules of
 | How one call commits a route and starts the next action | Builders of S and C4 | S §1, after the lifecycle diagram | Add one paragraph | Drafts §6 | Automated Evidence 9 |
 | Who writes a `became` disposition's commit | Builders of C4 | S §7, "Where a commit lands" | Add one sentence | Drafts §6 | Automated Evidence 9 |
 | How a card reaches the session | Builders of S and of other adapters; the owner | S §8b, one new paragraph | Add | Drafts §7 | Automated Evidence 9 |
-| What the Pi extension does, and what is proven | Builders of S | HA, the Pi table | Reword one cell; add one line | Drafts §8 | Automated Evidence 10 |
+| How a card passes the harness's limit on one result, and what is proven | Builders of S | HA, the Pi table | Add one line | Drafts §8 | Automated Evidence 10 |
 | Reset, checks and faults of a test environment | Builders of every later item that runs v2 live | TE, parts 3, 5 and 6 | Update | Drafts §9 | Task 6.2 rebuilds and resets T by following it |
 | The tools | Whoever runs K's tools | `K/README.md`: "What is here", "The session and the test environment" | Add rows; update the `osgk help` listing; add a short section "Actions" | Drafts §10 | A read at Change Review |
 | Root and kit documentation | None affected | — | NONE: K is outside the payload and no kit behaviour changes | — | Automated Evidence 17 |
@@ -782,12 +774,14 @@ The README says only what each tool does.
 
 ## Risks and trade-offs
 
-- **Direct delivery rests on documented Pi behaviour.** *Mitigation:*
-  task 1.2 proves it with one cheap session before anything is built on
-  it, and parts are built as the fallback.
-- **The extension is no longer storage-only.** The owner chose this. It
-  is kept to one narrow act, and the checker shows that it reads nothing
-  but a named card file in the session's own folder.
+- **A card costs three or four calls.** The owner accepted this at Plan
+  Review round 3. The runs record the calls for each card, and task 8.5
+  records the idea of smaller cards.
+- **The agent may not fetch the next part unasked.** In task 1.2's
+  session it ran the parts when asked, and once declined a command that
+  a tool result printed. *Mitigation:* each part says in its first line
+  that the card is not complete, and SETUP-OK proves the behaviour
+  before any counted run.
 - **An A run is long.** Four cards, three owner approvals and five
   commits in one session. A defect late in a run costs the whole run.
   *Mitigation:* the whole pass with no model (D13, group 9), one early

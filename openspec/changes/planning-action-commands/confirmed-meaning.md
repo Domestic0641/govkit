@@ -158,6 +158,27 @@ So, as presented in that return:
    recorded as waived, not passed. The base is local `main` at
    `13a1a5a31`; no fetch was made.
 
+## The owner's decision at Plan Review round 3
+
+Task 1.2 returned to the planner: the bridge refuses a tool result of a
+card's size, so the model did not receive a card the extension put in
+whole (`plan-review.md`, round 3). The planner showed three options,
+then explained the first and a smaller variant of it: drop direct
+delivery, restore the extension to what C3a built, and deliver every
+card in parts. The owner answered on 2026-11-19, word for word:
+
+> Drop direct . Another idea is to give the steps one at a time .
+
+So:
+
+- **Card delivery is in parts only.** This replaces point 3 of "What
+  the confirmation covers" and the decision of message 5. The Pi
+  extension is not changed by this change.
+- **Automated Evidence 2** proves a card whole in parts, not in one
+  call.
+- **Steps one at a time** is recorded as a follow-up idea (task 8.5).
+  It is not built here.
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received

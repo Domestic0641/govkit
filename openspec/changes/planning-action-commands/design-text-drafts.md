@@ -151,22 +151,16 @@ with:
 **After the paragraph that begins `**How the command knows.**`,** add this
 paragraph:
 
-> **How a card reaches the session whole.** A harness may cut a command's output, and a card is larger than Pi's shell tool keeps. So an action command does not rely on its own output. Where the adapter can replace a command's result, the command writes the card as a file in the session's request folder and prints one line that names it, and the adapter puts the whole card in place of the result. The adapter delivers only a card file that an `osgk` command wrote for that session: it checks no label, reads no rule and decides nothing. Where the adapter cannot do this, or did not, the command prints the card in numbered parts, each under the harness's limit. Each part ends with the exact command for the next, and the last says that the card is complete. The card's run block says which way it was delivered. Change `planning-action-commands` (roadmap item C3b) built both ways (owner, 2026-11-19).
+> **How a card reaches the session whole.** A harness may cut or refuse a command's output, and a card is larger than one tool result may be. So an action command prints the card in numbered parts, each under the harness's limit. Each part says in its first line that the card is not complete, and ends with the exact command for the next part; the last says that the card is complete. The card's run block gives the number of parts. Change `planning-action-commands` (roadmap item C3b) first built delivery of the whole card through the adapter, which put the card in place of the command's result. The harness's record then held the card, but the model's bridge refused a result of that size, so the model did not receive it and the record of rules held was wrong. The owner dropped that way on 2026-11-19.
 
 ## 8. HA: the Pi table
 
-**The row `session-label` / "Write the label and the name from inside the
-session".** In the cell "What Pi provides", replace:
+**Add one row directly below the row `session-label` / "Write the label
+and the name from inside the session":**
 
-> A kit extension that only stores: it applies
+> | An action command | Give the session a card that is larger than one tool result may be | Nothing beyond the shell tool. The command prints the card in parts of at most 40,000 bytes; the shell tool keeps 50 KB of output, and the bridge to the model took each part whole | `extensions.md` › "tool_result" for the shell tool's limit | *(the status, by the rule below)* |
 
-with:
-
-> A kit extension that stores, and delivers a card file (the row below): it applies
-
-**Add one row directly below it:**
-
-> | An action command | Put a card that is larger than the shell tool keeps into the command's result, whole | The kit extension's `tool_result` handler returns `content`, which replaces the result. The command leaves the card as a file in the session's request folder and prints one line that names it. The shell tool cuts its output before the event, and the handler's content is not cut | `extensions.md` › "tool_result" | *(the status, by the rule below)* |
+The row for the extension is not changed.
 
 **The rule for a status cell** is C3a's, as its Change Review corrected
 it (`C3a/design-text-drafts.md`, section 6). For the new row and for each
@@ -207,9 +201,8 @@ edit.
 
 - **"What is here":** one row for each new script (`bin/action.mjs`, the
   six helper scripts, `bin/check-actions.mjs`), each saying in one
-  sentence what it does; the row for `pi/session-store.js` becomes:
-
-  > The kit's Pi extension. It stores a session's state in the Pi session and puts a card file that an `osgk` command wrote for the session into that command's result. It does nothing else.
+  sentence what it does. The row for `pi/session-store.js` is not
+  changed.
 
 - **"The session and the test environment":** the `osgk help` listing is
   replaced by the command's real output, and the checker line gains
@@ -218,6 +211,6 @@ edit.
   forms of `osgk <action>` (design D1); what a start does and what a
   route does, in one short list each; that the four planning actions are
   built and which routes stop at an action that is not built; and that a
-  card is delivered whole through the extension, or in parts.
+  card is delivered in parts.
 
 The README repeats no rule of F or S and links to them.

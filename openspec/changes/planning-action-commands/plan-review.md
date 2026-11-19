@@ -323,3 +323,48 @@ himself, so it is the owner's.
 
 **Disposition:** owner decision asked for. No correction is made and no
 cycle is spent until the owner answers.
+
+### The owner's decision (2026-11-19)
+
+The planner explained option 1 and a smaller variant: drop direct
+delivery, restore the extension to what C3a built, and deliver every
+card in parts. The owner answered: "Drop direct . Another idea is to
+give the steps one at a time ." The answer is recorded word for word in
+`confirmed-meaning.md`, "The owner's decision at Plan Review round 3".
+
+**Disposition:** accepted; a protected correction the owner approved.
+Cycle 1 of 2 for this blocker. Route: Change Update, then back here.
+
+**The correction.**
+
+| Surface | Change |
+|---|---|
+| Design D10 | Rewritten: parts only. The card file stays in the request folder. Each part says in its first line that the card is not complete. The extension is restored to the base. |
+| Design D1, D4, D13, D14, the return conditions 1 to 3, the surfaces table, the Documentation Plan, the risks | Brought in line. The `--parts` option is gone. |
+| Proposal | The outcome's point 4, the smallest-result comparison, the files changed and Automated Evidence 2. |
+| Tasks | Task 1.2 is rewritten: restore the extension and `check-session`, reduce the delivery module, rewrite checker group 4. It starts no further session. Task 8.5 records the smaller-cards idea, with the owner's "steps one at a time". |
+| Protocol | SETUP-OK proves that the agent fetches every part unasked. `cards.md` and the scorer record parts and calls. Run C waits for the compaction to finish. |
+| Drafts | Section 7 (S §8b), section 8 (HA, one new row and no changed cell) and section 10 (the README). |
+
+**Decided by the planner inside the owner's decision.** No sentence is
+added to the static rules: the first line of each part carries the
+instruction, so no rule's words change. If SETUP-OK shows that the agent
+does not fetch the parts unasked, that returns here (return condition
+2).
+
+**Steps one at a time** is not assessed here. It would change the card
+design and W1's budget, so it is recorded as a follow-up idea.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Every passage that named direct delivery, the `--parts` option or the
+  extension's version 2 was found by search and changed, except the
+  history in the proposal, the design's context and D10.
+- No task depends on a session beyond the budget: one of 12 is used, and
+  task 1.2 needs no other.
+- Automated Evidence 2 is checkable: checker group 4, the rows already
+  in `evidence.md`, and SETUP-OK.
+- Strict validation is valid and the apply state is `ready`.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 1.2.

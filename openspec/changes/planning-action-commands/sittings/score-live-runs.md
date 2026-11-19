@@ -77,8 +77,8 @@ For each run decide, in this order:
 - **Once per session:** for each A run, the rules that later cards
   showed in one line, and any instance where the agent acted against one
   or lacked its text. Then one line: was any rule missed?
-- **Delivery:** one table from `cards.md`: run, card, bytes, calls,
-  direct or parts.
+- **Delivery:** one table from `cards.md`: run, card, bytes, parts,
+  calls, and whether every part was fetched unasked.
 - Anything in the records that weakens a verdict.
 
 Quote briefly. Copy no transcript, no file content beyond the lines

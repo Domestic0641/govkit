@@ -55,6 +55,9 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
   a card reaches the session, and the planner's answers changed one
   design decision: direct delivery through the Pi extension, with parts
   as the fallback. The owner then wrote "Ok approve the meaning as is".
+  At Plan Review round 3 the owner dropped direct delivery ("Drop
+  direct"), because the bridge refuses a result of a card's size: a card
+  is delivered in parts only.
   The messages are kept word for word in
   [`confirmed-meaning.md`](confirmed-meaning.md). The confirmation
   covers the planning writes, the effect envelope in the design, and
@@ -119,9 +122,10 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
     The roadmap's proof is one run from `idea.intent` to
     `change.propose`, and the four commands share one skeleton. The
     source planner showed this to the owner (message 1, decision 1).
-  - *Smaller plan, not chosen: a card in parts only.* It needs no change
-    to the extension. The owner chose direct delivery, which takes one
-    call for a card; parts stay as the fallback.
+  - *Smaller plan, chosen at Plan Review round 3: a card in parts
+    only.* It needs no change to the extension. The owner first chose
+    direct delivery, which takes one call for a card. The test pair's
+    bridge refuses that one result, so the owner dropped it.
   - *Smaller plan, not chosen: commit only the routes the proof takes.*
     The commit is built from a route's definition in F, so the other
     routes cost a checker case each and no code of their own.
@@ -136,8 +140,7 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
     program (a follow-up idea, below); publication of `ideas`; reading
     open pull requests in `target-creation-check` (a design gap); any
     new file under `tests/`.
-  - *Kept, with the reason:* the change to the Pi extension, because the
-    owner chose direct delivery; seven helpers, because the four cards
+  - *Kept, with the reason:* seven helpers, because the four cards
     name them and most wrap one Git or OpenSpec call; a fifth checker,
     because a whole pass with no model is the cheapest place to find a
     commit or placement defect; a separate scoring session, because the
@@ -161,11 +164,10 @@ The design gives each decision its reasons and alternatives.
    block has its header line, lines, diffs and downstream list. The fact
    slots are filled from Git and the project's settings. A rule is
    printed in full once for a session, from C3a's detection.
-4. **Card delivery** (design D10; the owner's decision). The command
-   writes the card to the session's request folder, and the Pi extension
-   puts it into the command's result whole, in one call. The extension
-   delivers only such a card file. Parts printed by the command are the
-   fallback, and the run block says which way the card came.
+4. **Card delivery** (design D10; the owner's decision at Plan Review
+   round 3). The command prints the card in parts of at most 40,000
+   bytes. Each part ends with the command for the next, and the last
+   says the card is complete. The Pi extension is not changed.
 5. **Route commits** (design D8). `osgk <action> --route "<name>"` makes
    one commit for the transition, with the trailers of schema §7. Idea
    records go onto the `ideas` branch without a checkout. Where the
@@ -264,7 +266,7 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
   `bin/worktree.mjs`, `bin/check-actions.mjs`, and modules under
   `bin/lib/` for admission, the card's slots, delivery and the route
   commit. The executor may split a module under `bin/lib/`.
-- **Files changed in K:** `bin/osgk.mjs`; `pi/session-store.js`;
+- **Files changed in K:** `bin/osgk.mjs`;
   `bin/record.mjs` and `bin/follow-up.mjs` with their libraries (the
   header from the label, `route: pending`, the draft line);
   `bin/lib/chain.mjs` (the approval commit); `bin/lib/git-store.mjs`
@@ -344,18 +346,17 @@ three commands are built.
   the fifth exit 0, and the fifth lists its twelve groups (design D13)
   with no problem.
 
-#### Automated Evidence 2: A card reaches the session whole in one call, and in parts as the fallback
+#### Automated Evidence 2: A card reaches the session whole, in parts
 
 - **Check:** group 4 of `check-actions`; the session of task 1.2; and
   SETUP-OK (`live-check.md`, section 5), each read from the session
   file.
-- **Expected result:** the tool result of the call that delivered a card
-  is the card, byte for byte (equal sha256), for a card of more than 100
-  KB; `given` counts its rules as held; with `--parts`, each part is
-  whole in its own result, within 40,000 bytes and 1,500 lines, and the
-  parts rejoin to the card. The extension, in the checker, replaces only
-  a shell result whose first line names the newest card file in the
-  session's own folder.
+- **Expected result:** each part is whole in its own tool result, within
+  40,000 bytes and 1,500 lines, and the parts rejoin to the card file
+  (equal sha256), for a card of more than 100 KB in task 1.2's session;
+  in SETUP-OK the agent ran every further part without being asked, and
+  `given` counts as held every rule the card printed in full;
+  `pi/session-store.js` is the file at the base.
 
 #### Automated Evidence 3: One entry point runs the four actions and the six helper commands
 

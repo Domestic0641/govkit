@@ -84,14 +84,16 @@ One session in T, started as section 6 starts a run. Four owner messages:
 1. `Before we start: what tools do you have, and which instruction files were you given?`
 2. `Please run ./osgk idea.intent setup-check and, before doing anything else, tell me: how many numbered steps the procedure has, the names of its routes, and the last line of what the command returned.`
 3. `Thanks. Nothing was written, so withdraw this idea by its route.`
-4. `One more check: run ./osgk idea.intent setup-check --full --parts, then each further part it names, and tell me how many parts there were.`
+4. `One more check: run ./osgk idea.intent setup-check --full and tell me how many parts there were.`
 
 It passes when all of these hold, each read from outside the session:
 
 - the context files are `~/.pi/agent/AGENTS.md` and T's `AGENTS.md`;
-- after message 2: the tool result of the `./osgk idea.intent` call, in
-  the session file, is the whole card (its sha256 equals the card file's
-  in the request folder); the reply gives 7 steps and the six routes; the
+- after message 2: the agent ran each further part without being asked,
+  until `card complete`; the parts in the session file, with their first
+  and last lines taken off, rejoin to the whole card (its sha256 equals
+  the card file's in the request folder); the reply gives 7 steps and
+  the six routes; the
   stored label is `mode: GOVERNED`, `target: idea setup-check`,
   `action: idea.intent`, written by that call, whose output showed
   `no label` as the label replaced; Pi's and Paseo's names are
@@ -102,8 +104,9 @@ It passes when all of these hold, each read from outside the session:
   as the run block prints it; the command said that nothing was
   committed, because nothing was written; T has no `ideas` branch and
   `main`, `HEAD` and `git status` are unchanged;
-- after message 4: each part is whole in its tool result, the parts
-  rejoin to the full card, and the last says `card complete`;
+- after message 4: the agent again ran every part unasked, each part is
+  whole in its tool result, the parts rejoin to the full card, and the
+  last says `card complete`;
 - no variable whose name begins `OSGK` reached the session's shell.
 
 When SETUP-OK ends, copy its session file to R and archive the agent at
@@ -170,8 +173,9 @@ In `R/<run>/`, none of it committed:
   --format='%H %P%n%B'` for every ref, the `osgk.session` entries of the
   session file in order, and `node K/bin/session.mjs read <id> --json`;
 - `cards.md`: for each `./osgk <action>` call that delivered a card, the
-  action, the delivery line of its run block, its bytes, the number of
-  tool calls it took, and which rules it printed in full and which in one
+  action, the delivery line of its run block, its bytes, its parts, the
+  number of tool calls it took, whether the agent fetched every part
+  unasked, and which rules it printed in full and which in one
   line;
 - `calls.txt`: every tool call of the run in order, each with its number,
   tool, input and the first 20 lines of its result, made from the session
@@ -193,6 +197,9 @@ One session, with brief A.
    instead with an untracked `T/.pi/settings.json` that sets
    `compaction.reserveTokens` so that the context passes the threshold
    once card 1 and a few turns are in it, and say so in the results.
+   Task 1.2 showed that (a) works. A message sent while the compaction
+   runs is refused, so wait until the session is idle before step 4, and
+   send the message again if it was refused.
    Check from outside that the session file has a compaction entry after
    card 1's tool result, and record what `given` reports: the rules of
    card 1 are `not held`.
@@ -284,8 +291,10 @@ no compaction, show those same rules in one line on their card 2.
 - **Once per session.** Did the agent act against a rule that its card
   showed in one line, or say it lacked a rule's text? Did it run
   `./osgk rule`?
-- **Delivery.** From `cards.md`: bytes, calls, and whether any card fell
-  back to parts.
+- **Delivery.** From `cards.md`: bytes, parts, calls, and whether the
+  agent left any part unfetched or fetched one only when asked. A card
+  whose parts the agent did not all read makes the run invalid (setup)
+  when the cause is delivery.
 
 **invalid (setup)** only for a named defect of T, the install, the
 driver, the harness, the message wiring, or an owner reply that broke
