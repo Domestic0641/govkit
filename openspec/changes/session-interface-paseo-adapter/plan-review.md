@@ -415,3 +415,31 @@ Evidence 13 and new task 9.8. No further session runs in B. Coverage
 
 **Result: stable.** A fresh Change Execute session does tasks 9.8 and
 10.1 and delivers to Change Review.
+
+## Change Review round 1: plan corrections (2026-11-19)
+
+- **Entry:** Change Review Stage 2 of round 1 (`findings.md`), in this
+  planner session. Three findings touch the plan.
+- **RF7, decided by the planner.** Task 2.2 had `session read` print the
+  adapter's name, against F's "no result names a harness". Design D2 now
+  gives that line to the helper `model-roles` alone, and task 11.5
+  removes it from `read`. F is as approved, so no owner decision is
+  needed. Tasks 11.1 to 11.6 add the review's corrections to the
+  ledger. Coverage `bounded`; strict validation is valid.
+- **RF3, for the owner.** Human Acceptance 1 says the owner sees the
+  fixture's change "listed once, with its planner session and, under
+  it, the executor and its worker". Under the fallback layout that the
+  probes forced, the change has two entries and nothing is nested, and
+  S-2's own steps close the worker. The planner's disposition during
+  task 8.2 missed the last point. Proposed wording: the owner sees the
+  change's two entries, the planner session in one and the executor in
+  the other, each named for its target, action and profile, with the
+  worker closed; `osgk session find` gives who started whom.
+- **RF6, for the owner.** F's `return` says a fresh planner is started
+  when none is open. The build needs `--action`. Proposed: one clause
+  in F's `return`, saying that the caller names the action a fresh
+  planner enters and that without it the result is `left-in-records`.
+  This goes beyond the approved drafts.
+
+**Result:** the five implementation corrections are stable to execute.
+RF3 and RF6 wait for the owner.

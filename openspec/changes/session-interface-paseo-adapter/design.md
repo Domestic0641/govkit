@@ -138,8 +138,10 @@ that also holds `launch-approval` (D3). Its values are `paseo` and `pi`.
 The most specific layer that sets it wins. With no layer setting it, the
 adapter is detected as C3a built it: Paseo when the caller's environment
 carries Paseo's agent id, otherwise Pi alone when it carries Pi's session
-id. `osgk session read` prints the adapter and whether it was set or
-detected. Under `pi`, the operations this change builds return
+id. The helper `model-roles` prints the adapter and whether it was set
+or detected. `osgk session read` does not, because F lets no result of
+`session` name a harness (corrected after Change Review round 1, RF7;
+the first plan had `read` print it). Under `pi`, the operations this change builds return
 `refused`, with the reason that the adapter is not built.
 
 The setting sits with `launch-approval` because both are settings of an

@@ -1,0 +1,92 @@
+# Change Review findings: session-interface-paseo-adapter
+
+## Round 1 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, from Change Execute's complete delivery, by the
+  helper's return to the change's planner session.
+- **Placement:** branch `change/session-interface-paseo-adapter`, its
+  worktree, delivery `c48e3069c`, review baseline
+  `main@3c65c378a1b04342afbb7ab4a0afae8631e58a1c` (the merge base). The
+  default branch has since moved to `ace1d384f` by one commit that
+  touches nothing under `openspec-kit2/`. Change
+  `planning-action-commands` has not reached it.
+- **Diagnostics:** `openspec status` and `openspec instructions apply`:
+  `all_done`, 40 of 40.
+- **Round count:** round 1.
+- **Coverage and rigor:** `new`, the first complete delivery. Stage 1
+  isolated and read-only.
+- **Stage 1 reviewer:** `paseo-session: contained (pi-reviewer)`.
+  Requested and observed: `claude-bridge/claude-opus-5-5` at `high`,
+  from the change's model roles. Session `fbd1f995`. Result
+  `completed`, `review-collected`; validation found no problem;
+  repository post-check `completed`. The post-check cannot detect
+  pushes, writes outside the reviewed worktree, or changes to other
+  branches, worktrees or the stash. The result is usable.
+
+### Stage 1
+
+Seven Review Findings, no Feedback Items. The reviewer ran nothing and
+read the scores as recorded. Checked in this session at the delivery:
+the five checkers (`0 problems` each), strict validation (valid), the
+diff's 55 paths (all under `openspec-kit2/` or the change folder), and
+P (clean at `46aa3f71`). Each finding below was read against the files
+it names, and each holds.
+
+### Stage 2
+
+| Finding | Class | Disposition |
+|---|---|---|
+| RF1. The adapter document says the extension delivers with `pi.sendUserMessage` and marks it proven; the build delivers through a separate process and `paseo send` | Implementation and documentation | **Accepted.** Correction C1 |
+| RF2. Status cells claim "Proven by Sa" without a live observation, L1 contradicts the fallback, one correction rests on an unrecorded observation, and cells are run together or out of date | Documentation and evidence | **Accepted.** Correction C2 |
+| RF3. Human Acceptance 1 cannot be met as written (the change has two entries, nothing is nested, the worker is closed), and tasks 9.5 and 9.7 are ticked on a proof of three sessions when two are open | Plan defect | **Possible plan change.** The planner's disposition during task 8.2 was wrong: S-2's own steps close the worker, so three open sessions could never hold. Continues in Plan Review Stage 2; the criterion is the owner's |
+| RF4. LC-S1 passed, but the receiver piped `read` through `tail -60` and saw only the contract text, not the stopped session's fields | Evidence limit; design gap | **Accepted.** The verdict stands as scored. Correction C4 records the limit and a design gap. The limit goes into the acceptance summary |
+| RF5. Closing a planner archives the target's workspaces after counting labelled sessions only, so an unlabelled open session there could be archived | Implementation, against design D6 | **Accepted.** Correction C3 |
+| RF6. F's `return` promises `started-fresh` when no planner is open; the build needs `--action`, which F does not name | Plan defect | **Possible plan change.** The planner's choice after task 9.5 left F unchanged; the reviewer is right that every `--help` then prints an inaccurate contract. Continues in Plan Review Stage 2; a change to F beyond the drafts is the owner's |
+| RF7. `session read` prints the adapter's name, against F's "no result names a harness", and one README row is now wrong | Plan defect (task 2.2 asked for the line) and documentation | **Accepted.** The plan is corrected by the planner inside F as approved: design D2 and correction C5 |
+
+**Corrections for Change Execute** (tasks 11.1 to 11.6). No live
+session is started, `scores.md` does not change, and F does not change
+in these tasks.
+
+- **C1 (RF1).** In `K/docs/harness-adapters.md`, the Pi row "`return`,
+  the notice" and the Paseo row for the same need describe what is
+  built: at `agent_settled` the extension starts a process of the kit,
+  which waits until the harness reports the session idle and then
+  delivers through the adapter. Status "Corrected by Sa", citing
+  design gap P3 and probe 1. The header comment of
+  `K/pi/session-store.js` says the same and no longer lists
+  `sendUserMessage`. `evidence.md` 9.2's row is corrected by a new
+  entry, not by rewriting the old one. *Preserved:* the extension's
+  behaviour.
+- **C2 (RF2).** In the same document: the rows for the refusal on low
+  host memory, for seeing a stalled session, and the rename part of L3
+  say "checked without a live session" in place of "Proven by Sa"; L1's
+  Status says the change has two entries under the fallback; the
+  correction for the parent link says its observation in probe 2 was
+  not recorded (P2-3 and P2-4 are invalid); every Status cell ends its
+  earlier sentence before the new one; the out-of-date sentences in L7
+  and in the `start` label row are removed. The word-for-word check of
+  Automated Evidence 11 is run again for this document and recorded.
+- **C3 (RF5).** `archiveTargetWorkspaces` archives a workspace only
+  when no open agent is in that workspace, labelled or not, and keeps
+  it, with the reason, when it cannot tell. `check-interface` gains the
+  case of an unlabelled open agent in the target's workspace: nothing
+  is archived. L7's row says the same.
+- **C4 (RF4).** A new entry in `evidence.md` beside LC-S1 states the
+  limit in the scorer's words. `design-gaps.md` gains an entry: `read`
+  prints the command's whole text after the fields, so a receiver that
+  trims the output can lose the fields; interim: none; suggested
+  destination: Sb.
+- **C5 (RF7).** `session read` no longer prints the adapter, in text or
+  JSON; `model-roles` already prints it. Group 9 of `check-interface`
+  drops its exemption for that line. In `K/README.md`, the row for
+  `bin/check-session.mjs` again follows only what it checks.
+- **Completion:** the five checkers and strict validation pass at the
+  new tip, recorded in `evidence.md`; the delivery returns to this
+  review for a bounded round 2.
+
+**Result of round 1:** not ready for acceptance. Five corrections go to
+Change Execute under the plan's confirmed execution authority. RF3 and
+RF6 wait for the owner in Plan Review Stage 2.
