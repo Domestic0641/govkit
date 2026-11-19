@@ -423,7 +423,7 @@ removed: the first batch's records are evidence.
   needs from one sent later, and record the first in `cards.md`. Start
   no session. Proof: group 4 passes with the new line; the checkers are
   clean.
-- [ ] 7.10 Change the driver as the protocol's section 7 gives it for
+- [x] 7.10 Change the driver as the protocol's section 7 gives it for
   the second batch: `verify` and `cards.md` read the sources of its
   table; the driver copies every card file as it appears; the approval
   label is matched as the executor writes it; `cards.md` records each

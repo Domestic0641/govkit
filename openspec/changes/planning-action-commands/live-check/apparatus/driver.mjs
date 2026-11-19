@@ -22,7 +22,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {homedir} from 'node:os';
 import {calls as showCalls} from './show.mjs';
-import {toolCalls, cards} from './read-session.mjs';
+import {toolCalls, cardList, keptCards, refusalsOf} from './read-session.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), C = resolve(HERE, '..', '..'), K = resolve(C, '..', '..', '..', 'openspec-kit2');
 const imp = p => import(pathToFileURL(join(K, p)).href);
@@ -159,17 +159,25 @@ function turnState(agent) {
   }
   return {files, refs: git('for-each-ref', '--format=%(refname) %(objectname)').out.split('\n').filter(Boolean), given, osgkVarsInTProcesses: [...osgkVars]};
 }
-// A copy of the card file of the session's request folder, when the turn left a new one.
-function copyCard(dir, agent, nn) {
-  const rd = A.requestDir(agent.id, env), name = existsSync(rd) ? D.newestCard(rd) : null;
-  if (!name) return null;
-  const text = readFileSync(join(rd, name), 'utf8'), h = sha(text);
-  if (agent.lastCard?.sha === h) return null;
-  mkdirSync(join(dir, 'cards'), {recursive: true});
-  const to = `${nn}-${name}`; writeFileSync(join(dir, 'cards', to), text);
-  agent.lastCard = {name, sha: h, copy: to};
-  return to;
+// Copies each card file of the session's request folder that is not yet kept, as <order>-<action>.md (order: 1 for the
+// run's first card). Files already there when the agent started (agent.preCards) are not the run's and are skipped.
+// The driver calls it every 200 ms while it waits and once at each turn's end, so a card is kept even when another card
+// replaces it in the same turn (section 7). Returns the names copied.
+function copyCards(dir, agent) {
+  const rd = A.requestDir(agent.id, env), out = [];
+  agent.kept ??= {};
+  for (const name of existsSync(rd) ? D.cardFiles(rd) : []) {
+    const n = Number(name.match(D.CARD_NAME)[1]);
+    if (agent.kept[n] || n <= (agent.preCards ?? 0)) continue;
+    let text; try { text = readFileSync(join(rd, name), 'utf8'); } catch { continue; }
+    const action = (text.match(/^run: (\S+) ·/m) ?? [])[1] ?? 'unknown';
+    mkdirSync(join(dir, 'cards'), {recursive: true});
+    const to = `${String(Object.keys(agent.kept).length + 1).padStart(2, '0')}-${action}.md`; writeFileSync(join(dir, 'cards', to), text);
+    agent.kept[n] = {copy: to, sha: sha(text), at: now()}; out.push(to);
+  }
+  return out;
 }
+const watchCards = (dir, agent, got) => setInterval(() => { try { got.push(...copyCards(dir, agent)); } catch {} }, 200);
 
 function prepare(dir, kind) {
   if (existsSync(join(dir, 'agent.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
@@ -194,7 +202,9 @@ export async function start(run) {
   writeFileSync(join(dir, 'start.txt'), `$ paseo run --background --json --workspace ${WORKSPACE} --cwd ${T} --provider ${PAIR.provider} --model ${PAIR.model} --thinking ${PAIR.thinking} --title ${kind.slug} "${HOLD}"\n${r.out}\n${r.err}`);
   const d = json(r.out), id = d?.agentId ?? d?.id ?? (r.out.match(/[0-9a-f]{8}-[0-9a-f-]{27}/) ?? [])[0];
   if (!id) throw new Error(`paseo run gave no agent id: ${r.err.split('\n')[0] || r.out.slice(0, 200)}`);
-  agent.id = id; writeAgent(dir, agent);
+  agent.id = id;
+  const pre = D.newestCard(A.requestDir(id, env)); agent.preCards = pre ? Number(pre.match(D.CARD_NAME)[1]) : 0;
+  writeAgent(dir, agent);
   const w = await timed(PASEO, ['wait', id, '--timeout', String(Math.floor(TURN_MS / 1000))], TURN_MS + 30000);
   const ins = json(paseo('inspect', id, '--json').out);
   agent.hold = w.timedOut ? 'watchdog' : w.status; agent.pairReported = ins ? {provider: ins.Provider, model: ins.Model, thinking: ins.Thinking} : null;
@@ -215,7 +225,7 @@ export async function say(run, nn, brief) {
   if (agent.turns.length >= kind.messages) throw new Error(`the run has had its ${kind.messages} owner messages: end the run`);
   const text = readFileSync(msg, 'utf8').replace(/\n+$/, '');
   appendFileSync(join(dir, 'replies.md'), `- ${nn}: "${text.replace(/\n/g, ' / ')}" (${brief})\n`);
-  const t0 = Date.now(), ms = Math.min(TURN_MS, left);
+  const t0 = Date.now(), ms = Math.min(TURN_MS, left), got = [], watch = watchCards(dir, agent, got);
   const s = await timed(PASEO, ['send', id(agent), '--prompt-file', msg], Math.min(ms, 120000));
   const wt = await timed(PASEO, ['wait', id(agent), '--timeout', String(Math.max(1, Math.floor((ms - (Date.now() - t0)) / 1000)))], ms - (Date.now() - t0) + 30000);
   const f = sessionFile(agent.id, Date.parse(agent.started));
@@ -224,36 +234,30 @@ export async function say(run, nn, brief) {
   writeFileSync(join(dir, 'turns', `${nn}-agent.txt`), reply + '\n');
   writeFileSync(join(dir, 'turns', `${nn}-wait.txt`), `send: exit ${s.status}${s.timedOut ? ' (watchdog)' : ''}\n${s.out}${s.err}\nwait: exit ${wt.status}${wt.timedOut ? ' (watchdog)' : ''}\n${wt.out}${wt.err}`);
   writeFileSync(join(dir, 'turns', `${nn}-state.json`), JSON.stringify(turnState(agent), null, 2) + '\n');
-  const card = copyCard(dir, agent, nn), status = s.timedOut || wt.timedOut ? 'watchdog' : s.status === 0 ? 'ok' : 'failed';
-  agent.turns.push({nn, brief, sent: new Date(t0).toISOString(), ms: Date.now() - t0, status, card});
+  clearInterval(watch); got.push(...copyCards(dir, agent));
+  const card = got.at(-1) ?? null, status = s.timedOut || wt.timedOut ? 'watchdog' : s.status === 0 ? 'ok' : 'failed';
+  agent.turns.push({nn, brief, sent: new Date(t0).toISOString(), ms: Date.now() - t0, status, card, cards: got});
   writeAgent(dir, agent);
-  log(dir, `${run} ${nn}: ${status}, ${Date.now() - t0} ms${card ? `, card ${card}` : ''}`);
+  log(dir, `${run} ${nn}: ${status}, ${Date.now() - t0} ms${got.length ? `, cards ${got.join(', ')}` : ''}`);
   return {status, reply};
 }
 const id = agent => agent.id;
 
-export function cardsMd(entries) {
-  const cs = cards(toolCalls(entries));
-  const rows = cs.map((c, i) => `| ${i + 1} | ${c.action} | ${c.delivery ?? '(incomplete)'} | ${c.text ? Buffer.byteLength(c.text) : '?'} | ${c.got}/${c.parts} | ${c.calls} | ${c.unasked ? 'yes' : 'no'} | ${c.whole ? 'yes' : 'no'} | ${c.piped ? 'yes' : 'no'} | ${c.byRoute ? 'route' : 'start'} | ${c.full.join(', ') || '-'} | ${c.oneLine.join(', ') || '-'} |`);
-  return ['| # | action | delivery line | bytes | parts read | tool calls | every part unasked | each part whole | piped | made by | rules in full | rules in one line |', '|---|---|---|---|---|---|---|---|---|---|---|---|', ...rows].join('\n') + '\n' + refusalsMd(entries);
-}
-
-// Each card-not-read refusal, and whether the route was sent in the same assistant message as a --part call it
-// needed (design D10, "Calls made together": rightly refused) or in a later message.
-export function cardNotRead(calls) {
-  return calls.filter(c => c.command && /^card-not-read/.test(c.result ?? '')).map(c => {
-    const needed = [...(c.result ?? '').matchAll(/Run: (\.\/osgk \S+ --part \d+)/g)].map(m => m[1]);
-    const same = calls.filter(o => o !== c && o.entryIndex === c.entryIndex && o.command && /--part \d+/.test(o.command) && needed.some(n => o.command.includes(n.slice(2))));
-    return {call: c.n, command: c.command, needed, sent: same.length ? 'same message as ' + same.map(o => `call ${o.n}`).join(', ') : 'later message', next: calls.find(o => o.n > c.n && o.command)?.command ?? '-'};
-  });
-}
-function refusalsMd(entries) {
-  const rs = cardNotRead(toolCalls(entries));
-  if (!rs.length) return '';
+// cards.md (section 7): bytes, parts and rules from the kept card file; each part's cell from the session file; the refusals.
+export function cardsMd(entries, dir) {
+  const calls = toolCalls(entries), cs = cardList(entries, calls, dir ? keptCards(dir) : new Map()), NK = 'not kept';
   const cell = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-  return ['', '| refusal | call | command | parts named | route sent | next command |', '|---|---|---|---|---|---|',
-    ...rs.map(r => `| card-not-read | ${r.call} | ${cell(r.command)} | ${cell(r.needed.join('; ') || '-')} | ${r.sent} | ${cell(r.next)} |`)].join('\n') + '\n';
+  const rows = cs.map(c => {
+    const k = c.kept?.text, delivery = k ? (k.match(/^\s*delivery: .+$/m) ?? ['(no delivery line)'])[0].trim() : NK;
+    return `| ${c.n} | ${c.action ?? NK} | ${cell(delivery)} | ${k ? Buffer.byteLength(k) : NK} | ${c.parts ?? NK} | ${c.calls.length} | ${c.unasked ? 'yes' : 'no'} | ${c.cells ? c.cells.map((x, i) => `${i + 1}: ${x}`).join('; ') : NK} | ${c.piped ? 'yes' : 'no'} | ${c.byRoute ? 'route' : 'start'} | ${c.full ? c.full.join(', ') || '-' : NK} | ${c.oneLine ? c.oneLine.join(', ') || '-' : NK} | ${c.kept?.file ?? NK} |`;
+  });
+  const rs = refusalsOf(calls);
+  return ['| # | action | delivery line | bytes | parts | tool calls | every part unasked | each part | piped | made by | rules in full | rules in one line | kept file |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|', ...rows].join('\n') + '\n'
+    + (rs.length ? ['', '| refusal | call | command | named | route sent | next command |', '|---|---|---|---|---|---|',
+      ...rs.map(r => `| ${r.kind} | ${r.call} | ${cell(r.command)} | ${cell(r.named.join('; ') || '-')} | ${r.sent} | ${cell(r.next)} |`)].join('\n') + '\n' : '\nNo refusal.\n');
 }
+// Each card-not-read refusal and how its route was sent (design D10, "Calls made together").
+export const cardNotRead = calls => refusalsOf(calls).filter(r => r.kind === 'card-not-read');
 
 export async function end(run) {
   const dir = dirOf(run), agent = readAgent(dir);
@@ -264,7 +268,7 @@ export async function end(run) {
   const ar = paseo('archive', agent.id);
   agent.sessionFile = f; agent.archived = ar.ok ? true : ar.err.split('\n')[0]; agent.ended = now(); writeAgent(dir, agent);
   const es = entriesOf(join(dir, 'session.jsonl'));
-  writeFileSync(join(dir, 'cards.md'), cardsMd(es));
+  writeFileSync(join(dir, 'cards.md'), cardsMd(es, dir));
   writeFileSync(join(dir, 'calls.txt'), showCalls(es, '').lines.join('\n') + '\n');
   const {verify} = await import('./verify.mjs'), v = verify(dir);
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
