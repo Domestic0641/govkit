@@ -181,3 +181,15 @@ the policy treats other findings as blocking. The integration check did not run.
 
 Restoration: the prepared roadmap edit was restored to the entry bytes (`git checkout --`), `git status`
 clean. Nothing was archived, linked, synchronized or integrated. The change stays active.
+
+## Owner waiver: pre-archive whitespace gate
+
+Owner reply "waive" (2026-11-19) to the stop above, which offered choice 1: waive the pre-archive whitespace
+prerequisite for this change's completion, naming the 30 findings in `openspec-kit2/vendor/mermaid.min.js`
+and the risk that a later whitespace check may flag the same upstream bytes. Recorded as
+`pre-archive whitespace gate: waived` (not passed), for those 30 findings only. Review's finding is unchanged.
+The practice archive stopped at the whitespace step, so its spec-combination, merge-conflict and
+integration-check phases did not run. The change declares `skip_specs: true` with zero deltas, so no accepted
+spec is touched, and `main` equals the merge base. The pre-integration check is run on the completion tip
+instead (step 11) and recorded below. The saved failed rehearsal JSON (`/tmp/osgk-c/rehearsal.json`, with
+`syncedSpecs`) is used for the post-archive comparison.
