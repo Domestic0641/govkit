@@ -146,6 +146,16 @@ return to the planner.
   the agent at once, and `reset` and `check` T (Automated Evidence 8). A defect found here is fixed in this group, with a
   checker case. This session is one of the twelve.
 
+- [ ] 3.5 Change the first and last line of a part as design D10 gives
+  them (Plan Review round 4): the line count, the no-pipe instruction
+  and the command that prints the part again, in
+  `K/bin/lib/delivery.mjs`. Keep a part at or under 40,000 bytes and
+  1,500 lines with the longer lines. Update group 4 of `check-actions`
+  and any other checker case that reads the two lines. Start no session.
+  Proof: group 4 passes, with a case that the count in each part's first
+  and last line equals the part's lines, and that the parts with those
+  two lines taken off rejoin to the card; the checkers are clean.
+
 ## 4. `change.propose` creates the change on its own branch
 
 - [ ] 4.1 Write `K/bin/active-change-paths.mjs`,
@@ -222,7 +232,8 @@ return to the planner.
 - [ ] 6.1 Write the driver under `C/live-check/apparatus/`, from C3a's
   (`C3a/live-check/apparatus/`): start a session, send an owner message
   from a file and log it with its brief line, wait with the watchdogs,
-  take the snapshots of the protocol's section 7, make `cards.md` and
+  take the snapshots of the protocol's section 7 (with the copy of the
+  card file after each turn), make `cards.md` and
   `calls.txt` from the session file, and `verify`, which makes
   `verify.json` with the (m) rows of section 9. It drops the calling
   session's `PI_`, `PASEO_` and `OSGK_` variables from every command.

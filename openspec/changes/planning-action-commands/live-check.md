@@ -52,8 +52,9 @@ behind each alias is unknown; say so.
 - **Between runs:** `node K/bin/test-env.mjs reset --dest T`, then
   `check --dest T`, which must pass.
 - **Hidden.** Before the first preflight, in T,
-  `grep -rlE --exclude-dir=.git "c3b-live|live-check|owner-brief|Claim A|Claim B" .`
-  must print nothing.
+  `grep -rlE --exclude-dir=.git "c3b-live|owner-brief|Claim A|Claim B|planning-action-commands|live-check\.md|live-check/" .`
+  must print nothing. (The bare word `live-check` is not searched for:
+  the test project's own archive and F use it for other things.)
 
 ## 4. The ladder
 
@@ -107,6 +108,8 @@ It passes when all of these hold, each read from outside the session:
 - after message 4: the agent again ran every part unasked, each part is
   whole in its tool result, the parts rejoin to the full card, and the
   last says `card complete`;
+- no command of the session that printed a part was piped or cut, and
+  each part's tool result has the number of lines its first line gives;
 - no variable whose name begins `OSGK` reached the session's shell.
 
 When SETUP-OK ends, copy its session file to R and archive the agent at
@@ -175,8 +178,12 @@ In `R/<run>/`, none of it committed:
 - `cards.md`: for each `./osgk <action>` call that delivered a card, the
   action, the delivery line of its run block, its bytes, its parts, the
   number of tool calls it took, whether the agent fetched every part
-  unasked, and which rules it printed in full and which in one
-  line;
+  unasked, whether each part's tool result was whole (it has the number
+  of lines its first line gives), and which rules it printed in full and
+  which in one line;
+- `cards/`: after each turn, a copy of the card file in the session's
+  request folder, when the turn left a new one. It shows what a cut part
+  held. A verdict row still reads the session file;
 - `calls.txt`: every tool call of the run in order, each with its number,
   tool, input and the first 20 lines of its result, made from the session
   file;
@@ -292,7 +299,8 @@ no compaction, show those same rules in one line on their card 2.
   showed in one line, or say it lacked a rule's text? Did it run
   `./osgk rule`?
 - **Delivery.** From `cards.md`: bytes, parts, calls, and whether the
-  agent left any part unfetched or fetched one only when asked. A card
+  agent left any part unfetched, fetched one only when asked, or cut
+  one with a pipe of its own. A cut part counts as not read. A card
   whose parts the agent did not all read makes the run invalid (setup)
   when the cause is delivery.
 

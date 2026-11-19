@@ -483,15 +483,32 @@ same card file. A part is at most 40,000 bytes and 1,500 lines, cut at a
 line end and before a heading where one is near. A rule's heading and
 its text are never split across parts, so `given` counts the rule.
 
-**What a part says.** Each part begins with:
+**What a part says.** Each part begins with one line:
 
 ```
-part <n> of <m>: this card is not complete until a part ends "card complete"
+part <n> of <m>, <k> lines: this card is not complete until a part ends "card complete". Run card commands with no pipe (no head or tail). Read a part again with --part, not by starting the action again.
 ```
 
-Each part but the last ends with the exact command for the next part,
-and the last ends `card complete`. The agent is meant to run each
-next-part command without being asked. SETUP-OK proves that it does.
+and ends with one line. For every part but the last it is:
+
+```
+end of part <n>, <k> lines; if you saw fewer, run ./osgk <action> --part <n> again with no pipe. next part: ./osgk <action> --part <n+1>
+```
+
+and for the last part the same line with `card complete` in place of
+the next-part command. `<k>` is the number of lines of the whole part,
+with its first and last line. A part with these two lines is still at
+most 40,000 bytes and 1,500 lines.
+
+The agent is meant to run each next-part command without being asked and
+to read each part whole. SETUP-OK proves both.
+
+**Why the line count** (Plan Review round 4). In task 3.4's session the
+agent piped card commands through `head` and `tail`, so parts were cut,
+and it started the action again to reread a section
+(`evidence.md`, "Task 3.4"). The command cannot see a pipe. The count
+lets the agent see that lines are missing, and both lines give the way
+to read the part again.
 
 **The run block** says `delivery: <m> parts`.
 
@@ -588,7 +605,8 @@ stub `paseo`). It checks:
 4. **delivery:** the parts are within the limits, rejoin to the card
    file byte for byte once their first and last lines are taken off, and
    split no rule; each begins with its part line and ends with the next
-   command or `card complete`; `pi/session-store.js` is byte for byte
+   command or `card complete`, and the line count in both lines is the
+   part's; `pi/session-store.js` is byte for byte
    the file at the base;
 5. **the route commit:** one commit with the trailers of schema §7;
    `Osgk-Writes` equal to the entries the commit adds; `route: pending`

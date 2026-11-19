@@ -368,3 +368,86 @@ design and W1's budget, so it is recorded as a follow-up idea.
 
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 1.2.
+
+## Round 4 (2026-11-19): Execute escalation, task 3.4
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute, an automatic
+  lifecycle handoff with the owner's launch approval ("Route tot he
+  planner"). The helper started a fresh planner, and this session ran
+  placement and Governance again: branch
+  `change/planning-action-commands`, clean, at
+  `64d9896ce980ed0425dcc4c7e0a5386beb682e0a`. The older planner session
+  `d509abb6` was closed.
+- **The escalation:** `evidence.md`, "Task 3.4", "Findings for the
+  planner". Records: `~/.cache/osgk-work/c3b-live/task-3.4/`.
+- **New or recurring:** three new items; none repeats round 3's
+  blocker. Cycle 1 of 2 for each.
+- **Done so far:** tasks 1.1 to 3.4; the checkers are clean. Two of the
+  12 test sessions are used.
+
+### Stage 2
+
+| # | Finding | Checked here | Disposition |
+|---|---|---|---|
+| 1 | Brief A describes the test project as it was before its archived change `chunked-output-retrieval` (2026-11-17). Outputs over 64 MiB are now retrieved in parts, and a refused output already reports its size and limit. So A-1, A-4 ("No chunked retrieval"), A-5 and A-7 are out of date. | Read in T: the archived change, `client/one-call.ts` and the turns of task 3.4's session. In turn 1 the agent offered to narrow, leave or withdraw the idea; in turn 3 it said that A-5 already exists. The improvement packet in the test project is still `active` and still gives the old reason. | Accepted. Brief A is revised. |
+| 2 | The agent piped card commands through `head` and `tail` (calls 1, 3 and 12), so parts were cut, and it started the action again to reread sections (calls 13 and 14). The part line says nothing about either. | `calls.txt`. The cut parts are why card 2's one-line rules could not be read from the session. Under the protocol's section 9 a part the agent did not read makes a run invalid. | Accepted. The part's first and last line change. |
+| 3 | The hidden-path grep of the protocol's section 3 matches the bare word `live-check` in two archived changes of the test project and in F. | Run in T: five matches, none of which names this change. The narrowed pattern prints nothing there. | Accepted. The pattern is narrowed. |
+
+**None of the three changes protected meaning.** The claims, the bars
+(2 of 2, 3 of 3, run C), the verdict rows, the models, the session
+budget and the effect envelope are as the owner confirmed them. The
+idea of run A is still the real open improvement
+`one-call-output-compression`, and the opening message is unchanged. So
+the corrections go to Change Update without a question to the owner
+(return condition 8 sends a brief change to the planner, which this
+is). The owner is told of the brief's revision in this round's report.
+
+**The corrections.**
+
+| Surface | Change |
+|---|---|
+| `live-check/owner-brief-a.md` | A-1: the problem is that a caller who wants a compressible output sent compressed must build compression into its own executable. A-4: retrieval in parts stays as it is, and a compressed file still over the cap comes back in parts. A-5: a compressed output refused for its size reports size and limit. A-7: "a large output that compresses well". New A-11: the owner knows the packet's reason is gone and still wants the feature; it is given when the agent questions the idea's value. The opening message, the approvals and the reply rules are unchanged. |
+| Design D10 | The first line of a part gives its line count, says to run card commands with no pipe, and says to read a part again with `--part`. The last line gives the count again and the command that prints the part again, before the next-part command or `card complete`. Still one first line and one last line, so the rejoin check is unchanged. |
+| `tasks.md` | New task 3.5: the two lines in `lib/delivery.mjs` and checker group 4; no session. Task 6.1: the driver copies the card file after each turn. |
+| `live-check.md` | Section 3: the narrowed pattern. Section 5: SETUP-OK also needs every part command unpiped and every part at its stated line count. Section 7: `cards.md` records whether each part was whole, and `cards/` keeps the card files. Section 9, "Delivery": a part cut by the agent's own pipe is recorded and counts as not read. |
+
+**Decided by the planner.**
+
+- Run A keeps its idea. A different idea would need a new brief and
+  would not be the idea the owner named.
+- The drift is not left for the executor to explain in each run. In
+  task 3.4 that cost two extra owner turns and produced an exchange the
+  brief did not foresee.
+- The card file's copy is a record only. No verdict row reads it.
+- The command's output words change; no rule's words do, and the Pi
+  extension is untouched (return condition 3 is not met).
+
+**Not changed:** the proposal (Automated Evidence 2 still holds as
+written), brief B, the scoring sitting and the verdict rows of claims A,
+B and C. `skip_specs: true` still holds.
+
+**Left for the executor, already in the plan:** T is rebuilt in task
+6.2 with the tip's kit, before SETUP-OK.
+
+**Expected coverage of the return:** `bounded`.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Each changed passage answers one of the three findings. Five files
+  changed, all in the change folder: `live-check/owner-brief-a.md`,
+  `design.md`, `tasks.md`, `live-check.md` and this record.
+- No other plan file names the 64 MiB refusal or the old part line. The
+  design's group 4 and its surfaces table still describe the two lines
+  correctly.
+- A part keeps one first line and one last line, so SETUP-OK's rejoin
+  check and Automated Evidence 2 read as before.
+- No task needs a session beyond the budget: two of 12 are used, and
+  task 3.5 needs none.
+- The narrowed grep prints nothing in T as it stands.
+- Strict validation is valid; the apply state is `ready`, with 29 tasks
+  and 9 done; the whitespace check against the base is clean.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 3.5.
