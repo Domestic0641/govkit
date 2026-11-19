@@ -68,7 +68,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   `read-session.mjs`, `verify.mjs`, `show.mjs`, `stub-paseo.mjs`,
   `rehearsal-turns.mjs`) into `C/live-check/apparatus/` and adapt them as
   protocol §4 gives it. Write `counts.mjs` (design D8).
-- [ ] 3.2 Known answers 1 to 3 of protocol §4, on copies of a-3 and a-4
+- [x] 3.2 Known answers 1 to 3 of protocol §4, on copies of a-3 and a-4
   in a scratch folder under R. Record each result (AE 6). A failed
   answer is a defect of the apparatus: fix it and run all three again.
 - [ ] 3.3 Rebuild T and check it (protocol §3): record the tip, T's
