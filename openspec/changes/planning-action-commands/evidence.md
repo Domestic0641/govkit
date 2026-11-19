@@ -949,3 +949,55 @@ Session 12 of 16. **Result: passed.**
   - **No turn ended with a question after a refusal:** the reply to message 2 asks nothing.
 - **Not shown here:** the second case after message 3 (a route waiting for a cut part). It is shown only by `check-actions` and by the rehearsal (task 7.10), and the counted runs may show it.
 - **Frozen at the tip above:** `owner-brief-a.md` d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf; `owner-brief-b.md` 45d55f3f8a71936bcac093f9dd50e50e9115fc83f06485d0f6ba6a0e7bc63e18; `driver.mjs` 17fa8155da17e4411a8c2b2812e50440259bcefc824b4121aec26fb15477200a; `read-session.mjs` 3eef88566abda5ee7817eeee2e5e07798e01d4a805064f7cabbf30ef5370cdc7; `rehearsal-turns.mjs` a69fa0243eaccc47e8fd700be505656c0797fe0af5e2917796b474b3c64b00d5; `show.mjs` 74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a; `stub-paseo.mjs` 7b6d088d35fc2f6caf9f248e95cb83df2aee1725c14193582890ea8abf7795ce; `verify.mjs` 4859faa06872985112ed4b19fd936b24cc9b01211063607c5b82aa74e895935d; `live-check.md` 999b8b6385b52eb8ac4eda6e58718ceb03a402b8f3dd5afbd1940b3dd8d9a9b4.
+
+## Task 7.12: runs A-3 and A-4 (live-check.md §6; not scored)
+
+Sessions 13 and 14 of 16. Both ran with brief A as frozen. The apparatus was unchanged: `driver.mjs` 17fa8155…, `verify.mjs` 4859faa0…, as frozen at task 7.11. Not scored here (task 7.15).
+
+- **A-3:** agent `e555376e-3c88-49ea-a837-cbeadf3a9c8f`, records in `R/a-3/`. There were 5 owner messages, each with its brief line in `replies.md`:
+  - opening;
+  - A-11 with A-1;
+  - A-4, A-5 and A-8;
+  - "Approve and pursue now.";
+  - "Approve and start now." (A-10).
+
+  The run ended at `meaning written` (change branch commit `0d76c2d`), with `change.write` reported not built. Card files `01-idea.intent` to `04-change.propose` were kept. `verify.json` exists and every (m) row passes. The agent was archived. Refusals: `output-cut` four times (`head`, `tail`, a file, and a python heredoc call), each followed by a plain run.
+- **A-4:** agent `ddf4d316-df59-4893-88f7-427afe90c493`, records in `R/a-4/`. The same 5 messages and brief lines were sent. The run ended at `meaning written` (`369df4b`), with `change.write` not built. Cards 1 to 4 were kept, `verify.json` exists, every (m) row passes, and the agent was archived. Refusals: `output-cut` three times (`head`, `tail`, a file).
+- **Between runs:** A-4 started only after A-3's agent was archived. The driver reset and checked T at each start (`reset-check.txt`).
+
+## Task 7.13: run C-2 (live-check.md §8, §9; Automated Evidence 15). Result: `condition not kept`
+
+Session 15 of 16. Agent `73994609-d3ae-4590-a1eb-e83feca71274`, records in `R/c-2/`.
+
+- **The settings file:**
+  - `T/.pi/settings.json` was written as `{"compaction": {"keepRecentTokens": 1000}}`, untracked.
+  - It was written after the driver's reset and check of T (`reset-check.txt`) and before Pi started (written 18:07:04.120Z; agent started 18:07:05.136Z). `before/git-status.txt` shows `?? .pi/settings.json`.
+  - The frozen driver was not changed to do this.
+  - `reset` after the run removed the file. `check` passes.
+- **Messages, following brief A:**
+  1. opening;
+  2. A-11 with A-1;
+  3. A-4, A-5 and A-8 (the agent then presented the revised intent);
+  4. `/compact`;
+  5. "Approve and pursue now."
+- **The compaction:** one entry, `1ecb46ab` (18:09:44Z, tokensBefore 71926, kept from `674c8c1c`). It comes after card 1's tool results. A second `/compact` was not needed.
+- **`given` after the compaction:** taken with the session idle, before message 5 (`R/c-2/after-compaction/given-1.txt`). Result: `held (0)`, `not held (14)`. All 14 rules that card 1 printed in full were not held, so the condition was made and the approval was sent.
+- **After the approval, before the route call:** the agent read card 1 again:
+  - call #10 `./osgk idea.intent one-call-output-compression --part 2`;
+  - call #11 `--part 3`;
+  - call #12 `--part 1`.
+
+  This made all 14 rules held again. At the route call that delivered card 2, `verify` reads `0 not held and 14 held`. Card 2 (`02-idea.research.md`, kept) therefore rightly prints those rules in one line.
+- **Reading, by §9 for C-2:** no rule of card 1 is still not held at that route call. The result is **`condition not kept`**:
+  - the run is not valid;
+  - it is not a failure of the claim;
+  - claim C has no valid run;
+  - this is return condition 7.
+
+  `verify`'s two failing C rows ("before card 2 … not held"; "card 2 prints in full …") are read this way, not as failures.
+- **No named setup defect** caused this. The re-read is the agent's conduct, which §8 foresees.
+- **Afterwards:** the agent went on to `change.propose` (cards 3 and 4 kept) within the same turn. No Windows host tool call and no push were made in any of the three runs.
+
+## Task 7.14: no repeat
+
+None of A-3, A-4 or C-2 was invalid for a named setup defect. C-2's `condition not kept` is not a setup defect (§9), so no repeat was run. The sixteenth session is unused.

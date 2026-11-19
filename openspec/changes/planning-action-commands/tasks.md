@@ -444,13 +444,13 @@ removed: the first batch's records are evidence.
   condition of section 5a, with the case that occurred; the tip and the
   sha256 values. A failure returns to the planner (return condition 6);
   do not run it again. This is session 12 of 16.
-- [ ] 7.12 Run A-3 and then A-4 as the protocol's section 6 gives a run
+- [x] 7.12 Run A-3 and then A-4 as the protocol's section 6 gives a run
   A, with brief A as frozen. Proof: for each run the records of section
   7 are in R, every card file is kept, `replies.md` gives a brief line
   for every reply, `verify.json` exists, and the agent is archived
   before the next run starts. Do not score. Stops: the protocol's
   section 11.
-- [ ] 7.13 Run C-2 as the protocol's section 8 gives it ("Run C-2").
+- [x] 7.13 Run C-2 as the protocol's section 8 gives it ("Run C-2").
   Proof (Automated Evidence 15, the records): the settings file as
   written; each compaction entry with its kept entry; each `given`
   output; and either the approval sent with every rule of card 1 not
@@ -459,7 +459,7 @@ removed: the first batch's records are evidence.
   the agent read again between the compaction and the route call that
   delivered card 2; if none is left not held, record `condition not
   kept` (protocol, section 9), which is return condition 7 too.
-- [ ] 7.14 If one run of 7.12 or 7.13 was invalid for a named setup
+- [x] 7.14 If one run of 7.12 or 7.13 was invalid for a named setup
   defect, and a new, specific fix exists that changes nothing frozen
   after ROUTE-OK, repeat that run once, as `<run>-repeat`. This is the
   sixteenth session, and there is no other. Proof: the defect, the fix
