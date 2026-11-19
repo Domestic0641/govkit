@@ -11,7 +11,8 @@ executor may fix a typing error and re-wrap lines. Any other change of
 wording returns to the planner.
 
 No rule's Statement, Summary or `Applies` value is edited, and no
-action's steps, records or routes.
+action's records or routes. One sentence of one step is replaced, only
+on the owner's yes (section 11).
 
 ## 1. F: seven helpers are built
 
@@ -188,6 +189,13 @@ edit.
 
   The executor writes this paragraph only as the owner approved the
   control at Plan Review, and corrects it to what the owner approved.
+
+  After Plan Review round 9 (task 7.9) the numbers in its first sentence
+  become what the owner has approved by then: "for at most 16 test
+  sessions on Opus 5.5 low (12 at first, and 4 more after the first
+  batch of runs missed its bars)"; and "one scoring session" becomes
+  "two scoring sessions" only if the owner approved the second. Nothing
+  else in the paragraph changes.
 - **Part 5:** replace the sentence that begins "`reset` returns `<T>` to
   its built commit" with:
 
@@ -214,3 +222,39 @@ edit.
   card is delivered in parts.
 
 The README repeats no rule of F or S and links to them.
+
+## 11. F: one sentence of `change.propose`'s step `write-meaning`
+
+**Applied only on the owner's yes** (`confirmed-meaning.md`, "The owner's
+answers before the second batch"; task 7.9). This is the bounded update
+of the design's return condition 10. Run A-2 had this text and took the
+change ledger's origin entry to be the command's own work
+(`live-check/scores.md`, "The step legend").
+
+Under the heading `## change.propose · Propose the protected meaning`,
+in step 6 (`write-meaning`), replace this sentence, which is found once:
+
+> Nothing is written to the sequence entry: for a sequence item, the origin entry the route writes is what makes the item underway.
+
+with:
+
+> Nothing is written to the sequence entry: for a sequence item, the change ledger's origin entry is what makes the item underway. Write that entry here, in the worktree, and the idea's `became` disposition in the primary checkout: the route commits what this step wrote, fills in the commit of the disposition's `target`, and writes no entry itself.
+
+No other word of the step changes. The route's own lines ("writes
+`change-ledger`: origin entry …") stay: in F a route's `writes` names
+what the route commits (S §5), and the new sentence says so at the step
+where the agent acts.
+
+## 12. S §8b and `K/README.md`: the two refusals
+
+**S §8b.** At the end of the paragraph that section 7 added ("How a card
+reaches the session whole."), add:
+
+> A route is taken only when every part of the action's card is whole in the session's record: the command reads the record as it does for the rules held, refuses the route when a part is missing or cut, and names the part and the command that prints it. A compaction does not undo a read. The owner decided this on 2026-11-19, after a first batch of runs in which agents fetched every part and cut most of them with a pipe of their own.
+
+**`K/README.md`, "Actions".** Add one line to the list of what a route
+does:
+
+> - A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
+
+With this line the section may have 26 lines (section 10 gave it 25).

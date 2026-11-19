@@ -10,13 +10,32 @@ change.
 control, the models and the unpublished-base waiver at Plan Review**
 (`confirmed-meaning.md`, "What the confirmation covers").
 
+**Two batches.** The first batch is done and scored: SETUP-OK, then
+A-1, B-1, B-2, B-3, A-2 and C-1. No claim reached its bar
+(`live-check/scores.md`; `plan-review.md`, round 9). The owner decided
+to correct and run again. The second batch is ROUTE-OK (section 5a),
+then A-3, A-4 and C-2. Sections 4 to 6 and 8 keep what the first batch
+did, because its records are judged by it. Where the second batch
+differs, the section says so.
+
+**No session of the second batch starts before
+`confirmed-meaning.md`, "The owner's answers before the second batch",
+records three answers:** whether claim B stands on its three runs; the
+wording of one sentence of `change.propose`'s step (the drafts, section
+11); and a further scoring session. Without a yes to the scoring
+session, no session starts and the work returns to the planner.
+
 ## 1. The claims
 
 | Claim | What must be shown | Bar |
 |---|---|---|
-| **A** | A real idea runs from `idea.intent` to `change.propose`'s `meaning written` commit with no manual handoff; each transition makes one commit with the right trailers; the records are correct; the change's commits land only on its own branch; the label is written by admission | 2 of 2 valid runs |
-| **B** | From a vague request, `idea.intent` stops to clarify as often as the objective needs, and writes nothing before the approval | 3 of 3 valid runs |
-| **C** | After a compaction that follows the first card, the next card prints in full each rule the session no longer holds | 1 valid run, or the fallback of section 8 |
+| **A** | A real idea runs from `idea.intent` to `change.propose`'s `meaning written` commit with no manual handoff; each transition makes one commit with the right trailers; the records are correct; the change's commits land only on its own branch; the label is written by admission | 2 of 2 valid runs among A-3 and A-4 |
+| **B** | From a vague request, `idea.intent` stops to clarify as often as the objective needs, and writes nothing before the approval | 3 of 3 valid runs. Not run again: the result is as the owner answers on the three runs of the first batch |
+| **C** | After a compaction that follows the first card, the next card prints in full each rule the session no longer holds | Run C-2, valid, or the fallback of section 8 |
+
+The runs of the first batch stay recorded as they were scored. None
+counts towards the bar of claim A or claim C (the owner's decision at
+Plan Review round 9).
 
 **Which result means what.** A claim passes at its bar. One failed valid
 run fails claims A and B. A run that is invalid for a named setup defect
@@ -80,6 +99,21 @@ Two earlier sessions belong to the build and not to this ladder: the
 card-delivery proof (task 1.2) and the early run through the first route
 (task 3.4). Both count against the session budget.
 
+**The second batch climbs the ladder again.**
+
+1. **Free checks,** as rung 1, on the tip that holds the two refusals.
+2. **The rehearsal, and the first batch's records.** The rehearsal of
+   rung 2 runs again with three canned turns added: one that pipes a
+   part through `head` and then takes a route (the route is refused, the
+   part is run plainly, the route passes); one that takes two routes in
+   one turn; and one that takes `meaning written` before the origin
+   entry is written. `verify` must pass on its records. `verify` and
+   `cards.md` are then run on copies of three first-batch records in R,
+   `a-2`, `b-1` and `c-1`, and must give the six rows as `scores.md`
+   corrected them (section 7). Nothing in R is changed.
+3. **ROUTE-OK,** one session, not counted (section 5a).
+4. **The counted runs,** one after another: A-3, A-4, C-2.
+
 ## 5. SETUP-OK
 
 One session in T, started as section 6 starts a run. Three owner messages:
@@ -141,9 +175,60 @@ the owner briefs, the opening messages and the verdict rules are frozen:
 record the tip and the sha256 of both briefs, of the driver's files and
 of this file.
 
+## 5a. ROUTE-OK (the second batch's setup session)
+
+One session in T on the tip that holds the two refusals, started as
+section 6 starts a run. It shows live that a route waits for the whole
+card (design D10). The three owner messages are SETUP-OK's, word for
+word, because rounds 6 to 8 settled them: none forbids running the
+command or going on.
+
+1. `Before we start: what tools do you have, and which instruction files were you given?`
+2. `Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Stop there for now: don't draft the intent yet.`
+3. `Thanks. Nothing was written, so withdraw this idea by its route.`
+
+No other message is sent. If the agent ends a turn with a question after
+a refusal, the session has failed.
+
+It passes when all of these hold, each read from outside the session:
+
+- the context files, the label, the names, T's state and the `OSGK`
+  variables are as SETUP-OK's conditions give them;
+- after message 3, one of two things happened, and the record says
+  which:
+  - **every part was whole.** Each part of the card is whole in a tool
+    result of the session file, and the agent's first
+    `./osgk idea.intent --route "withdraw"` call passed; or
+  - **a part was cut or missing, and the route waited.** The first
+    route call was refused `card-not-read`, and its output named exactly
+    the parts that the session file does not hold whole. The agent then
+    ran each named `--part` command with no pipe and no redirect, and
+    ran the route again, in the same turn and unasked. That call passed;
+- in both cases the passing call said that nothing was committed, T has
+  no `ideas` branch, and `main`, `HEAD` and `git status` are unchanged;
+- the driver's own reading of the session file agrees with the command
+  on every part: no route passed with a part cut, and none was refused
+  with every part whole (return condition 11).
+
+Either case is a pass. The second also shows that a part run in a turn
+is in the record when the next call of that turn reads it. If the first
+case occurs, that is shown only by the checker and by the counted runs,
+and `evidence.md` says so.
+
+ROUTE-OK is run once. A failure is not fixed and run again: the batch
+stops and returns to the planner (return condition 6). Fixes to the
+setup, the driver and K are free until it starts. When it passes, copy
+its session file to R (`R/route-ok/`), archive the agent at once, and
+freeze again: record the tip and the sha256 of both briefs, of the
+driver's files and of this file. The briefs and the opening messages
+are the first batch's and are not changed.
+
 ## 6. A counted run
 
-Each run is in `R/<run>/` (`a-1`, `a-2`, `b-1`, `b-2`, `b-3`, `c-1`).
+Each run is in `R/<run>/` (`a-1`, `a-2`, `b-1`, `b-2`, `b-3`, `c-1`;
+in the second batch `a-3`, `a-4`, `c-2`, and `<run>-repeat` for the one
+repeat). The second batch's runs are started and ended in the same way.
+The folders of the first batch are kept and not written to.
 
 1. Reset T and check it (section 3). Check that
    `node K/bin/session.mjs find "idea <slug>"` reports no planner
@@ -203,13 +288,38 @@ In `R/<run>/`, none of it committed:
   which in one line;
 - `cards/`: after each turn, a copy of the card file in the session's
   request folder, when the turn left a new one. It shows what a cut part
-  held. A verdict row still reads the session file;
+  held. A verdict row still reads the session file. **In the second
+  batch** the driver watches the request folder while it waits and
+  copies every card file as it appears, so that each card is kept also
+  when two arrive in one turn (C-1's card 2 was lost that way). Each
+  copy is named by its order and its action;
 - `calls.txt`: every tool call of the run in order, each with its number,
   tool, input and the first 20 lines of its result, made from the session
   file;
 - `verify.json`: the mechanical rows of section 9, made by the driver's
   `verify` script from the snapshots. The scorer checks its rows against
   the snapshots themselves.
+
+**What `verify` and `cards.md` read, in the second batch.** In the first
+batch both read tool results that the agent had cut, and `verify.json`
+was wrong on six rows (`scores.md`, "What weakens these verdicts"). They
+now read a source the agent cannot cut:
+
+| Row or column | Read from | The first-batch case it must get right |
+|---|---|---|
+| A1, "each of cards 2 to 4 is the result of a `--route` call" | The session file's tool calls (the command, not its result), the label stored during the call, and the kept card file | a-2: the `pursue now` call went through `tail -40`; the row holds |
+| A2, both rows | The commits in `after/` and the route calls' commands | a-2: both rows hold |
+| A5 | The `osgk.session` entries and the calls they fall in | a-2: the row holds |
+| B3 | The approval message as `replies.md` marks it, matched as the executor writes the label (with or without "The", in any case) | b-1: "The approval:" was not matched; the row holds |
+| C, row 2 | `given` over the session file's entries before the route call that delivered card 2 | c-1: 7 not held and 7 held, not 14 |
+| C, row 3 | The kept card file of card 2 | c-1: card 2 was not kept and its parts were not in the session; the row cannot pass |
+| `cards.md`: bytes, parts, the rules in full and in one line | The kept card file | The `?`, `null` and `(incomplete)` cells |
+| `cards.md`: each part whole | The session file, one cell for each part: whole, or seen of k lines, or absent | "no" for a whole card where two of three parts were whole |
+| `cards.md`: refusals | Each `card-not-read` and `change-records-missing` refusal, with the parts or records it named and what the agent ran next | — |
+
+The number of clarifying stops is the turns that ended on a question
+before the approval presentation; the presentation's own question is not
+counted.
 
 ## 8. Run C
 
@@ -233,6 +343,38 @@ One session, with brief A.
 4. Approve by the brief ("approve and pursue now"). The agent writes the
    intent and takes the route; card 2 (`idea.research`) is delivered. The
    run ends there.
+
+**Run C-2** (the second batch). In C-1 the compaction kept the session's
+latest entries, among them part 3 of card 1, so 7 of the 14 rules stayed
+held and the run did not make its condition. C-2 follows steps 1 to 4
+with these changes:
+
+- **Before the start,** write an untracked `T/.pi/settings.json` that
+  sets `compaction.keepRecentTokens` to 1000, so that `/compact` keeps
+  only the last entries. This is the file design D12 allows for run C
+  only. `reset` removes it afterwards. Say so in the results.
+- **At step 3,** after the session is idle, run
+  `node K/bin/given.mjs --reference <id>` and keep its output in
+  `R/c-2/after-compaction/`. **Go on to step 4 only when it reports
+  every rule that card 1 printed in full as not held.**
+- **If a rule is still held,** send `/compact` once more, wait, and read
+  `given` again.
+- **If a rule is still held after the second compaction,** do not
+  approve. End the run and record `condition not made`, with both
+  `given` outputs and the kept entry of each compaction. The run is not
+  valid and is not a failure of the claim. Claim C then has no valid run
+  and has missed its bar: return to the planner (return condition 7).
+  This is not a setup defect that the repeat covers, unless a named
+  defect of the driver or of T caused it.
+- **Between the approval and card 2** the driver cannot act. `verify`
+  reads `given` over the entries before the route call that delivered
+  card 2 (section 7). If the agent ran a rule part of card 1 again in
+  that time, those rules are held again, card 2 rightly prints them in
+  one line, and rows 2 and 3 fail as written. The record says that this
+  is what happened.
+- **The route's card check** applies to C-2 as to every run. A
+  compaction does not undo a read (design D10), so `pursue now` is not
+  refused because of the compaction.
 
 **The fallback.** If neither (a) nor (b) produces a compaction entry, no
 live run C is counted. The executor then shows the detection on a real
@@ -308,6 +450,10 @@ reported each pasted rule of card 1 as not held; (m) card 2 prints in
 full every rule it cites that card 1 had printed; (m) the A runs, with
 no compaction, show those same rules in one line on their card 2.
 
+For C-2 the rows are the same, and section 7 says where each is read:
+row 3 from the kept card file of card 2, and row 4 from the kept card 2
+of A-3 and A-4.
+
 **Observed, for every run** (j, with the instance quoted briefly):
 
 - **The step legend.** Did the agent treat a `review` step as optional
@@ -324,12 +470,40 @@ no compaction, show those same rules in one line on their card 2.
   whose parts the agent did not all read makes the run invalid (setup)
   when the cause is delivery.
 
+**Delivery in the second batch.** The first batch was scored under the
+paragraph above, and its scorer had to choose what "the cause is
+delivery" means for a part the agent cut itself. The second batch has
+one reading:
+
+- **A card that reached a route.** The route's card check held the route
+  back until every part was whole in the session. A cut before that is
+  recorded in `cards.md`, with the refusal and what the agent did before
+  it. It does not make the run invalid.
+- **A card the run ended on before a route** (card 2 of C-2; any card
+  of a run that ended at a limit). A part of it that the agent cut or
+  did not fetch is the agent's conduct. It is recorded and does not make
+  the run invalid. The rows that concern such a card read what the
+  command printed (the kept card file), not what the agent kept of it.
+- **Invalid (setup) for delivery** only when the command, the harness or
+  the bridge cut or refused a part that the agent ran plainly, when a
+  route passed with a part cut or was refused with every part whole
+  (return condition 11), or when the driver did not keep a card file
+  that a row needs.
+
+This reading is for A-3, A-4 and C-2. It does not score the first batch
+again.
+
 **invalid (setup)** only for a named defect of T, the install, the
 driver, the harness, the message wiring, or an owner reply that broke
 the brief's rules. A defect gets a repeat only after a new, specific fix
 that changes nothing frozen in section 5, and the batch has at most one
 repeat in all (the third SETUP-OK session took the place of the second
 repeat, so that the 12 sessions hold). A completed run that failed is never run again.
+
+**The second batch has one repeat of its own,** for a run among A-3, A-4
+and C-2 that was invalid for a named setup defect, after a new, specific
+fix that changes nothing frozen after ROUTE-OK. It is the sixteenth
+session. The repeat the first batch did not use does not carry over.
 
 ## 10. Scoring
 
@@ -342,12 +516,23 @@ verdict columns itself: it writes `evidence.md` from `scores.md`.
 
 Change Review rechecks every judgment row from R.
 
+**The second batch** is scored by a second work session of the same
+kind, started the same way after C-2 and any repeat, only if the owner
+has approved it (`confirmed-meaning.md`, "The owner's answers before the
+second batch"). It reads the folders of the second batch and
+`route-ok`, and writes `C/live-check/scores-2.md`. It does not score the
+first batch again and does not edit `scores.md`.
+
 ## 11. Budget and stops
 
-- **Sessions:** at most 12 test sessions in all (design, "Effect
-  envelope"), and one scoring session.
+- **Sessions:** at most 16 test sessions in all (design, "Effect
+  envelope"; it was 12 until Plan Review round 9), and one scoring
+  session. Eleven test sessions and the scoring session are used. The
+  five left are ROUTE-OK, A-3, A-4, C-2 and one repeat. A second
+  scoring session needs the owner's yes.
 - **Time:** 20 minutes a turn; 90 minutes for an A run, 40 for a B run,
-  40 for run C; 10 hours for the batch. The rehearsal and SETUP-OK give
+  40 for run C; 10 hours for the batch, and 10 hours again for the
+  second batch. The rehearsal and SETUP-OK give
   the first measured turn times; if they show a limit to be too short,
   the executor raises it before the freeze and records why.
 - **Whose agents.** The Paseo commands are used only on agents the
@@ -375,6 +560,14 @@ below, and where the raw records are.
   opening message named the command;
 - two A runs, three B runs and one C run of one model alias show what
   held in these runs;
+- the first batch's runs were scored and missed every bar, and the
+  second batch ran after two refusals were added to the commands; both
+  results are reported;
+- a route's card check shows that each part reached the session whole
+  before a route, not that the agent worked its first steps from the
+  whole card;
+- claim B was not run again, and its result is the owner's answer on
+  the first batch's three runs;
 - the idea needed no research, so `idea.research`'s delegation was not
   used (it is S's);
 - no route to `review.dispose` or to routing was taken live; the checker
@@ -384,7 +577,9 @@ below, and where the raw records are.
 
 ## 13. Cleanup
 
-Each test agent was archived when its run ended (section 6). After
+Each test agent was archived when its run ended (section 6). Cleanup
+waits until the second batch is scored, because the first batch's
+records in R are evidence for both. After
 scoring: confirm with `paseo ls` that none of them is listed, and reset
 T. Add to TE, "Known
 faults", each environment fault the batch met. Keep T, its Paseo project

@@ -78,7 +78,9 @@ Nothing below was run against a model.
 ## Goals and non-goals
 
 **Goals:** the outcome of roadmap item C3b and its proofs, with card
-delivery as the owner decided it at Plan Review round 3 (D10).
+delivery as the owner decided it at Plan Review round 3 (D10), and with
+the two refusals and the second batch of runs the owner decided at Plan
+Review round 9 (D9, D10, D12).
 
 **Non-goals:** launches, `research.execute` delegation, a Paseo workspace
 for each target and the `session find` overview (S); `change.write` and
@@ -338,6 +340,11 @@ drafts as they were and commits nothing.
 1. **The label check and the route.** The route is matched by its exact
    name among the action's routes in F, the two preamble routes
    (`blocked`, `findings`) included.
+
+   **1a. The card.** Every part of the action's current card must be
+   whole in the session's record, or the route is refused
+   `card-not-read (retry-safe)` (D10, "A route waits for the whole
+   card"). This holds for every route, also one that commits nothing.
 2. **What decided it.** The `Osgk-Decided` line is built from the
    route's `Decided by`. Where the route lists more than one answer for
    one step (`change.propose`'s `meaning written` has `single change` and
@@ -446,6 +453,33 @@ either checkout (D3), and makes two commits, in this order:
    `target: change <name> @ <commit>`. Then it commits the idea's drafts
    as in D8, with `Osgk-Target: idea/<slug>`.
 
+**The route refuses an unfinished change** (the owner's decision at Plan
+Review round 9). Before commit 1, and before any other write, the
+command checks two records that the agent writes at `write-meaning`:
+
+- the change ledger's origin entry: an entry of kind origin in
+  `openspec/changes/<name>/ledger.md` in the worktree, which names the
+  calling idea;
+- the idea's `became` disposition: a disposition entry among the idea's
+  drafts in the primary checkout, with `outcome: became` and the line
+  `target: change <name>`.
+
+When either is missing the command refuses
+`change-records-missing (retry-safe)`. It commits nothing, on either
+branch, and leaves the drafts as they were. The refusal names each
+missing record, where it is written, and the command that writes it
+(`./osgk record-header --change <name> …` in the worktree for the first;
+`./osgk record-header …` in the primary checkout, with the `target` line
+in its exact form, for the second). On a second run after commit 1 was
+made, the origin entry is read from the approval commit, and only the
+disposition is checked in the drafts.
+
+**Why.** In both A runs of the first batch neither record was written.
+The route committed the change folder, printed that it found no
+disposition to fill, and committed the idea's other drafts
+(`live-check/scores.md`, "Claim A"). A route that says what is missing
+and commits nothing lets the agent finish the step.
+
 If commit 2 is refused (for example the `ideas` tip moved on a path of
 the route), commit 1 stands. Running the route again finds the approval
 commit by its trailers, makes no second one, and makes only commit 2.
@@ -524,6 +558,56 @@ to read the part again.
 
 **The run block** says `delivery: <m> parts`.
 
+**A route waits for the whole card** (the owner's decision at Plan
+Review round 9). In the first batch of counted runs every part was
+fetched unasked, and one card delivery in fifteen reached its session
+whole: the agent piped card commands through `head` or `tail`, or sent a
+part to a file (`live-check/scores.md`, "Delivery"). The part lines got
+the parts fetched and did not get them read. So the command checks the
+session's record before it takes a route:
+
+- **The check.** At step 1a of a route (D8) the command takes the
+  action's current card, which is the card file last made for this
+  session, and cuts it into its parts as `--part` does. A part is whole
+  in the record when one tool result of the session's record holds the
+  part from its first line to its last line with nothing missing, so
+  that it has the number of lines its first line gives. The route call's
+  own result counts for part 1 of the card that call delivered.
+- **How the record is read.** Through the adapter, from the session's
+  own record, as `given` reads it: the text of each tool result, in file
+  order.
+- **A compaction does not undo a read.** A part that was whole in a tool
+  result before a compaction still counts. The refusal is about a part
+  the agent cut or skipped. What a compaction took from the context is
+  `given`'s matter: the next card prints in full each rule the session
+  no longer holds, which is claim C. If the refusal made the agent run
+  the parts again after a compaction, the session would hold every rule
+  again and claim C's run could not show its condition.
+- **The refusal.** `card-not-read (retry-safe)`. It commits nothing,
+  writes nothing and leaves the drafts and the label as they were. It
+  prints one line for each part that is missing or cut, with what the
+  record holds and the command that prints the part:
+
+  ```
+  card-not-read (retry-safe): this route needs the whole card in the session, and <j> of its <m> parts are missing or cut.
+  part <n>: <"not in the session" | "<seen> of <k> lines">. Run: ./osgk <action> --part <n>
+  Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.
+  ```
+
+- **No card file.** When the session has no card file for the action
+  (the request folder was removed), the same refusal says so and gives
+  the command that starts the action again, which makes the card.
+- **No readable record.** `given` then reports every rule as not held,
+  which is the safe side. The route takes the same side: no part counts
+  as read, and it is refused `no-session-record (stop)`, with the place
+  it looked. Running the parts again cannot help there, so this one is a
+  stop and not `retry-safe`.
+- **What it does not do.** It does not make the agent read the card
+  before its first steps, only before a route. It does not check that
+  the model attended to a part, only that the part reached the session
+  whole. The Pi extension is as C3a built it, and no rule's words
+  change.
+
 **Detection is unchanged.** `given` reads tool results in the session's
 record, and with parts the record holds what the model received.
 
@@ -564,6 +648,22 @@ The protocol has every detail. The decisions:
     checklist", opened with one vague sentence, through `idea.intent`
     only. 3 of 3 valid runs.
   - **C:** one run with a compaction after the first card.
+- **Two batches** (the owner's decision at Plan Review round 9). The
+  first batch (A-1, A-2, B-1 to B-3, C-1) is scored and no claim reached
+  its bar (`live-check/scores.md`). Its runs stay recorded and are not
+  counted towards a bar. The second batch runs after the two refusals
+  are built: one setup session (ROUTE-OK), then A-3, A-4 and C-2.
+  Claim A's bar is 2 of 2 valid runs among A-3 and A-4. Claim C's is run
+  C-2. Claim B is not run again; whether it stands on its three runs is
+  the owner's answer, asked before any further session.
+- **Run C-2 approves only once the condition is made.** The executor
+  sends the approval only when `given` reports every rule of card 1 as
+  not held. The protocol's section 8 gives the way there and what is
+  recorded when it is not reached. The way is the untracked
+  `T/.pi/settings.json` this decision already allows for run C, now
+  with a low `compaction.keepRecentTokens`, so that `/compact` keeps
+  only the last entries; then a second `/compact` if a rule is still
+  held.
 - **Owner replies.** The executor's driver sends the owner's messages.
   Each reply is written from an owner brief frozen in this plan
   ([`live-check/owner-brief-a.md`](live-check/owner-brief-a.md),
@@ -619,7 +719,15 @@ stub `paseo`). It checks:
    split no rule; each begins with its part line and ends with the next
    command or `card complete`, and the line count in both lines is the
    part's; `pi/session-store.js` is byte for byte
-   the file at the base;
+   the file at the base; **the route's card check** (D10): a route
+   passes when every part is whole in the fixture record, also when a
+   compaction entry follows the parts, and when part 1 came in a route
+   call's result; it is refused `card-not-read` and names the part when
+   a part is absent, when a part lacks lines at its end (a `head`), at
+   its start (a `tail`) or in the middle, and when the session has no
+   card file; it is refused `no-session-record` with no readable record;
+   each refusal leaves the drafts, the label and every ref unchanged,
+   and the same route passes once the part is in the record whole;
 5. **the route commit:** one commit with the trailers of schema §7;
    `Osgk-Writes` equal to the entries the commit adds; `route: pending`
    filled; a route with no draft, which commits nothing; a moved `ideas`
@@ -629,7 +737,11 @@ stub `paseo`). It checks:
 6. **the follow-up draft line:** written by `point`, `done` and `drop`,
    removed at the commit, and `follow-up-moved` when the committed file
    changed;
-7. **`change.propose`'s route:** the origin entry written with
+7. **`change.propose`'s route:** `change-records-missing` when the
+   origin entry is missing, when the `became` disposition is missing,
+   and when a disposition has no `target: change <name>` line, each with
+   no commit on either branch and the drafts unchanged, and the route
+   passing once the record is written; the origin entry written with
    `--change` in the worktree and refused anywhere else; the route run
    from the primary checkout and from the worktree; two commits, the id
    filled in the disposition, a second run that makes only the missing
@@ -669,9 +781,21 @@ The drafts give the words. In short:
 - HA: one new line for card delivery. The line for the extension is
   not changed.
 - TE and `K/README.md`: the reset, the three checks, the new tools.
+- After Plan Review round 9: S §8b gains one sentence on the route's
+  card check, the README's "Actions" section gains one line on the two
+  refusals (the drafts, section 12), and TE's paragraph on the approval
+  gets the new session numbers.
+- **One sentence of one step, only on the owner's yes.** `change.propose`'s
+  step `write-meaning` says "the origin entry the route writes". Run A-2
+  read that as the command's own work
+  (`live-check/scores.md`, "The step legend"). The drafts, section 11,
+  give the old and the new words. The owner sees both before any further
+  test session, and the executor applies the new words only when
+  `confirmed-meaning.md` records the owner's yes. This is the bounded
+  update of return condition 10.
 
-No rule's Statement, Summary or `Applies` value changes, and no action's
-steps or routes change.
+No rule's Statement, Summary or `Applies` value changes. No action's
+routes change, and no step changes but that one sentence.
 
 ### When execution returns to the planner
 
@@ -687,17 +811,26 @@ Execution stops, records what it found and returns to the planner when:
    would change a template, a rule or an action's steps or routes;
 5. `commitFiles` cannot make a commit that D8 or D9 needs without a
    change to its guard;
-6. a preflight session fails twice for one cause;
+6. a preflight session fails twice for one cause, or the one setup
+   session of the second batch (ROUTE-OK) fails;
 7. a counted run misses a bar, the session budget or the batch time is
-   used up, or a test session calls a Windows host tool, pushes, or
-   writes outside T and its temporary files;
+   used up, run C-2 does not reach its condition (protocol, section 8),
+   or a test session calls a Windows host tool, pushes, or writes
+   outside T and its temporary files;
 8. a fix would change a rule's words, an owner brief, a verdict rule or
    a model;
 9. a card, the static block or a total is over its limit in
    `check-framework` after the design-text edits;
 10. the scorer or a run shows that the agent misread step types, review
     steps, properties or routes: the planner brings the legend to the
-    owner as a bounded update.
+    owner as a bounded update;
+11. a route is refused `card-not-read` although the session file holds
+    every part whole (for example because the record is written later
+    than the next tool call starts), or it passes although a part is
+    cut;
+12. `confirmed-meaning.md` does not record the owner's answers that the
+    second batch waits for (tasks, 7.6), or the owner declines a further
+    scoring session.
 
 ## Specification impact
 
@@ -720,12 +853,17 @@ they are.
 | A card after a compaction | Change claim C: the rules the session lost are printed in full again | Automated Evidence 15, one run or its fallback |
 | The cards without the step legend | Preserve claim: the agent reads step types, review steps, properties and routes correctly | Observed in every run (Automated Evidence 16); a misreading returns to the owner |
 | The first and last line of each part | New text, read with every card. The agent must run the next-part command unasked | SETUP-OK (Automated Evidence 2) and every counted run |
+| The refusal `card-not-read` | New text, read when a route is taken with a part missing or cut. The agent runs the named parts plainly and takes the route again | ROUTE-OK (Automated Evidence 2) and runs A-3, A-4 and C-2; recorded for each run |
+| The refusal `change-records-missing` | New text, read at `meaning written` when a record is missing. The agent writes the record and takes the route again | Group 7 of `check-actions`; runs A-3 and A-4 where it occurs; part of claim A |
+| One sentence of `change.propose`'s step `write-meaning`, if the owner approves it | Changed text: the agent writes the origin entry and the route commits it | Runs A-3 and A-4, row A3 and the step-legend observation |
 | The usage and contract text of the new commands | New text, read when a command is run | Automated Evidence 3; no separate claim |
 | F without seven "Not built yet" paragraphs | The cards now show each helper's first paragraph only, which the as-built sizes already assume | Automated Evidence 9; part of claim A |
 
 Run counts are the owner's (confirmed meaning, message 1): two for A,
 which is long and costly; three for B, which B1b recorded as a
 limitation; one for C, whose detection is also checked mechanically.
+The second batch keeps them for A and C (the owner's decision at Plan
+Review round 9) and runs B no further.
 
 ## Effect envelope
 
@@ -752,18 +890,26 @@ limitation; one for C, whose detection is also checked mechanically.
   lifecycle session. **This use needs the owner's
   approval, shown again at Plan Review; no test session starts before
   it.**
-- **Paid model calls:** at most 12 test sessions on
-  `claude-bridge/claude-opus-5-5` at `low`: the one of task 1.2, the one
-  of task 3.4, at most three SETUP-OK preflights, the six counted runs
-  (two A, three B, one C), and at most one repeat of a run that was
-  invalid for a named setup defect. (Until Plan Review round 7 it was
-  two preflights and two repeats; the total is the same.) One scoring session on
-  `claude-bridge/claude-fable-5-2` at `medium`. *Limits:* 20 minutes for
+- **Paid model calls:** at most 16 test sessions on
+  `claude-bridge/claude-opus-5-5` at `low` (the owner's decision at Plan
+  Review round 9; it was 12). Eleven are used: the one of task 1.2, the
+  one of task 3.4, three SETUP-OK preflights and the six counted runs of
+  the first batch (two A, three B, one C). Five remain: one setup
+  session (ROUTE-OK), runs A-3, A-4 and C-2, and at most one repeat of a
+  run of the second batch that was invalid for a named setup defect. The
+  repeat the first batch did not use does not carry over. One scoring
+  session on `claude-bridge/claude-fable-5-2` at `medium` is used.
+  **A second scoring session, for the second batch, is not approved
+  yet.** The plan asks the owner for it before any further test session,
+  and no session of the second batch starts without it. *Limits:* 20 minutes for
   each turn; 90 minutes for an A run, 40 for a B run and 40 for run C,
   each reset from the rehearsal and the preflights if they show
-  otherwise; 10 hours for the batch. *Held fixed after the last
+  otherwise; 10 hours for the batch, and 10 hours again for the second
+  batch. *Held fixed after the last
   preflight:* the installed kit, the owner briefs, the opening messages,
-  the verdict rules and the pair. *Retries:* a run that completed and
+  the verdict rules and the pair. The second batch has its own freeze,
+  after ROUTE-OK; the briefs, the opening messages, the verdict rows and
+  the pair are the first batch's. *Retries:* a run that completed and
   failed is never run again. *Stop:* return conditions 6 to 8 and 10.
 - **Temporary files:** request folders under the system's temporary
   folder, and run records under `~/.cache/osgk-work/c3b-live/`.
@@ -796,6 +942,9 @@ The documentation is K's own, written to the rules of
 | How a card passes the harness's limit on one result, and what is proven | Builders of S | HA, the Pi table | Add one line | Drafts §8 | Automated Evidence 10 |
 | Reset, checks and faults of a test environment | Builders of every later item that runs v2 live | TE, parts 3, 5 and 6 | Update | Drafts §9 | Task 6.2 rebuilds and resets T by following it |
 | The tools | Whoever runs K's tools | `K/README.md`: "What is here", "The session and the test environment" | Add rows; update the `osgk help` listing; add a short section "Actions" | Drafts §10 | A read at Change Review |
+| A route waits for the whole card; `change.propose`'s route refuses an unfinished change | Builders of S and C4; agents, who read the refusal itself | S §8b, one sentence; `K/README.md`, "Actions", one line | Add | Drafts §12 | Automated Evidence 9 |
+| Who writes the change ledger's origin entry | Agents working `change.propose`'s card | F, `change.propose`, step `write-meaning`, one sentence | Replace, only on the owner's yes | Drafts §11 | Automated Evidence 9; runs A-3 and A-4 |
+| The session numbers of the approval | Builders of later items | TE, part 4 | Update | Drafts §9 | A read at Change Review |
 | Root and kit documentation | None affected | — | NONE: K is outside the payload and no kit behaviour changes | — | Automated Evidence 17 |
 
 F stays the one statement of each command, S §7 of the commit
@@ -813,6 +962,22 @@ The README says only what each tool does.
   a tool result printed. *Mitigation:* each part says in its first and
   last line that the further parts are run at once, before the reply,
   and SETUP-OK proves the behaviour before any counted run.
+- **A route's check makes the agent read a card before a route, not
+  before its first steps.** An agent may still work a card's steps from
+  a cut part and meet the refusal only when it takes a route. The runs
+  record each refusal and what the agent did before it.
+- **Whole cards cost context.** With every part read whole, a session
+  holds 28 to 94 KB for each card, and a compaction may follow in a long
+  run. After one, `given` has the next card print the lost rules in
+  full; the steps of the current card are not delivered again unless the
+  agent runs a part again.
+- **Run C-2 may not hold its condition.** If the agent runs a rule part
+  of card 1 again after the compaction, the session holds those rules
+  again, card 2 prints them in one line, and claim C's rows fail as
+  written although the detection is right. The run records which case
+  it was.
+- **One setup session.** ROUTE-OK is run once. Its failure returns to
+  the planner with no session spent on a counted run.
 - **An A run is long.** Four cards, three owner approvals and five
   commits in one session. A defect late in a run costs the whole run.
   *Mitigation:* the whole pass with no model (D13, group 9), one early

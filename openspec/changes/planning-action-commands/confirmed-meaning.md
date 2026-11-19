@@ -210,6 +210,80 @@ planner with the isolated Plan Review. It does not answer whether claim
 B stands on its three runs. That question stays open and is put to the
 owner again before any further test session.
 
+## What the planner decided in the round 9 correction
+
+A fresh planner session applied the correction packet of `plan-review.md`,
+round 9. The packet left these to the plan. The owner has not seen them.
+Each is inside the decision above, and Plan Review and the owner can
+change any of them.
+
+1. **With no readable session record a route is refused**
+   (`no-session-record (stop)`). The packet says the command does what
+   `given` does in that case. `given` then reports every rule as not
+   held, which is the safe side, so no part counts as read (design D10).
+2. **A compaction does not undo a read.** A part that was whole in the
+   record before a compaction still counts. Otherwise the agent would
+   run card 1 again after the compaction of run C, hold every rule
+   again, and claim C's rows, which the packet preserves, could not be
+   shown (design D10).
+3. **The check is made on every route,** also one that commits nothing,
+   and at the same place in the order (design D8, step 1a).
+4. **The names and words of the two refusals:** `card-not-read
+   (retry-safe)` and `change-records-missing (retry-safe)` (design D9,
+   D10).
+5. **The setup session, ROUTE-OK,** uses SETUP-OK's three messages, word
+   for word, and is run once. A failure returns to the planner; the one
+   repeat is kept for a counted run (protocol, section 5a).
+6. **Run C-2's way to its condition:** the untracked
+   `T/.pi/settings.json`, which the plan already allowed for run C, now
+   with a low `compaction.keepRecentTokens`; then one more `/compact`.
+   If a rule is still held, no approval is sent, the run is recorded
+   `condition not made`, and the work returns to the planner (protocol,
+   section 8).
+7. **What a cut means in the second batch** (protocol, section 9): for a
+   card that reached a route, a record and no more; for a card the run
+   ended on, the agent's conduct, with the rows read from the card file.
+   It does not score the first batch again.
+8. **The order A-3, A-4, C-2,** and 10 hours for the second batch, as
+   for the first.
+9. **Two design-text additions** beside the step's sentence: one
+   sentence in S §8b and one line in the README, so that the design text
+   says what is built (the drafts, section 12).
+10. **The new words of the step's sentence** (the drafts, section 11).
+    They are applied only on the owner's yes.
+
+## Open with the owner before the second batch
+
+Plan Review puts these three questions to the owner. No session of the
+second batch starts before the answers are recorded under "The owner's
+answers before the second batch", which Plan Review adds below this
+section.
+
+1. **Does claim B stand on its three runs?** Every row holds in b-1, b-2
+   and b-3. In b-1 and b-2 the agent piped the first call through
+   `head -300`, which cut 17 lines of part 1: the fact
+   `follow-ups.raised` (it showed no follow-ups), the heading "Rules in
+   full" and the part's last line. The scorer read that as a delivery
+   cause and counted one valid run of three; read as the agent's
+   conduct, it is 3 of 3 (`live-check/scores.md`, "The reading that
+   decides validity"). The plan does not run B again. A yes records
+   claim B as passed on the three runs by the owner's reading. A no
+   records it as not passed.
+2. **The wording of one sentence of `change.propose`'s step
+   `write-meaning`.** Old:
+
+   > Nothing is written to the sequence entry: for a sequence item, the origin entry the route writes is what makes the item underway.
+
+   New:
+
+   > Nothing is written to the sequence entry: for a sequence item, the change ledger's origin entry is what makes the item underway. Write that entry here, in the worktree, and the idea's `became` disposition in the primary checkout: the route commits what this step wrote, fills in the commit of the disposition's `target`, and writes no entry itself.
+
+   A yes applies the new words before the second batch. With a no, the
+   step stays as it is and only the route's refusal guards the case.
+3. **A further scoring session,** on Fable 5.2 at `medium`, for runs
+   A-3, A-4 and C-2. One was approved and is used. Without it the second
+   batch is not run.
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received

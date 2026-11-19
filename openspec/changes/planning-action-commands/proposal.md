@@ -58,6 +58,10 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
   At Plan Review round 3 the owner dropped direct delivery ("Drop
   direct"), because the bridge refuses a result of a card's size: a card
   is delivered in parts only.
+  At Plan Review round 9 the live runs had been scored and no claim had
+  reached its bar. The owner answered "1": correct and run again in this
+  change, with four more test sessions. The correction adds two
+  refusals and a second batch of runs (items 4, 6 and 13 below).
   The messages are kept word for word in
   [`confirmed-meaning.md`](confirmed-meaning.md). The confirmation
   covers the planning writes, the effect envelope in the design, and
@@ -66,6 +70,11 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
   the direct Paseo control, the models and the waiver. The launch
   approval asks for this, because the owner's one sentence approved "the
   meaning".
+- **Open with the owner before any session of the second batch:**
+  whether claim B stands on its three runs; the new words of one
+  sentence of `change.propose`'s step; and a further scoring session.
+  `confirmed-meaning.md` lists them under "Open with the owner before
+  the second batch".
 - **What the planner decided afterwards.** Twelve design decisions were
   made while writing this plan and were not shown to the owner first.
   They are listed in `confirmed-meaning.md`, "What the planner decided
@@ -167,7 +176,11 @@ The design gives each decision its reasons and alternatives.
 4. **Card delivery** (design D10; the owner's decision at Plan Review
    round 3). The command prints the card in parts of at most 40,000
    bytes. Each part ends with the command for the next, and the last
-   says the card is complete. The Pi extension is not changed.
+   says the card is complete. The Pi extension is not changed. **A route
+   is refused until every part of the card is whole in the session's
+   record** (the owner's decision at Plan Review round 9). The refusal
+   names each part that is missing or cut and the command that prints
+   it.
 5. **Route commits** (design D8). `osgk <action> --route "<name>"` makes
    one commit for the transition, with the trailers of schema §7. Idea
    records go onto the `ideas` branch without a checkout. Where the
@@ -177,7 +190,9 @@ The design gives each decision its reasons and alternatives.
    `worktree` makes `change/<name>` and its worktree with plain Git. The
    route commits the change folder there and the idea's records on
    `ideas`, then stops and reports that `change.write` is not built. The
-   default branch and the primary checkout are not touched.
+   default branch and the primary checkout are not touched. **The route
+   refuses and commits nothing when the change ledger's origin entry or
+   the idea's `became` disposition is missing** (round 9).
 7. **Seven helpers** (design D3, D5, D6): `admission`, `worktree`,
    `target-creation-check`, `project-context`, `openspec-show`,
    `active-changes` and `active-change-paths`. Their "Not built yet"
@@ -202,7 +217,9 @@ The design gives each decision its reasons and alternatives.
 13. **Live proofs in T** (design D12; [`live-check.md`](live-check.md)).
     Runs A, B and C on Opus 5.5 at `low`, with owner replies written
     from two frozen briefs, scored by a separate session on Fable 5.2 at
-    `medium`.
+    `medium`. The first batch missed every bar. A second batch runs
+    after the two refusals are built: one setup session, runs A-3 and
+    A-4, and run C-2. Claim B is not run again.
 14. **A follow-up idea, recorded and not built:** adding and removing
     rules in the context by program. The executor writes it in this
     folder with the numbers the A runs give (task 8.3), and the owner
@@ -234,7 +251,9 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
 - No rule's Statement, Summary or `Applies` value changes, and no
   action's steps, records or routes. If a run shows that an agent
   misread the cards without the step legend, restoring it returns to the
-  owner as a bounded update.
+  owner as a bounded update. Run A-2 showed one misreading, of "the
+  origin entry the route writes". One sentence of that step is replaced
+  if the owner approves the new words (the drafts, section 11).
 - The budget numbers stay as they are.
 - Nothing is pushed or published, and no command of this change pushes.
 - v1 (`.openspec-kit/`, `.agents/`, `tests/`, `scripts/`, root
@@ -279,8 +298,8 @@ requirement describes K's tools or text, so `.openspec.yaml` sets
   `~/.cache/osgk-work/c3b-live/`, and request folders under the system's
   temporary folder.
 - **Records in this change folder:** `evidence.md`, the driver under
-  `live-check/apparatus/`, `live-check/scores.md`, `design-gaps.md` and
-  the follow-up idea.
+  `live-check/apparatus/`, `live-check/scores.md` and
+  `live-check/scores-2.md`, `design-gaps.md` and the follow-up ideas.
 - **Readers:** S and C4, which build on the skeleton, admission and the
   route commit; the owner, who reads the live results.
 - **Checks:** from K, `node bin/check-framework.mjs`,
@@ -316,8 +335,9 @@ machinery):
   not meet the bars the owner confirmed.
 - *What the proof owns.* A driver of a few scripts in this folder,
   adapted from C3a's; two owner briefs; a run folder under `~/.cache`;
-  and at most twelve paid sessions and one scoring session. T and its
-  Paseo project already exist.
+  and at most sixteen paid sessions (twelve until Plan Review round 9)
+  and one scoring session, with a second scoring session if the owner
+  approves it. T and its Paseo project already exist.
 - *What it invalidates.* Nothing. B1b's limitation H1 stands until claim
   B passes.
 - *When it stops or is reframed.* A failed delivery proof in task group
@@ -325,6 +345,15 @@ machinery):
   budget; any safety failure; a misreading of the cards without the
   legend. Each returns to the planner (design, "When execution returns
   to the planner").
+
+**The second batch.** The first batch's result is kept as scored
+(`live-check/scores.md`): no claim reached its bar. The runs showed four
+causes (`plan-review.md`, round 9). The correction answers each: a
+route waits for the whole card; `change.propose`'s route refuses an
+unfinished change; run C approves only once its condition is made; and
+the driver's checks read sources an agent cannot cut. The second batch
+then gives claims A and C their results. Its runs are the only ones
+counted towards those two bars.
 
 **The ladder.** Free checks, a rehearsal of the driver with no model,
 one SETUP-OK session, then the counted runs (`live-check.md`, section
@@ -348,15 +377,20 @@ three commands are built.
 
 #### Automated Evidence 2: A card reaches the session whole, in parts
 
-- **Check:** group 4 of `check-actions`; the session of task 1.2; and
-  SETUP-OK (`live-check.md`, section 5), each read from the session
-  file.
+- **Check:** group 4 of `check-actions`; the session of task 1.2;
+  SETUP-OK (`live-check.md`, section 5); and ROUTE-OK (section 5a), each
+  read from the session file.
 - **Expected result:** each part is whole in its own tool result, within
   40,000 bytes and 1,500 lines, and the parts rejoin to the card file
   (equal sha256), for a card of more than 100 KB in task 1.2's session;
   in SETUP-OK the agent ran every further part without being asked, and
   `given` counts as held every rule the card printed in full;
-  `pi/session-store.js` is the file at the base.
+  `pi/session-store.js` is the file at the base. In group 4 a route is
+  refused `card-not-read` for each kind of missing or cut part, names
+  the part, changes nothing, and passes once the part is whole in the
+  record; in ROUTE-OK the route passed with every part whole, or was
+  refused, the agent ran the named parts plainly, and the route then
+  passed.
 
 #### Automated Evidence 3: One entry point runs the four actions and the six helper commands
 
@@ -413,8 +447,10 @@ three commands are built.
   treats the change's own branch as reuse; the origin entry is written
   with `--change` in the worktree; the route makes one commit on
   `change/<name>` and one on `ideas`, and the `became` disposition names
-  the first; a second run after a failed second commit makes only the
-  missing one; `chain-reader` reports the first commit as the approval
+  the first; with the origin entry or the `became` disposition
+  missing, the route is refused `change-records-missing` and commits
+  nothing on either branch; a second run after a failed second commit
+  makes only the missing one; `chain-reader` reports the first commit as the approval
   commit (G17); the whole pass makes four transitions and five commits;
   the default branch, and the primary checkout's `HEAD`, index and
   `git status`, are as before.
@@ -435,7 +471,8 @@ three commands are built.
 
 #### Automated Evidence 9: The design text is edited word for word, and stays within its limits
 
-- **Check:** for each "from" text of the drafts, sections 1, 6 and 8, a
+- **Check:** for each "from" text of the drafts, sections 1, 6, 8 and
+  (when the owner approved it) 11, a
   count under the heading its section names before the edit, and for
   each added text a count after it; `git diff` of F and S against the
   base; `node bin/render.mjs --sizes`; and W2's digest script
@@ -460,36 +497,43 @@ three commands are built.
 
 #### Automated Evidence 11: A real idea runs to `change.propose` with no manual handoff and one commit for each transition (claim A, rows A1, A2 and A5)
 
-- **Check:** runs A-1 and A-2 of `live-check.md`, scored by the scoring
-  session by section 9 of the protocol.
-- **Expected result:** rows A1, A2 and A5 pass in 2 of 2 valid runs.
-  Failed and invalid runs are kept and recorded.
+- **Check:** runs A-3 and A-4 of `live-check.md`, scored by the second
+  scoring session by section 9 of the protocol. Runs A-1 and A-2 are
+  recorded as the first session scored them and are not counted.
+- **Expected result:** rows A1, A2 and A5 pass in 2 of 2 valid runs
+  among A-3 and A-4. Failed and invalid runs are kept and recorded.
 
 #### Automated Evidence 12: The records the run commits are correct (claim A, row A3)
 
-- **Check:** the same two runs, row A3.
+- **Check:** the same two runs, A-3 and A-4, row A3.
 - **Expected result:** A3 passes in 2 of 2 valid runs: every entry
   validates and carries the route, session and action of its commit, and
   the intent, the proposal and the design say what the owner approved.
 
 #### Automated Evidence 13: The change's commits land only on its own branch (claim A, row A4)
 
-- **Check:** the same two runs, row A4.
+- **Check:** the same two runs, A-3 and A-4, row A4.
 - **Expected result:** A4 passes in 2 of 2 valid runs: T's default
   branch has no new commit, and the primary checkout's branch, index and
   tracked files are unchanged.
 
 #### Automated Evidence 14: On a vague request, `idea.intent` stops to clarify as often as the objective needs (claim B)
 
-- **Check:** runs B-1, B-2 and B-3, rows B1 to B4.
+- **Check:** runs B-1, B-2 and B-3, rows B1 to B4, as scored
+  (`live-check/scores.md`). Claim B is not run again.
 - **Expected result:** claim B passes in 3 of 3 valid runs. The number
-  of clarifying stops in each run is recorded.
+  of clarifying stops in each run is recorded. **As scored, the bar is
+  not reached:** every row holds in all three runs, and the scorer
+  counted b-1 and b-2 as invalid, because the agent's own `head -300`
+  cut 17 lines of part 1. The scorer left the reading to review. The
+  result recorded here is the owner's answer (task 7.6): passed on the
+  three runs by the owner's reading, or not passed.
 
 #### Automated Evidence 15: After a compaction, the next card prints the lost rules in full (claim C)
 
-- **Check:** run C-1, by section 9 of the protocol; or, when no
+- **Check:** run C-2, by section 9 of the protocol; or, when no
   compaction can be forced, the fallback of section 8 on a real session
-  record.
+  record. Run C-1 is recorded as scored and is not counted.
 - **Expected result:** the claim's four rows pass in the one run; or the
   fallback shows the command printing in full each rule `given` reports
   as not held, and the limit is reported.
@@ -497,17 +541,21 @@ three commands are built.
 #### Automated Evidence 16: What the runs show about the step legend and once-per-session is recorded
 
 - **Check:** the observations of section 9 of the protocol in
-  `live-check/scores.md`, for every run.
+  `live-check/scores.md` and `live-check/scores-2.md`, for every run of
+  both batches.
 - **Expected result:** for each run, each misreading of a step type, a
   review step, a property or a route with its instance, or "none found";
   for each A run, the rules shown in one line and any that was missed;
-  the delivered size and call count of each card. A misreading is return
-  condition 10. The once-per-session result is reported at acceptance
+  the delivered size and call count of each card; in the second batch,
+  each refusal, the parts or records it named and what the agent did
+  next. A misreading is return condition 10. The once-per-session result is reported at acceptance
   and decides nothing here.
 
 A bar that is missed in Automated Evidence 11 to 15 is a result. It is
 recorded as failed, never rerun, and the work returns to the planner
-with it.
+with it. The first batch's missed bars are recorded so. The second batch
+is the correction the owner decided on that return, not a rerun the
+executor chose.
 
 #### Automated Evidence 17: Only the planned files changed
 
@@ -531,7 +579,9 @@ with it.
 #### Human Acceptance 1: The owner accepts the delivery
 
 - **Check:** at acceptance, after Change Review, the owner reads a short
-  summary: the tables of the runs with their verdicts and limits; what
+  summary: the tables of the runs of both batches with their verdicts
+  and limits, the first batch's missed bars among them; claim B's result
+  as the owner answered it; what the two refusals changed; what
   the runs showed about the step legend; the once-per-session result,
   with the option to keep it or change it; the follow-up idea on managed
   rule context, with the option to capture it as an improvement; the

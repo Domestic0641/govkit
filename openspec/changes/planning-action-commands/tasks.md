@@ -19,7 +19,8 @@ returns to the planner". Each group ends in one commit that leaves the
 checkers clean. Never write to P, to `~/.pi/agent/` or to Paseo's
 configuration, never push, and never use a Windows host.
 
-**Before any test session** (tasks 1.2, 3.4, 7.1 to 7.3 and 7.5): read
+**Before any test session** (tasks 1.2, 3.4, 7.1 to 7.3, 7.5, and 7.11
+to 7.14): read
 `C/confirmed-meaning.md`, "The owner's answers at Plan Review". Start a
 session only when that section records the owner's approval of the
 direct Paseo control, and stay inside what it records. If the section is
@@ -311,6 +312,117 @@ return to the planner.
   legend", returns to the planner with the result (return conditions 7
   and 10).
 
+## 7b. The correction of Plan Review round 9, and the second batch
+
+The owner's decision at Plan Review round 9 (`plan-review.md`, round 9;
+`confirmed-meaning.md`). Eleven of the 16 test sessions are used. Tasks
+7.7 to 7.10 need no session and no answer from the owner, except the
+one edit of task 7.9 that the task marks. Nothing under R is changed or
+removed: the first batch's records are evidence.
+
+- [ ] 7.6 Read `C/confirmed-meaning.md`, "The owner's answers before the
+  second batch". It must record three answers: whether claim B stands on
+  its three runs; yes or no to the new words of the drafts, section 11;
+  and yes or no to a further scoring session. Record the three answers
+  in `evidence.md`, and under Automated Evidence 14 write claim B's
+  result as the owner gave it, with the scorer's two readings beside it.
+  If the section is missing, do tasks 7.7 to 7.10, then stop and return
+  to the planner (return condition 12). If the scoring session is
+  declined, the same. Start no session of the second batch (tasks 7.11
+  to 7.14) before this task is done. Proof: the three answers quoted
+  from `confirmed-meaning.md`.
+- [ ] 7.7 Build the route's card check as design D10 gives it ("A route
+  waits for the whole card") and D8 places it (step 1a): the current
+  card's parts cut as `--part` cuts them; a part whole when one tool
+  result of the session's record holds it from its first line to its
+  last with nothing missing; the record read through the adapter as
+  `given` reads it; a compaction not undoing a read; the refusal
+  `card-not-read (retry-safe)` with one line for each part and its
+  command, in the words of D10; the case of no card file; and
+  `no-session-record (stop)` with no readable record. Add the cases D13
+  lists under group 4 to `check-actions`, and give the fixture sessions
+  of groups 5, 7 and 9 the parts in their records, so that their routes
+  pass for the right reason. Proof (Automated Evidence 2 and 6): group 4
+  passes with each case of D13; every refusal leaves the drafts, the
+  label and every ref unchanged; the twelve groups pass and the
+  checkers are clean.
+- [ ] 7.8 Make `change.propose`'s route `meaning written` refuse an
+  unfinished change, as design D9 gives it: before any write,
+  `change-records-missing (retry-safe)` when the change ledger's origin
+  entry is missing in the worktree, or when no `became` disposition
+  drafted as `target: change <name>` is among the idea's drafts; each
+  missing record named with its place and its command; nothing committed
+  on either branch; on a second run after the approval commit, the
+  origin entry read from that commit. Remove the note that the route
+  printed when it found no disposition to fill, since that case is now
+  refused. Add the cases D13 lists under group 7. Proof (Automated
+  Evidence 7): group 7 passes with the three refusals and the route
+  passing after each record is written; the whole pass of group 9 still
+  makes four transitions and five commits.
+- [ ] 7.9 Edit the design text as the drafts give it.
+  - Apply the drafts, section 12, to S §8b and to `K/README.md`, and the
+    new numbers of section 9 to TE, part 4.
+  - **Only when task 7.6 found the owner's yes to the wording:** apply
+    the drafts, section 11, to F, word for word. Before the edit, count
+    the "from" sentence under `change.propose` (once). With a no, or with
+    no answer yet, leave F as it is and say so in `evidence.md`.
+  - Proof (Automated Evidence 9): each new text is found once and each
+    "from" text is gone; `git diff` of F and S holds nothing else;
+    `node bin/render.mjs --sizes` shows every figure at or under its
+    limit (over it is return condition 9); the digest of every rule's
+    Statement, Summary and `Applies` equals task 5.1's; the checkers are
+    clean.
+- [ ] 7.10 Change the driver as the protocol's section 7 gives it for
+  the second batch: `verify` and `cards.md` read the sources of its
+  table; the driver copies every card file as it appears; the approval
+  label is matched as the executor writes it; `cards.md` records each
+  refusal; the clarifying stops are counted as section 7 says. Add the
+  three canned turns of the protocol's section 4 to the rehearsal.
+  Proof: `verify` passes on a fresh rehearsal and fails on a copy with
+  one commit removed; the rehearsal's turn with two routes leaves two
+  card copies; run on copies of `R/a-2`, `R/b-1` and `R/c-1`, `verify`
+  and `cards.md` give each of the six rows as `scores.md` corrected it,
+  and no `?`, `null` or `(incomplete)` cell where a card file exists;
+  the files under R are unchanged (their sha256 before and after).
+- [ ] 7.11 Run ROUTE-OK (protocol, section 5a), once. First rebuild T
+  with this tip's kit (`build --replace`), check it, repeat the hidden
+  grep of section 3 and rung 1. Check with `paseo ls` that no test agent
+  of this change is open. After the session, copy its records to
+  `R/route-ok/`, archive the agent at once, reset and check T, and
+  freeze as section 5a says. Proof (Automated Evidence 2): each
+  condition of section 5a, with the case that occurred; the tip and the
+  sha256 values. A failure returns to the planner (return condition 6);
+  do not run it again. This is session 12 of 16.
+- [ ] 7.12 Run A-3 and then A-4 as the protocol's section 6 gives a run
+  A, with brief A as frozen. Proof: for each run the records of section
+  7 are in R, every card file is kept, `replies.md` gives a brief line
+  for every reply, `verify.json` exists, and the agent is archived
+  before the next run starts. Do not score. Stops: the protocol's
+  section 11.
+- [ ] 7.13 Run C-2 as the protocol's section 8 gives it ("Run C-2").
+  Proof (Automated Evidence 15, the records): the settings file as
+  written; each compaction entry with its kept entry; each `given`
+  output; and either the approval sent with every rule of card 1 not
+  held, with card 2's file kept, or `condition not made` with what was
+  tried. `condition not made` is return condition 7.
+- [ ] 7.14 If one run of 7.12 or 7.13 was invalid for a named setup
+  defect, and a new, specific fix exists that changes nothing frozen
+  after ROUTE-OK, repeat that run once, as `<run>-repeat`. This is the
+  sixteenth session, and there is no other. Proof: the defect, the fix
+  and the repeat's records; or one line that no repeat was needed.
+- [ ] 7.15 Start the second scoring session, as task 7.5 started the
+  first, with the task file `sittings/score-live-runs.md` as it now
+  stands and the owner's approval words from task 7.6. When
+  `live-check/scores-2.md` is committed, write the second batch under
+  Automated Evidence 11 to 13, 15 and 16 in `evidence.md` from it,
+  beside the first batch's results and copying no verdict the scorer
+  did not write. Add to the adapter table (Automated Evidence 10) what
+  the second batch showed of the session record being read at a route.
+  Proof: `scores-2.md` exists on the branch with a verdict or
+  `undetermined` for every row. A missed bar, or a misreading found
+  under "the step legend", returns to the planner with the result
+  (return conditions 7 and 10).
+
 ## 8. The delivery is closed out
 
 - [ ] 8.1 Clean up as the protocol's section 13 gives it: confirm with
@@ -323,8 +435,10 @@ return to the planner.
   1, 9, 17 and 18 at the tip; every gap in C2's form with its suggested
   destination, among them that `withdraw` with nothing drafted leaves no
   trace, so that a later start admits the idea as new (`evidence.md`,
-  "Task 7.1, SETUP-OK attempt 3"); the sessions used against the budget; the limits of the
-  protocol's section 12. Proof: `openspec validate
+  "Task 7.1, SETUP-OK attempt 3"), and that a route's card check does
+  not make the agent read a card before its first steps; the sessions
+  used against the budget of 16 and the two scoring sessions; the limits
+  of the protocol's section 12. Proof: `openspec validate
   planning-action-commands --strict` is valid; `git diff --stat` against
   the base shows changes only under K and C; the two Pi files have the
   sha256 of task 1.1.
@@ -335,15 +449,18 @@ return to the planner.
   the A runs give: for each later card, the bytes of the one-line rules
   it carried, and whether any rule shown in one line was missed. It
   recommends nothing and creates no improvement packet. Proof: the file
-  holds the numbers from `live-check/scores.md` and `cards.md`, and
-  names its sources.
+  holds the numbers from `live-check/scores.md`, `scores-2.md` and both
+  batches' `cards.md`, and names its sources.
 - [ ] 8.5 Write `C/follow-up-idea-smaller-cards.md`: the idea of a card
   small enough for one tool result. It holds the owner's idea of
   2026-11-19, word for word ("Another idea is to give the steps one at a
   time"); the finding of task 1.2; and the numbers the runs give: for
-  each card its bytes, its parts and the calls it took. It recommends
-  nothing and creates no improvement packet. Proof: the file holds the
-  numbers from `cards.md` and names its sources.
+  each card its bytes, its parts and the calls it took; and what both
+  batches showed of how agents read a card in parts: one delivery in
+  fifteen whole in the first batch, and the cuts, the refusals and what
+  followed them in the second. It recommends nothing and creates no
+  improvement packet. Proof: the file holds the numbers from `cards.md`,
+  `scores.md` and `scores-2.md`, and names its sources.
 - [ ] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
   `evidence.md`, with the items the proposal lists. Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and

@@ -985,3 +985,78 @@ compaction may follow in a long run.
 *Return route.* Change Update returns the corrected plan to Plan Review
 (isolated Stage 1, coverage `effectively new`), and a stable plan with
 the owner's answers goes to Change Execute.
+
+### The correction as applied (Change Update, a fresh planner session)
+
+Applied on 2026-11-19 from base `07f55b7fb`, by a fresh planner session
+(Fable 5.2, medium) under the owner's launch approval "1". This is the
+return packet for Plan Review. It records what was changed and decides
+nothing about the plan's stability.
+
+**The packet's five protected changes, and where each is.**
+
+| Packet item | Where |
+|---|---|
+| 1. A route waits for the whole card | `design.md` D8 (step 1a) and D10 ("A route waits for the whole card"); `proposal.md`, What Changes 4, Automated Evidence 2 |
+| 2. `meaning written` refuses an unfinished change | `design.md` D9; `proposal.md`, What Changes 6, Automated Evidence 7 |
+| 3. The step's wording, on the owner's yes | `design-text-drafts.md`, section 11; `design.md` D14; `confirmed-meaning.md`, "Open with the owner before the second batch" |
+| 4. 16 test sessions; a second scoring session asked for | `design.md`, "Effect envelope"; `live-check.md`, section 11 |
+| 5. The bars of A and C; claim B as the owner answers | `live-check.md`, section 1; `proposal.md`, Automated Evidence 11 to 15 |
+
+**The test method.** `live-check.md`: the two batches (the opening and
+section 4), ROUTE-OK (section 5a), what `verify` and `cards.md` read
+(section 7), run C-2 (section 8), delivery in the second batch and the
+one repeat (section 9), the second scoring session (section 10).
+`sittings/score-live-runs.md` now gives the second session's task.
+
+**The tasks.** `tasks.md`, tasks 7.6 to 7.15 under "7b", before group 8.
+Task 7.6 is the gate on the owner's three answers. Tasks 8.2, 8.3 and
+8.5 name both batches.
+
+**Choices the packet left to the plan.** Ten, listed in
+`confirmed-meaning.md`, "What the planner decided in the round 9
+correction". Two bear on protected meaning and need Plan Review's eye:
+
+- **A compaction does not undo a read** (D10). The packet says the
+  command reads the record "as `given` does". `given` also applies the
+  compaction rule. Applied to parts, that rule would make the agent run
+  card 1 again after run C's compaction, and claim C's rows, which the
+  packet preserves, could then not pass. So the check reads the same
+  record and does not apply the compaction rule.
+- **With no readable record a route is refused** (`no-session-record
+  (stop)`), as the safe side of what `given` does.
+
+Two additions the packet's list of paths does not name one by one: a
+sentence in S §8b and a line in the README (the drafts, section 12), and
+TE's session numbers (section 9). They make the design text say what is
+built.
+
+**Preserved.** The outcome, the four commands, admission, the label, one
+commit for each transition, placement, both briefs, the verdict rows of
+claims A, B and C, the models, the Paseo commands, no push, no v1
+change, no Windows host, nothing in `~/.pi/agent` or Paseo's
+configuration. `skip_specs: true` was reassessed and holds: K is still
+non-normative and no delta artifact exists.
+
+**Proof claims this invalidates.** Automated Evidence 2, 6, 7 and 9 must
+be shown again at the new tip, because the route and the design text
+change. Automated Evidence 11 to 13 and 15 now rest on runs not yet
+made. The first batch's records and `scores.md` stand as evidence of
+what the first batch showed.
+
+**Not certain.**
+
+- Whether a part run in a turn is in the session file when the next
+  call of that turn reads it. ROUTE-OK shows it only if the agent is
+  refused once; otherwise the counted runs show it (return condition
+  11).
+- Whether `compaction.keepRecentTokens` in a project's settings file
+  makes `/compact` drop card 1 on this host. It is read in Pi's
+  documentation and not run. The second `/compact` and `condition not
+  made` cover a miss.
+- Whether an agent works a card's first steps from a cut part. The
+  check does not prevent it; the second batch records it.
+- One setup session and one repeat leave no room for a second defect.
+
+**Open with the owner before any session:** the three questions of
+`confirmed-meaning.md`, "Open with the owner before the second batch".
