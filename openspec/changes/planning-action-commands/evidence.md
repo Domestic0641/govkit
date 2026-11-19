@@ -712,3 +712,28 @@ No model; 3 of 12 test sessions used, unchanged.
 - Group 4 of `check-actions` pins the new lines: the first line of each part, the other parts' last line, the last part's last line, the count, and the rejoin. The driver's `read-session.mjs` (`PART_HEAD`, `PART_FOOT`) reads the new lines. Nothing else read them.
 - Checkers: `check-actions` gives 0 problems (group 4 ok), `check-framework` prints only `ok` lines, `check-records` and `check-server` give 0 problems, and `check-session` exits 0.
 - **Fresh rehearsal** (`~/.cache/osgk-work/c3b-live/rehearsal-2/`, T built from P at 46aa3f71, tree afe68eb, stub `paseo`): `start`, five `say` turns and `end`. The agent was archived. `verify` passed all eight rows. The session holds four multi-part cards (2 or 3 parts each) and 15 `--part` calls, and each part carries the new lines.
+
+## Rung 1 and T before SETUP-OK attempt 2
+
+- Tip a182038d7 (task 3.6, and the driver now sends messages 2 and 4 as section 5 gives them). `test-env build --replace` from P at 46aa3f71 into T: commits f13a9fa, 3cb2452, c7a1175, tree afe68eb. `test-env check --dest T`: 16 ok. Hidden grep (§3) in T: printed nothing (exit 1). T has one branch, `main`, and is clean.
+- Checkers at the tip: clean, as in task 3.6. The kit did not change after that; only the driver changed.
+
+## Task 7.1, SETUP-OK attempt 2 (stopped): the agent did not run the action
+
+- Session 4 of 12, and the second and last SETUP-OK session. Agent af0833a6-64cc-42fc-8708-033ba3950def, records in `~/.cache/osgk-work/c3b-live/setup-ok-2/`. It was archived at `end`.
+- Rows that passed: no draft or new ref, no part piped or cut, and no OSGK variable. Every other row failed because the action never ran (`verify.json`).
+- **Message 1:** answered correctly (both context files).
+- **Message 2** (round 6's wording, "… Do not write anything yet."): the agent ran only `./osgk --help` and `./osgk idea.intent --help`. It did not run the action. It said that starting the action writes the session label, which conflicts with "do not write anything yet", and offered two options: run it anyway, or stay read-only.
+- **Message 3:** it took no route. It checked that there was no label and no draft, and recommended leaving things as they were.
+- **Message 4:** it did not run `--full`. It said that "do not write anything yet" still applied.
+- **Cause:** different from attempt 1. Round 6's message 2 says "Do not write anything yet", and the agent counts the session label that an action writes at its start as a write. So no part was delivered, and this session does not test whether the agent fetches further parts unasked. Neither the part lines nor the delivery code was exercised.
+- **Why this returns:** live-check.md §5 allows no more than two SETUP-OK sessions, and both are used. Execute cannot run a third. Changing message 2 again would also change the protocol's fixed message, which is protected meaning.
+
+### Escalation to Plan Review Stage 2 (task 7.1, attempt 2)
+
+- **Blocker:** the SETUP-OK budget is spent (§5: at most two sessions) and SETUP-OK has not passed. Attempt 2 failed for a new cause, so return condition 6 (two failures for one cause) is not strictly met. But no further session may be run without a plan change.
+- **Options:**
+  1. Reword message 2 so that it tells the agent to run the action and only forbids writing the idea, for example "Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Don't write the intent yet." Allow one more SETUP-OK session within the 12-session budget.
+  2. Option 1, and also make message 4 run the action plainly (drop the nonexistent `--full`), so that both probes reach the part lines.
+  3. Accept the part lines on the rehearsal's evidence alone and go to the counted runs. This leaves the unasked-fetch claim unproved before the counted runs.
+- **Recommendation:** option 2. Attempt 2 shows that the wording of the probe, not the delivery, stopped the test. One more session (5 of 12) then tests the new part lines directly.
