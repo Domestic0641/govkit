@@ -771,3 +771,13 @@ escalation below.
 
 The bar holds for V-3 to V-5. For V-1 and V-2 the baseline has no
 measurement, so Automated Evidence 13 is not shown for them.
+
+## 9.5 Cleanup of the test agents
+
+- `paseo ls --json`, filtered to the folders of T2, its worktree and B,
+  lists only the display run's A `fb8c58d6` and B `8684037d`. The
+  driver had archived every other scenario's agents. Nothing was left
+  to archive.
+- The display run's W `b2e17f3a` was closed by B in S-2's own steps,
+  so two of the three are open (8.2). They and T2's workspaces stay
+  until Human Acceptance 1.

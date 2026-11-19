@@ -258,7 +258,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   for each of F1 to F18, and the comparison of Automated Evidence 13
   with what improved for each launch. Proof: no row marked "prevents"
   is without an observation (return condition 7 otherwise).
-- [ ] 9.5 Archive the test agents as the protocol's section 10 says.
+- [x] 9.5 Archive the test agents as the protocol's section 10 says.
   Proof: `paseo ls` lists, of this change's agents, only the three of
   S-2's last run.
 
