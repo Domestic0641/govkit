@@ -1,0 +1,118 @@
+# Evidence: session-interface-paseo-adapter
+
+Short names as in `design.md`. Independent review and Human Acceptance
+are pending.
+
+## 1.1 Start state
+
+- Branch `change/session-interface-paseo-adapter`, HEAD
+  `c5becb830c0100fd189c26d1e26c074157864549`; K clean (`git status
+  --short openspec-kit2` empty).
+- Checkers: `check-framework` 64 `ok` lines and its recorded
+  `references:` line (cutover-adapter.md 41, harness-adapters.md 10),
+  exit 0; `check-records` 15 ok, `0 problems`; `check-server`
+  `0 problems`; `check-session` 10 ok, `0 problems`, exit 0.
+- sha256: `~/.pi/agent/settings.json` 18f1d825…eebcdc;
+  `~/.pi/agent/trust.json` 78c14257…a344afd;
+  `~/.config/osgk/model-roles.yaml` 490fd2cd…b7a7a0;
+  `~/.paseo/config.json` 3ecefd04…c6996e8.
+- P: clean, HEAD `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. T: clean,
+  HEAD `6c479f9bb74b23f56c0b6e8c2bb24eabcac4d37e`.
+- `pi --version` 1.5.2; `paseo --version` 0.11.2.
+- `.openspec-kit/` blobs, P@46aa3f71 against the base: differing paths
+  are `bin/integration-check.mjs`, `lib/integration-check.mjs`,
+  `docs/pre-integration-check.md`, `standards/testing-and-evidence.md`,
+  and P's own `install-state.json`. As design expects.
+- T2 built at `~/Dev/remote-exec-sessions` with the base kit: commits
+  f13a9fa7, 3cb24525, 1f59d5eb (tree d1d03297). Paseo project
+  `prj_5bd423dc0f1e13e5`, workspace `wks_c9a7022aedb2374a`.
+  `test-env.mjs check --dest T2`: 13 ok, exit 0.
+
+## 1.2 Probe 1: the end of a turn (Automated Evidence 6)
+
+Apparatus: `C/live-check/apparatus/probes/probe1-extension.js` (copied
+untracked to T2's `.pi/extensions/probe1.js`) and `probe1-driver.mjs`,
+plus two manual rounds with a status poller and `second-way.sh` (an
+outside process doing what the settled process would do). One session,
+`2dc06398-54da-469f-ae0c-ba819c568872`, Sonnet 5.5 `low`, workspace
+`wks_c9a7022aedb2374a`. Records in `R/probe1/` (`events.jsonl`,
+`driver.jsonl`, `status.txt`, `manual.txt`, `process-env.txt`).
+
+| Observation | Seen | Record |
+|---|---|---|
+| `before_agent_start` carried the prompt, first line `[osgk session start] from probe-driver`, `messageType: user` | seen | events.jsonl, t=…239499 |
+| `agent_settled` fired once per turn, `aborted: false`, `ctx.isIdle()` true | seen (9 turns, 9 events) | events.jsonl |
+| A message sent from `agent_settled` started another turn | seen (turns 2, 4 and 6) | events.jsonl, `paseo logs` |
+| While that turn ran, `paseo inspect` showed `running` | seen: no `idle` sample between the two turns; `idle` 325 ms after the second settle | status.txt from …423165 to …448686 |
+| `paseo wait` returned only after that turn | **not seen**: a `paseo wait` that spanned the settle returned 124 ms and 170 ms after the settle, while the delivered turn was running | manual.txt …446351 against events …446227; driver.jsonl wait-3 …323962 against …323793 |
+| A process started from `agent_settled` (`pi.exec` of a detached `sh`) ran and saw `PASEO_AGENT_ID` of the session | seen | process-ran.txt, process-env.txt |
+| A delivery file written while the agent was in a turn (`sleep 60`) was sent at the end of that turn | seen, sent once (renamed `.taken`) | events.jsonl `delivered` at …323793 |
+| Lag from the end of the settled handler to Paseo's first `idle` | 155 to 457 ms over four turns (poller resolution about 0.5 s) | status.txt |
+| Second way: a process that, after the settle, waits for `idle` and runs `paseo send` to the agent itself | seen: idle 155 ms after settle, send 1.1 s later, turn started and answered `third` | manual.txt …530714 to …532876; `paseo logs` |
+
+**Decision (design D7): the second way is built.** The first way fails
+its condition: Paseo's `wait` returns in the moment between the settled
+turn and the turn the message starts. The second way delivers. The
+thirty-second wait of D7, step 4, stays: the measured lag is under one
+second. Return condition 1 does not apply.
+
+**Further observations for the adapter table.** The agent process's
+environment also carries `PI_SESSION_ID`, `PI_SESSION_FILE` and
+`PI_MODEL` values that belong to another, older session (the daemon's
+own environment, passed on). Under Paseo the adapter must read the
+session from `PASEO_AGENT_ID`, never from `PI_SESSION_ID`. A
+`session_start` with no `PASEO_AGENT_ID` was also recorded 2 s before
+the session's own, from a Pi process Paseo started; an extension must
+do nothing that depends on an agent id there. With the second way, a
+caller's `paseo wait` returns between the turns too, so the interface's
+`wait` must not treat one `idle` as the end when a delivery is under
+way. That case goes to `design-gaps.md` (task 1.4).
+
+## 1.3 Probe 2: the layout (Automated Evidence 6)
+
+Scratch branch `probe/one`, worktree `~/Dev/remote-exec-sessions-probe`,
+workspace `change probe-one` (`wks_2c5c7c623e7e0c27`) on T2's primary
+checkout. Parent `a0ebc515-077f-4154-ba36-f627c9311a61`, which ran the
+one `paseo run` itself; child `19e32be9-d247-46ad-8688-9b115a53ad8f`.
+Records in `R/probe2/`.
+
+| Observation | Seen | Record |
+|---|---|---|
+| The child's folder is the worktree | **not seen**: `paseo run --workspace <id> --cwd <worktree>` gave the child the workspace's folder, the primary checkout (`Cwd`, and the agent file's `cwd`) | child-inspect.json; `~/.paseo/agents/…/19e32be9….json` |
+| The child is in the named workspace | seen (`workspaceId` `wks_2c5c7c623e7e0c27` in Paseo's agent file; `paseo ls --json` has no workspace field) | agent file |
+| Paseo recorded the parent | seen: `ParentAgentId`, and the label `paseo.parent-agent-id` | child-inspect.json |
+| After the parent was stopped and archived, the child stayed open | **not seen**: archiving the parent archived the child (`Status: closed`, `Archived: true`). A `paseo send` to the archived child unarchived it, and it answered `still` | inspect after the archive; `paseo logs` |
+| `paseo agent update <child> --label` and `paseo ls --label` find the child | seen (`osgk.probe=two`) | probe2 output |
+| Fallback: a local workspace on the worktree's folder can be made, and a session placed in it | seen: workspace `change probe-one · worktree` (`wks_4b137d161bb6467b`; Paseo reported its isolation as `worktree`), session `e9e94e4e-4535-445d-a22b-0fce63a478a6` started by the driver with `Cwd` the worktree; it printed the worktree's path and branch `probe/one` | fallback-ws.json, fallback-run.json, `paseo logs` |
+
+**Decisions (design D6).** L4 fails, so **the fallback is built**: a
+change's other sessions start in a local workspace on the worktree's
+folder titled `<target> · worktree`. **The adapter detaches** each
+session after its start, as v1 does (`paseo agent detach`), because
+archiving a parent archives the sessions it started.
+
+**Budget.** The fallback needed one session more than the protocol's
+table gives the probes (4 instead of 3). It is counted against the
+batch's 25; the margin for repeats falls from 4 to 3.
+
+## 1.4 Probe 3: workspaces (Automated Evidence 6)
+
+No session. Records in `R/probe3/`.
+
+| Observation | Seen | Record |
+|---|---|---|
+| Three local workspaces on T2's primary checkout, each with its own id and title | seen: `idea probe-a` `wks_74ff468f387d31bb`, `idea probe-b` `wks_9bceaede79e75510`, `idea probe-c` `wks_c6fea65ce2b532f6` | create.json |
+| A rename | seen: `idea probe-b` became `idea probe-b2` | ls1.json |
+| Listed by project; a lookup by title finds exactly one | seen | ls1.json |
+| After archiving `idea probe-c`: the folder's `git status`, `HEAD`, branches, worktrees and the sha256 of all 248 tracked files unchanged; the other workspaces still listed | seen (`cmp before.txt after.txt` equal) | before.txt, after.txt, ls2.json |
+| Archiving the fallback workspace of task 1.3 left the worktree, its branch and `HEAD` | seen | wt-before.txt, wt-after.txt |
+
+**Decision (design D6):** `close` archives a target's workspace (L7).
+
+**Cleanup.** The probes' agents (`2dc06398…`, `19e32be9…`, `e9e94e4e…`;
+`a0ebc515…` earlier) and workspaces (`wks_2c5c7c623e7e0c27`,
+`wks_4b137d161bb6467b`, `wks_74ff468f387d31bb`, `wks_9bceaede79e75510`,
+`wks_c6fea65ce2b532f6`) are archived; `probe/one`, its worktree and
+`.pi/extensions/probe1.js` are removed; `test-env.mjs reset` ran.
+`test-env.mjs check --dest T2`: 13 ok. `design-gaps.md` started with
+P1 to P7.

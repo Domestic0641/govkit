@@ -23,7 +23,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 1. The harness behaves as the design assumes
 
-- [ ] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
+- [x] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
   K, each checker's output with its count; the sha256 of
   `~/.pi/agent/settings.json`, `~/.pi/agent/trust.json`,
   `~/.config/osgk/model-roles.yaml` and `~/.paseo/config.json`; in P and
@@ -38,7 +38,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   K/bin/test-env.mjs check --dest T2` passes. If another path differs,
   stop: B would not run today's helper (return to the planner with the
   list).
-- [ ] 1.2 Run probe 1 of the protocol (section 5) in T2: write the probe
+- [x] 1.2 Run probe 1 of the protocol (section 5) in T2: write the probe
   extension, start one session on Sonnet 5.5 `low`, and record each
   observation the protocol lists. Proof: each observation is recorded as
   seen or not seen, with the file or command output that shows it. Then
@@ -49,7 +49,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   between the end of a turn and Paseo's `idle`. Return condition 1
   applies if `agent_settled` or `before_agent_start` is not received, or
   no process can be started from there.
-- [ ] 1.3 Run probe 2 of the protocol (two sessions). Proof: each
+- [x] 1.3 Run probe 2 of the protocol (two sessions). Proof: each
   observation is recorded. Then decide, by design D6: L4 when the child
   is listed in the named workspace with the worktree as its folder;
   otherwise the fallback, after showing in the same probe that a local
@@ -57,7 +57,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   it; otherwise return condition 3. Decide the parent link: kept when
   the child outlives its stopped and archived parent, otherwise the
   adapter detaches. Record both decisions.
-- [ ] 1.4 Run probe 3 of the protocol (no session). Proof: each
+- [x] 1.4 Run probe 3 of the protocol (no session). Proof: each
   observation is recorded, with the sha256 list before and after the
   archive. Decide, by design D6, whether `close` archives a target's
   workspace. Then archive the probes' agents and workspaces, remove the
