@@ -197,3 +197,49 @@ this review.
 resolve. Practice archive on the corrected plan
 (`openspec-archive-rehearsal.mjs --target-ref main`): `passed`, with no
 paths and no detail.
+
+## Round 3 (2026-11-19)
+
+### Preflight
+
+- **Entry:** the owner's answers to round 2's four decisions, in the
+  same session. The words are in `confirmed-meaning.md`, "The owner's
+  answers at Plan Review": a question on why the proposed models
+  differed from the last change's and why three failure modes stay
+  open, then, after the planner's explanation and revised
+  recommendation, "Agree to all".
+- **Placement:** the same branch, worktree and base. The round's
+  baseline is `85c93ecd7`; this record and the recorded answers are its
+  successor commit.
+- **Round count:** round 3 of the first count.
+- **Coverage and rigor:** `bounded`, Verification, in this session. The
+  correction records the owner's answers and changes two pairs. It
+  changes no outcome, design decision or task's deliverable.
+
+### Stage 2
+
+| Decision | The owner's answer | Where it is recorded |
+|---|---|---|
+| The three effects beyond message 5 (decisions 2, 12 and 13) | Agreed | `confirmed-meaning.md`; design, "Effect envelope"; task 7.2 no longer waits |
+| The scoring session's pair | Fable 5.2 `medium`, as in change `v2-session-and-test-environment`, in place of the planner's first proposal | `live-check.md`, section 2; task 8.1 |
+| Change Review and Change Complete | Opus 5.5 `high` and Sonnet 5.5 `medium` | `model-roles.yaml`; `confirmed-meaning.md`, "Models" |
+| The named gaps N1 to N3 | Left open as recorded; N1 and N2 are noted for after cutover | `confirmed-meaning.md`; the proposal's notes for the Roadmap Develop lane |
+
+The first proposal for the unnamed pairs was this host's configured
+role defaults. The owner pointed out that the last change scored on
+Fable. The planner had no reason of quality or cost for the difference,
+and recommended the earlier changes' pairs, which the owner accepted.
+
+**Stage 1, in this session.** Each edit was read in its file. The
+helper's `profile` call resolves Change Review to Opus 5.5 `high` from
+the change overlay. No sentence still says a decision is waiting for
+the owner.
+
+**Checks.** Strict validation: valid. Practice archive: `passed`, with
+no paths and no detail.
+
+**Result: stable.** No finding or owner decision is open. The owner's
+approval of the meaning (message 6) covers Change Execute of the
+reviewed plan inside the effects now recorded, and the owner recorded no
+"plan only". Change Execute starts in a fresh session on Opus 5.5 `low`.
+Nothing is accepted by this review.

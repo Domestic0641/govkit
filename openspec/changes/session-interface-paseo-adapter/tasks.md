@@ -208,8 +208,8 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   hidden-path search prints nothing; `./osgk session find` run in T2
   from a shell lists the two targets with no planner session.
 - [ ] 7.2 Make B as the protocol's section 3 gives it, with its Paseo
-  project. Do this only if the owner said yes to decision 2 of
-  `confirmed-meaning.md`; otherwise return to the planner. Proof: task
+  project (the owner agreed to it at Plan Review: decision 2 of
+  `confirmed-meaning.md`). Proof: task
   1.1's comparison, run in B, lists the same four paths;
   `git -C B push --dry-run` fails at the disabled URL.
 - [ ] 7.3 Write `C/live-check/apparatus/driver.mjs` and the messages
@@ -222,9 +222,9 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 8. The live runs
 
-- [ ] 8.1 Record the scoring session's pair as the owner named it at
-  Plan Review (the protocol, section 2). Climb the protocol's ladder,
-  and run SETUP-OK. Proof: the protocol's section 6 passes; a failure
+- [ ] 8.1 Record in `evidence.md` the pairs of the protocol's section 2,
+  as the inventory has them. Climb the protocol's ladder, and run
+  SETUP-OK. Proof: the protocol's section 6 passes; a failure
   is fixed and run again at most twice for one cause (return condition
   6).
 - [ ] 8.2 Run S-1 to S-5 in T2, one at a time, with the reset of the
@@ -239,7 +239,8 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 - [ ] 9.1 Start the scoring session through today's helper
   (`session-handoff.mjs start --work`) with the task file
-  `C/sittings/score-live-runs.md` and the pair of task 8.1, and wait for
+  `C/sittings/score-live-runs.md` and the scoring pair of the protocol's
+  section 2, and wait for
   its return. Proof: `C/live-check/scores.md` holds the three tables; no
   other file changed.
 - [ ] 9.2 Write the adapter table in `evidence.md`: one row for each

@@ -69,12 +69,15 @@ this change.
   planner decided after the confirmation". Eleven are inside the
   confirmed outcome. Three add effects the owner did not see (a second Paseo
   project for the baseline, one `paseo run` by a test session, and how
-  the scoring session is started), and need the owner's yes at Plan
-  Review before execution starts (design, "Effect envelope").
+  the scoring session is started). The owner agreed to all fourteen at
+  Plan Review on 2026-11-19 ("Agree to all"), with the pairs for the
+  scoring session, Change Review and Change Complete, and with leaving
+  the three named gaps open (`confirmed-meaning.md`, "The owner's
+  answers at Plan Review").
 - **Named gaps.** The roadmap says a failure mode the design leaves open
   goes to the owner before the plan is frozen. Three are left open
-  (`confirmed-meaning.md`, "Named gaps for the owner"), and Plan Review
-  puts them to the owner.
+  (`confirmed-meaning.md`, "Named gaps for the owner"). Plan Review put
+  them to the owner, who agreed to leave them open.
 - **Checks before the scaffold.** The source session ran the creation
   check (`clear`), the bootstrap preflight (`ready`) and the workspace
   helper, which created the branch and the worktree (Paseo workspace

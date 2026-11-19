@@ -9,11 +9,10 @@
 #   planning-action-commands used.
 # - plan-reviewer: Plan Review and its isolated Stage 1, Opus 5.5 high.
 # - worker: Change Execute, Opus 5.5 low.
-# - change-reviewer and completer: the owner named no pair. Each keeps the
-#   pair this host's configured roles give it today (the planner role's
-#   default for Change Review, the worker role's default for Change
-#   Complete), written out here because the overlay moves those workflows
-#   out of the roles it changes.
+# - change-reviewer: Change Review and its isolated Stage 1, Opus 5.5 high.
+# - completer: Change Complete, Sonnet 5.5 medium.
+#   The owner agreed to both at Plan Review on 2026-11-19; they are the
+#   pairs change v2-session-and-test-environment used.
 # The live test sessions and the scoring session are not launched through
 # these roles: their pairs are in live-check.md, "Models".
 version: 1
@@ -43,7 +42,7 @@ roles:
       - stage-1-change-review
     default:
       model: claude-bridge/claude-opus-5-5
-      thinking: low
+      thinking: high
   worker:
     workflows:
       - osgk-change-execute

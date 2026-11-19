@@ -37,9 +37,10 @@ the owner says yes to them at Plan Review.
 ## What the planner decided after the confirmation
 
 These decisions were made while writing the plan and at Plan Review
-round 1. The owner has not seen them. Decisions 2, 12 and 13 add effects
-and need the owner's yes. Each of the others is inside the confirmed
-outcome. Plan Review shows all of them to the owner.
+round 1, before the owner saw them. Decisions 2, 12 and 13 add effects
+beyond those of message 5. Each of the others is inside the confirmed
+outcome. Plan Review showed them to the owner, who agreed to all of them
+on 2026-11-19 ("The owner's answers at Plan Review" below).
 
 1. **A test checkout of its own.** Change `planning-action-commands`
    (C3b) is running its live sessions in the existing test checkout and
@@ -52,9 +53,9 @@ outcome. Plan Review shows all of them to the owner.
    repository. The plan clones the hosted project at the snapshot commit,
    where the installed helper is byte-identical to today's, into
    `~/Dev/remote-exec-baseline`, with its own Paseo project (design
-   D11). **This needs the owner's yes:** it is a second Paseo project,
-   with direct `paseo` commands on at most five sessions there, which
-   the approved effects do not name.
+   D11). It is a second Paseo project, with direct `paseo` commands on
+   at most five sessions there, which the effects of message 5 do not
+   name. The owner agreed at Plan Review.
 3. **How the two gap fixes are carried.** A packet that cannot be
    delivered now is left as a file in the receiving session's request
    folder, which change `v2-session-and-test-environment` built, and the
@@ -89,20 +90,21 @@ outcome. Plan Review shows all of them to the owner.
     gives the test checkout a bare remote of its own on this host. A
     project with no remote at all is refused by `start`, as the design
     text says (design D4, D10).
-11. **Models nobody named.** Change Review and Change Complete keep the
-    pairs this host's configured roles give them (`model-roles.yaml`).
-    The scoring session is proposed on Opus 5.5 at `low`
-    (`live-check.md`, "Models"). Plan Review asks the owner about both.
+11. **Models nobody named.** The planner first proposed this host's
+    configured pairs for Change Review, Change Complete and the scoring
+    session. The owner asked why they differed from the last change's.
+    They are now the pairs of change `v2-session-and-test-environment`,
+    which the owner agreed to at Plan Review ("Models" below).
 12. **One test session runs `paseo run` itself.** Paseo records which
     session started another only when an agent starts it. To prove that
     part of the layout before building on it, the parent session of
     probe 2 runs `paseo run` once, in the test checkout's project.
-    **This needs the owner's yes:** the approved effects name commands
-    the executor runs.
+    The effects of message 5 name commands the executor runs. The owner
+    agreed at Plan Review.
 13. **How the scoring session is started.** Through today's helper, from
-    this change's worktree, as a work session of this change. **This
-    needs the owner's yes** only in that the owner has not seen the
-    route; the session itself is approved.
+    this change's worktree, as a work session of this change. The
+    owner had approved the session and had not seen the route, and
+    agreed to it at Plan Review.
 14. **A session with the profile `reviewer` is left to C4.** It needs
     read-only tools and the collection of its result, which are reviewer
     dispatch (Plan Review round 1, Review Finding 1; design D4).
@@ -112,7 +114,9 @@ outcome. Plan Review shows all of them to the owner.
 The roadmap says that a failure mode the design leaves open goes to the
 owner as a named gap before the plan is frozen. After the two gap fixes,
 [`failure-catalogue.md`](failure-catalogue.md) leaves three open. Plan
-Review puts them to the owner:
+Review put them to the owner, who agreed to leave them open as recorded.
+N1 and N2 are noted for after cutover (proposal, "Notes for the Roadmap
+Develop lane"):
 
 - **N1. A session whose process dies tells nobody.** The notice of gap
   fix 1 is sent by the session's own process when its turn ends. A crash,
@@ -132,11 +136,40 @@ Review puts them to the owner:
 - Plan Review, with its isolated Stage 1:
   `claude-bridge/claude-opus-5-5` at `high`.
 - Change Execute: `claude-bridge/claude-opus-5-5` at `low`.
-- Change Review and Change Complete: not named by the owner (decision 11
-  above).
+- Change Review, with its isolated Stage 1:
+  `claude-bridge/claude-opus-5-5` at `high` (the owner, at Plan Review).
+- Change Complete: `claude-bridge/claude-sonnet-5-5` at `medium` (the
+  owner, at Plan Review).
 - Live test sessions: at most 25 short sessions on
-  `claude-bridge/claude-sonnet-5-5` at `low`, and one scoring session
-  (message 5, "Live-run effects").
+  `claude-bridge/claude-sonnet-5-5` at `low` (message 5, "Live-run
+  effects").
+- The scoring session: `claude-bridge/claude-fable-5-2` at `medium` (the
+  owner, at Plan Review).
+
+## The owner's answers at Plan Review, 2026-11-19
+
+After round 2 the planner asked four things: the three effects beyond
+message 5 (decisions 2, 12 and 13); the scoring session's pair; the
+pairs for Change Review and Change Complete; and whether to leave the
+named gaps N1 to N3 open. It proposed this host's configured pairs.
+
+The owner answered: "Last time scoring session was fable. I think. Why
+are we going to opus . Zz explain why you are suggestin diffent models ,
+also for chnage review . Why failure modes stay open".
+
+The planner explained that the configured pairs were a fallback with no
+reason of quality or cost behind them, and recommended the pairs of the
+last two changes instead: Fable 5.2 `medium` for scoring, Opus 5.5
+`high` for Change Review and Sonnet 5.5 `medium` for Change Complete. It
+explained that the three gaps are limits of a fix that runs inside the
+session's own process with no background service, and recommended
+leaving them open, with N1 and N2 noted for after cutover. It asked
+again for a yes or no to the three effects.
+
+The owner answered: "Agree to all".
+
+That answer covers the three effects, the three pairs as recommended,
+and leaving N1 to N3 open.
 
 ## The launch approval
 

@@ -766,9 +766,9 @@ both stay as they are.
   provider ls` and `models`. No Paseo configuration is changed, and no
   other project, workspace or agent, and no kit lifecycle session, is
   touched.
-- **Paseo, beyond what the owner saw.** These three need the owner's yes
-  at Plan Review before execution starts (`confirmed-meaning.md`,
-  decisions 2, 12 and 13):
+- **Paseo, beyond the effects of message 5.** The owner agreed to these
+  three at Plan Review (`confirmed-meaning.md`, decisions 2, 12 and 13,
+  and "The owner's answers at Plan Review"):
   - a second Paseo project, for B, with the same commands on the agents
     the executor creates there, at most five sessions;
   - in probe 2, one test session that runs `paseo run` once itself, in

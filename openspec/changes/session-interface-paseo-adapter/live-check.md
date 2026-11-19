@@ -25,10 +25,10 @@ One claim is about agent behaviour:
   Paseo's `pi` provider. The owner approved this pair with the meaning
   (`confirmed-meaning.md`, message 5). The alias's underlying build is
   not known.
-- **The scoring session:** the owner approved one and named no pair. The
-  plan proposes `claude-bridge/claude-opus-5-5` at `low`, which is this
-  host's configured planner pair. Plan Review asks the owner. The pair
-  the owner names is recorded here before any test session starts.
+- **The scoring session:** `claude-bridge/claude-fable-5-2` at `medium`,
+  the pair change `v2-session-and-test-environment` used. The owner
+  agreed to it at Plan Review (`confirmed-meaning.md`, "The owner's
+  answers at Plan Review").
 
 ## 3. The environments
 
