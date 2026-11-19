@@ -254,7 +254,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   two sentences on which layout holds, and TE's section 6 with one row
   for each environment fault the runs met. Proof: each Status cell
   matches its row of task 9.2.
-- [ ] 9.4 Fill the catalogue's proof column in `evidence.md`, one row
+- [x] 9.4 Fill the catalogue's proof column in `evidence.md`, one row
   for each of F1 to F18, and the comparison of Automated Evidence 13
   with what improved for each launch. Proof: no row marked "prevents"
   is without an observation (return condition 7 otherwise).

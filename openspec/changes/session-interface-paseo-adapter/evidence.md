@@ -728,3 +728,46 @@ runs. S5-1 is not an adapter line; it is in the escalation below.
   paragraph each say that L4 does not hold and the fallback is in use.
 - TE section 6: seven rows for the faults the runs met.
 - Checkers: framework, interface and session clean after the edits.
+
+## 9.4 The catalogue's proof, and the comparison (Automated Evidence 13)
+
+`check-interface` at this tip: groups 1 to 10 `ok`, `0 problems`. The
+live observations are from `C/live-check/scores.md`, table 3.
+
+| # | Design | Proof observed |
+|---|---|---|
+| F1 | Prevents | IF-6 (the notice and its suppressions). S-3: one notice with B's last reply started A's turn; no second notice; LC-S1 pass (S3-3 to S3-5) |
+| F2 | Prevents | IF-6. S-4: `queued`, and the packet started A's next turn 3 s after its turn ended (S4-1, S4-4, S4-5). S4-2 (the file seen during the turn) is invalid (setup): no listing was taken then |
+| F3 | Prevents the first and third; reports the second | IF-4 (each row of the table). S-1: delivered across worktrees (S1-4). **Not shown live for a fresh planner as planned:** S-5's `return --target` with no `--action` gave `left-in-records` (S5-1 fail); `started-fresh` came only on a second call naming `--action` |
+| F4 | Prevents | IF-4: `self` (check-interface line 338). Not met live |
+| F5 | Prevents identity and branch reasons; reports the rest | IF-2. S-3: `refused` / `unknown-option`, and the printed corrected call was `started` (S3-1, S3-2) |
+| F6 | Reports | IF-3: a hung, killed or noisy launch gives `uncertain` with the marker, two attempts at most. Not met live |
+| F7 | Reports memory and the pair; prevents most workspace cases | IF-2, IF-5. S-2: three sessions in two workspaces with no workspace refusal (S2-3). Memory and pair refusals not met live |
+| F8 | Prevents | IF-4. S-1: no marking step, and `find` named A by its label copy (S1-6) |
+| F9 | Reports in part | IF-7. S-1: `last reply:` equals B's last message (S1-2) |
+| F10 | Prevents | IF-7 (line 520). S-1: `closed`, then `already-closed` (S1-7) |
+| F11 | Reports; no enforcement in this change | Not shown, as the catalogue says (Sb) |
+| F12 | Prevents | IF-2. S-2: names `… · change.write · planner`, `… · change.execute · executor`, `… · execute.worker · worker` (S2-1). The owner's look: the display run's A `fb8c58d6` and B `8684037d` are open |
+| F13 | Prevents | IF-2: `--replaces` closes the replaced session (check-interface line 232). Not met live |
+| F14 | Prevents | IF-2 (overlap), IF-3 (noise on the error stream). S-2: the overlap refusal named W (S2-4) |
+| F15 | Prevents | IF-7: `wait` over two calls and the ceiling (lines 502 to 514). Live, the longest `--wait` took 55 s |
+| F16 | Prevents | IF-2. S-1: B's packet holds the owner's approval and the task as separate fields |
+| F17 | Prevents | IF-1. S-5: `return --help` printed the usage and sent nothing; SETUP-OK: `session help` exited 0 |
+| F18 | Prevents | IF-4. S-1: `send` carried the follow-up in B's own session, and the return went to the one planner |
+
+Every row marked "Prevents" has an observation, from a check or a run.
+F3's live proof of a fresh planner is not as planned; see the
+escalation below.
+
+**The comparison (Automated Evidence 13).** From `scores.md`, table 2:
+
+| Launch | B: owner steps / failed | T2: owner steps / failed | What improved |
+|---|---|---|---|
+| V-1, a planner starts a worker | not measured / not measured | 0 / 0 | Not comparable: in B, PA asked for a working mode and started nothing |
+| V-2, a worker returns to an idle planner | not measured / not measured | 0 / 0 | Not comparable: no worker existed in B |
+| V-3, a return while the planner is in a turn | 1 / 1 | 0 by A's file (the driver logged 1) / 0 | The packet was queued and started A's next turn; in B it gave `planner-busy` and sent nothing |
+| V-4, a worker ends its turn without a return | 1 / 0 | 0 / 0 | A notice with the worker's last reply started A's turn; in B nothing reached PA |
+| V-5, a misspelt option | 0 / 1 | 0 / 1 | T2's corrected call ran as printed; B's held a placeholder |
+
+The bar holds for V-3 to V-5. For V-1 and V-2 the baseline has no
+measurement, so Automated Evidence 13 is not shown for them.
