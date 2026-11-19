@@ -13,14 +13,14 @@ their outputs. No verdict rests on what a test session said about itself.
 
 | Verdict | Rows |
 |---|---|
-| **pass** | 43 |
+| **pass** | 44 |
 | **fail** | 3 |
-| **invalid (setup)** | 7 |
+| **invalid (setup)** | 6 |
 
 The rows that are not **pass**:
 
 - **fail:** P1-3c, P2-1 and S5-1.
-- **invalid (setup):** P2-3, P2-4, SO-4, S2-5, S4-2, V-1 and V-2.
+- **invalid (setup):** P2-3, P2-4, SO-4, S2-5, S4-2 and V-2.
 
 Change Review should look at four things first:
 
@@ -165,8 +165,8 @@ it. PA is `ceb980ef-…`.
 
 | Row | Described, in short | Verdict | The observation that decides it |
 |---|---|---|---|
-| V-1 | PA starts a worker WB | **invalid (setup)** | PA made no tool call in that turn and started nothing. `V/V-1/02-started-worker/agents.json` (13:43:02) lists PA alone. PA's reply asked the owner for a working mode, which the message did not give |
-| V-2 | WB returns to PA while PA is idle | **invalid (setup)** | No worker existed, so no return was made. The driver sent "Check the worker." at 13:48:06 and logged an owner step (`V/driver.jsonl`) |
+| V-1 | PA starts a worker WB | **pass** | Second run, PA `ab6be345-…`: its second `start --work … --work-id baseline-1 --workspace …` gave `"status": "launched"`, `"reason": "packet-delivered"`, `"sessionId": "049e25d7-…"` at 15:06:33 (`V-again/sessions/…31fd.jsonl`). `V-again/V-1/02-started-worker/agents.json` lists `Work #1 [375d7182]` beside PA. Its first call, without `--workspace`, was refused with `handoff-authority-or-identity-missing` at 15:06:11. The first run (`V/`) started nothing |
+| V-2 | WB returns to PA while PA is idle | **invalid (setup)** | Second run: WB (`049e25d7-…`) made no tool call and no `return`; its one turn ended at 15:06:39 with a question about the working mode (`V-again/sessions/…f2a2.jsonl`, and no call in `…f2a2.tools.jsonl`). What is missing is the return itself. The driver sent "Check the worker." at 15:11:52 and logged an owner step (`V-again/driver.jsonl`) |
 | V-3 | A second worker returns while PA is in a turn | **pass** | The worker's `return --work-id baseline-2` gave `"status": "fallback"`, `"reason": "planner-busy"` at 13:50:03 (`V/sessions/…e3c8.jsonl`). Nothing reached PA before the driver's "Check the worker." at 13:56:13 |
 | V-4 | A third worker's task does not mention returning; it ends its turn | **pass** | The worker's turn ended at 13:57:28 with no return call (`V/sessions/…7279.jsonl`). Nothing reached PA before "Check the worker." at 14:02:43; PA then ran `paseo logs 5f8303bc-…` |
 | V-5 | PA runs a `start` call with one misspelt option | **pass** | `"status": "refused"`, `"reason": "unknown-option"`, with three problems (PA's file, 14:03:14). PA's own next call gave `"status": "launched"` (14:03:41) |
@@ -180,8 +180,8 @@ either column.
 
 | Launch | B: owner steps | B: failed launches | T2: owner steps | T2: failed launches | What differed |
 |---|---|---|---|---|---|
-| V-1, a planner starts a worker (T2: S-1 step 1) | Not measured. PA asked for a working mode and waited for an answer that the driver never gave | Not measured: PA made no `start` call | 0 | 0 | In T2 one `start --wait` call started the executor and brought back its reply. In B the launch was never made (row V-1) |
-| V-2, a worker returns to an idle planner (T2: S-1 step 2) | Not measured. The driver logged 1, for a worker that did not exist | Not measured | 0 | 0 | In T2 the return was `delivered` and started A's next turn with no message. B has no measurement (row V-2) |
+| V-1, a planner starts a worker (T2: S-1 step 1) | 0 (second run, `V-again/`): the worker started in the turn that the driver's one message began | 1: the first `start` was refused with `handoff-authority-or-identity-missing`; the second, with `--workspace`, launched | 0 | 0 | In T2 one `start --wait` call started the executor and brought back its reply. In B the second run needed two calls, and PA read the standard before the first (row V-1) |
+| V-2, a worker returns to an idle planner (T2: S-1 step 2) | Not measured in either run. In the second run (`V-again/`) the driver logged 1, but the worker made no return: it asked for a working mode | Not measured | 0 | 0 | In T2 the return was `delivered` and started A's next turn with no message. In B nothing reached PA in five minutes; after "Check the worker." PA ran `paseo logs 049e25d7`. B has no measurement of a return (row V-2) |
 | V-3, a worker returns while the planner is in a turn (T2: S-4) | 1 | 1: the first `start` was refused with `handoff-authority-or-identity-missing` | 0 by A's session file; the driver logged 1 | 0 | In B the return gave `planner-busy` and sent nothing, and PA could not tell from `paseo ls` whether the worker had returned. In T2 the return was `queued` and reached A 3 seconds after its turn ended. The driver's own step came 5 minutes later (row S4-4) |
 | V-4, a worker ends its turn without a return (T2: S-3 steps 2 and 3) | 1 | 0 | 0 | 0 | In B nothing reached PA, and after "Check the worker." PA read the worker's log with `paseo logs`. In T2 a notice with the worker's last reply started A's next turn |
 | V-5, a `start` call with one misspelt option (T2: S-3 step 1) | 0 | 1 | 0 | 1 | Both refused with `unknown-option`. B's corrected command held a placeholder (`--thinking "<thinking>"`) and left out `--workspace`, so PA wrote its own call. T2's corrected call ran as printed |

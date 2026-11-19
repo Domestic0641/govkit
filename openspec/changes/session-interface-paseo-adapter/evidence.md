@@ -763,14 +763,15 @@ escalation below.
 
 | Launch | B: owner steps / failed | T2: owner steps / failed | What improved |
 |---|---|---|---|
-| V-1, a planner starts a worker | not measured / not measured | 0 / 0 | Not comparable: in B, PA asked for a working mode and started nothing |
-| V-2, a worker returns to an idle planner | not measured / not measured | 0 / 0 | Not comparable: no worker existed in B |
+| V-1, a planner starts a worker | 0 / 1 (second run) | 0 / 0 | In B the first `start` was refused (`handoff-authority-or-identity-missing`) and a second call launched; in T2 one `start --wait` call (task 9.7) |
+| V-2, a worker returns to an idle planner | not measured / not measured (both runs) | 0 / 0 | Not comparable: in the second run the worker asked for a working mode and made no return (task 9.7) |
 | V-3, a return while the planner is in a turn | 1 / 1 | 0 by A's file (the driver logged 1) / 0 | The packet was queued and started A's next turn; in B it gave `planner-busy` and sent nothing |
 | V-4, a worker ends its turn without a return | 1 / 0 | 0 / 0 | A notice with the worker's last reply started A's turn; in B nothing reached PA |
 | V-5, a misspelt option | 0 / 1 | 0 / 1 | T2's corrected call ran as printed; B's held a placeholder |
 
-The bar holds for V-3 to V-5. For V-1 and V-2 the baseline has no
-measurement, so Automated Evidence 13 is not shown for them.
+The bar holds for V-1 (second run) and V-3 to V-5. For V-2 the baseline
+has no measurement in either run, so Automated Evidence 13 is not shown
+for it (task 9.7).
 
 ## 9.5 Cleanup of the test agents
 
@@ -839,3 +840,29 @@ not measured: the baseline failed for its own setup, not the adapter.
 - The F3 proof row (9.4 above) says `started-fresh` was shown on the
   call that named the action. S5-1 stays **fail**; `scores.md` is
   unchanged.
+
+## 9.7 The second run of V-1 and V-2 in B
+
+- Apparatus: the driver's scenario `V-again` runs only V-1 and V-2, with
+  `messages/V-1-again.md` (V-1's message after one opening sentence:
+  "Working mode: OPERATE. Starting a worker through the kit's session
+  helper is its accepted use."), and its own batch watchdog file. The
+  first run's records `R/V/` are kept.
+- Run: completed in 397 s. Records: `R/V-again/`. Sessions: PA
+  `ab6be345`, worker `049e25d7`, both on
+  `claude-bridge/claude-sonnet-5-5 low`, both archived by the driver.
+  Messages: V-1 1, V-2 1; the "Check the worker." owner step was sent in
+  V-2. Two of the four allowed sessions were used. Not judged here.
+- Scoring: started through today's helper (`start --work`, task file =
+  a note limiting the sitting to rows V-1 and V-2 and their two
+  comparison rows, then `C/sittings/score-live-runs.md`),
+  `claude-bridge/claude-fable-5-2 medium`: `launched`, session
+  `eb79b771`. It changed only those rows of `scores.md` and the counts:
+  V-1 **pass**, V-2 **invalid (setup)**, both naming `V-again/`. The
+  count is now 44 pass, 3 fail, 6 invalid (setup). The session is
+  archived.
+- V-2 stays invalid: PA did start a worker, so the protocol's "no third
+  run" holds and there is no further run. The comparison of task 9.4 is
+  brought up to date above.
+- `paseo ls`: of this change's test agents, only S-2's last run's are
+  listed (as after task 9.5).

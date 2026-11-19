@@ -272,7 +272,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   the catalogue's proof column for F3 that `started-fresh` was shown on
   the call that named the action. Proof: group 4 passes with the new
   case; `scores.md` is unchanged.
-- [ ] 9.7 Run V-1 and V-2 once more in B, as the protocol's section 8
+- [x] 9.7 Run V-1 and V-2 once more in B, as the protocol's section 8
   says ("The second run of V-1 and V-2"), with at most 4 sessions.
   Then start the scoring session a second time through today's helper,
   with `C/sittings/score-live-runs.md` and a note that limits it to
