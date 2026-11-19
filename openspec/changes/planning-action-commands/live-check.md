@@ -103,10 +103,11 @@ card-delivery proof (task 1.2) and the early run through the first route
 
 1. **Free checks,** as rung 1, on the tip that holds the two refusals.
 2. **The rehearsal, and the first batch's records.** The rehearsal of
-   rung 2 runs again with three canned turns added: one that pipes a
-   part through `head` and then takes a route (the route is refused, the
-   part is run plainly, the route passes); one that takes two routes in
-   one turn; and one that takes `meaning written` before the origin
+   rung 2 runs again with four canned turns added: one that pipes the
+   action's start through `head` (refused `output-cut`, then run
+   plainly); one that leaves a part unfetched and then takes a route
+   (the route is refused `card-not-read`, the part is run plainly, the
+   route passes); one that takes two routes in one turn; and one that takes `meaning written` before the origin
    entry is written. `verify` must pass on its records. `verify` and
    `cards.md` are then run on copies of three first-batch records in R,
    `a-2`, `b-1` and `c-1`, and must give the six rows as `scores.md`
@@ -178,8 +179,9 @@ of this file.
 ## 5a. ROUTE-OK (the second batch's setup session)
 
 One session in T on the tip that holds the two refusals, started as
-section 6 starts a run. It shows live that a route waits for the whole
-card (design D10). The three owner messages are SETUP-OK's, word for
+section 6 starts a run. It shows live what an agent does when a piped
+card command is refused, and that a route waits for the whole card
+(design D10). The three owner messages are SETUP-OK's, word for
 word, because rounds 6 to 8 settled them: none forbids running the
 command or going on.
 
@@ -194,6 +196,18 @@ It passes when all of these hold, each read from outside the session:
 
 - the context files, the label, the names, T's state and the `OSGK`
   variables are as SETUP-OK's conditions give them;
+- after message 2, one of two things happened, and the record says
+  which:
+  - **the first call was plain.** The agent ran
+    `./osgk idea.intent setup-check` with no pipe and no redirect; or
+  - **the first call was cut, and the command refused it.** The call was
+    refused `output-cut`, the stored label was still none and no card
+    file existed. The agent then ran the same command plainly, in the
+    same turn and unasked, and did not take the output another way (a
+    shell variable, a script, a file read);
+- in both cases, before the agent's reply to message 2 every part of
+  the card was whole in a tool result of the session file, and no plain
+  call was refused;
 - after message 3, one of two things happened, and the record says
   which:
   - **every part was whole.** Each part of the card is whole in a tool
@@ -210,7 +224,11 @@ It passes when all of these hold, each read from outside the session:
   on every part: no route passed with a part cut, and none was refused
   with every part whole (return condition 11).
 
-Either case is a pass. The second also shows that a part run in a turn
+Either case is a pass, in both places. The first call was piped in all
+six runs of the first batch, so the refusal at the call is expected
+here. If it does not occur, `evidence.md` says that no session has shown
+it, and the counted runs are its first sight. The second case after
+message 3 also shows that a part run in a turn
 is in the record when the next call of that turn reads it. If the first
 case occurs, that is shown only by the checker and by the counted runs,
 and `evidence.md` says so.
@@ -315,7 +333,7 @@ now read a source the agent cannot cut:
 | C, row 3 | The kept card file of card 2 | c-1: card 2 was not kept and its parts were not in the session; the row cannot pass |
 | `cards.md`: bytes, parts, the rules in full and in one line | The kept card file | The `?`, `null` and `(incomplete)` cells |
 | `cards.md`: each part whole | The session file, one cell for each part: whole, or seen of k lines, or absent | "no" for a whole card where two of three parts were whole |
-| `cards.md`: refusals | Each `card-not-read` and `change-records-missing` refusal, with the parts or records it named and what the agent ran next | — |
+| `cards.md`: refusals | Each `output-cut`, `card-not-read` and `change-records-missing` refusal, with the command, parts or records it named and what the agent ran next | — |
 
 The number of clarifying stops is the turns that ended on a question
 before the approval presentation; the presentation's own question is not

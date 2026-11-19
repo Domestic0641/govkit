@@ -250,7 +250,7 @@ where the agent acts.
 **S §8b.** At the end of the paragraph that section 7 added ("How a card
 reaches the session whole."), add:
 
-> A route is taken only when every part of the action's card is whole in the session's record: the command reads the record as it does for the rules held, refuses the route when a part is missing or cut, and names the part and the command that prints it. A compaction does not undo a read. The owner decided this on 2026-11-19, after a first batch of runs in which agents fetched every part and cut most of them with a pipe of their own.
+> An action command whose output is going to another program or to a file prints nothing of the card: it refuses, and says how to run it plainly. A route is taken only when every part of the action's card is whole in the session's record: the command reads the record as it does for the rules held, refuses the route when a part is missing or cut, and names the part and the command that prints it. A compaction does not undo a read. The owner decided this on 2026-11-19, after a first batch of runs in which agents fetched every part and cut most of them with a pipe of their own.
 
 **`K/README.md`, "Actions".** Add one line to the list of what a route
 does:

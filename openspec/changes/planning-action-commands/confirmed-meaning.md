@@ -210,6 +210,44 @@ planner with the isolated Plan Review. It does not answer whether claim
 B stands on its three runs. That question stays open and is put to the
 owner again before any further test session.
 
+## The owner's second decision after Plan Review round 9
+
+Before the corrected plan went to Plan Review, the owner asked to
+discuss it and doubted the route's check: an agent that has not read the
+whole card is not following the instructions, and the check engineers
+around a faulty delivery. The owner asked for research (a work session
+on Opus 5.5, medium) and then for an independent assessment (Fable 5.2,
+high). Their reports are in `~/.cache/osgk-work/c3b-research/`
+(`report.md`, `assessment.md`); `plan-review.md` gives what they found.
+
+The planner then showed three options: (1) add a refusal at the call to
+this plan, then run the second batch as planned, with the redesign of
+what a card holds going to the roadmap separately; (2) close this change
+with its claims recorded as not passed, and take the guard and the card
+design to the roadmap; (3) check the assessment first. The planner
+recommended "3 then 1". The owner answered, word for word:
+
+> ok approve
+
+**How the answer is read.** The planner checks the assessment's
+measurement and counts, and, as they held, adds to this plan the refusal
+as it was presented: before it writes anything, the command checks where
+its output is going; if that is `head`, `sed` or a file, it prints one
+line and stops, with nothing started and the plain command to run; this
+covers the first call, the part calls and the route calls; the route's
+check stays behind it. The second batch, its budget and its bars are
+unchanged. The answer does not decide what a card should hold; that is
+left for the roadmap. The owner's earlier words stand: the plan is
+discussed with the owner before it passes to the executor.
+
+**What the planner decided in applying it** (design D10; the owner has
+not seen these): the name and words of `output-cut`; that a pipe read by
+the starting process or its ancestors passes, so that a harness and the
+kit's checkers can capture a command; that the command prints as today
+where it cannot find the reader; that the refusal goes to standard
+output and standard error; and that ROUTE-OK also judges the refusal at
+the call.
+
 ## What the planner decided in the round 9 correction
 
 A fresh planner session applied the correction packet of `plan-review.md`,

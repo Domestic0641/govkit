@@ -176,7 +176,10 @@ The design gives each decision its reasons and alternatives.
 4. **Card delivery** (design D10; the owner's decision at Plan Review
    round 3). The command prints the card in parts of at most 40,000
    bytes. Each part ends with the command for the next, and the last
-   says the card is complete. The Pi extension is not changed. **A route
+   says the card is complete. The Pi extension is not changed. **A card
+   command whose output is piped or redirected is refused before it does
+   anything** (the owner's decision of 2026-11-19), and says how to run
+   it plainly. **A route
    is refused until every part of the card is whole in the session's
    record** (the owner's decision at Plan Review round 9). The refusal
    names each part that is missing or cut and the command that prints
@@ -385,7 +388,9 @@ three commands are built.
   (equal sha256), for a card of more than 100 KB in task 1.2's session;
   in SETUP-OK the agent ran every further part without being asked, and
   `given` counts as held every rule the card printed in full;
-  `pi/session-store.js` is the file at the base. In group 4 a route is
+  `pi/session-store.js` is the file at the base. In group 4 a start, a part call and a
+  route are each refused `output-cut` when piped or redirected, change
+  nothing, and pass when run plainly; a route is
   refused `card-not-read` for each kind of missing or cut part, names
   the part, changes nothing, and passes once the part is whole in the
   record; in ROUTE-OK the route passed with every part whole, or was

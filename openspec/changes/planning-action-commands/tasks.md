@@ -316,7 +316,7 @@ return to the planner.
 
 The owner's decision at Plan Review round 9 (`plan-review.md`, round 9;
 `confirmed-meaning.md`). Eleven of the 16 test sessions are used. Tasks
-7.7 to 7.10 need no session and no answer from the owner, except the
+7.7 to 7.10 (with 7.7a) need no session and no answer from the owner, except the
 one edit of task 7.9 that the task marks. Nothing under R is changed or
 removed: the first batch's records are evidence.
 
@@ -326,12 +326,25 @@ removed: the first batch's records are evidence.
   and yes or no to a further scoring session. Record the three answers
   in `evidence.md`, and under Automated Evidence 14 write claim B's
   result as the owner gave it, with the scorer's two readings beside it.
-  If the section is missing, do tasks 7.7 to 7.10, then stop and return
+  If the section is missing, do tasks 7.7 to 7.10 (with 7.7a), then stop and return
   to the planner (return condition 12). If the scoring session is
   declined, the same. Start no session of the second batch (tasks 7.11
   to 7.14) before this task is done. Proof: the three answers quoted
   from `confirmed-meaning.md`.
-- [ ] 7.7 Build the route's card check as design D10 gives it ("A route
+- [ ] 7.7 Build the check at the call as design D10 gives it ("A card
+  is not printed into a pipe"), as step 0 of a start, a `--part` call
+  and a route (D2, D8): go on when standard output is a terminal, a
+  socket, or a pipe read only by the starting process or its ancestors;
+  refuse `output-cut (retry-safe)` for a pipe read by another process, a
+  regular file and the null device, in the words of D10, on standard
+  output and standard error, with a non-zero exit and nothing started;
+  print as today when the reader cannot be found. Add the cases D13
+  lists under group 4 ("where the output goes"). Add to `design-gaps.md`
+  that what a plain call's output is under another harness is not known.
+  Proof (Automated Evidence 2): the cases pass; every other group still
+  passes with no change to how the checker captures a command; the
+  rehearsal's turns run as before.
+- [ ] 7.7a Build the route's card check as design D10 gives it ("A route
   waits for the whole card") and D8 places it (step 1a): the current
   card's parts cut as `--part` cuts them; a part whole when one tool
   result of the session's record holds it from its first line to its
@@ -458,9 +471,14 @@ removed: the first batch's records are evidence.
   each card its bytes, its parts and the calls it took; and what both
   batches showed of how agents read a card in parts: one delivery in
   fifteen whole in the first batch, and the cuts, the refusals and what
-  followed them in the second. It recommends nothing and creates no
-  improvement packet. Proof: the file holds the numbers from `cards.md`,
-  `scores.md` and `scores-2.md`, and names its sources.
+  followed them in the second. It also holds the designs the owner
+  discussed on 2026-11-19 for what a card should hold, with the
+  planner's measurements, copied from `plan-review.md`, "The owner's
+  second decision": a small card with rules by reference or sent once,
+  and an outline with one step at a time. It recommends nothing and
+  creates no improvement packet. Proof: the file holds the numbers from
+  `cards.md`, `scores.md`, `scores-2.md` and that section, and names its
+  sources.
 - [ ] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
   `evidence.md`, with the items the proposal lists. Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and

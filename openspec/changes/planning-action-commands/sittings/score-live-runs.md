@@ -94,7 +94,7 @@ For each run decide, in this order:
   or lacked its text. Then one line: was any rule missed?
 - **Delivery:** one table from `cards.md`: run, card, bytes, parts,
   calls, whether every part was fetched unasked, and what reached the
-  session whole on first delivery. Then each refusal (`card-not-read`,
+  session whole on first delivery. Then each refusal (`output-cut`, `card-not-read`,
   `change-records-missing`): the run, the card, what it named, what the
   agent did next, and whether the route then passed. Then one line: did
   any agent work a card's steps from a cut part before a refusal made it

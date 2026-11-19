@@ -1060,3 +1060,85 @@ what the first batch showed.
 
 **Open with the owner before any session:** the three questions of
 `confirmed-meaning.md`, "Open with the owner before the second batch".
+
+### The owner's second decision (2026-11-19), and the correction as applied
+
+The owner stopped the corrected plan before Plan Review to discuss it,
+and asked for research and an independent assessment of card delivery.
+`confirmed-meaning.md`, "The owner's second decision after Plan Review
+round 9", has the owner's words and how they are read.
+
+**What the two sessions found** (reports in
+`~/.cache/osgk-work/c3b-research/`; neither is committed):
+
+- The first call of every run was `./osgk idea.intent <slug> 2>&1 |
+  head -300` (`-400` in b-3), written before the agent had seen any
+  output. The planner checked this in the six session files.
+- Card size did not cause the cuts: the 93 KB first card was read most
+  completely, and the 27 to 44 KB cards after it were cut hardest. The
+  planner's own count is 30 cut or filtered calls of 47 `./osgk` action
+  calls (the assessment counts 30 of 44 card calls).
+- A tool result over 50,000 characters is saved to a file by the bridge's
+  host, which is the refusal of task 1.2; Claude Code's own shell tool
+  shows about 30,000 characters. Read in the documentation by the
+  research session; the first measured by the assessment.
+- **The command can see where its output goes.** The planner ran the
+  probe again in this session's shell tool: plain, a socket; `| head`, a
+  pipe read by `head`; `| sed … | head`, a pipe read by `sed`; `| tee`,
+  a pipe read by `tee`; `> file`, a regular file; `> /dev/null`, the
+  null device; `$(…)`, a pipe with no other reader.
+- An earlier run with rules by reference (W2) found compliance level
+  with rules in full at half the cost, and one `./osgk rule` call across
+  three cards.
+
+**Disposition:** accepted; a protected correction the owner approved
+("ok approve"). It adds one refusal to design D10, D2 and D8 and changes
+nothing else the owner decided at round 9. Expected coverage of the
+whole corrected plan stays `effectively new`: isolated Stage 1.
+
+**As applied.** `design.md`: D2 and D8 (step 0), D10 ("A card is not
+printed into a pipe"), D13 group 4, return condition 11, the surfaces
+table, the risks. `proposal.md`: What Changes 4, Automated Evidence 2.
+`tasks.md`: task 7.7 is the check at the call; the route's check is
+7.7a. `live-check.md`: the rehearsal's turns, ROUTE-OK's conditions
+after message 2, the refusals in `cards.md`. `design-text-drafts.md`,
+section 12: one sentence more in S §8b. `sittings/score-live-runs.md`:
+the refusal's name.
+
+**For the roadmap, not this change.** What a card should hold: rules by
+reference against rules in full, a small card, or an outline with one
+step at a time. The assessment and the owner's own idea of round 3 both
+point there. Nothing is written to a roadmap here; task 8.5's follow-up
+idea records it.
+
+**The planner's measurements, for task 8.5** (cards as
+`node openspec-kit2/bin/render.mjs <action>` prints them, empty slots):
+
+| Card | Whole | Its "Rules in full" | Without it | Lines without | Rules |
+|---|---|---|---|---|---|
+| `idea.intent` | 92,816 B | 62,550 B | 30,266 B | 286 | 14 |
+| `idea.research` | 84,427 B | 53,149 B | 31,278 B | 301 | 15 |
+| `idea.propose-sequence` | 79,785 B | 60,532 B | 19,253 B | 209 | 14 |
+| `change.propose` | 107,759 B | 76,866 B | 30,893 B | 224 | 19 |
+
+| Action | Steps | Step sizes | Largest step with every rule it cites | Largest step with only rules no earlier step sent |
+|---|---|---|---|---|
+| `idea.intent` | 7 | 0.6 to 3.5 KB | 35 KB (step 4) | 23 KB (step 4) |
+| `idea.research` | 6 | 0.6 to 1.3 KB | 28 KB (step 6) | 15 KB (step 1) |
+| `idea.propose-sequence` | 5 | 0.6 to 1.2 KB | 30 KB (step 3) | 19 KB (step 3) |
+| `change.propose` | 7 | 0.2 to 4.3 KB | 43 KB (step 5) | 35 KB (step 1) |
+
+A rule was counted as cited when its id stands in the step's text. The
+owner's ideas in that discussion, word for word: "there can be a summary
+of the overall action and its stpes... at the top. then it has to
+\"route\" through each step it get the next", and "still better to have
+the rules loaded once and then reloaded only when needed".
+
+**Not certain.** How an agent reacts to `output-cut`: no run has shown
+one. Whether the check works under a harness other than Pi. Whether
+whole delivery changes what agents do.
+
+**Still open with the owner before any session:** the three questions of
+`confirmed-meaning.md`, "Open with the owner before the second batch".
+The owner also asked to discuss the plan before it passes to the
+executor.

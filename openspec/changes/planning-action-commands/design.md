@@ -116,6 +116,10 @@ commit four times.
 
 ### D2. What a start does, in order
 
+0. **Where the output goes** (D10, "A card is not printed into a
+   pipe"). A call whose output is going to another program or to a file
+   is refused `output-cut (retry-safe)` before anything else. This is
+   the first step of a start, of a `--part` call and of a route.
 1. **The caller.** The session's reference and record, from the adapter
    (C3a, D7). With no session the command refuses `no-session (stop)`:
    an action needs a label, and a label needs a session. `render.mjs`
@@ -337,6 +341,8 @@ C3a made `follow-up add` take its header from the label (its design D9).
 `osgk <action> --route "<name>"`, in this order. Any refusal leaves the
 drafts as they were and commits nothing.
 
+0. **Where the output goes,** as step 0 of a start (D2; D10). A route
+   call that is piped or redirected is refused before it commits.
 1. **The label check and the route.** The route is matched by its exact
    name among the action's routes in F, the two preamble routes
    (`blocked`, `findings`) included.
@@ -552,11 +558,58 @@ belong to the same output and are run before the reply.
 **Why the line count** (Plan Review round 4). In task 3.4's session the
 agent piped card commands through `head` and `tail`, so parts were cut,
 and it started the action again to reread a section
-(`evidence.md`, "Task 3.4"). The command cannot see a pipe. The count
+(`evidence.md`, "Task 3.4"). The plan then held that the command cannot
+see a pipe. That was wrong on this host (see "A card is not printed into
+a pipe" below). The count
 lets the agent see that lines are missing, and both lines give the way
 to read the part again.
 
 **The run block** says `delivery: <m> parts`.
+
+**A card is not printed into a pipe** (the owner's decision of
+2026-11-19, after the correction of round 9 was written; `plan-review.md`,
+"The owner's second decision"). In the first batch 30 of about 45 card
+calls were piped or redirected by the agent, and the first call of every
+run was `… 2>&1 | head -300`, written before the agent had seen any
+output. No line inside the output can stop that, and the route's check
+below acts only after the action's work is done. The command can see
+where its output goes, so it refuses before it does anything:
+
+- **The check.** First of all, in a start, a `--part` call and a route,
+  the command looks at its standard output. It goes on when the output
+  is a terminal, a socket, or a pipe that is read only by the process
+  that started the command or by one of that process's ancestors. That
+  is how a harness's shell tool and the kit's own checkers capture a
+  command.
+- **What is refused.** A pipe read by any other process (`| head`,
+  `| tail`, `| sed`, `| grep`, `| tee`), a regular file (`> file`) and
+  the null device.
+- **The refusal.** `output-cut (retry-safe)`, with a non-zero exit. It
+  is written to standard output and, when that is a different place, to
+  standard error, so that it is seen through a `head` and beside a
+  redirect. It starts nothing: no label, no card file, no commit.
+
+  ```
+  output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to <"head" | "a file" | …>. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk <the same arguments>
+  ```
+
+- **Where the command cannot tell.** The reader of a pipe is found
+  through `/proc`. On a system without it, or when the reader cannot be
+  found, the command prints as it does today, and the route's check is
+  the only guard. What a plain call's output is under a harness other
+  than Pi is not known; `design-gaps.md` records it, for the adapter of
+  that harness.
+- **What it measured.** In this session's shell tool, which is Pi's: a
+  plain call's output is a socket; `| head` and `| sed` are pipes read
+  by `head` and `sed`; `> file` is a regular file; `> /dev/null` is the
+  null device; `$(…)` is a pipe read by the shell that started the
+  command (`plan-review.md`, "The owner's second decision").
+- **What it does not catch.** Output taken into a shell variable with
+  `$(…)` is read by the starting shell and passes. A filter that drops
+  the refusal's line (`2>&1 | grep <word>`) leaves the agent with an
+  empty result. A part the agent never fetches is not a cut. The route's
+  check stays for these.
+- The part lines, the Pi extension and every rule's words are unchanged.
 
 **A route waits for the whole card** (the owner's decision at Plan
 Review round 9). In the first batch of counted runs every part was
@@ -603,7 +656,8 @@ session's record before it takes a route:
   it looked. Running the parts again cannot help there, so this one is a
   stop and not `retry-safe`.
 - **What it does not do.** It does not make the agent read the card
-  before its first steps, only before a route. It does not check that
+  before its first steps, only before a route; the refusal at the call,
+  above, is what acts before the first step. It does not check that
   the model attended to a part, only that the part reached the session
   whole. The Pi extension is as C3a built it, and no rule's words
   change.
@@ -719,7 +773,15 @@ stub `paseo`). It checks:
    split no rule; each begins with its part line and ends with the next
    command or `card complete`, and the line count in both lines is the
    part's; `pi/session-store.js` is byte for byte
-   the file at the base; **the route's card check** (D10): a route
+   the file at the base; **where the output goes** (D10): a start, a
+   `--part` call and a route each pass when the checker captures them,
+   and each is refused `output-cut` when piped into `head`, into
+   `sed … | head` and into `tee`, when redirected to a file and to the
+   null device, with the refusal on standard output and on standard
+   error, a non-zero exit, and no label, card file, draft or ref
+   changed; output taken with `$(…)` passes; with the reader not
+   findable the command prints as before; **the route's card check**
+   (D10): a route
    passes when every part is whole in the fixture record, also when a
    compaction entry follows the parts, and when part 1 came in a route
    call's result; it is refused `card-not-read` and names the part when
@@ -824,7 +886,10 @@ Execution stops, records what it found and returns to the planner when:
 10. the scorer or a run shows that the agent misread step types, review
     steps, properties or routes: the planner brings the legend to the
     owner as a bounded update;
-11. a route is refused `card-not-read` although the session file holds
+11. a plain call is refused `output-cut`, or an agent meets
+    `output-cut` and does not run the call again plainly (it loops, or
+    works around the refusal); or a route is refused `card-not-read`
+    although the session file holds
     every part whole (for example because the record is written later
     than the next tool call starts), or it passes although a part is
     cut;
@@ -853,6 +918,7 @@ they are.
 | A card after a compaction | Change claim C: the rules the session lost are printed in full again | Automated Evidence 15, one run or its fallback |
 | The cards without the step legend | Preserve claim: the agent reads step types, review steps, properties and routes correctly | Observed in every run (Automated Evidence 16); a misreading returns to the owner |
 | The first and last line of each part | New text, read with every card. The agent must run the next-part command unasked | SETUP-OK (Automated Evidence 2) and every counted run |
+| The refusal `output-cut` | New text, read when a card command is piped or redirected. The agent runs the same command again plainly | ROUTE-OK (Automated Evidence 2) and runs A-3, A-4 and C-2; recorded for each run |
 | The refusal `card-not-read` | New text, read when a route is taken with a part missing or cut. The agent runs the named parts plainly and takes the route again | ROUTE-OK (Automated Evidence 2) and runs A-3, A-4 and C-2; recorded for each run |
 | The refusal `change-records-missing` | New text, read at `meaning written` when a record is missing. The agent writes the record and takes the route again | Group 7 of `check-actions`; runs A-3 and A-4 where it occurs; part of claim A |
 | One sentence of `change.propose`'s step `write-meaning`, if the owner approves it | Changed text: the agent writes the origin entry and the route commits it | Runs A-3 and A-4, row A3 and the step-legend observation |
@@ -962,10 +1028,21 @@ The README says only what each tool does.
   a tool result printed. *Mitigation:* each part says in its first and
   last line that the further parts are run at once, before the reply,
   and SETUP-OK proves the behaviour before any counted run.
-- **A route's check makes the agent read a card before a route, not
-  before its first steps.** An agent may still work a card's steps from
-  a cut part and meet the refusal only when it takes a route. The runs
-  record each refusal and what the agent did before it.
+- **No run has shown an agent meeting a refusal at the call.** It may
+  run the command again plainly, as agents did with every fresh, exact
+  instruction in the first batch; or loop; or take the output another
+  way. ROUTE-OK is the first sight of it (return condition 11).
+- **Arriving is not being read.** The two checks make a card reach the
+  session whole. They do not show that the agent uses all of it, and an
+  earlier run (W2) found no gain in compliance from rule text that was
+  present. What a card should hold is not decided here; it is work for
+  the roadmap (`plan-review.md`, "The owner's second decision").
+- **The check at the call is proven on one harness.** Pi's shell tool
+  gives a plain call a socket. Claude Code's is not measured.
+- **A skipped part is caught only at the route.** An agent may still
+  work a card's steps without a part it never fetched, and meet
+  `card-not-read` when it takes a route. The runs record each refusal
+  and what the agent did before it.
 - **Whole cards cost context.** With every part read whole, a session
   holds 28 to 94 KB for each card, and a compaction may follow in a long
   run. After one, `given` has the next card print the lost rules in
