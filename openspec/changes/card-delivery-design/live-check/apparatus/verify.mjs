@@ -6,7 +6,7 @@ import {readFileSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join, dirname, resolve, basename, relative} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-import {toolCalls, cards, turns, storedStates, cardList, keptCards} from './read-session.mjs';
+import {toolCalls, cards, turns, storedStates, cardList, keptCards, isStepsCard, outlineOf} from './read-session.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), K = resolve(HERE, '..', '..', '..', '..', '..', 'openspec-kit2');
 const imp = p => import(pathToFileURL(join(K, p)).href);
@@ -173,7 +173,7 @@ export function verify(dir) {
     const t2 = calls.filter(c => c.owner === 2), card2 = cs.find(c => c.owner === 2);
     const file = n => { const f = (agent.turns ?? []).find(t => t.nn === String(n).padStart(2, '0'))?.card; return f ? rd(dir, 'cards', f) : null; };
     row('SETUP 2: every part run unasked, until card complete', card2 && card2.complete && card2.unasked, JSON.stringify(card2 && {got: card2.got, parts: card2.parts, unasked: card2.unasked}));
-    row('SETUP 2: the parts rejoin to the card file (sha256)', card2?.text && file(2) && sha(card2.text) === sha(file(2)), 'the rejoined parts differ from the card file');
+    row('SETUP 2: the parts rejoin to the card file (sha256)', card2?.text && file(2) && sha(card2.text) === sha(isStepsCard(file(2)) ? outlineOf(file(2)) : file(2)), 'the rejoined parts differ from the card file');
     const st = storedStates(entries), first = st.find(x => x.state?.label); // the first stored state whose label is not null (live-check.md 5a)
     row('SETUP 2: the label idea.intent for idea setup-check, stored by the start call, which showed no label replaced', first && first.state.label?.mode === 'GOVERNED' && first.state.label?.target === 'idea setup-check' && first.state.label?.action === 'idea.intent' && /\.\/osgk idea\.intent setup-check/.test(first.during ?? '') && /no label/.test(t2.find(c => /\.\/osgk idea\.intent setup-check/.test(c.command ?? ''))?.result ?? ''), JSON.stringify(first));
     const ls = js(dir, 'after', 'paseo-ls.json')?.[0], sr = js(dir, 'after', 'session-read.json');

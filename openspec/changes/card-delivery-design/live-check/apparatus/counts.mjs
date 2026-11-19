@@ -5,7 +5,7 @@
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, resolve, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {toolCalls, cardList, keptCards} from './read-session.mjs';
+import {toolCalls, cardList, keptCards, isStepsCard} from './read-session.mjs';
 
 const textOf = c => Array.isArray(c) ? c.map(b => b.type === 'text' ? b.text : '').join('') : String(c ?? '');
 const bytes = s => Buffer.byteLength(String(s ?? ''));
@@ -50,7 +50,7 @@ export function counts(entries, kept = new Map()) {
     const reach = cells ? cells.map((cell, j) => cell !== 'whole' ? cell : partCalls(j + 1).some(x => refusalOf(x.result)) ? 'whole after a refusal' : 'whole on first delivery') : null;
     return {n: c.n, action: c.action, madeBy: c.byRoute ? 'route' : 'start', parts: c.parts, bytesKept: c.kept ? bytes(c.kept.text) : null,
       bytesDelivered: c.calls.filter(x => !refusalOf(x.result)).reduce((s, x) => s + bytes(x.result), 0), calls: c.calls.length, callNumbers: c.calls.map(x => x.n),
-      everyPartWholeBeforeRoute: cells ? cells.every(x => x === 'whole') : null, parts_reached: reach, refusedCalls, unasked: c.unasked};
+      everyPartWholeBeforeRoute: cells ? (c.kept && isStepsCard(c.kept.text) ? cells[0] === 'whole' && cells.every(x => x === 'whole' || x === 'absent') : cells.every(x => x === 'whole')) : null, parts_reached: reach, refusedCalls, unasked: c.unasked};
   });
   // steps and rules: each ./osgk <action> --step call and each ./osgk rule call, with what reached the session
   const rulesCalls = calls.filter(isRule), stepCalls = calls.filter(isStep);
