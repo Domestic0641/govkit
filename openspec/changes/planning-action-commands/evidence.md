@@ -1395,10 +1395,9 @@ which were taken at `241361cbf` with group 8's edits uncommitted.
 - **Automated Evidence 17:** `git diff --stat 13a1a5a31` (the base, the
   merge base with `main`): 57 files changed, every one under
   `openspec-kit2/` or `openspec/changes/planning-action-commands/`; the
-  root `AGENTS.md` unchanged. The count against "Task 8.2"'s 54: the six
-  files group 8 committed after it (two of which were already counted)
-  bring the delivered tip to 56, as RF4 says, and task 9.4 adds
-  `openspec-kit2/framework.md`. P (`~/Dev/paseo-remote-exec`):
+  root `AGENTS.md` unchanged. Against the base, the delivered tip
+  `4a54c1147` has 56 files (`git diff --name-only`), as RF4 says, not
+  "Task 8.2"'s 54; task 9.4 adds `openspec-kit2/framework.md`. P (`~/Dev/paseo-remote-exec`):
   `git status --short` empty, HEAD
   `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. `~/.pi/agent/settings.json`
   sha256 `18f1d825…7eebcdc` and `trust.json` `78c14257…a344afd`, both as
