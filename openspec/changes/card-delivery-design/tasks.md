@@ -64,7 +64,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 3. The apparatus, the environment and the known answers
 
-- [ ] 3.1 Copy C3b's `live-check/apparatus/` files (`driver.mjs`,
+- [x] 3.1 Copy C3b's `live-check/apparatus/` files (`driver.mjs`,
   `read-session.mjs`, `verify.mjs`, `show.mjs`, `stub-paseo.mjs`,
   `rehearsal-turns.mjs`) into `C/live-check/apparatus/` and adapt them as
   protocol §4 gives it. Write `counts.mjs` (design D8).

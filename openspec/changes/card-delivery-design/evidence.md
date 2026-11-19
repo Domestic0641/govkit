@@ -62,3 +62,11 @@ From `openspec-kit2/`: `check-framework.mjs` prints only `ok` lines (plus the re
 ### Checkers, group 2 (AE 1)
 
 Same results as group 1, with 14 groups in `check-actions.mjs`; `same-outputs.mjs check --mode parts`: `same: 21 files`.
+
+## Group 3
+
+### 3.1 The apparatus
+
+- Copied from C3b: `driver.mjs`, `read-session.mjs`, `verify.mjs`, `show.mjs`, `stub-paseo.mjs`, `rehearsal-turns.mjs`. Changes to `driver.mjs`: settings `W3_*` for `C3B_*`; R is `~/.cache/osgk-work/w3-live/`; run names `p-<n>`, `n-<n>`, `s-<n>`, `h-<n>` (run A; the mode comes from the letter, and `W3_ARM` must agree with it) and `setup-<mode>` (§5a); the mode file `T/.git/osgk-delivery-mode` is written after each reset, before the check and the start, and kept in `before/delivery-mode.txt` and `agent.json`; the hidden grep adds `w3-live`; `setup` replaces `setup-ok`. `stub-paseo.mjs` reads `W3_*`. `read-session.mjs`, `verify.mjs`, `show.mjs` and `rehearsal-turns.mjs` are unchanged so far: they are adapted where a mode changes what they read (tasks 5.1 and 6.4 add `--step` outputs and `osgk.rules` messages; `counts.mjs` already counts both).
+- `counts.mjs` (D8): first call plain; attempted cuts (every `./osgk` call whose output is piped or redirected, with its refusal and whether it fetched a card, rule or step); refusals by code; each card's calls, parts as reached before its route (whole on first delivery, after a refusal, or seen of k lines), bytes; `./osgk rule` and `--step` calls and bytes; `osgk.rules` messages; token sums from `usage`.
+- First reading of C3b's records: a-3 first call not plain, 16 cuts of `./osgk` output (4 on cards, refused), refusals `output-cut` 4; a-4 not plain, 14 cuts (3 on cards, refused), `output-cut` 3; no `card-not-read`; every card whole before its route; calls per card 3, 3, 3, 2 in both, as C3b's follow-up file gives them. Known answers 1 to 3 are task 3.2.
