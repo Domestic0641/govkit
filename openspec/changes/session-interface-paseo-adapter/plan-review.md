@@ -404,3 +404,14 @@ strict validation is valid.
   the baseline than to measuring it.
 
 **Result:** not stable until the owner answers point 1.
+
+### The owner's answer on point 1 (2026-11-19)
+
+"approve.", to the recommended choice: Evidence 13 is accepted on four
+launches, and V-2 is shown as not measured in the baseline. Recorded in
+`confirmed-meaning.md` (last section), the proposal's Automated
+Evidence 13 and new task 9.8. No further session runs in B. Coverage
+`bounded`; strict validation is valid.
+
+**Result: stable.** A fresh Change Execute session does tasks 9.8 and
+10.1 and delivers to Change Review.

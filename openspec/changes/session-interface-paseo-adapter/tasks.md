@@ -282,6 +282,11 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   `scores.md` has a verdict for V-1 and V-2 that names the second run;
   `paseo ls` lists, of this change's agents, only the three of S-2's
   last run. Do not judge the runs.
+- [ ] 9.8 Record in `evidence.md`, under Automated Evidence 13, that
+  the owner accepted the comparison on four launches (`plan-review.md`,
+  "Execute escalation after group 10"), and that V-2 is not measured in
+  the baseline. `scores.md` is unchanged. Start no session. Proof: the
+  entry names the four launches and their figures from `scores.md`.
 
 ## 10. Completion
 

@@ -334,3 +334,17 @@ The owner:
 > Approve
 
 The planner reads this as approval of the recommended choice, 1.
+
+## The owner's answer after the escalation of group 10, 2026-11-19
+
+The planner reported that the second run measured V-1, which passes,
+and that V-2 was invalid for setup a second time. It asked the owner to
+choose: (1) accept the comparison with today's helper on four of the
+five launches, with V-2 shown as "not measured in the baseline"
+(recommended); or (2) allow one more run of V-2.
+
+The owner:
+
+> approve.
+
+The planner reads this as approval of the recommended choice, 1.

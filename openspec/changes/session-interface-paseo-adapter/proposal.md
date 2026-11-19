@@ -485,7 +485,10 @@ the driver with no model, one SETUP-OK session, and the scenarios
   and the failed launches in T2 are no higher than in B, counted by the
   same rule in both (design D11). Every session of both ran on the same
   pair. `evidence.md` says, for each launch, what improved or that
-  nothing differed.
+  nothing differed. After the escalation of group 10 the owner accepted
+  this evidence on four launches: V-2, a worker's return to an idle
+  planner, was not measured in B in either run, and is shown as "not
+  measured in the baseline".
 
 #### Automated Evidence 14: The plan validates
 
