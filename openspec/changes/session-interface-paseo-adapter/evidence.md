@@ -291,3 +291,66 @@ nothing stored, and a repository with no default branch refused).
 
 **Checkers:** framework: only the references line is not ok; records,
 server, session and interface: each `0 problems`.
+
+## Group 5: the extension, the install and the static check (tasks 5.1 to 5.4)
+
+**5.1** `K/pi/session-store.js` (version `osgk-session-store/2`), in the
+second way task 1.2 selected:
+- `session_start`: a state holding only the reference when the session
+  has none (D8);
+- `before_agent_start`: writes `busy`, removes last turn's `returned`
+  marker, and remembers whether the prompt begins `[osgk session `;
+- `agent_settled`: removes `busy` first; when a delivery waits or the
+  turn was started by a packet, writes `settling` and starts
+  `session.mjs settled <reference> <record> packet|other aborted|ended`
+  with `nohup … &` through `pi.exec`.
+- The internal `settled` (`doSettled` in `K/bin/session.mjs`, not in the
+  usage) takes the deliveries by rename, waits up to thirty seconds for
+  `idle`, and sends them joined in order through the harness, or puts
+  them back. Otherwise, for a turn started by a packet, it sends D7's
+  notice, suppressed for a planner, no starter, `returned`, `closing`
+  and the caller's `waiting-<caller>` mark. A closed or missing caller
+  with a target routes it to the target's planner. `wait` treats a
+  session with waiting deliveries or `settling` as not yet finished.
+- `readSession` and `findSessions` now take the environment, so that
+  in-process calls use the same harness.
+- `check-session` group 2: its context now shows a session that already
+  has a state (so D8 stores none), and `exec(` is no longer forbidden in
+  the source (task 5.1 allows `exec`).
+- Proof: group 6 of `check-interface` has one case for each sentence of
+  Automated Evidence 4. A recording proxy shows the extension touches
+  only `on`, `appendEntry`, `setSessionName`, `sendUserMessage` and
+  `exec`.
+
+**5.2** The manifest already covered the new paths (`config/`,
+`bin/lib/`, `bin/model-roles.mjs`, `pi/session-store.js`), so
+`install.mjs` needed no change. Group 10 checks the manifest. From an
+installed copy in a scratch project, it then runs `./osgk session help`,
+`./osgk model-roles --profile worker` and a refused `start`
+(`launch-not-approved`, no `run` in the stub's log).
+
+**5.3** `K/bin/test-env.mjs`:
+- The new verb `record-fixture` records HEAD and `origin`.
+- `reset` goes to the fixture commit when one is recorded.
+- `check` accepts that commit and exactly the recorded remote, and adds
+  the check "the settings file reads".
+- `check-session` group 8 now counts 14 ok lines (one new check).
+- Group 10 covers:
+  - a reset to the fixture commit, with the request folder removed;
+  - `check` passing there and failing one commit later;
+  - `check` failing for a remote the fixture did not record, and for a
+    malformed settings file.
+
+**5.4** Group 9 of `check-interface` scans:
+- F's rules and commands outside their Kit source, except the two
+  passages named;
+- the scripts D12 lists, plus every `bin/lib` module but the adapter's;
+- the output of every operation the other groups ran.
+
+The output scan leaves out temporary paths, `read`'s `adapter:` line and
+the `adapter-not-built` refusal, which name the adapter setting's
+values. A harness name planted in a scratch copy of `context-rules` is
+found and the rule named.
+
+**Checkers:** framework: only the references line is not ok; records,
+server, session and interface: each `0 problems`.

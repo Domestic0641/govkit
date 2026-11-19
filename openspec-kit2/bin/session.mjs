@@ -35,16 +35,16 @@ const NOT_BUILT = [];
 const NO_RECORD = 'not found: the session has stored no state';
 
 // One session, as `read` returns it. `me` is the caller, whose session file is known.
-export function readSession(reference, me = caller()) {
+export function readSession(reference, me = caller(), env = process.env) {
   const self = me.reference === reference && !!me.file;
-  const h = hostSession(reference);
-  const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place));
-  const state = self ? currentState(me).state : currentState({reference, file}).state;
+  const h = hostSession(reference, env);
+  const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place, env));
+  const state = self ? currentState(me, env).state : currentState({reference, file}, env).state;
   return {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,
-    name: h.state === 'missing' ? null : hostName(reference), place: h.place ?? null,
+    name: h.state === 'missing' ? null : hostName(reference, env), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null, ...(state?.unit !== undefined ? {unit: state.unit} : {}),
-    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file) : null,
+    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null,
     record: file && (self || state) ? file : NO_RECORD,
   };
 }
@@ -76,12 +76,12 @@ function trailerSessions(repo, target) {
   }
   return [...seen.values()];
 }
-export function findSessions(target, repo = process.cwd(), me = caller()) {
+export function findSessions(target, repo = process.cwd(), me = caller(), env = process.env) {
   const fromCommits = trailerSessions(repo, target);
-  const refs = new Set([...fromCommits.map(s => s.reference), ...hostByTarget(target)]);
+  const refs = new Set([...fromCommits.map(s => s.reference), ...hostByTarget(target, env)]);
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
-    const s = readSession(ref, me);
+    const s = readSession(ref, me, env);
     return {...s, profile: s.profile ?? c?.profile ?? null, lastCommit: c?.lastCommit ?? null, actions: c?.actions ?? [], foundBy: c ? 'commits' : 'label copy'};
   });
   const planners = sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.label?.target === target && s.profile === 'planner');
@@ -237,7 +237,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   }
   // The overlap check, among the target's sessions as `find` lists them.
   if (target && o.profile && me.reference && !d.problem) {
-    const open = findSessions(target, d.repo, me).sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.reference !== o.replaces);
+    const open = findSessions(target, d.repo, me, env).sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.reference !== o.replaces);
     const same = open.filter(s => s.profile === o.profile && (o.profile === 'planner' || s.label?.action === o.action) && (o.unit === undefined || s.unit === o.unit));
     for (const s of same) add('overlap', `session ${s.reference} (${s.name ?? 'no name'}, ${s.state}) already has ${target}${o.profile === 'planner' ? '' : `, ${o.action}`} and profile ${o.profile}; pass --unit <name> for a second unit, --replaces ${s.reference}, or use that session`);
   }
@@ -365,7 +365,7 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
   const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
   let dest;
   if (o.target) {
-    const f = findSessions(o.target, repo, me);
+    const f = findSessions(o.target, repo, me, env);
     const open = f.sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.label?.target === o.target && s.profile === 'planner');
     if (open.length > 1) return done({result: 'left-in-records', reason: `more than one session claims ${o.target}: ${open.map(s => s.reference).join(', ')}`});
     if (!open.length) {
@@ -381,7 +381,7 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
     }
     dest = open[0].reference;
   } else {
-    dest = readSession(me.reference, me).startedBy ?? null;
+    dest = readSession(me.reference, me, env).startedBy ?? null;
     if (!dest) return done({result: 'left-in-records', reason: 'the caller\'s stored state names no session that started it'});
   }
   if (dest === me.reference) return done({result: 'self'});
@@ -408,7 +408,7 @@ export function doSend(argv, {env = process.env, cwd = process.cwd(), c = clock}
   if (bad.length) return {result: 'refused', problems: bad};
   let text = null;
   if (o['text-file']) { try { text = readFileSync(resolvePath(cwd, o['text-file']), 'utf8'); } catch { return {result: 'refused', problems: [`missing-option (retry-safe): --text-file ${o['text-file']} cannot be read`]}; } }
-  const s = readSession(ref, me);
+  const s = readSession(ref, me, env);
   if (s.state !== 'missing' && s.startedBy !== me.reference) return {result: 'refused', problems: [`not-started-by-caller (stop): ${ref} was not started by this session (started by ${s.startedBy ?? 'unknown'})`]};
   if (s.state === 'missing' || s.state === 'closed') return {result: 'not-delivered', reason: `the session is ${s.state}`};
   if (s.state === 'running' || AD.isBusy(ref, env)) return {result: 'not-delivered', reason: 'the session is in a turn'};
@@ -476,20 +476,20 @@ export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock
   if (!ref) {
     if (!me.reference) return {result: 'refused', problems: ['no-caller-reference (stop): the caller\'s own reference cannot be read']};
     AD.mark(me.reference, 'closing', '', env);
-    const s = readSession(me.reference, me);
+    const s = readSession(me.reference, me, env);
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'close-self', me.reference, s.name ?? ''], {detached: true, stdio: 'ignore', env});
     child.unref();
     return {result: 'closed', reference: me.reference, note: 'the calling session is closed once this turn ends'};
   }
-  const s = readSession(ref, me);
+  const s = readSession(ref, me, env);
   if (s.state === 'missing') return {result: 'left', reference: ref, reason: 'the session is missing'};
   if (s.state === 'closed') return {result: 'already-closed', reference: ref};
   const words = o['owner-words'] ?? '';
   const named = !!words && (words.includes(ref) || (s.name && words.includes(s.name)));
   const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
-  const myTarget = me.reference ? readSession(me.reference, me).label?.target ?? null : null;
+  const myTarget = me.reference ? readSession(me.reference, me, env).label?.target ?? null : null;
   const ofMine = myTarget && s.label?.target === myTarget && ['worker', 'executor'].includes(s.profile)
-    && findSessions(myTarget, repo, me).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
+    && findSessions(myTarget, repo, me, env).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
   const mineStarted = s.startedBy && s.startedBy === me.reference;
   const why = mineStarted && (s.state === 'idle' || o['after-wait']) ? 'the caller started it' : ofMine && s.state === 'idle' ? 'a finished session of the caller\'s target'
     : named ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
@@ -515,7 +515,7 @@ function closeOne(ref, s, env) {
 function closeSelf(ref, name, env = process.env) {
   const end = Date.now() + 6 * 3600000;
   while (Date.now() < end) { if (AD.hostSession(ref, env).state === 'idle' && !AD.isBusy(ref, env)) break; AD.sleepMs(2000); }
-  closeOne(ref, {name, ...readSession(ref, {reference: null})}, env);
+  closeOne(ref, {name, ...readSession(ref, {reference: null}, env)}, env);
 }
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -526,7 +526,7 @@ export function doBranch(argv, {env = process.env, cwd = process.cwd()} = {}) {
   if (!ref) return {result: 'refused', problems: ['missing-option (retry-safe): branch needs the reference of the session to copy']};
   const rest = argv.slice(1);
   if (rest.includes('--profile')) return {result: 'refused', problems: ['bad-profile (retry-safe): branch takes the profile of the session it copies; remove --profile']};
-  const me = caller(env), s = readSession(ref, me);
+  const me = caller(env), s = readSession(ref, me, env);
   if (s.state === 'missing') return {result: 'refused', problems: [`missing (stop): ${ref} is missing`]};
   if (ref !== me.reference && (s.startedBy !== me.reference || s.state !== 'idle')) return {result: 'refused', problems: [`not-copyable (stop): ${ref} is not the caller, nor an idle session the caller started`]};
   const chk = startChecks(['--profile', s.profile ?? 'worker', ...rest], {env, cwd});
@@ -563,7 +563,54 @@ function waitMain(argv) {
   else console.log(Object.entries(out).map(([ref, w]) => [`${ref}: ${w.result}`, ...(w.reason ? [`  reason: ${w.reason}`] : []), ...(w.lastReply ? ['  last reply:', ...w.lastReply.split('\n').map(l => `    ${l}`)] : [])].join('\n')).join('\n'));
   process.exit(Object.values(out).every(w => w.result === 'finished') ? 0 : 1);
 }
+
+// settled (internal; design D7, the second way): run by the extension at agent_settled, in a process of its own.
+// First the deliveries waiting for this session, joined in order, sent when the harness reports it idle; else the notice.
+export function doSettled(ref, {file = null, byPacket = false, aborted = false, env = process.env, c = clock} = {}) {
+  try {
+    const taken = [];
+    for (const path of AD.deliveries(ref, env)) { const t = AD.take(path); if (t) taken.push([t, path]); }
+    if (taken.length) {
+      const packets = taken.map(([t]) => AD.readTaken(t)?.packet).filter(Boolean);
+      if (!waitIdle(ref, Number(env.OSGK_IDLE_WAIT_MS) || IDLE_WAIT_MS, env, c)) { for (const [t, p] of taken) AD.putBack(t, p); return {result: 'queued', reason: 'the harness did not report the session idle in time'}; }
+      const sent = AD.deliver(ref, packets.join('\n\n'), env);
+      if (!sent.ok) { for (const [t, p] of taken) AD.putBack(t, p); return {result: 'queued', reason: sent.detail}; }
+      for (const [t] of taken) AD.dropTaken(t);
+      return {result: 'delivered', count: packets.length};
+    }
+    if (!byPacket) return {result: 'nothing'};
+    return notice(ref, {file, aborted, env, c});
+  } finally { AD.unmark(ref, 'settling', env); }
+}
+function notice(ref, {file, aborted, env, c}) {
+  const st = currentState({reference: ref, file: file && file !== '-' ? file : findSessionFile(ref, AD.hostSession(ref, env).place, env)}, env).state;
+  if (!st || st.profile === 'planner') return {result: 'none', reason: 'a planner session'};
+  if (!st.startedBy) return {result: 'none', reason: 'no session started it'};
+  if (AD.marked(ref, 'returned', env)) return {result: 'none', reason: 'it made a return'};
+  if (AD.marked(ref, 'closing', env)) return {result: 'none', reason: 'it is being closed'};
+  if (AD.marked(ref, `waiting-${st.startedBy}`, env)) return {result: 'none', reason: 'its caller is waiting for it'};
+  const h = AD.hostSession(ref, env), f = findSessionFile(ref, h.place, env) ?? (file !== '-' ? file : null);
+  const err = !aborted && AD.endedInError(f);
+  const reply = hostLastReply(ref, f, env) ?? 'none';
+  let dest = st.startedBy, hd = AD.hostSession(dest, env);
+  if ((hd.state === 'closed' || hd.state === 'missing') && st.label?.target) {
+    const repo = h.place ? (gitRun(h.place, ['rev-parse', '--show-toplevel'])?.trim() ?? h.place) : process.cwd();
+    const fp = findSessions(st.label.target, repo, {reference: null}, env).planner;
+    if (!fp || fp === ref) return {result: 'none', reason: 'the caller is closed and the target has no planner session'};
+    dest = fp; hd = AD.hostSession(dest, env);
+  } else if (hd.state === 'closed' || hd.state === 'missing') return {result: 'none', reason: `the caller is ${hd.state}`};
+  const packet = [`[osgk session notice] from ${ref}`, `name: ${hostName(ref, env) ?? 'none'}`, `reference: ${ref}`,
+    `its turn ended without a return${aborted ? '; the turn was aborted' : err ? '; the turn ended in an error' : ''}.`,
+    'last reply:', reply.trimEnd(),
+    'A notice is not a result.', `Read what the session did before acting: osgk session read ${ref}`, 'Do not start a second session for the same work.'].join('\n');
+  if (hd.state === 'idle' && !AD.isBusy(dest, env)) {
+    const sent = AD.deliver(dest, packet, env);
+    if (sent.ok) return {result: 'delivered', to: dest, packet};
+  }
+  return {...deliverOrQueue(dest, {packet, from: ref, kind: 'notice'}, env, c), to: dest, packet};
+}
 const OPS = {
+  settled: argv => { doSettled(argv[0], {file: argv[1], byPacket: argv[2] === 'packet', aborted: argv[3] === 'aborted'}); process.exit(0); },
   start: startMain,
   return: runOp(argv => doReturn(argv), ['delivered', 'queued', 'started-fresh', 'self']),
   send: runOp(argv => doSend(argv), ['delivered']),

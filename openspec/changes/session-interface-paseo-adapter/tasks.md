@@ -154,7 +154,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 5. The extension, the install and the static check
 
-- [ ] 5.1 Extend `K/pi/session-store.js` as design D7 and D8 give it,
+- [x] 5.1 Extend `K/pi/session-store.js` as design D7 and D8 give it,
   in the way task 1.2 selected: the first state on `session_start`; on
   `before_agent_start`, the `busy` file and the packet's first line
   remembered; on `agent_settled`, `busy` removed first, then the
@@ -165,18 +165,18 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   has one case for each sentence of Automated Evidence 4; the extension
   calls only `appendEntry`, `setSessionName`, `sendUserMessage`, `exec`
   and `on`.
-- [ ] 5.2 Add the new paths to `K/install-manifest.txt` and
+- [x] 5.2 Add the new paths to `K/install-manifest.txt` and
   `K/bin/install.mjs`. Proof: group 10 runs `./osgk session help`,
   `./osgk model-roles --profile worker` and one refused `start` from an
   installed copy in a scratch project.
-- [ ] 5.3 Extend `K/bin/test-env.mjs`: `reset` also removes the request
+- [x] 5.3 Extend `K/bin/test-env.mjs`: `reset` also removes the request
   folders of sessions started in the checkout and returns a recorded
   fixture commit instead of the built commit when one is recorded;
   `check` accepts that commit and the fixture's recorded remote, and
   reads the settings file. Proof: group 10 covers a reset to a fixture
   commit, `check` passing there and failing one commit later, and
   `check` failing for a remote the fixture did not record.
-- [ ] 5.4 Write group 9 of `check-interface` as design D12 gives it,
+- [x] 5.4 Write group 9 of `check-interface` as design D12 gives it,
   with the checked and the left-out files it lists.
   Proof: it passes; with a harness name added to a scratch copy of one
   rule of F it fails and names the rule.

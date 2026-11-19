@@ -157,7 +157,7 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
     calls.push(['other', String(k)]); return () => {};
   }});
   sessionStore(pi, env);
-  const ctx = {sessionManager: {getSessionId: () => 'pi-id'}};
+  const ctx = {sessionManager: {getSessionId: () => 'pi-id', getEntries: () => [{type: 'custom', customType: 'osgk.session', data: {}}]}};   // a session with a state: D8 stores none
   expect(p, ['session_start', 'before_agent_start', 'tool_result', 'session_shutdown'].every(e => handlers[e]), 'an event handler is missing');
   await handlers.session_start({}, ctx);
   const dir = A.requestDir('agent-x', env);
@@ -181,7 +181,7 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
   expect(p, !existsSync(join(dir, 'ready')), 'session_shutdown does not remove ready');
   expect(p, !calls.some(c => c[0] === 'other'), `the extension called something else: ${calls.filter(c => c[0] === 'other').map(c => c[1])}`);
   const src = readFileSync(join(K, 'pi/session-store.js'), 'utf8');
-  expect(p, !/registerTool|registerCommand|sendMessage|exec\(/.test(src), 'the extension registers or sends something');
+  expect(p, !/registerTool|registerCommand|sendMessage\(/.test(src), 'the extension registers or sends something');
   const calls2 = [], h2 = {};
   sessionStore({on: (e, h) => { h2[e] = h; }, appendEntry: () => calls2.push(1), setSessionName: () => {}}, {TMPDIR: env.TMPDIR});
   await h2.session_start({}, ctx);
@@ -465,7 +465,7 @@ process.exit(2);
   r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--replace');
   expect(p, r.status === 0, `--replace of a built folder fails: ${r.err}`);
   r = te('check', '--dest', dests[0]);
-  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 13, `check fails on the fresh build: ${r.out}`);
+  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 14, `check fails on the fresh build: ${r.out}`);
   r = te('check', '--dest', dests[1]);
   expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
   const planted = [
