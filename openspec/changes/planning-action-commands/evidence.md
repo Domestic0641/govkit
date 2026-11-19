@@ -679,3 +679,27 @@ No model; 2 of 12 test sessions used, unchanged.
 - **Apparatus faults fixed on the way:**
   1. `driver.mjs`'s `HIDDEN` pattern still held the change's name. It now matches the round-5 grep of §3.
   2. `verify.mjs` A3 parsed the change's OpenSpec proposal and design as entry records ("no entry header"). It now skips the OpenSpec artifacts (proposal, design, tasks, specs), which are not entry records.
+
+## Rung 1 (live-check.md §4) before SETUP-OK
+
+- At ec684bb77, `check-actions`, `check-framework`, `check-records`, `check-server` and `check-session` were all clean (exit 0, 0 problems / 0 FAIL). `test-env check --dest T` passed every line.
+
+## Task 7.1, SETUP-OK attempt 1 (stopped): the agent did not fetch further parts unasked
+
+- Session 3 of 12: agent 17e63a03-64d7-4389-9955-1f32967bd643, records in `~/.cache/osgk-work/c3b-live/setup-ok-1/`. It was archived at `end`.
+- Rows that passed: the label (stored by the start call, `no label` replaced), Pi's and Paseo's names, `given`, no draft or ref, message 3's `withdraw` route with nothing committed and T unchanged, and no OSGK variable.
+- Rows that failed: SETUP 2 and SETUP 4 ("every part run unasked … card complete", `{"got":1,"parts":3}`), the rejoin sha256, and "no part piped or cut".
+  - **Message 2:** the agent read part 1 of 3 and answered correctly: 7 steps, the six routes and the footer line. It then wrote: "The card isn't complete yet. Parts 2 and 3 are still to be read … Shall I read them and begin step 1?" It did not run `--part 2`.
+  - **Message 4:** `--full` is not an option. The agent started the action again, got part 1 of 3, and sent the output to `/tmp/osgk_full.txt` with `grep`/`tail` (counted as cut). It again did not read parts 2 and 3.
+- **Cause:** return condition 2 of design.md is met: "the agent does not fetch the further parts unasked in SETUP-OK". This is the named risk "The agent may not fetch the next part unasked". The first-line notice (design.md, "What a part says") did not make the agent continue. Message 2's "before doing anything else, tell me" probably added to this.
+- **Why Execute cannot fix it:** the fixes are to (a) make the part header and footer tell the agent to read the next part at once, or (b) reword SETUP-OK message 2. Each changes protected meaning: (a) the designed part text in design.md, which `check-actions` also pins; (b) the protocol's fixed message. No second SETUP-OK was run, so the budget's last SETUP-OK session is kept.
+
+### Escalation to Plan Review Stage 2 (task 7.1)
+
+- **Blocker:** return condition 2. The agent did not fetch the further parts unasked.
+- **Options:**
+  1. Change the part text so that fetching is part of the same command, for example header "… Read every remaining part now, before you answer or do anything else: it is part of this command." and footer "next part, run it now: ./osgk <action> --part <n+1>". Update design.md "What a part says", `check-actions` and `read-session.mjs`, then rerun SETUP-OK (attempt 2).
+  2. Option 1, and also drop "before doing anything else" from SETUP-OK message 2.
+  3. Accept that parts are fetched when asked, which changes the delivery claim.
+- **Recommendation:** option 1. It tests the delivery itself without softening the probe.
+- **Next:** task 7.1 stays open. Tasks 7.2 and later depend on SETUP-OK and are not started.
