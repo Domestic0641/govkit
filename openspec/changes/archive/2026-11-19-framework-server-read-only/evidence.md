@@ -209,3 +209,11 @@ instead (step 11) and recorded below. The saved failed rehearsal JSON (`/tmp/osg
 - Follow-up carried to the owner: `openspec-kit2/framework.md` line 24 still says "Edit in the browser"
   (for W3 or C7), and the served copy needs `systemctl --user restart osgk-framework.service`.
 - Whitespace: pre-archive gate waived by the owner (see above); the raw findings remain.
+
+## Pre-integration check
+
+`./osgk integration-check run --ref 7e430b742` (T `f9c466b70` is an ancestor, so the integrated tree is the
+completion tree `b729db866a928076dad0e4c9ed34d2b52647bf86`): `pass`, exit 0, 145.8 s,
+declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`
+(`node scripts/pre-integration-check.mjs`). The practice archive's own integration-check phase did not run
+(whitespace waiver above), so there is no reuse. This pass was on the tree before this evidence section was added.
