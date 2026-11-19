@@ -23,6 +23,16 @@ read-only.
 | `bin/check-server.mjs` | A smoke test for the front end. |
 | `bin/render.mjs` | Prints one action as the card an agent works from, in full or with the rules a session was already given in one line; the static rule text; the card sizes beside their limits; or an action's parse as JSON (see below). |
 | `bin/rule.mjs` | Prints a named rule or preamble topic in full (helper `rule`). |
+| `bin/osgk.mjs` | The one entry point: `osgk <command>` runs a built command of `framework.md` (see "The session and the test environment"). |
+| `bin/session-label.mjs` | Shows, writes and clears the calling session's label (command `session-label`). |
+| `bin/session.mjs` | Reads one session, and finds a target's sessions (command `session`, operations `read` and `find`). |
+| `bin/given.mjs` | Says which rules a session still holds in full, from the session's own record. |
+| `bin/agents-block.mjs` | Writes the static rule block into a project's `AGENTS.md`, and checks it against the renderer. |
+| `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
+| `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
+| `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
+| `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session and does nothing else. |
+| `install-manifest.txt` | The paths an install copies. |
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
 | `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |
 | `bin/follow-up.mjs` | Adds, lists, points, finishes and drops follow-ups (see "Records"). |
@@ -129,6 +139,57 @@ id.
 `check-records.mjs` works in a temporary folder and never pushes outside it.
 Its replay of the roadmap `action-framework` at commit `001383614` reads
 this repository's history.
+
+## The session and the test environment
+
+`osgk` is the one entry point to the built commands. An install puts an `osgk`
+wrapper at the project's root, and `osgk help` prints:
+
+```
+usage: osgk <command> <arguments>
+
+  session-label    show, set or clear the session's label
+  session          read a session, or find a target's sessions (read [<reference>], find <target>)
+  rule             print rules or preamble topics in full
+  follow-up        add, list, point, finish or drop follow-up items
+  record-header    write a record entry with its header
+  sequence-status  the state of the sequence of changes
+  ledger-query     answer a query from a target's ledger
+  chain-reader     read a target's chain of records
+  idea-state       the state of an idea
+  agents-block     write or check the static rule block of AGENTS.md (install)
+```
+
+The label of the calling session:
+
+```
+osgk session-label show                                  # the label, or "no label"
+osgk session-label set "mode: GOVERNED" "target: idea <name>" "action: <action>"   # replaces the label, and prints the one it replaced
+osgk session-label clear                                 # removes the label
+```
+
+The label is stored in the Pi session, through the kit's extension
+`pi/session-store.js`, with a copy as Paseo labels. Nothing is written to the
+repository.
+
+`osgk session read [<reference>]` reads one session: its state, label,
+profile, name, place, the session that started it, its pair, its record and,
+when its turn has ended, its last reply. `osgk session find <target>` lists a
+target's sessions and names its planner session. The overview, `find` with no
+target, is not built.
+
+`node bin/given.mjs [--reference <id>]` reads a session's own record and says
+which rules the session still holds in full: a rule printed in full in the
+session after its last compaction is held, and one printed only before it is
+not. Schema §8b gives the rule.
+
+Every live run of v2 before cutover happens in a test checkout that simulates
+a hosted project. `docs/test-environment.md` says how one is built, checked and
+reset.
+
+```
+node bin/check-session.mjs                                      # every check; exit 1 on any problem
+```
 
 ## Where the rest went
 

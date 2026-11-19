@@ -202,7 +202,7 @@ Windows host.
   Proof: each Status cell of a row in the table ends with the sentence
   the drafts give; the four other replacements are found once;
   `check-framework`'s adapter lines are `ok`.
-- [ ] 7.2 Apply the drafts, section 7, to `K/README.md`, and write
+- [x] 7.2 Apply the drafts, section 7, to `K/README.md`, and write
   `K/docs/test-environment.md` from the drafts, section 8, with the
   faults this change met under "Known faults". Proof: each new README
   row names a file that exists; the README section has its six parts and
