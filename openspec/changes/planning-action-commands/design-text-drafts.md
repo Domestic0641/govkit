@@ -3,8 +3,10 @@
 The exact words this change puts into K's design text. Short names as in
 `design.md`. Each section says where the text goes and what the executor
 may change. "From" text is found by its words, not by line number. Each
-must be found exactly once in its file before it is replaced (task 5.1);
-S wraps its lines, so search S with the line ends turned into spaces. The
+must be found exactly once under the heading its section names before it
+is replaced (task 5.1); the same words under another heading are left as
+they are. S wraps its lines, so search S with the line ends turned into
+spaces. The
 executor may fix a typing error and re-wrap lines. Any other change of
 wording returns to the planner.
 
@@ -17,7 +19,8 @@ For each helper below, under its own heading in "# Commands": remove the
 paragraph that begins `**Not built yet.**` and the blank line after it,
 and add one sentence at the end of its Kit source. Several commands carry
 the same first words, so remove only the paragraph under the heading
-named.
+named. The `admission` paragraph is word for word the paragraph of
+`change.write` and of `execution-stop`; those two stay.
 
 **`active-change-paths`** (heading `## active-change-paths · Active change paths`). Remove:
 
@@ -73,7 +76,7 @@ Add at the end of its Kit source:
 
 Add at the end of its Kit source:
 
-> Built by change `planning-action-commands` (roadmap `action-framework`, item C3b) as `openspec-kit2/bin/worktree.mjs`, which removed the "Not built yet" paragraph. It makes the worktree with plain Git under `.osgk/worktrees/` in the project and makes no harness workspace; roadmap item S decides the final place (the change's `design-gaps.md`).
+> Built by change `planning-action-commands` (roadmap `action-framework`, item C3b) as `openspec-kit2/bin/worktree.mjs`, which removed the "Not built yet" paragraph. It makes the worktree with plain Git under `.osgk-worktrees/` in the project and makes no harness workspace; roadmap item S decides the final place (the change's `design-gaps.md`).
 
 After the removal, the first paragraph of each Definition is the one a
 card shows (S §8, "A command's first paragraph"). The executor changes no
@@ -128,9 +131,14 @@ this paragraph:
 
 > Change `planning-action-commands` (roadmap item C3b) defined the approval commit (`build-ledger-layer`, `design-gaps.md`, G17).
 
-## 6. S §7: who writes the commit of a `became` disposition
+## 6. S §1 and §7: one call for a transition, and the commit of a `became` disposition
 
-**"Where a commit lands", third item.** Replace its first sentence:
+**§1, "Lifecycle".** After the diagram and the two sentences that follow
+it ("Everything mechanical lives in commands. …"), add this paragraph:
+
+> **One call for a transition.** The agent takes a route by running the command of the action it is in, with the route's name. That one call does steps 1 to 3: it commits the route, and when the target action is built and continues in the same session, it runs that action's helpers and renders it. So a route is committed also when its target is not built yet or runs in another session. Change `planning-action-commands` (roadmap item C3b) built it this way.
+
+**§7, "Where a commit lands", third item.** Replace its first sentence:
 
 > `change.propose`'s route makes one commit on `change/<name>` and one on `ideas`.
 
@@ -182,14 +190,14 @@ edit.
   extra worktree; and that `.gitignore` holds the two lines.
 - **Part 4:** after the paragraph on C3a's approval, add:
 
-  > The approval for `planning-action-commands` (its confirmed meaning, "Direct Paseo control, as presented") allowed the same nine agent commands, only on agents the driver started itself in the test checkout's workspace, for at most 12 test sessions on Opus 5.5 low and one scoring session. That change's `live-check.md` and its driver are a second worked example: runs with owner replies written from a frozen owner brief.
+  > The approval for `planning-action-commands` (its confirmed meaning, "The owner's answers at Plan Review") allowed the same nine agent commands, only on agents the executor started for that change in the test checkout's workspace, for at most 12 test sessions on Opus 5.5 low and one scoring session. Each test agent is archived as soon as its records are copied, because a session that is not archived still counts as its target's planner session. That change's `live-check.md` and its driver are a second worked example: runs with owner replies written from a frozen owner brief.
 
   The executor writes this paragraph only as the owner approved the
   control at Plan Review, and corrects it to what the owner approved.
 - **Part 5:** replace the sentence that begins "`reset` returns `<T>` to
   its built commit" with:
 
-  > `reset` removes every worktree a run made and every branch besides the built one (among them `ideas` and each `change/<name>`), removes `.osgk/`, returns `<T>` to its built commit (`git reset --hard`, then `git clean -fdx`), and removes the request folders of its sessions.
+  > `reset` removes every worktree a run made and every branch besides the built one (among them `ideas` and each `change/<name>`), removes `.osgk-worktrees/`, returns `<T>` to its built commit (`git reset --hard`, then `git clean -fdx`), and removes the request folders of its sessions.
 
 - **Part 6, "Known faults":** one row for each environment fault this
   change's runs meet, in the table's form, with the check that now

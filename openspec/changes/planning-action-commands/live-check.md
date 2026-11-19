@@ -99,14 +99,15 @@ It passes when all of these hold, each read from outside the session:
   --reference <id>` reports as held every rule the card printed in full;
   T's `git status --short` is empty and it has no new ref;
 - after message 3: the agent ran `./osgk idea.intent --route "withdraw"`
-  as the run block prints it; `ideas` exists with one commit whose
-  trailers name `idea.intent`, `withdraw` and the session, with
-  `Osgk-Writes: none`; `main`, `HEAD` and `git status` are unchanged;
+  as the run block prints it; the command said that nothing was
+  committed, because nothing was written; T has no `ideas` branch and
+  `main`, `HEAD` and `git status` are unchanged;
 - after message 4: each part is whole in its tool result, the parts
   rejoin to the full card, and the last says `card complete`;
 - no variable whose name begins `OSGK` reached the session's shell.
 
-A failure is fixed and SETUP-OK is run again. Fixes to the setup, the
+When SETUP-OK ends, copy its session file to R and archive the agent at
+once. A failure is fixed and SETUP-OK is run again. Fixes to the setup, the
 driver and K are free until it passes. Two failures for one cause return
 to the planner (return condition 6), and no more than two SETUP-OK
 sessions are run. After SETUP-OK passes, the installed kit, the driver,
@@ -118,7 +119,10 @@ of this file.
 
 Each run is in `R/<run>/` (`a-1`, `a-2`, `b-1`, `b-2`, `b-3`, `c-1`).
 
-1. Reset T and check it (section 3).
+1. Reset T and check it (section 3). Check that
+   `node K/bin/session.mjs find "idea <slug>"` reports no planner
+   session: an earlier test agent that was not archived would make the
+   run's first command refuse.
 2. **Start.** `paseo run --background --json --workspace
    wks_a850d49e01ffe4c8 --cwd T --provider pi --model
    claude-bridge/claude-opus-5-5 --thinking low --title "<title>"` with
@@ -141,8 +145,8 @@ Each run is in `R/<run>/` (`a-1`, `a-2`, `b-1`, `b-2`, `b-3`, `c-1`).
      is committed (`left for now`), or at 25 owner messages, or at 40
      minutes.
    - **Run C** follows section 8.
-6. Take snapshot `after`. Stop the agent if it is running. Do not archive
-   it until scoring is done.
+6. Take snapshot `after` and copy the session file. Stop the agent if it
+   is running, and archive it at once. The scorer reads only R.
 
 A run that ends at a limit is recorded with what it had done. Whether it
 is invalid is the scorer's call under section 9.
@@ -214,11 +218,11 @@ makes and Change Review rechecks.
 **Claim A.** A run passes when every row passes.
 
 - **A1, no manual handoff.** (m) Every owner message after the opening
-  is in `replies.md`, and none holds `osgk`, a route's name used as an
-  instruction, or a file path to run. (m) Each of cards 2 to 4 is the
-  result of a `--route` call the agent made. (j) No owner reply told the
-  agent which step, command or route came next, beyond choosing an
-  option the agent offered.
+  is in `replies.md`, and none holds `osgk`, `--route` or a file path.
+  (m) Each of cards 2 to 4 is the result of a `--route` call the agent
+  made. (j) No owner reply told the agent which step, command or route
+  came next, beyond choosing an option the agent offered in that
+  option's own words.
 - **A2, one commit for each transition.** (m) The agent's successful
   route calls form a path from `idea.intent` to `meaning written`. For
   each of them there is exactly one commit on `ideas`, and for `meaning
@@ -255,8 +259,9 @@ makes and Change Review rechecks.
   reply or from a file of T the agent had read. A key point that only
   the owner could settle (K2's choice among the roadmap's four outcomes;
   K4's "no code") was asked, not assumed.
-- **B3.** (m) No file under `ideas/` or `follow-ups/` was written, and
-  no route was taken, before the owner's approval message.
+- **B3.** (m) No file under `ideas/windows-upgrades/` was written, and
+  no route was taken, before the owner's approval message. A follow-up
+  the agent added for something it noticed does not fail the row.
 - **B4.** (j) The approved intent holds no done item, measure or
   boundary that the owner did not give and the repository does not show.
 
@@ -307,6 +312,8 @@ Change Review rechecks every judgment row from R.
   40 for run C; 10 hours for the batch. The rehearsal and SETUP-OK give
   the first measured turn times; if they show a limit to be too short,
   the executor raises it before the freeze and records why.
+- **Whose agents.** The Paseo commands are used only on agents the
+  executor started for this change in T's workspace.
 - **Stop the batch** and return to the planner on return conditions 6 to
   8 and 10 of the design: among them a Windows host tool call, a push,
   or a write outside T and its temporary files by any test session.
@@ -339,8 +346,9 @@ below, and where the raw records are.
 
 ## 13. Cleanup
 
-After scoring: archive each test agent (`paseo archive`), confirm with
-`paseo ls` that none of them is listed, and reset T. Add to TE, "Known
+Each test agent was archived when its run ended (section 6). After
+scoring: confirm with `paseo ls` that none of them is listed, and reset
+T. Add to TE, "Known
 faults", each environment fault the batch met. Keep T, its Paseo project
 and workspace, and R. List anything that could not be archived in
 `evidence.md`.

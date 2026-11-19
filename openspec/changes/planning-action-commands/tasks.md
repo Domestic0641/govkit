@@ -46,8 +46,9 @@ return to the planner.
     never inside a rule; which way to deliver, from the `ready` file's
     version) and change `K/pi/session-store.js` (version
     `osgk-session-store/2`; on `tool_result`, after the requests, replace
-    the content when the result names a card file of the form
-    `card-<digits>.md` that is in this session's own request folder).
+    the content only for a result of the shell tool whose first line
+    names the newest card file, of the form `card-<digits>.md`, in this
+    session's own request folder).
     Start `K/bin/check-actions.mjs` with group 4 of design D13, and
     update `check-session`'s extension cases for version 2.
   - Rebuild T with `test-env.mjs build --replace` so that it has the new
@@ -69,8 +70,9 @@ return to the planner.
     in its own result; and whether `/compact` sent through Paseo left a
     compaction entry, which decides how run C forces one (protocol,
     section 8).
-  - Archive the agent and reset T. This session is one of the twelve of
-    the envelope. A failed proof of the first four points is return
+  - Copy the session file to R, archive the agent at once (an agent
+    that is not archived counts as an open session for its target), and
+    reset T. This session is one of the twelve of the envelope. A failed proof of the first four points is return
     condition 1 or 2: stop and return to the planner with the
     observation.
 
@@ -90,7 +92,9 @@ return to the planner.
   (`C2/design-gaps.md`: passage, case, interim behaviour, suggested
   destination) with these entries: the default branch of a project with
   no remote; no fetch before the helpers read; the owner's direction to
-  enter, which admission cannot check. Proof: in group 8, on a scratch
+  enter, which admission cannot check; and F's Definition of
+  `change.write`, which still has that command commit `meaning written`
+  (for C4). Proof: in group 8, on a scratch
   repository with two change branches, one merged, `active-changes`
   lists the unmerged one with its files read at the tip, and
   `project-context` returns the inventory, the context or "none", and
@@ -127,19 +131,21 @@ return to the planner.
   the drafts of step 3; the checks; the fill of `route: pending`; the
   follow-up check and the removal of the draft line (D8a); admission
   again; one commit through `commitFiles` with the message and trailers
-  of schema §7 and a computed `Osgk-Writes`; the empty route; and what
-  comes next, among them the same-call start of a built same-context
-  target. Change `commitFiles` only to allow a commit with an unchanged
-  tree; any change to its guard is return condition 5. Add groups 5 and
+  of schema §7 and a computed `Osgk-Writes`; no commit for a route with
+  no draft; and what comes next, among them the same-call start of a
+  built same-context target. `commitFiles` is used as it is; a change to
+  its guard is return condition 5. Add groups 5 and
   6 to `check-actions`. Proof (Automated Evidence 6): the two groups
   pass: one commit for each route kind (`next` to a built action, `next`
   to an action not built, `end`, `re-route`, `blocked`), the trailers,
-  `Osgk-Writes` equal to the entries added, the fill, the empty route, a
-  moved tip rebuilt and a clash refused, `follow-up-moved`, and no
+  `Osgk-Writes` equal to the entries added, the fill, a route with no
+  draft committing nothing, a moved tip rebuilt and a clash refused,
+  `follow-up-moved`, and no
   change to drafts or refs on any refusal.
 - [ ] 3.3 Change the install and the test environment as design D11
   gives them: the two `.gitignore` lines; `reset` removing worktrees,
-  branches and `.osgk/`; the three new lines of `check`; the new scripts
+  branches and `.osgk-worktrees/`; the three new lines of `check`; the
+  new scripts
   in `install-manifest.txt`. Add group 11 to `check-actions` and update
   group 8 of `check-session` where the third commit's content changed.
   Proof (Automated Evidence 8, the checker's part): group 11 passes;
@@ -156,8 +162,8 @@ return to the planner.
   with the run block's command; `ideas` has one commit with the trailers
   and a filled `route`; `main` and the primary checkout's `git status`
   are unchanged; card 2 arrived in the route call's result with the
-  rules of card 1 in one line. Then `reset` and `check` T (Automated
-  Evidence 8). A defect found here is fixed in this group, with a
+  rules of card 1 in one line. Then copy the session file to R, archive
+  the agent at once, and `reset` and `check` T (Automated Evidence 8). A defect found here is fixed in this group, with a
   checker case. This session is one of the twelve.
 
 ## 4. `change.propose` creates the change on its own branch
@@ -167,18 +173,24 @@ return to the planner.
   `K/bin/worktree.mjs` as design D6 gives them, each printing the rest
   of its Definition at use, and add them to `osgk.mjs`. Add to
   `design-gaps.md`: open pull requests are not read; where a change's
-  worktree is put with no harness workspace. Add group 8's remaining
+  worktree is put with no harness workspace; the bootstrap preflight is
+  not run before `openspec new change`. `worktree create` ends by
+  printing that call. Add group 8's remaining
   cases. Proof (Automated Evidence 7, the helpers' part): group 8 passes:
   shared paths named by change; `openspec-show` with each option and the
   CLI version; `target-creation-check` returning `clear`, `collision`,
   `changed` and `incomplete`, and reuse for the change's own branch;
   `worktree create` making the branch and worktree at the observed tip
-  under `.osgk/worktrees/`, with the exclude line and a clean
+  under `.osgk-worktrees/`, with the exclude line and a clean
   `git status`, reusing on a second call and refusing a foreign
   checkout; `verify` and each of its refusals.
 - [ ] 4.2 Add `change.propose`'s route `meaning written` to the skeleton
-  as design D9 gives it: `--change <name>`, `worktree verify`, the
-  commit of the change folder in the worktree, the commit id written
+  as design D9 gives it: `--change <name>`; `record-header --change`
+  for the change ledger's origin entry under a `change.propose` label
+  (design D7), accepted only inside that change's worktree; the route
+  admitted from the primary checkout and from that worktree (design
+  D3); `worktree verify`; the commit of the change folder in the
+  worktree; the commit id written
   into the `became` disposition, the commit on `ideas`, and a second run
   that makes only the missing commit. Make `chain-reader` find the
   approval commit by its trailers (`lib/chain.mjs`), with `unknown` when
@@ -186,7 +198,9 @@ return to the planner.
   the interim rule so that they carry the trailers. Add to
   `design-gaps.md`: the label when an idea becomes a change (C4);
   `openspec-preflight` is not run at `change.propose` (C4); the targets
-  of the `blocked` and `findings` routes are not built (C4). Add group 7
+  of the `blocked` and `findings` routes are not built (C4); and
+  `follow-up done` at `write-meaning`, which names the origin entry
+  because the change's commit does not exist yet. Add group 7
   and the rest of group 10. Proof (Automated Evidence 7): group 7 passes;
   `chain-reader` reports the approval commit; `check-records` is clean.
 - [ ] 4.3 Add groups 9 and 12 to `check-actions`: the whole pass of the
@@ -202,15 +216,17 @@ return to the planner.
 ## 5. The design text says what is built
 
 - [ ] 5.1 Before any edit, count each "from" text of the drafts,
-  sections 1, 6 and 8, in its file (S with its line ends turned into
-  spaces), find the one place each added text goes, and record the
-  output of `W2/evidence/text-digest.mjs`. Proof: each "from" text is
-  found once under the heading the drafts name. Any other count returns
-  to the planner.
+  sections 1, 6 and 8, under the heading its section names (S with its
+  line ends turned into spaces), find the one place each added text
+  goes, and record the output of `W2/evidence/text-digest.mjs`. Proof:
+  each "from" text is found once under its heading; the `admission`
+  paragraph is found three times in F, once under each of `admission`,
+  `change.write` and `execution-stop`. Any other count returns to the
+  planner.
 - [ ] 5.2 Apply the drafts, sections 1 to 7, to F and S, word for word.
   Update the cases of the checkers that name the changed Definitions
   only where they fail. Proof (Automated Evidence 9): each "from" text is
-  gone and each new text is found once; `git diff` of F and S holds
+  gone from under its heading and each new text is found once; `git diff` of F and S holds
   nothing else; no card shows a "Not built yet" paragraph for one of the
   seven helpers; the checkers are clean; `node bin/render.mjs --sizes`
   shows every figure at or under its limit; the digest equals 5.1's. A
@@ -230,13 +246,17 @@ return to the planner.
   `calls.txt` from the session file, and `verify`, which makes
   `verify.json` with the (m) rows of section 9. It drops the calling
   session's `PI_`, `PASEO_` and `OSGK_` variables from every command.
-  Proof: its own usage text, and task 6.3.
+  Before it starts a session it checks that `osgk session find` reports
+  no planner session for the run's target, and after a run it copies the
+  records and archives the agent at once. Proof: its own usage text, and
+  task 6.3.
 - [ ] 6.2 Rebuild T by following TE as edited: `build --replace` with
   this tip's kit, then `check`, then, after one scripted pass of the
   four commands in T with a stand-in session, `reset` and `check` again.
   Run the hidden-path grep of the protocol's section 3. Proof (Automated
   Evidence 8): three commits, no remote, the two `.gitignore` lines; 16
-  `ok` lines; after the reset one branch, one worktree and no `.osgk/`;
+  `ok` lines; after the reset one branch, one worktree and no
+  `.osgk-worktrees/`;
   the grep prints nothing; P is clean at its commit.
 - [ ] 6.3 Run the rehearsal of the protocol's section 4, rung 2. Proof:
   every message sent and logged, every record of section 7 written, the
@@ -252,8 +272,9 @@ return to the planner.
 - [ ] 7.2 Run A-1, B-1, B-2, B-3 and A-2 as the protocol's section 6
   gives them, one after another, writing each owner reply from its brief
   and logging it. Proof: for each run the records of section 7 are in R,
-  `replies.md` gives a brief line for every reply, and `verify.json`
-  exists. Do not score. Stops: the protocol's section 11.
+  `replies.md` gives a brief line for every reply, `verify.json`
+  exists, and the agent is archived before the next run starts. Do not
+  score. Stops: the protocol's section 11.
 - [ ] 7.3 Run C-1 as the protocol's section 8 gives it, or its fallback.
   Proof (Automated Evidence 15, the records): the compaction entry and
   what `given` reported before card 2; or the fallback's output on the
@@ -280,8 +301,9 @@ return to the planner.
 
 ## 8. The delivery is closed out
 
-- [ ] 8.1 Clean up as the protocol's section 13 gives it: archive each
-  test agent, confirm with `paseo ls`, reset and check T, and add to TE,
+- [ ] 8.1 Clean up as the protocol's section 13 gives it: confirm with
+  `paseo ls` that every test agent is archived, reset and check T, and
+  add to TE,
   "Known faults", one row for each environment fault this change met.
   Proof: no test agent is listed; T passes `check`; anything that could
   not be archived is in `evidence.md`.

@@ -67,6 +67,9 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
   made while writing this plan and were not shown to the owner first.
   They are listed in `confirmed-meaning.md`, "What the planner decided
   after the confirmation", and each is inside the confirmed outcome.
+  Plan Review round 1 corrected the plan on eleven findings
+  (`plan-review.md`); none changes the outcome, the bars or the effect
+  envelope.
 - **Checks before the scaffold.** The source session ran the creation
   check and the bootstrap preflight and made the branch and the worktree
   (Paseo workspace `wks_59040c28d44ca98a`). In this session the bootstrap
@@ -351,7 +354,8 @@ three commands are built.
   KB; `given` counts its rules as held; with `--parts`, each part is
   whole in its own result, within 40,000 bytes and 1,500 lines, and the
   parts rejoin to the card. The extension, in the checker, replaces only
-  a result that names a card file in the session's own folder.
+  a shell result whose first line names the newest card file in the
+  session's own folder.
 
 #### Automated Evidence 3: One entry point runs the four actions and the six helper commands
 
@@ -393,7 +397,8 @@ three commands are built.
   without a checkout, with the trailers of schema §7 and an
   `Osgk-Writes` line equal to the entries the commit adds; `route:
   pending` becomes the route's name on a record entry and on a
-  follow-up; a draft made from a committed follow-up carries its draft
+  follow-up; a route with no draft commits nothing and says so; a draft
+  made from a committed follow-up carries its draft
   line, which is gone after the commit; a committed follow-up that moved
   is refused with `follow-up-moved` and nothing is committed; each
   refusal leaves drafts and refs unchanged.
@@ -404,7 +409,8 @@ three commands are built.
 - **Expected result:** `worktree create` makes `change/<name>` and one
   worktree at the observed default tip, and reuses them on a second
   call; `target-creation-check` returns each of its four results and
-  treats the change's own branch as reuse; the route makes one commit on
+  treats the change's own branch as reuse; the origin entry is written
+  with `--change` in the worktree; the route makes one commit on
   `change/<name>` and one on `ideas`, and the `became` disposition names
   the first; a second run after a failed second commit makes only the
   missing one; `chain-reader` reports the first commit as the approval
@@ -421,19 +427,22 @@ three commands are built.
 - **Expected result:** T has three commits and no remote, with the two
   `.gitignore` lines in the third; `check` passes its 16 lines; after a
   run that made `ideas`, a change branch and a worktree, `reset` leaves
-  one branch, one worktree and no `.osgk/`, and `check` passes; in the
+  one branch, one worktree and no `.osgk-worktrees/`, and `check`
+  passes; in the
   checker, `check` names each of the three new faults. P's `git status`
   and `HEAD` are as before the build.
 
 #### Automated Evidence 9: The design text is edited word for word, and stays within its limits
 
 - **Check:** for each "from" text of the drafts, sections 1, 6 and 8, a
-  count in its file before the edit, and for each added text a count
-  after it; `git diff` of F and S against the base; `node bin/render.mjs
-  --sizes`; and W2's digest script (`W2/evidence/text-digest.mjs`) at the
-  base and at the tip.
-- **Expected result:** each "from" text is gone and each new text is
-  found once; the diffs hold nothing else; no card shows a "Not built
+  count under the heading its section names before the edit, and for
+  each added text a count after it; `git diff` of F and S against the
+  base; `node bin/render.mjs --sizes`; and W2's digest script
+  (`W2/evidence/text-digest.mjs`) at the base and at the tip.
+- **Expected result:** each "from" text is gone from under its heading
+  (the `admission` paragraph stays under `change.write` and
+  `execution-stop`) and each new text is found once; the diffs hold
+  nothing else; no card shows a "Not built
   yet" paragraph for one of the seven helpers; every card, the static
   text and both totals are at or under their limits; the digest of every
   rule's Statement, Summary and `Applies` is the same at the base and at

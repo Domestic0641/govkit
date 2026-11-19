@@ -164,7 +164,7 @@ before and after. A tip that moved in between is refused as `changed`.
 | `idea.research` | The idea has a committed intent entry |
 | `idea.propose-sequence` | The idea has a committed intent entry |
 | `change.propose` | The idea has a committed intent entry and either a sequencing decision entry or a sequence entry |
-| Every action | The command is run from the primary checkout, because an idea has no worktree |
+| Every action | The command is run from the primary checkout, or, for `change.propose` once its worktree exists, from that worktree. The command finds the primary checkout through Git and reads the idea's drafts there either way. Any other worktree is refused |
 | Every action | The action does not need a fresh session: its Context resolves to `same`, or this session has not worked the target before |
 | Every route | All of the above again, immediately before the commit; and the route is one of the action's routes |
 
@@ -193,7 +193,9 @@ calling session is the planner session, or there is none, it goes on.
 - where each record of the action is drafted, as a path in the primary
   checkout (`ideas/<slug>/idea.md`, `research.md`, `ledger.md`);
 - **one line for each route of the action, with the exact command that
-  takes it,** and each `--decided` option that route needs;
+  takes it,** and each `--decided` option that route needs. For
+  `meaning written` the line says that it may be run from the primary
+  checkout or from the change's worktree;
 - how the card was delivered (D10), and how to print a rule again
   (`./osgk rule <id>`).
 
@@ -290,12 +292,18 @@ C2's commands do, and `--json` prints only the result.
     path, branch and tip. The route of `change.propose` runs it before
     the commit there (D9).
   - `worktree path <name>` prints the path.
-  - **Where.** `<primary checkout>/.osgk/worktrees/<name>`. The helper
-    adds `/.osgk/` to the repository's `.git/info/exclude` when the line
-    is missing, so `git status` in the primary checkout stays clean and
-    no tracked file changes. No Paseo workspace is made. The final place
+  - **Where.** `<primary checkout>/.osgk-worktrees/<name>`. The helper
+    adds `/.osgk-worktrees/` to the repository's `.git/info/exclude`
+    when the line is missing, so `git status` in the primary checkout
+    stays clean and no tracked file changes. The folder is not `.osgk/`,
+    which v1 projects track. No Paseo workspace is made. The final place
     is S's, with a workspace for each target; the interim is in
     `design-gaps.md`.
+  - **The change folder.** `create` ends by printing the call that makes
+    the folder inside the new worktree: `openspec new change <name>`. F
+    says the scaffold is `change.propose`'s. Its bootstrap preflight
+    (`openspec-preflight`) is not built and is not run; that gap is in
+    `design-gaps.md`, for C4.
 
 ### D7. Entries are written through `record-header`, with the header from the label
 
@@ -312,6 +320,13 @@ C3a made `follow-up add` take its header from the label (its design D9).
 - **`route`.** When `--route` is not given, the header gets
   `route: pending`. The route's command writes the route's name (D8).
   `follow-up add` does the same; this settles C2's gap G3.
+- **The change's first entry.** Under a label whose action is
+  `change.propose`, the label names the idea, but the change ledger's
+  origin entry belongs to the change. So there, and only there,
+  `record-header` accepts `--change <name>` for an entry of the change
+  ledger, when it is run inside that change's worktree. The entry gets
+  `change: <name>`, and its action, session and base still come from the
+  label, the reference and Git.
 - **Outside a session** the options work as before, so `check-records`
   is unchanged in its other cases.
 
@@ -339,7 +354,9 @@ drafts as they were and commits nothing.
    Other drafts stay where they are and are listed in the output.
 4. **The checks.** Every draft parses and validates against its template
    (`lib/records.mjs`). Every record entry new in this commit names the
-   label's target and action. The follow-up check of D8a passes.
+   label's action and the label's target; for `meaning written`, an
+   entry of the change ledger names the change given with `--change`
+   (D7, D9). The follow-up check of D8a passes.
 5. **The fill.** In each entry new in this commit, `route: pending`
    becomes the route's name. The draft lines of D8a are removed.
 6. **Admission again** (D3).
@@ -351,9 +368,10 @@ drafts as they were and commits nothing.
    `Osgk-Session` (`planner <reference>`) and `Osgk-Writes`.
    `Osgk-Writes` is computed from the commit: the record and kind of each
    entry it adds or rewrites, so it names only entries the commit
-   contains. A route with nothing to write still makes its one commit,
-   with the tree unchanged and `Osgk-Writes: none`, because the commit is
-   the record of the transition.
+   contains. **A route with no draft to commit makes no commit.** F's
+   notes on `idea.intent` say that a route taken before anything is
+   written commits nothing. The command says that nothing was committed
+   and goes on to step 8.
 8. **What comes next,** printed after the commit's id:
    - a `next` route to one of the four actions, whose Context resolves to
      `same`: the same call goes on to that action's start (D2), which
@@ -368,7 +386,12 @@ drafts as they were and commits nothing.
 **The order of schema §1 holds.** The schema has the target's command
 commit the preceding route, run its helpers and render. The skeleton
 does those three in that order in one call. The agent names the action
-it is in, which is the one its label shows.
+it is in, which is the one its label shows. The commit must also be made
+when the target is not built or runs in another session, so the target's
+command cannot be the only one that makes it. One paragraph added to S
+§1 says this (the drafts, section 6). F's Definition of `change.write`
+still says that command commits `meaning written`; C4 reconciles it when
+it builds the command, and `design-gaps.md` records that for C4.
 
 *Not chosen:* the agent runs the target's command and names the route it
 came by. The agent would then need two forms, one for a `next` route and
@@ -397,14 +420,18 @@ line also says whose draft it is, which D8, step 3, uses.
 ### D9. `change.propose`: the branch, the worktree and two commits
 
 The card's `write-meaning` step has the agent run
-`./osgk worktree create <name>` after the owner approves, then write the
-change folder (`openspec/changes/<name>/proposal.md`, `design.md`) and
-the change ledger's origin entry inside that worktree. The idea's
-drafts, among them the `became` disposition, stay in the primary
-checkout.
+`./osgk worktree create <name>` after the owner approves. Inside the new
+worktree the agent then makes the change folder with the call `create`
+printed, writes `proposal.md` and `design.md` in it, and writes the
+change ledger's origin entry with `record-header --change <name>` (D7).
+The idea's drafts, among them the `became` disposition, stay in the
+primary checkout. Where the step settles a follow-up with `osgk
+follow-up done`, the agent names the change ledger's origin entry as
+what carried it out, which F allows in place of a commit; the change's
+commit does not exist yet (`design-gaps.md`).
 
-The route `meaning written` takes `--change <name>` and makes two
-commits, in this order:
+The route `meaning written` takes `--change <name>`, may be run from
+either checkout (D3), and makes two commits, in this order:
 
 1. **On `change/<name>`, in the worktree.** `worktree verify` first. The
    command stages only `openspec/changes/<name>/` and commits it there
@@ -425,7 +452,8 @@ commit by its trailers, makes no second one, and makes only commit 2.
 
 The default branch gets no commit. The primary checkout's branch, index
 and tracked files are not touched: the only writes there are under the
-ignored `/ideas/` and `/follow-ups/` and the excluded `/.osgk/`.
+ignored `/ideas/` and `/follow-ups/` and the excluded
+`/.osgk-worktrees/`.
 
 The label stays `target: idea <slug>`, `action: change.propose`. F has
 the action command of the next action rewrite it for the change; that is
@@ -447,11 +475,13 @@ card not delivered: if you can read this line, run: ./osgk <action> --part 1
 ```
 
 The extension's `tool_result` handler, after it has applied the
-requests, looks in the result's text for a line `osgk-card: <name>`. The
-name must match `card-<digits>.md`, and the file must be in this
+requests, replaces a result only when all of these hold: the result is
+the shell tool's; its first line is `osgk-card: <name>`; the name
+matches `card-<digits>.md`; and the file is the newest card file in this
 session's own request folder. Then the handler returns the file's text
-as the result's whole content. It leaves the file for `--part`. With no
-such line or file it returns what it does today.
+as the result's whole content. It leaves the file for `--part`. In every
+other case it returns what it does today, so a later tool result that
+merely shows such a line (a file read, a search) is left alone.
 
 **What the extension is now.** It stores a session's state and delivers
 a card file an `osgk` command wrote for that session. It still checks no
@@ -496,7 +526,7 @@ adds and removes rules in the context (message 7).
 - **`test-env.mjs reset`** first removes every registered non-primary
   worktree of T (`git worktree remove --force`, then `git worktree
   prune`), deletes every local branch except the one the marker names,
-  and removes `.osgk/`; then it does what it does today. **`check`**
+  and removes `.osgk-worktrees/`; then it does what it does today. **`check`**
   gains three lines: no branch besides the built one, no extra worktree,
   and `.gitignore` holds the two lines.
 - **T is rebuilt** with `build --replace` from the same commit of P. Its
@@ -526,6 +556,11 @@ The protocol has every detail. The decisions:
   for that run only; else no live run, and the detection is shown on a
   real session record with a compaction (W2's run P-once), with the limit
   reported.
+- **One planner session at a time.** `find` counts every session that
+  is not archived as open. So each test agent is archived as soon as its
+  records are copied to R, before the next session starts, and before
+  each run the driver checks that `osgk session find` reports no planner
+  session for the run's target. The scorer reads only R.
 - **Who scores.** A work session on Fable 5.2 medium, started through
   the session helper with the task file
   [`sittings/score-live-runs.md`](sittings/score-live-runs.md). The
@@ -559,19 +594,25 @@ stub `paseo`). It checks:
    line, a follow-up and a changed entry, and each fact slot of D5; rules
    held by the fixture session print in one line and the others in full;
 4. **delivery:** the extension, with a stand-in for Pi's API, replaces a
-   result that names a card file, ignores a name outside the folder or
-   of another form, and still applies requests; the parts are within the
+   shell result whose first line names the newest card file, and still
+   applies requests; it leaves alone a result of another tool, a card
+   line that is not the first line, a name outside the folder or of
+   another form, and an earlier card file; the parts are within the
    limits, rejoin to the card byte for byte and split no rule;
 5. **the route commit:** one commit with the trailers of schema §7;
    `Osgk-Writes` equal to the entries the commit adds; `route: pending`
-   filled; an empty route; a moved `ideas` tip rebuilt or refused as
+   filled; a route with no draft, which commits nothing; a moved `ideas`
+   tip rebuilt or refused as
    `commitFiles` does; each refusal leaves the drafts and the refs
    unchanged;
 6. **the follow-up draft line:** written by `point`, `done` and `drop`,
    removed at the commit, and `follow-up-moved` when the committed file
    changed;
-7. **`change.propose`'s route:** two commits, the id filled in the
-   disposition, a second run that makes only the missing commit, and the
+7. **`change.propose`'s route:** the origin entry written with
+   `--change` in the worktree and refused anywhere else; the route run
+   from the primary checkout and from the worktree; two commits, the id
+   filled in the disposition, a second run that makes only the missing
+   commit, and the
    default branch, `HEAD`, the index and `git status` of the primary
    checkout unchanged;
 8. **the helpers:** `active-changes`, `active-change-paths`,
@@ -585,7 +626,8 @@ stub `paseo`). It checks:
 10. **`record-header` and `follow-up add` under a label** (D7), and the
     approval commit read by `chain-reader` (G17);
 11. **`test-env`:** `reset` after a pass removes the branches, the
-    worktree and `.osgk/`, and `check` then passes; `check` names each
+    worktree and `.osgk-worktrees/`, and `check` then passes; `check`
+    names each
     of the three new faults;
 12. **no harness name** in the new scripts and modules, as C3a's group 9
     checks.
@@ -600,8 +642,9 @@ The drafts give the words. In short:
 - F: the "Not built yet" paragraphs of the seven helpers go, each with
   one Kit source sentence; `follow-up` (G3, G8), `record-header` (D7),
   `ledger-query` (G14) and `chain-reader` (G17) gain their settled text.
-- S: §7 says who writes the commit id of a `became` disposition; §8b
-  says how a card reaches the session.
+- S: §1 says how one call does the lifecycle's first three steps; §7
+  says who writes the commit id of a `became` disposition; §8b says how
+  a card reaches the session.
 - HA: the Pi table's line for the extension, and one new line for card
   delivery.
 - TE and `K/README.md`: the reset, the three checks, the new tools.
@@ -670,7 +713,7 @@ limitation; one for C, whose detection is also checked mechanically.
 - **The test checkout:** T, rebuilt with `build --replace` from a read
   of P at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, and reset between
   runs. Runs create, inside T only: the branches `ideas` and
-  `change/<name>`, one worktree under `T/.osgk/worktrees/`, drafts under
+  `change/<name>`, one worktree under `T/.osgk-worktrees/`, drafts under
   `T/ideas/` and `T/follow-ups/`, a line in `T/.git/info/exclude`, and,
   for run C only, an untracked `T/.pi/settings.json`. *Limits:* P is
   never written. T has no remote, so nothing can be pushed from it.
@@ -679,10 +722,12 @@ limitation; one for C, whose detection is also checked mechanically.
 - **Paseo:** T's existing project `prj_3e30999d6a681b98` and workspace
   `wks_a850d49e01ffe4c8`. *Commands, as presented to the owner:* `paseo
   run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop`
-  and `archive`. *Limits:* the driver acts only on agents it started
-  itself in that workspace, and archives each after scoring. It makes no
-  project or workspace, changes no Paseo configuration, and touches no
-  other agent and no kit lifecycle session. **This use needs the owner's
+  and `archive`. *Limits:* they are used only on agents the executor
+  started for this change in that workspace, by hand (tasks 1.2 and 3.4,
+  before the driver exists) or through its driver. Each is archived when
+  its records are copied. The executor makes no project or workspace,
+  changes no Paseo configuration, and touches no other agent and no kit
+  lifecycle session. **This use needs the owner's
   approval, shown again at Plan Review; no test session starts before
   it.**
 - **Paid model calls:** at most 12 test sessions on
@@ -722,6 +767,7 @@ The documentation is K's own, written to the rules of
 | `record-header` under a label | The same | F, `record-header`, Definition | Add one paragraph | Drafts §3 | Automated Evidence 9 |
 | The open-items query and how entries match (G14) | The same | F, `ledger-query`, "The queries" | Add one list item and one paragraph | Drafts §4 | Automated Evidence 9 |
 | The approval commit (G17) | The same | F, `chain-reader`, "What it reads and returns" | Add one sentence | Drafts §5 | Automated Evidence 9 |
+| How one call commits a route and starts the next action | Builders of S and C4 | S §1, after the lifecycle diagram | Add one paragraph | Drafts §6 | Automated Evidence 9 |
 | Who writes a `became` disposition's commit | Builders of C4 | S §7, "Where a commit lands" | Add one sentence | Drafts §6 | Automated Evidence 9 |
 | How a card reaches the session | Builders of S and of other adapters; the owner | S §8b, one new paragraph | Add | Drafts §7 | Automated Evidence 9 |
 | What the Pi extension does, and what is proven | Builders of S | HA, the Pi table | Reword one cell; add one line | Drafts §8 | Automated Evidence 10 |

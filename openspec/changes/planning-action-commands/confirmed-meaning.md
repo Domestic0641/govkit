@@ -71,7 +71,7 @@ the owner can change any of them.
    route's command,** because the commit on the change's branch does not
    exist when the agent drafts the entry (design D9).
 5. **Where the worktree goes.** With plain Git and no Paseo workspace,
-   the change's worktree is made at `.osgk/worktrees/<name>` inside the
+   the change's worktree is made at `.osgk-worktrees/<name>` inside the
    project, kept out of `git status` by the repository's own exclude
    file. S decides the final place (design D6).
 6. **The default branch of a project with no remote** is the branch the
@@ -122,7 +122,11 @@ Plan Review shows it to the owner again before any test session runs.
 - **Commands:** `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`,
   `agent update`, `stop` and `archive`.
 - **Scope:** only agents the driver starts itself, in the test checkout's
-  workspace `wks_a850d49e01ffe4c8`.
+  workspace `wks_a850d49e01ffe4c8`. Plan Review round 1 (finding RF10)
+  found that two early sessions start before the driver exists. Plan
+  Review therefore presents the scope as: only agents the executor
+  starts for this change in that workspace, by hand or through its
+  driver.
 - **Budget:** at most 12 test sessions on Opus 5.5 low, plus one scoring
   session.
 
