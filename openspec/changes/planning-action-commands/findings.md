@@ -115,3 +115,55 @@ a valid live run. Card delivery in parts reached every session whole in
 the second batch only because the command refused cut calls.
 
 **Result: stable; ready for Human Acceptance 1.**
+
+## Round 3 (2026-11-19): `main` taken in (group 10)
+
+### Preflight
+
+- **Entry:** automatic, the helper's return of Change Execute's
+  delivery of group 10 (`plan-review.md`, round 15; design D15).
+  Placement: branch `change/planning-action-commands`, clean, at
+  `f243c72d692950bbcc80925bd264a4a0bfbbd01e`.
+- **Coverage:** `bounded`; Stage 1 in this session. Round 3 of the
+  count, the last before the owner must decide to continue.
+- **Scope:** the merge commit `690caaea6` (local `main` at `8fc94f736`),
+  `059b3805f` and `f243c72d6`.
+
+### Stage 1 and Stage 2 (in this session)
+
+Checked here at the tip, not taken from the executor's record:
+
+- **Sa's files are `main`'s.** `git diff main HEAD` is empty for
+  `bin/lib/admission.mjs`, `pi/`, `bin/lib/session-ops.mjs`,
+  `bin/lib/model-roles.mjs`, `config/`, `bin/session.mjs`,
+  `bin/lib/session-adapter.mjs`, `bin/lib/label.mjs` and
+  `bin/check-interface.mjs`.
+- **This change's admission is `bin/lib/action-admission.mjs`;** both
+  files exist.
+- **The six shared files** (README, `check-session.mjs`, `test-env.mjs`,
+  HA, TE, the install manifest): read as a diff against `main`. Each
+  line of `main` that is gone is replaced by the same line with this
+  change's addition (the `osgk help` listing with the actions, the count
+  of checks, TE's reset sentence with Sa's fixture wording kept). No
+  conflict marker is left.
+- **Nothing outside `openspec-kit2/` and the change folder** differs
+  from `main`.
+- **The checkers on the merged tree:** `check-framework`,
+  `check-records`, `check-server`, `check-session`, `check-actions` and
+  Sa's `check-interface` all exit 0, run here with output to a file.
+  Strict validation is valid; every task is checked.
+- **Practice archive:** no `merge-conflict` now. It reported
+  `whitespace-failed` for one blank line at the end of `evidence.md`;
+  this round's record commit removes that line, and the practice archive
+  then returns the result recorded below.
+
+No finding. The limit stands as recorded: the live runs were made before
+the merge, and the merged code is proven by the checkers and the pass
+without a model.
+
+**Observed, for Change Complete:** `origin/main` is two commits ahead of
+the local `main` this branch took in (`dc40df98a`, a roadmap commit).
+
+**Result: stable.** Human Acceptance 1 stands as passed (the limit is
+noted in its record), and the owner approved completion; Change Complete
+runs again.

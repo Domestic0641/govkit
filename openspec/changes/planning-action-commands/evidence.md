@@ -1577,4 +1577,3 @@ with the calling session's `PI_`, `PASEO_`, `OSGK_` variables and
   local `main` (`dc40df98a`). The merge took in local `main`, as the
   task names; Change Complete integrates against whatever `main` it
   qualifies.
-
