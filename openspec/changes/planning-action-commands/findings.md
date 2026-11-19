@@ -68,3 +68,50 @@ The owner answered "1" (`confirmed-meaning.md`, "The owner's reading of
 row A3 at Change Review"): claim A's pass stands, with the caveat
 recorded beside it. RF1's record correction is task 9.5. Change Execute
 takes group 9; its delivery returns here for round 2.
+
+## Round 2 (2026-11-19): the corrected delivery
+
+### Preflight
+
+- **Entry:** automatic, the helper's return of Change Execute's
+  corrected delivery. Placement: branch
+  `change/planning-action-commands`, clean, at
+  `cea9ff00f4eb487806f2312de3301daebee3fec3`.
+- **Coverage:** `bounded` (a delivery returned after review
+  corrections); Stage 1 in this session. Round 2 of the count.
+- **Scope:** the diff `307949725..cea9ff00f`: `bin/action.mjs`,
+  `bin/lib/action-start.mjs`, `bin/check-actions.mjs`, one line of
+  `framework.md`, `evidence.md`, `tasks.md`.
+
+### Stage 1 and Stage 2 (in this session)
+
+| Finding | Checked | Result |
+|---|---|---|
+| RF1 | The Human Acceptance prompt, item 1, names the additions of a-3 and a-4, a-4's misdated entry and the owner's reading | Corrected |
+| RF2 | The diff: both fills pass a function to `replace`. The executor's case fails on the old code | Corrected |
+| RF3 | `check-actions` run here with output to a file and to a pipe: `0 problems` both ways | Corrected |
+| RF4 | Automated Evidence 1, 17 and 18 recorded at `65ae16fab`. Run here at `cea9ff00f`: five checkers clean, strict validation valid, 57 files against the base, all under `openspec-kit2/` or the change folder | Corrected |
+| RF5 | The diff of `framework.md`: one line, the third trailer | Corrected |
+| RF6 | The diff: a refused same-call start prints the commit's lines, then the refusal. The executor's case fails on the old code | Corrected |
+
+No new finding. `skip_specs: true` holds: no accepted requirement
+describes `openspec-kit2/`, and the diff touches nothing else.
+
+**Practice archive:** `merge-conflict`, reported and not blocking here.
+`main` has moved since this branch left it (change
+`session-interface-paseo-adapter` was archived there). Eight paths
+conflict: `openspec-kit2/README.md`, `bin/check-session.mjs`,
+`bin/lib/admission.mjs` (added on both sides), `bin/session.mjs`,
+`bin/test-env.mjs`, `docs/harness-adapters.md`,
+`docs/test-environment.md` and `install-manifest.txt`. Change Complete
+stops on it.
+
+**What the results mean for the confirmed outcome.** The four commands,
+admission, the label, the filled card, the route commits and placement
+are built and checked without a model. Live: claim A passed in the
+second batch (2 of 2, with the owner's reading of row A3); claim B
+stands on the owner's reading of its three runs; claim C is not shown in
+a valid live run. Card delivery in parts reached every session whole in
+the second batch only because the command refused cut calls.
+
+**Result: stable; ready for Human Acceptance 1.**
