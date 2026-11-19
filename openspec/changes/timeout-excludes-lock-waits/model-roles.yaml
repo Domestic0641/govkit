@@ -1,0 +1,30 @@
+# Change overlay for timeout-excludes-lock-waits (owner, 2026-11-19 source
+# session: isolated reviews claude-opus-5-5 high; execution claude-sonnet-5-5
+# medium). All Claude models use the claude-bridge provider.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-change-review
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    workflows:
+      - osgk-change-execute
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
