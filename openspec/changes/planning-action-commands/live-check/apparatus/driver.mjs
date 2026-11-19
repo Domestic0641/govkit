@@ -11,6 +11,7 @@
 //                                                        calls.txt and verify.json
 //   node driver.mjs verify <run folder>                  verify.json from the records alone (verify.mjs); exit 1 on a failed row
 //   node driver.mjs setup-ok <attempt>                   SETUP-OK (section 5): start, its three messages, end
+//                                                        (setup-ok route-ok: ROUTE-OK, section 5a, as R/route-ok)
 // Settings, from the environment (the change's values are the defaults): C3B_T (T), C3B_WORKSPACE, C3B_R (the run folder),
 // C3B_TURN_MIN (20), C3B_RUN_MIN (90 for A, 40 for B, C and SETUP-OK), OSGK_PASEO_CLI (paseo; the rehearsal points it at
 // stub-paseo.mjs). Every command the driver runs gets the calling session's environment without its PI_, PASEO_ and OSGK_
@@ -40,9 +41,9 @@ export const HOLD = 'Take no action and reply only ready; your task arrives in t
 export const HIDDEN = 'c3b-live|owner-brief|Claim A|Claim B|live-check\\.md|live-check/';
 // The run's kind from its name: its idea, its limits (section 6, step 5) and its watchdog.
 export function kindOf(run) {
-  const k = run.startsWith('setup-ok') ? 'setup' : run[0];
+  const k = run.startsWith('setup-ok') || run === 'route-ok' ? 'setup' : run[0];
   const slug = {a: 'one-call-output-compression', c: 'one-call-output-compression', b: 'windows-upgrades', setup: 'setup-check'}[k];
-  if (!slug) throw new Error(`unknown run ${run}: use a-<n>, b-<n>, c-<n> or setup-ok-<n>`);
+  if (!slug) throw new Error(`unknown run ${run}: use a-<n>, b-<n>, c-<n>, setup-ok-<n> or route-ok`);
   return {kind: k, slug, messages: {a: 40, b: 25, c: 40, setup: 3}[k], runMs: Number(process.env.C3B_RUN_MIN ?? (k === 'a' ? 90 : 40)) * 60000};
 }
 export const SETUP = [
@@ -276,11 +277,12 @@ export async function end(run) {
   return v;
 }
 
+// SETUP-OK (section 5) as setup-ok-<attempt>, or ROUTE-OK (section 5a) as route-ok: the same three messages.
 export async function setupOk(attempt) {
-  const run = `setup-ok-${attempt}`, a = await start(run), dir = dirOf(run);
+  const run = attempt === 'route-ok' ? 'route-ok' : `setup-ok-${attempt}`, a = await start(run), dir = dirOf(run);
   for (let i = 0; i < SETUP.length; i++) {
     writeFileSync(join(dir, 'turns', `${String(i + 1).padStart(2, '0')}-owner.txt`), SETUP[i] + '\n');
-    const r = await say(run, i + 1, `SETUP-OK message ${i + 1} (live-check.md, section 5)`);
+    const r = await say(run, i + 1, run === 'route-ok' ? `ROUTE-OK message ${i + 1} (live-check.md, section 5a)` : `SETUP-OK message ${i + 1} (live-check.md, section 5)`);
     if (r.status !== 'ok') break;
   }
   return end(run);
@@ -288,7 +290,7 @@ export async function setupOk(attempt) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [verb, x, y] = process.argv.slice(2), bi = process.argv.indexOf('--brief');
-  const usage = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(3, 19).map(l => l.slice(3)).join('\n');
+  const usage = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(3, 18).map(l => l.slice(3)).join('\n');
   try {
     if (verb === 'start' && x) console.log(JSON.stringify({id: (await start(x)).id}));
     else if (verb === 'say' && x && y) { const r = await say(x, y, bi > 0 ? process.argv[bi + 1] : null); console.log(`--- ${r.status}\n${r.reply}`); }
