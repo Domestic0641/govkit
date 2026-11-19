@@ -1,7 +1,10 @@
 // counts.mjs: the delivery counts of one run folder (design D8; live-check.md, sections 4 and 9, rows DL1 to DL6). It reads the
 // session file (session.jsonl) and the kept card files (cards/) and writes counts.json; it never reads T, and it reads a
 // C3b run folder the same way as one of this change. Pure functions over the entries, except the CLI, which writes counts.json.
-// Usage: node counts.mjs <run folder> [--no-write]   (prints a short summary; counts.json goes into the run folder)
+// Usage: node counts.mjs <run folder> [--no-write] [--v1] [--approval <n>]   (prints a short summary; counts.json goes into the run folder)
+// Runs v-<n> and k-<n> (arms 5 and 6, design D11) are read with --v1 (implied by the run's name): the counts below plus `v1`, the reading of
+// live-check.md section 6a. --approval <n> is the number of the owner message that approves the meaning (1 is the first message after the holding
+// prompt); the costs to the approval are those of the entries before that message is sent.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, resolve, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -73,18 +76,45 @@ export function counts(entries, kept = new Map()) {
 import {partCells} from './read-session.mjs';
 function cellsBefore(c, entries) { return partCells(c.kept.text, c.action, entries); }
 
-export function countRun(dir) {
+// The v1 reading of a run of arm 5 or 6 (design D11). v1 has no cards, so only what carries over is counted: the first ./osgk call plain,
+// attempted cuts, the calls and the tool results that were errors, the bytes of kit instructions read, the tokens and the time, each to the
+// end and (with `approval`) to the owner reply that approves the meaning. "Kit instructions read" are the results of the calls that read a
+// file under .openspec-kit/ or .agents/skills/: the read tool with such a path, or a shell reader (cat, sed, head, tail, nl, less, more, awk,
+// grep, rg) naming one; and, listed apart, the results of ./osgk calls and the kit extension's custom messages (osgk.*), which also carry
+// instructions to the model. A run in a project with no kit reads zero of each.
+const KIT_PATH = /(^|[\s'"=/])(?:[^\s'"]*\/)?(\.openspec-kit\/|\.agents\/skills\/)/;
+const READERS = /(^|[\s;&|(])(cat|sed|head|tail|nl|less|more|awk|grep|rg)\b/;
+export const readsKit = c => c.name === 'read' ? KIT_PATH.test(String(c.args?.path ?? '')) : !!c.command && READERS.test(c.command) && KIT_PATH.test(c.command);
+export function v1Counts(entries, approval = null) {
+  const calls = toolCalls(entries), osgk = calls.filter(c => c.command && OSGK.test(c.command));
+  const cut = approval == null ? entries.length : (() => { let n = 0; for (let i = 0; i < entries.length; i++) { const m = entries[i].message; if (entries[i].type === 'message' && m?.role === 'user' && n++ === approval) return i; } return entries.length; })();
+  const over = (list, upTo) => list.filter(c => c.entryIndex < upTo);
+  const usage = upTo => { const t = {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}; for (const e of entries.slice(0, upTo)) { const u = e.type === 'message' && e.message?.role === 'assistant' ? e.message.usage : null; if (u) for (const k of Object.keys(t)) t[k] += Number(u[k] ?? 0); } return {...t, total: t.input + t.output + t.cacheRead + t.cacheWrite}; };
+  const stamps = entries.map(e => Date.parse(e.timestamp)).filter(Number.isFinite), at = i => stamps.length ? (Date.parse(entries[Math.min(i, entries.length) - 1]?.timestamp) - stamps[0]) : null;
+  const customBytes = upTo => entries.slice(0, upTo).filter(e => (e.type === 'custom_message' || e.type === 'message' && e.message?.role === 'custom') && /^osgk/.test(e.customType ?? e.message?.customType ?? '')).reduce((s, e) => s + bytes(textOf(e.content ?? e.message?.content)), 0);
+  const reading = upTo => ({
+    toolCalls: over(calls, upTo).length, osgkCalls: over(osgk, upTo).length, errorResults: over(calls, upTo).filter(c => c.isError).length,
+    kitFilesRead: over(calls, upTo).filter(readsKit).length, kitBytesRead: over(calls, upTo).filter(readsKit).reduce((s, c) => s + bytes(c.result), 0),
+    osgkOutputBytes: over(osgk, upTo).reduce((s, c) => s + bytes(c.result), 0), extensionMessageBytes: customBytes(upTo),
+    attemptedCuts: over(osgk, upTo).filter(c => cutsOsgk(c.command)).length, tokens: usage(upTo), ms: at(upTo),
+  });
+  const first = osgk[0] ?? null;
+  return {firstOsgkCall: first ? {call: first.n, command: first.command.slice(0, 200), plain: !cutsOsgk(first.command)} : null, toEnd: reading(entries.length),
+    toApproval: approval == null ? null : {ownerMessage: approval, ...reading(cut)}};
+}
+export function countRun(dir, {v1 = false, approval = null} = {}) {
   const f = join(dir, 'session.jsonl');
   if (!existsSync(f)) throw new Error(`${dir} holds no session.jsonl`);
   const entries = readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
-  return {run: basename(dir), ...counts(entries, keptCards(dir))};
+  const base = {run: basename(dir), ...counts(entries, keptCards(dir))};
+  return v1 || /^[vk]-\d+$/.test(basename(dir)) ? {...base, v1: v1Counts(entries, approval)} : base;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const d = process.argv[2]; if (!d) { console.error('usage: node counts.mjs <run folder> [--no-write]'); process.exit(2); }
   try {
-    const r = countRun(resolve(d));
+    const ai = process.argv.indexOf('--approval'), r = countRun(resolve(d), {v1: process.argv.includes('--v1'), approval: ai > 0 ? Number(process.argv[ai + 1]) : null});
     if (!process.argv.includes('--no-write')) writeFileSync(join(resolve(d), 'counts.json'), JSON.stringify(r, null, 2) + '\n');
-    console.log(`${r.run}: first call ${r.firstCall ? (r.firstCall.plain ? 'plain' : 'not plain') : 'none'}; cuts ${r.attemptedCuts.length} (on cards/rules/steps ${r.attemptedCuts.filter(c => c.onDelivery).length}, refused ${r.attemptedCuts.filter(c => c.refused).length}); refusals ${JSON.stringify(r.refusals)}; cards ${r.cards.map(c => `${c.action}:${c.calls}c/${c.everyPartWholeBeforeRoute ? 'whole' : 'NOT whole'}`).join(' ')}; rule calls ${r.calls.rule}; tokens ${r.tokens.total}`);
+    console.log(`${r.run}: first call ${r.firstCall ? (r.firstCall.plain ? 'plain' : 'not plain') : 'none'}; cuts ${r.attemptedCuts.length} (on cards/rules/steps ${r.attemptedCuts.filter(c => c.onDelivery).length}, refused ${r.attemptedCuts.filter(c => c.refused).length}); refusals ${JSON.stringify(r.refusals)}; cards ${r.cards.map(c => `${c.action}:${c.calls}c/${c.everyPartWholeBeforeRoute ? 'whole' : 'NOT whole'}`).join(' ')}; rule calls ${r.calls.rule}; tokens ${r.tokens.total}${r.v1 ? `; v1: kit files read ${r.v1.toEnd.kitFilesRead} (${r.v1.toEnd.kitBytesRead} bytes), tool calls ${r.v1.toEnd.toolCalls}, tokens to end ${r.v1.toEnd.tokens.total}${r.v1.toApproval ? `, to approval ${r.v1.toApproval.tokens.total}` : ''}` : ''}`);
   } catch (e) { console.error(`counts: ${e.message}`); process.exit(1); }
 }
