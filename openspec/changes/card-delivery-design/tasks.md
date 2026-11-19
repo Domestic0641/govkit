@@ -88,7 +88,23 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 4. Arms 1 and 2: the runs
 
-- [ ] 4.1 The setup session for `by-name` (protocol §5a). A failure
+- [ ] 4.0 Correct `C/live-check/apparatus/verify.mjs` as protocol §5a
+  now gives it (plan-review.md, escalation 1): the SETUP label row reads
+  the first stored state whose label is not null; the names row expects
+  `planner · idea.intent · idea setup-check`; row A5 leaves out the
+  initial state with `label: null` stored before the first `./osgk`
+  call, and still fails on any other null or wrong label. Known answers,
+  recorded in `evidence.md`: on the `setup-by-name` record both SETUP
+  rows now pass and the other rows are as before; on the rehearsal
+  records `p-1` and `n-1` and the copies of a-3 and a-4 every row is as
+  before; on a copy of `p-1` with an initial `label: null` state put
+  first, A5 passes; with a `label: null` state put after the first
+  `./osgk` call, A5 fails. Commit, and record the new freeze (protocol
+  §5): the apparatus changed, the kit did not.
+- [ ] 4.1 The setup session for `by-name` (protocol §5a). Accepted by the
+  planner when task 4.0's known answers show both SETUP rows pass on its
+  record (plan-review.md, escalation 1); no new setup session is run. A
+  failure
   returns to the planner (protocol §11).
 - [ ] 4.2 Counted runs `p-1`, `p-2`, then `n-1`, `n-2` (protocol §§6 and 7),
   one at a time, each from a reset T with the mode file set. Archive each

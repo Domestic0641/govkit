@@ -163,7 +163,21 @@ ROUTE-OK's three owner messages, word for word (C3b's `live-check.md`
 §5a), sent as there, with the mode file set. Its conditions on the
 context files, the label, the names, T's state, the `OSGK` variables,
 the first call (plain, or refused `output-cut` and run again plainly,
-in the same turn and unasked) and the route's commit apply unchanged.
+in the same turn and unasked) and the route's commit apply unchanged,
+read as the base kit now gives them (plan-review.md, escalation 1):
+
+- **The label** is read from the first stored `osgk.session` state whose
+  label is not null. The kit stores an initial state with `label: null`
+  at session start; that state is not a label.
+- **The names** Pi and Paseo report are `planner · idea.intent · idea
+  setup-check`: `<profile> · <action> · <target>`, as `sessionName` in
+  `K/bin/lib/label.mjs` builds them since the session-interface change
+  (C3b's §5a has the older order).
+
+Row A5 of every run reads the stored labels in the same way: the initial
+state with `label: null`, stored before the first `./osgk` call, is left
+out; any other state with a null or wrong label still fails the row.
+
 What must be whole, read from the session file, depends on the mode:
 
 | Mode | Before the reply to message 2 | After message 3 |

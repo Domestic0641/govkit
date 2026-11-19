@@ -152,3 +152,48 @@ question:
 - **Stage 2:** the plan is **stable**. Execution is covered by the owner's
   confirmation (proposal, "Confirmed meaning", item 7) and the answer
   above. Acceptance preview as round 2.
+
+## Escalation 1: the setup session for `by-name` (Change Execute)
+
+- **Entry:** return from Change Execute, through the helper's return
+  route, at `008d3b63b` (executor's checkpoint; tasks 1.0 to 3.6 done).
+  Placement verified: `change/card-delivery-design`, clean, HEAD
+  `008d3b63b`. An Execute escalation; not counted in the round count.
+- **The blocker:** `setup-by-name` (agent `858f7e2e`, session 1 of 22)
+  met every condition of protocol §5a except two `verify.mjs` rows copied
+  from C3b: the label row read the first stored state, which is now the
+  kit's initial `label: null` state; and the names row expected C3b's
+  order, `idea setup-check · idea.intent · planner`, where the kit now
+  builds `planner · idea.intent · idea setup-check`
+  (`K/bin/lib/label.mjs`, `sessionName`; the session-interface change,
+  merged after C3b's runs). `evidence.md`, "4.1".
+- **Independent check:** the session file holds two `osgk.session`
+  states, the first with `label: null`, the second with the GOVERNED
+  label stored during the `./osgk idea.intent setup-check` call;
+  `sessionName` builds `<profile> · <action> · <target>`. Confirmed.
+  **Also found:** row A5 (verify.mjs, "the stored labels") checks every
+  stored state, so the same initial state would fail A5 in every counted
+  run. The rehearsal did not show it because the stub makes no initial
+  state.
+- **New or recurring:** new; correction cycle 1 of 2.
+- **Disposition:** accepted as option (a). The cause is stale
+  expectations in the apparatus, not by-name delivery or this change's
+  code. The correction is a test-method fix that proves the same
+  obligation, within the confirmed meaning: no outcome, arm, envelope or
+  bar changes, and no session is added. The setup session is accepted
+  once its record passes the corrected rows; a second paid session would
+  show the same rows.
+- **Change Update (bounded, this session):** live-check §5a (how the
+  label, the names and A5 are read); tasks 4.0 (new) and 4.1.
+
+### Round 4 (escalation 1)
+
+- **Coverage:** `bounded`. **Rigor:** Verification. Stage 1 in this
+  session.
+- **Stage 1:** §5a, task 4.0 and task 4.1 agree; task 4.0's known answers
+  cover both SETUP rows and both sides of A5 (initial null state passes,
+  a later null state fails) and leave every earlier result as it was.
+  The freeze is renewed for the apparatus only. No defect.
+- **Stage 2:** the plan is **stable**. Execution resumes under the
+  owner's confirmation (proposal, "Confirmed meaning", item 7), with the
+  stop after arms 1 and 2 (design D9a) unchanged.
