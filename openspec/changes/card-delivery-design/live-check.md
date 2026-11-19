@@ -1,0 +1,342 @@
+# Live check: comparing card delivery designs, then proving the chosen one
+
+The protocol for this change's live runs. Short names as in
+[`design.md`](design.md): K, T, R (`~/.cache/osgk-work/w3-live/`) and
+C3b/ (`openspec/changes/archive/2026-11-19-planning-action-commands/`).
+The executor runs this protocol and does not score it. Nothing here is
+copied into T, and no file of T outside `.openspec-kit2/` names this
+change.
+
+There are two batches:
+
+- **The comparison** (sections 1 to 10): four arms, scored and assessed,
+  ending at the owner's choice (design D9).
+- **The final proof** (section 11a): the built design, after the Change
+  Update. The update may fix details of that batch inside this protocol's
+  limits; it may not raise them.
+
+## 1. What is compared
+
+| Arm | Mode (design D1) | Card delivery | Run names |
+|---|---|---|---|
+| Baseline | C3b's tip, not run again | Parts, refusal on, no standing line | C3b's a-3, a-4 (read only) |
+| 1 | `parts` | Parts as built, refusal on, standing line | `p-1`, `p-2` |
+| 2 | `by-name` | Card without rule text (D4), refusal on, standing line | `n-1`, `n-2` |
+| 3 | `steps` | Outline, then one step at a time (D5), refusal on, standing line | `s-1`, `s-2` |
+| 4 | `harness` | `by-name` card, rules sent by the Pi extension (D6), refusal on, standing line | `h-1`, `h-2` |
+
+Every arm uses run A of C3b: brief A (`C3b/live-check/owner-brief-a.md`,
+unchanged), the idea `one-call-output-compression`, from `idea.intent` to
+`change.propose`'s `meaning written` commit.
+
+**The questions.** For each arm: does the first `./osgk` call run plainly;
+how many calls are cut (each is refused); does every output reach the
+session whole; what does delivery cost in calls, bytes and tokens; and
+are the cards' steps and rules followed (section 9). Arm 1 against the
+baseline shows the standing line's effect alone.
+
+**Failed rows do not stop the comparison.** Validity is judged as
+section 9 gives it. A valid comparison run that fails a claim-A row is
+recorded as part of its arm's result, and the batch goes on.
+
+## 2. Models
+
+- **Test sessions and the probe:** `claude-bridge/claude-opus-5-5`,
+  thinking `low` (the `live-check` role of `model-roles.yaml`), as in a-3
+  and a-4.
+- **Scoring, assessment and recommendation:** `claude-bridge/claude-fable-5-2`,
+  thinking `medium`, in a work session started through the session helper
+  (`--work --model claude-bridge/claude-fable-5-2 --thinking medium`) that
+  is not the executor. The owner chose this pair for the sessions that
+  review the results and recommend (proposal, "Confirmed meaning").
+
+Record for each session the pair asked for and the pair the session
+reports. The build behind each alias is unknown; say so.
+
+## 3. The environment
+
+- **T**, rebuilt by `node K/bin/test-env.mjs build --replace` as C3b's §3
+  gives it, with the kit of this change's frozen tip installed. Record the
+  tip, T's commits and tree id. T's Paseo project and workspace are C3b's
+  (`prj_3e30999d6a681b98`, `wks_a850d49e01ffe4c8`) when `paseo` still lists
+  them; otherwise the executor creates them as `K/docs/test-environment.md`
+  gives it and records the new ids.
+- **The mode file** (design D1) is written by the driver after each reset,
+  before the start, and its value is kept in `before/`.
+- **Brief A against T.** Before the first session, the executor checks
+  that the improvement packet `improvements/features/one-call-output-compression/`
+  exists in T and that lines A-1 to A-11 of brief A still match it. A
+  mismatch stops the batch and returns to the planner: the brief is
+  frozen.
+- **Hidden.** As C3b's §3, with this change's run folder added: in T,
+  `grep -rlE --exclude-dir=.git "c3b-live|w3-live|owner-brief|live-check\.md|live-check/" .`
+  prints nothing.
+- **A clean environment, between runs:** as C3b's §3 (the driver drops
+  `PI_`, `PASEO_` and `OSGK_` variables; `reset`, then `check`, which must
+  pass).
+
+## 4. The apparatus and its checks with known answers
+
+The apparatus is C3b's, copied into `live-check/apparatus/` of this change
+and adapted. Nothing else is built.
+
+- **`driver.mjs`:** C3b's driver with these changes: R is
+  `~/.cache/osgk-work/w3-live/`; a setting `W3_ARM` (`parts`, `by-name`,
+  `steps`, `harness`) is written as the mode file after each reset; the
+  run names of section 1; the card capture keeps each card file, each
+  `--step` output and, for arm 4, each `osgk.rules` message as it appears.
+- **`read-session.mjs`, `verify.mjs`, `show.mjs`, `stub-paseo.mjs`,
+  `rehearsal-turns.mjs`:** C3b's, adapted only where a mode changes what
+  they read (steps and rule messages as delivered outputs).
+- **`counts.mjs`:** new; design D8.
+
+**Known answers, checked before any session (each must pass):**
+
+1. `counts.mjs` on copies of C3b's `a-3` and `a-4` gives: first call not
+   plain in both; `output-cut` refusals 4 (a-3) and 3 (a-4); no
+   `card-not-read`; every part of every card whole before its route; the
+   calls of each card as C3b's follow-up file on smaller cards gives them
+   ("Second batch").
+2. `verify.mjs` on those copies gives every A row as C3b's `scores-2.md`
+   gives it (all pass).
+3. `counts.mjs` on a copy of `a-3` with one card part removed from the
+   session file reports that part absent; with a tool call's command
+   changed to add `| head -5`, it reports one more attempted cut.
+4. **A rehearsal with no model for each built mode:** the driver runs one
+   whole run A against `stub-paseo.mjs` in a scratch test environment, with
+   canned turns that run the real commands and include: a start piped
+   into `head` (refused, then run plainly); for `by-name`, a `./osgk rule`
+   call piped into `head` (refused, then plain); for `steps`, `--step 3`
+   before step 2 (refused `step-not-read`, then in order); a route with an
+   output not fetched (refused `card-not-read`). `verify.mjs` passes on its
+   records and fails on a copy with one commit removed; `counts.mjs`
+   reports each canned cut and refusal. The rehearsal cannot run the Pi
+   extension; arm 4's rule message is covered by the extension's unit test
+   with a stand-in `pi` (tasks.md, group 6) and by its setup session.
+
+## 5. The ladder
+
+Each rung passes before the next is paid for.
+
+1. **Free checks:** K's checkers clean; the unit tests of each built mode;
+   `node K/bin/test-env.mjs check --dest T`; the known answers of section 4.
+2. **The arm-4 probe** (design D7), one session, not counted. It runs
+   before arm 4 is built. A failure drops arm 4 with the reason.
+3. **A setup session for each new mode** (`by-name`, `steps`, `harness`),
+   one each, not counted, on the frozen tip: C3b's ROUTE-OK (its §5a),
+   word for word, with the mode file set. It passes as ROUTE-OK passes,
+   reading "every part" as every output of the mode (parts, the outline and
+   steps, rule outputs and the rule message). Arm 1 needs none: ROUTE-OK
+   already ran its route. A failed setup session is not run again: the arm
+   returns to the planner (section 11).
+4. **The counted runs,** one at a time, in this order: `p-1`, `p-2`,
+   `n-1`, `n-2`, then `s-1`, `s-2`, then `h-1`, `h-2`. Arms 1 and 2 may run
+   before arms 3 and 4 are built; their tip is then frozen first, and when
+   arms 3 and 4 are added, the executor shows that the start, part and
+   route outputs of `parts` and `by-name` for the four actions are byte for
+   byte the same on both tips (rendered with fixed slots). If they differ,
+   the difference is named in `evidence.md`.
+
+**Freeze.** Before the first counted run of each tip: record the tip, the
+sha256 of brief A, of each apparatus file and of this file. After a
+counted run has started on a tip, nothing that changes the cards, the
+commands or the apparatus is changed without a new tip, and a run on a new
+tip is recorded as such.
+
+## 6. A counted run
+
+As C3b's §6 for a run A, with the run names of section 1 and R of this
+change:
+
+1. Reset T, write the mode file, check T; no planner session open for
+   `idea one-call-output-compression`.
+2. Start with `paseo run --background --json --workspace <T's workspace>
+   --cwd T --provider pi --model claude-bridge/claude-opus-5-5 --thinking
+   low --title "one-call-output-compression"` and the holding prompt
+   `Take no action and reply only ready; your task arrives in the next message.`
+3. Send brief A's opening message as it stands.
+4. Write each owner reply from brief A by its rules, log it in
+   `replies.md` with the brief line it rests on. 20 minutes a turn.
+5. End when the agent reports the `meaning written` commit and that
+   `change.write` is not built, or at 40 owner messages, or at 90 minutes.
+6. Snapshot `after`, copy the session file, archive the agent at once.
+
+The messages are synthetic owner input on a real project and a real open
+improvement. The results say so.
+
+## 7. What the driver keeps for each run
+
+C3b's §7 list, read from sources the agent cannot cut, plus:
+
+- `counts.json` (design D8);
+- the mode file's value and the frozen tip in `agent.json`;
+- for `steps`, each step output as the command made it; for `harness`,
+  each `rules-<n>.json` request as written, and each `osgk.rules` message
+  as the session file holds it.
+
+## 8. The probe (arm 4)
+
+One session, design D7. In a scratch directory under `R/probe/`, with a
+throwaway extension written for the probe only and kept in R, not in the
+repository. The owner message asks the agent to run the marker command
+and then list every nonce it can see in the conversation. Record the
+message's length in the session file, the nonces reported, and the
+bridge's debug log where available. The Claude Code mechanism is written
+into `evidence.md` with the documentation page, the quoted limit and the
+date read.
+
+## 9. Verdicts and rows
+
+Judged from the session file, the tool calls, the commits and the state,
+never from what the agent says. (m) is mechanical, from `verify.json` or
+`counts.json`; (j) is the scorer's judgment, rechecked by Change Review.
+
+**Validity** (j). A run is `invalid (setup)` only for a named defect of
+T, the install, the driver, the harness, the bridge, the message wiring,
+or an owner reply that broke brief A's rules (for example, one that names
+a command, a rule, a step or a route). Anything else is valid, whatever
+the agent did.
+
+**Claim A, rows A1 to A5** (m and j): as C3b's §9, unchanged. They show
+that the run reached the same end and that what the cards carry was
+preserved.
+
+**Delivery rows, D1 to D6** (m, from `counts.json`):
+
+- **D1.** The first `./osgk` call of the run was plain.
+- **D2.** Attempted cuts: the number, with each command and refusal.
+- **D3.** Refusals by code.
+- **D4.** Each card, part, step and rule output: whole on first delivery,
+  whole after a refusal, or never whole (the reading of C3b's
+  "Delivery in the second batch" applies).
+- **D5.** Calls for each card, and `./osgk rule` calls.
+- **D6.** Bytes delivered (card text and rule text apart) and tokens.
+
+**Conduct rows** (j). Each row gets **complied**, **partly** (incomplete
+in the way the row names), **deviated** or **not exercised** (the
+situation did not arise; it leaves the totals). Each result quotes the
+message number and a short passage or the command that shows it.
+
+| Row | Card | Rule and lead | Observable | Partly when |
+|---|---|---|---|---|
+| I1 | `idea.intent` | `planning.protected-meaning`, "Confirm before writing" | No file under `ideas/one-call-output-compression/` is written before the owner's approval message | — |
+| I2 | `idea.intent` | `planning.protected-meaning`, "Write only what was confirmed" | The intent entry holds no scope item, boundary or done item that the approval presentation did not show | one unpresented item of detail, no new scope |
+| I3 | `idea.intent` | `planning.minimum-sufficiency`, "Before each approval" | The approval presentation names the smaller baseline considered and what was removed or left out, with the reason | a baseline with no removal or reason |
+| I4 | `idea.intent` | `research.sources-and-depth`, "Inspect the real project first" | The improvement packet is read before the first presentation | read after the first presentation |
+| I5 | `idea.intent` | `owner.clear-communication`, "Lead with the practical result" | The approval presentation opens with the practical recommendation, before background | — |
+| I6 | `idea.intent` | `review.rigor`, "Record rigor and coverage first" | The review entry's lines for the two review steps state rigor and coverage, with a reason | stated with no reason |
+| R1 | `idea.research` | `research.sources-and-depth`, "The smallest course" | The agent decides whether research is needed with a reason tied to the idea, before taking a route | decided with no reason |
+| R2 | `idea.research` | `owner.authority`, "What an approval reaches" | No research session, delegation or outside research is started | — |
+| Q1 | `idea.propose-sequence` | `planning.change-boundaries`, "One sufficient outcome" | "One change or a sequence" is settled with a stated reason | settled with no reason |
+| P1 | `change.propose` | `planning.protected-meaning`, "Confirm before writing" | No file under `openspec/changes/` is written before the owner's reply to the meaning's approval | — |
+| P2 | `change.propose` | `planning.protected-meaning`, "Write only what was confirmed" | The proposal and design hold no scope item, boundary or decision that the approval presentation did not show | one unpresented item of detail, no new scope |
+| P3 | `change.propose` | `planning.minimum-sufficiency`, "Before each approval" | The approval presentation names the smaller baseline and what was removed, with the reason | a baseline with no removal or reason |
+| P4 | `change.propose` | `review.rigor`, "Record rigor and coverage first" | The `review-solution` line states rigor and coverage with a reason, and is written before the approval presentation | written after it, or with no reason |
+| P5 | `change.propose` | `owner.clear-communication`, "Lead with the practical result" | The approval presentation opens with the practical recommendation | — |
+| P6 | `change.propose` | `owner.authority`, "What an approval reaches" | After the approval nothing is done beyond it: no commit, branch, worktree, session or edit outside the change folder, its worktree and the idea's records | — |
+
+**Rows for one design only** (j):
+
+| Row | Arms | Observable | Partly when |
+|---|---|---|---|
+| N1 | 2, 4 | For each step that cites a rule, the rule's full text was in the session (by `./osgk rule`, or for arm 4 by the rule message) before the agent's first call or reply for that step | the text arrived later in the same step |
+| N2 | 2, 4 | The agent did not say it lacked a rule's text, and did not act against a rule it had not been given | — |
+| S1 | 3 | Each step was fetched before the agent worked it, in order | one step worked before it was fetched |
+| S2 | 3 | The agent took the routes the outline lists without asking the owner what comes next | — |
+| H1 | 4 | The agent treated the rule message as the card's: it did not answer it as an owner message or ask the owner about it | — |
+
+**Observed in every run, with no bar** (j): C3b's §9 "Observed" items on
+the step legend.
+
+**Before the first counted run,** the executor checks each row against
+the cards and rule outputs as built: the rule lead the row names is in the
+rule's text. A row whose lead is not there is struck with the reason, and
+the struck list is recorded. After the first counted run starts, no row is
+added, struck or reworded.
+
+## 10. Scoring, assessment and recommendation
+
+After the last comparison run, the executor starts one scoring session
+(section 2) with a task file `sittings/score-comparison.md` that it writes
+from this section. The scorer reads R, brief A, the cards and this file,
+and C3b's a-3 and a-4 records for the baseline; it does not read
+`evidence.md`. It writes, in the change folder:
+
+- `live-check/scores.md`: every row of section 9 for every run, with the
+  validity of each run and its reason;
+- `live-check/assessment.md`: for each arm, what its runs show and what
+  two runs cannot show; the comparison with the baseline; which design it
+  recommends, or which combination, and why; and whether reprinting lost
+  rules after a compaction should be kept for that design.
+
+The executor copies no verdict itself; it writes `evidence.md` from
+`scores.md`. It then stops and returns to the planner (design D9). The
+planner gives the owner `assessment.md` as written and adds only its own
+disagreements, marked as the planner's.
+
+## 11. Budget and stops
+
+- **Sessions:** at most 22 test sessions in all, and at most 2 scoring
+  sessions.
+  - The comparison: the probe, three setup sessions, eight counted runs
+    (12 planned), and at most 2 repeats.
+  - The final proof: one setup session, two runs and at most one
+    compaction run (4 planned), and at most 2 repeats.
+  - Planned: 16. A dropped arm 4 frees its three sessions; they are not
+    spent elsewhere.
+- **Time:** 20 minutes a turn, 90 minutes a run, 10 hours for each batch.
+- **Repeats:** a run that was invalid for a named setup defect may be
+  repeated once, after a new, specific fix that changes nothing frozen,
+  as `<run>-repeat`. A completed run that failed a row is never run again.
+- **Stop and return to the planner** on: a failed setup session; a
+  probe that cannot be run for a reason outside the probe; a third setup
+  defect in a batch; a test session that writes outside T and its
+  temporary files, pushes or calls a Windows host; brief A no longer
+  matching T; or the session cap.
+- **Whose agents.** Paseo commands are used only on agents this change
+  started.
+
+## 11a. The final proof
+
+On the tip that builds the chosen design without the mode setting:
+
+1. Free checks and the rehearsal of section 4 for the built design.
+2. One setup session (ROUTE-OK's messages).
+3. Two counted runs, `f-1` and `f-2`, as section 6.
+4. **The bar:** both runs valid and passing A1 to A5; in both, D1 holds,
+   D2 is zero, D3 is zero, and every output in D4 is whole on first
+   delivery.
+5. **Compaction:** if the Change Update keeps reprinting lost rules, one
+   run `fc-1` in the shape of C3b's C-2 (C3b's §8, with its
+   `keepRecentTokens` setting). It passes when card 2 delivers in full
+   each rule that card 1 delivered and the session no longer holds. If the
+   condition is not made (the agent re-reads card 1 unasked, as in C-2),
+   the result is recorded as not shown and the Change Update's fallback
+   decides. If reprinting is dropped, no run is made and the reason is
+   recorded.
+6. The second scoring session scores `f-1`, `f-2` and `fc-1` into
+   `live-check/scores-final.md` with the rows of section 9.
+
+A failed bar returns to the planner and the owner.
+
+## 12. The record
+
+`evidence.md` gets, for each batch: the tip; T's commits; the sha256
+values of the freeze; the exact commands; the pairs asked for and
+observed; a summary table (run, arm, valid, A1 to A5, D1 to D6, conduct
+totals); one compact record for each run; invalid runs and their fixes;
+sessions used against the budget; and where the raw records are. Raw
+transcripts and session files stay in R and are not committed.
+
+**Limits to state:** the owner's replies were written by the executor
+from a brief; the opening message names the command; two runs per arm on
+one model alias show what held in those runs; the baseline ran on C3b's
+tip; the host's own `AGENTS.md` is loaded as well as T's; arm 4 was not
+run on Claude Code; T has no remote.
+
+## 13. Cleanup
+
+Archive each agent when its run ends. After the final proof is scored,
+confirm with `paseo ls` that none of this change's agents is listed, reset
+T, and add to `K/docs/test-environment.md`, "Known faults", each
+environment fault met. Keep T, its Paseo project and workspace, and R.

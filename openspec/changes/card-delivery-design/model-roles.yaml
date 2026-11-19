@@ -1,0 +1,37 @@
+# Change overlay for card-delivery-design (roadmap action-framework, item W3).
+# The owner confirmed these pairs with the planning meaning on 2026-11-19
+# ("ok then continue w opus. approve."; proposal.md, "Confirmed meaning").
+# The kit's defaults, the project file and the host file are not changed:
+# this file sets the pairs for this change's launches only. Every Claude
+# model uses the claude-bridge provider.
+# - planner: Change Initiate, Plan Review, Change Update, Change Review and
+#   the isolated Stage 1 of Change Review (the Kit maps
+#   stage-1-change-review to this role): Opus 5.5 medium.
+# - plan-reviewer: the isolated Stage 1 of Plan Review, Fable 5.2 medium.
+# - worker: Change Execute and Change Complete, Sonnet 5.5 medium; the
+#   first-line escalation for the executor is Opus 5.5 low.
+# - live-check: the test sessions of live-check.md, Opus 5.5 low.
+# The two scoring sessions are work launches, which are unmapped; their
+# pair, Fable 5.2 medium, is named in live-check.md, "Models".
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: medium
+  worker:
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+  live-check:
+    workflows: []
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
