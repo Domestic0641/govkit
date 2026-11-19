@@ -652,3 +652,11 @@ The rest of the proof is task 6.3's rehearsal.
 - **Hidden grep (live-check.md §3): fails.** It prints `./.openspec-kit2/framework.md`: F's Kit-source lines name
   this change ("Built by change `planning-action-commands`", lines 5160, 5179 and others). The protocol requires the grep to print
   nothing, so it cannot pass while F names the change. Stopped for the owner's choice; task 6.2 stays open.
+
+### Escalation to Plan Review Stage 2 (task 6.2)
+
+- **Blocker:** live-check.md §3 requires the hidden grep to print nothing, but the installed F names this change in its Kit-source lines, so the grep can never pass.
+- **Options:** (1) narrow the grep to exclude `.openspec-kit2/`. These are the kit's own source notes and give away nothing about the task. (2) remove the change name from F's Kit-source lines.
+- **Recommendation:** option 1, a one-line protocol correction.
+- **Owner:** directed "Escalate to planner".
+- **Next:** tasks 6.3 onward depend on 6.2 and are not started.
