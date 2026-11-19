@@ -262,6 +262,17 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   Proof: `paseo ls` lists, of this change's agents, only the three of
   S-2's last run.
 
+- [ ] 9.6 Close the escalation after task 9.5 (`plan-review.md`, its
+  section). Add to group 4 of `check-interface` the case of a `return`
+  with no planner open and no `--action`: `left-in-records`, with the
+  reason, and nothing started. Add an entry to `design-gaps.md`: F's
+  `return` does not say which action a fresh planner session enters;
+  the interim is `--action`; the suggested destination is Sb, whose
+  routes supply it. Leave S5-1 as **fail** in `scores.md`, and say in
+  the catalogue's proof column for F3 that `started-fresh` was shown on
+  the call that named the action. Proof: group 4 passes with the new
+  case; `scores.md` is unchanged.
+
 ## 10. Completion
 
 - [ ] 10.1 Record the end state for Automated Evidence 12: the diff

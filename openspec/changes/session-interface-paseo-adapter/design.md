@@ -313,9 +313,12 @@ and returns `delivered`, `not-delivered` with the reason, or `refused`.
 
 **`return`** takes `--target "<…>"` or none, `--commit <sha>` (default:
 the tip of the target's branch, or of `ideas` for an idea),
-`--text-file <file>` for a session outside the actions, and `--approval`
-or `--covered-by`, which are used only when it has to start a fresh
-planner session. It finds the
+`--text-file <file>` for a session outside the actions, `--action
+<action id>`, the action the packet names for the planner to enter, and
+`--approval` or `--covered-by`, which are used only when it has to start
+a fresh planner session. F's packet holds "the target and the action to
+enter"; a route will supply the action (Sb), and until then the caller
+does. It finds the
 destination as F says: with a target, the planner session that `find`
 names, wherever that session works; with none, the session that started
 the caller. Then:
@@ -325,7 +328,7 @@ the caller. Then:
 | The destination is the caller | `self` |
 | One open destination, `idle` | the packet is sent once: `delivered` |
 | One open destination, `running` | the packet is queued (D7): `queued` |
-| With a target, no open planner session | a fresh planner session is started with the packet, by `start`'s checks and the planner role's pair: `started-fresh`. The launch decision applies (D3): when it does not allow the launch, the result is `left-in-records` with the packet |
+| With a target, no open planner session | a fresh planner session is started with the packet, by `start`'s checks and the planner role's pair: `started-fresh`. A session's label needs its action, so this needs `--action`; without it the result is `left-in-records`, with that reason. The launch decision applies (D3): when it does not allow the launch, the result is `left-in-records` with the packet |
 | More than one session claims the target; the destination is in another repository; the harness refuses the delivery; with no target, the starter is closed or missing | `left-in-records`, with the reason |
 
 It records in the caller's own request folder that a return was made

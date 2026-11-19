@@ -307,3 +307,49 @@ meaning and the effect envelope are unchanged.
 **Result:** the plan is stable with this correction. Outcome,
 acceptance and the effect envelope are unchanged. A fresh Change
 Execute session resumes at task 8.2.
+
+## Execute escalation after task 9.5 (2026-11-19)
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, at `364fcccf4`. The escalation is in `evidence.md`,
+  "Escalation to the planner after task 9.5". Tasks 9.1 to 9.5 are done
+  (34 of 37). The scores are 43 pass, 3 fail and 7 invalid (setup); 24
+  of the 25 test sessions are used.
+
+### Point 1: S5-1 fails, because `return` needs `--action` to start a fresh planner
+
+- **Checked here.** `session.mjs` gives `left-in-records` when no
+  planner is open and no `--action` is named; with `--action` the same
+  call gave `started-fresh` (rows S5-2 and S5-3 pass on that session).
+  The cause is the plan's: design D5 gave `return` no `--action`, yet a
+  started session's label needs its action, and S-5's message named
+  none. The executor's code is right and the plan's text was incomplete.
+- **Disposition.** Accepted, as the executor's option 1, with no change
+  to F. D5 now names `--action` on `return`. The open question of which
+  action a fresh planner enters goes to `design-gaps.md` for Sb, whose
+  routes supply it. S5-1 stays a **fail** in `scores.md`: a scenario
+  that completed and failed is not run again, and the failed call was
+  the one the protocol named. New task 9.6 adds the static case and the
+  records. This is inside the approved meaning and needs no owner
+  decision.
+
+### Point 2: Automated Evidence 13 is not shown for two of the five launches
+
+- **Checked here.** In B, today's planner answered V-1's message by
+  asking for a working mode, and started no worker, so V-2 had nothing
+  to return. Both rows are invalid for setup. The fault is in the
+  message the plan wrote, not in either helper. The bar holds for V-3
+  to V-5.
+- **Disposition.** This needs the owner. Evidence 13 says "for each of
+  the five launches", and one session of the budget is left, which is
+  not enough to run V-1 and V-2 again. Either the owner allows more
+  sessions in B, or the owner accepts the comparison on three launches.
+  The planner cannot choose: the first widens the approved envelope and
+  the second narrows an approved proof.
+- **Recommendation.** Allow at most 4 more test sessions in B on Sonnet
+  5.5 `low`, to run V-1 and V-2 once more with a first message that
+  names the working mode, and to score those two rows.
+
+**Result:** not stable until the owner answers point 2. Point 1's
+correction is recorded and waits for the same executor launch, because
+the plan and the executor share one worktree.
