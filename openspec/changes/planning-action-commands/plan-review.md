@@ -1443,3 +1443,23 @@ plan correction that preserves protected meaning, made in this session
 
 `tasks.md` holds task 8.1a; strict validation is valid; the apply state
 is `ready`. **Stable.** Change Execute resumes at group 8.
+
+## Round 14 (2026-11-19): from Change Review round 1, finding RF5
+
+- **Entry:** Change Review round 1 in this planner session
+  (`findings.md`), a possible plan change. Placement: clean at
+  `4a54c1147`.
+- **The item:** the drafts, section 5, gave F's "The approval commit"
+  two trailers. The built code requires a third, `Osgk-Target:
+  change/<name>`, and is right: without it another change's approval
+  commit in the branch's history would count.
+- **Disposition:** accepted; a correction of the planner's own draft
+  that preserves protected meaning (the approval commit is still
+  `change.propose`'s route commit on the change's branch). Applied in
+  this session (Change Update, coverage `bounded`):
+  `design-text-drafts.md`, section 5; `tasks.md`, group 9, which also
+  lists Change Review's implementation corrections so that the task
+  ledger shows them.
+- **Recheck (bounded):** strict validation valid; apply state `ready`.
+  **Stable.** Change Execute takes group 9 once the owner has answered
+  Change Review's question on row A3.

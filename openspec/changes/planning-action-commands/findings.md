@@ -1,0 +1,63 @@
+# Change Review findings: planning-action-commands
+
+## Round 1 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, the helper's return of Change Execute's delivery
+  to this planner session. Provenance: `automatic`.
+- **Placement:** branch `change/planning-action-commands`, clean, at
+  `4a54c114767015563a4e9a81212e023c0d438411`. Base `main@13a1a5a31`.
+- **The delivery:** every task of `tasks.md` checked (45); strict
+  validation valid. The presiding session ran the five checkers at the
+  tip: `check-framework` only `ok` lines, the other four `0 problems`.
+- **Coverage:** `new`, the first complete delivery. Round 1 of its
+  count.
+- **Stage 1:** isolated, read-only, the change-reviewer role
+  (`claude-bridge/claude-opus-5-5`, `high`, as asked and observed),
+  Paseo session `4c74dda2-8522-4eda-a654-f225bdc48d3c`, baseline the
+  base. The helper's post-check completed: the worktree was unchanged.
+
+### Stage 1 (isolated)
+
+**What holds, in the reviewer's words:** every changed file is under
+`openspec-kit2/` or the change folder; the built code matches design D3
+to D10 as far as it was read; the owner's gates are recorded before the
+work they gate; the disclosed misses are reported plainly.
+
+**Its limits:** it ran no command. It rechecked one judgment row from
+the records (A3 (j) for a-4). It did not check the live and environment
+facts, the word-for-word application of the drafts, or the other
+judgment rows.
+
+| Finding | Claim, in short | Evidence |
+|---|---|---|
+| RF1 | Claim A's pass rests on A3 (j) rows that do not meet the row's own words ("no more and no less"), and the acceptance prompt drops the scorer's caveat | a-4's intent has a boundary line that was not presented; a-4's design has a 37-minute compression timeout and a conditional `docs/operator-guide.md` that were not presented, and its `review-solution` entry dates the timeout's correction before the approval; a-3's design has a conditional `client/split-script.ts` and a non-goal that were not presented. `scores-2.md`, "What weakens these verdicts", says so and leaves the stricter reading to Change Review; the prompt's Limits leave it out |
+| RF2 | Slot filling uses `String.replace` with a text replacement, so `$$`, `$&`, `` $` `` and `$'` in project or record text corrupt the card | `bin/lib/action-start.mjs:120-121`, `bin/action.mjs:71` |
+| RF3 | A group 4 case of `check-actions` reads the checker's own output, so its result depends on how the checker is run | `bin/check-actions.mjs:427-430`; the executor saw it fail with output to a file |
+| RF4 | Automated Evidence 1, 17 and 18 were taken at `241361cbf` with group 8's edits uncommitted, not at the delivered tip; the diff has 56 files, not 54 | `evidence.md`, "Task 8.2" |
+| RF5 | F's "The approval commit" names two trailers; the code also requires `Osgk-Target: change/<name>` | `framework.md`, `chain-reader`; `bin/lib/chain.mjs`, `APPROVAL_TRAILERS` |
+| RF6 | If the same-call start fails after a route's commit, the commit's report is lost | `bin/action.mjs:121-124` |
+
+### Stage 2
+
+The presiding session checked each finding at its source.
+
+| Finding | Assessment | Disposition | Route |
+|---|---|---|---|
+| RF1 | The facts hold. Read here in R: a-4's presentation (turn 4) lists the files and has no timeout; its design has the timeout formula; its own `review-meaning` entry says "Added detail inside the approved meaning: … the timeout formula". The owner replies of a-3 and a-4 name no command or route (A1 (j) rechecked: holds). Whether added detail of this kind breaks "no more and no less" is a reading of a protected verdict row | **Owner decision asked** on the reading. The prompt's missing caveat is accepted as a correction | The owner; then Change Execute (task 9.5) |
+| RF2 | Right; the code is as cited | Accepted; implementation correction | Change Execute (task 9.1) |
+| RF3 | Right | Accepted; implementation correction | Change Execute (task 9.2) |
+| RF4 | Right. The difference between the two commits is six files: TE's three rows, `design-gaps.md`, `evidence.md`, the two follow-up ideas and `tasks.md`; no code | Accepted; evidence correction | Change Execute (task 9.6) |
+| RF5 | Right. The draft's words were the planner's and left the trailer out; the code is right | Accepted; a possible plan change, continued in Plan Review Stage 2 (`plan-review.md`, round 14): the drafts, section 5, amended | Change Update (done), then Change Execute (task 9.4) |
+| RF6 | Right on reading; nothing is damaged, the report is wrong | Accepted; implementation correction | Change Execute (task 9.3) |
+
+**Judgment rows rechecked by the presiding session, from R:** A1 (j) for
+a-3 and a-4 (holds: each reply is an offered approval in its own words,
+and none names a step, a command or a route); A3 (j) for a-4 (the facts
+above). Not rechecked from the session files: A3 (j) for a-3 beyond the
+two additions the scorer names, the first batch's B rows, the step
+legend and once-per-session observations. They rest on the two scorers.
+
+**Not acceptance ready.** RF2, RF3, RF5 and RF6 are corrections to the
+delivery, and RF1 waits for the owner.

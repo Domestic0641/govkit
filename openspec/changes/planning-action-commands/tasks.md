@@ -544,3 +544,40 @@ removed: the first batch's records are evidence.
   lists of what the planner decided (`confirmed-meaning.md`). Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and
   where its evidence is.
+
+## 9. Corrections from Change Review round 1
+
+`findings.md`, round 1, has each finding with its evidence. Start no
+test session. Each correction gets a checker case where it names one.
+
+- [ ] 9.1 (RF2) Fill the card's slots with a function replacer, so that
+  `$$`, `$&`, `` $` `` and `$'` in project or record text are printed as
+  they are: `bin/lib/action-start.mjs` (`fillSlots`) and the run block in
+  `bin/action.mjs`. Add a case to group 3 of `check-actions` with those
+  four sequences in the project's context and in a follow-up's summary.
+  Proof: the case passes, and fails on the old code.
+- [ ] 9.2 (RF3) Make the "reader not found" case of group 4 independent
+  of where the checker's own output goes: run it against a pipe the
+  checker makes, or drop the in-process assertion and keep the
+  subprocess case. Proof: `check-actions` gives the same result with its
+  output to a terminal, a pipe and a file.
+- [ ] 9.3 (RF6) When the same-call start of the next action fails after
+  a route's commit, print the commit's lines and then the start's
+  refusal, with a non-zero exit. Add a case to group 5 (a route whose
+  target's start is refused). Proof: the case passes; a second run of
+  the route commits nothing.
+- [ ] 9.4 (RF5) Apply the drafts, section 5, as amended, to F's
+  `chain-reader` paragraph "The approval commit": the third trailer.
+  Proof (Automated Evidence 9): the new sentence is found once, the old
+  one is gone, `git diff` of F holds nothing else, the sizes are within
+  their limits and the digest is unchanged.
+- [ ] 9.5 (RF1) In `evidence.md`, put beside claim A's result, in the
+  Limits and in the Human Acceptance prompt: what a-3's and a-4's
+  written records hold that the presentations did not (the scorer's
+  "A3 (j) and added detail"), a-4's misdated `review-solution` entry,
+  and claim A's result as `confirmed-meaning.md`, "The owner's reading
+  of row A3 at Change Review", records it. Copy no verdict the scorer or
+  the owner did not give.
+- [ ] 9.6 (RF4) Record Automated Evidence 1, 17 and 18 at the tip that
+  holds tasks 9.1 to 9.5, with the tip's id and the file count of the
+  diff against the base. Proof: the outputs.

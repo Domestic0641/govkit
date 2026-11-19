@@ -126,7 +126,11 @@ other word of the seven Definitions.
 **After the paragraph that begins `**What it reads and returns.**`,** add
 this paragraph:
 
-> **The approval commit.** A change's approval commit is the commit that the route `meaning written` of `change.propose` made on the change's branch. It is found by its trailers, `Osgk-From: change.propose` and `Osgk-Route: meaning written`; the latest such commit counts. With no such commit the approval commit is unknown, and whether the proposal or the design has changed since is undetermined.
+> **The approval commit.** A change's approval commit is the commit that the route `meaning written` of `change.propose` made on the change's branch. It is found by its trailers, `Osgk-From: change.propose`, `Osgk-Route: meaning written` and `Osgk-Target: change/<name>` for this change; the latest such commit counts. With no such commit the approval commit is unknown, and whether the proposal or the design has changed since is undetermined.
+
+The third trailer was added at Change Review round 1 (finding RF5): the
+built code required it and the first draft left it out, so that another
+change's approval commit in the branch's history would have counted.
 
 **Kit source.** Add at the end:
 
