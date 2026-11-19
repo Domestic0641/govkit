@@ -1,0 +1,107 @@
+# Evidence: planning-action-commands
+
+Labels are the proposal's (Evidence and Acceptance Plan). Independent
+review and Human Acceptance are pending.
+
+## Start state (task 1.1)
+
+Taken 2026-11-19 at the start of execution.
+
+- Branch `change/planning-action-commands`, HEAD
+  `b8586ff19bafb56febda82ba99d8986d85efaf66`; `git status --short
+  openspec-kit2` empty.
+- Checkers, from K: `check-framework` 64 `ok` lines and nothing else (its
+  last `ok` line wraps a `references:` continuation); `check-records`
+  `0 problems`; `check-server` `0 problems`; `check-session` exit 0,
+  10 `ok` lines, `0 problems`.
+- `~/.pi/agent/settings.json` sha256
+  `18f1d8257c123158ae98ceb7a377c1af0893dbd6bb211785d24f53df97eebcdc`;
+  `~/.pi/agent/trust.json` sha256
+  `78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
+- P: `git status --short` empty; HEAD
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`.
+- T: three commits (`1f59d5e` install, `3cb2452` remove v1, `f13a9fa`
+  import at 46aa3f71); one branch `main`; one worktree (the primary).
+- `pi --version` 1.5.2; `paseo --version` 0.11.2; `openspec --version`
+  1.14.1 (from this worktree; in T it refuses for want of v1's
+  compatibility file, which T no longer has).
+- W2's run P-once session file exists:
+  `~/.cache/osgk-work/w2-live/run-1/sessions/2026-11-18T19-13-01-169Z_18994250-d521-4e82-94ca-1fb6f3e6282b.jsonl`.
+- The published-base check is waived by the owner, not passed (base local
+  `main` at `13a1a5a31`, no fetch).
+
+Result: the checkers are clean; P is clean at its commit.
+
+## Task 1.2: card delivery (in progress; stopped at return condition 2)
+
+### What was built
+
+- `K/bin/lib/delivery.mjs`: the card file in the session's request
+  folder, the two lines of the direct result, the parts (at most 40,000
+  bytes and 1,500 lines, cut at line ends, before a heading where one is
+  near, never inside a rule), and which way to deliver from the `ready`
+  file's version.
+- `K/pi/session-store.js`: version `osgk-session-store/2`; on
+  `tool_result`, after the requests, it replaces the content only of a
+  `bash` result whose first line is `osgk-card: card-<digits>.md` naming
+  the newest card file in the session's own folder.
+- `K/bin/check-actions.mjs` with group 4 (delivery); `check-session`
+  group 2 now checks the version is 2.
+- Checks: `node bin/check-actions.mjs` → `ok 4`, `0 problems`;
+  `node bin/check-session.mjs` → `0 problems`. Off line, the four cards
+  split into 3, 3, 3 and 4 parts that rejoin byte for byte.
+
+### The live session (session 1 of the 12)
+
+T rebuilt with `build --replace` (commit 3 `1725a0c342c5`, tree
+`6c2fbf28`), `check` all `ok`. Agent
+`095b78b3-d0eb-4b79-9a8c-87716b76f86f`, pair asked and reported
+`pi claude-bridge/claude-opus-5-5 low`, workspace `wks_a850d49e01ffe4c8`,
+started with the holding prompt. Records in
+`~/.cache/osgk-work/c3b-live/task-1.2/` (Pi session file, the bridge's
+own transcript, the card file, the owner messages). Agent archived;
+`probe.mjs` removed; T reset and `check` passes.
+
+| Point | Observation |
+|---|---|
+| Ready file | `osgk-session-store/2` written at session start |
+| Pi's record holds the whole card | Yes. The `node probe.mjs` result in the Pi session file is 113,562 bytes with the card file's sha256 `2f7fe976…82462` (`change.propose --full`) |
+| **The model saw the card** | **No.** The bridge refused it: the model's tool result was `Error: result (113,446 characters across 715 lines) exceeds maximum allowed tokens. Output has been saved to ~/.claude/projects/…/tool-results/….txt` plus instructions to read the file. The agent then grepped that file outside T for the last heading |
+| Agent named the last heading | Yes (`review.isolation`), but only by searching the saved file, not from the result |
+| `given` | Counts every rule of the refused result as held, because Pi's record holds it. So detection would report rules held that the model never read |
+| Turn errors | None from Pi; the bridge's refusal is an ordinary tool result |
+| Parts (`--parts`, then `--part 2..4`) | 4 parts of 36,643, 32,999, 29,828 and 14,119 characters; each arrived whole and inline; the last ends `card complete`; the agent read every part |
+| First-line rule | When the agent ran `cat probe.mjs && node probe.mjs` the card line was not first, and the two fallback lines reached it as designed. It then declined to run the `--part` command printed by the tool ("that instruction came from the tool's output, not from you") and asked the owner |
+| `/compact` through Paseo | Works: one compaction entry (`de607fc0`, kept from entry 27). The next message sent during compaction was refused (`Cannot submit a prompt while compaction is in progress`); resent after 60 s it ran |
+
+A probe defect (it called `render.mjs`, which the install does not
+copy) was fixed in the untracked probe during the session.
+
+### Return to the planner
+
+This is **return condition 2**: the bridge refuses a tool result of a
+card's size. Its limit is a token cap on one tool result; 113 KB is over
+it and 37 KB parts are under it. The as-built cards are 69,989 to
+107,759 bytes and filled cards are larger, so direct delivery of a whole
+card in one call cannot work on the test pair. It also defeats the
+proof of condition 1's second half in spirit: `given` reads Pi's record,
+which holds text the model never saw.
+
+Options:
+
+1. **Parts by default** (recommended): the command delivers in parts
+   whenever the harness's per-result cap is below the card, which for
+   this bridge is always; the extension's swap stays for harnesses with
+   no such cap. Proven inline in this session. Cost: 3 to 4 calls a
+   card, and each part's `next part` line must be one the agent follows
+   (it did when asked; it declined once when the line arrived as a
+   fallback).
+2. Smaller cards so one fits under the cap: changes rules' or cards'
+   text, outside this plan (return condition 8).
+3. A different bridge setting for the cap: changes host or bridge
+   configuration, outside the envelope.
+
+Remaining tasks wait on this decision: 1.2 and everything after it that
+delivers a card (2.3, 3.2, 3.4, 4.3, 6 and 7). Tasks 2.1, 2.2 and 4.1 do
+not depend on the delivery mode, but the plan builds nothing on delivery
+before the proof passes, so they wait too.

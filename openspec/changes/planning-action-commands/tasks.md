@@ -28,7 +28,7 @@ return to the planner.
 
 ## 1. A card reaches the session whole
 
-- [ ] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
+- [x] 1.1 Record the start state in `evidence.md`: branch, HEAD, a clean
   K, each checker's output with its count; the sha256 of
   `~/.pi/agent/settings.json` and `~/.pi/agent/trust.json`; in P,
   `git status --short` and `git rev-parse HEAD`; in T, `git log

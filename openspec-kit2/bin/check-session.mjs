@@ -161,6 +161,7 @@ await group(2, 'the extension: requests applied in order, entry and name set, a 
   expect(p, ['session_start', 'before_agent_start', 'tool_result', 'session_shutdown'].every(e => handlers[e]), 'an event handler is missing');
   await handlers.session_start({}, ctx);
   const dir = A.requestDir('agent-x', env);
+  expect(p, VERSION === 'osgk-session-store/2', `the extension's version is not osgk-session-store/2: ${VERSION}`);
   expect(p, readFileSync(join(dir, 'ready'), 'utf8').trim() === VERSION, 'session_start writes no ready file with the version');
   expect(p, A.isReady('agent-x', env), 'isReady does not see the ready file');
   A.leaveRequest('agent-x', {state: {label: {mode: 'DIRECT', scope: 'one'}}, name: 'DIRECT · one'}, env);
