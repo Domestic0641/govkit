@@ -415,3 +415,18 @@ Observations, for the adapter table (task 6.3):
     - the build left empty v1 folders (5.4);
     - Paseo label values cannot hold spaces or commas (6.1);
     - Paseo's text log mixes in thinking (SETUP-OK 1).
+
+## Group 7: the records
+
+- **7.1** HA was updated from the adapter table (commit `c938653a5`):
+  - 12 Status cells end with `Proven by C3a (…)`, and 2 Paseo cells end with `Corrected by C3a: …` (label values;
+    the last reply);
+  - the opening's sentence, the Pi `session-label` cell, the Paseo `read` cell and the Paseo paragraph were each
+    replaced once;
+  - `check-framework` prints only `ok`.
+- **7.2** `K/README.md` gained 10 rows, each naming a file that exists, and the section "The session and the test
+  environment" with its six parts, which links to `docs/test-environment.md`. The document has the seven parts and
+  seven known faults: four from A4b or this design, and three this change met. Its commands are those run in 5.4,
+  6.1, 6.2 and 6.6.
+- **7.3** `docs/test-environment.md` step 1 was followed at the tip into a scratch folder. It gave commits
+  `f13a9fa7`, `3cb24525` and `b1cf67df` and tree `66b7c7b1`, equal to T's. The scratch folder was removed.

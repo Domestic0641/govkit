@@ -208,7 +208,7 @@ Windows host.
   row names a file that exists; the README section has its six parts and
   links to the document; the document has the seven parts of the drafts,
   and every command in it was run as written in this change.
-- [ ] 7.3 Follow `K/docs/test-environment.md`, step by step, to build the
+- [x] 7.3 Follow `K/docs/test-environment.md`, step by step, to build the
   test environment into a scratch folder at the tip. Proof: its three commit ids equal
   T's, which shows T holds the delivered kit. If they differ because a
   path of the manifest changed after the freeze, return to the planner:
