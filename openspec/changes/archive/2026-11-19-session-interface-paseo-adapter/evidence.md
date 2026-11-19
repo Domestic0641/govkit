@@ -1221,3 +1221,14 @@ No live session was started and no message was sent to a session;
   Strategy reconciliation: the Done edit alone is not material; other Sa
   consequences are out of Complete's write set. No Roadmap Develop input.
 - **Workspace:** the Paseo workspace and worktree are retained.
+
+## Change Complete: pre-integration check at integration (2026-11-19)
+
+- X (step 5 checked tree): `1cbd9c5177ff0e555dc167b9f44f1a9a48663860`.
+  Integrated tree I: `5e499836d14e22b6b82241bff1f1540cddcb81cc`
+  (merge of T `ace1d384f…` and C `2ae853cda…`).
+- `./osgk integration-check run --ref <throwaway> --practice <saved JSON>`:
+  `pre-integration check: reused from 1cbd9c5177ff0e555dc167b9f44f1a9a48663860`,
+  reason `only-evidence-differs`, declaration digest
+  `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
+  This is a reuse, not a fresh pass.
