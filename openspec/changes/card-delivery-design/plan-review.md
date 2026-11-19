@@ -248,3 +248,35 @@ question:
   holds for the fixed lines. No defect.
 - **Stage 2:** the plan is **stable**. Execution continues under the
   owner's confirmation and this approval.
+
+## Change Update: the no-kit arm
+
+- **Owner direction (2026-11-19):** "Can we run a sixth arm with NOKIT at
+  all. just project agents.md." The planner proposed: arm 6 in a clone at
+  T's project commit with every kit path and the kit block of `AGENTS.md`
+  removed, `openspec/` and the `openspec-*` skills kept; a fix found while
+  checking it (brief A's opening message names `./osgk idea.intent`, a v2
+  command, so arms 5 and 6 send the same request without it); and the
+  cap raised from 22 to 24. The owner replied **"agree."** and added:
+  "arms 5 and 6 are not intended to inform the decision at hand in this
+  change. they are an opportunity to gather comparative data/research
+  that we can use to assess the overall effectiveness of the new
+  framework."
+- **Corrected (coverage `bounded`):** design D11 (purpose, the request,
+  N, arm 6's end), the effect envelope (24, 21 planned, N); live-check
+  §§1, 6a, 10, 11; proposal items 6 and 10, the model table and AE 8;
+  tasks group 6a and 7.1. The recommendation and the owner's choice rest
+  on arms 1 to 4 only; arms 5 and 6 go to their own file,
+  `live-check/research-comparison.md`, and never block D9, the final
+  proof or completion.
+
+### Round 6
+
+- **Coverage:** `bounded`. **Rigor:** Focused. Stage 1 in this session.
+- **Stage 1:** the request fix reaches both arms 5 and 6 (D11, §6a item
+  3, tasks 6a.2); the cap reads 24 and planned 21 in the envelope,
+  §11 and the proposal; the research file is named in §10, AE 8 and task
+  7.1, and `assessment.md` excludes arms 5 and 6; N's check covers kit
+  paths on disk. Arms 1 to 4 and their freeze are unchanged. No defect.
+- **Stage 2:** the plan is **stable**. Execution continues under the
+  owner's confirmation and these approvals.

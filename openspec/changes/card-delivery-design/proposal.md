@@ -94,7 +94,8 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
    of `AGENTS.md`. Arm 4 is probed before it is built.
 5. **Baseline:** C3b's runs a-3 and a-4, reused with their limits
    stated.
-6. **Envelope:** at most 22 test sessions on `claude-bridge/claude-opus-5-5`
+6. **Envelope:** at most 24 test sessions (22 until the no-kit arm was
+   approved) on `claude-bridge/claude-opus-5-5`
    at `low`, and at most 2 scoring sessions.
 7. **Execution** starts automatically after a stable Plan Review.
 8. **Model pairs** (in `model-roles.yaml` of this change; all through
@@ -108,7 +109,7 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
    | Executor | Sonnet 5.5 medium, escalating to Opus 5.5 low |
    | Completer | Sonnet 5.5 medium |
    | Scoring, assessment and recommendation (up to 2) | Fable 5.2 medium |
-   | Test sessions (up to 22) | Opus 5.5 low |
+   | Test sessions (up to 24) | Opus 5.5 low |
 
 9. **A stop after arms 1 and 2** (owner, at Plan Review round 2:
    "approve 1 and 2."): their counts go to the owner before arms 3 and 4
@@ -118,7 +119,13 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
     prompts?", then "approve." to the planner's proposal): two runs of
     v1 as on `main` today in a new clone V, with brief A, plus one setup
     session, before scoring; scored in the same session (design D11).
-    V's clone and Paseo workspace are approved with it.
+    V's clone and Paseo workspace are approved with it. Then a sixth
+    arm, no kit at all ("Can we run a sixth arm with NOKIT at all. just
+    project agents.md.", then "agree."), with the opening request
+    without the v2 command and the cap raised to 24. Arms 5 and 6 are
+    research, not input to this change's decision: "they are an
+    opportunity to gather comparative data/research that we can use to
+    assess the overall effectiveness of the new framework" (design D11).
 11. **Scoring:** Fable 5.2 scores the runs and writes the assessment and
    recommendation. The owner receives the assessment as written; the
    planner adds only its own disagreements, marked as its own. The
@@ -241,7 +248,7 @@ comparison with a driver and scoring. Applying
   arm would not separate an arm from chance at all; two is the least the
   owner confirmed.
 - *What the proof owns.* An adapted driver, one counting script and one
-  output-comparison script in this folder; brief A unchanged; R; at most 22 test sessions and 2
+  output-comparison script in this folder; brief A unchanged; R; at most 24 test sessions and 2
   scoring sessions.
 - *What it invalidates.* Nothing. C3b's results stand.
 - *When it stops or is reframed.* `live-check.md`, section 11.
@@ -308,7 +315,8 @@ A live check, not a mechanical one: delivery rows DL1 to DL6 are
 counted by script, and validity and conduct rows are judged by the
 Fable 5.2 scorer. For each arm built: its setup session passed; `p-1` and `p-2`, `n-1` and
 `n-2`, `s-1` and `s-2`, `h-1` and `h-2` run under `live-check.md`
-sections 5 to 7; `setup-v1`, `v-1` and `v-2` under §6a (design D11); `counts.json` for each run and for a-3 and a-4;
+sections 5 to 7; `setup-v1`, `v-1`, `v-2`, `k-1` and `k-2` under §6a (design D11), with
+`live-check/research-comparison.md` for them; `counts.json` for each run and for a-3 and a-4;
 `live-check/scores.md` and `live-check/assessment.md` written by the
 Fable 5.2 scoring session; `evidence.md` summarises them with the limits
 of section 12. This evidence has no pass bar: it is the input to the

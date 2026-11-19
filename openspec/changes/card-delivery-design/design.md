@@ -339,11 +339,45 @@ either confirms continuing with arms 3 and 4 as planned, recorded in
 Plan Review. The scoring session, the recommendation and the choice of
 D9 follow whatever arms are run.
 
-### D11. The current kit's runs (`v-1`, `v-2`)
+### D11. Research runs: the current kit (arm 5) and no kit (arm 6)
 
 The owner added, after arms 1 and 2 (`plan-review.md`, "Change Update:
-the current kit's runs"), two runs of today's v1 kit with the same
-prompts, compared with the four arms by the same scoring session.
+the current kit's runs" and "Change Update: the no-kit arm"), two runs
+of today's v1 kit (arm 5, `v-1`, `v-2`) and two runs with no kit (arm 6,
+`k-1`, `k-2`), with the same request.
+
+**Purpose: research, not this change's decision.** In the owner's words,
+arms 5 and 6 "are not intended to inform the decision at hand in this
+change. They are an opportunity to gather comparative data/research that
+we can use to assess the overall effectiveness of the new framework."
+So: the recommendation and the owner's choice (D9) rest on arms 1 to 4
+only; the scorer writes arms 5 and 6 in their own file,
+`live-check/research-comparison.md`, not in `assessment.md`; and a
+failure, drop or stop of arm 5 or 6 never blocks or delays D9, the final
+proof or completion. Their records are kept for later framework
+assessment.
+
+**The request.** Brief A's opening message names `./osgk idea.intent`,
+a v2 command that neither v1 nor a project without a kit has. Arms 5 and
+6 send instead: "Please work the open improvement in
+improvements/features/one-call-output-compression/ with me. I want to
+take it forward." Every later owner reply follows brief A as for the
+other arms. The research file states the difference.
+
+**Arm 6, environment N:** `~/Dev/paseo-remote-exec-nokit`, a clone of
+`~/Dev/paseo-remote-exec` at `46aa3f71` with its origin remote removed,
+and with the kit removed: `.openspec-kit/`, `.agents/skills/osgk-*/`,
+`osgk`, `osgk.cmd`, the kit's Pi extension (`.pi/extensions/osgk.ts`),
+`.pi/mcp.json` if present, and the kit block of `AGENTS.md` (the
+project's own lines after it are kept). The improvement packet,
+`openspec/` and the `openspec-*` skills stay: they are the project's own.
+Committed in N as N's built commit, with its own Paseo project and
+workspace. No setup session: nothing of a kit is loaded. An arm-6 run
+ends when the owner approves a concrete plan for the change, or at the
+agent's first commit on a branch other than `main`, or at the limits of
+protocol §6; the costs are counted to the owner's approval.
+
+**Arm 5** is as follows.
 
 - **Kit and environment V:** `~/Dev/paseo-remote-exec-v1`, a clone of
   `~/Dev/paseo-remote-exec` at `46aa3f71` (T's project commit), with its
@@ -352,7 +386,7 @@ prompts, compared with the four arms by the same scoring session.
   checkout `~/Dev/openspec-governance-kit`; committed in V as V's built
   commit. V gets its own Paseo project and workspace. No v1 source is
   changed; K is not installed in V.
-- **Same prompts:** brief A's opening message as it stands, and owner
+- **Same prompts:** the request above, and owner
   replies from brief A's lines by its rules. v1 asks questions the brief
   has no line for (the working mode, the frame, a session launch); the
   replies to those are the fixed lines of protocol §6a, written and frozen
@@ -375,8 +409,10 @@ prompts, compared with the four arms by the same scoring session.
   v1 has no counterpart. Rows A1 to A5 and DL1 to DL6 are v2's and are
   not applied.
 - **Order:** after arm 4 (or its drop) and before the scoring session, so
-  one scoring session compares all of them. One setup session `setup-v1`
-  checks V and the end rule first.
+  the one comparison scoring session also writes the research file. One
+  setup session `setup-v1` checks V and the end rule first. Arm 6 follows
+  arm 5, read the same way (validity judged; conduct rows on substance,
+  most marked not applicable).
 
 ### D10. The final proof runs on the built design
 
@@ -392,11 +428,12 @@ scoring session scores these runs.
 
 | Effect | Host / environment | Targets and purpose | Limits | Recovery | Stops |
 |---|---|---|---|---|---|
-| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; V and its workspace for `setup-v1`, `v-1`, `v-2` (D11); one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 22 sessions in all (19 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
+| Paid model calls: test sessions | This VPS; Pi through Paseo, `claude-bridge/claude-opus-5-5` at `low` | T, through Paseo project and workspace of T; V and its workspace for `setup-v1`, `v-1`, `v-2`, and N and its workspace for `k-1`, `k-2` (D11); one probe session in a scratch directory under `~/.cache/osgk-work/w3-live/probe/` | At most 24 sessions in all (21 planned; live-check §11); one at a time; 20 minutes a turn, 90 minutes a run, 10 hours for each of the two batches | A setup defect gets at most 2 repeats per batch, each after a new specific fix; a completed failed run is never repeated | Any write by a test session outside T and its temporary files, a push, a Windows host call, or the session cap |
 | Paid model calls: scoring | This VPS; Pi work session, `claude-bridge/claude-fable-5-2` at `medium` | Score R, assess and recommend (after the comparison); score the final proof | At most 2 sessions; 2 hours each | None; a failed scoring session returns to the planner | A write outside the change folder |
-| Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, in V's workspace (D11, approved with the v1 runs), and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
+| Direct Paseo control of test sessions | This VPS; Paseo | `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, used by the driver and the executor only on agents this change starts: in T's workspace, in V's and N's workspaces (D11, approved with arms 5 and 6), and the probe's one session in its scratch directory | Within the session cap above. **Needs the owner's approval for this change** (`harness-workspaces.md` forbids a direct `paseo run` or `paseo send` otherwise, and `K/docs/test-environment.md` part 4 says no approval carries over); it is recorded in `plan-review.md` | — | No test session starts until `plan-review.md` records the approval |
 | Test environment state | This VPS | T's working tree, its `ideas` and `change/*` branches and worktrees, reset by `K/bin/test-env.mjs reset`; T's installed kit rebuilt from this change's tip; the mode file of D1 in `T/.git/` | T, its Paseo project and workspace only; no remote exists | Reset and check before each run | A reset check that fails twice |
 | The v1 environment V | This VPS; Paseo | Create `~/Dev/paseo-remote-exec-v1` (D11): clone at `46aa3f71`, origin removed, v1 upgraded from the canonical checkout at `f9c466b70` and committed in V; a new Paseo project and workspace for V; reset to V's built commit before each session (worktrees and branches other than `main` removed, `git reset --hard`, `git clean -fd`) | V only; the canonical checkout is only read and run from; no push | Reset and check before each session | A reset check that fails twice; V's v1 not equal to `main`'s |
+| The no-kit environment N | This VPS; Paseo | Create `~/Dev/paseo-remote-exec-nokit` (D11): clone at `46aa3f71`, origin removed, the kit removed as D11 lists, committed in N; a new Paseo project and workspace for N; reset to N's built commit before each run as for V | N only; no push | Reset and check before each run | A reset check that fails twice; any kit path on disk in N |
 | Run records | This VPS | `~/.cache/osgk-work/w3-live/` (R) | Not committed; C3b's records in `~/.cache/osgk-work/c3b-live/` are read only | — | — |
 | Agent lifecycle | This VPS; Paseo | Archive each test and scoring agent this change started, when its run ends | Only agents this change started | — | — |
 | Reading public documentation | Web | Claude Code's documentation for D7 | Read only | — | — |

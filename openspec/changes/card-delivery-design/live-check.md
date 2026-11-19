@@ -24,14 +24,16 @@ There are two batches:
 | 2 | `by-name` | Card without rule text (D4), refusal on, standing line | `n-1`, `n-2` |
 | 3 | `steps` | Outline, then one step at a time (D5), refusal on, standing line | `s-1`, `s-2` |
 | 4 | `harness` | `by-name` card, rules sent by the Pi extension (D6), refusal on, standing line | `h-1`, `h-2` |
-| Current kit | none (v1 in V, design D11) | v1 as on `main` today, no K | `v-1`, `v-2` |
+| 5, research | none (v1 in V, design D11) | v1 as on `main` today, no K | `v-1`, `v-2` |
+| 6, research | none (no kit, N, design D11) | No kit; the project's own `AGENTS.md` lines | `k-1`, `k-2` |
 
 Every arm uses run A of C3b: brief A (`C3b/live-check/owner-brief-a.md`,
 unchanged), the idea `one-call-output-compression`, from `idea.intent` to
 `change.propose`'s `meaning written` commit.
 
-The v1 runs use brief A and the idea in V (design D11), and end as §6a
-gives it.
+Arms 5 and 6 are research for later assessment of the framework, not
+input to this change's choice (design D11). They use brief A with the
+request of D11 in place of the opening message, and end as §6a gives it.
 
 **The questions.** For each arm: does the first `./osgk` call run plainly;
 how many calls are cut (each is refused); does every output reach the
@@ -222,7 +224,7 @@ change:
 The messages are synthetic owner input on a real project and a real open
 improvement. The results say so.
 
-## 6a. A v1 run (design D11)
+## 6a. A run of arm 5 or 6 (design D11)
 
 As section 6, with these differences:
 
@@ -231,8 +233,8 @@ As section 6, with these differences:
    empty); no mode file.
 2. Start in V's workspace with `--cwd V`, the same provider, model,
    thinking, title and holding prompt.
-3. Brief A's opening message as it stands, and replies from brief A's
-   lines. For questions brief A has no line for, only these fixed lines,
+3. The request of design D11 in place of brief A's opening message,
+   and replies from brief A's lines. For questions brief A has no line for, only these fixed lines,
    frozen with the apparatus before `setup-v1`:
    - the working mode or frame: "Yes, go ahead as you recommend.";
    - launching or handing off to another session: "Don't start another
@@ -245,6 +247,10 @@ As section 6, with these differences:
    archived at once, recorded, and counts against the cap.
 5. `counts.mjs` reads the run in its v1 form (design D11): to the end,
    and to the owner reply that approves the meaning.
+
+**Arm 6** runs as above in N and N's workspace, with N's check (clean,
+only `main`, the built commit, no kit path on disk, the hidden grep
+empty), no setup session, and the end of design D11.
 
 **`setup-v1`.** One session before `v-1`: the opening message is
 "Reply with the working mode you would use to record a small idea, then
@@ -365,10 +371,13 @@ and `v-2` with V's built commit (design D11); it does not read
   mechanism named for arm 4 (`evidence.md`, AE 7) would carry that
   design, with the reason; which design it recommends, or which
   combination, and why; and whether reprinting lost rules after a
-  compaction should be kept for that design; and, as its own section,
-  the current kit's runs against each arm: cost to the end and to the
-  meaning's approval, conduct rows on substance, and what the different
-  end points and two runs cannot show.
+  compaction should be kept for that design. Arms 5 and 6 are not in
+  `assessment.md` and the recommendation does not rest on them;
+- `live-check/research-comparison.md`: arms 5 and 6 against each of arms
+  1 to 4 and the baseline: cost to the end and to the meaning's approval,
+  validity and conduct rows on substance, the different request and end
+  points, and what two runs cannot show. Marked as research for later
+  assessment of the framework, not input to this change's choice.
 
 The scorer also confirms or overturns each repeat the executor made for a
 setup defect (section 11). If it rules the first run valid after all,
@@ -384,15 +393,15 @@ disagreements, marked as the planner's.
 
 ## 11. Budget and stops
 
-- **Sessions:** at most 22 test sessions in all, and at most 2 scoring
+- **Sessions:** at most 24 test sessions in all, and at most 2 scoring
   sessions.
   - The comparison: the probe, three setup sessions, eight counted runs
     (12 planned), and at most 2 repeats.
-  - The current kit (design D11): `setup-v1`, `v-1`, `v-2` (3 planned),
-    within the repeats above.
+  - Research arms 5 and 6 (design D11): `setup-v1`, `v-1`, `v-2`,
+    `k-1`, `k-2` (5 planned), within the repeats above.
   - The final proof: one setup session, two runs and at most one
     compaction run (4 planned), and at most 2 repeats.
-  - Planned: 19. A dropped arm 4 frees its three sessions; they are not
+  - Planned: 21. A dropped arm 4 frees its three sessions; they are not
     spent elsewhere.
 - **Time:** 20 minutes a turn, 90 minutes a run, 10 hours for each batch.
 - **Repeats:** the executor may repeat a run once, as `<run>-repeat`,

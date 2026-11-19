@@ -176,7 +176,12 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   (protocol §11).
 - [ ] 6.8 Counted runs `h-1`, `h-2`, then counts and records as 4.3.
 
-## 6a. The current kit's runs (design D11, protocol §6a)
+## 6a. Research arms 5 and 6 (design D11, protocol §6a)
+
+Research for later assessment of the framework, not input to the
+owner's choice: a failure, drop or stop here is recorded and returned
+to the planner, and never blocks group 7's arms 1 to 4.
+
 
 - [ ] 6a.1 Build V (design D11): clone `~/Dev/paseo-remote-exec` at
   `46aa3f71` into `~/Dev/paseo-remote-exec-v1`, remove its origin remote,
@@ -184,23 +189,25 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   install or upgrade from `~/Dev/openspec-governance-kit`, commit in V
   and record the built commit; the hidden grep prints nothing; register a
   Paseo project and workspace for V and record their ids in `evidence.md`.
-- [ ] 6a.2 Adapt the apparatus: the driver's arm `v` (V, its workspace,
-  V's reset and check, no mode file, the end rule and fixed reply lines
-  of §6a); `counts.mjs`'s v1 reading (bytes of kit instructions read; costs
+  Build N the same way, with the kit removed as design D11 lists and
+  nothing of v1 left on disk; record its built commit and ids.
+- [ ] 6a.2 Adapt the apparatus: the driver's arms `v` and `k` (V or N, its workspace,
+  its reset and check, no mode file, the request of D11, the end rules
+  and fixed reply lines of §6a); `counts.mjs`'s v1 reading (bytes of kit instructions read; costs
   to the end and to the meaning's approval). Known answers in
   `evidence.md`: `counts.mjs` on a-3 and a-4 gives what task 3.2 gave;
   V's reset leaves `git status` empty and only `main`. Commit; record the
   freeze for the v1 runs.
 - [ ] 6a.3 `setup-v1` (protocol §6a). A failure returns to the planner
   (protocol §11).
-- [ ] 6a.4 Counted runs `v-1`, `v-2`, one at a time, then `counts.mjs` on
+- [ ] 6a.4 Counted runs `v-1`, `v-2`, then `k-1`, `k-2`, one at a time, then `counts.mjs` on
   each and compact records in `evidence.md` (AE 8). Score nothing.
 
 ## 7. Scoring, assessment and the owner's choice
 
 - [ ] 7.1 Only after group 6a is done (or a v1 failure is settled with
   the planner). Write `C/sittings/score-comparison.md` from protocol §10,
-  including the v1 runs, and
+  including arms 5 and 6 for `live-check/research-comparison.md` only, and
   start the scoring session with
   `node .openspec-kit/bin/session-handoff.mjs start --work --task-file
   C/sittings/score-comparison.md --model claude-bridge/claude-fable-5-2
