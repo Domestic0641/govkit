@@ -1404,3 +1404,30 @@ which were taken at `241361cbf` with group 8's edits uncommitted.
   at task 1.1.
 - **Automated Evidence 18:** `openspec validate planning-action-commands
   --strict`: valid.
+
+## Human Acceptance 1: the result
+
+- **Result:** passed. Change Review round 2 returned the delivery stable
+  (`findings.md`, round 2) and put the prompt above to the owner in
+  plain words, with two questions: whether the owner accepts the
+  delivery, and whether the owner approves completion. The planner
+  recommended accepting and approving completion. The owner then asked
+  whether an instruction in the standing instructions against cutting
+  `osgk` output had been tried. The planner answered that it had not,
+  and recommended accepting and closing this change as it stands, with
+  that line as the first experiment of the delivery redesign in the
+  roadmap. The owner answered on 2026-11-19, word for word:
+
+  > Ok I approve
+
+- **Read as:** the delivery is accepted, and completion is approved.
+- **Stated to the owner with the request:** claim A passed 2 of 2 on the
+  owner's reading of row A3; claim B passed on the owner's reading of
+  its three runs; claim C is not shown in a valid live run; the first
+  batch missed every bar; delivery is proven on Pi only and paging
+  remains; sixteen gaps are open; the planner's decisions are listed in
+  `confirmed-meaning.md`; and the branch conflicts with `main` in eight
+  paths, on which Change Complete stops.
+- **For the roadmap, not done here:** a line in the standing
+  instructions that `./osgk` commands are run plainly, tested with and
+  without the refusal at the call (the owner's question of 2026-11-19).
