@@ -282,7 +282,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   `scores.md` has a verdict for V-1 and V-2 that names the second run;
   `paseo ls` lists, of this change's agents, only the three of S-2's
   last run. Do not judge the runs.
-- [ ] 9.8 Record in `evidence.md`, under Automated Evidence 13, that
+- [x] 9.8 Record in `evidence.md`, under Automated Evidence 13, that
   the owner accepted the comparison on four launches (`plan-review.md`,
   "Execute escalation after group 10"), and that V-2 is not measured in
   the baseline. `scores.md` is unchanged. Start no session. Proof: the
@@ -290,7 +290,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 10. Completion
 
-- [ ] 10.1 Record the end state for Automated Evidence 12: the diff
+- [x] 10.1 Record the end state for Automated Evidence 12: the diff
   against the base, P's and T's status and HEAD, and the four sha256.
   Proof: they are as the evidence expects. For T, the proof is that its
   commit and tree are the ones change `planning-action-commands`

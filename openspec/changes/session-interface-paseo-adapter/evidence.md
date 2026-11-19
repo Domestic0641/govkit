@@ -945,3 +945,47 @@ no merge was made.
   record that this part of Evidence 12 was affected by another change;
   (b) treat it as a containment question. Recommendation: (a).
   Everything else in Evidence 12 holds.
+
+## 9.8 The owner's acceptance of Automated Evidence 13 (2026-11-19)
+
+The owner accepted the comparison on four launches ("approve.", to the
+recommended choice; `plan-review.md`, "Execute escalation after group
+10", "The owner's answer on point 1"). V-2 is not measured in the
+baseline. `scores.md` is unchanged, and no session was started. The
+four launches and their figures from `scores.md`, table 2 (owner steps
+/ failed launches, B then T2):
+
+- V-1, a planner starts a worker: B 0 / 1 (second run, `V-again/`);
+  T2 0 / 0.
+- V-3, a return while the planner is in a turn: B 1 / 1; T2 0 by A's
+  file (the driver logged 1) / 0.
+- V-4, a worker ends its turn without a return: B 1 / 0; T2 0 / 0.
+- V-5, a misspelt option: B 0 / 1; T2 0 / 1.
+
+V-2: B not measured in either run; T2 0 / 0. Automated Evidence 13 is
+shown on these four launches, as accepted.
+
+## 10.1 End state, at delivery (Automated Evidence 12)
+
+Checked again after the planner's disposition of point 2.
+
+- `git diff --name-only` against the base `3c65c378a`: 55 paths, all
+  under K or C. None elsewhere.
+- P: clean, HEAD `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, as task 1.1.
+- The four sha256 are unchanged from task 1.1 (settings.json
+  `18f1d825…eebcdc`, trust.json `78c14257…a344afd`, model-roles.yaml
+  `490fd2cd…b7a7a0`, Paseo config.json `3ecefd04…c6996e8`).
+- T: clean, HEAD `c7a11753096ac2099f9a8da46d89ebbb5b432b73`, tree
+  `afe68ebd34fbf6e26981ea7601647ee48b1e3ef5`; its marker
+  `.git/osgk-test-env.json` names source P at `46aa3f71`, commits
+  `f13a9fa`, `3cb2452`, `c7a1175` and tree `afe68eb`. These are the
+  commits and tree that change `planning-action-commands` records for
+  its own `test-env build --replace` into T (its `evidence.md`, "Rung 1
+  and T before SETUP-OK attempt 2"). This change's driver
+  (`live-check/apparatus/driver.mjs`, line 16) names only T2
+  (`~/Dev/remote-exec-sessions`) and B (`~/Dev/remote-exec-baseline`).
+  So T changed through the other change's work, not this one's; this
+  part of Evidence 12 is shown in that sense (`plan-review.md`, point 2).
+
+Tests for this delivery step (records only; no code changed):
+`openspec validate session-interface-paseo-adapter --strict`: valid.
