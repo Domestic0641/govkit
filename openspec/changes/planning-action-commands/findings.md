@@ -61,3 +61,10 @@ legend and once-per-session observations. They rest on the two scorers.
 
 **Not acceptance ready.** RF2, RF3, RF5 and RF6 are corrections to the
 delivery, and RF1 waits for the owner.
+
+### The owner's decision on RF1 (2026-11-19)
+
+The owner answered "1" (`confirmed-meaning.md`, "The owner's reading of
+row A3 at Change Review"): claim A's pass stands, with the caveat
+recorded beside it. RF1's record correction is task 9.5. Change Execute
+takes group 9; its delivery returns here for round 2.

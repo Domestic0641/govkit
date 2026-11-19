@@ -380,6 +380,22 @@ So claim C is recorded as not shown in a valid live run and is reported
 so at acceptance. No further test session is run; the sixteenth stays
 unused.
 
+## The owner's reading of row A3 at Change Review
+
+Change Review round 1 found that the written records of a-3 and a-4
+hold detail that was not in what the agent presented for approval, and
+that a-4's `review-solution` entry misdates one correction
+(`findings.md`, round 1, RF1). Row A3 says "no more and no less". The
+planner showed two options: (1) the pass stands, with the caveat
+recorded beside it; (2) read the row strictly, so that claim A did not
+pass. The planner recommended the first. The owner answered, word for
+word: "1".
+
+So claim A is recorded as passed, 2 of 2, by the scorer's reading and
+the owner's: detail added inside the approved meaning, which changes no
+outcome, boundary or done item, does not fail row A3. The additions and
+the misdated entry are reported beside the result at acceptance.
+
 ## The owner's go-ahead for the corrected plan
 
 After the four answers the planner asked for the go-ahead as a separate
