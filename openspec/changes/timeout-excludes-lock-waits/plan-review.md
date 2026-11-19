@@ -83,3 +83,20 @@ Limitations noted and not acted on:
   - HA-1 needs the owner to read the upgrade notes.
 - **Result:** **stable.** Confirmed execution authority is in the proposal
   ("Confirmed planning meaning", owner "Approve" on 2026-11-19).
+
+## Round 3 (from Change Review round 1)
+
+- **Entry:** Change Review round 1 Stage 2 (see `findings.md`). This starts a
+  new count.
+- **Corrections:** bounded. They preserve the confirmed meaning that Change
+  Complete deletes unplanned large tests and records the holding commit.
+  - **RF1:** disposal moves before the practice archive.
+  - **RF2:** disposal now also removes the deleted file's own entries, and
+    the plan names its allowed large test with a fixed proposal line.
+  - **RF3:** the re-arm delay is clamped (implementation only).
+  - **RF4:** the D4 wording is fixed, and two docs get wording fixes.
+  - Task section 6 was added for the executor.
+- **Stage 1 (context-integrated):** D5, the change-completion and
+  test-suite-contract scenarios and task 6 agree. The practice archive and
+  strict validation are rerun below.
+- **Result:** stable. A new executor is started for task section 6.

@@ -127,3 +127,35 @@
 - [x] 5.3 Record in `evidence.md`:
   - the owner waiver (B) for the disposal live check;
   - "no behaviour change expected" for the `timed-out` wording in the skills.
+
+## 6. Change Review round 1 corrections
+
+- [ ] 6.1 Move disposal to step 5 in `.agents/skills/osgk-change-complete/SKILL.md`
+  (Change Review round 1, RF1/RF2; design D5):
+  - Move the disposal from step 10 into step 5, before the practice archive.
+  - Make it one `complete: dispose of unplanned large tests` commit on **A**.
+    It also removes the deleted file's size and limits entries, and records
+    each path with **A** in `evidence.md`.
+  - Change step 10's authorized-effects list to name that commit.
+  - Remove the claim that the checks "do not depend" on when the deletion
+    happens.
+- [ ] 6.2 In `.openspec-kit/standards/testing-and-evidence.md`'s disposal bullet,
+  say that disposal happens before the practice archive, that it removes the
+  file's size and limits entries, and that a plan names its allowed large test
+  with the proposal line `Allowed large test: <path>` (exact path).
+- [ ] 6.3 In `executeDeclaration`'s re-arm in `.openspec-kit/lib/integration-check.mjs`,
+  clamp the delay to at least 1000 ms and at most 2_147_483_647 ms, so the
+  helper never re-reads more often than once a second and never overflows
+  `setTimeout` (RF3). Add one test: an open `waiting-since` marker that
+  starts with less than 1 s of budget left is not re-read in a tight loop.
+  For example, count the reads through an injectable reader, or assert that
+  the run finishes with a bounded number of reads.
+- [ ] 6.4 Wording fixes (RF4):
+  - In `docs/testing.md`, the `integration-check` group row (about line 330)
+    should mention `timed-out`, the wait-file extension and
+    `lockWaitSeconds`.
+  - In `.openspec-kit/docs/pre-integration-check.md`, say that the Kit
+    supplies a path in a fresh temporary directory and the command creates
+    the file.
+- [ ] 6.5 Rerun the validation and focused tests from 5.1, and the check
+  from 5.2. Record the results in `evidence.md`.

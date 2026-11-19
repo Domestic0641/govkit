@@ -8,7 +8,7 @@ The Kit's testing standard and the Change Complete workflow SHALL require Change
 - **THEN** Change Complete deletes it and records its path and the commit that held it in the evidence
 
 #### Scenario: The plan named the large test
-- **WHEN** the plan named the added large test as the route's one allowed large test
+- **WHEN** the proposal's Evidence and Acceptance Plan holds `Allowed large test: <path>` with the added test's exact path
 - **THEN** Change Complete keeps it
 
 #### Scenario: No large tests

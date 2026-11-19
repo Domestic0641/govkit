@@ -18,10 +18,10 @@ recoverable state.
 
 #### Scenario: Unplanned large test disposed of
 - **WHEN** the change added a large test that its plan did not name
-- **THEN** completion deletes it in **C** and records its path with **A** as the commit that held it
+- **THEN** before the practice archive, completion deletes it with its size and limits entries in one disposal commit on **A** and records its path with **A** as the commit that held it
 
 #### Scenario: Planned or existing large test kept
-- **WHEN** a large test was named in the plan as the route's one allowed large test, or existed before the change
+- **WHEN** the proposal names the test's exact path in an `Allowed large test: <path>` line, or the test existed before the change
 - **THEN** completion does not delete it
 
 ### Requirement: A failing check stops integration

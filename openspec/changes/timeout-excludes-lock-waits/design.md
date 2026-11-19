@@ -88,7 +88,8 @@ the wait added, for example `timeout:600s (+35 s lock wait)`).
 requires `pass`, so no change is needed there. The archive-rehearsal helper
 already treats any status other than `pass` or `none-declared` as a failure
 (`.openspec-kit/bin/openspec-archive-rehearsal.mjs` around line 481). The
-executor confirms this with a test and changes no code there.
+Task 1.5 records a code reading of that check as the proof; no code or test
+changes there.
 
 Wherever the skills and the standard route `fail`, they now say "`fail` or
 `timed-out`", and the routing is the same: back to Change Execute.
@@ -111,23 +112,33 @@ Testing standard, under "Declare a test-suite contract":
   release or risky integration"). Size limits, the lane timeout and
   large-test disposal apply to every project.
 
-`osgk-change-complete` performs disposal as a named completion effect inside
-completion checkpoint **C** (step 10), alongside the archive and evidence
-updates:
+`osgk-change-complete` performs disposal as a named completion effect in step
+5, **before the practice archive**, so that the pre-archive check and its
+step-11 reuse both see the tree without the disposed tests (Change Review
+round 1, RF1):
 
 1. Using the project's size declaration, list the large test files the change
    added: files present in **A** but absent from the merge base with the
    default branch.
-2. Delete each file whose path the plan does not name as the route's one
-   allowed large test.
-3. Record each deleted path in `evidence.md`, with **A** as the commit that
-   held it.
+2. Delete each one whose path the plan does not name as its allowed large
+   test. Also remove the deleted file's own entries in the project's size
+   declaration and limits list. Change no other reference. If something else
+   still refers to the file, the pre-archive check fails while the change is
+   still active, and that failure routes to Change Execute like any `fail`.
+3. Commit the deletions as one `complete: dispose of unplanned large tests`
+   commit on top of **A**, and record each deleted path in `evidence.md`
+   with **A** as the commit that held it.
+4. Run the practice archive on that commit.
 
-Step 10's list of authorized effects gains "large-test disposal". Large tests
-are never in the change lane, so the practice archive and the pre-integration
-check are unaffected by whether the deletion has happened yet. When the
-project declares no sizes or no large tests, the step deletes and records
-nothing.
+**Naming an allowed large test.** A plan names its one allowed large test with
+one line in the proposal's Evidence and Acceptance Plan:
+`Allowed large test: <path>`. Complete keeps only an exact path match, and the
+testing standard's disposal bullet states the format. "Route" means this
+change's lifecycle route, so there is at most one such line per change.
+
+Step 10's list of authorized effects in **A..C** gains the disposal commit.
+When the project declares no sizes or no large tests, step 5 deletes,
+commits and records nothing.
 
 The testing standard's sentence "no Kit workflow checks it" (under "Declare a
 test-suite contract") now names this one exception.
