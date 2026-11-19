@@ -754,9 +754,10 @@ limitation; one for C, whose detection is also checked mechanically.
   it.**
 - **Paid model calls:** at most 12 test sessions on
   `claude-bridge/claude-opus-5-5` at `low`: the one of task 1.2, the one
-  of task 3.4, at most two SETUP-OK preflights, the six counted runs (two
-  A, three B, one C), and at most two repeats of a run that was invalid
-  for a named setup defect. One scoring session on
+  of task 3.4, at most three SETUP-OK preflights, the six counted runs
+  (two A, three B, one C), and at most one repeat of a run that was
+  invalid for a named setup defect. (Until Plan Review round 7 it was
+  two preflights and two repeats; the total is the same.) One scoring session on
   `claude-bridge/claude-fable-5-2` at `medium`. *Limits:* 20 minutes for
   each turn; 90 minutes for an A run, 40 for a B run and 40 for run C,
   each reset from the rehearsal and the preflights if they show

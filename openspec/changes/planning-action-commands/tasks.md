@@ -267,10 +267,12 @@ return to the planner.
 ## 7. The live runs
 
 - [ ] 7.1 Run SETUP-OK (protocol, section 5), and freeze. The first
-  session failed (`evidence.md`, "Task 7.1"). Before the second and
-  last one, do task 3.6, then rebuild T with the tip's kit and repeat
-  task 6.2's `check` and hidden grep, and rung 1 of the ladder. Send
-  messages 2 and 4 as section 5 now gives them. Proof
+  two sessions failed (`evidence.md`, "Task 7.1", attempts 1 and 2).
+  Plan Review round 7 allows a third and last one. Before it, make the
+  driver send message 2 as section 5 now gives it, reset and check T
+  (rebuild it only if the kit changed after attempt 2), and repeat the
+  hidden grep and rung 1 of the ladder. If the third session fails, stop
+  and return to the planner. Proof
   (Automated Evidence 2 and 10): each condition of section 5 holds; the
   tip and the sha256 values are recorded. Two failures for one cause are
   return condition 6.

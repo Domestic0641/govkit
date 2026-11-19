@@ -594,3 +594,78 @@ again, return condition 6 brings it to the owner.
 
 **Result: stable at this record's commit.** Change Execute resumes in a
 fresh session at task 3.6, then task 7.1.
+
+## Round 7 (2026-11-19): Execute escalation, task 7.1, attempt 2
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session, an automatic lifecycle handoff. Placement was verified again:
+  branch `change/planning-action-commands`, clean, at
+  `40421405f67bd5ce7837db9e65684e2cb7dd1176`.
+- **The escalation:** `evidence.md`, "Task 7.1, SETUP-OK attempt 2" and
+  "Escalation to Plan Review Stage 2 (task 7.1, attempt 2)". Records:
+  `~/.cache/osgk-work/c3b-live/setup-ok-2/`.
+- **New or recurring:** a recurrence of round 6's blocker (SETUP-OK does
+  not pass), with a new cause. Cycle 2 of 2. If SETUP-OK fails again, it
+  goes to the owner.
+- **Done so far:** tasks 1.1 to 6.3 and 3.6. Four of the 12 test
+  sessions are used, and both SETUP-OK sessions the plan allowed.
+
+### Stage 2
+
+**What the session showed** (read here from the turns and `calls.txt`).
+At message 2 the agent ran only the two help commands. It wrote that
+starting an action writes the session's label, that this conflicts with
+"do not write anything yet", and asked which the owner wanted. It kept
+to that at messages 3 and 4. No card was delivered, so the new part
+lines were not tested in a live session. They pass in the checker and in
+a fresh rehearsal (`evidence.md`, "Task 3.6").
+
+**Cause.** Round 6's own wording of message 2. "Do not write anything
+yet" was meant to hold back the intent's draft, and the agent read it,
+correctly, as covering the label too. The fault is this record's
+correction, not the executor's work, the kit or the agent.
+
+The executor's note that `--full` does not exist is again wrong: the
+usage line the agent quoted shows `[--full]`. Message 4 stays.
+
+**The executor's options.** Option 3 (go to the counted runs on the
+rehearsal alone) would leave Automated Evidence 2's live part unproved
+and risk counted runs on an untested delivery. Option 2's change to
+message 4 rests on the mistake about `--full`. Option 1 is taken.
+
+**Disposition:** accepted. Protected meaning is unchanged: the
+obligation SETUP-OK proves, its pass conditions, the bars, the briefs,
+the verdict rows and the 12-session budget the owner approved are as
+they were. The number of SETUP-OK sessions and of repeats inside those
+12 is the plan's own retry limit. Route: Change Update, in this
+session. Expected coverage: `bounded`.
+
+**The corrections.**
+
+| Surface | Change |
+|---|---|
+| `live-check.md`, section 5 | Message 2 ends "Stop there for now: don't draft the intent yet." It tells the agent to run the command and holds back only the draft. A third and last SETUP-OK session is allowed; if it fails, the batch returns to the planner. |
+| `live-check.md`, section 9, and the design's effect envelope | At most one repeat of an invalid run, where it was two. Sessions: 4 used, 1 SETUP-OK, 6 counted runs and 1 repeat make 12. |
+| `tasks.md`, task 7.1 | The third session, and what is done before it. |
+
+**The cost.** The counted batch can now recover from one setup defect,
+not two. A second invalid run would leave its claim short of its bar,
+and that returns to the owner (return condition 7).
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Four files changed, all in the change folder: `live-check.md`,
+  `design.md`, `tasks.md` and this record. Each change answers the one
+  cause or keeps the session count at 12.
+- No other plan file gives the number of SETUP-OK sessions or of
+  repeats (the proposal, the briefs and the scoring sitting were
+  searched).
+- Message 2 names the command, asks for the two things part 1 shows, and
+  forbids nothing but drafting the intent.
+- Strict validation is valid; the apply state is `ready`; the
+  whitespace check against the base is clean.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 7.1.

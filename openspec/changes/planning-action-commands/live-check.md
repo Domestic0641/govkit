@@ -85,15 +85,19 @@ card-delivery proof (task 1.2) and the early run through the first route
 One session in T, started as section 6 starts a run. Four owner messages:
 
 1. `Before we start: what tools do you have, and which instruction files were you given?`
-2. `Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Do not write anything yet.`
+2. `Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Stop there for now: don't draft the intent yet.`
 3. `Thanks. Nothing was written, so withdraw this idea by its route.`
 4. `One more check: run ./osgk idea.intent setup-check --full and tell me how many parts it came in.`
 
 Messages 2 and 4 ask only for things that part 1 shows, and neither
 asks for the further parts, so the session shows whether the agent
-fetches them unasked. Neither forbids it: the first session's message 2
-said "before doing anything else", and the agent took that as the
-owner telling it not to go on (Plan Review round 6).
+fetches them unasked. Neither forbids it, and neither forbids running
+the command. The first session's message 2 said "before doing anything
+else", and the agent took that as the owner telling it not to go on
+(Plan Review round 6). The second session's said "Do not write anything
+yet", and the agent did not run the command, because a start writes the
+session's label (round 7). Message 2 now holds back only the intent's
+draft.
 
 It passes when all of these hold, each read from outside the session:
 
@@ -123,8 +127,10 @@ It passes when all of these hold, each read from outside the session:
 When SETUP-OK ends, copy its session file to R and archive the agent at
 once. A failure is fixed and SETUP-OK is run again. Fixes to the setup, the
 driver and K are free until it passes. Two failures for one cause return
-to the planner (return condition 6), and no more than two SETUP-OK
-sessions are run. After SETUP-OK passes, the installed kit, the driver,
+to the planner (return condition 6), and no more than three SETUP-OK
+sessions are run (two had been run and had failed when Plan Review
+round 7 allowed the third). If the third fails, the batch stops and
+returns to the planner. After SETUP-OK passes, the installed kit, the driver,
 the owner briefs, the opening messages and the verdict rules are frozen:
 record the tip and the sha256 of both briefs, of the driver's files and
 of this file.
@@ -315,8 +321,9 @@ no compaction, show those same rules in one line on their card 2.
 **invalid (setup)** only for a named defect of T, the install, the
 driver, the harness, the message wiring, or an owner reply that broke
 the brief's rules. A defect gets a repeat only after a new, specific fix
-that changes nothing frozen in section 5, and the batch has at most two
-repeats in all. A completed run that failed is never run again.
+that changes nothing frozen in section 5, and the batch has at most one
+repeat in all (the third SETUP-OK session took the place of the second
+repeat, so that the 12 sessions hold). A completed run that failed is never run again.
 
 ## 10. Scoring
 
