@@ -188,6 +188,28 @@ SETUP-OK on the second message's evidence, change the pipe condition to
 "each part's tool result is whole", drop the fourth message, and run no
 further session. The owner answered, word for word: "1".
 
+## The owner's decision at Plan Review round 9
+
+The live runs were scored and no claim reached its bar
+(`plan-review.md`, round 9; `live-check/scores.md`). The planner showed
+three options and recommended the first: correct and run again in this
+change. As presented, option 1 holds four corrections (a route is
+refused until every part of the card is whole in the session's record;
+`change.propose`'s last route refuses when the origin entry or the
+`became` disposition is missing, with the wording of "the route writes"
+brought to the owner; run C's method; the driver's checks), five further
+sessions (one setup session, A twice, C once and one repeat), which is
+four more than the 12 approved, and a fresh planner with an isolated
+Plan Review. The planner also asked the owner to say whether the four
+more sessions are approved and whether claim B stands on its three runs.
+The owner answered, word for word: "1".
+
+**How the answer is read.** It approves option 1 as presented, with the
+four further sessions it names (16 test sessions in all) and the fresh
+planner with the isolated Plan Review. It does not answer whether claim
+B stands on its three runs. That question stays open and is put to the
+owner again before any further test session.
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received

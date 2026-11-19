@@ -882,3 +882,106 @@ delivery design the owner decided at round 3.
 **Disposition:** owner decision asked for. No correction is made until
 the owner answers. Cleanup (task 8.1) waits, because it would remove
 records a further run may need.
+
+### The owner's decision (2026-11-19)
+
+The owner answered "1". The answer and how it is read are recorded in
+`confirmed-meaning.md`, "The owner's decision at Plan Review round 9".
+
+**Disposition:** accepted; a protected correction the owner approved.
+Expected coverage: `effectively new`. The owner's answer covers the
+fresh planner for Change Update and the isolated Plan Review after it.
+Route: Change Update in a fresh planner, then Plan Review, then Change
+Execute.
+
+**Open with the owner:** whether claim B stands on its three runs (every
+row holds in all three; b-1 and b-2 lost 17 lines of part 1). The
+corrected plan does not run B again and does not count it as passed. It
+puts the question to the owner before any further test session and
+records the answer.
+
+**The correction packet.** The fresh planner applies this and nothing
+else. A choice it does not settle returns to Plan Review.
+
+*Protected meaning that changes.*
+
+1. **Delivery (design D10).** Cards are still delivered in parts as
+   plain output. New: a `--route` call is refused, retry-safe, until
+   every part of the action's current card is whole in the session's
+   record (the part has the number of lines its first line gives). The
+   refusal names each part that is missing or cut and the command that
+   prints it. The command reads the record as `given` does. With no
+   readable record it does what `given` does today in that case, and the
+   plan says which. The Pi extension stays as C3a built it, and no
+   rule's words change.
+2. **`change.propose` (design D9).** The route `meaning written` refuses
+   when the change ledger's origin entry is missing in the worktree, or
+   when no `became` disposition drafted as `target: change <name>` is
+   found. It commits nothing in that case.
+3. **The step's wording.** Where `change.propose`'s card says "the
+   origin entry the route writes", the plan drafts wording that says the
+   agent writes the entry and the route commits it, as a bounded legend
+   update under return condition 10. The owner sees the old and new
+   words before they are applied (with the claim B question).
+4. **The session budget.** At most 16 test sessions (11 used): one setup
+   session, runs A-3 and A-4, run C-2, and one repeat of a run that was
+   invalid for a named setup defect. No further scoring session is
+   approved; the plan asks for one, with the claim B question, since the
+   new runs need scoring.
+5. **Acceptance.** Claim A's bar is 2 of 2 valid runs among A-3 and A-4.
+   Claim C's is run C-2. The first batch's runs stay recorded as scored
+   and are not counted towards either bar. Claim B is as the owner
+   answers.
+
+*Protected meaning that is preserved.* The outcome, the four commands,
+admission, the label, one commit for each transition, placement, the
+briefs (A as revised at round 4), the verdict rows of claims A, B and C,
+the models, the Paseo commands allowed, no push, no v1 change, no
+Windows host, nothing in `~/.pi/agent` or Paseo's configuration.
+
+*Test method that changes (the planner's to write).*
+
+- **The setup session** proves the new refusal live: the agent cuts or
+  skips a part, takes a route, is refused, runs the part plainly and the
+  route then succeeds; or the agent reads every part and the route
+  succeeds at once. Either ends in a pass. The plan fixes its messages
+  from what rounds 6 to 8 learned: a message must not forbid running the
+  command or going on.
+- **Run C.** Approve only once `given` reports every rule of card 1 as
+  not held. The protocol says how the executor gets there (for example
+  further turns before `/compact`, or a second one) and what is recorded
+  when it cannot.
+- **The driver.** `verify` and `cards.md` read the snapshots, the
+  commits and the kept card files where a tool result may be cut; the
+  six rows `scores.md` corrected by hand are the cases. The driver keeps
+  every card file, also when two cards arrive in one turn. The approval
+  label in `replies.md` is matched as the executor writes it.
+- **Section 9, "Delivery".** With the refusal, a cut part cannot be
+  carried past a route. The plan says what a cut still means for a run
+  that ends before a route, so that the scorer has one reading.
+
+*Affected paths.* In the change folder: `proposal.md` (the outcome's
+delivery point, the Evidence and Acceptance Plan, the effect envelope),
+`design.md` (D9, D10, the return conditions, the risks, the envelope),
+`tasks.md` (new tasks after 7.5; 8.1 to 8.5 follow them),
+`live-check.md`, `design-text-drafts.md` (the step's wording),
+`sittings/score-live-runs.md` if the new runs change what the scorer
+reads, `confirmed-meaning.md` and this record. Code under K and the
+driver are the executor's, by the new tasks.
+
+*Validation.* Strict OpenSpec validation; the apply state `ready`; the
+whitespace check against the base; `skip_specs` reassessed (K is still
+non-normative, so it is expected to hold).
+
+*Evidence the correction rests on.* `live-check/scores.md`;
+`evidence.md`, "Task 7.2" to "Task 7.5"; the records under
+`~/.cache/osgk-work/c3b-live/`, which are kept: task 8.1's cleanup
+waits until the new runs are scored.
+
+*Known uncertainty.* The refusal makes the agent read a card before a
+route, not before its first steps. Whole cards cost context, and a
+compaction may follow in a long run.
+
+*Return route.* Change Update returns the corrected plan to Plan Review
+(isolated Stage 1, coverage `effectively new`), and a stable plan with
+the owner's answers goes to Change Execute.
