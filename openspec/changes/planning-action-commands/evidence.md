@@ -410,3 +410,58 @@ Group 8 of `check-actions` now also proves, on a scratch repository:
 Result: all `check-actions` groups `ok`, `0 problems`; `check-framework`
 only `ok` lines, `check-records` and `check-server` `0 problems`,
 `check-session` exit 0.
+
+## Task 4.2: `change.propose`'s route `meaning written` (Automated Evidence 7)
+
+`K/bin/action.mjs`, `route`: `meaning written` needs `--change <name>`
+(refused `needs-change` without it; `--change` on any other route is
+refused), admits from the primary checkout and from that change's
+worktree (D3), runs `worktree verify`, reads the change folder's
+uncommitted files in the worktree (`lib/route.mjs`, `prepareChange`:
+the ledger validated, each new entry naming `change.propose` and the
+change, `route: pending` filled; another change's files refused
+`worktree-holds-other`), and makes commit 1 on `change/<name>` in the
+worktree (only `openspec/changes/<name>/`, `Osgk-Target:
+change/<name>`). It then writes that id into the `became` disposition
+(`target: change <name> @ <commit>`) and makes commit 2 on `ideas`. If
+commit 2 is refused the refusal says commit 1 stands; a second run finds
+the approval commit by its trailers and makes only the missing commit.
+
+`K/bin/lib/chain.mjs`, `approvalCommit`: the latest commit in the
+history read whose trailers are `Osgk-From: change.propose`,
+`Osgk-Route: meaning written` and `Osgk-Target: change/<name>`;
+`unknown` (G17) when there is none. The fixtures of `check-records`
+section 14 now carry those trailers on the approval commits, and change
+c4 has a `change.propose` entry with no trailers, which stays unknown.
+
+A defect found and fixed on the way: `newEntries` in `lib/route.mjs`
+compared an entry's text including the trailing blank lines, so the
+last committed entry of a ledger counted as new once another entry was
+appended after it, and the route refused it as `entry-elsewhere`. It
+now compares with trailing white space removed. Group 7 proves it (a
+`became` disposition appended to a ledger holding a committed sequencing
+decision).
+
+`design-gaps.md` gains G8 (the label when an idea becomes a change), G9
+(`openspec-preflight` not run at `change.propose`), G10 (the `blocked`
+and `findings` targets not built) and G11 (`follow-up done` names the
+origin entry).
+
+Group 7 of `check-actions`: the route from the primary checkout makes
+commit 1 (its message and trailers, the three files, the ledger's route
+filled) and commit 2 (`Osgk-Target: idea/one`, the became target
+filled with commit 1's id), exits 1 with `not-built … change.write`, and
+leaves `main`, `HEAD`, the index and `git status` of the primary
+checkout unchanged and the worktree clean; `chain-reader` reports commit
+1 as the approval commit; a second run makes no commit. From the
+worktree, with commit 2 clashing the first time: commit 1 stands, and
+the second run makes only commit 2 with the same approval id. Refusals:
+no `--change`, no worktree, another change's files in the worktree, an
+origin entry naming another change, another worktree. Group 10 adds the
+approval commit read by `chain-reader` through its CLI (unknown with no
+trailers, the trailer commit after), beside the `--change` cases of task
+3.1.
+
+Result: all `check-actions` groups `ok`, `0 problems`; `check-framework`
+only `ok` lines, `check-records` and `check-server` `0 problems`,
+`check-session` exit 0.

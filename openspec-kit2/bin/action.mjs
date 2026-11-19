@@ -16,7 +16,9 @@ import {deliver, partOf} from './lib/delivery.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
-import {decide, prepare, message, commit} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame} from './lib/route.mjs';
+import {worktreeVerify} from './lib/change-place.mjs';
+import {approvalCommit} from './lib/chain.mjs';
 import {resolveContext} from './lib/admission.mjs';
 import {readAt} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
@@ -81,25 +83,48 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
   if (label.action !== action || !/^idea [a-z0-9-]+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): this session is in ${label.action} for ${label.target}, not in ${action}. Nothing was written.`);
   const slug = label.target.slice(5), r = routes.find(x => x.name === routeName);
   if (!r) throw new Refusal(`no-such-route (stop): ${action} has no route "${routeName}". Its routes: ${routes.map(x => `"${x.name}"`).join(', ')}. Nothing was committed.`);
-  if (r.name === 'meaning written') throw new Refusal('not-built (stop): the route "meaning written" (design D9) is not built yet. Nothing was committed.');
+  const mw = action === 'change.propose' && r.name === 'meaning written';
+  if (mw && !/^[a-z0-9][a-z0-9.-]*$/.test(change ?? '')) throw new Refusal(`needs-change (retry-safe): the route "meaning written" needs --change <name>, the change the owner approved. Nothing was committed.`);
+  if (!mw && change !== null) throw new Refusal(`bad-option (retry-safe): --change belongs to change.propose's route "meaning written" only. Nothing was committed.`);
   // 2. what decided it
   let dec; try { dec = decide(r, decided); } catch (e) { throw new Refusal(e.message); }
   // 3-5. the drafts, the checks, the fill (in memory)
-  const ad0 = admit({cwd, action, slug, route: r.name, routes: routes.map(x => x.name)});
+  const ad0 = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  // D9: the change's worktree, its folder's drafts and an approval commit already made
+  let wt = null, pc = null, approval = null;
+  if (mw) {
+    try { wt = worktreeVerify(repo, change); } catch (e) { throw new Refusal(`no-worktree (stop): ${e.message}. Run ./osgk worktree create ${change} first. Nothing was committed.`); }
+    try { pc = prepareChange({wt: wt.path, name: change, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+    approval = approvalCommit(repo, change, `refs/heads/change/${change}`);
+    if (!pc.files.length && !approval) throw new Refusal(`no-change-folder (stop): openspec/changes/${change}/ in ${wt.path} has nothing to commit and change/${change} has no approval commit. Write the change folder first. Nothing was committed.`);
+  }
   // 6. admission again
-  const ad = admit({cwd, action, slug, route: r.name, routes: routes.map(x => x.name)});
+  const ad = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad.ok) throw new Refusal(ad.message);
   if (ad.tip !== prep.tip) throw new Refusal(`changed (stop): the ideas tip moved while the route read its drafts. Run the command again. Nothing was committed.`);
-  // 7. the commit
+  // 7. the commit (for meaning written: commit 1 on change/<name>, then commit 2 on ideas)
   const out = [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}`);
-  let made = null;
-  if (!prep.files.length) out.push(`nothing committed: route "${r.name}" has no draft to commit.`);
+  let made = null, made1 = null;
+  if (mw) {
+    if (pc.files.length) {
+      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`});
+      try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      approval = made1;
+      out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
+    } else out.push(`approval commit found: ${approval} on change/${change}; no second one is made.`);
+    const filled = fillBecame(prep.files, change, approval);
+    out.push(filled ? `the became disposition's target now reads: change ${change} @ ${approval}` : `no became disposition drafted as "target: change ${change}" was found to fill.`);
+  }
+  if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added)});
-    let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+    let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
+      const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
+      if (e.refusal) throw new Refusal(e.message + stands); throw e;
+    }
     made = c.commit;
     out.push(`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `files: ${prep.files.map(f => f.path).join(', ')}`);
   }
@@ -107,7 +132,7 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
   // 8. what comes next
   if (r.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-  if (!ACTIONS.includes(r.to)) { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }
+  if (!ACTIONS.includes(r.to)) { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
   const b = doc.actions.find(x => x.id === r.to), ideas = ideasRead(repo);
   const ctx = resolveContext(b.fields.Context, {'idea-ledger': ideas ? readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`) : null});
   if (ctx !== 'same') { out.push(`needs-session (stop): ${r.to} runs in a ${ctx} session, and starting a session is not built (S). The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }

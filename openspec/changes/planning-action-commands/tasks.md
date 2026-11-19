@@ -174,7 +174,7 @@ return to the planner.
   under `.osgk-worktrees/`, with the exclude line and a clean
   `git status`, reusing on a second call and refusing a foreign
   checkout; `verify` and each of its refusals.
-- [ ] 4.2 Add `change.propose`'s route `meaning written` to the skeleton
+- [x] 4.2 Add `change.propose`'s route `meaning written` to the skeleton
   as design D9 gives it: `--change <name>`; `record-header --change`
   for the change ledger's origin entry under a `change.propose` label
   (design D7), accepted only inside that change's worktree; the route

@@ -519,8 +519,82 @@ await group(6, 'the follow-up draft line: written by point, done and drop when t
   return p;
 });
 
+// Group 7: change.propose's route `meaning written` (D9): the origin entry in the worktree, two commits, a second run, placement.
+const CH = await imp('bin/lib/chain.mjs');
+await group(7, 'change.propose\'s route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged', async () => {
+  const p = [];
+  const rec = (args, o) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], o);
+  const setup = n => {
+    const repo = scratchRepo(join(TMP, `g7-repo-${n}`)), ref = `sess-7-${n}`;
+    writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
+    const out = {cwd: repo}, f = x => join(repo, 'ideas/one', x);
+    rec(['--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--idea', 'one', '--action', 'idea.intent', '--route', 'pursue now', '--session', 's', '--base', 'abc1234', '--summary', 'the intent'], out);
+    rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--idea', 'one', '--action', 'idea.propose-sequence', '--route', 'single change', '--session', 's', '--base', 'abc1234', '--summary', 'one change', '--decision', 'single change', '--of', 'none'], out);
+    commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(f('idea.md'), 'utf8'), 'ideas/one/ledger.md': readFileSync(f('ledger.md'), 'utf8')}, 'records');
+    const env = labelled(join(TMP, `g7-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {repo, env, me: A.caller(env)};
+  };
+  const route = (s, o = {}) => { try { return AC.route({action: 'change.propose', routeName: 'meaning written', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), change: 'alpha', decided: {'single-change-or-sequence': 'single change'}, ...o}); } catch (e) { return {error: e.message}; } };
+  const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
+  const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
+    const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
+    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
+    const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
+    const d = rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha'], {env: s.env, cwd: s.repo});
+    return {wt, ok: w.ok && o.status === 0 && d.status === 0, err: `${o.err}${d.err}`.split('\n')[0]};
+  };
+  // from the primary checkout: commit 1 on change/alpha, commit 2 on ideas, the became target filled, the primary checkout unchanged
+  let s = setup('main'); const before = primarySnap(s);
+  let w = write(s);
+  expect(p, w.ok, `the drafts were not written: ${w.err}`);
+  let r = route(s);
+  const ap = G(s.repo, ['rev-parse', 'change/alpha']).trim(), m1 = G(s.repo, ['log', '-1', '--format=%B', ap]);
+  expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.write is not built yet\. The route is committed\./.test(r.output) && r.approval === ap, `meaning written: ${r.error ?? r.output}`);
+  expect(p, m1.includes('Osgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Decided: single-change-or-sequence=single change\nOsgk-Decided: approve-meaning=approve and start now\nOsgk-To: change.write\nOsgk-Target: change/alpha\n') && m1.includes('Osgk-Writes: change-ledger/origin'), `commit 1's message: ${m1}`);
+  const tree1 = G(s.repo, ['ls-tree', '-r', '--name-only', ap, 'openspec']).trim().split('\n');
+  expect(p, tree1.join() === 'openspec/changes/alpha/design.md,openspec/changes/alpha/ledger.md,openspec/changes/alpha/proposal.md' && G(s.repo, ['show', `${ap}:openspec/changes/alpha/ledger.md`]).includes('route: meaning written\n'), `commit 1 holds: ${tree1.join()}`);
+  const m2 = G(s.repo, ['log', '-1', '--format=%B', 'refs/heads/ideas']), led = G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']);
+  expect(p, r.commit === G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() && m2.includes('Osgk-Target: idea/one\n') && m2.includes('Osgk-Writes: idea-ledger/disposition') && led.includes(`target: change alpha @ ${ap}\n`) && led.includes('route: meaning written\n'), `commit 2: ${m2} ${led.slice(-400)}`);
+  expect(p, primarySnap(s) === before && G(s.repo, ['status', '--porcelain', '--untracked-files=all']) === '', 'the default branch, HEAD, the index or git status of the primary checkout changed');
+  expect(p, G(w.wt, ['status', '--porcelain']) === '', 'the worktree is not clean after commit 1');
+  // the approval commit read by chain-reader by its trailers (G17)
+  const ch = CH.chainRead(s.repo, 'change alpha', {defaultRef: 'main'});
+  expect(p, ch.change?.approval === ap && ch.change.proposal.changedSince === false, `chain-reader's approval commit: ${ch.change?.approval}`);
+  // a second run makes no second commit on change/alpha and nothing on ideas
+  r = route(s);
+  expect(p, !r.error && G(s.repo, ['rev-parse', 'change/alpha']).trim() === ap && r.commit === null && /approval commit found/.test(r.output), `a second run: ${r.error ?? r.output}`);
+  // from the worktree, with commit 2 refused the first time: commit 1 stands, and the second run makes only commit 2
+  s = setup('wt'); w = write(s);
+  const ideas0 = G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim();
+  r = route({...s, repo: w.wt}, {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': 'theirs\n'}, 'other'); }});
+  const ap2 = G(s.repo, ['rev-parse', 'change/alpha']).trim(), n1 = G(s.repo, ['rev-list', '--count', 'change/alpha']).trim();
+  expect(p, /^clash \(retry-safe\).*stands; run the route again to make only the commit on ideas\./.test(r.error ?? '') && G(s.repo, ['log', '-1', '--format=%B', ap2]).includes('Osgk-Route: meaning written'), `commit 2 refused: ${r.error ?? r.output}`);
+  G(s.repo, ['update-ref', 'refs/heads/ideas', ideas0]);
+  r = route({...s, repo: w.wt});
+  expect(p, !r.error && G(s.repo, ['rev-parse', 'change/alpha']).trim() === ap2 && G(s.repo, ['rev-list', '--count', 'change/alpha']).trim() === n1 && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${ap2}`), `the second run from the worktree: ${r.error ?? r.output}`);
+  // refusals: no --change; no worktree; another change's files in the worktree; an origin entry for another change; another checkout
+  s = setup('refuse');
+  r = route(s, {change: null});
+  expect(p, /^needs-change \(retry-safe\)/.test(r.error ?? ''), `no --change: ${r.error ?? r.output}`);
+  r = route(s);
+  expect(p, /^no-worktree \(stop\)/.test(r.error ?? ''), `no worktree: ${r.error ?? r.output}`);
+  w = write(s); mkdirSync(join(w.wt, 'openspec/changes/beta'), {recursive: true}); writeFileSync(join(w.wt, 'openspec/changes/beta/x.md'), 'x\n');
+  const tipA = G(s.repo, ['rev-parse', 'change/alpha']).trim(), tipI = G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim();
+  r = route(s);
+  expect(p, /^worktree-holds-other \(stop\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'change/alpha']).trim() === tipA && G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() === tipI, `another change's files: ${r.error ?? r.output}`);
+  rmSync(join(w.wt, 'openspec/changes/beta'), {recursive: true});
+  const lf = join(w.wt, 'openspec/changes/alpha/ledger.md'); writeFileSync(lf, readFileSync(lf, 'utf8').replace('change: alpha\n', 'change: gamma\n'));
+  r = route(s);
+  expect(p, /^entry-elsewhere \(retry-safe\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'change/alpha']).trim() === tipA, `an origin entry for another change: ${r.error ?? r.output}`);
+  const other = join(TMP, 'g7-other'); G(s.repo, ['worktree', 'add', '-q', '-b', 'change/zeta', other]);
+  r = route({...s, repo: other});
+  expect(p, /^wrong-checkout \(stop\)/.test(r.error ?? ''), `another worktree: ${r.error ?? r.output}`);
+  return p;
+});
+
 // Group 10: record-header and follow-up add under a label (D7).
-await group(10, 'record-header under a label: the header from the label, an option the label supplies refused, route pending; outside a session as before', async () => {
+await group(10, 'record-header under a label: the header from the label, an option the label supplies refused, route pending, --change in the worktree; the approval commit read by chain-reader; outside a session as before', async () => {
   const p = [], repo = scratchRepo(join(TMP, 'g10-repo')), tip = G(repo, ['rev-parse', 'ideas']).trim();
   const env = labelled(join(TMP, 'g10-sessions'), 'sess-10', {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
   const file = join(repo, 'ideas/one/idea.md'); mkdirSync(dirname(file), {recursive: true});
@@ -545,6 +619,15 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/record.mjs', ['write', ...origin.map(x => x === ledger ? ledgerW : x)], {env: envP, cwd: wt});
   const o = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8') : '';
   expect(p, r.status === 0 && o.includes('change: c\n') && o.includes('idea: one\n') && o.includes('action: change.propose\n') && o.includes('session: sess-10p\n') && o.includes('route: pending\n'), `the origin entry under change.propose: ${r.err.split('\n')[0]} ${o.split('\n').slice(0, 8).join(' | ')}`);
+  // the approval commit, read by chain-reader by its trailers (G17): unknown before, the trailer commit after
+  G(wt, ['add', '-A']); G(wt, ['commit', '-q', '-m', 'origin, no trailers']);
+  let cr = nodeRun('bin/chain-reader.mjs', ['change c', '--repo', repo, '--default', 'main', '--json'], {cwd: repo});
+  expect(p, cr.status === 0 && JSON.parse(cr.out).change.approval === null, `chain-reader before the trailers: ${cr.status} ${cr.err.split('\n')[0]}`);
+  writeFileSync(join(wt, 'openspec/changes/c/proposal.md'), 'p\n'); G(wt, ['add', '-A']);
+  G(wt, ['commit', '-q', '-m', 'meaning written\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/c\n']);
+  const apc = G(wt, ['rev-parse', 'HEAD']).trim();
+  cr = nodeRun('bin/chain-reader.mjs', ['change c', '--repo', repo, '--default', 'main'], {cwd: repo});
+  expect(p, cr.status === 0 && cr.out.includes(`approval commit: ${apc.slice(0, 9)}`), `chain-reader does not report the approval commit: ${cr.out.split('\n').find(l => /approval/.test(l))} ${cr.err.split('\n')[0]}`);
   r = nodeRun('bin/record.mjs', ['write', ...base.map(x => x === file ? join(repo, 'ideas/one/x.md') : x), '--change', 'c'], {env: envP, cwd: wt});
   expect(p, r.status === 1 && /header-from-label/.test(r.err), '--change for a record other than the change ledger is not refused');
   // outside a session, as before

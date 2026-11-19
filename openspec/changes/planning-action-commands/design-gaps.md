@@ -90,3 +90,45 @@ session interface's later item.
   `openspec new change <name>`, to be run inside the new worktree; no
   preflight runs.
 - **Suggested destination:** C4.
+
+## G8. The label when an idea becomes a change
+
+- **Passage:** F, `change.write`, admission (the next action's command
+  rewrites the label for the change).
+- **Case:** after `meaning written` the session's label still reads
+  `target: idea <slug>`, `action: change.propose`; nothing built here
+  moves it to the change.
+- **Interim behaviour:** the label is left as it is; the route's output
+  says `change.write` is not built.
+- **Suggested destination:** C4, with `change.write`'s admission.
+
+## G9. `openspec-preflight` is not run at `change.propose`
+
+- **Passage:** F, `change.propose`, `write-meaning`; the bootstrap
+  preflight (`openspec-preflight`).
+- **Case:** the preflight is not built, so neither `worktree create` nor
+  the route checks the OpenSpec runtime before the change folder is made
+  and committed.
+- **Interim behaviour:** no preflight runs (see also G7).
+- **Suggested destination:** C4.
+
+## G10. The targets of the `blocked` and `findings` routes are not built
+
+- **Passage:** schema preamble routes `blocked` and `findings`, both to
+  `review.dispose`.
+- **Case:** `review.dispose` is not built.
+- **Interim behaviour:** the route is committed and the command prints
+  `not-built (stop): osgk review.dispose is not built yet. The route is
+  committed.`
+- **Suggested destination:** C4.
+
+## G11. `follow-up done` at `write-meaning` names the origin entry
+
+- **Passage:** F, `change.propose`, `write-meaning` ("run `osgk
+  follow-up done <id>`, naming the new change and its commit").
+- **Case:** at that step the change's commit does not exist yet; the
+  route makes it afterwards.
+- **Interim behaviour:** the agent names the change ledger's origin
+  entry as what carried the follow-up out, which F allows in place of a
+  commit.
+- **Suggested destination:** C4.
