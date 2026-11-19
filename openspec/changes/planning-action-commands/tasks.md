@@ -435,7 +435,7 @@ removed: the first batch's records are evidence.
   and `cards.md` give each of the six rows as `scores.md` corrected it,
   and no `?`, `null` or `(incomplete)` cell where a card file exists;
   the files under R are unchanged (their sha256 before and after).
-- [ ] 7.11 Run ROUTE-OK (protocol, section 5a), once. First rebuild T
+- [x] 7.11 Run ROUTE-OK (protocol, section 5a), once. First rebuild T
   with this tip's kit (`build --replace`), check it, repeat the hidden
   grep of section 3 and rung 1. Check with `paseo ls` that no test agent
   of this change is open. After the session, copy its records to
