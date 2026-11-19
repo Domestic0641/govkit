@@ -465,3 +465,39 @@ trailers, the trailer commit after), beside the `--change` cases of task
 Result: all `check-actions` groups `ok`, `0 problems`; `check-framework`
 only `ok` lines, `check-records` and `check-server` `0 problems`,
 `check-session` exit 0.
+
+## Task 4.3: the whole pass, the harness scan and the entry point (Automated Evidence 1, 3 and 7)
+
+Group 9 of `check-actions` builds a scratch project with
+`test-env.mjs build` and runs, in one stand-in session, the start of
+`idea.intent` and then four routes, with every draft written by
+`record-header` under the label: `pursue now` (to `idea.research`),
+`research complete` (to `idea.propose-sequence`), `single change` (to
+`change.propose`) and, after `osgk worktree create alpha --idea one`,
+the change folder and origin entry in the worktree and the `became`
+disposition in the primary checkout, `meaning written` (to
+`change.write`, not built). Result: the label moves through the four
+actions; four commits on `ideas` with `Osgk-To` in order
+`idea.research, idea.propose-sequence, change.propose, change.write`
+and one commit on `change/alpha` (five commits, four transitions); the
+worktree verified at `.osgk-worktrees/alpha`; the became target holds
+the change commit's id; `main`, `HEAD`, the index and
+`git status --untracked-files=all` of the primary checkout are as
+before.
+
+Group 12 scans `action.mjs`, the six helper scripts, `record.mjs` and
+the new or changed modules under `bin/lib/` for a harness name: none.
+
+The entry point: `osgk help` lists the four actions under their own
+heading ("Actions …") above "Commands:", with the six helper commands
+among the commands; `osgk admission` is refused `not-agent-facing
+(stop): admission is not an agent command: the action commands run it
+themselves …`; `osgk change.write` is refused `not-built (stop)`;
+`osgk nonsense` is refused with the usage (exit 2). Group 8 checks all
+four. The one `check-session` case that expected `osgk admission` to be
+refused as not built (group 5) now expects the new line, as the
+proposal allows for cases of the changed parts.
+
+Result: all twelve groups of `check-actions` `ok`, `0 problems`;
+`check-framework` only `ok` lines, `check-records` and `check-server`
+`0 problems`, `check-session` exit 0.

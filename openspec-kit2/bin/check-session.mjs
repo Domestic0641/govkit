@@ -321,7 +321,7 @@ await group(5, 'the entry point: every command of the table answers, and the thr
   r = osgk(['change.write']);
   expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.write is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk admission is not built yet.', `an F command not built: ${r.status} ${r.err.trim()}`);
+  expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
   expect(p, r.status === 2 && r.err.startsWith('unknown-command (retry-safe)') && r.err.includes('usage: osgk'), `an unknown name: ${r.status} ${r.err.split('\n')[0]}`);
   if (!NOT_YET.has('session')) { r = osgk(['session', 'start']); expect(p, r.status === 1 && /^not-built \(stop\)/.test(r.err), `osgk session start is not refused as not built: ${r.err.split('\n')[0]}`); }

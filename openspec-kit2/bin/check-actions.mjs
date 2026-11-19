@@ -412,6 +412,11 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, ep.status === 0 && ep.stdout.trim() === place, `osgk worktree path: ${ep.status} ${ep.stdout}${ep.stderr}`);
   const tc = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'target-creation-check', 'change', 'open', '--repo', repo], {encoding: 'utf8', env: cleanEnvG8()});
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
+  const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
+  const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
+  expect(p, cw.status === 1 && /^not-built \(stop\): osgk change\.write is not built yet\./.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
 });
 
@@ -659,6 +664,67 @@ await group(11, 'the install and the test environment: .gitignore lines, reset r
   expect(p, three.every(n => bad[n] === false), `check after a run: ${JSON.stringify(bad)}`);
   TE.reset(dest, {env});
   expect(p, three.every(n => lines()[n] === true) && !existsSync(join(dest, '.osgk-worktrees')) && G(dest, ['for-each-ref', '--format=%(refname:short)', 'refs/heads']).trim() === 'main', `after reset: ${JSON.stringify(lines())}`);
+  return p;
+});
+
+// Group 9: one whole pass of the four actions on a scratch project built by test-env.mjs, drafts written by record-header (D13).
+await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequence and change.propose on a built project; four transitions, five commits, D9\'s placement', async () => {
+  const p = [], TE = await imp('bin/test-env.mjs');
+  const src = scratchRepo(join(TMP, 'g9-src')), dest = join(TMP, 'g9-dest');
+  TE.build({source: src, at: G(src, ['rev-parse', 'main']).trim(), dest});
+  const stub = join(TMP, 'g9-openspec'); writeFileSync(stub, `#!/usr/bin/env node
+const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[]}));process.exit(0)}
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+`); chmodSync(stub, 0o755);
+  const ref = 'sess-9', env = {...labelled(join(TMP, 'g9-sessions'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, dest), OSGK_OPENSPEC_CLI: stub};
+  const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+  const me = A.caller(env), find = () => ({planner: null, sessions: []});
+  const snap = () => [G(dest, ['rev-parse', 'main']), G(dest, ['symbolic-ref', 'HEAD']), G(dest, ['ls-files', '-s']), G(dest, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
+  const before = snap(), main0 = G(dest, ['rev-parse', 'main']).trim();
+  const rec = (args, cwd = dest) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env, cwd});
+  const go = (action, routeName, o = {}) => { try { return AC.route({action, routeName, cwd: dest, env, me, find, ...o}); } catch (e) { return {error: e.message}; } };
+  const labelNow = () => A.currentState(me, env).state?.label?.action;
+  const f = x => join(dest, 'ideas/one', x), steps = [];
+  try { AC.start({action: 'idea.intent', slug: 'one', cwd: dest, env, me, find}); } catch (e) { p.push(`the start of idea.intent: ${e.message}`); return p; }
+  // 1. idea.intent → idea.research
+  let w = rec(['--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent']);
+  let r = go('idea.intent', 'pursue now'); steps.push(['idea.intent', w.status, r.error ?? null, r.commit, labelNow()]);
+  // 2. idea.research → idea.propose-sequence
+  w = rec(['--file', f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan']);
+  r = go('idea.research', 'research complete'); steps.push(['idea.research', w.status, r.error ?? null, r.commit, labelNow()]);
+  // 3. idea.propose-sequence → change.propose
+  w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none']);
+  r = go('idea.propose-sequence', 'single change'); steps.push(['idea.propose-sequence', w.status, r.error ?? null, r.commit, labelNow()]);
+  // 4. change.propose → change.write: the worktree, the change folder, the origin entry, the became disposition, the route
+  const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest});
+  const wt = join(dest, '.osgk-worktrees/alpha'), F = join(wt, 'openspec/changes/alpha');
+  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
+  const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], wt);
+  w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha']);
+  r = go('change.propose', 'meaning written', {change: 'alpha', decided: {'single-change-or-sequence': 'single change'}});
+  steps.push(['change.propose', wc.status + o.status + w.status, r.error ?? null, r.commit, labelNow()]);
+  const want = [['idea.intent', 'idea.research'], ['idea.research', 'idea.propose-sequence'], ['idea.propose-sequence', 'change.propose'], ['change.propose', 'change.propose']];
+  steps.forEach((st, i) => expect(p, st[1] === 0 && st[2] === null && st[3] && st[4] === want[i][1], `step ${i + 1} (${st[0]}): ${JSON.stringify(st)}`));
+  expect(p, /not-built \(stop\): osgk change\.write is not built yet/.test(r.output ?? ''), `the last route: ${r.error ?? r.output}`);
+  // four transitions and five commits: four on ideas, one on change/alpha
+  const onIdeas = G(dest, ['log', '--format=%B%x1e', 'refs/heads/ideas']).split('\x1e').map(x => x.trim()).filter(Boolean);
+  const tos = onIdeas.map(m => m.match(/^Osgk-To: (.+)$/m)?.[1]).reverse();
+  expect(p, onIdeas.length === 4 && tos.join() === 'idea.research,idea.propose-sequence,change.propose,change.write', `ideas commits: ${onIdeas.length}, to ${tos.join()}`);
+  const onChange = G(dest, ['rev-list', `${main0}..refs/heads/change/alpha`]).trim().split('\n').filter(Boolean);
+  expect(p, onChange.length === 1 && G(dest, ['log', '-1', '--format=%B', 'refs/heads/change/alpha']).includes('Osgk-Target: change/alpha'), `change/alpha commits: ${onChange.length}`);
+  // D9's placement: the worktree under .osgk-worktrees/, the default branch and the primary checkout unchanged
+  let v = null; try { v = CP.worktreeVerify(dest, 'alpha'); } catch (e) { v = {error: e.message}; }
+  expect(p, v.path === wt && G(dest, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${onChange[0]}`), `placement: ${JSON.stringify(v)}`);
+  expect(p, snap() === before, 'the default branch, HEAD, the index or git status of the primary checkout changed');
+  return p;
+});
+
+// Group 12: no harness name in the new scripts and modules (as C3a's group 9).
+await group(12, 'no harness name in the new scripts and modules', async () => {
+  const p = [];
+  const scan = ['action.mjs', 'active-changes.mjs', 'project-context.mjs', 'active-change-paths.mjs', 'openspec-show.mjs', 'target-creation-check.mjs', 'worktree.mjs', 'record.mjs'].map(f => `bin/${f}`)
+    .concat(['admission.mjs', 'action-start.mjs', 'delivery.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
+  for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_|\bpi\//i.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
   return p;
 });
 

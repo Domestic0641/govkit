@@ -193,7 +193,7 @@ return to the planner.
   because the change's commit does not exist yet. Add group 7
   and the rest of group 10. Proof (Automated Evidence 7): group 7 passes;
   `chain-reader` reports the approval commit; `check-records` is clean.
-- [ ] 4.3 Add groups 9 and 12 to `check-actions`: the whole pass of the
+- [x] 4.3 Add groups 9 and 12 to `check-actions`: the whole pass of the
   four actions on a scratch project built by `test-env.mjs`, with drafts
   written through `record-header`; and the scan for a harness name in
   the new scripts and modules. Finish `osgk help` (the actions under
