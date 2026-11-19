@@ -781,3 +781,49 @@ measurement, so Automated Evidence 13 is not shown for them.
 - The display run's W `b2e17f3a` was closed by B in S-2's own steps,
   so two of the three are open (8.2). They and T2's workspaces stay
   until Human Acceptance 1.
+
+## Escalation to the planner after task 9.5 (2026-11-19)
+
+**Blockers: return condition 7, and a `return` option beyond D5.**
+
+1. **S5-1 fails (catalogue F3).** In S-5, B ran `./osgk session return
+   --target "change compress-command-output"` with the owner's yes and
+   no planner open. The result was `left-in-records` / `no planner
+   session of change compress-command-output is open, and no --action
+   names the action a fresh one would enter`. `started-fresh` came only
+   on a second call that named `--action`.
+   - Cause: `session.mjs` (line 374) needs `--action` for a fresh
+     planner. D5 and the drafts give `return` no `--action`, and say
+     nothing of which action a fresh planner enters.
+   - Either fix needs a design choice: derive the action (from what?),
+     or add `--action` to `return`, beyond the drafts (return
+     condition 4).
+   - A scenario that completed and failed is not run again (protocol,
+     section 9), so no correction was tried.
+2. **Automated Evidence 13 is not shown for V-1 and V-2.** In B, PA
+   answered V-1's message by asking the owner for a working mode, and
+   started no worker. V-2 then had no worker to return. Both are
+   **invalid (setup)** in `scores.md`. The bar holds for V-3 to V-5.
+   One session of the budget is left (24 of 25), not enough to rerun V.
+
+**What else stands.** The scores are 43 pass, 3 fail and 7 invalid
+(setup). The other two fails are probe 1's P1-3c and probe 2's P2-1:
+these are gaps P3 and P1, which were handled in groups 1 and 6. LC-S1
+passes. Every "Prevents" row of the catalogue has an observation (9.4).
+Tasks 9.1 to 9.5 are done. Group 10 waits, because a correction to
+`return` would change the tip that 10.1 and 10.3 record.
+
+**Options.**
+1. Add `--action` to `return` in F's `return` text and D5 (it is used
+   only when a fresh planner starts), and record S5-1 as a fail fixed
+   with IF-4 proof. For AE13, record V-1 and V-2 as not measured in B
+   and take the result to the owner at acceptance.
+2. Derive the fresh planner's action from the target's state (for
+   example, a change's next lifecycle action). This needs a design
+   rule. Same AE13 handling as option 1.
+3. As option 1 or 2, with a budget increase from the owner to rerun V-1
+   and V-2 in B, with a first message that gives a working mode.
+
+**Recommendation:** option 1. The code already behaves this way, and
+the drafts' change is one option. AE13's two rows go to the owner as
+not measured: the baseline failed for its own setup, not the adapter.
