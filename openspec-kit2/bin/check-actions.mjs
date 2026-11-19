@@ -344,7 +344,7 @@ function routeCardCases(big) {
   const state = () => JSON.stringify([G(repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(repo, 'ideas/one/idea.md'), 'utf8'), A.currentState(me, env).state?.label ?? null, readdirSync(dir).sort()]);
   const cut = (t, f) => f(t.split('\n').slice(0, -1)).join('\n') + '\n';
   const HEAD = `card-not-read (retry-safe): this route needs the whole card in the session, and 1 of its ${card.parts} parts are missing or cut.`;
-  const TAIL = 'Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.';
+  const TAIL = 'Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.';
   const K2 = k(parts[1]);
   expect(p, card.parts >= 3, `the card for the route's check has ${card.parts} parts`);
   const refusals = [

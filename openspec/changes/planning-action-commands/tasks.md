@@ -415,7 +415,7 @@ removed: the first batch's records are evidence.
   cases and the passage, in `evidence.md`. If a result is written only
   after the next call may start, stop and return to the planner before
   ROUTE-OK (return condition 11).
-- [ ] 7.9b Change the last line of the refusal `card-not-read` to the
+- [x] 7.9b Change the last line of the refusal `card-not-read` to the
   words design D10 now gives (Plan Review round 11): the route is run
   again by itself, after the parts' output has come back. Update the
   checker cases that read the line. Make the driver's reading (task

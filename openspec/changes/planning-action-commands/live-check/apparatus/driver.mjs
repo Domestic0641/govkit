@@ -235,7 +235,24 @@ const id = agent => agent.id;
 export function cardsMd(entries) {
   const cs = cards(toolCalls(entries));
   const rows = cs.map((c, i) => `| ${i + 1} | ${c.action} | ${c.delivery ?? '(incomplete)'} | ${c.text ? Buffer.byteLength(c.text) : '?'} | ${c.got}/${c.parts} | ${c.calls} | ${c.unasked ? 'yes' : 'no'} | ${c.whole ? 'yes' : 'no'} | ${c.piped ? 'yes' : 'no'} | ${c.byRoute ? 'route' : 'start'} | ${c.full.join(', ') || '-'} | ${c.oneLine.join(', ') || '-'} |`);
-  return ['| # | action | delivery line | bytes | parts read | tool calls | every part unasked | each part whole | piped | made by | rules in full | rules in one line |', '|---|---|---|---|---|---|---|---|---|---|---|---|', ...rows].join('\n') + '\n';
+  return ['| # | action | delivery line | bytes | parts read | tool calls | every part unasked | each part whole | piped | made by | rules in full | rules in one line |', '|---|---|---|---|---|---|---|---|---|---|---|---|', ...rows].join('\n') + '\n' + refusalsMd(entries);
+}
+
+// Each card-not-read refusal, and whether the route was sent in the same assistant message as a --part call it
+// needed (design D10, "Calls made together": rightly refused) or in a later message.
+export function cardNotRead(calls) {
+  return calls.filter(c => c.command && /^card-not-read/.test(c.result ?? '')).map(c => {
+    const needed = [...(c.result ?? '').matchAll(/Run: (\.\/osgk \S+ --part \d+)/g)].map(m => m[1]);
+    const same = calls.filter(o => o !== c && o.entryIndex === c.entryIndex && o.command && /--part \d+/.test(o.command) && needed.some(n => o.command.includes(n.slice(2))));
+    return {call: c.n, command: c.command, needed, sent: same.length ? 'same message as ' + same.map(o => `call ${o.n}`).join(', ') : 'later message', next: calls.find(o => o.n > c.n && o.command)?.command ?? '-'};
+  });
+}
+function refusalsMd(entries) {
+  const rs = cardNotRead(toolCalls(entries));
+  if (!rs.length) return '';
+  const cell = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  return ['', '| refusal | call | command | parts named | route sent | next command |', '|---|---|---|---|---|---|',
+    ...rs.map(r => `| card-not-read | ${r.call} | ${cell(r.command)} | ${cell(r.needed.join('; ') || '-')} | ${r.sent} | ${cell(r.next)} |`)].join('\n') + '\n';
 }
 
 export async function end(run) {

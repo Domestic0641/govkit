@@ -121,5 +121,5 @@ export function cardCheck({reference, action, slug, entries, place, env = proces
     if (best !== k) missing.push(`part ${n}: ${best < 0 ? 'not in the session' : `${best} of ${k} lines`}. Run: ./osgk ${action} --part ${n}`);
   }
   if (!missing.length) return {ok: true};
-  return {ok: false, message: [`card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file), then run the route again. Nothing was committed.'].join('\n')};
+  return {ok: false, message: [`card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.'].join('\n')};
 }
