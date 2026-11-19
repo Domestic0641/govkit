@@ -553,3 +553,16 @@ presiding session ran and saw.
   `bin/session-label.mjs` (3 lines) only; the manifest installs no
   `docs/` file. So the counted runs ran on a kit that differs from the
   delivered one only in CR1's help handling and the merged import.
+
+## Human Acceptance 1 (2026-11-19)
+
+- **Result: passed.** After Change Review round 2 returned the delivery
+  stable at `8cd3e6719` (`findings.md`, round 2), the owner was shown the
+  table of the three runs with both verdicts and the limits of the
+  check, what was built, the adapter corrections, the review
+  corrections, the open gaps and what is left on the host, and was asked
+  one question: accept the delivery and approve completion.
+- **The owner's answer:** "Appprve and complete".
+- **Limitation:** the owner accepted from the summary. Whether the owner
+  opened the test checkout's project in Paseo is not recorded.
+- The same answer approves Change Complete.
