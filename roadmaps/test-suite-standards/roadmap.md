@@ -430,7 +430,7 @@ Item 4 is delivered in two parts. On 2026-11-16 the owner replaced
 
 #### Item 4b - timeout ceiling and large-test disposal
 
-- **Status:** Proposed; waits for dagster-etl's audit.
+- **Status:** Done; [timeout-excludes-lock-waits](../../openspec/changes/archive/2026-11-19-timeout-excludes-lock-waits/).
 - **Outcome:**
   - The integration-check `timeout` gets a 5-minute default, a 10-minute
     ceiling and a distinct timed-out result. Lock waiting is either taken

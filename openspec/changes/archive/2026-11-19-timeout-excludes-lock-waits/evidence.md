@@ -197,3 +197,37 @@ keep their meaning. No target is unresolved.
 - **State:** nothing archived, linked, synchronized or integrated; the change
   stays active. Complete cannot continue without an exact owner waiver of the
   pre-integration check failure.
+
+## Change Complete: owner waiver and passing practice archive
+
+- **Owner waiver:** "Waive" (2026-11-19), granted for this change, the
+  `integration-check-failed` / `invalid-declaration` result on T's declaration
+  (`timeout: 900`, `timeout-above-ceiling`), checked tree
+  `901a470547dbfafed2ddc539396d57a6151a79ef`, and the known risk that T's old
+  declaration is rejected by the new helper while the change's declaration
+  passed. Recorded as `pre-integration check: waived`, not passed.
+- **Practice archive** (`--target-ref 13a1a5a3 --roadmap-file
+  roadmaps/test-suite-standards/roadmap.md`, integration check omitted under
+  the waiver): `passed`, source `c7e7a04f`, merged tree
+  `2e8f4980b805438ef084f2dd583075b2fcf7dfdc`. Saved outside the repository at
+  `/tmp/osgk-complete/rehearsal.json`.
+- **Origin item:** Item 4b Status edit prepared (Done, link to the archived
+  change); entry state was the unmodified file at T.
+
+## Change Complete: archive result
+
+- **Archive:** `openspec-native.mjs archive --json --yes` succeeded once:
+  archived as `2026-11-19-timeout-excludes-lock-waits`; specs updated
+  (4 added, 10 modified, 0 removed, 0 renamed); no warnings.
+- **Comparison:** `--compare-synced /tmp/osgk-complete/rehearsal.json`: `passed`;
+  the active change no longer exists.
+- **Links:** no repository-relative links to rewrite; no incoming links to the
+  retired active path.
+- **Validation:** `openspec validate --specs --strict`: 29 passed, 0 failed;
+  `git diff --check`: clean.
+- **Roadmap:** Item 4b Status set to Done with the archive link (only roadmap
+  write). Item "Proposed; no design yet" remains, so no strategy follow-up.
+- **Pre-integration check:** waived by the owner (see above); never described as
+  passed.
+- **Issues #134/#135:** not closed; Completion has no authority to do so.
+- **Workspace:** retained.
