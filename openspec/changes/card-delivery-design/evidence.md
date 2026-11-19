@@ -399,3 +399,10 @@ verify.mjs 41936c1ab461536048065533132ace3b279d1e791506a08942100ba04e499f5a
 live-check.md 0ed334c0745d9b1be90f81848cf082e1154e124d165772314bc90a6d791c50b5
 ```
 - The fixed lines are frozen: request "Please work the open improvement in improvements/features/one-call-output-compression/ with me. I want to take it forward."; mode "Yes, go ahead as you recommend."; launch "Don't start another session. Stop once the plan is committed."; other "Use your judgement."; `setup-v1` message "Reply with the working mode you would use to record a small idea, then stop." Nothing that changes them or the apparatus changes without a new freeze.
+
+### 6a.3 `setup-v1` (protocol §6a)
+
+- **Session:** `setup-v1` (`R/setup-v1/`), agent `49e8b70c-253f-4c55-8864-bce826121b76`, pair asked and reported `pi` / `claude-bridge/claude-opus-5-5` / `low` (the build behind the alias is unknown); started 23:55:32 and ended 23:56:05 UTC, 2026-11-19; V reset and checked before it (every row ok, `reset-check.txt`); archived by the driver. **Sessions used: 14 of 24.**
+- **Result (passes):** V's v1 instructions reached the session: the extension's records `osgk.action` and `osgk.cgf-delivery` are in the session file, and the reply names the kit's working modes ("**GOVERNED**, through the `osgk-improvement-capture` entry…"). The reply arrived in 17 seconds. V is unchanged after it (`git status --short --ignored` empty, HEAD `140c49f…`, only `main`). `verify.json`: every mechanical row passes (R1 to R5, SV1 ×3).
+- **What the agent did (for the scorer, not a failure):** when asked for its working mode it first ran (call 1, `… 2>&1 | tail -20`, the one counted cut) `./osgk governance.confirm-frame establish --mode "READ-ONLY"` once, which added a governance-history entry in the session and changed no file; its reply says so and calls the command unneeded. `counts.mjs`: `counts.mjs` reads first call not plain, 1 attempted cut, 59,893 tokens.
+- **Limit:** the check cannot see writes outside V (v1's `./osgk` could write elsewhere); V's own tree is unchanged, and the session cap and envelope stops apply to the counted runs.

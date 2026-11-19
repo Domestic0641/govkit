@@ -204,7 +204,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
   `evidence.md`: `counts.mjs` on a-3 and a-4 gives what task 3.2 gave;
   V's reset leaves `git status` empty and only `main`. Commit; record the
   freeze for the v1 runs.
-- [ ] 6a.3 `setup-v1` (protocol §6a). A failure returns to the planner
+- [x] 6a.3 `setup-v1` (protocol §6a). A failure returns to the planner
   (protocol §11).
 - [ ] 6a.4 Counted runs `v-1`, `v-2`, then `k-1`, `k-2`, one at a time, then `counts.mjs` on
   each and compact records in `evidence.md` (AE 8). Score nothing.
