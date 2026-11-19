@@ -158,6 +158,20 @@ adopts that design.
   closed targets for the owner. C6 now names that part, proves it, and
   adds the same list on request between integrations. The reasons are
   in the [review record](review.md).
+- **Owner, 2026-11-19, after C3b's acceptance.** C3b's live runs showed
+  that agents cut a card's output on their first call in every run, and
+  that the cards reached the sessions whole in the second batch only
+  because the command refused a cut call. During the change the owner
+  asked for the delivery to be reassessed and gave direction for it: it
+  must be portable to Pi and Claude Code; "still better to have the
+  rules loaded once and then reloaded only when needed"; and "there can
+  be a summary of the overall action and its stpes... at the top. then
+  it has to \"route\" through each step it get the next". After
+  acceptance the owner asked whether an instruction in the standing
+  instructions had been tried; it had not. The owner approved a new
+  item, W3, before Sb, which compares the delivery designs in live runs
+  and builds the chosen one. The sequence is now sixteen changes. The
+  reasons are in the [review record](review.md).
 
 ## Principles
 
@@ -275,9 +289,9 @@ are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R. On 2026-11-19 S was split into Sa and Sb;
 where an earlier entry or a design text names S, it means both.
 
-The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, Sb, C4, E, C5,
-C6, R2, C9, C7. C3 was split into C3a and C3b on 2026-11-18, and S into
-Sa and Sb on 2026-11-19. Sa can run alongside C3b; Sb follows both. C2 can
+The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, Sb, C4, E, C5,
+C6, R2, C9, C7. W3 was added on 2026-11-19, after C3b's runs. C3 was split into C3a and C3b on 2026-11-18, and S into
+Sa and Sb on 2026-11-19. Sa can run alongside C3b; W3 follows C3b, and Sb follows Sa and W3. C2 can
 start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
 although the owner asked for the catalogue as the runtime's first step,
 because P edits the same text and decides where the Git facts are read.
@@ -297,7 +311,7 @@ Where each part of conversion handoff item 44 goes:
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
 
 Every item that builds a command (C2, C3a, C3b, Sa, Sb and later) has the command
-print, when it is used, the part of its Definition that a card does not
+print (how a card and its rules reach the session is W3's to settle), when it is used, the part of its Definition that a card does not
 show, the how-to text W1 moved into it, and each rule it delivers. The
 same item removes the command's "**Not built yet.**" paragraph (W1,
 design D5 and D6; [W2's input](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
@@ -755,6 +769,31 @@ section 3).
   review). If it does not, the legend or an equivalent is restored.
   The runs also revisit printing a rule once per session, with further
   testing on the real detection, as the owner asked at W2's acceptance.
+- **Result (2026-11-19):**
+  - The commands, admission, the label, the filled card, the route
+    commits and the placement are built and checked without a model.
+  - The first batch of live runs missed every bar. In the second batch
+    the end-to-end run passed 2 of 2, on the owner's reading that detail
+    added inside the approved meaning does not fail it.
+  - The vague-request run stands as passed on the owner's reading of its
+    three runs; the scorer counted one valid run of three.
+  - Printing lost rules again after a compaction was not shown in a
+    valid live run: the agent read its card again unasked.
+  - No whole card fits one tool result on the test pair, so every card
+    is printed in parts of at most 40,000 bytes. Every session's first
+    call cut the output. The command now refuses a cut call
+    (`output-cut`), and a route is refused when a part was never fetched
+    (`card-not-read`). Both are proven on Pi only.
+  - The numbers and the owner's ideas for delivery are in the change's
+    two follow-up files, [smaller cards](../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-smaller-cards.md)
+    and [managed rule context](../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-managed-rule-context.md).
+    W3 takes them up.
+  - The change's sixteen [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md) carry
+    suggested destinations. G4, G7 to G11, G14 and G15 are listed under
+    C4, G1 and G6 under Sb, G3 under R2 and G16 under W3. G12 and G13
+    concern another harness's adapter, which no item builds. G2 and G5
+    name `checkpoint-publish`, which no item names yet; they stay open
+    in the gaps file.
 
 ### Sa. The session interface and the Paseo adapter
 
@@ -833,6 +872,62 @@ section 3).
     design as a gap;
   - the static check finds no harness name in any rule or command text.
 
+### W3. Card delivery after C3b's runs
+
+- **Status:** Proposed.
+- **Outcome:** One design for delivering a card and its rules is chosen
+  on evidence from live runs and built into the four planning commands,
+  so that a card reaches the agent whole without relying on the refusal
+  of a cut call. The item compares, each in live runs in the test
+  environment:
+  1. **A standing instruction.** One line in the static rule block of
+     `AGENTS.md` that `./osgk` commands are run plainly and never piped,
+     cut or redirected; tested with the refusal and without it.
+  2. **Rules by name.** The card names its rules and prints none in
+     full; the agent fetches a rule with `osgk rule` when it needs it.
+     The four cards are then 19 to 31 KB and fit one tool result.
+  3. **An outline, then one step at a time** (the owner's idea). The
+     first call prints a summary of the action and its steps; each step
+     is fetched in turn. Steps are 0.2 to 4.3 KB; the largest step with
+     the rules new to the session is 15 to 35 KB.
+  4. **Rules loaded once and reloaded only when needed** (the owner's
+     words), put into the session by the harness and not by a tool
+     result: on Pi, a message the extension sends; on Claude Code, the
+     equivalent the item names.
+
+  The designs may be combined. The owner chooses from the results, and
+  the choice is drafted as a change to the design text (W1's delivery
+  design, D3) and brought to the owner before it is built. The item also
+  decides, with reasons, whether printing lost rules again after a
+  compaction is kept, and settles C3b's gap G16 (a route's card check
+  does not make the agent read the card before its first steps).
+- **Why here:** Sb, C4, C5 and C6 each build commands that print cards,
+  and each proves itself in live runs. The delivery they build on is
+  settled first.
+- **Dependencies:** C3b; W1 and W2 for the delivery design and the
+  renderer.
+- **Boundaries:**
+  - The four planning commands only. Later items build their commands on
+    the chosen design.
+  - The refusal of a cut call stays as a backstop unless the runs show
+    that it is not needed.
+  - No design that works only on Pi is adopted unless its Claude Code
+    mechanism is named from that harness's documented limits. No Claude
+    Code adapter is built and no live run is made on Claude Code (owner,
+    2026-11-18 and 2026-11-19).
+  - The number of test sessions is set in the item's plan and approved
+    with it.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
+- **Primary real-use proof:** In the test environment, with the chosen
+  design, a real idea runs from `idea.intent` to `change.propose` as in
+  C3b's proof, and every card reaches the session whole on its first
+  delivery, with no first call cut. The comparison's runs are kept with
+  their counts for each design: cut calls, refusals, what reached the
+  session, and whether the steps were followed. Printing lost rules
+  again after a compaction is either shown in a valid run or dropped
+  with the reason.
+
 ### Sb. Routes that start sessions
 
 - **Status:** Proposed.
@@ -855,7 +950,11 @@ section 3).
 - **Why here:** It needs the interface (Sa) and the route commands
   (C3b). C4's automatic handoffs and its isolated review are built on
   it.
-- **Dependencies:** Sa, C3b; conversion A4b.
+- **Dependencies:** Sa, C3b, W3; conversion A4b.
+- **Open gaps from C3b:** G1 (the default branch of a project with no
+  remote) and G6 (where a change's worktree is put with no harness
+  workspace). Each is settled here or returned to the design as a named
+  gap.
 - **Boundaries:**
   - Planning routes only. The live proof of an orchestrated sequence is
     R2's.
@@ -884,7 +983,14 @@ section 3).
   - Automatic handoffs on every route through the session interface,
     including a fresh-context isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
-- **Dependencies:** C3b, Sb; conversion A4b.
+- **Dependencies:** C3b, W3, Sb; conversion A4b.
+- **Open gaps from C3b:** G4, G7, G8, G9, G10, G11, G14 and G15 of its
+  [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md).
+  Among them: `change.write`'s Definition still commits `meaning
+  written` (G4); the targets of the `blocked` and `findings` routes are
+  not built (G10); and a review entry is written after the approval its
+  pass precedes, which let an agent add detail after the owner approved
+  (G14). Each is settled here or returned to the design as a named gap.
 - **Boundaries:** Planning review only; no execution.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
@@ -1046,6 +1152,7 @@ section 3).
   build item, so the whole chain of pass-offs exists. The cutover needs
   it.
 - **Dependencies:** C3b, Sb, C6; conversion A4b.
+- **Open gap from C3b:** G3, the owner's direction to enter.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
   sequence status instead, so this view is optional.
@@ -1120,7 +1227,7 @@ section 3).
     sessions that today's helper left open are listed once for the
     owner's release.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, Sa, Sb, E, R2 and C9; the whole
+- **Dependencies:** C1 to C6, W1, W2, W3, Sa, Sb, E, R2 and C9; the whole
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no

@@ -5,6 +5,111 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Card delivery after C3b (2026-11-19)
+
+- **Source:** the owner, after the acceptance and completion of item C3b
+  (change `planning-action-commands`), in that change's planner session.
+- **Owner confirmation:** the owner asked "what sth next roadmap item.
+  do we need to update the roadmap first or proceed to thenext item".
+  The planner recommended updating the roadmap first, and the owner
+  answered "approve." The update was previewed with three decisions:
+  W3 before Sb or the simpler alternative; whether naming the Claude
+  Code mechanism from documentation is enough or a live run on Claude
+  Code is wanted; and the release of one merged branch. The preview
+  said that "approve" takes the recommendation on all three, and the
+  owner answered "approve." That answer covered the update, its review
+  in the same session, its publication to `origin/main` with removal of
+  the roadmap branch, and the release of
+  `change/session-interface-paseo-adapter`.
+- **Earlier owner direction used** (C3b's `confirmed-meaning.md` and
+  `plan-review.md`, "The owner's second decision"): portable to Pi and
+  Claude Code; "still better to have the rules loaded once and then
+  reloaded only when needed"; "there can be a summary of the overall
+  action and its stpes... at the top. then it has to "route" through
+  each step it get the next"; and, after acceptance, "Did we try
+  putting an instruction in the system prompt like : NEVER CHOP THE
+  OSGK COMMAND".
+- **What was found:** C3b's records.
+  - Thirty of 47 `./osgk` calls in the first batch were cut, and the
+    first call of every run in both batches piped card 1 into `head`.
+  - In the second batch eleven cut calls were refused and each was run
+    again plainly; every card reached its session whole.
+  - A research session and an independent assessment both proposed a
+    line in the standing instructions. It was never tested. The test
+    project's `AGENTS.md` says how to run `osgk` and says nothing of
+    pipes.
+  - Cards without their rule text are 19 to 31 KB. The measurements are
+    in the change's follow-up file on smaller cards.
+  - The roadmap had no item for any of this; the two follow-up files
+    create no scope.
+- **Simpler option shown and not chosen:** no new item; the standing
+  instruction alone goes into Sb and paged cards stay. It is one line
+  and one test, and Sb starts sooner. Sb, C4, C5 and C6 would then each
+  build and prove new cards on a delivery that holds only because of
+  the refusal, and the owner's step-at-a-time idea would have no owner.
+- **Not included:** a Claude Code adapter or a live run on Claude Code.
+  The test environment starts Pi sessions only.
+- **Not verified here:** the limits of Claude Code that the research
+  session reported, and whether a message sent by the Pi extension
+  survives a compaction. W3's plan checks what it relies on.
+- **Base:** `origin/main@8e6bd9753`, equal to local `main`.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry records the owner's direction.
+  2. A new item W3 stands between Sa and Sb. The order line, the
+     sentence on what can run alongside, and the sentence on what every
+     command prints say so.
+  3. C3b's entry gains a Result paragraph: what passed, what was not
+     shown, the delivery as built, and where its gaps go.
+  4. Sb, C4 and C7 depend on W3.
+  5. Sb, C4 and R2 list the C3b gaps suggested for them.
+- **Different from the preview:** the preview said the gaps not listed
+  under C4, R2 and W3 go "under Sb or the harness adapters". G1 and G6
+  are under Sb. G12 and G13 concern another harness's adapter, and G2
+  and G5 name `checkpoint-publish`; no item builds or names these, so
+  the four are stated in C3b's Result as open and are placed nowhere.
+- **Not changed:** the objective, the cutover line, the principles and
+  every other item's outcome, boundary and proof.
+- **Improvement packets:** scanned the ten active packets.
+  `features/optimize-harness-context-compaction` concerns the harness's
+  own compaction and `features/live-check-design-lessons` concerns how
+  live checks are designed; both are related and C3b's runs are
+  evidence for the second. Neither is adopted or changed. No packet was
+  written.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Item sufficiency.** W3 ends in a usable state: the four
+       commands deliver by the chosen design, proven by the end-to-end
+       run. It is a comparison and a build in one item; the split rule
+       covers the case that this is too large. No finding.
+    2. **Adopted text only.** Items build from adopted text. W3 changes
+       W1's delivery design, so its outcome says the choice is drafted
+       as a change to the design text and brought to the owner before
+       it is built. No finding.
+    3. **Order and dependencies.** W3 needs only C3b, W1 and W2. Sb and
+       C4 build cards and so follow it; C5 and C6 follow through C4. Sb
+       no longer starts at once; that is the cost the owner accepted.
+       C9 is unaffected. No finding.
+    4. **Harness neutrality.** The principle that no rule or command
+       text names a harness holds: design 4 is the only one that uses a
+       harness mechanism, and the boundary requires its Claude Code
+       equivalent to be named. That equivalent is not proven live,
+       which the boundary states. No finding.
+    5. **Proof.** The proof can fail: a first call cut, or a card not
+       whole on first delivery, fails it. The session budget is left to
+       the plan and its approval, as C3b's was. No finding.
+    6. **Gaps.** Sixteen gaps are accounted for: eight under C4, two
+       under Sb, one each under R2 and W3, four stated as unplaced. No
+       finding.
+    7. **C3b's Result against its records.** The counts were read from
+       the archived `scores.md`, `scores-2.md`, `findings.md` and the
+       follow-up files. No finding.
+  - **Stage 2:** no correction. The update is stable.
+- **Validation:** the roadmap organization test, a local link check and
+  `git diff --check`.
+
 ## Closing finished sessions (2026-11-19)
 
 - **Source:** the owner, at the end of item Sa (change
