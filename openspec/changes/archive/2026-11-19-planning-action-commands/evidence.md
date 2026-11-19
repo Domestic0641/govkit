@@ -1577,3 +1577,23 @@ with the calling session's `PI_`, `PASEO_`, `OSGK_` variables and
   local `main` (`dc40df98a`). The merge took in local `main`, as the
   task names; Change Complete integrates against whatever `main` it
   qualifies.
+
+## Completion: practice archive passes against T (round 2)
+
+- **Qualified inputs:** accepted checkpoint **A** = `757beb280e80cf3b19846739f2649b22ae0ed350`; target **T** = `origin/main` at `dc40df98a56337b45bf237c3cb114ad44ece74ba`. Local `main` (`8fc94f736`) was two commits behind T. Those two commits touch only `roadmaps/action-framework/` (roadmap and review files), so they are strategy-only drift and no completion veto. A already holds `8fc94f736` (design D15).
+- **Large-test disposal:** no large test was added (no `tests/` file is new against the merge base, and `scripts/test-inventory.mjs` has no large size). Nothing was deleted, committed or removed from the size declaration.
+- **Origin item:** `action-framework`, item C3b. Read from T with `git show dc40df98a:roadmaps/action-framework/roadmap.md`. The item has exactly one Status list item (`- **Status:** Proposed.`, a single line). Preparation-entry state: `roadmaps/action-framework/roadmap.md` existed at A and was clean; its sha256 was `51d4d780f5de3743f21939412dbd421747cdb973e0e3b378e684b2f3419ebca0`. The exact restore source is `git show 757beb280:roadmaps/action-framework/roadmap.md`.
+- **Edit unit and result:** the one Status line is now `- **Status:** Done; [planning-action-commands](../../openspec/changes/archive/2026-11-19-planning-action-commands).` The file is T's bytes with only that line replaced (`git diff dc40df98a -- roadmaps/action-framework/roadmap.md` is 1 line added, 1 removed).
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change planning-action-commands --target-ref dc40df98a56337b45bf237c3cb114ad44ece74ba --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`. Result `passed`; `specCombination` passed (no spec comparisons, because `skip_specs` is set). The JSON is saved outside the repository at `/tmp/pac-complete2/rehearsal-saved.json`.
+- **integrationCheck:** status `pass`; checked tree id `fe700c2f337dddedbb6cd21e389671ca060e4954`; T commit `dc40df98a56337b45bf237c3cb114ad44ece74ba`; one run, from T's declaration (digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`), command `node scripts/pre-integration-check.mjs`, exit 0, 121.6 s.
+- **Links:** every Markdown link in the change is change-local and relative, so no link rewrite is needed. No file outside the change refers to its active path.
+- **Ownership of the earlier stop:** the previous judged stop (merge-conflict with `main` at `8fc94f736`) was resolved by taking `main` in (Task 10.1) and is closed.
+
+## Completion: real archive, comparison and reconciliation
+
+- **Archive:** `node .openspec-kit/bin/openspec-native.mjs archive planning-action-commands --json --yes`, run once. Result: archived as `2026-11-19-planning-action-commands` at `openspec/changes/archive/2026-11-19-planning-action-commands`; `specsUpdated: false` (the change sets `skip_specs`; no accepted specification changed). No warnings. The active path `openspec/changes/planning-action-commands/` no longer exists.
+- **Comparison with the saved practice archive:** `--compare-synced /tmp/pac-complete2/rehearsal-saved.json` returned `passed` with no paths, run straight after the archive and before any other write.
+- **Links:** no rewrite was needed (every link in the change is change-local and relative).
+- **Roadmap effect:** the only roadmap write is the C3b Status entry in `roadmaps/action-framework/roadmap.md`, now `Done; [planning-action-commands](../../openspec/changes/archive/2026-11-19-planning-action-commands)`. Other items in the collection are still Proposed.
+- **Strategy reconciliation:** nothing material. The Done edit alone is not material. The delivery changes no priority, sequence, dependency, boundary or objective in `action-framework`. The origin item was found with exactly one Status entry and the rehearsal reported no roadmap conflict. No Roadmap Develop handoff is made.
+- **Paseo workspace:** `planning-action-commands` is retained (ordinary completion does not archive it).
