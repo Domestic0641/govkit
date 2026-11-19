@@ -46,7 +46,7 @@ function units(text) {
 const lineCount = s => s.split('\n').length - (s.endsWith('\n') ? 1 : 0);
 // The bodies of the parts: rejoined, they are the card byte for byte. Room is left for the header and the footer.
 export function splitBodies(text, {maxBytes = MAX_BYTES, maxLines = MAX_LINES} = {}) {
-  const room = {b: maxBytes - 600, l: maxLines - 4}, bodies = [];
+  const room = {b: maxBytes - 1200, l: maxLines - 4}, bodies = [];
   let cur = [], b = 0, l = 0;
   for (const u of units(text)) {
     const ub = bytes(u.text), ul = lineCount(u.text);
@@ -67,8 +67,12 @@ export function renderPart(bodies, n, action) {
   const m = bodies.length, body = bodies[n - 1];
   if (body === undefined) throw new Error(`no part ${n}: the card has ${m} part${m === 1 ? '' : 's'}`);
   const text = body.endsWith('\n') ? body : body + '\n', k = lineCount(text) + 2;
-  const head = `part ${n} of ${m}, ${k} lines: this card is not complete until a part ends "card complete". Run card commands with no pipe (no head or tail). Read a part again with --part, not by starting the action again.\n`;
-  const foot = `end of part ${n}, ${k} lines; if you saw fewer, run ./osgk ${action} --part ${n} again with no pipe. ${n < m ? `next part: ./osgk ${action} --part ${n + 1}` : 'card complete'}\n`;
+  const plain = 'Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read a part again with --part, not by starting the action again.';
+  const head = n < m
+    ? `part ${n} of ${m}, ${k} lines: this output continues in ${m - n} more part(s). The card is one output: run each "next part" command at once, before you reply or do anything else, until a part ends "card complete". It needs no one's permission. ${plain}\n`
+    : `part ${n} of ${m}, ${k} lines: this is the last part of the card. ${plain}\n`;
+  const again = `end of part ${n}, ${k} lines; if you saw fewer, run ./osgk ${action} --part ${n} again plainly.`;
+  const foot = n < m ? `${again} The card is not complete. Run the next part now: ./osgk ${action} --part ${n + 1}\n` : `${again} card complete\n`;
   return head + text + foot;
 }
 

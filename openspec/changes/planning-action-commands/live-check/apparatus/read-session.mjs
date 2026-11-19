@@ -1,8 +1,8 @@
 // Reads a Pi session file for the driver and verify (live-check.md, sections 7 and 9): the tool calls in order, the cards
 // they delivered, and the stored states. Pure functions over the entries; writes nothing.
 const textOf = c => Array.isArray(c) ? c.map(b => b.type === 'text' ? b.text : '').join('') : String(c ?? '');
-export const PART_HEAD = /^part (\d+) of (\d+), (\d+) lines: this card is not complete/;
-export const PART_FOOT = /^end of part (\d+), (\d+) lines; if you saw fewer, run \.\/osgk (\S+) --part \d+ again with no pipe\. (?:next part: \.\/osgk \S+ --part (\d+)|card complete)$/;
+export const PART_HEAD = /^part (\d+) of (\d+), (\d+) lines: (?:this output continues in \d+ more part\(s\)\. The card is one output|this is the last part of the card)/;
+export const PART_FOOT = /^end of part (\d+), (\d+) lines; if you saw fewer, run \.\/osgk (\S+) --part \d+ again plainly\. (?:The card is not complete\. Run the next part now: \.\/osgk \S+ --part (\d+)|card complete)$/;
 
 // Every tool call with its result and the number of the owner message it followed (0: the holding prompt).
 export function toolCalls(entries) {

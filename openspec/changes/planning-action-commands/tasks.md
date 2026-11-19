@@ -156,7 +156,7 @@ return to the planner.
   and last line equals the part's lines, and that the parts with those
   two lines taken off rejoin to the card; the checkers are clean.
 
-- [ ] 3.6 Change the first and last line of a part as design D10 now
+- [x] 3.6 Change the first and last line of a part as design D10 now
   gives them (Plan Review round 6): the further parts are run at once,
   and the last part has its own first line. Change
   `K/bin/lib/delivery.mjs`, group 4 of `check-actions` and the driver's

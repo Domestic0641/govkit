@@ -703,3 +703,12 @@ No model; 2 of 12 test sessions used, unchanged.
   3. Accept that parts are fetched when asked, which changes the delivery claim.
 - **Recommendation:** option 1. It tests the delivery itself without softening the probe.
 - **Next:** task 7.1 stays open. Tasks 7.2 and later depend on SETUP-OK and are not started.
+
+## Task 3.6: the new part lines (design D10, Plan Review round 6)
+
+No model; 3 of 12 test sessions used, unchanged.
+
+- `K/bin/lib/delivery.mjs` now prints the first and last lines that design D10 gives after round 6. A part that is not the last says that the output continues and that each next-part command runs at once, without asking anyone. The last part has its own first line. The byte room kept for the two lines grew from 600 to 1,200, so each part is still at or under 40,000 bytes and 1,500 lines.
+- Group 4 of `check-actions` pins the new lines: the first line of each part, the other parts' last line, the last part's last line, the count, and the rejoin. The driver's `read-session.mjs` (`PART_HEAD`, `PART_FOOT`) reads the new lines. Nothing else read them.
+- Checkers: `check-actions` gives 0 problems (group 4 ok), `check-framework` prints only `ok` lines, `check-records` and `check-server` give 0 problems, and `check-session` exits 0.
+- **Fresh rehearsal** (`~/.cache/osgk-work/c3b-live/rehearsal-2/`, T built from P at 46aa3f71, tree afe68eb, stub `paseo`): `start`, five `say` turns and `end`. The agent was archived. `verify` passed all eight rows. The session holds four multi-part cards (2 or 3 parts each) and 15 `--part` calls, and each part carries the new lines.
