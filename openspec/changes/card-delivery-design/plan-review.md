@@ -197,3 +197,19 @@ question:
 - **Stage 2:** the plan is **stable**. Execution resumes under the
   owner's confirmation (proposal, "Confirmed meaning", item 7), with the
   stop after arms 1 and 2 (design D9a) unchanged.
+
+## The owner's stop after arms 1 and 2 (design D9a)
+
+- **Entry:** Change Execute's planned return (task 4.4) at `e404ed8d3`,
+  tasks 4.0 to 4.4 done. Not an escalation; not counted in the round
+  count. Placement verified: `change/card-delivery-design`, clean.
+- **Shown to the owner (unscored counts, `evidence.md` "4.2" and "4.3",
+  with a-3 and a-4 counted by the same script):** first `./osgk` call
+  plain in all four runs (baseline: in neither); no card output cut
+  (baseline: 4 and 3, refused); by-name cards one call each; card bytes
+  about 254 KB (`parts`) and 143 KB (`by-name`); tokens 4.76 M and 4.19 M
+  (`parts`), 2.85 M and 2.35 M (`by-name`), against 4.29 M and 5.93 M
+  (baseline); every mechanical row passes; no `./osgk rule` call in
+  `n-1` or `n-2`. The planner recommended continuing as planned.
+- **The owner's go-ahead (2026-11-19):** "ok conitnue." Arms 3 and 4
+  proceed as planned (groups 5 and 6, then group 7). No plan change.
