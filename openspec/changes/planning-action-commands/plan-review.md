@@ -1463,3 +1463,30 @@ is `ready`. **Stable.** Change Execute resumes at group 8.
 - **Recheck (bounded):** strict validation valid; apply state `ready`.
   **Stable.** Change Execute takes group 9 once the owner has answered
   Change Review's question on row A3.
+
+## Round 15 (2026-11-19): from Change Complete's stop
+
+- **Entry:** Change Complete stopped on the practice archive
+  (`merge-conflict`, eight paths; `evidence.md`, "Completion: judged
+  stop on the practice archive", commit `0198900ef`) and gave the owner
+  three choices. The owner answered "Approve" in this planner session,
+  read as its recommendation, choice 3 (`confirmed-meaning.md`, "The
+  owner's choice at Change Complete's stop"). Placement: clean at
+  `0198900ef`.
+- **What the planner read:** `git diff 13a1a5a31 main -- openspec-kit2`
+  (19 files, among them a new `bin/lib/admission.mjs` that is a
+  different module from this change's, `pi/session-store.js`,
+  `bin/session.mjs` and `lib/session-adapter.mjs`).
+- **Disposition:** accepted; the owner's choice. The correction changes
+  no outcome, bar or budget. It adds design D15 (how `main` is taken in,
+  the rule for a conflict, one file renamed, one statement about the Pi
+  extension reworded) and tasks 10.1 to 10.4, and amends the drafts,
+  section 1, for the file's name. Applied in this session (Change
+  Update, coverage `bounded`).
+- **Not certain:** how far Sa's changes to the session code reach into
+  this change's commands. The planner read the diff's size, not its
+  content. Task 10.1 has the executor read it, and a misfit returns
+  here.
+- **Recheck (bounded):** strict validation valid; apply state `ready`.
+  **Stable.** Change Execute takes group 10; its delivery returns to
+  Change Review (round 3, bounded), and then Change Complete runs again.

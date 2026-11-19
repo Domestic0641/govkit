@@ -45,7 +45,10 @@ Add at the end of its Kit source:
 
 Add at the end of its Kit source:
 
-> Built by change `planning-action-commands` (roadmap `action-framework`, item C3b) as `openspec-kit2/bin/lib/admission.mjs`, which removed the "Not built yet" paragraph. It is a library that the action commands run; it has no `osgk` entry. Until roadmap item R2 it cannot observe the owner's direction to enter, which is the owner naming the command (the change's `design-gaps.md`).
+> Built by change `planning-action-commands` (roadmap `action-framework`, item C3b) as `openspec-kit2/bin/lib/action-admission.mjs`, which removed the "Not built yet" paragraph. It is a library that the action commands run; it has no `osgk` entry. Until roadmap item R2 it cannot observe the owner's direction to enter, which is the owner naming the command (the change's `design-gaps.md`).
+
+(The file was `bin/lib/admission.mjs` until `main` was taken in: design
+D15. Task 10.2 changes the name in F's sentence.)
 
 **`openspec-show`** (heading `## openspec-show · OpenSpec show`). Remove:
 

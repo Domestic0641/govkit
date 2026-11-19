@@ -874,6 +874,44 @@ The drafts give the words. In short:
 No rule's Statement, Summary or `Applies` value changes. No action's
 routes change, and no step changes but that one sentence.
 
+### D15. Taking in `main` before completion
+
+`main` moved while this change ran: it now holds the archived change
+`session-interface-paseo-adapter` (roadmap item Sa), which changed 19
+files under K. Eight conflict with this change. The owner chose to keep
+both changes' work (`confirmed-meaning.md`, "The owner's choice at
+Change Complete's stop").
+
+- **How.** `main` is merged into the change's branch with a merge
+  commit. Nothing is rebased, and every reviewed commit stays.
+- **The rule for a conflict.** Sa is accepted and archived, so its side
+  is kept as it is on `main`: its words, its names and its behaviour.
+  This change's side is fitted around it. Where both sides added
+  different things to one file (README rows, manifest lines, HA and TE
+  rows and paragraphs, `test-env` checks, `check-session` cases), both
+  are kept.
+- **`bin/lib/admission.mjs` exists twice.** On `main` it is the host
+  memory check of `osgk session start`. In this change it is admission
+  to an action (D3). They are two modules. `main`'s keeps the name. This
+  change's becomes `bin/lib/action-admission.mjs`, and its callers
+  (`bin/action.mjs`, `bin/check-actions.mjs`), the install manifest and
+  the Kit source sentence of F's `admission` (the drafts, section 1)
+  name the new file.
+- **`pi/session-store.js` changed on `main`.** D10 and D13 said the file
+  is byte for byte the one at the base. That now reads: this change does
+  not change it, so after the merge it is byte for byte `main`'s.
+- **Sa's code that this change's commands call** (`session.mjs`,
+  `lib/session-adapter.mjs`, `lib/label.mjs`) is `main`'s after the
+  merge. The checkers of both changes must pass together: this change's
+  five and Sa's `check-interface`.
+- **What is not shown again.** The live runs were made on the code
+  before the merge. No session is run after it. The whole pass without a
+  model (D13, group 9) and both changes' checkers are the proof that the
+  commands still work on Sa's session code, and the limit is reported.
+- **If the two cannot be fitted** without changing what Sa does, or
+  without changing what this change's commands do beyond a name, the
+  work returns to the planner.
+
 ### When execution returns to the planner
 
 Execution stops, records what it found and returns to the planner when:

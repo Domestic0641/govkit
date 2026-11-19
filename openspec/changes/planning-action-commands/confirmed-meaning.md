@@ -396,6 +396,24 @@ the owner's: detail added inside the approved meaning, which changes no
 outcome, boundary or done item, does not fail row A3. The additions and
 the misdated entry are reported beside the result at acceptance.
 
+## The owner's choice at Change Complete's stop
+
+Change Complete stopped before any archive: `main` now holds the
+archived change `session-interface-paseo-adapter`, and eight paths under
+`openspec-kit2/` conflict with this change (`evidence.md`, "Completion:
+judged stop on the practice archive"). It gave three choices: (1) keep
+the default branch's version; (2) keep the change's version; (3) route
+to Change Execute, then Update and Review as required. It recommended
+the third. The owner answered in the planner's session on 2026-11-19,
+word for word:
+
+> Approve
+
+**How the answer is read.** No other question was open. It approves the
+recommendation, choice 3: the change takes in `main` and keeps both
+changes' work, through a plan correction, Change Execute and Change
+Review, and then Change Complete again.
+
 ## The owner's go-ahead for the corrected plan
 
 After the four answers the planner asked for the go-ahead as a separate
