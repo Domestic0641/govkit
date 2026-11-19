@@ -250,7 +250,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   relies on, with `proven`, `corrected` or `gap` and the observation.
   Add a `design-gaps.md` entry for each gap. Proof: no row is left
   "documented", "read in Paseo's code" or "new".
-- [ ] 9.3 Update HA's Status cells by the drafts' rule (section 7), the
+- [x] 9.3 Update HA's Status cells by the drafts' rule (section 7), the
   two sentences on which layout holds, and TE's section 6 with one row
   for each environment fault the runs met. Proof: each Status cell
   matches its row of task 9.2.

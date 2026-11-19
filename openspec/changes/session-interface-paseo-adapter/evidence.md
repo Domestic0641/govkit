@@ -713,3 +713,18 @@ A line the code does not use is not listed, and is left as it is
 
 `design-gaps.md`: L4 is entry P1 (with P2). No new gap was found by the
 runs. S5-1 is not an adapter line; it is in the escalation below.
+
+## 9.3 HA and TE
+
+- HA: each Status cell of the lines in 9.2 ends with the drafts' words
+  for its row (proven, corrected or gap, citing `evidence.md`, 9.2). The
+  two `return`, the notice cells, pending until now, are proven. The
+  corrected lines' "What Paseo provides" cells now match: `start` (the
+  folder), `start` (the parent detached), `send` (an archived agent
+  reopens), `wait` (`inspect` is polled), `read` (the workspace from
+  Paseo's agent file). L5 and L6 already carried the fallback's words
+  (task 6.2).
+- The two sentences on the layout: L4's Status and the "two gaps"
+  paragraph each say that L4 does not hold and the fallback is in use.
+- TE section 6: seven rows for the faults the runs met.
+- Checkers: framework, interface and session clean after the edits.
