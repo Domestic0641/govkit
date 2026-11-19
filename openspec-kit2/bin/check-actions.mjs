@@ -294,7 +294,7 @@ const m = AC.main(['idea.intent', '--part', '1'], {TMPDIR: env.TMPDIR, PI_SESSIO
 });
 
 // Group 4: delivery (design D10): parts within limits, rejoined byte for byte, no rule split; the extension as at the base.
-await group(4, 'delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as at the base', async () => {
+await group(4, 'delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as on main', async () => {
   const p = [], env = {TMPDIR: join(TMP, 'g4-tmp')};
   const PLAIN = 'Run card commands plainly \\(no pipe, no head or tail, no redirect to a file\\)\\. Read a part again with --part, not by starting the action again\\.';
   const PL = (n, m) => new RegExp(n < m
@@ -326,8 +326,8 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   let refused = false; try { D.partOf('agent-p', 2, 'idea.intent', env); } catch { refused = true; }
   expect(p, refused, 'a part past the last is not refused');
   const {execFileSync} = await import('node:child_process');
-  const diff = execFileSync('git', ['diff', '--stat', '13a1a5a31', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
-  expect(p, diff === '', 'pi/session-store.js differs from the base');
+  const diff = execFileSync('git', ['diff', '--stat', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
+  expect(p, diff === '', "pi/session-store.js differs from main's");
   p.push(...outputCases(), ...routeCardCases(big));
   return p;
 });
