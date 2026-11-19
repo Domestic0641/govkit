@@ -26,8 +26,10 @@ Complete. Issue #135 asks the contract to allow a per-size timeout floor above
   linked and closed when the change lands.
 - **Dependency superseded:** Item 4b listed dagster-etl's audit as a
   dependency. The owner bundled the work and superseded that dependency on
-  2026-11-19. The lock-wait exclusion is what makes a 600 s ceiling safe
-  without the audit's measurements.
+  2026-11-19. The plan assumes that dagster-etl's 3600 s exists mostly
+  because of lock waits. That premise is **unverified**: the audit was the
+  step meant to measure it. The upgrade notes therefore also name the route
+  for a run that exceeds 600 s even without waits.
 - **Improvement packet scan:** no packet is used. `area-based-test-selection`
   was judged unrelated.
 
@@ -97,8 +99,8 @@ Publication policy: `balanced` (root `AGENTS.md`).
   `lockWaitSeconds` in the record, 300/600 limits, the `timed-out` status and
   the ceiling migration reason.
 - `.openspec-kit/bin/integration-check.mjs`: prints the waited seconds.
-- `scripts/host-test-lock.mjs` and `scripts/test-rules.mjs`: OSGK's runner adds
-  its waited seconds to the wait file.
+- `scripts/host-test-lock.mjs`: OSGK's runner records its waits in the wait
+  file, including a wait still in progress, and writes the file atomically.
 - `.osgk/integration-check.yaml`: `timeout: 600`.
 - `.openspec-kit/standards/testing-and-evidence.md`: the declaration limits,
   the wait file, the `timed-out` routing, the #135 timeout floor, large-test
@@ -112,6 +114,8 @@ Publication policy: `balanced` (root `AGENTS.md`).
 - `docs/testing.md`: OSGK's numbers and the wait file.
 - Tests: `tests/integration-check.test.mjs` and
   `tests/host-test-lock.test.mjs`.
+- Specification deltas (in this change folder): `project-integration-check`,
+  `test-suite-contract`, `change-completion` and `repository-test-limits`.
 
 ## Outcome
 
@@ -137,16 +141,18 @@ for this change. The full declared check runs once, at Change Complete.
 
 #### Automated Evidence 1: waits extend the deadline
 
-`tests/integration-check.test.mjs` covers four cases:
+`tests/integration-check.test.mjs` covers these cases:
 
 - A command that runs past its timeout, but whose wait file covers the
   overrun, passes, and the record shows `lockWaitSeconds`.
+- A command whose file holds an open `waiting-since` marker when the timer
+  fires is not stopped. This is the wait-in-progress case.
 - The same command with no wait file reports `timed-out`.
 - An unreadable or garbage file is treated as zero seconds.
-- A command that keeps raising its wait value is still stopped once its run
-  time, excluding waits, passes the timeout.
+- A command whose run time beyond its reported waits passes the timeout
+  reports `timed-out`.
 
-All four use second-scale timeouts so they stay within the medium budget.
+All cases use second-scale timeouts so they stay within the medium budget.
 
 #### Automated Evidence 2: limits and status
 
@@ -156,15 +162,23 @@ All four use second-scale timeouts so they stay within the medium budget.
 - 600 s is valid.
 - 601 s is `invalid-declaration` with the ceiling migration reason.
 - `timed-out` exits non-zero.
-- The archive rehearsal helper treats `timed-out` as not passing.
+
+That the archive-rehearsal helper treats `timed-out` as not passing is shown
+by a code reading of `openspec-archive-rehearsal.mjs:470-481`, recorded in
+`evidence.md`. No new rehearsal test is added.
 
 #### Automated Evidence 3: OSGK's runner writes the file
 
-`tests/host-test-lock.test.mjs` checks three things:
+`tests/host-test-lock.test.mjs` checks four things:
 
-- After a busy wait, the waited seconds are added to `OSGK_LOCK_WAIT_FILE`.
+- While the lock is busy, the file holds a `waiting-since` marker.
+- After the wait, the waited seconds are added to the existing value in
+  `OSGK_LOCK_WAIT_FILE` and the marker is gone.
 - When the variable is unset, nothing is written.
-- A nested or uncoordinated run writes nothing, or 0.
+- A nested run writes nothing.
+
+The test helpers strip the real `OSGK_LOCK_WAIT_FILE`, so simulated waits
+never reach a real check's file.
 
 #### Automated Evidence 4: validation and scope
 
@@ -195,7 +209,12 @@ The affected agent-facing surfaces are the `osgk-change-complete` and
 #### Human Acceptance 1: upgrade notes are actionable
 
 The owner reads the upgrade notes and confirms that a project declaring
-`timeout: 3600` knows its two options.
+`timeout: 3600` knows its options:
+
+- adopt the wait file and lower the timeout;
+- hold the Kit version;
+- shorten the check or move large tests to a slow lane, when the run exceeds
+  600 s even without waits.
 
 ## Capabilities
 
@@ -203,6 +222,8 @@ The owner reads the upgrade notes and confirms that a project declaring
 
 - `project-integration-check`
 - `test-suite-contract`
+- `change-completion`
+- `repository-test-limits`
 
 ## Impact
 

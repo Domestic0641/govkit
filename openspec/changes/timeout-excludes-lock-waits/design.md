@@ -20,11 +20,16 @@ tree and passes the path `<dir>/lock-wait` in `OSGK_LOCK_WAIT_FILE`, added to
 the command's environment (in both the in-place and the `--ref` runs). The
 Kit does not create the file itself. The directory is removed after the run.
 
-- **Contents:** one non-negative decimal number, the total seconds the command
-  has waited for the host lock so far, with optional surrounding whitespace.
-  Any other content, a missing file or a read error counts as `0`.
-- **Deadline:** when the timer fires, the Kit reads the file as `W` and
-  computes `deadline = start + timeout + W`. If `deadline` is still in the
+- **Contents:** one non-negative decimal number, the total seconds of
+  *completed* host-lock waits, optionally followed by whitespace and
+  `waiting-since <epoch-ms>` while a wait is in progress. For example,
+  `12.4 waiting-since 1763520000000`. Surrounding whitespace is allowed.
+  Anything else, a missing file or a read error counts as `0`. A marker that
+  cannot be parsed makes the whole content count as `0`.
+- **Wait value `W`:** the completed seconds, plus `now - since` when a marker
+  is present (never negative).
+- **Deadline:** when the timer fires, the Kit reads `W` and computes
+  `deadline = start + timeout + W`. If `deadline` is still in the
   future, it sets the timer again for the remaining time. Otherwise it stops
   the command as today. The file is read only when the timer fires and once
   more after the command ends, for the record. It is never polled.
@@ -44,14 +49,23 @@ Kit does not create the file itself. The directory is removed after the run.
 
 ### D2: OSGK's runner adds its waits to the file
 
-In `scripts/host-test-lock.mjs`, after a busy wait (status `held`,
-`busy === true`), `acquireHostTestLock` adds the unrounded waited seconds to
-the number in `env.OSGK_LOCK_WAIT_FILE`, when that variable is set. It reads
-the current value (treated as 0 when missing or unreadable), adds the new
-wait, and writes the total. Write errors are ignored, because the file is
-advisory. Nested, uncoordinated and not-busy runs write nothing. Adding
-rather than overwriting keeps the total correct for a check that runs several
-groups.
+In `scripts/host-test-lock.mjs`, when `env.OSGK_LOCK_WAIT_FILE` is set and
+the lock is busy, `acquireHostTestLock` writes the file twice:
+
+1. Immediately before the blocking wait, it writes
+   `<completed> waiting-since <Date.now()>`.
+2. After the lock is acquired, it writes `<completed + waited>` with no marker.
+
+`<completed>` is the number already in the file, read as 0 when the file is
+missing or unreadable, so a check that runs several groups accumulates
+correctly. If the wait fails (`lockFailure`), the runner writes the completed
+total plus the elapsed wait without a marker.
+
+Every write is atomic: the runner writes a sibling temporary file and renames
+it over the target, so the Kit never reads half a file. Write errors are
+ignored, because the file is advisory. Nested, uncoordinated and not-busy runs
+write nothing. The unrounded wait is measured from the same `waitStart` the
+runner already uses.
 
 The function gains no new parameters. It already receives `env`, and tests
 inject a temporary path through that `env`.
@@ -63,8 +77,8 @@ inject a temporary path through that `env`.
   `timeout-above-ceiling: 600 s maximum; lower timeout and report host-lock waits through OSGK_LOCK_WAIT_FILE (see .openspec-kit/docs/pre-integration-check.md#upgrade-notes)`.
 - Zero, negative or non-integer values keep `bad-timeout`.
 - `.osgk/integration-check.yaml` declares `timeout: 600`. OSGK's change lane
-  has a 240 s lane timeout, and its runs before this change took under 340 s
-  of wall time including waits, so 600 s excluding waits leaves room.
+  has a 240 s lane timeout, and archived evidence shows full runs of about
+  130–210 s, so 600 s excluding waits leaves room.
 
 ### D4: The `timed-out` status
 
@@ -97,50 +111,94 @@ Testing standard, under "Declare a test-suite contract":
   release or risky integration"). Size limits, the lane timeout and
   large-test disposal apply to every project.
 
-`osgk-change-complete` adds one numbered sub-step before the practice archive
-(step 5's preparation area):
+`osgk-change-complete` performs disposal as a named completion effect inside
+completion checkpoint **C** (step 10), alongside the archive and evidence
+updates:
 
-1. Identify large tests that the change added, using the project's size
-   declaration.
-2. Delete each one that the plan does not name as the route's one allowed
-   large test, in the change's own commit.
-3. Record in `evidence.md` the path and the commit that held each deleted
-   test.
+1. Using the project's size declaration, list the large test files the change
+   added: files present in **A** but absent from the merge base with the
+   default branch.
+2. Delete each file whose path the plan does not name as the route's one
+   allowed large test.
+3. Record each deleted path in `evidence.md`, with **A** as the commit that
+   held it.
 
-When the project declares no sizes or no large tests, this step records
+Step 10's list of authorized effects gains "large-test disposal". Large tests
+are never in the change lane, so the practice archive and the pre-integration
+check are unaffected by whether the deletion has happened yet. When the
+project declares no sizes or no large tests, the step deletes and records
 nothing.
+
+The testing standard's sentence "no Kit workflow checks it" (under "Declare a
+test-suite contract") now names this one exception.
 
 ### D6: Specification deltas
 
 - `project-integration-check`: modify the declaration, invalid-declaration,
   run and record requirements (limits, `timed-out`, `lockWaitSeconds`), and
   add the requirement "Host-lock waits do not count toward the timeout".
-- `test-suite-contract`: modify the contract requirement for the timeout
-  floor, and add "Change Complete disposes of unplanned large tests" and "The
-  slow-lane record and release rule are conditional".
+- `test-suite-contract`:
+  - modify the contract requirement for the timeout floor;
+  - modify "The contract is guidance that the project enforces" to name the
+    disposal exception;
+  - add "Change Complete disposes of unplanned large tests" and "The
+    slow-lane record and release rule are conditional".
+- `change-completion`:
+  - modify "Completion performs only authorized operations…" to name
+    large-test disposal;
+  - modify "A failing check stops integration" and "A failing pre-archive
+    check…" to add `timed-out`.
+- `repository-test-limits`: modify "Test runs on one host do not overlap" to
+  require OSGK's runner to report waits through the wait file. This
+  requirement was moved out of `project-integration-check`, which describes
+  Kit behaviour for every project.
 
 ## Documentation Plan
 
 | Target | Change | Task |
 | --- | --- | --- |
-| `.openspec-kit/standards/testing-and-evidence.md` | Declaration limits 300/600, the wait file, `timed-out` routing, the #135 floor, disposal, the conditional record and release rule (D3–D5) | 3.1 |
-| `.agents/skills/osgk-change-complete/SKILL.md` | Disposal sub-step; `timed-out` next to `fail` | 3.2 |
+| `.openspec-kit/standards/testing-and-evidence.md` | Declaration limits 300/600, the wait file (pre-integration section only), `timed-out` routing, the #135 floor, disposal and the "no Kit workflow checks it" exception, the conditional record and release rule (D3–D5) | 3.1 |
+| `.agents/skills/osgk-change-complete/SKILL.md` | Disposal in step 10 and its list of authorized effects; `timed-out` next to `fail` | 3.2 |
 | `.agents/skills/osgk-change-execute/SKILL.md` | `timed-out` named where a Complete-returned failure is handled | 3.3 |
-| `.openspec-kit/docs/pre-integration-check.md` | Limits, `timed-out` row, wait-file section, `## Upgrade notes` (above 600: adopt the wait file and lower the timeout, or hold the Kit version; dagster-etl's 3600 named as an example) | 3.4 |
+| `.openspec-kit/docs/pre-integration-check.md` | Limits, `timed-out` row, wait-file section, `## Upgrade notes` (above 600: adopt the wait file and lower the timeout, or hold the Kit version; dagster-etl's 3600 named as an example; a third route, shortening the check or moving large tests to a slow lane, for a run that exceeds 600 s even without waits) | 3.4 |
 | `docs/testing.md` | OSGK's numbers: 900 → 600 check timeout; the lock section's "Timeout" bullet now says waits are excluded through the wait file | 3.5 |
 
 ## Risks
 
 - **A command that never writes the file** gets wall-clock behaviour, the same
   as today but with a lower ceiling. The upgrade notes say so.
-- **Unlimited extension:** a command stuck forever in a lock wait never times
-  out. This is accepted by owner decision. The lock holder is itself bounded
-  by its own timeout.
+- **Unlimited extension:** a command whose wait marker stays open (stuck in a
+  lock wait) never times out. This is accepted by owner decision, because the
+  lock holder is itself bounded by its own timeout.
+- **Wait-measurement leakage from tests:** OSGK's lock tests run inside the
+  real integration check. Their simulated waits must not reach the real file,
+  so the test helpers strip `OSGK_LOCK_WAIT_FILE` (task 4.2).
 - **Windows:** no `flock` means no waits, so the file is never written and
   the behaviour is plain wall-clock time.
 
 ## Accepted-owner reconciliation
 
-- `project-integration-check`: delta modifies the declaration, invalid-declaration, run, record and Complete-only requirements, and adds the wait-file and runner requirements. The other requirements (clean tree, `--ref` isolation, none-declared, temporary store, declaration commit, practice reuse) are unchanged and compatible: reuse still requires `pass`.
-- `test-suite-contract`: delta modifies the contract requirement (floor) and adds disposal and conditional parts. "Projects that share a host share one test lock" is unchanged and compatible: this change makes its "waits never count" rule true for the integration check. Only-down, numbers-per-project and enforcement requirements are unchanged.
-- `default-branch-integration` and `openspec-runtime-integration`: unaffected; they consume only pass/non-pass.
+- **`project-integration-check`:** the delta modifies the declaration,
+  invalid-declaration, run, record and Complete-only requirements, and adds
+  the wait-file requirement. The other requirements are unchanged and
+  compatible: clean tree, `--ref` isolation, none-declared, temporary store,
+  declaration commit, and practice reuse (which still requires `pass`).
+- **`test-suite-contract`:** the delta modifies the contract requirement (the
+  floor) and the enforcement requirement (the disposal exception), and adds
+  the disposal and conditional-part requirements. The rest is unchanged and
+  compatible:
+  - "Projects that share a host share one test lock" keeps its listed
+    details. The wait file belongs to the pre-integration check, not the lock
+    contract.
+  - The only-down and numbers-per-project requirements are unchanged.
+- **`change-completion`:** the delta modifies the authorized-operations
+  requirement (disposal) and both failing-check requirements (`timed-out`).
+  The other completion requirements are unchanged.
+- **`repository-test-limits`:** the delta modifies "Test runs on one host do
+  not overlap" (the runner reports waits).
+- **Unaffected:**
+  - `default-branch-integration` and `openspec-runtime-integration` only read
+    pass versus non-pass.
+  - The archive-rehearsal helper treats any status other than `pass` or
+  `none-declared` as failing (`openspec-archive-rehearsal.mjs:470-481`), so
+  `timed-out` needs no code change there.

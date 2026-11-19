@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Host-lock waits do not count toward the timeout
-For each run, the helper SHALL pass the command an `OSGK_LOCK_WAIT_FILE` path outside the checked tree, in which the command MAY write its total host-lock wait in seconds as one non-negative number. When the timeout elapses, the helper SHALL extend the deadline by the value in the file and, while the extended deadline is ahead, wait and check again. Anything other than one non-negative number SHALL count as zero. The extension SHALL NOT be capped.
+For each run, the helper SHALL pass the command an `OSGK_LOCK_WAIT_FILE` path outside the checked tree. The command MAY write there its completed host-lock wait in seconds, plus `waiting-since <epoch-ms>` during a wait. When the timeout elapses, the helper SHALL extend the deadline by the completed and in-progress wait and, while that deadline is ahead, wait and check again. Other content SHALL count as zero. The extension SHALL NOT be capped.
 
 #### Scenario: Wait covers the overrun
 - **WHEN** a command runs 3 seconds under a 2-second timeout and its wait file reads `2`
 - **THEN** the helper does not stop it, the result is `pass` when it exits 0, and the record's `lockWaitSeconds` is 2 (0 when no wait was reported)
+
+#### Scenario: Wait in progress
+- **WHEN** the timeout elapses while the wait file reads `0 waiting-since <t>` and `t` was 5 seconds ago
+- **THEN** the helper extends the deadline by about 5 seconds and checks again then
 
 #### Scenario: No wait file
 - **WHEN** a command runs past its timeout and writes no wait file
@@ -18,13 +22,6 @@ For each run, the helper SHALL pass the command an `OSGK_LOCK_WAIT_FILE` path ou
 #### Scenario: Run time beyond the waits
 - **WHEN** a command's elapsed time minus its reported waits passes the timeout
 - **THEN** the helper stops it and reports `timed-out`
-
-### Requirement: The Kit source repository's runner reports its lock waits
-When `OSGK_LOCK_WAIT_FILE` is set and a heavy run in the Kit source repository waits for the host test lock, the runner SHALL add the seconds it waited to the number in that file. Runs that do not wait, nested runs and uncoordinated runs SHALL write nothing.
-
-#### Scenario: A busy lock
-- **WHEN** the integration check's command waits 30 seconds for the host test lock
-- **THEN** the wait file's number increases by about 30
 
 ## MODIFIED Requirements
 

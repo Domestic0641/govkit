@@ -54,3 +54,10 @@ The Kit's testing standard SHALL define a test-suite contract with these parts: 
 #### Scenario: A failure is visible in a kept output tail
 - **WHEN** the project's declared test command fails
 - **THEN** the contract requires it to name each failure in its last output lines and to print the path of its full log
+
+### Requirement: The contract is guidance that the project enforces
+The section SHALL state that the contract is guidance, that each project enforces it with its own runner or check, and that no Kit workflow checks it except Change Complete's large-test disposal.
+
+#### Scenario: A project reads who enforces the contract
+- **WHEN** a project's agent reads the contract
+- **THEN** it finds that the project's own runner or check enforces it and that the only Kit workflow check is Change Complete's large-test disposal

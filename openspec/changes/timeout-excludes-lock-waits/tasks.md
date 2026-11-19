@@ -10,8 +10,10 @@
   - Create a fresh temporary directory with `mkdtempSync` under `tmpdir()`
     and pass `OSGK_LOCK_WAIT_FILE=<dir>/lock-wait` in the child's
     environment.
-  - When the timer fires, read the wait value (D1 parsing, 0 on any problem)
-    and re-arm the timer while `start + timeout + W` is still ahead.
+  - When the timer fires, read the wait value `W` using D1's parsing:
+    the completed seconds plus `now - since` when a `waiting-since` marker is
+    present, and 0 on any problem. Re-arm the timer while
+    `start + timeout + W` is still ahead.
     Otherwise stop the process tree.
   - Read the file once more after the command closes, for the record.
   - Remove the directory in every path.
@@ -26,17 +28,25 @@
 - [ ] 1.4 In `.openspec-kit/bin/integration-check.mjs`, print
   `lock wait: N s` in the human output when `N > 0`. Leave the JSON output
   unchanged apart from the new field.
-- [ ] 1.5 Confirm that `openspec-archive-rehearsal.mjs` treats `timed-out` as
-  not passing, which its existing `status !== 'pass' && status !== 'none-declared'`
-  check already does. Do not change its code unless a test shows a gap.
+- [ ] 1.5 Confirm by code reading that `openspec-archive-rehearsal.mjs:470-481`
+  treats `timed-out` as not passing (its existing
+  `status !== 'pass' && status !== 'none-declared'` check). Record the reading
+  in `evidence.md`. Do not change its code, and add no rehearsal test.
 
 ## 2. OSGK reports its waits (design D2, D3)
 
-- [ ] 2.1 In `scripts/host-test-lock.mjs`, after a busy wait that acquires the
-  lock, add the unrounded waited seconds to the number in
-  `env.OSGK_LOCK_WAIT_FILE` when it is set. Read the file as 0 when it is
-  missing or unreadable, and ignore write errors. Nested, uncoordinated and
-  not-busy runs write nothing.
+- [ ] 2.1 In `scripts/host-test-lock.mjs`, when `env.OSGK_LOCK_WAIT_FILE` is set
+  and the lock is busy, follow design D2:
+  - Before blocking, write `<completed> waiting-since <Date.now()>`.
+  - After acquiring the lock, or after a `lockFailure`, write
+    `<completed + unrounded waited seconds>`.
+  - Write each time to a sibling temporary file, then rename it over the
+    target.
+  - Read the existing completed value as 0 when the file is missing or
+    unreadable.
+  - Ignore write errors.
+  Nested, uncoordinated and not-busy runs write nothing. Do not change
+  `scripts/test-rules.mjs`.
 - [ ] 2.2 Set `timeout: 600` in `.osgk/integration-check.yaml`.
 
 ## 3. Standards, skills and docs (Documentation Plan; design D4, D5)
@@ -45,14 +55,20 @@
   - **Declare a test-suite contract:** add the #135 floor wording, a
     large-test disposal bullet, and the conditional slow-lane record and
     release rule, as given in D5.
-  - **Share the host test lock:** add one bullet saying that a run under the
-    integration check adds its waits to `OSGK_LOCK_WAIT_FILE`.
+  - **Declare a test-suite contract:** change the sentence "no Kit workflow
+    checks it" so that it names the one exception, Change Complete's
+    large-test disposal.
+  - **Share the host test lock:** no change. The wait file is described only
+    in the pre-integration section.
   - **Run the project's declared pre-integration check:** set the default to
     300 and the maximum to 600 (with the ceiling reason), describe the wait
     file and `lockWaitSeconds`, and replace `fail` with "`fail` or
     `timed-out`" in the run and failure-routing text.
 - [ ] 3.2 In `.agents/skills/osgk-change-complete/SKILL.md`:
-  - Add the D5 disposal sub-step before the practice archive in step 5.
+  - Add the D5 disposal to step 10: delete the unplanned large tests that the
+    change added, inside checkpoint **C**, and record each path with **A** as
+    the commit that held it. Add "large-test disposal" to step 10's
+    "only the authorized completion effects" check.
   - Write "`fail` or `timed-out`" where step 5 (about line 299) and step 11
     (about line 465) route `fail`.
 - [ ] 3.3 In `.agents/skills/osgk-change-execute/SKILL.md` (about line 239,
@@ -63,9 +79,13 @@
   - Add a `timed-out` row to the status table.
   - Add a short section describing the wait file.
   - Add `## Upgrade notes`. A declaration above 600 is now
-    `invalid-declaration`. Either adopt the wait file and lower the timeout
-    to at most 600, or hold the Kit version. Give dagster-etl's 3600 as the
-    example.
+    `invalid-declaration`. The options are:
+    - adopt the wait file and lower the timeout to at most 600;
+    - hold the Kit version;
+    - if the run exceeds 600 s even without waits, shorten the check or move
+      large tests to a slow lane.
+    Give dagster-etl's 3600 as the example, and say that whether its run
+    without waits fits in 600 s is unverified.
 - [ ] 3.5 In `docs/testing.md`: change the 900 s references to 600 s. Rewrite
   the lock section's "Timeout" bullet to say that waits are excluded through
   the wait file.
@@ -73,19 +93,29 @@
 ## 4. Tests (Evidence and Acceptance Plan AE-1 to AE-3)
 
 - [ ] 4.1 In `tests/integration-check.test.mjs`, add or update tests for:
-  - default 300; 600 valid; 3601 → the ceiling reason; update the existing
-    3601 `bad-timeout` and the 900-default assertions;
+  - default 300; 600 valid; 601 → the ceiling reason (replace the existing
+    3601 `bad-timeout` case in the invalid-declaration table);
+  - update the existing assertions:
+    - the 900 default at lines 47 and 51;
+    - timeout status `fail` → `timed-out` at about lines 110 and 199;
+    - the `exitCodeForStatus` list at lines 135-138 (add `timed-out`: 1);
   - an overrun covered by the wait file → `pass` with `lockWaitSeconds`;
+  - an open `waiting-since` marker when the timer fires → not stopped;
   - no file → `timed-out` with exit code 1;
   - garbage in the file → treated as 0;
   - run time beyond the reported waits → `timed-out`.
   Use second-scale timeouts and keep the file within its medium budget. Do
   not add a limits-list entry.
-- [ ] 4.2 In `tests/host-test-lock.test.mjs`, test that:
-  - a busy wait adds its seconds to an injected `OSGK_LOCK_WAIT_FILE`,
-    including adding to an existing value;
-  - with the variable unset, nothing is written;
-  - a nested run writes nothing.
+- [ ] 4.2 In `tests/host-test-lock.test.mjs`:
+  - Make `cleanEnv()` also delete `OSGK_LOCK_WAIT_FILE`.
+  - Pass an explicit cleaned `env` in the `runTests({hostLock: ...})` case,
+    so simulated waits never reach a real check's file.
+  - Test that:
+    - during a busy wait, an injected file holds a `waiting-since` marker;
+    - afterwards the waited seconds are added to an existing value and the
+      marker is gone;
+    - with the variable unset, nothing is written;
+    - a nested run writes nothing.
 
 ## 5. Delivery checks
 
